@@ -30,7 +30,8 @@ def solve_leg_ik(target_x, target_y, l1=L1, l2=L2):
     knee_rad = math.acos(cos_knee)
     alpha = math.atan2(target_x, -target_y)
     beta = math.atan2(l2 * math.sin(knee_rad), l1 + l2 * math.cos(knee_rad))
-    hip_rad = alpha - beta
+    # Flip beta by leg side so mirrored targets give mirrored hips
+    hip_rad = alpha - math.copysign(beta, target_x)
     ankle_rad = -(hip_rad + knee_rad)
     rad2deg = 180.0 / math.pi
     return hip_rad * rad2deg, knee_rad * rad2deg, ankle_rad * rad2deg
