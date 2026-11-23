@@ -33,7 +33,8 @@ bool solveLegIK(float target_x, float target_y, LegAngles &out) {
 
     float alpha = atan2f(target_x, -target_y);
     float beta = atan2f(l2 * sinf(knee_rad), l1 + (l2 * cos_knee));
-    float hip_rad = alpha - beta;
+    float side = (target_x >= 0.0f) ? 1.0f : -1.0f;
+    float hip_rad = alpha - (side * beta);
     float ankle_rad = -(hip_rad + knee_rad);
 
     const float rad2deg = 180.0f / (float)M_PI;
@@ -115,7 +116,7 @@ void loop() {
         updateOrientation(dt);
     }
 
-    BalanceOffsets trim = {0.0f, 0.0f};
+    BalanceOffsets trim = {0.0f, 0.0f);
     if (imu_ok) {
         trim = computeStabilizationTrim(0.0f, 0.0f, dt);
     }
