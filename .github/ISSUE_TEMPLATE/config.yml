@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Unit-1 docs
+    url: https://github.com/Triforceninja420/Unit-1/tree/main/docs
+    about: Design docs, dimension sheet, build guide, and phase locks live here. Check before filing.
+  - name: DittoBot repo
+    url: https://github.com/Triforceninja420/DittoBot
+    about: Voxel latch and Mars swarm specs. Unit-1 is the bipedal endoskeleton — not DittoBot.

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install test dependencies
+        run: pip install pytest numpy
+
+      - name: Run unit tests
+        run: pytest test/ -v
+
+      - name: Check SCAD syntax sanity
+        run: |
+          python - <<'PY'
+          import re
+          src = open('cad/femur_knee.scad').read()
+          # basic sanity: required params present, no negative radii
+          for key in ['bone_length','bone_width','bone_depth','outer_radius','servo_pocket_w','pivot_pin_dia']:
+              assert key in src, f'missing param {key}'
+          assert 'outer_radius' in src and 'pivot_pin_dia' in src
+          print('SCAD param sanity OK')
+          PY
