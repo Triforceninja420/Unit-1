@@ -72,7 +72,7 @@ The structure is the approved one (Craig, 2026-12-09 11:23 PM PT controlled stop
 - **K3 coil loop:** +L → 3 A coil fuse → service disconnect pole B → safety board U3 → EV100 coil. U3 holds K3 closed until (a) LEG_CUT goes HIGH (firmware, end of the lowering), (b) its hardware timer reaches **15 s** after +B was lost (Craig's watchdog, `docs/GAIT_GAP_PROPOSAL.md` 14.4), or (c) the service disconnect opens. The cut is latched; the latch resets only when +B returns.
 - **Service disconnect (3 poles):** A opens the K1 coil loop, B opens the K3 coil loop (robot limp at once), C closes the bank discharge resistor (about 1.06 Ω, below 5 V in 60 s at 6S, `docs/POWER_6S.md` section 7). The switched bleeder (about 10.6 Ω) is on the same pole or a relay (fabricator).
 - **Bank placement:** load side of K1 (14.7), on +L through a **charge limiter** in series with the bank, bypassed by a diode for discharge (Jade's call for Craig's review). Without the limiter the 35 F string would pull an uncontrolled inrush through D1 at every power-up. With a 5 A limit (estimate), the 10S supercap option charges to 18.3 V in about 35 × 18.3 ÷ 5 = **128 s** after power-up; the real wait depends on the bank chemistry Craig has not picked yet. The firmware must not stand the robot before the bank is charged: that is folded into POWER_SENSE (section 6).
-- **Bank fuse:** 15 A between the bank and +L (above the 10.9–11.9 A lowering current at 15.0 V, `docs/POWER_6S.md` section 7), as the 14.7 short-circuit spec asks; the bank-feed fuse requirement itself is waiting for Craig's OK (row 23 of the 12:35 AM PT review in `docs/DECISIONS.md`), and the final value follows the 14.7 short-circuit study. **Its interrupt rating must exceed the bank's prospective short-circuit current** (bank ESR TBD; the Littelfuse 297 interrupts 1 kA at 32 V), fabricator check.
+- **Bank fuse:** **30 A on 6 AWG** between the bank and +L (Jade's call for Craig's review; replaces the 15 A). A bank-feed fuse must not open during an emergency lowering, so it is sized above the 18.5 A worst lifted-window bus current with margin for the MINI derating (30 A: 24 A allowed at 40 °C, 22 A at 60 °C, 20 A at 80 °C). The bank feed wire is 6 AWG (power-transmission ampacity 37 A ≥ 30 A; 10 AWG at 15 A was short). The bank-feed fuse requirement itself is settled as Jade's call (row 23 of the 12:35 AM PT review in `docs/DECISIONS.md`; `docs/RESERVE_BANK_ELECTRONICS.md` section 3). **Its interrupt rating must exceed the bank's prospective short-circuit current** (bank ESR TBD; the Littelfuse 297 interrupts 1 kA at 32 V), fabricator check.
 - **Charge path:** the 3 + 3 spine pogo contacts (Craig-approved t327u) feed +B through a 7.5 A fuse and an ideal diode, so the exposed contacts are dead when the robot is off the dock. Charging current then flows +B → F0 → K1 → pack, so a BMS charge fault (K1 open) stops it. 5 A is the 1C charge of the 5 Ah packs (`docs/POWER_6S.md` section 5); 3 contacts × 2 A = 6 A covers it (`docs/SYSTEMS_SPEC.md` section 1).
 
 ## 3. Wire gauges for 6S
@@ -188,7 +188,7 @@ After these, only GPIO 48 is free (v1.1 boards only). **No ADC1 pin is left** (G
 
 - The 6S gauge and fuse resize of section 3 (1.25 × headroom), including the hip output 15 A / 10 AWG.
 - The mid-bus CAN topology, terminator placement by B32 step (a), CAN_GND single-point reference, shield at one end; TinyBMS on the SBC over USB-UART, not on the knee bus.
-- The node layout of section 2 (K2 coil on +B; K3 held by the safety board; 3-pole service disconnect; bank charge limiter; bank fuse 15 A; charge path through an ideal diode to +B).
+- The node layout of section 2 (K2 coil on +B; K3 held by the safety board; 3-pole service disconnect; bank charge limiter; bank fuse 30 A on 6 AWG; charge path through an ideal diode to +B).
 - The sense circuits of section 6, the bank-ready AND in POWER_SENSE, LEG_CUT active HIGH on GPIO 1.
 - The extras (eye LEDs, fan, amplifier) on the SBC's 5V_AUX; eye PWM ≥ 1 kHz; I2S amplifier; two back-mounted IR receivers.
 - Pins 1, 39, 40, 41, 42, 47 (section 9); the main-feed current sensor must be digital.
@@ -232,7 +232,7 @@ Bank chemistry (Craig's pending pick) and hence its charge time and ESR; the Tin
 | OUT-SBC | 1 | SBC converter → SBC DC jack | 4.2 | 5 A / 12 AWG | **5 A / 12 AWG** | 9.3 | 1.19 | 0.06 % | unchanged |
 | OUT-LOGIC | 1 | logic converter → controller board 5 V | 1 | 3 A / 12 AWG | **3 A / 12 AWG** | 9.3 | 3.00 | 0.03 % | unchanged |
 | KNEE | 2 | F-board (leg) → AK45-10 driver XT30(2+2) | 10 | new | **15 A / 10 AWG** | 15 | 1.50 | 0.15 % | AK48-2405 10 A maximum output (DRV 1.1); 6S job proposed 15 A on 10 AWG |
-| BANK | 1 | reserve bank + → leg bus +L | 11.9 | new | **15 A / 10 AWG** | 15 | 1.26 | 0.04 % | lowering current at 15.0 V, largest size (POWER_6S s7); final value after the 14.7 short-circuit study |
+| BANK | 1 | reserve bank + → leg bus +L | 11.9 | new | **30 A / 6 AWG** | 37 | 2.52 | 0.02 % | sized above the 18.5 A worst lifted-window bus current incl. fuse derating (DECISIONS, bank fuse 30 A) |
 | COIL-K1 | 1 | pack side of K1 (tap) → GV200 coil driver | 3.6 | new | **5 A / 14 AWG** | 5.9 | 1.39 | 0.03 % | GV200 'M' coil pick-up 3.6 A for 75 ms (POWER_DIST_FIT_OPTIONS) |
 | COIL-K2 | 1 | +B bus bar → EV100 non-leg coil | 1.5 | new | **3 A / 16 AWG** | 3.7 | 2.00 | 0.02 % | EV100 pick-up 1.5 A up to 100 ms |
 | COIL-K3 | 1 | +L leg bus → EV100 leg coil (via latch) | 1.5 | new | **3 A / 16 AWG** | 3.7 | 2.00 | 0.02 % | EV100 pick-up 1.5 A up to 100 ms |
@@ -265,7 +265,7 @@ Bank chemistry (Craig's pending pick) and hence its charge time and ESR; the Tin
 | OUT-SBC | 12 AWG pair | 125 | 134 | 144 | 153 | 162 | 162 |
 | OUT-LOGIC | 12 AWG pair | 100 | 108 | 115 | 122 | 130 | 130 |
 | KNEE (L and R) | 10 AWG pair | 312 | 336 | 359 | 383 | 406 | 406 |
-| BANK | 10 AWG pair | 75 | 81 | 86 | 92 | 98 | 98 |
+| BANK | 6 AWG pair | 75 | 81 | 86 | 92 | 98 | 98 |
 | COIL-K1 | 14 AWG pair | 75 | 81 | 86 | 92 | 98 | 98 |
 | COIL-K2 | 16 AWG pair | 75 | 81 | 86 | 92 | 98 | 98 |
 | COIL-K3 | 16 AWG pair | 75 | 81 | 86 | 92 | 98 | 98 |
@@ -303,11 +303,11 @@ Bank chemistry (Craig's pending pick) and hence its charge time and ESR; the Tin
 
 | Size | 6S gauges (cm³ / g) | Same runs at the 4S gauges (cm³ / g) | Change (g) |
 | :--- | :--- | :--- | :--- |
-| S | 66.7 / 598 | 72.6 / 651 | -53 |
-| HD-S | 71.7 / 642 | 78.0 / 699 | -57 |
-| M | 76.6 / 687 | 83.4 / 748 | -61 |
-| HD-M | 81.7 / 732 | 89.0 / 797 | -65 |
-| L | 86.7 / 777 | 94.4 / 846 | -69 |
-| HD | 86.7 / 777 | 94.4 / 846 | -69 |
+| S | 67.9 / 608 | 73.8 / 661 | -53 |
+| HD-S | 73.0 / 654 | 79.3 / 711 | -57 |
+| M | 78.0 / 699 | 84.8 / 760 | -61 |
+| HD-M | 83.2 / 745 | 90.5 / 810 | -65 |
+| L | 88.3 / 791 | 96.0 / 860 | -69 |
+| HD | 88.3 / 791 | 96.0 / 860 | -69 |
 
 <!-- gen_interconnect.py END -->

@@ -31,7 +31,7 @@ OUT-SBC,power,2,SBC converter,SBC DC jack,+ and - (return),12 AWG,5,V12,125,134,
 OUT-LOGIC,power,2,logic converter,controller board 5 V,+ and - (return),12 AWG,3,V5,100,108,115,122,130,130
 KNEE-L,power,2,F-board (leg),AK45-10 driver XT30(2+2),+ and - (return),10 AWG,15,BUS,312,336,359,383,406,406
 KNEE-R,power,2,F-board (leg),AK45-10 driver XT30(2+2),+ and - (return),10 AWG,15,BUS,312,336,359,383,406,406
-BANK,power,2,reserve bank +,leg bus +L,+ and - (return),10 AWG,15,BUS,75,81,86,92,98,98
+BANK,power,2,reserve bank +,leg bus +L,+ and - (return),6 AWG,30,BUS,75,81,86,92,98,98
 COIL-K1,power,2,pack side of K1 (tap),GV200 coil driver,+ and - (return),14 AWG,5,BUS,75,81,86,92,98,98
 COIL-K2,power,2,+B bus bar,EV100 non-leg coil,+ and - (return),16 AWG,3,BUS,75,81,86,92,98,98
 COIL-K3,power,2,+L leg bus,EV100 leg coil (via latch),+ and - (return),16 AWG,3,BUS,75,81,86,92,98,98

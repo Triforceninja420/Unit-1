@@ -39,7 +39,7 @@ AWG = {
 }
 POWER_GAUGES = ["16", "14", "12", "10", "8", "6", "4", "2", "1", "1/0"]  # thinnest first
 # Littelfuse 297 MINI ratings quoted in docs/POWER_DIST_FIT_OPTIONS.md ("includes 3, 5, 7.5, 10, 15 and 20 A")
-FUSES = [3, 5, 7.5, 10, 15, 20]
+FUSES = [3, 5, 7.5, 10, 15, 20, 25, 30]  # 25 and 30 A added for the 30 A bank fuse (Jade's call for Craig's review); auto-sizing of other circuits is unchanged
 HEADROOM = 1.25        # Jade's call for Craig's review: fuse >= 1.25 x the bound for the circuits resized here
 CU_DENSITY = 8.96      # g/cm3
 V_MIN = 18.0           # 6S pack cut (3.0 V/cell), docs/POWER_6S.md
@@ -114,8 +114,11 @@ pc("OUT-LOGIC", 1, "logic converter", "controller board 5 V", 1.0, 3, "12", "ctr
 pc("KNEE", 2, "F-board (leg)", "AK45-10 driver XT30(2+2)", 10.0, None, None, "knee", "BUS",
    "AK48-2405 10 A maximum output (DRV 1.1); 6S job proposed 15 A on 10 AWG")
 # pod-internal protection (new positions)
+# Bank fuse 30 A / 6 AWG (Jade's call for Craig's review, parent 1:12 AM PT): above the 18.5 A worst
+# lifted-window bus current even with the MINI derating (30 A: 22 A allowed at 60 C, 20 A at 80 C);
+# 6 AWG power-transmission 37 A >= 30 A fuse. Replaces 15 A / 10 AWG.
 pc("BANK", 1, "reserve bank +", "leg bus +L", 11.9, None, None, "pod_int", "BUS",
-   "lowering current at 15.0 V, largest size (POWER_6S s7); final value after the 14.7 short-circuit study")
+   "sized above the 18.5 A worst lifted-window bus current incl. fuse derating (DECISIONS, bank fuse 30 A)")
 pc("COIL-K1", 1, "pack side of K1 (tap)", "GV200 coil driver", 3.6, None, None, "pod_int", "BUS",
    "GV200 'M' coil pick-up 3.6 A for 75 ms (POWER_DIST_FIT_OPTIONS)")
 pc("COIL-K2", 1, "+B bus bar", "EV100 non-leg coil", 1.5, None, None, "pod_int", "BUS", "EV100 pick-up 1.5 A up to 100 ms")
@@ -145,6 +148,8 @@ def gauge_for(fuse):
 
 
 for c in P:
+    if c["name"] == "BANK":
+        c["f6"], c["w6"] = 30, "6"      # bank fuse 30 A on 6 AWG (see BANK entry above)
     if c["f6"] is None:
         c["f6"] = fuse_for(c["bound"])
         c["w6"] = gauge_for(c["f6"])
