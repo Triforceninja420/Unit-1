@@ -57,9 +57,9 @@
   "bay_wall": 3.0,
   "bay_x": 45.875,
   "bay_y": 55.525,
-  "bay_h": 131.5,
+  "bay_h": 145.0,
   "hip_drop": 23.6,
-  "bay_top": 158.1,
+  "bay_top": 171.6,
   "relief": [
    10.0,
    7.2,
@@ -77,9 +77,9 @@
   "head_d": 60.5,
   "head_w": 47.3,
   "head_h": 75.10000000000002,
-  "neck_rise": 1.5,
-  "neck_z": 184.89999999999998,
-  "H_standing": 551.5,
+  "neck_rise": 14.5,
+  "neck_z": 197.89999999999998,
+  "H_standing": 564.5,
   "palm_d": 12.25,
   "palm_w": 62.475,
   "palm_len": 44.1
@@ -130,15 +130,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 116.78887896567724,
-     "f_peak_capped_n": 565.7349330418829,
+     "ke_capped_mj": 116.17746933550572,
+     "f_peak_capped_n": 564.4374815099391,
      "stall_nm": 5.722222222222222,
      "noload_rad_s": 6.306456363872844,
-     "inertia_kgm2": 0.06525565989693739,
-     "ke_mj": 1297.6542107297473,
-     "bumper_energy_mj": 1597.2690656554405,
+     "inertia_kgm2": 0.06491403542688909,
+     "ke_mj": 1290.860770394508,
+     "bumper_energy_mj": 1590.4756253202015,
      "f_stall_n": 317.90123456790127,
-     "f_peak_n": 3071.6089953899186,
+     "f_peak_n": 3057.1928672572094,
      "lug_r_mm": 18.0
     }
    ]
@@ -159,15 +159,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 116.78887896567724,
-     "f_peak_capped_n": 565.7349330418829,
+     "ke_capped_mj": 116.17746933550572,
+     "f_peak_capped_n": 564.4374815099391,
      "stall_nm": 5.722222222222222,
      "noload_rad_s": 6.306456363872844,
-     "inertia_kgm2": 0.06525565989693739,
-     "ke_mj": 1297.6542107297473,
-     "bumper_energy_mj": 1597.2690656554405,
+     "inertia_kgm2": 0.06491403542688909,
+     "ke_mj": 1290.860770394508,
+     "bumper_energy_mj": 1590.4756253202015,
      "f_stall_n": 317.90123456790127,
-     "f_peak_n": 3071.6089953899186,
+     "f_peak_n": 3057.1928672572094,
      "lug_r_mm": 18.0
     }
    ]
@@ -188,15 +188,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 26.95850140707463,
-     "f_peak_capped_n": 627.5780871341804,
+     "ke_capped_mj": 26.81941202481329,
+     "f_peak_capped_n": 627.2829302979338,
      "stall_nm": 10.266666666666667,
      "noload_rad_s": 3.0252373701235045,
-     "inertia_kgm2": 0.06545823935350971,
-     "ke_mj": 299.53890452305143,
-     "bumper_energy_mj": 837.100314137305,
+     "inertia_kgm2": 0.0651205148658568,
+     "ke_mj": 297.9934669423699,
+     "bumper_energy_mj": 835.5548765566234,
      "f_stall_n": 570.3703703703704,
-     "f_peak_n": 1206.011667746036,
+     "f_peak_n": 1202.7321473432967,
      "lug_r_mm": 18.0
     }
    ]
@@ -222,15 +222,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 26.95850140707463,
-     "f_peak_capped_n": 627.5780871341804,
+     "ke_capped_mj": 26.81941202481329,
+     "f_peak_capped_n": 627.2829302979338,
      "stall_nm": 10.266666666666667,
      "noload_rad_s": 3.0252373701235045,
-     "inertia_kgm2": 0.06545823935350971,
-     "ke_mj": 299.53890452305143,
-     "bumper_energy_mj": 837.100314137305,
+     "inertia_kgm2": 0.0651205148658568,
+     "ke_mj": 297.9934669423699,
+     "bumper_energy_mj": 835.5548765566234,
      "f_stall_n": 570.3703703703704,
-     "f_peak_n": 1206.011667746036,
+     "f_peak_n": 1202.7321473432967,
      "lug_r_mm": 18.0
     }
    ]
@@ -257,15 +257,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.787484377084281,
-     "f_peak_capped_n": 247.71331380164239,
+     "ke_capped_mj": 0.7914575010992893,
+     "f_peak_capped_n": 247.72279893654,
      "stall_nm": 3.933333333333333,
      "noload_rad_s": 4.642575810304917,
-     "inertia_kgm2": 0.0008119166065625592,
-     "ke_mj": 8.749826412047566,
-     "bumper_energy_mj": 214.69867814737847,
+     "inertia_kgm2": 0.0008160129994074072,
+     "ke_mj": 8.793972234436547,
+     "bumper_energy_mj": 214.74282396976744,
      "f_stall_n": 245.83333333333331,
-     "f_peak_n": 266.7220052034342,
+     "f_peak_n": 266.82739559118517,
      "lug_r_mm": 16.0
     }
    ]
@@ -292,15 +292,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.787484377084281,
-     "f_peak_capped_n": 247.71331380164239,
+     "ke_capped_mj": 0.7914575010992893,
+     "f_peak_capped_n": 247.72279893654,
      "stall_nm": 3.933333333333333,
      "noload_rad_s": 4.642575810304917,
-     "inertia_kgm2": 0.0008119166065625592,
-     "ke_mj": 8.749826412047566,
-     "bumper_energy_mj": 214.69867814737847,
+     "inertia_kgm2": 0.0008160129994074072,
+     "ke_mj": 8.793972234436547,
+     "bumper_energy_mj": 214.74282396976744,
      "f_stall_n": 245.83333333333331,
-     "f_peak_n": 266.7220052034342,
+     "f_peak_n": 266.82739559118517,
      "lug_r_mm": 16.0
     }
    ]
@@ -321,15 +321,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 74.22390010116129,
-     "f_peak_capped_n": 475.40924252335265,
+     "ke_capped_mj": 89.92560362773892,
+     "f_peak_capped_n": 508.7292922729296,
      "stall_nm": 5.722222222222222,
      "noload_rad_s": 6.306456363872844,
-     "inertia_kgm2": 0.041472523960514165,
-     "ke_mj": 824.7100011240144,
-     "bumper_energy_mj": 1124.3248560497077,
+     "inertia_kgm2": 0.05024583383562664,
+     "ke_mj": 999.1733736415435,
+     "bumper_energy_mj": 1298.7882285672367,
      "f_stall_n": 317.90123456790127,
-     "f_peak_n": 2067.990211850694,
+     "f_peak_n": 2438.212986845994,
      "lug_r_mm": 18.0
     }
    ]
@@ -357,15 +357,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 74.22390010116129,
-     "f_peak_capped_n": 475.40924252335265,
+     "ke_capped_mj": 89.92560362773892,
+     "f_peak_capped_n": 508.7292922729296,
      "stall_nm": 5.722222222222222,
      "noload_rad_s": 6.306456363872844,
-     "inertia_kgm2": 0.041472523960514165,
-     "ke_mj": 824.7100011240144,
-     "bumper_energy_mj": 1124.3248560497077,
+     "inertia_kgm2": 0.05024583383562664,
+     "ke_mj": 999.1733736415435,
+     "bumper_energy_mj": 1298.7882285672367,
      "f_stall_n": 317.90123456790127,
-     "f_peak_n": 2067.990211850694,
+     "f_peak_n": 2438.212986845994,
      "lug_r_mm": 18.0
     }
    ]
@@ -389,15 +389,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 74.33762425515353,
-     "f_peak_capped_n": 475.6505726734434,
+     "ke_capped_mj": 90.03221984806251,
+     "f_peak_capped_n": 508.9555389193066,
      "stall_nm": 5.722222222222222,
      "noload_rad_s": 6.306456363872844,
-     "inertia_kgm2": 0.04153606720864454,
-     "ke_mj": 825.9736028350393,
-     "bumper_energy_mj": 1125.5884577607324,
+     "inertia_kgm2": 0.05030540553350189,
+     "ke_mj": 1000.3579983118057,
+     "bumper_energy_mj": 1299.9728532374988,
      "f_stall_n": 317.90123456790127,
-     "f_peak_n": 2070.6716579628137,
+     "f_peak_n": 2440.726838472405,
      "lug_r_mm": 18.0
     }
    ]
@@ -421,15 +421,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 74.33762425515353,
-     "f_peak_capped_n": 475.6505726734434,
+     "ke_capped_mj": 90.03221984806251,
+     "f_peak_capped_n": 508.9555389193066,
      "stall_nm": 5.722222222222222,
      "noload_rad_s": 6.306456363872844,
-     "inertia_kgm2": 0.04153606720864454,
-     "ke_mj": 825.9736028350393,
-     "bumper_energy_mj": 1125.5884577607324,
+     "inertia_kgm2": 0.05030540553350189,
+     "ke_mj": 1000.3579983118057,
+     "bumper_energy_mj": 1299.9728532374988,
      "f_stall_n": 317.90123456790127,
-     "f_peak_n": 2070.6716579628137,
+     "f_peak_n": 2440.726838472405,
      "lug_r_mm": 18.0
     }
    ]
@@ -450,15 +450,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.19606054536444184,
-     "f_peak_capped_n": 246.30139340743398,
+     "ke_capped_mj": 0.2034479769586554,
+     "f_peak_capped_n": 246.31902960125856,
      "stall_nm": 3.933333333333333,
      "noload_rad_s": 4.642575810304917,
-     "inertia_kgm2": 0.00020214345491207815,
-     "ke_mj": 2.1784505040493536,
-     "bumper_energy_mj": 208.12730223938024,
+     "inertia_kgm2": 0.00020976008651230733,
+     "ke_mj": 2.260533077318393,
+     "bumper_energy_mj": 208.2093848126493,
      "f_stall_n": 245.83333333333331,
-     "f_peak_n": 251.0340008233406,
+     "f_peak_n": 251.22995853250265,
      "lug_r_mm": 16.0
     }
    ]
@@ -479,15 +479,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.19606054536444184,
-     "f_peak_capped_n": 246.30139340743398,
+     "ke_capped_mj": 0.2034479769586554,
+     "f_peak_capped_n": 246.31902960125856,
      "stall_nm": 3.933333333333333,
      "noload_rad_s": 4.642575810304917,
-     "inertia_kgm2": 0.00020214345491207815,
-     "ke_mj": 2.1784505040493536,
-     "bumper_energy_mj": 208.12730223938024,
+     "inertia_kgm2": 0.00020976008651230733,
+     "ke_mj": 2.260533077318393,
+     "bumper_energy_mj": 208.2093848126493,
      "f_stall_n": 245.83333333333331,
-     "f_peak_n": 251.0340008233406,
+     "f_peak_n": 251.22995853250265,
      "lug_r_mm": 16.0
     }
    ]
@@ -515,15 +515,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 8.839814910150018,
-     "f_peak_capped_n": 139.6966648108768,
+     "ke_capped_mj": 12.232980606247466,
+     "f_peak_capped_n": 148.95447783825557,
      "stall_nm": 1.61809725,
      "noload_rad_s": 4.39822971502571,
-     "inertia_kgm2": 0.010154881064349044,
-     "ke_mj": 98.22016566833354,
-     "bumper_energy_mj": 182.943539558231,
+     "inertia_kgm2": 0.01405283531177728,
+     "ke_mj": 135.92200673608295,
+     "bumper_energy_mj": 220.6453806259804,
      "f_stall_n": 115.578375,
-     "f_peak_n": 383.55937289863124,
+     "f_peak_n": 486.4239620917285,
      "lug_r_mm": 14.0
     }
    ]
@@ -544,15 +544,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 8.839814910150018,
-     "f_peak_capped_n": 139.6966648108768,
+     "ke_capped_mj": 12.232980606247466,
+     "f_peak_capped_n": 148.95447783825557,
      "stall_nm": 1.61809725,
      "noload_rad_s": 4.39822971502571,
-     "inertia_kgm2": 0.010154881064349044,
-     "ke_mj": 98.22016566833354,
-     "bumper_energy_mj": 182.943539558231,
+     "inertia_kgm2": 0.01405283531177728,
+     "ke_mj": 135.92200673608295,
+     "bumper_energy_mj": 220.6453806259804,
      "f_stall_n": 115.578375,
-     "f_peak_n": 383.55937289863124,
+     "f_peak_n": 486.4239620917285,
      "lug_r_mm": 14.0
     }
    ]
@@ -573,15 +573,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.42339712228615706,
-     "f_peak_capped_n": 45.747182877665416,
+     "ke_capped_mj": 0.4187633384596773,
+     "f_peak_capped_n": 45.72948312723653,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 6.963573992499483e-05,
-     "ke_mj": 4.70441246984619,
-     "bumper_energy_mj": 27.81078716709095,
+     "inertia_kgm2": 6.887362571017192e-05,
+     "ke_mj": 4.652925982885304,
+     "bumper_energy_mj": 27.759300680130064,
      "f_stall_n": 44.129925,
-     "f_peak_n": 62.09945697406015,
+     "f_peak_n": 61.90279308040588,
      "lug_r_mm": 10.0
     }
    ]
@@ -602,15 +602,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.42339712228615706,
-     "f_peak_capped_n": 45.747182877665416,
+     "ke_capped_mj": 0.4187633384596773,
+     "f_peak_capped_n": 45.72948312723653,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 6.963573992499483e-05,
-     "ke_mj": 4.70441246984619,
-     "bumper_energy_mj": 27.81078716709095,
+     "inertia_kgm2": 6.887362571017192e-05,
+     "ke_mj": 4.652925982885304,
+     "bumper_energy_mj": 27.759300680130064,
      "f_stall_n": 44.129925,
-     "f_peak_n": 62.09945697406015,
+     "f_peak_n": 61.90279308040588,
      "lug_r_mm": 10.0
     }
    ]
@@ -635,15 +635,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 4.360342487288959,
-     "f_peak_capped_n": 60.78520645021554,
+     "ke_capped_mj": 4.310887845141718,
+     "f_peak_capped_n": 60.596303632057754,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 0.0007171415662658753,
-     "ke_mj": 48.44824985876621,
-     "bumper_energy_mj": 71.55462455601096,
+     "inertia_kgm2": 0.0007090078062156087,
+     "ke_mj": 47.89875383490797,
+     "bumper_energy_mj": 71.00512853215274,
      "f_stall_n": 44.129925,
-     "f_peak_n": 229.18860778017267,
+     "f_peak_n": 227.08968757841956,
      "lug_r_mm": 10.0
     }
    ]
@@ -668,15 +668,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 4.360342487288959,
-     "f_peak_capped_n": 60.78520645021554,
+     "ke_capped_mj": 4.310887845141718,
+     "f_peak_capped_n": 60.596303632057754,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 0.0007171415662658753,
-     "ke_mj": 48.44824985876621,
-     "bumper_energy_mj": 71.55462455601096,
+     "inertia_kgm2": 0.0007090078062156087,
+     "ke_mj": 47.89875383490797,
+     "bumper_energy_mj": 71.00512853215274,
      "f_stall_n": 44.129925,
-     "f_peak_n": 229.18860778017267,
+     "f_peak_n": 227.08968757841956,
      "lug_r_mm": 10.0
     }
    ]
@@ -701,15 +701,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 4.69810191217201,
-     "f_peak_capped_n": 62.07535241931986,
+     "ke_capped_mj": 4.64485196262213,
+     "f_peak_capped_n": 61.87195259475368,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 0.0007726925519253284,
-     "ke_mj": 52.20113235746678,
-     "bumper_energy_mj": 75.30750705471154,
+     "inertia_kgm2": 0.0007639345811156723,
+     "ke_mj": 51.609466251357,
+     "bumper_energy_mj": 74.71584094860175,
      "f_stall_n": 44.129925,
-     "f_peak_n": 243.52356299244292,
+     "f_peak_n": 241.26356494170756,
      "lug_r_mm": 10.0
     }
    ]
@@ -734,15 +734,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 4.69810191217201,
-     "f_peak_capped_n": 62.07535241931986,
+     "ke_capped_mj": 4.64485196262213,
+     "f_peak_capped_n": 61.87195259475368,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 0.0007726925519253284,
-     "ke_mj": 52.20113235746678,
-     "bumper_energy_mj": 75.30750705471154,
+     "inertia_kgm2": 0.0007639345811156723,
+     "ke_mj": 51.609466251357,
+     "bumper_energy_mj": 74.71584094860175,
      "f_stall_n": 44.129925,
-     "f_peak_n": 243.52356299244292,
+     "f_peak_n": 241.26356494170756,
      "lug_r_mm": 10.0
     }
    ]
@@ -751,32 +751,32 @@
    "soft": 45.0,
    "bumper": 47.0,
    "hard": 50.0,
-   "bare_contact": 59.5,
-   "skin_contact": 45.5,
+   "bare_contact": 58.75,
+   "skin_contact": 45.0,
    "target": 45,
    "binding": "target (AAOS human range)",
    "joint": "neck_tilt",
    "dir": "flexion",
    "sign": 1,
    "servo": "STS3215",
-   "limiter": "head chin edge vs torso top (shoulder line) (neck raised 1.5 mm)",
+   "limiter": "head chin edge vs bay top (neck raised 14.5 mm)",
    "extra": {
-    "neck_rise_mm": 1.5,
-    "skin_contact_before_rise": 41.5,
-    "H_standing_mm": 551.5
+    "neck_rise_mm": 14.5,
+    "skin_contact_before_rise": 13.0,
+    "H_standing_mm": 564.5
    },
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.40351668861764894,
-     "f_peak_capped_n": 116.67931801051837,
+     "ke_capped_mj": 0.3987951446323831,
+     "f_peak_capped_n": 116.66643588941642,
      "stall_nm": 1.61809725,
      "noload_rad_s": 4.39822971502571,
-     "inertia_kgm2": 0.0004635463549906671,
-     "ke_mj": 4.4835187624183215,
-     "bumper_energy_mj": 89.20689265231577,
+     "inertia_kgm2": 0.00045812240459150043,
+     "ke_mj": 4.431057162582034,
+     "bumper_energy_mj": 89.15443105247948,
      "f_stall_n": 115.578375,
-     "f_peak_n": 127.81107511687085,
+     "f_peak_n": 127.6679404379602,
      "lug_r_mm": 14.0
     }
    ]
@@ -785,27 +785,27 @@
    "soft": 45.0,
    "bumper": 47.0,
    "hard": 50.0,
-   "bare_contact": 59.5,
-   "skin_contact": 45.5,
+   "bare_contact": 58.75,
+   "skin_contact": 45.0,
    "target": 45,
    "binding": "target (AAOS human range)",
    "joint": "neck_tilt",
    "dir": "extension",
    "sign": -1,
    "servo": "STS3215",
-   "limiter": "head back edge vs torso top (shoulder line) (neck raised 1.5 mm)",
+   "limiter": "head back edge vs bay top (neck raised 14.5 mm)",
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.40351668861764894,
-     "f_peak_capped_n": 116.67931801051837,
+     "ke_capped_mj": 0.3987951446323831,
+     "f_peak_capped_n": 116.66643588941642,
      "stall_nm": 1.61809725,
      "noload_rad_s": 4.39822971502571,
-     "inertia_kgm2": 0.0004635463549906671,
-     "ke_mj": 4.4835187624183215,
-     "bumper_energy_mj": 89.20689265231577,
+     "inertia_kgm2": 0.00045812240459150043,
+     "ke_mj": 4.431057162582034,
+     "bumper_energy_mj": 89.15443105247948,
      "f_stall_n": 115.578375,
-     "f_peak_n": 127.81107511687085,
+     "f_peak_n": 127.6679404379602,
      "lug_r_mm": 14.0
     }
    ]
@@ -826,15 +826,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.6287923260273056,
-     "f_peak_capped_n": 46.53173476477191,
+     "ke_capped_mj": 0.6214683204277781,
+     "f_peak_capped_n": 46.503759124106374,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 0.00010341690242400027,
-     "ke_mj": 6.986581400303396,
-     "bumper_energy_mj": 30.092956097548157,
+     "inertia_kgm2": 0.00010221232987900027,
+     "ke_mj": 6.905203560308645,
+     "bumper_energy_mj": 30.011578257553406,
      "f_stall_n": 44.129925,
-     "f_peak_n": 70.81670016413236,
+     "f_peak_n": 70.50585971229302,
      "lug_r_mm": 10.0
     }
    ]
@@ -855,15 +855,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.6287923260273056,
-     "f_peak_capped_n": 46.53173476477191,
+     "ke_capped_mj": 0.6214683204277781,
+     "f_peak_capped_n": 46.503759124106374,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 0.00010341690242400027,
-     "ke_mj": 6.986581400303396,
-     "bumper_energy_mj": 30.092956097548157,
+     "inertia_kgm2": 0.00010221232987900027,
+     "ke_mj": 6.905203560308645,
+     "bumper_energy_mj": 30.011578257553406,
      "f_stall_n": 44.129925,
-     "f_peak_n": 70.81670016413236,
+     "f_peak_n": 70.50585971229302,
      "lug_r_mm": 10.0
     }
    ]
@@ -876,7 +876,7 @@
   ],
   [
    "bay_top",
-   "bay outer top then sits 158.1 mm above the hip pitch axis vs the 158.4 mm shoulder line (-0.3 mm)"
+   "bay outer top then sits 171.6 mm above the hip pitch axis vs the 158.4 mm shoulder line (+13.2 mm)"
   ],
   [
    "thigh_y",
@@ -892,7 +892,7 @@
   ],
   [
    "neck_rise",
-   "neck axis raised 1.5 mm (Craig 2026-12-10 decision 3); head unchanged, standing height 550 -> 551.5 mm"
+   "neck axis raised 14.5 mm (Craig 2026-12-10 decision 3); head unchanged, standing height 550 -> 564.5 mm"
   ],
   [
    "shoulder_out",
@@ -912,7 +912,7 @@
   ],
   [
    "head",
-   "head box 60.5 deep x 47.3 wide from the neck-tilt axis 184.9 mm above the hip axis (build_model.py ESTIMATE; head not drawn)"
+   "head box 60.5 deep x 47.3 wide from the neck-tilt axis 197.9 mm above the hip axis (build_model.py ESTIMATE; head not drawn)"
   ],
   [
    "shoulder",
@@ -943,7 +943,7 @@
   ],
   [
    "bay_top",
-   "bay outer top then sits 158.1 mm above the hip pitch axis vs the 158.4 mm shoulder line (-0.3 mm)"
+   "bay outer top then sits 171.6 mm above the hip pitch axis vs the 158.4 mm shoulder line (+13.2 mm)"
   ],
   [
    "thigh_y",
@@ -959,7 +959,7 @@
   ],
   [
    "neck_rise",
-   "neck axis raised 1.5 mm (Craig 2026-12-10 decision 3); head unchanged, standing height 550 -> 551.5 mm"
+   "neck axis raised 14.5 mm (Craig 2026-12-10 decision 3); head unchanged, standing height 550 -> 564.5 mm"
   ],
   [
    "shoulder_out",
@@ -979,7 +979,7 @@
   ],
   [
    "head",
-   "head box 60.5 deep x 47.3 wide from the neck-tilt axis 184.9 mm above the hip axis (build_model.py ESTIMATE; head not drawn)"
+   "head box 60.5 deep x 47.3 wide from the neck-tilt axis 197.9 mm above the hip axis (build_model.py ESTIMATE; head not drawn)"
   ],
   [
    "shoulder",
