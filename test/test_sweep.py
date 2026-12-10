@@ -64,7 +64,7 @@ def test_readme_layout_lists_everything():
 def test_key_numbers_agree_across_documents():
     must = {
         "11.5 V": ["README.md", "docs/SPEC_SHEET.md", "docs/SCALE.md", "docs/SYSTEMS_SPEC.md", "docs/FAB_GUIDE.md", "docs/DECISIONS.md", "docs/POLISH_NOTES.md"],
-        "15 kg": ["README.md", "docs/SPEC_SHEET.md", "docs/SCALE.md", "docs/SYSTEMS_SPEC.md", "docs/DESIGN.md", "docs/LOCKS.md"],
+        "27.2 kg": ["README.md", "docs/SPEC_SHEET.md", "docs/SCALE.md", "docs/SYSTEMS_SPEC.md", "docs/DESIGN.md", "docs/LOCKS.md"],
         "3,794.60": ["docs/SCALE.md", "docs/SPEC_SHEET.md", "docs/FAB_GUIDE.md", "docs/BUILDERS_GUIDE.md"],
         "71": ["docs/SPEC_SHEET.md", "docs/SYSTEMS_SPEC.md", "docs/FAB_GUIDE.md"],
         "7.25": ["README.md", "docs/SPEC_SHEET.md", "docs/SCALE.md", "docs/SYSTEMS_SPEC.md", "docs/FAB_GUIDE.md"],

@@ -17,7 +17,7 @@ def test_results_doc_is_current():
 
 def test_budget_under_limit_and_matches_spec():
     lo, hi = B.total_kg()
-    assert 0 < lo < hi < 15.0
+    assert 0 < lo < hi < 27.2
     assert round(lo * 1000) == 7254 and round(hi * 1000) == 8950
     assert B.stall_current(12) == 57.4 and round(B.stall_current(6), 1) == 67.5
 
