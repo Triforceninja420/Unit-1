@@ -1,0 +1,832 @@
+{
+ "note": "ESTIMATE (MuJoCo sim). S, stock STS3250 ankle (20 deg dorsiflexion stop kept), knee assist 1.5 N.m at the standing knee, mid mass. Heel lift = trailing foot pitches about the toe (MTP) line in double support (dcm_walk.py heel_deg/heel_t/heel_pre/heel_dx/heel_ret; heel_deg 0 = flat feet, unchanged). Fall = harness fall or feet carrying < 30% of the weight for 0.1 s. Bar 0.483 m/s; old result 7.5 cm holds 0.197 m/s.",
+ "bar_m_s": 0.483,
+ "old_result": {
+  "L_m": 0.075,
+  "speed_m_s": 0.197
+ },
+ "dial_before_flat": {
+  "L=0.06": {
+   "fell": false,
+   "landings": 12,
+   "speed_m_s": 0.203,
+   "planned_speed_m_s": 0.204,
+   "diag": {
+    "dorsi_stop": 0.047,
+    "hip_pitch": 0.045,
+    "hip_roll": 0.019,
+    "dcm_err_max_mm": 33.8,
+    "tilt_max": 4.9
+   }
+  },
+  "L=0.075": {
+   "fell": false,
+   "landings": 10,
+   "speed_m_s": 0.196,
+   "planned_speed_m_s": 0.229,
+   "diag": {
+    "dorsi_stop": 0.056,
+    "hip_pitch": 0.027,
+    "hip_roll": 0.025,
+    "dcm_err_max_mm": 27.0,
+    "tilt_max": 3.9
+   }
+  },
+  "L=0.08": {
+   "fell": true,
+   "landings": 4,
+   "speed_m_s": 0.0,
+   "planned_speed_m_s": 0.267,
+   "diag": {
+    "dorsi_stop": 0.071,
+    "hip_pitch": 0.047,
+    "hip_roll": 0.03,
+    "dcm_err_max_mm": 130.5,
+    "tilt_max": 46.5
+   }
+  },
+  "L=0.1": {
+   "fell": true,
+   "landings": 3,
+   "speed_m_s": 0.0,
+   "planned_speed_m_s": 0.377,
+   "diag": {
+    "dorsi_stop": 0.154,
+    "hip_pitch": 0.019,
+    "hip_roll": 0.104,
+    "dcm_err_max_mm": 70.3,
+    "tilt_max": 46.3
+   }
+  },
+  "L=0.12": {
+   "fell": true,
+   "landings": 3,
+   "speed_m_s": 0.0,
+   "planned_speed_m_s": 0.41,
+   "diag": {
+    "dorsi_stop": 0.123,
+    "hip_pitch": 0.031,
+    "hip_roll": 0.092,
+    "dcm_err_max_mm": 84.8,
+    "tilt_max": 47.2
+   }
+  },
+  "L=0.13": {
+   "fell": true,
+   "landings": 3,
+   "speed_m_s": 0.0,
+   "planned_speed_m_s": 0.516,
+   "diag": {
+    "dorsi_stop": 0.13,
+    "hip_pitch": 0.028,
+    "hip_roll": 0.06,
+    "dcm_err_max_mm": 123.1,
+    "tilt_max": 45.7
+   }
+  },
+  "switch 0.06->0.13 at step 3": {
+   "fell": true,
+   "landings": 9,
+   "speed_m_s": 0.0,
+   "planned_speed_m_s": 0.376,
+   "diag": {
+    "dorsi_stop": 0.078,
+    "hip_pitch": 0.046,
+    "hip_roll": 0.1,
+    "dcm_err_max_mm": 92.3,
+    "tilt_max": 42.6
+   }
+  },
+  "switch 0.06->0.075 at step 3": {
+   "fell": false,
+   "landings": 11,
+   "speed_m_s": 0.189,
+   "planned_speed_m_s": 0.223,
+   "diag": {
+    "dorsi_stop": 0.039,
+    "hip_pitch": 0.035,
+    "hip_roll": 0.02,
+    "dcm_err_max_mm": 22.5,
+    "tilt_max": 4.2
+   }
+  }
+ },
+ "dial_after": {
+  "heel_8deg_short_points": {
+   "L=0.06": {
+    "fell": true,
+    "landings": 12,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.204,
+    "diag": {
+     "dorsi_stop": 0.062,
+     "hip_pitch": 0.084,
+     "hip_roll": 0.012,
+     "dcm_err_max_mm": 144.4,
+     "tilt_max": 45.2
+    }
+   },
+   "L=0.075": {
+    "fell": true,
+    "landings": 5,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.229,
+    "diag": {
+     "dorsi_stop": 0.062,
+     "hip_pitch": 0.03,
+     "hip_roll": 0.012,
+     "dcm_err_max_mm": 188.4,
+     "tilt_max": 45.0
+    }
+   },
+   "L=0.08": {
+    "fell": true,
+    "landings": 5,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.277,
+    "diag": {
+     "dorsi_stop": 0.054,
+     "hip_pitch": 0.052,
+     "hip_roll": 0.034,
+     "dcm_err_max_mm": 173.3,
+     "tilt_max": 46.2
+    }
+   },
+   "L=0.1": {
+    "fell": true,
+    "landings": 3,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.453,
+    "diag": {
+     "dorsi_stop": 0.147,
+     "hip_pitch": 0.032,
+     "hip_roll": 0.067,
+     "dcm_err_max_mm": 94.9,
+     "tilt_max": 45.7
+    }
+   },
+   "L=0.12": {
+    "fell": true,
+    "landings": 2,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.453,
+    "diag": {
+     "dorsi_stop": 0.171,
+     "hip_pitch": 0.019,
+     "hip_roll": 0.074,
+     "dcm_err_max_mm": 75.4,
+     "tilt_max": 41.5
+    }
+   },
+   "L=0.13": {
+    "fell": true,
+    "landings": 4,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.591,
+    "diag": {
+     "dorsi_stop": 0.067,
+     "hip_pitch": 0.033,
+     "hip_roll": 0.138,
+     "dcm_err_max_mm": 90.8,
+     "tilt_max": 43.5
+    }
+   },
+   "switch 0.06->0.13 at step 3": {
+    "fell": true,
+    "landings": 7,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.421,
+    "diag": {
+     "dorsi_stop": 0.088,
+     "hip_pitch": 0.041,
+     "hip_roll": 0.103,
+     "dcm_err_max_mm": 60.0,
+     "tilt_max": 39.3
+    }
+   },
+   "switch 0.06->0.075 at step 3": {
+    "fell": true,
+    "landings": 8,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.223,
+    "diag": {
+     "dorsi_stop": 0.146,
+     "hip_pitch": 0.082,
+     "hip_roll": 0.096,
+     "dcm_err_max_mm": 79.0,
+     "tilt_max": 43.3
+    }
+   }
+  },
+  "heel_15deg_short_points": {
+   "L=0.06": {
+    "fell": false,
+    "landings": 12,
+    "speed_m_s": 0.199,
+    "planned_speed_m_s": 0.204,
+    "diag": {
+     "dorsi_stop": 0.042,
+     "hip_pitch": 0.052,
+     "hip_roll": 0.01,
+     "dcm_err_max_mm": 34.6,
+     "tilt_max": 5.8
+    }
+   },
+   "L=0.075": {
+    "fell": true,
+    "landings": 10,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.229,
+    "diag": {
+     "dorsi_stop": 0.176,
+     "hip_pitch": 0.064,
+     "hip_roll": 0.104,
+     "dcm_err_max_mm": 150.1,
+     "tilt_max": 41.1
+    }
+   },
+   "L=0.08": {
+    "fell": true,
+    "landings": 5,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.277,
+    "diag": {
+     "dorsi_stop": 0.053,
+     "hip_pitch": 0.063,
+     "hip_roll": 0.022,
+     "dcm_err_max_mm": 105.6,
+     "tilt_max": 46.0
+    }
+   },
+   "L=0.1": {
+    "fell": true,
+    "landings": 3,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.453,
+    "diag": {
+     "dorsi_stop": 0.147,
+     "hip_pitch": 0.032,
+     "hip_roll": 0.067,
+     "dcm_err_max_mm": 94.9,
+     "tilt_max": 45.7
+    }
+   },
+   "L=0.12": {
+    "fell": true,
+    "landings": 2,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.453,
+    "diag": {
+     "dorsi_stop": 0.174,
+     "hip_pitch": 0.016,
+     "hip_roll": 0.066,
+     "dcm_err_max_mm": 69.3,
+     "tilt_max": 42.1
+    }
+   },
+   "L=0.13": {
+    "fell": true,
+    "landings": 4,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.591,
+    "diag": {
+     "dorsi_stop": 0.067,
+     "hip_pitch": 0.033,
+     "hip_roll": 0.138,
+     "dcm_err_max_mm": 90.8,
+     "tilt_max": 43.5
+    }
+   },
+   "switch 0.06->0.13 at step 3": {
+    "fell": true,
+    "landings": 7,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.421,
+    "diag": {
+     "dorsi_stop": 0.077,
+     "hip_pitch": 0.049,
+     "hip_roll": 0.092,
+     "dcm_err_max_mm": 63.6,
+     "tilt_max": 41.5
+    }
+   },
+   "switch 0.06->0.075 at step 3": {
+    "fell": true,
+    "landings": 10,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.223,
+    "diag": {
+     "dorsi_stop": 0.178,
+     "hip_pitch": 0.084,
+     "hip_roll": 0.094,
+     "dcm_err_max_mm": 171.4,
+     "tilt_max": 44.8
+    }
+   }
+  },
+  "flat_short_points_heel_long_points": {
+   "L=0.06": {
+    "fell": false,
+    "landings": 12,
+    "speed_m_s": 0.203,
+    "planned_speed_m_s": 0.204,
+    "diag": {
+     "dorsi_stop": 0.047,
+     "hip_pitch": 0.045,
+     "hip_roll": 0.019,
+     "dcm_err_max_mm": 33.8,
+     "tilt_max": 4.9
+    }
+   },
+   "L=0.075": {
+    "fell": false,
+    "landings": 10,
+    "speed_m_s": 0.196,
+    "planned_speed_m_s": 0.229,
+    "diag": {
+     "dorsi_stop": 0.056,
+     "hip_pitch": 0.027,
+     "hip_roll": 0.025,
+     "dcm_err_max_mm": 27.0,
+     "tilt_max": 3.9
+    }
+   },
+   "L=0.08": {
+    "fell": true,
+    "landings": 5,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.277,
+    "diag": {
+     "dorsi_stop": 0.048,
+     "hip_pitch": 0.043,
+     "hip_roll": 0.04,
+     "dcm_err_max_mm": 249.7,
+     "tilt_max": 45.8
+    }
+   },
+   "L=0.1": {
+    "fell": true,
+    "landings": 3,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.453,
+    "diag": {
+     "dorsi_stop": 0.147,
+     "hip_pitch": 0.032,
+     "hip_roll": 0.067,
+     "dcm_err_max_mm": 94.9,
+     "tilt_max": 45.7
+    }
+   },
+   "L=0.12": {
+    "fell": true,
+    "landings": 2,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.453,
+    "diag": {
+     "dorsi_stop": 0.174,
+     "hip_pitch": 0.023,
+     "hip_roll": 0.062,
+     "dcm_err_max_mm": 72.0,
+     "tilt_max": 41.8
+    }
+   },
+   "L=0.13": {
+    "fell": true,
+    "landings": 4,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.591,
+    "diag": {
+     "dorsi_stop": 0.067,
+     "hip_pitch": 0.033,
+     "hip_roll": 0.138,
+     "dcm_err_max_mm": 90.8,
+     "tilt_max": 43.5
+    }
+   },
+   "switch 0.06->0.13 at step 3": {
+    "fell": true,
+    "landings": 8,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.421,
+    "diag": {
+     "dorsi_stop": 0.088,
+     "hip_pitch": 0.06,
+     "hip_roll": 0.123,
+     "dcm_err_max_mm": 94.1,
+     "tilt_max": 43.2
+    }
+   },
+   "switch 0.06->0.075 at step 3": {
+    "fell": false,
+    "landings": 11,
+    "speed_m_s": 0.189,
+    "planned_speed_m_s": 0.223,
+    "diag": {
+     "dorsi_stop": 0.039,
+     "hip_pitch": 0.035,
+     "hip_roll": 0.02,
+     "dcm_err_max_mm": 22.5,
+     "tilt_max": 4.2
+    }
+   }
+  }
+ },
+ "cadence_with_heel": {
+  "t_x0.9": {
+   "L=0.06": {
+    "fell": true,
+    "landings": 5,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.227,
+    "diag": {
+     "dorsi_stop": 0.067,
+     "hip_pitch": 0.05,
+     "hip_roll": 0.097,
+     "dcm_err_max_mm": 81.6,
+     "tilt_max": 38.6
+    }
+   },
+   "L=0.075": {
+    "fell": true,
+    "landings": 3,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.255,
+    "diag": {
+     "dorsi_stop": 0.064,
+     "hip_pitch": 0.038,
+     "hip_roll": 0.02,
+     "dcm_err_max_mm": 193.4,
+     "tilt_max": 46.2
+    }
+   },
+   "L=0.08": {
+    "fell": true,
+    "landings": 5,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.308,
+    "diag": {
+     "dorsi_stop": 0.028,
+     "hip_pitch": 0.055,
+     "hip_roll": 0.04,
+     "dcm_err_max_mm": 266.2,
+     "tilt_max": 46.3
+    }
+   },
+   "L=0.1": {
+    "fell": true,
+    "landings": 3,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.504,
+    "diag": {
+     "dorsi_stop": 0.126,
+     "hip_pitch": 0.034,
+     "hip_roll": 0.105,
+     "dcm_err_max_mm": 82.3,
+     "tilt_max": 46.7
+    }
+   },
+   "L=0.12": {
+    "fell": true,
+    "landings": 2,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.503,
+    "diag": {
+     "dorsi_stop": 0.152,
+     "hip_pitch": 0.04,
+     "hip_roll": 0.132,
+     "dcm_err_max_mm": 52.7,
+     "tilt_max": 44.4
+    }
+   },
+   "L=0.13": {
+    "fell": true,
+    "landings": 3,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.657,
+    "diag": {
+     "dorsi_stop": 0.074,
+     "hip_pitch": 0.022,
+     "hip_roll": 0.165,
+     "dcm_err_max_mm": 72.6,
+     "tilt_max": 45.6
+    }
+   },
+   "switch 0.06->0.13 at step 3": {
+    "fell": true,
+    "landings": 6,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.467,
+    "diag": {
+     "dorsi_stop": 0.093,
+     "hip_pitch": 0.031,
+     "hip_roll": 0.077,
+     "dcm_err_max_mm": 47.0,
+     "tilt_max": 44.3
+    }
+   },
+   "switch 0.06->0.075 at step 3": {
+    "fell": true,
+    "landings": 7,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.248,
+    "diag": {
+     "dorsi_stop": 0.112,
+     "hip_pitch": 0.044,
+     "hip_roll": 0.056,
+     "dcm_err_max_mm": 82.0,
+     "tilt_max": 45.7
+    }
+   }
+  },
+  "t_x0.8": {
+   "L=0.06": {
+    "fell": true,
+    "landings": 5,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.255,
+    "diag": {
+     "dorsi_stop": 0.106,
+     "hip_pitch": 0.036,
+     "hip_roll": 0.078,
+     "dcm_err_max_mm": 116.3,
+     "tilt_max": 42.7
+    }
+   },
+   "L=0.075": {
+    "fell": true,
+    "landings": 6,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.287,
+    "diag": {
+     "dorsi_stop": 0.129,
+     "hip_pitch": 0.037,
+     "hip_roll": 0.041,
+     "dcm_err_max_mm": 112.6,
+     "tilt_max": 43.5
+    }
+   },
+   "L=0.08": {
+    "fell": true,
+    "landings": 3,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.346,
+    "diag": {
+     "dorsi_stop": 0.181,
+     "hip_pitch": 0.04,
+     "hip_roll": 0.087,
+     "dcm_err_max_mm": 78.7,
+     "tilt_max": 43.8
+    }
+   },
+   "L=0.1": {
+    "fell": true,
+    "landings": 3,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.566,
+    "diag": {
+     "dorsi_stop": 0.136,
+     "hip_pitch": 0.026,
+     "hip_roll": 0.136,
+     "dcm_err_max_mm": 55.0,
+     "tilt_max": 41.8
+    }
+   },
+   "L=0.12": {
+    "fell": true,
+    "landings": 2,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.566,
+    "diag": {
+     "dorsi_stop": 0.104,
+     "hip_pitch": 0.021,
+     "hip_roll": 0.1,
+     "dcm_err_max_mm": 70.2,
+     "tilt_max": 46.5
+    }
+   },
+   "L=0.13": {
+    "fell": true,
+    "landings": 3,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.739,
+    "diag": {
+     "dorsi_stop": 0.121,
+     "hip_pitch": 0.031,
+     "hip_roll": 0.183,
+     "dcm_err_max_mm": 73.5,
+     "tilt_max": 45.6
+    }
+   },
+   "switch 0.06->0.13 at step 3": {
+    "fell": true,
+    "landings": 5,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.526,
+    "diag": {
+     "dorsi_stop": 0.128,
+     "hip_pitch": 0.037,
+     "hip_roll": 0.094,
+     "dcm_err_max_mm": 95.9,
+     "tilt_max": 40.2
+    }
+   },
+   "switch 0.06->0.075 at step 3": {
+    "fell": true,
+    "landings": 5,
+    "speed_m_s": 0.0,
+    "planned_speed_m_s": 0.279,
+    "diag": {
+     "dorsi_stop": 0.124,
+     "hip_pitch": 0.062,
+     "hip_roll": 0.091,
+     "dcm_err_max_mm": 81.1,
+     "tilt_max": 41.7
+    }
+   }
+  }
+ },
+ "fixed_step_search_best": {
+  "0.09": {
+   "flat": {
+    "fell": true,
+    "landings": 13,
+    "speed_m_s": 0.0,
+    "t_ss": 0.205,
+    "t_ds": 0.04,
+    "heel_deg": 0,
+    "heel_t": 0,
+    "heel_pre": 0,
+    "diag": {
+     "dorsi_stop": 0.18,
+     "hip_pitch": 0.12,
+     "hip_roll": 0.068,
+     "dcm_err_max_mm": 171.2,
+     "tilt_max": 46.6
+    }
+   },
+   "heel": {
+    "fell": false,
+    "landings": 10,
+    "speed_m_s": 0.051,
+    "t_ss": 0.161,
+    "t_ds": 0.051,
+    "heel_deg": 12.53,
+    "heel_t": 0.266,
+    "heel_pre": 0.03,
+    "diag": {
+     "dorsi_stop": 0.168,
+     "hip_pitch": 0.072,
+     "hip_roll": 0.085,
+     "dcm_err_max_mm": 205.8,
+     "tilt_max": 12.9
+    }
+   }
+  },
+  "0.105": {
+   "flat": {
+    "fell": true,
+    "landings": 11,
+    "speed_m_s": 0.0,
+    "t_ss": 0.225,
+    "t_ds": 0.05,
+    "heel_deg": 0,
+    "heel_t": 0,
+    "heel_pre": 0,
+    "diag": {
+     "dorsi_stop": 0.192,
+     "hip_pitch": 0.096,
+     "hip_roll": 0.066,
+     "dcm_err_max_mm": 248.9,
+     "tilt_max": 45.8
+    }
+   },
+   "heel": {
+    "fell": true,
+    "landings": 12,
+    "speed_m_s": 0.0,
+    "t_ss": 0.165,
+    "t_ds": 0.06,
+    "heel_deg": 13.86,
+    "heel_t": 0.166,
+    "heel_pre": 0.0,
+    "diag": {
+     "dorsi_stop": 0.202,
+     "hip_pitch": 0.078,
+     "hip_roll": 0.118,
+     "dcm_err_max_mm": 206.5,
+     "tilt_max": 46.1
+    }
+   }
+  },
+  "0.12": {
+   "flat": {
+    "fell": true,
+    "landings": 11,
+    "speed_m_s": 0.0,
+    "t_ss": 0.249,
+    "t_ds": 0.044,
+    "heel_deg": 0,
+    "heel_t": 0,
+    "heel_pre": 0,
+    "diag": {
+     "dorsi_stop": 0.08,
+     "hip_pitch": 0.062,
+     "hip_roll": 0.258,
+     "dcm_err_max_mm": 314.8,
+     "tilt_max": 44.1
+    }
+   },
+   "heel": {
+    "fell": true,
+    "landings": 12,
+    "speed_m_s": 0.0,
+    "t_ss": 0.225,
+    "t_ds": 0.04,
+    "heel_deg": 5.63,
+    "heel_t": 0.05,
+    "heel_pre": 0.005,
+    "diag": {
+     "dorsi_stop": 0.1,
+     "hip_pitch": 0.06,
+     "hip_roll": 0.236,
+     "dcm_err_max_mm": 249.2,
+     "tilt_max": 45.4
+    }
+   }
+  },
+  "0.13": {
+   "flat": {
+    "fell": true,
+    "landings": 10,
+    "speed_m_s": 0.0,
+    "t_ss": 0.225,
+    "t_ds": 0.027,
+    "heel_deg": 0,
+    "heel_t": 0,
+    "heel_pre": 0,
+    "diag": {
+     "dorsi_stop": 0.112,
+     "hip_pitch": 0.122,
+     "hip_roll": 0.092,
+     "dcm_err_max_mm": 296.8,
+     "tilt_max": 44.7
+    }
+   },
+   "heel": {
+    "fell": true,
+    "landings": 11,
+    "speed_m_s": 0.0,
+    "t_ss": 0.15,
+    "t_ds": 0.07,
+    "heel_deg": 7.92,
+    "heel_t": 0.144,
+    "heel_pre": 0.022,
+    "diag": {
+     "dorsi_stop": 0.232,
+     "hip_pitch": 0.06,
+     "hip_roll": 0.174,
+     "dcm_err_max_mm": 413.6,
+     "tilt_max": 45.2
+    }
+   }
+  }
+ },
+ "knee_spring_basic_S": {
+  "params": "dcm_walk_params.json S (tuned at 0.95 N.m), dcm_basic.py --knee-spring",
+  "results": {
+   "0.95": {
+    "slow_walk": {
+     "fell": false,
+     "completed_steps": 10,
+     "mean_speed_m_s": 0.21027446778717385
+    },
+    "turn_in_place_90": {
+     "fell": false,
+     "completed_steps": 2,
+     "achieved_yaw_deg": 106.23416316363735
+    },
+    "quiet_standing": {
+     "fell": false,
+     "path_mm": 5.8332237547579195
+    }
+   },
+   "1.5": {
+    "slow_walk": {
+     "fell": true,
+     "completed_steps": 7,
+     "mean_speed_m_s": 0.09646867303007808
+    },
+    "turn_in_place_90": {
+     "fell": true,
+     "completed_steps": 2,
+     "achieved_yaw_deg": 100.85948804438864
+    },
+    "quiet_standing": {
+     "fell": false,
+     "path_mm": 5.833253620424573
+    }
+   }
+  }
+ },
+ "verdict": "Heel lift does not improve S: no dial point above 7.5 cm holds, 7.5 cm with heel falls, the best hold stays 0.203 m/s at 6 cm (flat), far under 0.483. Heel lift cuts the dorsiflexion-stop time on some points but DCM error and hip-roll saturation still grow and the walk falls; cadence with heel lift falls at every point. Not ported to the other sizes."
+}

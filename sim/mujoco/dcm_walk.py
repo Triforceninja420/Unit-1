@@ -250,6 +250,11 @@ DEFAULT = dict(
     adm_tau=0.02,
     adm_lim=0.02,
     fb="meas",           # DCM feedback source: "meas", "cmd" (open loop) or a blend weight on the measured DCM
+    heel_deg=0.0,        # trailing-heel rise (toe-off): foot pitch about the toe (MTP) axis at lift-off, deg; 0 = feet flat
+    heel_t=0.15,         # s: the heel rises over this time (from heel_pre before the other foot's touchdown)
+    heel_pre=0.0,        # s: rise starts this long before the other foot lands (0 = double support only)
+    heel_dx=0.03,        # m (x size scale): rise starts when the other foot is this far ahead, full at twice it
+    heel_ret=0.3,        # swing phase over which the lifted foot returns flat
 )
 
 
@@ -302,6 +307,11 @@ class Walker:
         sc = r.meta["s"]
         feet = {s: (feet0[s][0][:2].copy(), 0.0) for s in "LR"}
         Rf0 = {s: feet0[s][1] for s in "LR"}
+        # toe-off pivot: the toe (MTP) axis in the foot frame (toe-1 body origin, on the foot centre line)
+        mtp_b = {s: r.m.body_pos[r.body(f"{s}_toe1")].copy() * np.array([1.0, 0.0, 1.0]) for s in "LR"}
+        toe_q = {s: [r.idx[n] for n in r.names if n.startswith(f"{s}_toe")] for s in "LR"}
+        heel = {"L": 0.0, "R": 0.0}          # current heel-rise pitch per foot, rad
+        heel_off = {"L": np.zeros(3), "R": np.zeros(3)}   # foot-origin offset it causes (world)
         fz = {s: feet0[s][0][2] for s in "LR"}
         plan = Plan(w)
         roll = (P["roll"][0] * sc, P["roll"][1] * sc)
@@ -368,7 +378,7 @@ class Walker:
                 R_meas = d.xmat[1].reshape(3, 3).copy()
             else:
                 R_meas = tilt.update(q_meas, gyro, stance, cur_feet[stance][1], yaw_ref, dt)
-            sup = {s: np.array([cur_feet[s][0][0], cur_feet[s][0][1], fz[s]]) for s in "LR"}
+            sup = {s: np.array([cur_feet[s][0][0], cur_feet[s][0][1], fz[s]]) + heel_off[s] for s in "LR"}
             c3, kin_feet = SN.estimate_com(r, q_meas, R_meas, sup, (1.0 if stance == "L" else 0.0) if sw is not None else wl)
             c = c3[:2]
             if c_prev is None:
@@ -443,6 +453,7 @@ class Walker:
             # ---------------- legs: swing foot target
             tg = []
             fyaw_now = {}
+            th_now = {"L": 0.0, "R": 0.0}
             for s in "LR":
                 if sw is not None and sw[0] == s:
                     side, ta, tb, fr, to = plan_swing = sw
@@ -454,11 +465,39 @@ class Walker:
                     u = min(1.0, ph / pe)
                     lift = P["lift"] * sc * (math.sin(math.pi * u) ** 2) - P["press"] * sc * min_jerk((ph - 0.5 * pe) / (0.5 * pe))
                     pos = np.array([xy[0], xy[1], fz[s] + lift])
+                    th = heel[s] * (1.0 - min_jerk(min(1.0, ph / max(P["heel_ret"], 1e-3)))) if P["heel_deg"] else 0.0
                 else:
                     xy, yw = cur_feet[s]
                     pos = np.array([xy[0], xy[1], fz[s]])
+                    th = 0.0
+                    if P["heel_deg"]:
+                        # trailing-heel rise: the other foot (or its landing target) ahead along this foot's heading
+                        o = "R" if s == "L" else "L"
+                        oxy = sw[4][0] if (sw is not None and sw[0] == o) else cur_feet[o][0]
+                        ahead = float(np.dot(np.asarray(oxy) - xy, [math.cos(yw), math.sin(yw)]))
+                        amp = math.radians(P["heel_deg"]) * float(np.clip((ahead - P["heel_dx"] * sc) / (P["heel_dx"] * sc), 0.0, 1.0))
+                        nxt = [ta for (sd, ta, tb, fr, to) in plan.swing if sd == s and ta > t_now]
+                        if nxt and amp > 0:
+                            # the rise starts heel_pre before the other foot lands (0: at its touchdown, i.e. in double
+                            # support, when the other foot carries weight) and runs over heel_t
+                            ds0 = max([tb for (sd, ta, tb, fr, to) in plan.swing if sd != s and tb <= nxt[0]] or [nxt[0]])
+                            t0_ = ds0 - P["heel_pre"]
+                            th = amp * min_jerk(float(np.clip((t_now - t0_) / P["heel_t"], 0.0, 1.0)))
+                        heel[s] = th
                 fyaw_now[s] = yw
-                tg.append((f"{s}_foot", r.leg_joints(s), pos, rotz(yw) @ Rf0[s], np.zeros(3)))
+                th_now[s] = th
+                Rf = rotz(yw) @ Rf0[s]
+                if th > 0:
+                    # pitch the foot heel-up about the toe axis (Ry(+th) raises the heel); the toes stay flat
+                    c_, s_ = math.cos(th), math.sin(th)
+                    Rth = Rf @ np.array([[c_, 0, s_], [0, 1, 0], [-s_, 0, c_]])
+                    piv = pos + Rf @ mtp_b[s]
+                    heel_off[s] = (piv - Rth @ mtp_b[s]) - pos
+                    pos, Rf = pos + heel_off[s], Rth
+                else:
+                    heel_off[s] = np.zeros(3)
+                fyaw_now[s] = yw
+                tg.append((f"{s}_foot", r.leg_joints(s), pos, Rf, np.zeros(3)))
             yaw_p = 0.5 * (fyaw_now["L"] + fyaw_now["R"])
             Rp = rotz(yaw_p) @ R0
             tp = P["trunk_pitch"](t_now) if callable(P["trunk_pitch"]) else P["trunk_pitch"]
@@ -482,7 +521,7 @@ class Walker:
             # so the swing foot lands flat and where planned even when the stance leg and trunk sag
             if sw is not None and P["swing_world"]:
                 sws = sw[0]
-                pel_est = np.array([cur_feet[stance][0][0], cur_feet[stance][0][1], fz[stance]]) - kin_feet[stance]
+                pel_est = np.array([cur_feet[stance][0][0], cur_feet[stance][0][1], fz[stance]]) + heel_off[stance] - kin_feet[stance]
                 Rm = rotz(yaw_p) @ (rotz(yaw_p).T @ R_meas)
                 tgs = [tt for tt in tg if tt[0] == f"{sws}_foot"]
                 tgs = [(tgs[0][0], tgs[0][1], tgs[0][2] + P["swing_world"] * 0.0, tgs[0][3], tgs[0][4])]
@@ -493,6 +532,10 @@ class Walker:
             if sw is not None:
                 ia = r.idx[f"{sw[0]}_ankle_pitch"]
                 q[ia] = max(q[ia], r.lo[ia] + math.radians(P["ankle_margin"]))
+            if P["heel_deg"]:
+                for s in "LR":       # toes extend by the foot's heel pitch so they stay flat on the floor
+                    for ti in toe_q[s]:
+                        q[ti] = r.q_stand[ti] - th_now[s]
             if arm_fn is not None:
                 for s_, v_ in arm_fn(t_now).items():
                     q[r.idx[s_]] = v_

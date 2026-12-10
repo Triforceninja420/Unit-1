@@ -39,6 +39,9 @@ def bars(H_mm):
     return dict(slow_walk_m_s=0.95 * math.sqrt(k), turn_s=1.53 * math.sqrt(k), reach_m=0.424 * k)
 
 
+KNEE_SPRING_NM = None     # --knee-spring: knee assist torque at the standing knee, N.m (None = the model's)
+
+
 def make(size, mass_case="mid", xml_dir=None, kv=None, spring=True):
     from harness import Robot
     suf = "" if mass_case == "mid" else "_" + mass_case
@@ -46,6 +49,8 @@ def make(size, mass_case="mid", xml_dir=None, kv=None, spring=True):
     r = Robot(size, mass_case, xml=xml) if xml else Robot(size, mass_case)
     if spring:
         DW.add_thigh_spring(r)
+    if KNEE_SPRING_NM is not None:
+        DW.set_knee_spring(r, KNEE_SPRING_NM)
     DW.set_leg_damping(r, kv or {})
     return r
 
@@ -415,7 +420,10 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--collect", default=None, help="directory of per-run JSONs -> walking_controller_results.json")
     ap.add_argument("--dial", action="store_true", help="step-length dial check (sizes with a step_dial entry)")
+    ap.add_argument("--knee-spring", type=float, default=None, help="knee assist at the standing knee, N.m")
     a = ap.parse_args()
+    global KNEE_SPRING_NM
+    KNEE_SPRING_NM = a.knee_spring
     if a.collect:
         collect(a.collect, a.out or os.path.join(HERE, "walking_controller_results.json"))
         return
