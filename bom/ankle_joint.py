@@ -15,7 +15,7 @@ ORDER = ["S", "HD-S", "M", "HD-M", "L", "HD"]
 PROPOSALS = ("HD-S", "HD-M")
 
 # --- constants repeated from cad/ankle_joint.scad ---
-DORSI, PLANTAR, INV, EV = 20.0, 50.0, 35.0, 15.0
+DORSI, PLANTAR, INV, EV = 30.0, 50.0, 35.0, 15.0   # dorsiflexion stop 30 deg: Craig 2026-12-10 6:31 AM PT (ankle pick A3; was 20)
 SV_L, SV_W, SV_CASE, SHAFT_FROM_END, HORN_TOP = 45.22, 24.72, 31.6, 9.0, 6.0
 SV_LONG, SV_HALF = SV_L - SHAFT_FROM_END, SV_W / 2
 BRG_W, STUB_D, STUB_SOCK, PIN_D, BUMP_T, CLR = 5, 8, 6, 4, 1.5, 0.5

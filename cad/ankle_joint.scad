@@ -1,7 +1,8 @@
 // Unit-1: ankle joint (pitch over roll), two Feetech STS3250 in direct drive, with hard stops and bumpers. Units: mm.
 // docs/ANKLE_JOINT.md has the layout, per-size table, stop angles, mass, fit check and bench tests; bom/ankle_joint.py
-// repeats the layout formulas and test/test_ankle_joint.py keeps the two equal. The 2.5:1 stage (cad/ankle_stage.scad)
-// is NOT part of this joint (option only).
+// repeats the layout formulas and test/test_ankle_joint.py keeps the two equal. The 2.5:1 stage (cad/ankle_stage.scad) on the PITCH
+// servo is Craig's call for all six sizes (2026-12-10 6:31 AM PT, ankle pick A1; roll stays direct), but it is NOT drawn into this joint yet:
+// its keep-out (stage_mode "pitch") overlaps the drawn foot, sole plane, fork and cradle at every size (docs/ANKLE_JOINT.md section 14).
 //
 // Chain (sim/mujoco/build_model.py order): shank -> FORK -> pitch axis -> P servo (body on the CRADLE) -> CRADLE ->
 // roll axis -> R servo (body on the HEEL BASE) -> HEEL BASE (foot) -> forefoot (cad/forefoot.scad) bolted in front.
@@ -27,7 +28,7 @@
 
 variant = "S";
 part    = "assembly";
-stage_mode = "off";   // "off" (stock direct drive, the default) or "keepout": reserve the 2.5:1 ankle stage space (HD-M, L, HD only)
+stage_mode = "off";   // "off" (direct drive as drawn, the default), "pitch": reserve the decided 2.5:1 pitch stage space (A1), "keepout": both servos (study)
 stage_p_flip = false; // gear side of P's stage: false = forward (+X, long side forward), true = rearward
 stage_r_flip = false; // gear side of R's stage: false = lateral (+Y), true = medial
 pitch   = 0;      // deg, + plantarflexion; travel -20 .. +50
@@ -49,7 +50,7 @@ wall_k = V[2];
 H      = V[3];
 
 // --- travel (Craig 2026-12-09 11:45 PM PT: 20 up / 50 down; roll from the sim's AAOS stand-in) ---
-dorsi_deg   = 20.0;
+dorsi_deg   = 30.0;  // Craig 2026-12-10 6:31 AM PT (ankle pick A3): 30 deg bumper-contact stop, 28 deg firmware soft limit, all six sizes (was 20)
 p_corner_deg = -1;   // study only: angle used for the fork crossbar height (-1 = the stop angle dorsi_deg; the drawn geometry)
 plantar_deg = 50.0;
 inv_deg     = 35.0;     // human-textbook stand-in (goniometer.io AAOS chart, sim ROM)
@@ -130,9 +131,14 @@ d_pin_a = asin((pin_d / 2) / r_sp);      // pin edge offset
 d_end_a = asin((pin_d / 2 + bump_t) / r_sp);
 r_pl  = r_sp + pin_d / 2 + clr + 1.75;   // P mount plate rear radius (24.25)
 p_corner = sv_long * sin(p_corner_deg < 0 ? dorsi_deg : p_corner_deg) + sv_half * cos(p_corner_deg < 0 ? dorsi_deg : p_corner_deg);   // P front-top corner at full dorsiflexion
+// 30 deg stop (A3): this rule raises the crossbar 4.56 mm over its 20 deg height at every size (p_corner 28.81 vs r_pl 24.25); the CAD check
+// (part check_dorsi at pitch -34.34, the rigid stop, roll -35 / 0 / +15) is clear at all six sizes with it, and not clear at 4.0 mm (M, HD-M, L, HD).
 z_fk  = h_p + max(p_corner, r_pl) + 1.0; // fork crossbar underside
 z_if  = z_fk + t_fk;                     // shank interface plane
 xf    = max(16.0, 11.0 * s + 5.0);       // fork crossbar half length (X)
+// P mount plate top: clipped at P's top face (sv_half over the axis) up to a 20 deg stop; past that it rises so the wall over the pocket end
+// stays the 0.96 mm of the 20 deg drawing (docs/ANKLE_JOINT.md 13.1: +3.25 mm at 30 deg). Pocket outer radius r_sp + pin_d / 2 + 0.75.
+plate_top = dorsi_deg <= 20 ? sv_half : max(sv_half, (r_sp + pin_d / 2 + 0.75) * sin(dorsi_deg + asin((pin_d / 2 + bump_t) / r_sp)) + (sv_half - (r_sp + pin_d / 2 + 0.75) * sin(20 + asin((pin_d / 2 + bump_t) / r_sp))));
 bar_w = 31.0 * s; bar_d = 22.0 * s;      // assumed shank section (sim bar_w x bar_d, old-femur section)
 ankle_h_sim = 0.530 * H - 2 * 110.0 * s; // sim ankle height (both axes)
 
@@ -145,7 +151,7 @@ assert(h_p - r_bh > z_cb + t_cb + 1.0, "fork horn boss too close to the crossbar
 assert(t_a >= brg_w + 1, "arm too thin for the 688ZZ seat");
 
 echo(str("ANKLE ", variant, " s=", s, " wall_k=", wall_k, " H=", H, " foot_l=", foot_l, " x_ff=", x_ff, " x_slot=", x_slot,
-         " h_r=", h_r, " h_p=", h_p, " z_cb=", z_cb, " z_fk=", z_fk, " z_if=", z_if, " x_p=", x_p,
+         " h_r=", h_r, " h_p=", h_p, " z_cb=", z_cb, " z_fk=", z_fk, " plate_top=", plate_top, " z_if=", z_if, " x_p=", x_p,
          " x_ra0=", x_ra0, " X_F=", X_F, " heel_overhang=", heel_overhang, " width=", y_fh1 - y_fi0, " foot_w_new=", foot_w_new, " foot_lat=", foot_lat,
          " y_fi0=", y_fi0, " y_fh1=", y_fh1, " ankle_h_sim=", ankle_h_sim,
          " ev_face=", ev_face, " inv_face_a=", inv_face_a, " t_a=", t_a, " t_cb=", t_cb, " t_fk=", t_fk));
@@ -213,7 +219,7 @@ module cradle() {
                     translate([x_p, h_p]) circle(r = r_pl);
                     translate([x_ra0, z_cb]) square([X_F - x_ra0, 0.01]);
                 }
-                translate([x_ra0 - 50, z_cb]) square([200, h_p + sv_half - z_cb]);
+                translate([x_ra0 - 50, z_cb]) square([200, h_p + plate_top - z_cb]);
             }
             // front roll arm (on R's horn) and rear roll arm (688ZZ on the stub)
             for (a = [[x_hf, r_bh, 12], [x_ra0, r_bi, 12]]) translate([a[0], 0, 0]) rotate([90, 0, 90]) linear_extrude(t_a)
@@ -331,7 +337,7 @@ else if (part == "check_roll") intersection() {
 // ================================================================ dorsiflexion headroom beyond the stop (Craig 2026-12-10 1:46 and 2:04 AM PT)
 // The fork's medial arm is relieved (plug_swept, dorsi_relief_deg) so it no longer meets P's 12 mm plug keep-out (an ESTIMATE) before 45 deg.
 // dorsi_clear = last clear dorsiflexion per size from the CAD bisection (bom/ankle_dorsi_stage.py, docs/ANKLE_JOINT.md section 13) with the
-// crossbar at its 20 deg height: then the crossbar's front-bottom corner meets P's top face. The stop is NOT moved: dorsi_deg stays 20.
+// crossbar at its 20 deg height: then the crossbar's front-bottom corner meets P's top face. (Measured with the 20 deg stop; the stop is now 30 deg, A3.)
 // With the crossbar raised (dorsi_deg = the angle, p_corner follows) nothing touched up to 69.5 deg (end of the scan) at any size.
 // To check a size at its limit:  openscad -D part=check_dorsi -D pitch=-DORSI_CLEAR -D dorsi_deg=DORSI_CLEAR -D p_corner_deg=20 ...  (empty = clear)
 dorsi_clear = variant == "S" ? 33.0 : variant == "HD-S" ? 32.0 : variant == "M" ? 31.0 : variant == "HD-M" ? 30.5 : variant == "L" ? 29.5 : 29.5;
@@ -354,9 +360,14 @@ module stage_box(flip) {   // joint (output) axis at the local origin, servo mov
 }
 module stage_P() { at_roll() to_P() stage_box(stage_p_flip); }
 module stage_R() { to_R() stage_box(stage_r_flip); }
-module stage_keepout() { if (stage_ok) { color("red", 0.25) stage_P(); color("orange", 0.25) stage_R(); } }
+module stage_keepout() { if (stage_ok) { color("red", 0.25) stage_P(); if (stage_mode != "pitch") color("orange", 0.25) stage_R(); } }
 module ground_slab() { translate([-300, -300, -100]) cube([700, 600, 100]); }
-if (stage_mode == "keepout") { assembly_placeholder(); }
+if (stage_mode == "keepout" || stage_mode == "pitch") { assembly_placeholder(); }
+if (part == "stage_P_fork") intersection() { stage_P(); at_pitch() fork(); }
+if (part == "stage_P_foot") intersection() { stage_P(); foot_env(); }
+if (part == "stage_P_ground") intersection() { stage_P(); ground_slab(); }
+if (part == "stage_P_cradle") intersection() { stage_P(); at_roll() cradle(); }
+if (part == "stage_P_R") intersection() { stage_P(); to_R() { servo_body(); plug_zone(); } }
 module assembly_placeholder() { if (part == "assembly") stage_keepout(); }
 if (part == "stage_env") stage_keepout();
 if (part == "stage_ground") intersection() { stage_keepout(); ground_slab(); }

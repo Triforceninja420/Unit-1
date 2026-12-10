@@ -11,7 +11,16 @@ import os
 
 _A = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ankle_joint.py"), run_name="ankle_joint_module")
 VARIANTS, ORDER, layout, mass, com = _A["VARIANTS"], _A["ORDER"], _A["layout"], _A["mass"], _A["com"]
-SV_LONG, SV_HALF, R_SP, PIN_D, BUMP_T, DORSI = _A["SV_LONG"], _A["SV_HALF"], _A["R_SP"], _A["PIN_D"], _A["BUMP_T"], _A["DORSI"]
+SV_LONG, SV_HALF, R_SP, PIN_D, BUMP_T = _A["SV_LONG"], _A["SV_HALF"], _A["R_SP"], _A["PIN_D"], _A["BUMP_T"]
+# This study was measured against the 20 deg stop and its crossbar height. The drawn stop is now 30 deg (Craig 2026-12-10 6:31 AM PT,
+# ankle pick A3; cad/ankle_joint.scad dorsi_deg, docs/ANKLE_JOINT.md section 14), so the study keeps its own 20 deg reference.
+DORSI = 20.0
+
+
+def z_fk20(n):
+    """Fork crossbar underside at the 20 deg drawing (pitch axis + max(P corner at 20 deg, plate disc 24.25) + 1.0), mm above ground."""
+    pc = SV_LONG * math.sin(math.radians(DORSI)) + SV_HALF * math.cos(math.radians(DORSI))
+    return layout(n)["h_p"] + max(pc, R_SP + PIN_D / 2 + 0.5 + 1.75) + 1.0
 
 # --- 1. dorsiflexion ---------------------------------------------------------------------------------------------------------
 # CAD bisection: fork (pitch = -d, stop pocket extended to d, fork crossbar height left at its 20 deg value, p_corner_deg = 20) against the
@@ -70,7 +79,7 @@ def crossbar_rise(theta, n):
     The CAD rule p_corner (cad/ankle_joint.scad, used when dorsi_deg is raised) is a little more generous than this."""
     t = math.radians(theta)
     need = (SV_HALF + 1.0 + xf_half(n) * math.sin(t)) / math.cos(t)
-    return max(0.0, need - (layout(n)["z_fk"] - layout(n)["h_p"]))
+    return max(0.0, need - (z_fk20(n) - layout(n)["h_p"]))
 
 
 def dorsi_costs(n):
@@ -118,7 +127,7 @@ def stage_effect(n, stock_gears=False):
     box = STAGE_CAD[n]["bbox"]
     return dict(size=n, g_ankle=2 * g, g_robot=4 * g, ankle_g=c["mass"], mass_ratio=(c["mass"] + 2 * g) / c["mass"], i0=i0, di=di,
                 inertia_ratio=(i0 + di) / i0, width=box[1][1] - box[0][1], foot_w=L["foot_w_new"], ground_dip=-box[0][2],
-                crossbar_lift=box[1][2] - L["z_fk"])
+                crossbar_lift=box[1][2] - z_fk20(n))
 
 
 def main():
