@@ -78,12 +78,19 @@ def test_unsourced_limits_stay_tbd():
 
 
 def test_firmware_comparison_and_driver_limit():
+    # the firmware's constants as in firmware/include/knee_ak45_config.h at c5599b7 (read-only copy; the doc says which commit)
+    assert (K.FW["dt_rated_k"], K.FW["tau_s"], K.FW["derate_start_c"], K.FW["rated_c"], K.FW["floor_c"]) == (22.8, 70.5, 80.0, 90.0, 95.0)
+    assert (K.FW["rest_enter_c"], K.FW["rest_exit_c"], K.FW["rest_min_s"], K.FW["fault_c"], K.FW["torque_floor_nm"]) == (80.0, 70.0, 60, 95.0, 2.0)
     f = K.fits()
     a, c = K.law(f)
     sh = K.shape(f)
-    w = K.fw_winding_c(K.t_asymptote(1.71, 1.0, 40.0, a, c, sh), 1.71)
-    assert 92 <= w <= 96 and w >= K.FW["rest_enter_c"]               # the no-spring hold reaches the firmware's rest window at k = 1
-    w2 = K.fw_winding_c(K.t_asymptote(1.4, 1.0, 40.0, a, c, sh), 1.4)
-    assert K.FW["derate_start_c"] < w2 < K.FW["rest_enter_c"]        # with the stage-1 assist it does not
+    n1 = K.t_asymptote(1.71, 1.0, 40.0, a, c, sh)
+    t_est = K.fw_winding_c(n1, 1.71)
+    assert 77 <= n1 <= 80 and n1 < K.FW["rest_enter_c"]              # no-spring hold at k = 1: NTC just under the rest window ...
+    assert 90 <= t_est <= 95 and K.fw_cap_nm(t_est) > 1.71            # ... T_est derates but the cap stays above the hold: the stance does not sag
+    n2 = K.t_asymptote(1.4, 1.0, 40.0, a, c, sh)
+    assert K.fw_winding_c(n2, 1.4) < K.FW["derate_start_c"] and K.fw_cap_nm(K.fw_winding_c(n2, 1.4)) == K.FW["torque_peak_nm"]   # with the assist nothing trips at k = 1
+    assert K.fw_cap_nm(100.0) == 2.0 and abs(K.fw_cap_nm(90.0) - 2.5) < 1e-9 and K.fw_cap_nm(80.0) == 7.0
     assert K.FW["torque_floor_nm"] > 1.71                            # the floor keeps the stance from sagging
+    assert "c5599b7" in doc()
     assert K.DRIVER_BOARD_MAX_C == 100.0 and "maximum allowable temperature for the driver board 100 °C" in doc()

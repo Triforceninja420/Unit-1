@@ -46,16 +46,30 @@ START_C = (30.0, 40.0, 50.0)       # ASSUMPTION for the air inside the skin at t
 PLACEHOLDER_THROTTLE = 80.0        # Jade's call for the table headline: not a vendor rating
 
 
-# Constants of the firmware job's winding model, copied READ-ONLY from firmware/include/knee_ak45_config.h at commit f307ef3
-# (if that file changes, this comparison is stale). Winding estimate = NTC + dT, dT = DT_RATED x (I / I_RATED)^2, I = torque / KT.
-FW = dict(dt_rated_k=25.0, i_rated_a=1.9, kt_nm_per_a=1.1286, derate_start_c=70.0, rated_c=85.0, floor_c=90.0,
-          rest_enter_c=85.0, rest_exit_c=70.0, fault_c=95.0, torque_floor_nm=2.0)
+# Constants of the firmware job's thermal model, copied READ-ONLY from firmware/include/knee_ak45_config.h at commit c5599b7
+# ("AK45-10 knee firmware 5/7: thermal aligned with docs/KNEE_THERMAL.md"; if that file changes, this comparison is stale).
+# T_est = NTC + dT with dT first order, steady value DT_RATED x (I / I_RATED)^2, I = torque / KT; the torque derate acts on T_est
+# (peak torque up to 80, linear to the rated torque at 90, linear to the floor at 95); the rest window and the fault act on the NTC.
+FW = dict(dt_rated_k=22.8, tau_s=70.5, i_rated_a=1.9, kt_nm_per_a=1.1286, derate_start_c=80.0, rated_c=90.0, floor_c=95.0,
+          rest_enter_c=80.0, rest_exit_c=70.0, rest_min_s=60, fault_c=95.0, torque_floor_nm=2.0, torque_rated_nm=2.5, torque_peak_nm=7.0)
 DRIVER_BOARD_MAX_C = 100.0         # sourced: AK48-2405-2D-A2 driver manual section 1.1, maximum allowable temperature for the driver board
 
 
 def fw_winding_c(ntc_c, tau):
+    """The firmware's T_est in steady state: NTC + 22.8 K x (I / 1.9 A)^2."""
     i = tau / FW["kt_nm_per_a"]
     return ntc_c + FW["dt_rated_k"] * (i / FW["i_rated_a"]) ** 2
+
+
+def fw_cap_nm(t_est_c):
+    """The firmware's thermal torque cap on T_est (peak, linear to rated at 90, linear to the floor at 95)."""
+    if t_est_c <= FW["derate_start_c"]:
+        return FW["torque_peak_nm"]
+    if t_est_c <= FW["rated_c"]:
+        return FW["torque_peak_nm"] + (FW["torque_rated_nm"] - FW["torque_peak_nm"]) * (t_est_c - FW["derate_start_c"]) / (FW["rated_c"] - FW["derate_start_c"])
+    if t_est_c <= FW["floor_c"]:
+        return FW["torque_rated_nm"] + (FW["torque_floor_nm"] - FW["torque_rated_nm"]) * (t_est_c - FW["rated_c"]) / (FW["floor_c"] - FW["rated_c"])
+    return FW["torque_floor_nm"]
 
 
 def fit_curve(pts):
@@ -207,15 +221,15 @@ def render_block():
         vt = next((p[0] for p in cv["pts"] if p[1] >= 80.0), None)
         mt = time_to(80.0, cv["torque"], 1.0, cv["pts"][0][1], a, c, sh)
         L.append("| %.1f N.m | %s | %s |" % (cv["torque"], "%.1f" % vt if vt else "not reached (last point %.1f deg C)" % cv["pts"][-1][1], fmt_t(mt)))
-    L += ["", "**Comparison with the firmware job's winding model (read-only; `firmware/include/knee_ak45_config.h` at f307ef3).** Its winding estimate is the NTC reading plus %.0f K x (I / %.1f A)^2 with I = torque / %.4f N.m per A (a [none] estimate there). Steady NTC from this document (conservative law, start air 40 deg C), then the firmware's winding estimate; its thresholds are derate start %.0f, rated torque at %.0f, floor at %.0f, rest window enter %.0f (exit %.0f), fault %.0f deg C on the winding estimate:" % (
-        FW["dt_rated_k"], FW["i_rated_a"], FW["kt_nm_per_a"], FW["derate_start_c"], FW["rated_c"], FW["floor_c"], FW["rest_enter_c"], FW["rest_exit_c"], FW["fault_c"]), "",
-          "| Load (per knee) | k | Steady NTC (deg C) | Firmware winding estimate, steady (deg C) | Thresholds reached at the upper torque |", "| :--- | :--- | :--- | :--- | :--- |"]
+    L += ["", "**Comparison with the firmware job's thermal model (read-only; `firmware/include/knee_ak45_config.h` at c5599b7, which aligned it with this document).** It reads the sensor directly: the rest window and the fault act on the NTC reading, and the torque derate acts on T_est = NTC + dT with dT first order, steady value %.1f K x (I / %.1f A)^2 (I = torque / %.4f N.m per A) and time constant %.1f s; these are the fast part of this document's fit [derived, section 2], read there as the winding's lead over the sensor (an estimate: CubeMars does not say where the NTC sits). Thresholds: derate from %.0f (peak torque), rated torque at %.0f, floor %.1f N.m at %.0f deg C on T_est; rest window enter %.0f (exit %.0f after at least %d s) and fault %.0f deg C on the NTC. Steady NTC from this document (conservative law, start air 40 deg C), then the firmware's T_est and the torque cap it implies (at the upper torque):" % (
+        FW["dt_rated_k"], FW["i_rated_a"], FW["kt_nm_per_a"], FW["tau_s"], FW["derate_start_c"], FW["rated_c"], FW["torque_floor_nm"], FW["floor_c"], FW["rest_enter_c"], FW["rest_exit_c"], FW["rest_min_s"], FW["fault_c"]), "",
+          "| Load (per knee) | k | Steady NTC (deg C) | Firmware T_est, steady (deg C) | Torque cap at the upper torque (N.m) | Thresholds reached at the upper torque |", "| :--- | :--- | :--- | :--- | :--- | :--- |"]
     for lab, (t_lo, t_hi) in LOADS[:2]:
         for k in (1.0, 1.5, 2.0):
             n_lo, n_hi = t_asymptote(t_lo, k, 40.0, a, c, sh), t_asymptote(t_hi, k, 40.0, a, c, sh)
             w_lo, w_hi = fw_winding_c(n_lo, t_lo), fw_winding_c(n_hi, t_hi)
-            hit = [nm for nm, th in (("derate start", FW["derate_start_c"]), ("rest window", FW["rest_enter_c"]), ("fault", FW["fault_c"])) if w_hi >= th]
-            L.append("| %s | %.1f | %s to %s | %.0f to %.0f | %s |" % (lab, k, fmt_temp(n_lo), fmt_temp(n_hi), w_lo, w_hi, ", ".join(hit) if hit else "none"))
+            hit = [nm for nm, v, th in (("derate start", w_hi, FW["derate_start_c"]), ("rest window", n_hi, FW["rest_enter_c"]), ("fault", n_hi, FW["fault_c"])) if v >= th]
+            L.append("| %s | %.1f | %s to %s | %.0f to %.0f | %.2f | %s |" % (lab, k, fmt_temp(n_lo), fmt_temp(n_hi), w_lo, w_hi, fw_cap_nm(w_hi), ", ".join(hit) if hit else "none"))
     L += ["", "**Headline (conservative law, throttle %.0f deg C, start air 40 deg C):**" % PLACEHOLDER_THROTTLE, ""]
     for lab, (t_lo, t_hi) in LOADS:
         for k in SKIN_K:

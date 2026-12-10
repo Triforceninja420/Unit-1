@@ -1,6 +1,6 @@
 # KNEE_THERMAL.md — AK45-10 V3.0 knee under the skin (first-order estimate)
 
-**Status.** Written at Craig's request (11:45 PM PT, 2026-12-09) to close the flag "knee thermal with the skin on is unquantified" for the CubeMars AK45-10 V3.0 knee that Craig approved at 11:37 PM PT. **Every temperature and time below is an ESTIMATE**, not a measurement. The numbers come from `python bom/knee_thermal.py`, and `test/test_knee_thermal.py` fails if the generated block differs from the script. Calls that need Craig's OK are marked; the rest are **Jade's call for Craig's review**. Procurement and bench-supply questions are on the fabricator list at the end, not Craig's.
+**Status (updated 2026-12-10, 12:10 AM PT).** Section 7 adds the skin-surface check against the 41 °C cap that Craig decided applies over the knees. **Status (original).** Written at Craig's request (11:45 PM PT, 2026-12-09) to close the flag "knee thermal with the skin on is unquantified" for the CubeMars AK45-10 V3.0 knee that Craig approved at 11:37 PM PT. **Every temperature and time below is an ESTIMATE**, not a measurement. The numbers come from `python bom/knee_thermal.py`, and `test/test_knee_thermal.py` fails if the generated block differs from the script. Calls that need Craig's OK are marked; the rest are **Jade's call for Craig's review**. Procurement and bench-supply questions are on the fabricator list at the end, not Craig's.
 
 ## 1. Sourced inputs
 
@@ -21,7 +21,7 @@ All from the CubeMars product page, [AK45-10 V3.0 KV75](https://www.cubemars.com
 | Temperature rise curves | three operating points, time in minutes against temperature in °C: 2.0 N·m at 130 rpm, bus 1.68 A (start 30.7 °C, last point 82.0 °C at 60.2 min); 2.5 N·m at 120 rpm, 1.94 A (33.8 °C, 100.3 °C at 22.4 min); 3.0 N·m at 110 rpm, 2.32 A (33.8 °C, 101.5 °C at 7.0 min) | "Temperature Rise Curve" chart data on the page (the page script labels the axes minutes and °C; the sensor position, the mount and the air temperature of the test are **not stated**) |
 | Driver (AK48-2405-2D-A2) | standby ≤ 1 W; working environment −20 to 65 °C; **maximum allowable temperature for the driver board 100 °C** (a board limit, not a motor limit) | CubeMars [driver instructions](https://www.cubemars.com/data/cms/202610/ak48-2405-2d-a2-drive-installation-instructions.pdf) section 1.1 |
 
-**Not published by CubeMars, so TBD** (no value is invented): maximum winding temperature, maximum or cut-off NTC temperature, any thermal resistance or time constant, the driver's default over-temperature threshold, and the skin's thermal conductivity (also TBD in `docs/SYSTEMS_SPEC.md` section 2). The firmware job's thermal model landed on main while this was written (`firmware/include/knee_thermal.h`, `firmware/include/knee_ak45_config.h`, f307ef3); its constants are compared with these numbers in section 3 (read-only, no firmware file was edited) and section 4 lists what this document can offer it.
+**Not published by CubeMars, so TBD** (no value is invented): maximum winding temperature, maximum or cut-off NTC temperature, any thermal resistance or time constant, the driver's default over-temperature threshold, and the skin's thermal conductivity (also TBD in `docs/SYSTEMS_SPEC.md` section 2). The firmware job's thermal model landed on main while this was written (`firmware/include/knee_thermal.h`, `firmware/include/knee_ak45_config.h`; first f307ef3, then aligned with this document in c5599b7); its constants are compared with these numbers in section 3 (read-only, no firmware file was edited) and section 4 lists what this document can offer it.
 
 ## 2. Method
 
@@ -131,16 +131,16 @@ Copper-loss cross-check at a hold (sourced winding resistance 2.2 ohm, whose con
 | 2.5 N.m | 8.2 | 7.2 min |
 | 3.0 N.m | 3.0 | 2.9 min |
 
-**Comparison with the firmware job's winding model (read-only; `firmware/include/knee_ak45_config.h` at f307ef3).** Its winding estimate is the NTC reading plus 25 K x (I / 1.9 A)^2 with I = torque / 1.1286 N.m per A (a [none] estimate there). Steady NTC from this document (conservative law, start air 40 deg C), then the firmware's winding estimate; its thresholds are derate start 70, rated torque at 85, floor at 90, rest window enter 85 (exit 70), fault 95 deg C on the winding estimate:
+**Comparison with the firmware job's thermal model (read-only; `firmware/include/knee_ak45_config.h` at c5599b7, which aligned it with this document).** It reads the sensor directly: the rest window and the fault act on the NTC reading, and the torque derate acts on T_est = NTC + dT with dT first order, steady value 22.8 K x (I / 1.9 A)^2 (I = torque / 1.1286 N.m per A) and time constant 70.5 s; these are the fast part of this document's fit [derived, section 2], read there as the winding's lead over the sensor (an estimate: CubeMars does not say where the NTC sits). Thresholds: derate from 80 (peak torque), rated torque at 90, floor 2.0 N.m at 95 deg C on T_est; rest window enter 80 (exit 70 after at least 60 s) and fault 95 deg C on the NTC. Steady NTC from this document (conservative law, start air 40 deg C), then the firmware's T_est and the torque cap it implies (at the upper torque):
 
-| Load (per knee) | k | Steady NTC (deg C) | Firmware winding estimate, steady (deg C) | Thresholds reached at the upper torque |
-| :--- | :--- | :--- | :--- | :--- |
-| Two-leg hold, no spring (1.65 to 1.71 N.m) | 1.0 | 77 to 79 | 92 to 95 | derate start, rest window |
-| Two-leg hold, no spring (1.65 to 1.71 N.m) | 1.5 | 89 to 92 | 104 to 108 | derate start, rest window, fault |
-| Two-leg hold, no spring (1.65 to 1.71 N.m) | 2.0 | 101 to 105 | 116 to 121 | derate start, rest window, fault |
-| Two-leg hold with the 0.355 N.m stage-1 assist (1.3 to 1.4 N.m) | 1.0 | 66 to 69 | 75 to 79 | derate start |
-| Two-leg hold with the 0.355 N.m stage-1 assist (1.3 to 1.4 N.m) | 1.5 | 74 to 78 | 84 to 89 | derate start, rest window |
-| Two-leg hold with the 0.355 N.m stage-1 assist (1.3 to 1.4 N.m) | 2.0 | 83 to 88 | 92 to 98 | derate start, rest window, fault |
+| Load (per knee) | k | Steady NTC (deg C) | Firmware T_est, steady (deg C) | Torque cap at the upper torque (N.m) | Thresholds reached at the upper torque |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Two-leg hold, no spring (1.65 to 1.71 N.m) | 1.0 | 77 to 79 | 90 to 94 | 2.15 | derate start |
+| Two-leg hold, no spring (1.65 to 1.71 N.m) | 1.5 | 89 to 92 | 102 to 106 | 2.00 | derate start, rest window |
+| Two-leg hold, no spring (1.65 to 1.71 N.m) | 2.0 | 101 to 105 | 115 to 119 | 2.00 | derate start, rest window, fault |
+| Two-leg hold with the 0.355 N.m stage-1 assist (1.3 to 1.4 N.m) | 1.0 | 66 to 69 | 74 to 79 | 7.00 | none |
+| Two-leg hold with the 0.355 N.m stage-1 assist (1.3 to 1.4 N.m) | 1.5 | 74 to 78 | 83 to 88 | 3.42 | derate start |
+| Two-leg hold with the 0.355 N.m stage-1 assist (1.3 to 1.4 N.m) | 2.0 | 83 to 88 | 91 to 97 | 2.00 | derate start, rest window |
 
 **Headline (conservative law, throttle 80 deg C, start air 40 deg C):**
 
@@ -164,7 +164,7 @@ Copper-loss cross-check at a hold (sourced winding resistance 2.2 ohm, whose con
 - **One-leg hold, 2.8–3.0 N·m:** 2.1–2.8 minutes to 80 °C with 40 °C air (3.3–5.0 minutes with 30 °C air), whatever k is, because the early rise is set by the winding, not the skin. A one-leg hold is a few-minute event for each knee; the firmware has to shift load or sit down within that time. (The steady temperatures printed as ">110" are outside the vendor data, the highest point of which is 101.5 °C: read them as "exceeds", not as a prediction.)
 - **Largest hold that never reaches the throttle** (last table above), for example at an 80 °C throttle and 40 °C air: 1.74 N·m per knee at k = 1.0, 1.44 at k = 1.5, 1.23 at k = 2.0. The two-leg no-spring hold (1.65–1.71) therefore needs k below about 1.04–1.13 (the skin must cost almost nothing); with the assist (1.3–1.4) it needs k below about 1.6–1.8.
 - **Cross-check from resistance and current** (second table of the block): the sourced 2.2 Ω with the vendor's 0.76 A per N·m gives a copper loss of 2.8–5.6 W at 1.71 N·m (the resistance convention is unknown, hence the range), which at the vendor-test thermal resistance of about 3.9–4.9 K/W is a 12–28 K rise (plus up to 1 W of driver standby). The optimistic model (no moving-loss term, 31 K at 1.71 N·m) sits just above the top of that range and the conservative law (39 K) above that, so the conservative law is the safe side.
-- **Against the firmware job's model (comparison block above):** its constants (winding = NTC + 25 K × (I / 1.9 A)², derate from 70 °C, rest window at 85 °C, fault 95 °C, all [none]-tagged there) reach the rest-window threshold in a steady two-leg hold **without the spring** even at k = 1.0 (winding estimate 92–95 °C), and the fault threshold at k ≥ 1.5. With the stage-1 assist the same constants stay below the rest window at k = 1.0 (75–79 °C) and reach it at k = 1.5 (84–89 °C). The torque floor of 2.0 N·m stays above the 1.65–1.71 N·m hold, so the stance does not sag while derating. The 25 K and 60 s of that model have no source; the vendor curves give a fast time constant of 1.2 min (70 s) and a slow one of 13 min, so a 60 s single time constant misses the slow part that dominates a long hold. These are inputs for the firmware job (JAD-51), not edits.
+- **Against the firmware job's model (comparison block above, refreshed for c5599b7):** the firmware now reads the sensor directly and takes its dT (22.8 K at the rated 1.9 A, time constant 70.5 s) from the fast part of this document's fit; rest window at an NTC of 80 °C (ends at 70 °C after at least 60 s), fault at an NTC of 95 °C, torque derate on T_est = NTC + dT (peak torque to 80 °C, the rated 2.5 N·m at 90 °C, the 2.0 N·m floor at 95 °C). In a steady two-leg hold **without the spring** at k = 1.0 the NTC settles at 77–79 °C (just under the rest window), T_est at 90–94 °C, and the cap falls to about 2.15 N·m, still above the 1.65–1.71 N·m hold, so the stance does not sag; at k = 1.5 the NTC passes 80 °C and the rest window opens; at k = 2.0 it passes the 95 °C fault. With the stage-1 assist (1.3–1.4 N·m) nothing trips at k = 1.0, the derate starts at k = 1.5 (cap 3.4 N·m) and the rest window opens at k = 2.0. The torque floor of 2.0 N·m stays above the no-spring hold. The earlier 25 K and 60 s of the old model, with no source, are gone; the new ones are derived from the vendor curves. With the skin factor of section 7 (3.3 central) every row would sit at or beyond the k = 2.0 row. These are inputs for the firmware job (JAD-51), not edits.
 - **Validation:** the model reproduces the vendor's time to 80 °C within 16 % (2.0 N·m: 43 against 51.5 minutes; 2.5 N·m: 7.2 against 8.2; 3.0 N·m: 2.9 against 3.0), always on the fast side.
 
 Limits of this estimate: one lumped node pair, linear in loss power (winding resistance rising with temperature is inside the fitted curves only); the sensor position and test mount are unknown; the skin factor k and the in-skin air temperature are assumptions; the 7 N·m / 5 A peak is not a thermal figure; the numbers are for a single knee with no heat flow to or from the frame, the other joints or the PCM.
@@ -190,10 +190,88 @@ Limits of this estimate: one lumped node pair, linear in loss power (winding res
 - Skin factor k = 1.0 to 2.0 and in-skin air 30–50 °C are labeled assumptions; the one-leg hold budget and the sustained caps move with them.
 - Did not change the stage-1 spring or the firmware; this document only quantifies the flag.
 
-**Needs Craig's OK (design flag found while writing this):** the skin surface cap is 41 °C (`docs/SYSTEMS_SPEC.md` section 2, from `PHASE0.md`), but the knee housing under the skin is estimated at 74–79 °C in a steady two-leg hold and passes 80 °C in minutes in a one-leg hold. The outside skin temperature depends on a skin conductivity and thickness that are not sourced, so it cannot be estimated here and the 41 °C cap is **not shown to be met**. Conservative option taken: nothing changed and the cap is listed as unverified; the skin-surface thermocouple is added to bench K1 below. Craig decides whether the cap applies over the knees (then the throttle would drop far below 80 °C and the hold budget with it) or only to the torso and arm surfaces a person touches. Otherwise nothing needs his OK: the throttle value and the one-leg hold budget are firmware parameters that the firmware job takes from section 4; if Craig wants a different placeholder than 80 °C he can say so.
+**Decided (Craig, 2026-12-10 12:10 AM PT): the 41 °C skin cap applies over the knees.** The fix, the numbers and the firmware thresholds are in section 7; the skin factor k of 1.0–2.0 used in sections 3 and 4 is too low for the knee as drawn (section 7 computes 3.3 as the central value), so read the sections 3–4 times to 80 °C as optimistic for the skin-on case.
 
 ## 6. For the fabricator (not Craig's items)
 
 - **Bench test K1 (new, not yet in `docs/BENCH_PROCEDURES.md`):** fit one AK45-10 in a sample of the real skin and frame pocket, log the driver's motor temperature over CAN at 1.7 N·m and at 2.9 N·m holding torque from a 30 °C soak, with a thermocouple on the housing, one on the air inside the skin and one on the outside skin surface (against the 41 °C cap), until the reading is flat or 90 °C; fit k and the time constants from it.
 - Read the driver's configured over-temperature thresholds with the CubeMars upper computer (the user manual shows the fields as screens, not as numbers) and record them here; no vendor contact is needed or made.
 - Confirm where the NTC sits in the motor (CubeMars does not say).
+
+## 7. Skin surface over the knee against the 41 °C cap (Craig, 2026-12-10 12:10 AM PT; every figure an estimate)
+
+**Decision.** The 41 °C skin cap (`docs/SYSTEMS_SPEC.md` section 2) applies over each AK45-10 knee. The fix must keep the outside of the skin over the knee at or below 41 °C. `bom/knee_skin_thermal.py` (pure Python, imports `bom/ak45_study.py` and `bom/swing_speed_bar.py` read-only) computes the numbers below.
+
+**Model.** A steady-state resistance network per knee: NTC, housing, 0.25 mm air clearance, the printed resin cup wall (`docs/AK45_DEEP_KNEE_PROPOSAL.md` section 3: bore Ø53.5, wall 3.4–6.6 mm), the 3 mm Dragon Skin 10 skin (`docs/SPEC_SHEET.md`), and the outside air. Heat is `P = 1 W + a x torque^2` (the 1 W is the driver standby limit, sourced; a = 1.02 / 2.05 / 2.72 W per N·m²: the 2.2 Ω as line-to-line, as phase (the `ak45_power` convention of the AK45 study), and the upper value from the curve fit of section 3). **Sourced:** AK45-10 size and winding data (CubeMars page), silicone rubber about 0.2 W/m·K ([Shin-Etsu general-purpose silicone rubber catalogue](https://www.shinetsusilicone-global.com/catalog/pdf/rubber_e.pdf); Smooth-On publishes no thermal conductivity for Dragon Skin 10, its [technical bulletin](https://www.smooth-on.com/tb/files/DRAGON_SKIN_SERIES_TB.pdf) has none), air 0.026 W/m·K (textbook). **Assumptions, with the range tried:** outside heat transfer coefficient h 6–12 W/m²K (natural convection plus radiation, textbook range, central 9), resin cup conductivity 0.15–0.3 W/m·K (central 0.2; no resin datasheet value is used), skin 2–5 mm and 0.15–0.3 W/m·K, NTC-to-housing resistance 1–3 K/W (central 2), ambient 25 °C (30 °C also run). The skin's conductivity is still unsourced for the product, so it is a range, and the ceiling below hardly depends on it: **the skin can only lose (41 °C − ambient) x h x area, and the area over a knee is 135 cm²**, which is a few watts at 25 °C and about 1.3 W at 30 °C.
+
+
+<!-- SKIN:BEGIN (generated by bom/knee_skin_thermal.py; do not edit by hand) -->
+
+**Network values at the central assumptions** (S; the knee patch is the same at every size): housing area 97.3 cm2, skin patch over the cup 135.4 cm2; clearance resistance 0.99 K/W, resin cup wall 2.29 K/W, skin 1.17 K/W, outside film 8.21 K/W; NTC to housing 2.0 K/W (assumption). Total NTC-to-air 14.7 K/W against the vendor's 3.9-4.9 K/W: **skin factor k = 3.3** (central), not the 1.0-2.0 assumed in sections 2-4.
+
+**A. What the skin can take, by option** (steady state, cap 41 C, ambient 25 C, h 9 W/m2K; P = heat from one knee that holds the skin at the cap; NTC limit = the driver NTC reading at that heat; central assumptions)
+
+| Option | S | HD-S | M | HD-M | L | HD |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B0 skin directly over the resin cup (as drawn): P at the cap (W) | 1.95 | 1.95 | 1.95 | 1.95 | 1.95 | 1.95 |
+| O1 skin stood off 8 mm (air gap, bigger envelope): P at the cap (W) | 2.56 | 2.56 | 2.56 | 2.56 | 2.56 | 2.56 |
+| O2 aluminium rear plate + 0.5 mm thigh sleeve (50 % of the thigh available): P at the cap (W) | 2.77 | 3.03 | 3.01 | 3.16 | 3.11 | 3.21 |
+| O1 + O2 (the air gap does not add to the plate): P at the cap (W) | 2.36 | 2.62 | 2.60 | 2.74 | 2.70 | 2.80 |
+| O3 two 3 cm2 mesh vents (+1.0 W, bounded) on B0: P at the cap (W) | 2.95 | 2.95 | 2.95 | 2.95 | 2.95 | 2.95 |
+| O2 + O3: P at the cap (W) | 3.77 | 4.03 | 4.01 | 4.16 | 4.11 | 4.21 |
+| B0: NTC reading at the cap (C) | 53.6 | 53.6 | 53.6 | 53.6 | 53.6 | 53.6 |
+| O2: NTC reading at the cap (C) | 49.6 | 50.3 | 50.2 | 50.6 | 50.5 | 50.8 |
+| Largest steady hold the skin allows, B0 (N.m; P = 1 W + 2.05 tau2) | 0.68 | 0.68 | 0.68 | 0.68 | 0.68 | 0.68 |
+| Largest steady hold the skin allows, O2 + O3 (N.m) | 1.16 | 1.22 | 1.21 | 1.24 | 1.23 | 1.25 |
+
+**B. How far the unsourced inputs move it (B0, grid over h 6-12 W/m2K, skin 2-5 mm and 0.15-0.3 W/m.K, cup 3.4-6.6 mm and 0.15-0.3 W/m.K, NTC-to-housing 1-3 K/W)**
+
+| Quantity | Lowest | Central | Highest |
+| :--- | ---: | ---: | ---: |
+| P at the cap, ambient 25 C (W) | 1.18 | 1.95 | 2.95 |
+| P at the cap, ambient 30 C (W) | 0.81 | 1.34 | 2.03 |
+| NTC reading at the cap, ambient 25 C (C) | 45.3 | 53.6 | 71.3 |
+| NTC reading at the cap, ambient 30 C (C) | 43.9 | 49.6 | 61.8 |
+| O2 (size S): P at the cap, ambient 25 C (W) | 1.87 | 2.77 | 3.95 |
+| O2 (size S): NTC reading at the cap, ambient 25 C (C) | 44.1 | 49.6 | 60.5 |
+| Ambient at which standby (1 W) alone reaches the cap, h 9 (C) | | 32.8 | |
+
+**C. The heat of a hold and the skin temperature it gives** (B0, central network, ambient 25 C; P = 1 W + a tau2 with a = 1.02 / 2.05 / 2.72 W per N.m2; Craig's design holds, shifted by the stage-1 assist TA at the stance flexion)
+
+| Stage-1 assist TA (N.m) | Hold, two-leg (N.m) | P low / central / high (W) | Skin surface, central / high (C) | NTC at the hold, central (C) | AK45-10 ratio to the raised bar at 21.0 V (S / HD-S / M / HD-M / L / HD) | at 22.2 V |
+| :--- | ---: | ---: | ---: | ---: | :--- | :--- |
+| 0.355 (now) | 1.35 | 2.86 / 4.74 / 5.96 | 63.9 / 73.9 | 94.4 | 0.967 / 0.999 / 1.031 / 1.059 / 1.090 / 1.088 | 1.026 / 1.060 / 1.093 / 1.124 / 1.156 / 1.154 |
+| 0.750 | 0.96 | 1.93 / 2.87 / 3.48 | 48.6 / 53.6 | 67.1 | 0.937 / 0.967 / 0.998 / 1.025 / 1.054 / 1.052 | 0.995 / 1.028 / 1.060 / 1.090 / 1.121 / 1.119 |
+| 1.000 | 0.71 | 1.51 / 2.02 / 2.35 | 41.6 / 44.3 | 54.6 | 0.917 / 0.947 / 0.977 / 1.003 / 1.032 / 1.030 | 0.976 / 1.008 / 1.040 / 1.068 / 1.099 / 1.097 |
+| 1.250 | 0.46 | 1.21 / 1.42 / 1.56 | 36.7 / 37.8 | 45.9 | 0.898 / 0.927 / 0.956 / 0.982 / 1.010 / 1.008 | 0.956 / 0.987 / 1.019 / 1.047 / 1.077 / 1.075 |
+| 1.500 | 0.21 | 1.04 / 1.09 / 1.11 | 33.9 / 34.1 | 40.9 | 0.878 / 0.907 / 0.935 / 0.960 / 0.986 / 0.982 | 0.937 / 0.967 / 0.998 / 1.025 / 1.053 / 1.049 |
+| none (no spring) | 1.68 | 3.88 / 6.79 / 8.68 | 80.7 / 96.2 | 124.5 | | |
+
+<!-- SKIN:END -->
+
+**Reading the tables.**
+1. **As drawn (skin directly over the resin cup), the cap is exceeded at every hold.** The skin can take 1.95 W per knee at 25 °C (1.18–2.95 W over the assumption grid; 0.81–2.03 W at 30 °C). The two-leg hold with the present 0.355 N·m assist (1.35 N·m, 4.7 W) puts the skin surface at about 64 °C (74 °C with the high loss figure), the no-spring hold at about 81 °C. Standby alone reaches the cap at about 33 °C ambient. The central skin factor is **3.3** (NTC to air 14.7 K/W against the vendor's 3.9–4.9 K/W free-air figure), not 1–2: with it the steady NTC in the 1.35 N·m hold is about 94 °C, which is above the 80 °C placeholder of sections 3–4. The slow thermal time constant under the skin is about 50 min (housing 262 g at an assumed 0.8 J/g·K times 14.7 K/W), so a one-leg hold of 2–3 minutes (18–24 W) moves the skin surface very little; the sustained holds are what break the cap.
+2. **The options compared** (table A, central values): standing the skin off the housing by 8 mm (O1) gives +31 % (2.56 W) by making a larger envelope, not by insulating; an insulating spacer alone does not help the cap because every watt still leaves through the skin over the knee (the housing just runs hotter); an aluminium rear plate on the housing's 4 x M2.5 face plus a 0.5 mm aluminium sleeve over the thigh (O2) gives +42–65 % (2.77–3.21 W; the shank is not credited because the heat would have to cross the actuator's output bearing, whose conductance is unknown) for about 50 g per knee at S and 65–68 g at L and HD (3 mm Ø53 plate 17.9 g plus sleeve 32–50 g, 6061; no price sourced); two 3 cm² mesh vents (O3) remove at most about 1 W (natural draft, estimate) and put a mesh over a housing that is at 50 °C or more; O1 on top of O2 is worse than O2 alone (2.4–2.8 W) because it chokes the knee-patch path. **No passive option raises the ceiling above about 4 W per knee (O2 + O3).**
+3. **The lever that works is a smaller holding torque.** Heat goes with the square of the torque, and the stage-1 spring carries the rest of the stance hold. Table C: raising the stage-1 assist at the stance flexion from 0.355 to **1.25 N·m** cuts the two-leg hold from 1.35 to about 0.46 N·m and the heat from 4.7 to 1.4 W; the skin then sits at **36.7 °C (37.8 °C with the high loss figure) at 25 °C ambient**. At 1.00 N·m it is 41.6 °C (44.3 °C): over. At 1.50 N·m 33.9 °C. The 1.25 N·m value is the one `docs/AK45_DEEP_KNEE_PROPOSAL.md` already proposes for other reasons.
+4. **The price is knee speed.** The stiffer spring raises the swing load. Against the raised bar (`docs/GAIT_GAP_PROPOSAL.md` section 2.1.2) the AK45-10 at 22.2 V falls from meeting all six sizes to missing **S (0.956) and HD-S (0.987)** at 1.25 N·m, and at 21.0 V it misses S, HD-S, M (0.956) and HD-M (0.982) (table C, ratios per size). At 1.00 N·m only S (0.976) misses at 22.2 V, but the skin is over the cap. The thermal cap and the speed bar cannot both be met at S and HD-S with the stage-1 spring alone: **Craig's call** (below).
+5. **Ambient.** At 30 °C the cap leaves 0.8–2.0 W per knee as drawn; the 1.25 N·m hold (1.2–1.6 W) then needs the O2 plate and sleeve (about +0.8–1.2 W) to stay at the cap. Above about 33 °C ambient even an idle knee exceeds it. **The cap cannot be shown to hold in a hot room by any knee-level fix.**
+
+**Jade's call for Craig's review (the conservative combination).**
+1. **Stage-1 assist 1.25 N·m at the stance flexion** (for the AK45 knee-block job; no CAD edited here). It is the main fix: 4.7 W down to 1.4 W per knee.
+2. **Aluminium rear plate on the housing's rear face plus a 0.5 mm aluminium thigh sleeve (O2)** as the headroom (+0.8–1.2 W per knee, about 100 g per robot at S, 130–136 g at L and HD, mass only; the budget headroom is 10 kg or more). Not vents, not a spacer or air gap.
+3. **Throttle on the NTC at the cap value, not at 80 °C** (next paragraph).
+4. Keep the skin 3 mm; do not thicken it over the knee (a thicker skin lowers neither the heat nor the ceiling).
+
+**Firmware thresholds that meet the cap (documented for the firmware job, which owns `firmware/`; no firmware file was edited).** The NTC reading at which the skin surface reaches 41 °C is **45.3 °C in the least favourable corner of the grid at 25 °C ambient (43.9 °C at 30 °C) and 53.6 °C at the central assumptions** (49.6 °C and 44.1 °C with the plate and sleeve). So: **tier 1, derate start / request the rest window: NTC 45 °C; tier 2, stop holding load on that leg (sit, or share load): NTC 50 °C.** The 70 / 85 / 90 / 95 °C thresholds of the firmware's winding model stay as the motor protection above these. Notes: (a) the tier-1 action must **not cut the holding torque** (the knee would collapse); it requests the rest or sit-down. (b) At the 1.25 N·m hold the central NTC is 45.9 °C: the first tier will trip in a standing hold under the central assumptions, which is the model telling Craig the margin is thin; bench K1 settles the real values. (c) The skin lags the NTC by minutes, so an NTC threshold is conservative in transients. (d) The firmware's rest window (NTC 80 °C, c5599b7) and its torque derate (T_est from 80 °C) sit well above these tiers, so they stay as the motor protection; the two tiers are a new, lower layer for the skin. The 2.0 N·m floor does not conflict (the stiffer stage-1 spring brings the hold to about 0.5 N·m).
+
+**Needs Craig's OK (hard call; conservative option kept).**
+- **The cap against the speed bar at S and HD-S.** Stiffening the stage-1 assist to 1.25 N·m is what meets the 41 °C cap, and it makes the AK45-10 miss the raised speed bar at S and HD-S at 22.2 V (0.956 and 0.987) and at four sizes at 21.0 V. The conservative option (taken): **keep 1.25 N·m and accept the speed miss at S and HD-S**, because a skin above the cap is a burn hazard and a speed shortfall of 1.3–4.4 % is not. If Craig prefers the bar, the alternative is 1.00 N·m with the skin at 41.6–44.3 °C at 25 °C ambient (cap missed).
+
+**Bench steps (new; not yet in `docs/BENCH_PROCEDURES.md`; for the fabricator).**
+- **K1 (extended):** one AK45-10 in a real cup and a skin sample at the real thickness; thermocouples on the housing, the in-skin air, the outside skin surface (several points: over the end, the side, near the seam) and the room; driver NTC logged over CAN. Hold 1.7 and 0.5 N·m from a 25 °C soak until flat or until the skin surface reaches 41 °C, whichever first (stop at 41 °C). Fit the skin factor k and the three resistances; record the NTC reading at which the skin surface reaches 41 °C. **Pass:** skin surface at most 41 °C at the 0.5 N·m hold at 25 °C ambient, and the measured NTC value at 41 °C within 5 K of the firmware's tier 1.
+- **K2:** repeat K1 at 30 °C room (a warm room or a heated enclosure) with the O2 plate and sleeve fitted and not fitted; the difference is the plate's real worth against the 0.8–1.2 W estimate.
+- **K3 (conductivity, ahead of K1):** measure the cast Dragon Skin 10 sample's thermal conductivity (heat flux and temperature drop across a 3 mm slab) to replace the 0.2 W/m·K generic value.
+- **K4:** one-leg hold, 2.9 N·m, 3 minutes, from a warm soak: skin surface at most 41 °C at the end and 10 minutes later.
+- **K5:** log the pack and room temperature of a real 30 minute scene with both knees under the skin; the cap must hold at the end.
+
+**For the fabricator (not Craig's items).** The 3 mm 6061 rear plate and 0.5 mm sleeve for the O2 option (mass above; no price sourced, so it is not in `docs/BOM.md`), the bench steps K1–K5, and the NTC location question of section 6.
