@@ -7,7 +7,7 @@ Five tables:
 - **A. Fixed in this sweep** (stale text or a contradiction with a clear source of truth; each fix is a Jade's call for Craig's review, logged in `docs/DECISIONS.md`).
 - **B. Owned by a running job** (left alone here).
 - **C. For the fabricator** (ordering, stock, vendor data, part picks, bench tests; never Craig's).
-- **D. Needs Craig** (a real design choice, with options and the recommended conservative pick): none open since 2:53 AM PT.
+- **D. Needs Craig** (a real design choice, with options and the recommended conservative pick): D6-D8 open since about 6:45 AM PT 2026-12-10 (the ankle redesign study).
 - **E. Resolved by Craig** (the five D items at 2:53 AM PT and two joint-stop items at 2:55 AM PT; each applied and logged in `docs/DECISIONS.md`).
 
 ## A. Fixed in this sweep
@@ -63,11 +63,14 @@ Five tables:
 
 ## D. Needs Craig (design choices only)
 
-**N Jade's calls awaiting review: none.** Craig approved all earlier "Jade's call for Craig's review" items (81 paragraphs in 60 entries) at 4:05 AM PT; the list by date and title is the last entry of `docs/DECISIONS.md` ("Craig approved all earlier ..."). New ones start a new batch. Not blocking, for his eye: the arm-swing frequency now scales with size (A12) and the tier gate wording (A13).
+**Jade's calls awaiting review (added 2026-12-10 about 6:45 AM PT):** the elbow class STS3250 (E21), the reach-bar rounding to 0.1 mm (E22), the 88.5° vertical FOV assumption (E23), the ankle study's 1.2 × torque target and the elbow's 1.5 × continuous target; see the 5:42 AM PT entry of `docs/DECISIONS.md`. Earlier: Craig approved all earlier "Jade's call for Craig's review" items (81 paragraphs in 60 entries) at 4:05 AM PT; the list by date and title is the last entry of `docs/DECISIONS.md` ("Craig approved all earlier ..."). New ones start a new batch. Not blocking, for his eye: the arm-swing frequency now scales with size (A12) and the tier gate wording (A13).
 
 | # | Question | Options (numbers from the document named) | Recommended conservative pick |
 | :--- | :--- | :--- | :--- |
 | (none) | All five items of this table were resolved by Craig at 2:53 AM PT 2026-12-10 ("do all the bracket fixes"); see section E. | | |
+| D6 | Ankle pitch torque (Craig 5:42 AM PT opened the ankle design; `docs/ANKLE_REDESIGN_STUDY.md` pick 1, added 2026-12-10 about 6:45 AM PT) | (a) 2.5:1 stage on pitch at all six sizes; (b) XM540-W270-T class direct; (c) stage at HD-M, L, HD only; (d) stock ankle and a lower slow-walk bar. Stock lifts the heel in single support at no size (0.50-0.81 of the need) | **[(a) stage on pitch, all six sizes, roll stays direct]** |
+| D7 | HD margin with the stage (study pick 2) | (a) accept 1.17 x against the 1.20 target; (b) a higher ratio at HD (gears TBD) | **[(a), bench A1 measures the stage efficiency]** |
+| D8 | Dorsiflexion stop (study pick 3) | (a) 25°; (b) 30° (plate top +3.25 mm, crossbar +0.0-1.3 mm); (c) 32.5° (static 90° squat) | **[(b) 30° contact, 28° soft, all sizes]** |
 
 ## E. Resolved by Craig (moved here from D)
 
@@ -90,3 +93,12 @@ All applied in the commits of the last column; the DECISIONS entry is "Craig's f
 | E13 | Later-phase articulation (hip 120°, head ±80°, neck bend ±30°, swiveling ankle, knee twist ±15°, finger splay, spine bend, spine rotation, shoulder girdle, masculine and feminine variants) | **Approved and parked, no design work yet** (Craig, 4:05 AM PT). Ranking is in the entry. | `docs/DECISIONS.md` 4:05 AM PT entry |
 | E14 | Leftover backlog items 39, 131, 132, 134, 141, 145 | **Closed** (Craig, 3:45 AM PT approval; conservative picks). Still-stale generators listed in the DECISIONS entry "The six leftover backlog items closed" (section B-style, owned by other jobs). | `docs/DECISIONS.md` 4:15 AM PT entry |
 | E15 | Dance routine (side-step groove, arm waves, head bob, spins later) | **Parked as a later-phase motion goal, no design work yet** (Craig, 5:33 AM PT); starts after Basic walking passes. | `docs/DECISIONS.md` 5:33 AM PT entry |
+| E16 | Ankle design opened (Craig 5:42 AM PT, audit pick 1: more torque, dorsiflexion past 20°) | **Study done, no spec changed:** `docs/ANKLE_REDESIGN_STUDY.md`; the three resulting choices are D6-D8. Assumes the hybrid foot (E24). | `docs/DECISIONS.md` 5:42 AM PT entry |
+| E17 | Hip actuator class (audit pick 2) | **Held until bench-tested** (Craig 5:42 AM PT); the hip roll / pitch continuous torque is a bench item for the fabricator (C6). | same |
+| E18 | Squat depth (audit pick 3) | **Controller first** (Craig 5:42 AM PT): the heels-up squat mode is with the walking-controller job. | same |
+| E19 | Head yaw ±80° (audit pick 7; moves the 65° hard stop) | **Not now, later-phase** (Craig 5:42 AM PT); already on the E13 later-phase articulation list. | same |
+| E20 | Deeper hip reliefs at HD-M and L (`sim/joint_stops.py --design`, audit pick 8) | **Held** (Craig 5:42 AM PT); revisit if hip flexion becomes the limiter. | same |
+| E21 | Elbow actuator (audit pick 4) | **Upgrade** (Craig 5:42 AM PT); class STS3250 (Jade's call for Craig's review, `docs/ELBOW_UPGRADE_STUDY.md`), +39.0 g in `bom/mass_gaps.py`. Follow-ups for their owners: 12 V elbow feed, `firmware/include/servo_map.h` IDs 57/64, the sim model's elbow servo key, the BOM row. | same |
+| E22 | Basic forward-reach bar (audit pick 5) | **What the body reaches now** (Craig 5:42 AM PT): `sim/mujoco/baselines.py` `BASIC_REACH_BAR_M` S 0.0875, HD-S 0.0871, M 0.0943, HD-M 0.0882, L 0.0937, HD 0.0887 m; the human 0.424 m × H / 1740 is the later-tier goal. `sim/mujoco/dcm_basic.py`, `sim/mujoco/reach_bound.py` and the walking results still compute the old bar (walking job's files). | same |
+| E23 | Vision camera FOV (audit pick 6) | **At least 120° horizontal** (Craig 5:42 AM PT); `docs/HEAD_DESIGN.md` section 4, `docs/SYSTEMS_SPEC.md` section 6; part for the fabricator. | same |
+| E24 | Skeletal foot (the earlier "passive toe hinge if rigid plate" flag) | **Hybrid foot** (Craig 5:53 / 5:54 AM PT): curved carbon leaf-spring keel, wide forefoot for lateral balance, passive windlass toe joint (plantar cable tightens as the toes dorsiflex at push-off), inside a silicone doll-like foot skin anchored at the heel, midfoot and toes. Skin thickness and mass TBD; keel material, layup and cable part for the fabricator. | same |

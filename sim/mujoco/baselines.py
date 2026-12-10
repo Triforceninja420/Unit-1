@@ -48,6 +48,22 @@ BASIC = {
 }
 
 
+# Basic forward-reach bar per size (Craig, 2026-12-10 5:42 AM PT, audit pick 5: "What the body reaches now"). The Basic pass/fail
+# reach bar is the reach the current body reaches under the Basic test's 45 deg tilt rule, per size, from the whole-body audit
+# (docs/BODY_AUDIT.md Part 3 "static bound (45 deg tilt)", sim/mujoco/reach_bound.json tilt_limit_45, lean 42.5 deg), rounded to
+# 0.1 mm. ESTIMATES (statics, mid mass). The human functional reach (0.424 m x H / 1740, Duncan et al. 1990) stays the
+# later-tier goal and is still reported for information: BASIC["forward_reach"]["value"] is unchanged.
+BASIC_REACH_BAR_M = {"S": 0.0875, "HD-S": 0.0871, "M": 0.0943, "HD-M": 0.0882, "L": 0.0937, "HD": 0.0887}
+BASIC_REACH_BAR_SOURCE = ("Craig 2026-12-10 5:42 AM PT (audit pick 5): Basic reach bar = what the body reaches now; values = "
+                          "sim/mujoco/reach_bound.json tilt_limit_45 per size (docs/BODY_AUDIT.md Part 3), rounded to 0.1 mm")
+REACH_HUMAN_GOAL_M = 0.424      # later-tier goal, scaled by H / 1740 at report time
+
+
+def basic_reach_bar_m(size):
+    """Basic-tier forward-reach pass/fail bar for one size, m (Craig 5:42 AM PT). The human value x H / 1740 is the later-tier goal."""
+    return BASIC_REACH_BAR_M[size]
+
+
 # Intermediate and Challenging tiers (added 2026-12-10; the movement lists are Jade's calls for Craig's review). Scaling at
 # report time follows basic_report.py: lengths x k, speeds and times x sqrt(k), angles unchanged, torque per kg x k.
 INTERMEDIATE = {

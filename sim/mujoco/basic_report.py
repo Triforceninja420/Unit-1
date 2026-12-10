@@ -7,7 +7,7 @@ import json
 import math
 import os
 
-from baselines import BASIC
+from baselines import BASIC, basic_reach_bar_m
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 H_HUMAN_MM = 1740.0
@@ -56,7 +56,10 @@ def main(src="basic_results.json"):
     tr_ok = row("Turn in place 90°", "duration", tdur if done else 99.0, BASIC["turn_in_place_90"]["value"], T, False, "s",
                 f"achieved {t['achieved_yaw_deg']:.0f}° then fell" if t["fell"] else f"{t['achieved_yaw_deg']:.0f}°")
     f = r["forward_reach"]
-    fr_ok = row("Forward reach", "reach distance", f["reach_m"], BASIC["forward_reach"]["value"], L, True, "m", f"hip flexion {f['hip_flex_deg']:.0f}°")
+    # Basic reach bar = what the body reaches now, per size (Craig 5:42 AM PT 2026-12-10, baselines.BASIC_REACH_BAR_M); the human
+    # 0.424 m x k is the later-tier goal and stays in the note
+    fr_ok = row("Forward reach", "reach distance", f["reach_m"], basic_reach_bar_m(r["size"]), 1.0, True, "m",
+                f"hip flexion {f['hip_flex_deg']:.0f}°; bar = body reach now (Craig 5:42 AM PT); human goal {BASIC['forward_reach']['value'] * L:.3f} m")
     a = r["arm_swing"]
     best = max((v for v in a.values() if not v["fell"]), key=lambda v: v["p2p_deg"], default=None)
     if best is None:
