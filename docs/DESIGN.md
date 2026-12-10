@@ -7,7 +7,7 @@ Date: 2026-09-15 (updated 2026-12-09: extremities, toe drive, rails, aesthetic w
 ## 1. Core architecture
 
 - Heterogeneous modules: Frame / Plates / Voice (optional)
-- Servo rails: 6.0–7.4 V regulated (STS3215 operating range; a full 2S pack at 8.4 V goes through a regulator), separate regulated 12.0 V (STS3250 shoulders, knees pending sim), separate regulated 6.0 V (STS3032 extremities). Each fused, all cut by the hardware E-stop. Logic 5 V / 3.3 V. Never mains in the pelvis
+- Servo rails: two (Craig-decided, t319u): 12 V class (DYNAMIXEL MX-64 and XL430 on hips, shoulders and knees; ST-3215-C018 ankles, worst case ≤ 12.0 V) and regulated 6.0 V (STS3032 extremities and head, STS3215 elbows), from a 4S or larger LiPo. Each fused, all cut by the hardware E-stop. Logic 5 V / 3.3 V. Never mains in the pelvis
 - 4-state machine: Idle → Stand → Shuffle → Halt (+ Fault)
 - Safe-reserve: if pack voltage sags, gait freezes in a squat/lock, voice can stay
 - E-stop cuts servo enable. Hardware, not an app button
@@ -15,9 +15,9 @@ Date: 2026-09-15 (updated 2026-12-09: extremities, toe drive, rails, aesthetic w
 - Articulated toes and fingers required on the bare frame for full range and rubber-doll / Terminator-style skinning
 - Extremity lock (2026-12-09): 5 toes per foot (big toe + 4), one pivot and one actuator each; thumb + 4 fingers per hand, fingers MCP/PIP/DIP, thumb CMC/MCP/IP, one actuator per joint. Frame DoF 12 → 52. Toes tendon-driven from the shin; extremity servo STS3032. Budget in `SCALE.md`
 - Arms (locked 2026-12-09): 7 DoF per arm (3 shoulder, elbow, forearm roll, 2 wrist) → 66 frame DoF, 67 with head yaw. Finger servos in a torso pack, tendons in Bowden sheaths. See `SCALE.md`
-- V1 aesthetic: bare exposed-frame endoskeleton (T-800-style brief). Style reference only, original geometry. Removable elastomer skin is a later add-on, not V1
+- Aesthetic: bare exposed-frame endoskeleton (T-800-style brief). Style reference only, original geometry. Skin-on is the fully operational condition (Craig-decided, t319u); the frame must still pass full range bare
 
-This is the project anyone builds if they want a bare, exposed-frame humanoid endoskeleton in the shop that can later take a flexible skin.
+This is the project anyone builds if they want a bare, exposed-frame humanoid endoskeleton in the shop that wears a flexible skin.
 
 ## 2. Version ladder
 
@@ -42,7 +42,7 @@ Not this repo. Not closed-loop parkour. Not DittoBot programmable matter.
 | Item | Locked value |
 | :--- | :--- |
 | Height | 160–168 cm (coupon) / 450–600 mm (active) |
-| Mass limit | 8–14 kg (coupon); ≤ 15 kg (about 33.1 lb) at active scale (Craig, 2026-12-09, t320u; was 3.5 kg earlier the same day, before that 1.2–1.8 kg). A cap, not an estimate; frame and servos alone are estimated at 3.24–3.68 kg (`SCALE.md`) |
+| Mass limit | 8–14 kg (coupon); ≤ 15 kg (about 33.1 lb) at active scale (Craig, 2026-12-09, t320u; was 3.5 kg earlier the same day, before that 1.2–1.8 kg). A cap, not an estimate; frame and servos alone are estimated at 4.45–4.90 kg and the full skin-on estimate at 6.63–8.55 kg (`SCALE.md`, `SYSTEMS_SPEC.md`) |
 | Walk | Open-loop hobby-servo gait on Frame / light plates only |
 | Extremities | 5 toes per foot + thumb and 4 fingers per hand (MCP/PIP/DIP; thumb CMC/MCP/IP), one actuator per joint |
 | Frame DoF (active scale) | 66 = 12 legs + 10 toes + 30 fingers + 14 arms; 67 with head yaw. Arithmetic in `SCALE.md` |
@@ -52,7 +52,7 @@ Not this repo. Not closed-loop parkour. Not DittoBot programmable matter.
 | Bus | Fused servo rail + GFCI on wall chargers |
 | Brain default | Local MCU. Cloud optional and off |
 | Likeness | Style homage only. No official marks |
-| Skin target | Flexible elastomer / TPE (rubber doll / Terminator-style) over bare frame. Removable, later add-on, not V1 |
+| Skin target | Flexible elastomer / TPE (rubber doll / Terminator-style) over bare frame. Removable; skin-on is the fully operational condition (t319u); estimated 444–789 g (`SYSTEMS_SPEC.md`) |
 | V1 aesthetic | Bare exposed-frame endoskeleton (T-800-style brief); style reference only |
 
 ## 4. Optional stacks (not the kit)
