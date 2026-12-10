@@ -37,3 +37,13 @@ def test_selected_set_overfills_every_torso():
 def test_com_drop_m():
     c = P.com_shift("M", P.core("M")["h"])
     assert 3.0 < c["dz"] < 3.6
+
+
+def test_bms_fit_options_is_a_proposal():
+    txt = open(os.path.join(ROOT, "docs", "BMS_FIT_OPTIONS.md"), encoding="utf-8").read()
+    assert "needs Craig's OK" in txt and "no BOM change" in txt
+    # option A board (95 x 65 x 9 mm) stands on edge in the free slot of every bay (cad/pelvis_bay.scad layout)
+    for n in ("S", "M", "L"):
+        W, D = P.footprint(n)
+        used = 1 + 44 + 2 + 12.1 + 2 + 12.1 if n in V.PELVIS_AT else 1 + 93
+        assert W - used - 1 > 9.0 and D >= 65 and P.core(n)["h"] - 6 >= 95
