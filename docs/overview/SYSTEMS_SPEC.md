@@ -304,14 +304,14 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 
 **Per-size mass, skin on (estimate, kg)**
 
-| Size | Low | High | Headroom to 27.2 kg (60 lb) at the high end | Published before this change |
+| Size | Low | High | Headroom to 40.82 kg (90 lb) at the high end | Published before this change |
 | :--- | :--- | :--- | :--- | :--- |
-| S | 12.23 | 14.23 | +12.97 | 8.55 to 10.21 |
-| M | 13.30 | 15.47 | +11.73 | 9.53 to 11.44 |
-| L | 14.75 | 17.12 | +10.08 | 10.75 to 12.94 |
-| HD | 15.98 | 18.47 | +8.73 | 11.78 to 14.19 |
-| HD-S | 13.68 | 15.83 | +11.37 | new size, never published |
-| HD-M | 15.32 | 17.70 | +9.50 | new size, never published |
+| S | 12.23 | 14.23 | +26.59 | 8.55 to 10.21 |
+| M | 13.30 | 15.47 | +25.35 | 9.53 to 11.44 |
+| L | 14.75 | 17.12 | +23.70 | 10.75 to 12.94 |
+| HD | 15.98 | 18.47 | +22.35 | 11.78 to 14.19 |
+| HD-S | 13.68 | 15.83 | +24.99 | new size, never published |
+| HD-M | 15.32 | 17.70 | +23.12 | new size, never published |
 
 **From the published figure to the final one (low to high, kg)**
 
@@ -359,7 +359,7 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | Rear pod: pod shell (estimate 150-300 g, resin/skin class; part not designed) | 150 | 300 |
 | Rear pod: controlled-stop electronics (comparator, watchdog, ideal diode, bank fuse, discharge resistors, indicator; GUESS) | 100 | 300 |
 
-**Mass-trim options not applied, saving at HD (g, low to high; not needed under the 27.2 kg cap)**
+**Mass-trim options not applied, saving at HD (g, low to high; not needed under the 40.82 kg cap)**
 
 | Option | Saving |
 | :--- | :--- |

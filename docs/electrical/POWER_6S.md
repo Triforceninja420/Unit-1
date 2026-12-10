@@ -42,7 +42,7 @@ HD-S and HD-M use the cases of the heavier neighbouring size (M and L), which is
 | Pelvis core-set height (75 % packing, 6 mm floor) vs the 139.1 mm torso | 136.7 mm (2.4 spare) | **123.1 mm** | **fits, 16.0 mm spare** |
 | TinyBMS slot beside the pack (9 mm board) | 17.25 mm, 8.25 spare | 22.60 mm, 13.60 spare | fits |
 | Core-set mass (with the TinyBMS) | 1,349 g | 1,199 g | |
-| Skin-on mass, kg, vs the 27.2 kg cap (pack change only) | 11.95–13.78 | **11.80–13.63** | headroom 13.57–15.40 kg |
+| Skin-on mass, kg, vs the 40.82 kg cap (pack change only) | 11.95–13.78 | **11.80–13.63** | headroom 27.19–29.02 kg |
 | Energy | 10 Ah, 144 Wh at 14.4 V | 5.0 Ah, **108 Wh** at 21.6 V (105 Wh at the 4,850 mAh minimum) | 0.75 × |
 | Standing runtime (linear in energy, same load; ESTIMATE) | 111–128 min | **83–96 min** | the PCM hold (44–47 min) is still the shorter limit |
 | Voltage window | 12.0–16.8 V | **25.2 V full to the 18.0 V BMS cut** (3.0 V/cell; cell floor 15.0 V) | inside the AK48-2405-2D-A2's 15–28 V: 2.8 V margin at full, 3.0 V at the cut |
@@ -93,16 +93,16 @@ HD-S and HD-M use the cases of the heavier neighbouring size (M and L), which is
 | c. S torso 13.1 mm taller: just fits, no margin (S proportions change; CAD and sim follow) | 142.4 vs 142.4 mm | **+0.0 mm** |
 | d. pack in the rear pod (about 228 cm3 plus mount and 450 g at the back; pod volume TBD), rest of the core set in the pelvis | 106.0 vs 129.3 mm | **+23.3 mm** |
 
-**Mass against the 27.2 kg cap (power-system changes only; the AK45-10 knee mass is added by the knee job)**
+**Mass against the 40.82 kg cap (power-system changes only; the AK45-10 knee mass is added by the knee job)**
 
 | Size | Before 6S (kg) | With the 6S packs, knee feeds and fuses (kg) | Headroom at the high end |
 | :--- | :--- | :--- | :--- |
-| S | 11.01–12.98 | **11.10–13.13** | 14.07 kg |
-| HD-S | 12.34–14.53 | **12.33–14.58** | 12.62 kg |
-| M | 12.02–14.19 | **12.13–14.36** | 12.84 kg |
-| HD-M | 13.79–16.26 | **13.95–16.49** | 10.71 kg |
-| L | 13.39–15.81 | **13.56–16.04** | 11.16 kg |
-| HD | 14.42–17.05 | **14.59–17.29** | 9.91 kg |
+| S | 11.01–12.98 | **11.10–13.13** | 27.69 kg |
+| HD-S | 12.34–14.53 | **12.33–14.58** | 26.24 kg |
+| M | 12.02–14.19 | **12.13–14.36** | 26.46 kg |
+| HD-M | 13.79–16.26 | **13.95–16.49** | 24.33 kg |
+| L | 13.39–15.81 | **13.56–16.04** | 24.78 kg |
+| HD | 14.42–17.05 | **14.59–17.29** | 23.53 kg |
 
 **Converter branches on 6S** (same 12 TDK i6A4W stand-ins; input 18.0–25.2 V inside their 10–53 V; efficiency as section 11 assumes)
 

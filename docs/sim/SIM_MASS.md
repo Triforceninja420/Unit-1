@@ -26,8 +26,8 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Drawn ankle joints on top, g (2 x (drawn parts - the replaced 40 % feet share of the undrawn guess); low end carries the low share) | 607 to 529 | 678 to 533 | 623 to 504 | 696 to 481 | 639 to 467 | 705 to 448 |
 | **Sim total = budget_final() + knee adoption + drawn ankles = final() (ladder steps 11, 12)** | **12.23-14.23** | **13.68-15.83** | **13.30-15.47** | **15.32-17.70** | **14.75-17.12** | **15.98-18.47** |
 | Sim total minus the generic total, kg | 4.98 to 5.63 | 5.42 to 6.02 | 5.33 to 5.99 | 6.05 to 6.65 | 5.94 to 6.61 | 6.14 to 6.72 |
-| Margin to the 27.2 kg cap at the high end, kg | 12.97 | 11.37 | 11.73 | 9.50 | 10.08 | 8.73 |
-| High end as a share of the cap, % | 52.3 | 58.2 | 56.9 | 65.1 | 62.9 | 67.9 |
+| Margin to the 40.82 kg cap at the high end, kg | 26.59 | 24.99 | 25.35 | 23.12 | 23.70 | 22.35 |
+| High end as a share of the cap, % | 34.9 | 38.8 | 37.9 | 43.4 | 41.9 | 45.3 |
 
 **B. Why the generic total is light: the budget corrections, line by line (g, low to high, summing to final() - generic)**
 
@@ -78,9 +78,9 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 
 <!-- sim_mass.py END -->
 
-## Margin to the 27.2 kg cap
+## Margin to the 40.82 kg cap
 
-Every size is under the cap at the high end with the knee block (table A): the thinnest margin is HD at 9.29 kg (65.8 % of the cap). Nothing needs trimming.
+Every size is under the cap at the high end with the knee block (table A): the thinnest margin is HD at 22.35 kg (45.3 % of the cap used). Nothing needs trimming.
 
 ## What the light masses touched (not re-run)
 
