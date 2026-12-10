@@ -145,6 +145,22 @@ def holds(n, ta):
                 one_x=A.AK45["rated"] / one)
 
 
+# Cord, ferrule and crimp rating, N: 2x the 135 deg latched tension, as written in SYSTEMS_SPEC 17.5 and SAFETY 6.3
+# (S 182, HD-S 151, M 222, HD-M 551, L 719, HD 708). The model's own 2 x cord_135 is within 1.5 N (rounding of the inputs).
+CORD_RATING_N = {"S": 182, "HD-S": 151, "M": 222, "HD-M": 551, "L": 719, "HD": 708}
+
+
+def cord_135(n):
+    """Cord tension at 135 deg with the B29 keeper latched, N: stage 1 at 135 deg + stage 2 (5 N preload + rate x travel from engagement).
+    The cord, ferrule and crimp rating is 2x this (SYSTEMS_SPEC 17.5, SAFETY 6.3)."""
+    sp = spring(n, pick_ta(n))
+    e = ENGAGE[n]
+    if e is None:
+        return sp["f135"]
+    k2 = stage2(n, pick_ta(n))[0]
+    return sp["f135"] + 5.0 + (k2 if k2 >= 0.05 else 0.0) * sp["r"] * math.radians(135.0 - e)
+
+
 def spring(n, ta):
     """Stage-1 requirement (cord on the drum; rate 0.2 N/mm kept from the study)."""
     r = CAD[n]["r"]
@@ -411,7 +427,10 @@ def render():
           ["none (no stage 2)" if ENGAGE[n] is None else ("preload only" if k2[n][0] < 0.05 else f(k2[n][0], 1)) for n in ORDER]))
     a(row("Stage 2: travel engagement -> 100 deg release, mm", ["-" if ENGAGE[n] is None else f(sp[n]["r"] * math.radians(100.0 - ENGAGE[n]), 1) for n in ORDER]))
     a(row("Stage 2: working load at 100 deg, N", ["-" if ENGAGE[n] is None else f(5.0 + (k2[n][0] if k2[n][0] >= 0.05 else 0.0) * sp[n]["r"] * math.radians(100.0 - ENGAGE[n]), 1) for n in ORDER]))
-    a(row("Cord: highest tension, stage 1 at 140 deg + stage 2 at 100 deg, N (rate the cord for 2x this)", [f(sp[n]["f140"] + (0.0 if ENGAGE[n] is None else 5.0 + (k2[n][0] if k2[n][0] >= 0.05 else 0.0) * sp[n]["r"] * math.radians(100.0 - ENGAGE[n])), 1) for n in ORDER]))
+    a(row("Cord: tension on the old basis, stage 1 at 140 deg + stage 2 at the 100 deg release point, N (superseded as the rating basis)", [f(sp[n]["f140"] + (0.0 if ENGAGE[n] is None else 5.0 + (k2[n][0] if k2[n][0] >= 0.05 else 0.0) * sp[n]["r"] * math.radians(100.0 - ENGAGE[n])), 1) for n in ORDER]))
+    a(row("Stage 2: working load at 135 deg, latched (5 N + rate x travel from engagement), N", ["-" if ENGAGE[n] is None else f(5.0 + (k2[n][0] if k2[n][0] >= 0.05 else 0.0) * sp[n]["r"] * math.radians(135.0 - ENGAGE[n]), 1) for n in ORDER]))
+    a(row("**Cord: tension at 135 deg with the keeper latched (stage 1 + stage 2), N**", [f"**{f(cord_135(n), 1)}**" for n in ORDER]))
+    a(row("**Cord, ferrule and crimp rating: 2x the 135 deg latched tension (SYSTEMS_SPEC 17.5, SAFETY 6.3), N**", [f"**{CORD_RATING_N[n]}**" for n in ORDER]))
     a("")
     a("**D. Load checks (ESTIMATE; hand calculations)**")
     a("")

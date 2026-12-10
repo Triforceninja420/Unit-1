@@ -145,7 +145,10 @@ two-leg bend.
 | Stage 2: rate at the cord to keep 1.5x on the 7 N.m peak to 90 deg, N/mm (5 N preload) | none (no stage 2) | preload only | 0.6 | 8.4 | 13.6 | 10.7 |
 | Stage 2: travel engagement -> 100 deg release, mm | - | 10.3 | 8.8 | 12.9 | 11.0 | 15.0 |
 | Stage 2: working load at 100 deg, N | - | 5.0 | 10.4 | 113.6 | 154.1 | 164.6 |
-| Cord: highest tension, stage 1 at 140 deg + stage 2 at 100 deg, N (rate the cord for 2x this) | 90.8 | 75.5 | 106.6 | 189.2 | 240.8 | 236.8 |
+| Cord: tension on the old basis, stage 1 at 140 deg + stage 2 at the 100 deg release point, N (superseded as the rating basis) | 90.8 | 75.5 | 106.6 | 189.2 | 240.8 | 236.8 |
+| Stage 2: working load at 135 deg, latched (5 N + rate x travel from engagement), N | - | 5.0 | 15.0 | 200.1 | 272.8 | 281.0 |
+| **Cord: tension at 135 deg with the keeper latched (stage 1 + stage 2), N** | **90.6** | **75.2** | **111.0** | **275.3** | **359.1** | **352.9** |
+| **Cord, ferrule and crimp rating: 2x the 135 deg latched tension (SYSTEMS_SPEC 17.5, SAFETY 6.3), N** | **182** | **151** | **222** | **551** | **719** | **708** |
 
 **D. Load checks (ESTIMATE; hand calculations)**
 
@@ -252,7 +255,7 @@ sit on a seat), never a free deep squat (section 6).
 - **Stage-2 spring (HD-S, M, HD-M, L, HD):** rate, 5 N preload, travel to the 100° release and working load per size in table C
   (since the 12:47 AM PT stage 1: HD-S preload only, M 0.6 N/mm, HD-M 8.4, L 13.6, HD 10.7 N/mm). The physical spring, cord and ferrule are to source.
 - **Spring class:** the applied stage-1 springs (Craig 12:47 AM PT: 0.95 N·m at S and HD-S, 1.15 N·m at M, HD-M, L and HD) are **low-rate (0.2 N/mm), high-preload extension springs**, and are **probably custom**: the cord preload (straight knee, table C) is 85.4 N at S and 63.2 N at HD-S, while the added stretch over the 26.9 / 36.1 mm travel is only about 5–7 N. No catalog was checked and no part is picked here; CubeMars makes the motor, not the spring.
-- **Cord:** rate it for 2× the highest tension in table C.
+- **Cord, ferrule and crimp:** rate them for at least **2× the tension at 135° with the keeper latched** (SYSTEMS_SPEC 17.5, SAFETY 6.3): **S 182, HD-S 151, M 222, HD-M 551, L 719, HD 708 N** (table C). ~~Rate it for 2× the highest tension in table C~~ (the old basis, stage 1 at 140° + stage 2 at the 100° release point, is superseded: every lowering ends at 135° with the keeper latched).
 - **Motor:** get the CubeMars STEP model and confirm the plug clocking, the extra holes and the central bore before cutting the
   cup window and the floor plate; the CAD places the 14 mm plug window front-proximal (225° about the axis in the knee frame), which assumes the plug can be clocked there when the motor is fitted.
 - **Floor plate:** 6061, 5 mm, 4 counterbored Ø2.7 holes on Ø47, 3 radial M2.5 taps, the tube bore and the wire hole.
