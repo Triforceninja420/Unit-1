@@ -2069,3 +2069,13 @@ Follow-up to Craig's 5:06 AM PT calls. All numbers are MuJoCo sim ESTIMATES; det
 - Needs Craig (pick one; Jade recommends 1):
   1. Set the Basic reach bar to what the body reaches now (about 0.085–0.095 m).
   2. Keep the bar and change the geometry: a longer forefoot and a longer arm or a shoulder placed further forward.
+
+## 2026-12-10, about 6:00 AM PT — Whole-body movement audit, Parts 1-2 (Jade)
+
+Craig's 5:10 AM PT ask (one audit of every movement at all six sizes against an average adult scaled to each size), staged in three parts (Craig, 5:11 AM PT). Write-up `docs/BODY_AUDIT.md`, code and results in `sim/audit/`. All numbers are sim or analytic ESTIMATES.
+
+- Jade's call for Craig's review: human scaling for the audit follows `sim/mujoco/basic_report.py` (k = H / 1740 mm; lengths × k, angles unchanged, times and speeds × √k) and adds forces × (robot mass / human mass) and torques × (robot mass / human mass) × k, with the human mass 84.1 kg (CDC FastStats, US adults 20+, 2021–2023, mean of men and women). The geometric k² force bar is shown as information only.
+- Jade's call for Craig's review: the camera field of view is derived from the stand-in Arducam IMX219's 62.2° diagonal (`bom/build_bom.py`) as 51.5° × 39.8° for a 4:3 full-sensor readout; the eyes do not carry the camera, so they add no field of regard.
+- Jade's call for Craig's review (easy fix, sim bug): `sim/mujoco/intermediate_tier.py` squat report printed "knee limit nan" when the first pelvis drop fell. `knee_limit_deg` is now set before the loop. Before: nan. After: 135° (the model's knee limit). The S squat case was re-run: same result (fell at the 4 cm drop), and the limit now prints. No results file of that tier was regenerated.
+- No soft limit, head-yaw limit or CAD dimension was changed. Head yaw ±80° would need the 65° hard stop moved, which is a joint-stop decision, so it is listed as a pick for Craig in `docs/BODY_AUDIT.md`, not applied.
+- Finding for the walking job (controller, not changed here): on the current models (after the forearm and torso mass fold), the slow walk at HD-M, L and HD loses foot support at the final stop at mid mass, and HD falls in the 90° turn on the stock ankle.
