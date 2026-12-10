@@ -153,7 +153,7 @@ The 2026-12-09 switch from the MX-64AT to the XM540-W270-T cut knee speed from 3
 | :--- | :--- | :--- | :--- |
 | Knee flexion in swing | 54–68° | 135° ROM in the CAD geometry check (`docs/SIM_RESULTS.md` section 4, `cad/femur_knee.scad`) | passes by CAD; unverified on hardware |
 | Loading-response flexion | about 15° | reachable (static stance is 17–30°) | passes |
-| Maximum human knee flexion | **TBD** | 135° | open |
+| Maximum human knee flexion (deep squat) | **157 ± 6° heels up, 153.7 ± 10.4° heels down** (Hemmerich 2006, section 2.1.1) | 135° ROM | walking passes; **the deep-squat extreme is 19–22° beyond the 135° stop: open, needs Craig's OK** (section 2.1.1) |
 
 So the "straighter stance misses knee bend" worry in `docs/DECISIONS.md` is not supported for walking: the stance is a hold pose, and the dynamic bend range is the CAD ROM. What remains is the torque to hold deep bends (4.3).
 

@@ -78,7 +78,7 @@ Total 71 servos (67 frame + 4 face). Dynamixel cost for the 14: $5,668.52 (MX-64
 | L | 40.3–42.6 | 33.2–40.1 | 35.2–37.2 min | 346–365 g | 47.0–52.9 min |
 | HD | 41.5–44.0 | 35.5–42.9 | 34.1–36.2 min | 356–377 g | 44.7–50.5 min |
 
-The PCM brick covers a 30 min scene in all four. Limb heat (knee and ankle holds) goes into the skin; skin thermal conductivity is not sourced, so limb surface temperature is **TBD**. The PCM melt window (34.5–38.5 °C) is below the 41 °C skin cap. Vents are secondary, the torso fan tertiary.
+The PCM brick covers a 30 min scene in all four. Limb heat (knee and ankle holds) goes into the skin; skin thermal conductivity is not sourced, so limb surface temperature is **TBD** (the knee housing temperature under the skin is estimated, with a labeled skin factor, in `docs/KNEE_THERMAL.md`; the outside skin temperature is still TBD). The PCM melt window (34.5–38.5 °C) is below the 41 °C skin cap. Vents are secondary, the torso fan tertiary.
 
 ## 7. Printable charging dock (`cad/dock.scad`)
 
