@@ -255,6 +255,28 @@ DEFAULT = dict(
     heel_pre=0.0,        # s: rise starts this long before the other foot lands (0 = double support only)
     heel_dx=0.03,        # m (x size scale): rise starts when the other foot is this far ahead, full at twice it
     heel_ret=0.3,        # swing phase over which the lifted foot returns flat
+    # human-style foot roll (Craig, 5:32 AM PT); all 0 = off. Heel strike -> lowering to flat -> mid-stance rollover
+    # (the ZMP heel-to-toe "roll" above) -> heel rise (heel_*) -> toe-off push -> toe clearance in swing
+    strike_deg=0.0,      # foot pitch toe-up at touchdown (lands on the heel edge), deg; the ankle stop clamp still applies
+    strike_ph=0.6,       # swing phase where the toe-up for the strike starts
+    flat_t=0.08,         # s after touchdown over which the foot lowers to flat (rotating about the heel edge)
+    clear_deg=0.0,       # extra toe-up in mid swing for toe clearance, deg (sin^2 profile over the swing)
+    push_deg=0.0,        # toe-off push: extra ankle plantarflexion target on the rising trailing foot, deg (x heel-rise fraction)
+    k_ank_roll=0.0,      # lateral balance on the ankle roll (inversion/eversion): stance ankle-roll offset per m of lateral
+                         # DCM error, rad/m (clipped to +-ank_roll_lim deg); 0 = off (Craig, 5:35 AM PT)
+    ank_roll_lim=5.0,
+    # human-style knee / hip / pelvis / arms (Craig, 5:36-5:37 AM PT); all 0 = off
+    swing_knee_deg=0.0,  # extra swing-knee flexion at mid swing, deg (sin^2), hip flexes half of it and the ankle dorsiflexes
+                         # half of it so the foot stays about where planned and level (ankle stop clamp still applies)
+    pelvis_yaw_deg=0.0,  # pelvic rotation: swing-side hip forward, +-deg, reached at touchdown (lengthens the step)
+    pelvis_drop_deg=0.0, # pelvic drop on the swing side at mid swing, deg
+    arm_amp_deg=0.0,     # arm swing opposite the legs, +-deg shoulder pitch (left arm forward as the right leg steps)
+    elbow_deg=0.0,       # constant elbow flexion while walking, deg
+    lean_per_mps=0.0,    # extra forward trunk lean per m/s of planned speed, deg
+    z_drop=None,         # squat mode: callable t -> pelvis lowered from the walking / standing height, m
+    heel_both=None,      # heels-up squat mode: callable t -> both feet pitched heel-up about the toe line, rad (no steps)
+    torso_yaw_deg=0.0,   # walk-mode model only (waist_yaw joint): chest counter-rotation against the pelvis, +-deg; the
+                         # waist also cancels the pelvic rotation so the chest faces the walking direction
 )
 
 
@@ -311,6 +333,13 @@ class Walker:
         mtp_b = {s: r.m.body_pos[r.body(f"{s}_toe1")].copy() * np.array([1.0, 0.0, 1.0]) for s in "LR"}
         toe_q = {s: [r.idx[n] for n in r.names if n.startswith(f"{s}_toe")] for s in "LR"}
         heel = {"L": 0.0, "R": 0.0}          # current heel-rise pitch per foot, rad
+        # heel-strike pivot: the back-bottom edge of the sole box (foot frame)
+        heel_b = {s: np.array([m.geom_pos[r.foot_col[0]][0] - m.geom_size[r.foot_col[0]][0], 0.0,
+                               m.geom_pos[r.foot_col[0]][2] - m.geom_size[r.foot_col[0]][2]]) for s in "LR"}
+        land_t = {"L": -1.0, "R": -1.0}       # last touchdown time per foot (planned)
+        roll_on = bool(P["strike_deg"] or P["clear_deg"] or P["push_deg"])
+        push_f = {"L": 0.0, "R": 0.0}
+        last_g = 0.0
         heel_off = {"L": np.zeros(3), "R": np.zeros(3)}   # foot-origin offset it causes (world)
         fz = {s: feet0[s][0][2] for s in "LR"}
         plan = Plan(w)
@@ -466,10 +495,21 @@ class Walker:
                     lift = P["lift"] * sc * (math.sin(math.pi * u) ** 2) - P["press"] * sc * min_jerk((ph - 0.5 * pe) / (0.5 * pe))
                     pos = np.array([xy[0], xy[1], fz[s] + lift])
                     th = heel[s] * (1.0 - min_jerk(min(1.0, ph / max(P["heel_ret"], 1e-3)))) if P["heel_deg"] else 0.0
+                    push_f[s] = 0.0
+                    if roll_on:
+                        # toe clearance (mid swing) and the toe-up for the heel strike (late swing); negative = toe up
+                        th -= math.radians(P["clear_deg"]) * math.sin(math.pi * u) ** 2
+                        th -= math.radians(P["strike_deg"]) * min_jerk(float(np.clip((ph - P["strike_ph"]) / max(pe - P["strike_ph"], 1e-3), 0.0, 1.0)))
+                        land_t[s] = tb
                 else:
                     xy, yw = cur_feet[s]
                     pos = np.array([xy[0], xy[1], fz[s]])
                     th = 0.0
+                    th_low = 0.0
+                    push_f[s] = 0.0
+                    if roll_on and P["strike_deg"] and land_t[s] >= 0:
+                        # lowering from the heel strike to foot-flat, about the heel edge
+                        th_low = -math.radians(P["strike_deg"]) * (1.0 - min_jerk(float(np.clip((t_now - land_t[s]) / max(P["flat_t"], 1e-3), 0.0, 1.0))))
                     if P["heel_deg"]:
                         # trailing-heel rise: the other foot (or its landing target) ahead along this foot's heading
                         o = "R" if s == "L" else "L"
@@ -483,7 +523,12 @@ class Walker:
                             ds0 = max([tb for (sd, ta, tb, fr, to) in plan.swing if sd != s and tb <= nxt[0]] or [nxt[0]])
                             t0_ = ds0 - P["heel_pre"]
                             th = amp * min_jerk(float(np.clip((t_now - t0_) / P["heel_t"], 0.0, 1.0)))
+                            push_f[s] = th / amp
                         heel[s] = th
+                    if th <= 0.0:
+                        th = th_low
+                    if P["heel_both"] is not None and sw is None:
+                        th = float(P["heel_both"](t_now))
                 fyaw_now[s] = yw
                 th_now[s] = th
                 Rf = rotz(yw) @ Rf0[s]
@@ -494,13 +539,38 @@ class Walker:
                     piv = pos + Rf @ mtp_b[s]
                     heel_off[s] = (piv - Rth @ mtp_b[s]) - pos
                     pos, Rf = pos + heel_off[s], Rth
+                elif th < 0:
+                    # toe up about the heel edge (heel strike / lowering / toe clearance)
+                    c_, s_ = math.cos(th), math.sin(th)
+                    Rth = Rf @ np.array([[c_, 0, s_], [0, 1, 0], [-s_, 0, c_]])
+                    piv = pos + Rf @ heel_b[s]
+                    heel_off[s] = (piv - Rth @ heel_b[s]) - pos
+                    pos, Rf = pos + heel_off[s], Rth
                 else:
                     heel_off[s] = np.zeros(3)
                 fyaw_now[s] = yw
                 tg.append((f"{s}_foot", r.leg_joints(s), pos, Rf, np.zeros(3)))
             yaw_p = 0.5 * (fyaw_now["L"] + fyaw_now["R"])
             Rp = rotz(yaw_p) @ R0
+            g_ph = 0.0     # gait phase of the swing (signed: + while R swings, - while L swings), min-jerk 0..1 -> -1..1
+            if sw is not None:
+                u_g = float(np.clip((t_now + dt - sw[1]) / max((sw[2] - sw[1]) * P["land_ph"], 1e-3), 0.0, 1.0))
+                g_ph = (1.0 if sw[0] == "R" else -1.0) * (2.0 * min_jerk(u_g) - 1.0)
+                g_mid = math.sin(math.pi * u_g) ** 2
+                last_g = g_ph
+            else:
+                g_ph = last_g
+                g_mid = 0.0
+            if P["pelvis_yaw_deg"] or P["pelvis_drop_deg"]:
+                # yaw +: right hip forward (R swing ends at +); drop: swing-side hip lowered at mid swing
+                dyaw = math.radians(P["pelvis_yaw_deg"]) * g_ph
+                drl = 0.0
+                if sw is not None:
+                    drl = (-1.0 if sw[0] == "L" else 1.0) * math.radians(P["pelvis_drop_deg"]) * g_mid
+                Rp = Rp @ rotz(dyaw) @ np.array([[1, 0, 0], [0, math.cos(drl), -math.sin(drl)], [0, math.sin(drl), math.cos(drl)]])
             tp = P["trunk_pitch"](t_now) if callable(P["trunk_pitch"]) else P["trunk_pitch"]
+            if P["lean_per_mps"] and sw is not None:
+                tp = tp + math.radians(P["lean_per_mps"]) * float(np.linalg.norm(np.asarray(sw[4][0]) - np.asarray(sw[3][0]))) / max(2.0 * (sw[2] - sw[1]), 1e-3)
             if tp:
                 Rp = Rp @ np.array([[math.cos(tp), 0, math.sin(tp)], [0, 1, 0], [-math.sin(tp), 0, math.cos(tp)]])
             # CoM -> pelvis (two passes on the kinematic CoM of the IK solution)
@@ -508,6 +578,8 @@ class Walker:
             loaded = [s for s in "LR" if not (sw is not None and sw[0] == s)]
             for _ in range(2):
                 pz = pel0[2] + (z_nom - pel0[2]) * min_jerk(min(1.0, t_now / max(P["z_ramp"], 1e-3)))
+                if P["z_drop"] is not None:
+                    pz -= float(P["z_drop"](t_now))
                 for s in loaded + ([sw[0]] if sw is not None and (t_now - sw[1]) / (sw[2] - sw[1]) > 0.6 else []):
                     hip = np.array([x_out[0] + off[0], x_out[1] + off[1], 0.0]) + Rp @ hip_off[s]
                     fp = tg[0 if s == "L" else 1][2]
@@ -528,14 +600,38 @@ class Walker:
                 qs = r.ik(pel_est, Rm, q_meas.copy() * 0 + q, tgs, iters=6)
                 for j in r.leg_joints(sws):
                     q[r.idx[j]] = q[r.idx[j]] + P["swing_world"] * (qs[r.idx[j]] - q[r.idx[j]])
+            if P["swing_knee_deg"] and sw is not None:
+                dk = math.radians(P["swing_knee_deg"]) * g_mid
+                q[r.idx[f"{sw[0]}_knee"]] += dk
+                q[r.idx[f"{sw[0]}_hip_pitch"]] -= 0.5 * dk
+                q[r.idx[f"{sw[0]}_ankle_pitch"]] -= 0.5 * dk
             # swing foot: keep the ankle off its dorsiflexion stop (the foot pitches toe-down instead)
             if sw is not None:
                 ia = r.idx[f"{sw[0]}_ankle_pitch"]
                 q[ia] = max(q[ia], r.lo[ia] + math.radians(P["ankle_margin"]))
-            if P["heel_deg"]:
+            if P["heel_deg"] or roll_on or P["heel_both"] is not None:
                 for s in "LR":       # toes extend by the foot's heel pitch so they stay flat on the floor
                     for ti in toe_q[s]:
-                        q[ti] = r.q_stand[ti] - th_now[s]
+                        q[ti] = r.q_stand[ti] - max(th_now[s], 0.0)
+            if P["k_ank_roll"]:
+                e_y = float((xi - (xc + vc / w))[1])
+                d_r = float(np.clip(P["k_ank_roll"] * e_y, -math.radians(P["ank_roll_lim"]), math.radians(P["ank_roll_lim"])))
+                for s in "LR":
+                    if not (sw is not None and sw[0] == s):
+                        ir = r.idx[f"{s}_ankle_roll"]
+                        q[ir] = float(np.clip(q[ir] + d_r, r.lo[ir], r.hi[ir]))
+            if P["push_deg"]:
+                for s in "LR":       # toe-off push: extra plantarflexion on the rising trailing foot
+                    if push_f[s] > 0 and not (sw is not None and sw[0] == s):
+                        ia = r.idx[f"{s}_ankle_pitch"]
+                        q[ia] = min(q[ia] + math.radians(P["push_deg"]) * push_f[s], r.hi[ia])
+            if "waist_yaw" in r.idx and (P["torso_yaw_deg"] or P["pelvis_yaw_deg"]):
+                q[r.idx["waist_yaw"]] = -(math.radians(P["pelvis_yaw_deg"]) + math.radians(P["torso_yaw_deg"])) * g_ph
+            if P["arm_amp_deg"] or P["elbow_deg"]:
+                # left arm forward as the right leg steps: g_ph -> +1 at R touchdown; forward = negative shoulder pitch
+                for s_, sg in (("L", -1.0), ("R", 1.0)):
+                    q[r.idx[f"{s_}_shoulder_pitch"]] = r.q_stand[r.idx[f"{s_}_shoulder_pitch"]] + sg * math.radians(P["arm_amp_deg"]) * g_ph
+                    q[r.idx[f"{s_}_elbow"]] = r.q_stand[r.idx[f"{s_}_elbow"]] - math.radians(P["elbow_deg"])
             if arm_fn is not None:
                 for s_, v_ in arm_fn(t_now).items():
                     q[r.idx[s_]] = v_
