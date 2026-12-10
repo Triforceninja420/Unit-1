@@ -70,7 +70,7 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 ### B5. Single-leg hold time at hip roll and ankle (item 4)
 
 - **Measure:** how long a servo holds the single-leg load before its temperature reaches the limit.
-- **Equipment:** one MX-64AT (hip roll) and one ST-3215-C018 (ankle) on a torque arm with a load cell as in B1; thermocouples; stopwatch.
+- **Equipment:** one ~~MX-64AT~~ **XM540-W270-T** (hip roll) and one ~~ST-3215-C018~~ **STS3250** (ankle; the fitted parts, B5 addendum in section 4) on a torque arm with a load cell as in B1; thermocouples; stopwatch.
 - **Conditions:** hip roll 29.8–38.3 kg·cm and ankle (pitch) at the base-size single-leg torque `[doc]` (`docs/SIM_RESULTS.md` section 2); each held until the case reaches 70 °C or 5 minutes, whichever comes first.
 - **Pass:** hold time at least the duty the sim allows: hip roll 16.9–10.2 % duty `[doc]`; the minimum single-leg hold time a walk needs is not stated in the repository `[none]`, so record the time to 70 °C and give it to Craig.
 - **Record:** section 3 row B5; then `docs/POLISH_NOTES.md` item 4 and the `docs/SIM_RESULTS.md` flags.

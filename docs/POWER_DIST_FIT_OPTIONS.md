@@ -137,6 +137,8 @@ Fuse heating at the all-stall bounds, from the Littelfuse 297 typical voltage dr
 
 ## The three options (each needs Craig's OK; none is applied)
 
+**Closed:** Craig confirmed option A on 2026-12-09 at 11:56 PM PT (see the top of this file); the table is kept as the record of the comparison.
+
 | | **A: keep the GV200, add two EV100, custom PCB** | **B: three GV210 (150 A class), custom PCB** | **C: three EV100, custom PCB** |
 | :--- | :--- | :--- | :--- |
 | Contactors | GV200 main ($180.16, 327 cm³) plus two EV100 groups ($212.70 each, 99 cm³): 526 cm³, 640 g | 3 × GV210 ($48–$75 each, 115 cm³): 345 cm³, 570 g | 3 × EV100: 298 cm³, 390 g, $638.10 |
@@ -174,7 +176,7 @@ Fuse heating at the all-stall bounds, from the Littelfuse 297 typical voltage dr
 | Pack, converters, OVP modules, MEGA fuse, bus bars, logic converter, TinyBMS (on edge in the slot) | pelvis bay, unchanged (S, M, HD-S, HD-M); torso at L and HD, unchanged |
 | GV200 main contactor, two EV100 group contactors (non-leg, leg) | pod, bottom third, behind the pelvis bay |
 | Input and output fuse boards (30 mini-blade positions) | pod, middle |
-| Backup bank (375 cm³ envelope, 420 g as one 7S string of the gait job 14.8 estimate; chemistry TBD), ideal diode, comparator, watchdog, bleed and discharge resistors, indicator | pod, upper part; the bank load-side of the main contactor (gait job section 14.7) |
+| Backup bank (~~375 cm³ envelope, 420 g as one 7S string of the gait job 14.8 estimate; chemistry TBD~~ **now one 10S string of Maxwell BCAP0350 (35 F, 27 V, 0.60 kg, 536 cm³ before mounting and balancing; `docs/POWER_6S.md` section 7, `docs/RESERVE_BANK_ELECTRONICS.md`); the grown pod of `docs/POWER_6S.md` section 10 holds it**), ideal diode, comparator, watchdog, bleed and discharge resistors, indicator | pod, upper part; the bank load-side of the main contactor (gait job section 14.7) |
 | Two current sensors | on the bus bar run at the top of the pelvis (GUESS sizes) |
 | Torso free volume | untouched: harness and wiring margin |
 
