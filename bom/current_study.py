@@ -62,7 +62,7 @@ STAND = dict(hip_yaw=.23, hip_roll=.49, hip_pitch=.34, knee=.49, ankle=.75, sh_y
 
 def knee_gross(size):
     """Two-leg knee torque at 90 deg flexion, no assist (N.m): half the high-end weight x L sin 45 deg (shank ignored)."""
-    m = MB.final(size)[1]
+    m = MB.stage(size, thumb=True, six=True)[1]       # the 6S final (bom/mass_budget.py final() is the same once it is 6S)
     return m * 9.81 / 2 * LINK[size] / 1000 * math.sin(math.radians(45))
 
 

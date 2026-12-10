@@ -2,6 +2,8 @@
 
 **Status: Craig approved option D (two-level limit) on 2026-12-09 at 11:00 PM PT; the specification is in `docs/SYSTEMS_SPEC.md` section 11 and `firmware/NOTES.md`, bench test B27. Written as a study whose recommendation needed Craig's OK. No firmware was changed.** Jade, 2026-12-09, for Craig's 10:40 PM PT request: before signing off on the proposed 100 A battery-side limit, check the peak loads at every size, whether 100 A is enough or should be higher, and the trade-off against the 125 A main fuse.
 
+**6S update (2026-12-09):** with the AK45-10 knees the bus is 6S and the bound falls to 91.6 A with logic; the 6S numbers are in `docs/POWER_6S.md` section 6: HD-S 50 A sustained and never above 60 A (Craig-approved 11:55 PM PT); M, HD-M, L and HD 1,200 W sustained (66.7 A at 18.0 V), fault latch above 95 A (Jade's call for Craig's review). This study stays the 4S record; its knee loads now use the 6S masses (packs and knee feeds).
+
 All currents below are **estimates** from datasheet stall currents and load fractions, not measurements. They come from `python bom/current_study.py`; `test/test_current_study.py` fails if the generated block differs from the script.
 
 ## Inputs and sources
@@ -31,8 +33,8 @@ Bound with the current servo set (repo method): 12 V 69.2 A, 6 V 69.9 A, battery
 | Case | Duration (s) | S peak / 10 s RMS (A) | M | L | HD | HD-S, HD-M | AK60-6 + 6S knees (M, 18 V; proposal, not approved) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Quiet standing (sim, M) | 30 | 37.2 / 37.2 | 37.2 / 37.2 | 37.2 / 37.2 | 37.2 / 37.2 | pending (no size ladder in main) | 23.4 |
-| Sit-to-stand from a 90 deg two-leg bend | 1.5 | 54.0 / 40.2 | 56.5 / 40.7 | 57.7 / 40.9 | 57.7 / 40.9 | pending (no size ladder in main) | 38.4 |
-| 90 deg two-leg bend held (second knee spring engaged past 60 deg) | 10 | 41.2 / 41.2 | 43.0 / 43.0 | 44.1 / 44.1 | 44.6 / 44.6 | pending (no size ladder in main) | 27.8 |
+| Sit-to-stand from a 90 deg two-leg bend | 1.5 | 54.1 / 40.2 | 56.8 / 40.7 | 57.7 / 40.9 | 57.7 / 40.9 | pending (no size ladder in main) | 38.6 |
+| 90 deg two-leg bend held (second knee spring engaged past 60 deg) | 10 | 41.3 / 41.3 | 43.2 / 43.2 | 44.2 / 44.2 | 44.7 / 44.7 | pending (no size ladder in main) | 27.9 |
 | Fall-recovery push (arms and legs at stall) | 1 | 72.5 / 42.1 | 72.5 / 42.1 | 72.5 / 42.1 | 72.5 / 42.1 | pending (no size ladder in main) | 53.4 |
 | Jump or drop landing (all leg joints at stall) | 0.3 | 70.4 / 38.6 | 70.4 / 38.6 | 70.4 / 38.6 | 70.4 / 38.6 | pending (no size ladder in main) | 56.4 |
 | Both arms lifted at once with a payload | 3 | 74.8 / 51.4 | 74.8 / 51.4 | 74.8 / 51.4 | 74.8 / 51.4 | pending (no size ladder in main) | 48.7 |

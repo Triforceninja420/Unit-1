@@ -23,8 +23,8 @@ Bound on 6S (repo method, every converter-fed servo at stall, SBC 50.4 W, 18.0 V
 | Case | Duration (s) | S peak / 10 s RMS (A) | HD-S | M | HD-M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Quiet standing (sim, M) | 30 | 26.2 / 26.2 | 26.2 / 26.2 | 26.2 / 26.2 | 26.2 / 26.2 | 26.2 / 26.2 | 26.2 / 26.2 |
-| Sit-to-stand from a 90 deg two-leg bend | 1.5 | 38.1 / 28.3 | 40.0 / 28.7 | 40.0 / 28.7 | 40.8 / 28.8 | 40.8 / 28.8 | 40.8 / 28.8 |
-| 90 deg two-leg bend held (second knee spring engaged past 60 deg) | 10 | 29.2 / 29.2 | 30.5 / 30.5 | 30.5 / 30.5 | 31.3 / 31.3 | 31.3 / 31.3 | 31.6 / 31.6 |
+| Sit-to-stand from a 90 deg two-leg bend | 1.5 | 38.1 / 28.3 | 40.2 / 28.7 | 40.2 / 28.7 | 40.8 / 28.8 | 40.8 / 28.8 | 40.8 / 28.8 |
+| 90 deg two-leg bend held (second knee spring engaged past 60 deg) | 10 | 29.2 / 29.2 | 30.7 / 30.7 | 30.7 / 30.7 | 31.4 / 31.4 | 31.4 / 31.4 | 31.7 / 31.7 |
 | Fall-recovery push (arms and legs at stall) | 1 | 51.2 / 29.6 | 51.2 / 29.6 | 51.2 / 29.6 | 51.2 / 29.6 | 51.2 / 29.6 | 51.2 / 29.6 |
 | Jump or drop landing (all leg joints at stall) | 0.3 | 49.8 / 27.2 | 49.8 / 27.2 | 49.8 / 27.2 | 49.8 / 27.2 | 49.8 / 27.2 | 49.8 / 27.2 |
 | Both arms lifted at once with a payload | 3 | 51.6 / 35.7 | 51.6 / 35.7 | 51.6 / 35.7 | 51.6 / 35.7 | 51.6 / 35.7 | 51.6 / 35.7 |
