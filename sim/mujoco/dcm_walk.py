@@ -280,10 +280,29 @@ DEFAULT = dict(
 )
 
 
+def adopt_foot_pads(r):
+    """Hybrid foot (walk_mode_model.py --foot hybrid): the silicone heel and forefoot pads are child bodies of the foot on
+    spring slides; count their contacts as foot contacts. No-op on the flat plate."""
+    m = r.m
+    for s in "LR":
+        fb = r.body(f"{s}_foot")
+        for b in range(m.nbody):
+            if m.body_parentid[b] == fb and (mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, b) or "").endswith("pad"):
+                r.foot_bodies[s].add(b)
+    # proposed ankle (walk_mode_model.py): the controller's dorsiflexion soft limit inside the hard stop
+    soft = getattr(r, "meta", {}).get("ankle_soft_lo_deg")
+    if soft is not None and not getattr(r, "_soft_lo_set", False):
+        for s in "LR":
+            i = r.idx[f"{s}_ankle_pitch"]
+            r.lo[i] = max(r.lo[i], math.radians(soft))
+        r._soft_lo_set = True
+
+
 class Walker:
     def __init__(self, r, params=None, seed=0):
         self.r = r
         self.P = dict(DEFAULT, **(params or {}))
+        adopt_foot_pads(r)
         self.seed = seed
 
     # ------------------------------------------------------------------ setup

@@ -68,7 +68,7 @@ def run(r, P, steps, t_start):
                     fw = -fw
                 pts.append(c.pos.copy())
                 fs.append(fw)
-                if b != fb[s]:
+                if b != fb[s] and r.m.body_parentid[b] != fb[s]:
                     fore = True
                     continue
                 x = (Rf.T @ (c.pos - o))[0]
@@ -79,11 +79,15 @@ def run(r, P, steps, t_start):
                 else:
                     heel = fore = True
             mz = 0.0
+            cop_f = None
+            raw_heel = heel
             if fs:
                 F, Pp = np.array(fs), np.array(pts)
                 cop = (Pp * F[:, 2:3]).sum(0) / max(F[:, 2].sum(), 1e-6)
                 mz = float(sum(np.cross(p - cop, f)[2] for p, f in zip(Pp, F)))
-            row[s] = (heel, fore, mz)
+                cl = Rf.T @ (cop - o)
+                cop_f = (float(cl[0]), float(cl[1]) * (-1.0 if s == "L" else 1.0))   # y: + = medial
+            row[s] = (heel, fore, mz, float(sum(f_[2] for f_ in fs)) if fs else 0.0, cop_f)
         rec.append(row)
 
     W = DW.Walker(r, P)
@@ -178,6 +182,62 @@ def analyse(r, log, rec, mass):
         if len(on) == 1:
             mz.append(abs(row[on[0]][2]))
     out["stance_yaw_moment_nm"] = dict(mean=round(float(np.mean(mz)), 4) if mz else None, p95=round(float(np.percentile(mz, 95)), 4) if mz else None)
+    # heel-strike impact and loading response (foot-skin sweep, Craig 6:06 AM PT): per touchdown in the steady window,
+    # peak vertical GRF in the first 60 ms, peak loading rate (finite difference at the logging tick), and the knee and
+    # ankle peak |torque| over the loading response (first 12 % of the gait cycle)
+    bw = mass * 9.80665
+    cyc = (out.get("foot_roll") or {}).get("cycle_s") or 0.6
+    imp = []
+    for s_ in "LR":
+        ONs = _clean(np.array([row[s_][0] or row[s_][1] for row in rec]))
+        fz = np.array([row[s_][3] if len(row[s_]) > 3 else 0.0 for row in rec])
+        for k in range(max(k0, 1), k1 if k1 > k0 else n):
+            if ONs[k] and not ONs[k - 1]:
+                w6 = (t >= t[k] - 1e-9) & (t <= t[k] + 0.06)
+                wl = (t >= t[k] - 1e-9) & (t <= t[k] + 0.12 * cyc)
+                if w6.sum() < 3:
+                    continue
+                tt, ff = t[w6], fz[w6]
+                rate = np.diff(ff) / np.maximum(np.diff(tt), 1e-6)
+                ik, ia_ = ix[f"{s_}_knee"], ix[f"{s_}_ankle_pitch"]
+                imp.append(dict(peak_bw=float(ff.max() / bw), rate_bw_s=float(rate.max() / bw),
+                                knee_nm=float(np.abs(tau[wl, ik]).max()), ankle_nm=float(np.abs(tau[wl, ia_]).max())))
+    if imp:
+        out["impact"] = dict(touchdowns=len(imp), log_dt_ms=round(float(np.median(np.diff(t))) * 1000, 2),
+                             peak_grf_bw=round(float(np.median([e["peak_bw"] for e in imp])), 3),
+                             peak_grf_bw_max=round(float(max(e["peak_bw"] for e in imp)), 3),
+                             loading_rate_bw_s=round(float(np.median([e["rate_bw_s"] for e in imp])), 1),
+                             knee_lr_peak_nm=round(float(np.median([e["knee_nm"] for e in imp])), 3),
+                             ankle_lr_peak_nm=round(float(np.median([e["ankle_nm"] for e in imp])), 3))
+    # centre-of-pressure path in the foot frame (x forward from the ankle, y + = medial) and heel-rise smoothness
+    cp = []
+    chatter = []
+    for s_ in "LR":
+        ONs = _clean(np.array([row[s_][0] or row[s_][1] for row in rec]))
+        Hraw = np.array([row[s_][0] for row in rec])
+        k = max(k0, 1)
+        kend = k1 if k1 > k0 else n
+        while k < kend:
+            if ONs[k] and not ONs[k - 1]:
+                e = k
+                while e < n and ONs[e]:
+                    e += 1
+                seg = [row[s_][4] for row in rec[k:e] if len(row[s_]) > 4 and row[s_][4] is not None]
+                if len(seg) > 5:
+                    seg = np.array(seg)
+                    m_ = len(seg)
+                    cp.append(dict(x_strike=seg[: max(1, m_ // 10), 0].mean(), x_toe_off=seg[-max(1, m_ // 10):, 0].mean(),
+                                   y_toe_off=seg[-max(1, m_ // 10):, 1].mean(), y_range=np.ptp(seg[:, 1]),
+                                   x_monotone=float((np.diff(seg[:, 0]) >= -1e-4).mean())))
+                h = Hraw[k:e]
+                first_off = np.argmax(~h) if (~h).any() else len(h)
+                chatter.append(int(np.sum(np.abs(np.diff(h[first_off:].astype(int))))))
+                k = e
+            k += 1
+    if cp:
+        out["cop_path"] = {kk: round(float(np.median([c[kk] for c in cp])) * (1000 if kk != "x_monotone" else 1), 2) for kk in cp[0]}
+        out["cop_path"]["units"] = "mm in the foot frame from the ankle (x forward, y + medial); x_monotone = share of samples with the CoP moving forward"
+        out["heel_rise_chatter"] = round(float(np.mean(chatter)), 2)
     # ankle dorsiflexion use (the 20 deg stop is the joint's lower bound) and the toe hinge (windlass) over the steady strides
     ia = [ix[x] for x in ("L_ankle_pitch", "R_ankle_pitch")]
     qa = q[k0:k1, :][:, ia] if k1 > k0 else q[:, ia]
@@ -214,6 +274,17 @@ def analyse(r, log, rec, mass):
     return out
 
 
+def scale_knee(r, kneeT):
+    """The search convention (work/stack.py): kneeT is the stance torque the S model's 0.95 N.m spring is scaled to,
+    i.e. the model's knee spring x kneeT / 0.95. At S and HD-S (0.95 N.m springs) kneeT is the stance torque; at
+    M, HD-M, L and HD kneeT 0.95 keeps their 1.15 N.m spring."""
+    import mujoco
+    for s in "LR":
+        j = mujoco.mj_name2id(r.m, mujoco.mjtObj.mjOBJ_JOINT, f"{s}_knee")
+        if r.m.jnt_stiffness[j] > 0:
+            r.m.jnt_stiffness[j] *= kneeT / 0.95
+
+
 def evaluate(size, xml_dir, entry, mass_case="mid"):
     import harness
     import dcm_walk as DW
@@ -222,7 +293,7 @@ def evaluate(size, xml_dir, entry, mass_case="mid"):
     r = harness.Robot(size, mass_case, xml=os.path.join(xml_dir, f"unit1_{size}{suffix}.xml"))
     DW.add_thigh_spring(r)
     if entry.get("kneeT") is not None:
-        DW.set_knee_spring(r, entry["kneeT"])
+        scale_knee(r, entry["kneeT"])
     DW.set_leg_damping(r, p.get("kv", {}))
     n, L = 10, entry["L"]
 
@@ -260,7 +331,15 @@ def margins(size, xml_dir, entry, mass_case="mid", geared=False):
     with walk_margins.py's ZMP margin and peak torque / limit, and the standing push margins (stand mode)."""
     import dcm_basic as B
     import walk_margins as WM
-    B.KNEE_SPRING_NM = entry.get("kneeT")
+    import harness
+    if entry.get("kneeT") is not None:          # same spring as the search (scale_knee): stance torque = model x kneeT / 0.95
+        r0 = harness.Robot(size, mass_case, xml=os.path.join(xml_dir, f"unit1_{size}{'' if mass_case == 'mid' else '_' + mass_case}.xml"))
+        import mujoco
+        j = mujoco.mj_name2id(r0.m, mujoco.mjtObj.mjOBJ_JOINT, "L_knee")
+        t_model = r0.m.jnt_stiffness[j] * (r0.q_stand[r0.idx["L_knee"]] - r0.m.qpos_spring[r0.m.jnt_qposadr[j]])
+        B.KNEE_SPRING_NM = t_model * entry["kneeT"] / 0.95
+    else:
+        B.KNEE_SPRING_NM = None
     p = json.load(open(os.path.join(HERE, "dcm_walk_params.json")))["sizes"][size]
     base = p["geared"] if geared else p
     pp = dict(walk=dict(L=entry["L"], t_ss=entry["tss"], t_ds=entry["tds"], ctrl=entry["p"]),
