@@ -71,6 +71,7 @@ def toe_g(n):
 
 
 GUESS = {"fbank": (5.0, 25.0), "temp": (4.0, 20.0), "ankle_misc": (4.0, 16.0)}
+ELBOW_UPGRADE_G = 2 * (74.5 - 55.0)                       # STS3250 74.5 g replaces STS3215 55.0 g at each elbow (Craig 5:42 AM PT 2026-12-10, docs/ELBOW_UPGRADE_STUDY.md)
 
 
 def lines(n):
@@ -82,7 +83,9 @@ def lines(n):
             ("Two skin temperature sensors and leads (torso back panel, pod back face)", *GUESS["temp"], "pod", "GUESS (SAFETY.md 6.6)"),
             ("Toe-tendon parts, thigh mount: springs, eyelet posts, thigh anchors, idlers, fairleads, line", *toe_g(n), "ankle", "sim/toe_thigh_mount.py mass_com (ESTIMATE); thigh-mount spring (Craig 2:01 AM PT)"),
             ("Ankle bumper pads, adhesive and inserts", *GUESS["ankle_misc"], "ankle", "GUESS"),
-            ("S torso shell 46.0 mm deeper (70 to 116.0 mm), shell and skin (S only)", *(TORSO_S_G if n == "S" else (0.0, 0.0)), "torso", "docs/TORSO_SHELL.md ESTIMATE +-30 %, PROVISIONAL")]
+            ("S torso shell 46.0 mm deeper (70 to 116.0 mm), shell and skin (S only)", *(TORSO_S_G if n == "S" else (0.0, 0.0)), "torso", "docs/TORSO_SHELL.md ESTIMATE +-30 %, PROVISIONAL"),
+            ("Elbow servos STS3250 class replace the STS3215, both arms (Craig 5:42 AM PT pick 4; class: Jade's call for Craig's review)", ELBOW_UPGRADE_G, ELBOW_UPGRADE_G, "elbow",
+             "docs/ELBOW_UPGRADE_STUDY.md: 2 x (74.5 - 55.0) g, Feetech datasheets (sim/mujoco/servos.py)")]
 
 
 def gaps_g(n):
@@ -134,7 +137,8 @@ def com(n, new_torso=True, fwd=None):
     out["pod_gv"] = (x2, z1, M0)
     # gaps at their places (high ends), in the ankle frame
     pos = {"pod": (env["gv"]["x"], env["gv"]["z"]), "feed": (0.5 * (env["gv"]["x"] - env["fwd"]) if n in EXT_M else 0.0, 0.0), "ankle": (ax, az),
-           "torso": (0.0, 0.5 * (0.818 - 0.530) * V.VARIANTS[n]["H"])}
+           "torso": (0.0, 0.5 * (0.818 - 0.530) * V.VARIANTS[n]["H"]),
+           "elbow": (0.0, (0.818 - 0.530) * V.VARIANTS[n]["H"] - 110.0 * s_of(n))}     # arms hanging: elbow one upper arm (110 x s mm) below the shoulder
     ls = lines(n)
     mg = sum(l[2] for l in ls) / 1000.0
     sx = sum(l[2] / 1000.0 * (pos[l[3]][0] - ax) for l in ls)

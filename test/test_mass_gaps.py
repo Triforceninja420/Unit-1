@@ -31,7 +31,7 @@ def test_final_is_unchanged_and_gaps_are_additive():
 def test_gap_lines_are_labeled_and_sourced():
     for n in G.SIZES:
         for label, lo, hi, where, basis in G.lines(n):
-            assert 0 <= lo <= hi and where in ("pod", "feed", "ankle", "torso") and basis, label
+            assert 0 <= lo <= hi and where in ("pod", "feed", "ankle", "torso", "elbow") and basis, label
     assert abs(G.toe_g("S")[0] - 42.46) < 0.05                                          # thigh mount, sim/toe_thigh_mount.py mass_com (was 48.97, shank layout)
     lo, hi = G.bank_wire_g()
     assert abs(lo - 47.7) < 0.1 and abs(hi - 63.9) < 0.1
