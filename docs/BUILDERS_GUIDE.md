@@ -79,7 +79,7 @@ The branch layout, wire gauges, fuse ratings and the worst-case proof are in `do
 4. **Ground:** common ground, star point at the pack negative (`docs/pinout.md`).
 5. **Signal and data wiring:** the servo lines are three-wire TTL. Feetech STS: 5264-style 3-pin cables (BOM). Dynamixel: MX-64 uses Molex 3-pin cables, XM540 and XM430 use JST EHR-03; the line is a star from the 3P Extension PCB hub, one spur per limb, with VDD not carried between spurs; an MX-to-XL430 hop needs a hybrid cable that the repo has not selected (`docs/SYSTEMS_SPEC.md` section 10; `docs/BOM.md` section 4).
 6. **Label every wire and fuse** with the branch name from the section 11 table and the servo IDs behind it.
-7. **Weigh the harness.** The mass budget counts one conductor per run (about 818 g); with return conductors it is about 1,636 g (`docs/POLISH_NOTES.md` item 17). The real number will be higher than the budget says.
+7. **Weigh the harness.** The mass budget counts both the supply and the return conductor of every run since the 2026-12-09 switch: 1,726 g at S, 1,985 g at M, 2,244 g at L and HD (bare copper, estimate), and 2,313 / 2,660 / 3,007 g with the +34 % insulation guess (`bom/mass_budget.py`, `docs/SYSTEMS_SPEC.md` section 11). The old 818 g counted one conductor on shorter runs (`docs/POLISH_NOTES.md` item 17, closed). The run lengths are estimates, so weigh the real harness and compare.
 8. **Continuity and isolation, power off:** for every branch, ohm the output to ground with the converter fitted (no short), and confirm that no two branch outputs are connected to each other.
 
 ## 7. Safe power-up and bring-up sequence
@@ -209,7 +209,7 @@ All items are in `docs/POLISH_NOTES.md` (1–22). The ones that change what you 
 | 6 | Docking is by hand |
 | 8 | MX-64 hole pattern unverified (B8; the ROBOTIS drawing download returned HTTP 500) |
 | 12, 13 | The converter is a stand-in with a 22–30 week lead time; the 12 V OVP band (11.9–12.0 V) is tight |
-| 17 | Harness copper mass is counted for one conductor |
+| 17 | Closed: harness copper now counts supply and return (1,726 g at S, scaled by s; the old 818 g was one conductor); the run lengths are estimates, B9 weighs the real harness |
 | 18 | The battery-side current bound (about 115.9 A at 90 % since the 2026-12-09 XH540 knee change, 114.7 A before it; 102.7 A before) is an estimate against the 125 A main fuse; firmware current budget ≤ 100 A is a requirement, not implemented |
 | 19 | Resolved on paper: the logic converter stand-in is now the Pololu D36V28F5; check its stock when ordering |
 | 20 | Resolved: the BOM tendon line is now 0.80 mm, matching the firmware constant; its USD price is unverified |

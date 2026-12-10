@@ -57,3 +57,46 @@ def test_trim_options_are_not_applied():
     gauge = [v for k, v in opt.items() if k.startswith("Branch wire")][0]
     assert hi - gauge[1] / 1000 < 15.0                # the harness option alone would have closed the old 15 kg cap
     assert hi > 15.0                                  # but it is not applied (no longer needed)
+
+
+# ---- harness copper counts supply and return (2026-12-09 11:45 PM PT follow-up) ---------------------------------
+def test_harness_copper_counts_both_conductors():
+    """CU_S_G is recomputed from the run lengths of SYSTEMS_SPEC section 11 with the return conductor of every run."""
+    one_way_cm3 = 0.3 * 33.6 + 3.6 * 8.37 + 8.4 * 5.26 + 3.6 * 3.31          # 2 AWG main feed; 8, 10, 12 AWG branch runs
+    both_g = one_way_cm3 * 2 * 8.96
+    assert abs(M.CU_S_G - both_g) < 1.0, (M.CU_S_G, both_g)                  # 1,725.9 g
+    assert M.CU_S_G > 1.99 * (one_way_cm3 * 8.96)                            # not the one-conductor figure (about 863 g on these runs)
+    assert M.CU_S_G > 2 * 817.79 * 0.99                                      # and about twice the legacy 818 g line of sim/budget.py
+
+
+def test_harness_copper_per_size_and_totals():
+    legacy = (817.79, 817.79 * 1.34)                                         # sim/variants.py generic line, per unit of s
+    for n in M.SIZES:
+        s = M.V.VARIANTS[n]["s"]
+        lo, hi = M.final(n)
+        one_lo, one_hi = M.stage(n, thumb=True, cu_factor=0.5)
+        # halving the copper removes half of the line: the budget carries the full two-conductor line
+        assert abs((lo - one_lo) * 1000 - 0.5 * M.CU_S_G * s) < 0.01
+        assert abs((hi - one_hi) * 1000 - 0.5 * M.CU_S_G * M.CU_INSUL_HIGH * s) < 0.01
+        # the budget's copper line is well above the legacy generic line
+        assert M.CU_S_G * s > 2 * legacy[0] * s * 0.99
+        assert hi < M.CAP_KG and M.CAP_KG - hi > 10.0, n                     # 60 lb cap, at least 10 kg of headroom at every size
+
+
+def test_budget_overrides_the_generic_harness_line():
+    """sim/variants.py still carries the 818 g generic line (the sim job's file); mass_budget.py must replace it."""
+    ls = {l[0]: l for l in M.V.lines("S")}
+    generic = [v for k, v in ls.items() if k.startswith("Harness copper")][0]
+    assert abs(generic[1] - 817.79) < 0.01
+    st = M.stage("S", hip=False, elec=False, battery=False, devkit=False, thumb=False)
+    raw = sum(l[1] for l in M.V.lines("S")) / 1000
+    assert abs((st[0] - raw) * 1000 - (M.SERVO_DELTA_G + 86 + (M.CU_S_G - 817.79))) < 0.01   # 86 g: the published converter and cut-off delta
+
+
+def test_documents_no_longer_describe_the_budget_as_one_conductor():
+    guide = read("docs/BUILDERS_GUIDE.md")
+    assert "counts both the supply and the return conductor" in guide
+    assert "counts one conductor per run (about 818 g)" not in guide
+    bench = read("docs/BENCH_PROCEDURES.md")
+    assert "1,726 g at S" in bench and "superseded" in bench
+    assert "Closed (2026-12-09, 11:45 PM PT" in read("docs/POLISH_NOTES.md")
