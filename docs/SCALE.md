@@ -1,6 +1,6 @@
 # SCALE.md — which machine this repo is
 
-Locked 2026-09-20. Updated 2026-12-09 for articulated extremities; same day: toe drive set, extremity servo class set, servo rail reconciled, arm proposal and bare-frame mass estimate added.
+Locked 2026-09-20. Updated 2026-12-09 for articulated extremities; same day: toe drive set, extremity servo class set, servo rail reconciled. Craig's decisions of 2026-12-09 (t310u) applied: bare-mass limit 3.5 kg, 7 DoF per arm, 12 V shoulder servo, hand servos moved out of the forearm, stronger knee servo (pending sim).
 
 This tree builds **one** robot. Firmware, CAD numbers, and the README table must agree.
 
@@ -10,12 +10,12 @@ This tree builds **one** robot. Firmware, CAD numbers, and the README table must
 | :--- | :--- |
 | Class | 1/3–1/4 scale articulated endoskeleton |
 | Height | 450–600 mm |
-| Bare mass | 1.2–1.8 kg skeleton, no skin (locked, unchanged). Estimate with extremities + proposed arms: 2.85–3.19 kg, no battery. Proposed new limit 3.5 kg: **PROPOSED — needs Craig sign-off** (see Mass) |
+| Bare mass | **≤ 3.5 kg** skeleton, no skin, no battery. Locked 2026-12-09 by Craig (was 1.2–1.8 kg); reason: servo mass estimate, servos alone are ≈ 2.2 kg. Estimate 3.24–3.68 kg: **the high end exceeds the limit by ≈ 0.18 kg, flagged** (see Mass) |
 | Leg links | L1 = L2 = 110 mm (`EndoskeletonConfig`) |
 | Stance IK target | x = −15 mm, y = −200 mm |
-| DoF this loop | 52 frame DoF = 12 legs + 10 toes + 30 fingers (locked). Proposed arms add 14 → 66; head yaw makes 67. Arithmetic below |
-| Extremities | 5 articulated toes per foot (big toe + 4); thumb + 4 fingers per hand. Fingers MCP/PIP/DIP, thumb CMC/MCP/IP. One actuator per joint. Toes and fingers tendon-driven; extremity servo Feetech STS3032 |
-| Servo rails | Legs/arms (STS3215): regulated 6.0–7.4 V. Extremities (STS3032): separate regulated 6.0 V. Both fused, both cut by the hardware E-stop enable |
+| DoF this loop | **66** frame DoF = 12 legs + 10 toes + 30 fingers + 14 arms (7 per arm, locked 2026-12-09); head yaw makes 67. Arithmetic below |
+| Extremities | 5 articulated toes per foot (big toe + 4); thumb + 4 fingers per hand. Fingers MCP/PIP/DIP, thumb CMC/MCP/IP. One actuator per joint. Toes and fingers tendon-driven; extremity servo Feetech STS3032. Finger servos sit in a torso pack and drive through Bowden sheaths |
+| Servo rails | Three, each fused, each cut by the hardware E-stop enable: 12.0 V (shoulders, knees: STS3250), 6.0–7.4 V (hips, ankles, elbows: STS3215), 6.0 V (extremities, forearm roll, wrists, head: STS3032) |
 | Walk claim | None. Open-loop stand + PD trim only |
 | Skin | Later add-on, not V1. Removable elastomer skin. Not a walk or stand claim |
 | Aesthetic | Bare exposed-frame endoskeleton (T-800-style brief). Style reference only: original geometry, no film-accurate replica, no official marks (`LOCKS.md` frozen item 6) |
@@ -43,12 +43,12 @@ All toe and finger joints must demonstrate full range of motion on the bare fram
 
 - Fingers 2–5: MCP, PIP, DIP flexion joints, each individually actuated.
 - Thumb: CMC, MCP, IP, each individually actuated.
-- Actuation: tendon drive from forearm-mounted servos, one servo per joint. A servo inside the phalanx does not fit at this scale: the smallest cited serial servo body is 23.2 × 12.1 × 25.25 mm (SCS0009 datasheet), larger than a finger segment of a 450–600 mm figure.
+- Actuation: tendon drive, one servo per joint, servos in a torso pack (30 STS3032, 15 per hand), tendons in Bowden sheaths down the arm (see Arms). A servo inside the phalanx does not fit at this scale: the smallest cited serial servo body is 23.2 × 12.1 × 25.25 mm (SCS0009 datasheet), larger than a finger segment of a 450–600 mm figure.
 - **Flags (joint naming / DoF scope):**
   - Human thumb CMC has two axes (flexion/extension and abduction/adduction). V1 counts **one** actuated CMC axis. A second CMC axis would add 1 DoF per hand.
   - Finger MCP abduction (side spread) is not actuated in V1. Adding it would add 4 DoF per hand.
   - Human DIP is mechanically coupled to PIP. This lock keeps DIP individually actuated as specified, which costs one servo per finger over a coupled design.
-  - **Forearm packaging (new flag).** 15 STS3032 per hand (23.2 × 12.1 × 28.5 mm each) need roughly a 70 × 110 × 40 mm forearm (estimate: 5 across × 3 rows, plus spools). A human-proportioned forearm at this scale is 0.146 H ≈ 66 mm long (Drillis & Contini 1966, Winter Fig. 4.1). Options for Craig: (a) accept an oversized forearm, (b) put some hand servos in the upper arm or torso with sheathed tendons across the elbow, (c) couple DIP to PIP (−4 servos per hand).
+  - **Forearm packaging: resolved 2026-12-09 (Craig: move the servos up the arm).** The 15 hand servos per arm are out of the forearm and in a torso pack. See Arms.
 
 ### DoF arithmetic
 
@@ -58,18 +58,18 @@ All toe and finger joints must demonstrate full range of motion on the bare fram
 | Toes | 5 | 5 toes × 1 pivot × 2 feet | 10 |
 | Fingers 2–5 | 12 | 4 fingers × 3 joints (MCP, PIP, DIP) × 2 hands | 24 |
 | Thumb | 3 | 1 thumb × 3 joints (CMC, MCP, IP) × 2 hands | 6 |
-| **Frame total (V0.8 frame)** | | 12 + 10 + 24 + 6 | **52** |
-| Head yaw (V1.1, `DESIGN.md`) | | +1 | 53 |
-| Arms (**proposal**, see below) | 7 | (3 shoulder + 1 elbow + 1 forearm roll + 2 wrist) × 2 arms | +14 |
-| **Frame + proposed arms** | | 52 + 14 | **66** |
-| **Frame + proposed arms + head yaw** | | 52 + 14 + 1 | **67** |
+| Subtotal: legs + extremities | | 12 + 10 + 24 + 6 | 52 |
+| Head yaw (V1.1, `DESIGN.md`) | | 52 + 1, before arms | 53 |
+| Arms (locked 2026-12-09) | 7 | (3 shoulder + 1 elbow + 1 forearm roll + 2 wrist) × 2 arms | +14 |
+| **Frame total with arms** | | 52 + 14 | **66** |
+| **Frame total with arms + head yaw** | | 52 + 14 + 1 | **67** |
 
 - Before this lock: 12 counted DoF (lower-body base IDs), with toes and fingers named but not counted.
-- Arms are a **proposal**: no lock covers arm DoF (`MIN_PARTS.md` lists 2 optional shoulder servos only). The 52 locked count is unchanged until Craig signs off. Torso DoF: none proposed.
+- Arms: 7 DoF per arm locked by Craig on 2026-12-09 (shoulder pitch, roll, yaw; elbow; forearm roll; two wrist axes). Torso DoF: none.
 
 ### Servo budget (estimates; datasheet figures cited)
 
-One actuator per DoF: 52 frame servos (53 with head yaw; 67 with the proposed arms). The 40 extremity servos are micro serial-bus servos. Exact brand is not locked (`LOCKS.md`); two real, commonly sold classes were compared:
+One actuator per DoF: 66 frame servos (67 with head yaw). The 40 extremity servos are micro serial-bus servos. Exact brand is not locked (`LOCKS.md`); two real, commonly sold classes were compared:
 
 | Class | Size (mm) | Mass | Stall torque | Rated torque / current | Stall current | Voltage | Source |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -79,80 +79,153 @@ One actuator per DoF: 52 frame servos (53 with head yaw; 67 with the proposed ar
 - **Selected: Feetech STS3032** (decided 2026-12-09). It is the same STS family the firmware already writes (`STS_REG_GOAL_POSITION = 0x2A`), so no SCS register work is needed, and it has twice the SCS0009 rated torque for tendon drive. Cost: +6.8 g per servo, +272 g over 40 servos. SCS0009 stays on file as the lighter alternative; it would need its register map checked and SCS support written first.
 - **Flag:** STS3032 voltage differs between sources: product page 4.8–6 V, spec sheet input 4–7.4 V. Design for 6.0 V.
 - Servo mass for 40 extremity servos: 40 × 20 g = 800 g (STS3032, selected); 40 × 13.2 g = 528 g (SCS0009).
-- That alone is 44 % of the 1.8 kg upper bare-mass bound. Full estimate in the Mass section below.
-- Tendon force check (estimate): STS3032 rated 1.5 kg·cm on a 5 mm radius tendon spool gives about 3 kgf tendon tension (1.5 / 0.5). On the 2.1–3.6 mm channel offsets in the Phase 2 CAD (toes 2.1–2.7, fingers 2.4–3.0, thumb 3.0–3.6) that is ≈ 0.6–1.1 kg·cm at the joint, enough to move unloaded toes and fingers. Grip force and toe push-off are not V1 claims.
+- 800 g is 23 % of the 3.5 kg bare-mass limit. Full estimate in the Mass section below.
+- Tendon force check (estimate): STS3032 rated 1.5 kg·cm on a 5 mm radius tendon spool gives about 3 kgf tendon tension (1.5 / 0.5). On the 2.1–3.6 mm channel offsets in the Phase 2 CAD (toes 2.1–2.7, fingers 2.4–3.0, thumb 3.0–3.6) that is ≈ 0.6–1.1 kg·cm at the joint before sheath friction (see Arms for the finger path), enough to move unloaded toes and fingers. Grip force and toe push-off are not V1 claims.
 
-### Arms at active scale (PROPOSAL — needs Craig sign-off)
+### Arms (locked 2026-12-09, 7 DoF per arm)
 
-Per arm, 7 DoF:
+Craig decided on 2026-12-09 (t310u): 7 joints per arm, stronger 12 V shoulder servo, hand servos moved up the arm. Per arm:
 
-| Joint | Axes | DoF | Servo class | Human ROM reference (AAOS) |
-| :--- | :--- | :--- | :--- | :--- |
-| Shoulder | pitch (flexion/extension), roll (abduction), yaw (internal/external rotation) | 3 | STS3215 | flexion 180°, extension 60°, abduction 180°, internal rotation 70°, external rotation 90° |
-| Elbow | flexion | 1 | STS3215 | flexion 150° |
-| Forearm roll | pronation/supination | 1 | STS3032 | pronation 80°, supination 80° |
-| Wrist | flexion/extension, radial/ulnar deviation | 2 | STS3032 | flexion 80°, extension 70°, radial deviation 20°, ulnar deviation 30° |
+| Joint | Axes | DoF | Servo | Rail | Human ROM reference (AAOS) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Shoulder | pitch (flexion/extension), roll (abduction), yaw (internal/external rotation) | 3 | Feetech STS3250 | 12 V | flexion 180°, extension 60°, abduction 180°, internal rotation 70°, external rotation 90° |
+| Elbow | flexion | 1 | Feetech STS3215 | 6.0–7.4 V | flexion 150° |
+| Forearm roll | pronation/supination | 1 | Feetech STS3032 | 6.0 V | pronation 80°, supination 80° |
+| Wrist | flexion/extension, radial/ulnar deviation | 2 | Feetech STS3032 | 6.0 V | flexion 80°, extension 70°, radial deviation 20°, ulnar deviation 30° |
 
 - ROM source: AAOS, *Joint Motion: Method of Measuring and Recording* (1965), as tabulated at [goniometer.io](https://goniometer.io/rom-chart.pdf). The frame does not have to reach full human ROM; arm ROM limits get set as CAD parameters when arm CAD exists.
 - Forearm roll is included: without it the wrist cannot turn the palm over.
-- Servo classes are the two already on the frame (STS3215 legs, STS3032 extremities). The arms add no third actuator class (`LOCKS.md` gate 6).
-- **STS3215** ([Feetech spec](https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf)): 45.2 × 24.7 × 35 mm, 55 g, 6–7.4 V operating; stall 16.5 kg·cm / 2 A @ 6 V and 19.5 kg·cm / 2.5 A @ 7.4 V; rated 4 kg·cm / 500 mA @ 6 V and 5 kg·cm / 650 mA @ 7.4 V.
-- Static torque check (estimate). Assumes 110 mm upper arm and forearm (same section as the femur; human proportion would be 0.186 H ≈ 84 mm and 0.146 H ≈ 66 mm), 15 hand servos in the forearm, resin structure at 1.20 g/cm³, palm 20 g (guess). Arm ≈ 566 g: upper arm 104 g, forearm 369 g, wrist servos 40 g, hand 53 g.
-  - Elbow, forearm horizontal: ≈ 3.3 kg·cm. Below STS3215 rated (5 kg·cm @ 7.4 V).
-  - Shoulder pitch/roll, whole arm horizontal: ≈ 8.9 kg·cm. **Above rated (5 kg·cm), below stall (19.5 kg·cm @ 7.4 V).** **Flag:** holding the arm out straight for long will overheat the shoulder. Options: limit sustained poses to arm-down, move hand servos out of the forearm, or a higher-torque shoulder servo (e.g. Feetech STS3250, 50 kg·cm stall @ 12 V per [Feetech](https://www.feetech.cn/en/sts_ttl_series%20servo.html)), which is 12 V class and would need its own rail and a gate 6 bring-up.
+- Servo count per arm: 3 STS3250 + 1 STS3215 + 3 STS3032 = 7. The 30 hand servos (15 per hand) are separate and sit in the torso pack.
+
+#### Shoulder servo: Feetech STS3250 (12 V), verified to exist
+
+| Item | Value | Source |
+| :--- | :--- | :--- |
+| Model | STS3250 (ST-3250-C001), STS family, same protocol family the firmware writes | [Feetech spec A/0, 2024-01-16](https://www.feetech.cn/Data/feetechrc/upload/file/20260622/6391772424007467984928587.pdf), [Feetech wiki](https://ftservo.github.io/ftservo-wiki/en/products/models/st-3250-c001/main/) |
+| Voltage | 12 V typical; spec rated input 6–12 V | spec 5-1, 5-7 |
+| Rated torque / current | 16 kg·cm / 1.4 A @ 12 V | spec 5-8, 5-9 |
+| Stall torque / current | 50 kg·cm / 4.2 A @ 12 V | spec 5-4, 5-5 |
+| No-load / idle current | 280 mA / 24 mA | spec 5-3, 5-6 |
+| Size, mass | 45.22 × 24.72 × 35 mm, 74.5 ± 1 g | wiki, [Feetech product list](https://www.feetech.cn/en/sts_ttl_series%20servo.html) |
+| Interface | half-duplex TTL, ID 0–253, 38.4 kbps–1 Mbps, 4096 steps/rev | spec, wiki |
+
+- **Flag (voltage):** the spec sheet gives 6–12 V; the Feetech wiki lists input 9–12.6 V. Design for a regulated 12.0 V, which is inside both.
+- Same body as the STS3215 (45.2 × 24.7 × 35 mm; 0.02 mm difference), so the same pocket and horn pattern apply.
+- A 12 V variant of the STS3215 also exists: ST-3215-C018, 12 V, rated 10 kg·cm / 900 mA, stall 30 kg·cm / 2.7 A, 55 g, plastic case ([spec](https://www.feetech.cn/Data/feetechrc/upload/file/20260622/6391772519923113075854851.pdf)). **Flag:** its spec sheet says 4–14 V input and the wiki says 9–12.6 V, and gear material differs between sources. It is not selected: at 10 kg·cm rated it leaves 1.9× on the shoulder and less than 1× on single-leg knees (below).
+- **Why STS3250:** it is the lightest cited 12 V STS-family servo whose rated torque (16 kg·cm) holds the arm with margin, in the existing STS body. Margins are in the torque table below.
+
+#### Hand servos: torso pack, not upper arm (decided by volume)
+
+- Volume (estimate): one STS3032 is 23.2 × 12.1 × 28.5 mm = 8.0 cm³. 15 per hand = 120 cm³; 30 for both hands = 240 cm³ of servo body, about 480 cm³ with room for spools and tendon exits (assumed 50 % fill).
+- **Upper arm:** the upper-arm section (femur-style, 110 × 31 × 22 mm) has 75 cm³ gross and already holds the elbow servo pocket. At 50 % fill it holds at most about 4 of the 15 servos. It cannot take the pack.
+- **Torso:** at H ≈ 449 mm, shoulder-to-hip height is 0.288 H ≈ 129 mm and shoulder width 0.259 H ≈ 116 mm (Drillis & Contini 1966, Winter Fig. 4.1). With an assumed 70 mm depth that is ≈ 1,050 cm³ gross. The 480 cm³ pack takes ≈ 46 % of it (the 240 cm³ of servos alone is 23 %). The torso also has to hold the brain, regulators and fuses, so this is tight but it fits on volume.
+- **Decision: one torso servo pack, 30 STS3032, shoulder level.** It also keeps 600 g of servo mass on the trunk instead of the arm.
+- **Forearm now holds only** the forearm-roll servo and two wrist servos (3 × STS3032 = 24 cm³), plus a tendon conduit. It stays at the 110 mm built length (human proportion 0.146 H ≈ 66 mm; 3 servos of 28.5 mm do not fit in 66 mm). **Flag:** the forearm is about 1.7× human length.
+
+#### Tendon routing: Bowden sheaths
+
+- Each tendon line runs in its own PTFE sheath from the torso pack, down the upper arm, across the elbow and wrist, and ends in the palm. Count: 15 joints × 2 lines (flexor + extensor) = 30 lines and 30 sheaths per hand. Sheath ends are fixed at the pack and in the palm, so elbow and wrist motion bends the sheath and does not, to first order, change line length.
+- **Sheath type: generic PTFE tube, 1 mm ID × 2 mm OD** (for example [Holocraft PTFE tube, 1 mm ID × 2 mm OD](https://holocraft.dev/parts/ptfe-tube-1mm-id-2mm-od)). Precedent for the same line count: a humanoid hand with 30 Bowden cables (15 antagonistic pairs) uses 0.75 mm nylon-coated stainless wire in 1 mm ID × 2 mm OD PTFE tubes, each wound with a close-fitting spring and held by cable guides at intervals ([arXiv 2512.24657](https://arxiv.org/html/2512.24657)). The line choice here is not sourced: generic 0.5–0.8 mm braided or coated line, fitting the 1.2 mm channels in `cad/finger_joint.scad`.
+- Bundle size (estimate): 30 plain 2 mm sheaths = 94 mm², about a Ø13 mm bundle at 70 % packing. With the spring reinforcement in the arXiv design (3.2 mm OD) it is about Ø21 mm. The femur-style section is 31 × 22 mm with a 25.7 mm wide elbow-servo pocket, so there is no room for the bundle beside the pocket. **Flag:** route each bundle outside the bone on cable guides (bare-frame style), and keep 0.5 mm clearance through the sweep. The 7 mm neutral-axis tunnel does not carry it.
+- **Friction (estimate, assumed μ):** the loss through a bent sheath is exp(−μθ). Total bend from shoulder, elbow and wrist is up to about 410° (7.2 rad). At an assumed μ of 0.05–0.1 (not sourced; measure it) delivery is 70 %–49 %. STS3032 rated 1.5 kg·cm on a 5 mm spool gives 3 kgf at the spool, so about 1.5–2.1 kgf at the finger, and about 0.4–0.8 kg·cm at the joints on 2.4–3.6 mm channel offsets. Enough for unloaded fingers; no grip claim.
+- **Phase 3 sim risk (new flag): elbow/wrist tendon coupling.**
+  - Sheath end stops can slide and sheaths can buckle under tension. Sheath length change with elbow and wrist angle becomes line motion at the finger.
+  - The effect depends on the posture, so a finger can drift when the elbow or wrist moves.
+  - Sim items: sheath path length versus elbow, wrist and shoulder angles; friction hysteresis; compression lost motion; bend radius never below the sheath minimum (not sourced; set from the sheath in use).
+
+#### Torque margins (estimates; margin = servo rated torque ÷ static torque)
+
+Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.20 g/cm³, palm 20 g (guess), arm held horizontal. Arm ≈ 322 g: upper arm with elbow servo 104 g, forearm structure + roll servo 69 g, wrist servos 40 g, hand 53 g, sheaths 51 g (30 × 0.33 m × 5.2 g/m; PTFE 2.2 g/cm³, a general value), lines 5 g. Shoulder roll and yaw servos (2 × 74.5 g) are carried by the pitch servo at an assumed 3 cm.
+
+| Joint | Static torque | Servo | Rated | Margin |
+| :--- | :--- | :--- | :--- | :--- |
+| Shoulder pitch, arm horizontal | 4.7 + 0.45 carried = 5.2 kg·cm | STS3250 @ 12 V | 16 kg·cm | **3.1×** |
+| Shoulder yaw, elbow bent 90°, forearm horizontal | 1.8 kg·cm | STS3250 | 16 kg·cm | 9× |
+| Elbow, forearm horizontal | 1.8 kg·cm | STS3215 @ 7.4 V (6 V) | 5 (4) kg·cm | 2.8× (2.3×) |
+
+- The previous estimate was 8.9 kg·cm with 15 servos per hand in the forearm. With them in the torso the same pose is 5.2 kg·cm. At that figure an STS3215 at 7.4 V (rated 5 kg·cm) has 0.97×, so the 12 V shoulder is still needed. On the earlier 8.9 kg·cm, STS3250 would have had 1.8×.
+- Peak and dynamic loads (arm swing, carried payload) are not included. No payload claim.
+- Option for mass: shoulder yaw could use the 12 V STS3215 variant (C018, rated 10 kg·cm, 55 g) and save 19.5 g per servo, 39 g total, at 5.7× margin on yaw. Not applied; Craig to decide.
 
 ### Channel and wiring budget (estimates)
 
-- **Serial bus (default).** Feetech serial servos take IDs 0–253 (datasheets above). Legs already use IDs 1–12. Proposed allocation (not locked): left toes 13–17, right toes 18–22, left hand 23–37, right hand 38–52, head yaw 53, left arm 54–60, right arm 61–67 (per arm: shoulder pitch, roll, yaw, elbow, forearm roll, wrist flex, wrist deviation).
-- **Bus time at 100 Hz (estimate).** A Feetech-style SYNC WRITE of position + time + speed (6 data bytes) is about 8 + 7N bytes at 10 bits per byte, 1 Mbps. N = 53: 379 bytes = 3.8 ms. N = 67 (with proposed arms): 8 + 7 × 67 = 477 bytes = 4.8 ms, 48 % of the 10 ms loop (`LOOP_PERIOD_MS = 10`) with no read-back.
+- **Serial bus (default).** Feetech serial servos take IDs 0–253 (datasheets above). Legs already use IDs 1–12. Allocation (IDs are by joint, not by where the servo sits; firmware not written): left toes 13–17, right toes 18–22, left hand 23–37, right hand 38–52, head yaw 53, left arm 54–60, right arm 61–67 (per arm in order: shoulder pitch, roll, yaw, elbow, forearm roll, wrist flex, wrist deviation). 12 V servos (shoulders, knees) share the bus signal with the others; only V+ differs by rail.
+- **Bus time at 100 Hz (estimate).** A Feetech-style SYNC WRITE of position + time + speed (6 data bytes) is about 8 + 7N bytes at 10 bits per byte, 1 Mbps. N = 53: 379 bytes = 3.8 ms. N = 67 (with arms): 8 + 7 × 67 = 477 bytes = 4.8 ms, 48 % of the 10 ms loop (`LOOP_PERIOD_MS = 10`) with no read-back.
 - **Recommendation:** split into two bus branches. Branch 1, legs + toes, 22 IDs: 162 bytes = 1.6 ms. Branch 2, arms + hands + head, 45 IDs: 323 bytes = 3.2 ms. Both fit with room for reads. The ESP32-S3 has three UART controllers ([ESP32-S3 datasheet §4.2.1.1](https://documentation.espressif.com/esp32_s3_datasheet_en.pdf)). **Flag:** `config.h` defines one bus today; a second branch needs new pins and firmware.
 - **PWM alternative.** With analog PWM micro servos (e.g. TowerPro SG90 class, 22.2 × 11.8 × 31 mm, 1.8 kgf·cm stall, [SG90 datasheet](https://www.picuino.com/_static/document/SG90Servo.pdf)), the 40 extremity channels need 3 × 16-channel PCA9685 boards (48 channels; [NXP PCA9685 datasheet](https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf)). PWM servos give no position, load or temperature feedback.
-- **Wiring.** Serial servos daisy-chain on one 3-wire lead (GND, V+, signal; 5264-3P per datasheets). Per hand, 15 servos sit in the forearm; tendons, not wires, cross the wrist. Toes (option B, selected): 5 servos per shin; tendons, not wires, cross the ankle. The bus lead runs hip → knee → shin servos only. The neutral-axis tunnel in each toe and finger segment is for optional pad-sensor wiring.
+- **Wiring.** Serial servos daisy-chain on one 3-wire lead (GND, V+, signal; 5264-3P per datasheets). The 30 hand servos sit in the torso pack, so their bus leads are short; tendons in Bowden sheaths, not wires, cross the shoulder, elbow and wrist. Toes (option B, selected): 5 servos per shin; tendons, not wires, cross the ankle. The bus lead runs hip → knee → shin servos only. A common ground ties all three rails. The neutral-axis tunnel in each toe and finger segment is for optional pad-sensor wiring.
 
-### Servo rails (reconciled 2026-12-09)
+### Servo rails (three; reconciled and extended 2026-12-09)
 
-- **Main rail (legs + arms, STS3215): regulated 6.0–7.4 V.** The STS3215 spec gives 6–7.4 V operating (4–7.4 V input) ([Feetech spec](https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf)). The firmware sets no voltage (`config.h` has none). The old `README.md` / `pinout.md` 7.4–12 V was wrong: 12 V is above the STS3215 maximum. The old `DESIGN.md` 6–8.4 V was also over: 8.4 V is a fully charged 2S LiPo, above 7.4 V. A 2S pack therefore feeds the main rail through a regulator (or a 7.4 V-capped BEC), not directly.
-- **Extremity rail (toes, hands, forearm roll, wrists, head, STS3032): separate regulated 6.0 V** (unchanged). STS3032 voltage differs between sources (4.8–6 V product page, 4–7.4 V spec), so 6.0 V suits both.
-- Both rails fused and both cut by the hardware E-stop enable.
-- **Flag:** `FRAME.md` (archived 160 cm coupon) has a locked "Bus | 6–8.4 V servo rail and/or 12 V" row. Not changed here; it is coupon text, not the active build.
-- **Flag (unverified):** a 12 V STS3215 variant may be sold. Not verified, not assumed. A 12 V rail would only make sense with a 12 V servo class.
+| Rail | Voltage | Servos | Count | Why |
+| :--- | :--- | :--- | :--- | :--- |
+| 12 V | regulated 12.0 V | Feetech STS3250: 6 shoulder joints, 2 knees (knees **PENDING Phase 3 sim confirmation**) | 8 | STS3250 spec 6–12 V (wiki 9–12.6 V); 16 kg·cm rated @ 12 V |
+| Main | regulated 6.0–7.4 V | Feetech STS3215: 10 leg joints (hips, ankles) + 2 elbows | 12 | STS3215 spec 6–7.4 V operating, 4–7.4 V input ([Feetech spec](https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf)) |
+| Extremity | regulated 6.0 V | Feetech STS3032: 10 toes, 30 fingers, 2 × 3 forearm roll + wrist, 1 head | 47 | STS3032 sources differ (4.8–6 V product page, 4–7.4 V spec); 6.0 V is inside both |
+
+- Each rail is fused and cut by the **same hardware E-stop enable** (`LOCKS.md` frozen item 5). Common ground across all three. Fuse ratings are TBD on the measurement card.
+- The firmware sets no voltage (`config.h` has none). Earlier wrong figures, now fixed: `README.md` / `pinout.md` 7.4–12 V (12 V is above the STS3215 maximum) and `DESIGN.md` 6–8.4 V (8.4 V is a fully charged 2S LiPo, above 7.4 V).
+- 12 V source (**flag, not decided**): a regulated 12.0 V rail from the pack. A fully charged 3S LiPo is 12.6 V, above the STS3250 spec's 12 V; use a regulator, not the pack directly. Battery chemistry and capacity are TBD.
+- **Flag:** `FRAME.md` (archived 160 cm coupon) has a locked "Bus | 6–8.4 V servo rail and/or 12 V" row. Not changed; it is coupon text.
 
 ### Power impact (estimates from datasheet currents; upper-bound sums, not a duty cycle)
 
-| Case | Main rail 7.4 V: 20 × STS3215 (12 legs + 8 proposed arm) | Extremity rail 6.0 V: 47 × STS3032 (40 extremity + 6 proposed arm + head) |
-| :--- | :--- | :--- |
-| All idle (6 mA each) | 0.12 A | 0.28 A |
-| All moving, no load (150 mA each) | 3.0 A | 7.05 A |
-| All at rated torque (650 mA / 400 mA each) | 13 A | 18.8 A |
-| All stalled (2.5 A / 1.2 A each) | 50 A | 56.4 A |
+| Case | 12 V rail: 8 × STS3250 | Main 7.4 V rail: 12 × STS3215 | Extremity 6.0 V rail: 47 × STS3032 |
+| :--- | :--- | :--- | :--- |
+| All idle | 0.19 A (24 mA each) | 0.07 A (6 mA each) | 0.28 A (6 mA each) |
+| All moving, no load | 2.2 A (280 mA each) | 1.8 A (150 mA each) | 7.05 A (150 mA each) |
+| All at rated torque | 11.2 A (1.4 A each) | 7.8 A (650 mA each) | 18.8 A (400 mA each) |
+| All stalled | 33.6 A (4.2 A each) | 30 A (2.5 A each) | 56.4 A (1.2 A each) |
 
-- Without the proposed arms the main rail is 12 × STS3215 (stall 30 A) and the extremity rail 41 × STS3032 including head yaw (stall 49.2 A).
+- Servo count 8 + 12 + 47 = 67. Sources: STS3250 spec 5-3, 5-5, 5-6, 5-9; STS3215 and STS3032 specs linked above.
 - Real draw depends on how many joints move at once; measure it.
-- **Gate:** `LOCKS.md` gate 6 says one new actuator class at a time until fuse / stall A is on the card. Bring up the STS3032 class after the STS3215 leg class has its fuse and stall current recorded. Fuse ratings are TBD on the measurement card.
+- **Gate:** `LOCKS.md` gate 6 says one new actuator class at a time until fuse / stall A is on the card. There are now three classes. Bring-up order: STS3215 (legs), then STS3032 (extremities), then STS3250 (shoulders, then knees if confirmed). Each waits for the previous class's fuse and stall current on the card.
 
 ### Mass (ESTIMATE — not measured)
 
-Bare frame, no skin, no battery. All figures are estimates; the measurement card number replaces them.
+**Limit: ≤ 3.5 kg, bare frame, no skin, no battery. Locked 2026-12-09 by Craig.** Reason: the servo mass estimate. All figures below are estimates; the measurement card number replaces them.
 
 | Item | Basis | Mass |
 | :--- | :--- | :--- |
-| Servos, STS3215 × 20 (12 legs + 8 arms) | 55 g each (Feetech spec) | 1,100 g |
-| Servos, STS3032 × 47 (10 toes + 30 fingers + 6 arms + 1 head) | 20 g each (Feetech spec) | 940 g |
-| Femur × 2 | 40.60 cm³ each, from `cad/femur_knee.scad` STL (STS3215 pocket), × 1.20 g/cm³ | 97 g |
+| Servos, STS3215 × 12 (10 leg joints + 2 elbows) | 55 g each (Feetech spec) | 660 g |
+| Servos, STS3250 × 8 (6 shoulder + 2 knee, knees pending sim) | 74.5 g each (Feetech spec) | 596 g |
+| Servos, STS3032 × 47 (10 toes + 30 fingers + 6 forearm/wrist + 1 head) | 20 g each (Feetech spec) | 940 g |
+| Femur × 2 | 40.60 cm³ each, from `cad/femur_knee.scad` STL × 1.20 g/cm³ | 97 g |
 | Tibia × 2, upper arm × 2, forearm × 2 | assumed equal to the femur (no CAD yet) | 292 g |
-| Toes, 2 feet | 3.13 cm³ per foot, from `cad/toe_joint.scad` STL, × 1.20 g/cm³ | 8 g |
-| Fingers + thumbs, 2 hands | 27.56 cm³ per hand, from `cad/finger_joint.scad` STL, × 1.20 g/cm³ | 66 g |
+| Toes, 2 feet | 3.13 cm³ per foot, `cad/toe_joint.scad` STL × 1.20 g/cm³ | 8 g |
+| Fingers + thumbs, 2 hands | 27.56 cm³ per hand, `cad/finger_joint.scad` STL × 1.20 g/cm³ | 66 g |
 | Undrawn structure: pelvis, torso, shoulder and hip brackets, feet, palms | guess: 4–8 femur equivalents | 195–390 g |
-| Pins, fasteners, tendons, spools | guess | 50–100 g |
-| Electronics: ESP32-S3 board, IMU, two regulators, fuses, E-stop, bus wiring | guess | 100–200 g |
-| **Total** | | **≈ 2.85–3.19 kg** |
+| Torso servo pack: bracket, 30 spools, tendon anchors | guess | 100–200 g |
+| Bowden sheaths | 60 sheaths × 0.33 m × 5.2 g/m (PTFE 1 × 2 mm, 2.2 g/cm³ general value) | 103 g |
+| Tendon lines, pins, fasteners | guess | 60–110 g |
+| Electronics: ESP32-S3 board, IMU, three regulators, fuses, E-stop, bus wiring | guess | 120–220 g |
+| **Total** | | **≈ 3.24–3.68 kg** |
 
-- Resin density 1.20 g/cm³: Formlabs Tough 2000 (V1), post-cured ([Formlabs, Density of selected SLA resins](https://formlabs.com/support/Density-of-selected-Formlabs-SLA-resins/)). The V2 TDS gives 1.09 g/mL, which takes about 40 g off the printed parts.
-- Servos alone are 2.04 kg, above the 1.8 kg lock before any structure. Without the proposed arms: 12 × 55 + 41 × 20 = 1.48 kg of servos, and the total estimate falls by ≈ 0.76 kg (8 × 55 + 6 × 20 = 560 g of arm servos + 195 g of upper-arm and forearm structure) to ≈ 2.09–2.44 kg.
+- Resin density 1.20 g/cm³: Formlabs Tough 2000 (V1), post-cured ([Formlabs, Density of selected SLA resins](https://formlabs.com/support/Density-of-selected-Formlabs-SLA-resins/)). The V2 TDS gives 1.09 g/mL, which takes about 42 g off the 463 g of printed parts.
+- **Fit against 3.5 kg: the low estimate fits (0.26 kg of headroom). The high estimate exceeds the limit by ≈ 0.18 kg. FLAG.** The guessed lines (undrawn structure, torso pack, fasteners, electronics) set the spread; the first measured build will settle it. Ways to recover mass if it measures high: shoulder yaw on the 12 V STS3215 variant (−39 g), resin V2 (−42 g), lighter sheath or shorter routing, less undrawn structure. Not applied.
+- Change from the previous estimate (2.85–3.19 kg): +0.39 kg (low) and +0.49 kg (high). Main items: STS3250 in place of STS3215 on shoulders and knees +156 g; torso pack +100–200 g; Bowden sheaths +103 g; extra regulator and fusing +20 g; the arm structure itself is unchanged.
+- Servos alone are 2.20 kg, which is why the old 1.8 kg bound could not hold.
 - Battery not included (pack TBD).
-- **Locked 1.2–1.8 kg: unchanged.**
-- **Proposed revised bare-frame limit: 3.5 kg, no skin, no battery. PROPOSED — needs Craig sign-off.** That is the high estimate plus about 10 %.
-- **Flag (knee torque, rough estimate):** at the stance target (x = −15, y = −200 mm), the knee sits ≈ 45 mm off the hip–ankle line. With ≈ 319 g per leg below the knee, the 2.85–3.19 kg estimate puts ≈ 5.0–5.8 kg·cm on each knee in double support and ≈ 10.0–11.6 kg·cm in single support (mass above the knees × 45.2 mm). That is at or above the STS3215 rated 5 kg·cm @ 7.4 V and below its 19.5 kg·cm stall. At 1.8 kg the double-support figure is ≈ 2.6 kg·cm. The stand pose and leg servo class need re-checking against the new mass in the Phase 3 sim.
+
+### Knee torque and knee servo (estimate; PENDING Phase 3 sim confirmation)
+
+- Geometry: at the stance target (x = −15, y = −200 mm) the hip–ankle distance is 200.56 mm and the knee sits 45.2 mm off the hip–ankle line. Below each knee: tibia 49 g + 2 ankle STS3215 (110 g) + 5 toe STS3032 (100 g) + foot 60 g (guess) = 319 g.
+- Static torque on one knee = (mass − 2 × 319 g) × 4.52 cm, halved for two-leg stance. Battery not included; each +100 g adds 0.23 kg·cm (two legs) or 0.45 kg·cm (one leg).
+
+| Total mass | Two legs | One leg | STS3215 @ 7.4 V (rated 5 kg·cm) | STS3250 @ 12 V (rated 16 kg·cm) |
+| :--- | :--- | :--- | :--- | :--- |
+| 1.8 kg (old limit) | 2.6 kg·cm | 5.3 kg·cm | 1.9× / 0.95× | 6.1× / 3.0× |
+| 3.24 kg (low est.) | 5.9 kg·cm | 11.8 kg·cm | 0.85× / 0.43× | 2.7× / 1.36× |
+| 3.5 kg (limit) | 6.5 kg·cm | 12.9 kg·cm | 0.77× / 0.39× | 2.5× / 1.24× |
+| 3.68 kg (high est.) | 6.9 kg·cm | 13.8 kg·cm | 0.73× / 0.36× | 2.3× / 1.16× |
+
+(Margins shown as two legs / one leg.)
+
+- **Result:** at the new mass the static knee torque is above the STS3215 rated 5 kg·cm in both stances (5.9–6.9 kg·cm on two legs, 11.8–13.8 on one; stall is 19.5 kg·cm @ 7.4 V). The STS3215 cannot be the knee servo.
+- **Proposed knee servo: Feetech STS3250 (12 V), specs in the shoulder section above.** Margin 2.3–2.7× on two legs, 1.16–1.36× on one leg. **Flag:** one-leg margin is thin and is static only; walking and landing loads are higher. **PENDING Phase 3 sim confirmation.** If the sim shows a shortfall, the next class up on the Feetech list is the 12 V ST-3120 / ST-3200 (210 g, 30 × 65 × 48 mm; stall 120 / 200 kg·cm @ 12 V, [Feetech list](https://www.feetech.cn/en/sts_ttl_series%20servo.html)). Rated torque and current for those were not checked; they would also be a new class (gate 6).
+- Hip pitch and ankle loads were not computed here. They are a Phase 3 sim item and may need the 12 V class too.
+- `cad/femur_knee.scad` is **not changed** in this commit. Its pocket (46.2 × 25.7 mm) was sized to the STS3215 body plus 0.5 mm per side. The STS3250 body is 45.22 × 24.72 mm, 0.02 mm larger, so it would sit with 0.49 mm per side. The pocket will follow the confirmed servo.
+- The mass estimate above already assumes STS3250 knees.
 
 ### Bare-frame clearance requirement (locked)
 

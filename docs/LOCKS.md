@@ -28,6 +28,17 @@ Do not paste 32 kg soft-shell mass into the Frame torque box.
 7. **Heavy soft shell does not walk** on these servos.
 8. **DittoBot parts stay off the hips.**
 
+## Active-scale locks (Craig, 2026-12-09)
+
+These apply to the 450–600 mm frame in `SCALE.md`. They do not change the frozen items above; frozen item 3 (8–14 kg) is the 160 cm coupon and is unchanged.
+
+- **Bare-frame mass limit: ≤ 3.5 kg**, no skin, no battery. Was 1.2–1.8 kg (`SCALE.md`, `README.md`, `DESIGN.md`). Decided 2026-12-09. Reason: the servo mass estimate; servos alone are ≈ 2.2 kg.
+- **Arms: 7 DoF per arm** (shoulder pitch, roll, yaw; elbow; forearm roll; two wrist axes). Frame DoF 66, 67 with head yaw.
+- **Shoulders on a 12 V serial servo** (Feetech STS3250 class) on a separate fused 12 V rail cut by the same hardware E-stop.
+- **Hand servos live in a torso pack**, tendons in Bowden sheaths down the arm.
+- Knee servo: stronger 12 V class proposed, **PENDING Phase 3 sim confirmation**. Not a lock yet.
+- Gate 6 below still applies: three actuator classes now (STS3215, STS3032, STS3250), brought up one at a time.
+
 ## Gates (8)
 
 1. No walk claim on a blank Frame table.

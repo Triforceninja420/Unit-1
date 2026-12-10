@@ -15,14 +15,14 @@ Modular high-torque humanoid endoskeleton meant to sit inside a flexible elastom
 | Parameter | Specification | Notes |
 | :--- | :--- | :--- |
 | Height | 450–600 mm | 1/3 to 1/4 scale. CAD / firmware use 110 mm links |
-| Bare skeleton mass | ~1.2–1.8 kg (locked) | No elastomer skin. Estimate with extremities + proposed arms ≈ 2.85–3.19 kg, no battery; proposed 3.5 kg limit **PROPOSED — needs Craig sign-off** (`docs/SCALE.md`) |
+| Bare skeleton mass | **≤ 3.5 kg** (locked 2026-12-09, was 1.2–1.8 kg) | No elastomer skin, no battery. Reason: servo mass estimate (servos alone ≈ 2.2 kg). Estimate 3.24–3.68 kg; high end is over the limit, flagged in `docs/SCALE.md` |
 | Lower body | 22 DoF = 12 legs (6 × 2) + 10 toes (5 × 2) | Leg IDs 1–12. 5 toes per foot (big toe + 4), one pivot each, tendon drive from shin-mounted servos |
-| Hands | 30 DoF = 2 × (4 fingers × 3 + thumb × 3) | Fingers MCP/PIP/DIP, thumb CMC/MCP/IP. One actuator per joint, tendon drive from forearm |
-| Frame DoF | **52** (53 with V1.1 head yaw) | Was 12 counted. Arithmetic, servo, wiring and power budget in `docs/SCALE.md` |
-| Arms (proposal) | +14 DoF = 2 × (3 shoulder + 1 elbow + 1 forearm roll + 2 wrist) | Not locked. With arms: 66 DoF, 67 with head yaw |
-| Joints | Serial bus digital servos | STS-style 1 Mbps, register 0x2A writes. Legs/arms Feetech STS3215 class, toes/hands Feetech STS3032 class |
+| Hands | 30 DoF = 2 × (4 fingers × 3 + thumb × 3) | Fingers MCP/PIP/DIP, thumb CMC/MCP/IP. One actuator per joint. Servos in a torso pack, tendons in Bowden sheaths |
+| Arms | 14 DoF = 2 × (3 shoulder + 1 elbow + 1 forearm roll + 2 wrist) | Locked 2026-12-09. Shoulders Feetech STS3250 (12 V), elbow STS3215, forearm roll and wrist STS3032 |
+| Frame DoF | **66** (67 with V1.1 head yaw) = 12 legs + 10 toes + 30 fingers + 14 arms | Was 12 counted. Arithmetic, servo, wiring and power budget in `docs/SCALE.md` |
+| Joints | Serial bus digital servos | STS-style 1 Mbps, register 0x2A writes. Hips/ankles/elbows STS3215, toes/hands/wrists STS3032, shoulders STS3250; knees STS3250 pending sim |
 | Skin clearance | Fillets, enclosed pivots, radiused edges | Prevents tear / friction lock on bare frame |
-| Power | 3.3 V logic / 6.0–7.4 V regulated servo rail | STS3215 operating range 6–7.4 V. Fused, common ground. Extremity servos (STS3032) on a separate regulated 6.0 V rail (see `docs/SCALE.md`) |
+| Power | 3.3 V logic / three regulated servo rails: 12.0 V, 6.0–7.4 V, 6.0 V | 12.0 V: STS3250 (shoulders, knees pending sim). 6.0–7.4 V: STS3215 (STS3215 spec 6–7.4 V). 6.0 V: STS3032. Each fused, all cut by the hardware E-stop, common ground (`docs/SCALE.md`) |
 | Brain | ESP32-S3, 100 Hz loop | Enable pin defaults OFF |
 
 Stand firmware solves sagittal IK, then adds pitch trim on ankle/hip and roll trim on ankle/hip roll (right side sign-flipped).

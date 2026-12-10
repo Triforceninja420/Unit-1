@@ -1,6 +1,6 @@
 Unit‑1 Companion Module Dimension Sheet
 Created: 2026‑09‑20 08:42:50 UTC
-Last Revised: 2026‑12‑10 UTC (extremity articulation lock, section 4a; toe drive, extremity servo class, arm proposal)
+Last Revised: 2026‑12‑10 UTC (extremity articulation lock, section 4a; toe drive, extremity servo class, arms locked, 12 V shoulder, torso servo pack)
 Owner: Craig Ralls
 Purpose: Engineering dimension, coordinate alignment, and mechanical interface specification sheet for Unit‑1 chassis + companion module fit-check.
 1. Coordinate Reference Frame & Assembly Envelope
@@ -42,15 +42,15 @@ All physical coordinates conform to standard ISO 8855 / robotics conventions:
 | Companion | Shoulder Roll / Artic. | Harmonic Drive | 12 N·m | 35 N·m | 0x019 |
 4a. Extremity Articulation (locked 2026-12-09)
 Applies to the frame layout in both envelopes. Actuator sizing below is for the active 450–600 mm frame (`SCALE.md`); for this 160–168 cm sheet the extremity actuator class is TBD.
-| Subsystem | Joints | Count | DoF | Actuation | Bus / ID (proposed) |
+| Subsystem | Joints | Count | DoF | Actuation | Bus / ID (allocation; firmware not written) |
 |---|---|---|---|---|---|
 | Foot (each) | Toe pivot, big toe + 4 | 5 | 5 | Option B: shin-mounted servo + tendon loop per toe (decided 2026-12-09, reasoning in `SCALE.md`) | Serial bus IDs 13–17 (L), 18–22 (R) |
-| Hand (each), fingers 2–5 | MCP, PIP, DIP | 4 × 3 | 12 | One servo per joint, tendon drive from forearm | Serial bus IDs 23–37 (L, incl. thumb), 38–52 (R, incl. thumb) |
-| Hand (each), thumb | CMC, MCP, IP | 1 × 3 | 3 | One servo per joint, tendon drive from forearm | (in hand ranges above) |
+| Hand (each), fingers 2–5 | MCP, PIP, DIP | 4 × 3 | 12 | One servo per joint, in the torso pack; tendon in Bowden sheaths | Serial bus IDs 23–37 (L, incl. thumb), 38–52 (R, incl. thumb) |
+| Hand (each), thumb | CMC, MCP, IP | 1 × 3 | 3 | One servo per joint, in the torso pack; tendon in Bowden sheaths | (in hand ranges above) |
 | Total extremities | | | 40 | 2 × 5 + 2 × (12 + 3) | |
-| Arm (each), **proposal** | Shoulder pitch/roll/yaw, elbow, forearm roll, wrist flex/deviation | 7 | 7 | STS3215 shoulder + elbow; STS3032 forearm roll + wrist | Serial bus IDs 54–60 (L), 61–67 (R); head yaw 53 |
- * Frame DoF at active scale: 12 legs + 40 extremities = 52 (53 with head yaw). Proposed arms add 14: 66, or 67 with head yaw (not locked). The section 4 CAN allocations above are unchanged and do not cover extremities or the active-scale arms.
- * Extremity servo class (active scale): Feetech STS3032 (23.2 × 12.1 × 28.5 mm body, 20 g, 1.2 A stall @ 6 V), selected over SCS0009 because it is the STS family the firmware already writes; datasheet links and the full budget are in `SCALE.md`. Separate fused, regulated 6.0 V rail. Leg and arm servos (STS3215) on a regulated 6.0–7.4 V rail.
+| Arm (each), locked 2026-12-09 | Shoulder pitch/roll/yaw, elbow, forearm roll, wrist flex/deviation | 7 | 7 | STS3250 (12 V) shoulders; STS3215 elbow; STS3032 forearm roll + wrist | Serial bus IDs 54–60 (L), 61–67 (R); head yaw 53 |
+ * Frame DoF at active scale: 12 legs + 40 extremities = 52 (53 with head yaw). Arms add 14: 66, or 67 with head yaw (locked 2026-12-09). The section 4 CAN allocations above are unchanged and do not cover extremities or the active-scale arms.
+ * Extremity servo class (active scale): Feetech STS3032 (23.2 × 12.1 × 28.5 mm body, 20 g, 1.2 A stall @ 6 V), selected over SCS0009 because it is the STS family the firmware already writes; datasheet links and the full budget are in `SCALE.md`. Separate fused, regulated 6.0 V rail. Hip, ankle and elbow servos (STS3215) on a regulated 6.0–7.4 V rail. Shoulder servos (Feetech STS3250, 45.22 × 24.72 × 35 mm, 74.5 g, 16 kg·cm rated / 4.2 A stall @ 12 V) and, pending the Phase 3 sim, knee servos on a separate fused, regulated 12 V rail. All rails cut by the same hardware E-stop enable.
  * Bare-frame clearance: every joint reaches full range with zero skin, no binding, no segment clash, ≥ 0.5 mm gap between adjacent parts through the sweep (Formlabs minimum-clearance recommendation, cited in `SCALE.md`).
  * Skin: removable elastomer, later add-on, not V1. No skin mass is included anywhere on this sheet.
 5. Balance & Dynamic Equilibrium Reference
