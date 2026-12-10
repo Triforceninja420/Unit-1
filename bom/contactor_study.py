@@ -115,7 +115,7 @@ def com_options():
         if l[0].startswith("Second series"):
             x = 0.0
         else:
-            x = {"pod": env["grown"]["x"], "feed": 0.5 * env["grown"]["x"], "ankle": ax, "torso": 0.0}[l[3]]
+            x = {"pod": env["grown"]["x"], "feed": 0.5 * env["grown"]["x"], "ankle": ax, "torso": 0.0, "elbow": 0.0}[l[3]]   # elbow: arms at the spine axis x (Craig 5:42 AM PT elbow line)
         sx += l[2] / 1000.0 * (x - ax)
     cab = cable_g(n, (RUN_TORSO[1] * 1.0, RUN_TORSO[1]))[1] / 1000.0      # high end, g -> kg: at half the pod offset
     sx += cab * (0.5 * env["grown"]["x"] - ax)
