@@ -256,7 +256,7 @@ def render():
     w("")
     w(f"If the M bay is instead carved out of the 0.288 H trunk (no extra height), the core-set bay ({W:.1f} × {D:.1f} × "
       f"{c['h']:.0f} mm = {carve:,.0f} cm³) leaves {g - carve:,.0f} cm³ of torso for {lo:,}–{hi:,} cm³ of model contents: "
-      f"{100 * lo / (g - carve):.0f}–{100 * hi / (g - carve):.0f} % full. Either way the selected contactor and fuse blocks do not fit the body (needs-OK 1a in `docs/DECISIONS.md` stays open; the TinyBMS now fits the slot).")
+      f"{100 * lo / (g - carve):.0f}–{100 * hi / (g - carve):.0f} % full. Either way the selected contactor and fuse blocks do not fit the body (needs-OK 1a, closed by Craig 11:56 PM PT: the contactor, fuse distribution and backup bank go to the rear electronics pod, `docs/POWER_DIST_FIT_OPTIONS.md`; the TinyBMS fits the slot).")
     w("")
     th = trunk("M")["torso_h"]
     w(f"CoM at M (ESTIMATE of position; numbers for the sim job, `sim/mujoco/` not edited). `sim/mujoco/build_model.py` "

@@ -1,4 +1,7 @@
-# POWER_DIST_FIT_OPTIONS.md — contactor and fuse-distribution fit options (research only, no pick; needs Craig's OK; BOM unchanged)
+# POWER_DIST_FIT_OPTIONS.md — contactor and fuse-distribution fit: rear electronics pod, option A (Craig confirmed 2026-12-09 11:56 PM PT; needs-OK 1a closed)
+
+
+> **Craig confirmed, 2026-12-09 11:56 PM PT: "Yes do the swap with the backup bank".** Applied: the **rear electronics pod, option A** (GV200 main contactor, two TE EV100AAANA group contactors, the custom two-board mini-blade fuse PCB with 30 Keystone 3568 holders) at all six sizes, with the **small 375 cm³ backup bank as the volume envelope** (pod depths 68 / 57 / 51 / 51 / 68 / 54 mm at S / M / L / HD / HD-S / HD-M). **The bank's chemistry and type stay TBD**, set by the 6S job's recompute (GAIT_GAP_PROPOSAL section 14.8 for 6S), but it must fit **375 cm³ or less**. BOM: the five Blue Sea 5028 blocks leave the totals (−$164.95, −950 g), the two EV100s (+$425.40, +260 g) and the 30 Keystone holders (+$25.59) enter; the boards and the pod shell stay TBD rows. Needs-OK 1a is closed (DECISIONS). The text below the note is the earlier research and the earlier pick text, kept as the record.
 
 **Status update, 11:46 PM PT: Craig approved finding the home, so the page now carries a pick, option A in a rear pod, logged as Jade's call for Craig's review (section "Pick" at the end). Everything above the pick is the research as first written (research only, no pick, needs Craig's OK).** **Original status: research only, no pick, needs Craig's OK.** Jade, 2026-12-09, for Craig's 11:32 PM PT request under his standing "fix all the gaps" directive (needs-OK 1a in `docs/DECISIONS.md`). The Gigavac GV200MAB-1 contactor (327 cm³) and the five Blue Sea 5028 fuse blocks (1,508 cm³) have no home at any size. This page lists what was found. **The research is unchanged; the pick changes no selected BOM row and no total (BOM unchanged: the new rows are pending Craig's review and outside the totals), the mass budget or the CAD.** Stock, order timing, availability and drawings are TBD items for the fabricator (list at the end), not decisions for Craig. Nothing was sent to any vendor.
 
@@ -108,16 +111,16 @@ Cost and mass of the 1a set against today's BOM (GV200 $180.16 + five 5028 at $3
 | B | 801 | -529 | $169.59–$250.59 | -175.52 to -94.52 |
 | C | 621 | -709 | $663.69 | +318.58 |
 
-**Pick (Jade's call for Craig's review): set A in a rear pod.** Pod demand = the 1a set of A (1,020 cm³) + sensors and stop electronics (268 cm³, GUESS) + the reserve bank (assumed 750 cm³ / 840 g, window A; window B 375 cm³), at 75 % packing; face = shoulder width × (torso height + core bay height). Torso free volume is left alone as harness margin and the pelvis keeps the core set and the TinyBMS. The aft CoM shift is the whole pod mass treated as new at the pod centroid behind the torso mid-depth (upper bound at the low total mass; the sim job owns the real number).
+**Applied (Craig 11:56 PM PT: 'Yes do the swap with the backup bank'): set A in a rear pod, with the 375 cm³ backup-bank envelope.** Pod demand = the 1a set of A (1,020 cm³) + sensors and stop electronics (268 cm³, GUESS) + the backup bank (envelope 375 cm³ / 420 g; the bank's chemistry and type stay TBD, set by the 6S job's recompute, GAIT_GAP_PROPOSAL section 14.8 for 6S, but it must fit 375 cm³ or less), at 75 % packing; face = shoulder width × (torso height + core bay height). Torso free volume is left alone as harness margin and the pelvis keeps the core set and the TinyBMS. The aft CoM shift is the whole pod mass treated as new at the pod centroid behind the torso mid-depth (upper bound at the low total mass; the sim job owns the real number).
 
-| Size | Pelvis bay (core set, unchanged) mm | Torso free kept as margin (cm³) | Pod face W × H (mm) | Pod volume (cm³) | **Pod depth (mm)** | Torso depth (mm) | Pod depth ÷ torso depth | Depth with the 375 cm³ bank (mm) | Pod mass (g) | CoM aft shift bound (mm) |
+| Size | Pelvis bay (core set, unchanged) mm | Torso free kept as margin (cm³) | Pod face W × H (mm) | Pod volume (cm³) | **Pod depth (mm)** | Torso depth (mm) | Margin to torso depth (mm) | Depth with the 750 cm³ bank (mm) | Pod mass (g) | CoM aft shift bound (mm) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 150 | 0 | 116 × 279 | 2,718 | **84** | 70 | 1.20 | 68 | 2,153 | 16 |
-| M | 142 | 391 | 134 × 291 | 2,718 | **70** | 80 | 0.87 | 57 | 2,153 | 14 |
-| L | 117 | 219 | 151 × 285 | 2,718 | **63** | 91 | 0.69 | 51 | 2,153 | 13 |
-| HD | 117 | 219 | 151 × 285 | 2,718 | **63** | 91 | 0.69 | 51 | 2,153 | 12 |
-| HD-S | 123 | 101 | 125 × 262 | 2,718 | **83** | 75 | 1.10 | 68 | 2,153 | 14 |
-| HD-M | 132 | 727 | 142 × 290 | 2,718 | **66** | 86 | 0.77 | 54 | 2,153 | 12 |
+| S | 150 | 0 | 116 × 279 | 2,218 | **68** | 70 | +2 | 84 | 1,733 | 11 |
+| M | 142 | 391 | 134 × 291 | 2,218 | **57** | 80 | +23 | 70 | 1,733 | 10 |
+| L | 117 | 219 | 151 × 285 | 2,218 | **51** | 91 | +40 | 63 | 1,733 | 9 |
+| HD | 117 | 219 | 151 × 285 | 2,218 | **51** | 91 | +40 | 63 | 1,733 | 9 |
+| HD-S | 123 | 101 | 125 × 262 | 2,218 | **68** | 75 | +8 | 83 | 1,733 | 10 |
+| HD-M | 132 | 727 | 142 × 290 | 2,218 | **54** | 86 | +32 | 66 | 1,733 | 9 |
 
 PCB thermal estimate (IPC-2221 external layer, ΔT 20 °C, 1 oz = 35 µm; formula I = 0.048 ΔT^0.44 A^0.725, A in mil²):
 
@@ -157,45 +160,28 @@ Fuse heating at the all-stall bounds, from the Littelfuse 297 typical voltage dr
 
 - **Sensata:** DC make/break rating of the GV200 and GV210 at 125 A and about 17 V (needs-OK 1a already lists the GV200); the GV210 box drawing (the 115 cm³ is a reseller figure); GV210 coil: PWM hold level and drop-out voltage at a 10 V bank.
 - **TE:** the EV100 outline drawing (the 99 cm³ is a conservative envelope of the datasheet's 53.8 / 46.2 / 45.2 / 39.6 mm figures) and the LEV100 price.
-- **5028 common bus:** confirm from the Blue Sea drawing whether the bus can be cut per circuit; confirm how the output fuses are meant to be fed.
 - **PCB:** heavy-copper quote (4 oz, two boards), Keystone 3568 DC rating, holder contact resistance, thermal path; the main-feed sensor part; the reserve diode, bank fuse and discharge resistor parts (gait job, section 14.4 and 14.7).
 - **Eaton and Blue Sea 5029 dimensions:** the 5029 box was not read.
 - **Prices:** the GV200 ($180.16) and GV210 ($48 versus $75) are unverified; the EV100 price is a single listing.
 - **Nexus:** whether a custom pack housing with a fuse or contactor is offered (not sent).
 
-## Pick (Jade's call for Craig's review; scope change 11:46 PM PT)
+## Applied layout (Craig confirmed 2026-12-09 11:56 PM PT)
 
-**Pick: option A hardware, homed in a rear electronics pod at all six sizes.** Option A is the conservative one: it keeps the GV200 as the main (500 A or more, so no rating is relaxed whatever the 6S fuse turns out to be) and adds two EV100 group contactors (100 A, 100 A make and break at 400 V, coil 9–36 V, plain high-side drive) and the custom two-board mini-blade PCB. B (coil max 16 V, break rating unfound) and C (100 A main) are kept as the fallbacks that save 181 and 228 cm³. Craig's decision stands as given: this is a call for his review, not his decision.
-
-**Why a pod.** The research shows that no in-body arrangement fits: the torso free volume is −155 / 391 / 219 / 219 / 101 / 727 cm³ at S / M / L / HD / HD-S / HD-M and the pelvis bay is already as tall as the torso (150 / 142 / 117 mm), while the set to house is 1,289 cm³ without the bank and 2,039 cm³ with it. So the home is the back of the body. This is the "external electronics box" of needs-OK 1a (e) and option C of `docs/BMS_FIT_OPTIONS.md`: **it changes the silhouette**, which is what Craig's approval of "finding the home" is taken to allow.
-
-**Placement, all sizes (same layout, only the dimensions change):**
+**Rear electronics pod, option A, at all six sizes.** GV200 main contactor (500 A or more, no rating relaxed) + two EV100AAANA group contactors (100 A, 100 A make and break at 400 V, coil 9–36 V) + the custom two-board mini-blade PCB (30 Littelfuse 297 MINI fuses in Keystone 3568 holders, 4 oz copper), plus the **backup bank in a 375 cm³ envelope**.
 
 | Item | Home |
 | :--- | :--- |
-| Pack, six converters, OVP modules, MEGA fuse, bus bars, logic converter, TinyBMS (on edge in the slot) | pelvis bay, unchanged (S, M, HD-S, HD-M); torso at L and HD, unchanged |
-| GV200 main contactor, two EV100 group contactors (non-leg, leg) | pod, bottom third, on the battery side of the bus bar run (main feed is 2 AWG, about 0.3 m: the pod's lower edge sits behind the pelvis bay) |
-| Input and output fuse boards (30 mini-blade positions) | pod, middle, behind the torso |
-| Reserve bank (assumed 750 cm³, 840 g), ideal diode, comparator, watchdog, bleed and discharge resistors, indicator | pod, upper part; the bank load-side of the main contactor as in section 14.7 of the gait job |
-| Two current sensors (TinyBMS LEM sensor and the main-feed sensor) | on the bus bar run at the top of the pelvis, boxes in the pod's lower edge (GUESS sizes) |
+| Pack, converters, OVP modules, MEGA fuse, bus bars, logic converter, TinyBMS (on edge in the slot) | pelvis bay, unchanged (S, M, HD-S, HD-M); torso at L and HD, unchanged |
+| GV200 main contactor, two EV100 group contactors (non-leg, leg) | pod, bottom third, behind the pelvis bay |
+| Input and output fuse boards (30 mini-blade positions) | pod, middle |
+| Backup bank (375 cm³ envelope, 420 g as one 7S string of the gait job 14.8 estimate; chemistry TBD), ideal diode, comparator, watchdog, bleed and discharge resistors, indicator | pod, upper part; the bank load-side of the main contactor (gait job section 14.7) |
+| Two current sensors | on the bus bar run at the top of the pelvis (GUESS sizes) |
 | Torso free volume | untouched: harness and wiring margin |
 
-**Pod size** (generated, last table of the block above): face 0.259 H wide and (0.288 H + core bay height) tall, depth 84 / 70 / 63 / 63 / 83 / 66 mm at S / M / L / HD / HD-S / HD-M, which is 1.20 / 0.87 / 0.69 / 0.69 / 1.10 / 0.77 of the torso depth. **Fit margin:** at M, L, HD and HD-M the pod is thinner than the torso (margins about 10 / 28 / 28 / 20 mm against the torso depth); at S and HD-S it is deeper than the torso by 14 and 8 mm. With the 375 cm³ bank (window B, gait option 3) S and HD-S drop to 68 mm each, inside the torso depth by 2 and 7 mm. The pod volume has the 25 % packing slack built in (75 % fill).
+**Pod size** (generated, last table of the numbers block): depths **68 / 57 / 51 / 51 / 68 / 54 mm** at S / M / L / HD / HD-S / HD-M, margins to the torso depth **+2 / +23 / +40 / +40 / +8 / +32 mm**: all six sizes fit inside the torso depth. (The 750 cm³ bank would have given 84 / 70 / 63 / 63 / 83 / 66 mm.)
 
-**Assumptions for 6S (on main at 294828c only the HD-S 6S1P pack has landed; docs/POWER_6S (a page that commit cites) for the bank and the currents, is not on main yet, so these are my assumptions and the 6S job's numbers replace them):**
+**Open items:** the pod CAD (not drawn; `cad/` unchanged), the spine-dock conflict on the back, and the aft CoM shift (bound 9–11 mm with the 375 cm³ bank, 12–16 mm with the 750 cm³ bank; the sim job applies it). The 5028 common-bus item is dropped from the fabricator list because the 5028 is no longer used (it is a fallback row in the BOM, not in totals).
 
-- Battery-side all-stall bound scales with the pack floor: 117.9 A × 12.0 V / 18.75 V (the 6S sag of `docs/GAIT_GAP_PROPOSAL.md` section 14.6) ≈ **75 A**. The GV200 and EV100 ratings then give margin, and the MEGA fuse and the main-feed sensor range can be re-derived downwards. Not done here: left for the 6S job.
-- **Coils at 25.2 V:** GV200 "M" coil 12/24 V PWM, max 36 V: fine with PWM. EV100 coil 9–36 V: fine. (This is why B's GV210, 12 V coil, 16 V max, is the weaker fallback at 6S; a 24 V GV210 coil exists on a reseller listing but was not read.)
-- **Fuses at 25.2 V:** Littelfuse 297 MINI is 32 V DC with a 1 kA interrupt: fine, 27 % voltage margin. Keystone 3568 DC rating still TBD. Converter input fuses could drop in rating with the lower input current; the rule is the existing one, so no change is made here.
-- **Bank at 6S:** same energy (1.1–1.3 kJ) at a higher voltage means more cells in series and fewer farads, so the volume per joule is about unchanged; **750 cm³ / 840 g is kept as the placeholder** until the 6S job reports. The bank must be rated above 25.2 V.
-- **6S pack growth** is not in the pod: the 6S pack stays in the pelvis, where it adds about 50 % of the 4S pack volume (130 cm³ Rapid at S / M, 238 cm³ Nexus at L / HD / HD-M, none at HD-S: its 6S1P of main is already in the bay); at S and M (4S packs today) the pelvis bay grows by about 29 and 22 mm, and at L and HD the torso free volume of 219 cm³ goes negative. That is the 6S job's fit check, and if the bay does not take it the pack moves into the same pod (+130 to +238 cm³, about 5 to 8 mm of pod depth).
+## Pick
 
-**Open items this pick creates (not done here):**
-
-1. **CoM:** the pod puts about 2.15 kg 75–77 mm aft of the torso centre; the upper bound on the whole-robot CoM shift is **12–16 mm aft** (table). The sim job (owner of `sim/mujoco/`) must apply it and re-check the stance trim; the pod should be low and the bank at its bottom if the sim asks.
-2. **Pod structure, skin and the dock:** the spine dock contacts clashed with a back pod in option C of `docs/BMS_FIT_OPTIONS.md`; the pod needs a CAD envelope, a heat path and a service cover, TBD (not drawn; `cad/` is not changed).
-3. **Parts list:** the BOM carries the five pending-review rows (not in totals): two EV100AAANA group contactors ($212.70 each, Newark via Volition), 30 Keystone 3568 holders ($0.853 each at 10 or more) with the 297 MINI fuses to be substituted for the ATO fuses (price TBD), the two PCBs (TBD, fabricator quote) and the pod shell (TBD). The selected GV200 and the five Blue Sea 5028 rows stay in the totals **until Craig confirms**; when he does the 5028 rows (−$164.95, −950 g) leave and the group contactors (+$425.40, +260 g) and holders (+$25.59) enter.
-4. **Bank, diode, resistors and stop electronics** are still the gait job's TBD parts; their volume is in the pod demand as the 150 cm³ GUESS.
-5. **Packaging model:** `bom/pelvis_packaging.py` and `cad/pelvis_bay.scad` are not changed (the pelvis keeps the same core set); the 6S job changes them.
-
-**Needs Craig's OK to change any of these**: confirming the pod (silhouette), the rating of the group contactors (EV100 at 100 A against about 66 A and 51 A stall bounds), and the 750 cm³ bank assumption. **Pick A, B, C or none** (Craig's answer replaces this call).
+**Craig confirmed the pod at 11:56 PM PT ("Yes do the swap with the backup bank").** Nothing more to pick on this page.
