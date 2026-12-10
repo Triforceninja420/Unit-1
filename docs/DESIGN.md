@@ -1,8 +1,8 @@
 # DESIGN.md
 Project: Unit-1 / Protocol Frame
 Inventor: Craig Edward Ralls
-Status: Public Frame kit locked
-Date: 2026-09-15
+Status: Public Frame kit locked (articulated extremities added)
+Date: 2026-09-15 (updated 2026-12-09)
 
 ## 1. Core architecture
 
@@ -12,13 +12,14 @@ Date: 2026-09-15
 - Safe-reserve: if pack voltage sags, gait freezes in a squat/lock, voice can stay
 - E-stop cuts servo enable. Hardware, not an app button
 - Protocol-droid *style*. Your plates. Not a licensed costume
+- Articulated toes and fingers required on the bare frame for full range and rubber-doll / Terminator-style skinning
 
-This is the project anyone builds if they want a C-3PO-like droid in the shop.
+This is the project anyone builds if they want a C-3PO-like droid in the shop that can also take a flexible skin.
 
 ## 2. Version ladder
 
 **V0.8 Frame — the robot (now)**
-Rigid biped. Hobby servos. Open-loop gait. See `FRAME.md`.
+Rigid biped. Hobby servos. Open-loop gait. Articulated toes and fingers locked. See `FRAME.md`.
 
 **V0.9 Voice (optional)**
 Pico or small SBC + speaker + local TTS. Polite translator prompt in `CONSTITUTION.md`.
@@ -27,8 +28,8 @@ No heaters required. No cloud required.
 **V1.0 Plates**
 PETG / foam / vac-form covers, gold or whatever. Budget < 2 kg. Still the same gait.
 
-**V1.1 Hands + head yaw**
-Printed mitts. One head servo. Still open-loop.
+**V1.1 Hands + head yaw + full extremities**
+Articulated fingers (not solid mitts) and toes. One head servo. Still open-loop. All joints must move smoothly bare.
 
 **V2.0**
 Not this repo. Not closed-loop parkour. Not DittoBot programmable matter.
@@ -37,14 +38,16 @@ Not this repo. Not closed-loop parkour. Not DittoBot programmable matter.
 
 | Item | Locked value |
 | :--- | :--- |
-| Height | 160–168 cm |
-| Bare mass | 8–14 kg; flag >16 kg |
+| Height | 160–168 cm (coupon) / 450–600 mm (active) |
+| Bare mass | 8–14 kg (coupon); ~1.2–1.8 kg (active scale) |
 | Walk | Open-loop hobby-servo gait on Frame / light plates only |
+| Extremities | Articulated toes (per foot) + articulated fingers (per hand) required |
 | Heavy soft shell walk | Forbidden |
 | Human interrupt | 35 N on clamp/pinch; E-stop on enable |
 | Bus | Fused servo rail + GFCI on wall chargers |
 | Brain default | Local MCU. Cloud optional and off |
 | Likeness | Style homage only. No official marks |
+| Skin target | Flexible elastomer / TPE (rubber doll / Terminator-style) over bare frame |
 
 ## 4. Optional stacks (not the kit)
 
