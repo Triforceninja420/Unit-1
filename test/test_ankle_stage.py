@@ -24,11 +24,12 @@ def test_stage_numbers_in_the_document():
     assert "%.0f g" % A["per_robot"]()["mass_g"] in doc or "%.3f" % (A["per_robot"]()["mass_g"] / 1000) in doc
 
 
-def test_stage_is_pending_and_keeps_the_sts3250():
+def test_stage_failed_is_option_only_and_keeps_the_sts3250():
     doc = read("docs/ANKLE_STAGE.md")
     assert "APPROVED PENDING SIM STEP 3" in doc
     src = read("bom/build_bom.py")
-    assert "pending sim step 3" in src.lower()
+    assert "failed craig's condition; option only" in src.lower()
+    assert "pending sim step 3" not in src.lower()
     assert "Feetech STS3250 (ST-3250-C001, 12 V)" in src          # the servo row is not removed
 
 
