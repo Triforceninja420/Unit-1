@@ -804,3 +804,20 @@ Work: `docs/JOINT_STOPS.md`, `sim/joint_stops.py`, `cad/joint_stops.scad`, `cad/
 ### For the fabricator (not Craig's items)
 
 Pad elastomer pick, dowel pick, horn and case screw patterns per servo, ring and plate material against the section 3.3 loads (`docs/JOINT_STOPS.md` section 6).
+
+## Sim gap fixes, step 4: firmware ankle formula and the straighter stance (2026-12-10, ~12:10 AM PT)
+
+**Craig-approved (10:40 PM PT):** the straighter stance is the default. `firmware/include/config.h` now has `STANCE_Y_MM` = -214.3 mm, which is a 25.0° knee flexion at S; it was -212.0 mm (29.95°, t331u).
+- The per-size values are in the config comment: M -248.6, L -282.7, HD -283.0, HD-S -232.3, HD-M -266.2 mm.
+- `sim/unit1_sim.py` follows the config, and `docs/SIM_RESULTS.md` is regenerated. The S/M knee hold margins improve: two-leg stand 1.71–2.37 × continuous, up from 1.33–1.80 ×. The PCM still passes at 429 g.
+
+### Jade's call for Craig's review (ref. B25)
+`solveLegIK` now gives a level sole and always the knee-forward solution:
+- `ankle_rad = hip_rad - knee_rad`; the old `-(hip + knee)` was off by 2 × hip;
+- `hip_rad = alpha + beta`; there is no longer a `side` flip, which used to pick a backward knee for x ≥ 0.
+
+`test/test_unit1.py` mirrors the solver and checks that the sole is level and that forward kinematics give the target back.
+
+### For the fabricator (B25)
+- Confirm on the bench that the foot is flat at the new stance.
+- Set the per-joint sign and zero constants. The firmware has none yet, and the right leg still gets the left leg's commands unmirrored.
