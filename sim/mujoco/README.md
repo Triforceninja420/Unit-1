@@ -153,15 +153,24 @@ The 2.5:1 stage is out of scope (parent, 11:46 PM PT), so the robot keeps the st
 as data. One-leg plans lower the pelvis as the CoM moves sideways (`gait.py` accepts a `pel_z` array) so that the
 unloaded knee is not driven straight.
 
-## Firmware finding to bench-check (not changed here)
+## Firmware leg IK fix (step 4, 2026-12-10)
 
-`firmware/src/main.cpp` `solveLegIK` sets `ankle = -(hip + knee)`. In its own frame hip is forward-positive and knee
-(acos, >= 0) is flexion, so a level sole needs `ankle = hip - knee`. The two differ by 2 x hip: S stance -40.9° vs -19.0°
-(21.9° off), M -31.9° vs -16.0°. No fixed servo sign or zero offset can absorb a target-dependent 2 x hip term, so this
-looks like a bug, not a convention difference; `degToCounts` has no per-joint sign or offset either, and the right leg
-gets the left leg's commands. Second finding: the `side` term selects the backward-knee solution for x >= 0. The
-sim uses `q_ankle = -(q_hip + q_knee)` in its own signed frame, where the knee is negative-sense (that is the same
-formula with the signs made consistent). Physical check: `docs/BENCH_PROCEDURES.md` B25.
+`firmware/src/main.cpp` `solveLegIK` used to set `ankle = -(hip + knee)`. In its own frame the hip is forward-positive
+and the knee (acos, >= 0) is flexion, so a level sole needs `ankle = hip - knee`. The old line was off by 2 × hip:
+- S: -40.9° against -19.0° at the old stance;
+- M: -31.9° against -16.0°.
+
+It also used a `side` flip that picked the backward-knee solution for targets with x >= 0.
+
+Step 4 makes three changes:
+- It sets `ankle_rad = hip_rad - knee_rad`.
+- It always uses the knee-forward solution (`hip = alpha + beta`).
+- It sets the straighter stance from Craig's 10:40 PM PT decision: S `(-15, -214.3)` mm, 25° knee flexion. The other
+  sizes are listed in `config.h`.
+
+`test/test_unit1.py` mirrors the solver and checks that the sole is level and that forward kinematics close back to
+the target. The sim is unchanged, since its own IK already used the consistent form. Still open for the bench (B25):
+per-joint sign and zero constants, and mirroring the right leg's commands (it still gets the left leg's).
 
 ## Conventions
 

@@ -53,9 +53,11 @@ bool solveLegIK(float target_x, float target_y, LegAngles &out) {
 
     float alpha = atan2f(target_x, -target_y);
     float beta = atan2f(l2 * sinf(knee_rad), l1 + (l2 * cos_knee));
-    float side = (target_x >= 0.0f) ? 1.0f : -1.0f;
-    float hip_rad = alpha - (side * beta);
-    float ankle_rad = -(hip_rad + knee_rad);
+    // Knee-forward solution for every target (the old `side` flip picked the backward-knee solution for x >= 0),
+    // and a level sole: the shank is at (hip - knee) from vertical, so ankle = hip - knee in this frame
+    // (was -(hip + knee), off by 2 x hip). Sim step 4 (2026-12-10, Jade's call, ref. docs/BENCH_PROCEDURES.md B25).
+    float hip_rad = alpha + beta;
+    float ankle_rad = hip_rad - knee_rad;
 
     const float rad2deg = 180.0f / (float)M_PI;
     out.hip_pitch_deg   = hip_rad * rad2deg;

@@ -89,6 +89,7 @@ def block_volume_cm3(part):
 # (flexion 25.0 / 20.0 / 15.5 / 14.5 deg; L moved from 16.0 deg / -282.5 mm to 15.5 deg / -282.7 mm when the L mass rose)
 STANCE_TRIM_Y = {"S": -214.3, "M": -248.6, "L": -282.7, "HD": -283.0,
                  "HD-S": round(SL.stance_y("HD-S"), 1), "HD-M": round(SL.stance_y("HD-M"), 1)}   # 20.0 / 16.0 deg
+STANCE_PREV_Y = {"S": -212.0, "M": -246.9, "L": -281.4, "HD": -282.2}   # the t331u stance (29.95 / 24 / 19 / 17 deg)
 STANCE_MODE = "trim"   # Craig 2026-12-09 10:40 PM PT: the straighter option-I stance is the default
 
 
@@ -100,12 +101,7 @@ def stance_target(size, s):
         x = float(re.search(r"STANCE_X_MM\s*=\s*(-?[\d.]+)f", txt).group(1)) * s
         return x, STANCE_TRIM_Y[size]
     txt = open(os.path.join(REPO, "firmware", "include", "config.h"), encoding="utf-8").read()
-    if size == "S":
-        y = float(re.search(r"STANCE_Y_MM\s*=\s*(-?[\d.]+)f", txt).group(1))
-    else:
-        label = "HD" if size == "HD" else size
-        m = re.search(rf"{label}\s+s=[\d.]+:\s+y\s*=\s*(-?[\d.]+)\s*mm", txt)
-        y = float(m.group(1))
+    y = STANCE_PREV_Y[size]
     x = float(re.search(r"STANCE_X_MM\s*=\s*(-?[\d.]+)f", txt).group(1)) * s
     return x, y
 

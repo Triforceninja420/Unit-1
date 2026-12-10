@@ -6,7 +6,7 @@ import pytest
 L1 = 110.0
 L2 = 110.0
 STANCE_X_MM = -15.0
-STANCE_Y_MM = -212.0   # mirrors firmware/include/config.h (checked in test_sim.py)
+STANCE_Y_MM = -214.3   # mirrors firmware/include/config.h (checked in test_sim.py)
 STEPS_PER_DEGREE = 4096.0 / 360.0
 SERVO_CENTER_COUNT = 2048
 STS_REG_GOAL_POSITION = 0x2A
@@ -30,9 +30,9 @@ def solve_leg_ik(target_x, target_y, l1=L1, l2=L2):
     knee_rad = math.acos(cos_knee)
     alpha = math.atan2(target_x, -target_y)
     beta = math.atan2(l2 * math.sin(knee_rad), l1 + l2 * math.cos(knee_rad))
-    # Flip beta by leg side so mirrored targets give mirrored hips
-    hip_rad = alpha - math.copysign(beta, target_x)
-    ankle_rad = -(hip_rad + knee_rad)
+    # Knee-forward solution for every target; level sole: ankle = hip - knee (sim step 4, ref. B25)
+    hip_rad = alpha + beta
+    ankle_rad = hip_rad - knee_rad
     rad2deg = 180.0 / math.pi
     return hip_rad * rad2deg, knee_rad * rad2deg, ankle_rad * rad2deg
 
@@ -78,8 +78,27 @@ class TestSolveLegIK:
         assert result is not None
         hip, knee, ankle = result
         assert knee > 0  # knee bends
-        # ankle should roughly oppose hip+knee for flat foot
-        assert abs(ankle + hip + knee) < 1e-9
+        # level sole: the shank is at (hip - knee) from vertical and the ankle cancels it
+        assert abs(ankle - (hip - knee)) < 1e-9
+        assert abs(knee - 25.0) < 0.2           # straighter stance at S (24.9 deg)
+
+    def test_sole_level_by_forward_kinematics(self):
+        # sole pitch = hip - knee - ankle must be 0 for any reachable target (the old -(hip + knee) was off by 2 x hip)
+        for x, y in [(-15, -214.3), (0, -150), (30, -180), (-40, -190)]:
+            hip, knee, ankle = solve_leg_ik(x, y)
+            assert abs(hip - knee - ankle) < 1e-9
+            # forward kinematics reproduces the target (hip forward-positive, knee flexion shank-back)
+            h, k = math.radians(hip), math.radians(knee)
+            fx = L1 * math.sin(h) + L2 * math.sin(h - k)
+            fy = -(L1 * math.cos(h) + L2 * math.cos(h - k))
+            assert abs(fx - x) < 1e-6 and abs(fy - y) < 1e-6
+
+    def test_knee_points_forward_on_both_sides(self):
+        # no backward-knee solution for x >= 0: the knee joint is ahead of the hip-ankle line
+        for x in (-20.0, 0.0, 20.0):
+            hip, knee, _ = solve_leg_ik(x, -180.0)
+            kx = L1 * math.sin(math.radians(hip))
+            assert kx > x * L1 / 180.0
 
     def test_straight_leg_down(self):
         # straight down: x=0, y=-(L1+L2) = -220
@@ -96,13 +115,13 @@ class TestSolveLegIK:
         # min reach is 0 since L1 == L2, so r < 1 fails
         assert solve_leg_ik(0.0, 0.0) is None
 
-    def test_symmetric_links_give_symmetric_angles(self):
-        # mirror target should mirror hip sign, same knee
+    def test_fore_aft_targets_shift_hip_only(self):
+        # the knee angle depends on reach only; moving the target fore/aft changes the hip (and so the ankle)
         a = solve_leg_ik(10.0, -150.0)
         b = solve_leg_ik(-10.0, -150.0)
         assert a is not None and b is not None
         assert abs(a[1] - b[1]) < 1e-9  # same knee
-        assert abs(a[0] + b[0]) < 1e-9  # mirrored hip
+        assert a[0] > b[0]              # hip more forward for the forward target
 
     def test_knee_angle_range(self):
         # knee should always be between 0 and 180 for reachable poses
