@@ -169,3 +169,47 @@ def test_tightening_results_match_the_basic_run():
                 d = t["margins"][case][s][mass]
                 assert set(d) == {"walk", "turn", "push_fwd", "push_back"}
                 assert d["walk"]["fell"] or d["walk"]["speed"] > 0
+
+
+def test_heel_lift_results():
+    """Heel lift (Craig, 5:06 AM PT): flat feet stay the default, the before/after tables match the saved runs,
+    nothing is claimed above the bar, and the S knee spring verdict matches the Basic runs (no sim needed)."""
+    src = open(os.path.join(SIM, "dcm_walk.py"), encoding="utf-8").read()
+    assert '"heel_deg": 0.0' in src or "heel_deg=0.0" in src
+    h = json.load(open(os.path.join(SIM, "heel_lift_results.json")))
+    pts = ["L=0.06", "L=0.075", "L=0.08", "L=0.1", "L=0.12", "L=0.13", "switch 0.06->0.13 at step 3"]
+    runs = [h["dial_before_flat"]] + list(h["dial_after"].values()) + list(h["cadence_with_heel"].values())
+    for r in runs:
+        for p in pts:
+            v = r[p]
+            assert v["speed_m_s"] < h["bar_m_s"]
+            assert v["fell"] == (v["speed_m_s"] == 0.0)
+            assert 0.0 <= v["diag"]["dorsi_stop"] <= 1.0
+    # heel 0 at the short keys reproduces the flat dial exactly
+    flat = h["dial_after"]["flat_short_points_heel_long_points"]
+    for p in ("L=0.06", "L=0.075"):
+        assert flat[p] == h["dial_before_flat"][p]
+    best_after = max(v["speed_m_s"] for r in h["dial_after"].values() for v in r.values())
+    assert best_after <= max(v["speed_m_s"] for v in h["dial_before_flat"].values())
+    ks = h["knee_spring_basic_S"]["results"]
+    assert not ks["0.95"]["slow_walk"]["fell"] and ks["1.5"]["slow_walk"]["fell"]
+    assert "stays 0.95 N·m" in _doc()
+
+
+def test_hip_lean_reach():
+    """Hip-lean reach (Craig, 5:06 AM PT): within the hip pitch soft limits, the tilt rule result never beats the
+    no-cap result, the pass flags follow the bars, and the doc table matches the JSON."""
+    d = json.load(open(os.path.join(SIM, "hip_lean_reach.json")))["sizes"]
+    soft = {"S": 103, "HD-S": 96, "M": 101, "HD-M": 92.5, "L": 98, "HD": 91}
+    doc = _doc()
+    assert set(d) == set(SIZES)
+    for s, v in d.items():
+        a, b = v["tilt_le_45"], v["no_tilt_cap"]
+        assert a["lean_deg"] <= 45.0 + 1e-6
+        assert a["reach_m"] <= b["reach_m"] + 1e-9
+        for c in (a, b):
+            assert c["hip_flex_deg"] <= soft[s] + 0.01
+            assert c["passes_bar"] == (c["reach_m"] >= c["bar_m"])
+            assert c["static_nm"]["hip_pitch"] <= 5.72 + 1e-6
+        assert v["sim_no_tilt_cap"]["passes_bar"] == (v["sim_no_tilt_cap"]["reach_m"] >= b["bar_m"])
+        assert f"| {s} | {b['bar_m']:.3f} | {a['reach_m']:.3f} | {b['reach_m']:.3f}" in doc

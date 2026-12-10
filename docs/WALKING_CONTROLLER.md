@@ -1,6 +1,6 @@
 # WALKING_CONTROLLER.md — DCM walking and balance controller (sim), Basic tier at all six sizes
 
-Written 2026-12-10 about 4:47 AM PT by Jade. Code: `sim/mujoco/dcm_walk.py` (controller), `sim/mujoco/dcm_basic.py` (Basic tier with it, collect and ankle pick), `sim/mujoco/reach_bound.py` (static reach bound), `sim/mujoco/dcm_walk_params.json` (tuned settings per size), results `sim/mujoco/walking_controller_results.json` and `sim/mujoco/reach_bound.json`, test `test/test_walking_controller.py` (runs without MuJoCo). **Every number here is a sim ESTIMATE** (MuJoCo, no hardware data). Hardware as on main at the time of the run: stock STS3250 ankle (or the 2.5:1 stage where noted), 20° dorsiflexion stop, AK45-10 knee with the 135° limit, joint stops and masses from `sim/mujoco/build_model.py` on main (longer forearms included; the forearm mass is not yet in `bom/mass_budget.py` final(), so it is not in these models either), the thigh-mounted toe spring at every size (2.5 N/mm at S, 3.0 at the others, `sim/toe_tendon_params.json`). Realistic sensing (`sim/mujoco/sensors.py`: 100 Hz loop, delayed and quantised encoders, BNO085 gyro, 6 ms command delay), mid mass, seed 0. No spec, stop or mass was changed.
+Written 2026-12-10 about 5:28 AM PT by Jade. Code: `sim/mujoco/dcm_walk.py` (controller), `sim/mujoco/dcm_basic.py` (Basic tier with it, collect and ankle pick), `sim/mujoco/reach_bound.py` (static reach bound), `sim/mujoco/dcm_walk_params.json` (tuned settings per size), results `sim/mujoco/walking_controller_results.json` and `sim/mujoco/reach_bound.json`, test `test/test_walking_controller.py` (runs without MuJoCo). **Every number here is a sim ESTIMATE** (MuJoCo, no hardware data). Hardware as on main at the time of the run: stock STS3250 ankle (or the 2.5:1 stage where noted), 20° dorsiflexion stop, AK45-10 knee with the 135° limit, joint stops and masses from `sim/mujoco/build_model.py` on main (longer forearms included; the forearm mass is not yet in `bom/mass_budget.py` final(), so it is not in these models either), the thigh-mounted toe spring at every size (2.5 N/mm at S, 3.0 at the others, `sim/toe_tendon_params.json`). Realistic sensing (`sim/mujoco/sensors.py`: 100 Hz loop, delayed and quantised encoders, BNO085 gyro, 6 ms command delay), mid mass, seed 0. No spec, stop or mass was changed.
 
 ## 1. Result per size
 
@@ -176,16 +176,58 @@ Turn spread across sizes: 0.774–0.882 s before, 0.619–0.768 s after. The wal
 
 **What changed and what did not.** HD-M: the high-mass slow walk now holds (it fell before), from a search over the walking gains, nominal knee bend, swing lift and landing phase and the step times at mid and high mass; its turn went from 0.856 to 0.768 s. L and HD: no setting found in the same search (4 generations × 20 per size) holds the slow walk at high mass, and the HD turn does not complete 90° at high mass before or after (73° short before, falls at the tightened 0.75 s); both stay open. Peak torque over 1.0 of the limit is unchanged by the levers (1.2–1.8 of the limit; the largest are the ankle and knee through the implicit D term in braking), and the ZMP 5th-percentile margin during the walk stays under 1 mm at every size (the stabiliser works the CoP to the edge of the foot), so these are thin margins, not comfortable ones. Standing push recovery is unchanged (the stand mode was not touched): 0.19–0.22 m/s forward, 0.14–0.16 m/s backward, about the same at high mass. ESTIMATES.
 
+## Heel lift / trailing-heel rise (Craig, 5:06 AM PT)
+
+S, stock ankle with its 20° dorsiflexion stop kept, knee assist 1.5 N·m (Craig's call c), no torque-limit raise, no new hardware. The trailing foot pitches about its toe (MTP) line during double support so the ankle can leave the stop (`sim/mujoco/dcm_walk.py` `heel_deg`, `heel_t`, `heel_pre`, `heel_dx`, `heel_ret`; `heel_deg` 0 = flat feet, unchanged behaviour). A heel rise in single support needs about 12.72 kg × 9.81 × 0.0406 m ≈ 5.07 N·m at the ankle, above the 4.90 N·m stall (ESTIMATE), so the rise only happens while the other foot carries weight. Fall = harness fall or feet carrying under 30% of the weight for 0.1 s. Data: `sim/mujoco/heel_lift_results.json`. **All sim ESTIMATES.**
+
+| Dial point | Flat (before) | Heel 8° | Heel 15° | Stop time before → 15° | Hip pitch / roll sat. before → 15° | DCM err max mm before → 15° |
+|---|---|---|---|---|---|---|
+| 0.06 | holds 0.203 | fell | holds 0.199 | 4.7% → 4.2% | 4/2% → 5/1% | 34 → 35 |
+| 0.075 | holds 0.196 | fell | fell | 5.6% → 17.6% | 3/2% → 6/10% | 27 → 150 |
+| 0.08 | fell | fell | fell | 7.1% → 5.3% | 5/3% → 6/2% | 130 → 106 |
+| 0.1 | fell | fell | fell | 15.4% → 14.7% | 2/10% → 3/7% | 70 → 95 |
+| 0.12 | fell | fell | fell | 12.3% → 17.4% | 3/9% → 2/7% | 85 → 69 |
+| 0.13 | fell | fell | fell | 13.0% → 6.7% | 3/6% → 3/14% | 123 → 91 |
+| 6→13 cm switch | fell | fell | fell | 7.8% → 7.7% | 5/10% → 5/9% | 92 → 64 |
+
+Points are step length in m; speeds in m/s against the 0.483 m/s bar (old result: 7.5 cm holds 0.197). The heel angle is applied at the 6 and 7.5 cm dial keys; the 9–13 cm keys use the best heel setting the fixed-step search found at each length:
+
+| Fixed step | Flat search best | Heel search best | Heel ° | Stop time flat → heel | DCM err mm flat → heel |
+|---|---|---|---|---|---|
+| 9.0 cm | fell | holds 0.051 | 12.5 | 18% → 17% | 171 → 206 |
+| 10.5 cm | fell | fell | 13.9 | 19% → 20% | 249 → 206 |
+| 12.0 cm | fell | fell | 5.6 | 8% → 10% | 315 → 249 |
+| 13.0 cm | fell | fell | 7.9 | 11% → 23% | 297 → 414 |
+
+Cadence with heel lift (heel 8°, all dial timings × 0.9 and × 0.8): every point fell, including 6 cm. Heel lift does not improve S: no dial point above 7.5 cm holds, 7.5 cm with heel falls, the best hold stays 0.203 m/s at 6 cm (flat), far under 0.483. Heel lift cuts the dorsiflexion-stop time on some points but DCM error and hip-roll saturation still grow and the walk falls; cadence with heel lift falls at every point. Not ported to the other sizes. The dorsiflexion stop is not the only limiter: with the stop time down, the DCM error and hip-roll saturation still grow on long steps (ankle torque cannot move the centre of pressure to the toe line in single support, estimate above).
+
+**Knee assist at S, 1.5 vs 0.95 N·m (Craig's call c).** Basic S gains (tuned at 0.95): slow walk fell after 7 steps with 1.5 vs holds 0.210 m/s with 0.95; 90° turn fell with 1.5 vs holds with 0.95; quiet standing the same. With gains retuned at 1.5 the dial holds 0.203 m/s at 6 cm and 0.196 at 7.5 cm, no faster than the 0.95 Basic walk (0.210 m/s at 6.36 cm). 1.5 is not at least as good, so the S spring stays 0.95 N·m in the spec, joint and firmware files and docs.
+
+## Hip-lean forward reach (Craig, 5:06 AM PT)
+
+Forward lean at the hip within the hip pitch soft limits, ankle strategy allowed, standing still with the CoM inside the support polygon. Reach test definition unchanged. 'Tilt ≤ 45°' keeps the Basic test's tilt rule; 'no tilt cap' drops it (informative). Static = statics/kinematics bound (`reach_bound.py --hip-lean`); sim = MuJoCo 3 s hold, no tilt cap. Data: `sim/mujoco/hip_lean_reach.json`. Mid mass. **ESTIMATES.**
+
+| Size | Bar m | Static, tilt ≤ 45° | Static, no tilt cap (lean, hip flex) | Sim, no tilt cap | Passes | Limiter |
+|---|---|---|---|---|---|---|
+| S | 0.109 | 0.089 | 0.104 (82.5°, 90.6°) | 0.084 | FAIL (95%) | CoM at the foot front edge; shoulder range at 90° |
+| HD-S | 0.118 | 0.089 | 0.104 (75.0°, 78.4°) | 0.086 | FAIL (88%) | CoM at the foot front edge; hip range/leg IK past 75° |
+| M | 0.126 | 0.097 | 0.113 (75.0°, 78.0°) | 0.096 | FAIL (90%) | CoM at the foot front edge; hip range/leg IK past 77.5° |
+| HD-M | 0.134 | 0.086 | 0.094 (55.0°, 75.1°) | 0.097 | FAIL (72%) | ankle stall cap; static hip pitch torque over 5.72 N·m stall past 55° |
+| L | 0.142 | 0.089 | 0.093 (50.0°, 69.6°) | 0.098 | FAIL (69%) | ankle stall cap; static hip pitch torque over stall past 50° |
+| HD | 0.142 | 0.090 | 0.090 (40.0°, 56.1°) | 0.085 | FAIL (63%) | static hip pitch torque over stall past 40° (geared ankle) |
+
+No size passes. Best is S at about 95% of its bar without the tilt rule (static); the sim holds less at S (the stand controller keeps the CoM back from the edge). At HD-M and L the sim slightly beats the static bound because the static check rejects any pose whose static hip torque passes stall, while the sim servo's damping term is outside its torque clip (known harness limit); the static figure is the one to trust.
+
 ## 9. For the fabricator
 
 - Nothing to order or build for this controller. The 2.5:1 ankle stage, where it is the per-size pick, still needs its parts drawn and the CAD fixes of `docs/ANKLE_JOINT.md` 13.2 (sole notch or higher mount, envelope against the foot); parts and costs stay as in `docs/ANKLE_STAGE.md` (TBD custom parts).
 
 ## 10. Needs Craig (design choices only)
 
-1. **Forward reach bar vs the geometry.** The static bound (section 5) is under the bar at every size, so Basic cannot pass as defined with the current body. Options: accept the reach as a known shortfall, redefine the reach test (for example allow a heel rise or count the hand travel from the arms-down pose), or change the geometry that sets it (longer feet or a different arm/torso proportion). Each is a design call.
-2. **Stage at S, HD-S, M.** Confirm the conservative reading: the 2.5:1 stage is excluded where its envelope overlaps at the stance width, unless the stance is widened or the stage narrowed.
-3. **Slow walk:** keep developing the controller toward the bar (no hardware change is proven necessary; the next step is a trailing-foot heel rise, see the step-length dial section) or accept a lower Basic walking speed for now.
-4. **Knee assist at S, 0.95 vs 1.5 N·m.** In the stacked search the step-length dial held only with 1.5 N·m at the standing knee (the applied S spring is 0.95 N·m, Craig 12:47 AM PT). The tuned 6.36 cm walk in the Basic table uses 0.95 N·m. Raising it is a design change (more constant flexion load in every hold, `docs/AK45_KNEE_BLOCK.md`), so it is listed here and not applied to the Basic runs.
+1. **Forward reach bar after the hip-lean check (pick one; Jade recommends 1).** (1) Set the Basic reach bar to what the current body reaches with the tilt rule, about 0.085–0.095 m by size (ESTIMATE, table above), and keep the full bar as a later-tier goal. (2) Keep the bar and change geometry: longer forefoot at S/HD-S/M (the CoM-at-front-edge limit) plus a longer arm or a shoulder further forward at every size; the shortfall is about 5–49 mm without the tilt rule, and HD-M, L and HD are also held by hip pitch stall, so geometry alone may not close it there. Dropping the 45° tilt rule alone does not pass any size.
+2. **Stage at S, HD-S, M.** Decided (Craig, 5:06): stage stays off at S, HD-S and M because of the envelope overlap.
+3. **Slow walk (Craig's call a, 5:06: keep pushing the controller).** Heel lift did not move S past 7.5 cm (section above). Next controller levers, all estimates: a forefoot centre-of-pressure roll during double support only, a longer double support with a slower cadence, and arm-swing angular-momentum help for hip roll. No hardware change is proposed here.
+4. **Knee assist at S (Craig's call c, 5:06).** Run done: 1.5 N·m is not at least as good as 0.95 (the Basic walk and turn fall with 1.5 at their tuned gains; retuned at 1.5 the walk is no faster). The S spring stays 0.95 N·m; nothing changed in the spec, joint or firmware files.
 5. **Stage pick at HD (geared) and HD-M / L (stock).** By the rule, ties on moves passed went to the slow-walk speed margin: HD geared (0.131 vs 0.049 m/s), HD-M and L stock. Neither ankle passes the slow walk anywhere, so this pick is weak evidence either way.
 
 ## 11. Reproduce

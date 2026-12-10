@@ -1,0 +1,361 @@
+{
+ "note": "ESTIMATE. Hip-lean forward reach, standing still, CoM inside the support polygon. Reach test definition unchanged; 'tilt_le_45' keeps the Basic test's 45 deg tilt rule, 'no_tilt_cap' drops it (informative only). Static = kinematic/statics bound (balance cap = CoM over the foot front edge or ankle stall, hip/knee static torque <= stall, hip pitch within the soft limit, shoulder range). Sim = MuJoCo hold for 3 s with the stand controller (fall = pelvis below 0.7 z0 or any non-foot body on the floor).",
+ "sizes": {
+  "S": {
+   "tilt_le_45": {
+    "reach_m": 0.08939328441324246,
+    "lean_deg": 45.0,
+    "hip_flex_deg": 46.842876278246415,
+    "hip_limit_deg": 103.00004987287296,
+    "pelvis_dz_m": 0.004399999999999987,
+    "pelvis_dx_m": -0.002044107675552376,
+    "com_ahead_of_ankle_m": 0.05459839470733688,
+    "static_nm": {
+     "hip_pitch": 2.619247717758202,
+     "knee": 3.3822121735471598,
+     "ankle_pitch": 3.393935072652093
+    },
+    "bar_m": 0.10941149425287357,
+    "passes_bar": false
+   },
+   "no_tilt_cap": {
+    "reach_m": 0.10427944844232484,
+    "lean_deg": 82.5,
+    "hip_flex_deg": 90.61658454450316,
+    "hip_limit_deg": 103.00004987287296,
+    "pelvis_dz_m": 0.004399999999999987,
+    "pelvis_dx_m": -0.02392626947164536,
+    "com_ahead_of_ankle_m": 0.05459839600181832,
+    "static_nm": {
+     "hip_pitch": 3.805928231711553,
+     "knee": 3.9559172702381558,
+     "ankle_pitch": 3.3939375610662754
+    },
+    "bar_m": 0.10941149425287357,
+    "passes_bar": false
+   },
+   "size": "S",
+   "geared": false,
+   "balance_cap": "CoM at the foot front edge",
+   "cap_ahead_of_ankle_m": 0.054598400000000005,
+   "front_edge_ahead_of_ankle_m": 0.054598400000000005,
+   "ankle_stall_cap_ahead_of_ankle_m": 0.07852062915965811,
+   "leans_rejected": {
+    "90.0": "shoulder range (arms no longer horizontal)"
+   },
+   "sim_no_tilt_cap": {
+    "reach_m": 0.08375957999480843,
+    "lean_deg": 52.5,
+    "com_off_m": 0.02,
+    "passes_bar": false,
+    "xml_dir": "models2/stock"
+   }
+  },
+  "HD-S": {
+   "tilt_le_45": {
+    "reach_m": 0.08917872663286242,
+    "lean_deg": 45.0,
+    "hip_flex_deg": 43.322350588203925,
+    "hip_limit_deg": 96.00022448975969,
+    "pelvis_dz_m": 0.004730000000000012,
+    "pelvis_dx_m": -0.009182655057311062,
+    "com_ahead_of_ankle_m": 0.05873279927504445,
+    "static_nm": {
+     "hip_pitch": 3.647097684977706,
+     "knee": 4.773832740100311,
+     "ankle_pitch": 4.059368763413749
+    },
+    "bar_m": 0.11769655172413793,
+    "passes_bar": false
+   },
+   "no_tilt_cap": {
+    "reach_m": 0.10406989690353086,
+    "lean_deg": 75.0,
+    "hip_flex_deg": 78.4209729934701,
+    "hip_limit_deg": 96.00022448975969,
+    "pelvis_dz_m": 0.004730000000000012,
+    "pelvis_dx_m": -0.03029424923658372,
+    "com_ahead_of_ankle_m": 0.05873279942190153,
+    "static_nm": {
+     "hip_pitch": 4.9073490529394785,
+     "knee": 5.45046955596606,
+     "ankle_pitch": 4.064606763910988
+    },
+    "bar_m": 0.11769655172413793,
+    "passes_bar": false
+   },
+   "size": "HD-S",
+   "geared": false,
+   "balance_cap": "CoM at the foot front edge",
+   "cap_ahead_of_ankle_m": 0.0587328,
+   "front_edge_ahead_of_ankle_m": 0.0587328,
+   "ankle_stall_cap_ahead_of_ankle_m": 0.07050395814369348,
+   "leans_rejected": {
+    "77.5": "IK (hip pitch range or leg reach)",
+    "80.0": "IK (hip pitch range or leg reach)",
+    "82.5": "IK (hip pitch range or leg reach)",
+    "85.0": "IK (hip pitch range or leg reach)",
+    "87.5": "IK (hip pitch range or leg reach)",
+    "90.0": "shoulder range (arms no longer horizontal)"
+   },
+   "sim_no_tilt_cap": {
+    "reach_m": 0.08552163758594244,
+    "lean_deg": 75.0,
+    "com_off_m": 0.01,
+    "passes_bar": false,
+    "xml_dir": "models2/stock"
+   }
+  },
+  "M": {
+   "tilt_le_45": {
+    "reach_m": 0.09656255347347836,
+    "lean_deg": 45.0,
+    "hip_flex_deg": 43.02869098079314,
+    "hip_limit_deg": 100.99985421007126,
+    "pelvis_dz_m": 0.005060000000000009,
+    "pelvis_dx_m": -0.00851917106509209,
+    "com_ahead_of_ankle_m": 0.06274559771071891,
+    "static_nm": {
+     "hip_pitch": 3.7331416030393414,
+     "knee": 5.111983211454354,
+     "ankle_pitch": 4.245680518549248
+    },
+    "bar_m": 0.12573793103448275,
+    "passes_bar": false
+   },
+   "no_tilt_cap": {
+    "reach_m": 0.11319374405119809,
+    "lean_deg": 75.0,
+    "hip_flex_deg": 77.95647937425552,
+    "hip_limit_deg": 100.99985421007126,
+    "pelvis_dz_m": 0.005060000000000009,
+    "pelvis_dx_m": -0.03035056114196777,
+    "com_ahead_of_ankle_m": 0.06274559258517876,
+    "static_nm": {
+     "hip_pitch": 5.020975648721698,
+     "knee": 5.800085200931521,
+     "ankle_pitch": 4.25108185114968
+    },
+    "bar_m": 0.12573793103448275,
+    "passes_bar": false
+   },
+   "size": "M",
+   "geared": false,
+   "balance_cap": "CoM at the foot front edge",
+   "cap_ahead_of_ankle_m": 0.06274560000000001,
+   "front_edge_ahead_of_ankle_m": 0.06274560000000001,
+   "ankle_stall_cap_ahead_of_ankle_m": 0.07197891546045722,
+   "leans_rejected": {
+    "80.0": "IK (hip pitch range or leg reach)",
+    "82.5": "IK (hip pitch range or leg reach)",
+    "85.0": "IK (hip pitch range or leg reach)",
+    "87.5": "IK (hip pitch range or leg reach)",
+    "90.0": "shoulder range (arms no longer horizontal)"
+   },
+   "sim_no_tilt_cap": {
+    "reach_m": 0.09647796339005171,
+    "lean_deg": 65.0,
+    "com_off_m": 0.02,
+    "passes_bar": false,
+    "xml_dir": "models2/stock"
+   }
+  },
+  "HD-M": {
+   "tilt_le_45": {
+    "reach_m": 0.08571132946671128,
+    "lean_deg": 45.0,
+    "hip_flex_deg": 63.38078999208072,
+    "hip_limit_deg": 92.5000253193055,
+    "pelvis_dz_m": -0.008085000000000009,
+    "pelvis_dx_m": -0.026294384673237803,
+    "com_ahead_of_ankle_m": 0.06269124605055512,
+    "static_nm": {
+     "hip_pitch": 5.028170811862845,
+     "knee": 3.565780417098499,
+     "ankle_pitch": 4.863641625323062
+    },
+    "bar_m": 0.13402298850574712,
+    "passes_bar": false
+   },
+   "no_tilt_cap": {
+    "reach_m": 0.09407266286708543,
+    "lean_deg": 55.0,
+    "hip_flex_deg": 75.11537288714624,
+    "hip_limit_deg": 92.5000253193055,
+    "pelvis_dz_m": -0.008085000000000009,
+    "pelvis_dx_m": -0.03568102094829083,
+    "com_ahead_of_ankle_m": 0.06269124202521183,
+    "static_nm": {
+     "hip_pitch": 5.661290615389333,
+     "knee": 3.9599024350317507,
+     "ankle_pitch": 4.8636414049309655
+    },
+    "bar_m": 0.13402298850574712,
+    "passes_bar": false
+   },
+   "size": "HD-M",
+   "geared": false,
+   "balance_cap": "ankle stall torque (CoM ahead of the ankle)",
+   "cap_ahead_of_ankle_m": 0.06269124909785057,
+   "front_edge_ahead_of_ankle_m": 0.06688,
+   "ankle_stall_cap_ahead_of_ankle_m": 0.06269124909785057,
+   "leans_rejected": {
+    "57.5": "static hip pitch torque over stall",
+    "60.0": "static hip pitch torque over stall",
+    "62.5": "static hip pitch torque over stall",
+    "65.0": "static hip pitch torque over stall",
+    "67.5": "static hip pitch torque over stall",
+    "70.0": "static hip pitch torque over stall",
+    "72.5": "IK (hip pitch range or leg reach)",
+    "75.0": "IK (hip pitch range or leg reach)",
+    "77.5": "IK (hip pitch range or leg reach)",
+    "80.0": "IK (hip pitch range or leg reach)",
+    "82.5": "IK (hip pitch range or leg reach)",
+    "85.0": "IK (hip pitch range or leg reach)",
+    "87.5": "IK (hip pitch range or leg reach)",
+    "90.0": "shoulder range (arms no longer horizontal)"
+   },
+   "sim_no_tilt_cap": {
+    "reach_m": 0.09686530617488642,
+    "lean_deg": 72.5,
+    "com_off_m": 0.02,
+    "passes_bar": false,
+    "xml_dir": "models2/stock"
+   }
+  },
+  "L": {
+   "tilt_le_45": {
+    "reach_m": 0.0889075978329339,
+    "lean_deg": 45.0,
+    "hip_flex_deg": 63.62795348023374,
+    "hip_limit_deg": 97.99984719476628,
+    "pelvis_dz_m": -0.008579999999999977,
+    "pelvis_dx_m": -0.03002210590839387,
+    "com_ahead_of_ankle_m": 0.06469902205359805,
+    "static_nm": {
+     "hip_pitch": 5.206763607373654,
+     "knee": 3.5833343686419763,
+     "ankle_pitch": 4.861486900536284
+    },
+    "bar_m": 0.1423080459770115,
+    "passes_bar": false
+   },
+   "no_tilt_cap": {
+    "reach_m": 0.09348449165966521,
+    "lean_deg": 50.0,
+    "hip_flex_deg": 69.55801583551857,
+    "hip_limit_deg": 97.99984719476628,
+    "pelvis_dz_m": -0.008579999999999977,
+    "pelvis_dx_m": -0.035358055317401896,
+    "com_ahead_of_ankle_m": 0.06469902801892591,
+    "static_nm": {
+     "hip_pitch": 5.558756563907944,
+     "knee": 3.801285423185408,
+     "ankle_pitch": 4.861487351538492
+    },
+    "bar_m": 0.1423080459770115,
+    "passes_bar": false
+   },
+   "size": "L",
+   "geared": false,
+   "balance_cap": "ankle stall torque (CoM ahead of the ankle)",
+   "cap_ahead_of_ankle_m": 0.06469902958420684,
+   "front_edge_ahead_of_ankle_m": 0.0710144,
+   "ankle_stall_cap_ahead_of_ankle_m": 0.06469902958420684,
+   "leans_rejected": {
+    "52.5": "static hip pitch torque over stall",
+    "55.0": "static hip pitch torque over stall",
+    "57.5": "static hip pitch torque over stall",
+    "60.0": "static hip pitch torque over stall",
+    "62.5": "static hip pitch torque over stall",
+    "65.0": "static hip pitch torque over stall",
+    "67.5": "static hip pitch torque over stall",
+    "70.0": "static hip pitch torque over stall",
+    "72.5": "static hip pitch torque over stall",
+    "75.0": "static hip pitch torque over stall",
+    "77.5": "IK (hip pitch range or leg reach)",
+    "80.0": "IK (hip pitch range or leg reach)",
+    "82.5": "IK (hip pitch range or leg reach)",
+    "85.0": "IK (hip pitch range or leg reach)",
+    "87.5": "IK (hip pitch range or leg reach)",
+    "90.0": "shoulder range (arms no longer horizontal)"
+   },
+   "sim_no_tilt_cap": {
+    "reach_m": 0.0977552913808275,
+    "lean_deg": 75.0,
+    "com_off_m": 0.01,
+    "passes_bar": false,
+    "xml_dir": "models2/stock"
+   }
+  },
+  "HD": {
+   "tilt_le_45": {
+    "reach_m": 0.08995271392188353,
+    "lean_deg": 40.0,
+    "hip_flex_deg": 56.07777542912847,
+    "hip_limit_deg": 91.000021811653,
+    "pelvis_dz_m": -0.008579999999999977,
+    "pelvis_dx_m": -0.018159019726514822,
+    "com_ahead_of_ankle_m": 0.07101439201180446,
+    "static_nm": {
+     "hip_pitch": 5.521797942410305,
+     "knee": 4.149226770048043,
+     "ankle_pitch": 6.017772770831602
+    },
+    "bar_m": 0.1423080459770115,
+    "passes_bar": false
+   },
+   "no_tilt_cap": {
+    "reach_m": 0.08995271392188353,
+    "lean_deg": 40.0,
+    "hip_flex_deg": 56.07777542912847,
+    "hip_limit_deg": 91.000021811653,
+    "pelvis_dz_m": -0.008579999999999977,
+    "pelvis_dx_m": -0.018159019726514822,
+    "com_ahead_of_ankle_m": 0.07101439201180446,
+    "static_nm": {
+     "hip_pitch": 5.521797942410305,
+     "knee": 4.149226770048043,
+     "ankle_pitch": 6.017772770831602
+    },
+    "bar_m": 0.1423080459770115,
+    "passes_bar": false
+   },
+   "size": "HD",
+   "geared": true,
+   "balance_cap": "CoM at the foot front edge",
+   "cap_ahead_of_ankle_m": 0.0710144,
+   "front_edge_ahead_of_ankle_m": 0.0710144,
+   "ankle_stall_cap_ahead_of_ankle_m": 0.1434689914035701,
+   "leans_rejected": {
+    "42.5": "static hip pitch torque over stall",
+    "45.0": "static hip pitch torque over stall",
+    "47.5": "static hip pitch torque over stall",
+    "50.0": "static hip pitch torque over stall",
+    "52.5": "static hip pitch torque over stall",
+    "55.0": "static hip pitch torque over stall",
+    "57.5": "static hip pitch torque over stall",
+    "60.0": "static hip pitch torque over stall",
+    "62.5": "static hip pitch torque over stall",
+    "65.0": "static hip pitch torque over stall",
+    "67.5": "static hip pitch torque over stall",
+    "70.0": "static hip pitch torque over stall",
+    "72.5": "IK (hip pitch range or leg reach)",
+    "75.0": "IK (hip pitch range or leg reach)",
+    "77.5": "IK (hip pitch range or leg reach)",
+    "80.0": "IK (hip pitch range or leg reach)",
+    "82.5": "IK (hip pitch range or leg reach)",
+    "85.0": "IK (hip pitch range or leg reach)",
+    "87.5": "IK (hip pitch range or leg reach)",
+    "90.0": "shoulder range (arms no longer horizontal)"
+   },
+   "sim_no_tilt_cap": {
+    "reach_m": 0.08527124435034533,
+    "lean_deg": 67.5,
+    "com_off_m": 0.0,
+    "passes_bar": false,
+    "xml_dir": "models2/g100cad"
+   }
+  }
+ }
+}
