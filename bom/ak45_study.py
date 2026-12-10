@@ -362,7 +362,10 @@ def render():
     A(row("0-135 deg kept (first contact beyond 140 deg)", vals_ok))
     A("")
     # ---- B. mass
-    A("**B. Mass per robot, adoption deltas (g) and totals against the 27.2 kg (60 lb) cap**")
+    sys.path.insert(0, HERE)
+    import mass_budget as MB
+    cap = MB.CAP_KG
+    A(f"**B. Mass per robot, adoption deltas (g) and totals against the {cap:g} kg ({MB.CAP_LB:g} lb) cap**")
     A("")
     A(head("Item"))
     A(row("Knee actuators 2 x (262 - 165) g", [f"+{f(2 * (AK45['mass'] - XH['mass']), 0)}" for n in ORDER]))
@@ -374,7 +377,7 @@ def render():
     A(row("**Total change (g)**", [f"**{mass_delta(n)[0]:+.0f} to {mass_delta(n)[1]:+.0f}**" for n in ORDER]))
     A(row("Skin-on mass on main (kg)", [f"{f(SIZES[n]['lo'])}-{f(SIZES[n]['hi'])}" for n in ORDER]))
     A(row("**With the AK45 adoption (kg)**", [f"**{f(mass_new(n)[0])}-{f(mass_new(n)[1])}**" for n in ORDER]))
-    A(row("Headroom to 27.2 kg at the high end (kg)", [f(27.2 - mass_new(n)[1]) for n in ORDER]))
+    A(row(f"Headroom to {cap:g} kg at the high end (kg)", [f(cap - mass_new(n)[1]) for n in ORDER]))
     A("")
     A("**B2. Parts cost per robot, sourced prices only (TBD items are not in the sum)**")
     A("")

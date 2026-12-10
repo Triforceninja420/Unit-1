@@ -1,8 +1,11 @@
-"""Doc consistency: the systems spec exists, is linked, and the 27.2 kg budget closes."""
+"""Doc consistency: the systems spec exists, is linked, and the mass budget closes under the cap (bom/mass_budget.py CAP_KG)."""
 import os
 import re
+import sys
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
+sys.path.insert(0, os.path.join(ROOT, "bom"))
+import mass_budget as MB  # noqa: E402
 
 
 def read(rel):
@@ -24,11 +27,11 @@ def test_two_rails_and_no_later_addon_wording():
 
 
 def test_mass_budget_fits_limit():
-    """Totals in SYSTEMS_SPEC.md section 5 must stay under the 27.2 kg (60 lb) limit."""
+    """Totals in SYSTEMS_SPEC.md section 5 must stay under the cap (40.82 kg / 90 lb since Craig 3:02 PM PT 2026-12-10)."""
     spec = read("docs/overview/SYSTEMS_SPEC.md")
     row = [l for l in spec.splitlines() if l.startswith("| **Total**")][0]
     nums = [float(x.replace(",", "")) for x in re.findall(r"\*\*([\d,]+)\*\*", row)]
-    assert len(nums) == 2 and nums[0] < nums[1] < 27200
+    assert len(nums) == 2 and nums[0] < nums[1] < MB.CAP_KG * 1000
 
 
 def test_systems_spec_has_craigs_nine_sections():
