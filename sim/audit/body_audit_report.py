@@ -14,6 +14,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import human_ref as HR  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "mujoco"))
+import baselines as BL  # noqa: E402  (Basic reach bar per size, Craig 5:42 AM PT)
+ELBOW_RESULTS = os.path.join(HERE, "elbow_upgrade_results.json")
 
 ROOT = os.path.join(HERE, "..", "..")
 SIZES = ("S", "HD-S", "M", "HD-M", "L", "HD")
@@ -235,9 +238,10 @@ def part3(L, M):
                          "PASS" if x["p2p_deg"] >= 0.9 * hv and not x["fell"] else "FAIL",
                          f"peak {x['peak_vel_deg_s']:.0f} deg/s", pk, rm, None))
         frx = wr_[s]["stock"]["raw"]["forward_reach"]
-        rbar = 0.424 * k
-        rows.append(("functional reach with a lean (committed run)", frx["reach_m"], rbar, "m", frx["reach_m"] / rbar, "FAIL",
-                     f"lean {frx['lean_deg']} deg; static bound {rb[s]['tilt_limit_45']['reach_m']:.3f} m (45 deg tilt) / "
+        rbar = BL.basic_reach_bar_m(s)          # Craig 5:42 AM PT: the Basic bar is what the body reaches now (was 0.424 x k)
+        rows.append(("functional reach with a lean (committed run; bar = body reach now)", frx["reach_m"], rbar, "m", frx["reach_m"] / rbar,
+                     "PASS" if frx["reach_m"] >= rbar else "FAIL (controller)",
+                     f"human goal {0.424 * k:.3f} m (later tier); lean {frx['lean_deg']} deg; static bound {rb[s]['tilt_limit_45']['reach_m']:.3f} m (45 deg tilt) / "
                      f"{nl['reach_m']:.3f} m (no tilt limit): geometry (support edge {rb[s]['tilt_limit_45']['support_front_edge_ahead_of_ankle_m'] * 1000:.0f} mm ahead of the ankle)",
                      "", "", None))
         L += [f"### Part 3, size {s}", ""]
@@ -271,15 +275,19 @@ def summary(L, M):
     add("Squat knee flexion held, deg (human 154)", lambda s: f"{low[s]['squat_dcm']['deepest']['knee_meas_deg']:.1f}")
     add("Single-leg stance hip roll RMS / cont", lambda s: (lambda pj: f"{max(v['rms_over_cont'] for v in pj.values()):.2f}")(low[s]['intermediate_legacy']['single_leg_stance']['load']['per_joint']))
     add("Hip flexion ROM, deg (human 120)", lambda s: f"{abs(M[s]['range_deg']['R_hip_pitch'][0]):.0f}")
-    add("Reach with lean, m (x bar)", lambda s: f"{wr_[s]['stock']['raw']['forward_reach']['reach_m']:.3f} ({wr_[s]['stock']['raw']['forward_reach']['reach_m'] / (0.424 * k[s]):.2f})")
+    add("Reach with lean, m (x new Basic bar = body reach now)", lambda s: f"{wr_[s]['stock']['raw']['forward_reach']['reach_m']:.3f} ({wr_[s]['stock']['raw']['forward_reach']['reach_m'] / BL.basic_reach_bar_m(s):.2f} of {BL.basic_reach_bar_m(s):.4f})")
     add("Elbow torque x human-scaled", lambda s: f"{row_of(s, 'elbow flexion torque')['ratio']:.2f}")
     add("Elbow own-forearm load x continuous", lambda s: f"{M[s]['elbow']['self_nm'] / 0.392:.2f}")
+    if os.path.exists(ELBOW_RESULTS):
+        el = {c["key"]: {r["size"]: r for r in c["rows"]} for c in json.load(open(ELBOW_RESULTS))["candidates"]}
+        add("Elbow with the STS3250 class (Craig 5:42 AM PT): load x continuous / torque x human", lambda s: f"{el['STS3250'][s]['hold_over_cont']:.2f} / {el['STS3250'][s]['human_frac']:.2f}")
     add("Shoulder own-arm load (arm forward) x continuous", lambda s: f"{M[s]['shoulder']['self_nm'] / (0.2 * M[s]['stall']['R_shoulder_pitch']):.2f}")
     add("Power grip, N (human-scaled)", lambda s: f"{row_of(s, 'power grip per hand (firmware cap)')['robot']} ({row_of(s, 'power grip per hand (firmware cap)')['human']:.0f})")
-    add("Look, horizontal field of regard x human", lambda s: f"{row_of(s, 'field of regard horizontal (head yaw + FOV)')['ratio']:.2f}")
+    add("Look, horizontal field of regard x human (stand-in camera -> spec camera >= 120 deg)", lambda s: f"{row_of(s, 'field of regard horizontal (head yaw + FOV)')['ratio']:.2f} -> {row_of(s, 'field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT)')['ratio']:.2f}")
+    add("Look, vertical field of regard x human (stand-in -> spec camera)", lambda s: f"{row_of(s, 'field of regard vertical (neck tilt + FOV)')['ratio']:.2f} -> {row_of(s, 'field of regard vertical, spec camera (16:9 at 120 deg H)')['ratio']:.2f}")
     add("Push recovery fwd / back / side, N.s", lambda s: " / ".join(f"{full[s][x]['impulse_ns']:.1f}" for x in ("push_forward", "push_backward", "push_sideways")))
     L += ["## Scorecard at a glance (all sizes)", "", "| Movement | " + " | ".join(SIZES) + " |", "| :--- |" + " ---: |" * len(SIZES)] + lines + [
-        "", "Elbow continuous = STS3215 rated 4 kg.cm = 0.392 N.m; shoulder continuous = 20 % of the MX-64AT stall (`sim/mujoco/servos.py` ESTIMATE).", ""]
+        "", "Elbow continuous = STS3215 rated 4 kg.cm = 0.392 N.m (the STS3250 row: rated 16 kg.cm = 1.569 N.m, `docs/ELBOW_UPGRADE_STUDY.md`); shoulder continuous = 20 % of the MX-64AT stall (`sim/mujoco/servos.py` ESTIMATE).", ""]
 
 
 def main():

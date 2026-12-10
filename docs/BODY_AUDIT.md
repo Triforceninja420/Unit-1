@@ -30,15 +30,33 @@ Written 2026-12-10 from about 5:10 AM PT by Jade (Craig's ask: one audit of ever
 | Squat knee flexion held, deg (human 154) | 29.1 | 29.2 | 29.2 | 29.2 | 29.2 | 29.2 |
 | Single-leg stance hip roll RMS / cont | 2.72 | 3.30 | 3.39 | 4.20 | 4.30 | 4.64 |
 | Hip flexion ROM, deg (human 120) | 103 | 96 | 101 | 93 | 98 | 91 |
-| Reach with lean, m (x bar) | 0.075 (0.69) | 0.068 (0.58) | 0.079 (0.63) | 0.077 (0.58) | 0.090 (0.63) | 0.072 (0.50) |
+| Reach with lean, m (x new Basic bar = body reach now) | 0.075 (0.86 of 0.0875) | 0.068 (0.78 of 0.0871) | 0.079 (0.84 of 0.0943) | 0.077 (0.88 of 0.0882) | 0.090 (0.96 of 0.0937) | 0.072 (0.81 of 0.0887) |
 | Elbow torque x human-scaled | 0.64 | 0.53 | 0.51 | 0.41 | 0.40 | 0.37 |
 | Elbow own-forearm load x continuous | 0.99 | 1.46 | 1.43 | 2.03 | 1.98 | 2.36 |
+| Elbow with the STS3250 class (Craig 5:42 AM PT): load x continuous / torque x human | 0.25 / 1.93 | 0.36 / 1.61 | 0.36 / 1.54 | 0.51 / 1.26 | 0.49 / 1.23 | 0.59 / 1.13 |
 | Shoulder own-arm load (arm forward) x continuous | 0.76 | 1.16 | 1.13 | 1.66 | 1.60 | 1.96 |
 | Power grip, N (human-scaled) | 4.4-113.0 (65) | 4.4-113.0 (73) | 4.4-113.0 (71) | 4.4-113.0 (82) | 4.4-113.0 (79) | 4.4-113.0 (86) |
-| Look, horizontal field of regard x human | 0.54 | 0.54 | 0.54 | 0.54 | 0.54 | 0.54 |
+| Look, horizontal field of regard x human (stand-in camera -> spec camera >= 120 deg) | 0.54 -> 0.75 | 0.54 -> 0.75 | 0.54 -> 0.75 | 0.54 -> 0.75 | 0.54 -> 0.75 | 0.54 -> 0.75 |
+| Look, vertical field of regard x human (stand-in -> spec camera) | 0.58 -> 0.79 | 0.58 -> 0.79 | 0.58 -> 0.79 | 0.58 -> 0.79 | 0.58 -> 0.79 | 0.58 -> 0.79 |
 | Push recovery fwd / back / side, N.s | 2.4 / 1.5 / 5.2 | 2.7 / 1.7 / 6.4 | 2.7 / 1.8 / 6.6 | 3.2 / 2.3 / 8.3 | 3.1 / 2.3 / 8.1 | 3.5 / 2.5 / 8.9 |
 
-Elbow continuous = STS3215 rated 4 kg.cm = 0.392 N.m; shoulder continuous = 20 % of the MX-64AT stall (`sim/mujoco/servos.py` ESTIMATE).
+Elbow continuous = STS3215 rated 4 kg.cm = 0.392 N.m (the STS3250 row: rated 16 kg.cm = 1.569 N.m, `docs/ELBOW_UPGRADE_STUDY.md`); shoulder continuous = 20 % of the MX-64AT stall (`sim/mujoco/servos.py` ESTIMATE).
+
+## Craig's answers to the audit picks (5:42 AM PT) and the foot (5:54 AM PT)
+
+| Pick | Craig's call | What was done (commits in `docs/DECISIONS.md`) |
+| :--- | :--- | :--- |
+| 1. Ankle | Open the design (more torque, dorsiflexion past 20°) | Study `docs/ANKLE_REDESIGN_STUDY.md` (`bom/ankle_redesign_study.py`): the stock ankle lifts the heel in single support at no size (0.50-0.81 of the need at the complete-design high mass); the 2.5:1 stage on pitch gives 1.17-1.87 x; three new picks below. No spec changed. |
+| 2. Hip actuators | Hold until bench-tested | Logged; `docs/OPEN_FLAGS.md` E17. |
+| 3. Squat | Controller first | The heels-up squat mode is with the walking job (Craig told it). |
+| 4. Elbow | Upgrade to a stronger class | STS3250 class picked (`docs/ELBOW_UPGRADE_STUDY.md`): continuous margin 1.69-4.03 x (was 0.42-1.01), stall 1.13-1.93 x human-scaled (was 0.37-0.64), +39.0 g per robot in `bom/mass_gaps.py`. Rail, firmware map, sim key and BOM are follow-ups. |
+| 5. Reach bar | What the body reaches now | Basic bar per size in `sim/mujoco/baselines.py` `BASIC_REACH_BAR_M`: S 0.0875, HD-S 0.0871, M 0.0943, HD-M 0.0882, L 0.0937, HD 0.0887 m (the audit's static bound, 45° tilt rule); the human 0.424 m x k stays the later-tier goal. |
+| 6. Camera | Yes, at least 120° horizontal | Spec in `docs/HEAD_DESIGN.md` section 4; look radius with the spec camera 0.75 horizontal, 0.79 vertical (was 0.54 / 0.58). Part selection: for the fabricator. |
+| 7. Head yaw ±80° | Not now, later | Later-phase list (`docs/OPEN_FLAGS.md` E13 already parks head ±80°; E19). |
+| 8. Hip reliefs HD-M / L | Hold | `docs/OPEN_FLAGS.md` E20. |
+| Foot (5:54 AM PT) | Hybrid skeletal foot: curved carbon leaf-spring keel, wide forefoot, passive windlass toe joint, inside an anchored silicone foot skin | Assumed by the ankle study (section 1b): push-off torque need unchanged, keel rollover lowers the walking dorsiflexion need but not the squat need. |
+
+**New picks from the ankle study (open; recommendation in [brackets]):** A1 ankle pitch torque: [2.5:1 stage on the pitch servo at all six sizes, roll stays direct]; A2 HD margin 1.17 x against the 1.20 target: [accept, bench A1 measures the stage]; A3 dorsiflexion stop: [30° contact stop, 28° soft, all sizes].
 
 ## Ranked body issues (all three parts)
 
@@ -114,7 +132,7 @@ sit-to-stand and stairs (analytic), arm-only and overhead reach.
 - No soft limit, head yaw or CAD change was made: head yaw +-80 needs the 65 deg hard stop moved (major), and nothing else
   in Parts 1-3 was a soft-limit gap inside existing stops.
 
-### Picks for Craig (major, not applied)
+### Picks for Craig (as first asked; all eight answered by Craig at 5:42 AM PT, see the table at the top)
 
 1. Walking speed, now that heel lift gave no gain at S: open the ankle design (more ankle pitch torque at S / HD-S / M
    and dorsiflexion past 20 deg, as one pick), or accept a lower Basic speed bar for now. [Open the ankle design; the
@@ -137,8 +155,9 @@ sit-to-stand and stairs (analytic), arm-only and overhead reach.
 
 ### For the fabricator
 
-- Elbow actuator part pick (if pick 4 is taken), wide-angle camera part pick (if pick 6 is taken), and the measured
-  continuous torque of the hip roll and hip pitch servos (bench).
+- Elbow STS3250-class part and its 12 V harness run, the wide-angle camera part (≥ 120° horizontal), the measured
+  continuous torque of the hip roll and hip pitch servos (bench), and if the ankle picks are taken the stage parts; the hybrid
+  foot's keel material and layup, windlass cable part and skin anchors.
 
 ## Part 1: upper body
 
@@ -155,6 +174,8 @@ Upper-body ROM: 18 of 19 rows meet AAOS (shoulder flexion/extension/abduction/ad
 | Look | camera FOV vertical | 39.795 | 135.000 | deg | 0.29 | BELOW | lens |
 | Look | field of regard horizontal (head yaw + FOV) | 171.523 | 320.000 | deg | 0.54 | FAIL | head yaw +-60 (hard stop 65) + 51.5 lens; eyes do not carry the camera |
 | Look | field of regard vertical (neck tilt + FOV) | 129.795 | 225.000 | deg | 0.58 | FAIL | neck tilt +-45 + 39.8 lens |
+| Look | field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT) | 240.000 | 320.000 | deg | 0.75 | FAIL | head yaw +-60 + 120 lens (spec minimum) |
+| Look | field of regard vertical, spec camera (16:9 at 120 deg H) | 178.507 | 225.000 | deg | 0.79 | FAIL | neck tilt +-45 + 88.5 lens (derived, ESTIMATE) |
 | Hand | power grip per hand (firmware cap) | 4.4-113.0 | 65.472 | N | 1.73 | UNDETERMINED | STS3032 1.5 kg.cm cap, 5 mm spool, sheath eta 0.49-0.70; wrap geometry not simulated |
 | Hand | power grip per hand (servo stall) | 13.3-339.0 | 65.472 | N | 5.18 | info | hardware ceiling, not a firmware setting |
 | Hand | tip pinch (firmware cap) | 1.11-5.59 | 10.054 | N | 0.56 | KNOWN LIMIT | thumb opposition is a design only (not simulated, B26) |
@@ -191,6 +212,8 @@ Upper-body ROM: 18 of 19 rows meet AAOS (shoulder flexion/extension/abduction/ad
 | Look | camera FOV vertical | 39.795 | 135.000 | deg | 0.29 | BELOW | lens |
 | Look | field of regard horizontal (head yaw + FOV) | 171.523 | 320.000 | deg | 0.54 | FAIL | head yaw +-60 (hard stop 65) + 51.5 lens; eyes do not carry the camera |
 | Look | field of regard vertical (neck tilt + FOV) | 129.795 | 225.000 | deg | 0.58 | FAIL | neck tilt +-45 + 39.8 lens |
+| Look | field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT) | 240.000 | 320.000 | deg | 0.75 | FAIL | head yaw +-60 + 120 lens (spec minimum) |
+| Look | field of regard vertical, spec camera (16:9 at 120 deg H) | 178.507 | 225.000 | deg | 0.79 | FAIL | neck tilt +-45 + 88.5 lens (derived, ESTIMATE) |
 | Hand | power grip per hand (firmware cap) | 4.4-113.0 | 73.176 | N | 1.54 | UNDETERMINED | STS3032 1.5 kg.cm cap, 5 mm spool, sheath eta 0.49-0.70; wrap geometry not simulated |
 | Hand | power grip per hand (servo stall) | 13.3-339.0 | 73.176 | N | 4.63 | info | hardware ceiling, not a firmware setting |
 | Hand | tip pinch (firmware cap) | 1.11-5.59 | 11.237 | N | 0.50 | KNOWN LIMIT | thumb opposition is a design only (not simulated, B26) |
@@ -227,6 +250,8 @@ Upper-body ROM: 18 of 19 rows meet AAOS (shoulder flexion/extension/abduction/ad
 | Look | camera FOV vertical | 39.795 | 135.000 | deg | 0.29 | BELOW | lens |
 | Look | field of regard horizontal (head yaw + FOV) | 171.523 | 320.000 | deg | 0.54 | FAIL | head yaw +-60 (hard stop 65) + 51.5 lens; eyes do not carry the camera |
 | Look | field of regard vertical (neck tilt + FOV) | 129.795 | 225.000 | deg | 0.58 | FAIL | neck tilt +-45 + 39.8 lens |
+| Look | field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT) | 240.000 | 320.000 | deg | 0.75 | FAIL | head yaw +-60 + 120 lens (spec minimum) |
+| Look | field of regard vertical, spec camera (16:9 at 120 deg H) | 178.507 | 225.000 | deg | 0.79 | FAIL | neck tilt +-45 + 88.5 lens (derived, ESTIMATE) |
 | Hand | power grip per hand (firmware cap) | 4.4-113.0 | 71.363 | N | 1.58 | UNDETERMINED | STS3032 1.5 kg.cm cap, 5 mm spool, sheath eta 0.49-0.70; wrap geometry not simulated |
 | Hand | power grip per hand (servo stall) | 13.3-339.0 | 71.363 | N | 4.75 | info | hardware ceiling, not a firmware setting |
 | Hand | tip pinch (firmware cap) | 1.11-5.59 | 10.959 | N | 0.51 | KNOWN LIMIT | thumb opposition is a design only (not simulated, B26) |
@@ -263,6 +288,8 @@ Upper-body ROM: 18 of 19 rows meet AAOS (shoulder flexion/extension/abduction/ad
 | Look | camera FOV vertical | 39.795 | 135.000 | deg | 0.29 | BELOW | lens |
 | Look | field of regard horizontal (head yaw + FOV) | 171.523 | 320.000 | deg | 0.54 | FAIL | head yaw +-60 (hard stop 65) + 51.5 lens; eyes do not carry the camera |
 | Look | field of regard vertical (neck tilt + FOV) | 129.795 | 225.000 | deg | 0.58 | FAIL | neck tilt +-45 + 39.8 lens |
+| Look | field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT) | 240.000 | 320.000 | deg | 0.75 | FAIL | head yaw +-60 + 120 lens (spec minimum) |
+| Look | field of regard vertical, spec camera (16:9 at 120 deg H) | 178.507 | 225.000 | deg | 0.79 | FAIL | neck tilt +-45 + 88.5 lens (derived, ESTIMATE) |
 | Hand | power grip per hand (firmware cap) | 4.4-113.0 | 82.136 | N | 1.38 | UNDETERMINED | STS3032 1.5 kg.cm cap, 5 mm spool, sheath eta 0.49-0.70; wrap geometry not simulated |
 | Hand | power grip per hand (servo stall) | 13.3-339.0 | 82.136 | N | 4.13 | info | hardware ceiling, not a firmware setting |
 | Hand | tip pinch (firmware cap) | 1.11-5.59 | 12.614 | N | 0.44 | KNOWN LIMIT | thumb opposition is a design only (not simulated, B26) |
@@ -299,6 +326,8 @@ Upper-body ROM: 18 of 19 rows meet AAOS (shoulder flexion/extension/abduction/ad
 | Look | camera FOV vertical | 39.795 | 135.000 | deg | 0.29 | BELOW | lens |
 | Look | field of regard horizontal (head yaw + FOV) | 171.523 | 320.000 | deg | 0.54 | FAIL | head yaw +-60 (hard stop 65) + 51.5 lens; eyes do not carry the camera |
 | Look | field of regard vertical (neck tilt + FOV) | 129.795 | 225.000 | deg | 0.58 | FAIL | neck tilt +-45 + 39.8 lens |
+| Look | field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT) | 240.000 | 320.000 | deg | 0.75 | FAIL | head yaw +-60 + 120 lens (spec minimum) |
+| Look | field of regard vertical, spec camera (16:9 at 120 deg H) | 178.507 | 225.000 | deg | 0.79 | FAIL | neck tilt +-45 + 88.5 lens (derived, ESTIMATE) |
 | Hand | power grip per hand (firmware cap) | 4.4-113.0 | 79.276 | N | 1.43 | UNDETERMINED | STS3032 1.5 kg.cm cap, 5 mm spool, sheath eta 0.49-0.70; wrap geometry not simulated |
 | Hand | power grip per hand (servo stall) | 13.3-339.0 | 79.276 | N | 4.28 | info | hardware ceiling, not a firmware setting |
 | Hand | tip pinch (firmware cap) | 1.11-5.59 | 12.174 | N | 0.46 | KNOWN LIMIT | thumb opposition is a design only (not simulated, B26) |
@@ -335,6 +364,8 @@ Upper-body ROM: 18 of 19 rows meet AAOS (shoulder flexion/extension/abduction/ad
 | Look | camera FOV vertical | 39.795 | 135.000 | deg | 0.29 | BELOW | lens |
 | Look | field of regard horizontal (head yaw + FOV) | 171.523 | 320.000 | deg | 0.54 | FAIL | head yaw +-60 (hard stop 65) + 51.5 lens; eyes do not carry the camera |
 | Look | field of regard vertical (neck tilt + FOV) | 129.795 | 225.000 | deg | 0.58 | FAIL | neck tilt +-45 + 39.8 lens |
+| Look | field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT) | 240.000 | 320.000 | deg | 0.75 | FAIL | head yaw +-60 + 120 lens (spec minimum) |
+| Look | field of regard vertical, spec camera (16:9 at 120 deg H) | 178.507 | 225.000 | deg | 0.79 | FAIL | neck tilt +-45 + 88.5 lens (derived, ESTIMATE) |
 | Hand | power grip per hand (firmware cap) | 4.4-113.0 | 85.783 | N | 1.32 | UNDETERMINED | STS3032 1.5 kg.cm cap, 5 mm spool, sheath eta 0.49-0.70; wrap geometry not simulated |
 | Hand | power grip per hand (servo stall) | 13.3-339.0 | 85.783 | N | 3.95 | info | hardware ceiling, not a firmware setting |
 | Hand | tip pinch (firmware cap) | 1.11-5.59 | 13.173 | N | 0.42 | KNOWN LIMIT | thumb opposition is a design only (not simulated, B26) |
@@ -526,7 +557,7 @@ Standing, walking, the 90 deg turn, bend to the floor, push recovery, arm swing 
 | push recovery sideways (no step) | 5.160 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.403 m/s (+-0.0047); human value TBD (no source) |
 | arm swing 16 deg p2p at 1.77 Hz | 16.364 | 16.000 | deg p2p | 1.02 | PASS | elbow 0.45 | hip_pitch 0.48 | TBD | peak 91 deg/s |
 | arm swing 36 deg p2p at 1.77 Hz | 32.672 | 36.000 | deg p2p | 0.91 | PASS | elbow 0.80 | elbow 0.76 | TBD | peak 135 deg/s |
-| functional reach with a lean (committed run) | 0.075 | 0.109 | m | 0.69 | FAIL |  |  | TBD | lean 42.5 deg; static bound 0.087 m (45 deg tilt) / 0.104 m (no tilt limit): geometry (support edge 55 mm ahead of the ankle) |
+| functional reach with a lean (committed run; bar = body reach now) | 0.075 | 0.087 | m | 0.86 | FAIL (controller) |  |  | TBD | human goal 0.109 m (later tier); lean 42.5 deg; static bound 0.087 m (45 deg tilt) / 0.104 m (no tilt limit): geometry (support edge 55 mm ahead of the ankle) |
 
 ### Part 3, size HD-S
 
@@ -542,7 +573,7 @@ Standing, walking, the 90 deg turn, bend to the floor, push recovery, arm swing 
 | push recovery sideways (no step) | 6.371 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.445 m/s (+-0.0047); human value TBD (no source) |
 | arm swing 16 deg p2p at 1.71 Hz | 16.532 | 16.000 | deg p2p | 1.03 | PASS | elbow 0.54 | hip_pitch 0.55 | TBD | peak 89 deg/s |
 | arm swing 36 deg p2p at 1.71 Hz | 33.334 | 36.000 | deg p2p | 0.93 | PASS | elbow 1.02 | elbow 1.00 | TBD | peak 139 deg/s |
-| functional reach with a lean (committed run) | 0.068 | 0.118 | m | 0.58 | FAIL |  |  | TBD | lean 32.5 deg; static bound 0.087 m (45 deg tilt) / 0.104 m (no tilt limit): geometry (support edge 59 mm ahead of the ankle) |
+| functional reach with a lean (committed run; bar = body reach now) | 0.068 | 0.087 | m | 0.78 | FAIL (controller) |  |  | TBD | human goal 0.118 m (later tier); lean 32.5 deg; static bound 0.087 m (45 deg tilt) / 0.104 m (no tilt limit): geometry (support edge 59 mm ahead of the ankle) |
 
 ### Part 3, size M
 
@@ -558,7 +589,7 @@ Standing, walking, the 90 deg turn, bend to the floor, push recovery, arm swing 
 | push recovery sideways (no step) | 6.605 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.473 m/s (+-0.0047); human value TBD (no source) |
 | arm swing 16 deg p2p at 1.65 Hz | 16.517 | 16.000 | deg p2p | 1.03 | PASS | elbow 0.53 | hip_pitch 0.53 | TBD | peak 86 deg/s |
 | arm swing 36 deg p2p at 1.65 Hz | 34.307 | 36.000 | deg p2p | 0.95 | PASS | elbow 0.98 | elbow 0.98 | TBD | peak 139 deg/s |
-| functional reach with a lean (committed run) | 0.079 | 0.126 | m | 0.63 | FAIL |  |  | TBD | lean 42.5 deg; static bound 0.094 m (45 deg tilt) / 0.113 m (no tilt limit): geometry (support edge 63 mm ahead of the ankle) |
+| functional reach with a lean (committed run; bar = body reach now) | 0.079 | 0.094 | m | 0.84 | FAIL (controller) |  |  | TBD | human goal 0.126 m (later tier); lean 42.5 deg; static bound 0.094 m (45 deg tilt) / 0.113 m (no tilt limit): geometry (support edge 63 mm ahead of the ankle) |
 
 ### Part 3, size HD-M
 
@@ -574,7 +605,7 @@ Standing, walking, the 90 deg turn, bend to the floor, push recovery, arm swing 
 | push recovery sideways (no step) | 8.280 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.516 m/s (+-0.0047); human value TBD (no source) |
 | arm swing 16 deg p2p at 1.60 Hz | 16.742 | 16.000 | deg p2p | 1.05 | PASS | elbow 0.60 | hip_pitch 0.54 | TBD | peak 84 deg/s |
 | arm swing 36 deg p2p at 1.60 Hz | 34.633 | 36.000 | deg p2p | 0.96 | PASS | elbow 1.20 | elbow 1.24 | TBD | peak 143 deg/s |
-| functional reach with a lean (committed run) | 0.077 | 0.134 | m | 0.58 | FAIL |  |  | TBD | lean 42.5 deg; static bound 0.088 m (45 deg tilt) / 0.107 m (no tilt limit): geometry (support edge 67 mm ahead of the ankle) |
+| functional reach with a lean (committed run; bar = body reach now) | 0.077 | 0.088 | m | 0.88 | FAIL (controller) |  |  | TBD | human goal 0.134 m (later tier); lean 42.5 deg; static bound 0.088 m (45 deg tilt) / 0.107 m (no tilt limit): geometry (support edge 67 mm ahead of the ankle) |
 
 ### Part 3, size L
 
@@ -590,7 +621,7 @@ Standing, walking, the 90 deg turn, bend to the floor, push recovery, arm swing 
 | push recovery sideways (no step) | 8.064 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.520 m/s (+-0.0047); human value TBD (no source) |
 | arm swing 16 deg p2p at 1.55 Hz | 16.719 | 16.000 | deg p2p | 1.04 | PASS | elbow 0.58 | hip_pitch 0.55 | TBD | peak 81 deg/s |
 | arm swing 36 deg p2p at 1.55 Hz | 35.556 | 36.000 | deg p2p | 0.99 | PASS | elbow 1.17 | elbow 1.25 | TBD | peak 143 deg/s |
-| functional reach with a lean (committed run) | 0.090 | 0.142 | m | 0.63 | FAIL |  |  | TBD | lean 42.5 deg; static bound 0.094 m (45 deg tilt) / 0.115 m (no tilt limit): geometry (support edge 71 mm ahead of the ankle) |
+| functional reach with a lean (committed run; bar = body reach now) | 0.090 | 0.094 | m | 0.96 | FAIL (controller) |  |  | TBD | human goal 0.142 m (later tier); lean 42.5 deg; static bound 0.094 m (45 deg tilt) / 0.115 m (no tilt limit): geometry (support edge 71 mm ahead of the ankle) |
 
 ### Part 3, size HD
 
@@ -606,5 +637,5 @@ Standing, walking, the 90 deg turn, bend to the floor, push recovery, arm swing 
 | push recovery sideways (no step) | 8.883 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.530 m/s (+-0.0047); human value TBD (no source) |
 | arm swing 16 deg p2p at 1.55 Hz | 16.866 | 16.000 | deg p2p | 1.05 | PASS | elbow 0.64 | hip_pitch 0.55 | TBD | peak 82 deg/s |
 | arm swing 36 deg p2p at 1.55 Hz | 35.156 | 36.000 | deg p2p | 0.98 | PASS | elbow 1.29 | elbow 1.39 | TBD | peak 144 deg/s |
-| functional reach with a lean (committed run) | 0.072 | 0.142 | m | 0.50 | FAIL |  |  | TBD | lean 37.5 deg; static bound 0.089 m (45 deg tilt) / 0.107 m (no tilt limit): geometry (support edge 71 mm ahead of the ankle) |
+| functional reach with a lean (committed run; bar = body reach now) | 0.072 | 0.089 | m | 0.81 | FAIL (controller) |  |  | TBD | human goal 0.142 m (later tier); lean 37.5 deg; static bound 0.089 m (45 deg tilt) / 0.107 m (no tilt limit): geometry (support edge 71 mm ahead of the ankle) |
 

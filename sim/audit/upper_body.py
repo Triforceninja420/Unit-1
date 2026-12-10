@@ -34,6 +34,10 @@ FINGER_SPEED_DEG_S = (424, 511)        # docs/HANDS.md s8 item 4 (50 % servo spe
 HUMAN_FINGER_SPEED_DEG_S = (1110, 1394)  # Li et al. 2023 Table 3 (bom/human_reference_values.py)
 # Camera: Arducam IMX219 B0191 stand-in, 62.2 deg diagonal FOV (SparkFun page, bom/build_bom.py); 4:3 sensor (3280 x 2464)
 CAM_DIAG_DEG = 62.2
+# Camera spec (Craig 2026-12-10 5:42 AM PT, audit pick 6): at least 120 deg horizontal FOV. The vertical FOV depends on the part;
+# the audit takes the lower of the two common readouts, 16:9 rectilinear at 120 deg horizontal (derived, ESTIMATE): 88.5 deg.
+CAM_SPEC_H_DEG = 120.0
+CAM_SPEC_V_DEG = 2 * math.degrees(math.atan(math.tan(math.radians(CAM_SPEC_H_DEG / 2)) * 9 / 16))
 
 
 def cam_hv(diag=CAM_DIAG_DEG, aspect=(4, 3)):
@@ -178,6 +182,11 @@ def score(size, st):
         "FAIL" if yaw + ch < 0.9 * hum_h else "PASS", f"head yaw +-{yaw / 2:.0f} (hard stop 65) + {ch:.1f} lens; eyes do not carry the camera")
     add("Look", "field of regard vertical (neck tilt + FOV)", tilt + cv, hum_v, "deg",
         "FAIL" if tilt + cv < 0.9 * hum_v else "PASS", f"neck tilt +-{tilt / 2:.0f} + {cv:.1f} lens")
+    sh, sv = CAM_SPEC_H_DEG, CAM_SPEC_V_DEG
+    add("Look", "field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT)", yaw + sh, hum_h, "deg",
+        "FAIL" if yaw + sh < 0.9 * hum_h else "PASS", f"head yaw +-{yaw / 2:.0f} + {sh:.0f} lens (spec minimum)")
+    add("Look", "field of regard vertical, spec camera (16:9 at 120 deg H)", tilt + sv, hum_v, "deg",
+        "FAIL" if tilt + sv < 0.9 * hum_v else "PASS", f"neck tilt +-{tilt / 2:.0f} + {sv:.1f} lens (derived, ESTIMATE)")
     # 3. hand
     lo, hi = hand(SHEATH_ETA[0]), hand(SHEATH_ETA[1])
     gbar = HR.mean(HR.GRIP_N) * mr

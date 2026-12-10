@@ -417,6 +417,26 @@
      "limiter": "neck tilt +-45 + 39.8 lens"
     },
     {
+     "area": "Look",
+     "movement": "field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT)",
+     "robot": 240.0,
+     "human": 320,
+     "unit": "deg",
+     "ratio": 0.75,
+     "verdict": "FAIL",
+     "limiter": "head yaw +-60 + 120 lens (spec minimum)"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard vertical, spec camera (16:9 at 120 deg H)",
+     "robot": 178.50715548032275,
+     "human": 225,
+     "unit": "deg",
+     "ratio": 0.7933651354681012,
+     "verdict": "FAIL",
+     "limiter": "neck tilt +-45 + 88.5 lens (derived, ESTIMATE)"
+    },
+    {
      "area": "Hand",
      "movement": "power grip per hand (firmware cap)",
      "robot": "4.4-113.0",
@@ -1061,6 +1081,26 @@
      "ratio": 0.5768655605992229,
      "verdict": "FAIL",
      "limiter": "neck tilt +-45 + 39.8 lens"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT)",
+     "robot": 240.0,
+     "human": 320,
+     "unit": "deg",
+     "ratio": 0.75,
+     "verdict": "FAIL",
+     "limiter": "head yaw +-60 + 120 lens (spec minimum)"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard vertical, spec camera (16:9 at 120 deg H)",
+     "robot": 178.50715548032275,
+     "human": 225,
+     "unit": "deg",
+     "ratio": 0.7933651354681012,
+     "verdict": "FAIL",
+     "limiter": "neck tilt +-45 + 88.5 lens (derived, ESTIMATE)"
     },
     {
      "area": "Hand",
@@ -1709,6 +1749,26 @@
      "limiter": "neck tilt +-45 + 39.8 lens"
     },
     {
+     "area": "Look",
+     "movement": "field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT)",
+     "robot": 240.0,
+     "human": 320,
+     "unit": "deg",
+     "ratio": 0.75,
+     "verdict": "FAIL",
+     "limiter": "head yaw +-60 + 120 lens (spec minimum)"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard vertical, spec camera (16:9 at 120 deg H)",
+     "robot": 178.50715548032275,
+     "human": 225,
+     "unit": "deg",
+     "ratio": 0.7933651354681012,
+     "verdict": "FAIL",
+     "limiter": "neck tilt +-45 + 88.5 lens (derived, ESTIMATE)"
+    },
+    {
      "area": "Hand",
      "movement": "power grip per hand (firmware cap)",
      "robot": "4.4-113.0",
@@ -2353,6 +2413,26 @@
      "ratio": 0.5768655605992229,
      "verdict": "FAIL",
      "limiter": "neck tilt +-45 + 39.8 lens"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT)",
+     "robot": 240.0,
+     "human": 320,
+     "unit": "deg",
+     "ratio": 0.75,
+     "verdict": "FAIL",
+     "limiter": "head yaw +-60 + 120 lens (spec minimum)"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard vertical, spec camera (16:9 at 120 deg H)",
+     "robot": 178.50715548032275,
+     "human": 225,
+     "unit": "deg",
+     "ratio": 0.7933651354681012,
+     "verdict": "FAIL",
+     "limiter": "neck tilt +-45 + 88.5 lens (derived, ESTIMATE)"
     },
     {
      "area": "Hand",
@@ -3001,6 +3081,26 @@
      "limiter": "neck tilt +-45 + 39.8 lens"
     },
     {
+     "area": "Look",
+     "movement": "field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT)",
+     "robot": 240.0,
+     "human": 320,
+     "unit": "deg",
+     "ratio": 0.75,
+     "verdict": "FAIL",
+     "limiter": "head yaw +-60 + 120 lens (spec minimum)"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard vertical, spec camera (16:9 at 120 deg H)",
+     "robot": 178.50715548032275,
+     "human": 225,
+     "unit": "deg",
+     "ratio": 0.7933651354681012,
+     "verdict": "FAIL",
+     "limiter": "neck tilt +-45 + 88.5 lens (derived, ESTIMATE)"
+    },
+    {
      "area": "Hand",
      "movement": "power grip per hand (firmware cap)",
      "robot": "4.4-113.0",
@@ -3645,6 +3745,26 @@
      "ratio": 0.5768655605992229,
      "verdict": "FAIL",
      "limiter": "neck tilt +-45 + 39.8 lens"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard horizontal, spec camera >= 120 deg (Craig 5:42 AM PT)",
+     "robot": 240.0,
+     "human": 320,
+     "unit": "deg",
+     "ratio": 0.75,
+     "verdict": "FAIL",
+     "limiter": "head yaw +-60 + 120 lens (spec minimum)"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard vertical, spec camera (16:9 at 120 deg H)",
+     "robot": 178.50715548032275,
+     "human": 225,
+     "unit": "deg",
+     "ratio": 0.7933651354681012,
+     "verdict": "FAIL",
+     "limiter": "neck tilt +-45 + 88.5 lens (derived, ESTIMATE)"
     },
     {
      "area": "Hand",
