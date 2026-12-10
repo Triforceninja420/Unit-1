@@ -24,10 +24,11 @@ Run the safety gates of `docs/BUILDERS_GUIDE.md` section 7 first (gate 1, the E-
 | 15 SBC supply | B13 SBC input current | B13 |
 | 19 logic converter | B15 5 V rail; B14 stock check | B15, B14 |
 | 20 tendon line against SHEATH_GAP_MM | B4 (gap check step) | B4 |
+| 21 BMS, 29 margins (BMS, contactor, pack, E-stop) | B24 BMS, contactor, pack and E-stop switch checks | B24 |
 | 22 ID plan and controller lines | B16 STS bus timing; B17 Dynamixel line timing, buffer and baud; B18 pins on a real board | B16, B17, B18 |
 | Hands pass (`docs/HANDS.md`; the deferred backlog line in POLISH_NOTES, not a numbered item) | B19 spool calibration; B20 free-motion load, lag, current; B21 torque cap and contact force; B22 motion timing against human data; B23 grip checks | B19, B20, B21, B22, B23 |
 
-Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 (requirement), 20 (BOM line), 21 (BMS stand-in). Item 10 (TBD parts) is a list of parts nobody has selected; it is closed by purchasing decisions, not measurements (`docs/BOM.md` section 4 has the requirement for each).
+Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 (requirement), 20 (BOM line), 21 (BMS stand-in; its bench check is B19). Item 10 (TBD parts) is a list of parts nobody has selected; it is closed by purchasing decisions, not measurements (`docs/BOM.md` section 4 has the requirement for each).
 
 ## 2. Procedures
 
@@ -100,7 +101,7 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Measure:** the mass of every line of the mass budget and of the harness.
 - **Equipment:** a scale with 0.1 g resolution for parts and 1 g for assemblies.
 - **Conditions:** weigh each part as built: springs, take-up carriers, converters, fuses, kill switch or contactor, BMS, harness with insulation and with all return conductors.
-- **Pass:** each line inside the low–high range of `docs/SYSTEMS_SPEC.md` section 12 `[doc]`; the harness against 818 g (one conductor) and 1,636 g (with returns, estimate) `[derived]`; total inside 7.25–8.95 kg, and below 15 kg `[doc]`. Item 17 sensitivity already computed from the sim: if the total were 0.818 kg higher (9.77 kg at the high end, base size), the one-leg knee stall margin is 2.52× (≥ 1.5× holds), the two-leg knee continuous margin 1.18× (≥ 1× holds), the ankle one-leg continuous margin 1.03×, and the one-leg hip roll stall margin falls to 1.44×, below the 1.5× criterion `[derived]` from `sim/unit1_sim.py`.
+- **Pass:** each line inside the low–high range of `docs/SYSTEMS_SPEC.md` section 12 `[doc]`; the harness against 818 g (one conductor) and 1,636 g (with returns, estimate) `[derived]`; total inside 7.25–8.95 kg for the previous baseline, and below 15 kg `[doc]`; after the 2026-12-09 follow-up compare each line with the post-switch table of `docs/SYSTEMS_SPEC.md` section 12 (`bom/mass_budget.py`; HD estimate 14.14–16.33 kg, so the HD weigh-in decides the cap question) `[derived]`. Weigh the five Blue Sea 5028 blocks (0.19 kg each on the manufacturer page, about 90 g at some sellers), the DALY BMS (275 g to 375 g in the sources) and the Nexus pack (900 g). Item 17 sensitivity already computed from the sim: if the total were 0.818 kg higher (9.77 kg at the high end, base size), the one-leg knee stall margin is 2.52× (≥ 1.5× holds), the two-leg knee continuous margin 1.18× (≥ 1× holds), the ankle one-leg continuous margin 1.03×, and the one-leg hip roll stall margin falls to 1.44×, below the 1.5× criterion `[derived]` from `sim/unit1_sim.py`.
 - **Record:** section 3 row B9; then `docs/SYSTEMS_SPEC.md` section 12 table and `docs/POLISH_NOTES.md` items 11 and 17.
 
 ### B10. Converter output across input voltage and load (item 12)
@@ -215,6 +216,14 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Pass:** `POWER` reports `HOLDING` and holds a 25 mm cylinder for 60 s in at least 9 of 10 attempts, `CLOSED_EMPTY` in free air in 10 of 10 `[none]`; `HOOK` holds a handle load of at least the weight the B21 force allows; `PINCH` is recorded as passed or failed on a 10 mm object between thumb and index, and the expected result is a failure because the thumb cannot oppose (`cad/palm.scad`, `docs/HANDS.md` section 8); the failure is a known limit, not a defect. No object-weight pass value is invented: the held weights are recorded.
 - **Record:** section 3 row B23; then `docs/HANDS.md` section 8.
 
+### B24. BMS, contactor, pack and E-stop switch (items 21 and 29)
+
+- **Measure:** (a) the voltage drop across the DALY BMS main path, battery B− to the load side of P−, at 20 A, 60 A and 100 A DC; (b) the BMS protection thresholds as configured (charge cut, discharge cut, discharge overcurrent, short circuit) against the settings; (c) the contactor coil pick-up and hold current and the E-stop switch contact voltage drop and temperature at the 3.6 A pick-up; (d) the Nexus (HD) or Panther or Rapid pack voltage sag and surface temperature at a held 100 A for 60 s; (e) the temperature of the XT150 re-termination of the Nexus QS8 lead at 100 A.
+- **Equipment:** DC electronic load rated at least 120 A at 20 V (or a resistor bank), shunt or clamp meter with 0.1 A resolution, 4.5-digit multimeter, thermocouple or infrared thermometer, bench supply for the coil check, DALY app or UART tool.
+- **Conditions:** the real pack, BMS, contactor, 125 A MEGA fuse and 2 AWG main feed in the final layout, a current-limited start (gate 1, E-stop test first); stop at 60 °C on any surface; never discharge below 12.0 V pack.
+- **Pass:** (a) drop at 100 A of at most 0.25 V (2.5 mΩ, about 25 W) `[none]`: the manual gives no main-circuit resistance (a 20 mΩ part would drop 2 V and dissipate 200 W at 100 A, so the figure is a proposal); (b) the thresholds read back as set, discharge overcurrent 300 A and short circuit 600 A are the factory values `[doc]` DALY manual; (c) coil hold current 0.13 A at 12 V and 3.6 A for at most 75 ms at pick-up `[doc]` Sensata GV200 datasheet, switch drop at most 0.1 V and at most 20 °C rise `[none]`; (d) pack stays inside 12.5–16.8 V in use and below 60 °C at the surface `[none]`, current at least 137.6 A capability is a vendor claim for the hobby LiPo packs (180 A for the Nexus `[doc]` maker page); (e) at most 30 °C rise over ambient at 100 A `[none]`.
+- **Record:** section 3 row B24; then `docs/POLISH_NOTES.md` items 21 and 29, `docs/BOM.md` notes for the BMS, contactor and pack rows, and `docs/SYSTEMS_SPEC.md` section 5.
+
 ## 3. Results (blank until measured)
 
 | Procedure | Date | Who | Measured | Pass or fail | Notes |
@@ -242,3 +251,4 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B21 | | | | | |
 | B22 | | | | | |
 | B23 | | | | | |
+| B24 | | | | | |

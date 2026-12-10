@@ -188,7 +188,7 @@ Tags: **Craig-decided (conditional switch met, 2026-12-09)** for the swaps SW1�
 | SW4a/b/c | Each 12 V leg branch split into a hip/knee branch and an ankle branch: +2 TDK converters, +2 PN Labs cut-offs, +4 × 10 A fuses | hip/knee bound 15.2 A, ankle 8.4 A |
 | SW5 | MEGA main fuse 125 A (was 100 A) | battery-side all-stall bound about 114.7 A (estimate) |
 | SW6 | Adafruit BNO085 IMU (was MPU-6050) | **open:** the firmware still drives an MPU-6050 at 0x68; a BNO08x driver is needed |
-| SW7 | Turnigy Graphene Panther 4S 6000 mAh at L and HD only | S and M keep the 5000 mAh pack (torso fill) |
+| SW7 | Turnigy Graphene Panther 4S 6000 mAh at L and HD only | S and M keep the 5000 mAh pack (torso fill). **Since the 9:55 PM follow-up: L only; HD uses the Nexus 4S3P P50B** |
 | Lock 1 (kept) | Surge and overvoltage protection stay as separate PN Labs modules | no 20 A converter with a built-in OVP that trips at or below 12.0 V was found |
 | Lock 2 (superseded) | Single 12 V arm branch, applied 9:37 PM, **superseded 9:39 PM** by Craig: two arm branches restored (one converter, one cut-off and one fuse pair per arm) | the −$69.47 saving is undone |
 | Lock 3 (kept) | The 20 A output fuses stay | the TDK i6A4W overcurrent threshold is 27 A, above 20 A |
@@ -204,7 +204,7 @@ Tags: **Craig-decided (conditional switch met, 2026-12-09)** for the swaps SW1�
 | Review 4: firmware current budget | Firmware sets servo current or torque limits so the simultaneous draw stays under the main fuse | register support unverified |
 | Review 5: Dynamixel star hub | One spur per limb from a passive TTL hub (ROBOTIS 3P Extension PCB, $4.03) instead of one daisy chain | VDD must not pass through the hub between branches |
 | Review 6: S compute | Size S uses a bare Orin Nano 8 GB module and a compact carrier to fix the torso overflow; M, L and HD keep the dev kit | module $449.00 UNVERIFIED (Octopart listing of Arrow); carrier TBD |
-| Totals (pro-rata, `bom/build_bom.py`) | S $10,214.86, M $10,259.76, L $10,390.42, HD $10,492.29 (whole packs S $10,438.24, M $10,538.08, L $10,653.85, HD $10,755.72) | previous baseline S $8,202.21, M $8,290.79, L $8,391.16, HD $8,493.03 (`docs/BOM.md` section 8); margin to $15,000 at least $4,507.71 (HD) |
+| Totals (pro-rata, `bom/build_bom.py`) | S $10,214.86, M $10,259.76, L $10,390.42, HD $10,492.29 (whole packs S $10,438.24, M $10,538.08, L $10,653.85, HD $10,755.72); **superseded by the 9:55 PM follow-up totals below (S $10,318.88, M $10,363.78, L $10,494.44, HD $10,787.59)** | previous baseline S $8,202.21, M $8,290.79, L $8,391.16, HD $8,493.03 (`docs/BOM.md` section 8); margin to $15,000 at least $4,507.71 (HD) |
 
 Why the repo totals differ from the pricing job's $8,919.46–$9,245.02: the job started from an older baseline, priced one arm branch and kept the XL430s. The repo adds the best-part XM430s (+$1,145.96), the second arm branch, the S module (+$50.00 over the dev kit), the hub (+$4.03), the two-conductor branch wire and the 10 AWG ankle wire, and the shorter main feed.
 
@@ -216,7 +216,7 @@ Why the repo totals differ from the pricing job's $8,919.46–$9,245.02: the job
 | Ankle-branch wire | 10 AWG (a 10 A fuse needs more than the 9.3 A of 12 AWG); priced with the existing 10 AWG row |
 | Hip block CAD | Hip roll pocket changed to the XM540 envelope and the yaw pockets to the XM430 (same size as the XL430); the hip stack grows from 129.5 to 132.5 mm |
 | Knee CAD | Not changed; annotated. The XM540 fits loosely inside the MX-64 femur pocket; a fitted pocket changes `bone_width`, the CI-checked keys and the variant table, which need a sim re-run |
-| BMS stand-in requirement | Raised from ≥ 120 A to ≥ 135 A continuous (1.17 × the new 114.7 A bound, the same ratio as before). The DALY 120 A stand-in no longer meets it and is flagged, not replaced |
+| BMS stand-in requirement | Raised from ≥ 120 A to ≥ 135 A continuous (1.17 × the new 114.7 A bound, the same ratio as before). The DALY 120 A stand-in no longer meets it and is flagged, not replaced. **Replaced 2026-12-09 9:55 PM PT follow-up** by the DALY Smart Active Balance 200 A (below) |
 | Previous baseline | Kept in `docs/BOM.md` section 8 for comparison |
 
 ### Known limitations and deferred items (Craig, 9:43–9:45 PM)
@@ -225,6 +225,49 @@ Why the repo totals differ from the pricing job's $8,919.46–$9,245.02: the job
 | :--- | :--- |
 | Human-motion test protocol | Unit-1 has a human-motion test protocol (walking, turning, reaching, bending, posture and transitions, arm swing). **Hard acceptance criterion:** meet or exceed published human baselines for joint range of motion, gait timing, arm swing and balance during transitions. The baseline numbers are **TBD**, to be sourced from published clinical or gait data; none is invented here. **Known gap:** the straighter stance and the XM540 knees (about 30 rpm) likely miss human walking speed and knee bend. **DEFERRED** by Craig to a follow-up iteration after this switch and the human-motion sim results; the XM540 knees and the stance geometry are not changed. |
 | Hands (deferred backlog) | Basic grip ability **and** human-like finger movement (natural, coordinated finger motion; fine manipulation still not required). Out of scope for the 2026-12-09 switch; a later pass will verify both with the existing 15-DoF-per-hand STS3032 tendon fingers. No finger servo or gripper hardware is changed. **Update 2026-12-09 (hand pass):** firmware module, host tests and `docs/HANDS.md` written; nothing is verified on hardware (B19 to B23). |
+
+### Craig-approved follow-up (9:55 PM PT, 2026-12-09): replacement BMS, best battery, HD margin
+
+Craig: "Pick a replacement board. Top tier if possible. Best battery possible. And HD margins should be optimized." Every part below is real and sourced in `docs/BOM.md` (URL, price, fetched 2026-12-09); anything unsourced is TBD. Details, tables and the mass ladder: `docs/SYSTEMS_SPEC.md` sections 5 and 12; `bom/mass_budget.py` reproduces every mass figure.
+
+| Item | Pick | Price | Why it beats the alternatives |
+| :--- | :--- | :--- | :--- |
+| BMS | DALY Smart Active Balance 4S-8S 200 A (R24TM-200A family) | EUR 113.38 at OnVOLT = $123.36 (ECB 1.088); VAT, shipping, import extra | 200 A continuous (1.74 × the 114.7 A bound, 1.6 × the fuse), 300 A discharge protection, 600 A short circuit, 1.1 A active balance, UART / CAN / RS485 / Bluetooth, 375 g, 176.7 × 66 × 21 mm, all from the DALY manual. The 150 A model is 1.31 ×; passive 4S 200 A parts have no datasheet depth; JK PB starts at 7S; REC Q and the controller-type BMSs are not 4S MOSFET parts. **Caveat: DALY is a volume brand, not premium**; no premium 4S part met the numbers with a datasheet |
+| Pack, HD | Nexus 4S3P Molicel P50B 15 Ah, QS8 lead (re-terminated to XT150) | $252.00 | 216 Wh, 180 A continuous (1.57 ×; 38.2 A per cell against the cell's 60 A), 900 g, about 240 Wh/kg against about 142–151 for hobby LiPo, steel-can cells from a tier-1 maker, NDAA, USA-assembled |
+| Pack, S and M | Turnigy Rapid 4S 5000 mAh (kept) | $36.76 | the Nexus (475 cm³) does not fit the S pelvis or the M torso; the Nexus 4S2P is 1.05 ×, below the 1.20 × rule |
+| Pack, L | Turnigy Graphene Panther 4S 6000 mAh (kept) | $60.72 | the Nexus would put the L high end at 15.09 kg, over the cap |
+| Contactor | Gigavac GV200MAB-1 (500+ A, 380 g, hermetic, 12/24 V PWM coil) | $180.16, UNVERIFIED (Heilind page needs a browser; Octopart price) | the Albright SW80 interrupts 100 A and carries 125 A uninterrupted: the 114.7 A bound exceeds its interrupt rating. SW80 kept as a fallback row |
+| Fuse blocks | Blue Sea 5028 (with cover, no negative bus) | $32.99 | same ratings (100 A per block, 30 A per circuit, 32 V), 0.19 kg against 0.25 kg: −300 g, −$53.50 |
+
+**Totals after the follow-up (pro-rata subtotal; whole packs in brackets), margin to the $15,000 sanity check:** S $10,318.88 ($10,542.26), margin $4,681.12; M $10,363.78 ($10,642.10), $4,636.22; L $10,494.44 ($10,757.87), $4,505.56; HD $10,787.59 ($11,051.02), $4,212.41 (whole packs: $3,948.98). Before: S $10,214.86, M $10,259.76, L $10,390.42, HD $10,492.29. **Mass after (skin on, estimate, low to high; before):** S 10.72–12.26 kg (8.55–10.21), M 11.73–13.47 (9.53–11.44), L 12.83–14.81 (10.75–12.94), HD 14.14–16.33 (11.78–14.19); headroom to 15 kg at the high end +2.74, +1.53, +0.19 and **−1.33 kg**. **HD is over the cap at the high end.** Cause: the post-switch figures carried a 300–600 g guess for converters, fuses, contactor and BMS while the selected hardware weighs 2,356–2,686 g; the follow-up also corrected the hip blocks (+48 g), the M copper scaling (−0.12 / −0.16 kg at M) and the SBC dev-kit mass at M, L and HD (+147 g).
+
+#### Jade's call for Craig's review (easy, reversible; applied)
+
+| Item | Call |
+| :--- | :--- |
+| Fuse blocks | Blue Sea 5028 instead of 5025 (−300 g, −$53.50); returns land on the main negative bus bar. Reverts to 5025 if a block-local negative bus is wanted (+300 g) |
+| Contactor | GV200MAB-1 in place of the SW80 (a rating failure, not a preference). Open: its DC break curve and the E-stop switch's 3.6 A DC coil pick-up rating (bench item B24) |
+| Packs at S, M, L | Unchanged (reasons above); the cap decides L |
+| BMS link | CAN to the S3's TWAI controller (transceiver, two free GPIOs, pins TBD) or through the SBC, because all three UARTs are used by servo lines; read-only, outside the E-stop path |
+| Nexus lead | Ordered with the QS8 option and re-terminated in the XT150 pair (QS8-S is about 110 A continuous, below the bound; XT90 is 90 A) |
+| Dock charge limit | At most 5 A (3 + 3 pogo contacts at 2 A each), which is 0.33C on the Nexus |
+| Mass accounting | Hip blocks at 140.58 cm³ (+48.03 g); copper scaled by s; bottom-up electrical hardware; SBC dev kit at M, L, HD; reproducible in `bom/mass_budget.py` with `test/test_mass.py` |
+| BMS price | The only quote available is in euros; converted at the ECB reference rate, shown as such |
+
+#### Needs Craig's OK (conservative option kept; nothing below is applied)
+
+| # | Decision | Conservative option kept | Alternative and effect |
+| :--- | :--- | :--- | :--- |
+| 1 | **HD is 1.33 kg over the 15 kg cap at the high end (14.14 kg at the low end).** Pick a package | Nothing applied: HD stays at 14.14–16.33 kg | A: standard-gauge harness (item 2) alone gives 12.93–14.70 kg. B: Eaton panels + Standard skin + hollowed frame (items 4, 3, 5) gives 12.46–14.65 kg. C: Eaton + Standard skin + Panther at HD gives 12.8–15.0 kg (no margin) |
+| 2 | **Harness gauge**: branch wire one standard step down (8 to 12, 10 to 14, 12 to 16 AWG) | Bundled-ampacity gauges stay (12 AWG 9.3 A, 10 AWG 15 A, 8 AWG ≥ 20 A) | −1.21 to −1.63 kg at HD (−0.93 to −1.25 kg at S); the 20 A branches would sit at the 12 AWG chassis rating (20 A) with no bundling or temperature derating; this trades a safety margin |
+| 3 | **HD skin**: Standard 3.4 mm instead of Heavy 5.0 mm | Heavy | −352 g at HD; changes the HD durability class |
+| 4 | **Fuse panels**: Eaton 15600-06-20 (50 g, 16–12 AWG quick-connect, 25 A per its SKU page against 30 A per circuit on its datasheet, no cover) instead of Blue Sea 5028 | Blue Sea 5028 with cover | −700 g at every size; exposed terminals at 12–16.8 V DC and an 8/10 AWG-to-12 AWG pigtail at each circuit |
+| 5 | **Hollow or lattice printed frame** | Solid | up to about −630 g at HD at 25 % of the printed mass; strength, tolerances and the knee pin loads need a re-run of `sim/` |
+| 6 | **Nexus at L** | Panther at L | +276 g, L high end 15.09 kg (over the cap) unless items 2 to 5 are taken |
+| 7 | **M torso overfill (about 108–115 % with the BMS volume counted)** | Flagged only | move the M battery and electronics to the pelvis as at S (Craig-approved at S): needs the pelvis drawn (S would need 94–104 mm of pelvis height, was 44–68 mm) |
+| 8 | **Firmware current budget 100 A** (80 % of the 125 A fuse) | Still a proposal, not implemented | unchanged by the BMS (its protection is 300 A) |
+| 9 | **DALY as the "top tier" BMS** | DALY 200 A is the best-documented part found; not a premium brand | accept, or name a part; a premium 4S 150 A or larger MOSFET BMS with a datasheet was not found |
+| 10 | **Hobby LiPo at S, M, L** (vendor C ratings only) | Kept, with B24 to bench-check the 20 % headroom | a cell-level datasheet pack at those sizes would need volume the torso lacks |
 
 ## Conflicts with locked specs
 
