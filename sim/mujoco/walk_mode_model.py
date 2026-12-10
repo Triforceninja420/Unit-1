@@ -56,7 +56,7 @@ EST = dict(
     toe_silicone=True,
     prop_ankle_stop_deg=30.0,     # proposed ankle (Craig adopted 6:31 AM PT, all sizes): dorsiflexion hard stop
     prop_ankle_soft_deg=28.0,     # and the controller's soft limit
-    prop_ankle_stage_kg=0.374,    # 2.5:1 stage, per robot (ankle study)
+    prop_ankle_stage_kg=0.0,      # 0 since f3b18b9: the 374 g pitch stage is in sim/sim_mass.py total_kg() and every model (was 0.374)
     skin_E_mpa=0.2,               # Dragon Skin 10 in stretch (Smooth-On TDS 100 % modulus 22 psi = 0.15 MPa; ESTIMATE 0.2)
     skin_class=None,              # None = the size's paired class from sim/variants.py (S/M/L Standard 3.4 mm, HD-* Heavy 5 mm)
     sleeve="pleated",             # Craig 7:21 AM PT: pleated or slack joint sleeves at hips, knees and ankles ("tight" = plain tube)
@@ -362,6 +362,11 @@ def proposed_ankle(root, meta, added_kg, geared_xml):
     """Proposed ankle (switchable, for Craig's ankle pick): the 2.5:1 gear stage on the STS3250 (actuator limits, joint
     armature and damping copied from build_model.py --ankle geared), the stage mass set to the ankle study's +374 g per
     robot (half per ankle, at the ankle), and a 30 deg dorsiflexion hard stop with the controller's soft limit at 28 deg."""
+    if meta.get("ankle") == "pitch_geared":
+        # the base model already is the adopted ankle (build_model.py --ankle pitch_geared: stage in the sim total, 30 deg stop,
+        # firmware 28 deg soft limit in meta): nothing to add; this stand-in is kept for older base models only
+        meta["proposed_ankle"] = dict(from_base="build_model.py --ankle pitch_geared", soft_deg=-meta.get("ankle_soft_lo_deg", -28.0))
+        return
     g_root = ET.parse(geared_xml).getroot()
     g_meta = json.load(open(geared_xml.replace(".xml", ".meta.json")))
     gj = {j.get("name"): j for j in g_root.iter("joint")}

@@ -46,9 +46,8 @@ def test_travel_matches_the_sim_rom():
     src = read("sim/mujoco/build_model.py")
     for k, v in [("ankle_plantar", 50), ("ankle_inv", 35), ("ankle_ev", 15)]:
         assert re.search(r"%s=%d\b" % (k, v), src), k
-    # Craig 6:31 AM PT (A3) drawn stop is 30 deg. sim/mujoco/build_model.py belongs to the walking job, which still carries the old 20 deg default
-    # in ROM (its walk-mode proposed-ankle case already uses 30 deg); accept either until that job updates it (flag in docs/DECISIONS.md).
-    assert re.search(r"ankle_dorsi=(20|30)\b", src)
+    # Craig 6:31 AM PT (A3): the drawn stop is 30 deg, and the sim ROM matches it (walking job, Dec 10 2026).
+    assert re.search(r"ankle_dorsi=30\b", src)
 
 
 def test_geometry_holds():

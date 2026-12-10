@@ -371,7 +371,7 @@ if __name__ == "__main__":
     o = evaluate(a.size, a.xml_dir, json.load(open(a.entry)), a.mass_case)
     if a.margins:
         mt = json.load(open(os.path.join(a.xml_dir, f"unit1_{a.size}{'' if a.mass_case == 'mid' else '_' + a.mass_case}.meta.json")))
-        geared = a.geared or "proposed_ankle" in mt      # the proposed ankle is the 2.5:1 stage (geared limits and turn set)
+        geared = a.geared or "proposed_ankle" in mt or mt.get("ankle") in ("geared", "pitch_geared")   # 2.5:1 pitch stage: geared limits and turn set
         o["margins"] = margins(a.size, a.xml_dir, json.load(open(a.entry)), a.mass_case, geared)
     json.dump(o, open(a.out, "w"), indent=1, default=float)
     print(json.dumps({k: o[k] for k in ("size", "fell", "speed_steady_m_s", "planned_speed_m_s", "foot_roll")}))

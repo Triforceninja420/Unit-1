@@ -182,7 +182,7 @@ def switch_harness_g(size):
 
 # --------------------------------------------------------------------------- AAOS ROM placeholders (deg)
 # https://goniometer.io/rom-chart.pdf (the table docs/SCALE.md cites). PLACEHOLDER limits, see module docstring.
-ROM = dict(hip_flex=120, hip_ext=30, hip_abd=45, hip_add=30, hip_rot=45, knee_flex=135, ankle_dorsi=20, ankle_plantar=50,
+ROM = dict(hip_flex=120, hip_ext=30, hip_abd=45, hip_add=30, hip_rot=45, knee_flex=135, ankle_dorsi=30, ankle_plantar=50,
            ankle_inv=35, ankle_ev=15, sh_flex=180, sh_ext=60, sh_abd=180, sh_add=40, sh_er=90, sh_ir=70, elbow_flex=150,
            pron=80, sup=80, wrist_flex=80, wrist_ext=70, radial=20, ulnar=30, neck_flex=45, neck_ext=45, neck_rot=60)
 
@@ -587,12 +587,16 @@ def build(size, mass_case):
                 f"{drop * target_g / g_:.1f} mm for the {drop} mm whole-robot CoM drop of docs/SIZE_LADDER_PROPOSAL.md section 10.1")
         est("alloc.budget", f"total reconciled to the sim total (bom/mass_budget.py final({size}) {b_lo:.2f}-{b_hi:.2f} kg + AK45-10 knee block) = {lo:.2f}-{hi:.2f} kg ({mass_case}); "
             f"the {target_g - have_g:+.0f} g difference is placed as a torso lump at mid torso height: ESTIMATE placement")
-    if ANKLE == "geared":   # the two stages per leg sit on the shin side of the ankle (docs/ANKLE_STAGE.md); not in the budget
+    if ANKLE == "geared":   # pitch AND roll stages: the pitch stage is in the sim total since Craig's 6:31 AM PT pick A1 (sim/sim_mass.py
+        # PITCH_STAGE_G), so only the roll stage is added on top here (before: both, which double-counted the pitch stage)
         for b in bodies:
             if b.name.endswith("_shank"):
-                b.items.append(("ankle stages x2 (pitch, roll), docs/ANKLE_STAGE.md", 2 * SV.STAGE_MASS_G, (0, 0, -0.85 * L), None))
-        est("ankle_stage", f"geared ankle: 2 x {SV.STAGE_MASS_G:.0f} g stages per leg at 0.85 L down the shank (ESTIMATE position), added on top of "
-            "the mass budget (the stage is an option row, not in the budget)")
+                b.items.append(("ankle roll stage (docs/ANKLE_STAGE.md; the pitch stage is in the sim total)", SV.STAGE_MASS_G, (0, 0, -0.85 * L), None))
+        est("ankle_stage", f"geared ankle (pitch and roll): the pitch stage is in the sim total (sim/sim_mass.py); the roll stage, {SV.STAGE_MASS_G:.0f} g "
+            "per leg at 0.85 L down the shank (ESTIMATE position), is added on top (an option row, not in the mass model)")
+    elif ANKLE == "pitch_geared":
+        est("ankle_stage", "Craig 6:31 AM PT ankle picks A1/A3: 2.5:1 stage on the ankle PITCH servo (roll direct, stock STS3250), 30 deg dorsiflexion "
+            "hard stop, 28 deg firmware soft limit (firmware/include/joint_limits.h); the stage mass is in the sim total (sim/sim_mass.py)")
     meta = dict(size=size, s=s, H_mm=H, mass_case=mass_case, link_mm=L, mass_budget=budget, hip_width_mm=hip_w, shoulder_width_mm=sh_w,
                 torso_height_mm=torso_h, ankle_height_mm=ankle_h, foot_length_mm=foot_l, foot_width_mm=foot_w,
                 stance=stance, toe_drive=meta_toe, harness_g_range=harness, hip_block_cm3=hipv, shoulder_block_cm3=shv,
@@ -683,7 +687,7 @@ def write_mjcf(bodies, meta, path, kp_rad=0.10, kv_ratio=0.06, armature=0.0):
             if j["group"] in ("ankle_pitch", "ankle_roll") and ANKLE != "ideal":
                 # step 3: ankle actuator realism (rotor inertia, gear backlash); same output stiffness and damping in
                 # both variants (the servo P / D registers are set so the closed-loop output impedance is unchanged)
-                if ANKLE == "geared":
+                if ANKLE == "geared" or (ANKLE == "pitch_geared" and j["group"] == "ankle_pitch"):
                     skey = "STS3250-G2.5"
                     sv = SERVOS[skey]
                     n_ = sv["ratio"]
@@ -731,6 +735,17 @@ def write_mjcf(bodies, meta, path, kp_rad=0.10, kv_ratio=0.06, armature=0.0):
     return acts
 
 
+def ankle_soft_limits():
+    """The firmware ankle soft limits (firmware/include/joint_limits.h, Craig 6:31 AM PT pick A3), for the controller:
+    meta ankle_soft_lo_deg is the dorsiflexion soft limit (negative), applied by dcm_walk.adopt_foot_pads."""
+    src = open(os.path.join(HERE, "..", "..", "firmware", "include", "joint_limits.h"), encoding="utf-8").read()
+    m = re.search(r"ANKLE_PITCH_SOFT_DEG\[2\]\s*=\s*\{\s*(-?[\d.]+)f?\s*,\s*(-?[\d.]+)f?\s*\}", src)
+    if not m:
+        return {}
+    lo, hi = float(m.group(1)), float(m.group(2))
+    return dict(ankle_soft_lo_deg=lo, ankle_soft_hi_deg=hi)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", default="M", choices=list(V.VARIANTS))
@@ -744,7 +759,7 @@ def main():
     ap.add_argument("--tag", default="", help="suffix for the output file names (studies)")
     ap.add_argument("--knee-servo", default=KNEE_SERVO, choices=["AK45-10", "XH540-W150-T", "XM540-W270-T"])
     ap.add_argument("--no-ak45-mass", action="store_true", help="previous mass model: bom/mass_budget.py final() only (XH540-era knee, whole difference in one torso lump)")
-    ap.add_argument("--ankle", default="stock", choices=["ideal", "stock", "geared"],
+    ap.add_argument("--ankle", default="pitch_geared", choices=["ideal", "stock", "geared", "pitch_geared"],
                     help="ankle actuator: ideal STS3250 (steps 1-2), stock STS3250 with rotor inertia and backlash, or geared STS3250 + 2.5:1 (step 3)")
     ap.add_argument("--stage-eff", type=float, default=SV.STAGE_EFF, help="geared ankle: stage efficiency (sensitivity)")
     ap.add_argument("--stage-backlash-deg", type=float, default=SV.STAGE_BACKLASH_DEG, help="geared ankle: stage backlash (sensitivity)")
@@ -786,7 +801,7 @@ def main():
     est("neck", "neck tilt (STS3215, SYSTEMS_SPEC s10) and head yaw (STS3032) both modelled; head yaw is placed above neck tilt: ESTIMATE of order")
     meta.update(actuators=[dict(joint=n, servo=s_, group=g, stall_nm=st, kp=kp, kv=kv, noload_rad_s=w0, backlash_rad=bl,
                                 enc_backlash_rad=ebl, enc_ratio=er) for n, s_, g, st, kp, kv, w0, bl, ebl, er in acts],
-                ankle=ANKLE,
+                ankle=ANKLE, **ankle_soft_limits(),
                 servos=SERVOS, estimates=ESTIMATES, gains=dict(kp_rad=a.kp_rad, kv_ratio=a.kv_ratio, armature=a.armature))
     body_mass = {b.name: (b.struct_g + sum(i[1] for i in b.items)) / 1000 for b in bodies}
     meta["body_mass_kg"] = body_mass
