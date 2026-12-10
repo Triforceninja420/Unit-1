@@ -30,7 +30,9 @@ HandCalibration HandCalibration::designDefaults() {
 }
 
 HandController::HandController(HandBus &bus, uint8_t first_id)
-    : bus_(bus), first_id_(first_id), cal_(HandCalibration::designDefaults()),
+    : bus_(bus), first_id_(first_id),
+      opp_id_(first_id == HandConfig::RIGHT_FIRST_ID ? HandConfig::RIGHT_OPPOSITION_ID : HandConfig::LEFT_OPPOSITION_ID),
+      cal_(HandCalibration::designDefaults()),
       syn_(HandMath::defaultSynergy()), contact_(HandGrip::defaultContactParams()),
       use_current_(false), sheath_bend_deg_(0.0f), state_(HandState::TORQUE_OFF),
       grip_(HandGrip::GripType::OPEN), spec_(HandGrip::makeGrip(HandGrip::GripType::OPEN)),
@@ -64,6 +66,7 @@ void HandController::setTorqueCap(int joint, uint16_t permille) {
 // ------------------------------------------------------------------ joint angle <-> servo counts
 float HandController::couplingDeg(int j) const {
     if (cal_.coupling_sign == 0) return 0.0f;
+    if (j >= NUM_BASE_JOINTS) return 0.0f;   // opposition joint: no coupling data (docs/HANDS.md)
     const int d = j / JOINTS_PER_DIGIT, jj = j % JOINTS_PER_DIGIT;
     const CouplingEntry *tab = (d == THUMB) ? THUMB_COUPLING : FINGER_COUPLING;
     float sum = 0.0f;
@@ -154,7 +157,7 @@ bool HandController::commandGrip(HandGrip::GripType grip, uint32_t now_ms, float
         any_moving = true;
         any_closing = any_closing || closing_j[j];
         const bool in_motion = fabsf(r.vel) > 0.5f || fabsf(r.acc) > 5.0f;   // a moving joint restarts at once
-        delay_j[j] = in_motion ? 0.0f : HandMath::jointDelayFrac(syn_, j / JOINTS_PER_DIGIT, j % JOINTS_PER_DIGIT, closing_j[j]);
+        delay_j[j] = in_motion ? 0.0f : HandMath::jointDelayFrac(syn_, digitOfJoint(j), subJointOfJoint(j), closing_j[j]);
     }
     float T = duration_s > 0.0f ? duration_s : (any_closing ? DEFAULT_CLOSE_TIME_S : DEFAULT_OPEN_TIME_S);
     for (int j = 0; j < NUM_JOINTS; ++j) {
@@ -324,7 +327,7 @@ uint16_t HandController::contactMask() const {
 }
 uint8_t HandController::digitsInContact() const {
     uint8_t m = 0;
-    for (int j = 0; j < NUM_JOINTS; ++j) if (jr_[j].st == JointState::CONTACT) m = (uint8_t)(m | (1u << (j / JOINTS_PER_DIGIT)));
+    for (int j = 0; j < NUM_JOINTS; ++j) if (jr_[j].st == JointState::CONTACT) m = (uint8_t)(m | (1u << digitOfJoint(j)));
     return m;
 }
 uint16_t HandController::faultMask() const {

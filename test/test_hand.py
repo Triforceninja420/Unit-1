@@ -688,3 +688,54 @@ def test_hand_module_does_not_touch_hardware_definitions():
     bench = read("docs/BENCH_PROCEDURES.md")
     for b in ("B19", "B20", "B21", "B22", "B23"):
         assert f"### {b}." in bench and b in doc, b
+
+
+# ---------------------------------------------------------------------------------- thumb opposition (second thumb axis)
+OPP = 15
+
+
+def test_opposition_joint_is_the_sixteenth_joint_with_its_own_bus_id(lib):
+    assert lib.sim_num_joints() == 16
+    assert [lib.sim_id(j) for j in range(15)] == list(range(23, 38))
+    assert lib.sim_id(OPP) == 72                                   # left thumb opposition, docs/pinout.md
+    cfg = read("firmware/include/hand_config.h")
+    assert "LEFT_OPPOSITION_ID  = 72" in cfg and "RIGHT_OPPOSITION_ID = 73" in cfg
+
+
+def test_opposition_range_is_the_aaos_abduction_value(lib):
+    scad = read("cad/finger_joint.scad")
+    abd = float(re.search(r"thumb_cmc_abd\s*=\s*([\d.]+);", scad).group(1))
+    assert lib.h_rom_max(OPP) == abd == 70.0
+
+
+def test_pinch_commands_opposition_and_power_does_not(lib):
+    assert lib.h_grip_target(PINCH, OPP) == 70.0
+    assert lib.h_grip_target(POWER, OPP) == 0.0
+    assert lib.h_grip_target(OPEN, OPP) == 0.0
+    assert lib.h_grip_target(HOOK, OPP) == 0.0
+    assert lib.h_grip_target(REST, OPP) == 0.0
+
+
+def test_pinch_drives_the_opposition_servo_and_stops_on_contact(lib):
+    sim(lib)
+    lib.sim_grip(PINCH, 0.0)
+    lib.sim_run_ms(2500)
+    assert lib.sim_cmd_deg(OPP) == pytest.approx(70.0, abs=0.01)
+    # an object in the way of the opposition joint: it stops and the torque cap is respected
+    sim(lib)
+    lib.sim_set_block(OPP, 2048 + 150)
+    lib.sim_set_block(jidx(THUMB, 2), 2048 + 200)
+    lib.sim_set_block(jidx(INDEX, 2), 2048 + 200)
+    lib.sim_grip(PINCH, 0.0)
+    lib.sim_run_ms(2500)
+    assert lib.sim_joint_state(OPP) == 1                           # CONTACT
+    assert lib.sim_max_torque_written(OPP) <= 333
+
+
+def test_opposition_contact_counts_as_thumb_contact(lib):
+    sim(lib)
+    lib.sim_set_block(OPP, 2048 + 150)
+    lib.sim_grip(PINCH, 0.0)
+    lib.sim_run_ms(2500)
+    assert lib.sim_joint_state(OPP) == 1
+    assert lib.sim_digits() & (1 << THUMB)

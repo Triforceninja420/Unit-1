@@ -38,7 +38,7 @@ struct SimBus : public HandBus {
             temp[j] = 30; volt[j] = 60; status[j] = 0; fail[j] = false; max_torque_written[j] = 0; torque_writes[j] = 0;
         }
     }
-    int idx(uint8_t id) const { return (int)id - 23; }
+    int idx(uint8_t id) const { return id == LEFT_OPPOSITION_ID ? OPPOSITION_JOINT : (int)id - 23; }
     bool writeGoals(const uint8_t *ids, const uint16_t *counts, uint8_t n, uint16_t su, uint8_t) override {
         ++sync_writes;
         speed_units = su;
@@ -201,6 +201,8 @@ void sim_run_ms(int ms) {
     }
 }
 int   sim_state() { return (int)g_ctrl->state(); }
+int   sim_id(int j) { return g_ctrl->id(j); }
+int   sim_num_joints() { return NUM_JOINTS; }
 int   sim_joint_state(int j) { return (int)g_ctrl->jointState(j); }
 int   sim_contact_mask() { return g_ctrl->contactMask(); }
 int   sim_digits() { return g_ctrl->digitsInContact(); }
