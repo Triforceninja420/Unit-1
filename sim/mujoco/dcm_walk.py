@@ -53,6 +53,21 @@ def min_jerk(s):
     return s * s * s * (10 - 15 * s + 6 * s * s)
 
 
+def trap_profile(s, a):
+    """Trapezoidal-velocity position profile 0 -> 1 over s in [0, 1] with acceleration fraction a (0 < a <= 0.5): the peak
+    speed is 1 / (1 - a) x the mean (min-jerk: 1.875 x). Walk pass 3 (docs/sim/WALK_MODE_PASS3.md): the swing hip pitch
+    runs at up to 0.8 x its no-load speed with min-jerk, where the servo has little torque left; a flatter profile asks
+    for a lower peak speed for the same step."""
+    s = min(max(s, 0.0), 1.0)
+    a = min(max(a, 1e-3), 0.5)
+    v = 1.0 / (1.0 - a)
+    if s < a:
+        return 0.5 * v * s * s / a
+    if s <= 1.0 - a:
+        return v * (s - 0.5 * a)
+    return 1.0 - 0.5 * v * (1.0 - s) ** 2 / a
+
+
 class Plan:
     """Footstep list -> ZMP segments -> DCM reference (closed form per linear ZMP segment)."""
 
@@ -275,6 +290,8 @@ DEFAULT = dict(
     lean_per_mps=0.0,    # extra forward trunk lean per m/s of planned speed, deg
     z_drop=None,         # squat mode: callable t -> pelvis lowered from the walking / standing height, m
     heel_both=None,      # heels-up squat mode: callable t -> both feet pitched heel-up about the toe line, rad (no steps)
+    swing_shape=0.0,     # walk pass 3: 0 = min-jerk swing foot path in x/y; a in (0, 0.5] = trapezoidal velocity with
+                         # acceleration fraction a (peak swing speed 1 / (1 - a) x the mean, against 1.875 x for min-jerk)
     torso_yaw_deg=0.0,   # walk-mode model only (waist_yaw joint): chest counter-rotation against the pelvis, +-deg; the
                          # waist also cancels the pelvic rotation so the chest faces the walking direction
 )
@@ -507,7 +524,7 @@ class Walker:
                     side, ta, tb, fr, to = plan_swing = sw
                     ph = (t_now + dt - ta) / (tb - ta)
                     pe = P["land_ph"]
-                    sm = min_jerk(min(1.0, ph / pe))
+                    sm = (trap_profile(min(1.0, ph / pe), P["swing_shape"]) if P["swing_shape"] else min_jerk(min(1.0, ph / pe)))
                     xy = fr[0] + (to[0] - fr[0]) * sm
                     yw = fr[1] + (to[1] - fr[1]) * sm
                     u = min(1.0, ph / pe)

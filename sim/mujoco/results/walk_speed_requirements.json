@@ -1,0 +1,6537 @@
+{
+ "cap_kg": 40.82,
+ "class_wkg": {
+  "ankle_pitch": 52.3722,
+  "hip_pitch": 66.8277,
+  "hip_roll": 47.0592,
+  "knee": 97.0506
+ },
+ "design_margin": 1.2,
+ "l_h_mm": 922.2,
+ "size_to": 0.9,
+ "sizes": {
+  "HD": {
+   "check": {
+    "normal": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 40.2323,
+       "P_meas": 40.2323,
+       "P_ratio": 0.2273,
+       "T_ratio": 0.9368,
+       "T_req": 12.431,
+       "cont": 3.7265,
+       "cont_ratio": 3.3358,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 75.9486,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.316
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 20.989,
+       "P_meas": 0.0,
+       "P_ratio": 0.4298,
+       "T_ratio": 0.7512,
+       "T_req": 7.617,
+       "cont": 1.1444,
+       "cont_ratio": 6.6556,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 84.2039,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0672,
+       "stall": 5.7222,
+       "w_ratio": 0.5722
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 4.2557,
+       "P_meas": 0.0,
+       "P_ratio": 1.8246,
+       "T_ratio": 1.3591,
+       "T_req": 7.5541,
+       "cont": 2.0533,
+       "cont_ratio": 3.6789,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 17.215,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0148,
+       "stall": 10.2667,
+       "w_ratio": 1.3425
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 21.9285,
+       "P_meas": 0.0,
+       "P_ratio": 1.1596,
+       "T_ratio": 1.1728,
+       "T_req": 5.9684,
+       "cont": 2.5,
+       "cont_ratio": 2.3874,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 112.2719,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0531,
+       "stall": 7.0,
+       "w_ratio": 0.9887
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 49.626,
+       "P_meas": 49.626,
+       "P_ratio": 0.1843,
+       "T_ratio": 0.7595,
+       "T_req": 15.3334,
+       "cont": 3.7265,
+       "cont_ratio": 4.1147,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 75.9486,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.316
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 26.7511,
+       "P_meas": 0.0,
+       "P_ratio": 0.3372,
+       "T_ratio": 0.5894,
+       "T_req": 9.708,
+       "cont": 1.1444,
+       "cont_ratio": 8.4827,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 84.2039,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.3434,
+       "stall": 5.7222,
+       "w_ratio": 0.5722
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 5.2881,
+       "P_meas": 0.0,
+       "P_ratio": 1.4684,
+       "T_ratio": 1.0937,
+       "T_req": 9.3867,
+       "cont": 2.0533,
+       "cont_ratio": 4.5714,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 17.215,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0757,
+       "stall": 10.2667,
+       "w_ratio": 1.3425
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 27.5847,
+       "P_meas": 0.0,
+       "P_ratio": 0.9218,
+       "T_ratio": 0.9324,
+       "T_req": 7.5079,
+       "cont": 2.5,
+       "cont_ratio": 3.0032,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 112.2719,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1871,
+       "stall": 7.0,
+       "w_ratio": 0.9887
+      }
+     }
+    },
+    "run": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 215.7794,
+       "P_meas": 215.7794,
+       "P_ratio": 0.0424,
+       "T_ratio": 0.5098,
+       "T_req": 22.8419,
+       "cont": 3.7265,
+       "cont_ratio": 6.1296,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 125.5262,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1912
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 55.6361,
+       "P_meas": 50.961,
+       "P_ratio": 0.1622,
+       "T_ratio": 0.3621,
+       "T_req": 15.8012,
+       "cont": 1.1444,
+       "cont_ratio": 13.8069,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 107.5939,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0892,
+       "stall": 5.7222,
+       "w_ratio": 0.4478
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 15.3413,
+       "P_meas": 0.0,
+       "P_ratio": 0.5061,
+       "T_ratio": 0.6598,
+       "T_req": 15.561,
+       "cont": 2.0533,
+       "cont_ratio": 7.5784,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 30.1263,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0186,
+       "stall": 10.2667,
+       "w_ratio": 0.7671
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 139.8489,
+       "P_meas": 103.5312,
+       "P_ratio": 0.1818,
+       "T_ratio": 0.2879,
+       "T_req": 24.3174,
+       "cont": 2.5,
+       "cont_ratio": 9.727,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 175.7367,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0642,
+       "stall": 7.0,
+       "w_ratio": 0.6316
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 266.1605,
+       "P_meas": 266.1605,
+       "P_ratio": 0.0344,
+       "T_ratio": 0.4133,
+       "T_req": 28.1752,
+       "cont": 3.7265,
+       "cont_ratio": 7.5607,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 125.5262,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1912
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 70.0874,
+       "P_meas": 62.8595,
+       "P_ratio": 0.1287,
+       "T_ratio": 0.2875,
+       "T_req": 19.9055,
+       "cont": 1.1444,
+       "cont_ratio": 17.3932,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 107.5939,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.4559,
+       "stall": 5.7222,
+       "w_ratio": 0.4478
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 19.0085,
+       "P_meas": 0.0,
+       "P_ratio": 0.4085,
+       "T_ratio": 0.5325,
+       "T_req": 19.2807,
+       "cont": 2.0533,
+       "cont_ratio": 9.3899,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 30.1263,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0949,
+       "stall": 10.2667,
+       "w_ratio": 0.7671
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 173.5162,
+       "P_meas": 127.7041,
+       "P_ratio": 0.1465,
+       "T_ratio": 0.232,
+       "T_req": 30.1716,
+       "cont": 2.5,
+       "cont_ratio": 12.0687,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 175.7367,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.2262,
+       "stall": 7.0,
+       "w_ratio": 0.6316
+      }
+     }
+    },
+    "slow": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 26.8216,
+       "P_meas": 26.8216,
+       "P_ratio": 0.341,
+       "T_ratio": 0.9368,
+       "T_req": 12.431,
+       "cont": 3.7265,
+       "cont_ratio": 3.3358,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 63.7968,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3762
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 12.2939,
+       "P_meas": 0.0,
+       "P_ratio": 0.7338,
+       "T_ratio": 0.9577,
+       "T_req": 5.9752,
+       "cont": 1.1444,
+       "cont_ratio": 5.2211,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 62.8722,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0587,
+       "stall": 5.7222,
+       "w_ratio": 0.7663
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 3.207,
+       "P_meas": 0.0,
+       "P_ratio": 2.4212,
+       "T_ratio": 1.515,
+       "T_req": 6.7768,
+       "cont": 2.0533,
+       "cont_ratio": 3.3004,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 14.4606,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0146,
+       "stall": 10.2667,
+       "w_ratio": 1.5982
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 13.7899,
+       "P_meas": 0.0,
+       "P_ratio": 1.8439,
+       "T_ratio": 1.4361,
+       "T_req": 4.8744,
+       "cont": 2.5,
+       "cont_ratio": 1.9498,
+       "noload_rpm": 138.75,
+       "ok": true,
+       "rpm_req": 86.4493,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0478,
+       "stall": 7.0,
+       "w_ratio": 1.284
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 33.084,
+       "P_meas": 33.084,
+       "P_ratio": 0.2765,
+       "T_ratio": 0.7595,
+       "T_req": 15.3334,
+       "cont": 3.7265,
+       "cont_ratio": 4.1147,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 63.7968,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3762
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 15.7264,
+       "P_meas": 0.0,
+       "P_ratio": 0.5737,
+       "T_ratio": 0.7486,
+       "T_req": 7.6435,
+       "cont": 1.1444,
+       "cont_ratio": 6.6788,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 62.8722,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.3001,
+       "stall": 5.7222,
+       "w_ratio": 0.7663
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 3.9878,
+       "P_meas": 0.0,
+       "P_ratio": 1.9471,
+       "T_ratio": 1.2183,
+       "T_req": 8.4269,
+       "cont": 2.0533,
+       "cont_ratio": 4.104,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 14.4606,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0745,
+       "stall": 10.2667,
+       "w_ratio": 1.5982
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 17.3817,
+       "P_meas": 0.0,
+       "P_ratio": 1.4629,
+       "T_ratio": 1.1393,
+       "T_req": 6.144,
+       "cont": 2.5,
+       "cont_ratio": 2.4576,
+       "noload_rpm": 138.75,
+       "ok": true,
+       "rpm_req": 86.4493,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1686,
+       "stall": 7.0,
+       "w_ratio": 1.284
+      }
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 497.5399,
+       "P_meas": 497.5399,
+       "P_ratio": 0.0184,
+       "T_ratio": 0.3976,
+       "T_req": 29.2905,
+       "cont": 3.7265,
+       "cont_ratio": 7.86,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 184.8658,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1298
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 233.4817,
+       "P_meas": 233.4817,
+       "P_ratio": 0.0386,
+       "T_ratio": 0.2301,
+       "T_req": 24.8723,
+       "cont": 1.1444,
+       "cont_ratio": 21.7331,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 211.2752,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.1381,
+       "stall": 5.7222,
+       "w_ratio": 0.228
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 36.3059,
+       "P_meas": 0.0,
+       "P_ratio": 0.2139,
+       "T_ratio": 0.4258,
+       "T_req": 24.1122,
+       "cont": 2.0533,
+       "cont_ratio": 11.7429,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 46.0111,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0226,
+       "stall": 10.2667,
+       "w_ratio": 0.5023
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 331.4712,
+       "P_meas": 174.7425,
+       "P_ratio": 0.0767,
+       "T_ratio": 0.2498,
+       "T_req": 28.0182,
+       "cont": 2.5,
+       "cont_ratio": 11.2073,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 361.5154,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1051,
+       "stall": 7.0,
+       "w_ratio": 0.307
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 613.7076,
+       "P_meas": 613.7076,
+       "P_ratio": 0.0149,
+       "T_ratio": 0.3223,
+       "T_req": 36.1294,
+       "cont": 3.7265,
+       "cont_ratio": 9.6952,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 184.8658,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1298
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 287.9959,
+       "P_meas": 287.9959,
+       "P_ratio": 0.0313,
+       "T_ratio": 0.1827,
+       "T_req": 31.3218,
+       "cont": 1.1444,
+       "cont_ratio": 27.3686,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 211.2752,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.7055,
+       "stall": 5.7222,
+       "w_ratio": 0.228
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 44.941,
+       "P_meas": 0.0,
+       "P_ratio": 0.1728,
+       "T_ratio": 0.344,
+       "T_req": 29.8471,
+       "cont": 2.0533,
+       "cont_ratio": 14.5359,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 46.0111,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.1155,
+       "stall": 10.2667,
+       "w_ratio": 0.5023
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 412.2844,
+       "P_meas": 215.5421,
+       "P_ratio": 0.0617,
+       "T_ratio": 0.2009,
+       "T_req": 34.8491,
+       "cont": 2.5,
+       "cont_ratio": 13.9396,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 361.5154,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.3706,
+       "stall": 7.0,
+       "w_ratio": 0.307
+      }
+     }
+    }
+   },
+   "iterate": {
+    "normal": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 856.5743,
+       "hip_pitch": 347.6091,
+       "hip_roll": 165.0,
+       "knee": 250.0703
+      },
+      "act_g0": {
+       "ankle_pitch": 175.7643,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 1.763,
+      "d_frame": 0.2668,
+      "d_pack": 0.0518,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 11,
+      "m": 21.372,
+      "m0": 19.2904,
+      "margin": 19.448,
+      "min_class_wkg": 18.7151
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 1064.722,
+       "hip_pitch": 444.9376,
+       "hip_roll": 125.3304,
+       "knee": 316.3401
+      },
+      "act_g0": {
+       "ankle_pitch": 175.7643,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 2.4271,
+      "d_frame": 0.2879,
+      "d_pack": 0.0559,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 10,
+      "m": 26.5653,
+      "m0": 23.7944,
+      "margin": 14.2547,
+      "min_class_wkg": 22.6966
+     }
+    },
+    "run": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 21527.2625,
+       "hip_pitch": 4298.4277,
+       "hip_roll": 1690.4691,
+       "knee": 7461.7542
+      },
+      "act_g0": {
+       "ankle_pitch": 175.7643,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 68.4803,
+      "d_frame": 10.3633,
+      "d_pack": 2.0119,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 89,
+      "m": 100.1459,
+      "m0": 19.2904,
+      "margin": -59.3259,
+      "min_class_wkg": 91.5062
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 23555.7838,
+       "hip_pitch": 4726.1207,
+       "hip_roll": 1851.6378,
+       "knee": 8175.9699
+      },
+      "act_g0": {
+       "ankle_pitch": 175.7643,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 75.1435,
+      "d_frame": 8.9142,
+      "d_pack": 1.7306,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 74,
+      "m": 109.5827,
+      "m0": 23.7944,
+      "margin": -68.7627,
+      "min_class_wkg": 110.3879
+     }
+    },
+    "slow": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 542.2403,
+       "hip_pitch": 193.4204,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "act_g0": {
+       "ankle_pitch": 175.7643,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 0.8498,
+      "d_frame": 0.1286,
+      "d_pack": 0.025,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 9,
+      "m": 20.2937,
+      "m0": 19.2904,
+      "margin": 20.5263,
+      "min_class_wkg": 12.0128
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 673.0369,
+       "hip_pitch": 248.4694,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "act_g0": {
+       "ankle_pitch": 175.7643,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 1.2215,
+      "d_frame": 0.1449,
+      "d_pack": 0.0281,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 9,
+      "m": 25.1889,
+      "m0": 23.7944,
+      "margin": 15.6311,
+      "min_class_wkg": 14.5743
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 57644.8047,
+       "hip_pitch": 21064.0624,
+       "hip_roll": 4646.9727,
+       "knee": 20514.3979
+      },
+      "act_g0": {
+       "ankle_pitch": 175.7643,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": false,
+      "d_act": 206.2649,
+      "d_frame": 12.434,
+      "d_pack": 2.4139,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 3,
+      "m": 240.4033,
+      "m0": 19.2904,
+      "margin": -199.5833,
+      "min_class_wkg": 235.7624
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 32183.1597,
+       "hip_pitch": 11760.0899,
+       "hip_roll": 2598.3589,
+       "knee": 11498.8339
+      },
+      "act_g0": {
+       "ankle_pitch": 175.7643,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": false,
+      "d_act": 114.6054,
+      "d_frame": 4.2745,
+      "d_pack": 0.8299,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 2,
+      "m": 143.5041,
+      "m0": 23.7944,
+      "margin": -102.6841,
+      "min_class_wkg": 284.0237
+     }
+    }
+   },
+   "mass": {
+    "bare": 18.1914,
+    "baseline": 19.2904,
+    "full": 23.7944
+   },
+   "sized": {
+    "run": {
+     "act_g": {
+      "ankle_pitch": 3232.5164,
+      "hip_pitch": 842.9685,
+      "hip_roll": 230.377,
+      "knee": 2100.6722
+     },
+     "act_g0": {
+      "ankle_pitch": 175.7643,
+      "hip_pitch": 135.0,
+      "hip_roll": 165.0,
+      "knee": 262.0
+     },
+     "converged": true,
+     "d_act": 11.3375,
+     "d_frame": 1.345,
+     "d_pack": 0.2611,
+     "dens_wkg": 127.1287,
+     "fits": true,
+     "iters": 19,
+     "m": 36.738,
+     "m0": 23.7944,
+     "margin": 4.082,
+     "sized": {
+      "ankle_pitch": {
+       "T0": 43.5018,
+       "kept": false,
+       "w0": 37.7865
+      },
+      "hip_pitch": {
+       "T0": 30.4361,
+       "kept": false,
+       "w0": 14.084
+      },
+      "hip_roll": {
+       "T0": 29.707,
+       "kept": false,
+       "w0": 3.9435
+      },
+      "knee": {
+       "T0": 46.4367,
+       "kept": false,
+       "w0": 23.0039
+      }
+     }
+    },
+    "walk": {
+     "act_g": {
+      "ankle_pitch": 1064.722,
+      "hip_pitch": 444.9376,
+      "hip_roll": 125.3304,
+      "knee": 316.3401
+     },
+     "act_g0": {
+      "ankle_pitch": 175.7643,
+      "hip_pitch": 135.0,
+      "hip_roll": 165.0,
+      "knee": 262.0
+     },
+     "converged": true,
+     "d_act": 2.4271,
+     "d_frame": 0.2879,
+     "d_pack": 0.0559,
+     "dens_wkg": null,
+     "fits": true,
+     "iters": 10,
+     "m": 26.5653,
+     "m0": 23.7944,
+     "margin": 14.2547,
+     "sized": {
+      "ankle_pitch": {
+       "T0": 17.1191,
+       "kept": false,
+       "w0": 12.9458
+      },
+      "hip_pitch": {
+       "T0": 10.7906,
+       "kept": false,
+       "w0": 11.0223
+      },
+      "hip_roll": {
+       "T0": 10.4692,
+       "kept": false,
+       "w0": 2.2534
+      },
+      "knee": {
+       "T0": 8.3561,
+       "kept": false,
+       "w0": 14.6964
+      }
+     }
+    }
+   },
+   "sleeves": {
+    "normal": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.2313
+      },
+      "hip_pitch": {
+       "pleated": 0.0672,
+       "tight": 0.6719
+      },
+      "hip_roll": {
+       "pleated": 0.0148,
+       "tight": 0.148
+      },
+      "knee": {
+       "pleated": 0.0531,
+       "tight": 0.5303
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.9118
+      },
+      "hip_pitch": {
+       "pleated": 0.3434,
+       "tight": 3.4348
+      },
+      "hip_roll": {
+       "pleated": 0.0757,
+       "tight": 0.7568
+      },
+      "knee": {
+       "pleated": 0.1871,
+       "tight": 1.8708
+      }
+     }
+    },
+    "run": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.3084
+      },
+      "hip_pitch": {
+       "pleated": 0.0892,
+       "tight": 0.8919
+      },
+      "hip_roll": {
+       "pleated": 0.0186,
+       "tight": 0.1857
+      },
+      "knee": {
+       "pleated": 0.0642,
+       "tight": 0.6412
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 1.2158
+      },
+      "hip_pitch": {
+       "pleated": 0.4559,
+       "tight": 4.5595
+      },
+      "hip_roll": {
+       "pleated": 0.0949,
+       "tight": 0.9493
+      },
+      "knee": {
+       "pleated": 0.2262,
+       "tight": 2.2618
+      }
+     }
+    },
+    "slow": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.2313
+      },
+      "hip_pitch": {
+       "pleated": 0.0587,
+       "tight": 0.5871
+      },
+      "hip_roll": {
+       "pleated": 0.0146,
+       "tight": 0.1457
+      },
+      "knee": {
+       "pleated": 0.0478,
+       "tight": 0.4779
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.9118
+      },
+      "hip_pitch": {
+       "pleated": 0.3001,
+       "tight": 3.0011
+      },
+      "hip_roll": {
+       "pleated": 0.0745,
+       "tight": 0.7448
+      },
+      "knee": {
+       "pleated": 0.1686,
+       "tight": 1.6858
+      }
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.347
+      },
+      "hip_pitch": {
+       "pleated": 0.1381,
+       "tight": 1.3801
+      },
+      "hip_roll": {
+       "pleated": 0.0226,
+       "tight": 0.2258
+      },
+      "knee": {
+       "pleated": 0.1051,
+       "tight": 1.0505
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 1.3678
+      },
+      "hip_pitch": {
+       "pleated": 0.7055,
+       "tight": 7.056
+      },
+      "hip_roll": {
+       "pleated": 0.1155,
+       "tight": 1.1547
+      },
+      "knee": {
+       "pleated": 0.3706,
+       "tight": 3.7054
+      }
+     }
+    }
+   },
+   "targets": {
+    "H_mm": 584,
+    "fr_run": 1.3541,
+    "leg_mm": 309.52,
+    "normal_hi": 0.8111,
+    "normal_lo": 0.6952,
+    "run": 2.0277,
+    "slow": 0.5504,
+    "sprint_ref": 4.038
+   },
+   "top": {
+    "run": {
+     "bare": {
+      "beyond_data": false,
+      "m": 31.135,
+      "v": 2.1404,
+      "v_h": 3.6946
+     },
+     "baseline": {
+      "beyond_data": false,
+      "m": 32.234,
+      "v": 2.1119,
+      "v_h": 3.6453
+     },
+     "full": {
+      "beyond_data": false,
+      "m": 36.738,
+      "v": 2.0277,
+      "v_h": 3.5001
+     }
+    },
+    "walk": {
+     "bare": {
+      "beyond_data": false,
+      "m": 20.9623,
+      "v": 0.8623,
+      "v_h": 1.4885
+     },
+     "baseline": {
+      "beyond_data": false,
+      "m": 22.0613,
+      "v": 0.8494,
+      "v_h": 1.4662
+     },
+     "full": {
+      "beyond_data": false,
+      "m": 26.5653,
+      "v": 0.8111,
+      "v_h": 1.4
+     }
+    }
+   }
+  },
+  "HD-M": {
+   "check": {
+    "normal": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 37.4505,
+       "P_meas": 37.4505,
+       "P_ratio": 0.2442,
+       "T_ratio": 1.037,
+       "T_req": 11.2296,
+       "cont": 3.7265,
+       "cont_ratio": 3.0134,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 78.2609,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3067
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 19.5441,
+       "P_meas": 0.0,
+       "P_ratio": 0.4616,
+       "T_ratio": 0.8314,
+       "T_req": 6.883,
+       "cont": 1.1444,
+       "cont_ratio": 6.0143,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 86.7675,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0626,
+       "stall": 5.7222,
+       "w_ratio": 0.5553
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 3.9617,
+       "P_meas": 0.0,
+       "P_ratio": 1.96,
+       "T_ratio": 1.5044,
+       "T_req": 6.8245,
+       "cont": 2.0533,
+       "cont_ratio": 3.3236,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 17.7391,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0138,
+       "stall": 10.2667,
+       "w_ratio": 1.3028
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 20.4093,
+       "P_meas": 0.0,
+       "P_ratio": 1.2459,
+       "T_ratio": 1.2985,
+       "T_req": 5.3908,
+       "cont": 2.5,
+       "cont_ratio": 2.1563,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 115.6901,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0473,
+       "stall": 7.0,
+       "w_ratio": 0.9595
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 45.2227,
+       "P_meas": 45.2227,
+       "P_ratio": 0.2022,
+       "T_ratio": 0.8588,
+       "T_req": 13.5601,
+       "cont": 3.7265,
+       "cont_ratio": 3.6388,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 78.2609,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3067
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 24.4091,
+       "P_meas": 0.0,
+       "P_ratio": 0.3696,
+       "T_ratio": 0.6657,
+       "T_req": 8.5964,
+       "cont": 1.1444,
+       "cont_ratio": 7.5114,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 86.7675,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.313,
+       "stall": 5.7222,
+       "w_ratio": 0.5553
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 4.8203,
+       "P_meas": 0.0,
+       "P_ratio": 1.6109,
+       "T_ratio": 1.2364,
+       "T_req": 8.3035,
+       "cont": 2.0533,
+       "cont_ratio": 4.0439,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 17.7391,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0689,
+       "stall": 10.2667,
+       "w_ratio": 1.3028
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 25.1248,
+       "P_meas": 0.0,
+       "P_ratio": 1.012,
+       "T_ratio": 1.0548,
+       "T_req": 6.6363,
+       "cont": 2.5,
+       "cont_ratio": 2.6545,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 115.6901,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1627,
+       "stall": 7.0,
+       "w_ratio": 0.9595
+      }
+     }
+    },
+    "run": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 200.8596,
+       "P_meas": 200.8596,
+       "P_ratio": 0.0455,
+       "T_ratio": 0.5644,
+       "T_req": 20.6343,
+       "cont": 3.7265,
+       "cont_ratio": 5.5372,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 129.3479,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1855
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 51.7998,
+       "P_meas": 47.4373,
+       "P_ratio": 0.1742,
+       "T_ratio": 0.4008,
+       "T_req": 14.277,
+       "cont": 1.1444,
+       "cont_ratio": 12.4751,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 110.8696,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0831,
+       "stall": 5.7222,
+       "w_ratio": 0.4345
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 14.2812,
+       "P_meas": 0.0,
+       "P_ratio": 0.5437,
+       "T_ratio": 0.7303,
+       "T_req": 14.0577,
+       "cont": 2.0533,
+       "cont_ratio": 6.8463,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 31.0435,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0173,
+       "stall": 10.2667,
+       "w_ratio": 0.7445
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 130.1742,
+       "P_meas": 96.3727,
+       "P_ratio": 0.1953,
+       "T_ratio": 0.3187,
+       "T_req": 21.9664,
+       "cont": 2.5,
+       "cont_ratio": 8.7866,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 181.0871,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0573,
+       "stall": 7.0,
+       "w_ratio": 0.613
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 242.5442,
+       "P_meas": 242.5442,
+       "P_ratio": 0.0377,
+       "T_ratio": 0.4674,
+       "T_req": 24.9166,
+       "cont": 3.7265,
+       "cont_ratio": 6.6863,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 129.3479,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1855
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 63.9219,
+       "P_meas": 57.282,
+       "P_ratio": 0.1411,
+       "T_ratio": 0.3248,
+       "T_req": 17.6181,
+       "cont": 1.1444,
+       "cont_ratio": 15.3944,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 110.8696,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.4154,
+       "stall": 5.7222,
+       "w_ratio": 0.4345
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 17.3251,
+       "P_meas": 0.0,
+       "P_ratio": 0.4482,
+       "T_ratio": 0.602,
+       "T_req": 17.054,
+       "cont": 2.0533,
+       "cont_ratio": 8.3055,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 31.0435,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0866,
+       "stall": 10.2667,
+       "w_ratio": 0.7445
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 158.0982,
+       "P_meas": 116.373,
+       "P_ratio": 0.1608,
+       "T_ratio": 0.2624,
+       "T_req": 26.6785,
+       "cont": 2.5,
+       "cont_ratio": 10.6714,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 181.0871,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.197,
+       "stall": 7.0,
+       "w_ratio": 0.613
+      }
+     }
+    },
+    "slow": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 24.967,
+       "P_meas": 24.967,
+       "P_ratio": 0.3663,
+       "T_ratio": 1.037,
+       "T_req": 11.2296,
+       "cont": 3.7265,
+       "cont_ratio": 3.0134,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 65.7392,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3651
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 11.4479,
+       "P_meas": 0.0,
+       "P_ratio": 0.7881,
+       "T_ratio": 1.0597,
+       "T_req": 5.3996,
+       "cont": 1.1444,
+       "cont_ratio": 4.7181,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 64.7864,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0547,
+       "stall": 5.7222,
+       "w_ratio": 0.7436
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 2.9854,
+       "P_meas": 0.0,
+       "P_ratio": 2.6009,
+       "T_ratio": 1.6769,
+       "T_req": 6.1224,
+       "cont": 2.0533,
+       "cont_ratio": 2.9817,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 14.9009,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0136,
+       "stall": 10.2667,
+       "w_ratio": 1.551
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 12.8343,
+       "P_meas": 0.0,
+       "P_ratio": 1.9812,
+       "T_ratio": 1.59,
+       "T_req": 4.4026,
+       "cont": 2.5,
+       "cont_ratio": 1.761,
+       "noload_rpm": 138.75,
+       "ok": true,
+       "rpm_req": 89.0813,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0426,
+       "stall": 7.0,
+       "w_ratio": 1.2461
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 30.1484,
+       "P_meas": 30.1484,
+       "P_ratio": 0.3034,
+       "T_ratio": 0.8588,
+       "T_req": 13.5601,
+       "cont": 3.7265,
+       "cont_ratio": 3.6388,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 65.7392,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3651
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 14.3513,
+       "P_meas": 0.0,
+       "P_ratio": 0.6286,
+       "T_ratio": 0.8454,
+       "T_req": 6.769,
+       "cont": 1.1444,
+       "cont_ratio": 5.9147,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 64.7864,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.2733,
+       "stall": 5.7222,
+       "w_ratio": 0.7436
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 3.6351,
+       "P_meas": 0.0,
+       "P_ratio": 2.136,
+       "T_ratio": 1.3772,
+       "T_req": 7.4547,
+       "cont": 2.0533,
+       "cont_ratio": 3.6305,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 14.9009,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0678,
+       "stall": 10.2667,
+       "w_ratio": 1.551
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 15.8306,
+       "P_meas": 0.0,
+       "P_ratio": 1.6062,
+       "T_ratio": 1.289,
+       "T_req": 5.4304,
+       "cont": 2.5,
+       "cont_ratio": 2.1722,
+       "noload_rpm": 138.75,
+       "ok": true,
+       "rpm_req": 89.0813,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1466,
+       "stall": 7.0,
+       "w_ratio": 1.2461
+      }
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 463.1381,
+       "P_meas": 463.1381,
+       "P_ratio": 0.0197,
+       "T_ratio": 0.4401,
+       "T_req": 26.4597,
+       "cont": 3.7265,
+       "cont_ratio": 7.1004,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 190.4942,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.126
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 217.3378,
+       "P_meas": 217.3378,
+       "P_ratio": 0.0415,
+       "T_ratio": 0.2546,
+       "T_req": 22.4731,
+       "cont": 1.1444,
+       "cont_ratio": 19.6367,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 217.7076,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.1286,
+       "stall": 5.7222,
+       "w_ratio": 0.2213
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 33.7968,
+       "P_meas": 0.0,
+       "P_ratio": 0.2297,
+       "T_ratio": 0.4713,
+       "T_req": 21.7826,
+       "cont": 2.0533,
+       "cont_ratio": 10.6084,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 47.4119,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0211,
+       "stall": 10.2667,
+       "w_ratio": 0.4875
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 308.537,
+       "P_meas": 162.6601,
+       "P_ratio": 0.0824,
+       "T_ratio": 0.2766,
+       "T_req": 25.3091,
+       "cont": 2.5,
+       "cont_ratio": 10.1236,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 372.522,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.094,
+       "stall": 7.0,
+       "w_ratio": 0.298
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 559.2535,
+       "P_meas": 559.2535,
+       "P_ratio": 0.0164,
+       "T_ratio": 0.3645,
+       "T_req": 31.9509,
+       "cont": 3.7265,
+       "cont_ratio": 8.5739,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 190.4942,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.126
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 262.4421,
+       "P_meas": 262.4421,
+       "P_ratio": 0.0344,
+       "T_ratio": 0.2064,
+       "T_req": 27.7227,
+       "cont": 1.1444,
+       "cont_ratio": 24.2237,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 217.7076,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.6434,
+       "stall": 5.7222,
+       "w_ratio": 0.2213
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 40.9596,
+       "P_meas": 0.0,
+       "P_ratio": 0.1896,
+       "T_ratio": 0.3889,
+       "T_req": 26.3991,
+       "cont": 2.0533,
+       "cont_ratio": 12.8567,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 47.4119,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.1054,
+       "stall": 10.2667,
+       "w_ratio": 0.4875
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 375.6342,
+       "P_meas": 196.4171,
+       "P_ratio": 0.0677,
+       "T_ratio": 0.2272,
+       "T_req": 30.813,
+       "cont": 2.5,
+       "cont_ratio": 12.3252,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 372.522,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.3231,
+       "stall": 7.0,
+       "w_ratio": 0.298
+      }
+     }
+    }
+   },
+   "iterate": {
+    "normal": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 788.7423,
+       "hip_pitch": 320.4501,
+       "hip_roll": 165.0,
+       "knee": 230.4342
+      },
+      "act_g0": {
+       "ankle_pitch": 175.6311,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 1.534,
+      "d_frame": 0.2103,
+      "d_pack": 0.0465,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 11,
+      "m": 20.294,
+      "m0": 18.5033,
+      "margin": 20.526,
+      "min_class_wkg": 17.3827
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 963.7562,
+       "hip_pitch": 403.6147,
+       "hip_roll": 165.0,
+       "knee": 286.4776
+      },
+      "act_g0": {
+       "ankle_pitch": 175.6311,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 2.1624,
+      "d_frame": 0.2387,
+      "d_pack": 0.0527,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 10,
+      "m": 24.7971,
+      "m0": 22.3433,
+      "margin": 16.0229,
+      "min_class_wkg": 20.3164
+     }
+    },
+    "run": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 16741.4308,
+       "hip_pitch": 3346.378,
+       "hip_roll": 1315.7343,
+       "knee": 5807.9394
+      },
+      "act_g0": {
+       "ankle_pitch": 175.6311,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 52.9477,
+      "d_frame": 7.2596,
+      "d_pack": 1.6035,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 72,
+      "m": 80.314,
+      "m0": 18.5033,
+      "margin": -39.494,
+      "min_class_wkg": 84.9962
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 18712.8297,
+       "hip_pitch": 3761.4494,
+       "hip_roll": 1472.4114,
+       "knee": 6501.5993
+      },
+      "act_g0": {
+       "ankle_pitch": 175.6311,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 59.4213,
+      "d_frame": 6.5583,
+      "d_pack": 1.4486,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 63,
+      "m": 89.7714,
+      "m0": 22.3433,
+      "margin": -48.9514,
+      "min_class_wkg": 98.8454
+     }
+    },
+    "slow": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 501.8373,
+       "hip_pitch": 179.2149,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "act_g0": {
+       "ankle_pitch": 175.6311,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 0.7408,
+      "d_frame": 0.1016,
+      "d_pack": 0.0224,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 9,
+      "m": 19.3681,
+      "m0": 18.5033,
+      "margin": 21.4519,
+      "min_class_wkg": 11.1575
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 609.7845,
+       "hip_pitch": 225.6427,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "act_g0": {
+       "ankle_pitch": 175.6311,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 1.0496,
+      "d_frame": 0.1158,
+      "d_pack": 0.0256,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 8,
+      "m": 23.5343,
+      "m0": 22.3433,
+      "margin": 17.2857,
+      "min_class_wkg": 13.0454
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 51204.505,
+       "hip_pitch": 18724.8916,
+       "hip_roll": 4130.9874,
+       "knee": 18236.7573
+      },
+      "act_g0": {
+       "ankle_pitch": 175.6311,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": false,
+      "d_act": 183.119,
+      "d_frame": 10.3391,
+      "d_pack": 2.2836,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 3,
+      "m": 214.245,
+      "m0": 18.5033,
+      "margin": -173.425,
+      "min_class_wkg": 218.989
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 28685.5994,
+       "hip_pitch": 10489.9899,
+       "hip_roll": 2317.951,
+       "knee": 10257.2908
+      },
+      "act_g0": {
+       "ankle_pitch": 175.6311,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": false,
+      "d_act": 102.0264,
+      "d_frame": 3.6317,
+      "d_pack": 0.8022,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 2,
+      "m": 128.8035,
+      "m0": 22.3433,
+      "margin": -87.9835,
+      "min_class_wkg": 254.3334
+     }
+    }
+   },
+   "mass": {
+    "bare": 17.5283,
+    "baseline": 18.5033,
+    "full": 22.3433
+   },
+   "sized": {
+    "run": {
+     "act_g": {
+      "ankle_pitch": 3573.2995,
+      "hip_pitch": 931.2935,
+      "hip_roll": 254.6335,
+      "knee": 2321.1079
+     },
+     "act_g0": {
+      "ankle_pitch": 175.6311,
+      "hip_pitch": 135.0,
+      "hip_roll": 165.0,
+      "knee": 262.0
+     },
+     "converged": true,
+     "d_act": 12.6854,
+     "d_frame": 1.4001,
+     "d_pack": 0.3092,
+     "dens_wkg": 111.6066,
+     "fits": true,
+     "iters": 21,
+     "m": 36.738,
+     "m0": 22.3433,
+     "margin": 4.082,
+     "sized": {
+      "ankle_pitch": {
+       "T0": 40.9692,
+       "kept": false,
+       "w0": 38.937
+      },
+      "hip_pitch": {
+       "T0": 28.6474,
+       "kept": false,
+       "w0": 14.5128
+      },
+      "hip_roll": {
+       "T0": 27.9741,
+       "kept": false,
+       "w0": 4.0636
+      },
+      "knee": {
+       "T0": 43.7139,
+       "kept": false,
+       "w0": 23.7042
+      }
+     }
+    },
+    "walk": {
+     "act_g": {
+      "ankle_pitch": 963.7562,
+      "hip_pitch": 403.6147,
+      "hip_roll": 165.0,
+      "knee": 286.4776
+     },
+     "act_g0": {
+      "ankle_pitch": 175.6311,
+      "hip_pitch": 135.0,
+      "hip_roll": 165.0,
+      "knee": 262.0
+     },
+     "converged": true,
+     "d_act": 2.1624,
+     "d_frame": 0.2387,
+     "d_pack": 0.0527,
+     "dens_wkg": null,
+     "fits": true,
+     "iters": 10,
+     "m": 24.7971,
+     "m0": 22.3433,
+     "margin": 16.0229,
+     "sized": {
+      "ankle_pitch": {
+       "T0": 15.0493,
+       "kept": false,
+       "w0": 13.34
+      },
+      "hip_pitch": {
+       "T0": 9.4992,
+       "kept": false,
+       "w0": 11.3578
+      },
+      "hip_roll": {
+       "T0": 10.2667,
+       "kept": true,
+       "w0": 3.0252
+      },
+      "knee": {
+       "T0": 7.3437,
+       "kept": false,
+       "w0": 15.1438
+      }
+     }
+    }
+   },
+   "sleeves": {
+    "normal": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.2313
+      },
+      "hip_pitch": {
+       "pleated": 0.0626,
+       "tight": 0.626
+      },
+      "hip_roll": {
+       "pleated": 0.0138,
+       "tight": 0.1379
+      },
+      "knee": {
+       "pleated": 0.0473,
+       "tight": 0.473
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.9118
+      },
+      "hip_pitch": {
+       "pleated": 0.313,
+       "tight": 3.1298
+      },
+      "hip_roll": {
+       "pleated": 0.0689,
+       "tight": 0.6894
+      },
+      "knee": {
+       "pleated": 0.1627,
+       "tight": 1.6271
+      }
+     }
+    },
+    "run": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.3084
+      },
+      "hip_pitch": {
+       "pleated": 0.0831,
+       "tight": 0.8309
+      },
+      "hip_roll": {
+       "pleated": 0.0173,
+       "tight": 0.1732
+      },
+      "knee": {
+       "pleated": 0.0573,
+       "tight": 0.5725
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 1.2158
+      },
+      "hip_pitch": {
+       "pleated": 0.4154,
+       "tight": 4.1541
+      },
+      "hip_roll": {
+       "pleated": 0.0866,
+       "tight": 0.8658
+      },
+      "knee": {
+       "pleated": 0.197,
+       "tight": 1.9692
+      }
+     }
+    },
+    "slow": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.2313
+      },
+      "hip_pitch": {
+       "pleated": 0.0547,
+       "tight": 0.5468
+      },
+      "hip_roll": {
+       "pleated": 0.0136,
+       "tight": 0.1357
+      },
+      "knee": {
+       "pleated": 0.0426,
+       "tight": 0.4259
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.9118
+      },
+      "hip_pitch": {
+       "pleated": 0.2733,
+       "tight": 2.7334
+      },
+      "hip_roll": {
+       "pleated": 0.0678,
+       "tight": 0.6782
+      },
+      "knee": {
+       "pleated": 0.1466,
+       "tight": 1.4654
+      }
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.347
+      },
+      "hip_pitch": {
+       "pleated": 0.1286,
+       "tight": 1.2868
+      },
+      "hip_roll": {
+       "pleated": 0.0211,
+       "tight": 0.2108
+      },
+      "knee": {
+       "pleated": 0.094,
+       "tight": 0.9393
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 1.3678
+      },
+      "hip_pitch": {
+       "pleated": 0.6434,
+       "tight": 6.4341
+      },
+      "hip_roll": {
+       "pleated": 0.1054,
+       "tight": 1.0543
+      },
+      "knee": {
+       "pleated": 0.3231,
+       "tight": 3.2298
+      }
+     }
+    }
+   },
+   "targets": {
+    "H_mm": 550,
+    "fr_run": 1.3541,
+    "leg_mm": 291.5,
+    "normal_hi": 0.7871,
+    "normal_lo": 0.6747,
+    "run": 1.9678,
+    "slow": 0.5341,
+    "sprint_ref": 3.9187
+   },
+   "top": {
+    "run": {
+     "bare": {
+      "beyond_data": false,
+      "m": 31.923,
+      "v": 2.0725,
+      "v_h": 3.6862
+     },
+     "baseline": {
+      "beyond_data": false,
+      "m": 32.898,
+      "v": 2.0457,
+      "v_h": 3.6387
+     },
+     "full": {
+      "beyond_data": false,
+      "m": 36.738,
+      "v": 1.9678,
+      "v_h": 3.5001
+     }
+    },
+    "walk": {
+     "bare": {
+      "beyond_data": false,
+      "m": 19.9821,
+      "v": 0.8347,
+      "v_h": 1.4847
+     },
+     "baseline": {
+      "beyond_data": false,
+      "m": 20.9571,
+      "v": 0.8226,
+      "v_h": 1.4632
+     },
+     "full": {
+      "beyond_data": false,
+      "m": 24.7971,
+      "v": 0.7871,
+      "v_h": 1.4
+     }
+    }
+   }
+  },
+  "HD-S": {
+   "check": {
+    "normal": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 31.4988,
+       "P_meas": 31.4988,
+       "P_ratio": 0.2904,
+       "T_ratio": 1.3157,
+       "T_req": 8.851,
+       "cont": 3.7265,
+       "cont_ratio": 2.3751,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 83.5127,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.2874
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 16.4544,
+       "P_meas": 0.0,
+       "P_ratio": 0.5483,
+       "T_ratio": 1.0537,
+       "T_req": 5.4305,
+       "cont": 1.1444,
+       "cont_ratio": 4.7451,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 92.5902,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0538,
+       "stall": 5.7222,
+       "w_ratio": 0.5203
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 3.3328,
+       "P_meas": 0.0,
+       "P_ratio": 2.3298,
+       "T_ratio": 1.9083,
+       "T_req": 5.3801,
+       "cont": 2.0533,
+       "cont_ratio": 2.6202,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 18.9296,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0118,
+       "stall": 10.2667,
+       "w_ratio": 1.2209
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 17.1631,
+       "P_meas": 0.0,
+       "P_ratio": 1.4815,
+       "T_ratio": 1.6477,
+       "T_req": 4.2483,
+       "cont": 2.5,
+       "cont_ratio": 1.6993,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 123.4536,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0367,
+       "stall": 7.0,
+       "w_ratio": 0.8991
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 36.6825,
+       "P_meas": 36.6825,
+       "P_ratio": 0.2493,
+       "T_ratio": 1.1298,
+       "T_req": 10.3076,
+       "cont": 3.7265,
+       "cont_ratio": 2.766,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 83.5127,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.2874
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 19.8761,
+       "P_meas": 0.0,
+       "P_ratio": 0.4539,
+       "T_ratio": 0.8723,
+       "T_req": 6.5597,
+       "cont": 1.1444,
+       "cont_ratio": 5.7318,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 92.5902,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.259,
+       "stall": 5.7222,
+       "w_ratio": 0.5203
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 3.9134,
+       "P_meas": 0.0,
+       "P_ratio": 1.9841,
+       "T_ratio": 1.6251,
+       "T_req": 6.3174,
+       "cont": 2.0533,
+       "cont_ratio": 3.0767,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 18.9296,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.057,
+       "stall": 10.2667,
+       "w_ratio": 1.2209
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 20.3616,
+       "P_meas": 0.0,
+       "P_ratio": 1.2488,
+       "T_ratio": 1.3889,
+       "T_req": 5.04,
+       "cont": 2.5,
+       "cont_ratio": 2.016,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 123.4536,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1199,
+       "stall": 7.0,
+       "w_ratio": 0.8991
+      }
+     }
+    },
+    "run": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 168.9385,
+       "P_meas": 168.9385,
+       "P_ratio": 0.0541,
+       "T_ratio": 0.716,
+       "T_req": 16.2637,
+       "cont": 3.7265,
+       "cont_ratio": 4.3643,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 138.028,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1739
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 43.5952,
+       "P_meas": 39.8985,
+       "P_ratio": 0.2069,
+       "T_ratio": 0.5082,
+       "T_req": 11.26,
+       "cont": 1.1444,
+       "cont_ratio": 9.8389,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 118.3097,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0714,
+       "stall": 5.7222,
+       "w_ratio": 0.4072
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 12.0132,
+       "P_meas": 0.0,
+       "P_ratio": 0.6464,
+       "T_ratio": 0.9265,
+       "T_req": 11.0816,
+       "cont": 2.0533,
+       "cont_ratio": 5.3969,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 33.1267,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0149,
+       "stall": 10.2667,
+       "w_ratio": 0.6977
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 109.4821,
+       "P_meas": 81.0569,
+       "P_ratio": 0.2323,
+       "T_ratio": 0.4043,
+       "T_req": 17.3129,
+       "cont": 2.5,
+       "cont_ratio": 6.9252,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 193.2392,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0446,
+       "stall": 7.0,
+       "w_ratio": 0.5744
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 196.7405,
+       "P_meas": 196.7405,
+       "P_ratio": 0.0465,
+       "T_ratio": 0.6149,
+       "T_req": 18.9402,
+       "cont": 3.7265,
+       "cont_ratio": 5.0825,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 138.028,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1739
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 51.9799,
+       "P_meas": 46.4645,
+       "P_ratio": 0.1736,
+       "T_ratio": 0.4262,
+       "T_req": 13.4257,
+       "cont": 1.1444,
+       "cont_ratio": 11.7312,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 118.3097,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.3436,
+       "stall": 5.7222,
+       "w_ratio": 0.4072
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 14.0611,
+       "P_meas": 0.0,
+       "P_ratio": 0.5522,
+       "T_ratio": 0.7915,
+       "T_req": 12.9706,
+       "cont": 2.0533,
+       "cont_ratio": 6.3169,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 33.1267,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0718,
+       "stall": 10.2667,
+       "w_ratio": 0.6977
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 128.2092,
+       "P_meas": 94.3963,
+       "P_ratio": 0.1983,
+       "T_ratio": 0.3453,
+       "T_req": 20.2743,
+       "cont": 2.5,
+       "cont_ratio": 8.1097,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 193.2392,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1454,
+       "stall": 7.0,
+       "w_ratio": 0.5744
+      }
+     }
+    },
+    "slow": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 20.9992,
+       "P_meas": 20.9992,
+       "P_ratio": 0.4356,
+       "T_ratio": 1.3157,
+       "T_req": 8.851,
+       "cont": 3.7265,
+       "cont_ratio": 2.3751,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 70.1507,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3421
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 9.6391,
+       "P_meas": 0.0,
+       "P_ratio": 0.936,
+       "T_ratio": 1.3431,
+       "T_req": 4.2605,
+       "cont": 1.1444,
+       "cont_ratio": 3.7228,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 69.134,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0469,
+       "stall": 5.7222,
+       "w_ratio": 0.6969
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 2.5116,
+       "P_meas": 0.0,
+       "P_ratio": 3.0916,
+       "T_ratio": 2.1271,
+       "T_req": 4.8267,
+       "cont": 2.0533,
+       "cont_ratio": 2.3507,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 15.9008,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0116,
+       "stall": 10.2667,
+       "w_ratio": 1.4535
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 10.7927,
+       "P_meas": 0.0,
+       "P_ratio": 2.356,
+       "T_ratio": 2.0176,
+       "T_req": 3.4694,
+       "cont": 2.5,
+       "cont_ratio": 1.3878,
+       "noload_rpm": 138.75,
+       "ok": true,
+       "rpm_req": 95.0593,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.033,
+       "stall": 7.0,
+       "w_ratio": 1.1677
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 24.455,
+       "P_meas": 24.455,
+       "P_ratio": 0.374,
+       "T_ratio": 1.1298,
+       "T_req": 10.3076,
+       "cont": 3.7265,
+       "cont_ratio": 2.766,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 70.1507,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3421
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 11.6904,
+       "P_meas": 0.0,
+       "P_ratio": 0.7717,
+       "T_ratio": 1.1074,
+       "T_req": 5.1672,
+       "cont": 1.1444,
+       "cont_ratio": 4.5151,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 69.134,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.2259,
+       "stall": 5.7222,
+       "w_ratio": 0.6969
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 2.9514,
+       "P_meas": 0.0,
+       "P_ratio": 2.6308,
+       "T_ratio": 1.8101,
+       "T_req": 5.672,
+       "cont": 2.0533,
+       "cont_ratio": 2.7623,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 15.9008,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.056,
+       "stall": 10.2667,
+       "w_ratio": 1.4535
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 12.8279,
+       "P_meas": 0.0,
+       "P_ratio": 1.9822,
+       "T_ratio": 1.6975,
+       "T_req": 4.1237,
+       "cont": 2.5,
+       "cont_ratio": 1.6495,
+       "noload_rpm": 138.75,
+       "ok": true,
+       "rpm_req": 95.0593,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1079,
+       "stall": 7.0,
+       "w_ratio": 1.1677
+      }
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 389.535,
+       "P_meas": 389.535,
+       "P_ratio": 0.0235,
+       "T_ratio": 0.5584,
+       "T_req": 20.8551,
+       "cont": 3.7265,
+       "cont_ratio": 5.5964,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 203.2776,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1181
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 182.7979,
+       "P_meas": 182.7979,
+       "P_ratio": 0.0494,
+       "T_ratio": 0.3228,
+       "T_req": 17.7242,
+       "cont": 1.1444,
+       "cont_ratio": 15.4872,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 232.3173,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.1108,
+       "stall": 5.7222,
+       "w_ratio": 0.2074
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 28.4289,
+       "P_meas": 0.0,
+       "P_ratio": 0.2731,
+       "T_ratio": 0.5979,
+       "T_req": 17.1706,
+       "cont": 2.0533,
+       "cont_ratio": 8.3623,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 50.5935,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0182,
+       "stall": 10.2667,
+       "w_ratio": 0.4568
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 259.491,
+       "P_meas": 136.8097,
+       "P_ratio": 0.098,
+       "T_ratio": 0.3509,
+       "T_req": 19.9473,
+       "cont": 2.5,
+       "cont_ratio": 7.9789,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 397.5206,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0733,
+       "stall": 7.0,
+       "w_ratio": 0.2792
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 453.6402,
+       "P_meas": 453.6402,
+       "P_ratio": 0.0202,
+       "T_ratio": 0.4795,
+       "T_req": 24.2872,
+       "cont": 3.7265,
+       "cont_ratio": 6.5174,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 203.2776,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1181
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 212.8808,
+       "P_meas": 212.8808,
+       "P_ratio": 0.0424,
+       "T_ratio": 0.2709,
+       "T_req": 21.1262,
+       "cont": 1.1444,
+       "cont_ratio": 18.4598,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 232.3173,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.5332,
+       "stall": 5.7222,
+       "w_ratio": 0.2074
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 33.2394,
+       "P_meas": 0.0,
+       "P_ratio": 0.2336,
+       "T_ratio": 0.5114,
+       "T_req": 20.0761,
+       "cont": 2.0533,
+       "cont_ratio": 9.7773,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 50.5935,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0876,
+       "stall": 10.2667,
+       "w_ratio": 0.4568
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 304.5947,
+       "P_meas": 159.3243,
+       "P_ratio": 0.0835,
+       "T_ratio": 0.299,
+       "T_req": 23.4145,
+       "cont": 2.5,
+       "cont_ratio": 9.3658,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 397.5206,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.239,
+       "stall": 7.0,
+       "w_ratio": 0.2792
+      }
+     }
+    }
+   },
+   "iterate": {
+    "normal": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 648.1061,
+       "hip_pitch": 264.0138,
+       "hip_roll": 165.0,
+       "knee": 189.6467
+      },
+      "act_g0": {
+       "ankle_pitch": 175.3648,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 1.0588,
+      "d_frame": 0.1206,
+      "d_pack": 0.0351,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 10,
+      "m": 17.8216,
+      "m0": 16.607,
+      "margin": 22.9984,
+      "min_class_wkg": 14.8511
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 763.862,
+       "hip_pitch": 321.8093,
+       "hip_roll": 165.0,
+       "knee": 227.3465
+      },
+      "act_g0": {
+       "ankle_pitch": 175.3648,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 1.4813,
+      "d_frame": 0.142,
+      "d_pack": 0.0413,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 10,
+      "m": 21.0046,
+      "m0": 19.34,
+      "margin": 19.8154,
+      "min_class_wkg": 16.4038
+     }
+    },
+    "run": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 10689.2816,
+       "hip_pitch": 2141.386,
+       "hip_roll": 841.4882,
+       "knee": 3714.7594
+      },
+      "act_g0": {
+       "ankle_pitch": 175.3648,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 33.2991,
+      "d_frame": 3.7941,
+      "d_pack": 1.104,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 52,
+      "m": 54.8042,
+      "m0": 16.607,
+      "margin": -13.9842,
+      "min_class_wkg": 72.6248
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 12059.7533,
+       "hip_pitch": 2434.2244,
+       "hip_roll": 950.8948,
+       "knee": 4198.4682
+      },
+      "act_g0": {
+       "ankle_pitch": 175.3648,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 37.812,
+      "d_frame": 3.6241,
+      "d_pack": 1.0546,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 49,
+      "m": 61.8307,
+      "m0": 19.34,
+      "margin": -21.0107,
+      "min_class_wkg": 79.8601
+     }
+    },
+    "slow": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 416.85,
+       "hip_pitch": 149.2665,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "act_g0": {
+       "ankle_pitch": 175.3648,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 0.5115,
+      "d_frame": 0.0583,
+      "d_pack": 0.017,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 8,
+      "m": 17.1938,
+      "m0": 16.607,
+      "margin": 23.6262,
+      "min_class_wkg": 9.5324
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 488.5004,
+       "hip_pitch": 181.8675,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "act_g0": {
+       "ankle_pitch": 175.3648,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 0.72,
+      "d_frame": 0.069,
+      "d_pack": 0.0201,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 8,
+      "m": 20.1491,
+      "m0": 19.34,
+      "margin": 20.6709,
+      "min_class_wkg": 10.5323
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 38996.7505,
+       "hip_pitch": 14282.3169,
+       "hip_roll": 3151.0223,
+       "knee": 13910.9757
+      },
+      "act_g0": {
+       "ankle_pitch": 175.3648,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": false,
+      "d_act": 139.2074,
+      "d_frame": 6.9633,
+      "d_pack": 2.0263,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 3,
+      "m": 164.804,
+      "m0": 16.607,
+      "margin": -123.984,
+      "min_class_wkg": 187.1135
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 45538.3594,
+       "hip_pitch": 16678.1404,
+       "hip_roll": 3682.4006,
+       "knee": 16269.1954
+      },
+      "act_g0": {
+       "ankle_pitch": 175.3648,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": false,
+      "d_act": 162.8615,
+      "d_frame": 6.9868,
+      "d_pack": 2.0331,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 3,
+      "m": 191.2215,
+      "m0": 19.34,
+      "margin": -150.4015,
+      "min_class_wkg": 205.4931
+     }
+    }
+   },
+   "mass": {
+    "bare": 15.856,
+    "baseline": 16.607,
+    "full": 19.34
+   },
+   "sized": {
+    "run": {
+     "act_g": {
+      "ankle_pitch": 4280.7298,
+      "hip_pitch": 1114.5415,
+      "hip_roll": 304.9817,
+      "knee": 2778.2381
+     },
+     "act_g0": {
+      "ankle_pitch": 175.3648,
+      "hip_pitch": 135.0,
+      "hip_roll": 165.0,
+      "knee": 262.0
+     },
+     "converged": true,
+     "d_act": 15.4823,
+     "d_frame": 1.4839,
+     "d_pack": 0.4318,
+     "dens_wkg": 87.3039,
+     "fits": true,
+     "iters": 26,
+     "m": 36.738,
+     "m0": 19.34,
+     "margin": 4.082,
+     "sized": {
+      "ankle_pitch": {
+       "T0": 35.9784,
+       "kept": false,
+       "w0": 41.5499
+      },
+      "hip_pitch": {
+       "T0": 25.1322,
+       "kept": false,
+       "w0": 15.4867
+      },
+      "hip_roll": {
+       "T0": 24.5613,
+       "kept": false,
+       "w0": 4.3363
+      },
+      "knee": {
+       "T0": 38.3557,
+       "kept": false,
+       "w0": 25.295
+      }
+     }
+    },
+    "walk": {
+     "act_g": {
+      "ankle_pitch": 763.862,
+      "hip_pitch": 321.8093,
+      "hip_roll": 165.0,
+      "knee": 227.3465
+     },
+     "act_g0": {
+      "ankle_pitch": 175.3648,
+      "hip_pitch": 135.0,
+      "hip_roll": 165.0,
+      "knee": 262.0
+     },
+     "converged": true,
+     "d_act": 1.4813,
+     "d_frame": 0.142,
+     "d_pack": 0.0413,
+     "dens_wkg": null,
+     "fits": true,
+     "iters": 10,
+     "m": 21.0046,
+     "m0": 19.34,
+     "margin": 19.8154,
+     "sized": {
+      "ankle_pitch": {
+       "T0": 11.1947,
+       "kept": false,
+       "w0": 14.2352
+      },
+      "hip_pitch": {
+       "T0": 7.0976,
+       "kept": false,
+       "w0": 12.12
+      },
+      "hip_roll": {
+       "T0": 10.2667,
+       "kept": true,
+       "w0": 3.0252
+      },
+      "knee": {
+       "T0": 5.4614,
+       "kept": false,
+       "w0": 16.16
+      }
+     }
+    }
+   },
+   "sleeves": {
+    "normal": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.2313
+      },
+      "hip_pitch": {
+       "pleated": 0.0538,
+       "tight": 0.5377
+      },
+      "hip_roll": {
+       "pleated": 0.0118,
+       "tight": 0.1184
+      },
+      "knee": {
+       "pleated": 0.0367,
+       "tight": 0.3667
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.9118
+      },
+      "hip_pitch": {
+       "pleated": 0.259,
+       "tight": 2.5895
+      },
+      "hip_roll": {
+       "pleated": 0.057,
+       "tight": 0.5701
+      },
+      "knee": {
+       "pleated": 0.1199,
+       "tight": 1.1993
+      }
+     }
+    },
+    "run": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.3084
+      },
+      "hip_pitch": {
+       "pleated": 0.0714,
+       "tight": 0.7134
+      },
+      "hip_roll": {
+       "pleated": 0.0149,
+       "tight": 0.149
+      },
+      "knee": {
+       "pleated": 0.0446,
+       "tight": 0.4448
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 1.2158
+      },
+      "hip_pitch": {
+       "pleated": 0.3436,
+       "tight": 3.436
+      },
+      "hip_roll": {
+       "pleated": 0.0718,
+       "tight": 0.7178
+      },
+      "knee": {
+       "pleated": 0.1454,
+       "tight": 1.4543
+      }
+     }
+    },
+    "slow": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.2313
+      },
+      "hip_pitch": {
+       "pleated": 0.0469,
+       "tight": 0.4691
+      },
+      "hip_roll": {
+       "pleated": 0.0116,
+       "tight": 0.1163
+      },
+      "knee": {
+       "pleated": 0.033,
+       "tight": 0.3299
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.9118
+      },
+      "hip_pitch": {
+       "pleated": 0.2259,
+       "tight": 2.2591
+      },
+      "hip_roll": {
+       "pleated": 0.056,
+       "tight": 0.5603
+      },
+      "knee": {
+       "pleated": 0.1079,
+       "tight": 1.079
+      }
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.347
+      },
+      "hip_pitch": {
+       "pleated": 0.1108,
+       "tight": 1.1069
+      },
+      "hip_roll": {
+       "pleated": 0.0182,
+       "tight": 0.1819
+      },
+      "knee": {
+       "pleated": 0.0733,
+       "tight": 0.7313
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 1.3678
+      },
+      "hip_pitch": {
+       "pleated": 0.5332,
+       "tight": 5.3315
+      },
+      "hip_roll": {
+       "pleated": 0.0876,
+       "tight": 0.8761
+      },
+      "knee": {
+       "pleated": 0.239,
+       "tight": 2.3905
+      }
+     }
+    }
+   },
+   "targets": {
+    "H_mm": 483,
+    "fr_run": 1.3541,
+    "leg_mm": 255.99,
+    "normal_hi": 0.7376,
+    "normal_lo": 0.6322,
+    "run": 1.844,
+    "slow": 0.5005,
+    "sprint_ref": 3.6722
+   },
+   "top": {
+    "run": {
+     "bare": {
+      "beyond_data": false,
+      "m": 33.254,
+      "v": 1.933,
+      "v_h": 3.6689
+     },
+     "baseline": {
+      "beyond_data": false,
+      "m": 34.005,
+      "v": 1.9101,
+      "v_h": 3.6255
+     },
+     "full": {
+      "beyond_data": false,
+      "m": 36.738,
+      "v": 1.8441,
+      "v_h": 3.5001
+     }
+    },
+    "walk": {
+     "bare": {
+      "beyond_data": false,
+      "m": 17.5206,
+      "v": 0.7781,
+      "v_h": 1.4769
+     },
+     "baseline": {
+      "beyond_data": false,
+      "m": 18.2716,
+      "v": 0.7678,
+      "v_h": 1.4572
+     },
+     "full": {
+      "beyond_data": false,
+      "m": 21.0046,
+      "v": 0.7376,
+      "v_h": 1.4
+     }
+    }
+   }
+  },
+  "L": {
+   "check": {
+    "normal": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 37.4089,
+       "P_meas": 37.4089,
+       "P_ratio": 0.2445,
+       "T_ratio": 1.0075,
+       "T_req": 11.5586,
+       "cont": 3.7265,
+       "cont_ratio": 3.1017,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 75.9486,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.316
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 19.4205,
+       "P_meas": 0.0,
+       "P_ratio": 0.4645,
+       "T_ratio": 0.8119,
+       "T_req": 7.0477,
+       "cont": 1.1444,
+       "cont_ratio": 6.1582,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 84.2039,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0336,
+       "stall": 5.7222,
+       "w_ratio": 0.5722
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 3.9527,
+       "P_meas": 0.0,
+       "P_ratio": 1.9644,
+       "T_ratio": 1.4633,
+       "T_req": 7.0163,
+       "cont": 2.0533,
+       "cont_ratio": 3.417,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 17.215,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0074,
+       "stall": 10.2667,
+       "w_ratio": 1.3425
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 20.3313,
+       "P_meas": 0.0,
+       "P_ratio": 1.2506,
+       "T_ratio": 1.265,
+       "T_req": 5.5337,
+       "cont": 2.5,
+       "cont_ratio": 2.2135,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 112.2719,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0361,
+       "stall": 7.0,
+       "w_ratio": 0.9887
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 46.5439,
+       "P_meas": 46.5439,
+       "P_ratio": 0.1965,
+       "T_ratio": 0.8098,
+       "T_req": 14.3811,
+       "cont": 3.7265,
+       "cont_ratio": 3.8591,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 75.9486,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.316
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 24.8809,
+       "P_meas": 0.0,
+       "P_ratio": 0.3626,
+       "T_ratio": 0.6337,
+       "T_req": 9.0293,
+       "cont": 1.1444,
+       "cont_ratio": 7.8897,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 84.2039,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.259,
+       "stall": 5.7222,
+       "w_ratio": 0.5722
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 4.9503,
+       "P_meas": 0.0,
+       "P_ratio": 1.5686,
+       "T_ratio": 1.1684,
+       "T_req": 8.787,
+       "cont": 2.0533,
+       "cont_ratio": 4.2794,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 17.215,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0571,
+       "stall": 10.2667,
+       "w_ratio": 1.3425
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 25.7691,
+       "P_meas": 0.0,
+       "P_ratio": 0.9867,
+       "T_ratio": 0.998,
+       "T_req": 7.0137,
+       "cont": 2.5,
+       "cont_ratio": 2.8055,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 112.2719,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1523,
+       "stall": 7.0,
+       "w_ratio": 0.9887
+      }
+     }
+    },
+    "run": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 200.6363,
+       "P_meas": 200.6363,
+       "P_ratio": 0.0456,
+       "T_ratio": 0.5483,
+       "T_req": 21.2389,
+       "cont": 3.7265,
+       "cont_ratio": 5.6994,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 125.5262,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1912
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 51.5696,
+       "P_meas": 47.3846,
+       "P_ratio": 0.1749,
+       "T_ratio": 0.3907,
+       "T_req": 14.6463,
+       "cont": 1.1444,
+       "cont_ratio": 12.7977,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 107.5939,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0446,
+       "stall": 5.7222,
+       "w_ratio": 0.4478
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 14.2552,
+       "P_meas": 0.0,
+       "P_ratio": 0.5447,
+       "T_ratio": 0.71,
+       "T_req": 14.4594,
+       "cont": 2.0533,
+       "cont_ratio": 7.0419,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 30.1263,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0093,
+       "stall": 10.2667,
+       "w_ratio": 0.7671
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 129.9242,
+       "P_meas": 96.2655,
+       "P_ratio": 0.1957,
+       "T_ratio": 0.3098,
+       "T_req": 22.5917,
+       "cont": 2.5,
+       "cont_ratio": 9.0367,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 175.7367,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0437,
+       "stall": 7.0,
+       "w_ratio": 0.6316
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 249.6303,
+       "P_meas": 249.6303,
+       "P_ratio": 0.0366,
+       "T_ratio": 0.4407,
+       "T_req": 26.4253,
+       "cont": 3.7265,
+       "cont_ratio": 7.0911,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 125.5262,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1912
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 65.3804,
+       "P_meas": 58.9556,
+       "P_ratio": 0.138,
+       "T_ratio": 0.3082,
+       "T_req": 18.5687,
+       "cont": 1.1444,
+       "cont_ratio": 16.2251,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 107.5939,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.3438,
+       "stall": 5.7222,
+       "w_ratio": 0.4478
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 17.8073,
+       "P_meas": 0.0,
+       "P_ratio": 0.436,
+       "T_ratio": 0.5684,
+       "T_req": 18.0623,
+       "cont": 2.0533,
+       "cont_ratio": 8.7966,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 30.1263,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0716,
+       "stall": 10.2667,
+       "w_ratio": 0.7671
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 162.5461,
+       "P_meas": 119.7729,
+       "P_ratio": 0.1564,
+       "T_ratio": 0.2477,
+       "T_req": 28.2641,
+       "cont": 2.5,
+       "cont_ratio": 11.3056,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 175.7367,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1841,
+       "stall": 7.0,
+       "w_ratio": 0.6316
+      }
+     }
+    },
+    "slow": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 24.9393,
+       "P_meas": 24.9393,
+       "P_ratio": 0.3667,
+       "T_ratio": 1.0075,
+       "T_req": 11.5586,
+       "cont": 3.7265,
+       "cont_ratio": 3.1017,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 63.7968,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3762
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 11.3688,
+       "P_meas": 0.0,
+       "P_ratio": 0.7936,
+       "T_ratio": 1.0356,
+       "T_req": 5.5256,
+       "cont": 1.1444,
+       "cont_ratio": 4.8282,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 62.8722,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0294,
+       "stall": 5.7222,
+       "w_ratio": 0.7663
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 2.9783,
+       "P_meas": 0.0,
+       "P_ratio": 2.6071,
+       "T_ratio": 1.6313,
+       "T_req": 6.2937,
+       "cont": 2.0533,
+       "cont_ratio": 3.0651,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 14.4606,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0073,
+       "stall": 10.2667,
+       "w_ratio": 1.5982
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 12.7817,
+       "P_meas": 0.0,
+       "P_ratio": 1.9893,
+       "T_ratio": 1.5494,
+       "T_req": 4.518,
+       "cont": 2.5,
+       "cont_ratio": 1.8072,
+       "noload_rpm": 138.75,
+       "ok": true,
+       "rpm_req": 86.4493,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0326,
+       "stall": 7.0,
+       "w_ratio": 1.284
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 31.0292,
+       "P_meas": 31.0292,
+       "P_ratio": 0.2948,
+       "T_ratio": 0.8098,
+       "T_req": 14.3811,
+       "cont": 3.7265,
+       "cont_ratio": 3.8591,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 63.7968,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3762
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 14.6135,
+       "P_meas": 0.0,
+       "P_ratio": 0.6174,
+       "T_ratio": 0.8057,
+       "T_req": 7.1026,
+       "cont": 1.1444,
+       "cont_ratio": 6.2061,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 62.8722,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.2263,
+       "stall": 5.7222,
+       "w_ratio": 0.7663
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 3.7324,
+       "P_meas": 0.0,
+       "P_ratio": 2.0804,
+       "T_ratio": 1.3017,
+       "T_req": 7.8871,
+       "cont": 2.0533,
+       "cont_ratio": 3.8411,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 14.4606,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0562,
+       "stall": 10.2667,
+       "w_ratio": 1.5982
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 16.2311,
+       "P_meas": 0.0,
+       "P_ratio": 1.5666,
+       "T_ratio": 1.2201,
+       "T_req": 5.7373,
+       "cont": 2.5,
+       "cont_ratio": 2.2949,
+       "noload_rpm": 138.75,
+       "ok": true,
+       "rpm_req": 86.4493,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1372,
+       "stall": 7.0,
+       "w_ratio": 1.284
+      }
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 462.6231,
+       "P_meas": 462.6231,
+       "P_ratio": 0.0198,
+       "T_ratio": 0.4276,
+       "T_req": 27.2349,
+       "cont": 3.7265,
+       "cont_ratio": 7.3084,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 184.8658,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1298
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 217.0962,
+       "P_meas": 217.0962,
+       "P_ratio": 0.0416,
+       "T_ratio": 0.2482,
+       "T_req": 23.0556,
+       "cont": 1.1444,
+       "cont_ratio": 20.1457,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 211.2752,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0691,
+       "stall": 5.7222,
+       "w_ratio": 0.228
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 33.7404,
+       "P_meas": 0.0,
+       "P_ratio": 0.2301,
+       "T_ratio": 0.4582,
+       "T_req": 22.4084,
+       "cont": 2.0533,
+       "cont_ratio": 10.9132,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 46.0111,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0113,
+       "stall": 10.2667,
+       "w_ratio": 0.5023
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 307.8379,
+       "P_meas": 162.4792,
+       "P_ratio": 0.0826,
+       "T_ratio": 0.269,
+       "T_req": 26.0206,
+       "cont": 2.5,
+       "cont_ratio": 10.4082,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 361.5154,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0716,
+       "stall": 7.0,
+       "w_ratio": 0.307
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 575.5926,
+       "P_meas": 575.5926,
+       "P_ratio": 0.0159,
+       "T_ratio": 0.3437,
+       "T_req": 33.8855,
+       "cont": 3.7265,
+       "cont_ratio": 9.0931,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 184.8658,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1298
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 270.1096,
+       "P_meas": 270.1096,
+       "P_ratio": 0.0334,
+       "T_ratio": 0.1958,
+       "T_req": 29.2209,
+       "cont": 1.1444,
+       "cont_ratio": 25.5328,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 211.2752,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.532,
+       "stall": 5.7222,
+       "w_ratio": 0.228
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 42.1115,
+       "P_meas": 0.0,
+       "P_ratio": 0.1844,
+       "T_ratio": 0.3671,
+       "T_req": 27.9679,
+       "cont": 2.0533,
+       "cont_ratio": 13.6207,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 46.0111,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0871,
+       "stall": 10.2667,
+       "w_ratio": 0.5023
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 386.0269,
+       "P_meas": 202.1556,
+       "P_ratio": 0.0659,
+       "T_ratio": 0.2145,
+       "T_req": 32.6296,
+       "cont": 2.5,
+       "cont_ratio": 13.0518,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 361.5154,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.3016,
+       "stall": 7.0,
+       "w_ratio": 0.307
+      }
+     }
+    }
+   },
+   "iterate": {
+    "normal": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 786.0773,
+       "hip_pitch": 319.0005,
+       "hip_roll": 165.0,
+       "knee": 229.9171
+      },
+      "act_g0": {
+       "ankle_pitch": 174.9949,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 1.526,
+      "d_frame": 0.1895,
+      "d_pack": 0.0472,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 10,
+      "m": 19.6993,
+      "m0": 17.9366,
+      "margin": 21.1207,
+      "min_class_wkg": 17.3122
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 991.3605,
+       "hip_pitch": 413.0238,
+       "hip_roll": 165.0,
+       "knee": 294.8063
+      },
+      "act_g0": {
+       "ankle_pitch": 174.9949,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 2.2544,
+      "d_frame": 0.2183,
+      "d_pack": 0.0544,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 10,
+      "m": 24.8437,
+      "m0": 22.3166,
+      "margin": 15.9763,
+      "min_class_wkg": 20.6373
+     }
+    },
+    "run": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 17782.7717,
+       "hip_pitch": 3564.504,
+       "hip_roll": 1402.412,
+       "knee": 6190.2664
+      },
+      "act_g0": {
+       "ankle_pitch": 174.9949,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 56.4059,
+      "d_frame": 7.004,
+      "d_pack": 1.7436,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 77,
+      "m": 83.0901,
+      "m0": 17.9366,
+      "margin": -42.2701,
+      "min_class_wkg": 84.7028
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 20245.617,
+       "hip_pitch": 4076.697,
+       "hip_roll": 1598.174,
+       "knee": 7057.1475
+      },
+      "act_g0": {
+       "ankle_pitch": 174.9949,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 64.4813,
+      "d_frame": 6.2452,
+      "d_pack": 1.5547,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 67,
+      "m": 94.5977,
+      "m0": 22.3166,
+      "margin": -53.7777,
+      "min_class_wkg": 100.5254
+     }
+    },
+    "slow": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 499.7708,
+       "hip_pitch": 178.1311,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "act_g0": {
+       "ankle_pitch": 174.9949,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 0.7358,
+      "d_frame": 0.0914,
+      "d_pack": 0.0227,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 9,
+      "m": 18.7865,
+      "m0": 17.9366,
+      "margin": 22.0335,
+      "min_class_wkg": 11.1118
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 626.2736,
+       "hip_pitch": 230.2203,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "act_g0": {
+       "ankle_pitch": 174.9949,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 1.093,
+      "d_frame": 0.1059,
+      "d_pack": 0.0264,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 8,
+      "m": 23.5418,
+      "m0": 22.3166,
+      "margin": 17.2782,
+      "min_class_wkg": 13.2505
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 52743.4936,
+       "hip_pitch": 19357.8102,
+       "hip_roll": 4270.1909,
+       "knee": 18849.0132
+      },
+      "act_g0": {
+       "ankle_pitch": 174.9949,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": false,
+      "d_act": 188.967,
+      "d_frame": 9.5615,
+      "d_pack": 2.3802,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 3,
+      "m": 218.8454,
+      "m0": 17.9366,
+      "margin": -178.0254,
+      "min_class_wkg": 218.2695
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 29952.5592,
+       "hip_pitch": 10993.1276,
+       "hip_roll": 2428.0996,
+       "knee": 10742.3597
+      },
+      "act_g0": {
+       "ankle_pitch": 174.9949,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": false,
+      "d_act": 106.7583,
+      "d_frame": 3.3161,
+      "d_pack": 0.8255,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 2,
+      "m": 133.2165,
+      "m0": 22.3166,
+      "margin": -92.3965,
+      "min_class_wkg": 258.7599
+     }
+    }
+   },
+   "mass": {
+    "bare": 17.1896,
+    "baseline": 17.9366,
+    "full": 22.3166
+   },
+   "sized": {
+    "run": {
+     "act_g": {
+      "ankle_pitch": 3621.0465,
+      "hip_pitch": 940.114,
+      "hip_roll": 257.8236,
+      "knee": 2350.6002
+     },
+     "act_g0": {
+      "ankle_pitch": 174.9949,
+      "hip_pitch": 135.0,
+      "hip_roll": 165.0,
+      "knee": 262.0
+     },
+     "converged": true,
+     "d_act": 12.8652,
+     "d_frame": 1.246,
+     "d_pack": 0.3102,
+     "dens_wkg": 113.4881,
+     "fits": true,
+     "iters": 21,
+     "m": 36.738,
+     "m0": 22.3166,
+     "margin": 4.082,
+     "sized": {
+      "ankle_pitch": {
+       "T0": 43.5018,
+       "kept": false,
+       "w0": 37.7865
+      },
+      "hip_pitch": {
+       "T0": 30.3015,
+       "kept": false,
+       "w0": 14.084
+      },
+      "hip_roll": {
+       "T0": 29.679,
+       "kept": false,
+       "w0": 3.9435
+      },
+      "knee": {
+       "T0": 46.3861,
+       "kept": false,
+       "w0": 23.0039
+      }
+     }
+    },
+    "walk": {
+     "act_g": {
+      "ankle_pitch": 991.3605,
+      "hip_pitch": 413.0238,
+      "hip_roll": 165.0,
+      "knee": 294.8063
+     },
+     "act_g0": {
+      "ankle_pitch": 174.9949,
+      "hip_pitch": 135.0,
+      "hip_roll": 165.0,
+      "knee": 262.0
+     },
+     "converged": true,
+     "d_act": 2.2544,
+     "d_frame": 0.2183,
+     "d_pack": 0.0544,
+     "dens_wkg": null,
+     "fits": true,
+     "iters": 10,
+     "m": 24.8437,
+     "m0": 22.3166,
+     "margin": 15.9763,
+     "sized": {
+      "ankle_pitch": {
+       "T0": 16.0096,
+       "kept": false,
+       "w0": 12.9458
+      },
+      "hip_pitch": {
+       "T0": 10.0166,
+       "kept": false,
+       "w0": 11.0223
+      },
+      "hip_roll": {
+       "T0": 10.2667,
+       "kept": true,
+       "w0": 3.0252
+      },
+      "knee": {
+       "T0": 7.7873,
+       "kept": false,
+       "w0": 14.6964
+      }
+     }
+    }
+   },
+   "sleeves": {
+    "normal": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.1573
+      },
+      "hip_pitch": {
+       "pleated": 0.0336,
+       "tight": 0.3364
+      },
+      "hip_roll": {
+       "pleated": 0.0074,
+       "tight": 0.0741
+      },
+      "knee": {
+       "pleated": 0.0361,
+       "tight": 0.3611
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.7462
+      },
+      "hip_pitch": {
+       "pleated": 0.259,
+       "tight": 2.5899
+      },
+      "hip_roll": {
+       "pleated": 0.0571,
+       "tight": 0.5706
+      },
+      "knee": {
+       "pleated": 0.1523,
+       "tight": 1.5224
+      }
+     }
+    },
+    "run": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.2097
+      },
+      "hip_pitch": {
+       "pleated": 0.0446,
+       "tight": 0.4465
+      },
+      "hip_roll": {
+       "pleated": 0.0093,
+       "tight": 0.093
+      },
+      "knee": {
+       "pleated": 0.0437,
+       "tight": 0.4367
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.995
+      },
+      "hip_pitch": {
+       "pleated": 0.3438,
+       "tight": 3.4378
+      },
+      "hip_roll": {
+       "pleated": 0.0716,
+       "tight": 0.7158
+      },
+      "knee": {
+       "pleated": 0.1841,
+       "tight": 1.8408
+      }
+     }
+    },
+    "slow": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.1573
+      },
+      "hip_pitch": {
+       "pleated": 0.0294,
+       "tight": 0.2938
+      },
+      "hip_roll": {
+       "pleated": 0.0073,
+       "tight": 0.0729
+      },
+      "knee": {
+       "pleated": 0.0326,
+       "tight": 0.3253
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.7462
+      },
+      "hip_pitch": {
+       "pleated": 0.2263,
+       "tight": 2.2629
+      },
+      "hip_roll": {
+       "pleated": 0.0562,
+       "tight": 0.5616
+      },
+      "knee": {
+       "pleated": 0.1372,
+       "tight": 1.3718
+      }
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.2359
+      },
+      "hip_pitch": {
+       "pleated": 0.0691,
+       "tight": 0.6911
+      },
+      "hip_roll": {
+       "pleated": 0.0113,
+       "tight": 0.1132
+      },
+      "knee": {
+       "pleated": 0.0716,
+       "tight": 0.7158
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 1.1193
+      },
+      "hip_pitch": {
+       "pleated": 0.532,
+       "tight": 5.3202
+      },
+      "hip_roll": {
+       "pleated": 0.0871,
+       "tight": 0.8707
+      },
+      "knee": {
+       "pleated": 0.3016,
+       "tight": 3.0161
+      }
+     }
+    }
+   },
+   "targets": {
+    "H_mm": 584,
+    "fr_run": 1.3541,
+    "leg_mm": 309.52,
+    "normal_hi": 0.8111,
+    "normal_lo": 0.6952,
+    "run": 2.0277,
+    "slow": 0.5504,
+    "sprint_ref": 4.038
+   },
+   "top": {
+    "run": {
+     "bare": {
+      "beyond_data": false,
+      "m": 31.611,
+      "v": 2.1389,
+      "v_h": 3.692
+     },
+     "baseline": {
+      "beyond_data": false,
+      "m": 32.358,
+      "v": 2.1172,
+      "v_h": 3.6545
+     },
+     "full": {
+      "beyond_data": false,
+      "m": 36.738,
+      "v": 2.0277,
+      "v_h": 3.5001
+     }
+    },
+    "walk": {
+     "bare": {
+      "beyond_data": false,
+      "m": 19.7167,
+      "v": 0.8616,
+      "v_h": 1.4873
+     },
+     "baseline": {
+      "beyond_data": false,
+      "m": 20.4637,
+      "v": 0.8518,
+      "v_h": 1.4703
+     },
+     "full": {
+      "beyond_data": false,
+      "m": 24.8437,
+      "v": 0.8111,
+      "v_h": 1.4
+     }
+    }
+   }
+  },
+  "M": {
+   "check": {
+    "normal": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 32.9537,
+       "P_meas": 32.9537,
+       "P_ratio": 0.2775,
+       "T_ratio": 1.2168,
+       "T_req": 9.5709,
+       "cont": 3.7265,
+       "cont_ratio": 2.5683,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 80.7982,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.297
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 17.1127,
+       "P_meas": 0.0,
+       "P_ratio": 0.5272,
+       "T_ratio": 0.9803,
+       "T_req": 5.8375,
+       "cont": 1.1444,
+       "cont_ratio": 5.1007,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 89.5806,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0293,
+       "stall": 5.7222,
+       "w_ratio": 0.5378
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 3.4822,
+       "P_meas": 0.0,
+       "P_ratio": 2.2299,
+       "T_ratio": 1.767,
+       "T_req": 5.8101,
+       "cont": 2.0533,
+       "cont_ratio": 2.8296,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 18.3142,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0064,
+       "stall": 10.2667,
+       "w_ratio": 1.2619
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 17.9032,
+       "P_meas": 0.0,
+       "P_ratio": 1.4203,
+       "T_ratio": 1.5283,
+       "T_req": 4.5804,
+       "cont": 2.5,
+       "cont_ratio": 1.8321,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 119.4407,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0285,
+       "stall": 7.0,
+       "w_ratio": 0.9293
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 39.1565,
+       "P_meas": 39.1565,
+       "P_ratio": 0.2336,
+       "T_ratio": 1.024,
+       "T_req": 11.3724,
+       "cont": 3.7265,
+       "cont_ratio": 3.0517,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 80.7982,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.297
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 20.9877,
+       "P_meas": 0.0,
+       "P_ratio": 0.4299,
+       "T_ratio": 0.7993,
+       "T_req": 7.1593,
+       "cont": 1.1444,
+       "cont_ratio": 6.2557,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 89.5806,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.2207,
+       "stall": 5.7222,
+       "w_ratio": 0.5378
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 4.1671,
+       "P_meas": 0.0,
+       "P_ratio": 1.8634,
+       "T_ratio": 1.4766,
+       "T_req": 6.9528,
+       "cont": 2.0533,
+       "cont_ratio": 3.3861,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 18.3142,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0486,
+       "stall": 10.2667,
+       "w_ratio": 1.2619
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 21.6432,
+       "P_meas": 0.0,
+       "P_ratio": 1.1748,
+       "T_ratio": 1.2642,
+       "T_req": 5.5372,
+       "cont": 2.5,
+       "cont_ratio": 2.2149,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 119.4407,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1127,
+       "stall": 7.0,
+       "w_ratio": 0.9293
+      }
+     }
+    },
+    "run": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 176.7415,
+       "P_meas": 176.7415,
+       "P_ratio": 0.0517,
+       "T_ratio": 0.6622,
+       "T_req": 17.5865,
+       "cont": 3.7265,
+       "cont_ratio": 4.7193,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 133.5414,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1797
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 45.4365,
+       "P_meas": 41.7413,
+       "P_ratio": 0.1986,
+       "T_ratio": 0.4717,
+       "T_req": 12.1299,
+       "cont": 1.1444,
+       "cont_ratio": 10.5989,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 114.4641,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0389,
+       "stall": 5.7222,
+       "w_ratio": 0.4209
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 12.558,
+       "P_meas": 0.0,
+       "P_ratio": 0.6183,
+       "T_ratio": 0.8575,
+       "T_req": 11.9734,
+       "cont": 2.0533,
+       "cont_ratio": 5.8312,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 32.0499,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0081,
+       "stall": 10.2667,
+       "w_ratio": 0.7211
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 114.4388,
+       "P_meas": 84.8008,
+       "P_ratio": 0.2222,
+       "T_ratio": 0.3742,
+       "T_req": 18.7047,
+       "cont": 2.5,
+       "cont_ratio": 7.4819,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 186.9579,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0345,
+       "stall": 7.0,
+       "w_ratio": 0.5937
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 210.0093,
+       "P_meas": 210.0093,
+       "P_ratio": 0.0436,
+       "T_ratio": 0.5573,
+       "T_req": 20.8968,
+       "cont": 3.7265,
+       "cont_ratio": 5.6076,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 133.5414,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1797
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 55.0976,
+       "P_meas": 49.5982,
+       "P_ratio": 0.1637,
+       "T_ratio": 0.389,
+       "T_req": 14.7091,
+       "cont": 1.1444,
+       "cont_ratio": 12.8526,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 114.4641,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.2928,
+       "stall": 5.7222,
+       "w_ratio": 0.4209
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 14.9866,
+       "P_meas": 0.0,
+       "P_ratio": 0.5181,
+       "T_ratio": 0.7185,
+       "T_req": 14.2888,
+       "cont": 2.0533,
+       "cont_ratio": 6.9589,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 32.0499,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0611,
+       "stall": 10.2667,
+       "w_ratio": 0.7211
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 136.6808,
+       "P_meas": 100.7627,
+       "P_ratio": 0.186,
+       "T_ratio": 0.3133,
+       "T_req": 22.3401,
+       "cont": 2.5,
+       "cont_ratio": 8.936,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 186.9579,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1366,
+       "stall": 7.0,
+       "w_ratio": 0.5937
+      }
+     }
+    },
+    "slow": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 21.9691,
+       "P_meas": 21.9691,
+       "P_ratio": 0.4163,
+       "T_ratio": 1.2168,
+       "T_req": 9.5709,
+       "cont": 3.7265,
+       "cont_ratio": 2.5683,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 67.8704,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3536
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 10.0181,
+       "P_meas": 0.0,
+       "P_ratio": 0.9005,
+       "T_ratio": 1.2503,
+       "T_req": 4.5768,
+       "cont": 1.1444,
+       "cont_ratio": 3.9992,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 66.8868,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0256,
+       "stall": 5.7222,
+       "w_ratio": 0.7203
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 2.6238,
+       "P_meas": 0.0,
+       "P_ratio": 2.9593,
+       "T_ratio": 1.9699,
+       "T_req": 5.2118,
+       "cont": 2.0533,
+       "cont_ratio": 2.5382,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 15.384,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0063,
+       "stall": 10.2667,
+       "w_ratio": 1.5023
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 11.2547,
+       "P_meas": 0.0,
+       "P_ratio": 2.2593,
+       "T_ratio": 1.8719,
+       "T_req": 3.7395,
+       "cont": 2.5,
+       "cont_ratio": 1.4958,
+       "noload_rpm": 138.75,
+       "ok": true,
+       "rpm_req": 91.9694,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0256,
+       "stall": 7.0,
+       "w_ratio": 1.2069
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 26.1043,
+       "P_meas": 26.1043,
+       "P_ratio": 0.3504,
+       "T_ratio": 1.024,
+       "T_req": 11.3724,
+       "cont": 3.7265,
+       "cont_ratio": 3.0517,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 67.8704,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3536
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 12.3299,
+       "P_meas": 0.0,
+       "P_ratio": 0.7317,
+       "T_ratio": 1.0158,
+       "T_req": 5.633,
+       "cont": 1.1444,
+       "cont_ratio": 4.9221,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 66.8868,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.1926,
+       "stall": 5.7222,
+       "w_ratio": 0.7203
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 3.142,
+       "P_meas": 0.0,
+       "P_ratio": 2.4713,
+       "T_ratio": 1.645,
+       "T_req": 6.2411,
+       "cont": 2.0533,
+       "cont_ratio": 3.0395,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 15.384,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0478,
+       "stall": 10.2667,
+       "w_ratio": 1.5023
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 13.6297,
+       "P_meas": 0.0,
+       "P_ratio": 1.8656,
+       "T_ratio": 1.5457,
+       "T_req": 4.5286,
+       "cont": 2.5,
+       "cont_ratio": 1.8114,
+       "noload_rpm": 138.75,
+       "ok": true,
+       "rpm_req": 91.9694,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1015,
+       "stall": 7.0,
+       "w_ratio": 1.2069
+      }
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 407.527,
+       "P_meas": 407.527,
+       "P_ratio": 0.0224,
+       "T_ratio": 0.5164,
+       "T_req": 22.5514,
+       "cont": 3.7265,
+       "cont_ratio": 6.0516,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 196.6701,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.122
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 191.2411,
+       "P_meas": 191.2411,
+       "P_ratio": 0.0472,
+       "T_ratio": 0.2997,
+       "T_req": 19.0944,
+       "cont": 1.1444,
+       "cont_ratio": 16.6845,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 224.7658,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0602,
+       "stall": 5.7222,
+       "w_ratio": 0.2143
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 29.7231,
+       "P_meas": 0.0,
+       "P_ratio": 0.2612,
+       "T_ratio": 0.5533,
+       "T_req": 18.5555,
+       "cont": 2.0533,
+       "cont_ratio": 9.0368,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 48.949,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0099,
+       "stall": 10.2667,
+       "w_ratio": 0.4721
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 271.1371,
+       "P_meas": 143.1288,
+       "P_ratio": 0.0938,
+       "T_ratio": 0.3249,
+       "T_req": 21.5428,
+       "cont": 2.5,
+       "cont_ratio": 8.6171,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 384.5992,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0567,
+       "stall": 7.0,
+       "w_ratio": 0.2886
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 484.2352,
+       "P_meas": 484.2352,
+       "P_ratio": 0.0189,
+       "T_ratio": 0.4346,
+       "T_req": 26.7963,
+       "cont": 3.7265,
+       "cont_ratio": 7.1907,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 196.6701,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.122
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 227.2381,
+       "P_meas": 227.2381,
+       "P_ratio": 0.0397,
+       "T_ratio": 0.2472,
+       "T_req": 23.1474,
+       "cont": 1.1444,
+       "cont_ratio": 20.2259,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 224.7658,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.454,
+       "stall": 5.7222,
+       "w_ratio": 0.2143
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 35.4385,
+       "P_meas": 0.0,
+       "P_ratio": 0.2191,
+       "T_ratio": 0.4641,
+       "T_req": 22.1235,
+       "cont": 2.0533,
+       "cont_ratio": 10.7744,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 48.949,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0745,
+       "stall": 10.2667,
+       "w_ratio": 0.4721
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 324.541,
+       "P_meas": 170.0697,
+       "P_ratio": 0.0783,
+       "T_ratio": 0.2715,
+       "T_req": 25.7859,
+       "cont": 2.5,
+       "cont_ratio": 10.3144,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 384.5992,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.2242,
+       "stall": 7.0,
+       "w_ratio": 0.2886
+      }
+     }
+    }
+   },
+   "iterate": {
+    "normal": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 679.3115,
+       "hip_pitch": 276.0559,
+       "hip_roll": 165.0,
+       "knee": 198.8482
+      },
+      "act_g0": {
+       "ankle_pitch": 174.8173,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 1.1648,
+      "d_frame": 0.1173,
+      "d_pack": 0.0377,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 10,
+      "m": 18.1291,
+      "m0": 16.8094,
+      "margin": 22.6909,
+      "min_class_wkg": 15.2805
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 817.5005,
+       "hip_pitch": 341.9733,
+       "hip_roll": 165.0,
+       "knee": 243.0909
+      },
+      "act_g0": {
+       "ankle_pitch": 174.8173,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 1.6615,
+      "d_frame": 0.1379,
+      "d_pack": 0.0443,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 9,
+      "m": 21.817,
+      "m0": 19.9734,
+      "margin": 19.003,
+      "min_class_wkg": 17.2027
+     }
+    },
+    "run": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 11768.902,
+       "hip_pitch": 2362.1823,
+       "hip_roll": 929.1418,
+       "knee": 4101.525
+      },
+      "act_g0": {
+       "ankle_pitch": 174.8173,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 36.8499,
+      "d_frame": 3.7095,
+      "d_pack": 1.1922,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 55,
+      "m": 58.561,
+      "m0": 16.8094,
+      "margin": -17.741,
+      "min_class_wkg": 74.7672
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 13500.0542,
+       "hip_pitch": 2726.347,
+       "hip_roll": 1067.2,
+       "knee": 4712.1755
+      },
+      "act_g0": {
+       "ankle_pitch": 174.8173,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 42.5379,
+      "d_frame": 3.5294,
+      "d_pack": 1.1344,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 51,
+      "m": 67.175,
+      "m0": 19.9734,
+      "margin": -26.355,
+      "min_class_wkg": 83.8349
+     }
+    },
+    "slow": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 435.8465,
+       "hip_pitch": 155.5621,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "act_g0": {
+       "ankle_pitch": 174.8173,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 0.5632,
+      "d_frame": 0.0567,
+      "d_pack": 0.0182,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 8,
+      "m": 17.4474,
+      "m0": 16.8094,
+      "margin": 23.3726,
+      "min_class_wkg": 9.8077
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 521.3405,
+       "hip_pitch": 192.4451,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "act_g0": {
+       "ankle_pitch": 174.8173,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 0.8079,
+      "d_frame": 0.067,
+      "d_pack": 0.0215,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 8,
+      "m": 20.8699,
+      "m0": 19.9734,
+      "margin": 19.9501,
+      "min_class_wkg": 11.0446
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 42295.3893,
+       "hip_pitch": 15538.9351,
+       "hip_roll": 3427.8302,
+       "knee": 15130.9323
+      },
+      "act_g0": {
+       "ankle_pitch": 174.8173,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": false,
+      "d_act": 151.3125,
+      "d_frame": 6.616,
+      "d_pack": 2.1264,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 3,
+      "m": 176.8642,
+      "m0": 16.8094,
+      "margin": -136.0442,
+      "min_class_wkg": 192.6652
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 50409.0417,
+       "hip_pitch": 18519.816,
+       "hip_roll": 4087.9631,
+       "knee": 18057.9138
+      },
+      "act_g0": {
+       "ankle_pitch": 174.8173,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": false,
+      "d_act": 180.6758,
+      "d_frame": 6.6406,
+      "d_pack": 2.1343,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 3,
+      "m": 209.424,
+      "m0": 19.9734,
+      "margin": -168.604,
+      "min_class_wkg": 215.7957
+     }
+    }
+   },
+   "mass": {
+    "bare": 16.2254,
+    "baseline": 16.8094,
+    "full": 19.9734
+   },
+   "sized": {
+    "run": {
+     "act_g": {
+      "ankle_pitch": 4188.7214,
+      "hip_pitch": 1086.9646,
+      "hip_roll": 298.2138,
+      "knee": 2717.0288
+     },
+     "act_g0": {
+      "ankle_pitch": 174.8173,
+      "hip_pitch": 135.0,
+      "hip_roll": 165.0,
+      "knee": 262.0
+     },
+     "converged": true,
+     "d_act": 15.1082,
+     "d_frame": 1.2535,
+     "d_pack": 0.4029,
+     "dens_wkg": 92.2192,
+     "fits": true,
+     "iters": 24,
+     "m": 36.738,
+     "m0": 19.9734,
+     "margin": 4.082,
+     "sized": {
+      "ankle_pitch": {
+       "T0": 38.4366,
+       "kept": false,
+       "w0": 40.1993
+      },
+      "hip_pitch": {
+       "T0": 26.7602,
+       "kept": false,
+       "w0": 14.9833
+      },
+      "hip_roll": {
+       "T0": 26.2206,
+       "kept": false,
+       "w0": 4.1953
+      },
+      "knee": {
+       "T0": 40.9537,
+       "kept": false,
+       "w0": 24.4727
+      }
+     }
+    },
+    "walk": {
+     "act_g": {
+      "ankle_pitch": 817.5005,
+      "hip_pitch": 341.9733,
+      "hip_roll": 165.0,
+      "knee": 243.0909
+     },
+     "act_g0": {
+      "ankle_pitch": 174.8173,
+      "hip_pitch": 135.0,
+      "hip_roll": 165.0,
+      "knee": 262.0
+     },
+     "converged": true,
+     "d_act": 1.6615,
+     "d_frame": 0.1379,
+     "d_pack": 0.0443,
+     "dens_wkg": null,
+     "fits": true,
+     "iters": 9,
+     "m": 21.817,
+     "m0": 19.9734,
+     "margin": 19.003,
+     "sized": {
+      "ankle_pitch": {
+       "T0": 12.4221,
+       "kept": false,
+       "w0": 13.7724
+      },
+      "hip_pitch": {
+       "T0": 7.7957,
+       "kept": false,
+       "w0": 11.7261
+      },
+      "hip_roll": {
+       "T0": 10.2667,
+       "kept": true,
+       "w0": 3.0252
+      },
+      "knee": {
+       "T0": 6.0358,
+       "kept": false,
+       "w0": 15.6348
+      }
+     }
+    }
+   },
+   "sleeves": {
+    "normal": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.1573
+      },
+      "hip_pitch": {
+       "pleated": 0.0293,
+       "tight": 0.293
+      },
+      "hip_roll": {
+       "pleated": 0.0064,
+       "tight": 0.0645
+      },
+      "knee": {
+       "pleated": 0.0285,
+       "tight": 0.2848
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.7462
+      },
+      "hip_pitch": {
+       "pleated": 0.2207,
+       "tight": 2.2069
+      },
+      "hip_roll": {
+       "pleated": 0.0486,
+       "tight": 0.486
+      },
+      "knee": {
+       "pleated": 0.1127,
+       "tight": 1.1278
+      }
+     }
+    },
+    "run": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.2097
+      },
+      "hip_pitch": {
+       "pleated": 0.0389,
+       "tight": 0.3888
+      },
+      "hip_roll": {
+       "pleated": 0.0081,
+       "tight": 0.0811
+      },
+      "knee": {
+       "pleated": 0.0345,
+       "tight": 0.3452
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.995
+      },
+      "hip_pitch": {
+       "pleated": 0.2928,
+       "tight": 2.9287
+      },
+      "hip_roll": {
+       "pleated": 0.0611,
+       "tight": 0.6111
+      },
+      "knee": {
+       "pleated": 0.1366,
+       "tight": 1.3661
+      }
+     }
+    },
+    "slow": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.1573
+      },
+      "hip_pitch": {
+       "pleated": 0.0256,
+       "tight": 0.2558
+      },
+      "hip_roll": {
+       "pleated": 0.0063,
+       "tight": 0.0634
+      },
+      "knee": {
+       "pleated": 0.0256,
+       "tight": 0.2563
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.7462
+      },
+      "hip_pitch": {
+       "pleated": 0.1926,
+       "tight": 1.9263
+      },
+      "hip_roll": {
+       "pleated": 0.0478,
+       "tight": 0.4779
+      },
+      "knee": {
+       "pleated": 0.1015,
+       "tight": 1.0153
+      }
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.2359
+      },
+      "hip_pitch": {
+       "pleated": 0.0602,
+       "tight": 0.6027
+      },
+      "hip_roll": {
+       "pleated": 0.0099,
+       "tight": 0.0989
+      },
+      "knee": {
+       "pleated": 0.0567,
+       "tight": 0.5672
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 1.1193
+      },
+      "hip_pitch": {
+       "pleated": 0.454,
+       "tight": 4.5403
+      },
+      "hip_roll": {
+       "pleated": 0.0745,
+       "tight": 0.7451
+      },
+      "knee": {
+       "pleated": 0.2242,
+       "tight": 2.2429
+      }
+     }
+    }
+   },
+   "targets": {
+    "H_mm": 516,
+    "fr_run": 1.3541,
+    "leg_mm": 273.48,
+    "normal_hi": 0.7624,
+    "normal_lo": 0.6535,
+    "run": 1.906,
+    "slow": 0.5173,
+    "sprint_ref": 3.7956
+   },
+   "top": {
+    "run": {
+     "bare": {
+      "beyond_data": false,
+      "m": 32.99,
+      "v": 2.0007,
+      "v_h": 3.6739
+     },
+     "baseline": {
+      "beyond_data": false,
+      "m": 33.574,
+      "v": 1.9821,
+      "v_h": 3.6397
+     },
+     "full": {
+      "beyond_data": false,
+      "m": 36.738,
+      "v": 1.906,
+      "v_h": 3.5001
+     }
+    },
+    "walk": {
+     "bare": {
+      "beyond_data": false,
+      "m": 18.069,
+      "v": 0.8055,
+      "v_h": 1.4791
+     },
+     "baseline": {
+      "beyond_data": false,
+      "m": 18.653,
+      "v": 0.7971,
+      "v_h": 1.4637
+     },
+     "full": {
+      "beyond_data": false,
+      "m": 21.817,
+      "v": 0.7624,
+      "v_h": 1.4
+     }
+    }
+   }
+  },
+  "S": {
+   "check": {
+    "normal": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 28.6475,
+       "P_meas": 28.6475,
+       "P_ratio": 0.3193,
+       "T_ratio": 1.5004,
+       "T_req": 7.7613,
+       "cont": 3.7265,
+       "cont_ratio": 2.0827,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 86.617,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.2771
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 14.8819,
+       "P_meas": 0.0,
+       "P_ratio": 0.6062,
+       "T_ratio": 1.2084,
+       "T_req": 4.7355,
+       "cont": 1.1444,
+       "cont_ratio": 4.1378,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 96.0319,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0252,
+       "stall": 5.7222,
+       "w_ratio": 0.5017
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 3.0274,
+       "P_meas": 0.0,
+       "P_ratio": 2.5648,
+       "T_ratio": 2.1789,
+       "T_req": 4.7119,
+       "cont": 2.0533,
+       "cont_ratio": 2.2948,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 19.6332,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0055,
+       "stall": 10.2667,
+       "w_ratio": 1.1771
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 15.5562,
+       "P_meas": 0.0,
+       "P_ratio": 1.6345,
+       "T_ratio": 1.8855,
+       "T_req": 3.7125,
+       "cont": 2.5,
+       "cont_ratio": 1.485,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 128.0425,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0216,
+       "stall": 7.0,
+       "w_ratio": 0.8669
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 32.7019,
+       "P_meas": 32.7019,
+       "P_ratio": 0.2797,
+       "T_ratio": 1.3144,
+       "T_req": 8.8597,
+       "cont": 3.7265,
+       "cont_ratio": 2.3775,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 86.617,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.2771
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 17.5878,
+       "P_meas": 0.0,
+       "P_ratio": 0.513,
+       "T_ratio": 1.0225,
+       "T_req": 5.5965,
+       "cont": 1.1444,
+       "cont_ratio": 4.8901,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 96.0319,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.1878,
+       "stall": 5.7222,
+       "w_ratio": 0.5017
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 3.4828,
+       "P_meas": 0.0,
+       "P_ratio": 2.2294,
+       "T_ratio": 1.8939,
+       "T_req": 5.4208,
+       "cont": 2.0533,
+       "cont_ratio": 2.64,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 19.6332,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0413,
+       "stall": 10.2667,
+       "w_ratio": 1.1771
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 18.0394,
+       "P_meas": 0.0,
+       "P_ratio": 1.4095,
+       "T_ratio": 1.626,
+       "T_req": 4.3051,
+       "cont": 2.5,
+       "cont_ratio": 1.7221,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 128.0425,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0807,
+       "stall": 7.0,
+       "w_ratio": 0.8669
+      }
+     }
+    },
+    "run": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 153.6463,
+       "P_meas": 153.6463,
+       "P_ratio": 0.0595,
+       "T_ratio": 0.8166,
+       "T_req": 14.2614,
+       "cont": 3.7265,
+       "cont_ratio": 3.827,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 143.1586,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1676
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 39.5082,
+       "P_meas": 36.2869,
+       "P_ratio": 0.2284,
+       "T_ratio": 0.5816,
+       "T_req": 9.8387,
+       "cont": 1.1444,
+       "cont_ratio": 8.5969,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 122.7074,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0334,
+       "stall": 5.7222,
+       "w_ratio": 0.3926
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 10.9176,
+       "P_meas": 0.0,
+       "P_ratio": 0.7112,
+       "T_ratio": 1.0573,
+       "T_req": 9.71,
+       "cont": 2.0533,
+       "cont_ratio": 4.7289,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 34.3581,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.007,
+       "stall": 10.2667,
+       "w_ratio": 0.6727
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 99.4708,
+       "P_meas": 73.7197,
+       "P_ratio": 0.2556,
+       "T_ratio": 0.4616,
+       "T_req": 15.166,
+       "cont": 2.5,
+       "cont_ratio": 6.0664,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 200.4221,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0262,
+       "stall": 7.0,
+       "w_ratio": 0.5538
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 175.3909,
+       "P_meas": 175.3909,
+       "P_ratio": 0.0521,
+       "T_ratio": 0.7153,
+       "T_req": 16.2797,
+       "cont": 3.7265,
+       "cont_ratio": 4.3686,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 143.1586,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1676
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 46.1162,
+       "P_meas": 41.4223,
+       "P_ratio": 0.1956,
+       "T_ratio": 0.4983,
+       "T_req": 11.4843,
+       "cont": 1.1444,
+       "cont_ratio": 10.0348,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 122.7074,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.2491,
+       "stall": 5.7222,
+       "w_ratio": 0.3926
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 12.5223,
+       "P_meas": 0.0,
+       "P_ratio": 0.6201,
+       "T_ratio": 0.9218,
+       "T_req": 11.1372,
+       "cont": 2.0533,
+       "cont_ratio": 5.4239,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 34.3581,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0521,
+       "stall": 10.2667,
+       "w_ratio": 0.6727
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 114.0836,
+       "P_meas": 84.1528,
+       "P_ratio": 0.2229,
+       "T_ratio": 0.4024,
+       "T_req": 17.394,
+       "cont": 2.5,
+       "cont_ratio": 6.9576,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 200.4221,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0979,
+       "stall": 7.0,
+       "w_ratio": 0.5538
+      }
+     }
+    },
+    "slow": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 19.0984,
+       "P_meas": 19.0984,
+       "P_ratio": 0.4789,
+       "T_ratio": 1.5004,
+       "T_req": 7.7613,
+       "cont": 3.7265,
+       "cont_ratio": 2.0827,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 72.7583,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3299
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 8.7124,
+       "P_meas": 0.0,
+       "P_ratio": 1.0355,
+       "T_ratio": 1.5412,
+       "T_req": 3.7129,
+       "cont": 1.1444,
+       "cont_ratio": 3.2443,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 71.7038,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0219,
+       "stall": 5.7222,
+       "w_ratio": 0.6719
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 2.2812,
+       "P_meas": 0.0,
+       "P_ratio": 3.4039,
+       "T_ratio": 2.429,
+       "T_req": 4.2267,
+       "cont": 2.0533,
+       "cont_ratio": 2.0585,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 16.4919,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0054,
+       "stall": 10.2667,
+       "w_ratio": 1.4014
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 9.7788,
+       "P_meas": 0.0,
+       "P_ratio": 2.6003,
+       "T_ratio": 2.3096,
+       "T_req": 3.0308,
+       "cont": 2.5,
+       "cont_ratio": 1.2123,
+       "noload_rpm": 138.75,
+       "ok": true,
+       "rpm_req": 98.5927,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0194,
+       "stall": 7.0,
+       "w_ratio": 1.1258
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 21.8012,
+       "P_meas": 21.8012,
+       "P_ratio": 0.4195,
+       "T_ratio": 1.3144,
+       "T_req": 8.8597,
+       "cont": 3.7265,
+       "cont_ratio": 2.3775,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 72.7583,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.3299
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 10.3359,
+       "P_meas": 0.0,
+       "P_ratio": 0.8729,
+       "T_ratio": 1.2991,
+       "T_req": 4.4048,
+       "cont": 1.1444,
+       "cont_ratio": 3.8489,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 71.7038,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.1637,
+       "stall": 5.7222,
+       "w_ratio": 0.6719
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 2.6263,
+       "P_meas": 0.0,
+       "P_ratio": 2.9566,
+       "T_ratio": 2.1098,
+       "T_req": 4.8662,
+       "cont": 2.0533,
+       "cont_ratio": 2.3699,
+       "noload_rpm": 28.8889,
+       "ok": true,
+       "rpm_req": 16.4919,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0406,
+       "stall": 10.2667,
+       "w_ratio": 1.4014
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 11.3576,
+       "P_meas": 0.0,
+       "P_ratio": 2.2388,
+       "T_ratio": 1.9885,
+       "T_req": 3.5202,
+       "cont": 2.5,
+       "cont_ratio": 1.4081,
+       "noload_rpm": 138.75,
+       "ok": true,
+       "rpm_req": 98.5927,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0725,
+       "stall": 7.0,
+       "w_ratio": 1.1258
+      }
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 354.2747,
+       "P_meas": 354.2747,
+       "P_ratio": 0.0258,
+       "T_ratio": 0.6368,
+       "T_req": 18.2876,
+       "cont": 3.7265,
+       "cont_ratio": 4.9074,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 210.8336,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1138
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 166.2513,
+       "P_meas": 166.2513,
+       "P_ratio": 0.0543,
+       "T_ratio": 0.3695,
+       "T_req": 15.4878,
+       "cont": 1.1444,
+       "cont_ratio": 13.5331,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 240.9527,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.0519,
+       "stall": 5.7222,
+       "w_ratio": 0.1999
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 25.8402,
+       "P_meas": 0.0,
+       "P_ratio": 0.3005,
+       "T_ratio": 0.6823,
+       "T_req": 15.0478,
+       "cont": 2.0533,
+       "cont_ratio": 7.3285,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 52.4742,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0085,
+       "stall": 10.2667,
+       "w_ratio": 0.4404
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 235.6607,
+       "P_meas": 124.4258,
+       "P_ratio": 0.1079,
+       "T_ratio": 0.4008,
+       "T_req": 17.4662,
+       "cont": 2.5,
+       "cont_ratio": 6.9865,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 412.2969,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.0431,
+       "stall": 7.0,
+       "w_ratio": 0.2692
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "P_cap": 9.1463,
+       "P_cap_req": 404.4129,
+       "P_meas": 404.4129,
+       "P_ratio": 0.0226,
+       "T_ratio": 0.5578,
+       "T_req": 20.8757,
+       "cont": 3.7265,
+       "cont_ratio": 5.6019,
+       "noload_rpm": 30.0,
+       "ok": false,
+       "rpm_req": 210.8336,
+       "servo": "STS3250-G2.5",
+       "sleeve_nm": 0.0,
+       "stall": 11.6454,
+       "w_ratio": 0.1138
+      },
+      "hip_pitch": {
+       "P_cap": 9.0217,
+       "P_cap_req": 189.7798,
+       "P_meas": 189.7798,
+       "P_ratio": 0.0475,
+       "T_ratio": 0.3166,
+       "T_req": 18.073,
+       "cont": 1.1444,
+       "cont_ratio": 15.7919,
+       "noload_rpm": 60.2222,
+       "ok": false,
+       "rpm_req": 240.9527,
+       "servo": "MX-64AT",
+       "sleeve_nm": 0.3869,
+       "stall": 5.7222,
+       "w_ratio": 0.1999
+      },
+      "hip_roll": {
+       "P_cap": 7.7648,
+       "P_cap_req": 29.6084,
+       "P_meas": 0.0,
+       "P_ratio": 0.2622,
+       "T_ratio": 0.5954,
+       "T_req": 17.2421,
+       "cont": 2.0533,
+       "cont_ratio": 8.3971,
+       "noload_rpm": 28.8889,
+       "ok": false,
+       "rpm_req": 52.4742,
+       "servo": "XM540-W270-T",
+       "sleeve_nm": 0.0637,
+       "stall": 10.2667,
+       "w_ratio": 0.4404
+      },
+      "knee": {
+       "P_cap": 25.4273,
+       "P_cap_req": 270.8257,
+       "P_meas": 142.0351,
+       "P_ratio": 0.0939,
+       "T_ratio": 0.3487,
+       "T_req": 20.0725,
+       "cont": 2.5,
+       "cont_ratio": 8.029,
+       "noload_rpm": 138.75,
+       "ok": false,
+       "rpm_req": 412.2969,
+       "servo": "AK45-10",
+       "sleeve_nm": 0.1613,
+       "stall": 7.0,
+       "w_ratio": 0.2692
+      }
+     }
+    }
+   },
+   "iterate": {
+    "normal": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 579.1339,
+       "hip_pitch": 235.6902,
+       "hip_roll": 165.0,
+       "knee": 169.641
+      },
+      "act_g0": {
+       "ankle_pitch": 174.6398,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 0.8257,
+      "d_frame": 0.0665,
+      "d_pack": 0.0282,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 9,
+      "m": 16.5855,
+      "m0": 15.6652,
+      "margin": 24.2345,
+      "min_class_wkg": 13.437
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 668.6901,
+       "hip_pitch": 281.0922,
+       "hip_roll": 165.0,
+       "knee": 198.7601
+      },
+      "act_g0": {
+       "ankle_pitch": 174.6398,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 1.1538,
+      "d_frame": 0.0802,
+      "d_pack": 0.034,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 9,
+      "m": 19.1503,
+      "m0": 17.8822,
+      "margin": 21.6697,
+      "min_class_wkg": 14.5412
+     }
+    },
+    "run": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 8208.5174,
+       "hip_pitch": 1649.8212,
+       "hip_roll": 648.7612,
+       "knee": 2863.9232
+      },
+      "act_g0": {
+       "ankle_pitch": 174.6398,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 25.2688,
+      "d_frame": 2.0339,
+      "d_pack": 0.863,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 42,
+      "m": 43.8309,
+      "m0": 15.6652,
+      "margin": -3.0109,
+      "min_class_wkg": 65.7513
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 9271.9049,
+       "hip_pitch": 1878.7922,
+       "hip_roll": 734.074,
+       "knee": 3240.4764
+      },
+      "act_g0": {
+       "ankle_pitch": 174.6398,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 28.7772,
+      "d_frame": 2.0006,
+      "d_pack": 0.8489,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 40,
+      "m": 49.509,
+      "m0": 17.8822,
+      "margin": -8.689,
+      "min_class_wkg": 70.8925
+     }
+    },
+    "slow": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 375.0145,
+       "hip_pitch": 134.0452,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "act_g0": {
+       "ankle_pitch": 174.6398,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 0.3988,
+      "d_frame": 0.0321,
+      "d_pack": 0.0136,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 7,
+      "m": 16.1098,
+      "m0": 15.6652,
+      "margin": 24.7102,
+      "min_class_wkg": 8.6243
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 430.6407,
+       "hip_pitch": 159.7642,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "act_g0": {
+       "ankle_pitch": 174.6398,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": true,
+      "d_act": 0.5615,
+      "d_frame": 0.039,
+      "d_pack": 0.0166,
+      "dens_wkg": null,
+      "fits": true,
+      "iters": 7,
+      "m": 18.4993,
+      "m0": 17.8822,
+      "margin": 22.3207,
+      "min_class_wkg": 9.3353
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "act_g": {
+       "ankle_pitch": 33199.5591,
+       "hip_pitch": 12209.6125,
+       "hip_roll": 2693.451,
+       "knee": 11889.2868
+      },
+      "act_g0": {
+       "ankle_pitch": 174.6398,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": false,
+      "d_act": 118.5105,
+      "d_frame": 4.4206,
+      "d_pack": 1.8758,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 3,
+      "m": 140.4721,
+      "m0": 15.6652,
+      "margin": -99.6521,
+      "min_class_wkg": 169.4311
+     },
+     "full": {
+      "act_g": {
+       "ankle_pitch": 38040.4261,
+       "hip_pitch": 13989.9105,
+       "hip_roll": 3088.5466,
+       "knee": 13641.5321
+      },
+      "act_g0": {
+       "ankle_pitch": 174.6398,
+       "hip_pitch": 135.0,
+       "hip_roll": 165.0,
+       "knee": 262.0
+      },
+      "converged": false,
+      "d_act": 136.0476,
+      "d_frame": 4.4414,
+      "d_pack": 1.8846,
+      "dens_wkg": null,
+      "fits": false,
+      "iters": 3,
+      "m": 160.2558,
+      "m0": 17.8822,
+      "margin": -119.4358,
+      "min_class_wkg": 182.4765
+     }
+    }
+   },
+   "mass": {
+    "bare": 15.2232,
+    "baseline": 15.6652,
+    "full": 17.8822
+   },
+   "sized": {
+    "run": {
+     "act_g": {
+      "ankle_pitch": 4707.4155,
+      "hip_pitch": 1221.2048,
+      "hip_roll": 335.1232,
+      "knee": 3051.3332
+     },
+     "act_g0": {
+      "ankle_pitch": 174.6398,
+      "hip_pitch": 135.0,
+      "hip_roll": 165.0,
+      "knee": 262.0
+     },
+     "converged": true,
+     "d_act": 17.1569,
+     "d_frame": 1.1928,
+     "d_pack": 0.5061,
+     "dens_wkg": 76.5453,
+     "fits": true,
+     "iters": 28,
+     "m": 36.738,
+     "m0": 17.8822,
+     "margin": 4.082,
+     "sized": {
+      "ankle_pitch": {
+       "T0": 33.4458,
+       "kept": false,
+       "w0": 43.0943
+      },
+      "hip_pitch": {
+       "T0": 23.2787,
+       "kept": false,
+       "w0": 16.0624
+      },
+      "hip_roll": {
+       "T0": 22.8148,
+       "kept": false,
+       "w0": 4.4975
+      },
+      "knee": {
+       "T0": 35.611,
+       "kept": false,
+       "w0": 26.2352
+      }
+     }
+    },
+    "walk": {
+     "act_g": {
+      "ankle_pitch": 668.6901,
+      "hip_pitch": 281.0922,
+      "hip_roll": 165.0,
+      "knee": 198.7601
+     },
+     "act_g0": {
+      "ankle_pitch": 174.6398,
+      "hip_pitch": 135.0,
+      "hip_roll": 165.0,
+      "knee": 262.0
+     },
+     "converged": true,
+     "d_act": 1.1538,
+     "d_frame": 0.0802,
+     "d_pack": 0.034,
+     "dens_wkg": null,
+     "fits": true,
+     "iters": 9,
+     "m": 19.1503,
+     "m0": 17.8822,
+     "margin": 21.6697,
+     "sized": {
+      "ankle_pitch": {
+       "T0": 9.488,
+       "kept": false,
+       "w0": 14.7643
+      },
+      "hip_pitch": {
+       "T0": 5.9774,
+       "kept": false,
+       "w0": 12.5705
+      },
+      "hip_roll": {
+       "T0": 10.2667,
+       "kept": true,
+       "w0": 3.0252
+      },
+      "knee": {
+       "T0": 4.6036,
+       "kept": false,
+       "w0": 16.7607
+      }
+     }
+    }
+   },
+   "sleeves": {
+    "normal": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.1573
+      },
+      "hip_pitch": {
+       "pleated": 0.0252,
+       "tight": 0.2517
+      },
+      "hip_roll": {
+       "pleated": 0.0055,
+       "tight": 0.0554
+      },
+      "knee": {
+       "pleated": 0.0216,
+       "tight": 0.2162
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.7462
+      },
+      "hip_pitch": {
+       "pleated": 0.1878,
+       "tight": 1.8772
+      },
+      "hip_roll": {
+       "pleated": 0.0413,
+       "tight": 0.4132
+      },
+      "knee": {
+       "pleated": 0.0807,
+       "tight": 0.8061
+      }
+     }
+    },
+    "run": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.2097
+      },
+      "hip_pitch": {
+       "pleated": 0.0334,
+       "tight": 0.3339
+      },
+      "hip_roll": {
+       "pleated": 0.007,
+       "tight": 0.0699
+      },
+      "knee": {
+       "pleated": 0.0262,
+       "tight": 0.2624
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.995
+      },
+      "hip_pitch": {
+       "pleated": 0.2491,
+       "tight": 2.4904
+      },
+      "hip_roll": {
+       "pleated": 0.0521,
+       "tight": 0.521
+      },
+      "knee": {
+       "pleated": 0.0979,
+       "tight": 0.9789
+      }
+     }
+    },
+    "slow": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.1573
+      },
+      "hip_pitch": {
+       "pleated": 0.0219,
+       "tight": 0.2194
+      },
+      "hip_roll": {
+       "pleated": 0.0054,
+       "tight": 0.0544
+      },
+      "knee": {
+       "pleated": 0.0194,
+       "tight": 0.1944
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.7462
+      },
+      "hip_pitch": {
+       "pleated": 0.1637,
+       "tight": 1.6367
+      },
+      "hip_roll": {
+       "pleated": 0.0406,
+       "tight": 0.4058
+      },
+      "knee": {
+       "pleated": 0.0725,
+       "tight": 0.7247
+      }
+     }
+    },
+    "sprint_ref": {
+     "baseline": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 0.2359
+      },
+      "hip_pitch": {
+       "pleated": 0.0519,
+       "tight": 0.5187
+      },
+      "hip_roll": {
+       "pleated": 0.0085,
+       "tight": 0.0854
+      },
+      "knee": {
+       "pleated": 0.0431,
+       "tight": 0.4317
+      }
+     },
+     "full": {
+      "ankle_pitch": {
+       "pleated": 0.0,
+       "tight": 1.1193
+      },
+      "hip_pitch": {
+       "pleated": 0.3869,
+       "tight": 3.8685
+      },
+      "hip_roll": {
+       "pleated": 0.0637,
+       "tight": 0.6368
+      },
+      "knee": {
+       "pleated": 0.1613,
+       "tight": 1.6116
+      }
+     }
+    }
+   },
+   "targets": {
+    "H_mm": 449,
+    "fr_run": 1.3541,
+    "leg_mm": 237.97,
+    "normal_hi": 0.7112,
+    "normal_lo": 0.6096,
+    "run": 1.7779,
+    "slow": 0.4826,
+    "sprint_ref": 3.5406
+   },
+   "top": {
+    "run": {
+     "bare": {
+      "beyond_data": false,
+      "m": 34.079,
+      "v": 1.8573,
+      "v_h": 3.6563
+     },
+     "baseline": {
+      "beyond_data": false,
+      "m": 34.521,
+      "v": 1.8417,
+      "v_h": 3.6256
+     },
+     "full": {
+      "beyond_data": false,
+      "m": 36.738,
+      "v": 1.778,
+      "v_h": 3.5001
+     }
+    },
+    "walk": {
+     "bare": {
+      "beyond_data": false,
+      "m": 16.4913,
+      "v": 0.7473,
+      "v_h": 1.4711
+     },
+     "baseline": {
+      "beyond_data": false,
+      "m": 16.9333,
+      "v": 0.7403,
+      "v_h": 1.4573
+     },
+     "full": {
+      "beyond_data": false,
+      "m": 19.1503,
+      "v": 0.7112,
+      "v_h": 1.4
+     }
+    }
+   }
+  }
+ },
+ "swing_headroom": 1.25
+}

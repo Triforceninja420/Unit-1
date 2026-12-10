@@ -17,6 +17,7 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/` 
 | `sim/toe_thigh_mount.py` | Thigh mount of the toe spring line (docs/mechanical/TOE_TENDON_REDESIGN.md section 12): where the spring goes, what it must be, and what the line does at the knee |
 | `sim/unit1_sim.py` | Unit-1 kinematic sim (Phase 3): toes, fingers, thumb, knee, elbow, tendon coupling, knee torque |
 | `sim/variants.py` | Unit-1 size variants S / M / L / HD / HD-S / HD-M (Phase 4; HD-S and HD-M adopted by Craig 11:58 PM PT 2026-12-09): per-variant geometry, mass budget, skin weight ... |
+| `sim/walk_speed_requirements.py` | Walk pass 3 (docs/sim/WALK_MODE_PASS3.md): stretch speed targets per size and the paper actuator-requirements study (full silicone body headline, baseline skin and bare chassis columns, mass iteration to the 40.82 kg cap); writes `sim/mujoco/results/walk_speed_requirements.json` |
 
 ## sim/mujoco/ — MuJoCo models, controllers and studies (code and the one input file)
 
