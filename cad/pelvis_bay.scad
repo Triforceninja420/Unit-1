@@ -3,9 +3,11 @@
 // hip width 0.191 H x depth 70 s (same footprint as sim/variants.py pelvis() and bom/pelvis_packaging.py).
 // It holds the "core set" that fits: the pack (Turnigy Rapid on end at S and M, Nexus 4S3P flat at L and HD),
 // 12 TDK i6A4W converters on two vertical decks, 6 OVP modules, the MEGA fuse and holder, two bus bars and the
-// logic converter. The DALY BMS (176.7 mm), the Gigavac contactor and the five Blue Sea 5028 blocks do NOT fit
-// and have no place yet (docs/DECISIONS.md, needs Craig's OK). Bay height = bom/pelvis_packaging.py core-set
-// height at 75 % packing plus a 6 mm floor (ESTIMATE): S 150, M 142, L / HD 117 mm. OVP, MEGA holder and bus-bar boxes are GUESSES.
+// logic converter, plus (Craig, 2026-12-09 11:11 PM PT) the Enepaq TinyBMS s516 standing on edge in the free slot
+// beside the pack (95 x 65 x 9 mm; replaces the DALY BMS). The Gigavac contactor and the five Blue Sea 5028 blocks do
+// NOT fit and have no place yet (docs/DECISIONS.md needs-OK 1a, still open). Bay height = bom/pelvis_packaging.py
+// core-set height at 75 % packing plus a 6 mm floor (ESTIMATE; the board stands in the slot, so it adds no height):
+// S 150, M 142, L / HD 117 mm. OVP, MEGA holder and bus-bar boxes are GUESSES. The TinyBMS cooling plate (12.4 mm) is not modelled.
 // Mounts: four M3 heat-set bosses in the floor for the pack strap plate and four M4 bosses on the top flange for
 // the torso shell; the hip-yaw interface and the bolt pattern to the hip blocks are TBD (hip interface not drawn).
 //
@@ -31,6 +33,10 @@ use_rapid = (variant == "S" || variant == "M");
 pk = use_rapid ? rapid : nexus;
 tdk = [12.1, 33, 22.9];   // converter on edge (TDK 33 x 22.9 x 12.1)
 gap = 1;                  // between converter rows
+tiny = [9, 65, 95];       // Enepaq TinyBMS s516 on edge: 9 thick (X), 65 deep (Y), 95 high (Z), without the cooling plate
+// free slot beside the pack and converter decks (S, M: pack + two decks; L, HD: the Nexus alone)
+slot_x0 = use_rapid ? 1 + pk[0] + 2 + 2 * tdk[0] + 2 : 1 + pk[0];   // from the -X wall
+slot_w  = W - slot_x0 - 1;
 
 assert(pk[0] <= W && pk[1] <= D, "pack does not fit the pelvis footprint");
 assert(pk[2] + 5 <= bay_h, "pack taller than the bay");
@@ -38,6 +44,9 @@ assert(pk[2] + 5 <= bay_h, "pack taller than the bay");
 assert(2 + 2 * tdk[1] + gap <= D, "converter rows exceed the bay depth");
 assert(use_rapid ? (1 + pk[0] + 2 + 2 * tdk[0] + 2 <= W && 5 + 3 * (tdk[2] + 2) <= bay_h)
                  : (2 + 6 * (tdk[0] + 2) <= W && 5 + pk[2] + 2 + tdk[2] <= bay_h), "converter decks do not fit");
+assert(slot_w >= tiny[0], "TinyBMS does not fit the slot");
+assert(tiny[2] + 5 <= bay_h && tiny[1] + 2 <= D, "TinyBMS does not fit the bay height or depth");
+echo(str("PELVIS_BAY ", variant, " TinyBMS slot ", slot_w, " mm, spare ", slot_w - tiny[0], " mm"));
 echo(str("PELVIS_BAY ", variant, " inner ", W, " x ", D, " x ", bay_h, " mm; pack ", use_rapid ? "Rapid on end" : "Nexus flat",
          "; torso height ", torso_h, (bay_h > torso_h ? " (bay taller than the torso: flagged)" : "")));
 
@@ -59,6 +68,8 @@ module bay() {
 module contents() {
     // pack against the -X wall
     color("orange") translate([-W / 2 + 1, -pk[1] / 2, 5]) cube(pk);
+    // TinyBMS on edge in the slot, against the +X wall
+    color("red") translate([W / 2 - 1 - tiny[0], -tiny[1] / 2, 5]) cube(tiny);
     // converter decks: two vertical decks of 6 converters on edge beside the Rapid (S, M) or on top of the Nexus (L, HD)
     if (use_rapid) {
         for (k = [0, 1], j = [0 : 2], i = [0, 1])
