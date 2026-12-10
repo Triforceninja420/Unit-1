@@ -541,3 +541,21 @@ Applied in `docs/GAIT_GAP_PROPOSAL.md` sections 13 to 16, `cad/knee_assist.scad`
 | L knee pin (10:59 PM PT, step 5) | **5/16 in to 3/8 in (9.525 / 6.223 mm), as HD** | CAD (`unit1_master.scad`, `knee_assist.scad`), `sim/variants.py`, BOM (Speedy Metals 4468; L −$0.34 to $11,040.34 pro-rata), SCALE and SIM_RESULTS tables regenerated, FAB_GUIDE, B7, test added. +5.2 g per robot at L. Margin 2.61× at 3 × 15.09 kg (was 1.42×), 1.67× with the stage-2 cord load (was 0.91×) |
 
 **Jade's calls for Craig's review:** HD-S 60° and HD-M 56° engagement; the descent rate (30°/s), crouch (90°), 2 s hold and 2 W controller load in section 14 (all choices, not sourced); the release gate friction (an assumed μ of 0.2). **Open for Craig:** carry the XH540 gap or take a deeper knee block; whether a kill-switch press also triggers the lowering; whether the hip and ankle holds go in the reserve; what happens after the 90° hold (a 71–93 mm drop to the flexion stop).
+
+## Sim gap fixes, step 2: standing balance controller (2026-12-09, ~11:05–11:25 PM PT; no BOM or firmware change)
+
+Craig's directive (10:37 PM PT) step 2, with the 10:45 PM PT toe instruction (the controller actively uses the toes). Code in `sim/mujoco/balance.py`, `sim/mujoco/sensors.py` (tilt estimator), `sim/mujoco/gait.py` (hook), `sim/mujoco/basic_tier.py` (settle); results in `sim/mujoco/standing_check.md` (after) and `sim/mujoco/standing_check_basic.md` (before). Every size and mass case now stands 30 s with realistic sensing under the 4.54 mm/s bar (2.7–4.3 mm/s, three noise seeds; before 172–438 mm/s). All gains are sim estimates until the bench.
+
+### Jade's call for Craig's review: controller choices in step 2
+
+| Item | Call |
+| :--- | :--- |
+| Body tilt | From **leg kinematics + the BNO085 gyro** (complementary filter, 0.3 s), not the IMU orientation alone. The orientation's per-sample noise times the CoM height drove the ankles (150 mm/s sway) |
+| Balance law | Capture-point (DCM) feedback to a CoP target, ankle pitch / roll torque = weight × load share × CoP shift, capped at 85 % stall. A Kalman filter on the inverted-pendulum model was tried and dropped: it is wrong side-to-side in double support and brought the 3 Hz limit cycle back |
+| Servo D gain, standing set | Per size, on hip roll + ankle roll and on ankle pitch: × 4 / 1 (S), × 5 / 1 (M), × 8 / 3.5 (L, HD) over the default. One schedule for all sizes did not work (S and M failed with the L / HD values). A firmware register setting, not a hardware change. It slows those joints in the sim, so walking gets its own set (step 5) |
+| Toes | Compliant (STS P gain ÷ 10), 25 % stall baseline grip on all 10 toes, curl for forward tipping once the ankle passes 25 % of its cap, nothing extra backward or sideways. Quiet standing uses 17–21 % toe stall (the grip); a forward push survived rises 0–38 % with the toes, a backward push falls 0–25 % at S / M (grip moves the CoP forward). A grip that fades when tipping backward was tried and made standing unstable, so it is off |
+| Noise model | Gyro noise 0.005 rad/s per sample (estimate) and bias 0.01 rad/s; IMU tilt bias 1.5° (datasheet static error). At 0.02 rad/s gyro noise M high and HD sway 12–13 mm/s (fails the bar). For the fabricator: measure the real gyro noise on the bench |
+| Settle | The firmware holds the stance with gravity feed-forward and toe sheath compensation, and loads the standing gain set, before the balance loop starts (removes the start-up torque step that read as "100 % ankle" at L / HD in step 1) |
+| M pelvis move (Craig-approved 10:40 PM PT) | Not changed in the sim model: `bom/pelvis_packaging.py` on main gives a 0.3 mm whole-robot CoM drop for the core set that fits, below what the model resolves. The 9–10 mm drop applies only if the whole electrical set fits, which is the open 1a trade-off |
+
+Gain sensitivity (servo D ± 25 %, 32 runs, all stood): roll D changes keep 7 of 8 cases under the bar; ankle-pitch D changes keep 11 of 16 (worst 31 mm/s, S mid at × 1.25). For the fabricator: tune ankle-pitch D per size on the bench.

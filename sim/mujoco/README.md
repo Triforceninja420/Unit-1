@@ -12,7 +12,7 @@ trajectory-controller harness and the Basic tier of the human-motion tests. Size
     .venv/bin/python sim/mujoco/basic_report.py                # -> basic_results.md (pass/fail vs human baselines)
     .venv/bin/python sim/mujoco/knee_stance_study.py           # XH540 knee + assist, config vs trimmed stance, all sizes
     .venv/bin/python sim/mujoco/gain_study.py M                # ankle stiffness threshold, XM540 vs XH540 knee
-    .venv/bin/python sim/mujoco/standing_check.py              # 30 s quiet standing, all sizes, ideal vs realistic sensing
+    .venv/bin/python sim/mujoco/standing_check.py --seeds 0,1,2 # 30 s quiet standing, all sizes, ideal vs realistic sensing
 
 `build_model.py` options: `--size S|M|L|HD --mass-case low|mid|high --kp-rad 0.05 --kv-ratio 0.015
 --knee-servo XH540-W150-T|XM540-W270-T --no-knee-assist --stance trim|config --out DIR --tag SUFFIX`. The default stance
@@ -28,8 +28,12 @@ is the straighter one (`trim`, GAIT_GAP_PROPOSAL s9.5 candidate B: 25.0 / 20.0 /
   `unit1_<size>.meta.json` under `estimates`. The total mass is reconciled to `bom/mass_budget.py` `final()`
   (M 11.73-13.47 kg; the difference to the item-by-item model is a torso lump: ESTIMATE placement).
 - `harness.py`: `Robot` (servo model, toe tendon coupling, IK, gravity feed-forward), ZMP preview control.
-- `sensors.py`: BNO085 and servo-bus timing, noise and quantization; CoM estimate from encoders + IMU (step 1).
-- `standing_check.py`: quiet standing at every size and mass case, ideal vs realistic sensing.
+- `sensors.py`: BNO085 and servo-bus timing, noise and quantization; CoM estimate from encoders + IMU (step 1); tilt
+  estimator from leg kinematics + gyro (step 2).
+- `balance.py`: step 2 standing balance controller (DCM -> ankle pitch / roll, active toes, hip damping) and the
+  per-size standing gain set (`apply_gains`).
+- `standing_check.py`: quiet standing at every size and mass case, ideal vs realistic sensing, balance controller
+  (default) or the step-1 Basic-tier hold (`--controller basic`).
 - `gait.py`: footstep plan -> ZMP reference -> preview CoM -> leg IK -> servo targets; `hold_plan` for pose tests.
 - `metrics.py`: CoP sway (path, velocity, 95 % ellipse), torque load vs stall / continuous, saturation runs, walking
   speed and steps, swing amplitude and peak velocity, Froude speed.
@@ -75,7 +79,8 @@ The second assist spring that engages past 60° (Craig 22:26) is **not modelled*
 
 The controller (100 Hz, `config.h` LOOP_PERIOD_MS) no longer reads the true state. `gait.execute(..., sens=Sensors(r))`
 gives it: BNO085 game rotation vector at 200 Hz with the datasheet's 3.7 ms typical latency (CEVA BNO08X datasheet
-section 6.8), 0.05° RMS noise and a 0.5° roll / pitch bias (ESTIMATE); encoders quantized to 4096 counts / rev and aged
+section 6.8), 0.05° per-sample noise (ESTIMATE) and a 1.5° roll / pitch bias (datasheet static non-heading error,
+Figure 6-14), gyro 0.005 rad/s noise (ESTIMATE) + 0.01 rad/s bias; encoders quantized to 4096 counts / rev and aged
 by the 1 Mbps SYNC READ (Dynamixel line 1.4 ms mean with Return Delay Time set to 0, 9.4 ms for the last servo at the
 factory default 500 us; STS A 0.8 ms; STS B 2 ms); commands land 6 ms after the tick (reads + 1 ms compute + writes).
 The CoM is estimated from encoders + IMU by kinematics, anchored on the planned stance feet (no ground-truth CoM or
@@ -90,6 +95,34 @@ Walking and turning: Kajita ZMP preview control (dt 10 ms, 1.6 s horizon) on the
 profile, damped-least-squares IK at 100 Hz, linear interpolation at 1 kHz. Stabilizers: ankle-pitch correction
 proportional to the measured-minus-planned CoM (rad/m), stance-foot re-anchoring after slips, gravity feed-forward with
 the planned load share. All gains ESTIMATE.
+
+### Standing balance (step 2, `balance.py`; 2026-12-09 ~11:20 PM PT)
+
+On measured signals only, at the 100 Hz tick, added to the gravity feed-forward (on the servos: a goal-position offset).
+
+- **Tilt**: leg kinematics (loaded foot flat) + BNO085 gyro, complementary filter 0.3 s (`sensors.TiltEstimator`). The
+  IMU orientation alone (0.05° per-sample noise x CoM height) drove the ankle torque: 150 mm/s sway.
+- **Capture point**: DCM error xi = e + v / w0 (CoM from kinematics, velocity by low-passed finite difference, 30 ms).
+  CoP target = K_XI x xi (2.0 sagittal, 0.5 lateral), low-passed 100 / 60 ms, clipped to heel..toe tip minus 25 %.
+- **Ankle** pitch / roll torque = m g x load share x CoP target, capped at 85 % stall.
+- **Toes, active**: compliant (STS P gain / 10) with a 25 % stall baseline grip that loads the 10 toe pads; the ankle
+  carries forward demand alone up to 25 % of its cap, then the toes curl (up to 85 % toe stall). No toe help backward
+  or sideways (a toe only pushes down ahead of the MTP line).
+- **Hip** damping from the gyro (0.1 x m g z / w0).
+- **Standing gain set** (`apply_gains`, before settle): servo D gain x 4 / 5 / 8 / 8 on hip roll and ankle roll and
+  x 1 / 1 / 3.5 / 3.5 on ankle pitch at S / M / L / HD. This is what killed the 3 Hz side-to-side limit cycle; it also
+  caps those joint speeds in the sim (about 0.4-0.8 rad/s roll, 1 rad/s ankle pitch at L / HD), so walking will need its
+  own set. All gains ESTIMATE (tuned in sim).
+
+Results (`standing_check.md`, 30 s, realistic sensing, seeds 0-2; before = `standing_check_basic.md`): every size and
+mass case stands under the 4.54 mm/s bar: S 2.7-4.1, M 3.6-4.3, L 3.7-4.1, HD 2.7-3.4 mm/s (before: 172-438 mm/s);
+lateral CoP RMS 0.1 mm (before 27-32 mm at S / M). Steady ankle-pitch peak 18-35 % stall, RMS / continuous 0.52-0.89.
+Sensitivity (`scratch` runs, not committed): roll D +-25 % keeps 7 of 8 cases under the bar; ankle-pitch D +-25 % keeps 11
+of 16 (worst 31 mm/s, S mid at x 1.25) - the bench tunes ankle-pitch D per size. Gyro noise 0.02 rad/s instead of 0.005
+gives 12-13 mm/s at M high and HD. Push recovery (0.1 s push at the pelvis, mid mass, largest survived): forward
+0.9 -> 1.2 (S), 1.6 -> 2.2 (M), 1.6 -> 1.6 (L), 1.9 -> 2.2 N·s (HD) toes off -> on; backward toes cost 0.3-0.4 N·s at
+S / M (the grip shifts the CoP forward), none at L / HD; sideways no change except S (4.1 -> 3.8 N·s). Push numbers
+are a 7-step bisection (about 3 N resolution): ESTIMATE.
 
 ## Firmware finding to bench-check (not changed here)
 
@@ -123,5 +156,7 @@ placement is affected). The servo-only standing hold is sensitive to the drop tr
   (before the damping change), 10 s.
 - `basic_results.json`, `basic_results.md`, `basic_verdicts.json`: Basic tier, pass/fail against the size-scaled bar.
   **Pre-step-1** (ideal sensing, ki 3.0, config stance, lumped toes): superseded when the Basic tier is rerun.
-- `standing_check.json` / `.md` (step 1): 30 s quiet standing at every size and mass case with the Basic-tier controller,
-  ideal vs realistic sensing, straighter stance (Craig 22:40), 10 tendon toes.
+- `standing_check.json` / `.md` (step 2): 30 s quiet standing at every size and mass case with the balance controller,
+  ideal vs realistic sensing (seeds 0-2), straighter stance (Craig 22:40), 10 active tendon toes, loads after the first
+  second in % stall and N·m. `standing_check_basic.json` / `.md`: the same with the step-1 Basic-tier hold (before).
+  `basic_results*` still predate step 2 (the Basic tier is rerun in step 5).
