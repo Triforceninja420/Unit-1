@@ -22,8 +22,8 @@ is the straighter one (`trim`, GAIT_GAP_PROPOSAL s9.5 candidate B: 25.0 / 20.0 /
 ## Files
 
 - `servos.py`: every servo with its manufacturer URL: stall torque and no-load speed (Dynamixels interpolated to the 11.5 V
-  rail; Feetech at their published voltage), mass, envelope, continuous rating. The knee is the **XH540-W150-T**
-  (Craig, 2026-12-09 22:17): 6.82 N.m stall and 67.8 rpm at 11.5 V (e-Manual 6.6 / 7.1 N.m and 66 / 70 rpm at 11.1 / 12 V).
+  rail; Feetech at their published voltage), mass, envelope, continuous rating. The knee **in this model** is still an **XH540-W150-T stand-in**
+  (Craig chose that knee on 2026-12-09 22:17; the design knee is now the AK45-10 V3.0, approved 2026-12-09 11:37 PM PT, and the swap in the sim is **pending**): 6.82 N.m stall and 67.8 rpm at 11.5 V (e-Manual 6.6 / 7.1 N.m and 66 / 70 rpm at 11.1 / 12 V). The Challenging-tier running check (`challenging_tier.py`) therefore compares against this 6.82 N·m stall, not the AK45-10's 7 N·m peak.
 - `build_model.py`: generator. Every value not from the repo or a manufacturer is registered as ESTIMATE or TBD in
   `unit1_<size>.meta.json` under `estimates`. The total mass is reconciled to `sim/sim_mass.py` `total_kg()` =
   `bom/mass_budget.py` `final()` + the AK45-10 knee block + the drawn ankle joints (M 12.60-14.77 kg, `docs/SIM_MASS.md`): the knee block, the ankle

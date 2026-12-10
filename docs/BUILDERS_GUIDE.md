@@ -93,9 +93,9 @@ Each gate has a pass criterion. Stop at the first failure; do not continue to th
 
 ### Gate 1 — E-stop test first
 
-1. Replace the pack with the bench supply set to 14.8 V and current limit 1 A. Keep all converter input fuses out. Connect nothing downstream except a 12 V test lamp or meter on the bus bar.
+1. Replace the pack with the bench supply set to 21.6 V (6S nominal; the 6S window is 18.0–25.2 V, `docs/POWER_6S.md`) and current limit 1 A. Keep all converter input fuses out. Connect nothing downstream except a meter, or a test lamp rated for 25 V or more, on the bus bar. (Was 14.8 V and a 12 V lamp, the 4S wording.)
 2. Close the kill switch: the contactor must close and the bus bar must read the supply voltage.
-3. Press the kill switch: the contactor must open and the bus bar must read 0 V. Record the drop time with a scope if you have one (**no figure is specified for the full robot**; the 200 ms in `docs/PHASE0.md` is the Phase 0 heater coupon only, a different device).
+3. Press the kill switch: the contactor must open and the bus bar must read 0 V. Record the drop time with a scope if you have one. The full-robot requirement is E1–E7 in `docs/SAFETY.md` section 9.2: the non-leg group contactor opens within 25 ms and every non-leg rail is below 10 % within **50 ms** of the press (the legs are not cut: they lower from the reserve bank); B39 measures it. The 200 ms in `docs/PHASE0.md` is the Phase 0 heater coupon only, a different device.
 4. Repeat 5 times. The switch is **normally closed, break-to-open, latching** and must stay open until manually reset; the firmware cannot re-enable it (`docs/SYSTEMS_SPEC.md` section 8).
 5. Pass: contactor opens every time, bus bar reads 0 V every time, nothing but the switch is in the coil loop.
 6. Repeat later with the controller running (gate 3) and again with a servo moving (gate 5): the kill switch must cut all power with firmware running (`docs/FAB_GUIDE.md` section 5, step 8).
@@ -151,7 +151,7 @@ Auto walk-in docking is not built (`docs/POLISH_NOTES.md` item 6): the dock is a
 
 1. With the charger **off and disconnected from the pack**, place the robot in the dock; the magnets must seat it and the 3 + 3 power pogo contacts and 2 sense contacts must touch their pads. Check each contact with a meter.
 2. Check polarity from the dock supply to the robot's charge input with the multimeter before connecting.
-3. Set the charger to 4S, with a current limit at or below 0.5C (2.5 A; two contacts per polarity suffice at 2.5 A, three at 5 A, `docs/SYSTEMS_SPEC.md` section 1). The pack's own charge limit is **TBD** (cell datasheet).
+3. Set the charger to 6S (25.2 V charge cut, 4.20 V per cell), with a current limit at or below 0.5C (2.5 A; two contacts per polarity suffice at 2.5 A, three at 5 A, `docs/SYSTEMS_SPEC.md` section 1). The pack's own charge limit is **TBD** (cell datasheet).
 4. Watch the first charge (dock charge limit at most 5 A; Li-ion 4.2 V per cell mode; charge through the BMS common port P−, never at B−): pack temperature, balance, contact temperature, supply current. Stop at the first anomaly. The BMS is the last-resort protection, not the working cutoff.
 5. The IR beacon and receivers (carrier frequency and parts TBD in the repo) are tested only after the power contacts pass.
 
