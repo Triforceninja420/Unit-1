@@ -21,7 +21,24 @@ servo_pocket_l  = servo_body_l + 2*servo_clearance;  // 46.2
 servo_pocket_d  = 18.0;  // unchanged; servo stands proud of the 22 mm bone as before
 
 wire_tunnel_dia = 7.0;   // Internal conduit down the neutral bending axis
-pivot_pin_dia   = 4.0;   // Knee hinge bolt (M4)
+// Knee hinge: hollow pin, stock stainless hypodermic tube, gauge 6 regular wall:
+// OD 5.15 mm, ID 4.39 mm, wall 0.38 mm (New England Small Tube metric hypodermic
+// chart, nesmalltube.com/wp-content/uploads/2025/06/Metric_Chart_Web.pdf). Replaces
+// the solid M4 bolt. The pin is glued in the two clevis arms (pin_fit_fix); the
+// tibia (not drawn) turns on it. A diametral cross-hole at mid-length lines up
+// with the 7 mm neutral-axis wire tunnel so leg sensor wiring crosses the knee
+// through the pin. Wire: Alpha Wire 2840/7 32 AWG PTFE, OD 0.559 mm; conductor
+// count TBD, hole sized for up to about 12 (packing estimate: 4.03 x 0.559 = 2.25 mm).
+// Strength estimate (not a test): 110 N along the bone axis (3 x body weight at
+// 3.7 kg, assumed) on a 27 mm span gives about 300 MPa at the cross-hole.
+// pin_fit_fix = 0.05 mm is an assumption to tune on a test print.
+pin_od          = 5.15;
+pin_id          = 4.39;
+pin_xhole_dia   = 2.4;
+pin_fit_fix     = 0.05;
+pivot_pin_dia   = pin_od;   // name kept: the CI SCAD sanity check looks for it
+pin_bore_fix    = pin_od + pin_fit_fix;
+assert(pin_id >= pin_xhole_dia && wire_tunnel_dia >= pin_xhole_dia, "wire path through the pin is blocked");
 
 module smooth_bar(l, w, d, r) {
     hull() {
@@ -49,7 +66,7 @@ module femur_segment() {
         // Transverse pivot hole for knee hinge pin
         translate([-1, bone_length - 10, bone_depth/2])
             rotate([0, 90, 0])
-            cylinder(r=pivot_pin_dia/2, h=bone_width + 2);
+            cylinder(r=pin_bore_fix/2, h=bone_width + 2);
 
         // Recess for serial servo mounting
         translate([(bone_width - servo_pocket_w)/2, 15, bone_depth - servo_pocket_d])

@@ -56,7 +56,25 @@ thumb_d         = [12.0, 11.0, 10.0];   // metacarpal, proximal, distal
 thumb_len       = [30.0, 20.0, 16.0];
 thumb_base_d    = 12.0;                 // palm-side CMC mount depth - assumed, palm not drawn yet
 
-pivot_pin_dia   = 2.0;                  // Ø2 steel pin or M2 shoulder screw
+// --- Hollow pivot pin (stock tube, same stock as cad/toe_joint.scad) ---
+// 304 stainless hypodermic tube, gauge 13 regular wall: OD 2.41 mm, ID 1.80 mm,
+// wall 0.305 mm. Size chart: New England Small Tube, metric hypodermic tubing
+// sizes (nesmalltube.com/wp-content/uploads/2025/06/Metric_Chart_Web.pdf); same
+// size on the Component Supply and Connecticut Hypodermics charts. Cut to length.
+// The pin is fixed in the clevis arms (pin_fit_fix) and the other segment turns
+// on it (pin_fit_run). A diametral cross-hole at mid-length lines up with the
+// neutral-axis wire tunnel, so sensor wires pass straight through the pivot.
+// Wires: Alpha Wire 2840/7, 32 AWG 7/40 PTFE, OD 0.559 mm (0.022 in). Conductor
+// count per joint is TBD; sized for 4 (bundle 0.559 x (1 + sqrt 2) = 1.35 mm).
+// Fit values below are assumptions to tune on a test print.
+pin_od          = 2.41;
+pin_id          = 1.80;
+pin_xhole_dia   = 1.4;   // diametral cross-hole, axis along the wire tunnel
+pin_fit_run     = 0.15;  // assumed running clearance on the bore diameter
+pin_fit_fix     = 0.05;  // assumed fixed (glued) fit on the bore diameter
+pivot_pin_dia   = pin_od;
+pin_bore_run    = pin_od + pin_fit_run;
+pin_bore_fix    = pin_od + pin_fit_fix;
 clevis_arm      = 1.6;                  // clevis side-arm thickness
 tongue_w        = finger_w - 2*(clevis_arm + part_clearance);   // 7.8
 
@@ -101,6 +119,8 @@ module phalanx(len, d, d_parent, d_next, rom_prox, pass_cols, own_col, tip=false
     finger_w = w;
     tongue_w = w - 2*(clevis_arm + part_clearance);
     h = d / 2;
+    assert(d*tendon_row - tendon_dia/2 - pin_bore_run/2 >= part_clearance, "pin bore too close to tendon channel");
+    assert(wire_tunnel_dia >= 1.35 && pin_id >= 1.35 && pin_xhole_dia >= 1.35, "wire bundle (4 x 0.559 mm) does not fit");
     e = knuckle_e(max(h, d_parent/2), rom_prox);      // body starts at y = e
     rows = [d*(0.5 - tendon_row), d*(0.5 + tendon_row)];   // palmar, dorsal
     difference() {
@@ -109,13 +129,14 @@ module phalanx(len, d, d_parent, d_next, rom_prox, pass_cols, own_col, tip=false
                 seg_body(tongue_w, d, -h, e + 0.01, 1.0, round0=true);
             seg_body(finger_w, d, e, len + (tip ? 0 : d/2), outer_radius, round1=true);
         }
-        // proximal pivot bore
-        translate([-1, 0, h]) rotate([0, 90, 0]) cylinder(r=pivot_pin_dia/2, h=finger_w + 2);
+        // proximal pivot bore: this segment turns on the pin (running fit)
+        translate([-1, 0, h]) rotate([0, 90, 0]) cylinder(r=pin_bore_run/2, h=finger_w + 2);
         if (!tip) {
             // distal clevis slot; floor clears the next tongue by part_clearance
             translate([(finger_w - tongue_w)/2 - part_clearance, len - d_next/2 - part_clearance, -1])
                 cube([tongue_w + 2*part_clearance, d + 2, d + 2]);
-            translate([-1, len, h]) rotate([0, 90, 0]) cylinder(r=pivot_pin_dia/2, h=finger_w + 2);
+            // distal pivot bore: the pin is fixed in the clevis arms (glued fit)
+            translate([-1, len, h]) rotate([0, 90, 0]) cylinder(r=pin_bore_fix/2, h=finger_w + 2);
         }
         // neutral-axis wire tunnel (full length, as femur_knee.scad)
         translate([finger_w/2, -h - 1, h]) rotate([-90, 0, 0])

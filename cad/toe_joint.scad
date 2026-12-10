@@ -46,11 +46,29 @@ big_toe_w       = 10.0;
 big_toe_d       = 9.0;
 big_toe_len     = 14.0;  // pivot to tip
 lesser_toe_w    = 6.0;
-lesser_toe_d    = 7.0;
+lesser_toe_d    = 9.0;   // was 7.0; 9.0 keeps all toe axes collinear and clears the 2.4 mm pin bore
 lesser_toe_len  = 10.0;
 edge_radius     = 1.0;   // long-edge radius (inner faces toward neighbouring toes)
 
-pivot_pin_dia   = 2.0;   // Ø2 steel pin through forefoot clevis arms
+// --- Hollow pivot pin (stock tube, one size for all toe and finger joints) ---
+// 304 stainless hypodermic tube, gauge 13 regular wall: OD 2.41 mm, ID 1.80 mm,
+// wall 0.305 mm. Size chart: New England Small Tube, metric hypodermic tubing
+// sizes (nesmalltube.com/wp-content/uploads/2025/06/Metric_Chart_Web.pdf); same
+// size on the Component Supply and Connecticut Hypodermics charts. Cut to length.
+// The pin is fixed in the clevis arms (pin_fit_fix) and the other segment turns
+// on it (pin_fit_run). A diametral cross-hole at mid-length lines up with the
+// neutral-axis wire tunnel, so sensor wires pass straight through the pivot.
+// Wires: Alpha Wire 2840/7, 32 AWG 7/40 PTFE, OD 0.559 mm (0.022 in). Conductor
+// count per joint is TBD; sized for 4 (bundle 0.559 x (1 + sqrt 2) = 1.35 mm).
+// Fit values below are assumptions to tune on a test print.
+pin_od          = 2.41;
+pin_id          = 1.80;
+pin_xhole_dia   = 1.4;   // diametral cross-hole, axis along the wire tunnel
+pin_fit_run     = 0.15;  // assumed running clearance on the bore diameter
+pin_fit_fix     = 0.05;  // assumed fixed (glued) fit on the bore diameter
+pivot_pin_dia   = pin_od;
+pin_bore_run    = pin_od + pin_fit_run;
+pin_bore_fix    = pin_od + pin_fit_fix;
 forefoot_arm    = 1.5;   // forefoot clevis arm between toes (forefoot part, for the width budget)
 
 tendon_dia      = 1.2;   // flexor / extensor channel
@@ -84,10 +102,13 @@ module toe_segment(w, d, len, rom_ext, rom_flex) {
     // With a fully round knuckle and the forefoot web behind y = -(h + clearance),
     // the segment clears the web for any rotation below 90 deg.
     assert(max(rom_ext, rom_flex) < 90, "toe ROM must stay below 90 deg for this knuckle form");
+    // pin bore must clear the tendon channels by part_clearance, and the wire bundle must fit
+    assert(d*tendon_row - tendon_dia/2 - pin_bore_run/2 >= part_clearance, "pin bore too close to tendon channel");
+    assert(wire_tunnel_dia >= 1.35 && pin_id >= 1.35 && pin_xhole_dia >= 1.35, "wire bundle (4 x 0.559 mm) does not fit");
     difference() {
         toe_body(w, d, len, edge_radius);
-        // pivot bore
-        translate([-1, 0, h]) rotate([0, 90, 0]) cylinder(r=pivot_pin_dia/2, h=w + 2);
+        // pivot bore (toe turns on the fixed pin)
+        translate([-1, 0, h]) rotate([0, 90, 0]) cylinder(r=pin_bore_run/2, h=w + 2);
         // neutral-axis wire tunnel, full length (as femur_knee.scad)
         translate([w/2, -h - 1, h]) rotate([-90, 0, 0]) cylinder(r=wire_tunnel_dia/2, h=len + h + 2);
         // plantar (flexor) and dorsal (extensor) channels: knuckle face to anchor
@@ -102,7 +123,7 @@ module toe_segment(w, d, len, rom_ext, rom_flex) {
 // Forefoot width budget, five toes, shared forefoot arms between toes:
 // toes + 6 arms + 10 clearances.
 forefoot_w = big_toe_w + 4*lesser_toe_w + 6*forefoot_arm + 10*part_clearance;
-echo(str("forefoot_w=", forefoot_w,
+echo(str("pin_od=", pin_od, " pin_id=", pin_id, " wall=", (pin_od-pin_id)/2, " forefoot_w=", forefoot_w,
          " big_toe_flex_moment_arm=", big_toe_d*tendon_row,
          " lesser_toe_flex_moment_arm=", lesser_toe_d*tendon_row));
 

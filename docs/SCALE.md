@@ -80,7 +80,7 @@ One actuator per DoF: 66 frame servos (67 with head yaw). The 40 extremity servo
 - **Flag:** STS3032 voltage differs between sources: product page 4.8–6 V, spec sheet input 4–7.4 V. Design for 6.0 V.
 - Servo mass for 40 extremity servos: 40 × 20 g = 800 g (STS3032, selected); 40 × 13.2 g = 528 g (SCS0009).
 - 800 g is 23 % of the 3.5 kg bare-mass limit. Full estimate in the Mass section below.
-- Tendon force check (estimate): STS3032 rated 1.5 kg·cm on a 5 mm radius tendon spool gives about 3 kgf tendon tension (1.5 / 0.5). On the 2.1–3.6 mm channel offsets in the Phase 2 CAD (toes 2.1–2.7, fingers 2.4–3.0, thumb 3.0–3.6) that is ≈ 0.6–1.1 kg·cm at the joint before sheath friction (see Arms for the finger path), enough to move unloaded toes and fingers. Grip force and toe push-off are not V1 claims.
+- Tendon force check (estimate): STS3032 rated 1.5 kg·cm on a 5 mm radius tendon spool gives about 3 kgf tendon tension (1.5 / 0.5). On the 2.1–3.6 mm channel offsets in the Phase 2 CAD (toes 2.7, fingers 2.4–3.0, thumb 3.0–3.6) that is ≈ 0.6–1.1 kg·cm at the joint before sheath friction (see Arms for the finger path), enough to move unloaded toes and fingers. Grip force and toe push-off are not V1 claims.
 
 ### Arms (locked 2026-12-09, 7 DoF per arm)
 
@@ -190,10 +190,10 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 | Servos, STS3215 × 12 (10 leg joints + 2 elbows) | 55 g each (Feetech spec) | 660 g |
 | Servos, STS3250 × 8 (6 shoulder + 2 knee, knees pending sim) | 74.5 g each (Feetech spec) | 596 g |
 | Servos, STS3032 × 47 (10 toes + 30 fingers + 6 forearm/wrist + 1 head) | 20 g each (Feetech spec) | 940 g |
-| Femur × 2 | 40.60 cm³ each, from `cad/femur_knee.scad` STL × 1.20 g/cm³ | 97 g |
+| Femur × 2 | 40.53 cm³ each, from `cad/femur_knee.scad` STL × 1.20 g/cm³ | 97 g |
 | Tibia × 2, upper arm × 2, forearm × 2 | assumed equal to the femur (no CAD yet) | 292 g |
-| Toes, 2 feet | 3.13 cm³ per foot, `cad/toe_joint.scad` STL × 1.20 g/cm³ | 8 g |
-| Fingers + thumbs, 2 hands | 27.56 cm³ per hand, `cad/finger_joint.scad` STL × 1.20 g/cm³ | 66 g |
+| Toes, 2 feet | 3.75 cm³ per foot, `cad/toe_joint.scad` STL × 1.20 g/cm³ | 9 g |
+| Fingers + thumbs, 2 hands | 27.26 cm³ per hand (4 × 4.57 + 8.98), `cad/finger_joint.scad` STL × 1.20 g/cm³ | 65 g |
 | Undrawn structure: pelvis, torso, shoulder and hip brackets, feet, palms | guess: 4–8 femur equivalents | 195–390 g |
 | Torso servo pack: bracket, 30 spools, tendon anchors | guess | 100–200 g |
 | Bowden sheaths | 60 sheaths × 0.33 m × 5.2 g/m (PTFE 1 × 2 mm, 2.2 g/cm³ general value) | 103 g |
@@ -234,6 +234,23 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 - Minimum gap between adjacent parts through the sweep: 0.5 mm, the minimum clearance Formlabs recommends between printed parts ([Formlabs Form 3 design specifications](https://formlabs.com/eu/support/Design-specifications-for-3D-models-form-3/)).
 - Per-joint range-of-motion limits are named CAD parameters (Phase 2: `cad/toe_joint.scad`, `cad/finger_joint.scad`). Values and sources are in the table below.
 - The skin is designed around a frame that already passes this; the skin never fixes a frame clash.
+
+### Hollow pivot pins and wire path (2026-12-09)
+
+All pivots now use stock hollow stainless pins instead of solid pins or bolts. Each pin has a diametral cross-hole at mid-length on the axis of the neutral-axis wire tunnel, so sensor wires pass straight through the pivot with no bend over a corner.
+
+| Joint | Pin stock | OD | ID | Wall | Cross-hole | Bore in part | Source |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Toes, fingers, thumb (all) | 304 stainless hypodermic, gauge 13 regular wall | 2.41 mm | 1.80 mm | 0.305 mm | Ø1.4 mm | running 2.56 mm; fixed 2.46 mm | [New England Small Tube, metric hypodermic chart](https://nesmalltube.com/wp-content/uploads/2025/06/Metric_Chart_Web.pdf) (13 RW: OD 2.41, wall 0.305, ID 1.80) |
+| Knee (femur clevis) | 304 stainless hypodermic, gauge 6 regular wall | 5.15 mm | 4.39 mm | 0.38 mm | Ø2.4 mm | fixed 5.20 mm | same chart (6 RW: OD 5.15, wall 0.381, ID 4.39) |
+
+- Same sizes appear on the Component Supply Company chart (hypodermictubes.com; page not re-opened when this was committed) and the [Connecticut Hypodermics chart](https://connhypo.com/custom-products/tubing-chart) (inch sizes). Bison lists standard hypodermic tube as T304/316 full-hard ([Bison Stainless Tube](https://bisonstainlesstube.com/standard-hypodermic-tubing/)). Supplier stock and lengths were not checked; a 1.4 mm cross-hole is drilled by the builder.
+- **Fit (assumption, tune on a test print).** Pin fixed in the clevis arms: bore = OD + 0.05 mm (glued). Part that turns on the pin: bore = OD + 0.15 mm. The 0.5 mm Formlabs clearance applies between printed parts, not to a pin bore.
+- **Upsized pins.** Toes and fingers go from Ø2.0 to Ø2.41 (the 2.0 mm solid pin could not carry a wire). The knee goes from a 4 mm bolt to a 5.15 mm tube because the 3.76 mm tube at the same cross-hole stressed to about 1,285 MPa (estimate) under 110 N along the bone axis. The lesser toe depth goes from 7 to 9 mm so the bigger bore keeps 0.5 mm from the tendon channels and all five toe axes sit on one line.
+- **Wall check (estimate).** Wall 0.305 mm (toe/finger) and 0.38 mm (knee). With the cross-hole, a beam estimate with the load along the bone axis (the hole sits on the outer fibre) gives about 287 MPa for a 21 N tendon reaction on a 12 mm span (toes and fingers) and about 300 MPa for 110 N on 27 mm (knee). Loaded across the hole (vertical) it is 128 MPa at 36 N (toe) and 125 MPa at 110 N (knee). For comparison, general-purpose annealed 304 is about 215 MPa yield; full-hard tube is higher, but I did not find a figure for this tube. **Flag:** this is thin. The numbers are a hand beam estimate, not a test. Bench-test one pin before relying on it; if it bends, use the next size up (finger/toe 12 RW 2.77/2.16 needs 0.3 mm more depth).
+- **Wire (cited).** Alpha Wire 2840/7, 32 AWG 7/40 silver-plated copper, PTFE insulation, nominal OD 0.559 mm (0.022 in) ([Alpha Wire 2840/7](https://www.alphawire.com/products/wire/hook-up-wire/premium/2840_7)).
+- **Conductor count: TBD.** Sensor type is not chosen. Toe and finger path sized for 4 conductors (bundle 0.559 × (1 + √2) = 1.35 mm): tunnel Ø1.5, pin ID 1.80, cross-hole Ø1.4. Knee path sized for about 12 (cross-hole Ø2.4, pin ID 4.39, tunnel Ø7). The CAD asserts the 1.35 mm bundle fits in the tunnel, pin ID and cross-hole.
+- Pin mass is negligible (about 0.016 g/mm for the small tube, 304 at 7.9 g/cm³).
 
 ### Joint range-of-motion limits used in CAD (degrees, human normative values)
 
