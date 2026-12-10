@@ -420,24 +420,37 @@ def test_torque_bound_limits_position_error(lib):
     assert lib.sim_cap(0) == pytest.approx(5.95)
 
 
-def test_one_knee_can_loss_lowers_only_that_knee(lib):
-    """Craig 2026-12-10 12:23 AM PT: a CAN loss of one knee lowers only the faulted knee."""
+def test_one_knee_can_loss_lowers_both_knees_in_sync(lib):
+    """Craig 2026-12-10 1:46 AM PT (replaces 12:23 AM PT): a CAN loss of one knee lowers BOTH knees, in sync."""
     assert start(lib, flex=25.0) == 1
     run(lib, 200, cmd=25.0)
     lib.sim_set_fb(1, 0)                                            # right knee silent
     run(lib, 40, cmd=25.0)
-    assert lib.sim_state() == RUN and lib.sim_single(1) == 0        # within the 50 ms timeout
+    assert lib.sim_state() == RUN and lib.sim_single(1) == 0 and lib.sim_single(0) == 0   # within the 50 ms timeout
     run(lib, 30, cmd=25.0)
-    assert lib.sim_state() == RUN                                   # the healthy knee does not auto-lower
-    assert lib.sim_single(1) == 1 and lib.sim_single(0) == 0
+    assert lib.sim_single(1) == 1 and lib.sim_single(0) == 1        # the healthy knee lowers too
     assert lib.sim_faults() & KF_CAN_R and not lib.sim_faults() & KF_CAN_L
-    run(lib, 1000, cmd=25.0)
-    assert lib.sim_sp(0) == pytest.approx(25.0, abs=0.01)           # left keeps the caller's target
-    assert lib.sim_sp(1) > 25.0                                     # right runs the lowering profile
-    assert lib.sim_state() == RUN and lib.sim_cut() == 0
-    run(lib, 15000, cmd=25.0)
+    for _ in range(30):
+        run(lib, 500, cmd=25.0)
+        assert lib.sim_sp(0) == pytest.approx(lib.sim_sp(1), abs=1e-4)   # same setpoint on both knees at every step
+    assert lib.sim_sp(0) > 25.0                                     # both run the lowering profile
     assert lib.sim_state() == RUN and lib.sim_cut() == 0            # no leg cut from a one-knee CAN loss
-    assert lib.sim_disable_count(1) == 10 and lib.sim_disable_count(0) == 0   # only the faulted knee
+    run(lib, 15000, cmd=25.0)
+    assert lib.sim_sp(0) == pytest.approx(135.0, abs=0.01) and lib.sim_sp(1) == pytest.approx(135.0, abs=0.01)
+    assert lib.sim_state() == RUN and lib.sim_cut() == 0
+    assert lib.sim_disable_count(1) == 10                           # the silent knee: disable frames repeated to the retry limit
+    assert lib.sim_disable_count(0) >= 1                            # the healthy knee: disabled too (it acknowledges, so no repeats)
+
+
+def test_one_knee_can_loss_common_start_is_the_larger_angle(lib):
+    """Both knees start the profile from the larger of the two angles, so neither is commanded to extend."""
+    assert start(lib, flex=25.0) == 1
+    run(lib, 300, cmd=40.0)                                         # caller moves both knees to 40 deg; the right one is the silent one
+    lib.sim_set_fb(1, 0)
+    run(lib, 80, cmd=40.0)
+    assert lib.sim_single(0) == 1 and lib.sim_single(1) == 1
+    assert lib.sim_sp(0) >= 39.0 and lib.sim_sp(1) >= 39.0          # starts at 40, not at 25
+    assert lib.sim_sp(0) == pytest.approx(lib.sim_sp(1), abs=1e-4)
 
 
 def test_both_knees_can_loss_lowers_both(lib):
@@ -549,7 +562,7 @@ def test_lift_in_the_one_knee_can_loss_lowering(lib):
             break
     run(lib, 10, cmd=20.0, shed=3)
     assert lib.sim_lift(1) == 1 and lib.sim_cap(1) == pytest.approx(7.0)
-    assert lib.sim_lift(0) == 0 and lib.sim_cap(0) == pytest.approx(5.95)       # the healthy knee keeps its caps
+    assert lib.sim_lift(0) == 1 and lib.sim_cap(0) == pytest.approx(7.0)        # Craig 1:46 AM PT: the healthy knee is lifted too
 
 
 def test_operator_lowering_keeps_the_caps(lib):
@@ -816,7 +829,7 @@ def test_arm_payload_interlock_one_knee_can_loss(lib):
     assert lib.sim_arm_blocked() == 0
     lib.sim_set_fb(1, 0)
     run(lib, 80, cmd=20.0, shed=3)
-    assert lib.sim_single(1) == 1 and lib.sim_arm_blocked() == 1     # the single-knee lowering is lifted too
+    assert lib.sim_single(1) == 1 and lib.sim_single(0) == 1 and lib.sim_arm_blocked() == 1     # both knees lower (Craig 1:46 AM PT), lifted, interlock on
     run(lib, 2500, cmd=20.0, shed=3)
     assert lib.sim_lift(1) == 1 and lib.sim_arm_blocked() == 1
     run(lib, 12000, cmd=20.0, shed=3)                                # lifted window used up (10 s cap)

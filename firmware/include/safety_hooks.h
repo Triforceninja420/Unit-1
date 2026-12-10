@@ -8,7 +8,7 @@
 // (same profile and lifted window as every emergency lowering, 16.7). Jade's call for Craig's review: the log will say
 // "power loss" for a torso trip until a cause of its own exists.
 //
-// FR-4: one-knee CAN loss is unchanged (only the silent knee lowers; Craig 2026-12-10 12:23 AM PT). The caller must not
+// FR-4: one-knee CAN loss lowers BOTH knees in sync (Craig 2026-12-10 1:46 AM PT; replaces 12:23 AM PT). The caller must not
 // command a gait while either knee lowers: gaitAllowed() is false while the knees are in the lowering or cut state, or
 // while either knee alone is running the single-knee lowering.
 #pragma once

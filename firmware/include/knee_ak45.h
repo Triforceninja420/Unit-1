@@ -90,7 +90,7 @@ public:
     uint16_t faults() const { return faults_; }
     LowerCause lowerCause() const { return cause_; }
     bool cutRequested() const { return state_ == KNEE_CUT; }   // drive the leg-branch cut output
-    // Craig 2026-12-10 12:23 AM PT: a CAN loss of one knee lowers only that knee; the other keeps running.
+    // Craig 2026-12-10 1:46 AM PT (replaces 12:23 AM PT): a CAN loss of one knee lowers both knees, in sync.
     bool singleKneeLowering(int i) const { return single_[i]; }
     bool liftActive(int i) const { return lift_active_[i]; }
     // Arm-payload interlock (Jade's call for Craig's review, 2026-12-10 12:58 AM PT; SYSTEMS_SPEC 16.7): true from the
@@ -145,7 +145,7 @@ private:
     bool have_update_;
     uint8_t tx_fail_;
     uint8_t recoveries_;
-    bool  single_[2];          // that knee alone runs the lowering profile (one-knee CAN loss)
+    bool  single_[2];          // both knees run the lowering profile in sync after a one-knee CAN loss (Craig 1:46 AM PT); no leg cut
     float single_start_[2];
     uint32_t single_t0_[2];
     bool  lift_active_[2];

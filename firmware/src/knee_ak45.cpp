@@ -254,8 +254,14 @@ void KneeAk45::updateCore(uint32_t now_ms, const KneeInputs &in) {
 
     updateStage2(in);
 
-    // Craig 2026-12-10 12:23 AM PT: a CAN loss of one knee lowers only that knee. Both knees silent, or any
-    // other fault, still lowers both.
+    // Craig 2026-12-10 1:46 AM PT (replaces 12:23 AM PT "only the silent knee lowers"): a CAN loss of one knee
+    // lowers BOTH knees, in sync, so the robot does not list to the lowered side. Both knees run the same
+    // controlled lowering profile from the same start time and the same start angle: the larger of the two
+    // knees' angles (the healthy knee's read-back, the silent knee's last setpoint), so neither is commanded to
+    // extend and both setpoints are equal from the first step (Jade's call for Craig's review on the choice of the
+    // larger angle). The lifted window is the one of every non-operator lowering (loweringCap lift_allowed = true),
+    // and the arm-lift interlock stays active while either knee runs it. No leg-branch cut comes from it (as before).
+    // Both knees silent, bus-off or any other fault still lowers both through startLowering().
     const uint16_t can_bits = KF_CAN_LOSS_L | KF_CAN_LOSS_R;
     const uint16_t can_f = faults_ & can_bits;
     const bool one_can = (can_f == KF_CAN_LOSS_L) || (can_f == KF_CAN_LOSS_R);
@@ -267,11 +273,16 @@ void KneeAk45::updateCore(uint32_t now_ms, const KneeInputs &in) {
         else if (faults_ & ~can_bits) startLowering(now_ms, LOWER_FAULT);
         else if (can_f == can_bits)   startLowering(now_ms, LOWER_FAULT);
         else if (one_can) {
-            int f = (can_f == KF_CAN_LOSS_L) ? 0 : 1;
-            if (!single_[f]) {
-                single_[f] = true;
-                single_t0_[f] = now_ms;
-                single_start_[f] = romClamp(sp_[f]);   // no read-back: start from the last setpoint
+            if (!single_[0] && !single_[1]) {
+                float st[2];
+                for (int i = 0; i < 2; i++)
+                    st[i] = fresh(i, now_ms) ? romClamp(t_[i].flex_deg) : romClamp(sp_[i]);
+                const float common = st[0] > st[1] ? st[0] : st[1];
+                for (int i = 0; i < 2; i++) {
+                    single_[i] = true;
+                    single_t0_[i] = now_ms;
+                    single_start_[i] = common;
+                }
             }
         }
     }
