@@ -104,10 +104,10 @@ All three packs have the same voltage window: 25.2 V maximum, 16.2 V recommended
 **Spring stages and release.**
 - **Stage 1** is re-sized (section 5). Its drum radius is 0.5 × the bar depth, so the cord leaves the drum at the femur's front face and the anchor stays flush on that face, as now.
 - **Stage 2** keeps the lost-motion dog and drum, on the same radius as stage 1. The rates are re-solved for the AK45-10's 7.0 N·m peak with the stiffer stage 1 (table D):
-  - S and HD-S need **no stage 2**;
+  - ~~S and HD-S need **no stage 2**~~ **S has no stage 2; HD-S keeps stage 2** (superseded 2026-12-10 by the parent relay resolving review row 21: HD-S keeps stage 2 and the B29 release, engaging at 60°, as `docs/BOM.md`, `docs/AK45_KNEE_BLOCK.md` and the knee job have it; S has neither);
   - M needs only the 5 N preload, so the existing part is kept (Jade's call);
   - HD-M needs 7.8 N/mm, L 12.8 N/mm and HD 10.2 N/mm at the cord, at the decided 56° / 56° / 52°.
-- **The B29 release** fits in the 19 mm stack at M, L, HD and HD-M. **Jade's call for Craig's review:** HD-S drops stage 2 and its release, since its 90° margin is 1.59× without them. The CAD keeps the 19 mm stack at HD-S, so they can be put back without a redesign. S has neither, as today.
+- **The B29 release** fits in the 19 mm stack at M, L, HD and HD-M. **Jade's call for Craig's review:** ~~HD-S drops stage 2 and its release, since its 90° margin is 1.59× without them.~~ **Superseded: HD-S keeps stage 2 and its release, engaging at 60°** (parent relay 2026-12-10, resolving review row 21). The CAD keeps the 19 mm stack at HD-S. S has neither, as today.
 
 **Which sizes fit, and the margins.** The block fits at all six sizes, with these numbers:
 - the inner gap between the two knee blocks is 59.8 / 35.4 / 45.4 / 46.3 / 57.1 / 51.9 mm;
@@ -127,7 +127,7 @@ The width across the knee grows from 48.0–54.5 mm to 65.4–85.4 mm. That is t
   - **Efficiency and heat at the higher input are TBD** (bench). The repo's 90 % bound is kept.
   - A side benefit: the 12.5 V converter dropout cutoff disappears, since 18.0 V in for 11.5 V out leaves 6.5 V of headroom.
 - **Why not split (6S for the knees, 4S for the rest):** two packs, two BMSs, two chargers and two reserve paths, for no gain, because the converters already accept 6S.
-- **Knees from the pack.** The two knee actuators run directly from the pack on their own fused branch (two 10 A ATO fuses, $0.25 each, rated 32 V DC), inside the AK48 driver's 15–28 V range.
+- **Knees from the pack.** The two knee actuators run directly from the pack on their own fused branch (~~two 10 A ATO fuses~~ **superseded by 15 A** knee-feed fuses, `docs/POWER_6S.md` section 4; $0.25 each, rated 32 V DC), inside the AK48 driver's 15–28 V range.
 - **Logic converter.** The Pololu D36V28F5 takes inputs "as high as 50 V" (Pololu product page).
 - **OVP modules.** These are the PN Labs Protect modules on the branch outputs. Their input rating against a converter failure that passes 25.2 V is **TBD (fabricator)**.
 
@@ -153,9 +153,9 @@ The width across the knee grows from 48.0–54.5 mm to 65.4–85.4 mm. That is t
 | :--- | :--- | :--- |
 | TinyBMS s516 | Supports 4–16 cells (Enepaq datasheet Rev C, `docs/BMS_FIT_OPTIONS.md`): **yes**. Reconfigure for 6 cells: charge cut 4.20 V per cell (25.2 V), discharge cut 3.0 V per cell (18.0 V; Nexus recommends 16.2 V), overcurrent trip above the fault bin (80 A at 18.0 V). Balancing stays 150 mA. | config change only |
 | GV200MAB-1 contactor | Contacts are rated 12–800 V DC: fine. Coil 'M' is 12/24 V PWM, 36 V maximum: fine at 25.2 V. The coil-driver requirement is unchanged. The DC break rating at 125 A or more is still the open Gigavac item. | unchanged |
-| Fuses | The MEGA 32 V, the ATO blades (32 V DC) and the Blue Sea 5028 blocks (32 V DC) are all above 25.2 V, with 6.8 V of margin. Keep the 125 A main fuse (Jade's call): the bound falls to 91.6 A, so the fuse has more margin. Add two 10 A knee-branch fuses. The 20 A hip/knee-branch fuses stay, and those branches now carry only the hips (10.8 A stall-sum, as `docs/GAIT_GAP_PROPOSAL.md` section 12.2). | spec change |
+| Fuses | The MEGA 32 V, the ATO blades (32 V DC) and the Blue Sea 5028 blocks (32 V DC) are all above 25.2 V, with 6.8 V of margin. Keep the 125 A main fuse (Jade's call): the bound falls to 91.6 A, so the fuse has more margin. Add ~~two 10 A knee-branch fuses~~ **two 15 A knee-feed fuses (supersedes the 10 A figure, `docs/POWER_6S.md` section 4)**. The 20 A hip/knee-branch fuses stay, and those branches now carry only the hips (10.8 A stall-sum, as `docs/GAIT_GAP_PROPOSAL.md` section 12.2). | spec change |
 | Two-level current limit | Same result as `docs/POWER_6S.md` for the bound (91.6 A with the logic load). That document's worst real case, 51.6 A, governs; this study's simpler estimate, 49.9 A, converts knee power rather than knee torque at 1.4 N·m/A. The limit is carried in watts (as `docs/CURRENT_LIMIT_STUDY.md` already recommends for 6S): sustained 1,200 W, which is **66.7 A at 18.0 V**; peaks to the 91.6 A bound for at most 2 s; fault latch 1,440 W, which is **80.0 A at 18.0 V**. At S, M and HD-S, with a 6S1P, it is 50 A sustained and 60 A peak (needs Craig's OK). | firmware spec |
-| Reserve bank and lowering | The knees draw straight from the bank; the hips and ankles draw through their converters. The window is 17.0 V (trigger, Jade's call: 1.0 V under the 18.0 V cut) down to 15.0 V (the AK48 driver minimum). Bank energy is 984–1,395 J and capacitance **30.7–43.6 F** (was 71.7–83.6 F on 12.8 → 11.5 V). The bank must be rated above 25.2 V, and it stores 9.8–13.9 kJ at 25.2 V, so the discharge-resistor spec of `docs/GAIT_GAP_PROPOSAL.md` section 14.4 is re-sized: TBD, fabricator. | spec change |
+| Reserve bank and lowering | The knees draw straight from the bank; the hips and ankles draw through their converters. The window is ~~17.0 V~~ **18.3 V (supersedes 17.0 V; 0.3 V above the 18.0 V pack cut, `docs/POWER_6S.md`)** (trigger, Jade's call) down to 15.0 V (the AK48 driver minimum). Bank energy is 984–1,395 J and capacitance **30.7–43.6 F** (was 71.7–83.6 F on 12.8 → 11.5 V). The bank must be rated above 25.2 V, and it stores 9.8–13.9 kJ at 25.2 V, so the discharge-resistor spec of `docs/GAIT_GAP_PROPOSAL.md` section 14.4 is re-sized: TBD, fabricator. | spec change |
 | Kill switch | Same controlled stop: non-leg loads cut at once; legs lowered from the bank (30°/s to 90°, 2 s hold, 10°/s to 135°); full cut at the end; 15 s watchdog; separate instant service disconnect. The AK45-10 keeps its absolute position through the cut (dual encoder), but with 0.1 N·m back-drive it **collapses unpowered**, so the reserve is required exactly as for the XH540. | unchanged sequence; firmware sends CAN commands |
 | Charger and dock | The SkyRC B6 Neo (stand-in) is a 1–6S charger. Whether it charges 6S (25.2 V) from the 24 V dock supply is **TBD (fabricator)**. | open |
 
@@ -272,11 +272,11 @@ Rated 2.5 N·m continuous; 7 N·m is the peak.
    - the layout of section 3: lateral cup, medial drums and arm, aluminium tibia plate;
    - the 0.25 mm motor fit;
    - the stage-1 torque of 1.25 N·m;
-   - no stage 2 and no release at HD-S;
+   - ~~no stage 2 and no release at HD-S~~ **HD-S keeps stage 2 and the release** (superseded 2026-12-10, review row 21);
    - M keeps a light stage 2;
    - one 6S pack, not a split;
    - the 125 A main fuse kept;
-   - the 17.0 V bank trigger;
+   - the ~~17.0 V~~ **18.3 V (supersedes 17.0 V)** bank trigger;
  
 **For the fabricator (not Craig's items):**
 - stock and lead time for the AK45-10 V3.0 (×2);
@@ -304,7 +304,7 @@ Effort estimates are working time for the repo change (documentation, CAD, code,
 | 6 | Reserve bank and lowering voltages (17.0 → 15.0 V window, 30.7–43.6 F, at least 25.2 V rating, discharge resistors re-sized) | `docs/GAIT_GAP_PROPOSAL.md` s14, `docs/SYSTEMS_SPEC.md` s8, `docs/BOM.md` (TBD row) | 2 h | 1, 4 |
 | 7 | Bench tests: B1 and B2 (knee hold and spring with the AK45), B10 (converters at 18.0–25.2 V in), B24 (pack at 6S), B27 (limit in watts), B28 (lowering with the AK45s, CAN), B29 (release, M, L, HD, HD-M only), B30 and B31 at 6S, B32 (CAN bring-up and thermal fit, already written); new tests for the AK45 thermal R_th and τ, the speed-torque curve at 18.0 / 21.6 / 25.2 V, and the stage-1 spring | `docs/BENCH_PROCEDURES.md`, `test/test_bench.py` | 3 h | 2–6, 10 |
 | 8 | Knee block CAD into the master: `VARIANTS` and the femur part (the AK45 block replaces the MX-64 pocket keys the CI checks), HD-S and HD-M rows when the ladder is adopted | `cad/unit1_master.scad`, `cad/femur_knee.scad`, `cad/knee_block_ak45.scad`, `.github/workflows/ci.yml` (SCAD key check), `test/test_cad_consistency.py`, `sim/variants.py` (femur cm³) | 5 h | 1 |
-| 9 | Spring drums: the stage-1 drum at 0.5 × the bar depth and 1.25 N·m; stage-2 rates re-solved (none at S and HD-S); the release only at M, L, HD, HD-M; the joint stops (another job is drawing them) moved to the new block geometry | `cad/knee_assist.scad`, `docs/GAIT_GAP_PROPOSAL.md` s9.4–9.6 and s15, joint-stop CAD from that job | 4 h | 8 |
+| 9 | Spring drums: the stage-1 drum at 0.5 × the bar depth and 1.25 N·m; stage-2 rates re-solved (~~none at S and HD-S~~ none at S only; HD-S keeps stage 2); the release ~~only at M, L, HD, HD-M~~ at M, L, HD, HD-M and HD-S (superseded 2026-12-10, review row 21); the joint stops (another job is drawing them) moved to the new block geometry | `cad/knee_assist.scad`, `docs/GAIT_GAP_PROPOSAL.md` s9.4–9.6 and s15, joint-stop CAD from that job | 4 h | 8 |
 | 10 | **Landed by another job (commits f307ef3, e48179d, de94ef8, 76bdc64; `docs/SYSTEMS_SPEC.md` section 16, bench test B32); remaining: re-check its constants against this study's stage-1 spring and masses.** Firmware: CAN (ESP32-S3 TWAI plus an external transceiver, two free GPIOs, pins TBD; shared with the TinyBMS CAN or a second bus, TBD) to the two AK45s at 1 Mbit/s; servo or MIT mode; knee position, velocity and current limits; the NTC thermal model and throttle (section 6); the lowering sequence over CAN; the current governor in watts | `firmware/include/knee_ak45_config.h`, `firmware/include/ak_can.h`, `firmware/src/knee_ak45.cpp`, `firmware/src/knee_thermal.cpp`, `firmware/include/config.h`, `firmware/NOTES.md`, `docs/pinout.md`, PlatformIO build in CI | 2–3 days | 1, 5, 6 |
 | 11 | Sim: knee actuator model (AK45-10 speed-torque by voltage, 7 N·m peak, 2.5 N·m continuous, armature from the vendor rotor inertia, TBD), the new stage-1 spring, masses and inertias (knee mass at the knee), then a Basic-tier rerun against the scaled targets and the Intermediate tier | `sim/mujoco/servos.py`, `sim/mujoco/build_model.py`, `sim/mujoco/basic_tier.py`, `docs/SIM_RESULTS.md`, `sim/mujoco/basic_results.json` | 1 day (plus run time) | 8, 9, 13 |
 | 12 | BOM, mass budget and cost: AK45 rows (2 × $155.90), XH540 knee rows out, packs, fuses, tibia plates and springs (TBD), CAN transceiver (TBD); the mass ladder step; the totals | `bom/build_bom.py`, `bom/mass_budget.py`, `docs/BOM.md`, `docs/SYSTEMS_SPEC.md` s12, `test/test_bom.py`, `test/test_mass.py` | 4 h | 2, 8, 9 |

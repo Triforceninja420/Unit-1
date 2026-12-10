@@ -1133,3 +1133,23 @@ no size binds in the rendered stop and dog checks.
 
 - Stage-1 springs: low-rate (0.2 N/mm), high-preload extension springs, probably custom; requirements in
   `docs/AK45_KNEE_BLOCK.md` table C and the BOM spring rows. No part picked.
+
+## 2026-12-10, 12:46 AM PT — Resolving the review flags of the 12:35 AM PT delegation (parent relay)
+
+The parent relay resolved the five flags and three stale-text notes of the 35-row review above. Rows 4, 6, 9, 20, 21, 23 and 33 of that table are updated by this entry; nothing else in it changes.
+
+| Review row | Resolution | Applied in |
+| :--- | :--- | :--- |
+| 4 tendon line price; 6 SN74LVC2G241 price | **Resolved: both prices set to TBD** (parent's standing rule: anything unsourced is TBD). The rows keep their quantities (29.75 / 34.212 / 38.675 / 38.675 / 31.981 / 36.444 m; 1 ea) and carry the note "for the fabricator: priced page needed". They are excluded from the totals. The two rows left section 3 (stand-in requirement specs) and appear in section 4 (unpriced items). | `bom/build_bom.py`, regenerated `docs/BOM.md` and `docs/BOM.csv` |
+| 20 backup bank against the 375 cm³ pod | **Resolved by Craig's decision of 2026-12-10 12:37 AM PT (relayed by the parent): grow the pod for the full bank.** The 6S job is applying it; this entry records the decision only. | This entry |
+| 21 HD-S second spring | **Resolved: HD-S keeps stage 2 and the B29 release, engaging at 60°**, matching the BOM, the CAD and the knee job. The four places in `docs/AK45_DEEP_KNEE_PROPOSAL.md` that said HD-S has no stage 2 or release are struck through and marked superseded. | `docs/AK45_DEEP_KNEE_PROPOSAL.md` |
+| 23 bank-feed fuse | **Jade's call:** the fuse board job is adding the bank-feed fuse as a requirement (rated above the lowering draw and below the bank's short-circuit current; part for the fabricator). No BOM line added here. | This entry |
+| 9 dock charge limit | **Fixed:** the ratio line now says 1.0C on the 6S1P P50B pack (5 Ah) and 0.5C on the 6S2P P50B pack (10 Ah). The Molicel P50B data sheet was opened: standard charge current 5.0 A, maximum 25 A, so 5 A is the cell's standard charge rate for 6S1P and 2.5 A per cell for 6S2P. Charge-time estimate at 5 A: about 1 h (108 Wh) and about 2 h (216 Wh), plus the constant-voltage tail. | `docs/SYSTEMS_SPEC.md`, "Charger and dock" bullet |
+| 26 POLISH_NOTES item 17 | **Fixed:** a correction sentence says the opening sentences are historical and the budget counts both conductors (1,726 g at S). | `docs/POLISH_NOTES.md` item 17 |
+| 33 deep-knee proposal 10 A knee fuses and 17.0 V trigger | **Fixed:** marked superseded by 15 A and 18.3 V. The bank's F and energy figures in that row were not re-derived. | `docs/AK45_DEEP_KNEE_PROPOSAL.md` |
+
+**BOM total change (pro-rata floor estimate):** S 11,325.05 → 11,317.39 (−7.66); M 11,369.95 → 11,361.21 (−8.74); L 11,691.55 → 11,681.74 (−9.81); HD 11,793.76 → 11,783.96 (−9.80); HD-S 11,409.71 → 11,401.52 (−8.19); HD-M 11,725.71 → 11,716.44 (−9.27). One robot, whole packs: S 11,548.43 → 11,523.92; M 11,648.27 → 11,623.76; L 11,954.98 → 11,930.46; HD 12,057.19 → 12,032.67; HD-S 11,701.68 → 11,677.16; HD-M 11,990.99 → 11,966.48 (about −$24.51 each: the tendon line's 100 m spool at $23.99 plus the $0.526 buffer). The quoted totals in `README.md`, `docs/SPEC_SHEET.md`, `docs/SIZE_LADDER_PROPOSAL.md` and the pinned totals in `test/test_power_dist.py` follow the new totals; the SPEC_SHEET margin to the $15,000 sanity check goes from at least $3,206.24 to at least $3,216.04.
+
+**Generator note:** `bom/build_bom.py` blanks the quantity columns of every TBD row. A flag `keep_qty` (set only when a row's note contains "PRICE SET TO TBD 2026-12-10") keeps the quantities and prints TBD in the price column, so the two rows show their known quantities.
+
+**For the fabricator (not Craig's items):** a priced page for the tendon line spool size and a distributor page for the SN74LVC2G241; the bank-feed fuse part.
