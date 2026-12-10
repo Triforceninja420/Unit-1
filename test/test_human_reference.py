@@ -29,7 +29,7 @@ def test_three_tbds_are_replaced():
     for key in ("Peak knee extension velocity (terminal swing", "Stride time, normal speed", "Stance time, normal speed", "Maximum knee flexion, deep squat"):
         line = [l for l in sec.splitlines() if l.startswith("| " + key)][0]
         assert "TBD" not in line, key
-    assert "| Human knee torque per kg | **TBD**" in sec            # not asked for: stays TBD
+    assert "| Human knee torque per kg | **0.55 N·m/kg**" in sec         # closed 2026-12-10 (checklist item 123), section 2.1.3
     assert "Derived estimate, not a published figure" in sec or "**Derived estimate, not a published figure**" in sec
     assert "~~Fetch the three missing human numbers~~ Done 2026-12-09" in d
 

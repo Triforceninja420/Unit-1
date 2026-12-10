@@ -88,8 +88,9 @@ Human data used or still TBD for the later human-baseline test (Craig's hard cri
 | Functional flexion in daily tasks MCP / PIP / DIP | 61 / 60 / 39 deg | Hume et al., J Hand Surg 1990;15A:240 | inside the ROM |
 | Peak joint speed in a fast grip, flexion | long fingers DIP 1110, PIP 1394, MCP 1260 deg/s; thumb IP 738, MCP 375 | Li et al. 2023, Table 3 | below it (section 8) |
 | Closing time | 480 to 654 ms | PMC2093960 | 0.5 s default, speed-limited |
-| Joint lag sizes, dynamic ROM in rapid grip | TBD | Li et al. 2023 supplementary tables, not held here | TBD |
-| Grip force, pinch force | TBD | no source held | TBD; no force sensor exists |
+| Joint lag sizes, dynamic ROM in rapid grip | **TBD, tried 2026-12-10**: Li et al. 2023 give the lags only as time-normalised feature points in Figure 4 and supplementary Tables S5 to S12; the article page and PDF were read, the supplement could not be fetched (the publisher returned a 500), and no other public source with joint-lag numbers was found | Li et al. 2023 supplementary tables | TBD |
+| Grip force (power), adults 20–29, right hand | men 120.9 ± 21.8 lbf = **538 ± 97 N** (54.8 kgf); women 72.5 ± 14.4 lbf = **322 ± 64 N** | Mathiowetz et al., Arch Phys Med Rehabil 1985;66:69-74 (638 adults), values as compiled at websites.umich.edu/~tja/strength/gripStrn.html | not measurable (no force sensor); design claim is about 1.5 to 2.1 kgf per finger (section 6) |
+| Pinch force, adults 20–29, right hand | tip 18.2 ± 3.8 lbf = **81 ± 17 N** (women 11.5 ± 2.0 = 51 ± 9 N); key (lateral) 26.4 ± 4.3 = **117 ± 19 N** (women 17.7 ± 2.1 = 79 ± 9 N); palmar 26.3 ± 4.8 = **117 ± 21 N** (women 17.5 ± 2.8 = 78 ± 12 N) | same, pinch pages pinchTipStrn, pinchLateralStrn, pinchPalmarStrn | tip pinch needs thumb opposition (second thumb servo, Craig 2026-12-09); not measurable; no force sensor exists |
 
 ## 6. Force limits
 
