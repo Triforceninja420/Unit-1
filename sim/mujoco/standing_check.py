@@ -1,8 +1,10 @@
-"""Quiet-standing check at every size and mass case, with the Basic-tier controller, ideal vs realistic sensing.
+"""Quiet-standing check at every size and mass case, ideal vs realistic sensing.
 
-    python sim/mujoco/standing_check.py [--seconds 30] [--out standing_check]
+    python sim/mujoco/standing_check.py [--seconds 30] [--controller balance|basic] [--seeds 0,1,2] [--out standing_check]
 
-realistic = sensors.py (BNO085 delay and noise, encoder bus delay and 4096-count quantization, command bus delay).
+controller balance (default) = step 2 balance.py (standing gain set applied before settle, then the DCM / ankle / toe /
+hip controller on measured signals); basic = the step-1 Basic-tier hold (fixed ankle gain, kept for the before/after).
+realistic = sensors.py (BNO085 delay, noise and bias, encoder bus delay and 4096-count quantization, command bus delay).
 Writes <out>.json and <out>.md. Models must be built first (build_model.py --size X --mass-case Y)."""
 import argparse
 import json
@@ -18,46 +20,71 @@ CASES = [(s, c) for s in ("S", "M", "L", "HD") for c in ("mid", "high")] + [("M"
 
 
 def one(args):
-    size, case, mode, T = args
+    size, case, mode, T, ctrl, seed = args
+    import balance as B
     import basic_tier as bt
     import gait
     import metrics
     from harness import Robot
     from sensors import Sensors
     r = Robot(size, case)
+    if ctrl == "balance":
+        B.apply_gains(r, toe_soft=1.0)       # standing D-gain set before settle; Balance() then makes the toes compliant
     bt.settle(r)
     pl = gait.hold_plan(r, T)
-    log, fell = gait.execute(r, pl, sens=Sensors(r, seed=bt.SEED) if mode == "real" else None, **bt.CTRL)
+    sens = Sensors(r, seed=seed) if mode == "real" else None
+    if ctrl == "balance":
+        bal = B.Balance(r, None)
+        log, fell = gait.execute(r, pl, sens=sens, bal=bal, feedback=0.0, posture=0.0, ank=(0.0, 0.0), ank_roll=(0.0, 0.0), gff=1.0)
+    else:
+        log, fell = gait.execute(r, pl, sens=sens, **bt.CTRL)
+    tau = np.abs(np.asarray(log["tau"])[100:])
+    ia = [r.idx[f"{sd}_ankle_pitch"] for sd in "LR"]
+    it = [r.idx[f"{sd}_toe{i}"] for sd in "LR" for i in range(1, 6)]
     cop = np.asarray(log["cop"])
     sw = metrics.cop_sway(cop[100:], 0.01)
-    pj = metrics.torque_load(r, log)["per_joint"]
     late = cop[-1000:] if len(cop) > 1100 else cop[100:]
+    # loads after the first second (the settle -> controller hand-over and the toe gain change are excluded, as for sway)
+    cont = np.array([r.meta["servos"][a["servo"]].get("cont_nm", np.nan) for a in r.meta["actuators"]], float)
+    peak_f = tau.max(0) / r.stall
+    rms_c = np.sqrt((tau ** 2).mean(0)) / cont
+    pj = {n: dict(peak_frac_stall=float(peak_f[i]), rms_over_cont=float(rms_c[i])) for i, n in enumerate(r.names)}
     pk = lambda j, k="peak_frac_stall": max(pj[f"L_{j}"][k], pj[f"R_{j}"][k])  # noqa: E731
-    return dict(size=size, mass_case=case, sensing=mode, fell=bool(fell), t_end_s=float(log["t"][-1]),
+    return dict(size=size, mass_case=case, sensing=mode, controller=ctrl, seed=seed, fell=bool(fell), t_end_s=float(log["t"][-1]),
                 mass_kg=float(r.m.body_subtreemass[1]), sway_mm_s=sw["mean_vel_mm_s"], ellipse_mm2=sw["ellipse95_mm2"],
                 cop_rms_lateral_last10s_mm=float(1000 * np.nanstd(late[:, 1])),
                 knee_peak_pct_stall=100 * pk("knee"), ankle_peak_pct_stall=100 * pk("ankle_pitch"),
                 ankle_rms_over_cont=pk("ankle_pitch", "rms_over_cont"), knee_rms_over_cont=pk("knee", "rms_over_cont"),
                 hip_roll_peak_pct_stall=100 * pk("hip_roll"), ankle_roll_peak_pct_stall=100 * pk("ankle_roll"),
-                toe_peak_pct_stall=100 * max(pj[f"{sd}_toe{i}"]["peak_frac_stall"] for sd in "LR" for i in range(1, 6)))
+                toe_peak_pct_stall=100 * max(pj[f"{sd}_toe{i}"]["peak_frac_stall"] for sd in "LR" for i in range(1, 6)),
+                ankle_peak_nm=float(tau[:, ia].max()), ankle_rms_nm=float(np.sqrt((tau[:, ia] ** 2).mean(0)).max()),
+                ankle_cont_nm=float(r.meta["servos"][r.meta["actuators"][ia[0]]["servo"]]["cont_nm"]),
+                toe_peak_nm=float(tau[:, it].max()), toe_rms_nm=float(np.sqrt((tau[:, it] ** 2).mean(0)).max()))
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seconds", type=float, default=30.0)
+    ap.add_argument("--controller", default="balance", choices=("balance", "basic"))
+    ap.add_argument("--seeds", default="0", help="sensor-noise seeds for the realistic runs, comma separated")
     ap.add_argument("--out", default=os.path.join(HERE, "standing_check"))
     a = ap.parse_args()
-    jobs = [(s, c, m, a.seconds) for s, c in CASES for m in ("ideal", "real")]
+    seeds = [int(x) for x in a.seeds.split(",")]
+    jobs = [(s, c, m, a.seconds, a.controller, sd) for s, c in CASES for m in ("ideal", "real") for sd in (seeds if m == "real" else [0])]
     with ProcessPoolExecutor(8) as ex:
         rows = list(ex.map(one, jobs))
-    json.dump(dict(seconds=a.seconds, rows=rows), open(a.out + ".json", "w"), indent=1)
-    md = [f"# Quiet standing, {a.seconds:.0f} s, Basic-tier controller (generated by standing_check.py)", "",
-          "| Size | Mass case | kg | Sensing | Result | CoP sway mm/s | Ellipse mm² | Lateral CoP RMS, last 10 s (mm) | Knee peak % stall | Ankle pitch peak % stall | Ankle RMS / continuous |",
-          "| :--- | :--- | ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    json.dump(dict(seconds=a.seconds, controller=a.controller, bar_sway_mm_s=4.54, rows=rows), open(a.out + ".json", "w"), indent=1)
+    title = "step 2 balance controller (balance.py)" if a.controller == "balance" else "step-1 Basic-tier hold"
+    md = [f"# Quiet standing, {a.seconds:.0f} s, {title} (generated by standing_check.py)", "",
+          "Bar: quiet-standing CoP sway 4.54 mm/s (scaled human, Becker 2025). Torques are the simulated joint torques "
+          "after the first second (sim ESTIMATE, not bench data).", "",
+          "| Size | Mass case | kg | Sensing | Seed | Result | CoP sway mm/s | Ellipse mm² | Lateral CoP RMS, last 10 s (mm) | Knee peak % stall | Ankle pitch peak % stall | Ankle peak N·m | Ankle RMS N·m | Ankle RMS / continuous | Ankle roll peak % | Hip roll peak % | Toe peak % stall | Toe peak N·m |",
+          "| :--- | :--- | ---: | :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for r in rows:
-        md.append(f"| {r['size']} | {r['mass_case']} | {r['mass_kg']:.2f} | {r['sensing']} | {'FELL at %.1f s' % r['t_end_s'] if r['fell'] else 'stood'} | "
+        md.append(f"| {r['size']} | {r['mass_case']} | {r['mass_kg']:.2f} | {r['sensing']} | {r['seed'] if r['sensing'] == 'real' else '-'} | {'FELL at %.1f s' % r['t_end_s'] if r['fell'] else 'stood'} | "
                   f"{r['sway_mm_s']:.1f} | {r['ellipse_mm2']:.1f} | {r['cop_rms_lateral_last10s_mm']:.1f} | {r['knee_peak_pct_stall']:.0f} | "
-                  f"{r['ankle_peak_pct_stall']:.0f} | {r['ankle_rms_over_cont']:.2f} |")
+                  f"{r['ankle_peak_pct_stall']:.0f} | {r['ankle_peak_nm']:.2f} | {r['ankle_rms_nm']:.2f} | {r['ankle_rms_over_cont']:.2f} | "
+                  f"{r['ankle_roll_peak_pct_stall']:.0f} | {r['hip_roll_peak_pct_stall']:.0f} | {r['toe_peak_pct_stall']:.0f} | {r['toe_peak_nm']:.3f} |")
     open(a.out + ".md", "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 
