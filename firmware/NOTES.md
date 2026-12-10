@@ -14,3 +14,8 @@ Nothing here is flashed yet; the firmware in `src/` is the open-loop stand with 
 
 ## Tendon take-up springs
 - Each closed loop has a spring take-up (`cad/tendon_takeup.scad`, 16 mm stroke). Firmware treats the loop as a position command at the spool; it needs no extra state. The spring absorbs the loop-length error of the joint's own flexor/extensor pair (up to 14.06 mm peak to peak, finger PIP).
+
+## Controller lines and IMU (documentation only; nothing here is implemented)
+- `src/main.cpp` drives one STS bus (`Serial1`, GPIO 17 / 16 / 18) and sends all twelve leg IDs on it. With Dynamixel hips and knees the next firmware pass must send IDs 1–4 and 7–10 on the Dynamixel line and keep only the ankles (5, 6, 11, 12) on STS bus A.
+- The pins of the second STS bus (B, GPIO 4 / 6 / 7) and of the Dynamixel line (GPIO 10 / 11 / 12), and the servo ID map, are assigned in `docs/pinout.md` (review item, `docs/POLISH_NOTES.md` item 22). Moving the console to native USB (`docs/SYSTEMS_SPEC.md` section 14 item o) frees UART0 for the Dynamixel line.
+- The IMU code writes MPU-6050 registers at I2C address 0x68; the BOM stand-in is an MPU-6050 breakout for that reason (`docs/BOM.md`).

@@ -81,3 +81,21 @@ def test_builders_guide_sequence_and_sections():
         assert needle in g, needle
     assert "BUILDERS_GUIDE.md" in read("README.md")
     assert "BOM.md" in read("README.md")
+
+
+def test_bom_totals_quoted_in_readme_and_spec_sheet_are_current():
+    totals = G["totals"]()
+    sub = {s: sum(totals[s].values()) for s in G["SIZES"]}
+    fmt = {s: "{:,.2f}".format(sub[s]) for s in sub}
+    spec = read("docs/SPEC_SHEET.md")
+    for s in ("S", "M", "L", "HD"):
+        assert "%s $%s" % (s, fmt[s]) in spec, s
+    readme = read("README.md")
+    assert "$%s (S)" % fmt["S"] in readme and "$%s (HD)" % fmt["HD"] in readme
+
+
+def test_imu_stand_in_matches_the_firmware_register_map():
+    imu = [r for r in ROWS if r["item"].startswith("IMU")]
+    assert len(imu) == 1 and "MPU-6050" in imu[0]["model"]
+    assert "0x68" in read("firmware/include/balance_controller.h")
+    assert "0x6B" in read("firmware/src/balance_controller.cpp")

@@ -27,9 +27,9 @@ Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**. The first block is wh
 | DXL_RX | 11 | n/a | In | As above |
 | DXL_DIR | 12 | n/a | Out | Half-duplex buffer direction, HIGH = TX. The buffer part is not selected |
 
-Pins deliberately not used (Espressif ESP32-S3-DevKitC-1 user guide, header block, [v1.1](https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)): GPIO 0, 3, 45, 46 (strapping), 19, 20 (USB), 43, 44 (UART0 default pins), 35, 36, 37 (internal flash/PSRAM link on octal-PSRAM modules such as the N8R8 stand-in), and 38 / 48 (the on-board RGB LED, depending on board revision). Free for the still-undecided SBC link or a camera: GPIO 1, 13, 14, 15, 21, 39, 40, 41, 42, 47. The **classic ESP32 alt** column is blank for the new rows because no classic-ESP32 build is planned.
+Pins deliberately not used (Espressif ESP32-S3-DevKitC-1 user guide, header block, [v1.1](https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)): GPIO 0, 3, 45, 46 (strapping), 19, 20 (USB), 43, 44 (UART0 default pins), 35, 36, 37 (internal flash/PSRAM link on octal-PSRAM modules such as the N8R8 stand-in), and 38 / 48 (the on-board RGB LED, depending on board revision). Free for the still-undecided SBC link or a camera: GPIO 1, 13, 14, 15, 21, 39, 40, 41, 42, 47. The **classic ESP32 alt** column reads n/a for the new rows because no classic-ESP32 build is planned.
 
-V0.8 firmware is TX-only on the servo bus. DIR is driven TX before each packet. It also sends all twelve leg IDs on the one STS bus (`Serial1`); with Dynamixel hips and knees that routing must be rewritten, which this documentation pass did not do (firmware lock).
+V0.8 firmware is TX-only on the servo bus. DIR is driven TX before each packet. It also sends all twelve leg IDs on the one STS bus (`Serial1`); with Dynamixel hips and knees that routing must be rewritten, which has not been done (the firmware is unchanged).
 
 ## Servo IDs and lines (all 71 servos)
 
