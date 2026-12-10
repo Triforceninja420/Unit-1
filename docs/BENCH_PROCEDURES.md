@@ -224,6 +224,15 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Pass:** (a) drop at 100 A of at most 0.25 V (2.5 mΩ, about 25 W) `[none]`: the manual gives no main-circuit resistance (a 20 mΩ part would drop 2 V and dissipate 200 W at 100 A, so the figure is a proposal); (b) the thresholds read back as set, discharge overcurrent 300 A and short circuit 600 A are the factory values `[doc]` DALY manual; (c) coil hold current 0.13 A at 12 V and 3.6 A for at most 75 ms at pick-up `[doc]` Sensata GV200 datasheet, switch drop at most 0.1 V and at most 20 °C rise `[none]`; (d) pack stays inside 12.5–16.8 V in use and below 60 °C at the surface `[none]`, current at least 137.6 A capability is a vendor claim for the hobby LiPo packs (180 A for the Nexus `[doc]` maker page); (e) at most 30 °C rise over ambient at 100 A `[none]`.
 - **Record:** section 3 row B24; then `docs/POLISH_NOTES.md` items 21 and 29, `docs/BOM.md` notes for the BMS, contactor and pack rows, and `docs/SYSTEMS_SPEC.md` section 5.
 
+### B25. Leg pitch-chain sign and zero check: is the stance foot flat? (firmware `solveLegIK` ankle line; finding in `sim/mujoco/README.md`)
+
+- **Why:** `firmware/src/main.cpp` `solveLegIK` sets `ankle = -(hip + knee)`. In its own math frame (alpha = atan2(x, -y); for x < 0, hip = alpha + beta, so hip is forward-positive; knee = acos(...) >= 0 is flexion, the opposite sense), the sole is level only for `ankle = hip - knee` (plantarflexion negative). The two differ by 2 x hip: at the S stance (-15, -212) mm the firmware commands -40.9° against -19.0° for a level sole (21.9° off); at M (-17.25, -246.9) mm it commands -31.9° against -16.0°. A per-servo sign or zero offset cannot absorb a 2 x hip term that changes with the target (it could only hide it at the one pose where the zeros were set). `degToCounts` applies no per-joint sign or offset, and the right leg receives the left leg's commands. This is a desk analysis; it needs this physical check.
+- **Measure:** one leg on a jig (pelvis clamped, foot unloaded). Command the S stance (`STANCE_X_MM`, `STANCE_Y_MM`), then (-15, -200) mm and (-30, -212) mm. At each target measure with a digital inclinometer (a) the thigh angle from vertical, (b) the shank angle from vertical and (c) the sole angle from horizontal, and read back the present position of the hip pitch, knee and ankle pitch servos. Repeat on the other leg with the same commands. Then command (+5, -212) mm and note which way the knee bends.
+- **Equipment:** leg jig or bench vise with a level reference, digital inclinometer (0.1°), Dynamixel Wizard or the Feetech debug tool for the position read-back, the V0.8 firmware or a test sketch that calls `solveLegIK` and `degToCounts`.
+- **Conditions:** servo torque limited to 20 % of stall, one leg at a time, foot unloaded, horns mounted at their marked zero.
+- **Pass:** (a) thigh within 1° of the IK hip angle and (b) shank within 1° of hip − knee (forward positive) `[none]`; (c) sole within 2° of horizontal at all three targets `[none]` (proposal: a level sole is the IK's stated intent; a sole error that grows with the hip angle, about 2 x hip, confirms the formula bug, a constant error is a zero offset); both legs move the same way in the sagittal plane (if the shared command moves the right leg the opposite way, a per-side sign is missing); the knee bends forward at x = +5 mm as at x = −5 mm (the `side` term in `solveLegIK` selects the backward-knee solution for x >= 0: a second finding).
+- **Record:** section 3 row B25; then `sim/mujoco/README.md` (firmware finding) and the `firmware/src/main.cpp` owner. Proposed fix if confirmed (not applied): `ankle_rad = hip_rad - knee_rad` in this frame (equivalently `-(hip_rad + (-knee_rad))`), per-joint sign and zero constants for each servo, and no `side` flip of the knee solution.
+
 ## 3. Results (blank until measured)
 
 | Procedure | Date | Who | Measured | Pass or fail | Notes |
@@ -252,3 +261,4 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B22 | | | | | |
 | B23 | | | | | |
 | B24 | | | | | |
+| B25 | | | | | |
