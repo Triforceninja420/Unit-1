@@ -1,6 +1,6 @@
 # CURRENT_LIMIT_STUDY.md — Firmware battery-current limit: peak-load study
 
-**Status: study only. Recommendation needs Craig's OK. No firmware was changed.** Jade, 2026-12-09, for Craig's 10:40 PM PT request: before signing off on the proposed 100 A battery-side limit, check the peak loads at every size, whether 100 A is enough or should be higher, and the trade-off against the 125 A main fuse.
+**Status: Craig approved option D (two-level limit) on 2026-12-09 at 11:00 PM PT; the specification is in `docs/SYSTEMS_SPEC.md` section 11 and `firmware/NOTES.md`, bench test B27. Written as a study whose recommendation needed Craig's OK. No firmware was changed.** Jade, 2026-12-09, for Craig's 10:40 PM PT request: before signing off on the proposed 100 A battery-side limit, check the peak loads at every size, whether 100 A is enough or should be higher, and the trade-off against the 125 A main fuse.
 
 All currents below are **estimates** from datasheet stall currents and load fractions, not measurements. They come from `python bom/current_study.py`; `test/test_current_study.py` fails if the generated block differs from the script.
 
@@ -80,7 +80,7 @@ Static limit options (sum of per-servo limits, battery side). "Uniform" scales e
 | C. Static 115 A | uniform 98 % (1.47×), or 6 V first with 94 % | almost no torque cost | 92 % of the fuse; close to no limit at all |
 | **D. Two-level (recommended)** | per-servo limits left at stall; the firmware sums the measured currents and allows up to the bound for ≤ 2 s, with a sustained limit of 100 A (about 1,200 W) on a 10 s average; when over, it scales the 6 V servos first, then the arms, the legs last | full torque in every case (the real peaks of 70–75 A never touch it); sustained current at 80 % of the fuse; protects the unverified Rapid pack; carries to 6S if set in watts | more firmware; it needs current readings. Dynamixel Present Current exists, but whether the STS servos report current is unverified (B20), so the STS share may have to be estimated from load and PWM; bench validation needed |
 
-## Recommendation (needs Craig's OK)
+## Recommendation (needs Craig's OK; approved by Craig 2026-12-09 11:00 PM PT)
 
 **Option D: two-level limit.** Sustained 100 A battery side (about 1,200 W) on a 10 s average. Short peaks up to the 117.2 A all-stall bound for at most 2 s. No static per-servo cut. Throttle order when over: 6 V servos, then arms, then legs. Reasons:
 

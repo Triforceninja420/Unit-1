@@ -31,3 +31,13 @@ def test_uniform_100_breaks_bend_margin():
 def test_doc_says_needs_ok_and_no_firmware_change():
     txt = open(os.path.join(ROOT, "docs", "CURRENT_LIMIT_STUDY.md"), encoding="utf-8").read()
     assert "needs Craig's OK" in txt and "No firmware was changed" in txt
+
+
+def test_two_level_limit_specified():
+    spec = open(os.path.join(ROOT, "docs", "SYSTEMS_SPEC.md"), encoding="utf-8").read()
+    notes = open(os.path.join(ROOT, "firmware", "NOTES.md"), encoding="utf-8").read()
+    bench = open(os.path.join(ROOT, "docs", "BENCH_PROCEDURES.md"), encoding="utf-8").read()
+    assert "Firmware current limit: two-level (Craig-decided 2026-12-09, 11:00 PM PT" in spec
+    for needle in ("10 s window", "2 s", "50 %", "30 %", "70 %", "85 %", "90 A", "137.5 A"):
+        assert needle in spec, needle
+    assert "## Two-level battery current limit" in notes and "### B27." in bench
