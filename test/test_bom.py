@@ -75,7 +75,7 @@ def test_builders_guide_sequence_and_sections():
              "Gate 4 \u2014 servo IDs", "Gate 5 \u2014 first motion at limited torque", "Gate 6 \u2014 docking test", "Gate 7 \u2014 skin last"]
     pos = [g.index(o) for o in order]
     assert pos == sorted(pos)
-    for needle in ("MX(2.0)", "11.5 V", "6.0 V", "## 9. Open decisions", "### Knee: XM540-W270-T",
+    for needle in ("MX(2.0)", "11.5 V", "6.0 V", "## 9. Open decisions", "### Knee: XH540-W150-T",
                    "### Dynamixel lead time and stock risk", "### Remaining flagged items", "docs/FAB_GUIDE.md",
                    "What to order first"):
         assert needle in g, needle

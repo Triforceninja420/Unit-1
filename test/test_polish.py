@@ -79,7 +79,7 @@ def test_power_architecture_consistent():
             v12 += bound
         elif l.startswith("| 6 V "):
             v6 += bound
-    assert abs(v12 - 68.2) < 0.05 and abs(v6 - 67.5) < 0.05
+    assert abs(v12 - 69.2) < 0.05 and abs(v6 - 67.5) < 0.05
     assert "11.96 V" in sec and "nothing is paralleled" in sec
 
 
@@ -117,14 +117,15 @@ def test_servo_id_map_complete_and_unique():
     for ids, servo, line in rows:
         count[line] = count.get(line, 0) + len(ids)
         if line == "Dynamixel":
-            assert servo in ("MX-64AT", "XM540-W270-T", "XM430-W350-T")
+            assert servo in ("MX-64AT", "XM540-W270-T", "XH540-W150-T", "XM430-W350-T")
         else:
             assert servo in ("STS3250", "STS3215", "STS3032")
     assert count == {"Dynamixel": 14, "STS A": 14, "STS B": 43}
     mx = sum(len(i) for i, s, _ in rows if s == "MX-64AT")
     x5 = sum(len(i) for i, s, _ in rows if s == "XM540-W270-T")
     x4 = sum(len(i) for i, s, _ in rows if s == "XM430-W350-T")
-    assert (mx, x5, x4) == (6, 4, 4)
+    xh = sum(len(i) for i, s, _ in rows if s == "XH540-W150-T")
+    assert (mx, x5, xh, x4) == (6, 2, 2, 4)
 
 
 def test_assigned_pins_are_distinct_and_avoid_reserved():

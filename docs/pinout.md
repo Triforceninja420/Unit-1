@@ -66,12 +66,12 @@ IDs are unique across all 71 servos, so a mislabeled servo cannot alias another 
 | 1 | Left hip yaw | XM430-W350-T | Dynamixel |
 | 2 | Left hip roll | XM540-W270-T | Dynamixel |
 | 3 | Left hip pitch | MX-64AT | Dynamixel |
-| 4 | Left knee | XM540-W270-T | Dynamixel |
+| 4 | Left knee | XH540-W150-T | Dynamixel |
 | 5, 6 | Left ankle pitch, ankle roll | STS3250 | STS A |
 | 7 | Right hip yaw | XM430-W350-T | Dynamixel |
 | 8 | Right hip roll | XM540-W270-T | Dynamixel |
 | 9 | Right hip pitch | MX-64AT | Dynamixel |
-| 10 | Right knee | XM540-W270-T | Dynamixel |
+| 10 | Right knee | XH540-W150-T | Dynamixel |
 | 11, 12 | Right ankle pitch, ankle roll | STS3250 | STS A |
 | 13–17 | Left toes: big toe, then the four lesser toes medial to lateral | STS3032 | STS A |
 | 18–22 | Right toes, same order | STS3032 | STS A |
@@ -90,7 +90,7 @@ IDs are unique across all 71 servos, so a mislabeled servo cannot alias another 
 | 70 | Jaw | STS3032 | STS B |
 | 71 | Neck tilt | STS3215 | STS B |
 
-Totals: Dynamixel line 14 (IDs 1–4, 7–10, 54–56, 61–63: 6 MX-64AT + 4 XM540-W270-T + 4 XM430-W350-T, servo choice Craig-decided 2026-12-09; the IDs did not change); STS A 14 and STS B 43 (57 Feetech servos). The STS split is the one recommended in `docs/SCALE.md` (channel and wiring budget): A is legs and toes (4 ankles + 10 toes, 106 bytes = 1.1 ms per SYNC WRITE at 1 Mbps), B is arms, hands, head and face (43 servos, 309 bytes = 3.1 ms; estimates). A uses the pins `config.h` already defines, so the V0.8 bus stays as the leg bus. The Dynamixel line carries only data; its power is the 12 V branches.
+Totals: Dynamixel line 14 (IDs 1–4, 7–10, 54–56, 61–63: 6 MX-64AT + 2 XM540-W270-T (hip roll) + 2 XH540-W150-T (knees) + 4 XM430-W350-T, servo choice Craig-decided 2026-12-09; the IDs did not change); STS A 14 and STS B 43 (57 Feetech servos). The STS split is the one recommended in `docs/SCALE.md` (channel and wiring budget): A is legs and toes (4 ankles + 10 toes, 106 bytes = 1.1 ms per SYNC WRITE at 1 Mbps), B is arms, hands, head and face (43 servos, 309 bytes = 3.1 ms; estimates). A uses the pins `config.h` already defines, so the V0.8 bus stays as the leg bus. The Dynamixel line carries only data; its power is the 12 V branches.
 
 Protocol locks: STS lines use Feetech / Waveshare STS-style writes to goal position register 0x2A, 4096 counts / rev, center 2048. Dynamixel line: Protocol 2.0 for every servo (the MX-64AT is flashed to MX(2.0) firmware, Craig-approved; the XM540-W270-T and XM430-W350-T are Protocol 2.0 natively). Topology: a star from one passive TTL hub (ROBOTIS 3P Extension PCB), one spur per limb plus the controller; DATA and GND only through the hub, no VDD between spurs (Craig-approved 2026-12-09; `docs/SYSTEMS_SPEC.md` section 10). Baud rate on the Dynamixel line: **1,000,000 bps** (Jade's call, `docs/DECISIONS.md`, for review), the same rate as the STS buses; it is value 3 in the X-series Baud Rate (8) table (ROBOTIS e-Manual), and the same index must be confirmed for the MX(2.0) firmware at gate 4. The Dynamixel data line is 5 V logic (ROBOTIS e-Manual X-series specification: "TTL Multidrop Bus (5V Logic)").
 
