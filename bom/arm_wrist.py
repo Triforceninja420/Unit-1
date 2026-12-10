@@ -5,6 +5,10 @@ section, link length), docs/SCALE.md (forearm holds only the roll servo and the 
     python bom/arm_wrist.py            print the block
     python bom/arm_wrist.py --write    splice it into docs/ARM_WRIST.md
     python bom/arm_wrist.py --check    exit 1 if the doc block is stale
+
+Craig approved the longer forearm at 2:53 AM PT 2026-12-10 (docs/OPEN_FLAGS.md D4 option 1): the 150 deg elbow and the 110 s mm upper arm stay, the forearm
+link grows to the length that holds the three servos (forearm_link(), drawn in cad/forearm.scad). row() still describes the link that is in
+docs/joint_stops_<size>.json (110 s mm, the joint-stop layout and the sim's limb frame for the legs and the upper arm), which is the "before" of this change.
 """
 import json
 import os
@@ -53,6 +57,69 @@ def row(n):
     return out
 
 
+def forearm_link(n):
+    """Forearm link, elbow pivot to wrist axis, mm: the elbow setback (skin-on, the 150 deg tongue) plus the three-servo stack. Exactly the
+    smallest link that holds the stack; the wrist hinge, deviation clevis and conduit are not drawn, so there is no further margin."""
+    r = row(n)
+    return r["Lreq3"]
+
+
+def forearm(n):
+    """Before / after numbers of the lengthened forearm (mm unless stated)."""
+    r = row(n)
+    fl = forearm_link(n)
+    free = fl - r["ss"]
+    return dict(n=n, old=r["L"], new=fl, grow=fl - r["L"], grow_pct=100.0 * (fl - r["L"]) / r["L"], free=free, short=r["need3"] - free,
+                reach_old=2 * r["L"], reach_new=r["L"] + fl, bw=r["bw"], bd=r["bd"], skin=r["skin"], wall_k=r["wall"] / WALL_MM)
+
+
+# Static torque at S with the arm held horizontal (docs/SCALE.md "Torque margins", base size; ESTIMATES, S only: that table is the base-size one).
+# Masses in g and positions in cm along the arm from the shoulder axis as that table states them (upper arm with the elbow servo 104 g, forearm
+# structure + roll servo 69 g, two wrist servos 40 g, hand 53 g with its centre 5.3 cm beyond the wrist (fitted to the table's 4.7 kg.cm, Jade's call), sheaths 51 g
+# over the whole arm). The extra forearm adds printed bar at the budget's own rate and sheath at 5.2 g/m x 30 (one arm).
+SCALE_TBL = dict(upper=104.0, fore=69.0, wrist=40.0, hand=53.0, sheath=51.0, carried_kgcm=0.58, hand_com=5.3, link_cm=11.0,
+                 sh_rated=12.2, sh_margin_doc=2.3, el_rated=4.0, el_margin_doc=2.2)
+FORE_G_PER_MM = 40.53 * 1.20 / 110.0      # g per mm of forearm bar at S: the budget's 40.53 cm3 per forearm (sim/budget.py) x 1.20 g/cm3 over 110 mm
+SHEATH_G_PER_MM_ARM = 30 * 5.2 / 1000.0   # 30 PTFE sheaths per arm at 5.2 g/m (docs/SCALE.md)
+
+
+def torque_s(fore_link_mm):
+    """(shoulder pitch kg.cm incl. the carried servos, elbow kg.cm) at S with the forearm link given (110 mm = the SCALE.md table)."""
+    T = SCALE_TBL
+    Lu, Lf = T["link_cm"], fore_link_mm / 10.0
+    d = (fore_link_mm - 110.0)
+    fore = T["fore"] + FORE_G_PER_MM * d
+    sheath = T["sheath"] + SHEATH_G_PER_MM_ARM * d
+    sh = (T["upper"] * Lu / 2 + fore * (Lu + Lf / 2) + T["wrist"] * (Lu + Lf) + T["hand"] * (Lu + Lf + T["hand_com"]) + sheath * (Lu + Lf) / 2) / 1000.0
+    el = (fore * Lf / 2 + T["wrist"] * Lf + T["hand"] * (Lf + T["hand_com"])) / 1000.0
+    return sh + T["carried_kgcm"], el
+
+
+def torque_margins_s():
+    T = SCALE_TBL
+    s0, e0 = torque_s(110.0)
+    s1, e1 = torque_s(forearm_link("S"))
+    return dict(sh_old=s0, sh_new=s1, el_old=e0, el_new=e1, sh_margin=T["sh_rated"] / s1, el_margin=T["el_rated"] / e1,
+                sh_margin_model_old=T["sh_rated"] / s0, el_margin_model_old=T["el_rated"] / e0)
+
+
+def mass_extra_g(n):
+    """Extra mass of the lengthened forearms per robot (both arms), g: (printed bar, skin, sheaths, total). ESTIMATES, one value (no range).
+    Printed bar at the budget's own rate (sim/variants.py prints 40.53 cm3 x the femur ratio per forearm at 110 s mm, 1.20 g/cm3), skin over the added
+    length at the size's skin class average thickness, sheaths 60 x 5.2 g/m over the added length (docs/SCALE.md). Servos are already in the budget."""
+    f = forearm(n)
+    sys.path.insert(0, os.path.join(HERE, "..", "sim"))
+    import variants as V   # sim/variants.py, read only (imported lazily so the generator for the rest of the block needs nothing from sim/)
+    v = V.VARIANTS[n]
+    vol_per_mm = 40.53 * (v["femur_cm3"] / V.BASE_FEMUR) / f["old"]            # cm3 per mm, per forearm
+    printed = 2 * vol_per_mm * f["grow"] * 1.20
+    thk = V.SKIN_CLASSES[v["skin"]]
+    perim = 2 * (f["bw"] + f["bd"]) + 8 * f["skin"]                              # skin-on outline, mm
+    skin = 2 * perim * f["grow"] * thk / 1000.0 * V.SKIN_DENSITY
+    sheath = 60 * 5.2 / 1000.0 * f["grow"]
+    return printed, skin, sheath, printed + skin + sheath
+
+
 def report():
     R = [row(n) for n in SIZES]
     L = [BEGIN, ""]
@@ -77,6 +144,25 @@ def report():
     w("| :--- | ---: | ---: | ---: |")
     for r in R:
         w(f"| {r['n']} | {r['ks']:.2f} | {r['free_ks']:.2f} | {r['short3_ks']:+.1f} |")
+    w("")
+    w("**After Craig's decision (2:53 AM PT 2026-12-10, longer forearm, 150° elbow kept).** The forearm link (elbow pivot to wrist axis) is the elbow setback plus the three-servo stack; the upper arm stays 110 s. `cad/forearm.scad` draws the straight section at these lengths.")
+    w("")
+    w("| Size | Old forearm link | New forearm link | Growth | Straight section after the tongue | Three servos short by | Shoulder to wrist axis: old → new |")
+    w("| :--- | ---: | ---: | ---: | ---: | ---: | :--- |")
+    for n in SIZES:
+        f = forearm(n)
+        w(f"| {n} | {f['old']:.2f} | {f['new']:.2f} | +{f['grow']:.2f} (+{f['grow_pct']:.1f} %) | {f['free']:.2f} | {f['short']:+.1f} | {f['reach_old']:.2f} → {f['reach_new']:.2f} |")
+    w("")
+    w("Mass added by the longer forearms per robot, both arms (g, ESTIMATES; one value, no range; `bom/mass_budget.py` carries it as ladder step 10a): printed bar at the budget's rate, skin over the added length at the size's skin class, sheaths over the added length. Servos are already counted.")
+    w("")
+    w("| Size | Printed bar | Skin | Sheaths | Total |")
+    w("| :--- | ---: | ---: | ---: | ---: |")
+    for n in SIZES:
+        pr, sk, sh, tot = mass_extra_g(n)
+        w(f"| {n} | {pr:.1f} | {sk:.1f} | {sh:.1f} | {tot:.1f} |")
+    m = torque_margins_s()
+    w("")
+    w(f"Arm torque at S, arm horizontal (ESTIMATE; the base-size model of `docs/SCALE.md`, S only): shoulder pitch {m['sh_old']:.2f} → {m['sh_new']:.2f} kg·cm (rated 12.2, margin {m['sh_margin_model_old']:.2f}× → {m['sh_margin']:.2f}×; the SCALE.md table says 2.3× for the old arm), elbow {m['el_old']:.2f} → {m['el_new']:.2f} kg·cm (rated 4.0, margin {m['el_margin_model_old']:.2f}× → {m['el_margin']:.2f}×; the table says 2.2×).")
     w("")
     w(END)
     return "\n".join(L)

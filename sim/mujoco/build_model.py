@@ -40,6 +40,8 @@ import variants as V  # noqa: E402
 import servos as SV  # noqa: E402
 import sim_mass as SM  # noqa: E402  (the sim's mass: bom/mass_budget.py final() + the AK45-10 knee block)
 import size_ladder as SL  # noqa: E402
+sys.path.insert(0, os.path.join(REPO, "bom"))
+import arm_wrist as AW  # noqa: E402  (forearm link per size)
 from servos import SERVOS  # noqa: E402
 
 SL.register(V)      # HD-S and HD-M (proposal rows, sim only; sim/variants.py is not edited)
@@ -211,6 +213,7 @@ STAGE_BACKLASH_DEG = SV.STAGE_BACKLASH_DEG   # ESTIMATE until the stage doc
 TOE_TENDON = dict(anchor="foot", anchor_mm_above_ankle=None, r_ankle_mm=0.0, series_k_n_per_mm=0.0, share=0.0)
 ANKLE = "ideal"   # ideal: STS3250 without inertia / backlash (steps 1-2); stock: + rotor inertia and 0.5 deg backlash; geared: STS3250 + 2.5:1 stage
 AK45_MASS = True   # AK45-10 knee block mass and the rear pod placed explicitly, total = sim/sim_mass.py total_kg (False: the previous bom/mass_budget.py final() only)
+FOREARM_LONG = True   # Craig 2026-12-10 2:53 AM PT: forearm lengthened to hold the three STS3032 (bom/arm_wrist.py forearm_link(), cad/forearm.scad); False: the old 110 s forearm
 KNEE_SERVO = "AK45-10"   # Craig 2026-12-09 11:37 PM PT: AK45-10 V3.0 knees at all sizes (XH540-W150-T before); --knee-servo overrides
 
 
@@ -352,8 +355,9 @@ def build(size, mass_case):
                  -(ROM["sh_ir"] if sg > 0 else ROM["sh_er"]), (ROM["sh_er"] if sg > 0 else ROM["sh_ir"]), "XM430-W350-T", "shoulder_yaw"))
         # shoulder yaw about +z: on the left arm + turns the forearm outward (external rotation), on the right inward;
         # the range was the same on both sides, so the left was mirrored (joint-stops job flag; fixed step 5)
+        FL = AW.forearm_link(size) if FOREARM_LONG else L          # forearm link, elbow pivot to wrist axis, mm (the upper arm stays L)
         fa = add(f"{side}_forearm", (0, 0, -L), ua, J(f"{side}_elbow", (0, 1, 0), -ROM["elbow_flex"], 0, "STS3215", "elbow"))
-        wa = add(f"{side}_wrist_a", (0, 0, -L), fa, J(f"{side}_forearm_roll", (0, 0, 1), -ROM["pron"], ROM["sup"], "STS3032", "forearm_roll"))
+        wa = add(f"{side}_wrist_a", (0, 0, -FL), fa, J(f"{side}_forearm_roll", (0, 0, 1), -ROM["pron"], ROM["sup"], "STS3032", "forearm_roll"))
         wb = add(f"{side}_wrist_b", (0, 0, 0), wa, J(f"{side}_wrist_flex", (0, 1, 0), -ROM["wrist_flex"], ROM["wrist_ext"], "STS3032", "wrist_flex"))
         hd = add(f"{side}_hand", (0, 0, 0), wb, J(f"{side}_wrist_dev", (1, 0, 0), -ROM["radial"] if sg < 0 else -ROM["ulnar"],
                  ROM["ulnar"] if sg < 0 else ROM["radial"], "STS3032", "wrist_dev"))
@@ -368,8 +372,8 @@ def build(size, mass_case):
         ft.env, ft.env_c = (rear, foot_w, ankle_h), (rear / 2 - ankle_x_from_heel, 0, -ankle_h / 2)
         ua.col = [dict(type="box", size=(bar_d / 2, bar_w / 2, L / 2), pos=(0, 0, -L / 2))]
         ua.env, ua.env_c = (bar_d, bar_w, L), (0, 0, -L / 2)
-        fa.col = [dict(type="box", size=(bar_d / 2, bar_w / 2, L / 2), pos=(0, 0, -L / 2))]
-        fa.env, fa.env_c = (bar_d, bar_w, L), (0, 0, -L / 2)
+        fa.col = [dict(type="box", size=(bar_d / 2, bar_w / 2, FL / 2), pos=(0, 0, -FL / 2))]
+        fa.env, fa.env_c = (bar_d, bar_w, FL), (0, 0, -FL / 2)
         hd.col = [dict(type="box", size=(hand_t / 2, hand_w / 2, hand_l / 2), pos=(0, 0, -hand_l / 2))]
         hd.env, hd.env_c = (hand_t, hand_w, hand_l), (0, 0, -hand_l / 2)
         # printed structure
@@ -377,7 +381,7 @@ def build(size, mass_case):
         th.struct_g = v["femur_cm3"] * B.RESIN
         sk.struct_g = 40.53 * fr * B.RESIN
         ua.struct_g = 40.53 * fr * B.RESIN
-        fa.struct_g = 40.53 * fr * B.RESIN
+        fa.struct_g = 40.53 * fr * B.RESIN * FL / L                  # printed bar at the budget's rate per mm (bom/arm_wrist.py mass_extra_g); skin and sheaths over the added length stay in the budget reconciliation
         ft.struct_g = 10.78 * s ** 3 * B.RESIN                       # forefoot (toes are their own body, one lumped MTP joint per foot)
         hd.struct_g = (19.13 + 27.26) * s ** 3 * B.RESIN              # palm + fingers (lumped)
         for b in (hy, hr, sp, sr):

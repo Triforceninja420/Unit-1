@@ -1,10 +1,10 @@
 # ARM_WRIST.md — forearm and wrist fit against the joint-stop numbers (checklist item 40)
 
-Status: fit analysis, 2026-12-10. **Nothing is built or measured; the forearm and wrist are not drawn in `cad/` and this document does not draw them.** The reason is the result below: with the joint-stop numbers on main, the forearm as specified cannot hold its three servos. Numbers: `bom/arm_wrist.py` (generated block below; `--check` is in the tests). Inputs on main: `docs/joint_stops_<size>.json` (elbow and wrist setbacks, bar section, link length; `docs/JOINT_STOPS.md` section 3.2), `docs/SCALE.md` (the forearm holds only the forearm-roll servo and the two wrist servos, 3 × STS3032 = 24 cm³, plus a tendon conduit; link 110 s mm), the STS3032 size (23.2 × 12.1 × 28.5 mm, Feetech spec in `docs/SCALE.md`), `docs/HANDS.md` and `cad/palm.scad` (30 Bowden sheaths per hand end in a seat on the flat wrist face).
+Status: fit analysis 2026-12-10, resolved by **Craig's decision at 2:53 AM PT 2026-12-10 ("do all the bracket fixes", option 1 of section 3): lengthen the forearm and keep the 150° elbow.** The forearm link grows to the new lengths in section 2 (S 146.25, HD-S 154.75, M 153.75, HD-M 162.25, L 161.25, HD 166.00 mm; the 110 s upper arm and the joint-stop numbers are unchanged). **Nothing is built or measured.** `cad/forearm.scad` now draws the straight section that holds the three servos (hollow bar, three pockets, ribs); the elbow tongue, wrist hinge, deviation clevis and tendon conduit are still not drawn. The analysis below is kept as the "before": with the joint-stop numbers on main, the forearm at the old 110 s link cannot hold its three servos. Numbers: `bom/arm_wrist.py` (generated block below; `--check` is in the tests). Inputs on main: `docs/joint_stops_<size>.json` (elbow and wrist setbacks, bar section, link length; `docs/JOINT_STOPS.md` section 3.2), `docs/SCALE.md` (the forearm holds only the forearm-roll servo and the two wrist servos, 3 × STS3032 = 24 cm³, plus a tendon conduit; link 110 s mm), the STS3032 size (23.2 × 12.1 × 28.5 mm, Feetech spec in `docs/SCALE.md`), `docs/HANDS.md` and `cad/palm.scad` (30 Bowden sheaths per hand end in a seat on the flat wrist face).
 
-## 1. Result
+## 1. Result (before the decision)
 
-**The forearm is too short for its servos at every size.** After the elbow tongue that lets the elbow reach 150° (JOINT_STOPS: the forearm's full section starts 51.0–65.75 mm bare, 56.75–76.5 mm skin-on, from the elbow pivot), the straight section left is 53.0–71.3 mm skin-on. Three STS3032 in line need 89.5 mm: short by 18.2 to 36.5 mm. Even the two wrist servos alone (60.0 mm) do not fit at S and HD-S (short 6.8 and 7.0 mm); they fit at M, HD-M, L and HD. The servo cross-section is not the problem: it fits across the bar at all six sizes (table below, first column of results).
+**The forearm at the old link length is too short for its servos at every size.** After the elbow tongue that lets the elbow reach 150° (JOINT_STOPS: the forearm's full section starts 51.0–65.75 mm bare, 56.75–76.5 mm skin-on, from the elbow pivot), the straight section left is 53.0–71.3 mm skin-on. Three STS3032 in line need 89.5 mm: short by 18.2 to 36.5 mm. Even the two wrist servos alone (60.0 mm) do not fit at S and HD-S (short 6.8 and 7.0 mm); they fit at M, HD-M, L and HD. The servo cross-section is not the problem: it fits across the bar at all six sizes (table below, first column of results).
 
 Not counted yet, so the real shortfall is larger: the wrist hinge hardware itself, the clevis for the deviation axis, the tendon conduit, and the wrist-face setback (the palm's flat face must stand 18.0–24.5 mm skin-on beyond the flexion axis and 20.25–27.25 mm beyond the deviation axis, JOINT_STOPS 3.2).
 
@@ -45,6 +45,30 @@ With the knee-style elbow tongue instead (elbow stops at about 134–137° skin-
 | L | 40.95 | 102.05 | -12.5 |
 | HD | 40.95 | 102.05 | -12.5 |
 
+**After Craig's decision (2:53 AM PT 2026-12-10, longer forearm, 150° elbow kept).** The forearm link (elbow pivot to wrist axis) is the elbow setback plus the three-servo stack; the upper arm stays 110 s. `cad/forearm.scad` draws the straight section at these lengths.
+
+| Size | Old forearm link | New forearm link | Growth | Straight section after the tongue | Three servos short by | Shoulder to wrist axis: old → new |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| S | 110.00 | 146.25 | +36.25 (+33.0 %) | 89.50 | +0.0 | 220.00 → 256.25 |
+| HD-S | 118.25 | 154.75 | +36.50 (+30.9 %) | 89.50 | +0.0 | 236.50 → 273.00 |
+| M | 126.50 | 153.75 | +27.25 (+21.5 %) | 89.50 | +0.0 | 253.00 → 280.25 |
+| HD-M | 134.75 | 162.25 | +27.50 (+20.4 %) | 89.50 | +0.0 | 269.50 → 297.00 |
+| L | 143.00 | 161.25 | +18.25 (+12.8 %) | 89.50 | +0.0 | 286.00 → 304.25 |
+| HD | 143.00 | 166.00 | +23.00 (+16.1 %) | 89.50 | +0.0 | 286.00 → 309.00 |
+
+Mass added by the longer forearms per robot, both arms (g, ESTIMATES; one value, no range; `bom/mass_budget.py` carries it as ladder step 10a): printed bar at the budget's rate, skin over the added length at the size's skin class, sheaths over the added length. Servos are already counted.
+
+| Size | Printed bar | Skin | Sheaths | Total |
+| :--- | ---: | ---: | ---: | ---: |
+| S | 32.1 | 34.3 | 11.3 | 77.7 |
+| HD-S | 65.7 | 60.1 | 11.4 | 137.2 |
+| M | 35.7 | 28.9 | 8.5 | 73.1 |
+| HD-M | 64.8 | 50.0 | 8.6 | 123.3 |
+| L | 31.4 | 21.5 | 5.7 | 58.6 |
+| HD | 60.6 | 43.8 | 7.2 | 111.5 |
+
+Arm torque at S, arm horizontal (ESTIMATE; the base-size model of `docs/SCALE.md`, S only): shoulder pitch 5.18 → 6.10 kg·cm (rated 12.2, margin 2.36× → 2.00×; the SCALE.md table says 2.3× for the old arm), elbow 1.68 → 2.26 kg·cm (rated 4.0, margin 2.38× → 1.77×; the table says 2.2×).
+
 <!-- arm_wrist.py END -->
 
 Interpretation (ESTIMATE): the link length is the pivot-to-wrist-axis distance, the tongue is the first "setback" mm of the forearm, and the servos stand in line along the straight section with 1 mm between them. If the roll servo can sit in the tongue itself, three servos need less than 89.5 mm of straight section; the tongue's width is not drawn, so that cannot be checked yet. Do not read the "link growth" column as a design: it is how much longer the link would have to be with the other numbers fixed.
@@ -56,14 +80,34 @@ Interpretation (ESTIMATE): the link length is the pivot-to-wrist-axis distance, 
 3. **Shorter elbow tongue** (accept an elbow limit of about 134–137° skin-on instead of 150°, `docs/JOINT_STOPS.md` question 4). It keeps the 110 s link. Three servos then fit at M, HD-M, L and HD but are still short at S and HD-S (last table). It changes a joint-stop decision the repo treats as approved, so it is not applied.
 4. **Wider bar so two servos sit side by side.** Two 12.1 mm servos across need 24.2 mm, which the inner width allows at every size, but the servo's 23.2 mm depth then exceeds the inner depth at S, HD-S, M, HD-M and HD (17.6–22.6 mm); only L (24.6 mm) fits. Not a general answer.
 
-**Conservative option, needs Craig's OK:** keep the 110 s link and the 150° elbow, leave the forearm undrawn, and treat option 1 (a longer forearm, +13 to +33 %) as the likely answer at S and HD-S, where nothing else closes the gap. Nothing is applied, so every approved spec stays as it is.
+**Decision (Craig, 2:53 AM PT 2026-12-10): option 1.** Longer forearm, 150° elbow kept, upper arm and legs unchanged. The exact lengths are the "after" table in section 2 (the "Link L that fits them" column, rounded to 0.25 mm: they are the elbow setback plus 89.5 mm, with no margin beyond the 1 mm rib and end wall of the stack). Effects (all ESTIMATES, from `bom/arm_wrist.py` and a scratch sim run, see `docs/DECISIONS.md`): the arm gets 18–37 mm longer at the wrist axis, each size's mass rises by the "mass added" table in section 2, the S shoulder-pitch and elbow torque margins fall to about 2.0× and 1.8× (S only, base-size model), and in the sim the standing arm swing is unchanged (peak-to-peak −0.2 to −0.6°) while the forward reach loses one 5° lean step at S and HD.
 
 ## 4. Open items
 
-**Needs Craig's OK:** which of options 1 to 3 (or another). Until then the forearm and wrist stay undrawn, `docs/BUILDERS_GUIDE.md` keeps its "not everything is drawn" note, and the 30 hand sheaths have no routed path past the wrist.
+**Closed:** which option (Craig, 2:53 AM PT: option 1, longer forearm).
 
-**Jade's calls for Craig's review:** I did not change any joint-stop number, any servo or any link length; the bar wall is 2.0 mm × wall_k (the pelvis wall); the 1 mm servo spacing is an estimate.
+**Still open (nothing here needs Craig except where stated):**
+- The mass of the longer forearms is **not yet in `bom/mass_budget.py` `final()` or the generated blocks that quote it** (`docs/SYSTEMS_SPEC.md` section 12, `docs/SIM_MASS.md`, `docs/MASS_GAPS.md`, the masses quoted in `docs/SPEC_SHEET.md` and `docs/SIZE_LADDER_PROPOSAL.md`, `sim/mujoco/mass_com.json`): folding it in moves every one of those by +0.06 to +0.14 kg and breaks seven tests owned by the mass and sim jobs, so it was left to them. The headroom to the 27.2 kg cap at the high end is 9.2 kg or more at every size, so the cap is not in question. The sim model (`sim/mujoco/build_model.py`, `FOREARM_LONG`) already carries the longer forearm and its printed mass; the total stays the budget total (skin and sheath mass over the added length stay inside the budget reconciliation).
+- Elbow tongue, wrist hinge, deviation clevis, tendon conduit and the servo insertion path (side cover or end plate) are not drawn. The servo screw bosses need the Feetech drawing (for the fabricator).
+- The forearm is not yet in `docs/PRINT_MANIFEST.md` (re-measuring it takes a print-manifest run, `tools/print_manifest.py --write`).
+- `docs/SCALE.md` still states the 110 mm forearm and its torque-margin table (base size, old arm); this document carries the new S numbers.
 
-**Stale or inconsistent (for the owning jobs):** `docs/SCALE.md` line "3 servos of 28.5 mm do not [fit in the human-proportion 66 mm]" kept the forearm at 110 mm without checking the elbow tongue; this analysis supersedes that reasoning. `cad/palm.scad` still says the wrist is not drawn.
+**Jade's calls for Craig's review:** the new links are exactly the minimum that holds the stack (no margin for the wrist hinge hardware; if the hinge needs room the link grows by that amount); the mass uses the budget's own printed rate (0.368 cm³ per mm at S), which is higher than the drawn bar's 0.22 cm³ per mm, so it is conservative; skin over the added length at the size's class average thickness; the 1 mm servo spacing is an estimate; I did not change any joint-stop number, any servo or the upper arm.
 
-**For the fabricator:** nothing to order. The Feetech STS3032 horn and case drawings are needed to place the servo screw bosses.
+**For the fabricator:** nothing to order. The Feetech STS3032 horn and case drawings are needed to place the servo screw bosses, and the forearm print orientation and support plan are the fabricator's.
+
+## 5. Effect in the sim (scratch run, ESTIMATES; nothing saved)
+
+`python3 sim/mujoco/forearm_effect.py` builds each size twice (`build_model.FOREARM_LONG` False = the old forearm, True = the new link) and runs `basic_tier.forward_reach` and `basic_tier.arm_swing` (36° commanded, the Froude-scaled frequency, mid mass case, stock ankle, balance controller). Run 2026-12-10 after Craig's 2:53 AM PT decision. The model's total mass is the same in both columns because the sim total is the budget total (the forearm's printed mass rises and the budget reconciliation lump shrinks by the same amount); the shoulder column is the right shoulder-pitch peak torque as a fraction of stall during the swing.
+
+| Size | Reach old → new (mm, at hip lean) | Swing peak-to-peak old → new (deg) | Swing peak velocity old → new (deg/s) | Shoulder pitch peak, fraction of stall, old → new | Model mass (kg) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| S | 41.6 (20°) → 30.0 (15°) | 32.9 → 32.7 | 132 → 135 | 0.518 → 0.590 | 12.723 → 12.723 |
+| HD-S | 35.2 (15°) → 34.2 (15°) | 33.7 → 33.3 | 136 → 139 | 0.608 → 0.672 | 14.169 → 14.169 |
+| M | 35.9 (15°) → 36.7 (15°) | 34.6 → 34.3 | 137 → 139 | 0.621 → 0.666 | 13.879 → 13.879 |
+| HD-M | 40.1 (15°) → 40.6 (15°) | 35.1 → 34.6 | 141 → 143 | 0.655 → 0.784 | 15.935 → 15.935 |
+| L | 43.7 (15°) → 44.0 (15°) | 35.8 → 35.6 | 142 → 143 | 0.649 → 0.733 | 15.440 → 15.440 |
+| HD | 45.0 (15°) → 30.5 (10°) | 35.6 → 35.2 | 143 → 144 | 0.738 → 0.844 | 16.660 → 16.660 |
+
+Reading it: the arm swing is essentially unchanged (peak-to-peak −0.2 to −0.6°, peak velocity +1 to +3 deg/s, no falls, tilt about 0.9° both ways), and the shoulder pitch peak load rises by 8 to 29 % of its old value (still below 0.85 of stall at every size). The forward reach moves by less than 1.5 mm at HD-S, M, HD-M and L, but S and HD each lose one 5° lean step (a 41.6 → 30.0 and a 45.0 → 30.5 mm result): the reach is the farthest lean held for 2 s, in 5° steps, so these are step changes of a failing controller, not a smooth effect. Every reach result is far below the Basic bar (0.11–0.14 m, `docs/GEARED_ANKLE_STUDY.md`) before and after, so the longer forearm does not change which Basic tests fail; the walking and balance controller is the blocker. The saved verdict files (`sim/mujoco/basic_verdicts_*.json`, `basic_results*.md`) were **not** regenerated; the sim job owns them and will pick up the longer forearm the next time it re-runs.
+
