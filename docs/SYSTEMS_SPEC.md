@@ -74,8 +74,8 @@ Craig-decided later: 4S or larger; 6 V / 12 V rails with the hips (and, by my pe
 | :--- | :--- | :--- |
 | Pack | **Single 4S1P LiPo brick, 5.0 Ah nominal = 72 Wh** at 3.6 V/cell, in the torso cavity | 4S Craig-decided; capacity Craig-approved (t327u) |
 | Voltage window | 12.0 V (3.0 V/cell) to 16.8 V (4.2 V/cell); nominal 14.4–14.8 V | common LiPo limits; cell datasheet **TBD** |
-| Bucks | 12 V class output, worst case ≤ 12.0 V (XL430 maximum), setpoint **11.5 V nominal** (Craig-approved, t327u); 6.0 V outputs ×2 (6 V-A hand pack, 6 V-B rest); 5 V for the SBC; 3.3 V logic | converter parts **TBD** |
-| Converter cutoff | about 3.125 V/cell (12.5 V pack) for an 11.5 V output with an assumed 1 V dropout | assumption |
+| Converters | **One converter per branch, none in parallel** (Craig-approved, voice call 2026-12-09): 4 × 12 V servo branches trimmed to **11.5 V**, 5 × 6 V servo branches trimmed to 6.0 V, 1 × SBC branch at 12.0 V, plus a 5 V / 3.3 V logic converter; worst-case 12 V-branch output **11.96 V ≤ 12.0 V** (proof in section 11) | stand-in TDK-Lambda i6A4W020A033V, **not selected**; requirement spec in section 11 |
+| Converter cutoff | about 3.125 V/cell (12.5 V pack) for an 11.5 V output; the i6A4W datasheet gives only "Vin > Vo" with a 10 V minimum operating input and no numeric dropout, so the headroom at 12.5 V in and full branch current is a **bench check** (section 11) | assumption |
 | Cell mass | 327–480 g (72 Wh at 220–150 Wh/kg, assumed cell-level range, source **TBD**) | |
 | Pack volume, BMS, connector | **TBD** | |
 
@@ -88,7 +88,7 @@ Craig-decided later: 4S or larger; 6 V / 12 V rails with the hips (and, by my pe
 
 > **Craig's spec:** "BRAIN: Onboard SBC (Jetson Nano class or equivalent). Dual-mode: LOCAL profile locks to Ollama endpoint on home network for privacy/offline; TRAVEL profile opens cloud fallback with automatic failover to whichever answers first. One toggle in companion app switches profiles. Motion controller stays separate from inference so slow inference never stalls a step."
 
-- **SBC:** NVIDIA Jetson Orin Nano module (Jetson Nano class): 28 g, 69.6 × 45 mm, 5 V module input, 7 W / 15 W (8 GB) or 5 W / 10 W (4 GB); the developer kit is 100 × 79 × 21 mm. Carrier, heat sink and their mass **TBD**.
+- **SBC:** NVIDIA Jetson Orin Nano class (Craig: "Jetson Nano class or equivalent"). Stand-in: the Jetson Orin Nano Super Developer Kit (103 × 90.5 × 34.8 mm; datasheet 7–25 W), **not selected**. **Power (Craig-approved, voice call 2026-12-09): the dev kit takes its power at the DC jack, 9–20 V, 4.2 A maximum** (Jetson Orin Nano Developer Kit Carrier Board Specification section 1.2 and Table 5-2 DCJ_IN, quoted by NVIDIA at [forums.developer.nvidia.com](https://forums.developer.nvidia.com/t/power-supply-for-jetson-orin-nano/362326)); it is **not** fed from a 5 V rail. It has its own converter branch trimmed to 12.0 V (11.52–12.46 V worst case, inside 9–20 V), 5 A output fuse. A bare module on a custom carrier needs that carrier's own input spec (module supply 5–20 V per the same thread); carrier, heat sink and their mass **TBD**.
 - **LOCAL profile:** inference requests go only to an Ollama endpoint on the home network; no cloud traffic. Ollama binds 127.0.0.1:11434 by default; a LAN endpoint needs `OLLAMA_HOST=0.0.0.0:11434` on the serving machine and Ollama has no built-in authentication, so the endpoint must be limited to the home network (firewall or authenticating reverse proxy) ([Ollama FAQ](https://github.com/ollama/ollama/blob/main/docs/faq.md)). Behaviour with no endpoint reachable: offline, no fallback (privacy profile).
 - **TRAVEL profile:** cloud fallback enabled, with **automatic failover to whichever answers first** (request sent to the local endpoint, if reachable, and the cloud provider; the first complete answer is used). Cloud provider, timeouts and cancellation of the slower request: **TBD**.
 - **Profile toggle:** one toggle in the **companion app** switches LOCAL / TRAVEL. The app is not in this repo; its platform and the SBC link (Wi-Fi/Bluetooth) are **TBD**. Default at power-up: **Craig-approved (t331u)** LOCAL (privacy-first).
@@ -107,7 +107,7 @@ Craig-decided later: 4S or larger; 6 V / 12 V rails with the hips (and, by my pe
 
 > **Craig's spec:** "EMERGENCY STOP: Physical hardware kill switch on torso cutting all power instantly, independent of firmware and both controller lines."
 
-- **Requirement (Craig, extended to the third line by the parent's brief):** a physical kill switch on the torso cuts **all power** (both servo rails, the SBC 5 V and the 3.3 V logic), instantly, and works **independent of firmware and of all three controller lines** (the two STS bus branches and the Dynamixel data line).
+- **Requirement (Craig, extended to the third line by the parent's brief):** a physical kill switch on the torso cuts **all power** (every converter: the servo branches, the SBC branch and the logic converter), instantly, and works **independent of firmware and of all three controller lines** (the two STS bus branches and the Dynamixel data line).
 - **Implementation (Craig-approved, t331u):** the switch breaks the **battery main feed** upstream of every converter. Either the switch carries the main current itself, or it sits in the coil loop of a normally-open DC contactor that is held closed only through the switch (opening the switch drops the contactor with no firmware involved). Rating: ≥ 100 A continuous DC at ≥ 16.8 V; DC interrupt rating **TBD**; part not selected. No GPIO, MCU, SBC or bus signal is in this path.
 - **Convention (mirrors Craig's DittoBot convention by reference only, no ratings copied):** normally-closed, break-to-open, series; one-way until manually reset; no firmware re-enable.
 - `SERVO_ENABLE` (GPIO 5, `pinout.md`) stays as a *secondary*, firmware-controlled enable. It is not the E-stop. `LOCKS.md` frozen item 5 ("E-stop cuts servo enable") is met a fortiori: cutting the battery feed also removes servo power.
@@ -124,7 +124,7 @@ Craig-decided later: 4S or larger; 6 V / 12 V rails with the hips (and, by my pe
 
 ## 10. Actuator tiers and rails (per-joint log)
 
-Rails: **12 V class** and **6 V**, plus 5 V (SBC) and 3.3 V (logic). All are downstream of the hardware kill switch (section 8).
+Rails: **12 V class** (four branches, 11.5 V), **6 V** (five branches), a 12.0 V SBC branch, and 5 V / 3.3 V logic. All are downstream of the hardware kill switch (section 8). No two converters feed the same load (section 11).
 
 | Joint group | Count | Servo | Rail | Basis | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -148,22 +148,38 @@ Counts: 14 Dynamixel (10 MX-64AT, 4 XL430), 4 C018, 3 STS3215, 50 STS3032 = **71
 - **Continuous torque:** ROBOTIS America gives an estimated rated (continuous) torque of 20 % of stall: MX-64AT 1.2 N·m (12.2 kg·cm), XL430 0.28 N·m (2.9 kg·cm) ([MX-64AT](https://robotis.us/products/dynamixel-mx-64at), [XL430](https://robotis.us/products/dynamixel-xl430-w250-t)).
 - **Bearing load:** MX-64AT radial limit 40 N, axial 20 N (ROBOTIS America). Every Dynamixel leg and shoulder joint gets its own load-bearing pivot; the servo supplies torque only (Craig-approved, t327u). Pivot design: Phase 4.
 
-## 11. Harness, fusing and E-stop current (Craig-approved, t327u)
+## 11. Power architecture, harness, fusing and E-stop current (Craig-approved, t327u; converters, fuses and SBC supply revised by Craig-approved electrical fixes, voice call 2026-12-09)
 
-Ampacity source: the AWG tables at [rftools.io](https://rftools.io/reference/values/awg-wire-gauge/) and [Telewire Technologies](https://www.telewiretech.com/blogs/technical-resources/a-guide-to-awg-american-wire-gauge-for-custom-cable-wire-harness-assemblies), using the conservative **bundled power-transmission** column; main feed from NEC 310.16, 90 °C insulation ([ampacitychart.com](https://ampacitychart.com/free-air-ampacity-chart)). Rule: wire ampacity ≥ fuse ≥ branch stall-current sum.
+Ampacity source: the AWG tables at [rftools.io](https://rftools.io/reference/values/awg-wire-gauge/) and [Telewire Technologies](https://www.telewiretech.com/blogs/technical-resources/a-guide-to-awg-american-wire-gauge-for-custom-cable-wire-harness-assemblies), using the conservative **bundled power-transmission column** (2 AWG 130 A, 4 AWG 60 A, 6 AWG 37 A, 8 AWG 24 A, 10 AWG 15 A, 12 AWG 9.3 A).
 
-| Segment | Stall current | Wire | Ampacity | Fuse |
-| :--- | :--- | :--- | :--- | :--- |
-| Battery main feed and kill switch / contactor | 92.4 A bound (102.7 A at 90 % efficiency) | 2 AWG, 90 °C | 130 A | 100 A |
-| 12 V trunk | 57.4 A | 4 AWG | 60 A | 60 A |
-| 12 V leg branch ×2 (hip ×3, knee, ankle ×2) | 19.1 A | 8 AWG | 24 A | 20 A |
-| 12 V arm branch ×2 (shoulder ×3) | 9.6 A | 10 AWG | 15 A | 10 A |
-| 6 V-A, torso hand pack (30 STS3032) | 36.0 A | 6 AWG | 37 A | 36 A |
-| 6 V-B, rest of the 6 V loads | 12.0 (toes) + 12.2 (arms) + 7.3 (head and face) = 31.5 A | 6 AWG | 37 A | 35 A |
-| 6 V sub-branches: leg toes 6.0 A, arm 6.1 A, head and face 7.3 A (head yaw, 2 eyes, jaw STS3032 + neck tilt STS3215) | 6.0–7.3 A | 12 AWG | 9.3 A | 7.5 A |
+**Architecture.** Battery → hardware kill switch / contactor (section 8) → 100 A main fuse → bus bar → one **input fuse** → one **converter** → (12 V servo branches only: overvoltage cut-off) → one **output fuse** → the loads of that branch. Each converter feeds exactly one branch, so nothing is paralleled. Fuse blocks: five Blue Sea 5025 (30 A per circuit, 100 A per block, [page](https://powerwerx.com/blue-sea-5025-6circuit-fuse-block)); every blade fuse is a standard Littelfuse ATO rating and ≤ 20 A, so none exceeds a circuit rating. The 12 V trunk (60 A) and the 36 A / 35 A 6 V fuses of the earlier draft are gone.
 
-- At 90 % converter efficiency the all-stalled battery bound (102.7 A) is just above the 100 A main fuse; the fuse stays below the 130 A wire. 10 A and 20 A branch fuses sit 4–5 % above their stall sums and may trip on a real whole-branch stall (protects the wire). Standard-size fuse parts **TBD**.
-- **Copper mass** (assumed run lengths, copper only, 8.96 g/cm³ handbook density): **818 g**; insulation **TBD** (guess +34 % at the high end).
+| Branch | Loads | Stall-sum bound | Converter (set) | Input fuse / wire | Output fuse / wire |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 12 V left leg | hip yaw XL430 1.4 + hip roll 4.1 + hip pitch 4.1 + knee 4.1 + 2 ankles 5.4 | 19.1 A | 1 × 20 A, 11.5 V | 20 A / 8 AWG | 20 A / 8 AWG |
+| 12 V right leg | same | 19.1 A | 1 × 20 A, 11.5 V | 20 A / 8 AWG | 20 A / 8 AWG |
+| 12 V left arm | shoulder yaw 1.4 + pitch 4.1 + roll 4.1 | 9.6 A | 1 × 20 A, 11.5 V | 10 A / 10 AWG | 10 A / 10 AWG |
+| 12 V right arm | same | 9.6 A | 1 × 20 A, 11.5 V | 10 A / 10 AWG | 10 A / 10 AWG |
+| 6 V left hand pack | 15 STS3032 × 1.2 | 18.0 A | 1 × 20 A, 6.0 V | 15 A / 10 AWG | 20 A / 8 AWG |
+| 6 V right hand pack | 15 STS3032 × 1.2 | 18.0 A | 1 × 20 A, 6.0 V | 15 A / 10 AWG | 20 A / 8 AWG |
+| 6 V left toes + arm | toes 6.0 + arm 6.1 (elbow STS3215 and forearm STS3032) | 12.1 A | 1 × 20 A, 6.0 V | 7.5 A / 12 AWG | 15 A / 10 AWG, then 7.5 A / 12 AWG to toes and to arm |
+| 6 V right toes + arm | same | 12.1 A | 1 × 20 A, 6.0 V | 7.5 A / 12 AWG | 15 A / 10 AWG, then 7.5 A / 12 AWG to toes and to arm |
+| 6 V head and face | head yaw 1.2 + 2 eyes 2.4 + jaw 1.2 + neck tilt 2.5 | 7.3 A | 1 × 20 A, 6.0 V | 5 A / 12 AWG | 10 A / 10 AWG |
+| SBC | Jetson Orin Nano class, 25 W mode | 4.2 A (jack maximum) | 1 × 20 A, 12.0 V | 7.5 A / 12 AWG | 5 A / 12 AWG |
+| Logic | ESP32-S3 DevKitC-1 and IMU, 5 V | about 1 A (estimate) | 1 × 5 A, 5 V | 3 A / 12 AWG | 3 A / 12 AWG |
+
+Branch sums: 12 V 57.4 A (= 19.1 + 19.1 + 9.6 + 9.6), 6 V 67.5 A (= 18.0 + 18.0 + 12.1 + 12.1 + 7.3), as in section 5. Battery main feed: 2 AWG / 100 A, wire 130 A; battery-side bound 92.4 A at 12.0 V, 102.7 A at an assumed 90 % converter efficiency (just above the 100 A main fuse; the fuse stays below the wire).
+
+**Fuse rule (Craig-approved, voice call 2026-12-09).** Every fuse is a standard rating, at or above its branch stall-sum bound (no fuse below the expected stall draw, so no nuisance trip), at or below the wire ampacity, and at or below the 30 A circuit rating of the block. The 20 A and 10 A leg/arm fuses sit 4.7 % and 4.2 % above their bounds; the bounds assume every joint of a branch stalls at once. Where a branch would need more than 30 A, it is split into branches (the 36.0 A hand pack became two 18.0 A packs; the 31.5 A "6 V-B" became three branches).
+
+**12 V converter requirement spec (any substitute must meet all):** adjustable to 11.5 V; worst-case output **≤ 12.0 V** (XL430 maximum) including setpoint, line, load, temperature and trim-resistor tolerance; current rating ≥ the branch bound (19.1 A legs, 9.6 A arms); input window covering 12.5 V (pack cutoff) to 16.8 V with a regulated output at 12.5 V in; **not paralleled**; input fuse option ≤ 30 A. **6 V converter spec:** 6.0 V, worst case ≤ 7.4 V (STS3215 C001 rating; STS3032 at the repo's 6 V rail), ≥ 18.0 A for a hand pack, ≥ 12.1 A for toes + arm, ≥ 7.3 A for head and face. **SBC converter spec:** output inside the board's input window (dev kit jack 9–20 V), ≥ 4.2 A.
+
+**Worst-case 12 V output (stand-in TDK-Lambda i6A4W020A033V-001-R, [datasheet](https://product.tdk.com/system/files/dam/doc/product/power/switching-power/dc-dc-converter/specification/i6a4w_spec.pdf)):** trim resistor Rup = Vref × F / (Vo − Vo,nom) − G with Vref 0.6 V, F 36,500 Ω, G 511 Ω, Vo,nom 2.59 V (datasheet values; the datasheet table gives 1.82 kΩ for 12 V). For 11.5 V Rup = 1,947 Ω → **1.95 kΩ, 0.1 %** gives 11.489 V (11.482–11.496 V over the resistor tolerance). The datasheet output tolerance is ±4 % **over all rated input voltage, load and temperature to end of life**, so the worst case is 11.496 × 1.04 = **11.96 V ≤ 12.0 V** (margin 0.04 V). 6.0 V: 5.90 kΩ, 0.1 % gives 6.006 V, worst case 6.25 V. SBC 12.0 V: 1.82 kΩ gives 11.985 V, worst case 12.47 V (jack window 9–20 V). Power at 11.5 V × 20 A = 230 W ≤ the 250 W rating. The part has no overvoltage protection of its own; the **OVP is kept**: one PN Labs Protect per 12 V branch output ([page](https://pnlabs.ca/shop/protect-5-30v-dc-power-protection-module); OVC Res = (OVC − 1.95)/2.89 kΩ, so 12.0 V is 3.48 kΩ), trip set to 12.0 V. Its stated 3 % accuracy (11.64–12.36 V) overlaps the converter worst case, so **set the trip by measurement** with a bench supply (it must trip between 11.9 V and 12.0 V and not at 11.7 V) rather than from the equation.
+
+**Not verified (flagged, `POLISH_NOTES.md`):** the headroom at 12.5 V in and 19.1 A (no numeric dropout in the datasheet; bench check with a supply at 12.5 V); the OVP trip band; the input-current figures above (efficiency 97 % at 11.5 V, 90 % at 6 V assumed; the 20 A part's datasheet range is 90–97 %); lead time (22 weeks quoted by Newark, 30 weeks by OnlineComponents); the Pololu D24V50F5 logic stand-in is on backorder.
+
+- At 90 % converter efficiency the all-stalled battery bound (102.7 A) is just above the 100 A main fuse; the fuse stays below the 130 A wire. Standard-size fuse parts and the bus bar (≥ 100 A, ≥ 32 V DC) are **TBD**; the stand-ins are named in this section.
+- **Copper mass** (assumed run lengths of the earlier draft, copper only, one conductor, 8.96 g/cm³ handbook density): **818 g**; insulation **TBD** (guess +34 % at the high end). The branch architecture changes the run lengths; the 818 g is not re-derived (flagged).
 
 ## 12. Mass budget against the 15 kg limit (ESTIMATE, not measured)
 
@@ -224,7 +240,7 @@ Items (a)–(g) are the parent's list; (h)–(o) are further conflicts found in 
 | c | **Skin-on.** "Skin is a later add-on, not V1" in README, DESIGN, DIMENSION_SHEET, SCALE | Skin-on is the fully operational condition; wording replaced. Frame must still pass full ROM bare | **Resolved, Craig-decided** (t319u) |
 | d | **"Carbon fiber frame"** (spec item 2) vs the repo: printed SLA resin parts (Formlabs Tough 2000, 1.20 g/cm³), stainless pins; no carbon fibre anywhere in `cad/` | Locked CAD and mass numbers stay on resin. Carbon fibre is carried as a Phase 4 option (Heavy-Duty spar inserts) only; the Heavy-Duty variant as drawn is resin with walls × 1.5. Heat spreaders route heat to PCM and vents, since resin is a poor heat sink | **Craig-approved (t331u)** |
 | e | **Spine pogo pins vs skin coverage; skin magnets vs dock alignment magnets.** The skin covers the spine where the pogo contacts must be exposed. Spine snap magnets (frame) and the skin's steel discs sit near the dock's alignment magnets, which can pull on the discs and misalign or lift the skin | Skin gets a framed opening over the contact pad (no skin over contacts). No snap points within a keep-out zone around the dock contact and alignment-magnet area (distance **TBD**, needs a bench pull test); dock alignment magnets use an alternating-polarity pattern so the frame's snap magnets cannot seat on them | **Craig-approved (t331u)** |
-| f | **4S pack for the 12 V buck.** 4S is 16.8 V at full charge; the XL430 maximum is 12.0 V; a buck that fails short (high-side switch shorted) would put up to 16.8 V on the rail. At the low end a 4S pack at 3.0 V/cell (12.0 V) cannot hold an 11.5 V output | Buck setpoint 11.5 V (Craig-approved). **Craig-approved (t331u):** overvoltage protection on the 12 V rail (crowbar or OVP cut-off below 12.0 V, upstream of the XL430s); converter cutoff about 3.125 V/cell. MX-64 tolerates up to 14.8 V; the C018 lists 4–14 V | setpoint Craig-approved; OVP **Craig-approved (t331u)** |
+| f | **4S pack for the 12 V buck.** 4S is 16.8 V at full charge; the XL430 maximum is 12.0 V; a buck that fails short (high-side switch shorted) would put up to 16.8 V on the rail. At the low end a 4S pack at 3.0 V/cell (12.0 V) cannot hold an 11.5 V output | Converter setpoint 11.5 V (Craig-approved), set on an adjustable converter with worst case 11.96 V (section 11). **Craig-approved (t331u):** overvoltage protection on the 12 V branches (OVP cut-off at 12.0 V, upstream of the XL430s; kept in the electrical fixes); converter cutoff about 3.125 V/cell. MX-64 tolerates up to 14.8 V; the C018 lists 4–14 V | setpoint Craig-approved; OVP **Craig-approved (t331u)** |
 | g | **Duplication with the DittoBot kill-switch conventions.** Unit-1's E-stop mirrors DittoBot's convention (NC, break-to-open, series, one-way, no firmware re-enable). Copying text or ratings across repos would let them drift apart or mix stacks (`LOCKS.md`: stacks stay unmixed) | Unit-1 states its own requirement (section 8) and cites the DittoBot convention by name only; no DittoBot ratings, tests or files are copied; DittoBot is untouched | **Craig-approved (t331u)** |
 | h | **Walk-in docking** (spec item 1) vs the firmware lock "Not a walk" and frozen items 2 and 4 | Docking is by hand placement until a walk is on the measurement card; the IR lock-on and seating hardware are built now | **Craig-approved (t331u)** |
 | i | **Torso volume.** Torso ≈ 1,050 cm³ gross (`SCALE.md`). Hand pack 480 cm³ + PCM 466 cm³ (429 g) = 946 cm³ before battery, SBC (dev kit 166 cm³), bucks, speakers, fan | Battery and converters moved to the pelvis at S (266–408 cm³; needs 44–68 mm of pelvis height in an 85.8 × 70 mm footprint, pelvis height not drawn). **S torso is still over: contents 1,158–1,208 cm³ against 1,053 cm³ gross (110–115 %), flagged.** M 89–101 %, L and Heavy-Duty 62–70 % (`SCALE.md`, Size variants) | **Craig-approved (t331u)**; S torso flagged |
@@ -237,4 +253,4 @@ Items (a)–(g) are the parent's list; (h)–(o) are further conflicts found in 
 
 ## 15. Open TBD list
 
-IR beacon and receiver parts; walk-in docking (firmware); state-of-charge method and charge-complete criterion; cell datasheet, C rating, pack volume; converter, OVP, contactor and fuse parts; servo temperature limits; skin thermal conductivity, fatigue and disc pull-out; snap keep-out distance; eye diameter, LED and lens; jaw and neck-tilt loads; STS3032 speed vs syllable rate; speaker drivers and amplifier; cloud provider, failover timeouts, companion app; SBC carrier and SBC–ESP32 link; MX-64 hole pattern; C018 idle current; Ecoflex 00-30 elongation.
+IR beacon and receiver parts; walk-in docking (firmware); state-of-charge method and charge-complete criterion; cell datasheet, C rating, pack volume; converter parts (stand-ins in section 11), OVP, contactor and fuse parts, bus bar; servo temperature limits; skin thermal conductivity, fatigue and disc pull-out; snap keep-out distance; eye diameter, LED and lens; jaw and neck-tilt loads; STS3032 speed vs syllable rate; speaker drivers and amplifier; cloud provider, failover timeouts, companion app; SBC carrier and SBC–ESP32 link; MX-64 hole pattern; C018 idle current; Ecoflex 00-30 elongation.

@@ -13,6 +13,7 @@ These are Craig's own decisions, not mine.
 | t319u | Two rails only (6 V and 12 V; each leg joint placed on one by its sourced rating, conservatively); battery 4S or larger; SBC, PCM, battery, speakers, eyes, jaw, fan and dock magnets count toward the mass limit; **skin-on is the fully operational condition** ("later add-on" wording removed) | systems spec commit |
 | t322u / t323u | **Tiered servos:** DYNAMIXEL XL430 or MX-64 only on hips, shoulders and knees (knees Dynamixel by decision; sim still verifies torque); STS3032 stays on fingers, toes, hands, wrists, forearm roll, head; STS3215-class on the remaining leg joints (ankles). Approved corrections: keep STS3032 on fingers and toes; keep the STS serial bus (not PWM); hips on 12 V; the third controller line is Dynamixel data only, power from the 12 V rail | servo-tier commits |
 | t331u | Approved every PROPOSED item from the Phase 3–6 report at once, asked for anything that could be improved to be flagged, and set the knee path: cheapest conservative fix first (straighter stance at or below the continuous-hold flexion, passive spring assist), MX-106T only if the one-leg knee still failed stall at M, L or HD, gear reduction or a second MX-64 only if the MX-106 also failed | this commit; `SIM_RESULTS.md` |
+| voice call 2026-12-09 (8:23 PM PST) | **Electrical fixes approved:** (1) 12 V rail: no paralleled fixed-12 V bucks; adjustable converters, one per branch, set to 11.5 V with worst case ≤ 12.0 V, OVP kept, same review for 6 V; (2) every fuse a standard rating inside its fuse block's rating and not below the stall-sum draw; (3) SBC power matched to the selected board's input spec | `SYSTEMS_SPEC.md` sections 5, 6, 10, 11 |
 | t320u | **Mass limit raised from 3.5 kg to 15 kg (about 33.1 lb).** The earlier instruction to flag systems mass above 3.5 kg is superseded. The knee servo call was settled by the Phase 3 / 5 sim and the t331u fix. Phase 3 checks the leg joints at the full skin-on estimated total, not at the cap, and flags any leg servo other than the knees that falls short | README, DESIGN, SCALE, LOCKS, FRAME |
 
 ## Decided
@@ -61,7 +62,7 @@ Items I proposed that Craig signed off on 2026-12-09 (t327u).
 | Third line | Dynamixel chain uses the third of the three ESP32-S3 UARTs; every MX-64 on MX(2.0) firmware |
 | 12 V rail setpoint | 11.5 V nominal (XL430 maximum 12.0 V) |
 | Battery | 4S1P, 5.0 Ah (72 Wh) |
-| Harness | gauges and fuses as in `SYSTEMS_SPEC.md` section 11 (main 2 AWG / 100 A; 12 V trunk 4 AWG / 60 A; leg 8 AWG / 20 A; arm 10 AWG / 10 A; 6 V-A 6 AWG / 36 A; 6 V-B 6 AWG / 35 A; sub-branches 12 AWG / 7.5 A) |
+| Harness | main 2 AWG / 100 A, wire gauges by ampacity; branch fuses revised in the electrical fixes below (the 12 V trunk 4 AWG / 60 A and the 6 V 36 A / 35 A fuses are removed) |
 | Knee pin | 5/16 in × 0.065 in wall 304 tube, 3 × body-weight load basis |
 | Skin | Dragon Skin 10, 3 mm body, 5 mm load patches |
 | MX-64 radial limit | separate load-bearing pivots at every Dynamixel leg and shoulder joint; servo supplies torque only |
@@ -112,6 +113,18 @@ Everything I had marked PROPOSED in the Phase 3–6 report, approved at once on 
 | Unselected parts and TBDs (converters, OVP, contactor, fuses, cells, IR, speakers, LEDs, fan, SBC carrier, dock pads, springs) | sourced numbers only; `SYSTEMS_SPEC.md` section 15 |
 | Rewording of frozen item 2 in `docs/LOCKS.md` | not applied; not in the Phase 3–6 report |
 | Pin wall strength, toe and finger (0.305 mm wall, about 287 MPa at the cross-hole, estimate) | bench-test one pin before relying on it |
+
+## Craig-approved (electrical fixes, voice call 2026-12-09)
+
+Found while pricing the BOM; approved by Craig as design corrections. Weak spots are in `POLISH_NOTES.md`.
+
+| Item | Before | After |
+| :--- | :--- | :--- |
+| 12 V converters | 4 fixed 12 V ±4 % buck modules in parallel (Pololu D24V150F12; max 12.48 V, above the XL430 12.0 V maximum; minimum operating input 14.5 V, 15.2 V at 15 A, above the 12.5 V pack cutoff) | **4 adjustable converters, one per branch (left leg 19.1 A, right leg 19.1 A, left arm 9.6 A, right arm 9.6 A), none paralleled**, each trimmed to 11.5 V; worst case 11.96 V ≤ 12.0 V; OVP kept per branch. Stand-in TDK-Lambda i6A4W020A033V-001-R (20 A, 15 g), **not selected**; requirement spec in `SYSTEMS_SPEC.md` section 11 |
+| 6 V converters | 3 fixed 6 V modules in parallel per rail (6 V-A 36.0 A, 6 V-B 31.5 A) | **5 independent branches** (two 18.0 A hand packs, left and right toes + arm 12.1 A, head and face 7.3 A), same part trimmed to 6.0 V (worst case 6.25 V) |
+| Fuses | 36 A (not a standard rating), 35 A (above the 30 A circuit rating of the Blue Sea 5025), 60 A trunk, 10 A and 20 A branches | 26 ATO blade fuses, all standard ratings 3–20 A, each at or above its stall-sum bound, at or below its wire ampacity and the 30 A circuit rating; five Blue Sea 5025 blocks (≤ 100 A each) |
+| SBC power | 5 V rail into a dev kit whose DC jack takes 9–20 V (4.2 A max) | **SBC branch: own converter at 12.0 V**, 5 A output fuse; a 5 V converter remains only for ESP32-S3 logic |
+| Harness copper 818 g | one conductor, trunk-based run lengths | unchanged figure, flagged: run lengths of the branch layout not re-derived; return conductors not counted |
 
 ## Conflicts with locked specs
 

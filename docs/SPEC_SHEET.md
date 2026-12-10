@@ -11,7 +11,7 @@ Design values and estimates from the repo; nothing measured yet. Status tags: **
 | Frame DoF | 66 (67 with V1.1 head yaw) + 4 face servos | locked |
 | Servos | 71: 10 MX-64AT + 4 XL430 (12 V), 4 ST-3215-C018 ankles (12 V), 3 STS3215 (6 V), 50 STS3032 (6 V) | tiers Craig-approved (t327u); neck tilt and face servos Craig-approved (t331u) |
 | Dynamixel cost | $3,794.60 (ROBOTIS web shop snapshot) | Craig-approved (t327u) |
-| Power | 4S1P 5.0 Ah LiPo, 72 Wh; 12 V rail at 11.5 V, 6 V rail; stall-sum bounds 57.4 A (12 V), 67.5 A (6 V) | Craig-approved (t327u) |
+| Power | 4S1P 5.0 Ah LiPo, 72 Wh; 12 V servo rail at 11.5 V (4 branches, worst case 11.96 V ≤ 12.0 V), 6 V rail (5 branches), 12.0 V SBC branch (Jetson dev-kit jack 9–20 V, 4.2 A max); one converter per branch, none paralleled; every fuse a standard rating ≤ 20 A, stall-sum bounds 57.4 A (12 V), 67.5 A (6 V) | rail split Craig-approved (t327u); branch converters, fuses and SBC supply Craig-approved (voice call 2026-12-09); parts STAND-IN, not selected |
 | E-stop | physical kill switch on the battery main feed, independent of firmware and all three data lines | Craig's spec item 8; implementation Craig-approved (t331u) |
 | Controllers | ESP32-S3 motion controller, 100 Hz, three UARTs (Feetech bus, Dynamixel MX(2.0), third line); Jetson-class SBC for inference, LOCAL / TRAVEL profiles (LOCAL at power-up) | UARTs Craig-approved; SBC part TBD |
 | Stance | knee flexion 29.95° at S, target (−15, −212) mm (was 48.5°); M 24.0°, L 19.0°, HD 17.0° | Craig-approved (t331u) |

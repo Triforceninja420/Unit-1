@@ -172,7 +172,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 
 - The earlier 6.0–7.4 V "main" rail is removed (Craig-decided). Hips, ankles and elbows are placed per joint in `SYSTEMS_SPEC.md` section 10.
 - Both rails are fused and downstream of the **hardware kill switch on the battery main feed**, which cuts all power independent of firmware and all three controller lines (Craig's spec item 8; meets `LOCKS.md` frozen item 5). Common ground. Fuse and wire sizes, from the sourced stall currents, are in `SYSTEMS_SPEC.md` section 11.
-- 12 V source: a buck converter from a 4S (or larger) pack; a 3S pack (12.6 V maximum) cannot hold 12 V (`SYSTEMS_SPEC.md` section 5).
+- 12 V source: four adjustable converters from a 4S (or larger) pack, one per branch (left leg, right leg, left arm, right arm), none paralleled, each trimmed to 11.5 V with a worst case of 11.96 V; a 3S pack (12.6 V maximum) cannot hold 12 V. The 6 V rail is five independent converter branches and the SBC has its own 12.0 V branch (`SYSTEMS_SPEC.md` sections 5 and 11; Craig-approved, voice call 2026-12-09).
 - The firmware sets no voltage (`config.h` has none). Earlier wrong figures, fixed: `README.md` / `pinout.md` 7.4–12 V and `DESIGN.md` 6–8.4 V.
 - **Flag:** `archive/FRAME.md` (archived 160 cm coupon) has a locked "Bus | 6–8.4 V servo rail and/or 12 V" row. Not changed; coupon text.
 
@@ -187,7 +187,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 - Servo count 14 + 4 + 2 + 47 = 67 (frame). Sources: ROBOTIS e-Manuals (stall currents), Feetech specs linked above.
 - Real draw depends on how many joints move at once; measure it.
 - **Gate:** `LOCKS.md` gate 6 says one new actuator class at a time until fuse / stall A is on the card. Dynamixel is a new class. Bring-up order (Craig-approved, t331u): STS3215 / C018 legs, STS3032 extremities, XL430, then MX-64. Each waits for the previous class's fuse and stall current on the card.
-- Battery, harness gauge and E-stop current: `SYSTEMS_SPEC.md` sections 5 and 11. All-stalled battery current bound 92.4 A (102.7 A at an assumed 90 % converter efficiency, face servos included); main feed 2 AWG, fuse 100 A.
+- Battery, harness gauge and E-stop current: `SYSTEMS_SPEC.md` sections 5 and 11. All-stalled battery current bound 92.4 A (102.7 A at an assumed 90 % converter efficiency, face servos included); main feed 2 AWG, fuse 100 A; every branch fuse is a standard rating ≤ 20 A (`SYSTEMS_SPEC.md` section 11).
 
 ### Mass (ESTIMATE — not measured)
 
