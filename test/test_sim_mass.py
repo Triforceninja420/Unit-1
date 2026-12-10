@@ -137,3 +137,11 @@ def test_previous_model_still_available():
         assert r.returncode == 0, r.stderr
         meta = json.load(open(os.path.join(td, "unit1_M_high.meta.json")))
         assert abs(meta["total_mass_kg_input"] - M.budget_final("M")[1]) < 1e-6
+
+
+def test_s_pod_contents_are_forward_by_layout_not_by_moving_the_envelope():
+    """Craig 3:27 AM PT: S pod contents centroid 7.5 mm forward (bom/power_dist_study.py POD_FWD_MM); the envelope, so the dock POD_X, does not move."""
+    for n in SM.SIZES:
+        g = SM.pod_geometry(n)
+        assert g["fwd_mm"] == (7.5 if n == "S" else 0.0), n
+        assert abs(g["x_mm"] - g["fwd_mm"] + 0.5 * g["td_mm"] + 0.5 * g["depth_mm"]) < 1e-9, n

@@ -100,7 +100,9 @@ def com_options():
     m3 = fix[2]
     gaps_pod = sum(l[2] for l in MG.lines(n) if l[3] == "pod") / 1000.0     # contactor, bank wire, F_BANK, sensors, high ends
     per_mm = (podm + gaps_pod) / m3                         # mm of CoM per mm of the pod and its gaps moved forward
-    need = max(0.0, -fix[0]) / per_mm
+    fwd = PD.pod_fwd(n)                                     # Craig 3:27 AM PT: S pod contents centroid forward by layout (PD.POD_FWD_MM)
+    fix0 = fix[0] - per_mm * fwd                            # the same case before that move (the 2:50 AM PT pick, -1.2 mm)
+    need = max(0.0, -fix0) / per_mm
     # option (d): the contactor sits in the torso near the spine axis (x = 0, the torso lump), the pod stays 100.03 mm deep
     env = MG.pod_envelope(n, False)
     rec = MG.json.load(open(MG.REC))["sizes"][n]["after"]
@@ -118,7 +120,7 @@ def com_options():
     cab = cable_g(n, (RUN_TORSO[1] * 1.0, RUN_TORSO[1]))[1] / 1000.0      # high end, g -> kg: at half the pod offset
     sx += cab * (0.5 * env["grown"]["x"] - ax)
     dd = (x1 * M0 + sx) / (M0 + sum(l[2] for l in MG.lines(n)) / 1000.0 + cab)
-    return dict(sym=sym[0], fix=fix[0], per_mm=per_mm, need=need, torso_d=dd, mass=m3, nest_cm3=need * r["wh"])
+    return dict(sym=sym[0] - per_mm * fwd, fix=fix[0], fix0=fix0, fwd=fwd, per_mm=per_mm, need=need, torso_d=dd - per_mm * fwd, mass=m3, nest_cm3=need * r["wh"])   # sym and (d): before the layout move
 
 
 def f1(x):
@@ -163,15 +165,32 @@ def render():
     line("Torso free volume today, gross box minus contents (cm³, low–high)", lambda r: "%.0f–%.0f" % (r["free_gross"][0], r["free_gross"][1]) if r["free_gross"][1] > 0 else "none (%.0f)" % r["free_gross"][1])
     w("")
     c = com_options()
-    w("**C. S centre of mass, x from the ankle axis (mm, high mass 15.08 kg, ESTIMATES; negative = behind the axis)**")
+    w("**C. S centre of mass, x from the ankle axis (mm, high mass 15.07 kg, ESTIMATES; negative = behind the axis)**")
     w("")
     w("| Case | x (mm) |")
     w("| :--- | ---: |")
-    w(f"| Torso grown symmetric about the spine, the pod follows the torso back face 15.05 mm aft (the first torso-job convention) | {c['sym']:+.1f} |")
-    w(f"| **Pod stays at the pelvis-bay back wall (the dock's convention); the torso deepens forward; contactor in the pod (the pick)** | **{c['fix']:+.1f}** |")
-    w(f"| (d) contactor in the torso at the spine axis, pod 100.03 mm deep, torso depth {R[0]['td_d']:.1f} mm | {c['torso_d']:+.1f} |")
-    w(f"| Forward move of the whole pod needed to reach 0 (mm); the CoM moves {c['per_mm']:.3f} mm per mm of the pod and its gaps | {c['need']:.1f} |")
-    w(f"| Torso volume that forward move takes, nested into the torso rear (cm³ of the {R[0]['free_gross'][0]:.0f}–{R[0]['free_gross'][1]:.0f} free) | {c['nest_cm3']:.0f} |")
+    w(f"| Torso grown symmetric about the spine, the pod follows the torso back face 15.05 mm aft (the first torso-job convention; before the layout move) | {c['sym']:+.1f} |")
+    w(f"| Pod envelope at the pelvis-bay back wall (the dock's convention); the torso deepens forward; contactor in the pod (the 2:50 AM PT pick, before the layout move) | {c['fix0']:+.1f} |")
+    w(f"| **Same, with the S pod's contents centroid {c['fwd']:.1f} mm forward of the envelope centre by layout (Craig 3:27 AM PT; the sim, mass_gaps and the docs read `bom/power_dist_study.py` `POD_FWD_MM`)** | **{c['fix']:+.1f}** |")
+    w(f"| (d) contactor in the torso at the spine axis, pod 100.03 mm deep, torso depth {R[0]['td_d']:.1f} mm (before the layout move) | {c['torso_d']:+.1f} |")
+    w(f"| Forward move of the pod's mass needed to reach 0 (mm); the CoM moves {c['per_mm']:.3f} mm per mm of the pod and its gaps | {c['need']:.1f} |")
+    w(f"| Torso volume a rigid move of the whole envelope would take, nested into the torso rear (cm³ of the {R[0]['free_gross'][0]:.0f}–{R[0]['free_gross'][1]:.0f} free); not done, section E | {c['nest_cm3']:.0f} |")
+    w("")
+    r0 = R[0]
+    g0 = r0["g"]
+    inner_w = g0["W"] - 2 * T.WALL_MM * g0["k"]
+    f = c["fwd"]
+    w("**C2. Why the move is a layout, not a rigid shift of the S pod (mm, S; ESTIMATES; no pod CAD)**")
+    w("")
+    w("| Check of a rigid forward move of the whole S pod envelope | Value |")
+    w("| :--- | ---: |")
+    w(f"| Pod face width, the torso shell's outer width | {r0['W']:.1f} |")
+    w(f"| Torso shell interior width (outer less 2 × {T.WALL_MM * g0['k']:.1f} wall) | {inner_w:.1f} |")
+    w(f"| Width the pod's front would have to shed to enter the torso interior with the 0.5 mm clearance each side | {r0['W'] - inner_w + 1.0:.1f} |")
+    w(f"| Pelvis-bay back wall plus the free gap to the converter decks behind it (`cad/pelvis_bay.scad`) | {2.0 * g0['k'] + 2.0:.1f} |")
+    w(f"| Move {f:.1f} mm: depth the pod front would go into the decks (nothing is free behind the wall) | {f - 2.0 * g0['k'] - 2.0:.1f} |")
+    w(f"| Hip-extension stop clearance to the pod, skin on, before → after a rigid move (bound, 16.9 − {f:.1f}; not re-derived) | 16.9 → {16.9 - f:.1f} |")
+    w(f"| Layout instead: the pod's contents centroid from the pod's front face, envelope centre → required (mm of {r0['d1']:.2f} depth) | {r0['d1'] / 2:.2f} → {r0['d1'] / 2 - f:.2f} |")
     w("")
     w("**D. Pod rear face and the dock (mm; the pod mounts on the pelvis-bay back wall, from the hip axis)**")
     w("")

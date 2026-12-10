@@ -3,153 +3,153 @@
  "sizes": {
   "S": {
    "before": {
-    "mass_kg": 13.127410632000002,
-    "com_x_from_ankle_mm": 15.239651217337546,
-    "com_z_from_ankle_mm": 240.31550419052965,
-    "com_x_from_pelvis_mm": 0.2396512173375495,
-    "com_z_from_pelvis_mm": 26.015504190529644,
-    "pelvis_kg": 7.531574580774264,
-    "thigh_kg": 0.556649044682662,
-    "shank_kg": 0.3354577913139991
+    "mass_kg": 13.1274174,
+    "com_x_from_ankle_mm": 15.238270301928342,
+    "com_z_from_ankle_mm": 238.67010711160736,
+    "com_x_from_pelvis_mm": 0.23827030192834517,
+    "com_z_from_pelvis_mm": 24.370107111607336,
+    "pelvis_kg": 7.490683044837288,
+    "thigh_kg": 0.5550522528823889,
+    "shank_kg": 0.3343704530890543
    },
    "after": {
-    "mass_kg": 13.721170632000003,
-    "com_x_from_ankle_mm": 6.32686020896687,
-    "com_z_from_ankle_mm": 224.64970904504293,
-    "com_x_from_pelvis_mm": -8.673139791033126,
-    "com_z_from_pelvis_mm": 10.349709045042898,
-    "pelvis_kg": 7.725576980774266,
-    "thigh_kg": 0.664178844682662,
-    "shank_kg": 0.4040137913139991
+    "mass_kg": 13.721172399999999,
+    "com_x_from_ankle_mm": 7.3591618731526385,
+    "com_z_from_ankle_mm": 223.0755010167912,
+    "com_x_from_pelvis_mm": -7.640838126847358,
+    "com_z_from_pelvis_mm": 8.775501016791198,
+    "pelvis_kg": 7.684685444837288,
+    "thigh_kg": 0.6625820528823889,
+    "shank_kg": 0.4029264530890543
    },
-   "d_mass_kg": 0.5937600000000014,
-   "d_com_x_mm": -8.912791008370675,
-   "d_com_z_mm": -15.665795145486726
+   "d_mass_kg": 0.593754999999998,
+   "d_com_x_mm": -7.879108428775703,
+   "d_com_z_mm": -15.594606094816157
   },
   "HD-S": {
    "before": {
-    "mass_kg": 14.58188354,
-    "com_x_from_ankle_mm": 16.158581770513955,
-    "com_z_from_ankle_mm": 252.9544467776485,
-    "com_x_from_pelvis_mm": 0.03358177051395774,
-    "com_z_from_pelvis_mm": 20.654446777648495,
-    "pelvis_kg": 7.927800659273977,
-    "thigh_kg": 0.6723231799378289,
-    "shank_kg": 0.4281549265039081
+    "mass_kg": 14.581889524000001,
+    "com_x_from_ankle_mm": 16.15740165409098,
+    "com_z_from_ankle_mm": 250.6865692022472,
+    "com_x_from_pelvis_mm": 0.03240165409098012,
+    "com_z_from_pelvis_mm": 18.386569202247184,
+    "pelvis_kg": 7.8464395440699555,
+    "thigh_kg": 0.6692960699155552,
+    "shank_kg": 0.4261753629580203
    },
    "after": {
-    "mass_kg": 15.245506339999999,
-    "com_x_from_ankle_mm": 7.7320922754155665,
-    "com_z_from_ankle_mm": 239.88025683066323,
-    "com_x_from_pelvis_mm": -8.39290772458443,
-    "com_z_from_pelvis_mm": 7.580256830663212,
-    "pelvis_kg": 8.121793459273976,
-    "thigh_kg": 0.7956924799378288,
-    "shank_kg": 0.5424081265039081
+    "mass_kg": 15.245512324,
+    "com_x_from_ankle_mm": 7.730966835822098,
+    "com_z_from_ankle_mm": 237.71110296297417,
+    "com_x_from_pelvis_mm": -8.394033164177898,
+    "com_z_from_pelvis_mm": 5.411102962974146,
+    "pelvis_kg": 8.040432344069956,
+    "thigh_kg": 0.7926653699155553,
+    "shank_kg": 0.5404285629580203
    },
    "d_mass_kg": 0.6636227999999988,
-   "d_com_x_mm": -8.426489495098387,
-   "d_com_z_mm": -13.074189946985285
+   "d_com_x_mm": -8.42643481826888,
+   "d_com_z_mm": -12.975466239273032
   },
   "M": {
    "before": {
-    "mass_kg": 14.364101429999998,
-    "com_x_from_ankle_mm": 17.245747815893342,
-    "com_z_from_ankle_mm": 273.0246214075662,
-    "com_x_from_pelvis_mm": -0.00425218410665885,
-    "com_z_from_pelvis_mm": 24.424621407566182,
-    "pelvis_kg": 7.961851105232982,
-    "thigh_kg": 0.6308190780708153,
-    "shank_kg": 0.39794710858699495
+    "mass_kg": 14.364088252000002,
+    "com_x_from_ankle_mm": 17.24510837750865,
+    "com_z_from_ankle_mm": 271.44232575993533,
+    "com_x_from_pelvis_mm": -0.004891622491348427,
+    "com_z_from_pelvis_mm": 22.842325759935278,
+    "pelvis_kg": 7.916697259208816,
+    "thigh_kg": 0.6292086658191369,
+    "shank_kg": 0.39679901251616895
    },
    "after": {
-    "mass_kg": 14.962316229999999,
-    "com_x_from_ankle_mm": 9.008716198683398,
-    "com_z_from_ankle_mm": 258.4016203676125,
-    "com_x_from_pelvis_mm": -8.241283801316603,
-    "com_z_from_pelvis_mm": 9.80162036761245,
-    "pelvis_kg": 8.155841505232983,
-    "thigh_kg": 0.7400362780708152,
-    "shank_kg": 0.48674710858699494
+    "mass_kg": 14.962313052000003,
+    "com_x_from_ankle_mm": 9.00810057968639,
+    "com_z_from_ankle_mm": 256.88261846446755,
+    "com_x_from_pelvis_mm": -8.241899420313612,
+    "com_z_from_pelvis_mm": 8.282618464467594,
+    "pelvis_kg": 8.110687659208818,
+    "thigh_kg": 0.738425865819137,
+    "shank_kg": 0.48559901251616894
    },
-   "d_mass_kg": 0.5982148000000009,
-   "d_com_x_mm": -8.237031617209944,
-   "d_com_z_mm": -14.623001039953692
+   "d_mass_kg": 0.5982248000000006,
+   "d_com_x_mm": -8.23700779782226,
+   "d_com_z_mm": -14.559707295467774
   },
   "HD-M": {
    "before": {
-    "mass_kg": 16.488914117999997,
-    "com_x_from_ankle_mm": 18.142555057947675,
-    "com_z_from_ankle_mm": 282.5646463885522,
-    "com_x_from_pelvis_mm": -0.23244494205231975,
-    "com_z_from_pelvis_mm": 16.364646388552227,
-    "pelvis_kg": 8.734871952935576,
-    "thigh_kg": 0.7764709693285927,
-    "shank_kg": 0.5167072107653234
+    "mass_kg": 16.488911447999996,
+    "com_x_from_ankle_mm": 18.142553361664536,
+    "com_z_from_ankle_mm": 280.534967455696,
+    "com_x_from_pelvis_mm": -0.23244663833545867,
+    "com_z_from_pelvis_mm": 14.334967455696013,
+    "pelvis_kg": 8.655257429753954,
+    "thigh_kg": 0.7736167674185617,
+    "shank_kg": 0.514740960521873
    },
    "after": {
-    "mass_kg": 17.123984117999996,
-    "com_x_from_ankle_mm": 10.691394294192817,
-    "com_z_from_ankle_mm": 270.39298375407856,
-    "com_x_from_pelvis_mm": -7.683605705807179,
-    "com_z_from_pelvis_mm": 4.192983754078561,
-    "pelvis_kg": 8.928862352935578,
-    "thigh_kg": 0.8950716693285927,
-    "shank_kg": 0.6597832107653233
+    "mass_kg": 17.123981448,
+    "com_x_from_ankle_mm": 10.691391499021504,
+    "com_z_from_ankle_mm": 268.43857678443163,
+    "com_x_from_pelvis_mm": -7.683608500978491,
+    "com_z_from_pelvis_mm": 2.238576784431623,
+    "pelvis_kg": 8.849247829753956,
+    "thigh_kg": 0.8922174674185618,
+    "shank_kg": 0.6578169605218731
    },
-   "d_mass_kg": 0.6350699999999989,
-   "d_com_x_mm": -7.451160763754858,
-   "d_com_z_mm": -12.171662634473648
+   "d_mass_kg": 0.6350700000000025,
+   "d_com_x_mm": -7.451161862643032,
+   "d_com_z_mm": -12.096390671264373
   },
   "L": {
    "before": {
-    "mass_kg": 16.044841476000002,
-    "com_x_from_ankle_mm": 19.20398870380032,
-    "com_z_from_ankle_mm": 305.1923851606068,
-    "com_x_from_pelvis_mm": -0.29601129619969135,
-    "com_z_from_pelvis_mm": 22.49238516060681,
-    "pelvis_kg": 8.74341860493301,
-    "thigh_kg": 0.7101123476134673,
-    "shank_kg": 0.4671133905451575
+    "mass_kg": 16.044835356,
+    "com_x_from_ankle_mm": 19.204108842795957,
+    "com_z_from_ankle_mm": 303.9300323774399,
+    "com_x_from_pelvis_mm": -0.2958911572040565,
+    "com_z_from_pelvis_mm": 21.230032377439866,
+    "pelvis_kg": 8.703931794987334,
+    "thigh_kg": 0.7087805110534627,
+    "shank_kg": 0.4661236367216777
    },
    "after": {
-    "mass_kg": 16.623400676000003,
-    "com_x_from_ankle_mm": 11.346825506254898,
-    "com_z_from_ankle_mm": 293.2030812142864,
-    "com_x_from_pelvis_mm": -8.153174493745112,
-    "com_z_from_pelvis_mm": 10.503081214286391,
-    "pelvis_kg": 8.937958604933012,
-    "thigh_kg": 0.8159673476134673,
-    "shank_kg": 0.5755273905451574
+    "mass_kg": 16.623394556,
+    "com_x_from_ankle_mm": 11.346938571282603,
+    "com_z_from_ankle_mm": 291.9846588353067,
+    "com_x_from_pelvis_mm": -8.153061428717407,
+    "com_z_from_pelvis_mm": 9.284658835306658,
+    "pelvis_kg": 8.898471794987335,
+    "thigh_kg": 0.8146355110534628,
+    "shank_kg": 0.5745376367216777
    },
    "d_mass_kg": 0.5785592000000008,
-   "d_com_x_mm": -7.857163197545422,
-   "d_com_z_mm": -11.989303946320433
+   "d_com_x_mm": -7.857170271513354,
+   "d_com_z_mm": -11.945373542133211
   },
   "HD": {
    "before": {
-    "mass_kg": 17.290097927999998,
-    "com_x_from_ankle_mm": 19.13877123487361,
-    "com_z_from_ankle_mm": 298.1198783171386,
-    "com_x_from_pelvis_mm": -0.3612287651263881,
-    "com_z_from_pelvis_mm": 15.119878317138568,
-    "pelvis_kg": 8.952752304142905,
-    "thigh_kg": 0.8301913609007546,
-    "shank_kg": 0.5635520210877034
+    "mass_kg": 17.290101086000004,
+    "com_x_from_ankle_mm": 19.139160991818702,
+    "com_z_from_ankle_mm": 296.2747249434882,
+    "com_x_from_pelvis_mm": -0.3608390081812935,
+    "com_z_from_pelvis_mm": 13.274724943488192,
+    "pelvis_kg": 8.878575964554585,
+    "thigh_kg": 0.8276080307008453,
+    "shank_kg": 0.5617306422790661
    },
    "after": {
-    "mass_kg": 17.906839928,
-    "com_x_from_ankle_mm": 11.787351149970805,
-    "com_z_from_ankle_mm": 287.4150917329171,
-    "com_x_from_pelvis_mm": -7.7126488500291925,
-    "com_z_from_pelvis_mm": 4.415091732917098,
-    "pelvis_kg": 9.146747504142905,
-    "thigh_kg": 0.9460455609007546,
-    "shank_kg": 0.7238516210877034
+    "mass_kg": 17.906843086000002,
+    "com_x_from_ankle_mm": 11.787728779502256,
+    "com_z_from_ankle_mm": 285.63349045397274,
+    "com_x_from_pelvis_mm": -7.712271220497742,
+    "com_z_from_pelvis_mm": 2.633490453972709,
+    "pelvis_kg": 9.072571164554587,
+    "thigh_kg": 0.9434622307008453,
+    "shank_kg": 0.7220302422790662
    },
-   "d_mass_kg": 0.6167420000000021,
-   "d_com_x_mm": -7.351420084902804,
-   "d_com_z_mm": -10.704786584221495
+   "d_mass_kg": 0.6167419999999986,
+   "d_com_x_mm": -7.351432212316446,
+   "d_com_z_mm": -10.641234489515455
   }
  }
 }

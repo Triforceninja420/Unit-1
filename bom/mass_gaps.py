@@ -97,7 +97,7 @@ def complete_kg(n):
 
 
 # ---- pod and centre of mass -------------------------------------------------------------------------------------------
-def pod_envelope(n, new_torso=True):
+def pod_envelope(n, new_torso=True, fwd=None):
     """Pod depth (mm) and centroid (x, z in the pelvis frame) three ways: the 375 cm3 envelope the sim places, the grown pod (6S bank, pack at S and M),
     and the grown pod with the second contactor's 327 cm3."""
     td_old = 70.0 * s_of(n)
@@ -111,17 +111,18 @@ def pod_envelope(n, new_torso=True):
     d_gv = d_grown + GV200_CM3 / 0.75 * 1000.0 / (W * Hf)
     z_old = (torso_h - PD.pod(n)["bh"]) / 2.0
     z_new = (torso_h - bh) / 2.0
-    mk = lambda d, z, t=td: dict(depth=d, x=-(0.5 * t + 0.5 * d), z=z)  # noqa: E731
-    return dict(td=td, old=mk(d_old, z_old, td_old), grown=mk(d_grown, z_new), gv=mk(d_gv, z_new))
+    fw = PD.pod_fwd(n) if fwd is None else fwd                          # Craig 3:27 AM PT: S pod contents centroid forward by layout (bom/power_dist_study.py POD_FWD_MM)
+    mk = lambda d, z, t=td: dict(depth=d, x=-(0.5 * t + 0.5 * d) + fw, z=z)  # noqa: E731
+    return dict(td=td, fwd=fw, old=mk(d_old, z_old, td_old), grown=mk(d_grown, z_new), gv=mk(d_gv, z_new))
 
 
-def com(n, new_torso=True):
+def com(n, new_torso=True, fwd=None):
     """Standing whole-robot CoM from the ankle (mm, high mass), from the committed sim record, then with the grown pod, then with the gaps."""
     rec = json.load(open(REC))["sizes"][n]["after"]
     M0 = rec["mass_kg"]
     cx, cz = rec["com_x_from_ankle_mm"], rec["com_z_from_ankle_mm"]
     ax, az = rec["com_x_from_pelvis_mm"] - cx, rec["com_z_from_pelvis_mm"] - cz         # ankle in the pelvis frame
-    env = pod_envelope(n, new_torso)
+    env = pod_envelope(n, new_torso, fwd)
     podm = SM.pod_g(n)[1] / 1000.0
     out = {"record": (cx, cz, M0), "ankle_pelvis": (ax, az), "env": env}
     # grown pod: the pod mass moves from the sim's 375 cm3 centroid to the grown one
@@ -132,7 +133,7 @@ def com(n, new_torso=True):
     x2 = x1 + podm * (env["gv"]["x"] - env["grown"]["x"]) / M0
     out["pod_gv"] = (x2, z1, M0)
     # gaps at their places (high ends), in the ankle frame
-    pos = {"pod": (env["gv"]["x"], env["gv"]["z"]), "feed": (0.5 * env["gv"]["x"] if n in EXT_M else 0.0, 0.0), "ankle": (ax, az),
+    pos = {"pod": (env["gv"]["x"], env["gv"]["z"]), "feed": (0.5 * (env["gv"]["x"] - env["fwd"]) if n in EXT_M else 0.0, 0.0), "ankle": (ax, az),
            "torso": (0.0, 0.5 * (0.818 - 0.530) * V.VARIANTS[n]["H"])}
     ls = lines(n)
     mg = sum(l[2] for l in ls) / 1000.0
