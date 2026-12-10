@@ -30,7 +30,7 @@ def test_six_sizes_under_the_cap_with_margin():
 
 def test_total_is_budget_plus_knee_block_plus_ankle_exactly():
     for n in SM.SIZES:
-        b, k, a, t = M.final(n), SM.knee_net_g(n), SM.ankle_net_g(n), SM.total_kg(n)
+        b, k, a, t = M.budget_final(n), SM.knee_net_g(n), SM.ankle_net_g(n), SM.total_kg(n)
         assert abs(t[0] - (b[0] + (k[0] + a[0]) / 1000)) < 1e-12 and abs(t[1] - (b[1] + (k[1] + a[1]) / 1000)) < 1e-12
         assert 0.40 < k[0] / 1000 < k[1] / 1000 < 0.70, n       # AK45-10 block net of the XH540: 0.45-0.62 kg per robot
         assert -0.01 < a[1] / 1000 < a[0] / 1000 < 0.26, n      # drawn ankles net of the replaced undrawn share: -8 to +249 g per robot
@@ -47,7 +47,7 @@ def test_lines_close_to_the_budget_exactly():
     for n in SM.SIZES:
         ls = SM.lines_vs_budget(n)
         lo, hi = SM.old_sim_kg(n)
-        flo, fhi = M.final(n)
+        flo, fhi = M.budget_final(n)
         assert abs(sum(x[1] for x in ls) / 1000 - (flo - lo)) < 1e-9, n
         assert abs(sum(x[2] for x in ls) / 1000 - (fhi - hi)) < 1e-9, n
 
@@ -136,4 +136,4 @@ def test_previous_model_still_available():
                             "--no-ak45-mass", "--out", td], capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
         meta = json.load(open(os.path.join(td, "unit1_M_high.meta.json")))
-        assert abs(meta["total_mass_kg_input"] - M.final("M")[1]) < 1e-6
+        assert abs(meta["total_mass_kg_input"] - M.budget_final("M")[1]) < 1e-6

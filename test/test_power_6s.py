@@ -63,7 +63,11 @@ def test_m_is_6s1p_and_s_does_not_fit():
     assert "6S1P" in m["nm"] and m["cont"] == 60.0 and "M" in P6.LOW_LIMIT
     assert m["fit"][0] < m["fit"][1]                     # M 6S1P fits with margin
     s = next(r for r in P6.pack_rows() if r["n"] == "S")
-    assert s["fit"][0] > s["fit"][1]                     # S does not fit
+    assert s["fit"][0] < s["fit"][1]                     # S fits once the pack is in the rear pod (Craig 12:36 AM PT; was 13.1 mm over)
+    assert P.PACK_IN_POD == ("S", "M")
+    import power_dist_study as D
+    g = D.grown_pod("S", 536.0)
+    assert g["depth"] > g["td"]                          # grown S pod deeper than the torso depth (flagged)
     # 6S2P build fits M with 5 mm; Nexus is 1.5 mm over (AK45 study)
     assert P.core6_with("M", pack=P.PACK_6S2P_BUILD)["h"] < P.core6_with("M", pack=P.PACK_6S2P_BUILD)["th"]
     assert P.core6_with("M", pack=P.NEXUS_6S2P)["h"] > P.core6_with("M", pack=P.NEXUS_6S2P)["th"]
