@@ -42,7 +42,7 @@ Not this repo. Not closed-loop parkour. Not DittoBot programmable matter.
 | Item | Locked value |
 | :--- | :--- |
 | Height | 160–168 cm (coupon) / 450–600 mm (active) |
-| Mass limit | 8–14 kg (coupon); ≤ 15 kg (about 33.1 lb) at active scale (Craig, 2026-12-09, t320u; was 3.5 kg earlier the same day, before that 1.2–1.8 kg). A cap, not an estimate; frame and servos alone are estimated at 4.48–4.93 kg and the full skin-on estimate at 7.25–8.95 kg (`SCALE.md`, `SYSTEMS_SPEC.md`) |
+| Mass limit | 8–14 kg (coupon); ≤ 27.2 kg (60 lb) at active scale (Craig, 2026-12-09 10:22 PM PT; was ≤ 15 kg, t320u, earlier the same day; 3.5 kg and 1.2–1.8 kg before that). A cap, not an estimate; frame and servos alone are estimated at 4.48–4.93 kg and the full skin-on estimate at 7.25–8.95 kg (`SCALE.md`, `SYSTEMS_SPEC.md`) |
 | Walk | Open-loop hobby-servo gait on Frame / light plates only |
 | Extremities | 5 toes per foot + thumb and 4 fingers per hand (MCP/PIP/DIP; thumb CMC/MCP/IP), one actuator per joint |
 | Frame DoF (active scale) | 66 = 12 legs + 10 toes + 30 fingers + 14 arms; 67 with head yaw. Arithmetic in `SCALE.md` |

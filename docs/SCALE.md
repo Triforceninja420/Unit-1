@@ -1,8 +1,8 @@
 # SCALE.md — which machine this repo is
 
-> **2026-12-09 switch (Craig-decided, 9:37–9:45 PM PT):** main is now the optimized variant with best parts: XM540-W270-T knees and hip roll, XM430-W350-T hip and shoulder yaw, MX-64AT hip pitch and shoulder pitch/roll, STS3250 ankles, leg branches split (hip/knee + ankle), two arm branches, 125 A main fuse, BNO085 IMU, Panther 6000 mAh at L (Nexus 4S3P at HD since the 9:55 PM follow-up), stepped spools, Dynamixel star hub, bare Orin Nano module at S (`docs/DECISIONS.md`, "Switch to the optimized variant"). This file's servo tables, torque margins, Dynamixel cost ($3,794.60 for the previous 10 MX-64AT + 4 XL430; now $5,392.52 for 6 MX-64AT + 4 XM540-W270-T + 4 XM430-W350-T at the BOM prices) and the generated variant block still describe the previous baseline until `sim/` is re-run with the new servos; the hip block stack is now 132.5 mm tall in CAD (was 129.5 mm). The mass lines of the generated variant block below still use the 300–600 g electrical guess and the 120.57 cm³ hip block; the corrected post-switch masses are in `docs/SYSTEMS_SPEC.md` section 12 (`bom/mass_budget.py`).
+> **2026-12-09 switch (Craig-decided, 9:37–9:45 PM PT):** main is now the optimized variant with best parts: XM540-W270-T knees and hip roll, XM430-W350-T hip and shoulder yaw, MX-64AT hip pitch and shoulder pitch/roll, STS3250 ankles, leg branches split (hip/knee + ankle), two arm branches, 125 A main fuse, BNO085 IMU, Nexus 4S3P at L and HD (Panther at L until the 10:22 PM PT limit change), stepped spools, Dynamixel star hub, bare Orin Nano module at S (`docs/DECISIONS.md`, "Switch to the optimized variant"). This file's servo tables, torque margins, Dynamixel cost ($3,794.60 for the previous 10 MX-64AT + 4 XL430; now $5,392.52 for 6 MX-64AT + 4 XM540-W270-T + 4 XM430-W350-T at the BOM prices) and the generated variant block still describe the previous baseline until `sim/` is re-run with the new servos; the hip block stack is now 132.5 mm tall in CAD (was 129.5 mm). The mass lines of the generated variant block below still use the 300–600 g electrical guess and the 120.57 cm³ hip block; the corrected post-switch masses are in `docs/SYSTEMS_SPEC.md` section 12 (`bom/mass_budget.py`).
 
-Locked 2026-09-20. Updated 2026-12-09 for articulated extremities; same day: toe drive set, extremity servo class set, servo rail reconciled. Craig's decisions of 2026-12-09 (t310u) applied: mass limit 3.5 kg (raised to 15 kg by Craig, t320u, later the same day), 7 DoF per arm, 12 V shoulder servo, hand servos moved out of the forearm, stronger knee servo (sim done later the same day: the MX-64AT stays at every size, t331u; the MX-106T is an option only). Later the same day: two-rail 6 V / 12 V, 4S battery, skin-on operation, 15 kg limit (t319u, t320u) and the tiered-servo plan with Dynamixel on hips, shoulders and knees (t322u, t323u); systems detail in `SYSTEMS_SPEC.md`.
+Locked 2026-09-20. Updated 2026-12-09 for articulated extremities; same day: toe drive set, extremity servo class set, servo rail reconciled. Craig's decisions of 2026-12-09 (t310u) applied: mass limit 3.5 kg (raised to 15 kg by Craig, t320u, later the same day), 7 DoF per arm, 12 V shoulder servo, hand servos moved out of the forearm, stronger knee servo (sim done later the same day: the MX-64AT stays at every size, t331u; the MX-106T is an option only). Later the same day: two-rail 6 V / 12 V, 4S battery, skin-on operation, 15 kg limit (t319u, t320u; now 27.2 kg, 10:22 PM PT) and the tiered-servo plan with Dynamixel on hips, shoulders and knees (t322u, t323u); systems detail in `SYSTEMS_SPEC.md`.
 
 This tree builds **one** robot. Firmware, CAD numbers, and the README table must agree.
 
@@ -12,7 +12,7 @@ This tree builds **one** robot. Firmware, CAD numbers, and the README table must
 | :--- | :--- |
 | Class | 1/3–1/4 scale articulated endoskeleton |
 | Height | 450–600 mm |
-| Mass limit | **≤ 15 kg (about 33.1 lb)**. Craig, 2026-12-09, t320u (was 3.5 kg set earlier the same day, t310u; before that 1.2–1.8 kg). A cap, not an estimate. Frame and servos alone are estimated at 4.48–4.93 kg; the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is 7.25–8.95 kg, which leaves 6.05–7.75 kg of headroom (see Mass and `SYSTEMS_SPEC.md`) |
+| Mass limit | **≤ 27.2 kg (60 lb)**. Craig, 2026-12-09 10:22 PM PT (was ≤ 15 kg, t320u, earlier the same day; 3.5 kg, t310u, and 1.2–1.8 kg before that). A cap, not an estimate. Frame and servos alone are estimated at 4.48–4.93 kg; the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is 7.25–8.95 kg, which left 6.05–7.75 kg of headroom under the old 15 kg limit; the post-switch estimate is S 10.72–12.26 to HD 14.14–16.33 kg, under 27.2 kg at every size (see Mass and `SYSTEMS_SPEC.md` section 12) |
 | Leg links | L1 = L2 = 110 mm (`EndoskeletonConfig`) |
 | Stance IK target | x = −15 mm, y = −212 mm (knee flexion 29.95°; was y = −200 mm, 48.5°; Craig-approved t331u, straighter stance for the knee duty, `SIM_RESULTS.md`) |
 | DoF this loop | **66** frame DoF = 12 legs + 10 toes + 30 fingers + 14 arms (7 per arm, locked 2026-12-09); head yaw makes 67. Arithmetic below |
@@ -81,7 +81,7 @@ One actuator per DoF: 66 frame servos (67 with head yaw). The 40 extremity servo
 - **Selected: Feetech STS3032** (decided 2026-12-09). It is the same STS family the firmware already writes (`STS_REG_GOAL_POSITION = 0x2A`), so no SCS register work is needed, and it has twice the SCS0009 rated torque for tendon drive. Cost: +6.8 g per servo, +272 g over 40 servos. SCS0009 stays on file as the lighter alternative; it would need its register map checked and SCS support written first.
 - **Flag:** STS3032 voltage differs between sources: product page 4.8–6 V, spec sheet input 4–7.4 V. Design for 6.0 V.
 - Servo mass for 40 extremity servos: 40 × 20 g = 800 g (STS3032, selected); 40 × 13.2 g = 528 g (SCS0009).
-- 800 g is 5.3 % of the 15 kg mass limit (23 % of the earlier 3.5 kg). Full estimate in the Mass section below.
+- 800 g is 5.3 % of the earlier 15 kg mass limit (2.9 % of the 27.2 kg limit; 23 % of the 3.5 kg before that). Full estimate in the Mass section below.
 - Tendon force check (estimate): STS3032 rated 1.5 kg·cm on a 5 mm radius tendon spool gives about 3 kgf tendon tension (1.5 / 0.5). On the 2.1–3.6 mm channel offsets in the Phase 2 CAD (toes 2.7, fingers 2.4–3.0, thumb 3.0–3.6) that is ≈ 0.6–1.1 kg·cm at the joint before sheath friction (see Arms for the finger path), enough to move unloaded toes and fingers. Grip force and toe push-off are not V1 claims.
 
 ### Arms (locked 2026-12-09, 7 DoF per arm)
@@ -193,7 +193,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 
 ### Mass (ESTIMATE — not measured)
 
-**Limit: ≤ 15 kg (about 33.1 lb). Craig, 2026-12-09, t320u.** It replaces ≤ 3.5 kg (t310u, same day), which replaced 1.2–1.8 kg. The limit is a cap. The frame-and-servo table below is the structure and actuators only; the **full skin-on budget** (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is in `SYSTEMS_SPEC.md` section 12 and comes to **7.25–8.95 kg**. The measurement card number replaces both. All figures are estimates.
+**Limit: ≤ 27.2 kg (60 lb). Craig, 2026-12-09 10:22 PM PT.** It replaces ≤ 15 kg (t320u, earlier the same day), which replaced ≤ 3.5 kg (t310u), which replaced 1.2–1.8 kg. The limit is a cap. The frame-and-servo table below is the structure and actuators only; the **full skin-on budget** (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is in `SYSTEMS_SPEC.md` section 12 and comes to **7.25–8.95 kg**. The measurement card number replaces both. All figures are estimates.
 
 | Item | Basis | Mass |
 | :--- | :--- | :--- |
@@ -218,7 +218,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 - Resin density 1.20 g/cm³: Formlabs Tough 2000 (V1), post-cured ([Formlabs, Density of selected SLA resins](https://formlabs.com/support/Density-of-selected-Formlabs-SLA-resins/)). The V2 TDS gives 1.09 g/mL.
 - Change from the previous frame-and-servo estimate (3.24–3.68 kg): **+1.24 kg (low), +1.25 kg (high)**. Items: Dynamixel tiers and C018 ankles +0.65 kg of servo mass (2.85 vs 2.20 kg); hip and shoulder blocks +0.58 kg; wider femurs +0.02 kg.
 - Servos alone are 2.85 kg.
-- **Fit against 15 kg:** the full skin-on estimate of 7.25–8.95 kg leaves 6.05–7.75 kg of headroom (`SYSTEMS_SPEC.md` section 12). The guessed lines still set the spread; the first measured build will settle it.
+- **Fit against 27.2 kg:** the post-switch skin-on estimate (S 10.72–12.26 to HD 14.14–16.33 kg, `SYSTEMS_SPEC.md` section 12) leaves 10.87–14.94 kg of headroom at the high end (the earlier 7.25–8.95 kg estimate left 6.05–7.75 kg under 15 kg). The guessed lines still set the spread; the first measured build will settle it.
 - Battery, SBC, PCM, speakers, eyes, jaw, fan, magnets, harness copper, converters and skin are in `SYSTEMS_SPEC.md`, not this table.
 
 ### Knee torque and knee servo (estimate; Phase 3 / 5 sim with the straighter stance and spring assist — `SIM_RESULTS.md`)
@@ -226,7 +226,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 - **Knee servo: Dynamixel MX-64AT, 12 V (Craig-decided class, t322u), in all four size variants.** Specs in the hip/shoulder/knee section above.
 - **Old stance (before t331u):** target (x = −15, y = −200 mm), hip–ankle distance 200.56 mm, knee flexion 48.5°. Below each knee: tibia 49 g + 2 ankle C018 (110 g) + 5 toe STS3032 (100 g) + foot 60 g (guess) = 319 g.
 - **Corrected model (free body of the thigh and shank).** Torque on one knee = L · sin(θ/2) · (F − m_shank/2), with L = 11 cm, F = total mass (one leg) or half of it (two legs), m_shank = 0.319 kg. The model used in commit C, (m − 2 × 0.319) × L sin(θ/2), left out the shank's own moment about the knee and understated the torque (5.9 vs 6.6 kg·cm at 3.24 kg on two legs). The corrected model is used throughout.
-- The full skin-on estimate (7.25–8.95 kg, `SYSTEMS_SPEC.md` section 12) is used for the check, as Craig directed (t320u); the 15 kg row is a stress case.
+- The full skin-on estimate (7.25–8.95 kg, `SYSTEMS_SPEC.md` section 12) is used for the check, as Craig directed (t320u); the 15 kg row is a stress case for the earlier limit, and a 27.2 kg row (scaled linearly from it, not re-simulated) follows it.
 
 Old stance (48.5°), no spring, for the record (margins two legs / one leg):
 
@@ -235,7 +235,8 @@ Old stance (48.5°), no spring, for the record (margins two legs / one leg):
 | 3.24 kg (frame and servos only, previous estimate low) | 6.6 kg·cm | 13.9 kg·cm | 1.85× / 0.88× | 9.27× / 4.39× | 2.32× / 1.10× |
 | 7.25 kg (full skin-on estimate, low) | 15.7 kg·cm | 32.1 kg·cm | 0.78× / 0.38× | 3.90× / 1.91× | 0.97× / 0.48× |
 | 8.95 kg (full skin-on estimate, high) | 19.5 kg·cm | 39.7 kg·cm | 0.63× / 0.31× | 3.14× / 1.54× | 0.78× / 0.39× |
-| 15 kg (limit, a cap, not an estimate) | 33.2 kg·cm | 67.1 kg·cm | 0.37× / 0.18× | 1.84× / 0.91× | 0.46× / 0.23× |
+| 15 kg (the earlier limit, a cap, not an estimate) | 33.2 kg·cm | 67.1 kg·cm | 0.37× / 0.18× | 1.84× / 0.91× | 0.46× / 0.23× |
+| 27.2 kg (60 lb, the limit since 10:22 PM PT; the 15 kg row scaled by 27.2 / 15 = 1.813, estimate, not re-simulated) | 60.2 kg·cm | 121.7 kg·cm | 0.20× / 0.10× | 1.01× / 0.50× | 0.25× / 0.13× |
 
 - **Old result:** within stall (3.1–3.9× two legs, 1.5–1.9× one leg) but below the 20 %-of-stall continuous figure (0.63–0.78× on two legs): a continuous stand failed (RMS rule: hold allowed 39–61 % of the time).
 - **Fix (Craig-approved, t331u), cheapest conservative path first:**
@@ -357,12 +358,12 @@ Skin weight classes (Dragon Skin 10, 1.07 g/cm³; area 0.122 m² at H 450 mm, sc
 
 Skin-on total mass per variant with its paired skin (kg, low–high; budget lines as in `SYSTEMS_SPEC.md` section 12, scaled as labeled in `sim/variants.py`):
 
-| Variant | Total (kg) | Headroom to 15 kg (kg) | Printed frame (g) |
+| Variant | Total (kg) | Headroom to 27.2 kg (kg) | Printed frame (g) |
 | :--- | :--- | :--- | :--- |
-| S | 7.25–8.60 | 6.40–7.75 | 1131 |
-| M | 7.97–9.48 | 5.52–7.03 | 1493 |
-| L | 8.81–10.51 | 4.49–6.19 | 1928 |
-| HD | 9.84–11.75 | 3.25–5.16 | 2472 |
+| S | 7.25–8.60 | 18.60–19.95 | 1131 |
+| M | 7.97–9.48 | 17.72–19.23 | 1493 |
+| L | 8.81–10.51 | 16.69–18.39 | 1928 |
+| HD | 9.84–11.75 | 15.45–17.36 | 2472 |
 
 Torso volume (gross box 0.288 H × 0.259 H × 70 s mm; torso contents after the S move of battery and converters to the pelvis, list below) and hip / shoulder block width (two stacked blocks 94.4 mm; stack height 129.5 mm):
 
