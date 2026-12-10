@@ -1,6 +1,6 @@
 # SCALE.md — which machine this repo is
 
-Locked 2026-09-20.
+Locked 2026-09-20. Updated 2026-12-09 for articulated extremities.
 
 This tree builds **one** robot. Firmware, CAD numbers, and the README table must agree.
 
@@ -13,11 +13,14 @@ This tree builds **one** robot. Firmware, CAD numbers, and the README table must
 | Bare mass | 1.2–1.8 kg skeleton, no skin |
 | Leg links | L1 = L2 = 110 mm (`EndoskeletonConfig`) |
 | Stance IK target | x = −15 mm, y = −200 mm |
-| DoF this loop | 12 lower-body IDs mapped; stand loop drives pitch + roll |
+| DoF this loop | 12 lower-body base IDs + articulated toes; hands add finger DoF |
+| Extremities | Articulated toes (5 per foot) and fingers (5 per hand) required |
 | Walk claim | None. Open-loop stand + PD trim only |
-| Skin | Later. Not a walk or stand claim |
+| Skin | Later. Rubber-doll / Terminator-style elastomer. Not a walk or stand claim |
 
 If you change L1/L2, change the stance target and this table in the same commit.
+
+All toe and finger joints must demonstrate full range of motion on the bare frame with no binding or collisions.
 
 ## Archived envelope (docs only)
 
