@@ -658,7 +658,7 @@ Craig approved the CubeMars AK45-10 knees, which need a 6S battery, pending a st
 
 **Checks that fail (stated plainly):** the worst real peak, 51.6 A at 18.0 V, is 1.16 × the P50B's 60 A continuous rating (1.9 A short of the 1.20 × rule); the 1,200 W sustained limit carried over from 4S is 66.7 A (6.7 A over); the 91.6 A all-stall bound is 31.6 A over, and Molicel publishes no pulse rating.
 
-**HD-S current limit:** proposed here as needs-OK; **Craig approved it at 11:55 PM PT** (entry below).
+**Needs Craig's OK:** an HD-S-only current limit (50 A sustained, never above 60 A, shedding at once above 60 A, latched stop if still over after step 3; `docs/POWER_6S.md` section 1). Conservative option; until Craig answers, it is the specified value for HD-S.
 
 **Jade's calls for Craig's review:** cells upright in a 3 × 2 grid (67.65 mm across the bay), using the 4S2P's +3 mm build allowances and 75 g per cell with materials; HD-S and HD-M take the load cases of the heavier neighbouring size.
 
@@ -838,30 +838,31 @@ Pad elastomer pick, dowel pick, horn and case screw patterns per servo, ring and
 ### For the fabricator (not Craig's items)
 - 3.3 V level shifting (optocoupler or divider) and wiring for the kill sense and power sense inputs; B32 steps (i) and (j).
 
-## 2026-12-09, 11:55 PM PT — Craig's decision: the HD-S-only battery current limit on 6S
+## 2026-12-10, 12:30 AM PT — The ankle joint drawn for the first time (Craig-approved 11:45 PM PT)
 
-| # | Craig's decision | Applied |
+Work: `cad/ankle_joint.scad`, `bom/ankle_joint.py`, `docs/ANKLE_JOINT.md`, `test/test_ankle_joint.py`. Two Feetech STS3250 per leg in direct drive: pitch on the shank side (fork on the pitch servo's horn), roll on the foot side (roll servo bolted to the new heel base), a cradle between them, an external 688ZZ on an 8 mm stub at each idler side, and hard stops with 1.5 mm bumper pads at **20° up / 50° down** (Craig's travel; it equals the sim ROM, no mismatch) and **35° inversion / 15° eversion** (the sim's AAOS human-textbook stand-ins). All six sizes; HD-S and HD-M drawn as proposals. Every part renders with `openscad --hardwarnings`; the moving and fixed groups do not intersect anywhere in the travel at any size (`docs/ANKLE_JOINT.md` section 3). The 2.5:1 ankle stage stays an option and is not reserved. `sim/`, `firmware/`, the mass budget and the BOM are not changed.
+
+### Needs Craig's OK (design only; the conservative option is drawn)
+
+| # | Question | Drawn / recommendation |
 | :--- | :--- | :--- |
-| 1 | **HD-S current limit: 50 A sustained (10 s average), never above 60 A, all shedding steps at once above 60 A, latched stop if still above 60 A after step 3** (was needs-OK in the 11:43 PM PT entry) | `docs/POWER_6S.md` sections 1 and 6; `docs/SIZE_LADDER_PROPOSAL.md` line 20 and section 11.3; `docs/SYSTEMS_SPEC.md` section 11 note; `firmware/NOTES.md` (spec only, no code changed); `docs/CURRENT_LIMIT_STUDY.md` note |
+| 1 | The pitch axis sits 64.50 (S) to 71.95 mm (HD) above the ground, 41.14–45.89 mm above the roll axis; the sim and firmware put both axes at 17.97–23.52 mm. Keep H and the knee height (32.22 mm of shank left at S, 64.77 mm at L), or lengthen the leg by 45.18–48.75 mm | Drawn: H and the knee unchanged. The sim and firmware need offset ankle axes either way; the shin-mounted toe servos may not fit at S without lengthening |
+| 2 | The ankle is 58.10–69.50 mm wide (foot 48.00–62.40 mm) and the roll servo reaches 5.02–12.22 mm past the lateral foot edge | Accept; narrowing needs a smaller servo or a linkage |
+| 3 | Parallel-linkage ankle (both servos on the shank, rods to the foot, both axes at the sim's ankle point) as the alternative if item 1 is not acceptable | Not drawn; rod ends not sourced; needs coupled firmware |
 
-Keeps Craig's 11:00 PM PT structure (average limit, 2 s peaks, the same shedding order, latching fault). With it the HD-S cells stay inside the P50B's 60 A continuous rating in every real case (worst real peak 51.6 A). Bench: B27 and B32.
+### Jade's calls for Craig's review
 
-## 2026-12-09 — 6S power system for the AK45-10 knees (Jade's proposal; `docs/POWER_6S.md`, `bom/power_6s.py`)
+- Pitch over roll in the sim's joint order; roll servo body on the foot, pitch servo body on the cradle.
+- External 688ZZ bearings on each idler side (part already sourced in `docs/ANKLE_STAGE.md`).
+- Fork, cradle and heel base in Tough 2000, as the rest of the frame; bench proof load A-J1 at 481 N.
+- Bumpers touch at the travel limits; firmware soft limits 2° inside (18 / 48 / 33 / 13°), so the bumper is at soft + 2° as `docs/JOINT_STOPS.md` uses; rigid stops at 24.34 / 54.34 / 39.47 / 17.77° (soft + 4.77 to 6.47°, not + 5°: 1.5 mm pad at a 20 mm pin radius).
+- Roll axis on the foot centreline with the roll servo's long side lateral; forefoot bonded on its flat heel face plus a 2 mm deck lap (`cad/forefoot.scad` unchanged); pitch axis at 0.20 × foot length from the heel.
+- Assumed shank interface: flat plate with 4 × M3 at the corners of the sim's 31 s × 22 s tibia section, less 4 mm (the knee job owns the shank).
 
-Craig approved the AK45-10 knees at every size at 11:37 PM PT, so the main pack goes to 6S Li-ion (25.2 / 21.6 / 18.0 V), inside the AK48 driver's 15–28 V.
+### Mass and CoM (ESTIMATE)
 
-**Needs Craig's OK (conservative picks, specified until he answers; applied in `bom/mass_budget.py` final, which adds 0.09–0.24 kg over the pod numbers at S, M, L and HD):**
-1. **S: no 6S pack fits the S trunk.** The nearest is a 6S1P build of 6 × P50B with the HD-S limit: 142.4 mm against the 129.3 mm torso, 13.1 mm over (4S Rapid: 20.2 mm over). Options (`docs/POWER_6S.md` section 2): (a) MEGA fuse and holder to the rear pod, +8.7 mm; (b) the six OVP modules to the rear pod, +9.4 mm; (c) S torso 13.1 mm taller, just fits; (d) the pack in the rear pod, +23.3 mm. **Conservative recommendation: 6S1P + HD-S limit with (a) or (b).** Until Craig picks, S is logged as not fitting.
-2. **M pack: 6S1P build of 6 × P50B with the HD-S limit** (conservative, applied; 107.7 mm against 148.6 mm, +40.9 mm; 108 Wh, 450 g; reconciled with the AK45 study, 4570729). Option: the 6S2P build (216 Wh, 900 g, 120 A, the 1,200 W limit) fits with 5.0 mm at 75 % packing; the Nexus 6S2P is 1.5 mm over.
-3. **Reserve bank on 6S** (`docs/POWER_6S.md` section 7, the redo of GAIT_GAP section 14.8): Craig picks; options listed, no pick.
+New structure and hardware per ankle 111.4 g (S) to 205.6 g (HD) against the undrawn feet share of 24.6–63.6 g (S) to 81.1–209.6 g (HD): per robot −7.9 to +249.1 g across the sizes. The ankle's mass centre is 29.5–35.6 mm higher than the sim lumps it.
 
-**Jade's calls for Craig's review:**
-1. HD-M, L, HD: **Nexus 6S2P P50B** (216 Wh, 900 g, $252.00, 120 A; same as the 4S3P). HD-M stands it on end in the pelvis: 145.0 mm against 158.4 mm.
-2. **6S current limit for HD-M, L, HD:** 1,200 W on the 10 s average (66.7 A at 18.0 V), 2 s peaks up to the 91.6 A bound, the same shedding order, latch on a 100 ms bin above 95 A.
-3. The 12 converters, their trims and every fuse value kept; 125 A MEGA and 2 AWG kept; two new knee feeds, 15 A ATO on 10 AWG (32 fuse positions).
-4. Reserve trigger 18.3 V, floor 15.0 V (the AK48 minimum).
-5. TinyBMS at 6 cells, 4.20 / 3.0 V per cell, overcurrent trip above 95 A (above 60 A at HD-S, S and M).
+### For the fabricator (not Craig's items)
 
-**Superseded assumptions:** the 1a pod study's 75 A battery-side bound and 750 cm³ bank placeholder (`docs/POWER_DIST_FIT_OPTIONS.md`): the 6S bound is 91.6 A and the smallest sourced 6S bank is a 10S string of 350 F cells, 536 cm³ before mounting (about 590–640 cm³ with it), 0.60 kg. The rear pod (Craig 11:56 PM PT) carries a 375 cm³ envelope with a 7S string (18.9 V) as its placeholder, which is not voltage-safe on 6S; the pod envelope or the bank part has to change (Craig's bank pick; the pod lines are not changed here). The pod PCB's 30 holders need two more for the knee feeds.
-
-**For the fabricator:** the S and M pack builds, the Nexus 6S2P orders, two knee-feed fuse holders, the coil driver and E-stop switch at 25.2 V, the charger's LiPo program check with SkyRC, the 25.2 V bleeder and discharge resistors, and the bank parts once Craig picks.
+Measure on an STS3250 sample: shaft offset (9.0 vs about 10.3 mm on the drawing), idler-face M2 holes, horn seat height and bolt pattern, plug height. Source (TBD): bumper pad material, 8 mm hardened stubs, 4 mm dowels, adhesive for the forefoot bond, M3 heat-set inserts; 688ZZ × 8 per robot is already sourced. Bench A-J1 to A-J8 (`docs/ANKLE_JOINT.md` section 10).
