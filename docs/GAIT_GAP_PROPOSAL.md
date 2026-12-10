@@ -17,6 +17,12 @@
 4. **Spring release** for kneeling and sitting beyond 100°: designed, with CAD (section 15).
 5. **L knee pin 5/16 in to 3/8 in** (9.525 mm, as HD): applied in CAD, BOM, simulation tables and tests (section 16).
 
+**Craig's decisions, 2026-12-09 11:23 PM PT, and the parent answers (applied in this revision):**
+
+1. **Q1 (Craig): keep the XH540-W150-T and accept the speed gap.** The AK60-6 and AK45-10 options are not adopted; the 0.65–0.72 loaded ratios stay documented as an accepted gap (sections 6 and 13.6).
+2. **Q2 (Craig): the kill switch triggers the controlled lowering**, not an instant total cut: non-leg loads are cut at once, the legs, hips and ankles run the lowering on the reserve, then a full cut at the end, with a 15 s max-time watchdog. A separate manual service disconnect cuts everything instantly (Jade's call for review). Section 14.4.
+3. **Q3 and Q4 (parent, Jade's call for Craig's review):** hip and ankle holds are in the reserve; no free drop after the 2 s hold, the descent continues at 10°/s to the flexion stop. The bank grows to 1,133–1,320 J (71.7–83.6 F on the 12.8 → 11.5 V window). Section 14.3.
+
 Written 2026-12-09 against main at commit ebd3993, where a separate change has already applied the XH540-W150-T knee swap (BOM, spec pages, tests); the first version of this document was written against 2cbcdf1, before that swap. The torque numbers use the **current** high-end masses, S 12.26, M 13.47, L 15.09 and HD 16.33 kg (`docs/SYSTEMS_SPEC.md` section 12; L is 15.09 kg since the Nexus 4S3P pack at L was approved at 10:33 PM PT, up from 14.81 kg when this document was first written, so every L figure below was re-run), all under the 27.2 kg cap; the 15 kg figures still printed in other pages are a separate update, not made here. The only file changed beside this document and `docs/DECISIONS.md` is `cad/knee_assist.scad`, which gains the second-stage parts of section 9.6 (the existing parts render as before). Nothing in `bom/`, `docs/BOM.md`, `sim/`, `firmware/` or the power files is changed.
 
 Everything below is an estimate from datasheets, published gait papers and the repo's own static model. Nothing is measured. A value that could not be sourced is marked **TBD**. Prices are robotis.us product-page prices read on 2026-12-09; the ROBOTIS web shop is offline until 2026-12-14, and stock was not confirmed (the product data says available, the page template also carries a Sold out badge, the same ambiguity `docs/BOM.md` section 5 records).
@@ -177,19 +183,19 @@ Notes.
 3. It costs $276.00 per robot, leaving at least $3,936.41 under the $15,000 ceiling, and adds 0.5 A per knee: the hip/knee branch goes from 15.2 A to 15.7 A on its 20 A converter.
 4. The torque it gives up is covered where it matters for walking (at least 2.0× stall in loading response and stance). Deep two-leg bends reach 90° at 1.5× only with the second spring (section 9.6).
 
-**Known gap (logged against the hard target):** knee speed is 0.65 / 0.69 / 0.72 / 0.72 of the scaled bar at S / M / L / HD (loaded, estimate). Closing it takes a different actuator class (section 10); until that decision, tests should score knee speed against the scaled bar and report this gap rather than pass it.
+**Accepted gap (Craig, 2026-12-09 11:23 PM PT: keep the XH540-W150-T and accept the speed gap; the AK60-6 and AK45-10 options are not adopted):** knee speed is 0.65 / 0.69 / 0.72 / 0.72 of the scaled bar at S / M / L / HD (loaded, estimate). Closing it takes a different actuator class (section 10); until that decision, tests should score knee speed against the scaled bar and report this gap rather than pass it.
 
 ### Needs Craig's OK (design decisions only)
 
-1. **DESIGN: the knee speed fix (section 12 recommends one option; section 10 lists the classes).** Three sourced classes reach 505–576°/s at the needed torque (ROBOTIS Dynamixel Y-series YM070-210-R051-RH; CubeMars AK60-6 V1.1 KV140; CubeMars AK70-10 KV100), but all need 24 V (or 24/48 V), a new femur pocket and, for the CubeMars parts, a CAN bus. Whether to take that departure from the 12 V Dynamixel architecture, and when, is Craig's call. Prices not read are TBD.
+1. **DECIDED (Craig, 11:23 PM PT): keep the XH540-W150-T and accept the speed gap.** Earlier text: the knee speed fix (section 12 recommends one option; section 10 lists the classes). Three sourced classes reach 505–576°/s at the needed torque (ROBOTIS Dynamixel Y-series YM070-210-R051-RH; CubeMars AK60-6 V1.1 KV140; CubeMars AK70-10 KV100), but all need 24 V (or 24/48 V), a new femur pocket and, for the CubeMars parts, a CAN bus. Whether to take that departure from the 12 V Dynamixel architecture, and when, is Craig's call. Prices not read are TBD.
 2. **DECIDED (Craig, 10:59 PM PT): second-spring engagement 60° (M), 56° (L), 52° (HD); S has none.** Craig also said "keep 60° on S and M"; S has no second stage because it needs none. HD-S 60° and HD-M 56° are Jade's calls for review (section 16).
 3. **DECIDED (Craig, 10:59 PM PT): a release for the second stage beyond 100°** is designed (section 15); the 100° cap applies only while it is latched.
 4. **DECIDED (Craig, 10:59 PM PT): L knee pin 3/8 in** (section 16).
-5. **DESIGN: stance candidate** (section 9.5): configured or straighter; the sim job is comparing them.
-6. **DESIGN: the speed gap** (section 13.6): carry the XH540 gap (recommended), or accept a 60–66 mm deep knee block for an AK45-10 V3.0.
-7. **DESIGN: kill switch and the controlled lowering** (section 14.4): keep the kill instant and total, or let a kill-switch press also trigger the lowering.
-8. **DESIGN: hip and ankle hold during the lowering** (section 14.3 does not include them) and **what happens after the 2 s hold at 90°** (a 71–93 mm drop to the flexion stop; a bumper is TBD).
-9. **DESIGN: HD-S and HD-M engagement** (Jade's calls 60° and 56°).
+5. **DECIDED (Craig, 10:40 PM PT): the straighter stance is the default** (adjusted as needed); the stance question is closed.
+6. **DECIDED (Craig, 11:23 PM PT): carry the XH540-W150-T speed gap** (section 13.6). The AK60-6 and AK45-10 options are closed as not adopted.
+7. **DECIDED (Craig, 11:23 PM PT): the kill switch triggers the controlled lowering** (a controlled stop, section 14.4). A separate manual service disconnect cuts everything instantly (Jade's call for review).
+8. **Answered by the parent for Craig's review (Jade's call for Craig's review):** the hip and ankle holds are included in the reserve (section 14.3), and there is no free drop after the 2 s hold: the knees continue at 10°/s to the flexion stop, then go limp (section 14.2).
+9. **Kept as logged (Jade's call for Craig's review):** HD-S 60° and HD-M 56° engagement.
 
 ### For the fabricator (not Craig's items)
 
@@ -335,11 +341,11 @@ What the three classes that qualify change, as arithmetic from the table (not a 
 5. **Drum 2, lug and dowel material and the seat depth:** metal drum 2 and lug, hardened dowel, deeper seat (section 9.6, dog loads). Cord for both stages.
 6. **Bench measurements** (belong in `docs/BENCH_PROCEDURES.md`, procedure TBD): knee speed against load at 11.5 V on one XH540-W150-T (the figures here are interpolated datasheet values); stage-2 torque against angle; the spring-2 engagement angle.
 7. **Prices still unread:** the YM070-210-R051-RH and any other section 10 class if Craig takes that path.
-8. **Controlled lowering, reserve:** the capacitor (supercapacitor) bank, 8–22 F usable at the section 14.3 windows (voltage rating above 16.8 V, ESR, charge circuit, diode or ideal diode), the bus-voltage comparator and the contactor auxiliary contact (all part picks, TBD); the bank's isolation by a second pole on the kill switch.
+8. **Controlled lowering, reserve:** the capacitor (supercapacitor) bank, **71.7–83.6 F usable at S–HD on the 12.8 → 11.5 V window (35.5–41.3 F on the 12.8 → 10.0 V window)**, revised upward because the hip and ankle holds and the slow continuation to 135° are included (voltage rating above 16.8 V, ESR, charge circuit, diode or ideal diode), the bus-voltage comparator, the non-leg and leg contactors, the 15 s watchdog timer, the manual service disconnect and the bank discharge resistors and indicator (all part picks, TBD).
 9. **Release keeper hardware:** the push actuator (solenoid or micro servo, 10 × 12 × 16 mm envelope), the steel gate shim, the ferrule crimp and cord rating, the take-up tether, the seat sensor (all TBD).
 10. **Second spring (stage 2) at M, L and HD** (and at HD-S and HD-M when they are BOM columns): to the section 9.6 and 16 specs; drum 2, lug and dowel.
-11. **Bumper or stop at the 135° flexion limit** (section 14.2 item 6): TBD.
-12. **Bench:** B28 (controlled lowering) and B29 (release), `docs/BENCH_PROCEDURES.md`.
+11. **Seated-crouch contact at the 135° flexion limit** (thigh on calf, shanks on the ground; padding) (section 14.2 item 6): TBD.
+12. **Bench:** B28 (controlled lowering), B29 (release) and B30 (kill switch as a controlled stop, watchdog, service disconnect, bank discharge), `docs/BENCH_PROCEDURES.md`.
 
 ## 12. Closing the speed gap: recommended knee actuator change (recommendation for Craig's OK)
 
@@ -519,9 +525,9 @@ The AK45-10 V3.0 is the smallest of the three in diameter and the nearest to the
 
 **Option G: carry the XH540 gap.** Keep Option I as approved: 0.65 / 0.69 / 0.72 / 0.72 / 0.67 / 0.71 of the scaled bar at S / M / L / HD / HD-S / HD-M (sections 4.1 and 12), no BOM, power or CAD change.
 
-### 13.6 Recommendation (needs Craig's OK)
+### 13.6 Recommendation, now decided by Craig (11:23 PM PT)
 
-**Carry the XH540-W150-T speed gap for now (Option G).** Nothing sourced fits the present 22–36 mm leg bar: the best case (AK45-10 V3.0) still needs a 60–66 mm deep knee block, a 6S power change and about 30–70 g of extra frame per femur, so closing the gap is a redesign of the knee block, not a part swap. If Craig wants the gap closed, the nearest path is **Option M with the AK45-10 V3.0** (smallest, cheapest, integrated driver and CAN), starting with a knee block redraw and a bench speed check, and **only after Craig accepts a roughly 60–66 mm deep knee block**. The AK60-6 is not recommended at the current link dimensions. Craig's OK is needed for either choice (Option G is the default if he does not answer).
+**Decided (Craig, 2026-12-09 11:23 PM PT): keep the XH540-W150-T and accept the speed gap (Option G).** The AK60-6 and AK45-10 options are **not adopted** (closed). The loaded ratios **0.65 / 0.69 / 0.72 / 0.72 / 0.67 / 0.71 of the scaled bar (S / M / L / HD / HD-S / HD-M)** stay documented as an **accepted gap**; tests score knee speed against the scaled bar and report the gap rather than pass it. The earlier recommendation (carry the gap for now, needs Craig's OK) is superseded by this decision. The fit-check result (section 13.4) stands: the AK60-6 does not fit at any size. The alternatives with their numbers (resized knee block, AK45-10 V3.0, AKE60-8) stay in section 13.5 for reference only.
 
 ## 14. Power loss: controlled lowering of the knees to a crouch (Craig's decision, 2026-12-09 10:57 PM PT; spec, estimates)
 
@@ -533,41 +539,58 @@ Without power the springs cannot hold the legs: at 90° the knee still has to ca
 
 ### 14.2 Mechanism: hold-up reserve on the knee branch, scripted descent
 
-1. **Reserve.** A capacitor (supercapacitor) bank at the input of the 11.5 V knee-branch converter, behind an ideal-diode or blocking diode from the main bus, so that when the bus collapses the bank, not the bus, feeds the knees, the knee servos' data link and the ESP32-S3 controller. The SBC and the other branches are **not** on the reserve.
+1. **Reserve.** A capacitor (supercapacitor) bank behind an ideal-diode or blocking diode from the main bus, so that when the bus collapses the bank, not the bus, feeds the **leg loads**: the two 12 V hip/knee branches (hips and knees), the two 12 V ankle branches and the logic converter (ESP32-S3 and IMU). The hip and ankle holds are included since the parent answered Q3 yes (Jade's call for Craig's review; section 14.3). The SBC, arms, hands, head and the 6 V branches are **not** on the reserve. The legs' toe servos share the 6 V "toes + arm" branch with the arm (`docs/SYSTEMS_SPEC.md` section 11); they are not on the reserve, so they go limp with the arms (toes are passive-compliant in the standing controller).
 2. **Trigger.** (a) Knee-converter input voltage on the bus side of the diode below **12.8 V** for more than a debounce time (TBD, bench; 12.8 V is 0.3 V above the repo's 12.5 V converter working cutoff, `docs/SYSTEMS_SPEC.md`, the "Converter cutoff" row), sensed by an ESP32-S3 ADC channel and, as the hardware path, a comparator (part TBD); or (b) the main contactor's auxiliary contact opening (part TBD). A bus collapse faster than the firmware loop triggers on (b) or the comparator.
-3. **Action.** The firmware freezes the gait, keeps the Dynamixel torque on, and ramps the two knee goal positions from the present angle to **90°** at the descent-rate limit, by setting the Profile Velocity register to the equivalent of 30°/s (about 5 rpm; the register unit is given in the e-Manual, https://emanual.robotis.com/docs/en/dxl/x/xh540-w150/, and is to be confirmed on the bench), then **holds 2 s** at 90° (a choice) and sets torque off.
-4. **Descent-rate limit: 30°/s per knee** (a choice, not sourced). It is 5–6 % of the scaled speed bar (505–576°/s) and sets the time and the energy below; a faster descent needs a smaller reserve but lands harder.
+3. **Action.** The firmware freezes the gait, keeps the Dynamixel torque on, and ramps the two knee goal positions from the present angle to **90°** at the descent-rate limit, by setting the Profile Velocity register to the equivalent of 30°/s (about 5 rpm; the register unit is given in the e-Manual, https://emanual.robotis.com/docs/en/dxl/x/xh540-w150/, and is to be confirmed on the bench), then **holds 2 s** at 90° (a choice), **continues the descent at 10°/s from 90° to the 135° flexion stop (the seated crouch)**, and only then sets torque off. There is no free drop (answered by the parent for Craig's review, Q4).
+4. **Descent-rate limits: 30°/s per knee from the start to 90°, and 10°/s from 90° to 135°** (choices, not sourced). It is 5–6 % of the scaled speed bar (505–576°/s) and sets the time and the energy below; a faster descent needs a smaller reserve but lands harder.
 5. **Crouch angle: 90°** on every size. It is inside the 100° spring-assisted cap, it is the bend every torque table in this document supports at 1.5× margin, and it never reaches the stage-2 release angle (section 15), so the release hardware cannot interfere.
-6. **After the hold** the knees go limp. From 90° to the 135° flexion stop the centre of mass drops 71 / 82 / 93 / 93 / 77 / 87 mm (S / M / L / HD / HD-S / HD-M; 2 × 110 s × (cos 45° − cos 67.5°)), losing 8.6 / 10.9 / 13.7 / 14.9 / 10.7 / 13.4 J (estimate, at the high-end masses). A bumper or stop at the 135° limit and the thigh/calf contact are **TBD (fabricator)** and are a design question for Craig (section 6).
+6. **After the 2 s hold at 90°: no free drop.** The knees continue at 10°/s to the 135° flexion stop (the seated crouch), then go limp. The earlier text said the knees went limp after the hold, which let the centre of mass drop 71 / 82 / 93 / 93 / 77 / 87 mm (S / M / L / HD / HD-S / HD-M; 2 × 110 s × (cos 45° − cos 67.5°)), losing 8.6 / 10.9 / 13.7 / 14.9 / 10.7 / 13.4 J (estimate, at the high-end masses). The slow continuation removes that drop. The stage-2 keeper stays latched, so the stage-2 spring stays engaged; at 135° the knee's net torque after both springs is 5.57 / 5.58 / 4.12 / 3.88 / 5.71 / 4.34 N·m, a stall margin of 1.28 / 1.27 / 1.72 / 1.83 / 1.24 / 1.64× (below the 1.5× design line at S, M and HD-S, but inside stall: the XH540 can still drive it, for a few seconds only). The seated pose rests the thigh on the calf and the shanks on the ground; the contact and any padding are TBD (fabricator).
 
-### 14.3 Time to crouch and reserve energy (per size)
+### 14.3 Time to the seated crouch and reserve energy (per size)
 
-Method: net knee torque (two legs, per knee) is the static load torque of section 4.3 less the stage-1 assist and, above its engagement angle, the stage-2 spring (section 9.6). Current = torque ÷ 1.449 N·m/A (7.1 N·m ÷ 4.9 A, from the XH540 datasheet) plus 40 mA standby (e-Manual); electrical power = 11.5 V × current per knee, integrated over the descent at 30°/s; hold power at 90° from the same law; 2 W for the ESP32-S3 and its logic (a placeholder, TBD); 0.9 converter efficiency (the repo's bound). Back-driving energy returned to the bus is ignored (conservative). Start angles are the straighter stances that are the default since Craig's 10:40 PM PT decision (S 25.0°, M 20.0°, L 15.5°, HD 14.5°; HD-S 20.0°, HD-M 16.0° from the size ladder); the configured stances would shorten the descent by 0.1–0.2 s and the reserve by about 1 %.
+**Revised for the parent answers (Jade's call for Craig's review): the hip and ankle holds are in the reserve (Q3), and the descent continues past 90° at 10°/s to the 135° flexion stop (Q4).**
+
+Method, knees: net knee torque (two legs, per knee) is the static load torque of section 4.3 less the stage-1 assist and, above its engagement angle, the stage-2 spring (section 9.6). Current = torque ÷ 1.449 N·m/A (7.1 N·m ÷ 4.9 A, from the XH540 datasheet) plus 40 mA standby (e-Manual); electrical power = 11.5 V × current per knee, integrated over each phase; 0.9 converter efficiency (the repo's bound). Back-driving energy returned to the bus is ignored (conservative). Start angles are the straighter stances that are the default since Craig's 10:40 PM PT decision (S 25.0°, M 20.0°, L 15.5°, HD 14.5°; HD-S 20.0°, HD-M 16.0° from the size ladder).
+
+Method, hips and ankles (the repo's static leg-joint model, `sim/unit1_sim.py` `leg_rows`): each hip joint (pitch MX-64AT, roll XM540-W270-T, yaw XM430-W350-T; 2 of each) holds the upper-body mass with the CoM 10 mm off the axis (the repo's assumption), two-leg share; each ankle joint (pitch and roll, STS3250; 4) holds the mass less 0.06 kg at the same 10 mm offset. Current = stall current × torque ÷ stall torque plus standby (Dynamixel 40 mA; STS3250 idle 24 mA, Feetech specification). The hip yaw and the ankle roll are included at the same torque, which is conservative. Logic 2 W (placeholder, TBD).
 
 | Item | S | M | L | HD | HD-S | HD-M |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Descent, start to 90° | 65.0° | 70.0° | 74.5° | 75.5° | 70.0° | 74.0° |
-| **Time to crouch at 30°/s** | **2.17 s** | **2.33 s** | **2.48 s** | **2.52 s** | **2.33 s** | **2.47 s** |
-| Peak net knee torque in the descent | 4.18 N·m | 4.73 | 4.73 | 4.73 | 4.73 | 4.73 |
-| Knee current at 90° | 2.93 A | 3.31 | 3.31 | 3.30 | 3.31 | 3.31 |
-| Descent energy, per knee | 47.3 J | 60.2 | 72.8 | 76.1 | 59.4 | 71.0 |
-| 2 s hold at 90°, both knees | 135 J | 152 | 152 | 152 | 152 | 152 |
-| Controller and logic, 2 W | 8.3 J | 8.7 | 9.0 | 9.0 | 8.7 | 8.9 |
-| **Reserve energy at the bank (÷ 0.9)** | **264 J** | **312 J** | **341 J** | **348 J** | **311 J** | **337 J** |
-| Bank capacitance, usable window 12.8 V → 11.5 V (the i6A4W needs Vin > Vo) | 16.7 F | 19.8 F | 21.6 F | 22.0 F | 19.7 F | 21.3 F |
-| Bank capacitance if the converter and XH540 are proven to 10.0 V (their stated minimum) | 8.3 F | 9.8 F | 10.7 F | 10.9 F | 9.7 F | 10.6 F |
+| Phase 1: stance to 90° at 30°/s | 2.17 s | 2.33 s | 2.48 s | 2.52 s | 2.33 s | 2.47 s |
+| Hold at 90° | 2.00 s | 2.00 s | 2.00 s | 2.00 s | 2.00 s | 2.00 s |
+| Phase 2: 90° to 135° at 10°/s | 4.50 s | 4.50 s | 4.50 s | 4.50 s | 4.50 s | 4.50 s |
+| **Total powered time** | **8.67 s** | **8.83 s** | **8.98 s** | **9.02 s** | **8.83 s** | **8.97 s** |
+| Knees, both: phase 1 / hold / phase 2 | 95 / 135 / 357 J | 120 / 152 / 379 J | 146 / 152 / 328 J | 152 / 152 / 320 J | 119 / 152 / 383 J | 142 / 152 / 336 J |
+| Hip and ankle hold current (10 mm CoM offset) | 4.17 A | 4.46 A | 4.85 A | 5.26 A | 4.75 A | 5.09 A |
+| Hip and ankle hold energy, total powered time | 416 J | 453 J | 502 J | 546 J | 482 J | 525 J |
+| Controller and logic, 2 W | 17 J | 18 J | 18 J | 18 J | 18 J | 18 J |
+| **Reserve energy at the bank (÷ 0.9)** | **1,133 J** | **1,246 J** | **1,273 J** | **1,320 J** | **1,282 J** | **1,303 J** |
+| **Bank capacitance, usable window 12.8 V → 11.5 V** (the i6A4W needs Vin > Vo) | **71.7 F** | **78.9 F** | **80.6 F** | **83.6 F** | **81.2 F** | **82.5 F** |
+| **Bank capacitance if the converters and servos are proven to 10.0 V** (their stated minimum) | **35.5 F** | **39.0 F** | **39.9 F** | **41.3 F** | **40.2 F** | **40.8 F** |
+| For comparison, the earlier bank (knees only, to 90° plus the 2 s hold, then limp) | 264 J / 16.7 F / 8.3 F | 312 J / 19.8 F / 9.8 F | 341 J / 21.6 F / 10.7 F | 348 J / 22.0 F / 10.9 F | 311 J / 19.7 F / 9.7 F | 337 J / 21.3 F / 10.6 F |
+| Sensitivity: CoM offset 50 mm instead of 10 mm (hips and ankles) | 2,831 J / 179 F / 89 F | 3,109 J / 197 F / 97 F | 3,347 J / 212 F / 105 F | 3,591 J / 227 F / 113 F | 3,274 J / 207 F / 103 F | 3,483 J / 221 F / 109 F |
 
-Capacitance = 2 E / (V_high² − V_low²). The bank's working voltage rating, ESR, the charge circuit and the part picks are TBD (fabricator); the bank must be rated above the 16.8 V pack maximum.
+Capacitance = 2 E / (V_high² − V_low²): the denominator is 31.59 V² for 12.8 → 11.5 V and 63.84 V² for 12.8 → 10.0 V. The reserve is about **4× the earlier knee-only bank** in energy and capacitance, because the second descent phase (4.5 s at the deepest, most loaded flexion) and the hip and ankle holds are now in it. The 10 mm CoM offset is the repo's assumption for a balanced stance; if the lowering lets the CoM move further off the hip and ankle axes (a crouch is not a balanced stance), the sensitivity row shows the bank grows by about 2.5×. The bank's working voltage rating, ESR, charge circuit and part picks are TBD (fabricator); the bank must be rated above the 16.8 V pack maximum. **Without the 2 s hold** at 90° the bank would be 872 / 959 / 975 / 1,012 / 987 / 1,000 J (55.2 / 60.7 / 61.7 / 64.1 / 62.5 / 63.3 F on the 12.8 → 11.5 V window).
 
-**Not covered here (TBD, open):** the hip and ankle servos must also hold their joints during the 2–2.5 s descent; their hold currents and the ankles' reserve are not in these numbers, so the real reserve is larger. This is a question for Craig (section 6).
+### 14.4 Kill switch: a controlled stop (Craig's decision, 2026-12-09 11:23 PM PT)
 
-### 14.4 Kill switch against power loss (conflict to settle)
+**Decision (Craig):** the kill switch **triggers the controlled lowering**; it is not an instant total cut. This revises the requirement in `docs/SYSTEMS_SPEC.md` section 8 ("cuts all power instantly"). **The kill switch is now a controlled stop, like stop category 1 of IEC 60204-1 (power removed after the controlled stop), rather than an instant cut like category 0.** The standard itself was not read; the category names are used by analogy only.
 
-`docs/SYSTEMS_SPEC.md` section 8 requires the physical kill switch to cut **all** power, instantly, independent of firmware. A reserve that keeps the knees powered after the switch opens contradicts that, if "power loss" includes the kill switch. The spec therefore separates two cases: **(1) unplanned power loss** (pack or BMS cut-off, a blown fuse, a connector failure): the reserve runs the controlled lowering; **(2) kill switch opened by a person:** a second pole on the switch (or on the contactor coil loop) isolates the reserve, so the kill remains instant and total, the knees go limp, and nothing is lowered. Whether a kill-switch press should *also* trigger the lowering is Craig's call (section 6).
+**Sequence on a kill-switch press:**
+
+1. **At once:** the non-leg loads are cut: SBC branch, both arm branches, both hand packs, head and face, and the 6 V toe/arm branches. Implemented by a contactor (or contactors) in the feeds of those branches, opened by the kill switch with no firmware involved (part TBD, fabricator).
+2. **Legs:** the leg branches (two hip/knee, two ankle) and the logic converter stay powered from the reserve bank, which is isolated from the main bus by its diode. The firmware (ESP32-S3, on the reserve) runs the lowering: stance to 90° at 30°/s, 2 s hold, 90° to 135° at 10°/s, then torque off.
+3. **Full cut at the end:** when the knees reach 135° (position read-back) the leg-branch contactor opens and the bank is disconnected from the legs. 
+4. **Max-time watchdog:** a hardware timer (independent of the firmware; part TBD) starts at the kill-switch press and **forces the full cut at 15 s** (Jade's call for Craig's review). The longest lowering is 9.02 s (HD), so 15 s leaves about 6 s of margin; if the firmware hangs, the legs are still cut at 15 s.
+5. **Unplanned power loss** (pack or BMS cut-off, a blown fuse, a connector failure) runs the same lowering on the reserve; the end-of-lowering full cut and the watchdog apply as well.
+
+**Manual service disconnect (Jade's call for Craig's review).** A separate, clearly marked manual disconnect, for maintenance and fire, cuts **everything instantly, including the reserve bank**: it opens the battery main feed (the existing kill-switch/contactor path of `docs/SYSTEMS_SPEC.md` section 8, Gigavac GV200MAB-1) and disconnects the bank from the leg branches, so the robot goes limp at once. It is one-way until manually reset.
+
+**Discharging the bank.** The bank stores 0.5 × C × V² at the 16.8 V pack maximum: **10.1 / 11.1 / 11.4 / 11.8 / 11.5 / 11.6 kJ** at S / M / L / HD / HD-S / HD-M (C = 71.7–83.6 F), so it must be discharged before anyone works on it. Spec: (a) a **permanent bleed resistor** across the bank that brings it from 16.8 V to below 5 V in at most 10 min after the battery is disconnected (about 5.9–6.9 Ω, dissipating about 41–48 W continuously at 16.8 V while the robot runs, which is a large standing loss, so it should be a **switched** bleeder, closed only when the battery is disconnected or the service disconnect is used: TBD, fabricator); (b) a **discharge resistor switched in by the service disconnect** that brings the bank below 5 V in **60 s** (R ≈ 0.6–0.7 Ω, peak power 410–480 W, 9–11 kJ in total, average about 150–180 W over the minute); (c) an indicator (LED or meter across the bank) that shows the bank is below 5 V. The resistor power ratings, the switching contact and the indicator are TBD, for the fabricator. A 10 s discharge would need about 2.5 kW peak, so 60 s is used.
 
 ### 14.5 Bench test entry
 
-**B28** in `docs/BENCH_PROCEDURES.md`: lowering time and angle against the table, reserve voltage at the end, hold at 90°, gear back-driving with torque off, and the kill-switch isolation.
+**B28** in `docs/BENCH_PROCEDURES.md`: lowering time and angle against the table through both phases (to 90°, hold, to 135°), reserve voltage at the end, hip and ankle hold current, gear back-driving with torque off. **B30** (new): the kill switch as a controlled stop, the watchdog full cut at 15 s, the service disconnect, and the bank discharge.
 
 ### 14.6 If the AK60-6 is ever adopted
 
@@ -647,13 +670,19 @@ HD-S and HD-M use the size-ladder masses, 14.16 and 15.58 kg high end (replacing
 
 **Step 4: spring release.** Section 15 (CAD in `cad/knee_assist.scad`, parts `keeper`, `gate`, `assembly_release`; about 4.4 g per knee and $0.35 priced, the rest TBD).
 
-**Step 5: L knee pin 5/16 in to 3/8 in (9.525 / 6.223 mm, as HD).** Changed in `cad/unit1_master.scad`, `cad/knee_assist.scad`, `sim/variants.py`, `bom/build_bom.py`, the generated SCALE variant table, `docs/SIM_RESULTS.md`, `docs/FAB_GUIDE.md`, `docs/SCALE.md` pin table, `docs/BENCH_PROCEDURES.md` B7 and a new test `test_l_knee_pin_is_three_eighths_inch`. **Mass:** the tube is 40.8 mm² against 32.6 mm², +2.6 g per pin, **+5.2 g per robot at L** (absorbed in the budget's fasteners line, 78 g at L). **Cost:** L's pin row moves to Speedy Metals 4468 at $0.73 per inch (from $0.83 for 4464): **−$0.34 at L** ($11,040.68 → $11,040.34 pro-rata; $11,304.11 → $11,303.77 whole packs). **Pin margin at L:** 62.3 MPa at the simulation's load (3.76×, was 2.04×), and at 3 × the 15.09 kg weight 89.5 MPa (**2.61×, was 1.42×**); with the stage-2 cord load at the 100° stop added arithmetically, **1.67× (was 0.91×)**. The bar wall above and below the 9.575 mm bore at L is 9.51 mm (the repo rule is 3 mm). Note the simulation table's L pin load (309 N, 3 × about 10.5 kg) uses a lighter basis than the 3 × 15.09 kg figures above: an existing difference, not changed here.
+**Step 5: L knee pin 5/16 in to 3/8 in (9.525 / 6.223 mm, as HD).** Changed in `cad/unit1_master.scad`, `cad/knee_assist.scad`, `sim/variants.py`, `bom/build_bom.py`, the generated SCALE variant table, `docs/SIM_RESULTS.md`, `docs/FAB_GUIDE.md`, `docs/SCALE.md` pin table, `docs/BENCH_PROCEDURES.md` B7 and a new test `test_l_knee_pin_is_three_eighths_inch`. **Mass:** the tube is 40.8 mm² against 32.6 mm², +2.6 g per pin, **+5.2 g per robot at L** (absorbed in the budget's fasteners line, 78 g at L). **Cost:** L's pin row moves to Speedy Metals 4468 at $0.73 per inch (from $0.83 for 4464): **−$0.34 at L** ($11,040.68 → $11,040.34 pro-rata; $11,304.11 → $11,303.77 whole packs). **Pin margin at L:** 62.3 MPa at the simulation's load (3.76×, was 2.04×), and at 3 × the 15.09 kg weight 89.5 MPa (**2.61×, was 1.42×**); with the stage-2 cord load at the 100° stop added arithmetically, **1.67× (was 0.91×)**. The bar wall above and below the 9.575 mm bore at L is 9.51 mm (the repo rule is 3 mm). **Pin load basis, explained (gap, not changed):** the simulation table (`docs/SIM_RESULTS.md` section 7) computes the pin load as 3 × the variant mass in `sim/variants.py` (`total_kg`), L 10.51 kg, giving **309 N**; the figures above use 3 × the current high-end mass of 15.09 kg (`docs/SYSTEMS_SPEC.md` section 12, which adds the selected pack, the dev kit and the skin), giving **444 N**. The two are the same 3× rule on two different mass tables, so the simulation table overstates the pin margin. At the high-end masses the pin margins are S 2.28× (5/16 in), M 1.80× (5/16 in), L 2.62× (3/8 in) and HD 2.25× (3/8 in), against 3.24× / 2.56× / 3.76× / 3.13× in the simulation table. This is not a quick fix: changing the simulation's mass input would move every row of that table and the generated text, and the mass tables themselves differ by the pack, dev-kit and skin items. **Listed as a gap** for the sim job: one common mass basis for the pin check.
 
 ### Remaining questions for Craig (design only)
 
-1. **Speed gap:** carry the XH540 gap (recommended, section 13.6), or accept a 60–66 mm deep knee block for an AK45-10 V3.0?
-2. **Kill switch and the lowering:** the kill switch stays instant and total (the reserve isolated), or should a kill-switch press also trigger the lowering (section 14.4)?
-3. **Hip and ankle hold during the lowering:** include them in the reserve (a larger bank, the numbers are not yet in section 14.3)?
-4. **After the hold at 90°:** accept a 71–93 mm drop to the flexion stop, or add a bumper or a second crouch stage (section 14.2 item 6)?
-5. **Engagement for HD-S and HD-M:** 60° and 56° (Jade's calls), or something else?
-6. **Stance candidate** (section 9.5): configured or straighter?
+**Closed:**
+- **Speed gap (Q1): decided by Craig, 11:23 PM PT:** keep the XH540-W150-T and accept the speed gap; the AK60-6 and AK45-10 options are not adopted (section 13.6).
+- **Kill switch and the lowering (Q2): decided by Craig, 11:23 PM PT:** the kill switch triggers the controlled lowering (section 14.4).
+- **Stance (Q6):** already decided by Craig at 10:40 PM PT (the straighter stance is the default).
+
+**Answered by the parent, logged as Jade's call for Craig's review:**
+- **Hip and ankle holds in the reserve (Q3):** yes, included; the bank is resized (section 14.3).
+- **After the 2 s hold (Q4):** no free drop; continue at 10°/s to the 135° flexion stop, then go limp (section 14.2).
+- **HD-S and HD-M engagement (Q5):** kept as logged, 60° and 56°.
+- **Service disconnect and watchdog:** a separate manual service disconnect that cuts everything instantly, and a 15 s watchdog (section 14.4).
+
+**Still open for Craig:** none from this list. The reserve-bank parts, the watchdog timer, the non-leg and leg contactors, the discharge resistors and the seated-crouch contact are fabricator items (section 11).

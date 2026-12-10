@@ -26,7 +26,7 @@ Run the safety gates of `docs/BUILDERS_GUIDE.md` section 7 first (gate 1, the E-
 | 20 tendon line against SHEATH_GAP_MM | B4 (gap check step) | B4 |
 | 21 BMS, 29 margins (BMS, contactor, pack, E-stop) | B24 BMS, contactor, pack and E-stop switch checks | B24 |
 | 22 ID plan and controller lines | B16 STS bus timing; B17 Dynamixel line timing, buffer and baud; B18 pins on a real board | B16, B17, B18 |
-| Gait gap: power-loss lowering and the stage-2 release (`docs/GAIT_GAP_PROPOSAL.md` sections 14 and 15; not a numbered POLISH_NOTES item) | B28 controlled lowering; B29 spring release; B7 (the knee pin, 3/8 in at L and HD) | B28, B29 |
+| Gait gap: power-loss lowering and the stage-2 release (`docs/GAIT_GAP_PROPOSAL.md` sections 14 and 15; not a numbered POLISH_NOTES item) | B28 controlled lowering; B29 spring release; B30 kill switch as a controlled stop; B7 (the knee pin, 3/8 in at L and HD) | B28, B29 |
 | Hands pass (`docs/HANDS.md`; the deferred backlog line in POLISH_NOTES, not a numbered item) | B19 spool calibration; B20 free-motion load, lag, current; B21 torque cap and contact force; B22 motion timing against human data; B23 grip checks; B26 thumb opposition axis | B19, B20, B21, B22, B23, B26 |
 
 Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 (requirement), 20 (BOM line), 21 (BMS stand-in; its bench check is B19). Item 10 (TBD parts) is a list of parts nobody has selected; it is closed by purchasing decisions, not measurements (`docs/BOM.md` section 4 has the requirement for each).
@@ -250,13 +250,13 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Pass:** `[none]` (Craig's numbers, no datasheet basis): (a) sensor within ±2 % of the shunt from 10 to 120 A; (b) 90 A total for 60 s: no shedding; (c) 110 A for 1.5 s, then 40 A: no shedding; (d) 110 A held: level 1 at 2.0 ± 0.1 s, level 2 at 2.5 ± 0.1 s, level 3 at 3.0 ± 0.1 s if still over, limits read back at 50 / 30 / 70 / 85 % as specified, legs never below 85 %; (e) 102 A steady: shedding starts when the 10 s average reaches 100 A (about 9.7 s after the step from the 37 A standing draw), not before; (f) two 1.9 s peaks at 110 A separated by 0.5 s: the second triggers shedding (allowance not re-armed); (g) recovery: levels drop one per 2 s, legs first, after the average falls below 90 A and the bin below 95 A for 2 s; (h) a 125 A step for 150 ms: level 3 at once and the fault latched until the operator clears it (the 125 A fuse must not open: under 100 % of rating).
 - **Record:** section 3 row B27; then `docs/SYSTEMS_SPEC.md` section 11 and `firmware/NOTES.md`.
 
-### B28. Knee controlled lowering on power loss (Craig 2026-12-09 10:57 PM PT; `docs/GAIT_GAP_PROPOSAL.md` section 14)
+### B28. Knee controlled lowering on power loss (Craig 2026-12-09 10:57 PM PT; revised for the parent answers on the hip and ankle holds and the slow continuation to 135°; `docs/GAIT_GAP_PROPOSAL.md` section 14)
 
-- **Measure:** time from the trigger to 90°, the knee angle against time (descent rate), the reserve bank voltage at the trigger, at 90° and at the end of the 2 s hold, the knee current at 90°, whether the XH540-W150-T gearbox holds with torque off (back-driving torque), and that a kill-switch press does not feed the reserve.
-- **Equipment:** one robot or a two-knee test rig with the real knee branch and the reserve bank (parts TBD), a bench supply with a switch to cut the bus, the angle read-back over the Dynamixel line, a logging oscilloscope on the bank, a spring scale or torque wrench for the torque-off back-drive test.
-- **Conditions:** pack replaced by the bench supply at 12.8 to 16.8 V; legs loaded with the size's mass on a stand; bus cut by the switch (unplanned loss) and, separately, by the kill switch; stop at any servo temperature over 60 °C.
-- **Pass:** descent at 30 ± 5°/s `[none]` (a design choice, section 14.2); 90° reached in the section 14.3 time per size (S 2.17, M 2.33, L 2.48, HD 2.52, HD-S 2.33, HD-M 2.47 s, ± 0.3 s) `[derived]`; the bank still above 11.5 V (or 10.0 V if the converter and servo are proven to it) at the end of the 2 s hold `[derived]`; knee current at 90° at most 3.4 A `[derived]` (4.73 N·m ÷ 1.449 N·m/A plus 40 mA); the kill-switch press leaves the knees limp with the bank isolated `[doc]` (`docs/SYSTEMS_SPEC.md` section 8). The torque-off back-drive torque is only recorded.
-- **Record:** section 3 row B28; then `docs/GAIT_GAP_PROPOSAL.md` section 14.3 (bank size) and the descent-rate limit.
+- **Measure:** time from the trigger to 90°, the 2 s hold, and from 90° to the 135° flexion stop; the knee angle against time (descent rates 30°/s and 10°/s); the reserve bank voltage at the trigger, at 90°, and at 135°; the knee current at 90° and at 135°; the hip and ankle servo currents during the lowering; whether the XH540-W150-T gearbox holds with torque off (back-driving torque); whether there is any free drop after the hold.
+- **Equipment:** one robot or a leg test rig with the real leg branches (two hip/knee, two ankle) and the reserve bank (parts TBD), a bench supply with a switch to cut the bus, the angle and current read-back over the Dynamixel and STS lines, a logging oscilloscope on the bank, a spring scale or torque wrench for the torque-off back-drive test.
+- **Conditions:** pack replaced by the bench supply at 12.8 to 16.8 V; legs loaded with the size's mass on a stand; bus cut by the switch (unplanned loss); stop at any servo temperature over 60 °C.
+- **Pass:** phase 1 at 30 ± 5°/s and phase 2 at 10 ± 2°/s `[none]` (design choices, section 14.2); 90° reached in the section 14.3 phase-1 time per size (S 2.17, M 2.33, L 2.48, HD 2.52, HD-S 2.33, HD-M 2.47 s, ± 0.3 s) and 135° reached 6.5 s after 90° (± 0.5 s: 2 s hold + 4.5 s) `[derived]`; no drop of more than 2° in knee angle within 0.5 s after the hold ends `[none]`; the bank still above 11.5 V (or 10.0 V if the converters and servos are proven to it) when the knees reach 135° `[derived]`; knee current at 90° at most 3.4 A `[derived]` (4.73 N·m ÷ 1.449 N·m/A plus 40 mA). The hip and ankle currents and the torque-off back-drive torque are recorded and compared with the section 14.3 hold currents (4.17–5.26 A for the hips and ankles together).
+- **Record:** section 3 row B28; then `docs/GAIT_GAP_PROPOSAL.md` section 14.3 (bank size) and the descent-rate limits.
 
 ### B29. Stage-2 spring release and re-arm (Craig 2026-12-09 10:59 PM PT; `docs/GAIT_GAP_PROPOSAL.md` section 15, `cad/knee_assist.scad`)
 
@@ -265,6 +265,14 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Conditions:** M, L and HD in turn (HD-S and HD-M when built), the leg unloaded; release at 98° at no more than 10°/s; 1,000 release and re-arm cycles; the actuator disconnected for the unpowered hold.
 - **Pass:** gate force at most the section 15.3 value for the size (M 17 N, L 50 N, HD 49 N, HD-S 12 N, HD-M 38 N, at an assumed μ of 0.2) `[derived]`; the latched gate carries the stage-2 tension with the actuator disconnected `[derived]`; release and re-arm both complete in all 1,000 cycles `[none]`; the unloaded hold at 135° is at most the stage-1 torque, 0.43 N·m `[doc]` (`docs/GAIT_GAP_PROPOSAL.md` section 9.4 and the size-ladder table).
 - **Record:** section 3 row B29; then `docs/GAIT_GAP_PROPOSAL.md` section 15.
+
+### B30. Kill switch as a controlled stop, watchdog, service disconnect and bank discharge (Craig 2026-12-09 11:23 PM PT; `docs/GAIT_GAP_PROPOSAL.md` section 14.4, `docs/SYSTEMS_SPEC.md` section 8)
+
+- **Measure:** on a kill-switch press, the time until the non-leg branches (SBC, arms, hands, head, 6 V toe/arm) are dead and the time until the leg branches are dead; whether the legs run the lowering (angle against time as in B28); the time of the watchdog full cut; on the service disconnect, the time until every branch and the reserve bank are dead; the bank voltage against time while it discharges.
+- **Equipment:** the robot or a power-distribution rig with the kill switch, the non-leg and leg contactors, the watchdog timer, the service disconnect and the discharge resistors (parts TBD), voltage probes on each branch and on the bank, a timer or oscilloscope.
+- **Conditions:** bench supply in place of the pack, 12.8–16.8 V; legs loaded with the size's mass on a stand; three repeats of each action; the bank charged to 16.8 V before the discharge checks.
+- **Pass:** non-leg branches dead within 0.1 s of the press `[none]`; the legs lower as in B28 and are dead after reaching 135° `[derived]`; the watchdog forces the full cut at 15 ± 1 s from the press even if the lowering firmware is stopped on purpose `[none]` (15 s is Jade's call, section 14.4); the service disconnect removes all power, bank included, within 0.1 s `[none]`; the bank falls below 5 V within 60 s with the switched discharge resistor and within 10 min with the permanent bleeder `[derived]` (section 14.4 discharge spec).
+- **Record:** section 3 row B30; then `docs/SYSTEMS_SPEC.md` section 8 and `docs/GAIT_GAP_PROPOSAL.md` section 14.4.
 
 ## 3. Results (blank until measured)
 
@@ -299,3 +307,4 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B27 | | | | | |
 | B28 | | | | | |
 | B29 | | | | | |
+| B30 | | | | | |

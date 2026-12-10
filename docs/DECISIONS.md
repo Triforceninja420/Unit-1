@@ -559,3 +559,20 @@ Craig's directive (10:37 PM PT) step 2, with the 10:45 PM PT toe instruction (th
 | M pelvis move (Craig-approved 10:40 PM PT) | Not changed in the sim model: `bom/pelvis_packaging.py` on main gives a 0.3 mm whole-robot CoM drop for the core set that fits, below what the model resolves. The 9–10 mm drop applies only if the whole electrical set fits, which is the open 1a trade-off |
 
 Gain sensitivity (servo D ± 25 %, 32 runs, all stood): roll D changes keep 7 of 8 cases under the bar; ankle-pitch D changes keep 11 of 16 (worst 31 mm/s, S mid at × 1.25). For the fabricator: tune ankle-pitch D per size on the bench.
+
+## Gait gap: Craig's decisions of 2026-12-09, 11:23 PM PT, and the parent answers (logged as Jade's call for Craig's review)
+
+Applied in `docs/GAIT_GAP_PROPOSAL.md` (sections 6, 13.6, 14, 16), `docs/SYSTEMS_SPEC.md` section 8 and `docs/BENCH_PROCEDURES.md` (B28 revised, B30 new). No BOM, CAD or firmware change in this entry.
+
+| Item | Decision | Status |
+| :--- | :--- | :--- |
+| Q1 speed gap (11:23 PM PT) | **Craig: keep the XH540-W150-T and accept the speed gap.** The AK60-6 and AK45-10 options are **not adopted** (closed). The loaded ratios 0.65 / 0.69 / 0.72 / 0.72 / 0.67 / 0.71 of the scaled bar (S / M / L / HD / HD-S / HD-M) stay documented as an **accepted gap** | decided by Craig |
+| Q2 kill switch (11:23 PM PT) | **Craig: the kill switch triggers the controlled lowering** (not an instant total cut). Press: all non-leg loads cut at once; legs, hips and ankles run the lowering on the reserve; full cut at the end. A max-time **watchdog forces the full cut at 15 s** (Jade's number). The kill switch is now a **controlled stop** (like IEC 60204-1 category 1) rather than an instant cut (category 0). Revises `SYSTEMS_SPEC.md` section 8 | decided by Craig; watchdog value is Jade's call |
+| Service disconnect | **Jade's call for Craig's review:** a separate manual service disconnect cuts everything instantly, including the reserve bank, for maintenance and fire; the bank (10.1–11.8 kJ at 16.8 V) is discharged by a switched resistor (below 5 V in 60 s) plus a bleeder | Jade's call |
+| Q3 hip and ankle holds | **Parent answer: yes, include them in the reserve** (conservative). Bank resized: 1,133 / 1,246 / 1,273 / 1,320 / 1,282 / 1,303 J; 71.7 / 78.9 / 80.6 / 83.6 / 81.2 / 82.5 F (12.8 → 11.5 V window); 35.5 / 39.0 / 39.9 / 41.3 / 40.2 / 40.8 F (12.8 → 10.0 V) for S / M / L / HD / HD-S / HD-M | Jade's call for Craig's review |
+| Q4 after the 2 s hold | **Parent answer: no free drop.** Continue at 10°/s (Jade's number) from 90° to the 135° flexion stop, then go limp. Its energy is in the bank above | Jade's call for Craig's review |
+| Q5 HD-S / HD-M engagement | Kept as logged: 60° and 56° | Jade's call for Craig's review |
+| Q6 stance | Already decided by Craig at 10:40 PM PT: the straighter stance is the default. Question dropped | decided |
+| L pin load basis | The simulation table uses 3 × 10.51 kg = 309 N at L; the gait-gap figures use 3 × 15.09 kg = 444 N. Same rule, two mass tables. Not a quick fix (it would move the whole simulation pin table); listed as a gap for the sim job | gap |
+
+**Open for Craig:** none from Q1–Q6. **For the fabricator:** reserve bank, non-leg and leg contactors, watchdog timer, service disconnect, discharge resistors and indicator, seated-crouch contact.
