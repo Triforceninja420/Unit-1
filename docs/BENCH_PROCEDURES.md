@@ -241,6 +241,14 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Pass:** the servo reaches the commanded opposition angle within 3 deg `[none]` without touching the palm or a straight finger over the range used for `PINCH`; the thumb pad meets the index pad and holds the thin card in at least 9 of 10 attempts `[none]`. The AAOS abduction range of 70 deg `[doc]` (`cad/finger_joint.scad`) is the design range; if contact happens earlier, the measured angle replaces `PINCH_OPPOSITION_DEG`.
 - **Record:** section 3 row B26; then `docs/HANDS.md` section 10 and `firmware/include/hand_config.h` (`PINCH_OPPOSITION_DEG`).
 
+### B27. Two-level battery current limit (Craig-decided 2026-12-09 11:00 PM PT; `docs/SYSTEMS_SPEC.md` section 11)
+
+- **Measure:** time from overload to each shedding step, the per-servo limits written at each level, recovery timing, the fault latch, and the main-feed sensor reading against a reference shunt.
+- **Equipment:** DC electronic load rated at least 130 A at 20 V on the bus bar (to add a known current beside the servos), reference shunt with 0.1 A resolution, the main-feed current sensor (part TBD), logging over USB, the real pack or a bench supply rated at least 130 A.
+- **Conditions:** firmware with the limit implemented; the robot on a stand with the servos powered and holding a pose (about 37 A quiet-standing estimate); the load steps add current on top; stop at 60 °C on any surface; E-stop test first (gate 1).
+- **Pass:** `[none]` (Craig's numbers, no datasheet basis): (a) sensor within ±2 % of the shunt from 10 to 120 A; (b) 90 A total for 60 s: no shedding; (c) 110 A for 1.5 s, then 40 A: no shedding; (d) 110 A held: level 1 at 2.0 ± 0.1 s, level 2 at 2.5 ± 0.1 s, level 3 at 3.0 ± 0.1 s if still over, limits read back at 50 / 30 / 70 / 85 % as specified, legs never below 85 %; (e) 102 A steady: shedding starts when the 10 s average reaches 100 A (about 9.7 s after the step from the 37 A standing draw), not before; (f) two 1.9 s peaks at 110 A separated by 0.5 s: the second triggers shedding (allowance not re-armed); (g) recovery: levels drop one per 2 s, legs first, after the average falls below 90 A and the bin below 95 A for 2 s; (h) a 125 A step for 150 ms: level 3 at once and the fault latched until the operator clears it (the 125 A fuse must not open: under 100 % of rating).
+- **Record:** section 3 row B27; then `docs/SYSTEMS_SPEC.md` section 11 and `firmware/NOTES.md`.
+
 ## 3. Results (blank until measured)
 
 | Procedure | Date | Who | Measured | Pass or fail | Notes |
@@ -271,3 +279,4 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B24 | | | | | |
 | B25 | | | | | |
 | B26 | | | | | |
+| B27 | | | | | |

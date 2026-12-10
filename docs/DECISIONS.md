@@ -262,7 +262,7 @@ Revised at 10:25 PM PT 2026-12-09 for two standing changes from Craig: the mass 
 | :--- | :--- | :--- | :--- |
 | 1 | ~~M torso overfill~~ **Approved by Craig 2026-12-09 10:40 PM PT: the M battery and electronics move to the pelvis as at S** (applied; see "Craig's decisions (10:40 PM PT)" below) | — | — |
 | 1a | **Electrical hardware does not fit the body at any size (new, found while applying 1)**: the selected set is 2,754 cm³ at S / M and 2,969 cm³ at L / HD; the DALY BMS (176.7 mm) fits no torso or pelvis in any orientation; the five Blue Sea 5028 blocks are 1,508 cm³; with the real parts every torso is 178–312 % full (`docs/SYSTEMS_SPEC.md` section 14 item i, `bom/pelvis_packaging.py`) | Parts unchanged, flagged only | (a) five Eaton 15600-06-20 panels without cover instead of the 5028 (−942 cm³, −700 g, loses the covers); (b) one custom fuse-distribution board for the 30 fuses (volume and part TBD); (c) a shorter-format 4S BMS of at least 136 A (none with a datasheet found yet); (d) a smaller contactor with a DC break rating of at least 125 A (none selected); (e) an external electronics box, which changes the silhouette. Each changes a Craig-approved part or the outer shape, so it is a design trade-off |
-| 2 | **Firmware current limit** (100 A proposal: 80 % of the 125 A fuse, 85 % of the 117.2 A bound) | Still a proposal, not implemented; no firmware change | **Study done** (`docs/CURRENT_LIMIT_STUDY.md`): no realistic case needs more than about 75 A at any size; a uniform static 100 A cuts every servo to 85 % and drops the 90° bend margin from 1.50× to 1.28×. **Recommended: a two-level limit**, sustained 100 A (about 1,200 W) on a 10 s average with peaks up to the bound for at most 2 s and no static per-servo cut. Conservative fallback: static 100 A with the 12 V servos at full stall and the 6 V servos at 56 %. **Needs Craig's OK** |
+| 2 | ~~Firmware current limit~~ **Approved by Craig 2026-12-09 11:00 PM PT: the two-level limit** (see "Craig's decision (11:00 PM PT)" below) | — | — |
 | 3 | ~~Stance trim~~ **Approved by Craig 2026-12-09 10:40 PM PT: the straighter stance is the default** where the sim shows it lowers load at S and M (adjust as needed); the sim job owns the firmware and sim change (sim default at 038cb54) | — | — |
 | 4 | **Mass-trim options at HD** (gauge step, Eaton panels, Standard skin, hollow frame) | **Craig 10:40 PM PT: not applied; reference only** unless a later job shows a real need | listed in `docs/SYSTEMS_SPEC.md` section 12 for reference only |
 
@@ -279,8 +279,23 @@ Revised at 10:25 PM PT 2026-12-09 for two standing changes from Craig: the mass 
 - **Dock charge limit and charge-complete criterion:** set at 5 A or less; criterion TBD.
 - **Pelvis bay (M and S):** settle the bay height, the hip-yaw interface and the floor and flange bolt patterns (`cad/pelvis_bay.scad` is an envelope study; OVP, MEGA holder and bus-bar boxes are guesses to be replaced by the parts bought).
 - **Main fuse rerating:** read the Littelfuse MEGA temperature rerating graph at the measured pelvis-bay temperature (`docs/CURRENT_LIMIT_STUDY.md`).
+- **Main-feed current sensor (two-level limit):** source a part to the section 11 requirement (bidirectional ±150 A or more, ≥ 100 Hz, ±2 %, readable by the ESP32-S3) and run B27.
 - **Current logging:** log the pack current over the BMS CAN during the study's cases in B24 to replace the estimates.
 - **Sim and tuning (design follow-up):** re-run `sim/` with the XH540 knee, the new assist and the 27.2 kg stress case, then retune the ankle PD gains (the earlier sim needed about 20–25 N·m/rad).
+
+### Craig's decision (2026-12-09, 11:00 PM PT): two-level battery current limit
+
+Logged under Craig's name. **Approved: the two-level current limit** of `docs/CURRENT_LIMIT_STUDY.md` (option D): 100 A battery side averaged over a 10 s window; short peaks up to the all-stall bound (117.2 A) for at most 2 s; shedding order hands and small 6 V servos first, then arms, legs last. **Spec only; no firmware code change** unless Craig asks.
+
+| Item | Specified (Jade, from Craig's numbers; details are Jade's call for review) |
+| :--- | :--- |
+| Where | `docs/SYSTEMS_SPEC.md` section 11 ("Firmware current limit: two-level"), `firmware/NOTES.md` ("Two-level battery current limit"), bench test B27 in `docs/BENCH_PROCEDURES.md` |
+| Window and peak timer | 100 ms bins, 10 s sliding average; peak timer starts above 100 A, runs while above 95 A, sheds at 2.0 s; re-arms after 1 s below 95 A and the average below 90 A |
+| Shedding steps | one step per 0.5 s while over: (1) hands and small 6 V servos to 50 %; (2) those to 30 % and arms to 70 %; (3) legs to 85 % (floor) |
+| Recovery | average below 90 A and bin below 95 A for 2 s; one step per 2 s in reverse order; limits ramp back at 10 % per second |
+| Fault | a 100 ms bin above 120 A: step 3 at once and a latched fault |
+| Sensor | main-feed current sensor, part **TBD** (requirement in section 11; for the fabricator); BMS current as a cross-check; a servo-register estimate with a +10 % bias as the logged fallback |
+| AK60-6 caveat | not in the design (another job is fit-checking it); if adopted, the bound may reach about 137.5 A if its peak is all DC, so the limit must be re-derived for 6S first |
 
 ### Craig's decisions (2026-12-09, 10:40 PM PT): M pelvis, current limit, HD trims, stance
 
