@@ -20,26 +20,29 @@ def test_every_size_is_at_least_as_deep_as_its_pod():
         assert r["td"] >= 70.0 * r["g"]["s"] - 1e-9, r["n"]
 
 
-def test_s_depth_is_the_pod_depth_rounded_up_to_a_tenth():
-    assert abs(T.pod_depth("S") - 100.03) < 0.01
-    assert T.td_rule("S") == 100.1
+def test_depth_is_the_pod_depth_with_the_second_contactor_rounded_up_to_a_tenth():
+    assert abs(T.pod_depth_base("S") - 100.03) < 0.01             # without the contactor: Craig's 1:40 AM PT 100.1 mm
+    assert abs(T.pod_depth("S") - 115.98) < 0.01
+    assert T.td_rule("S") == 116.0 and T.td_rule("HD-S") == 87.5 and T.td_rule("M") == 93.3
     r = T.shell_rows()[0]
     assert 0.0 < r["margin"] < 0.1
-    assert abs(T.td_rule("S") - T.OLD_TD_S - 30.1) < 1e-9
-    for n in ("HD-S", "M", "HD-M", "L", "HD"):
-        assert abs(T.td_rule(n) - 70.0 * T.geo(n)["s"]) < 1e-9, n         # nobody else changes
+    assert abs(T.td_rule("S") - T.OLD_TD_S - 46.0) < 1e-9
+    for n in ("HD-M", "L", "HD"):
+        assert abs(T.td_rule(n) - 70.0 * T.geo(n)["s"]) < 1e-9, n         # the pod is shallower than the torso: nobody else changes
 
 
-def test_s_fill_now_passes_the_gross_rule():
+def test_s_fill_passes_the_gross_rule_and_is_near_the_75_percent_rule():
     r = T.shell_rows()[0]
-    assert r["hi"] <= r["gross"] and abs(r["gross"] - 1505) < 1.0
+    assert r["hi"] <= r["gross"] and abs(r["gross"] - 1744) < 1.0
+    assert r["hi"] / r["inner"] < 0.75
 
 
-def test_s_delta_is_small_and_symmetric():
+def test_s_delta_is_small_and_the_back_face_is_fixed():
     d = T.delta_s()
-    assert 50 < d["tot"] < 80
-    assert abs(d["pod_aft"] - 15.05) < 1e-6
-    assert 1.5 < d["com_sym_lo"] < d["com_sym_hi"] < 2.5
+    assert 85 < d["tot"] < 110
+    assert abs(d["dd"] - 46.0) < 1e-9
+    assert 0.1 < d["fwd"] < 0.25                                   # forward, a fraction of a millimetre
+    assert abs(d["pod_aft"] - 23.0) < 1e-9                         # the withdrawn symmetric convention, kept only to show why
 
 
 def test_doc_block_is_current():
