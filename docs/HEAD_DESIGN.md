@@ -57,3 +57,14 @@ Reading the numbers:
 - Wall 2.0 mm × wall_k (the pelvis wall, not stress-checked).
 
 **For the fabricator:** servo horn patterns (Feetech drawings), eye shell and lens material and the LED part (SYSTEMS_SPEC section 4 TBD), camera mount and the 22-pin cable (CB014 class, `docs/POLISH_NOTES.md` item 28), neck link flange. Nothing to order is specified here.
+
+## 4. Vision camera field of view (Craig, 2026-12-10 5:42 AM PT)
+
+**Spec: the brow vision camera has at least 120° horizontal field of view** (Craig's call on whole-body audit pick 6, "Yes"). Written about 6:40 AM PT (Jade).
+
+- **Why:** the stand-in Arducam IMX219 B0191 (62.2° diagonal, about 51.5 × 39.8° on a 4:3 readout, derived) gives a horizontal field of regard (head yaw ±60° plus the lens) of 171.5° against a human 320°, 0.54 of human (`docs/BODY_AUDIT.md` Part 1). With a 120° lens it is 240°, **0.75**; vertically (neck tilt ±45° plus the lens) 129.8° → 178.5° against 225°, **0.58 → 0.79**, taking 88.5° vertical (16:9 rectilinear at 120° horizontal, the lower of the two common readouts; derived, ESTIMATE). Head yaw stays ±60° (hard stop 65°); ±80° is parked for later (Craig, 5:42 AM PT).
+- **The stand-in no longer meets the spec.** The BOM camera row (`bom/build_bom.py`, IMX219 B0191) stays until the fabricator names a part; the other requirements of that row stay (MIPI CSI-2 to the SBC, fixed focus, visible light with IR-cut, ≤ 10 g, board small enough for the brow).
+- **Brow slot:** a wider lens needs a wider opening so the shell does not vignette it. With the lens front flush with the shell's outer face the 12 × 8 mm slot GUESS (section 3) only has to clear the lens itself; set back by t mm, each side of the slot grows by about t × tan 60° = 1.73 t mm horizontally. The slot is redrawn once the module drawing is known (CAD, TBD).
+- **Not changed:** the head box, the eyes (they do not carry the camera), the neck stops.
+
+**For the fabricator:** the wide-angle CSI camera part (≥ 120° horizontal, the rest of the BOM row's requirements), its lens front-face position and module drawing for the brow slot.
