@@ -46,7 +46,7 @@ struct HandCalibration {
 };
 
 enum class HandState : uint8_t {
-    DISABLED = 0,    // torque off, no commands sent
+    TORQUE_OFF = 0,    // torque off, no commands sent
     IDLE,            // at an open or rest pose, nothing moving
     CLOSING,         // a closing grip is in progress
     HOLDING,         // grasp established: the required digits are in contact
@@ -78,12 +78,12 @@ public:
     void setSheathBendDeg(float deg) { sheath_bend_deg_ = deg; }
 
     // Reads every joint, takes the present pose as the commanded pose, sets the torque caps and
-    // turns torque on. Returns false (and stays DISABLED) if the calibration is not valid or any
+    // turns torque on. Returns false (and stays TORQUE_OFF) if the calibration is not valid or any
     // joint does not answer.
     bool enable(uint32_t now_ms);
     void disable();                                          // torque off on all 15 servos
     // Plans and starts a grip. duration_s = 0 uses the default; the planner lengthens it when the
-    // servo speed limit needs more time. Returns false when DISABLED or FAULT.
+    // servo speed limit needs more time. Returns false when TORQUE_OFF or FAULT.
     bool commandGrip(HandGrip::GripType grip, uint32_t now_ms, float duration_s = 0.0f);
     // Call every LOOP_PERIOD_MS: polls feedback, stops joints on contact, advances the trajectories,
     // sends the goals and updates the state.

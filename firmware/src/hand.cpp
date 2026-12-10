@@ -32,7 +32,7 @@ HandCalibration HandCalibration::designDefaults() {
 HandController::HandController(HandBus &bus, uint8_t first_id)
     : bus_(bus), first_id_(first_id), cal_(HandCalibration::designDefaults()),
       syn_(HandMath::defaultSynergy()), contact_(HandGrip::defaultContactParams()),
-      use_current_(false), sheath_bend_deg_(0.0f), state_(HandState::DISABLED),
+      use_current_(false), sheath_bend_deg_(0.0f), state_(HandState::TORQUE_OFF),
       grip_(HandGrip::GripType::OPEN), spec_(HandGrip::makeGrip(HandGrip::GripType::OPEN)),
       plan_s_(0.0f), poll_next_(0) {
     for (int j = 0; j < NUM_JOINTS; ++j) {
@@ -127,12 +127,12 @@ void HandController::disable() {
         jr_[j].traj_active = false;
         jr_[j].torque_written = 0;
     }
-    state_ = HandState::DISABLED;
+    state_ = HandState::TORQUE_OFF;
 }
 
 // ------------------------------------------------------------------ commanding a grip
 bool HandController::commandGrip(HandGrip::GripType grip, uint32_t now_ms, float duration_s) {
-    if (state_ == HandState::DISABLED || state_ == HandState::FAULT) return false;
+    if (state_ == HandState::TORQUE_OFF || state_ == HandState::FAULT) return false;
     grip_ = grip;
     spec_ = HandGrip::makeGrip(grip);
 
@@ -182,7 +182,7 @@ bool HandController::commandGrip(HandGrip::GripType grip, uint32_t now_ms, float
 
 // ------------------------------------------------------------------ the control tick
 void HandController::update(uint32_t now_ms) {
-    if (state_ == HandState::DISABLED) return;
+    if (state_ == HandState::TORQUE_OFF) return;
     pollFeedback(now_ms);
     evalTrajectories(now_ms);
     for (int j = 0; j < NUM_JOINTS; ++j) if (jr_[j].st != JointState::FAULT) setTorque(j, capFor(j));
@@ -285,7 +285,7 @@ void HandController::faultJoint(int j, uint8_t bits) {
 }
 
 void HandController::updateState() {
-    if (state_ == HandState::DISABLED || state_ == HandState::FAULT) return;
+    if (state_ == HandState::TORQUE_OFF || state_ == HandState::FAULT) return;
     bool moving = false;
     for (int j = 0; j < NUM_JOINTS; ++j) if (jr_[j].traj_active) moving = true;
     if (moving) return;

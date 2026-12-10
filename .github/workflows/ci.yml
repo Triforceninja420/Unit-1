@@ -34,3 +34,8 @@ jobs:
           assert 'outer_radius' in src and 'pivot_pin_dia' in src
           print('SCAD param sanity OK')
           PY
+
+      - name: Build firmware (PlatformIO, ESP32-S3)
+        run: |
+          pip install "platformio==6.2.0"
+          pio run -d firmware

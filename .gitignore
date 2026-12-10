@@ -13,3 +13,6 @@ venv/
 # editor and OS files
 .DS_Store
 *.swp
+
+# PlatformIO build output
+firmware/.pio/
