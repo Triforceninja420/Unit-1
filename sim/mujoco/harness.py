@@ -60,13 +60,23 @@ class Robot:
             self.q_stand[self.idx[f"{s}_hip_pitch"]] = st["q_hip"]
             self.q_stand[self.idx[f"{s}_knee"]] = st["q_knee"]
             self.q_stand[self.idx[f"{s}_ankle_pitch"]] = st["q_ankle"]
-        self.foot_col = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, f"{s}_{p}_col0") for s in ("L", "R") for p in ("foot", "toes")]
-        self.foot_bodies = {s: {self.body(f"{s}_foot"), self.body(f"{s}_toes")} for s in ("L", "R")}
+        toes = [f"toe{i}" for i in range(1, 6)]
+        self.foot_col = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, f"{s}_{p}_col0") for s in ("L", "R") for p in ["foot"] + toes]
+        self.foot_bodies = {s: {self.body(f"{s}_foot")} | {self.body(f"{s}_{t}") for t in toes} for s in ("L", "R")}
         self.sat_time = np.zeros(len(self.names))
         self.sat_run = np.zeros(len(self.names))
-        self.ki_ratio = 3.0          # ki = kp x this (1/s): ESTIMATE; Dynamixel X and MX(2.0) have an I gain, Feetech STS PID is configurable
+        # ki = kp x this (1/s). 0 = the factory default: Position I Gain (82) defaults to 0 on the Dynamixel X series and
+        # MX(2.0) (ROBOTIS e-Manual control tables), and the Feetech STS default I coefficient is 0. The earlier 3.0 was my
+        # own ESTIMATE and was the source of the 1.8 / 3.1 Hz standing limit cycle (446 mm/s CoP sway).
+        self.ki_ratio = 0.0
         self.integ = np.zeros(len(self.names))
         self.tau_ff = np.zeros(len(self.names))
+        # toe tendon coupling (build_model meta toe_drive): ankle pitch / roll bend the sheaths and shift each toe
+        td = self.meta.get("toe_drive") or {}
+        self.toe_c = float(td.get("coupling_rad_per_rad", 0.0))
+        self.toe_comp = True      # controller adds the same term from the measured ankle angles (firmware/NOTES.md method)
+        self.toe_ix = np.array([i for i, n in enumerate(self.names) if "_toe" in n], int)
+        self.toe_ankle = np.array([[self.idx[f"{self.names[i][0]}_ankle_pitch"], self.idx[f"{self.names[i][0]}_ankle_roll"]] for i in self.toe_ix], int).reshape(-1, 2)
         self.leg_joint_set = {n for n in self.names if n[:2] in ("L_", "R_") and any(x in n for x in ("hip", "knee", "ankle"))}
 
     # ------------------------------------------------------------------ reset
@@ -109,17 +119,30 @@ class Robot:
     def step(self, q_ref, qd_ref=None, tau_ff=None):
         if tau_ff is not None:
             self.tau_ff = tau_ff
-        self.d.ctrl[:] = self.servo_tau(np.clip(q_ref, self.lo, self.hi), qd_ref)
+        q_ref = np.clip(q_ref, self.lo, self.hi)
+        if self.toe_c and len(self.toe_ix):
+            # sheath lost motion: the spool holds, the toe moves toward extension by c x (|ankle pitch| + |ankle roll|)
+            q = self.d.qpos[self.qadr]
+            q_ref = q_ref.copy()
+            q_ref[self.toe_ix] -= self.toe_c * np.abs(q[self.toe_ankle]).sum(1)
+        self.d.ctrl[:] = self.servo_tau(q_ref, qd_ref)
         mujoco.mj_step(self.m, self.d)
 
-    def gravity_ff(self, frac):
+    def toe_compensation(self, q_meas):
+        """Spool-command correction for the sheath coupling, from measured ankle angles (0 if toe_comp is off)."""
+        out = np.zeros(len(self.names))
+        if self.toe_comp and self.toe_c and len(self.toe_ix):
+            out[self.toe_ix] = self.toe_c * np.abs(q_meas[self.toe_ankle]).sum(1)
+        return out
+
+    def gravity_ff(self, frac, data=None):
         """Static feed-forward torque per actuated joint (the servo 'current feed-forward'; model ESTIMATE).
         frac = {"L": wL, "R": wR}: share of body weight on each foot (measured contact-force fraction).
         A joint holds its distal subtree against gravity ('hang'). A stance-leg joint instead holds the rest of the
         robot above it ('support'); pitch joints blend support/hang by the foot's share w, roll/yaw joints by
         max(0, 2w - 1), because in double support the lateral load is carried by the closed chain (feet push
         sideways), not by the hip/ankle roll servos (checked: double-support standing needs ~0 roll torque)."""
-        m, d = self.m, self.d
+        m, d = self.m, (self.d if data is None else data)
         M = m.body_subtreemass[1]
         com = d.subtree_com[1]
         gz = np.array([0.0, 0.0, -9.81])

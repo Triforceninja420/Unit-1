@@ -14,12 +14,14 @@ import gait
 import metrics
 from baselines import BASIC
 from harness import Robot, rotz
+from sensors import Sensors
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # controller settings used by every test (all ESTIMATE, tuned in sim; see README)
 CTRL = dict(feedback=0.0, posture=0.0, ank=(2.0, 0.0), ank_roll=(0.0, 0.0), gff=1.0)   # ank 2 rad/m: lowest sway at kp_rad 0.05 (scratch study)
 # walking: from a grid over ankle gains, timing, ZMP offset, step width and step length (scratch runs, kv 0.03);
 # 0.03 m steps at 0.6 s single / 0.3 s double support was the fastest setting that finished; 0.04 m and up fell
+SEED = 0   # sensor-noise seed (sensors.py)
 WALK = dict(t_ss=0.6, t_ds=0.3, lift=0.02, zmp_fwd=0.01, half_width=0.03, ank=(6.0, 0.0))
 
 
@@ -38,7 +40,7 @@ def leg_length(r):
 def quiet_standing(r, T=30.0):
     settle(r)
     pl = gait.hold_plan(r, T)
-    log, fell = gait.execute(r, pl, **CTRL)
+    log, fell = gait.execute(r, pl, sens=Sensors(r, seed=SEED), **CTRL)
     s = metrics.cop_sway(log["cop"][int(1.0 / 0.01):], 0.01)   # skip the first second
     s.update(fell=bool(fell), duration_s=float(log["t"][-1] - log["t"][0]), load=metrics.torque_load(r, log))
     return s
@@ -62,7 +64,7 @@ def weight_shift(r, cycles=3, period=4.0):
                 off = np.array([a * ph, 0.0]) if axis == "fore_aft" else np.array([0.0, a * ph])
                 return com0[:2] + off
             pl = gait.hold_plan(r, T, com_fn)
-            log, fell = gait.execute(r, pl, **CTRL)
+            log, fell = gait.execute(r, pl, sens=Sensors(r, seed=SEED), **CTRL)
             if fell:
                 break
             best = float(a)
@@ -94,7 +96,7 @@ def slow_walk(r, L=0.03, n=10):
     settle(r)
     pl = gait.plan(r, walk_steps(r, n, L, WALK["half_width"]), WALK["t_ss"], WALK["t_ds"], lift=WALK["lift"],
                    zmp_fwd=WALK["zmp_fwd"])
-    log, fell = gait.execute(r, pl, **dict(CTRL, ank=WALK["ank"]))
+    log, fell = gait.execute(r, pl, sens=Sensors(r, seed=SEED), **dict(CTRL, ank=WALK["ank"]))
     w = metrics.walk(log, pl, fell)
     qd = np.abs(np.asarray(log["qd"]))
     w["peak_knee_vel_deg_s"] = float(np.degrees(max(qd[:, r.idx["L_knee"]].max(), qd[:, r.idx["R_knee"]].max())))
@@ -110,7 +112,7 @@ def turn_in_place(r, total_deg=90.0, per_pair_deg=22.5):
     n = int(round(total_deg / per_pair_deg)) * 2
     steps = walk_steps(r, n, 0.0, WALK["half_width"], yaw_step=math.radians(per_pair_deg))
     pl = gait.plan(r, steps, WALK["t_ss"], WALK["t_ds"], lift=WALK["lift"], zmp_fwd=WALK["zmp_fwd"])
-    log, fell = gait.execute(r, pl, **dict(CTRL, ank=WALK["ank"]))
+    log, fell = gait.execute(r, pl, sens=Sensors(r, seed=SEED), **dict(CTRL, ank=WALK["ank"]))
     w = metrics.walk(log, pl, fell)
     yaw = np.degrees(np.unwrap(np.asarray(log["yaw"])))
     w.update(achieved_yaw_deg=float(yaw[-1] - yaw[0]), planned_yaw_deg=total_deg, planned_steps=n,
@@ -147,7 +149,7 @@ def forward_reach(r):
                 start = r.d.xpos[hand].copy()
             return extra(i, q)
         ctrl = dict(CTRL, feedback=1.0)
-        log, fell = gait.execute(r, pl, extra=ex2, **ctrl)
+        log, fell = gait.execute(r, pl, sens=Sensors(r, seed=SEED), extra=ex2, **ctrl)
         if fell or start is None:
             break
         reach = float(r.d.xpos[hand][0] - start[0])
@@ -164,7 +166,7 @@ def arm_swing(r, freq=0.9, T=8.0):
         settle(r)
         A = math.radians(p2p / 2)
         pl = gait.hold_plan(r, T, arm_fn=lambda t: {"L": A * math.sin(2 * math.pi * freq * t), "R": -A * math.sin(2 * math.pi * freq * t)})
-        log, fell = gait.execute(r, pl, **CTRL)
+        log, fell = gait.execute(r, pl, sens=Sensors(r, seed=SEED), **CTRL)
         j = r.idx["R_shoulder_pitch"]
         a = metrics.amplitude(np.asarray(log["q"])[:, j], log["t"])
         a.update(commanded_p2p_deg=p2p, fell=bool(fell), max_tilt_deg=float(np.max(log["tilt"])),

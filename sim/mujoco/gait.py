@@ -3,6 +3,9 @@ import math
 
 import numpy as np
 
+import collections
+
+import sensors as SN
 from harness import Preview, rotz
 
 ROLL_SIGN = -1.0   # sign of ankle-roll correction per +y CoM error (checked in sim)
@@ -82,12 +85,15 @@ def plan(robot, steps, t_ss, t_ds, t_start=1.0, t_end=1.5, lift=0.02, zmp_fwd=0.
                 events=events, pelvis_minus_com=(pel0[:2] - com0[:2]), pel_z=pel0[2], R0=R0, arm=arm, feet0=feet0)
 
 
-def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), ank_roll=None, gff=1.0, z0=None, log_every=10):
+def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), ank_roll=None, gff=1.0, z0=None, log_every=10, sens=None):
     """Track a plan. extra(i, q) may modify the reference.
     feedback: CoM error gain on the pelvis target (m/m).  posture: pelvis-tilt gain on the hips (rad/rad).
     ank = (kp rad/m, kd rad s/m): ankle-strategy stabilizer, adds kp*e + kd*e_dot of the measured-vs-planned CoM
     (expressed in the pelvis-yaw frame) to both ankle pitch references (x error) and ankle roll references (y error).
-    All gains are ESTIMATE (tuned in sim, no hardware data)."""
+    All gains are ESTIMATE (tuned in sim, no hardware data).
+    sens: a sensors.Sensors object. When given, the controller sees only what the robot can measure (delayed, quantized
+    encoders and the delayed, noisy BNO085 orientation; CoM estimated from those by kinematics, anchored on the planned
+    stance feet) and its commands reach the servos after the bus delay (sensors.py). When None, the old ideal sensing."""
     m, d = robot.m, robot.d
     dt_c = pl["t"][1] - pl["t"][0]
     n_sub = int(round(dt_c / m.opt.timestep))
@@ -100,11 +106,27 @@ def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), an
     foff = {s: np.zeros(3) for s in ("L", "R")}
     anchored = {s: True for s in ("L", "R")}
     e_prev = None
+    pend = collections.deque()
+    if sens is not None:
+        sens.hist.clear()
+        sens.record()
+        for _ in range(sens.cmd_lag):
+            pend.append((q.copy(), np.zeros_like(q), None))
     for i in range(len(pl["t"])):
         yaw = pl["yaw"][i]
         Rp = rotz(yaw) @ pl["R0"]
         com_ref = pl["com"][i]
-        com_meas = robot.com()[:2]
+        wl = _load_share(pl, i)
+        if sens is None:
+            com_meas = robot.com()[:2]
+            R_meas = d.xmat[1].reshape(3, 3)
+            kin_feet = None
+        else:
+            q_meas = sens.joints()
+            R_meas, _gyro = sens.imu()
+            sup = {s_: pl["foot"][s_][i] + foff[s_] for s_ in ("L", "R")}
+            c3, kin_feet = SN.estimate_com(robot, q_meas, R_meas, sup, wl)
+            com_meas = c3[:2]
         off = rotz(yaw)[:2, :2] @ pl["pelvis_minus_com"]
         pxy = com_ref + off - feedback * (com_meas - com_ref)
         ppos = np.array([pxy[0], pxy[1], pl["pel_z"]])
@@ -115,7 +137,11 @@ def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), an
             moving = i > 0 and np.linalg.norm(pl["foot"][s][i] - pl["foot"][s][i - 1]) > 1e-9
             if not moving:
                 if not anchored[s]:
-                    meas = d.xpos[robot.body(f"{s}_foot")]
+                    if kin_feet is None:
+                        meas = d.xpos[robot.body(f"{s}_foot")]
+                    else:   # landed foot seen through the kinematics from the other (stance) foot
+                        o = "R" if s == "L" else "L"
+                        meas = pl["foot"][o][i] + foff[o] + kin_feet[s] - kin_feet[o]
                     foff[s] = np.array([meas[0] - pl["foot"][s][i][0], meas[1] - pl["foot"][s][i][1], 0.0])
                     anchored[s] = True
             else:
@@ -126,8 +152,7 @@ def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), an
         for s in ("L", "R"):
             q[robot.idx[f"{s}_shoulder_pitch"]] = pl["arm"][s][i]
         # posture feedback (IMU-style): rotate both hips against the measured pelvis pitch / roll (gain ESTIMATE)
-        R = d.xmat[1].reshape(3, 3)
-        Rrel = (rotz(yaw)).T @ R
+        Rrel = (rotz(yaw)).T @ R_meas
         pitch = math.atan2(Rrel[0, 2], Rrel[2, 2])
         roll = math.atan2(-Rrel[1, 2], Rrel[2, 2])
         if posture:
@@ -143,25 +168,25 @@ def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), an
                 q[robot.idx[f"{s}_ankle_roll"]] += ROLL_SIGN * (ank_roll[0] * e[1] + ank_roll[1] * ed[1])
         if extra:
             q = extra(i, q)
+        qc = q + robot.toe_compensation(robot.d.qpos[robot.qadr] if sens is None else q_meas)   # command incl. toe sheath compensation
         tff = None
         if gff:
             # planned load share from the ZMP reference between the two planned feet (a measured share was tried
             # and gave positive feedback: unloading a foot raised the other leg's roll torque and threw the body out)
-            pLf, pRf = pl["foot"]["L"][i], pl["foot"]["R"][i]
-            if pLf[2] > pl["feet0"]["L"][0][2] + 1e-4:
-                wl = 0.0
-            elif pRf[2] > pl["feet0"]["R"][0][2] + 1e-4:
-                wl = 1.0
-            else:
-                dv = pLf[:2] - pRf[:2]
-                wl = float(np.clip(np.dot(pl["zmp"][i] - pRf[:2], dv) / max(np.dot(dv, dv), 1e-9), 0, 1))
             frac = {"L": wl, "R": 1 - wl}
-            tff = gff * robot.gravity_ff(frac)
-        qd = (q - prev) / dt_c
+            # from the measured state when sensing is modelled (robot.k was posed by estimate_com)
+            tff = gff * robot.gravity_ff(frac, data=None if sens is None else robot.k)
+        qd = (qc - prev) / dt_c
         for k in range(n_sub):
             a = (k + 1) / n_sub
-            robot.step(prev + a * (q - prev), qd, tff)
-        prev = q.copy()
+            if sens is None:
+                robot.step(prev + a * (qc - prev), qd, tff)
+            else:
+                pend.append((prev + a * (qc - prev), qd, tff))
+                qr, qdr, tf = pend.popleft()
+                robot.step(qr, qdr, tf)
+                sens.record()
+        prev = qc.copy()
         if i % (log_every // 10 or 1) == 0:
             ff, cop, _ = robot.foot_forces()
             log["t"].append(d.time)
@@ -180,6 +205,17 @@ def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), an
             fell = True
             break
     return {k: np.array(v) for k, v in log.items()}, fell
+
+
+def _load_share(pl, i):
+    """Planned share of weight on the left foot, from the ZMP reference between the two planned feet."""
+    pLf, pRf = pl["foot"]["L"][i], pl["foot"]["R"][i]
+    if pLf[2] > pl["feet0"]["L"][0][2] + 1e-4:
+        return 0.0
+    if pRf[2] > pl["feet0"]["R"][0][2] + 1e-4:
+        return 1.0
+    dv = pLf[:2] - pRf[:2]
+    return float(np.clip(np.dot(pl["zmp"][i] - pRf[:2], dv) / max(np.dot(dv, dv), 1e-9), 0, 1))
 
 
 def hold_plan(robot, T, com_fn=None, arm_fn=None, dt=0.01):
