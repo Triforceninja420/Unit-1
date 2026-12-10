@@ -24,7 +24,7 @@ def test_doc_is_research_only_and_block_is_current():
 def test_pick_is_a_call_for_review_and_bom_totals_unchanged():
     txt = open(os.path.join(ROOT, "docs", "POWER_DIST_FIT_OPTIONS.md"), encoding="utf-8").read()
     assert "Jade's call for Craig's review" in txt and "rear electronics pod" in txt
-    assert [round(D.pod(n)["depth"]) for n in D.SIZES] == [84, 70, 63, 63, 79, 66]
+    assert [round(D.pod(n)["depth"]) for n in D.SIZES] == [84, 70, 63, 63, 83, 66]
     bom = open(os.path.join(ROOT, "docs", "BOM.md"), encoding="utf-8").read()
     assert bom.count("Pending Craig review, not in totals") >= 3
     spec = open(os.path.join(ROOT, "docs", "BOM.md"), encoding="utf-8").read()

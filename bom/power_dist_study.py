@@ -58,7 +58,7 @@ def pod(name, bank=BANK_CM3):
         H, s = V.VARIANTS[name]["H"], V.VARIANTS[name]["s"]
     else:
         H, s = P.EXTRA[name]["H"], P.EXTRA[name]["s"]
-    bh = P.core(name)["h"] if name in V.VARIANTS else (136.7 if name == "HD-S" else 131.5)
+    bh = P.core(name)["h"] if name in V.VARIANTS else (P.extra_core("HD-S", P.HDS_PACK)["h"] if name == "HD-S" else 131.5)
     bd = board()
     c = tot(SETS[PICK_SET][1])
     dem = c[0] + bd["vol"] + SENSORS + CS_ELEC + bank
@@ -119,7 +119,7 @@ def torso_free(name):
     else:
         e = P.EXTRA[name]
         g = 0.288 * e["H"] * 0.259 * e["H"] * 70 * e["s"] / 1000.0
-    in_pelvis = name in ("S", "M", "HD-S", "HD-M")   # HD-S: 4S2P build, Craig 11:21 PM PT, core set 136.7 mm in the pelvis
+    in_pelvis = name in ("S", "M", "HD-S", "HD-M")   # HD-S: 6S1P build, Craig 11:43 PM PT, core set in the pelvis
     core_v = 0.0 if in_pelvis else P.core("L")["vol"]
     return g, g - NONELEC_HI - core_v, g - NONELEC_LO - core_v, in_pelvis
 
@@ -176,8 +176,8 @@ def render():
     w("Free volume (cm³) per size. Torso gross = 0.288 H × 0.259 H × 70 s. Contents are the non-electrical items of `sim/variants.py` "
       f"(hand pack, PCM brick, SBC, speakers, fan: {NONELEC_LO:,}–{NONELEC_HI:,} cm³, high end used). The core set "
       f"(pack, converters, OVP, MEGA fuse, bus bars, logic: {P.core('M')['vol']:,.0f} cm³ with the Rapid, {P.core('L')['vol']:,.0f} cm³ with the Nexus; "
-      "the TinyBMS stands in the pelvis slot and adds no volume; HD-S has the 4S2P build, "
-      f"{P.core('L')['vol'] - P.vol(P.NEXUS) + P.vol(P.PACK_4S2P_BUILD):,.0f} cm³) sits in the pelvis at S, M, HD-S and HD-M and in the torso at L and HD. "
+      "the TinyBMS stands in the pelvis slot and adds no volume; HD-S has the 6S1P build, "
+      f"{P.core('L')['vol'] - P.vol(P.NEXUS) + P.vol(P.HDS_PACK):,.0f} cm³) sits in the pelvis at S, M, HD-S and HD-M and in the torso at L and HD. "
       "Pelvis cm³ per mm of extra bay height = hip width 0.191 H × depth 70 s (raw, before the 75 % packing).")
     w("")
     w("| Size | Torso gross | Core set in | Free torso volume (high / low contents) | Pelvis cm³ per mm | Core bay height now (mm) |")
@@ -185,8 +185,8 @@ def render():
     for n in SIZES:
         g, fh, fl, inp = torso_free(n)
         W, D = pelvis_wd(n)
-        bh = P.core(n)["h"] if n in V.VARIANTS else (136.7 if n == "HD-S" else 131.0)
-        w(f"| {n} | {g:,.0f} | {'pelvis' if inp else 'torso'} | **{fh:,.0f}** / {fl:,.0f} | {W * D / 1000:.1f} | {bh:.0f}{'' if n in V.VARIANTS else ' (size-ladder proposal; HD-S with the 4S2P pick)' if n == 'HD-S' else ' (size-ladder proposal)'} |")
+        bh = P.core(n)["h"] if n in V.VARIANTS else (P.extra_core("HD-S", P.HDS_PACK)["h"] if n == "HD-S" else 131.0)
+        w(f"| {n} | {g:,.0f} | {'pelvis' if inp else 'torso'} | **{fh:,.0f}** / {fl:,.0f} | {W * D / 1000:.1f} | {bh:.0f}{'' if n in V.VARIANTS else ' (size-ladder proposal; HD-S with the 6S1P pick of 11:43 PM PT)' if n == 'HD-S' else ' (size-ladder proposal)'} |")
     w("")
     base = tot([GV200] + [BLOCK5028] * 5)
     w("Demand per option (cm³ / g / USD as listed). The contactor boxes of EV100 and GV210 are my envelopes from datasheet and reseller figures "
