@@ -1,0 +1,62 @@
+"""Mass-budget gaps (backlog 155, bom/mass_gaps.py): the additive layer on top of final(), the pod depth with the second contactor, and the CoM."""
+import os
+import subprocess
+import sys
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+sys.path.insert(0, os.path.join(ROOT, "bom"))
+sys.path.insert(0, os.path.join(ROOT, "sim"))
+import mass_gaps as G  # noqa: E402
+import mass_budget as M  # noqa: E402
+
+
+def test_generated_doc_is_current():
+    assert subprocess.run([sys.executable, os.path.join(ROOT, "bom", "mass_gaps.py"), "--check"]).returncode == 0
+    assert subprocess.run([sys.executable, os.path.join(ROOT, "bom", "mass_budget.py"), "--check"]).returncode == 0
+
+
+def test_final_is_unchanged_and_gaps_are_additive():
+    want = {"S": (11.72, 13.72), "HD-S": (13.09, 15.25), "M": (12.80, 14.96), "HD-M": (14.75, 17.12), "L": (14.26, 16.62), "HD": (15.41, 17.91)}
+    for n, w in want.items():
+        lo, hi = M.final(n)
+        assert abs(lo - w[0]) < 0.006 and abs(hi - w[1]) < 0.006, n               # final() is not touched by this layer
+        g = G.gaps_g(n)
+        assert 0 < g[0] < g[1], n
+        assert abs(G.complete_kg(n)[1] - hi - g[1] / 1000.0) < 1e-9, n
+        assert G.complete_kg(n)[1] < G.CAP_KG - 8.0, n                              # every size stays well under the 27.2 kg cap
+
+
+def test_gap_lines_are_labeled_and_sourced():
+    for n in G.SIZES:
+        for label, lo, hi, where, basis in G.lines(n):
+            assert 0 <= lo <= hi and where in ("pod", "feed", "ankle", "torso") and basis, label
+    assert abs(G.toe_g("S")[0] - 48.97) < 0.01                                          # 2 x 24.5 g, docs/TOE_TENDON_REDESIGN.md
+    lo, hi = G.bank_wire_g()
+    assert abs(lo - 47.7) < 0.1 and abs(hi - 63.9) < 0.1
+
+
+def test_second_contactor_pod_depth_and_s_torso():
+    s = G.pod_envelope("S")
+    assert abs(s["grown"]["depth"] - 100.0) < 0.1 and abs(s["gv"]["depth"] - 116.0) < 0.1 and s["td"] == 100.1      # S torso 100.1 mm (docs/TORSO_SHELL.md)
+    assert abs(G.pod_envelope("S", False)["td"] - 70.0) < 1e-9 and abs(s["gv"]["depth"] - s["td"] - 15.9) < 0.05
+    for n in ("HD-S", "M"):                                                               # within 1 mm of the torso depth before, 12-13 mm over with the contactor
+        e = G.pod_envelope(n)
+        assert e["grown"]["depth"] - e["td"] < 1.0 and 12.0 < e["gv"]["depth"] - e["td"] < 13.0, n
+    for n in ("HD-M", "L", "HD"):
+        e = G.pod_envelope(n)
+        assert e["gv"]["depth"] < e["td"], n
+
+
+def test_com_moves_aft_and_s_goes_behind_the_ankle():
+    for n in G.SIZES:
+        c = G.com(n)
+        assert c["complete"][0] < c["record"][0], n
+        assert abs(c["complete"][1] - c["record"][1]) < 3.0, n
+    assert G.com("S")["complete"][0] < 0.0 and G.com("S", False)["complete"][0] < 0.0                                               # S CoM behind the ankle axis with the complete pod (PROVISIONAL, S torso deepening pending)
+
+
+def test_s_torso_deepening_is_in_the_gaps():
+    ls = {l[0]: l for l in G.lines("S")}
+    row = [l for l in G.lines("S") if l[3] == "torso"][0]
+    assert abs(row[1] - 44.1) < 1e-9 and abs(row[2] - 81.9) < 1e-9                       # +63 g +-30 %, docs/TORSO_SHELL.md
+    assert all([l for l in G.lines(n) if l[3] == "torso"][0][1:3] == (0.0, 0.0) for n in G.SIZES if n != "S") and ls
