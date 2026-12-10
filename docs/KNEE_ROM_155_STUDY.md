@@ -96,6 +96,7 @@ Mass and cost are not the issue; the calf-thigh contact and the halved stop brid
 
 ## 5. Needs Craig's OK
 - Accept **no to 155°**, and decide whether a partial extension toward 142° (tightest size) is worth a stop-face change at all. Conservative option kept: **stay at 135°**.
+- **Closed: Craig decided on 2026-12-10 (relayed by the parent, after this study) to keep the knee at 135°.** No stop face changes.
 
 ## 6. Proposals for the knee CAD job (not edited here)
 1. If a partial extension is chosen: move `ak_hard_flex` from 140° to the new hard stop (about 147° at HD) and re-check the bridge volume.

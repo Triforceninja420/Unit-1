@@ -199,9 +199,22 @@ def forward_reach(r):
     return best
 
 
-def arm_swing(r, freq=0.9, T=8.0):
-    """Standing, both shoulders swung in antiphase (shoulder pitch sinusoid) at the human gait arm-swing frequency;
+ARM_SWING_HZ_HUMAN = 0.9    # human gait arm-swing frequency at H = 1740 mm
+
+
+def arm_swing_freq(r):
+    """Froude-scaled arm-swing frequency, 0.9 Hz x sqrt(1740 / H). basic_report.py scales the peak-velocity bar by the same
+    sqrt(1740 / H), so a fixed 0.9 Hz failed S, HD-S and M by test definition (docs/GEARED_ANKLE_STUDY.md 4c).
+    Jade's call for Craig's review (docs/DECISIONS.md, open-flag sweep, 2026-12-10)."""
+    return ARM_SWING_HZ_HUMAN * math.sqrt(1740.0 / float(r.meta["H_mm"]))
+
+
+def arm_swing(r, freq=None, T=8.0):
+    """Standing, both shoulders swung in antiphase (shoulder pitch sinusoid) at the human gait arm-swing frequency,
+    Froude-scaled to the robot's height unless freq is given (freq=0.9 is the old fixed test);
     the commanded peak-to-peak is the 4 km/h human value (36 deg). Reports the achieved p2p and peak velocity."""
+    if freq is None:
+        freq = arm_swing_freq(r)
     out = {}
     for p2p in (16.0, 23.0, 36.0):
         settle(r)
