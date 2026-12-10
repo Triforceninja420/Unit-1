@@ -221,10 +221,10 @@ def render():
     a(f"| Quantity | {cols} |")
     a(f"| :--- | {sep} |")
     row("Generic sim/variants.py total (old sim mass of the planar sim)", [f"{f(old_sim_kg(n)[0])}-{f(old_sim_kg(n)[1])}" for n in SIZES])
-    row("Design budget bom/mass_budget.py final() (6S, pod; XH540-era knees)", [f"{f(budget_kg(n)[0])}-{f(budget_kg(n)[1])}" for n in SIZES])
+    row("Design budget bom/mass_budget.py budget_final() (ladder steps 1-10: 6S, pod; XH540-era knees)", [f"{f(budget_kg(n)[0])}-{f(budget_kg(n)[1])}" for n in SIZES])
     row("Knee adoption on top, g (AK45-10 block net of the XH540, springs and CAN GUESS)", [f"{f(knee_net_g(n)[0], 0)} to {f(knee_net_g(n)[1], 0)}" for n in SIZES])
     row("Drawn ankle joints on top, g (2 x (drawn parts - the replaced 40 % feet share of the undrawn guess); low end carries the low share)", [f"{f(ankle_net_g(n)[0], 0)} to {f(ankle_net_g(n)[1], 0)}" for n in SIZES])
-    row("**Sim total = final() + knee adoption + drawn ankles**", [f"**{f(total_kg(n)[0])}-{f(total_kg(n)[1])}**" for n in SIZES])
+    row("**Sim total = budget_final() + knee adoption + drawn ankles = final() (ladder steps 11, 12)**", [f"**{f(total_kg(n)[0])}-{f(total_kg(n)[1])}**" for n in SIZES])
     row("Sim total minus the generic total, kg", [f"{f(total_kg(n)[0] - old_sim_kg(n)[0])} to {f(total_kg(n)[1] - old_sim_kg(n)[1])}" for n in SIZES])
     row("Margin to the 27.2 kg cap at the high end, kg", [f(CAP_KG - total_kg(n)[1]) for n in SIZES])
     row("High end as a share of the cap, %", [f(100 * total_kg(n)[1] / CAP_KG, 1) for n in SIZES])
@@ -295,7 +295,7 @@ HEAD = ("# SIM_MASS.md — the mass the sim carries, per size\n\n"
         "`mass_budget.py` adds its corrections on top of it, so the sum would count them twice.\n"
         "2. **The MuJoCo model already totalled `final()`** (`sim/mujoco/build_model.py` reconciled to it) but did it with one lump: the whole difference between its item-by-item bodies and `final()` "
         "(2.69 kg at S, high) sat at x = 0, mid torso height. The rear pod (1.54-1.89 kg, 7.6-9.7 mm of CoM aft) was therefore **not aft at all**, and the CoM was too high.\n"
-        "3. **`final()` itself has no AK45-10 knee block and no drawn ankle.** Its frame-servo line still carries the XH540 at 165 g per knee, and the printed-frame line the XH540-era femur "
+        "3. **`final()` had no AK45-10 knee block and no drawn ankle when this fix began (since the 12:59 AM PT ladder steps 11 and 12 it carries both, and equals the sim total below).** Its frame-servo line still carries the XH540 at 165 g per knee, and the printed-frame line the XH540-era femur "
         "(`variants.py` `femur_cm3`, the same values as `OLD_FEMUR` in `sim/ak45_knee.py`). The header of `mass_budget.py` and the SPEC_SHEET say so (\"AK45-10 knee mass not included: knee job\"). "
         "The applied knee block (`docs/AK45_KNEE_BLOCK.md`) is 374-437 g per knee against the 165 g, thigh CoM 44-55 mm toward the knee, shank CoM 5-10 mm higher. The drawn ankle joint (`docs/ANKLE_JOINT.md`) is likewise not in the budget: 111-206 g per ankle against the 25-210 g feet share of the undrawn-structure guess it replaces, with its centre of mass 29.5-35.6 mm above the sim's lumping.\n\n"
         "**Fix.** `sim/sim_mass.py` is the one source of truth: sim total = `mass_budget.final(n)` + the AK45-10 knee block net of the XH540 (from `sim/ak45_knee.py`, nothing re-typed) + the knee job's "
@@ -307,7 +307,7 @@ HEAD = ("# SIM_MASS.md — the mass the sim carries, per size\n\n"
         "**Low / high / nominal.** Both ends are built (`--mass-case`); the default model stays `mid`, as before, and validation uses **high** (the repo's convention in the ankle and AK45 studies).\n\n")
 
 TAIL = ("\n\n## Margin to the 27.2 kg cap\n\n"
-        "Every size is under the cap at the high end with the knee block (table A): the thinnest margin is HD at 9.49 kg (65.1 % of the cap). Nothing needs trimming.\n\n"
+        "Every size is under the cap at the high end with the knee block (table A): the thinnest margin is HD at 9.29 kg (65.8 % of the cap). Nothing needs trimming.\n\n"
         "## What the light masses touched (not re-run)\n\n"
         "- **Planar sim, `docs/SIM_RESULTS.md` (all sections), `docs/FAB_GUIDE.md` thermal and knee table, `docs/SCALE.md` variants block:** use the generic 7.25-8.95 kg (base) and `variants.py` totals (7.25-11.75 kg). "
         "They are 3.7-5.3 kg below the design and still model MX-64AT knees on 12 V; they are a historical baseline, not a design check. Torque and thermal margins there are optimistic; the sim of record is the MuJoCo model.\n"
@@ -328,7 +328,8 @@ TAIL = ("\n\n## Margin to the 27.2 kg cap\n\n"
         "- Pod position is an ESTIMATE: x uses the pod-study convention (pod behind the torso), z assumes the pod face runs from the bottom of the pelvis core bay to the shoulder line. The pod CAD is not drawn, and its "
         "conflict with the spine dock is open. The bank is the 375 cm3 / 420 g envelope; its chemistry is TBD.\n"
         "- The power-pod CoM bound in `docs/POWER_DIST_FIT_OPTIONS.md` (9-11 mm with the 375 cm3 bank, 12-16 mm with the 750 cm3 bank) is the pod alone; the sim's net shift is 7.4-8.9 mm because the pod mass was already in the old lump, the knee blocks move the CoM forward by about 0.3-0.7 mm, and the totals differ.\n"
-        "- `bom/mass_budget.py` final() still omits the AK45 knee block and the drawn ankle; adding them there would change the SIZE_LADDER and SPEC_SHEET columns, which the 6S job owns: for Craig's decision whether the published mass columns should carry the knee block (+0.45-0.62 kg) and the drawn ankle (-0.01 to +0.25 kg per robot).\n")
+        "- `bom/mass_budget.py` `final()` now carries the AK45-10 knee block and the drawn ankles (ladder steps 11 and 12, Jade's call for Craig's review, 12:59 AM PT), so it equals the sim total; `budget_final()` is the design budget through the grown pod. Items drawn or decided after the last ladder step (the second series contactor, the 1/0 AWG main feed, the F_BANK fuse and its wire, the skin sensors, the toe-tendon parts) are NOT in `final()`: they are the separate layer in `docs/MASS_GAPS.md` (`bom/mass_gaps.py`, +0.42 to +1.36 kg), kept out so running sims keep their mass.\n"
+        "- `pod_geometry()` above still places the pod from the 375 cm3 bank envelope; the grown pod (and the second contactor) is deeper, so the modelled pod is too far forward by half the depth difference. `docs/MASS_GAPS.md` section D gives the CoM with the grown pod and the gaps; the record `sim/mujoco/mass_com.json` was re-run at the current main on 2026-12-10 (1:45 AM PT) and does not carry them yet.\n")
 
 
 def current(txt):
