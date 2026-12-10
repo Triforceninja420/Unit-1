@@ -2204,3 +2204,27 @@ Craig asked (5:18 AM PT) for every file to sit in a proper folder and subfolder.
 **Housekeeping before the move (commits 1d3c229, 0864cd3, 9a7704b, 993e1ae):** `sim/mujoco/mass_com.json` regenerated after the D9 pitch-servo move (same as the walk job's candidate; CoM x +0.07–0.08 mm), with `docs/MASS_GAPS.md`, `docs/ANKLE_REDESIGN_STUDY.md` (its check had gone stale: one 0.01 mm rounding change at M) and `docs/CONTACTOR_FIT.md` regenerated from it. The print manifest was regenerated with OpenSCAD `--hardwarnings` (the D9 fork and cradle grew: S frame resin 1,296.5 to 1,324.3 cm³). The BOM resin had fallen below the drawn parts at S (1.648 L against 1.655 L), so the resin quantity now uses the measured ankle parts: 226.2 / 264.5 / 309.1 / 419.6 / 330.0 / 387.0 g per robot (S / M / L / HD / HD-S / HD-M). The pro-rata subtotals are now S $10,674.01, M $10,717.55, L $11,011.51, HD $11,140.59, HD-S $10,738.19 and HD-M $11,065.33, which is $5.22–$8.05 more. ESTIMATES.
 
 **For other jobs:** write to the new paths (`docs/MOVED_FILES.md`). Anything that still writes `sim/mujoco/<result>.json` or `docs/<NAME>.md` will recreate a file at the old path.
+
+## 2026-12-10, 2:51 PM PT — Walk mode pass 3 picks (Craig, approved on the voice call; logged by Jade about 3:10 PM PT)
+
+Craig approved the three bracketed picks of `docs/sim/WALK_MODE_PASS2.md` section 6:
+
+1. **Turn clearance at L:** keep the 2.5:1 gear stage where it is (D9 / E36). The 20 mm stage clearance is a **hard requirement** in every walk-mode turn and step search: a run that comes within 20 mm of the other leg counts as a failed run, not as a penalty. Re-verify L's 90° turn on the finished ankle and report the margin per size.
+2. **Next speed lever:** a smarter walking controller in sim first, **no hardware change** in this pass: plan against the rated servo torque, robustness first. Then a short torque-headroom study for the knee, hip pitch and hip roll (what peak torque would reach the bar), on paper only, with any procurement in "For the fabricator".
+3. **Slow-walk bar:** unchanged (S 0.483, HD-S 0.501, M 0.517, HD-M 0.534, L 0.550, HD 0.550 m/s; `sim/mujoco/dcm_basic.py` `bars()`, 0.95 √(H / 1740) m/s); walk speed is reported as a gap per size.
+
+Results: docs/sim/WALK_MODE_PASS3.md (walk mode pass 3).
+
+## 2026-12-10, 3:00 PM PT — Speed goal: normal walking and sprinting (Craig; logged by Jade about 3:10 PM PT)
+
+Craig: "it has a slow march. It needs to be able to sprint and walk normal speeds." Scope kept: the slow-walk bar stays milestone 1, the controller comes first and this pass changes no hardware. Added to docs/sim/WALK_MODE_PASS3.md: stretch targets per size for a normal walk (human 1.2–1.4 m/s) and a run with a flight phase, both scaled to each size; how far the sim controller gets toward the normal walk; and a paper actuator-requirements study (peak torque, speed and power at hip pitch, hip roll, knee and ankle for the slow bar, the normal walk and the sprint, against the current servos' rated and stall figures, with the mass and heat implications). The target numbers and the scaling rule are **Jade's call for Craig's review**. The study sets requirements only; part choices and prices are for the fabricator.
+
+## 2026-12-10, 3:02 PM PT — Mass cap raised to 40.82 kg (90 lb), all sizes (Craig; logged by Jade about 3:10 PM PT)
+
+Craig: raise the mass cap from 27.2 kg to 90 lb for all sizes ("it's heavier but this thing is supposed to walk on its own anyway"). 90 lb = 40.823 kg, written **40.82 kg**. This replaces the 27.2 kg (60 lb) cap of 2026-12-09 10:22 PM PT, which replaced 15 kg (t320u).
+
+**Margin to the new cap at the complete high end** (`docs/parts/MASS_GAPS.md` totals): S 15.67 → 25.15 kg, HD-S 16.61 → 24.21 kg, M 16.81 → 24.01 kg, HD-M 18.50 → 22.32 kg, L 17.94 → 22.88 kg, HD 19.29 → 21.53 kg (it was 11.53 / 10.59 / 10.39 / 8.70 / 9.26 / 7.91 kg under 27.2 kg). No size gets heavier from this entry; the robot is unchanged.
+
+**Source of truth:** `bom/mass_budget.py` `CAP_KG = 40.82`. The other scripts that carried their own 27.2 (`bom/power_6s.py`, `sim/variants.py`, `bom/ak45_study.py`) and the generated labels now read that constant, and the generated pages are rerun from it. Older entries in this file and older study pages that quote 27.2 kg are records of their time.
+
+**Not re-checked yet (`docs/OPEN_FLAGS.md` B16):** nothing in the structure, feet, ankle stops, knee or servo heat has been checked at a mass above the current estimates. The cap is a ceiling, not a design mass; any mass added toward it (stronger leg actuators, battery, structure) needs those re-checks first.
