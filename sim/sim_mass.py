@@ -104,13 +104,13 @@ def pod_g(n):
 def pod_geometry(n):
     """Pod centroid in the pelvis frame of sim/mujoco/build_model.py (x forward, z up, mm), the convention of
     bom/power_dist_study.py com_aft(): the pod centroid sits half its depth behind the torso's back face, i.e. 0.5 x torso depth +
-    0.5 x pod depth behind the torso mid-depth. z: the pod face is torso height + the pelvis core bay height (bom/power_dist_study.py),
+    0.5 x pod depth behind the torso mid-depth, less PD.pod_fwd(n) (S: 7.5 mm, Craig 3:27 AM PT: the pod's contents centroid sits forward of the envelope centre by layout). z: the pod face is torso height + the pelvis core bay height (bom/power_dist_study.py),
     taken from the bay bottom (z = -bay) to the shoulder line, so the centre is at (torso height - bay) / 2. ESTIMATE; the pod CAD
     is not drawn (open)."""
     d = PD.pod(n)
     v = V.VARIANTS[n]
     torso_h = (0.818 - 0.530) * v["H"]
-    return dict(x_mm=-(0.5 * d["td"] + 0.5 * d["depth"]), z_mm=(torso_h - d["bh"]) / 2.0, depth_mm=d["depth"], td_mm=d["td"],
+    return dict(x_mm=-(0.5 * d["td"] + 0.5 * d["depth"]) + PD.pod_fwd(n), fwd_mm=PD.pod_fwd(n), z_mm=(torso_h - d["bh"]) / 2.0, depth_mm=d["depth"], td_mm=d["td"],
                 bay_mm=d["bh"], torso_h_mm=torso_h)
 
 
@@ -272,7 +272,7 @@ def render():
     a(f"| Quantity | {cols} |")
     a(f"| :--- | {sep} |")
     row("Rear pod mass in the model, g (budget POD rows + the GV200)", [f"{f(pod_g(n)[0], 0)} to {f(pod_g(n)[1], 0)}" for n in SIZES])
-    row("Pod centroid aft of the torso mid-depth, mm (0.5 x torso depth + 0.5 x pod depth)", [f(-pod_geometry(n)["x_mm"], 1) for n in SIZES])
+    row("Pod centroid aft of the torso mid-depth, mm (0.5 x torso depth + 0.5 x pod depth, less the contents' forward layout shift: S 7.5 mm, Craig 3:27 AM PT)", [f(-pod_geometry(n)["x_mm"], 1) for n in SIZES])
     row("Pod centroid height above the hip axis, mm", [f(pod_geometry(n)["z_mm"], 1) for n in SIZES])
     row("Whole-robot CoM shift aft from the pod alone, mm (high end)", [f(pod_com_aft_mm(n), 1) for n in SIZES])
     row("Thigh CoM toward the knee, mm (knee job, sim/ak45_knee.py)", [f"+{f(K.thigh_com(n)['new'] - K.thigh_com(n)['old'], 1)}" for n in SIZES])

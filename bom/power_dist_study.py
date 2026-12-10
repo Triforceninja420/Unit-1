@@ -70,6 +70,17 @@ def pod(name, bank=BANK_CM3):
 
 
 
+# Craig 3:27 AM PT (S balance): the S pod's CONTENTS centroid sits POD_FWD_MM mm forward of the envelope centre (layout of the pod's insides: pack,
+# bank and the heavy parts in the front half). The envelope does not move: a rigid 7.5 mm move of the whole pod would put its front face through the
+# pelvis-bay back wall and the converter decks 2 mm behind it, and its 116.3 mm width does not fit the 112.3 mm torso interior (docs/CONTACTOR_FIT.md
+# section E). One constant for the sim (sim/sim_mass.py pod_geometry), bom/mass_gaps.py and the docs. No pod CAD exists: the layout is a requirement on it.
+POD_FWD_MM = {"S": 7.5}
+
+
+def pod_fwd(name):
+    return POD_FWD_MM.get(name, 0.0)
+
+
 # Craig 12:37 AM PT: the rear pod grows for the full 6S reserve bank (one 10S string of 350 F supercaps, 536-640 cm3 mounted, +0.18 kg);
 # Craig 12:36 AM PT: the S and M 6S1P packs sit in the rear pod. No pod CAD exists; envelope only.
 BANK6_CM3 = (536.0, 640.0)
