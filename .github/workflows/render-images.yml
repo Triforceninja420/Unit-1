@@ -52,7 +52,7 @@ jobs:
           for s in $SIZES; do
             R --imgsize=1000,1000 --viewall --autocenter -D "variant=\"$s\"" -D 'part="assembly"' ankle_joint.scad -o $OUT/ankle/ankle_${s}_iso.png
           done
-          # forearm (Craig 2:53 AM PT 2026-12-10, docs/ARM_WRIST.md): the bar cut open along its length with the three servo envelopes, all six sizes
+          # forearm (Craig 2:53 AM PT 2026-12-10, docs/mechanical/ARM_WRIST.md): the bar cut open along its length with the three servo envelopes, all six sizes
           for s in $SIZES; do
             R --imgsize=700,700 --camera=0,0,-45,75,0,90,330 -D "variant=\"$s\"" -D 'part="assembly"' forearm.scad -o $OUT/forearm/forearm_${s}_section.png
           done
