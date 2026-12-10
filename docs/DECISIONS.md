@@ -145,6 +145,17 @@ Easy calls made under Craig's instruction (t341u) to polish the repo. None chang
 | Bench procedures | Items that need measurement or live vendor data have a procedure in `docs/BENCH_PROCEDURES.md`; items that can be settled on paper were settled | `docs/BENCH_PROCEDURES.md`, `docs/POLISH_NOTES.md` |
 | Spelling and terms | US spelling; "Dynamixel"; "HD" defined as Heavy-Duty at first use per document; "E-stop" | whole repo |
 
+## Jade's call (t315u rule), review: hardware picks (2026-12-09, 9:29 PM PT)
+
+Four open hardware selections closed for Craig's review. None changes a lock or an approved design value. The parts were researched in a separate pass; the repo's own page fetches are recorded in `docs/BOM.md` section 7 (price verification log), including what a fetch could not confirm. All four rows are **STAND-IN, not selected** in the BOM until Craig approves them. New per-size totals (pro-rata, floor estimate): S 8,202.21 / M 8,290.79 / L 8,391.16 / HD 8,493.03, up $19.48 from the totals above (converter −$1.00, buffer +$0.53, camera +$19.95; the SBC row was already priced at $399.00).
+
+| Item | Call | Where |
+| :--- | :--- | :--- |
+| Dynamixel half-duplex buffer | TI SN74LVC2G241DCUR (dual 3-state buffer, VSSOP-8), about $0.526 each at 1–99 (UNVERIFIED: not on the fetched TI page; stock status conflicting), per the ROBOTIS TTL reference circuit. Run at VCC 3.3 V (inputs accept 5.5 V) and move the RX-side pull-up to 3.3 V. **OPEN:** ROBOTIS says its circuit is designed for a 5 V or 5 V-tolerant MCU and to use a level shifter otherwise; the 3.3 V drive level on the data line needs a bench scope check (B17). If it fails, use a level shifter | `docs/pinout.md`, `bom/build_bom.py`, `docs/BENCH_PROCEDURES.md` B17 |
+| 5 V logic supply | Pololu D36V28F5 (#3782), $31.95, input 5.3–50 V, 2.5–4 A typical, in place of the D24V50F5 ($32.95). **Correction:** this converter is the battery-to-5 V supply for the DevKitC-1 5 V pin, not a level shifter between the 3.3 V S3 and the servo buses (that job belongs to the buffer above). **Correction:** the D24V50F5 was not on backorder (a separate check reported 162 in stock; the Pololu page text shows status "Rationed (Active)" and no count), so POLISH_NOTES item 19 is corrected | `bom/build_bom.py`, `docs/POLISH_NOTES.md` item 19 |
+| SBC | Jetson Orin Nano Super Developer Kit 8 GB (SparkFun DEV-22098, $399.00; module and carrier in one board); DC jack 9–20 V, 4.2 A max; modes 7 W, 15 W, 25 W and MAXN SUPER; about 2.1 A at 25 W from 12 V, so it fits the 12.0 V SBC branch (11.52–12.46 V) and its 5 A fuse. **Correction:** the SBC does not run the Unit-1 firmware or drive the three UARTs; the ESP32-S3 does. **OPEN:** the SBC link would share the S3's native USB (GPIO 19 and 20) with the console because all three UARTs are on servos; the firmware decision is TBD | `bom/build_bom.py`, `docs/pinout.md`, `docs/POLISH_NOTES.md` items 10 and 15 |
+| Camera | Arducam IMX219 B0191 (SparkFun SEN-28170), $19.95, about 5 g (not on the SparkFun page), MIPI CSI-2; mounted on the brow above the eyes without changing the locked eye design (the head is not drawn, so the fit is TBD). **Incompatibility:** its 15-pin ribbon needs the Arducam CB014 15-to-22-pin cable for the dev kit's 22-pin CSI connector (price TBD, a `TBD` row in the BOM). Power draw TBD; the 5 g is not added to the mass budget | `bom/build_bom.py`, `docs/pinout.md` |
+
 ## Documentation scope (Craig, relayed 2026-12-09)
 
 | Item | Decision |
@@ -162,7 +173,7 @@ Easy calls made under Craig's instruction (t341u) to polish the repo. None chang
 | :--- | :--- |
 | Craig's decision | A performance-optimized BOM variant is being priced as a separate proposal. If its per-size totals come in at around $10,000 or below, the main design switches to the optimized variant. If they come in significantly above, the current BOM stays and the optimized variant is documented as an optional upgrade path. |
 | Interpretation (Jade's call (t315u rule), review) | The switch applies only if all four sizes (S, M, L, HD) are at or below $10,000, floor estimate, excluding shipping and tax. Mixed results, or any total between $10,000 and about $10,500, go back to Craig. |
-| Current BOM for comparison | Pro-rata floor totals today: S $8,182.73, M $8,271.31, L $8,371.69, HD $8,473.56 (`docs/BOM.md` section 1). |
+| Current BOM for comparison | Pro-rata floor totals today: S $8,202.21, M $8,290.79, L $8,391.16, HD $8,493.03 (`docs/BOM.md` section 1). |
 | Effect today | None. No BOM row, design value or lock is changed by this entry. |
 
 ## Conflicts with locked specs

@@ -33,7 +33,7 @@ Order in this sequence. Lead times are the vendor figures read on 2026-12-09 and
 | :--- | :--- | :--- | :--- |
 | 1 | Dynamixel MX-64AT × 10 and XL430-W250-T × 4 | Highest cost ($3,794.60 for these 14; all 71 servos are $5,845.03 at every size, `docs/BOM.md` section 1) and stock risk | ROBOTIS America lists MX-64AT $425.39 and XL430 $27.50 as **Sold out**; the ROBOTIS web shop (MX-64AT $369.90 and XL430 $23.90, snapshot) was in migration and returned HTTP 503, XL430 lead time 20–40 days shown earlier, MX-64AT out of stock; RobotShop listed the MX-64AT at $425.39 in stock (`docs/SCALE.md`) |
 | 2 | TDK-Lambda converters × 10 (stand-in) | Longest quoted lead time | 22 weeks (Newark) to 30 weeks (OnlineComponents, stock 0), `docs/POLISH_NOTES.md` item 12. Because each branch needs one, there is no parallel fallback: if you cannot get this part, choose a part that meets the requirement in `docs/BOM.md` section 3 before ordering anything else electrical |
-| 3 | Pololu D24V50F5 (logic converter stand-in) | On backorder | `docs/POLISH_NOTES.md` item 19 |
+| 3 | Pololu D36V28F5 (logic converter stand-in) | Check stock when ordering (the earlier D24V50F5 backorder note was wrong) | `docs/BOM.md` section 7, `docs/POLISH_NOTES.md` item 19 |
 | 4 | Battery pack, BMS | Safety item; the BMS stand-in is now a 120 A part whose $72 price is unverified | `docs/BOM.md` section 7 |
 | 5 | Feetech servos × 57 and cables × 57 | In stock at the vendor when read | `docs/BOM.md` |
 | 6 | Resin, PETG, Dragon Skin 10, magnets | Needed at print and skin steps | `docs/BOM.md` |
@@ -120,7 +120,7 @@ Pass: every branch reads within its limit across 12.5–16.8 V in, the OVPs trip
 
 1. Flash the ESP32-S3 from `firmware/` with PlatformIO. Boot default: `SERVO_ENABLE` low, status LED heartbeat when the loop is alive.
 2. Power the ESP32-S3 (5 V from the logic converter) and the IMU only. Pass: the IMU initialises; on an IMU failure the firmware prints `[ERROR]` and keeps the enable pin low (`README.md` bench bar).
-3. Verify each controller line with a scope or logic analyzer **before** connecting servos: the STS bus (TX 17, RX 16, DIR 18 in `firmware/include/config.h`, 1 Mbps) is implemented. The second STS branch (TX 4, RX 6, DIR 7) and the Dynamixel TTL line (TX 10, RX 11, DIR 12) have pins **assigned in `docs/pinout.md`** (documentation only: `firmware/include/config.h` and the firmware do not drive them yet, and no hardware has checked the choice; the Dynamixel line needs a half-duplex buffer part that is not selected). The pins were checked against the Espressif documents on paper (`docs/pinout.md` "Pin verification", which also requires 10 kΩ pull-downs to ground on GPIO 5, 7, 12 and 18); check them on the real board (`docs/BENCH_PROCEDURES.md` B18) and record any change in `docs/pinout.md`.
+3. Verify each controller line with a scope or logic analyzer **before** connecting servos: the STS bus (TX 17, RX 16, DIR 18 in `firmware/include/config.h`, 1 Mbps) is implemented. The second STS branch (TX 4, RX 6, DIR 7) and the Dynamixel TTL line (TX 10, RX 11, DIR 12) have pins **assigned in `docs/pinout.md`** (documentation only: `firmware/include/config.h` and the firmware do not drive them yet, and no hardware has checked the choice; the Dynamixel line uses a TI SN74LVC2G241 buffer at 3.3 V whose drive of the servo data line is unverified, `docs/BENCH_PROCEDURES.md` B17). The pins were checked against the Espressif documents on paper (`docs/pinout.md` "Pin verification", which also requires 10 kΩ pull-downs to ground on GPIO 5, 7, 12 and 18); check them on the real board (`docs/BENCH_PROCEDURES.md` B18) and record any change in `docs/pinout.md`.
 4. Repeat gate 1 with the controller running.
 
 ### Gate 4 — servo IDs, one servo at a time, on the bench
@@ -167,8 +167,8 @@ Only after the bare frame passes gates 1–6 and the knee temperature log: cast 
 
 1. The tibia, torso and head are not drawn and there is no pelvis housing in `cad/` (section 1).
 2. The servo IDs and the pins for the second STS branch and the Dynamixel line are assigned only on paper (`docs/pinout.md`): the firmware does not drive them and no hardware has checked them (gates 3 and 4; `docs/POLISH_NOTES.md` item 22).
-3. The SBC-to-ESP32 interface is TBD because all three UARTs are used (`docs/SYSTEMS_SPEC.md` section 6). The companion app is not in the repo.
-4. No camera or vision input is specified (`docs/pinout.md`).
+3. The SBC-to-ESP32 interface is TBD because all three UARTs are used: the link would share the S3's native USB with the console, a firmware change not made (`docs/SYSTEMS_SPEC.md` section 6, `docs/pinout.md`). The companion app is not in the repo.
+4. The camera (Arducam IMX219 B0191) is a stand-in pick; its mount in the head is TBD because the head is not drawn, and its 15-pin ribbon needs the Arducam CB014 cable to the dev kit's 22-pin connector (price TBD; `docs/BOM.md` section 4, `docs/pinout.md`).
 5. The unpriced rows in `docs/BOM.md` section 4.
 6. No simulation result is a measurement; the measurement card is blank.
 
@@ -209,7 +209,7 @@ All items are in `docs/POLISH_NOTES.md` (1–22). The ones that change what you 
 | 12, 13 | The converter is a stand-in with a 22–30 week lead time; the 12 V OVP band (11.9–12.0 V) is tight |
 | 17 | Harness copper mass is counted for one conductor |
 | 18 | The battery-side current bound (92.4 A at 12.0 V, 102.7 A at 90 %) is not re-derived per converter |
-| 19 | The logic converter is on backorder |
+| 19 | Resolved on paper: the logic converter stand-in is now the Pololu D36V28F5; check its stock when ordering |
 | 20 | Resolved: the BOM tendon line is now 0.80 mm, matching the firmware constant; its USD price is unverified |
 | 21 | Resolved: the BMS stand-in requirement is at least 120 A (about 121 cm³ for the stand-in); its price is unverified |
 | 22 | Servo IDs and pins are assigned on paper and the pins were checked against the Espressif documents (`docs/pinout.md`); bus timing, the Dynamixel buffer and a real-board check are open (B16–B18); the firmware does not use the pins yet |

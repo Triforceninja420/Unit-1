@@ -3,7 +3,7 @@
 ## Power
 
 - **Two servo rails (Craig-decided, t319u), both downstream of the hardware kill switch on the battery main feed (cuts all power, independent of firmware and all three controller lines; `docs/SYSTEMS_SPEC.md` section 8), common ground:** V_SERVO6 +6.0 V regulated (STS3032 extremities and head; STS3215 elbows, spec 6–7.4 V) and V_SERVO12 11.5 V nominal, worst case ≤ 12.0 V (Dynamixel MX-64 and XL430 on hips, shoulders, knees; ST-3215-C018 ankles). Each rail is split into converter branches, each with an input fuse and an output fuse, and the 12 V branches have an overvoltage cut-off; branch table in `docs/SYSTEMS_SPEC.md` section 11. The Dynamixel TTL data line is a third controller line (data only).
-- **Logic:** a 5 V converter (`docs/SYSTEMS_SPEC.md` section 11) feeds the ESP32-S3 DevKitC-1 5 V pin; the board's own regulator provides the 3.3 V for the IMU and the bus buffers.
+- **Logic:** a 5 V converter (Pololu D36V28F5, `docs/BOM.md`; `docs/SYSTEMS_SPEC.md` section 11) feeds the ESP32-S3 DevKitC-1 5 V pin from the battery; the board's own regulator provides the 3.3 V for the IMU and the bus buffers.
 - **Common ground.** Star at the pack negative.
 - **SERVO_ENABLE:** firmware-driven secondary enable (the E-stop is the battery-feed switch, not this pin). Boot default is **disabled**.
 
@@ -25,7 +25,7 @@ Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**. The first seven rows 
 | STS_B_DIR | 7 | n/a | Out | As above. HIGH = TX |
 | DXL_TX | 10 | n/a | Out | Dynamixel TTL line (UART0 remapped from GPIO 43/44: `docs/SYSTEMS_SPEC.md` section 14 item o moves the console to native USB, which needs a firmware build change; today `Serial` is UART0). Baud rate 1,000,000 (see Protocol locks). Assigned, not yet in firmware |
 | DXL_RX | 11 | n/a | In | As above |
-| DXL_DIR | 12 | n/a | Out | Half-duplex buffer direction, HIGH = TX. The buffer part is not selected |
+| DXL_DIR | 12 | n/a | Out | Half-duplex buffer direction, HIGH = TX. Buffer: TI SN74LVC2G241 at 3.3 V (see Dynamixel line buffer below) |
 
 Pins deliberately not used (Espressif ESP32-S3-DevKitC-1 user guide, header block, [v1.1](https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)): GPIO 0, 3, 45, 46 (strapping), 19, 20 (USB), 43, 44 (UART0 default pins), 35, 36, 37 (internal flash/PSRAM link on octal-PSRAM modules such as the N8R8 stand-in), and 38 / 48 (the on-board RGB LED, depending on board revision). Free for the still-undecided SBC link or a camera: GPIO 1, 13, 14, 15, 21, 39, 40, 41, 42, 47. The **classic ESP32 alt** column reads n/a for the new rows because no classic-ESP32 build is planned.
 
@@ -50,6 +50,10 @@ Checked against the Espressif ESP32-S3-DevKitC-1 v1.1 user guide (header block J
 | DXL DIR | 12 | J1 pin 18 | FSPICLK | No | No pull |
 
 Result: all 13 pins are on the headers, none is a strapping, USB, JTAG, UART0, flash or PSRAM pin, and no two functions share a pin. The pins that need a defined level while the chip resets float (the datasheet lists no pull on them), so **fit an external 10 kΩ pull-down to ground on SERVO_ENABLE (GPIO 5) and on the three direction pins (GPIO 18, 7, 12)**; that holds the servo rail disabled and every bus buffer in receive until firmware starts. Each pull-down is a requirement of this document; it is not yet in the BOM, which carries no resistors for it (`docs/BOM.md` section 4 lists the unpriced parts). The remaining checks need a real board: `docs/BENCH_PROCEDURES.md` B18.
+
+## Dynamixel line buffer
+
+Jade's call for Craig's review (`docs/DECISIONS.md`): one TI SN74LVC2G241DCUR (dual 3-state buffer, VSSOP-8) forms the half-duplex link of the ROBOTIS TTL reference circuit (XL430-W250 e-Manual, TTL Communication): one channel drives the data line from DXL_TX (GPIO 10), the other returns it to DXL_RX (GPIO 11), and DXL_DIR (GPIO 12) enables one or the other. It runs at VCC 3.3 V (from the DevKit regulator; the inputs accept 5.5 V) and the RX-side pull-up goes to 3.3 V. The 10 kΩ pull-down on GPIO 12 above keeps the buffer in receive during reset. **Open:** the e-Manual says that circuit is designed for a 5 V or 5 V-tolerant MCU and to use a level shifter otherwise. Whether the servo reads a 3.3 V high on its data line is unverified; the scope check is `docs/BENCH_PROCEDURES.md` B17, and a level shifter replaces the buffer if it fails. The price and stock are in `docs/BOM.md` section 7.
 
 V0.8 firmware is TX-only on the servo bus. DIR is driven TX before each packet. It also sends all twelve leg IDs on the one STS bus (`Serial1`); with Dynamixel hips and knees that routing must be rewritten, which has not been done (the firmware is unchanged).
 
@@ -92,6 +96,7 @@ Protocol locks: STS lines use Feetech / Waveshare STS-style writes to goal posit
 
 The earlier version of this file listed ESP32-CAM eye modules, an NVIDIA Orin host and a head STM32 node (CAN IDs 0x020 and 0x022). None of them is in `docs/SYSTEMS_SPEC.md`, so they are removed here. The current spec has:
 
-- **Eyes:** two servo-driven hemispheres (2 × Feetech STS3032, 6 V, IDs 68–69) on the shared neck tilt (1 × STS3215, ID 71), with an LED behind a clear lens for the pupil glow (`docs/SYSTEMS_SPEC.md` section 4). No camera is specified.
+- **Eyes:** two servo-driven hemispheres (2 × Feetech STS3032, 6 V, IDs 68–69) on the shared neck tilt (1 × STS3215, ID 71), with an LED behind a clear lens for the pupil glow (`docs/SYSTEMS_SPEC.md` section 4). The eyes themselves have no camera; the vision camera is the separate module below.
 - **Compute:** one ESP32-S3 motion controller with three UARTs, plus a Jetson Orin Nano class SBC for inference (`docs/SYSTEMS_SPEC.md` section 6). There is no CAN bus and no STM32 node in the spec.
-- **Camera or vision input:** TBD. Not selected; the SBC 5 V and the S3 GPIOs are not allocated to one.
+- **Camera or vision input:** Arducam IMX219 B0191 (SparkFun SEN-28170, MIPI CSI-2, about 5 g) on the SBC's CSI port, mounted on the brow above the eyes; Jade's call for Craig's review (`docs/DECISIONS.md`). No S3 GPIO is used. The head is not drawn, so the fit is TBD; the module's 15-pin ribbon does not fit the dev kit's 22-pin connector and needs the Arducam CB014 cable (price TBD, `docs/BOM.md` section 4); its power draw is TBD.
+- **SBC link:** the Jetson Orin Nano Super Developer Kit talks to the S3 over its native USB (GPIO 19 and 20), which the S3 would share with the console (all three UARTs are on servos). The firmware change is TBD, not made.
