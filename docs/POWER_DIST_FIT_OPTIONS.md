@@ -80,8 +80,8 @@ Free volume (cm³) per size. Torso gross = 0.288 H × 0.259 H × 70 s. Contents 
 | M | 1,599 | pelvis | **391** / 441 | 7.9 | 142 |
 | L | 2,315 | torso | **219** / 269 | 10.2 | 117 |
 | HD | 2,315 | torso | **219** / 269 | 10.2 | 117 |
-| HD-S | 1,309 | pelvis | **101** / 151 | 6.9 | 123 (size-ladder proposal; HD-S with the 6S1P pick of 11:43 PM PT) |
-| HD-M | 1,935 | pelvis | **727** / 777 | 9.0 | 131 (size-ladder proposal) |
+| HD-S | 1,309 | pelvis | **101** / 151 | 6.9 | 123 |
+| HD-M | 1,935 | pelvis | **727** / 777 | 9.0 | 131 |
 
 Demand per option (cm³ / g / USD as listed). The contactor boxes of EV100 and GV210 are my envelopes from datasheet and reseller figures (drawings not all read); the PCB envelope is my estimate (positions 15 × 35 mm at the input board, 20 × 35 mm at the output board, 24 mm high, 10 % margin); sensors and controlled-stop electronics are GUESS boxes.
 
@@ -120,7 +120,7 @@ Cost and mass of the 1a set against today's BOM (GV200 $180.16 + five 5028 at $3
 | L | 117 | 219 | 151 × 285 | 2,218 | **51** | 91 | +40 | 63 | 1,733 | 9 |
 | HD | 117 | 219 | 151 × 285 | 2,218 | **51** | 91 | +40 | 63 | 1,733 | 9 |
 | HD-S | 123 | 101 | 125 × 262 | 2,218 | **68** | 75 | +8 | 83 | 1,733 | 10 |
-| HD-M | 132 | 727 | 142 × 290 | 2,218 | **54** | 86 | +32 | 66 | 1,733 | 9 |
+| HD-M | 131 | 727 | 142 × 290 | 2,218 | **54** | 86 | +32 | 66 | 1,733 | 9 |
 
 PCB thermal estimate (IPC-2221 external layer, ΔT 20 °C, 1 oz = 35 µm; formula I = 0.048 ΔT^0.44 A^0.725, A in mil²):
 

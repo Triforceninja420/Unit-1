@@ -1,7 +1,7 @@
 """Free volume per size and the fit of the contactor / fuse-distribution options of docs/POWER_DIST_FIT_OPTIONS.md.
 
 RESEARCH ONLY, NO PICK, BOM UNCHANGED (needs-OK 1a in docs/DECISIONS.md). Reuses the part boxes and the 75 % packing rule of
-bom/pelvis_packaging.py. Sizes HD-S and HD-M are the unapproved size-ladder proposal (docs/SIZE_LADDER_PROPOSAL.md) and are
+bom/pelvis_packaging.py. Sizes HD-S and HD-M are the adopted size-ladder sizes (docs/SIZE_LADDER_PROPOSAL.md, Craig 11:58 PM PT) and are
 computed here with their own s and H; nothing in sim/variants.py is changed.
 
     python bom/power_dist_study.py            # print the generated block
@@ -49,7 +49,7 @@ PICK_SET = "A"
 BANK_CM3, BANK_G = 375.0, 420.0      # gait job 14.8: two 7S 350 F strings, window A (12 V numbers); the volume is about the same per joule at 6S (more cells in series, fewer farads)
 BANK_B_CM3 = 375.0                   # one string, window B (12.8 -> 10.0 V) if proven
 STOP_ELEC_G = 300.0                  # GUESS: stop electronics and resistors
-TOTAL_KG_LO = {"S": None, "M": None, "L": None, "HD": None, "HD-S": 12.24, "HD-M": 13.39}   # HD-S / HD-M: docs/SIZE_LADDER_PROPOSAL.md low ends
+TOTAL_KG_LO = {"S": None, "M": None, "L": None, "HD": None, "HD-S": 12.006197187388985, "HD-M": 13.602147115133858}   # HD-S / HD-M: bom/mass_budget.py final() low ends (4S layer, pod included); used only while the size is not in sim/variants.py VARIANTS
 
 
 def pod(name, bank=BANK_CM3):
@@ -58,7 +58,7 @@ def pod(name, bank=BANK_CM3):
         H, s = V.VARIANTS[name]["H"], V.VARIANTS[name]["s"]
     else:
         H, s = P.EXTRA[name]["H"], P.EXTRA[name]["s"]
-    bh = P.core(name)["h"] if name in V.VARIANTS else (P.extra_core("HD-S", P.HDS_PACK)["h"] if name == "HD-S" else 131.5)
+    bh = P.core(name)["h"] if name in V.VARIANTS else P.extra_core(name, P.HDS_PACK if name == "HD-S" else P.NEXUS)["h"]
     bd = board()
     c = tot(SETS[PICK_SET][1])
     dem = c[0] + bd["vol"] + SENSORS + CS_ELEC + bank
@@ -185,8 +185,8 @@ def render():
     for n in SIZES:
         g, fh, fl, inp = torso_free(n)
         W, D = pelvis_wd(n)
-        bh = P.core(n)["h"] if n in V.VARIANTS else (P.extra_core("HD-S", P.HDS_PACK)["h"] if n == "HD-S" else 131.0)
-        w(f"| {n} | {g:,.0f} | {'pelvis' if inp else 'torso'} | **{fh:,.0f}** / {fl:,.0f} | {W * D / 1000:.1f} | {bh:.0f}{'' if n in V.VARIANTS else ' (size-ladder proposal; HD-S with the 6S1P pick of 11:43 PM PT)' if n == 'HD-S' else ' (size-ladder proposal)'} |")
+        bh = P.core(n)["h"] if n in V.VARIANTS else P.extra_core(n, P.HDS_PACK if n == "HD-S" else P.NEXUS)["h"]
+        w(f"| {n} | {g:,.0f} | {'pelvis' if inp else 'torso'} | **{fh:,.0f}** / {fl:,.0f} | {W * D / 1000:.1f} | {bh:.0f} |")
     w("")
     base = tot([GV200] + [BLOCK5028] * 5)
     w("Demand per option (cm³ / g / USD as listed). The contactor boxes of EV100 and GV210 are my envelopes from datasheet and reseller figures "
