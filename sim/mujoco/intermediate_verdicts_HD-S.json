@@ -1,0 +1,11 @@
+{
+ "verdicts": {
+  "comfortable_walk": false,
+  "walking_turn_90": false,
+  "squat_depth": false,
+  "rise_from_squat": false,
+  "bend_to_floor": false,
+  "single_leg_stance": true
+ },
+ "fails": 5
+}
