@@ -26,8 +26,8 @@ is the straighter one (`trim`, GAIT_GAP_PROPOSAL s9.5 candidate B: 25.0 / 20.0 /
   (Craig, 2026-12-09 22:17): 6.82 N.m stall and 67.8 rpm at 11.5 V (e-Manual 6.6 / 7.1 N.m and 66 / 70 rpm at 11.1 / 12 V).
 - `build_model.py`: generator. Every value not from the repo or a manufacturer is registered as ESTIMATE or TBD in
   `unit1_<size>.meta.json` under `estimates`. The total mass is reconciled to `sim/sim_mass.py` `total_kg()` =
-  `bom/mass_budget.py` `final()` + the AK45-10 knee block (M 12.41-14.70 kg, `docs/SIM_MASS.md`): the knee block and the rear
-  pod are placed explicitly (pod aft of the torso), the rest of the difference to the item-by-item model is a torso lump
+  `bom/mass_budget.py` `final()` + the AK45-10 knee block + the drawn ankle joints (M 12.60-14.77 kg, `docs/SIM_MASS.md`): the knee block, the ankle
+  parts (at their drawn heights, axes not moved) and the rear pod are placed explicitly (pod aft of the torso), the rest of the difference to the item-by-item model is a torso lump
   (ESTIMATE placement). `--no-ak45-mass` builds the previous model (`final()` only, everything in one torso lump).
 - `mass_com.py`: standing mass and CoM of every size before and after that fix, written to `mass_com.json` (needs mujoco).
 - `harness.py`: `Robot` (servo model, toe tendon coupling, IK, gravity feed-forward), ZMP preview control.
