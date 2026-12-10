@@ -144,6 +144,11 @@ The ankle job owns these parts. Nothing of theirs is edited here. What this desi
 | Toe sheaths | **Unchanged.** Same 10 tunnels, same free loop to the shin |
 | Spring and tensioner | **No home in the drawn shank.** At `docs/ANKLE_JOINT.md`'s geometry only 32.22–64.77 mm of shank is left between the fork plate and the knee axis, against about 81 mm needed (ESTIMATE). This is the same squeeze that keeps the five toe servos off the S shank. See section 9, item 1 |
 
+**Foot widening (Craig, 12:48 AM PT, all six sizes: the foot is widened to cover the roll servo's overhang).** The new foot outline has not landed in CAD yet. What the spring line needs from the wider foot:
+- The line leaves the heel base's rear stub on the roll axis and runs forward in a 1.4 mm sole channel on the roll-axis line to the forefoot anchor at the MTP line. Widening is lateral, so this centreline path can stay where it is.
+- Keep the anchor clear of any new sole edge or skin-mount feature, and keep the existing 10 toe-sheath tunnels where they are.
+- The lateral fallback for the idler (outboard of the fork's lateral arm) gets tighter if the foot grows outward there; the medial idler is unaffected by an outward widening but the gap to the other foot must still be checked.
+
 The ankle drawing puts the pitch axis 64.50–71.95 mm above the ground, against 17.97–23.52 mm in the sim; that is its own Needs-OK item. The 12 mm arm does not depend on that height. The sim results here use the sim's ankle height.
 
 ## 6. Sim parameters and how the sim job applies them
@@ -269,11 +274,14 @@ Notes:
 
 **Needs Craig's OK (hard calls; the conservative option is what is specified):**
 1. **Where the spring goes.** The drawn shank has 32.22–64.77 mm free against about 81 mm needed (ESTIMATE). Options:
-   - (i) Along the back of the shank once the leg is lengthened (`docs/ANKLE_JOINT.md` Needs-OK item 1, option b: +45.18–48.75 mm, which gives roughly 77–114 mm).
+   - (i) ~~Along the back of the shank once the leg is lengthened~~ — **ruled out:** Craig decided at 12:48 AM PT to keep the leg height and move the ankle axis up as drawn (DECISIONS, ankle layout entry). The shank stays 32.22–64.77 mm free.
    - (ii) A stiffer, shorter 6 N/mm spring (about 50 mm) that fits L and HD now (64.77 / 57.62 mm free), is marginal at M and HD-M (48.23 / 49.76 mm), does not fit S or HD-S, and goes slack from about 16–32° plantarflexion.
    - (iii) A home in the heel base (the ankle job redraws it).
+   - (iv) **Spring in the thigh, above the knee** (new, since (i) is ruled out). The hip-knee link is 110 s = 110.0 / 118.2 / 126.5 / 134.8 / 143.0 / 143.0 mm (`docs/AK45_KNEE_BLOCK.md`), longer than the about 81 mm spring envelope. The line would cross the knee **on the knee-pitch axis**, for example through a bore in a hollow knee axle, so knee flexion does not change its length. Below the knee it runs down the back of the shank to the idler as in section 4.1. Not checked yet: room for an 81 mm spring beside the AK45 knee block and the stage-1 and stage-2 knee springs, a hollow knee axle, and how much the bore bends the line. Its mass would sit higher than on the shank, which helps knee swing.
+   - (v) Spring inside the foot, above the sole from the heel to the MTP line. At S that run is 0.80 × 0.152 × 449 = 54.6 mm and at HD 71.0 mm, shorter than 81 mm. It would also add foot mass and CoP change. Not recommended.
+   - (vi) The same tension from a constant-force spring, whose force does not grow with extension, so it can be built as a flat coil in a small space. None is sourced; its size, fatigue life and availability are unknown.
 
-   Conservative: keep the 3 N/mm spec and decide the home together with the leg-length item.
+   Conservative: keep the 3 N/mm spec. With the leg length fixed, (iv) is the option that fits every size on length alone; (ii) does not fit S or HD-S and goes slack early. The home is Craig's call, coordinated with the ankle and knee jobs.
 2. **Swing-ankle load.** The spring adds 0.53–0.79 N·m RMS on the swing ankle. Walking is not simulated yet (step 5). Recommendation: accept, keep the preload adjustable down to zero, and have step 5 report the walking-cycle ankle RMS with and without the spring.
 3. **Toe insertion instead of forefoot** (a true long toe flexor). It meets the bar too (one-leg hold 0.07–0.13 N·m higher at the smaller sizes), with lower stance toe load (0.03–0.06 N·m) and higher swing toe load (0.05–0.07 N·m), and it needs a whiffletree and a sixth line anchor in each toe. Recommendation: no, forefoot.
 

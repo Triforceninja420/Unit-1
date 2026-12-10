@@ -1199,3 +1199,18 @@ The parent noted that `bom/knee_lowering_window.py` still carried the earlier 1.
 | 4 | Input-board bar feed studs at the end nearest the pack, GV200 and MEGA on S and M, where the 6S pack is in the rear pod. | Jade's call for Craig's review |
 
 **For the fabricator (not Craig's items):** F_BANK part and its DC interrupt rating against the measured string ESR; heavy-copper (4 oz) PCB quote for the two boards; Keystone 3568 DC rating; 3 × 10 mm bus-bar stock; ideal-diode controllers and MOSFETs, charge limiter, comparators, 15 s timer, discharge resistors, bleeder relay, 3-pole service disconnect, cell balancing for the 10S string.
+
+## 2026-12-10, about 1:05 AM PT — Toe tendon spring home after Craig's 12:48 AM PT ankle layout decision (follow-up to the about 12:50 AM PT toe tendon entry)
+
+Craig's 12:48 AM PT decision keeps the leg height and moves the ankle axis up as drawn (`docs/ANKLE_JOINT.md`). That rules out option (i) of the toe tendon Needs-OK item 1 (spring along the back of a lengthened shank). The shank stays 32.22–64.77 mm free against about 81 mm needed for the 3 N/mm spring (ESTIMATE).
+
+**Jade's calls for Craig's review:** three more candidate homes, in `docs/TOE_TENDON_REDESIGN.md` section 9:
+- (iv) Spring in the thigh above the knee (hip-knee link 110–143 mm), line crossing the knee on the knee-pitch axis so knee flexion does not change its length. Fits every size on length alone; room beside the AK45 knee block and knee springs, and a hollow knee axle, are not checked yet.
+- (v) Spring inside the foot from the heel to the MTP line: 54.6 mm at S to 71.0 mm at HD, too short; not recommended.
+- (vi) A constant-force spring instead of a 3 N/mm extension spring (compact flat coil). None sourced.
+
+The 3 N/mm spec is kept. No design number changes: ankle RMS before/after, mass and CoM are as in the about 12:50 AM PT entry.
+
+**Needs Craig's OK (updated item 1):** where the spring goes, now between (ii) a shorter 6 N/mm spring (does not fit S or HD-S, slack early), (iii) the heel base (ankle job redraws it), and (iv) the thigh. The ankle job's foot widening (Craig 12:48 AM PT) must keep the sole-channel line on the roll-axis centreline and the forefoot anchor clear; requirements are listed in `docs/TOE_TENDON_REDESIGN.md` section 5.
+
+**For the fabricator:** nothing new. No price is added for the tendon line (its BOM price stays TBD).
