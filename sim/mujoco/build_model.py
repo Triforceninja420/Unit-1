@@ -341,7 +341,9 @@ def build(size, mass_case):
                                  "moving the toe by gap / channel rad per rad (toward extension: sign ESTIMATE, set by bench B4) "
                                  "unless the spool command is compensated with the measured ankle angles (as firmware/NOTES.md does for the hand)")
         for i in range(5):
-            yi = -sg * (xc[i] - fw0 / 2) * s                    # big toe (i = 0) on the medial side
+            # big toe (i = 0) on the medial side: toward the midline, i.e. -y on the left foot (sg = +1) and +y on the right.
+            # (Before Dec 10 2026 the sign was flipped and put the big toe on the lateral side; Jade, walk-mode round 3.)
+            yi = sg * (xc[i] - fw0 / 2) * s
             tl = lens[i] * s
             toe = add(f"{side}_toe{i + 1}", (mtp_x, yi, mtp_z), ft, J(f"{side}_toe{i + 1}", (0, 1, 0), -exts[i], flexs[i], "TOE1", "toe"))
             toe.col = [dict(type="box", size=(tl / 2, widths[i] * s / 2, TJ["big_toe_d"] * s / 2), pos=(tl / 2, 0, 0))]
