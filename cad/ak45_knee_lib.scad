@@ -250,6 +250,10 @@ module ak_drum1() {   // stage 1, fixed to cheek B by 2 x M2 at 90 / 270 deg on 
     if (ak_st2) color("silver") translate([ak_xd1 - 3.0, 0, 0]) rotate([180, 0, 0]) rotate([0, 90, 0]) translate([0.75 * ak_drum_r, 0, 0]) cylinder(d = 3.0, h = 4.4);
 }
 module ak_drum2() {   // stage 2, free on the hub; drive lug on its +x face (meets the dowel at ak_engage), rest lug on its -x face (plate pin)
+    // S has no stage 2 (ak_st2 false: 6 mm hub stack, drum 1 at x 57.2-63.2, sim/ak45_knee.py drum2 = 0): the module draws nothing there. Before this guard
+    // `part="drum2"` at S drew a drum at the M-style position, which sat inside drum 1 (0.706 cm3) and the yoke (0.004 cm3) at every knee angle,
+    // the constant 0.72 cm3 "overlap" the 155 deg study found. The drawn S assembly never contained it.
+    if (ak_st2) {
     ang = 180 + ak_engage + (1.5 + 2.0) / (0.75 * ak_drum_r) * 180 / PI;
     translate([ak_xd2, 0, 0]) rotate([0, 90, 0]) union() {
         difference() {
@@ -260,6 +264,7 @@ module ak_drum2() {   // stage 2, free on the hub; drive lug on its +x face (mee
         }
         rotate([0, 0, ang]) translate([0.75 * ak_drum_r - 2.0, -2.0, 5.99]) cube([4.0, 4.0, 3.01]);
         rotate([0, 0, ang]) translate([0.75 * ak_drum_r - 2.0, -2.0, -3.0]) cube([4.0, 4.0, 3.01]);
+    }
     }
 }
 
