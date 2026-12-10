@@ -694,7 +694,7 @@ Capacitance = 2 E / (V_high² − V_low²): the denominator is 31.59 V² for 12.
 
 ### 14.6 If the AK60-6 is ever adopted
 
-The same reserve concept applies on the 24 V knee supply (6S: sag to 18.75 V, driver minimum from section 12). Passive damping by shorted motor phases is the one extra option the actuator would give (a phase-short circuit that the V2.2 driver does not document: TBD); it cannot hold the stance, which still needs current, so the reserve stays.
+The same reserve concept applies on the 24 V knee supply (6S: sag to 18.75 V, driver minimum from section 12). **6S note (2026-12-09):** the AK45-10 knees were adopted instead (11:37 PM PT) and the whole bus went to 6S; the reserve redo is section 14.8a. Passive damping by shorted motor phases is the one extra option the actuator would give (a phase-short circuit that the V2.2 driver does not document: TBD); it cannot hold the stance, which still needs current, so the reserve stays.
 
 ### 14.8 Mass and volume reality check of the reserve (estimate, design level, no part pick)
 
@@ -732,6 +732,37 @@ The same reserve concept applies on the 24 V knee supply (6S: sag to 18.75 V, dr
 4. **Small LiFePO4 (or Li-ion) hold-up pack on the load side of the contactor** (section 14.7): 0.5–0.8 kg, 308–391 cm³, far more energy than needed; it must supply 11–13 A for 9 s (the 4.5 Ah class is rated 9 A continuous, the 6 Ah class 12 A, so the current rating decides, not the capacity), and it adds a second lithium source with its own protection.
 
 **Recommendation (Jade's call, needs Craig's OK):** option 4, the small LiFePO4 hold-up pack on the load side, because it is the smallest and lightest of the options that keep Craig's Q4 decision (no free drop, continue to 135°) and it does not depend on proving a 10 V floor. Option 3 is the fallback if Craig prefers no second lithium source. Nothing is applied.
+
+### 14.8a Redo of 14.8 for the 6S bus with AK45-10 knees (estimate, design level, no part pick; `docs/POWER_6S.md` section 7, `bom/power_6s.py`)
+
+**What changed.** Craig approved the CubeMars AK45-10 knees at every size (11:37 PM PT), so the main pack goes to 6S (25.2 V full, 18.0 V BMS cut) and the knees run from the bus. **Window: 18.3 → 15.0 V** (trigger 0.3 V above the pack cut as on 4S; the floor is the AK48 driver's 15 V allowable minimum, a datasheet limit). **Energy:** same lowering profile, hold, 135° phase, hip and ankle holds and logic as 14.3; the AK45-10 draws torque ÷ 1.4 N·m/A + 0.05 A from the bus (an upper estimate). The 4S numbers of 14.8 stay above as the 4S record.
+
+**Current during the lowering** (at 15.0 V): 6S **10.9 / 11.5 / 11.1 / 11.5 / 11.9 / 11.3 A** at S / M / L / HD / HD-S / HD-M (4S at 11.5 V: 12.1 / 12.4 / 10.8 / 10.9 / 12.9 / 11.3 A).
+
+| Reserve option (estimate) | S | M | L | HD | HD-S | HD-M |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Full lowering, energy: **6S** (4S) | **1,363 J** (1,133 J) | **1,501 J** (1,246 J) | **1,518 J** (1,273 J) | **1,564 J** (1,320 J) | **1,538 J** (1,282 J) | **1,550 J** (1,303 J) |
+| Full lowering, C: **6S, 18.3 → 15.0 V** (4S window A) | **24.8 F** (71.7 F) | **27.3 F** (78.9 F) | **27.6 F** (80.6 F) | **28.5 F** (83.6 F) | **28.0 F** (81.2 F) | **28.2 F** (82.5 F) |
+| &nbsp;&nbsp;350 F cells, one **10S** string (35 F, 27 V) | 1 string: **0.60 kg, 536 cm³** (4S: 2 × 7S, 0.84 kg, 750 cm³) | 1 | 1 | 1 | 1 | 1 |
+| &nbsp;&nbsp;16 V 58 F modules, **2 in series** (29 F, 32 V) | 2: 1.26 kg, 1,704 cm³ (4S: 2 in parallel, same mass and volume) | 2 (1.06 ×) | 2 (1.05 ×) | 2 (**1.02 ×**) | 2 (1.04 ×) | 2 (1.03 ×) |
+| &nbsp;&nbsp;350 F cells, 7S strings (18.9 V) | **not voltage-safe on 6S** (25.2 V full) | same | same | same | same | same |
+| No 2 s hold, **6S** energy / C (4S window A C) | 1,049 J / 19.1 F (55.2 F) | 1,154 J / 21.0 F (60.7 F) | 1,161 J / 21.1 F (61.7 F) | 1,197 J / 21.8 F (64.1 F) | 1,184 J / 21.5 F (62.5 F) | 1,187 J / 21.6 F (63.3 F) |
+| Powered to 90° only, **6S** energy / C (4S window A C) | 263 J / 4.8 F (14.2 F) | 319 J / 5.8 F (17.2 F) | 379 J / 6.9 F (20.3 F) | 404 J / 7.3 F (21.8 F) | 326 J / 5.9 F (17.7 F) | 380 J / 6.9 F (20.5 F) |
+| &nbsp;&nbsp;hardware for either smaller case | the same one 10S string or two modules: at 6S the **voltage**, not the energy, sets the minimum (a smaller-cell 10S string is possible but not sourced: TBD) | same | same | same | same | same |
+| Window B (to 10.0 V) | **does not exist on 6S** (AK48 minimum 15 V) | | | | | |
+| **Small LiFePO4 hold-up pack** | **7S LiFePO4** (about 25.5 V full, under the 28 V driver maximum; 8S at 29.2 V is over it): **part, mass and volume TBD** (4S: Bioenno 12 V, 0.5–0.8 kg, 308–391 cm³; these cannot hold a 15 V floor) | same | same | same | same | same |
+
+**Mass cap.** Headroom at the high end after the 6S power changes (before the AK45-10 knee mass, which the knee job adds): 14.26 / 13.03 / 11.35 / 10.11 / 12.81 / 10.91 kg (with the rear pod of Craig's 11:56 PM PT decision) at S / M / L / HD / HD-S / HD-M. Mass is still not the problem. **Volume:** the 10S string (536 cm³ before mounting, about 590–640 cm³ with it) is smaller than the 4S full-lowering answer (750 cm³) but larger than the 375 cm³ bank envelope of the rear electronics pod (Craig 11:56 PM PT), whose placeholder is one 7S string (0.42 kg), and a 7S string is not voltage-safe on 6S. So the pod's bank line needs either a bigger envelope (about 536–640 cm³, 0.60 kg, +0.18 kg) or another part; reported, not changed here.
+
+**Options for Craig (same set as 14.8; not applied; each needs Craig's OK):**
+
+1. **Drop the 2 s hold at 90°** (6S 1,049–1,197 J; 4S 872–1,012 J): at 6S it **does not shrink the hardware** (one 10S string covers the full lowering already).
+2. **Powered descent only to 90°** (6S 263–404 J; 4S 225–344 J): no hardware saving with the sourced parts either, and it is the free drop Craig's Q4 answer ruled out.
+3. **Wider voltage window:** **not available on 6S**. On 4S it was 12.8 → 10.0 V if the converters and servos were proven to 10 V; on 6S the floor is the AK45-10 driver's 15 V datasheet minimum.
+4. **Small lithium hold-up pack on the load side** (14.7): must be a **7S LiFePO4** on 6S; part, mass and volume TBD (not sourced in this pass); it must supply about 11–12 A for 9 s, and it is still a second lithium source with its own protection.
+5. **Supercap strings (the hardware rows above):** one 10S string of 350 F cells, 0.60 kg, 536 cm³ before mounting, covers the full lowering at every size (1.23–1.41 ×); two 16 V 58 F modules in series cover it only just (1.02–1.17 ×) at 1.26 kg and 1,704 cm³.
+
+**Recommendation format (Jade's call, needs Craig's OK; no pick, Craig decides):** the 4S recommendation (option 4) rested on the LiFePO4 pack being the smallest sourced part. At 6S that pack is not sourced (7S), while the 10S supercap string is sourced, covers every size with margin and keeps Q4 (no free drop, continue to 135°). Both are listed for Craig; nothing is applied. The discharge spec of 14.4 at 25.2 V: about 11.1 kJ in the 10S string; bleed about 10.6 Ω (10 min), service discharge about 1.06 Ω (60 s, about 600 W peak) (`docs/POWER_6S.md` section 7).
 
 ## 15. Stage-2 spring release: kneeling and sitting beyond the 100° spring-assisted cap (Craig's decision, 2026-12-09 10:59 PM PT; design, estimates)
 

@@ -658,7 +658,7 @@ Craig approved the CubeMars AK45-10 knees, which need a 6S battery, pending a st
 
 **Checks that fail (stated plainly):** the worst real peak, 51.6 A at 18.0 V, is 1.16 × the P50B's 60 A continuous rating (1.9 A short of the 1.20 × rule); the 1,200 W sustained limit carried over from 4S is 66.7 A (6.7 A over); the 91.6 A all-stall bound is 31.6 A over, and Molicel publishes no pulse rating.
 
-**Needs Craig's OK:** an HD-S-only current limit (50 A sustained, never above 60 A, shedding at once above 60 A, latched stop if still over after step 3; `docs/POWER_6S.md` section 1). Conservative option; until Craig answers, it is the specified value for HD-S.
+**HD-S current limit:** proposed here as needs-OK; **Craig approved it at 11:55 PM PT** (entry below).
 
 **Jade's calls for Craig's review:** cells upright in a 3 × 2 grid (67.65 mm across the bay), using the 4S2P's +3 mm build allowances and 75 g per cell with materials; HD-S and HD-M take the load cases of the heavier neighbouring size.
 
@@ -837,3 +837,31 @@ Pad elastomer pick, dowel pick, horn and case screw patterns per servo, ring and
 
 ### For the fabricator (not Craig's items)
 - 3.3 V level shifting (optocoupler or divider) and wiring for the kill sense and power sense inputs; B32 steps (i) and (j).
+
+## 2026-12-09, 11:55 PM PT — Craig's decision: the HD-S-only battery current limit on 6S
+
+| # | Craig's decision | Applied |
+| :--- | :--- | :--- |
+| 1 | **HD-S current limit: 50 A sustained (10 s average), never above 60 A, all shedding steps at once above 60 A, latched stop if still above 60 A after step 3** (was needs-OK in the 11:43 PM PT entry) | `docs/POWER_6S.md` sections 1 and 6; `docs/SIZE_LADDER_PROPOSAL.md` line 20 and section 11.3; `docs/SYSTEMS_SPEC.md` section 11 note; `firmware/NOTES.md` (spec only, no code changed); `docs/CURRENT_LIMIT_STUDY.md` note |
+
+Keeps Craig's 11:00 PM PT structure (average limit, 2 s peaks, the same shedding order, latching fault). With it the HD-S cells stay inside the P50B's 60 A continuous rating in every real case (worst real peak 51.6 A). Bench: B27 and B32.
+
+## 2026-12-09 — 6S power system for the AK45-10 knees (Jade's proposal; `docs/POWER_6S.md`, `bom/power_6s.py`)
+
+Craig approved the AK45-10 knees at every size at 11:37 PM PT, so the main pack goes to 6S Li-ion (25.2 / 21.6 / 18.0 V), inside the AK48 driver's 15–28 V.
+
+**Needs Craig's OK (conservative picks, specified until he answers; applied in `bom/mass_budget.py` final, which adds 0.09–0.24 kg over the pod numbers at S, M, L and HD):**
+1. **S: no 6S pack fits the S trunk.** The nearest is a 6S1P build of 6 × P50B with the HD-S limit: 142.4 mm against the 129.3 mm torso, 13.1 mm over (4S Rapid: 20.2 mm over). Options (`docs/POWER_6S.md` section 2): (a) MEGA fuse and holder to the rear pod, +8.7 mm; (b) the six OVP modules to the rear pod, +9.4 mm; (c) S torso 13.1 mm taller, just fits; (d) the pack in the rear pod, +23.3 mm. **Conservative recommendation: 6S1P + HD-S limit with (a) or (b).** Until Craig picks, S is logged as not fitting.
+2. **M pack: 6S1P build of 6 × P50B with the HD-S limit** (conservative, applied; 107.7 mm against 148.6 mm, +40.9 mm; 108 Wh, 450 g; reconciled with the AK45 study, 4570729). Option: the 6S2P build (216 Wh, 900 g, 120 A, the 1,200 W limit) fits with 5.0 mm at 75 % packing; the Nexus 6S2P is 1.5 mm over.
+3. **Reserve bank on 6S** (`docs/POWER_6S.md` section 7, the redo of GAIT_GAP section 14.8): Craig picks; options listed, no pick.
+
+**Jade's calls for Craig's review:**
+1. HD-M, L, HD: **Nexus 6S2P P50B** (216 Wh, 900 g, $252.00, 120 A; same as the 4S3P). HD-M stands it on end in the pelvis: 145.0 mm against 158.4 mm.
+2. **6S current limit for HD-M, L, HD:** 1,200 W on the 10 s average (66.7 A at 18.0 V), 2 s peaks up to the 91.6 A bound, the same shedding order, latch on a 100 ms bin above 95 A.
+3. The 12 converters, their trims and every fuse value kept; 125 A MEGA and 2 AWG kept; two new knee feeds, 15 A ATO on 10 AWG (32 fuse positions).
+4. Reserve trigger 18.3 V, floor 15.0 V (the AK48 minimum).
+5. TinyBMS at 6 cells, 4.20 / 3.0 V per cell, overcurrent trip above 95 A (above 60 A at HD-S, S and M).
+
+**Superseded assumptions:** the 1a pod study's 75 A battery-side bound and 750 cm³ bank placeholder (`docs/POWER_DIST_FIT_OPTIONS.md`): the 6S bound is 91.6 A and the smallest sourced 6S bank is a 10S string of 350 F cells, 536 cm³ before mounting (about 590–640 cm³ with it), 0.60 kg. The rear pod (Craig 11:56 PM PT) carries a 375 cm³ envelope with a 7S string (18.9 V) as its placeholder, which is not voltage-safe on 6S; the pod envelope or the bank part has to change (Craig's bank pick; the pod lines are not changed here). The pod PCB's 30 holders need two more for the knee feeds.
+
+**For the fabricator:** the S and M pack builds, the Nexus 6S2P orders, two knee-feed fuse holders, the coil driver and E-stop switch at 25.2 V, the charger's LiPo program check with SkyRC, the 25.2 V bleeder and discharge resistors, and the bank parts once Craig picks.
