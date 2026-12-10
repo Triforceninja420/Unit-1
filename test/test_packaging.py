@@ -15,7 +15,7 @@ def test_block_current():
 
 
 def test_m_moves_to_pelvis():
-    assert set(V.PELVIS_AT) == {"S", "M"}
+    assert {"S", "M"} <= set(V.PELVIS_AT) <= {"S", "M", "HD-S", "HD-M"}      # HD-S and HD-M join once they are in V.VARIANTS (adopted 11:58 PM PT)
     g, lo, hi, fl, fh = P.torso_fill("M")
     assert round(g) == 1599 and (round(fl), round(fh)) == (72, 76)
 

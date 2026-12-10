@@ -58,4 +58,4 @@ def test_hds_pack_fits_the_139_mm_torso():
     assert ok and abs(spare - 13.60) < 0.05
     doc = read("docs/SIZE_LADDER_PROPOSAL.md")
     assert "123.1 mm" in doc and "$11,124.24" in doc and "11.80–13.63" in doc and "136.7 mm" in doc
-    assert 'for n in ("S", "M", "HD-S", "HD-M") if n in VARIANTS' in read("sim/variants.py")
+    assert 'for n in ("S", "M", "HD-S", "HD-M")' in read("sim/variants.py")

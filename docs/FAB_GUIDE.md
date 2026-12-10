@@ -4,7 +4,7 @@ Estimates and design values from the repo; nothing here is a measured build. Whe
 
 ## 1. Pick a variant
 
-S, M and L are the three sizes; HD (Heavy-Duty) is the L size with 1.5× spar walls.
+S, M and L are the three standard sizes; HD (Heavy-Duty) is the L size with 1.5× spar walls. HD-S and HD-M (adopted by Craig 2026-12-09 11:58 PM PT; `SIZE_LADDER_PROPOSAL.md`) are HD-class parts (spar walls × 1.5, 3/8 in knee pin, Heavy skin) at the midpoint scales s = 1.075 and 1.225. The ladder by scale is S, HD-S, M, HD-M, L, HD. The mass column is the sim model's own total (`sim/variants.py` lines, as `SIM_RESULTS.md` section 7 uses them); the selected-hardware budget with the rear electronics pod (`SYSTEMS_SPEC.md` section 12) is higher: S 10.82–12.79, M 11.82–14.00, L 13.21–15.61, HD 14.24–16.86, HD-S 12.01–14.19, HD-M 13.60–16.06 kg, all under 27.2 kg.
 
 | Variant | Scale s | Height H | Link | Skin-on mass (est.) | Paired skin class | Stance flexion | Status from the sim (high mass) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -12,10 +12,12 @@ S, M and L are the three sizes; HD (Heavy-Duty) is the L size with 1.5× spar wa
 | M | 1.15 | 516 mm | 126.5 mm | 7.97–9.48 kg | Standard | 24.0° | knee 2.85×; hip roll one leg 1.42× (under 1.5×, flagged); torso 89–101 % |
 | L | 1.30 | 584 mm | 143.0 mm | 8.81–10.51 kg | Standard | 19.0° | knee 2.86×; hip roll 1.23×; ankle one leg 0.96× of continuous (flagged) |
 | HD | 1.30 | 584 mm | 143.0 mm | 9.84–11.75 kg | Heavy (5 mm) | 17.0° | knee 2.85×; hip roll 1.06×; ankle 0.86× of continuous (flagged) |
+| HD-S | 1.075 | 483 mm | 118.25 mm | 8.26–9.81 kg | Heavy (5 mm) | 25.0° | knee 2.83×; hip roll 1.39× (under 1.5×, flagged); ankle one leg 1.03× of continuous; torso 88–92 %, hip blocks 2.1 mm over the hip width (flagged); pack is the 6S1P of 6 × Molicel P50B with its own limit, 50 A sustained / 60 A max (Craig-approved) |
+| HD-M | 1.225 | 550 mm | 134.75 mm | 9.27–11.05 kg | Heavy (5 mm) | 19.0° | knee 2.89×; hip roll 1.15× (flagged); ankle 0.91× of continuous (flagged); torso 60–62 % |
 
 The knee passes stall and a continuous two-leg stand at every size with the straighter stance and the passive spring assist (`SIM_RESULTS.md` sections 1 and 7; Craig-approved t331u). The MX-106T is not needed.
 
-Variant-to-skin pairings (Craig-approved (t331u)): S, M, L with Standard; HD with Heavy. Light (2.0 mm) is listed for weight only (S 260 g, M 343 g, L 440 g); it is thinner than the Craig-approved 3 mm spec.
+Variant-to-skin pairings (Craig-approved (t331u)): S, M, L with Standard; HD, HD-S and HD-M with Heavy. Light (2.0 mm) is listed for weight only (S 260 g, M 343 g, L 440 g, HD-S 301 g, HD-M 390 g); it is thinner than the Craig-approved 3 mm spec.
 
 ## 2. Printers and materials
 
@@ -33,7 +35,7 @@ Carbon fiber is not used anywhere as drawn. Carbon-fiber spar inserts for HD are
 | Part | Stock | Qty | Operation |
 | :--- | :--- | :--- | :--- |
 | Knee pin, S / M | 304 tube 5/16 × 0.065 in (OD 7.9375, ID 4.6355 mm), Speedy Metals 4464 | 2 | cut to the clevis width (31.00 / 35.65 mm), deburr, Ø2.4 mm diametral cross-hole at mid-length |
-| Knee pin, L / HD | 304 tube 3/8 × 0.065 in (OD 9.525, ID 6.223 mm), Speedy Metals 4468 (L moved up from 5/16 in, Craig, 2026-12-09 10:59 PM PT) | 2 | cut to the clevis width (L 40.30 mm, HD 45.50 mm), Ø2.4 mm cross-hole at mid-length |
+| Knee pin, L / HD / HD-S / HD-M | 304 tube 3/8 × 0.065 in (OD 9.525, ID 6.223 mm), Speedy Metals 4468 (L moved up from 5/16 in, Craig, 2026-12-09 10:59 PM PT) | 2 | cut to the clevis width (L 40.30 mm, HD 45.50 mm, HD-S 37.63 mm, HD-M 42.88 mm), Ø2.4 mm cross-hole at mid-length |
 | Toe, finger and thumb pins | 304 hypodermic 13 RW (OD 2.41, ID 1.80 mm) | per `SCALE.md` pin table | cut to each joint width, Ø1.4 mm cross-hole |
 | Knee spring cord and extension springs | 1 mm cord (assumed), extension spring OD 6 mm, rate 0.2 N/mm (part TBD) | 2 | cord over the printed drum, spring in the printed anchor (`cad/knee_assist.scad`) |
 | Tendon take-up springs | extension spring OD 2.4 mm, rate 0.10 N/mm (part TBD) | 40 | one in each `cad/tendon_takeup.scad` carrier |
@@ -77,8 +79,10 @@ Total 71 servos (67 frame + 4 face). Dynamixel cost for the 14: $5,668.52 (MX-64
 | M | 40.2–42.2 | 31.5–37.9 | 35.5–37.4 min | 344–362 g | 48.5–54.3 min |
 | L | 40.3–42.6 | 33.2–40.1 | 35.2–37.2 min | 346–365 g | 47.0–52.9 min |
 | HD | 41.5–44.0 | 35.5–42.9 | 34.1–36.2 min | 356–377 g | 44.7–50.5 min |
+| HD-S | 40.8–42.9 | 32.3–38.8 | 35.0–36.8 min | 350–368 g | 47.6–53.2 min |
+| HD-M | 41.3–43.6 | 34.1–41.1 | 34.4–36.4 min | 354–374 g | 45.9–51.6 min |
 
-The PCM brick covers a 30 min scene in all four. Limb heat (knee and ankle holds) goes into the skin; skin thermal conductivity is not sourced, so limb surface temperature is **TBD** (the knee housing temperature under the skin is estimated, with a labeled skin factor, in `docs/KNEE_THERMAL.md`; the outside skin temperature is still TBD). The PCM melt window (34.5–38.5 °C) is below the 41 °C skin cap. Vents are secondary, the torso fan tertiary.
+The PCM brick covers a 30 min scene in all six. Limb heat (knee and ankle holds) goes into the skin; skin thermal conductivity is not sourced, so limb surface temperature is **TBD** (the knee housing temperature under the skin is estimated, with a labeled skin factor, in `docs/KNEE_THERMAL.md`; the outside skin temperature is still TBD). The PCM melt window (34.5–38.5 °C) is below the 41 °C skin cap. Vents are secondary, the torso fan tertiary.
 
 ## 7. Printable charging dock (`cad/dock.scad`)
 
@@ -92,7 +96,9 @@ Vertical standing dock for SYSTEMS_SPEC section 1: Unit-1 stands with its feet i
 | S | 302.6 | 359.6 | 2 × 179.8 | 170.5 × 160 | 702.38 |
 | M | 347.8 | 404.8 | 3 × 134.9 | 186.9 × 160 | 772.91 |
 | L / HD | 393.6 | 450.6 | 3 × 150.2 | 203.7 × 160 | 844.18 |
+| HD-S | 325.5 | 382.5 | 2 × 191.3 | 178.8 × 160 | 738.21 |
+| HD-M | 370.7 | 427.7 | 3 × 142.6 | 195.3 × 160 | 808.59 |
 
-- **Render check:** all four variants (`-D 'variant="S|M|L|HD"'`) and every part (`-D 'part="base|head|column"' -D 'seg=N'`) render with `openscad --hardwarnings`, no warnings.
+- **Render check:** all six variants (`-D 'variant="S|M|L|HD|HD-S|HD-M"'`) and every part (`-D 'part="base|head|column"' -D 'seg=N'`) render with `openscad --hardwarnings`, no warnings.
 - **Print:** PETG, 3 perimeters, 20–30 % infill (assumed settings); glue the head to the column; magnets glued polarity-marked.
 - **TBD:** contact pad part, IR LEDs and beacon driver, charger and its current limit, contact count against the 2 A per contact figure, walk-in docking (hand-placed until a walk is on the measurement card, Craig-approved t331u).
