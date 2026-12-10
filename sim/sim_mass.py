@@ -75,13 +75,13 @@ def ankle_net_g(n):
 
 
 def budget_kg(n):
-    """bom/mass_budget.py final(n), kg (low, high): the design budget as published (SIZE_LADDER, SPEC_SHEET)."""
-    return M.final(n)
+    """bom/mass_budget.py budget_final(n), kg (low, high): the design budget through the grown rear pod, without the knee block and ankles."""
+    return M.budget_final(n)
 
 
 def total_kg(n):
     """The sim total, kg (low, high): final(n) + knee_net_g(n) + ankle_net_g(n)."""
-    lo, hi = M.final(n)
+    lo, hi = M.budget_final(n)
     kl, kh = knee_net_g(n)
     al, ah = ankle_net_g(n)
     return lo + (kl + al) / 1000.0, hi + (kh + ah) / 1000.0
@@ -154,6 +154,8 @@ def lines_vs_budget(n):
     el_hi += ph - M.BLOCKS_5028_G + M.KNEE_FUSE_G[1]
     out.append(("Bottom-up electrical hardware (12 TDK, OVP, GV200, BMS, sensors, fuses, bus bars) + rear pod (fuse PCB, 2 x EV100, 375 cm3 bank, shell, stop electronics) - the five Blue Sea blocks + 6S knee fuses, instead of the 300-600 g guess (variants 'Converters, fuses, kill switch, BMS')",
                 el_lo - 300.0, el_hi - 600.0))
+    gl, gh = M.POD_GROWTH_G[n]
+    out.append(("Grown rear pod (Craig 12:37 AM PT): 10S reserve bank +180 g and shell growth by surface area (GUESS) (variants 'Converters, fuses')", gl, gh))
     b = M.BATTERY[n]
     out.append(("Selected 6S pack (450 g or 900 g) instead of the 327-480 g cell guess (variants 'Battery cells')", b[0] - 327.0, b[1] - 480.0))
     if n in M.DEVKIT_SIZES:

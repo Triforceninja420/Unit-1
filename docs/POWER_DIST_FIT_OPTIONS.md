@@ -118,7 +118,7 @@ Cost and mass of the 1a set against today's BOM (GV200 $180.16 + five 5028 at $3
 | S | 150 | 0 | 116 × 279 | 2,218 | **68** | 70 | +2 | 84 | 1,733 | 11 |
 | M | 142 | 391 | 134 × 291 | 2,218 | **57** | 80 | +23 | 70 | 1,733 | 10 |
 | L | 117 | 219 | 151 × 285 | 2,218 | **51** | 91 | +40 | 63 | 1,733 | 9 |
-| HD | 117 | 219 | 151 × 285 | 2,218 | **51** | 91 | +40 | 63 | 1,733 | 9 |
+| HD | 117 | 219 | 151 × 285 | 2,218 | **51** | 91 | +40 | 63 | 1,733 | 8 |
 | HD-S | 123 | 101 | 125 × 262 | 2,218 | **68** | 75 | +8 | 83 | 1,733 | 10 |
 | HD-M | 131 | 727 | 142 × 290 | 2,218 | **54** | 86 | +32 | 66 | 1,733 | 9 |
 
@@ -185,3 +185,17 @@ Fuse heating at the all-stall bounds, from the Littelfuse 297 typical voltage dr
 ## Pick
 
 **Craig confirmed the pod at 11:56 PM PT ("Yes do the swap with the backup bank").** Nothing more to pick on this page.
+
+## Grown rear pod (Craig 12:36 AM PT S/M packs in the pod; 12:37 AM PT full 6S reserve bank)
+
+Model: `bom/power_dist_study.py` `grown_pod(name, bank_cm3)`. **No pod CAD exists; the pod CAD is pending**, so these are envelope dimensions only. Full table and impacts: `docs/POWER_6S.md` section 10.
+
+| Size | Pod contents added | Grown pod W × H × D mm, bank 536–640 cm³ | Torso depth | Depth margin |
+| :--- | :--- | :--- | :--- | :--- |
+| S | 6S1P pack + 10S bank | 116 × 235 × 100–105 | 70 mm | **−30 to −35 mm** |
+| HD-S | 10S bank | 125 × 262 × 74–78 | 75 mm | +1 to −3 mm |
+| M | 6S1P pack + 10S bank | 134 × 255 × 80–85 | 80.5 mm | +0 to −4 mm |
+| HD-M | 10S bank | 142 × 303 × 56–60 | 86 mm | +30 to +26 mm |
+| L, HD | 10S bank | 151 × 285 × 57–60 | 91 mm | +35 to +31 mm |
+
+Mass added: +185 to +217 g per size (bank +180 g, shell growth GUESS). Pod cost: TBD (no sourced price). **For the fabricator:** pod shell and mounting.
