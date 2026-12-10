@@ -1,0 +1,64 @@
+{
+ "_doc": "docs/TOE_TENDON_REDESIGN.md section 6. Ankle plantar spring line (option c, forefoot insertion). Apply in sim/mujoco/harness.py as a passive force each physics step: T = ks_N_per_mm*1000*max(0, x0_mm/1000 - ra_m*(q_ankle_pitch - q0_ankle_pitch)); qfrc_applied[ankle_pitch dof] += T*ra_m (plantarflexion +); the firmware feed-forward on ankle pitch subtracts the same T*ra_m. q0 = the settled stance ankle angle (set once after settle). Toe insertion (toes: true) adds T*rm_m/5 to each toe joint and -rm_m*(mean toe - q0_toe) to the stretch. All values are ESTIMATES.",
+ "insertion": "forefoot",
+ "toes": false,
+ "ra_m": 0.012,
+ "ks_N_per_mm": 3.0,
+ "preload_moment_per_kg_Nm": 0.04,
+ "sizes": {
+  "S": {
+   "rm_m": 0.0027,
+   "M0_Nm": 0.489,
+   "T0_N": 40.753,
+   "x0_mm": 13.584,
+   "q0_ankle_pitch_deg_sim": -16.4566
+  },
+  "HD-S": {
+   "rm_m": 0.002902,
+   "M0_Nm": 0.5513,
+   "T0_N": 45.94,
+   "x0_mm": 15.313,
+   "q0_ankle_pitch_deg_sim": -14.0376
+  },
+  "M": {
+   "rm_m": 0.003105,
+   "M0_Nm": 0.5374,
+   "T0_N": 44.783,
+   "x0_mm": 14.928,
+   "q0_ankle_pitch_deg_sim": -13.9152
+  },
+  "HD-M": {
+   "rm_m": 0.003308,
+   "M0_Nm": 0.6202,
+   "T0_N": 51.683,
+   "x0_mm": 17.228,
+   "q0_ankle_pitch_deg_sim": -12.0153
+  },
+  "L": {
+   "rm_m": 0.00351,
+   "M0_Nm": 0.602,
+   "T0_N": 50.17,
+   "x0_mm": 16.723,
+   "q0_ankle_pitch_deg_sim": -11.7195
+  },
+  "HD": {
+   "rm_m": 0.00351,
+   "M0_Nm": 0.6518,
+   "T0_N": 54.32,
+   "x0_mm": 18.107,
+   "q0_ankle_pitch_deg_sim": -11.2587
+  }
+ },
+ "option_a_for_reference": {
+  "k": 3.0,
+  "ra_m": {
+   "S": 0.0081,
+   "HD-S": 0.008707,
+   "M": 0.009315,
+   "HD-M": 0.009922,
+   "L": 0.01053,
+   "HD": 0.01053
+  },
+  "toe_compensation": "spool command + k x ankle-pitch REFERENCE (measured gave 9-14 mm/s sway)"
+ }
+}
