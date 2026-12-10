@@ -1,9 +1,11 @@
 // Unit-1 Bipedal Endoskeleton: Femur & Knee Clevis Segment
 // Units: mm. The bone bar holds the knee servo pocket and ends in the knee clevis.
-// KNEE SERVO CHANGE OPEN: the knee servo is now the Dynamixel XM540-W270-T (Craig-decided, 2026-12-09;
-// 33.5 x 58.5 x 44 mm, 165 g). The pocket below is still sized to the MX-64AT; the XM540 fits inside it
-// loosely (3.4 mm side play, 1.8 mm end play) and is 3 mm deeper. A fitted pocket or adapter plate and the
-// XM540 hole pattern are open items (docs/POLISH_NOTES.md); see cad/unit1_master.scad.
+// KNEE SERVO CHANGE OPEN: the knee servo is now the Dynamixel XH540-W150-T (Craig-approved, 2026-12-09
+// 10:17 PM PT; was the XM540-W270-T the same evening). Body 33.5 x 58.5 x 44 mm, 165 g: the same envelope
+// and mass as the XM540 (ROBOTIS e-Manual; the robotis.us page says 45 mm depth, check). The pocket below is
+// still sized to the MX-64AT; the XH540 fits inside it loosely (3.4 mm side play, 1.8 mm end play) and is 3 mm
+// deeper. A fitted pocket or adapter plate and the X540-frame hole pattern are open items
+// (docs/POLISH_NOTES.md); see cad/unit1_master.scad. Stall 7.1 N.m (XM540: 10.6), 70 rpm (XM540: 30).
 // This is the base (S) femur. The size variants (S / M / L / HD) are in unit1_master.scad, which
 // repeats these numbers; test/test_cad_consistency.py keeps the two equal.
 // The six parameters below that CI checks are bone_length, bone_width, bone_depth,

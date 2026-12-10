@@ -39,6 +39,9 @@ mx64_mass_g = 135;   // MX-64AT (aluminum front housing); MX-64T is 126 g
 //    82 g, stall 4.1 N.m at 12.0 V / 2.3 A, input 10.0-14.8 V, JST EHR-03 TTL connector.
 //  XM540-W270-T  emanual.robotis.com/docs/en/dxl/x/xm540-w270/  33.5 x 58.5 x 44 mm, 165 g,
 //    stall 10.6 N.m at 12.0 V / 4.4 A, input 10.0-14.8 V, JST EHR-03 TTL connector.
+//  XH540-W150-T  emanual.robotis.com/docs/en/dxl/x/xh540-w150/  33.5 x 58.5 x 44 mm, 165 g (knees only, Craig-approved
+//    2026-12-09 10:17 PM PT; same body as the XM540, so no pocket in this repo changes), stall 7.1 N.m at 12.0 V / 4.9 A,
+//    70 rpm no load, input 10.0-14.8 V, JST EHR-03 TTL connector.
 // Hole patterns for both are NOT in the repo (ROBOTIS drawings not read); pockets retain the body
 // envelope plus a cover plate, as for the MX-64. The XM540 body is 3 mm deeper (44 vs 41 mm).
 xm430_w = 28.5;

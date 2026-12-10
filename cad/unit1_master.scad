@@ -11,10 +11,11 @@
 //   HD = Heavy-Duty: L geometry (s 1.30) with spar walls x1.5, deeper bar and the 3/8 in knee pin.
 // What scales with s: link length, bar depth, spar wall, wire tunnel, clevis width and length.
 // What does not: servo pockets, pocket depth, servo clusters.
-// KNEE SERVO CHANGE OPEN (Craig-decided 2026-12-09): the knee is now the XM540-W270-T (33.5 x 58.5 x 44 mm).
-// The femur pocket below is still the MX-64AT pocket (41.2 x 62.1 x 18 mm, CI-checked keys); the XM540
+// KNEE SERVO CHANGE OPEN (Craig-approved 2026-12-09 10:17 PM PT): the knee is now the XH540-W150-T, the same
+// 33.5 x 58.5 x 44 mm body and 165 g as the XM540-W270-T it replaces (hip roll stays XM540-W270-T).
+// The femur pocket below is still the MX-64AT pocket (41.2 x 62.1 x 18 mm, CI-checked keys); the XH540
 // body fits inside it with 3.4 mm of side play and 1.8 mm of end play and stands 3 mm prouder (44 vs 41 mm).
-// Needed: a fitted XM540 pocket (34.5 x 59.5 mm) or an adapter plate, the XM540 hole pattern (ROBOTIS
+// Needed: a fitted X540 pocket (34.5 x 59.5 mm) or an adapter plate, the X540-frame hole pattern (ROBOTIS
 // drawing not read) and the knee pivot bearing seat; not changed here because the pocket width sets
 // bone_width and the variant table in docs/SCALE.md (sim/variants.py), which must be re-run with it.
 include <dxl_servos.scad>

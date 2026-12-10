@@ -16,7 +16,7 @@ module rblock(w, l, d, r) {
 // commit G): the pockets stack vertically in Z; each servo slides in along Y from the +Y end and a cover plate
 // (not drawn) closes it. 47.2 mm wide instead of 123.9 mm (docs/SCALE.md, "Hip and shoulder block width").
 module servo_cluster(kinds) {
-    // kinds: "xl" (XL430), "xm430" (XM430-W350, same envelope as the XL430), "xm540" (XM540-W270), "mx" (MX-64)
+    // kinds: "xl" (XL430), "xm430" (XM430-W350, same envelope as the XL430), "xm540" (XM540-W270; the XH540-W150 knee has the same body), "mx" (MX-64)
     dims = [for (k = kinds) k == "xl" ? [xl430_w, xl430_h, xl430_d]
                            : k == "xm430" ? [xm430_w, xm430_h, xm430_d]
                            : k == "xm540" ? [xm540_w, xm540_h, xm540_d]
