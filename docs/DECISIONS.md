@@ -1071,33 +1071,16 @@ Jade, for Craig's review. First wiring documentation in the repo: system one-lin
 - **Spring change effect:** the largest need in the window rises at M from 6.42 to 6.52 N·m (1.07× of the 7.0 N·m peak), and the 2.0 N·m crossing moves earlier (HD 31.75°, 1.75° after `LIFT_START_DEG` 30°: thin; lowering it to 25° is the option if B32 shows an earlier crossing).
 - Files: `knee_ak45_config.h`, `knee_ak45.cpp`, `test_knee_ak45.py`, `bom/knee_lowering_window.py`, SYSTEMS_SPEC 16.4, 16.5, 16.7, 16.9, `firmware/NOTES.md`, B32 steps (i), (l), (q), (r). `docs/KNEE_THERMAL.md` (not edited here; the thermal job owns it) still says "the firmware's 95 °C fault" at its line 183 and in the firmware-comparison paragraph; the thermal job should refresh both to 83 °C.
 
-## 2026-12-10, about 12:50 AM PT — Toe tendons redesigned to unload the ankle (Craig approved the redesign at 12:08 AM PT; Jade's calls for Craig's review)
+## 2026-12-10, 12:48 AM PT — Craig's answers on the ankle layout (`docs/ANKLE_JOINT.md` section 8)
 
-Craig approved at 12:08 AM PT redesigning the toe tendons so they take load off the ankle, as part of the sim step 5 fix. Full study: `docs/TOE_TENDON_REDESIGN.md`; script `sim/toe_tendon_study.py`; raw MuJoCo rows `sim/toe_tendon_results.json`; drop-in sim parameters `sim/toe_tendon_params.json` (for the sim job to apply in `sim/mujoco/`; nothing there was edited); parts `cad/toe_tendon_spring.scad`; test `test/test_toe_tendon.py`. This supersedes "Sim gap fixes, step 3", Needs-OK item 2 ("Not now. Keep the Bowden-on-foot toes").
+Craig answered the three needs-OK items of the ankle drawing (`docs/ANKLE_JOINT.md` section 8). Logged under his name. The work for each follows in later commits (this entry is updated when each lands).
 
-| Size | Ankle pitch continuous before (N·m) | After (N·m) | Quiet stand before → after (N·m) |
-| :--- | ---: | ---: | :--- |
-| S | 0.90 | 0.53 | 0.77 → 0.28 |
-| HD-S | 1.06 | 0.66 | 0.91 → 0.36 |
-| M | 1.08 | 0.69 | 0.95 → 0.41 |
-| HD-M | 1.32 | 0.86 | 1.14 → 0.52 |
-| L | 1.38 | 0.90 | 1.17 → 0.55 |
-| HD | 1.49 | 0.98 | 1.24 → 0.60 |
+| # | Craig's decision | What it means |
+| :--- | :--- | :--- |
+| 1 | **Keep the leg height and move the ankle axis up, as drawn. Finalize it.** | Option (a) of needs-OK item 1: H, the hip and the knee height stay; the pitch axis sits 64.50–71.95 mm above the ground and the knee-to-pitch link is shorter than 110 × s. Not option (b), no longer leg. The sim and firmware get offset pitch and roll axes; the exact numbers per size go in a section of `docs/ANKLE_JOINT.md`. The sim and firmware files are owned by other jobs and are **not edited** here. |
+| 2 | **Widen the foot so it covers the roll servo's overhang, at all six sizes.** | Needs-OK item 2. The foot outline changes in CAD, the BOM mass and the docs. The toe tendon job also works in the foot, so every push is pulled first and merged. |
+| 3 | **Study a parallel-linkage ankle as an alternative; do not replace the drawn design.** | Needs-OK item 3. A study document compares it with direct drive per size (pitch axis height, width, mass, range of motion, servo torque against the stock STS3250 limit, backlash and part count, build complexity) with a recommendation. |
 
-Sim estimates (stock STS3250, high mass, step 2 controller, built at 4920ccc). All six sizes meet the 1.05 N·m bar; no falls; push tolerance unchanged within the bisection step; toe servos unchanged at 0.39–0.56 × the STS3032's sourced 0.147 N·m rating. Ankle roll (weight-shift 1.12–2.32 N·m) is not changed and stays the step 5 item.
+**Jade's calls for Craig's review:** none in this entry (the calls made while doing items 1 to 3 are listed in the entries that report them).
 
-**Jade's calls for Craig's review:**
-1. Option (c), a passive spring line per foot reacting on the shank, over (a) toe servos with tendons crossing the ankle (needs controller co-design; with today's controller it worsened the one-leg hold at S and M and ran the toe servos past rated) and (b) one shared shin servo per foot through a whiffletree (0.209 N·m from an STS3032 at its 400 mA rating, short of the 0.27 / 0.32 / 0.44 N·m needed at HD-M / L / HD).
-2. Forefoot insertion (at the MTP line), not the toes. The ten toe loops, servos, sheaths and firmware toe logic are unchanged.
-3. 12.0 mm arm on an idler coaxial with the ankle pitch axis (688ZZ), preload 0.040 N·m per kg (40.75–54.32 N, 0.489–0.652 N·m), 3 N/mm, ±15 N tensioner trim.
-4. Idler medial on a lengthened cradle stub; line along the roll axis through a 2.0 mm bore in the rear roll stub, so roll does not change it.
-5. Firmware ankle-pitch feed-forward includes the spring moment, stance and swing. Range stays 20° up / 50° down; the line goes slack only above 48.4° plantarflexion at S (past the 48° soft limit).
-
-Mass (ESTIMATE): +24.5 g per leg, +49.0 g per robot, CoM 0.74–0.83 mm lower, knee swing inertia +1.4–2.7 %.
-
-**Needs Craig's OK:**
-1. Where the spring goes: the drawn shank has 32.22–64.77 mm free against about 81 mm needed. Decide together with `docs/ANKLE_JOINT.md` Needs-OK item 1 (leg length).
-2. Accept the swing-ankle load (0.53–0.79 N·m RMS, was 0.02–0.07), with the preload adjustable to zero; step 5 to report walking-cycle ankle RMS with and without the spring.
-3. Toe insertion instead of forefoot (recommendation: no).
-
-**For the fabricator:** pick the spring against section 4.2 (no part sourced); two 688ZZ (source as `docs/ANKLE_STAGE.md`); crimp sleeves (TBD); the 2.0 mm rear-stub bore; print the parts in `cad/toe_tendon_spring.scad`; bench TT1–TT7. BOM: two TBD rows (spring, 688ZZ idler bearing), excluded from totals until Craig OKs.
+**For the fabricator (not Craig's items):** nothing new in this entry.
