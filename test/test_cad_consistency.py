@@ -43,3 +43,31 @@ def test_pin_stock_shared():
         p = params(fn)
         assert (p["pin_od"], p["pin_id"]) == (2.41, 1.80), fn
         assert p["pin_id"] >= 1.35 and p["pin_xhole_dia"] >= 1.35, fn  # 4 x 0.559 mm bundle
+
+
+def test_femur_servo_pocket_matches_mx64():
+    """The knee pocket repeats the MX-64 envelope from dxl_servos.scad (ROBOTIS e-Manual)."""
+    f, d = params("femur_knee.scad"), params("dxl_servos.scad")
+    assert (d["mx64_w"], d["mx64_h"], d["mx64_d"]) == (40.2, 61.1, 41.0)
+    assert (d["xl430_w"], d["xl430_h"], d["xl430_d"]) == (28.5, 46.5, 34.0)
+    assert f["servo_body_w"] == d["mx64_w"]
+    assert f["servo_body_l"] == d["mx64_h"]
+    assert f["servo_body_d"] == d["mx64_d"]
+    assert f["servo_clearance"] == d["dxl_clearance"] == 0.5
+    pocket_w = f["servo_body_w"] + 2 * f["servo_clearance"]
+    assert (f["bone_width"] - pocket_w) / 2 >= 3.0          # side wall
+
+
+def test_femur_knee_pin_stock():
+    """Knee pin: 5/16 in x 0.065 in wall 304 tube (OD 7.9375, ID 4.6355 mm); clevis span stays 27 mm."""
+    f = params("femur_knee.scad")
+    assert (f["pin_od"], f["pin_id"]) == (7.9375, 4.6355)
+    assert f["pin_id"] >= f["pin_xhole_dia"] >= 1.35
+    assert f["clevis_w"] == 31.0                              # span = 31 - 8 + 2 * 4 = 27 mm
+    assert f["bone_depth"] / 2 - (f["pin_od"] + f["pin_fit_fix"]) / 2 >= 3.0   # wall above/below the bore
+
+
+def test_servo_blocks_use_cluster():
+    for fn, kinds in [("hip_block.scad", '["xl", "mx", "mx"]'), ("shoulder_block.scad", '["mx", "mx", "xl"]')]:
+        src = open(os.path.join(CAD, fn), encoding="utf-8").read()
+        assert "include <servo_cluster.scad>" in src and kinds in src, fn

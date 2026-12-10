@@ -5,40 +5,55 @@ $fn = 48;
 
 // --- Parameters ---
 bone_length     = 110.0;
-bone_width      = 31.0;  // was 28.0; widened so the STS3215 pocket keeps ~2.65 mm side walls
+bone_width      = 48.0;  // was 31.0 for the STS3215 pocket; the MX-64 pocket is 41.2 mm wide (clevis section stays 31 mm)
 bone_depth      = 22.0;
 outer_radius    = 6.0;   // Radiused corners prevent cutting or pinching skin
 
-// Servo pocket sized to the Feetech STS3215 body, 45.2 x 24.7 x 35 mm
-// (Feetech STS3215 spec: feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf),
-// plus servo_clearance per side (0.5 mm = Formlabs minimum clearance between parts).
-// Was 20.5 x 40.5, which fit no cited servo class.
-servo_body_l    = 45.2;
-servo_body_w    = 24.7;
+// Servo pocket sized to the ROBOTIS DYNAMIXEL MX-64AT, 40.2 x 61.1 x 41 mm (W x H x D), 135 g
+// (ROBOTIS e-Manual, emanual.robotis.com/docs/en/dxl/mx/mx-64/, fetched 2026-12-09), plus
+// servo_clearance per side (0.5 mm = Formlabs minimum clearance between parts). The knee servo
+// is a DYNAMIXEL by Craig's decision (t322u); the sim (Phase 3) still verifies its torque.
+// Replaces the Feetech STS3215 pocket (45.2 x 24.7 x 35 mm). Body W goes across the bone (X),
+// body H along the bone (Y); the servo stands proud of the bone (pocket 18 mm deep, body 41 mm),
+// as the STS3215 did. The output axis and linkage to the knee are not drawn.
+servo_body_w    = 40.2;
+servo_body_l    = 61.1;
+servo_body_d    = 41.0;
 servo_clearance = 0.5;
-servo_pocket_w  = servo_body_w + 2*servo_clearance;  // 25.7
-servo_pocket_l  = servo_body_l + 2*servo_clearance;  // 46.2
-servo_pocket_d  = 18.0;  // unchanged; servo stands proud of the 22 mm bone as before
+servo_pocket_w  = servo_body_w + 2*servo_clearance;  // 41.2
+servo_pocket_l  = servo_body_l + 2*servo_clearance;  // 62.1
+servo_pocket_d  = 18.0;
 
 wire_tunnel_dia = 7.0;   // Internal conduit down the neutral bending axis
-// Knee hinge: hollow pin, stock stainless hypodermic tube, gauge 6 regular wall:
-// OD 5.15 mm, ID 4.39 mm, wall 0.38 mm (New England Small Tube metric hypodermic
-// chart, nesmalltube.com/wp-content/uploads/2025/06/Metric_Chart_Web.pdf). Replaces
-// the solid M4 bolt. The pin is glued in the two clevis arms (pin_fit_fix); the
-// tibia (not drawn) turns on it. A diametral cross-hole at mid-length lines up
-// with the 7 mm neutral-axis wire tunnel so leg sensor wiring crosses the knee
-// through the pin. Wire: Alpha Wire 2840/7 32 AWG PTFE, OD 0.559 mm; conductor
-// count TBD, hole sized for up to about 12 (packing estimate: 4.03 x 0.559 = 2.25 mm).
-// Strength estimate (not a test): 110 N along the bone axis (3 x body weight at
-// 3.7 kg, assumed) on a 27 mm span gives about 300 MPa at the cross-hole.
-// pin_fit_fix = 0.05 mm is an assumption to tune on a test print.
-pin_od          = 5.15;
-pin_id          = 4.39;
+
+// Clevis section: the bar narrows to clevis_w over the last clevis_len mm so the knee pin span
+// stays 27 mm (clevis_w - 8 slot + 2 x 4 mm arms) while the servo section is wider.
+clevis_w        = 31.0;
+clevis_len      = 50.0;
+
+// Knee hinge pin: 304 stainless seamless tube, 5/16 in OD x 0.065 in wall = OD 7.9375 mm,
+// ID 4.6355 mm (0.183 in), annealed (Speedy Metals item 4464,
+// speedymetals.com/p-4464-516-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx; also
+// U.S. Plastic Corp item 32948, ASTM A269/A213). Replaces the 5.15 x 4.39 mm hypodermic tube
+// (6 RW, the largest size on the New England Small Tube metric chart), which reaches about
+// 563 MPa at the cross-hole under the new load (estimate below). The pin is glued in the two
+// clevis arms (pin_fit_fix); the tibia (not drawn) turns on it. A diametral cross-hole at
+// mid-length lines up with the 7 mm neutral-axis wire tunnel so leg wiring crosses the knee
+// through the pin. Wire: Alpha Wire 2840/7 32 AWG PTFE, OD 0.559 mm; conductor count TBD,
+// cross-hole sized for up to about 12 (packing estimate 2.25 mm).
+// Strength estimate (hand beam estimate, not a test): 206 N along the bone axis (3 x weight of
+// 7.0 kg, the high estimate of the skin-on total in docs/SYSTEMS_SPEC.md; the factor 3 is an
+// assumption) on a 27 mm span gives about 59 MPa at the cross-hole. Yield of 304 tube is
+// about 34,000 psi = 234 MPa (Metals Depot, 304 round tube listing). pin_fit_fix = 0.05 mm
+// is an assumption to tune on a test print.
+pin_od          = 7.9375;
+pin_id          = 4.6355;
 pin_xhole_dia   = 2.4;
 pin_fit_fix     = 0.05;
 pivot_pin_dia   = pin_od;   // name kept: the CI SCAD sanity check looks for it
 pin_bore_fix    = pin_od + pin_fit_fix;
 assert(pin_id >= pin_xhole_dia && wire_tunnel_dia >= pin_xhole_dia, "wire path through the pin is blocked");
+assert((bone_width - servo_pocket_w)/2 >= 3.0, "servo pocket side wall under 3 mm");
 
 module smooth_bar(l, w, d, r) {
     hull() {
@@ -50,25 +65,31 @@ module smooth_bar(l, w, d, r) {
 }
 
 module femur_segment() {
+    cx = bone_width/2;
     difference() {
-        // Outer bone body with smooth continuous fillets
-        smooth_bar(bone_length, bone_width, bone_depth, outer_radius);
+        union() {
+            // servo section, full width, smooth continuous fillets
+            smooth_bar(bone_length - clevis_len + 25, bone_width, bone_depth, outer_radius);
+            // clevis section, narrower, overlapping the servo section by 25 mm
+            translate([(bone_width - clevis_w)/2, bone_length - clevis_len, 0])
+                smooth_bar(clevis_len, clevis_w, bone_depth, outer_radius);
+        }
 
         // Internal central wire tunnel along neutral bending axis
-        translate([bone_width/2, bone_length/2, bone_depth/2])
+        translate([cx, bone_length/2, bone_depth/2])
             rotate([90, 0, 0])
             cylinder(r=wire_tunnel_dia/2, h=bone_length + 2, center=true);
 
         // Knee joint clevis cutout (Dual-shear pocket)
-        translate([bone_width/2, bone_length - 10, bone_depth/2])
-            cube([bone_width - 8, 22, bone_depth + 2], center=true);
+        translate([cx, bone_length - 10, bone_depth/2])
+            cube([clevis_w - 8, 22, bone_depth + 2], center=true);
 
-        // Transverse pivot hole for knee hinge pin
-        translate([-1, bone_length - 10, bone_depth/2])
+        // Transverse pivot hole for knee hinge pin (through the clevis section only)
+        translate([(bone_width - clevis_w)/2 - 1, bone_length - 10, bone_depth/2])
             rotate([0, 90, 0])
-            cylinder(r=pin_bore_fix/2, h=bone_width + 2);
+            cylinder(r=pin_bore_fix/2, h=clevis_w + 2);
 
-        // Recess for serial servo mounting
+        // Recess for the serial servo (DYNAMIXEL MX-64)
         translate([(bone_width - servo_pocket_w)/2, 15, bone_depth - servo_pocket_d])
             cube([servo_pocket_w, servo_pocket_l, servo_pocket_d + 1]);
     }
