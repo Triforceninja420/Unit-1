@@ -2029,3 +2029,15 @@ Follow-up to the 3:10 AM PT entry (Craig's 2:53 AM PT pick: forearm lengthened a
 **Records updated:** the two "Jade's call for Craig's review" MEGA-position bullets in `docs/ELECTRONICS.md` section 3 now read "Craig's call, 4:43 AM PT"; `docs/OPEN_FLAGS.md` B5 marks the MEGA fuse location resolved. The 2 AWG main-feed sweep in `docs/POWER_6S.md`, `docs/BUILDERS_GUIDE.md`, `docs/FAB_GUIDE.md`, `docs/BENCH_PROCEDURES.md` and `docs/POWER_DIST_FIT_OPTIONS.md` says 1/0 AWG, 125 A MEGA, pack → F0 → K1.
 
 **For the fabricator:** in-pod MEGA holder position at the pack terminals on S and M, with 1/0 AWG lugs.
+
+
+## 2026-12-10, 5:06 AM PT — Craig's calls on the walking controller (Jade logging)
+
+**Craig's call:**
+
+- (a) Keep pushing walk speed through the controller; the Basic slow-walk bar is not lowered.
+- (b) The 2.5:1 geared ankle stage stays off at S, HD-S and M (stage envelopes overlap at the stance width: −21.4 / −13.2 / −5.0 mm). Closes the needs-OK item of the 4:30 AM PT walking-controller entry.
+- (c) The next walking round runs with the S knee assist spring at 1.5 N·m (stance). The S spring in the spec, joint/firmware files and docs is updated only if the run with 1.5 N·m is at least as good as with 0.95 N·m; reported either way.
+- (d) A hip-lean forward-reach check is run first; Craig then decides the reach bar. The reach test definition is not changed.
+
+Work that follows: trailing-heel rise (toe-off) in `sim/mujoco/dcm_walk.py`, the step-length dial re-run at S, and the hip-lean reach check (`docs/WALKING_CONTROLLER.md`).
