@@ -1134,6 +1134,7 @@ no size binds in the rendered stop and dog checks.
 - Stage-1 springs: low-rate (0.2 N/mm), high-preload extension springs, probably custom; requirements in
   `docs/AK45_KNEE_BLOCK.md` table C and the BOM spring rows. No part picked.
 
+<<<<<<< Updated upstream
 ## 2026-12-10, 12:46 AM PT — Resolving the review flags of the 12:35 AM PT delegation (parent relay)
 
 The parent relay resolved the five flags and three stale-text notes of the 35-row review above. Rows 4, 6, 9, 20, 21, 23 and 33 of that table are updated by this entry; nothing else in it changes.
@@ -1153,3 +1154,24 @@ The parent relay resolved the five flags and three stale-text notes of the 35-ro
 **Generator note:** `bom/build_bom.py` blanks the quantity columns of every TBD row. A flag `keep_qty` (set only when a row's note contains "PRICE SET TO TBD 2026-12-10") keeps the quantities and prints TBD in the price column, so the two rows show their known quantities.
 
 **For the fabricator (not Craig's items):** a priced page for the tendon line spool size and a distributor page for the SN74LVC2G241; the bank-feed fuse part.
+=======
+## 2026-12-10, 12:55 AM PT — Safety: hazard analysis and the full-robot E-stop requirement (`docs/SAFETY.md`, B38; Jade's calls for Craig's review)
+
+**What was added.** `docs/SAFETY.md` (hazard analysis: pinch and crush per joint, stored energy, battery handling, charging and storage, thermal, falls and tip-over, lifting and gantry or harness use, firmware failure modes, the kill switch, a safe first power-up, a severity × likelihood register with mitigations and verification), and bench test **B38** (full-robot E-stop). Standards: only the public summaries of ISO 13482:2014, ISO 13849-1:2023 and the IEC 60204-1 stop categories were read; no clause number is cited and no compliance is claimed.
+
+**Jade's calls for Craig's review.**
+- **The full-robot E-stop requirement (none existed; the 200 ms of `docs/PHASE0.md` is the Phase 0 heater coupon).** Time zero is the kill-switch contact opening. E1 non-leg group contactor open at most 25 ms (EV100 release 10 ms, TE datasheet); E2 every non-leg rail below 10 % within 50 ms (wrist travel at the MX-64AT no-load speed, 361°/s, is 69–90 mm in 50 ms, under one link length of 110–143 mm; the old 0.1 s would allow 139–180 mm); E3 leg supply never interrupted more than 10 ms (0.49 mm of free fall) with the knee driver above 15.0 V; E4 first lowering frame within 50 ms (30 ms debounce + 10 ms loop + 10 ms CAN); E5 safe state (both knees 135° ± 3°, torque off, leg contactor open) within the planned profile + 0.55 s (S 9.22, HD-S 9.38, M 9.38, HD-M 9.52, L 9.53, HD 9.57 s), ended by the knees and not by the 15 s watchdog; E6 service disconnect all power incl. the bank within 50 ms, bank below 5 V in 60 s; E7 the same with the firmware stopped. B38 replaces the two untested 0.1 s figures of B30 (B30 text not edited).
+- **Fall numbers.** CoM at 0.6 H (an estimate, no CoM height exists in the repo): the CoM drops 0.219–0.300 m in 0.21–0.25 s at 2.07–2.43 m/s and 29–52 J at the high-end mass (58–80 J at 27.2 kg). The lowering moves it at most 0.040–0.052 m/s (0.011–0.024 J), about 2,000 times less.
+- **Risk scale and acceptance rule** (residual at most 6 at every gate, none at 8 or more); **1 m clear zone**; **15 kg one-person lift limit**; **harness rated 2 kN with 25 mm of slack**; all `[none]` choices.
+- **CAN-loss tests on the gantry only** until B32 step (k) measures the driver's command timeout: with one knee lowering the leg-length difference is 61–79 mm at 90° and 132–172 mm at 135° (S to L).
+- **Welded-contactor detection** with the GV200's auxiliary contact (no new part).
+- **Cord rating rule** (note to the knee job, no spring number changed): the cord, ferrule and crimp are rated for 2× the latched tension at **135°**, not at the 100° release point. With table C after Craig's 12:47 AM PT springs (a291e8b) the 135° tension is 91 / 75 / 111 / 275 / 360 / 354 N (S / HD-S / M / HD-M / L / HD), so the table's 2× rating is 2.00× / 2.01× / 1.92× at S / HD-S / M but only 1.37× / 1.34× / 1.34× at HD-M / L / HD; the rule needs 182 / 151 / 222 / 551 / 719 / 708 N. Estimates.
+- **Run-away stop peaks.** The range quoted as "0.9–1.9 kN" covers S and M only; the tables of `docs/JOINT_STOPS.md` section 3.3 give up to 2.3–3.3 kN at L and HD (hip pitch 2,768 and 3,302 N). They exist only while the firmware has no soft-limit table (not yet in code).
+- **Knee fault trigger** (Craig's 83 °C, kept as a requirement here): the trigger plus the lowering's NTC rise must stay at least 3 °C under 100 °C.
+
+**Needs Craig's OK (conservative option taken, design only).** (1) The bank short-circuit protection (Jade review row 23): a bank-side fuse requirement, TBD. (2) A second series contactor against a welded GV200 contact (volume, mass, cost in the pod); not added. (3) Torso and pod temperature against the 41 °C cap: the torso reaches 65–101 °C steady after the PCM brick saturates (38–48 min) and the pod back face 45–51 °C at 7.7 W; conservative option: 30 min session limit and a torso temperature cut-off. (4) One-knee CAN loss: keep as decided, or freeze the healthy knee at its present angle (the robot lists 61–172 mm to the lowered side otherwise).
+
+**For the fabricator (not Craig's items).** A gantry or harness rated for at least 2 kN with 25 mm of slack and torso or pelvis hard points; a second tethered kill switch; the bank-side fuse, discharge resistors, bleeder switch and indicator; cord, ferrule and crimp ratings per the rule above; a cord and drum cover; covers for the pod bus bars; the packs' short-circuit current and the GV200's DC break rating at 17–25 V and 125 A; cell storage and charge data; carrier rules for the 108 and 216 Wh packs; safety data sheets for the resin, Dragon Skin and PureTemp 37; the scope and probes for B38.
+
+**Stale text noted for its owners, not changed here.** `docs/BUILDERS_GUIDE.md` section 7 gate 1 step 3 ("no figure is specified") and its 14.8 V, 12 V-lamp 4S wording; B30's two 0.1 s figures; `docs/KNEE_THERMAL.md` still says the firmware's 95 °C fault.
+>>>>>>> Stashed changes
