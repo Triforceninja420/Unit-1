@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Triforceninja420/Unit-1/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Triforceninja420/Unit-1/actions/workflows/ci.yml)
 
-Unit-1 is an open design for a 450–600 mm, 71-servo articulated humanoid endoskeleton (legs, five-toe feet, tendon-driven hands, seven-joint arms, eyes and jaw) that sits inside a removable elastomer / TPE skin without pinching or stalling its actuators. The repository holds the OpenSCAD CAD, the mass, torque and thermal simulations, the bill of materials, the ESP32-S3 stand firmware, and a builder's guide that orders the work from a first power-up to a skin-on unit.
+Unit-1 is a design for a 450–600 mm, 71-servo articulated humanoid endoskeleton (legs, five-toe feet, tendon-driven hands, seven-joint arms, eyes and jaw) that sits inside a removable elastomer / TPE skin without pinching or stalling its actuators. The repository holds the OpenSCAD CAD, the mass, torque and thermal simulations, the bill of materials, the ESP32-S3 stand firmware, and a builder's guide that orders the work from a first power-up to a skin-on unit.
 
 **Status (2026-12-09):** design and simulation stage. No physical unit has been built or measured; every number is from CAD, simulation or a datasheet unless it is labeled as measured, and the open items are listed in `docs/POLISH_NOTES.md`. Firmware is V0.8: open-loop stand with IMU PD trim, not a walk. Skin-on mass estimate 7.25–11.75 kg across the four size variants against a 15 kg cap; bill of materials $8,198.96 (S) to $8,489.79 (HD) at pro-rata pack cost.
 

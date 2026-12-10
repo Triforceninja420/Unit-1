@@ -150,7 +150,7 @@ Take-up spring check: carrier stroke 16 mm, assumed spring rate 0.1 N/mm, preloa
 
 ## 7. Size variants S / M / L / HD (Phase 5, re-run with the knee fix)
 
-Same models as sections 1–3, run per variant with its link length (110 mm × s), its skin-on mass with the paired skin class (`sim/variants.py`, `SCALE.md` Size variants), leg mass scaled by s³ and the shank mass held at the base value (conservative for the knee). **Stance (Craig-approved t331u):** the knee flexion is the lower of 30° and the two-leg continuous-hold limit at the high mass (floored to 0.5°), with a passive spring assist of 25 % of the continuous rating at that flexion (drum radius 0.4 × bar depth). Knee pin: 3 × body weight (high mass) on one pin, span = clevis slot + one arm, stress at the 2.4 mm cross-hole against 234 MPa yield.
+Same models as sections 1–3 (HD = Heavy-Duty, the L size with 1.5× spar walls), run per variant with its link length (110 mm × s), its skin-on mass with the paired skin class (`sim/variants.py`, `SCALE.md` Size variants), leg mass scaled by s³ and the shank mass held at the base value (conservative for the knee). **Stance (Craig-approved t331u):** the knee flexion is the lower of 30° and the two-leg continuous-hold limit at the high mass (floored to 0.5°), with a passive spring assist of 25 % of the continuous rating at that flexion (drum radius 0.4 × bar depth). Knee pin: 3 × body weight (high mass) on one pin, span = clevis slot + one arm, stress at the 2.4 mm cross-hole against 234 MPa yield.
 
 | Variant | Stance flexion | Stance target (x, y) mm | Spring drum r (mm) | Cord force at stance (N) | Spring torque at 0° / 135° (kg·cm) |
 | :--- | :--- | :--- | :--- | :--- | :--- |

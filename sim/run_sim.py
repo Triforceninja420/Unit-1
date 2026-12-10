@@ -161,7 +161,7 @@ def report():
 
 def variant_section(w):
     w("## 7. Size variants S / M / L / HD (Phase 5, re-run with the knee fix)\n")
-    w("Same models as sections 1–3, run per variant with its link length (110 mm × s), its skin-on mass with the paired skin class "
+    w("Same models as sections 1–3 (HD = Heavy-Duty, the L size with 1.5× spar walls), run per variant with its link length (110 mm × s), its skin-on mass with the paired skin class "
       "(`sim/variants.py`, `SCALE.md` Size variants), leg mass scaled by s³ and the shank mass held at the base value (conservative for the knee). "
       "**Stance (Craig-approved t331u):** the knee flexion is the lower of 30° and the two-leg continuous-hold limit at the high mass (floored to 0.5°), "
       "with a passive spring assist of 25 % of the continuous rating at that flexion (drum radius 0.4 × bar depth). "
