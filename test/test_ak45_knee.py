@@ -56,16 +56,18 @@ def test_doc_block_is_current():
 
 
 def test_stage1_applied_craig_picks():
-    # Craig 2026-12-10 about 12:30 AM PT: S 1.25 (accepts 0.938 of the raised bar at 22.2 V), HD-S 0.85, others 1.25
+    # Craig 2026-12-10 12:47 AM PT: in-between springs S / HD-S 0.95, M / HD-M / L / HD 1.15 (replaces 1.25 / 0.85 of 12:30 AM PT)
     K = _mod()
     picks = {n: K.pick_ta(n) for n in K.ORDER}
-    assert picks == {"S": 1.25, "HD-S": 0.85, "M": 1.25, "HD-M": 1.25, "L": 1.25, "HD": 1.25}
+    assert picks == {"S": 0.95, "HD-S": 0.95, "M": 1.15, "HD-M": 1.15, "L": 1.15, "HD": 1.15}
+    assert picks == {n: K.compromise(n) for n in K.ORDER}   # = the follow-up B study compromise
     for n in K.ORDER:
         h = K.holds(n, picks[n])
         assert h["two_x"] >= 2.0, n                      # two-leg hold at least 2x the rating
         assert h["one"] <= 2.5, n                        # one-leg walking stance at or under the 2.5 N.m rating
         r = K.speed_ratio(n, picks[n], 22.2)              # Craig's raised bar at 22.2 V, rotor and yoke included
-        assert r >= 1.0 if n != "S" else abs(r - 0.938) < 0.001, (n, r)
+        exp = {"S": 0.962, "HD-S": 0.993, "M": 1.009, "HD-M": 1.036, "L": 1.066, "HD": 1.064}[n]
+        assert abs(r - exp) < 0.001, (n, r)
         assert K.speed_ratio(n, picks[n], 18.0, old_bar=True) >= 1.0, n   # the old toe-off bar at the 18.0 V cut
 
 
@@ -80,7 +82,7 @@ def test_stage2_kept_with_unchanged_angles_and_stops_clear():
 
 def test_followup_squat_and_study_do_not_change_the_picks():
     K = _mod()
-    assert {n: K.pick_ta(n) for n in K.ORDER} == {"S": 1.25, "HD-S": 0.85, "M": 1.25, "HD-M": 1.25, "L": 1.25, "HD": 1.25}
+    assert {n: K.pick_ta(n) for n in K.ORDER} == {"S": 0.95, "HD-S": 0.95, "M": 1.15, "HD-M": 1.15, "L": 1.15, "HD": 1.15}
     # unsupported two-leg deep squat with stage 2 engaged stays within the 7 N.m peak; released, HD-M / L / HD do not
     for n in K.ORDER:
         assert K.squat(n, 135.0, 2, False) <= 7.0, n

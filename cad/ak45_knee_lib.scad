@@ -80,8 +80,8 @@ ak_xrim   = 1.5;
 ak_tp     = 5.0;                   // floor plate, 6061-T6 (Jade's call)
 ak_xfl    = ak_mot_l;
 ak_xmed   = ak_xfl + ak_tp;
-// Stage-1 assist (spring torque at the stance flexion): 1.25 / 0.85 / 1.25 / 1.25 / 1.25 / 1.25 N.m at S / HD-S / M / HD-M / L / HD
-// (Craig 2026-12-10 about 12:30 AM PT: S the full 1.25, accepting 0.938 of the raised swing bar at 22.2 V; HD-S 0.85). The drum
+// Stage-1 assist (spring torque at the stance flexion): 0.95 / 0.95 / 1.15 / 1.15 / 1.15 / 1.15 N.m at S / HD-S / M / HD-M / L / HD
+// (Craig 2026-12-10 12:47 AM PT, the in-between springs; replaces 1.25 / 0.85 / 1.25 / 1.25 / 1.25 / 1.25 of 12:30 AM PT). The drum
 // radius below (0.5 x bar depth) does not depend on it: the torque is set by the spring preload (docs/AK45_KNEE_BLOCK.md section 3).
 ak_st2    = variant != "S";        // stage 2 at M 60, L 56, HD 52, HD-S 60, HD-M 56 deg (Craig 10:59 PM PT; HD-S, HD-M Jade's calls)
 ak_engage = variant == "HD" ? 52.0 : (variant == "L" || variant == "HD-M") ? 56.0 : 60.0;

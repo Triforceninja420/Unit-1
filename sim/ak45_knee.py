@@ -121,23 +121,19 @@ def speed_ratio(n, ta, V, rotor=True, old_bar=False):
     return A.ak45_rpm(swing_load(n, ta, rotor), V) * 6.0 / B.bar(n)
 
 
-# Craig 2026-12-10 about 12:30 AM PT, on the three needs-OK items of AK45 knee 3/n:
+# Craig 2026-12-10 about 12:30 AM PT, on the three needs-OK items of AK45 knee 3/n (superseded for the spring values, see below):
 #   (1) S uses the FULL 1.25 N.m stage 1 and accepts 0.938 of the raised swing bar at 22.2 V (one-leg stance margin 1.49x).
 #   (2) HD-S keeps 0.85 N.m and meets the bar.
-#   (3) The B29 second-spring release is allowed only in supported postures.
-TA_CRAIG = {"S": 1.25}
-TA_RULE = {"S": "Craig 12:30 AM PT", "HD-S": "Jade's call (rule), kept by Craig 12:30 AM PT"}
+#   (3) The B29 second-spring release is allowed only in supported postures (unchanged).
+# Craig 2026-12-10 12:47 AM PT: switch to the in-between stage-1 springs of the follow-up B study:
+TA_CRAIG = {"S": 0.95, "HD-S": 0.95, "M": 1.15, "HD-M": 1.15, "L": 1.15, "HD": 1.15}
+TA_PREVIOUS = {"S": 1.25, "HD-S": 0.85, "M": 1.25, "HD-M": 1.25, "L": 1.25, "HD": 1.25}   # 12:30 AM PT picks, replaced at 12:47 AM PT
+TA_RULE = {n: "Craig 12:47 AM PT" for n in TA_CRAIG}
 
 
 def pick_ta(n):
-    """Applied stage 1 at the stance flexion: S 1.25 N.m (Craig, 12:30 AM PT); otherwise the stiffest stage 1 (0.05 N.m steps,
-    capped at the study's 1.25) whose loaded knee, rotor included, still reaches Craig's raised bar at 22.2 V."""
-    if n in TA_CRAIG:
-        return TA_CRAIG[n]
-    ta = TA_CAP
-    while ta > TA_OLD and speed_ratio(n, ta, VPICK) < 1.0:
-        ta = round(ta - 0.05, 2)
-    return ta
+    """Applied stage 1 at the stance flexion: Craig's 12:47 AM PT in-between picks (S / HD-S 0.95, M / HD-M / L / HD 1.15 N.m)."""
+    return TA_CRAIG[n]
 
 
 def holds(n, ta):
@@ -204,7 +200,7 @@ def free_range(n):
 
 
 # ---------------------------------------------------------------- follow-ups (Craig, by voice, 2026-12-10 ~12:32 AM PT)
-# (A) deep squat / B29 release; (B) in-between stage-1 springs. Study only: the applied picks are unchanged.
+# (A) deep squat / B29 release; (B) in-between stage-1 springs (applied by Craig, 12:47 AM PT).
 import knee_skin_thermal as T  # noqa: E402  read-only: heat P = 1 W + a tau^2, skin ceiling (docs/KNEE_THERMAL.md section 7)
 
 RELEASE_REQ_DEG = 98.0     # firmware B29: both knees at 98 deg before the release (SYSTEMS_SPEC 16.7a)
@@ -252,8 +248,18 @@ def heat_margin(tau):
     return (pc - T.heat(abs(tau))) / pc
 
 
+def v_needed(n, ta=None):
+    """Bus voltage at which the loaded knee (swing_load, rotor + yoke + drum 1) reaches the raised bar; linear model."""
+    ta = pick_ta(n) if ta is None else ta
+    lo, hi = 10.0, 40.0
+    for _ in range(60):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if speed_ratio(n, ta, m) < 1.0 else (lo, m)
+    return hi
+
+
 def compromise(n):
-    """Study pick (not applied): among SWEEP_TA with a two-leg heat margin of 20-40 %, the one closest to 100 % of the raised bar."""
+    """Study compromise (applied since Craig 12:47 AM PT): among SWEEP_TA with a two-leg heat margin of 20-40 %, the one closest to 100 % of the raised bar."""
     ok = [ta for ta in SWEEP_TA if 0.20 <= heat_margin(holds(n, ta)["two"]) <= 0.40]
     if not ok:
         return None
@@ -284,7 +290,26 @@ def followups():
     a(row("Drum 1 x drum 2 rendered intersection, 0-140 deg: solid overlap (cm3)",
           ["-" if ENGAGE[n] is None else "0 at every angle" for n in ORDER]))
     a("")
-    a("**F. In-between stage-1 springs, study only (follow-up B; the applied picks are unchanged)**")
+    a("**G. Applied stage-1 springs (Craig 12:47 AM PT): per-size checks (ESTIMATE)**")
+    a("")
+    a(hdr); a(sep)
+    a(row("Stage-1 torque at the stance, N.m (applied) / previous 12:30 AM PT", [f"**{f(picks[n])}** / {f(TA_PREVIOUS[n])}" for n in ORDER]))
+    a(row("Raised swing bar (Craig 12:10 AM PT), deg/s", [f(B.bar(n), 0) for n in ORDER]))
+    a(row("Loaded swing speed at 22.2 V, deg/s = **% of the swing bar**", [f"{f(speed_ratio(n, picks[n], VPICK) * B.bar(n), 0)} = **{speed_ratio(n, picks[n], VPICK) * 100:.1f} %**" for n in ORDER]))
+    a(row("Loaded swing speed at 25.2 V (full) / 21.6 V / 18.0 V cut, % of the bar", [f"{speed_ratio(n, picks[n], 25.2) * 100:.1f} / {speed_ratio(n, picks[n], 21.6) * 100:.1f} / {speed_ratio(n, picks[n], 18.0) * 100:.1f} %" for n in ORDER]))
+    a(row("Bus voltage at which the loaded knee reaches the bar, V", [f(v_needed(n), 1) for n in ORDER]))
+    a(row("One-leg walking-stance net, N.m = **stance margin** (rated 2.5)", [f"{f(holds(n, picks[n])['one'])} = **{f(holds(n, picks[n])['one_x'])}x**" for n in ORDER]))
+    a(row("Two-leg stance net, N.m = rated / net", [f"{f(abs(holds(n, picks[n])['two']))} = {f(holds(n, picks[n])['two_x'], 1)}x" for n in ORDER]))
+    a(row("**Two-leg heat margin** (KNEE_THERMAL section 7: P = 1 W + 2.05 tau^2, ceiling 1.95 W)", [f"{T.heat(abs(holds(n, picks[n])['two'])):.2f} W = **{heat_margin(holds(n, picks[n])['two']) * 100:.0f} %**" for n in ORDER]))
+    a(row("One-leg hold heat, W (steady-state heat margin)", [f"{T.heat(holds(n, picks[n])['one']):.2f} ({heat_margin(holds(n, picks[n])['one']) * 100:.0f} %)" for n in ORDER]))
+    a(row("**One-leg hold time limit**: minutes from cold to the 41 C cap, 0.45 / 0.60 / 0.90 J/(g K) (ESTIMATE)",
+          [" / ".join(f"{T.minutes_to_cap(T.heat(holds(n, picks[n])['one']), T.network(n, T.CENTRAL), c):.1f}" for c in T.C_SPEC) for n in ORDER]))
+    a(row("Drum radius / **drum diameter** (0.5 x bar depth), mm", [f"{f(CAD[n]['r'], 3)} / **{f(2 * CAD[n]['r'], 2)}**" for n in ORDER]))
+    a(row("Stage-2 engagement, deg (unchanged)", ["none" if ENGAGE[n] is None else f(ENGAGE[n], 0) for n in ORDER]))
+    a(row("**Binding check**: femur x yoke overlap-free range, deg (stops at -5 / 140; rendered)", [f"{free_range(n)[0]:g} to {free_range(n)[1]:g}" for n in ORDER]))
+    a(row("**Binding check**: drum 1 (dowel) x drum 2 overlap, 0-140 deg (rendered)", ["no stage 2" if ENGAGE[n] is None else "none" for n in ORDER]))
+    a("")
+    a("**F. In-between stage-1 springs (follow-up B study; the study compromise is applied since Craig 12:47 AM PT)**")
     a("")
     a("Stance margin = 2.5 N.m rating / one-leg walking-stance net. Heat: `docs/KNEE_THERMAL.md` section 7 method "
       "(P = 1 W + 2.05 tau^2, central; ceiling = skin as drawn, B0, 41 C at 25 C ambient = " + f"{skin_ceiling():.2f} W). "
