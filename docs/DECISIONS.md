@@ -451,3 +451,46 @@ Craig's directive (10:37 PM PT): fix all the gaps, prioritized by the Basic-tier
 | Toe sheath coupling | Ankle pitch and roll shift each toe by sheath gap ÷ channel offset (0.074 / 0.064 / 0.057 rad per rad at S / M / L-HD). The controller compensates it from the measured ankle angles, the `firmware/NOTES.md` hand method extended to the toes. The direction of the shift is an estimate until bench B4 |
 | Toe drive | One STS3032 per toe (10 toes). Plain 5 mm spool (the stepped spool radii are not drawn) and sheath friction μ 0.075 over a 90° bend, both estimates: **0.21 / 0.24 / 0.28 N·m stall per toe** at S / M / L-HD |
 | Joint stops | Knee 0–135° and the toe ROMs come from CAD. The other joints keep the AAOS human ROM, because the robot's stops are not in the CAD (TBD) |
+
+## Size ladder proposal: HD-S and HD-M (Craig's request 2026-12-09, 10:36 PM PT; proposal only, no hardware file changed)
+
+Craig asked for two HD-class sizes, a "small HD" between S and M and a "medium HD" between M and L. **Correction to the request:** HD is not the largest size. In `sim/variants.py` HD has the same scale as L (s = 1.30, H = 584 mm); it differs by `wall_k` 1.5, the 9.525 / 6.223 mm knee pin, the Heavy skin and the Nexus pack. The new sizes are therefore HD-class parts at s = 1.075 (HD-S, H 483 mm) and s = 1.225 (HD-M, H 550 mm). The full study is `docs/SIZE_LADDER_PROPOSAL.md`; `bom/`, `sim/variants.py`, `bom/mass_budget.py`, the CAD master table and the tests are **not** edited (another job owns them, and the new rows are not on main yet).
+
+| Size | s | H (mm) | Skin-on mass (kg, low–high) | Headroom to 27.2 kg | Parts cost, pro-rata (includes the two thumb opposition servos) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| HD-S | 1.075 | 483 | 12.40–14.16 | 13.04–14.80 | $10,951.13 |
+| HD-M | 1.225 | 550 | 13.55–15.58 | 11.62–13.65 | $11,074.50 |
+
+### Jade's call for Craig's review: easy calls made in the proposal
+
+| Item | Call |
+| :--- | :--- |
+| Scales | Midpoints: HD-S s = 1.075, HD-M s = 1.225 (the request named none); H computed as the repo does (449 mm × s) |
+| Names | `HD-S` and `HD-M`, in the pattern of S / M / L / HD; a dictionary key and column heading only |
+| HD-class parameters | `wall_k` 1.5, 3/8 in knee pin, Heavy skin, Nexus 4S3P pack, Orin dev kit, undrawn structure × `wall_k`; the pin fits the scaled bar at both sizes |
+| Pack at HD-S | Carried as the Nexus pack in every number and flagged FAIL on packaging until Craig picks an option (the request said HD-class parts) |
+| Stance | The straighter option-I stance (the sim default since 10:40 PM PT): HD-S 20.0°, HD-M 16.0° (the XH540 rule `hold = continuous`, floored to 0.5°) |
+| Stage-2 engagement | 60° at both (the proposal's rule); HD-M has only 1.52× at 60° with stage 1 alone |
+| Dock volume | Interpolated linearly in s between the S, M and L dock volumes (an estimate; effect under $4) |
+| Cost method | The pro-rata method of `docs/BOM.md`, on a scratch copy of `bom/build_bom.py` with two added columns; the four existing totals reproduce main exactly |
+| Sim runs | Done on a copy (`sim/mujoco/` not edited): the servo-only standing sweep and the Basic-tier standing check with the two sizes added |
+
+### Needs Craig's OK: design questions from the proposal (conservative option taken)
+
+| # | Question | Taken for now |
+| :--- | :--- | :--- |
+| 1 | **HD-S packaging.** The Nexus pack does not fit HD-S: the pelvis core set needs about 171 mm of bay height against a 139.1 mm torso, the hip blocks are 2.1 mm too wide, and the model torso is 109–123 % full with the pack in it. Options: drop HD-S; HD-S with the S/M Rapid pack in the pelvis; a larger small-HD scale (s ≥ 1.10); a smaller 4S pack (none selected) | HD-S carried with the Nexus pack, flagged FAIL |
+| 2 | **HD-M layout.** Move the pack and core set to the pelvis as at M (bay about 131 mm against a 158.4 mm torso), or keep them in the torso (my stricter check: 100–106 % full) | Numbers carry the Nexus pack in the torso; the move is the M precedent |
+| 3 | **HD-M ankle.** The STS3250 is at 97 % of its 1.57 N·m rating in static one-leg stance and 1.0–1.5× it in the Basic-tier standing check, at 100 % of stall; HD-S is at 88 % and 0.43–1.08×. Gain tuning does not fix it (the servo-only hold has no stiffness threshold with the integral gain at 0). Accept with a thermal watch, or a stronger ankle at HD-M, L and HD | STS3250 carried |
+| 4 | **HD-M's thin 60° knee margin** (1.52×): engage stage 2 at 60° or earlier | 60° |
+| 5 | **Scales.** Are the midpoints what Craig wants (the hip-block fit favors HD-S at s ≥ 1.10) | Midpoints |
+
+Knee numbers at the high-end mass (HD-S 14.16 kg, HD-M 15.58 kg): the second spring must supply 0.55 N·m (HD-S) and 2.01 N·m (HD-M) at 90° for a 1.5× two-leg margin (rate 6.8 and 20.4 N/mm); the XH540 loaded speed is 0.666 (HD-S) and 0.705 (HD-M) of the size-scaled target.
+
+### For the fabricator (not Craig's items)
+
+The stage-2 spring for each new size (spec in `docs/SIZE_LADDER_PROPOSAL.md` section 6.2), the stage-1 spring stretch, the XH540-W150-T order, the STS3250 position-loop stiffness, thermal limit and torque at 11.5 V (bench), the pelvis dimensions once drawn, and the as-built mass check.
+
+### Gaps found (listed for the other jobs; none fixed here)
+
+`bom/build_bom.py` hard-codes four size columns; `sim/variants.py` torso volumes are guesses and `PELVIS_AT` covers S and M only; the CAD master and `knee_assist.scad` tables need two rows; `firmware/include/config.h` has no HD-S / HD-M stance; `sim/mujoco/build_model.py` (`STANCE_TRIM_Y`, `KNEE_ASSIST`), `sim/mujoco/standing_check.py` and `sim/mujoco/knee_stance_study.py` need entries; `sim/mujoco/gain_study.json`, `standing_result_*.json` and the README lines that describe them predate the integral-gain fix (the brief's "stood at 24.5, fell at 19.6 N·m/rad" matches none of them); `docs/GAIT_GAP_PROPOSAL.md` section 12 carries HD-S / HD-M at placeholder masses; `bom/current_study.py` has four sizes; the tests and docs that count four sizes. Details and numbers: `docs/SIZE_LADDER_PROPOSAL.md` section 8.
