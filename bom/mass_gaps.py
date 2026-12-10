@@ -7,7 +7,7 @@ final() is NOT changed (the sim, SIZE_LADDER and SPEC_SHEET are built on it and 
 Sources (each line below): docs/SAFETY.md 9.3 (second series contactor, part TBD), docs/POWER_DIST_FIT_OPTIONS.md (GV200 380 g and
 327 cm3, GV210 190 g reseller figure), docs/ELECTRONICS.md G-1 and the BOM (1/0 AWG main feed, vendor 0.462 lb per foot), docs/POWER_6S.md
 section 10 (main-feed run for the pod: 0.2 to 0.4 m per conductor at S and M), docs/SAFETY.md section 12 (F_BANK 30 A), docs/TOE_TENDON_REDESIGN.md
-and sim/toe_tendon_study.py (49.0 g per robot).
+and sim/toe_tendon_study.py `mass_com_thigh` (thigh mount, section 12: 42.5-52.0 g per robot by size; the shank layout's 49.0 g is superseded).
 
   python bom/mass_gaps.py            print the tables
   python bom/mass_gaps.py --write    write docs/MASS_GAPS.md
@@ -66,7 +66,7 @@ def bank_wire_g():
 
 
 def toe_g(n):
-    t = TT.mass_com(n)["per_robot_g"]
+    t = TT.mass_com_thigh(n)["per_robot_g"]   # thigh mount (section 12); the shank-layout mass_com() is superseded
     return t, t
 
 
@@ -80,7 +80,7 @@ def lines(n):
             ("6 AWG bank wire, F_BANK to the reserve bank (0.4 m)", *bank_wire_g(), "pod", "BOM estimate, copper x 1.34"),
             ("F_BANK 30 A fuse and holder (Littelfuse 297 MINI class)", *GUESS["fbank"], "pod", "GUESS"),
             ("Two skin temperature sensors and leads (torso back panel, pod back face)", *GUESS["temp"], "pod", "GUESS (SAFETY.md 6.6)"),
-            ("Toe-tendon parts: springs, tensioners, sliders, idlers, fairleads, line", *toe_g(n), "ankle", "sim/toe_tendon_study.py HW_G and CAD (ESTIMATE); spring location PROVISIONAL (heel base)"),
+            ("Toe-tendon parts, thigh mount: springs, eyelet posts, thigh anchors, idlers, fairleads, line", *toe_g(n), "ankle", "sim/toe_thigh_mount.py mass_com (ESTIMATE); thigh-mount spring (Craig 2:01 AM PT)"),
             ("Ankle bumper pads, adhesive and inserts", *GUESS["ankle_misc"], "ankle", "GUESS"),
             ("S torso shell 30.1 mm deeper, shell and skin (S only)", *(TORSO_S_G if n == "S" else (0.0, 0.0)), "torso", "docs/TORSO_SHELL.md ESTIMATE +-30 %, PROVISIONAL")]
 
@@ -202,7 +202,7 @@ TAIL = """
 
 - **Section C is a finding.** The grown pod (`bom/power_dist_study.py` `grown_pod()`, 75 % packing) is what the BOM and POWER_6S size the pod from, but `sim/sim_mass.py` `pod_geometry()` still places the pod from the 375 cm3 envelope, so the modelled pod is too far forward by half the depth difference. The second series contactor (GV200 class, 327 cm3) adds about 10 to 16 mm more depth. At S the pod is 116 mm deep: the 100.1 mm torso that makes the 100 mm pod flush leaves it 15.9 mm over (46 mm over the old 70 mm torso). At HD-S and M the pod exceeds the torso depth by 12 to 13 mm (it was within 1 mm). Needs Craig's OK (see `docs/DECISIONS.md`, 2026-12-10).
 - **S is PROVISIONAL.** The S torso shell is deepened to 100.1 mm (Craig, 1:40 AM PT, so the 100 mm pod sits flush; `docs/TORSO_SHELL.md`: +63 g, shell +27 g and skin +36 g, ESTIMATE +-30 %, in the gaps table). The main CoM rows follow the torso job's convention (growth symmetric about the spine, the pod centroid 15.05 mm further aft). The dock job assumes the pod does not move (`cad/dock.scad` `POD_X` for S, 137.0 mm behind the ankle axis): the row marked "does NOT move" shows that case. The two assumptions disagree and need one answer from Craig or the torso and dock jobs. With the second contactor the S pod is 116 mm deep, 15.9 mm more than the 100.1 mm torso.
-- **Toe-spring location is PROVISIONAL** (heel base; the spring does not fit the thigh or the foot, `docs/TOE_TENDON_REDESIGN.md` section 5).
+- **Toe-spring location is the thigh mount** (Craig 2026-12-10 2:01 AM PT, `docs/TOE_TENDON_REDESIGN.md` section 12); the mass is `sim/toe_thigh_mount.py` `mass_com` (42.5-52.0 g per robot; the S eyelet post is 2.75 mm, doc 12.8). Spring and hip-block clearances are unverified (the hip block is not drawn).
 - The 1/0 AWG lug fit on the XT150 solder cups is unverified (for the fabricator).
 - Positions are the pod-study convention (centroid half a pod depth behind the torso back face; z from the bay bottom to the shoulder line); the pod CAD is not drawn.
 """
