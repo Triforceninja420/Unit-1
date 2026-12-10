@@ -86,19 +86,20 @@ The PCM brick covers a 30 min scene in all six. Limb heat (knee and ankle holds)
 
 ## 7. Printable charging dock (`cad/dock.scad`)
 
-Vertical standing dock for SYSTEMS_SPEC section 1: Unit-1 stands with its feet in two locating recesses and its back against the contact head.
+Vertical standing dock for SYSTEMS_SPEC section 1 and `docs/CHARGING_DOCK.md`: Unit-1 stands with its feet in two locating recesses and the **rear face of its electronics pod** against the contact head (the contacts moved from the spine to the pod's rear face, Jade's call for Craig's review, 2026-12-10).
 
-- **Parts:** base plate (feet recesses 2 mm deep, column socket, cable exit), column (cable channel, IR beacon bores at the top, split into 150–180 mm sections on two 6 mm dowels each), contact head (chamfered lead-in, four 8 × 8 × 0.6 mm pad recesses at 12 mm pitch — two per polarity — and two Ø6.6 × 3.3 mm magnet pockets for D42-class magnets of opposite polarity). The spring (pogo) contacts are on the robot's spine; the dock carries the flat target pads.
-- **Sizes:** the head sits at mid-torso, (0.530 + 0.818) / 2 × H; feet recesses at the hip width 0.191 H, foot 0.152 H × 0.055 H (Drillis & Contini via Winter).
+- **Parts:** base plate in **two dowelled sections** (front with the foot recesses 2 mm deep, rear with the column socket and cable exit; seam at 130 mm, three Ø6 dowels; the plate is 255–275 mm deep against the 219 mm bed), column (cable channel, IR beacon bores at the top, split into 135–190 mm sections on two 6 mm dowels each), contact head (two 16 × 12 × 0.6 mm power pad recesses and two 10 × 12 × 0.6 mm sense pad recesses in a 64 mm row with 4 mm gaps, two Ø6.6 × 3.3 mm magnet pockets for D42-class magnets of opposite polarity at ±37.5 mm, and two tapered Ø5 mm guide pins at ±40 mm, 16 mm above the pad row, entering 9 mm sockets in the pod face). The spring (pogo) contacts, three per power pad and one per sense pad, are in the pod's rear face; the dock carries the flat target pads.
+- **Sizes:** the head sits at 0.144 H above the hip axis, (0.530 + 0.818) / 2 × H, behind the ankle axis by `POD_X` (pelvis bay back wall plus the grown pod's depth, `bom/dock_study.py`; ESTIMATE, the pod has no CAD); feet recesses at the hip width 0.191 H, foot 0.152 H × 0.055 H (Drillis & Contini via Winter).
 
-| Variant | Contact height (mm) | Column (mm) | Sections | Base plate (mm) | Solid volume (cm³) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 302.6 | 359.6 | 2 × 179.8 | 170.5 × 160 | 702.38 |
-| M | 347.8 | 404.8 | 3 × 134.9 | 186.9 × 160 | 772.91 |
-| L / HD | 393.6 | 450.6 | 3 × 150.2 | 203.7 × 160 | 844.18 |
-| HD-S | 325.5 | 382.5 | 2 × 191.3 | 178.8 × 160 | 738.21 |
-| HD-M | 370.7 | 427.7 | 3 × 142.6 | 195.3 × 160 | 808.59 |
+| Variant | Contact height (mm) | Column (mm) | Sections | Pod face behind ankle (mm) | Base plate (mm) | Solid volume (cm³) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| S | 302.6 | 359.6 | 2 × 179.8 | 137.0 | 170.5 × 274.6 | 882.81 |
+| M | 347.8 | 404.8 | 3 × 134.9 | 122.7 | 186.9 × 268.4 | 959.25 |
+| L | 393.6 | 450.6 | 3 × 150.2 | 107.2 | 203.7 × 261.2 | 1033.25 |
+| HD | 393.6 | 450.6 | 3 × 150.2 | 108.2 | 203.7 × 262.2 | 1034.88 |
+| HD-S | 325.5 | 382.5 | 2 × 191.3 | 114.8 | 178.8 × 256.5 | 900.46 |
+| HD-M | 370.7 | 427.7 | 3 × 142.6 | 105.4 | 195.3 × 255.3 | 981.61 |
 
-- **Render check:** all six variants (`-D 'variant="S|M|L|HD|HD-S|HD-M"'`) and every part (`-D 'part="base|head|column"' -D 'seg=N'`) render with `openscad --hardwarnings`, no warnings.
-- **Print:** PETG, 3 perimeters, 20–30 % infill (assumed settings); glue the head to the column; magnets glued polarity-marked.
-- **TBD:** contact pad part, IR LEDs and beacon driver, charger and its current limit, contact count against the 2 A per contact figure, walk-in docking (hand-placed until a walk is on the measurement card, Craig-approved t331u).
+- **Render check:** all six variants (`-D 'variant="S|M|L|HD|HD-S|HD-M"'`) and every part (`-D 'part="base|base_front|base_rear|head|column"' -D 'seg=N'`) render with `openscad --hardwarnings`, no warnings.
+- **Print:** PETG, 3 perimeters, 20–30 % infill (assumed settings); glue the head to the column; magnets glued polarity-marked; dowel and glue the two base sections.
+- **TBD:** contact pad part, IR LEDs and beacon driver (the charger program and 5 A limit are set in `docs/CHARGING_DOCK.md`), contact thermal rise at 5 A (B43), walk-in docking (hand-placed until a walk is on the measurement card, Craig-approved t331u).
