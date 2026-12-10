@@ -1,6 +1,6 @@
-"""Unit-1 ankle joint numbers (docs/ANKLE_JOINT.md, cad/ankle_joint.scad).
+"""Unit-1 ankle joint numbers (docs/mechanical/ANKLE_JOINT.md, cad/ankle_joint.scad).
 
-Repeats the layout formulas of cad/ankle_joint.scad (test/test_ankle_joint.py checks the constants match), carries the
+Repeats the layout formulas of cad/ankle_joint.scad (test/mechanical/test_ankle_joint.py checks the constants match), carries the
 part volumes and centroids rendered from that file with OpenSCAD 2021.01 (--hardwarnings, $fn 40), and derives the
 per-size heights, stop angles, mass, budget delta and centre of mass. Masses are ESTIMATES (printed volume x 1.20 g/cm3
 Tough 2000, steel parts from their volume); nothing was weighed. Usage: python3 bom/ankle_joint.py
@@ -48,10 +48,10 @@ RENDERED_WING = {   # heel base with the lateral wing (cad/ankle_joint.scad now)
     "HD-M": (36.45, 15.8, 7.2, 11.1),
 }
 # Craig 2026-12-10 7:53 AM PT, D9: the 2.5:1 pitch stage DRAWN beside the ankle on the lateral side (cad/ankle_joint.scad stage_on = true;
-# docs/ANKLE_JOINT.md section 15). Stage stack outboard of R's lateral end: inner plate, 10 mm gear plane, outer plate, then the fork's lateral arm
+# docs/mechanical/ANKLE_JOINT.md section 15). Stage stack outboard of R's lateral end: inner plate, 10 mm gear plane, outer plate, then the fork's lateral arm
 # on the output shaft (the pitch axis). Constants repeated from the SCAD (sg_*):
 SG_CD, SG_PT, SG_GAP, SG_FACE, SG_LAT_C, SG_ADAPT_D = 35.0, 5.0, 0.5, 10.0, 2.0, 12.0
-ALU = 2.70                # g/cm3, 6061 (plates, tie posts, horn adapter; docs/ANKLE_STAGE.md section 2)
+ALU = 2.70                # g/cm3, 6061 (plates, tie posts, horn adapter; docs/mechanical/ANKLE_STAGE.md section 2)
 # rendered with the stage drawn (D9, 30 deg stop): part -> (cm3, centroid x, y, z mm) at the neutral pose. "stage_plates" = the two plates and the
 # three tie posts only (part "sg_plates"). RENDERED above stays frozen (sim/sim_mass.py reads it); the growth is added by d9_delta_g().
 RENDERED_D9 = {   # cad/ankle_joint.scad stage_on = true, rendered 2026-12-10 about 8:30 AM PT (OpenSCAD 2021.01, --hardwarnings)
@@ -177,7 +177,7 @@ def foot_widening(n):
 
 
 def sim_axes(n):
-    """Numbers the sim and firmware need for the offset pitch and roll axes (docs/ANKLE_JOINT.md section 9), mm, g and deg.
+    """Numbers the sim and firmware need for the offset pitch and roll axes (docs/mechanical/ANKLE_JOINT.md section 9), mm, g and deg.
     The pitch axis (shank side) is d above the roll axis; the knee height and H are unchanged, so the knee-to-pitch link shortens."""
     L, R, W = layout(n), _rendered(n, True), foot_widening(n)
     s = L["s"]
@@ -237,7 +237,7 @@ def d9_stage_com(n, group=None):
 
 
 def d9_stage_g(n):
-    """One pitch stage as drawn (D9), g, ESTIMATE: the estimate of docs/ANKLE_STAGE.md section 2 (bom/ankle_stage.py stage_mass_g) with its
+    """One pitch stage as drawn (D9), g, ESTIMATE: the estimate of docs/mechanical/ANKLE_STAGE.md section 2 (bom/ankle_stage.py stage_mass_g) with its
     plates/posts and shaft replaced by the drawn ones (6061 plates and posts, 8 mm steel shaft to the fork's outer face) plus the 12 mm 6061
     horn adapter (solid; not in the 187 g estimate)."""
     import os

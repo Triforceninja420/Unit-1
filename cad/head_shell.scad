@@ -1,4 +1,4 @@
-// Unit-1: head shell (checklist item 38). Units: mm. Envelope and interfaces, not a stress-checked part. Numbers: bom/head_design.py, docs/HEAD_DESIGN.md.
+// Unit-1: head shell (checklist item 38). Units: mm. Envelope and interfaces, not a stress-checked part. Numbers: bom/head_design.py, docs/mechanical/HEAD_DESIGN.md.
 // Frame: x forward, y left, z up from the neck-tilt axis (the sim's head box, bom/component_data.py HEAD: 0.11 H deep x 0.086 H wide x to the top of H).
 // Shell wall 2.0 x wall_k (ESTIMATE). Parts: "shell" (printed skull, open bottom plate with a harness bore), "jaw" (plate hinged at the lower front, with a
 // slot for the neck link), "assembly" (shell + jaw at `jaw_open`, plus the eye hemispheres and the three STS3032 envelopes as % ghosts: render check).
@@ -8,7 +8,7 @@
 // openscad --hardwarnings -D 'variant="S"' -D 'part="shell"' -o head_shell_S.stl head_shell.scad
 variant  = "S";
 part     = "assembly";
-jaw_open = 7.7;            // deg, the 18 mm mouth opening of docs/COMPONENT_DATA.md (speech 4.6 deg at the mean gape)
+jaw_open = 7.7;            // deg, the 18 mm mouth opening of docs/parts/COMPONENT_DATA.md (speech 4.6 deg at the mean gape)
 $fn = 40;
 
 // [name, s, d, w, h, wall_k, skin mm]  (d, w, h: bom/component_data.py HEAD box)
@@ -21,7 +21,7 @@ pitch   = 0.21 * w;                     // eye centres +-pitch
 eye_z   = 0.62 * h;
 jaw_L   = 0.7 * d; jaw_W = 0.8 * w; jaw_t = 4.0 * s * (variant == "HD" ? 1.5 : 1.0);   // bom/component_data.py jaw()
 hinge_x = d / 2 - jaw_L;                // plate runs forward from the hinge to the chin
-srv = [23.2, 12.1, 28.5];               // STS3032 (docs/SCALE.md)
+srv = [23.2, 12.1, 28.5];               // STS3032 (docs/overview/SCALE.md)
 neck_w = 12.1;                          // neck link (yaw servo) cross-section along x, 23.2 along y (ESTIMATE placement)
 
 assert(pitch + de / 2 + 0.5 <= w / 2 - wall, "eye sockets outside the side walls");

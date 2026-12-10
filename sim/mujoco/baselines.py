@@ -50,12 +50,12 @@ BASIC = {
 
 # Basic forward-reach bar per size (Craig, 2026-12-10 5:42 AM PT, audit pick 5: "What the body reaches now"). The Basic pass/fail
 # reach bar is the reach the current body reaches under the Basic test's 45 deg tilt rule, per size, from the whole-body audit
-# (docs/BODY_AUDIT.md Part 3 "static bound (45 deg tilt)", sim/mujoco/reach_bound.json tilt_limit_45, lean 42.5 deg), rounded to
+# (docs/sim/BODY_AUDIT.md Part 3 "static bound (45 deg tilt)", sim/mujoco/results/reach_bound.json tilt_limit_45, lean 42.5 deg), rounded to
 # 0.1 mm. ESTIMATES (statics, mid mass). The human functional reach (0.424 m x H / 1740, Duncan et al. 1990) stays the
 # later-tier goal and is still reported for information: BASIC["forward_reach"]["value"] is unchanged.
 BASIC_REACH_BAR_M = {"S": 0.0875, "HD-S": 0.0871, "M": 0.0943, "HD-M": 0.0882, "L": 0.0937, "HD": 0.0887}
 BASIC_REACH_BAR_SOURCE = ("Craig 2026-12-10 5:42 AM PT (audit pick 5): Basic reach bar = what the body reaches now; values = "
-                          "sim/mujoco/reach_bound.json tilt_limit_45 per size (docs/BODY_AUDIT.md Part 3), rounded to 0.1 mm")
+                          "sim/mujoco/results/reach_bound.json tilt_limit_45 per size (docs/sim/BODY_AUDIT.md Part 3), rounded to 0.1 mm")
 REACH_HUMAN_GOAL_M = 0.424      # later-tier goal, scaled by H / 1740 at report time
 
 
@@ -81,13 +81,13 @@ INTERMEDIATE = {
         metric="maximum knee flexion in a deep squat (higher is better; angles are not scaled)", value=157.0, sd=6.0, unit="deg",
         extra=dict(heels_down=153.7, heels_down_sd=10.4, knee_njt_nm_kg=(0.78, 0.17)),
         source="Hemmerich et al. 2006 (30 adults, mean age 48.2 y; heels up 157 +- 6, heels down 153.7 +- 10.4), as in "
-               "docs/GAIT_GAP_PROPOSAL.md section 2.1; squat knee net joint torque 0.78 +- 0.17 N.m/kg (PMC8512761, read in a search summary)",
+               "docs/mechanical/GAIT_GAP_PROPOSAL.md section 2.1; squat knee net joint torque 0.78 +- 0.17 N.m/kg (PMC8512761, read in a search summary)",
         note="the design knee range of motion is 135 deg: the bar is a human value, the 135 deg limit is a flagged gap (needs Craig's OK)."),
     "rise_from_squat": dict(
         metric="sit-to-stand time (lower is better; a ceiling, not a mean)", value=2.0, unit="s",
         source="'STS movement times of young people are generally less than 2 s' (PMC2771026, introduction); no mean or SD retrieved",
         note="PROXY: the model has no chair, so the test rises from a held squat; peak knee moment 1.126 N.m/kg median of nine "
-             "sit-to-stand studies (docs/GAIT_GAP_PROPOSAL.md section 2.1.3)."),
+             "sit-to-stand studies (docs/mechanical/GAIT_GAP_PROPOSAL.md section 2.1.3)."),
     "bend_to_floor": dict(
         metric="hip flexion reached while bending to the floor (higher is better; angles are not scaled)", value=120.0, unit="deg",
         source="Hip flexion range of motion 0-120 deg (AAOS joint motion ranges, the clinical standard value; not re-fetched in this run)",
@@ -98,7 +98,7 @@ INTERMEDIATE = {
                "as summarised by the RehabMeasures Database (sralab.org)",
         note="the clinical test stops at 45 s; the sim window is 30 s, so a hold to the end of the window is a pass only if the scaled bar is below it."),
     "stairs": dict(metric="stair ascent and descent", value=None, unit="", source="TBD",
-                   note="needs stair geometry in the MJCF; knee moment references are in docs/GAIT_GAP_PROPOSAL.md section 2.1.3."),
+                   note="needs stair geometry in the MJCF; knee moment references are in docs/mechanical/GAIT_GAP_PROPOSAL.md section 2.1.3."),
 }
 
 CHALLENGING = {

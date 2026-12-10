@@ -1,7 +1,7 @@
 // Feetech STS serial-bus driver layer for the STS A (ankles, toes) and STS B (hands, arms, head, face) lines
-// (docs/pinout.md). Builds on the frame helpers of hand_sts.h (FEETECH wiki "Bus Protocol"): this header adds PING,
+// (docs/electrical/pinout.md). Builds on the frame helpers of hand_sts.h (FEETECH wiki "Bus Protocol"): this header adds PING,
 // the torque / goal / feedback register map shared by STS3032, STS3215 and STS3250 (the registers used by the hand
-// module, hand_config.h), the 7-byte goal block and a ping-answer parser. Pure C++, host-tested in test/test_sts_servo_map.py.
+// module, hand_config.h), the 7-byte goal block and a ping-answer parser. Pure C++, host-tested in test/firmware/test_sts_servo_map.py.
 #pragma once
 #include <stddef.h>
 #include <stdint.h>

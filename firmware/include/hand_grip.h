@@ -1,7 +1,7 @@
 // Hand grip definitions and contact detection (pure logic, no Arduino dependency).
 // Grips are joint-angle targets (deg, flexion positive) plus the rule for what counts as a
 // successful grasp. The motion toward each target is planned in hand.cpp (min-jerk, synergy timing)
-// and stops per joint on contact. Design and limits: docs/HANDS.md.
+// and stops per joint on contact. Design and limits: docs/mechanical/HANDS.md.
 #pragma once
 #include <stdint.h>
 #include "hand_config.h"

@@ -1,12 +1,12 @@
-// Unit-1: ankle 2.5:1 spur stage on the Feetech STS3250 (docs/ANKLE_STAGE.md). Units: mm.
+// Unit-1: ankle 2.5:1 spur stage on the Feetech STS3250 (docs/mechanical/ANKLE_STAGE.md). Units: mm.
 // CONCEPT envelope study, not a finished part. Status (2026-12-10): Craig's pick A1 at 6:31 AM PT puts the stage on the ankle PITCH servo
 // at all six sizes (1 per ankle, 2 per robot; roll direct); it is in the BOM and the mass model and reserved as a keep-out in
-// cad/ankle_joint.scad (stage_mode="pitch"), not yet drawn into the joint (docs/ANKLE_JOINT.md section 14). Earlier: approved pending
+// cad/ankle_joint.scad (stage_mode="pitch"), not yet drawn into the joint (docs/mechanical/ANKLE_JOINT.md section 14). Earlier: approved pending
 // the sim at 2026-12-09 11:21 PM PT and failed Craig's condition per the parent's 11:46 PM PT relay (docs/DECISIONS.md sim step 3 entry).
 //
 // One stage per ankle servo as studied (4 per robot); Craig's A1 uses it on the pitch servo only (2 per robot): pinion (KHK SS1-20, module 1, 20 T) on the servo's 25T horn, output gear
 // (50 T, module 1, lightened) on a 8 mm output shaft 35 mm from the servo axis. Ratio 2.5, centre distance 35 mm.
-// Tooth form is drawn as a trapezoid (envelope only, NOT involute). Gear stock and ratings: docs/ANKLE_STAGE.md section 5.
+// Tooth form is drawn as a trapezoid (envelope only, NOT involute). Gear stock and ratings: docs/mechanical/ANKLE_STAGE.md section 5.
 //
 // Axes: servo output (shaft) axis = Z through the origin, +Z out of the horn face. The servo body is x -36.2 .. +9.0 (the
 // shaft is 9.0 mm from one end of the 45.22 mm length: read from the Feetech wiki drawing, +-0.5 mm, to confirm on a sample),

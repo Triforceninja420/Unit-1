@@ -1,5 +1,5 @@
-// Torso and pod temperature cut-off and the 30 min session limit: docs/SAFETY.md section 6.6 and firmware requirements
-// FR-1 / FR-2 (section 13), docs/SYSTEMS_SPEC.md 17.3. Jade's call for Craig's review (conservative option, parent relay
+// Torso and pod temperature cut-off and the 30 min session limit: docs/overview/SAFETY.md section 6.6 and firmware requirements
+// FR-1 / FR-2 (section 13), docs/overview/SYSTEMS_SPEC.md 17.3. Jade's call for Craig's review (conservative option, parent relay
 // 1:21 AM PT). STUB: this is the decision logic only. Nothing reads a sensor and nothing is wired into main.cpp; the
 // caller (main loop) feeds the readings and acts on the outputs. Sensor type, accuracy and the sensor pins are TBD
 // (fabricator), and so is which loads count as "non-essential heat loads".

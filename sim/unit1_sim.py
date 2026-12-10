@@ -35,7 +35,7 @@ ANGLE_BUFFER_DEG = FJ["rom_margin_deg"]   # 5 deg: first contact must be at leas
 CONTACT_TOL_MM = 0.02                      # numeric tolerance on the "just touching" design condition
 LINE_DIA = 0.8                             # tendon line, assumed (channel is 1.2 mm for 0.5-0.8 mm line)
 LOOP_TOL_MM = 0.5                          # assumed: loop-length error a closed loop on one spool can absorb
-SHEATH_ID = 1.0                            # generic PTFE sheath 1 mm ID x 2 mm OD (docs/SCALE.md)
+SHEATH_ID = 1.0                            # generic PTFE sheath 1 mm ID x 2 mm OD (docs/overview/SCALE.md)
 G = 9.80665
 
 # ---------------------------------------------------------------- geometry helpers
@@ -307,7 +307,7 @@ def coupling_rows():
 
 # ---------------------------------------------------------------- elbow / wrist / ankle sheath coupling
 def sheath_rows():
-    """Line displacement induced at the spool by joints the sheath crosses (docs/SCALE.md routing)."""
+    """Line displacement induced at the spool by joints the sheath crosses (docs/overview/SCALE.md routing)."""
     gap = SHEATH_ID - LINE_DIA
     smallest_travel = FJ["tendon_row"] * FJ["finger_d"][2] * math.radians(FJ["finger_dip_flex"])   # DIP at full ROM
     limit = 0.1 * smallest_travel                      # criterion: lost motion <= 10 % of the smallest joint travel
@@ -341,7 +341,7 @@ import budget as B  # noqa: E402
 
 SRV = {n: dict(stall=st, cont=c, i_stall=a, v=r) for n, _, _, a, r, st, c in B.SERVOS}
 LINK = 11.0            # cm, femur and tibia (EndoskeletonConfig L1 = L2 = 110 mm)
-SHANK_ASSY = 0.319     # kg below each knee: tibia + 2 ankle servos + 5 toe servos + foot (docs/SCALE.md, foot a guess)
+SHANK_ASSY = 0.319     # kg below each knee: tibia + 2 ankle servos + 5 toe servos + foot (docs/overview/SCALE.md, foot a guess)
 LEG_BELOW_HIP_ROLL = 0.135 + 0.057 + 0.135 + SHANK_ASSY   # hip pitch MX-64 + femur + knee MX-64 + shank, kg
 COM_OFFSET_CM = 1.0    # ASSUMPTION: CoM held within 10 mm of the ankle / hip axis by the PD trim (sagittal and lateral)
 HIP_HALF_SPACING_CM = 5.0   # ASSUMPTION: hip joints 100 mm apart (human hip width 0.191 H is 86-115 mm)
@@ -362,7 +362,7 @@ def knee_torque(mass_kg, flex_deg, stance, link=LINK, shank=SHANK_ASSY):
 
 
 def knee_torque_C(mass_kg, flex_deg, stance, link=LINK):
-    """The model used in docs/SCALE.md commit C: (mass - 2 x shank assembly) x offset, halved for two legs."""
+    """The model used in docs/overview/SCALE.md commit C: (mass - 2 x shank assembly) x offset, halved for two legs."""
     xk = link * math.sin(math.radians(flex_deg) / 2)
     t = (mass_kg - 2 * SHANK_ASSY) * xk
     return t if stance == 1 else t / 2

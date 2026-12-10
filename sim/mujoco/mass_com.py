@@ -1,6 +1,6 @@
 """Whole-robot mass and centre of mass at the standing stance, before and after the sim-mass fix (sim/sim_mass.py).
 
-    python sim/mujoco/mass_com.py [--case high] [--out sim/mujoco/mass_com.json]
+    python sim/mujoco/mass_com.py [--case high] [--out sim/mujoco/results/mass_com.json]
 
 For each size builds the model twice (build_model.AK45_MASS False = the previous bom/mass_budget.py final() only, True = final() + the
 AK45-10 knee block with the pod and knee blocks placed), stands it at the config.h stance and reports the total mass and the CoM
@@ -41,7 +41,7 @@ def one(size, case, ak45):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", default="high")
-    ap.add_argument("--out", default=os.path.join(HERE, "mass_com.json"))
+    ap.add_argument("--out", default=os.path.join(HERE, "results", "mass_com.json"))
     a = ap.parse_args()
     out = {}
     for n in ("S", "HD-S", "M", "HD-M", "L", "HD"):

@@ -1,5 +1,5 @@
-// Dynamixel Protocol 2.0 packet layer for the hips and shoulders (docs/pinout.md: Dynamixel line, GPIO 10 / 11 / 12).
-// Pure C++, no Arduino dependency: host-tested in test/test_dxl2.py.
+// Dynamixel Protocol 2.0 packet layer for the hips and shoulders (docs/electrical/pinout.md: Dynamixel line, GPIO 10 / 11 / 12).
+// Pure C++, no Arduino dependency: host-tested in test/firmware/test_dxl2.py.
 // Sources (ROBOTIS e-Manual, fetched 2026-12-10): Protocol 2.0 packet format (header FF FF FD 00, ID, LEN = bytes from the
 // instruction to the CRC, instruction, parameters, CRC-16 poly 0x8005 init 0 over everything before it, little endian;
 // byte stuffing: FF FF FD in the instruction/parameter bytes is followed by an extra FD); control tables of the

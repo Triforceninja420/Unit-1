@@ -68,7 +68,7 @@ Parked so the “toy” ideas survive without rewriting `FRAME.md`.
 Intent: a human can touch the hang, the hang can log pressure / temperature / a slow “pulse” cue,
 and a local stack can change voice or heat set-point. None of this is a walk claim.
 
-1. **Tactile layer** — start with one FSR coupon (`../PHASE0.md`). Later a multiplexed grid
+1. **Tactile layer** — start with one FSR coupon (`docs/build/PHASE0.md`). Later a multiplexed grid
    (the old UBHP-1 64-channel piezoresistive note is a target, not a day-one BOM).
    Log newtons. Software halt at **35 N** if a clamp exists.
 2. **Heat** — 12 V graphene or silicone pad, NTC on the face, firmware drop at 41 °C,
@@ -89,7 +89,7 @@ Do not invent closed-loop bedroom walking from this list.
 
 | Step | Prove | Where |
 | :--- | :--- | :--- |
-| Phase 0 | Local voice latency, 41 °C coupon, E-stop, mute, one FSR log | `../PHASE0.md` |
+| Phase 0 | Local voice latency, 41 °C coupon, E-stop, mute, one FSR log | `docs/build/PHASE0.md` |
 | Phase 1 | Removable sleeve wash/dry, leak-down, 42 °C sleeve cutout | this file + card |
 | Phase 2 | Bought/cast chassis on a stand, nape E-stop, zoned heat, more FSRs | this file |
 | Phase 3 | Owned brain on-body or umbilical. Cloud stays optional and off | this file |
@@ -100,7 +100,7 @@ V2.0 walking dressed shell is **not this repo**.
 
 ## Measurement rows
 
-Fill the Optional shell tables in `../MEASUREMENT_CARD.md`.
+Fill the Optional shell tables in `docs/build/MEASUREMENT_CARD.md`.
 No companion language on a blank card.
 
 One row per build. Add rows. Do not overwrite.

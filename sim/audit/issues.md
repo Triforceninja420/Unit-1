@@ -2,12 +2,12 @@
 
 | Pick | Craig's call | What was done (commits in `docs/DECISIONS.md`) |
 | :--- | :--- | :--- |
-| 1. Ankle | Open the design (more torque, dorsiflexion past 20°) | Study `docs/ANKLE_REDESIGN_STUDY.md` (`bom/ankle_redesign_study.py`): the stock ankle lifts the heel in single support at no size (0.50-0.81 of the need at the complete-design high mass); the 2.5:1 stage on pitch gives 1.17-1.87 x; three new picks below. No spec changed. |
+| 1. Ankle | Open the design (more torque, dorsiflexion past 20°) | Study `docs/mechanical/ANKLE_REDESIGN_STUDY.md` (`bom/ankle_redesign_study.py`): the stock ankle lifts the heel in single support at no size (0.50-0.81 of the need at the complete-design high mass); the 2.5:1 stage on pitch gives 1.17-1.87 x; three new picks below. No spec changed. |
 | 2. Hip actuators | Hold until bench-tested | Logged; `docs/OPEN_FLAGS.md` E17. |
 | 3. Squat | Controller first | The heels-up squat mode is with the walking job (Craig told it). |
-| 4. Elbow | Upgrade to a stronger class | STS3250 class picked (`docs/ELBOW_UPGRADE_STUDY.md`): continuous margin 1.69-4.03 x (was 0.42-1.01), stall 1.13-1.93 x human-scaled (was 0.37-0.64), +39.0 g per robot in `bom/mass_gaps.py`. Rail, firmware map, sim key and BOM are follow-ups. |
+| 4. Elbow | Upgrade to a stronger class | STS3250 class picked (`docs/mechanical/ELBOW_UPGRADE_STUDY.md`): continuous margin 1.69-4.03 x (was 0.42-1.01), stall 1.13-1.93 x human-scaled (was 0.37-0.64), +39.0 g per robot in `bom/mass_gaps.py`. Rail, firmware map, sim key and BOM are follow-ups. |
 | 5. Reach bar | What the body reaches now | Basic bar per size in `sim/mujoco/baselines.py` `BASIC_REACH_BAR_M`: S 0.0875, HD-S 0.0871, M 0.0943, HD-M 0.0882, L 0.0937, HD 0.0887 m (the audit's static bound, 45° tilt rule); the human 0.424 m x k stays the later-tier goal. |
-| 6. Camera | Yes, at least 120° horizontal | Spec in `docs/HEAD_DESIGN.md` section 4; look radius with the spec camera 0.75 horizontal, 0.79 vertical (was 0.54 / 0.58). Part selection: for the fabricator. |
+| 6. Camera | Yes, at least 120° horizontal | Spec in `docs/mechanical/HEAD_DESIGN.md` section 4; look radius with the spec camera 0.75 horizontal, 0.79 vertical (was 0.54 / 0.58). Part selection: for the fabricator. |
 | 7. Head yaw ±80° | Not now, later | Later-phase list (`docs/OPEN_FLAGS.md` E13 already parks head ±80°; E19). |
 | 8. Hip reliefs HD-M / L | Hold | `docs/OPEN_FLAGS.md` E20. |
 | Foot (5:54 AM PT) | Hybrid skeletal foot: curved carbon leaf-spring keel, wide forefoot, passive windlass toe joint, inside an anchored silicone foot skin | Assumed by the ankle study (section 1b): push-off torque need unchanged, keel rollover lowers the walking dorsiflexion need but not the squat need. |

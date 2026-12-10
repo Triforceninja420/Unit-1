@@ -138,7 +138,7 @@ SPRING_PARAMS = None
 
 
 def thigh_spring(size):
-    """Thigh-mounted toe spring line (docs/TOE_TENDON_REDESIGN.md section 12, sim/toe_tendon_params.json, main 618e86b):
+    """Thigh-mounted toe spring line (docs/mechanical/TOE_TENDON_REDESIGN.md section 12, sim/toe_tendon_params.json, main 618e86b):
     forefoot insertion, toes off, line through the knee axis (rk = 0). Returns (ks N/m, x0 m, ra m)."""
     import json
     import os

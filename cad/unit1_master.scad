@@ -5,10 +5,10 @@
 // Render one variant:  openscad -D 'variant="M"' -D 'part="femur"' -o femur_M.stl unit1_master.scad
 // part: "femur" (default; the AK45-10 knee femur), "femur_xh540" (the old clevis femur), "hip_block", "shoulder_block".
 // AK45 KNEE APPLIED (Craig-approved 2026-12-09 11:37 PM PT): part "femur" is the AK45 knee block femur from
-// cad/ak45_knee_lib.scad (all knee parts and all six sizes: cad/ak45_knee.scad; docs/AK45_KNEE_BLOCK.md). The pocket and
+// cad/ak45_knee_lib.scad (all knee parts and all six sizes: cad/ak45_knee.scad; docs/mechanical/AK45_KNEE_BLOCK.md). The pocket and
 // clevis numbers below are the XH540-era femur, kept for "femur_xh540", the sim and the variant table until those switch.
 //
-// Variant table (docs/SCALE.md, "Size variants"):
+// Variant table (docs/overview/SCALE.md, "Size variants"):
 //   S  = base size, s = 1.00, 110 mm links, H ~449 mm (bottom of the locked 450-600 mm class)
 //   M  = s 1.15, H ~516 mm;  L = s 1.30, H ~584 mm
 //   HD = Heavy-Duty: L geometry (s 1.30) with spar walls x1.5, deeper bar and the 3/8 in knee pin.
@@ -21,7 +21,7 @@
 // body fits inside it with 3.4 mm of side play and 1.8 mm of end play and stands 3 mm prouder (44 vs 41 mm).
 // Needed: a fitted X540 pocket (34.5 x 59.5 mm) or an adapter plate, the X540-frame hole pattern (ROBOTIS
 // drawing not read) and the knee pivot bearing seat; not changed here because the pocket width sets
-// bone_width and the variant table in docs/SCALE.md (sim/variants.py), which must be re-run with it.
+// bone_width and the variant table in docs/overview/SCALE.md (sim/variants.py), which must be re-run with it.
 include <dxl_servos.scad>
 include <servo_cluster.scad>
 
@@ -48,7 +48,7 @@ V        = vrow(variant);
 s        = V[1];
 wall_k   = V[2];
 
-// base (S) numbers equal cad/femur_knee.scad (test/test_cad_consistency.py checks)
+// base (S) numbers equal cad/femur_knee.scad (test/mechanical/test_cad_consistency.py checks)
 base_link   = 110.0;
 base_wall   = 3.4;     // spar side wall beside the MX-64 pocket at S
 base_depth  = 22.0;

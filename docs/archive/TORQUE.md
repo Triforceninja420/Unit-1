@@ -2,7 +2,7 @@
 
 Design owned by Craig. Public kit. 2026-09-15.
 
-This file shows the math for hip load at 160 cm. It does not change locked numbers in `FRAME.md` or `../DESIGN.md`. It does not mix DittoBot latch or coil numbers into the hips.
+This file shows the math for hip load at 160 cm. It does not change locked numbers in `FRAME.md` or `docs/overview/DESIGN.md`. It does not mix DittoBot latch or coil numbers into the hips.
 
 ---
 

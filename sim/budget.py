@@ -1,10 +1,10 @@
-"""Unit-1 mass budget (base size), the single source for the sim. Mirrors docs/SYSTEMS_SPEC.md section 12.
+"""Unit-1 mass budget (base size), the single source for the sim. Mirrors docs/overview/SYSTEMS_SPEC.md section 12.
 
 All values in grams, (low, high). Estimates, not measurements; guess lines are labeled in the doc.
 """
 import math
 
-RESIN = 1.20          # g/cm3, Formlabs Tough 2000 (docs/SCALE.md)
+RESIN = 1.20          # g/cm3, Formlabs Tough 2000 (docs/overview/SCALE.md)
 AL = 2.70             # g/cm3, aluminum, handbook value
 STEEL = 7.85          # g/cm3, handbook value
 
@@ -27,7 +27,7 @@ PRINTED_CM3 = {"femur x2": 2 * 47.68, "tibia, upper arm, forearm x6 (= old femur
                "hip and shoulder blocks x4 (stacked layout)": 4 * 120.57, "toes x2 feet": 2 * 3.75, "fingers x2 hands": 2 * 27.26,
                "palms x2": 2 * 19.13, "forefeet x2": 2 * 10.78}
 
-HARNESS_CU_G = 817.79      # docs/SYSTEMS_SPEC.md section 11
+HARNESS_CU_G = 817.79      # docs/overview/SYSTEMS_SPEC.md section 11
 SKIN_G = (443.7, 788.9)    # 3.4 mm average Dragon Skin 10 at 0.45 / 0.60 m
 SPREADERS_G = (10 * 40.2 * 61.1 + 4 * 28.5 * 46.5 + 6 * 45.2 * 24.7) * 1.5 / 1000 * AL
 SNAP_G = 40 * (0.75 + math.pi / 4 * 1.0 ** 2 * 0.1 * STEEL)

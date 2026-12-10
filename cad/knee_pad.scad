@@ -1,9 +1,9 @@
 // Unit-1: AK45-10 knee flexion-stop pad (JAD-65, checklist item 45; seated-crouch end of the knee range). Units: mm.
 // A cast elastomer bumper in a pocket in the femur neck's back face, where the yoke's flat flexion face lands at the 140 deg
 // hard stop (cad/ak45_knee_lib.scad: soft 135 deg, hard 140 deg; the shared library is included unchanged). The rule is the one of
-// docs/JOINT_STOPS.md section 3.1: bumper (first pad contact) = soft + 2 deg = 137 deg, hard = soft + 5 deg = 140 deg, so the pad is
+// docs/mechanical/JOINT_STOPS.md section 3.1: bumper (first pad contact) = soft + 2 deg = 137 deg, hard = soft + 5 deg = 140 deg, so the pad is
 // proud of the rigid face by what the face-to-neck wedge opens in 3 deg, and at most 45 % compressed (rule: 50 %) when the face lands.
-// Numbers and checks: bom/knee_pad.py, docs/KNEE_PAD.md. All values are ESTIMATES from the drawn geometry; no tibia is drawn.
+// Numbers and checks: bom/knee_pad.py, docs/mechanical/KNEE_PAD.md. All values are ESTIMATES from the drawn geometry; no tibia is drawn.
 //
 // openscad --hardwarnings -D 'variant="HD-M"' -D 'part="femur"' -o femur_pad_HD-M.stl cad/knee_pad.scad
 // part: "femur" (the AK45 femur with the pad pocket and key holes), "pad" (the cast pad in place), "assembly" (femur, pad, yoke at

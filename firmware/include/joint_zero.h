@@ -1,12 +1,12 @@
 // Zero calibration, direction (left/right mirroring) and degree <-> count conversion for every servo of the 73-ID map
 // that is not a CAN knee (the knees keep their own zero in KneeAk45). One table, indexed by servo ID, stored as a
 // 300-byte blob with a CRC-16: a bad blob means "uncalibrated" and every conversion refuses (the legs and arms must not
-// move on guessed zeros; docs/BRINGUP_GUIDE.md section 8).
+// move on guessed zeros; docs/build/BRINGUP_GUIDE.md section 8).
 //
-// Convention: a command is a joint angle in degrees in the LEFT-side sim convention of docs/JOINT_STOPS.md section 3.4.
+// Convention: a command is a joint angle in degrees in the LEFT-side sim convention of docs/mechanical/JOINT_STOPS.md section 3.4.
 // counts = zero + dir * deg * 4096 / 360 for the Dynamixel (XM430, XM540, MX-64) and the Feetech STS (STS3032, STS3215,
-// STS3250), which all have 4096 counts per revolution (docs/pinout.md protocol locks). Direct drive: no gear ratio (the
-// ankle is the stock STS3250 in direct drive, docs/ANKLE_JOINT.md). `dir` is +1 or -1. The default dir follows
+// STS3250), which all have 4096 counts per revolution (docs/electrical/pinout.md protocol locks). Direct drive: no gear ratio (the
+// ankle is the stock STS3250 in direct drive, docs/mechanical/ANKLE_JOINT.md). `dir` is +1 or -1. The default dir follows
 // JOINT_STOPS.md ("the right side mirrors roll, yaw and deviation"): -1 for the right-side roll, yaw and deviation
 // joints, +1 otherwise. That default is a design rule, NOT a measurement: the builder checks the direction of every
 // joint at bring-up (BRINGUP_GUIDE.md section 8, bench B25) and overrides it with setDir().

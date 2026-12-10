@@ -1,7 +1,7 @@
 // AK45-10 V3.0 knee actuators over CAN: every constant of the knee module, with its source.
 // Source tags as in docs/BENCH_PROCEDURES.md: [doc] quoted from a named document, [derived] computed
 // from repo numbers, [none] no source: an estimate or a choice, to be fitted or confirmed on the bench
-// (B32). Design and decisions: docs/SYSTEMS_SPEC.md section 16 and firmware/NOTES.md.
+// (B32). Design and decisions: docs/overview/SYSTEMS_SPEC.md section 16 and firmware/NOTES.md.
 // Documents (all fetched 2026-12-09):
 //   PM  = AK Series Product Manual V3.2.0, https://www.cubemars.com/data/cms/202602/
 //         ak-series-prodcut-manual-v3-2-0-for-ak-3-0-robotic-actuator.pdf (sha256 ab1b62b9...20ea225)
@@ -18,8 +18,8 @@
 namespace KneeAk45Config {
     // ---- Bus and wiring ----
     constexpr uint32_t CAN_BITRATE      = 1000000;  // [doc] DRV 1.1 and PM 1.1: 1 Mbps
-    constexpr int      PIN_CAN_TX       = 13;       // Jade's call for Craig's review: free pin (docs/pinout.md)
-    constexpr int      PIN_CAN_RX       = 14;       // Jade's call for Craig's review: free pin (docs/pinout.md)
+    constexpr int      PIN_CAN_TX       = 13;       // Jade's call for Craig's review: free pin (docs/electrical/pinout.md)
+    constexpr int      PIN_CAN_RX       = 14;       // Jade's call for Craig's review: free pin (docs/electrical/pinout.md)
     constexpr uint8_t  CAN_ID_LEFT      = 4;        // Jade's call: same number as the old left knee servo ID
     constexpr uint8_t  CAN_ID_RIGHT     = 10;       // Jade's call: same number as the old right knee servo ID
     constexpr uint8_t  N_KNEES          = 2;
@@ -71,7 +71,7 @@ namespace KneeAk45Config {
     constexpr uint8_t  BUS_OFF_RECOVERIES = 1;   // [none] one TWAI recovery attempt, then CAN fault
     constexpr uint8_t  DISABLE_RETRIES   = 10;   // [none] disable frames per knee until the 0x77 answer
 
-    // ---- Controlled lowering (Craig 2026-12-09 10:57 PM PT; docs/GAIT_GAP_PROPOSAL.md section 14) ----
+    // ---- Controlled lowering (Craig 2026-12-09 10:57 PM PT; docs/mechanical/GAIT_GAP_PROPOSAL.md section 14) ----
     constexpr float    LOWER_RATE1_DPS   = 30.0f;   // stance to 90 deg
     constexpr float    LOWER_MID_DEG     = 90.0f;
     constexpr uint32_t LOWER_HOLD_MS     = 2000;    // hold at 90 deg
@@ -84,7 +84,7 @@ namespace KneeAk45Config {
 
     // ---- Lifted window at the end of the power-loss lowering (Craig 2026-12-10 12:23 AM PT: lift the heat
     //      throttle and the battery current-limit cap for the final part so the knee holds the profile to
-    //      135 deg; 12:42 AM PT: in every lowering except an operator-requested one). Bounds, Jade's call for Craig's review (docs/SYSTEMS_SPEC.md 16.7): ----
+    //      135 deg; 12:42 AM PT: in every lowering except an operator-requested one). Bounds, Jade's call for Craig's review (docs/overview/SYSTEMS_SPEC.md 16.7): ----
     constexpr float    LIFT_START_DEG    = 30.0f;   // profile setpoint at or past 30 deg knee flexion: the
                                                     // required torque first exceeds the 2.0 N*m floor at
                                                     // 32.75 deg at HD, the worst size (bom/ak45_study.py)
@@ -92,7 +92,7 @@ namespace KneeAk45Config {
     constexpr uint32_t LIFT_TIME_CAP_MS  = 10000;   // from entering the window: planned 8.5 s (30 -> 90 at
                                                     // 30 deg/s 2 s, 2 s hold, 90 -> 135 at 10 deg/s 4.5 s) + 1.5 s
 
-    // ---- Thermal model and thresholds (aligned 2026-12-10 with docs/KNEE_THERMAL.md, the two-exponential fit
+    // ---- Thermal model and thresholds (aligned 2026-12-10 with docs/thermal/KNEE_THERMAL.md, the two-exponential fit
     //      to CubeMars's AK45-10 V3.0 temperature-rise curves; every value is an estimate for the B32 / K1 fit) ----
     // Two signals per knee:
     //   NTC    = the driver-reported temperature (0x29 Data[6]); the quantity KNEE_THERMAL.md models.
@@ -131,18 +131,18 @@ namespace KneeAk45Config {
     constexpr float STAGE2_RELEASE_DEG     = 98.0f;   // [doc] section 15.4 sequence: reach 98 deg, hold, pulse
 
     // ---- Kill-switch and power-loss sense inputs (Jade's call for Craig's review; free pins in
-    //      docs/pinout.md). Fail-safe: HIGH = healthy, LOW = trip, internal pull-down, so a broken or
+    //      docs/electrical/pinout.md). Fail-safe: HIGH = healthy, LOW = trip, internal pull-down, so a broken or
     //      unplugged sense wire reads as a trip. The 3.3 V level shifting (optocoupler or divider) is for the
     //      fabricator. ----
     constexpr int      PIN_KILL_SENSE   = 15;   // main feed downstream of the hardware kill switch
     constexpr int      PIN_POWER_SENSE  = 21;   // battery bus present (pack side)
-    // Leg-branch cut output (docs/ELECTRONICS.md section 6; Jade's call for Craig's review): active HIGH, LOW = run, with an
+    // Leg-branch cut output (docs/electrical/ELECTRONICS.md section 6; Jade's call for Craig's review): active HIGH, LOW = run, with an
     // external 10 k pull-down so a reset or a dead MCU does not drop the legs. HIGH for 20 ms or more latches the leg
     // contactor K3 open; main.cpp drives it HIGH while KneeAk45::cutRequested() (state KNEE_CUT, latched).
     constexpr int      PIN_LEG_CUT      = 1;
     constexpr uint8_t  SENSE_DEBOUNCE_LOOPS = 3; // [none] 3 consecutive LOW reads (30 ms) = trip
 
-    // ---- Battery current-limit shedding (Craig-decided 2026-12-09 11:00 PM PT; docs/SYSTEMS_SPEC.md
+    // ---- Battery current-limit shedding (Craig-decided 2026-12-09 11:00 PM PT; docs/overview/SYSTEMS_SPEC.md
     //      section 11). Leg factors per shed level 0-3; legs never below 85 %. The 6S thresholds are being
     //      recomputed by the power job (JAD-49): the amp thresholds live with the limit code, not here. ----
     constexpr float SHED_LEG_FACTOR[4] = { 1.0f, 1.0f, 1.0f, 0.85f };

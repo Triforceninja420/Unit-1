@@ -1,13 +1,13 @@
 """Ankle redesign study, all six sizes (Craig 2026-12-10 5:42 AM PT, audit pick 1: "Open the design" - more ankle pitch torque
 and dorsiflexion past 20 deg). STUDY ONLY: no stop, actuator, CAD or mass-model value is changed by this file. The stock STS3250
-ankle and the 20 deg dorsiflexion stop stay the approved spec until Craig picks (docs/ANKLE_REDESIGN_STUDY.md section 6).
+ankle and the 20 deg dorsiflexion stop stay the approved spec until Craig picks (docs/mechanical/ANKLE_REDESIGN_STUDY.md section 6).
 
 Run:  python3 bom/ankle_redesign_study.py           print the tables
-      python3 bom/ankle_redesign_study.py --write   write docs/ANKLE_REDESIGN_STUDY.md and sim/audit/ankle_redesign_results.json
+      python3 bom/ankle_redesign_study.py --write   write docs/mechanical/ANKLE_REDESIGN_STUDY.md and sim/audit/ankle_redesign_results.json
       python3 bom/ankle_redesign_study.py --check   exit 1 if the doc is stale
 
-Every actuator figure comes from sim/mujoco/servos.py (manufacturer datasheets, URL on each entry) or docs/ANKLE_STAGE.md (the
-2.5:1 stage); the dorsiflexion geometry from bom/ankle_dorsi_stage.py and docs/ANKLE_JOINT.md section 13 (CAD bisection); the
+Every actuator figure comes from sim/mujoco/servos.py (manufacturer datasheets, URL on each entry) or docs/mechanical/ANKLE_STAGE.md (the
+2.5:1 stage); the dorsiflexion geometry from bom/ankle_dorsi_stage.py and docs/mechanical/ANKLE_JOINT.md section 13 (CAD bisection); the
 mass and centre of mass from bom/mass_gaps.py (complete design, high mass). Anything without a source is TBD. ESTIMATES throughout.
 """
 import json
@@ -23,7 +23,7 @@ import sim_mass as SM  # noqa: E402
 import ankle_joint as AJ  # noqa: E402
 from servos import SERVOS  # noqa: E402
 
-DOC = os.path.join(ROOT, "docs", "ANKLE_REDESIGN_STUDY.md")
+DOC = os.path.join(ROOT, "docs", "mechanical", "ANKLE_REDESIGN_STUDY.md")
 OUT = os.path.join(ROOT, "sim", "audit", "ankle_redesign_results.json")
 SIZES = ("S", "HD-S", "M", "HD-M", "L", "HD")
 H_MM = {"S": 449, "HD-S": 483, "M": 516, "HD-M": 550, "L": 584, "HD": 584}
@@ -32,7 +32,7 @@ CAP_KG = G.CAP_KG
 
 # MTP (toe) axis ahead of the ankle pitch axis, mm, and the sim (mid-mass) total, kg. Measured in the MuJoCo models built from
 # main (sim/mujoco/build_model.py --size X): xanchor(L_toe1).x - xanchor(L_ankle_pitch).x, and body_subtreemass[0].
-# The walking job's S figure (docs/WALKING_CONTROLLER.md, heel lift) is 12.72 kg x 9.81 x 0.0406 m = 5.07 N.m.
+# The walking job's S figure (docs/sim/WALKING_CONTROLLER.md, heel lift) is 12.72 kg x 9.81 x 0.0406 m = 5.07 N.m.
 MTP_DX_MM = {"S": 40.6, "HD-S": 43.7, "M": 46.6, "HD-M": 49.7, "L": 52.8, "HD": 52.8}
 SIM_MID_KG = {"S": 12.800, "HD-S": 14.306, "M": 13.952, "HD-M": 16.058, "L": 15.499, "HD": 16.771}
 
@@ -47,7 +47,7 @@ HUMAN_DORSI_CLINICAL_DEG = (10, 20)   # clinical dorsiflexion range, Brockett & 
 HUMAN_DORSI_URL = "https://pmc.ncbi.nlm.nih.gov/articles/PMC4994968/"
 MARGIN = 1.20                 # Jade's call for Craig's review: stall >= 1.2 x the single-support heel-rise torque (dynamics, supply sag)
 
-# Dorsiflexion geometry (bom/ankle_dorsi_stage.py and docs/ANKLE_JOINT.md section 13.1; CAD bisection, ESTIMATES)
+# Dorsiflexion geometry (bom/ankle_dorsi_stage.py and docs/mechanical/ANKLE_JOINT.md section 13.1; CAD bisection, ESTIMATES)
 DORSI_CLEAR = {"S": 33.0, "HD-S": 32.0, "M": 31.0, "HD-M": 30.5, "L": 29.5, "HD": 29.5}      # last clear as built, deg
 RIGID_OVER = 4.34                                                                             # rigid (crushed-bumper) stop above the contact stop, deg
 CROSSBAR_OK = {"S": 31.1, "HD-S": 30.2, "M": 29.4, "HD-M": 28.6, "L": 27.8, "HD": 27.8}     # crossbar keeps its 1.0 mm margin up to, deg
@@ -60,7 +60,7 @@ SQUAT_90_NEEDS = {"S": 31.5, "HD-S": 32.0, "M": 31.5, "HD-M": 32.5, "L": 31.5, "
 STS = SERVOS["STS3250"]
 # Foot skin (Jade's call for Craig's review, 2026-12-10 6:05 AM PT, from Craig's "thick enough to be like a person"): silicone thickness
 # matches human plantar soft tissue scaled by k = H / 1740: heel pad about 18 mm, forefoot and toe sole about 10 mm, top of the foot
-# about 3-5 mm (4 mm used). ESTIMATES (human values not re-sourced here). Density 1.07 g/cm3 (Dragon Skin 10, docs/COMPONENT_DATA.md).
+# about 3-5 mm (4 mm used). ESTIMATES (human values not re-sourced here). Density 1.07 g/cm3 (Dragon Skin 10, docs/parts/COMPONENT_DATA.md).
 SKIN_HUMAN_MM = dict(heel=18.0, forefoot=10.0, top=4.0)
 SKIN_RHO = 1.07e-3            # g/mm3
 HEEL_SHARE = 0.30             # rear share of the sole under the heel pad (ESTIMATE)
@@ -82,7 +82,7 @@ def foot_skin(n):
                 knee_inertia_kgm2=g / 1000.0 * (SHANK_MM[n] / 1000.0) ** 2)
 
 
-STAGE = dict(N=2.5, eta=0.95, mass_g=187.0)    # docs/ANKLE_STAGE.md section 2 (stage mass per servo ESTIMATE)
+STAGE = dict(N=2.5, eta=0.95, mass_g=187.0)    # docs/mechanical/ANKLE_STAGE.md section 2 (stage mass per servo ESTIMATE)
 
 
 def _opt(key, label, stall, cont, rpm, servo_g, extra_g, fit, source):
@@ -98,8 +98,8 @@ def options():
              "as drawn", "sim/mujoco/servos.py STS3250 (Feetech 12 V spec)"),
         _opt("stage", "B. 2.5:1 spur stage on the pitch STS3250 (roll stays direct)", STS["stall_nm"] * N * eta, STS["cont_nm"] * N * eta,
              STS["noload_rpm"] / N, STS["mass_g"], STAGE["mass_g"],
-             "fits no size as drawn (docs/ANKLE_JOINT.md 13.2: 99 mm envelope vs 61.2-68.4 mm foot, 1.4-4.1 mm below the sole, crossbar +2.2-2.3 mm); worst at S/HD-S/M",
-             "docs/ANKLE_STAGE.md section 2 (eta 0.95 ESTIMATE, 187 g per stage ESTIMATE)"),
+             "fits no size as drawn (docs/mechanical/ANKLE_JOINT.md 13.2: 99 mm envelope vs 61.2-68.4 mm foot, 1.4-4.1 mm below the sole, crossbar +2.2-2.3 mm); worst at S/HD-S/M",
+             "docs/mechanical/ANKLE_STAGE.md section 2 (eta 0.95 ESTIMATE, 187 g per stage ESTIMATE)"),
         _opt("xm540", "C. XM540-W270-T class direct on pitch", xm["stall_nm"], xm["cont_nm"], xm["noload_rpm"], xm["mass_g"], 0.0,
              "no CAD: 33.5 x 58.5 x 44 mm case vs 45.22 x 24.72 x 35 (STS3250); new fork and cradle at every size (TBD)",
              "sim/mujoco/servos.py XM540-W270-T (ROBOTIS e-Manual, 11.5 V interpolated; continuous = 20 % of stall ESTIMATE)"),
@@ -186,14 +186,14 @@ def render(R):
     stock = R["options"][0]["rows"]
     w("# ANKLE_REDESIGN_STUDY.md — more ankle pitch torque and dorsiflexion past 20°, all six sizes (study; generated by `python3 bom/ankle_redesign_study.py --write`)")
     w("")
-    w("Written 2026-12-10, about 6:20 AM PT (Jade), for Craig's 5:42 AM PT call on audit pick 1: \"Open the design\", assuming the hybrid foot of his 5:54 AM PT pick (section 1b). **Study only.** The stock STS3250 ankle, the 20° dorsiflexion stop and the per-size stage pick of `docs/WALKING_CONTROLLER.md` (geared only at HD) stay the approved spec; nothing in CAD, firmware, the sim or the mass model is changed here. The real choices are the numbered picks of section 6. Every number is an **ESTIMATE** unless a source is named. Data: `sim/audit/ankle_redesign_results.json`.")
+    w("Written 2026-12-10, about 6:20 AM PT (Jade), for Craig's 5:42 AM PT call on audit pick 1: \"Open the design\", assuming the hybrid foot of his 5:54 AM PT pick (section 1b). **Study only.** The stock STS3250 ankle, the 20° dorsiflexion stop and the per-size stage pick of `docs/sim/WALKING_CONTROLLER.md` (geared only at HD) stay the approved spec; nothing in CAD, firmware, the sim or the mass model is changed here. The real choices are the numbered picks of section 6. Every number is an **ESTIMATE** unless a source is named. Data: `sim/audit/ankle_redesign_results.json`.")
     w("")
-    w("**Status, 2026-12-10, about 7:30 AM PT: Craig chose at 6:31 AM PT.** A1 (a): the 2.5:1 stage on the pitch servo at all six sizes, roll direct (option B below; this reverses his 5:06 AM PT call that kept S, HD-S and M stock). A2 (a): HD at 1.17x against the 1.20 target accepted, with the stage efficiency bench-tested first (`docs/BENCH_PROCEDURES.md` B44). A3 (b): a 30° dorsiflexion hard stop with a 28° firmware soft limit at all sizes. Applied in `cad/ankle_joint.scad`, `firmware/include/joint_limits.h`, the mass model (+374 g per robot) and the BOM; the stage is reserved but not yet drawn into the joint (`docs/ANKLE_JOINT.md` section 14). The study text below is kept as written; its 20° figures are the reference it was written against.")
+    w("**Status, 2026-12-10, about 7:30 AM PT: Craig chose at 6:31 AM PT.** A1 (a): the 2.5:1 stage on the pitch servo at all six sizes, roll direct (option B below; this reverses his 5:06 AM PT call that kept S, HD-S and M stock). A2 (a): HD at 1.17x against the 1.20 target accepted, with the stage efficiency bench-tested first (`docs/BENCH_PROCEDURES.md` B44). A3 (b): a 30° dorsiflexion hard stop with a 28° firmware soft limit at all sizes. Applied in `cad/ankle_joint.scad`, `firmware/include/joint_limits.h`, the mass model (+374 g per robot) and the BOM; the stage is reserved but not yet drawn into the joint (`docs/mechanical/ANKLE_JOINT.md` section 14). The study text below is kept as written; its 20° figures are the reference it was written against.")
     w("")
     w("## 1. Targets")
     w("")
     w(f"- **Torque.** A single-support heel rise puts the whole robot over the toe (MTP) line, so the ankle pitch must hold M × g × (MTP ahead of the ankle axis). The walking job's S figure is 12.72 kg × 9.81 × 0.0406 m = 5.07 N·m against the 4.90 N·m STS3250 stall. This study uses the **complete-design high mass** (`bom/mass_gaps.py`, the real robot, not the sim's mid mass) and adds each option's own mass. Target (Jade's call for Craig's review): **stall ≥ {MARGIN:.2f} × the heel-rise torque**, for dynamics and supply sag. Information: a human's peak plantarflexion moment in walking is {HUMAN_PF_WALK_NM_KG} N·m/kg ([Winter, as cited]({HUMAN_PF_WALK_URL})); scaled to the robot that is 1.6 × M × k (k = H / 1740). The most demanding essential daily movement needs {HUMAN_PF_ESSENTIAL_NM_KG} N·m/kg ([Grimmer et al. 2020]({HUMAN_REQ_URL})).")
-    w(f"- **Dorsiflexion.** Past 20° toward the human 20–30°: AAOS 20°, clinical 10–20° and up to 30° of sagittal range used in walking ([Brockett & Chapman 2016]({HUMAN_DORSI_URL})); walking itself peaks at {HUMAN_DORSI_WALK_DEG[0]}–{HUMAN_DORSI_WALK_DEG[1]}° ([Frontiers 2024]({HUMAN_DORSI_WALK_URL})). A static squat to 90° of knee needs 31.5–32.5° (`docs/GEARED_ANKLE_STUDY.md` section 6).")
+    w(f"- **Dorsiflexion.** Past 20° toward the human 20–30°: AAOS 20°, clinical 10–20° and up to 30° of sagittal range used in walking ([Brockett & Chapman 2016]({HUMAN_DORSI_URL})); walking itself peaks at {HUMAN_DORSI_WALK_DEG[0]}–{HUMAN_DORSI_WALK_DEG[1]}° ([Frontiers 2024]({HUMAN_DORSI_WALK_URL})). A static squat to 90° of knee needs 31.5–32.5° (`docs/mechanical/GEARED_ANKLE_STUDY.md` section 6).")
     w("")
     w("## 1b. The foot this study assumes (Craig, 5:53 and 5:54 AM PT)")
     w("")
@@ -201,7 +201,7 @@ def render(R):
     w("")
     w("- **Push-off torque: the requirement stands.** The windlass stiffens the foot between the heel and the toe line at push-off, so the foot acts as a rigid lever about the MTP line and the whole heel-rise moment M × g × (MTP ahead of the ankle) passes through the ankle pitch. The cable tension is internal to the foot and adds no ankle torque of its own; the toes are dorsiflexed by the body rolling over them, which the ankle drives. The MTP offsets below are the sim model's; the wide forefoot may move the toe line once the foot is drawn (TBD), and the torque scales with it.")
     w("- **Keel rollover: less dorsiflexion in walking.** A curved keel lets the shank roll forward over a moving contact point, so late-stance ankle dorsiflexion is lower than with a flat plate by about the keel's rollover angle (TBD until the keel radius is drawn). That eases the walking need (human walking peaks at 13.9–15.0°), not the squat: a heels-down squat sits on the flat of the heel, so the 31.5–32.5° static need for a 90° squat is unchanged.")
-    w("- **Foot skin (Jade's call for Craig's review, from Craig's \"thick enough to be like a person\").** Silicone thickness matches human plantar soft tissue scaled by k = H / 1740: heel pad about 18 mm, forefoot and toe sole about 10 mm, top of the foot about 3-5 mm (4 mm used); density 1.07 g/cm³ (Dragon Skin 10, `docs/COMPONENT_DATA.md`). Sole area from the sim foot (length × width, 30 % under the heel pad, ESTIMATE); top and sides from the foot outline and the ankle height. It may overlap the body skin line of the budget, which has no separate foot share; it is added here (conservative).")
+    w("- **Foot skin (Jade's call for Craig's review, from Craig's \"thick enough to be like a person\").** Silicone thickness matches human plantar soft tissue scaled by k = H / 1740: heel pad about 18 mm, forefoot and toe sole about 10 mm, top of the foot about 3-5 mm (4 mm used); density 1.07 g/cm³ (Dragon Skin 10, `docs/parts/COMPONENT_DATA.md`). Sole area from the sim foot (length × width, 30 % under the heel pad, ESTIMATE); top and sides from the foot outline and the ankle height. It may overlap the body skin line of the budget, which has no separate foot share; it is added here (conservative).")
     w("")
     w("| Foot skin, per foot | " + " | ".join(SIZES) + " |")
     w("| :--- | " + " | ".join("---:" for _ in SIZES) + " |")
@@ -261,9 +261,9 @@ def render(R):
         w(f"|  | complete high mass, kg (margin to 27.2) | " + " | ".join(f"{f(r['mass_high_kg'])} ({f(r['cap_margin_kg'])})" for r in o["rows"]) + " |")
         w(f"|  | CoM shift from the ankle axis, x / z mm | " + " | ".join(f"{r['com_dx_mm']:+.2f} / {r['com_dz_mm']:+.1f}" for r in o["rows"]) + " |")
     w("")
-    w("Reading: **B (the 2.5:1 stage) meets the target at S through L** (1.25–1.87×) and misses it only at HD (1.17×), where it still clears the heel rise itself. **C (XM540 class)** lifts the heel at every size but meets the target only at S, HD-S and M (1.04–1.15× at HD-M, L, HD), and needs an ankle drawn from scratch. D never lifts the heel; E and F lift it only at S (1.11, 1.12×). The mass is not a constraint: the heaviest case (B at HD) leaves about 8 kg under the cap. Both B and C lower the CoM by a few mm (mass added at the foot), which helps standing balance but adds swing inertia (B: ×2.15–2.50 at the knee for both stages, `docs/ANKLE_JOINT.md` 13.2; pitch-only is about half the added mass).")
+    w("Reading: **B (the 2.5:1 stage) meets the target at S through L** (1.25–1.87×) and misses it only at HD (1.17×), where it still clears the heel rise itself. **C (XM540 class)** lifts the heel at every size but meets the target only at S, HD-S and M (1.04–1.15× at HD-M, L, HD), and needs an ankle drawn from scratch. D never lifts the heel; E and F lift it only at S (1.11, 1.12×). The mass is not a constraint: the heaviest case (B at HD) leaves about 8 kg under the cap. Both B and C lower the CoM by a few mm (mass added at the foot), which helps standing balance but adds swing inertia (B: ×2.15–2.50 at the knee for both stages, `docs/mechanical/ANKLE_JOINT.md` 13.2; pitch-only is about half the added mass).")
     w("")
-    w("Speed: B and C both drop the ankle's no-load speed to about 175–180 °/s from 450 °/s. The walking job already ran the geared ankle at HD: it walked faster than stock (0.131 against 0.049 m/s, `docs/WALKING_CONTROLLER.md`), so the speed loss did not limit the slow walk there. The walk speed need at the other sizes is TBD until a geared run exists there.")
+    w("Speed: B and C both drop the ankle's no-load speed to about 175–180 °/s from 450 °/s. The walking job already ran the geared ankle at HD: it walked faster than stock (0.131 against 0.049 m/s, `docs/sim/WALKING_CONTROLLER.md`), so the speed loss did not limit the slow walk there. The walk speed need at the other sizes is TBD until a geared run exists there.")
     w("")
     w("## 4. Option G: stock servo plus a parallel push-off spring")
     w("")
@@ -276,11 +276,11 @@ def render(R):
     w("| Spring torque at a 30° stop, N·m (motor stall 4.90) | " + " | ".join(f(r["spring_nm_at_stop"]) for r in R["spring"]) + " |")
     w("| Motor can hold the 30° stop against it | " + " | ".join("yes" if r["motor_holds_stop"] else "no" for r in R["spring"]) + " |")
     w("")
-    w("**G does not work alone:** the spring torque falls to zero as the heel rises (the ankle plantarflexes back through 0°), exactly when the push-off needs it, and a spring stiff enough for heel-off overpowers the motor at a deeper dorsiflexion stop at every size. It would need a clutch or latch (parts TBD, not in the repo data). The existing toe spring adds only 7.5 mN·m of plantar moment per degree (`docs/ANKLE_JOINT.md` 13.1). Spring part selection would be for the fabricator.")
+    w("**G does not work alone:** the spring torque falls to zero as the heel rises (the ankle plantarflexes back through 0°), exactly when the push-off needs it, and a spring stiff enough for heel-off overpowers the motor at a deeper dorsiflexion stop at every size. It would need a clutch or latch (parts TBD, not in the repo data). The existing toe spring adds only 7.5 mN·m of plantar moment per degree (`docs/mechanical/ANKLE_JOINT.md` 13.1). Spring part selection would be for the fabricator.")
     w("")
     w("## 5. Dorsiflexion past 20°")
     w("")
-    w("From the CAD bisection of `docs/ANKLE_JOINT.md` section 13.1 (relieved medial arm, as built): the last clear angle is S 33.0, HD-S 32.0, M 31.0, HD-M 30.5, L 29.5, HD 29.5°; the rigid (crushed-bumper) stop sits 4.34° past the contact stop; with the crossbar raised by the `p_corner` rule nothing touches up to 69.5°.")
+    w("From the CAD bisection of `docs/mechanical/ANKLE_JOINT.md` section 13.1 (relieved medial arm, as built): the last clear angle is S 33.0, HD-S 32.0, M 31.0, HD-M 30.5, L 29.5, HD 29.5°; the rigid (crushed-bumper) stop sits 4.34° past the contact stop; with the crossbar raised by the `p_corner` rule nothing touches up to 69.5°.")
     w("")
     w("| Contact stop (soft limit 2° inside) | Rigid stop | Toe spring force at the stop (72 N design) | Rigid stop clear as built | Crossbar must rise | P plate top rise | Deepest static squat, knee ° | 90° squat reached |")
     w("| :--- | ---: | ---: | :--- | :--- | :--- | :--- | :--- |")
@@ -300,7 +300,7 @@ def render(R):
     w("")
     w("## 6. Picks for Craig (design choices; recommendation in [brackets])")
     w("")
-    w("1. **Ankle pitch torque.** (a) 2.5:1 stage on the pitch servo at all six sizes, roll stays direct (option B; reverses the 5:06 AM PT call that kept the stage off at S, HD-S and M, so the foot and sole are redrawn to take the stage envelope); (b) XM540-W270-T class direct on pitch at all sizes (option C; lighter, +181 g per robot against +374 g, but less margin and an ankle drawn from scratch); (c) stage at HD-M, L and HD only and keep the stock ankle at S, HD-S and M (the small sizes stay unable to heel-rise in single support); (d) keep the stock ankle and accept a lower slow-walk bar. **[(a) the 2.5:1 stage on pitch at all six sizes; the controller job retunes the ankle gains (×5.94 joint stiffness at the same register gain, `docs/ANKLE_STAGE.md`).]**")
+    w("1. **Ankle pitch torque.** (a) 2.5:1 stage on the pitch servo at all six sizes, roll stays direct (option B; reverses the 5:06 AM PT call that kept the stage off at S, HD-S and M, so the foot and sole are redrawn to take the stage envelope); (b) XM540-W270-T class direct on pitch at all sizes (option C; lighter, +181 g per robot against +374 g, but less margin and an ankle drawn from scratch); (c) stage at HD-M, L and HD only and keep the stock ankle at S, HD-S and M (the small sizes stay unable to heel-rise in single support); (d) keep the stock ankle and accept a lower slow-walk bar. **[(a) the 2.5:1 stage on pitch at all six sizes; the controller job retunes the ankle gains (×5.94 joint stiffness at the same register gain, `docs/mechanical/ANKLE_STAGE.md`).]**")
     w("2. **Margin at HD.** With option B the HD stall is 1.17 × the heel rise at the high mass (target 1.20; about 1.34 × at the sim mid mass without the stage mass). (a) Accept it (the heel rise itself is met); (b) a higher stage ratio at HD (gears not in the repo data: TBD). **[(a) accept, and bench A1 measures the real stage efficiency before anything changes.]**")
     w("3. **Dorsiflexion stop.** (a) 25° (plate top only; with the keel's rollover this likely covers walking); (b) 30° (plate top +3.25 mm, crossbar follows +0.0–1.3 mm); (c) 32.5° for a static 90° squat. The keel lowers the walking need but not the squat need, so the stop is set by the squat. **[(b) 30° contact stop, 28° soft limit, at all six sizes.]**")
     w("")
@@ -308,7 +308,7 @@ def render(R):
     w("")
     w("## 7. For the fabricator (not Craig's items)")
     w("")
-    w("- Stage parts (pinion, output gear, plates, tie posts, bearings) and their prices as in `docs/ANKLE_STAGE.md` sections 5 and 9, if pick 1(a) is taken; bench A1 (stage efficiency) and A-J3 (horn radial load).")
+    w("- Stage parts (pinion, output gear, plates, tie posts, bearings) and their prices as in `docs/mechanical/ANKLE_STAGE.md` sections 5 and 9, if pick 1(a) is taken; bench A1 (stage efficiency) and A-J3 (horn radial load).")
     w("- If option C is chosen instead: the servo horn and idler drawings for the new case.")
     w("- If a push-off spring is ever revisited: spring part selection (none is specified here).")
     w("- The hybrid foot (Craig 5:54 AM PT): keel material and layup, the windlass plantar cable part, and the skin anchors' hardware.")

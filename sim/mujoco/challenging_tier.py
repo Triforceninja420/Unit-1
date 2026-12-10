@@ -31,7 +31,7 @@ import human_reference_values as HR  # noqa: E402
 
 def gate_open():
     """True when fewer than 3 Basic movements fail (basic_verdicts.json written by basic_report.py)."""
-    p = os.path.join(HERE, "basic_verdicts.json")
+    p = os.path.join(HERE, "results", "basic_verdicts.json")
     if not os.path.exists(p):
         return False, "no basic_verdicts.json: run basic_tier.py and basic_report.py first"
     fails = json.load(open(p))["fails"]
@@ -101,7 +101,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", default="M")
     ap.add_argument("--mass-case", default="mid")
-    ap.add_argument("--out", default=os.path.join(HERE, "challenging_results.json"))
+    ap.add_argument("--out", default=os.path.join(HERE, "results", "challenging_results.json"))
     ap.add_argument("--override-gate", action="store_true")
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()

@@ -108,7 +108,7 @@ def human_equiv(v, H_mm):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sizes", default=",".join(SIZES))
-    ap.add_argument("--out", default=os.path.join(HERE, "walk_study"))
+    ap.add_argument("--out", default=os.path.join(HERE, "results", "walk_study"))
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--from-json", action="store_true", help="re-summarize the saved grid and validation runs (no simulation)")
     a = ap.parse_args()

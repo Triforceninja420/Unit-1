@@ -2,9 +2,9 @@
 Picks the class from the actuators already in the repo's component data (sim/mujoco/servos.py, manufacturer datasheets) so the
 elbow holds its own forearm continuously with margin, and reports the human-torque fraction, the payload, the shoulder knock-on,
 and the mass and centre-of-mass change. The arm statics (own-forearm torque, lever, shoulder) are the whole-body audit's MuJoCo
-statics (sim/audit/upper_body_results.json, docs/BODY_AUDIT.md Part 1). ESTIMATES; Dynamixel continuous = 20 % of stall (ESTIMATE).
+statics (sim/audit/upper_body_results.json, docs/sim/BODY_AUDIT.md Part 1). ESTIMATES; Dynamixel continuous = 20 % of stall (ESTIMATE).
 
-Run:  python3 bom/elbow_upgrade_study.py [--write | --check]   (docs/ELBOW_UPGRADE_STUDY.md, sim/audit/elbow_upgrade_results.json)
+Run:  python3 bom/elbow_upgrade_study.py [--write | --check]   (docs/mechanical/ELBOW_UPGRADE_STUDY.md, sim/audit/elbow_upgrade_results.json)
 """
 import json
 import os
@@ -16,7 +16,7 @@ sys.path[:0] = [HERE, os.path.join(ROOT, "sim"), os.path.join(ROOT, "sim", "mujo
 import mass_gaps as G  # noqa: E402
 from servos import SERVOS  # noqa: E402
 
-DOC = os.path.join(ROOT, "docs", "ELBOW_UPGRADE_STUDY.md")
+DOC = os.path.join(ROOT, "docs", "mechanical", "ELBOW_UPGRADE_STUDY.md")
 OUT = os.path.join(ROOT, "sim", "audit", "elbow_upgrade_results.json")
 UB = os.path.join(ROOT, "sim", "audit", "upper_body_results.json")
 SIZES = ("S", "HD-S", "M", "HD-M", "L", "HD")
@@ -24,7 +24,7 @@ GRAV = 9.81
 MARGIN = 1.5            # Jade's call for Craig's review: continuous rating >= 1.5 x the own-forearm hold (forearm horizontal)
 ANKLE_H_MM = {"S": 17.97, "HD-S": 19.49, "M": 20.48, "HD-M": 22.0, "L": 23.52, "HD": 23.52}   # sim/mujoco/unit1_<size>.meta.json ankle_height_mm
 CANDIDATES = (          # (key, rail, fit note)
-    ("STS3215", "6 V", "current part (Craig-approved t327u, docs/SYSTEMS_SPEC.md section 10)"),
+    ("STS3215", "6 V", "current part (Craig-approved t327u, docs/overview/SYSTEMS_SPEC.md section 10)"),
     ("STS3250", "12 V", "same case as the STS3215 (45.22 x 24.72 x 35 vs 45.2 x 24.7 x 35 mm): the drawn elbow pocket fits; double shaft"),
     ("XM430-W350-T", "12 V", "different case (28.5 x 46.5 x 34 mm): upper-arm pocket redrawn"),
     ("MX-64AT", "12 V", "different case (40.2 x 61.1 x 41 mm): upper-arm pocket redrawn"),
@@ -126,7 +126,7 @@ def render(R):
     w("")
     w("**The STS3250 is the clear pick.** It is the only candidate that fits the drawn elbow pocket (the same Feetech case as the STS3215), it holds the forearm continuously with 1.69–4.03 × margin at every size (the STS3215 held it at 0.42–1.01 ×), and its stall reaches **1.13–1.93 × the human-scaled elbow torque** (was 0.37–0.64). It costs **+39.0 g per robot** (+19.5 g per elbow) and moves the CoM by a fraction of a millimetre. The XM430-W350-T is weaker and heavier; the MX-64AT and XM540 are stronger at stall but 80–110 g heavier per elbow and need a new upper-arm pocket. The shoulder's own-arm hold rises by about 0.02 N·m (+0.02 of its continuous rating at every size); the shoulder is a separate audit issue (pick 2, hold until bench-tested).")
     w("")
-    w("**Applied (Jade's call for Craig's review, logged in `docs/DECISIONS.md`):** the +39.0 g is a line of the mass-gap layer (`bom/mass_gaps.py`, `docs/MASS_GAPS.md`), the layer that carries decided items not yet in `final()`, so running sims keep their mass. **Not changed here, follow-ups for their owners:** the rail (the STS3250 is a 12 V part on a 6 V arm branch: the elbows move to a 12 V STS line, +2 × 4.2 A stall on the 12 V branch and −2 × 2.5 A on the 6 V arm branch, `docs/SYSTEMS_SPEC.md` sections 10 and 11), the firmware servo map (`firmware/include/servo_map.h` IDs 57 and 64: `MODEL_STS3215` on `LINE_STS_B`), the sim model's elbow servo key (`sim/mujoco/build_model.py`, at the next model rebuild by the sim owner), and the BOM row (`bom/build_bom.py`).")
+    w("**Applied (Jade's call for Craig's review, logged in `docs/DECISIONS.md`):** the +39.0 g is a line of the mass-gap layer (`bom/mass_gaps.py`, `docs/parts/MASS_GAPS.md`), the layer that carries decided items not yet in `final()`, so running sims keep their mass. **Not changed here, follow-ups for their owners:** the rail (the STS3250 is a 12 V part on a 6 V arm branch: the elbows move to a 12 V STS line, +2 × 4.2 A stall on the 12 V branch and −2 × 2.5 A on the 6 V arm branch, `docs/overview/SYSTEMS_SPEC.md` sections 10 and 11), the firmware servo map (`firmware/include/servo_map.h` IDs 57 and 64: `MODEL_STS3215` on `LINE_STS_B`), the sim model's elbow servo key (`sim/mujoco/build_model.py`, at the next model rebuild by the sim owner), and the BOM row (`bom/build_bom.py`).")
     w("")
     w("## 4. For the fabricator (not Craig's items)")
     w("")

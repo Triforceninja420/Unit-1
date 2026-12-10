@@ -15,7 +15,7 @@
 //   4.3.1 upload frames: 0x29 status (int16 position x 0.1 deg, int16 speed x 10 ERPM, int16 current
 //         x 0.01 A, int8 temperature in deg C, uint8 error code), 0x2A optional int32 position
 //         (x 0.01 deg), 0x2C start frame (FA FB FC FD). Output speed = ERPM / pole pairs / ratio.
-//   4.4.1 CAN command examples (used as the unit-test vectors in test/test_knee_ak45.py).
+//   4.4.1 CAN command examples (used as the unit-test vectors in test/firmware/test_knee_ak45.py).
 // Byte order: big-endian (high byte first), as in every table of section 4.
 #pragma once
 #include <stdint.h>

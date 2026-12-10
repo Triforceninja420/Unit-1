@@ -1,5 +1,5 @@
 // Unit-1: AK45-10 V3.0 knee block parts, all six sizes (geometry and sources: cad/ak45_knee_lib.scad; numbers:
-// sim/ak45_knee.py, docs/AK45_KNEE_BLOCK.md). Units: mm. Knee frame: x = knee axis (+ lateral), y distal, z front.
+// sim/ak45_knee.py, docs/mechanical/AK45_KNEE_BLOCK.md). Units: mm. Knee frame: x = knee axis (+ lateral), y distal, z front.
 //
 // openscad --hardwarnings -D 'variant="HD-M"' -D 'part="femur"' -o femur_HD-M.stl cad/ak45_knee.scad
 // part: "femur" (printed femur: bar, neck, motor cup, extension stop lug), "plate" (6061 floor plate with the drum-2 hub),

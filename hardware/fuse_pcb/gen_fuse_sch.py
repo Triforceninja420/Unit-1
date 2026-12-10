@@ -12,7 +12,7 @@ FP_S = "Unit1:Stud_M4"
 def input_sch():
     s = Sch("Unit-1 input fuse board: 15 mini-blade positions (13 converter inputs + 2 AK45-10 knee feeds)", "A2")
     s.text("Input fuse board, rear electronics pod. Two bar-fed positive buses: LEG_BUS (leg-group EV100 output, 7 positions) and NONLEG_BUS (non-leg-group EV100 output, 8 positions).", 20, 15)
-    s.text("Returns go to the main negative bus bar (not on this board). Fuse values unchanged from docs/SYSTEMS_SPEC.md section 11 and docs/POWER_6S.md section 4.", 20, 20)
+    s.text("Returns go to the main negative bus bar (not on this board). Fuse values unchanged from docs/overview/SYSTEMS_SPEC.md section 11 and docs/electrical/POWER_6S.md section 4.", 20, 20)
     x0, dx = 30.48, 33.02
     ybar = 40
     yfuse = 60
@@ -41,7 +41,7 @@ def input_sch():
 def output_sch():
     s = Sch("Unit-1 output fuse board: 17 mini-blade positions, one isolated feed per circuit", "A2")
     s.text("Output fuse board, rear electronics pod. Each circuit has its own converter-side stud (top) and load-side stud (bottom); no output circuit shares copper with another.", 20, 15)
-    s.text("The 6 V toes + arm branches: F_OUT10/11 (15 A) then sub-fuses F_OUT12/13 and F_OUT14/15 (7.5 A) to toes and to arm, as in docs/SYSTEMS_SPEC.md section 11.", 20, 20)
+    s.text("The 6 V toes + arm branches: F_OUT10/11 (15 A) then sub-fuses F_OUT12/13 and F_OUT14/15 (7.5 A) to toes and to arm, as in docs/overview/SYSTEMS_SPEC.md section 11.", 20, 20)
     x0, dx = 30.48, 30.48
     for i, p in enumerate(OUTPUTS):
         ref, grp, desc, fuse, wire, bound = p

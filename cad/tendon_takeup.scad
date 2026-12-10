@@ -1,4 +1,4 @@
-// Unit-1: tendon take-up spring carrier (docs/SIM_RESULTS.md section 5; Craig-approved t331u). Units: mm.
+// Unit-1: tendon take-up spring carrier (docs/sim/SIM_RESULTS.md section 5; Craig-approved t331u). Units: mm.
 // One per closed tendon loop (40: 15 per hand, 5 per foot), in series with the loop at the spool end, in the
 // torso pack (hands) or on the shin (toes). A slider on a compression-free tension spring travels in a slotted
 // housing: the line ties to the slider's cross-hole, the spring's far end hooks the housing end post.

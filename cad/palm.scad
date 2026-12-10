@@ -4,9 +4,9 @@
 // Mounts the four finger MCP stacks (cad/finger_joint.scad) and the thumb CMC
 // (the thumb metacarpal there), and routes every tendon sheath from the wrist face
 // to its joint. Servos are NOT in the hand or forearm: they are the 30-servo
-// STS3032 pack in the torso (docs/SCALE.md). Each joint is a closed tendon loop,
+// STS3032 pack in the torso (docs/overview/SCALE.md). Each joint is a closed tendon loop,
 // two lines per joint, each line in a PTFE Bowden sheath, generic 1 mm ID x 2 mm
-// OD (docs/SCALE.md). Sheaths end in a seat at the wrist face; bare 0.8 mm lines
+// OD (docs/overview/SCALE.md). Sheaths end in a seat at the wrist face; bare 0.8 mm lines
 // continue in the channels below to the finger channels.
 //   4 fingers x 3 joints x 2 lines = 24 lines, thumb 3 joints x 2 = 6, total 30
 //   sheaths per hand (= 15 joint loops).
@@ -18,12 +18,12 @@
 // finger so a line runs straight into the finger.
 //
 // Constants shared with finger_joint.scad are repeated here (OpenSCAD cannot
-// import variables without also rendering the other file). test/test_cad_consistency.py
+// import variables without also rendering the other file). test/mechanical/test_cad_consistency.py
 // fails CI if they drift apart.
 //
 // NOT DRAWN: the wrist joint, forearm interface and thumb opposition. The wrist
 // face is a flat interface. The thumb CMC axis is parallel to the finger axes
-// (V1 actuates one CMC axis, docs/SCALE.md), so this hand cannot oppose.
+// (V1 actuates one CMC axis, docs/overview/SCALE.md), so this hand cannot oppose.
 
 $fn = 48;
 

@@ -2,9 +2,9 @@
 // cad/ak45_knee_lib.scad (all six sizes; femur, floor plate, yoke, tube, drums; the femur also renders from cad/femur_knee.scad
 // and cad/unit1_master.scad). Same block depths as this sketch (S 60.3, HD-S 64.47, M 61.32, HD-M 66.0, L 62.34, HD 66.76 mm),
 // same 0.5 x bar-depth drums and 19 mm stage-2 stack; it differs in layout (motor MEDIAL, drums lateral, a two-cheek yoke) and
-// has the hard stops. This file is kept only because bom/ak45_study.py and docs/AK45_DEEP_KNEE_PROPOSAL.md report its renders.
+// has the hard stops. This file is kept only because bom/ak45_study.py and docs/mechanical/AK45_DEEP_KNEE_PROPOSAL.md report its renders.
 // Unit-1: knee block for the CubeMars AK45-10 V3.0 KV75 knee actuator (DESIGN STUDY / adoption candidate).
-// docs/AK45_DEEP_KNEE_PROPOSAL.md. Craig approved the AK45-10 for the knees at all six sizes on 2026-12-09 11:37 PM PT,
+// docs/mechanical/AK45_DEEP_KNEE_PROPOSAL.md. Craig approved the AK45-10 for the knees at all six sizes on 2026-12-09 11:37 PM PT,
 // pending the fit, mass and thermal checks of that document. THIS FILE DOES NOT CHANGE THE ADOPTED DESIGN: the VARIANTS table in
 // cad/unit1_master.scad, cad/femur_knee.scad, cad/knee_assist.scad and the BOM still describe the XH540-W150-T knee. Units: mm.
 //
@@ -32,7 +32,7 @@ $fn = 72;
 // [name, s, wall_k, pin_od, pin_id, height_mm, stage-2 drum present, notch: bar end above the axis in the plate and drum slabs (mm)]
 // The notch is the smallest bar end that lets a full-depth tibia section swing from the plate edge (21.5 mm) to 140 deg (ROM 135 + 5),
 // from the repo hinge sweep (sim/unit1_sim.py hinge_contact_angle) in bom/ak45_study.py.
-// S, M, L, HD as cad/unit1_master.scad; HD-S and HD-M are the size-ladder PROPOSAL rows (docs/SIZE_LADDER_PROPOSAL.md), not in VARIANTS.
+// S, M, L, HD as cad/unit1_master.scad; HD-S and HD-M are the size-ladder PROPOSAL rows (docs/overview/SIZE_LADDER_PROPOSAL.md), not in VARIANTS.
 AKV = [
     ["S",    1.000, 1.0, 7.9375, 4.6355, 449, false, 31.0],
     ["HD-S", 1.075, 1.5, 9.525,  6.223,  483, true,  37.0],
@@ -92,7 +92,7 @@ x_med    = x_arm0 + arm;                 // medial face of the block
 r_cup    = m_bore / 2 + cup_w;           // outer radius of the actuator cup
 block_d  = 2 * r_cup;                    // front-to-back depth of the knee block
 
-// --- stage-1 drum, re-sized (docs/AK45_DEEP_KNEE_PROPOSAL.md section 5): radius 0.5 x bar depth, cord on the femur front face ---
+// --- stage-1 drum, re-sized (docs/mechanical/AK45_DEEP_KNEE_PROPOSAL.md section 5): radius 0.5 x bar depth, cord on the femur front face ---
 r_drum1  = 0.5 * bone_depth;
 drum_t   = 6.0;
 r_boss   = max(pin_od / 2 + 4.0, 8.0 * s);          // medial arm boss around the stub axle

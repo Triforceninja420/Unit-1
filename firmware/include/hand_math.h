@@ -1,7 +1,7 @@
 // Hand motion math: minimum-jerk (quintic) trajectories, speed-limited durations and the
 // finger-synergy timing (proximal-to-distal lag, staggered finger closing).
-// Header-only, no Arduino dependency, no heap, C++11. Tested on the host (test/test_hand.py).
-// Design and sources: docs/HANDS.md.
+// Header-only, no Arduino dependency, no heap, C++11. Tested on the host (test/firmware/test_hand.py).
+// Design and sources: docs/mechanical/HANDS.md.
 #pragma once
 #include <math.h>
 #include <stdint.h>
@@ -133,7 +133,7 @@ inline float maxDelayFrac(const SynergyParams &s, uint16_t mask, bool closing) {
 // all forearm and shoulder postures, Tables 3 to 7): index MCP/PIP/DIP 28/30/11, middle 33/32/12,
 // ring 25/36/10, little 31/39/13, thumb CMC/MCP/IP 47/39/11. The thumb CMC angle uses that
 // study's marker convention, not the AAOS one of cad/finger_joint.scad, and exceeds the 15 deg CMC
-// range, so it is clamped (flagged in docs/HANDS.md).
+// range, so it is clamped (flagged in docs/mechanical/HANDS.md).
 constexpr float REST_POSE_DEG[HandConfig::NUM_JOINTS] = {
     28.0f, 30.0f, 11.0f,
     33.0f, 32.0f, 12.0f,

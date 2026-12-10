@@ -1,8 +1,8 @@
-"""Ankle dorsiflexion headroom beyond the 20 deg stop and the 2.5:1 stage keep-out (docs/ANKLE_JOINT.md section 13).
+"""Ankle dorsiflexion headroom beyond the 20 deg stop and the 2.5:1 stage keep-out (docs/mechanical/ANKLE_JOINT.md section 13).
 Run: python3 bom/ankle_dorsi_stage.py
 
 CAD-measured figures (cad/ankle_joint.scad, OpenSCAD 2021.01, bisection at 0.5 deg) are typed in below with the command that
-reproduces them; everything derived from them is computed here. Mass and inertia are ESTIMATES (docs/ANKLE_STAGE.md stage mass,
+reproduces them; everything derived from them is computed here. Mass and inertia are ESTIMATES (docs/mechanical/ANKLE_STAGE.md stage mass,
 point masses at the servo axes). The stop is NOT changed by anything in this file: dorsi_deg stays 20.
 """
 import math
@@ -13,7 +13,7 @@ _A = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "an
 VARIANTS, ORDER, layout, mass, com = _A["VARIANTS"], _A["ORDER"], _A["layout"], _A["mass"], _A["com"]
 SV_LONG, SV_HALF, R_SP, PIN_D, BUMP_T = _A["SV_LONG"], _A["SV_HALF"], _A["R_SP"], _A["PIN_D"], _A["BUMP_T"]
 # This study was measured against the 20 deg stop and its crossbar height. The drawn stop is now 30 deg (Craig 2026-12-10 6:31 AM PT,
-# ankle pick A3; cad/ankle_joint.scad dorsi_deg, docs/ANKLE_JOINT.md section 14), so the study keeps its own 20 deg reference.
+# ankle pick A3; cad/ankle_joint.scad dorsi_deg, docs/mechanical/ANKLE_JOINT.md section 14), so the study keeps its own 20 deg reference.
 DORSI = 20.0
 
 
@@ -39,7 +39,7 @@ RELIEF_G = {"S": -0.19, "HD-S": -0.21, "M": -0.19, "HD-M": -0.22, "L": -0.20, "H
 MARGIN_DEG = 1.0          # margin under the last clear angle if the bumper-crushed (rigid) stop may reach the keep-out
 WALL_MIN = 1.0            # mm, least stop-pocket end wall kept in the P plate
 R_OUT = R_SP + PIN_D / 2 + 0.75          # pocket outer radius, as drawn in cad/ankle_joint.scad (sector(...))
-# toe tendon (docs/TOE_TENDON_REDESIGN.md): spring 3 N/mm on an idler arm r_a = 12 mm; force at the 20 deg stop 42.98-59.81 N; design >= 72 N
+# toe tendon (docs/mechanical/TOE_TENDON_REDESIGN.md): spring 3 N/mm on an idler arm r_a = 12 mm; force at the 20 deg stop 42.98-59.81 N; design >= 72 N
 KS, R_A, F_STOP_LO, F_STOP_HI, F_DESIGN = 3.0, 12.0, 42.98, 59.81, 72.0
 SHEATH_R_OFF = 8.0        # mm, guided sheath offset (lost-motion model of the toe job)
 
@@ -95,7 +95,7 @@ def dorsi_costs(n):
 
 
 # --- 2. the 2.5:1 stage keep-out ---------------------------------------------------------------------------------------------
-STAGE_BOX = (73.0, 55.0, 66.6)      # docs/ANKLE_STAGE.md section 4, per servo
+STAGE_BOX = (73.0, 55.0, 66.6)      # docs/mechanical/ANKLE_STAGE.md section 4, per servo
 STAGE_G = 187.0                     # g per stage, ESTIMATE (lightened custom gear); stock KHK gears add 150 g per stage
 STOCK_GEAR_EXTRA_G = 150.0
 # CAD measured (cad/ankle_joint.scad, stage_p_flip = stage_r_flip = false, the least-overlap combination; openscad -D part=stage_env etc.)

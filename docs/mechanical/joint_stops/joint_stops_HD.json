@@ -1,0 +1,997 @@
+{
+ "size": "HD",
+ "layout": {
+  "size": "HD",
+  "s": 1.3,
+  "wall_k": 1.5,
+  "H": 584.0,
+  "skin": 5.0,
+  "L": 143.0,
+  "hip_w": 111.544,
+  "hip_y": 55.772,
+  "torso_h": 168.19199999999998,
+  "torso_d": 91.0,
+  "hip_h": 309.52000000000004,
+  "ankle_h": 23.52000000000004,
+  "foot_l": 88.768,
+  "heel": 17.753600000000002,
+  "toe_len": 18.2,
+  "foot_w": 62.400000000000006,
+  "bone_w": 54.46,
+  "bone_d": 35.75,
+  "knee": {
+   "Rb": 33.38,
+   "rin": 34.38,
+   "rout": 42.18000000000001,
+   "rhub": 19.875,
+   "yjoin": 55.18000000000001,
+   "xc": 22.970000000000002,
+   "width": 87.05,
+   "bd": 35.75,
+   "plan": [
+    [
+     -21.470000000000002,
+     27.23,
+     33.38
+    ],
+    [
+     -27.23,
+     27.23,
+     17.875
+    ],
+    [
+     -30.770000000000003,
+     54.28,
+     19.875
+    ],
+    [
+     22.73,
+     56.28,
+     4.7625
+    ]
+   ]
+  },
+  "bar_w": 40.300000000000004,
+  "bar_d": 28.6,
+  "p_ext": 13.0,
+  "bay_wall": 3.0,
+  "bay_x": 48.5,
+  "bay_y": 58.772,
+  "bay_h": 145.0,
+  "hip_drop": 23.6,
+  "bay_top": 171.6,
+  "relief": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "anchor_h": 11.0,
+  "anchor_u": [
+   85.0,
+   129.0
+  ],
+  "sh_y0": 75.628,
+  "sh_y": 89.922,
+  "sh_out": 14.293999999999997,
+  "neck_z0": 193.19199999999998,
+  "head_d": 64.24,
+  "head_w": 50.224,
+  "head_h": 81.28799999999998,
+  "neck_rise": 6.5,
+  "neck_z": 199.69199999999998,
+  "H_standing": 590.5,
+  "palm_d": 13.0,
+  "palm_w": 66.3,
+  "palm_len": 46.800000000000004
+ },
+ "rows": [
+  {
+   "soft": 91.0,
+   "bumper": 93.0,
+   "hard": 96.0,
+   "bare_contact": 96.25,
+   "skin_contact": 91.0,
+   "target": 120,
+   "binding": "skin-on contact",
+   "joint": "hip_pitch",
+   "dir": "flexion",
+   "sign": -1,
+   "servo": "MX-64AT",
+   "limiter": "femur bar front face vs pelvis bay front-bottom edge",
+   "extra": {
+    "skin_contact_knee90": 91.0,
+    "skin_contact_knee135": 91.0,
+    "relief": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relief_keep_mm": null,
+    "bare_no_relief": 96.25,
+    "skin_no_relief": 91.0,
+    "relief_for_120": {
+     "relief": [
+      30.0,
+      56.46,
+      32.6
+     ],
+     "conflicts": [
+      [
+       "pack",
+       16.88
+      ],
+      [
+       "TinyBMS",
+       21.13
+      ],
+      [
+       "converter decks",
+       16.63
+      ]
+     ]
+    }
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 162.00511275242553,
+     "f_peak_capped_n": 661.6867612440129,
+     "stall_nm": 5.722222222222222,
+     "noload_rad_s": 6.306456363872844,
+     "inertia_kgm2": 0.09052018165568812,
+     "ke_mj": 1800.0568083602839,
+     "bumper_energy_mj": 2099.671663285977,
+     "f_stall_n": 317.90123456790127,
+     "f_peak_n": 4137.740419858032,
+     "lug_r_mm": 18.0
+    }
+   ]
+  },
+  {
+   "soft": 30.0,
+   "bumper": 32.0,
+   "hard": 35.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 30,
+   "binding": "target (AAOS human range)",
+   "joint": "hip_pitch",
+   "dir": "extension",
+   "sign": 1,
+   "servo": "MX-64AT",
+   "limiter": "target; no thigh part meets the bay to 80 deg (the XH540 that stood proud of the femur's back face is gone with the AK45 block)",
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 162.00511275242553,
+     "f_peak_capped_n": 661.6867612440129,
+     "stall_nm": 5.722222222222222,
+     "noload_rad_s": 6.306456363872844,
+     "inertia_kgm2": 0.09052018165568812,
+     "ke_mj": 1800.0568083602839,
+     "bumper_energy_mj": 2099.671663285977,
+     "f_stall_n": 317.90123456790127,
+     "f_peak_n": 4137.740419858032,
+     "lug_r_mm": 18.0
+    }
+   ]
+  },
+  {
+   "soft": 45.0,
+   "bumper": 47.0,
+   "hard": 50.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 45,
+   "binding": "target (AAOS human range)",
+   "joint": "hip_roll",
+   "dir": "abduction",
+   "sign": 1,
+   "servo": "XM540-W270-T",
+   "limiter": "none in the chain (thigh top passes below the bay)",
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 37.35893107091398,
+     "f_peak_capped_n": 649.6484843512419,
+     "stall_nm": 10.266666666666667,
+     "noload_rad_s": 3.0252373701235045,
+     "inertia_kgm2": 0.09071163916364457,
+     "ke_mj": 415.0992341212665,
+     "bumper_energy_mj": 952.66064373552,
+     "f_stall_n": 570.3703703703704,
+     "f_peak_n": 1451.2383034911638,
+     "lug_r_mm": 18.0
+    }
+   ]
+  },
+  {
+   "soft": 30.0,
+   "bumper": 32.0,
+   "hard": 35.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 30,
+   "binding": "target (AAOS human range)",
+   "joint": "hip_roll",
+   "dir": "adduction",
+   "sign": -1,
+   "servo": "XM540-W270-T",
+   "limiter": "none in the chain; the other leg (AK45 knee blocks) is a firmware coupled limit",
+   "extra": {
+    "other_leg_bare": 16.0,
+    "other_leg_skin": 14.5,
+    "knee_gap_at_zero_mm": 50.00399999999999
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 37.35893107091398,
+     "f_peak_capped_n": 649.6484843512419,
+     "stall_nm": 10.266666666666667,
+     "noload_rad_s": 3.0252373701235045,
+     "inertia_kgm2": 0.09071163916364457,
+     "ke_mj": 415.0992341212665,
+     "bumper_energy_mj": 952.66064373552,
+     "f_stall_n": 570.3703703703704,
+     "f_peak_n": 1451.2383034911638,
+     "lug_r_mm": 18.0
+    }
+   ]
+  },
+  {
+   "soft": 45.0,
+   "bumper": 47.0,
+   "hard": 50.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 45,
+   "binding": "target (AAOS human range)",
+   "joint": "hip_yaw",
+   "dir": "external rotation",
+   "sign": 1,
+   "servo": "XM430-W350-T",
+   "limiter": "none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop",
+   "extra": {
+    "swept_radius_mm": 57.80427341468795,
+    "gap_between_swept_thighs_mm": -4.0645468293758995,
+    "knee_medial_reach_mm": 39.37121349128149,
+    "knee_gap_both_at_hard_stop_mm": 32.80157301743702
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 0.9513429457904283,
+     "f_peak_capped_n": 248.10449731930558,
+     "stall_nm": 3.933333333333333,
+     "noload_rad_s": 4.642575810304917,
+     "inertia_kgm2": 0.000980858996953441,
+     "ke_mj": 10.570477175449204,
+     "bumper_energy_mj": 216.5193289107801,
+     "f_stall_n": 245.83333333333331,
+     "f_peak_n": 271.0684887330253,
+     "lug_r_mm": 16.0
+    }
+   ]
+  },
+  {
+   "soft": 45.0,
+   "bumper": 47.0,
+   "hard": 50.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 45,
+   "binding": "target (AAOS human range)",
+   "joint": "hip_yaw",
+   "dir": "internal rotation",
+   "sign": -1,
+   "servo": "XM430-W350-T",
+   "limiter": "none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop",
+   "extra": {
+    "swept_radius_mm": 57.80427341468795,
+    "gap_between_swept_thighs_mm": -4.0645468293758995,
+    "knee_medial_reach_mm": 39.37121349128149,
+    "knee_gap_both_at_hard_stop_mm": 32.80157301743702
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 0.9513429457904283,
+     "f_peak_capped_n": 248.10449731930558,
+     "stall_nm": 3.933333333333333,
+     "noload_rad_s": 4.642575810304917,
+     "inertia_kgm2": 0.000980858996953441,
+     "ke_mj": 10.570477175449204,
+     "bumper_energy_mj": 216.5193289107801,
+     "f_stall_n": 245.83333333333331,
+     "f_peak_n": 271.0684887330253,
+     "lug_r_mm": 16.0
+    }
+   ]
+  },
+  {
+   "soft": 180.0,
+   "bumper": 182.0,
+   "hard": 185.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 180,
+   "binding": "target (AAOS human range)",
+   "joint": "shoulder_roll",
+   "dir": "abduction",
+   "sign": 1,
+   "servo": "MX-64AT",
+   "limiter": "head box (ESTIMATE) at full abduction",
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 111.00500425296468,
+     "f_peak_capped_n": 553.4611696985172,
+     "stall_nm": 5.722222222222222,
+     "noload_rad_s": 6.306456363872844,
+     "inertia_kgm2": 0.062023926152406886,
+     "ke_mj": 1233.388936144052,
+     "bumper_energy_mj": 1533.0037910697451,
+     "f_stall_n": 317.90123456790127,
+     "f_peak_n": 2935.2338471303,
+     "lug_r_mm": 18.0
+    }
+   ]
+  },
+  {
+   "soft": 40.0,
+   "bumper": 42.0,
+   "hard": 45.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 40,
+   "binding": "target (AAOS human range)",
+   "joint": "shoulder_roll",
+   "dir": "adduction",
+   "sign": -1,
+   "servo": "MX-64AT",
+   "limiter": "torso / pelvis-bay side: coupled limit (arm must be abducted or pitched clear first)",
+   "extra": {
+    "gap_at_roll0_bare_mm": 11.0,
+    "min_abduction_bare": 0.0,
+    "min_abduction_skin": 0.0,
+    "torso_half_width_for_roll0_bare": 69.27199999999999,
+    "torso_half_width_for_roll0_skin": 59.77199999999999
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 111.00500425296468,
+     "f_peak_capped_n": 553.4611696985172,
+     "stall_nm": 5.722222222222222,
+     "noload_rad_s": 6.306456363872844,
+     "inertia_kgm2": 0.062023926152406886,
+     "ke_mj": 1233.388936144052,
+     "bumper_energy_mj": 1533.0037910697451,
+     "f_stall_n": 317.90123456790127,
+     "f_peak_n": 2935.2338471303,
+     "lug_r_mm": 18.0
+    }
+   ]
+  },
+  {
+   "soft": 180.0,
+   "bumper": 182.0,
+   "hard": 185.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 180,
+   "binding": "target (AAOS human range)",
+   "joint": "shoulder_pitch",
+   "dir": "flexion",
+   "sign": -1,
+   "servo": "MX-64AT",
+   "limiter": "target; nothing in its plane once the arm is clear of the torso (coupled limit)",
+   "extra": {
+    "head_gap_y_mm": 44.66
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 111.05637056093852,
+     "f_peak_capped_n": 553.5701723894828,
+     "stall_nm": 5.722222222222222,
+     "noload_rad_s": 6.306456363872844,
+     "inertia_kgm2": 0.0620526270214707,
+     "ke_mj": 1233.959672899317,
+     "bumper_energy_mj": 1533.5745278250101,
+     "f_stall_n": 317.90123456790127,
+     "f_peak_n": 2936.4449881410287,
+     "lug_r_mm": 18.0
+    }
+   ]
+  },
+  {
+   "soft": 60.0,
+   "bumper": 62.0,
+   "hard": 65.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 60,
+   "binding": "target (AAOS human range)",
+   "joint": "shoulder_pitch",
+   "dir": "extension",
+   "sign": 1,
+   "servo": "MX-64AT",
+   "limiter": "target; nothing in its plane once the arm is clear of the torso (coupled limit)",
+   "extra": {
+    "head_gap_y_mm": 44.66
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 111.05637056093852,
+     "f_peak_capped_n": 553.5701723894828,
+     "stall_nm": 5.722222222222222,
+     "noload_rad_s": 6.306456363872844,
+     "inertia_kgm2": 0.0620526270214707,
+     "ke_mj": 1233.959672899317,
+     "bumper_energy_mj": 1533.5745278250101,
+     "f_stall_n": 317.90123456790127,
+     "f_peak_n": 2936.4449881410287,
+     "lug_r_mm": 18.0
+    }
+   ]
+  },
+  {
+   "soft": 90.0,
+   "bumper": 92.0,
+   "hard": 95.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 90,
+   "binding": "target (AAOS human range)",
+   "joint": "shoulder_yaw",
+   "dir": "external rotation",
+   "sign": 1,
+   "servo": "XM430-W350-T",
+   "limiter": "target; forearm vs torso when the elbow is bent is a coupled limit; cable and sheath loop sized to the hard stop",
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 0.2563663762927804,
+     "f_peak_capped_n": 246.4453629737766,
+     "stall_nm": 3.933333333333333,
+     "noload_rad_s": 4.642575810304917,
+     "inertia_kgm2": 0.00026432031457825,
+     "ke_mj": 2.8485152921420047,
+     "bumper_energy_mj": 208.7973670274729,
+     "f_stall_n": 245.83333333333331,
+     "f_peak_n": 252.63366267159213,
+     "lug_r_mm": 16.0
+    }
+   ]
+  },
+  {
+   "soft": 70.0,
+   "bumper": 72.0,
+   "hard": 75.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 70,
+   "binding": "target (AAOS human range)",
+   "joint": "shoulder_yaw",
+   "dir": "internal rotation",
+   "sign": -1,
+   "servo": "XM430-W350-T",
+   "limiter": "target; forearm vs torso when the elbow is bent is a coupled limit; cable and sheath loop sized to the hard stop",
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 0.2563663762927804,
+     "f_peak_capped_n": 246.4453629737766,
+     "stall_nm": 3.933333333333333,
+     "noload_rad_s": 4.642575810304917,
+     "inertia_kgm2": 0.00026432031457825,
+     "ke_mj": 2.8485152921420047,
+     "bumper_energy_mj": 208.7973670274729,
+     "f_stall_n": 245.83333333333331,
+     "f_peak_n": 252.63366267159213,
+     "lug_r_mm": 16.0
+    }
+   ]
+  },
+  {
+   "soft": 150.0,
+   "bumper": 152.0,
+   "hard": 155.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 150,
+   "binding": "target (AAOS human range)",
+   "joint": "elbow",
+   "dir": "flexion",
+   "sign": -1,
+   "servo": "STS3215",
+   "limiter": "target; forearm near face setback (undrawn forearm)",
+   "extra": {
+    "setback_bare": 65.75,
+    "setback_skin": 76.5,
+    "knee_style_setback": 40.95,
+    "contact_bare_at_knee_setback": 141.0,
+    "contact_skin_at_knee_setback": 134.5
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 14.787840947918399,
+     "f_peak_capped_n": 155.92508330602203,
+     "stall_nm": 1.61809725,
+     "noload_rad_s": 4.39822971502571,
+     "inertia_kgm2": 0.016987772657117036,
+     "ke_mj": 164.30934386575998,
+     "bumper_energy_mj": 249.03271775565744,
+     "f_stall_n": 115.578375,
+     "f_peak_n": 563.8751339558005,
+     "lug_r_mm": 14.0
+    }
+   ]
+  },
+  {
+   "soft": 0.0,
+   "bumper": 2.0,
+   "hard": 5.0,
+   "target": 0.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "binding": "target (no hyperextension)",
+   "joint": "elbow",
+   "dir": "extension (hyperextension)",
+   "sign": 1,
+   "servo": "STS3215",
+   "limiter": "stop lug only (bars are collinear at 0)",
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 14.787840947918399,
+     "f_peak_capped_n": 155.92508330602203,
+     "stall_nm": 1.61809725,
+     "noload_rad_s": 4.39822971502571,
+     "inertia_kgm2": 0.016987772657117036,
+     "ke_mj": 164.30934386575998,
+     "bumper_energy_mj": 249.03271775565744,
+     "f_stall_n": 115.578375,
+     "f_peak_n": 563.8751339558005,
+     "lug_r_mm": 14.0
+    }
+   ]
+  },
+  {
+   "soft": 80.0,
+   "bumper": 82.0,
+   "hard": 85.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 80,
+   "binding": "target (AAOS human range)",
+   "joint": "forearm_roll",
+   "dir": "pronation",
+   "sign": -1,
+   "servo": "STS3032",
+   "limiter": "target; 30-sheath bundle twist across the roll (helical service length TBD on the bench)",
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 0.5443672322760646,
+     "f_peak_capped_n": 46.20925466097575,
+     "stall_nm": 0.44129925000000003,
+     "noload_rad_s": 11.623892818282235,
+     "inertia_kgm2": 8.953158397908335e-05,
+     "ke_mj": 6.048524803067385,
+     "bumper_energy_mj": 29.154899500312144,
+     "f_stall_n": 44.129925,
+     "f_peak_n": 67.23358789973057,
+     "lug_r_mm": 10.0
+    }
+   ]
+  },
+  {
+   "soft": 80.0,
+   "bumper": 82.0,
+   "hard": 85.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 80,
+   "binding": "target (AAOS human range)",
+   "joint": "forearm_roll",
+   "dir": "supination",
+   "sign": 1,
+   "servo": "STS3032",
+   "limiter": "target; 30-sheath bundle twist across the roll (helical service length TBD on the bench)",
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 0.5443672322760646,
+     "f_peak_capped_n": 46.20925466097575,
+     "stall_nm": 0.44129925000000003,
+     "noload_rad_s": 11.623892818282235,
+     "inertia_kgm2": 8.953158397908335e-05,
+     "ke_mj": 6.048524803067385,
+     "bumper_energy_mj": 29.154899500312144,
+     "f_stall_n": 44.129925,
+     "f_peak_n": 67.23358789973057,
+     "lug_r_mm": 10.0
+    }
+   ]
+  },
+  {
+   "soft": 80.0,
+   "bumper": 82.0,
+   "hard": 85.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 80,
+   "binding": "target (AAOS human range)",
+   "joint": "wrist_flex",
+   "dir": "flexion",
+   "sign": -1,
+   "servo": "STS3032",
+   "limiter": "target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend",
+   "extra": {
+    "setback_bare": 20.0,
+    "setback_skin": 24.5
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 5.723216818272462,
+     "f_peak_capped_n": 65.99100292835357,
+     "stall_nm": 0.44129925000000003,
+     "noload_rad_s": 11.623892818282235,
+     "inertia_kgm2": 0.0009412922689215165,
+     "ke_mj": 63.59129798080514,
+     "bumper_energy_mj": 86.6976726780499,
+     "f_stall_n": 44.129925,
+     "f_peak_n": 287.0307908705952,
+     "lug_r_mm": 10.0
+    }
+   ]
+  },
+  {
+   "soft": 70.0,
+   "bumper": 72.0,
+   "hard": 75.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 70,
+   "binding": "target (AAOS human range)",
+   "joint": "wrist_flex",
+   "dir": "extension",
+   "sign": 1,
+   "servo": "STS3032",
+   "limiter": "target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend",
+   "extra": {
+    "setback_bare": 20.0,
+    "setback_skin": 24.5
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 5.723216818272462,
+     "f_peak_capped_n": 65.99100292835357,
+     "stall_nm": 0.44129925000000003,
+     "noload_rad_s": 11.623892818282235,
+     "inertia_kgm2": 0.0009412922689215165,
+     "ke_mj": 63.59129798080514,
+     "bumper_energy_mj": 86.6976726780499,
+     "f_stall_n": 44.129925,
+     "f_peak_n": 287.0307908705952,
+     "lug_r_mm": 10.0
+    }
+   ]
+  },
+  {
+   "soft": 20.0,
+   "bumper": 22.0,
+   "hard": 25.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 20,
+   "binding": "target (AAOS human range)",
+   "joint": "wrist_dev",
+   "dir": "radial",
+   "sign": 1,
+   "servo": "STS3032",
+   "limiter": "target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend",
+   "extra": {
+    "setback_bare": 22.75,
+    "setback_skin": 27.25
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 6.1734398909677415,
+     "f_peak_capped_n": 67.71072838867698,
+     "stall_nm": 0.44129925000000003,
+     "noload_rad_s": 11.623892818282235,
+     "inertia_kgm2": 0.0010153400485312498,
+     "ke_mj": 68.59377656630825,
+     "bumper_energy_mj": 91.70015126355301,
+     "f_stall_n": 44.129925,
+     "f_peak_n": 306.13885154085534,
+     "lug_r_mm": 10.0
+    }
+   ]
+  },
+  {
+   "soft": 30.0,
+   "bumper": 32.0,
+   "hard": 35.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 30,
+   "binding": "target (AAOS human range)",
+   "joint": "wrist_dev",
+   "dir": "ulnar",
+   "sign": -1,
+   "servo": "STS3032",
+   "limiter": "target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend",
+   "extra": {
+    "setback_bare": 22.75,
+    "setback_skin": 27.25
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 6.1734398909677415,
+     "f_peak_capped_n": 67.71072838867698,
+     "stall_nm": 0.44129925000000003,
+     "noload_rad_s": 11.623892818282235,
+     "inertia_kgm2": 0.0010153400485312498,
+     "ke_mj": 68.59377656630825,
+     "bumper_energy_mj": 91.70015126355301,
+     "f_stall_n": 44.129925,
+     "f_peak_n": 306.13885154085534,
+     "lug_r_mm": 10.0
+    }
+   ]
+  },
+  {
+   "soft": 45.0,
+   "bumper": 47.0,
+   "hard": 50.0,
+   "bare_contact": 59.25,
+   "skin_contact": 46.0,
+   "target": 45,
+   "binding": "target (AAOS human range)",
+   "joint": "neck_tilt",
+   "dir": "flexion",
+   "sign": 1,
+   "servo": "STS3215",
+   "limiter": "head chin edge vs bay top (neck raised 6.5 mm)",
+   "extra": {
+    "neck_rise_mm": 6.5,
+    "skin_contact_before_rise": 31.25,
+    "H_standing_mm": 590.5
+   },
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 0.48388580730530906,
+     "f_peak_capped_n": 116.89859473927974,
+     "stall_nm": 1.61809725,
+     "noload_rad_s": 4.39822971502571,
+     "inertia_kgm2": 0.0005558716864387993,
+     "ke_mj": 5.37650897005899,
+     "bumper_energy_mj": 90.09988285995645,
+     "f_stall_n": 115.578375,
+     "f_peak_n": 130.24748321421947,
+     "lug_r_mm": 14.0
+    }
+   ]
+  },
+  {
+   "soft": 45.0,
+   "bumper": 47.0,
+   "hard": 50.0,
+   "bare_contact": 59.25,
+   "skin_contact": 46.0,
+   "target": 45,
+   "binding": "target (AAOS human range)",
+   "joint": "neck_tilt",
+   "dir": "extension",
+   "sign": -1,
+   "servo": "STS3215",
+   "limiter": "head back edge vs bay top (neck raised 6.5 mm)",
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 0.48388580730530906,
+     "f_peak_capped_n": 116.89859473927974,
+     "stall_nm": 1.61809725,
+     "noload_rad_s": 4.39822971502571,
+     "inertia_kgm2": 0.0005558716864387993,
+     "ke_mj": 5.37650897005899,
+     "bumper_energy_mj": 90.09988285995645,
+     "f_stall_n": 115.578375,
+     "f_peak_n": 130.24748321421947,
+     "lug_r_mm": 14.0
+    }
+   ]
+  },
+  {
+   "soft": 60.0,
+   "bumper": 62.0,
+   "hard": 65.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 60,
+   "binding": "target (AAOS human range)",
+   "joint": "head_yaw",
+   "dir": "left",
+   "sign": 1,
+   "servo": "STS3032",
+   "limiter": "target; head turns above the neck, nothing in its plane; eye / camera cable loop",
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 0.7305744794837183,
+     "f_peak_capped_n": 46.920513952958935,
+     "stall_nm": 0.44129925000000003,
+     "noload_rad_s": 11.623892818282235,
+     "inertia_kgm2": 0.0001201569207047726,
+     "ke_mj": 8.11749421648576,
+     "bumper_energy_mj": 31.22386891373052,
+     "f_stall_n": 44.129925,
+     "f_peak_n": 75.13646892176592,
+     "lug_r_mm": 10.0
+    }
+   ]
+  },
+  {
+   "soft": 60.0,
+   "bumper": 62.0,
+   "hard": 65.0,
+   "bare_contact": null,
+   "skin_contact": null,
+   "target": 60,
+   "binding": "target (AAOS human range)",
+   "joint": "head_yaw",
+   "dir": "right",
+   "sign": -1,
+   "servo": "STS3032",
+   "limiter": "target; head turns above the neck, nothing in its plane; eye / camera cable loop",
+   "impact": [
+    {
+     "stage": "stock",
+     "ke_capped_mj": 0.7305744794837183,
+     "f_peak_capped_n": 46.920513952958935,
+     "stall_nm": 0.44129925000000003,
+     "noload_rad_s": 11.623892818282235,
+     "inertia_kgm2": 0.0001201569207047726,
+     "ke_mj": 8.11749421648576,
+     "bumper_energy_mj": 31.22386891373052,
+     "f_stall_n": 44.129925,
+     "f_peak_n": 75.13646892176592,
+     "lug_r_mm": 10.0
+    }
+   ]
+  }
+ ],
+ "notes": [
+  [
+   "hip_drop",
+   "hip pitch axis 23.6 mm below the pelvis bay's outer floor (MX-64 half width 20.1 + pocket wall 3.0 + clearance 0.5): ESTIMATE / Jade's call; the hip-to-pelvis interface is not drawn (cad/hip_block.scad, cad/pelvis_bay.scad)"
+  ],
+  [
+   "bay_top",
+   "bay outer top then sits 171.6 mm above the hip pitch axis vs the 168.2 mm shoulder line (+3.4 mm)"
+  ],
+  [
+   "thigh_y",
+   "thigh 54.46 mm wide centred on the hip joint (y 55.77); its inner 30.2 mm lies under the bay (the bay is the obstacle for hip pitch)"
+  ],
+  [
+   "knee_block",
+   "AK45-10 knee block (cad/ak45_knee_lib.scad, applied knee): cup radius 33.38 mm (block depth 66.76), yoke bridge radius 42.18 (taken as a full circle), knee width 87.05 mm, 30.77 mm medial / 56.28 mm lateral of the bar centre; the XH540 that stood proud of the femur's back face is gone"
+  ],
+  [
+   "hip_relief",
+   "bay front-bottom relief over each thigh strip: 0.0 mm along the floor x 0.0 mm up the front face (0 deg face; Craig 2026-12-10 decision 2; sized to the bay contents by --design)"
+  ],
+  [
+   "neck_rise",
+   "neck axis raised 6.5 mm (Craig 2026-12-10 decision 3); head unchanged, standing height 584 -> 590.5 mm"
+  ],
+  [
+   "shoulder_out",
+   "shoulder pivot moved out 14.29 mm per side (Craig 2026-12-10 decision 1): pivots 151.26 -> 179.84 mm apart; hanging-arm bare gap to the bay side 11.0 mm"
+  ],
+  [
+   "anchor",
+   "knee-assist anchor 11 mm proud on the front face, u 85.0-129.0 mm from the hip axis (position ESTIMATE)"
+  ],
+  [
+   "bars",
+   "tibia, upper arm and forearm: 40.30 x 28.60 mm bar (build_model.py, old-femur section x s); pivot 13.00 mm from the bar end as at the knee"
+  ],
+  [
+   "elbow_servo",
+   "elbow STS3215 proud on the upper arm's posterior (extensor) face: ESTIMATE / Jade's call"
+  ],
+  [
+   "head",
+   "head box 64.2 deep x 50.2 wide from the neck-tilt axis 199.7 mm above the hip axis (build_model.py ESTIMATE; head not drawn)"
+  ],
+  [
+   "shoulder",
+   "shoulder joint at y 89.92 mm (0.259 H / 2 + 14.29), z 168.2 mm (0.288 H); upper-arm bar setback 13.00 mm from the roll axis (ESTIMATE, as the femur)"
+  ],
+  [
+   "ankle",
+   "ankle pitch / roll stops are owned by the ankle CAD job (docs/mechanical/ANKLE_JOINT.md section 3: bumper contact 30 deg up (Craig 6:31 AM PT, A3; was 20) / 50 deg down, roll 35 deg inversion / 15 deg eversion; firmware soft limits 28 / 48 and 33 / 13 deg, firmware/include/joint_limits.h ANKLE_PITCH_SOFT_DEG / ANKLE_ROLL_SOFT_DEG); not set here"
+  ]
+ ],
+ "inertia_source": {
+  "model": "sim/mujoco/build_model.py, default mass model (AK45-10 knee block, drawn ankles and rear pod from sim/sim_mass.py)",
+  "mass_case": "mid",
+  "total_mass_kg": 17.145,
+  "sim_mass_total_kg": [
+   15.897849388672752,
+   18.392309968352752
+  ],
+  "knee_net_g": [
+   574.6468,
+   624.6468
+  ]
+ },
+ "layout_notes": [
+  [
+   "hip_drop",
+   "hip pitch axis 23.6 mm below the pelvis bay's outer floor (MX-64 half width 20.1 + pocket wall 3.0 + clearance 0.5): ESTIMATE / Jade's call; the hip-to-pelvis interface is not drawn (cad/hip_block.scad, cad/pelvis_bay.scad)"
+  ],
+  [
+   "bay_top",
+   "bay outer top then sits 171.6 mm above the hip pitch axis vs the 168.2 mm shoulder line (+3.4 mm)"
+  ],
+  [
+   "thigh_y",
+   "thigh 54.46 mm wide centred on the hip joint (y 55.77); its inner 30.2 mm lies under the bay (the bay is the obstacle for hip pitch)"
+  ],
+  [
+   "knee_block",
+   "AK45-10 knee block (cad/ak45_knee_lib.scad, applied knee): cup radius 33.38 mm (block depth 66.76), yoke bridge radius 42.18 (taken as a full circle), knee width 87.05 mm, 30.77 mm medial / 56.28 mm lateral of the bar centre; the XH540 that stood proud of the femur's back face is gone"
+  ],
+  [
+   "hip_relief",
+   "bay front-bottom relief over each thigh strip: 0.0 mm along the floor x 0.0 mm up the front face (0 deg face; Craig 2026-12-10 decision 2; sized to the bay contents by --design)"
+  ],
+  [
+   "neck_rise",
+   "neck axis raised 6.5 mm (Craig 2026-12-10 decision 3); head unchanged, standing height 584 -> 590.5 mm"
+  ],
+  [
+   "shoulder_out",
+   "shoulder pivot moved out 14.29 mm per side (Craig 2026-12-10 decision 1): pivots 151.26 -> 179.84 mm apart; hanging-arm bare gap to the bay side 11.0 mm"
+  ],
+  [
+   "anchor",
+   "knee-assist anchor 11 mm proud on the front face, u 85.0-129.0 mm from the hip axis (position ESTIMATE)"
+  ],
+  [
+   "bars",
+   "tibia, upper arm and forearm: 40.30 x 28.60 mm bar (build_model.py, old-femur section x s); pivot 13.00 mm from the bar end as at the knee"
+  ],
+  [
+   "elbow_servo",
+   "elbow STS3215 proud on the upper arm's posterior (extensor) face: ESTIMATE / Jade's call"
+  ],
+  [
+   "head",
+   "head box 64.2 deep x 50.2 wide from the neck-tilt axis 199.7 mm above the hip axis (build_model.py ESTIMATE; head not drawn)"
+  ],
+  [
+   "shoulder",
+   "shoulder joint at y 89.92 mm (0.259 H / 2 + 14.29), z 168.2 mm (0.288 H); upper-arm bar setback 13.00 mm from the roll axis (ESTIMATE, as the femur)"
+  ],
+  [
+   "ankle",
+   "ankle pitch / roll stops are owned by the ankle CAD job (docs/mechanical/ANKLE_JOINT.md section 3: bumper contact 30 deg up (Craig 6:31 AM PT, A3; was 20) / 50 deg down, roll 35 deg inversion / 15 deg eversion; firmware soft limits 28 / 48 and 33 / 13 deg, firmware/include/joint_limits.h ANKLE_PITCH_SOFT_DEG / ANKLE_ROLL_SOFT_DEG); not set here"
+  ]
+ ]
+}

@@ -44,7 +44,7 @@ def main(sizes=("M",)):
                 print(row, flush=True)
     for size in sizes:
         subprocess.run([PY, os.path.join(HERE, "build_model.py"), "--size", size], check=True, capture_output=True)
-    json.dump(out, open(os.path.join(HERE, "gain_study.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(HERE, "results", "gain_study.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

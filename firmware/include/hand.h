@@ -2,8 +2,8 @@
 // human-like finger motion (min-jerk trajectories, proximal-to-distal timing, staggered closing)
 // for the 15 STS3032 finger servos of one hand on STS bus B. No hardware is added or changed.
 // The class talks to the servos only through HandBus, so the host tests drive it with a simulated
-// bus (test/hand_harness.cpp) and the firmware uses HandBusSts (hand_bus_sts.h).
-// Design, sources, limits and bench procedures: docs/HANDS.md.
+// bus (test/firmware/hand_harness.cpp) and the firmware uses HandBusSts (hand_bus_sts.h).
+// Design, sources, limits and bench procedures: docs/mechanical/HANDS.md.
 #pragma once
 #include <stdint.h>
 #include "hand_config.h"

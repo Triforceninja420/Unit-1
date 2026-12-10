@@ -1,4 +1,4 @@
-// Unit-1: printable vertical standing dock (SYSTEMS_SPEC.md section 1, docs/CHARGING_DOCK.md). Units: mm.
+// Unit-1: printable vertical standing dock (SYSTEMS_SPEC.md section 1, docs/electrical/CHARGING_DOCK.md). Units: mm.
 // Unit-1 stands on the base with its feet in the two locating recesses; the contact head meets the
 // REAR FACE OF THE ELECTRONICS POD (Jade's call for Craig's review, 2026-12-10 1:21 AM PT: the contacts move
 // from the spine to the pod's rear face, since the pod now covers the back). Spring contacts (3 + 3 power, 2 sense)
@@ -24,7 +24,7 @@ $fn = 40;
 DOCK_VARIANTS = [["S", 449], ["M", 516], ["L", 584], ["HD", 584], ["HD-S", 483], ["HD-M", 550]];
 H = DOCK_VARIANTS[search([variant], DOCK_VARIANTS)[0]][1];
 // ankle axis to the pod's rear face, mm = pelvis-bay back wall + pod depth WITH the second series contactor - the ankle's 15 s setback behind the hip axis
-// (bom/dock_study.py geometry(), docs/CONTACTOR_FIT.md; ESTIMATE: the pod has no CAD yet; checked by test/test_dock.py)
+// (bom/dock_study.py geometry(), docs/electrical/CONTACTOR_FIT.md; ESTIMATE: the pod has no CAD yet; checked by test/electrical/test_dock.py)
 POD_X = [["S", 138.0], ["M", 118.3], ["L", 97.8], ["HD", 98.8], ["HD-S", 112.0], ["HD-M", 97.1]];
 pod_x = POD_X[search([variant], POD_X)[0]][1];
 

@@ -4,7 +4,7 @@ about the toe line, the CoM moved over the forefoot and the pelvis lowered, opti
     python3 squat_mode.py --size S --xml-dir <folder> [--knee-spring 1.5] --out squat_S.json
 
 Reports the deepest knee flexion held 2 s without a fall (harness fall or feet under 30 % of the weight for 0.1 s) against
-the 29 deg the flat-foot squat reaches (docs/BODY_AUDIT.md item 3), with the ankle / knee / hip loads at that depth.
+the 29 deg the flat-foot squat reaches (docs/sim/BODY_AUDIT.md item 3), with the ankle / knee / hip loads at that depth.
 Why heels up: with the foot flat the stance ankle sits at the 20 deg dorsiflexion stop after about 1 cm of drop; raising the
 heel turns the shank forward without dorsiflexing the ankle. Double support shares the weight, so the forefoot moment per
 ankle is about half of the single-support heel-rise figure (estimate). Sim ESTIMATE; needs MuJoCo."""

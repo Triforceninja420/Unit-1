@@ -1,6 +1,6 @@
 // Hand module constants: servo IDs, STS3032 registers, joint ranges, force limits.
 // Pure constants, no Arduino dependency (the host tests include this file).
-// Design and sources: docs/HANDS.md. Servo IDs and pins: docs/pinout.md.
+// Design and sources: docs/mechanical/HANDS.md. Servo IDs and pins: docs/electrical/pinout.md.
 //
 // Source tags used in the comments, same convention as docs/BENCH_PROCEDURES.md:
 //   [doc]     quoted from the document or datasheet named on the line
@@ -30,16 +30,16 @@ constexpr int jointIndex(int digit, int joint) { return digit * JOINTS_PER_DIGIT
 constexpr int digitOfJoint(int j) { return j >= NUM_BASE_JOINTS ? (int)THUMB : j / JOINTS_PER_DIGIT; }
 constexpr int subJointOfJoint(int j) { return j >= NUM_BASE_JOINTS ? JOINTS_PER_DIGIT : j % JOINTS_PER_DIGIT; }
 
-// [doc] docs/pinout.md "Servo IDs and lines": left hand IDs 23-37 (index, middle, ring, little
+// [doc] docs/electrical/pinout.md "Servo IDs and lines": left hand IDs 23-37 (index, middle, ring, little
 // MCP/PIP/DIP, then thumb CMC/MCP/IP), right hand IDs 38-52, all STS3032 on STS bus B.
 constexpr uint8_t LEFT_FIRST_ID  = 23;
 constexpr uint8_t RIGHT_FIRST_ID = 38;
-// [derived] docs/pinout.md: IDs 1-71 are assigned, so the two opposition servos take the next free
+// [derived] docs/electrical/pinout.md: IDs 1-71 are assigned, so the two opposition servos take the next free
 // IDs: 72 left thumb opposition, 73 right thumb opposition, both on STS bus B.
 constexpr uint8_t LEFT_OPPOSITION_ID  = 72;
 constexpr uint8_t RIGHT_OPPOSITION_ID = 73;
 
-// [doc] docs/pinout.md: STS bus B is Serial2 on GPIO 4 (TX), 6 (RX), 7 (DIR, HIGH = TX), 1 Mbps.
+// [doc] docs/electrical/pinout.md: STS bus B is Serial2 on GPIO 4 (TX), 6 (RX), 7 (DIR, HIGH = TX), 1 Mbps.
 // These are not in config.h (the pinout marks them "assigned, not yet in firmware").
 constexpr uint8_t  PIN_STS_B_TX  = 4;
 constexpr uint8_t  PIN_STS_B_RX  = 6;
@@ -87,9 +87,9 @@ constexpr float   CURRENT_UNIT_MA = 6.5f;                       // [doc] memory 
 // speed, voltage, load. Present current is NOT in that list (see CURRENT_FEEDBACK_VERIFIED below).
 constexpr float NO_LOAD_SPEED_DPS     = 60.0f / 0.09f;   // [derived] 666.7 deg/s at the servo shaft
 constexpr float STALL_TORQUE_KGCM     = 4.5f;
-constexpr float RATED_TORQUE_KGCM     = 1.5f;            // [doc] docs/SCALE.md servo table (rated 1.5 kg.cm / 400 mA at 6 V)
+constexpr float RATED_TORQUE_KGCM     = 1.5f;            // [doc] docs/overview/SCALE.md servo table (rated 1.5 kg.cm / 400 mA at 6 V)
 constexpr float MAX_OPERATING_TEMP_C  = 70.0f;
-// [doc] docs/SCALE.md flags 4.8-6 V (product page) against 4-7.4 V (spec sheet); design is 6.0 V.
+// [doc] docs/overview/SCALE.md flags 4.8-6 V (product page) against 4-7.4 V (spec sheet); design is 6.0 V.
 constexpr uint8_t VOLTAGE_MIN_DV      = 48;   // 4.8 V in 0.1 V units: below the product-page minimum
 constexpr uint8_t VOLTAGE_MAX_DV      = 74;   // 7.4 V: above the spec-sheet maximum
 
@@ -118,7 +118,7 @@ constexpr float ROM_MIN_DEG = 0.0f;
 constexpr float PINCH_OPPOSITION_DEG = 70.0f;
 
 // ---------------------------------------------------------------- spool mapping (design estimates)
-// [doc] docs/SCALE.md: 5 mm radius tendon spool. [doc] docs/SIM_RESULTS.md section 5: flexor line
+// [doc] docs/overview/SCALE.md: 5 mm radius tendon spool. [doc] docs/sim/SIM_RESULTS.md section 5: flexor line
 // length change over the ROM (finger MCP 6.17 mm / 90 deg, PIP 6.56 mm / 100 deg, DIP 5.12 mm /
 // 90 deg; thumb CMC extensor 1.31 mm / 15 deg because the CMC flexor shows -0.05 mm, thumb MCP
 // 3.26 mm / 50 deg, IP 5.57 mm / 80 deg). Spool deg per joint deg = (dL / 5 mm) in deg / ROM.
@@ -135,7 +135,7 @@ constexpr float DESIGN_SPOOL_DEG_PER_JOINT_DEG[NUM_JOINTS] = {
     1.2000f                     // opposition: drum radius 6 mm / spool radius 5 mm [none] drum radius is a CAD proposal
 };
 
-// [doc] docs/SIM_RESULTS.md section 5 "Distal loop passes through" table: distal motion in degrees
+// [doc] docs/sim/SIM_RESULTS.md section 5 "Distal loop passes through" table: distal motion in degrees
 // if uncompensated, divided by the proximal joint's ROM. [derived] Linear approximation. The sign
 // is not known (firmware/NOTES.md says fix it on the bench), so HandCalibration::coupling_sign
 // defaults to 0 (compensation off).

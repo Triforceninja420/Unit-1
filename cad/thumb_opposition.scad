@@ -1,7 +1,7 @@
 // Unit-1 thumb opposition axis (second thumb servo per hand, Craig-decided 2026-12-09).
 // Units: mm. Assembly view: palm (cad/palm.scad) + thumb segments (cad/finger_joint.scad) + the
 // opposition turret described here. Servos stay in the torso pack; the turret is tendon-driven by
-// one more STS3032 per hand (docs/HANDS.md, docs/pinout.md IDs 72 left / 73 right).
+// one more STS3032 per hand (docs/mechanical/HANDS.md, docs/electrical/pinout.md IDs 72 left / 73 right).
 //
 // Axis: Z (normal to the palm plane), through the thumb CMC axis of the palm
 // (x = thumb_x0 + thumb_w/2 = -8, y = y_cmc = -10). Rotation about Z swings the thumb across the

@@ -1,4 +1,4 @@
-"""Toe-tendon redesign study (docs/TOE_TENDON_REDESIGN.md): make a tendon react on the SHANK so it unloads the ankle.
+"""Toe-tendon redesign study (docs/mechanical/TOE_TENDON_REDESIGN.md): make a tendon react on the SHANK so it unloads the ankle.
 
     python3 sim/toe_tendon_study.py spec              # per-size design numbers (pure Python, no MuJoCo)
     python3 sim/toe_tendon_study.py write             # regenerate sim/toe_tendon_params.json and the doc tables
@@ -8,7 +8,7 @@
 mass cases mid and high) in DIR. It imports sim/mujoco from --repo and monkeypatches harness.Robot and gait.execute in
 memory; no file under sim/mujoco/ is changed (the sim job owns them). The committed results
 (sim/toe_tendon_results.json) were run on models built at commit 4920ccc (the step 3 ankle-study commit; HD-S and HD-M
-did not build at main then), so the "base" rows reproduce sim/mujoco/ankle_study.md section 4 (stock).
+did not build at main then), so the "base" rows reproduce sim/mujoco/results/ankle_study.md section 4 (stock).
 
 Variants (all ESTIMATES):
   base  today's routing: toe loops in Bowden sheaths that end on the foot (no ankle moment).
@@ -33,7 +33,7 @@ sys.path.insert(0, HERE)
 ROOT = os.path.dirname(HERE)
 RESULTS = os.path.join(HERE, "toe_tendon_results.json")
 PARAMS = os.path.join(HERE, "toe_tendon_params.json")
-DOC = os.path.join(ROOT, "docs", "TOE_TENDON_REDESIGN.md")
+DOC = os.path.join(ROOT, "docs", "mechanical", "TOE_TENDON_REDESIGN.md")
 
 SIZES = ("S", "HD-S", "M", "HD-M", "L", "HD")
 S_OF = {"S": 1.0, "HD-S": 1.075, "M": 1.15, "HD-M": 1.225, "L": 1.3, "HD": 1.3}
@@ -67,14 +67,14 @@ MODEL = {
     "L":    dict(rm=3.51, stance_deg=-11.7195, mass=15.0510, com_z=327.0, ankle_h=23.52, I_knee=0.014072),
     "HD":   dict(rm=3.51, stance_deg=-11.2587, mass=16.2960, com_z=319.6, ankle_h=23.52, I_knee=0.017418),
 }
-# docs/ANKLE_JOINT.md section 2 (drawn ankle): pitch-axis height and shank left between the fork plate and the knee axis
+# docs/mechanical/ANKLE_JOINT.md section 2 (drawn ankle): pitch-axis height and shank left between the fork plate and the knee axis
 ANKLE_CAD = {"S": (64.50, 32.22), "HD-S": (68.24, 34.58), "M": (66.60, 48.23), "HD-M": (70.71, 49.76),
              "L": (68.70, 64.77), "HD": (71.95, 57.62)}
-# SHANK-MOUNT LAYOUT (superseded by the thigh mount, docs/TOE_TENDON_REDESIGN.md section 12; kept because bom/mass_gaps.py and tools/print_manifest.py
+# SHANK-MOUNT LAYOUT (superseded by the thigh mount, docs/mechanical/TOE_TENDON_REDESIGN.md section 12; kept because bom/mass_gaps.py and tools/print_manifest.py
 # still read these until their jobs re-point them): added parts per leg: printed volumes from cad/toe_tendon_spring.scad (cm3, Tough 2000 1.20 g/cm3) and ESTIMATES
 PRINTED_CM3 = dict(idler=2.2248, tensioner=3.512, slider=0.29, anchor=0.2017, fairlead=2 * 0.1704)
 RESIN = 1.20
-HW_G = {"688ZZ (ESTIMATE, docs/ANKLE_JOINT.md)": 3.5, "M3 screw and nut (ESTIMATE)": 1.5,
+HW_G = {"688ZZ (ESTIMATE, docs/mechanical/ANKLE_JOINT.md)": 3.5, "M3 screw and nut (ESTIMATE)": 1.5,
         "spring (ESTIMATE: music wire d 1.4, D 7, 37 coils)": 10.4, "line 0.4 m and crimp (ESTIMATE)": 1.2}
 SPRING_ENV = dict(od_mm=9.8, len_full_dorsi_mm=81.0)   # ESTIMATE for the 3 N/mm example spring
 
@@ -155,7 +155,7 @@ def mass_com(size):
     L = 110.0 * S_OF[size]
     # heights in the sim frame: spring + tensioner at mid-shank, idler + fairleads at the ankle, anchor at 3 mm, line ~ankle
     parts = [(HW_G["spring (ESTIMATE: music wire d 1.4, D 7, 37 coils)"] + printed["tensioner"] + printed["slider"] + HW_G["M3 screw and nut (ESTIMATE)"], m["ankle_h"] + L / 2),
-             (printed["idler"] + HW_G["688ZZ (ESTIMATE, docs/ANKLE_JOINT.md)"] + printed["fairlead"] + HW_G["line 0.4 m and crimp (ESTIMATE)"], m["ankle_h"]),
+             (printed["idler"] + HW_G["688ZZ (ESTIMATE, docs/mechanical/ANKLE_JOINT.md)"] + printed["fairlead"] + HW_G["line 0.4 m and crimp (ESTIMATE)"], m["ankle_h"]),
              (printed["anchor"], 3.0)]
     dz = sum(2 * g * (z - m["com_z"]) for g, z in parts) / (m["mass"] * 1000 + 2 * per_leg)
     # knee inertia added by these parts (spring group at L/2 below the knee, the rest at L), and the effect of moving the
@@ -191,7 +191,7 @@ def spec():
 def params():
     sp = spec()
     return {
-        "_doc": "docs/TOE_TENDON_REDESIGN.md section 6. Ankle plantar spring line (option c, forefoot insertion). Apply in "
+        "_doc": "docs/mechanical/TOE_TENDON_REDESIGN.md section 6. Ankle plantar spring line (option c, forefoot insertion). Apply in "
                 "sim/mujoco/harness.py as a passive force each physics step: T = ks_N_per_mm*1000*max(0, x0_mm/1000 - ra_m*(q_ankle_pitch - q0_ankle_pitch)); "
                 "qfrc_applied[ankle_pitch dof] += T*ra_m (plantarflexion +); the firmware feed-forward on ankle pitch subtracts the same T*ra_m. "
                 "q0 = the settled stance ankle angle (set once after settle). Toe insertion (toes: true) adds T*rm_m/5 to each toe joint and "

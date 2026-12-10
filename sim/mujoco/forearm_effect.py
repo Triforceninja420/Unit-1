@@ -1,4 +1,4 @@
-"""Effect of the lengthened forearm on the standing arm swing and the forward reach (docs/ARM_WRIST.md section 5).
+"""Effect of the lengthened forearm on the standing arm swing and the forward reach (docs/mechanical/ARM_WRIST.md section 5).
 
 Builds each size twice into a scratch directory (build_model.FOREARM_LONG False = the old 110 s forearm, True = bom/arm_wrist.py forearm_link()) and runs
 basic_tier.forward_reach and basic_tier.arm_swing on both with the balance controller. Nothing in the repository is rewritten (no saved verdicts, no xml).

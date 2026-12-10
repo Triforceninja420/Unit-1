@@ -1,6 +1,6 @@
 // Unit-1: ROBOTIS Dynamixel servo envelopes and pocket helpers (library, no top-level geometry).
 // Units: mm. Used by hip_block.scad and shoulder_block.scad. femur_knee.scad repeats the
-// MX-64 numbers (the CI check needs its parameters in that file); test/test_cad_consistency.py
+// MX-64 numbers (the CI check needs its parameters in that file); test/mechanical/test_cad_consistency.py
 // keeps the copies equal.
 //
 // Sources (ROBOTIS e-Manual, fetched 2026-12-09):

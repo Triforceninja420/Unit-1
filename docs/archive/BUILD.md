@@ -8,7 +8,7 @@ You do not need a doll, a GPU, or a cloud account. You need tube, servos, a pack
 
 - `FRAME.md` for numbers that are frozen
 - `MIN_PARTS.md` for the cart
-- `../MEASUREMENT_CARD.md` so you know what you must write down
+- `docs/build/MEASUREMENT_CARD.md` so you know what you must write down
 
 If you skip the card, you built a sculpture.
 

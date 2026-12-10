@@ -2,7 +2,7 @@
 // Optimized variant and best parts (Craig-decided, 2026-12-09): the hip roll pocket is the XM540
 // (3 mm deeper than the MX-64, so the stack grows from 129.5 to 132.5 mm) and the yaw pocket is the
 // XM430 (same envelope as the XL430). Hole patterns not drawn (see dxl_servos.scad).
-// Servo choice per joint (docs/SCALE.md, docs/SYSTEMS_SPEC.md):
+// Servo choice per joint (docs/overview/SCALE.md, docs/overview/SYSTEMS_SPEC.md):
 //   - XL430 on yaw (gravity torque about the vertical axis is ~0 standing);
 //   - MX-64 on roll and pitch (weight-bearing).
 // Craig-approved (t327u, t331u): the XL430 / MX-64 split and the stacked layout

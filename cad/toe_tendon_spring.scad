@@ -1,4 +1,4 @@
-// Unit-1: ankle plantar spring line (docs/TOE_TENDON_REDESIGN.md), the parts this job draws. Units: mm.
+// Unit-1: ankle plantar spring line (docs/mechanical/TOE_TENDON_REDESIGN.md), the parts this job draws. Units: mm.
 // THIGH MOUNT (Craig's decision, 2026-12-10, 2:01 AM PT for S; Jade's conservative call for the other sizes): the spring sits
 // on the MEDIAL face of the thigh, its axis on the knee's medial plane x = x_E; the line runs straight down that plane to the
 // EYELET POST on the knee axis (medial face of cheek A), then down the medial side of the shank in free space to the IDLER,
@@ -10,7 +10,7 @@
 // fabricator, drawn only as an envelope (spring_env, per-size OD and length from sim/toe_thigh_mount.py). The preload adjuster
 // (a miniature turnbuckle or line clamp, part TBD) is drawn only as the envelope adjuster_env.
 //
-// Stock parts referenced (not drawn): 688ZZ 8 x 16 x 5 mm bearing (the bearing docs/ANKLE_STAGE.md section 5 sourced;
+// Stock parts referenced (not drawn): 688ZZ 8 x 16 x 5 mm bearing (the bearing docs/mechanical/ANKLE_STAGE.md section 5 sourced;
 // one per idler), M3 screws (repo screw kits), 0.80 mm tendon line (BOM row), crimp sleeve (TBD).
 // The parts do not scale with s: the line, bearing and screws do not scale (same as the ankle stops).
 //
@@ -43,7 +43,7 @@ module idler() {
 // Eyelet post: screws into cheek A's medial face (shank yoke, knee job's part; a boss and an M3 tap there are a request to the knee job),
 // on the knee axis. Local frame: z = the knee axis (pointing medial), base at z = 0. The cross bore along Y is the line eyelet:
 // its centre is E, POST = 4.0 mm from the cheek face (2.75 mm at S, so the S legs clear each other with 3 mm skin on each facing
-// surface, docs/TOE_TENDON_REDESIGN.md 12.8), with a 1.0 mm bell-mouth radius at both ends (the line bears on the bell).
+// surface, docs/mechanical/TOE_TENDON_REDESIGN.md 12.8), with a 1.0 mm bell-mouth radius at both ends (the line bears on the bell).
 POST   = variant == "S" ? 2.75 : 4.0;
 HEAD_D = 7.0;
 HEAD_T = 3.0;
@@ -120,7 +120,7 @@ module fairlead() {
 }
 
 // Spring envelope (ESTIMATE, not a part): per-size OD and hook-to-hook length at full working extension, from
-// docs/TOE_TENDON_REDESIGN.md section 12 (sim/toe_thigh_mount.py). Defaults are the S spring.
+// docs/mechanical/TOE_TENDON_REDESIGN.md section 12 (sim/toe_thigh_mount.py). Defaults are the S spring.
 SP_OD = 12.4;
 SP_L  = 59.0;
 module spring_env() { cylinder(d = SP_OD, h = SP_L); }

@@ -1,8 +1,8 @@
-"""Conductor bundle cross-sections for the pelvis and torso openings (docs/SPINE_OPENING.md, docs/PELVIS_HOUSING.md).
+"""Conductor bundle cross-sections for the pelvis and torso openings (docs/mechanical/SPINE_OPENING.md, docs/mechanical/PELVIS_HOUSING.md).
 
 The circuits are a SNAPSHOT of hardware/schematics/harness_wirelist.csv (gauge, conductor count) taken 2026-12-10 4:05 AM PT; the electronics job owns the CSV,
-so test/test_openings.py only warns if a gauge there differs. Bare diameters follow the standard AWG formula d = 0.127 mm x 92^((36 - n) / 39). Insulation
-wall, cable ODs of the USB, vendor and CAN cables and the fill rule are ESTIMATES (silicone wire OD is TBD for the fabricator, docs/ELECTRONICS.md section 4)."""
+so test/mechanical/test_openings.py only warns if a gauge there differs. Bare diameters follow the standard AWG formula d = 0.127 mm x 92^((36 - n) / 39). Insulation
+wall, cable ODs of the USB, vendor and CAN cables and the fill rule are ESTIMATES (silicone wire OD is TBD for the fabricator, docs/electrical/ELECTRONICS.md section 4)."""
 import math
 
 FILL = 0.40          # share of an opening the bundle may fill (Jade's call: leaves room for strain-relief ties, service loops and the connector bodies are NOT in it)

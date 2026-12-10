@@ -3,7 +3,7 @@
 //
 // Mounts the big toe and four lesser toes (cad/toe_joint.scad) on one 48 mm wide
 // block, with a single stock axle tube through all six clevis arms and all five
-// toes. One STS3032 per toe sits on the shin (docs/SCALE.md toe-drive option B);
+// toes. One STS3032 per toe sits on the shin (docs/overview/SCALE.md toe-drive option B);
 // each toe is a closed tendon loop of two lines (plantar flexor and dorsal
 // extensor), each line in a PTFE Bowden sheath, generic 1 mm ID x 2 mm OD.
 // The sheath runs from the shin, through the ankle, to a seat at this block's heel
@@ -17,7 +17,7 @@
 //
 // Axes as toe_joint.scad: X across the foot, Y toward the toe tips (heel face at
 // y = -forefoot_len, MTP axis at y = 0), Z depth. Prints flat on z = 0.
-// Shared constants are repeated here and checked by test/test_cad_consistency.py.
+// Shared constants are repeated here and checked by test/mechanical/test_cad_consistency.py.
 //
 // NOT DRAWN: the ankle / heel interface. The heel face is a flat interface.
 

@@ -99,7 +99,7 @@ class Robot:
             self.kp[self.toe_ix] = self.kp[self.toe_ix] * kr / (self.kp[self.toe_ix] + kr)
         self.toe_side_ankle = {s: (np.array([i for i in self.toe_ix if self.names[i][0] == s], int),
                                    self.vadr[self.idx[f"{s}_ankle_pitch"]]) for s in "LR"} if len(self.toe_ix) else {}
-        # passive plantar spring line on the shank (docs/TOE_TENDON_REDESIGN.md section 6, sim/toe_tendon_params.json): off unless
+        # passive plantar spring line on the shank (docs/mechanical/TOE_TENDON_REDESIGN.md section 6, sim/toe_tendon_params.json): off unless
         # UNIT1_SPRING_LINE=1 (a study switch, so ankle_margin / standing_check can run both ways). T = ks max(0, x0 - ra (q - q0)),
         # q0 = the settled stance ankle pitch (set on the first step after reset), force T ra on the ankle pitch dof (plantarflexion +),
         # preload x0 = 0.040 N.m/kg x this robot's mass / (ra ks); the ankle feed-forward drops by the same T ra. No toe force

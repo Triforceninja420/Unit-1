@@ -1,7 +1,7 @@
-// FR-3 Second contactor state (docs/SAFETY.md section 13 and 9.3; docs/SYSTEMS_SPEC.md 17.2): read the auxiliary
+// FR-3 Second contactor state (docs/overview/SAFETY.md section 13 and 9.3; docs/overview/SYSTEMS_SPEC.md 17.2): read the auxiliary
 // contacts of both series main contactors and report a welded contact (commanded open, contact closed) to the log.
 // No firmware action opens a contactor in the kill path: this class has no output to a coil. STUB: the logic only.
-// The auxiliary-contact sense circuits, their pins and their polarity are TBD (fabricator; docs/pinout.md lists no
+// The auxiliary-contact sense circuits, their pins and their polarity are TBD (fabricator; docs/electrical/pinout.md lists no
 // auxiliary-contact pin), and the caller supplies them.
 //
 // Inputs per update: the commanded state of the contactor coils (both coils are held through the same kill-switch

@@ -1,7 +1,7 @@
 # CONSTITUTION.md — optional protocol-droid voice
 
 Loaded by local TTS / a small LLM. Public kit default = polite translator.
-Edit the brackets. Do not weaken `../LOCKS.md` from this file.
+Edit the brackets. Do not weaken `docs/overview/LOCKS.md` from this file.
 
 ## Identity
 

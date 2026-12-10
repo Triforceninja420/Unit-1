@@ -1,16 +1,16 @@
 // Unit-1: torso shell (checklist item 37). Units: mm. Envelope and interfaces, not a stress-checked part.
 // Box: shoulder span 0.259 H wide x shoulder-to-hip 0.288 H high x depth TD. TD = 70 s except where the rear pod is deeper: Craig (1:40 AM PT
-// 2026-12-10) made the S shell deeper so the pod sits flush, and the second series contactor (docs/CONTACTOR_FIT.md, Jade's call, needs Craig's
+// 2026-12-10) made the S shell deeper so the pod sits flush, and the second series contactor (docs/electrical/CONTACTOR_FIT.md, Jade's call, needs Craig's
 // OK) deepens the pod at S, HD-S and M, so TD >= pod depth with the contactor at all six sizes (bom/torso_shell.py states the numbers; the
 // asserts below enforce the rule). The BACK FACE IS FIXED at the pelvis-bay back wall (x = -35 s, the pod plane the dock uses) and the
 // shell grows FORWARD by TD - 70 s; the spine axis, the pelvis bolt pattern and the neck bore stay at x = 0.
 // Shell: front, two sides and top are printed, wall 2.0 x wall_k (the cad/pelvis_bay.scad wall, ESTIMATE). The back is open to the pod,
 // which closes it (pod CAD not drawn: its fixing pattern is TBD, the rim below only reserves the land). The floor is a plate that
 // bolts to the four M4 heat-set bosses of the pelvis bay top flange (cad/pelvis_bay.scad: x = +-(hip width / 2 - 4), y = +-(70 s / 2 - 4)).
-// Openings: top service bore D30 for the neck post (docs/DIMENSION_SHEET.md section 3), two speaker grilles on the chest (BOM: two
+// Openings: top service bore D30 for the neck post (docs/overview/DIMENSION_SHEET.md section 3), two speaker grilles on the chest (BOM: two
 // drivers, <= 40 mm, stand-in Adafruit 3968), side cable slots at the shoulder blocks (shoulder bracket not drawn: slot position and the
 // 30 Bowden sheaths per side are TBD), floor cable opening. Vents and the spine opening are separate parts (not drawn yet).
-// Width: the shell is as wide as the shoulder span, so the shoulder pivots sit on its outer face. docs/JOINT_STOPS.md open question 1
+// Width: the shell is as wide as the shoulder span, so the shoulder pivots sit on its outer face. docs/mechanical/JOINT_STOPS.md open question 1
 // (narrow the shell, move the pivots out, or arms-out rest) is not decided; "w_mode" = "arm" renders the narrowed alternative.
 //
 // openscad --hardwarnings -D 'variant="S"' -D 'part="shell"' -o torso_shell_S.stl torso_shell.scad
@@ -20,7 +20,7 @@ part    = "assembly";
 w_mode  = "span";            // "span" = 0.259 H (default, conservative: matches sim/variants.py); "arm" = skin-on arm-hang half-width x 2 (JOINT_STOPS 3.2)
 $fn = 32;
 
-// [name, s, H, wall_k, skin mm, pod depth mm (bank cap), arm-hang half-width skin-on mm (docs/joint_stops_<size>.json), TD mm]
+// [name, s, H, wall_k, skin mm, pod depth mm (bank cap), arm-hang half-width skin-on mm (docs/mechanical/joint_stops/joint_stops_<size>.json), TD mm]
 // pod depth = with the 327 cm3 second series contactor. TD = that depth rounded up to 0.1 at S, HD-S, M; 70 s at the others.
 VARIANTS = [["S", 1.000, 449, 1.0, 3, 115.98, 36.6, 116.0], ["HD-S", 1.075, 483, 1.5, 5, 87.47, 35.9, 87.5],
             ["M", 1.150, 516, 1.0, 3, 93.27, 43.0, 93.3], ["HD-M", 1.225, 550, 1.5, 5, 69.60, 42.2, 85.75],
@@ -83,6 +83,6 @@ module contents() {
   }
 }
 
-echo(str("TORSO_SHELL ", variant, " slabs ", slab_total, " mm of ", TD - wall, " mm inner depth (", (variant == "HD-S" ? "HD-S with the dev kit does not fit: see docs/TORSO_SHELL.md" : "fits"), ")"));
+echo(str("TORSO_SHELL ", variant, " slabs ", slab_total, " mm of ", TD - wall, " mm inner depth (", (variant == "HD-S" ? "HD-S with the dev kit does not fit: see docs/mechanical/TORSO_SHELL.md" : "fits"), ")"));
 if (part == "shell") shell();
 else { shell(); %contents(); }

@@ -3,26 +3,26 @@
 
 STL exports are git-ignored, so this script is the record of what to print. It exports each
 printed part with OpenSCAD (``--hardwarnings``), measures the solid volume and the bounding box of
-the exported STL, and writes the tables of ``docs/PRINT_MANIFEST.md`` between the markers
+the exported STL, and writes the tables of ``docs/parts/PRINT_MANIFEST.md`` between the markers
 ``<!-- PRINT_MANIFEST:BEGIN -->`` and ``<!-- PRINT_MANIFEST:END -->``.
 
 Usage (from the repo root):
     python3 tools/print_manifest.py            # print the generated block
-    python3 tools/print_manifest.py --write    # re-measure (about 5 min), rewrite docs/print_manifest.json and the doc block
-    python3 tools/print_manifest.py --check    # fast: exit 1 if the doc block differs from docs/print_manifest.json
+    python3 tools/print_manifest.py --write    # re-measure (about 5 min), rewrite docs/parts/print_manifest.json and the doc block
+    python3 tools/print_manifest.py --check    # fast: exit 1 if the doc block differs from docs/parts/print_manifest.json
     python3 tools/print_manifest.py --stale    # fast: which SCAD files changed since the measurements
     python3 tools/print_manifest.py --json     # re-measure and print the measurements
 
 Needs the ``openscad`` binary (2021.01 used). Standard library only.
 
 Volumes are rendered solid volumes (cm3). Masses are ESTIMATES: volume x density
-(Tough 2000 1.20 g/cm3 post-cured, docs/FAB_GUIDE.md section 2; PETG 1.27 g/cm3, docs/BOM.md dock row).
+(Tough 2000 1.20 g/cm3 post-cured, docs/build/FAB_GUIDE.md section 2; PETG 1.27 g/cm3, docs/parts/BOM.md dock row).
 Supports, rafts and failed prints are not included. Print times are ESTIMATES from stated
 assumptions (see the doc, section 3); no printer speed is sourced in the repo.
 
 Parts drawn only at S (hands, toes, forefeet, thumb turret) are scaled x s^3, the rule of
-docs/SCALE.md ("Mass scaling"). Hip and shoulder blocks are drawn at one size for all sizes
-(servo pockets do not scale, docs/SCALE.md).
+docs/overview/SCALE.md ("Mass scaling"). Hip and shoulder blocks are drawn at one size for all sizes
+(servo pockets do not scale, docs/overview/SCALE.md).
 """
 import json
 import os
@@ -35,7 +35,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAD = os.path.join(ROOT, "cad")
-DOC = os.path.join(ROOT, "docs", "PRINT_MANIFEST.md")
+DOC = os.path.join(ROOT, "docs", "parts", "PRINT_MANIFEST.md")
 BEGIN = "<!-- PRINT_MANIFEST:BEGIN -->"
 END = "<!-- PRINT_MANIFEST:END -->"
 
@@ -52,7 +52,7 @@ SLA_S_PER_LAYER = 12.0
 FDM_CM3_PER_H = 25.0
 SETUP_MIN = 10.0
 SLA_PLATE = (145.0, 145.0)     # Form 3 build area, mm (Formlabs)
-FDM_PLATE = (220.0, 220.0)     # 220 x 220 mm bed, docs/FAB_GUIDE.md section 2 dock note
+FDM_PLATE = (220.0, 220.0)     # 220 x 220 mm bed, docs/build/FAB_GUIDE.md section 2 dock note
 
 JOINTS = ["hip_pitch", "hip_roll", "hip_yaw", "shoulder_roll", "shoulder_pitch", "shoulder_yaw",
           "elbow", "forearm_roll", "wrist_flex", "wrist_dev", "neck_tilt", "head_yaw"]
@@ -206,12 +206,12 @@ def catalogue():
                            ("fairlead", "Toe spring line: fairlead", 4)]:
         add(group="Toe tendon spring line", name=label, file="toe_tendon_spring.scad", defs={"part": part},
             sizevar=None, kind="fixed", qty=q, material="Tough 2000", process="SLA", orient="laid flat on the largest face")
-    # thigh mount (docs/TOE_TENDON_REDESIGN.md section 12): the post length (2.75 mm at S) and the anchor arm depend on the size
+    # thigh mount (docs/mechanical/TOE_TENDON_REDESIGN.md section 12): the post length (2.75 mm at S) and the anchor arm depend on the size
     for part, label, orient in [("eyelet_post", "Toe spring line: eyelet post (on cheek A, knee axis)", "laid flat on the base"),
                                 ("thigh_anchor", "Toe spring line: thigh anchor (femur medial face, 2 x M3)", "laid flat on the plate face")]:
         add(group="Toe tendon spring line", name=label, file="toe_tendon_spring.scad", defs={"part": part},
             sizevar="variant", kind="size", qty=2, material="Tough 2000", process="SLA", orient=orient)
-    # forearm straight section (Craig 2:53 AM PT 2026-12-10: forearm lengthened so the three STS3032 fit; docs/ARM_WRIST.md). The straight section only:
+    # forearm straight section (Craig 2:53 AM PT 2026-12-10: forearm lengthened so the three STS3032 fit; docs/mechanical/ARM_WRIST.md). The straight section only:
     # the elbow tongue, wrist hinge and conduit are not drawn, so this is an envelope volume, not a finished print file.
     add(group="Forearm", name="Forearm: straight section with three STS3032 pockets", file="forearm.scad", defs={"part": "bar"},
         sizevar="variant", kind="size", qty=2, material="Tough 2000", process="SLA", orient="standing on an end face (TBD, for the fabricator)")
@@ -461,7 +461,7 @@ def splice(doc, block):
     return doc.rstrip("\n") + "\n\n" + block
 
 
-JSON_PATH = os.path.join(ROOT, "docs", "print_manifest.json")
+JSON_PATH = os.path.join(ROOT, "docs", "parts", "print_manifest.json")
 
 
 def source_hashes():
@@ -493,7 +493,7 @@ def rows_to_json(rows):
 
 def rows_from_json(data):
     rows = catalogue()
-    assert len(rows) == len(data["parts"]), "catalogue and docs/print_manifest.json differ in length; rerun --write"
+    assert len(rows) == len(data["parts"]), "catalogue and docs/parts/print_manifest.json differ in length; rerun --write"
     for r, d in zip(rows, data["parts"]):
         assert r["name"] == d["name"] and r["file"] == d["file"] and r["qty"] == d["qty"], r["name"]
         r["per_size"] = {k: (v["vol"], tuple(v["bbox"])) for k, v in d["per_size"].items()}
@@ -506,12 +506,12 @@ def main():
         st = stale_sources(json.load(open(JSON_PATH)))
         print("SCAD sources changed since the measurements:", ", ".join(st) if st else "none")
         return
-    if "--check" in args:            # fast: the doc block must equal the block built from docs/print_manifest.json
+    if "--check" in args:            # fast: the doc block must equal the block built from docs/parts/print_manifest.json
         rows = rows_from_json(json.load(open(JSON_PATH)))
         block = build_block(rows)
         doc = open(DOC).read()
         ok = BEGIN in doc and block.strip() in doc
-        print("docs/PRINT_MANIFEST.md generated block is " + ("current" if ok else "stale"))
+        print("docs/parts/PRINT_MANIFEST.md generated block is " + ("current" if ok else "stale"))
         sys.exit(0 if ok else 1)
     if "--render-block" in args:     # fast: print the block from the saved measurements
         print(build_block(rows_from_json(json.load(open(JSON_PATH)))))

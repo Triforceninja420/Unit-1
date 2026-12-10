@@ -1,10 +1,10 @@
 // Unit-1: ankle joint (pitch over roll), two Feetech STS3250 in direct drive, with hard stops and bumpers. Units: mm.
-// docs/ANKLE_JOINT.md has the layout, per-size table, stop angles, mass, fit check and bench tests; bom/ankle_joint.py
-// repeats the layout formulas and test/test_ankle_joint.py keeps the two equal. The 2.5:1 stage (cad/ankle_stage.scad) on the PITCH
+// docs/mechanical/ANKLE_JOINT.md has the layout, per-size table, stop angles, mass, fit check and bench tests; bom/ankle_joint.py
+// repeats the layout formulas and test/mechanical/test_ankle_joint.py keeps the two equal. The 2.5:1 stage (cad/ankle_stage.scad) on the PITCH
 // servo is Craig's call for all six sizes (2026-12-10 6:31 AM PT, ankle pick A1; roll stays direct). It is DRAWN here in the lateral layout
 // Craig picked at 7:53 AM PT (D9): P moves 35 mm forward with its long side pointing back, the gear pair stands lateral of the roll servo's
 // end (stage_on, default true), the output shaft is the pitch axis and the fork's lateral arm clamps it outboard of the outer plate
-// (docs/ANKLE_JOINT.md section 15). stage_on = false draws the earlier direct-drive joint for comparison.
+// (docs/mechanical/ANKLE_JOINT.md section 15). stage_on = false draws the earlier direct-drive joint for comparison.
 //
 // Chain (sim/mujoco/build_model.py order): shank -> FORK -> pitch axis -> P servo (body on the CRADLE) -> CRADLE ->
 // roll axis -> R servo (body on the HEEL BASE) -> HEEL BASE (foot) -> forefoot (cad/forefoot.scad) bolted in front.
@@ -26,7 +26,7 @@
 // Render:  openscad --hardwarnings -D 'variant="M"' -D 'part="assembly"' -o ankle_M.stl ankle_joint.scad
 // part: "assembly" (pose by pitch / roll), "fork", "cradle", "heel_base", "bumpers", "servos", "foot_env",
 //       "moving" / "fixed" (collision-check groups), "plugs_P" / "plugs_R".
-// HD-S and HD-M are PROPOSALS (docs/SIZE_LADDER_PROPOSAL.md), drawn parametrically, not in the size table.
+// HD-S and HD-M are PROPOSALS (docs/overview/SIZE_LADDER_PROPOSAL.md), drawn parametrically, not in the size table.
 
 variant = "S";
 part    = "assembly";
@@ -69,7 +69,7 @@ hole_u = [8.2, 32.5]; hole_v = 10.25;    // idler-face M2 holes (TBD on a sample
 plug_u0 = 10.3; plug_u1 = 17.8; plug_v = 9.5; plug_h = 12.0;
 
 // --- stock parts ---
-brg_od = 16; brg_id = 8; brg_w = 5;      // 688ZZ (docs/ANKLE_STAGE.md section 5)
+brg_od = 16; brg_id = 8; brg_w = 5;      // 688ZZ (docs/mechanical/ANKLE_STAGE.md section 5)
 stub_d = 8;   stub_sock = 6;             // 8 mm steel stub, 6 mm socket in the mount plate (part TBD)
 pin_d  = 4;                              // stop dowel (part TBD)
 bump_t = 1.5;                            // bumper pad thickness, material TBD
@@ -128,7 +128,7 @@ h_p  = z_cb + t_cb + sv_half;            // P lies on the crossbar
 y_Pi = -(sv_case + horn_top - t_mp - clr) / 2;    // P idler face (stack centred on y = 0)
 y_fi1 = y_Pi - t_mp - clr;               // fork idler arm inner face
 y_fi0 = y_fi1 - t_a;
-// --- 2.5:1 pitch stage, lateral layout (Craig 7:53 AM PT, D9; gear data cad/ankle_stage.scad, docs/ANKLE_STAGE.md section 4) ---
+// --- 2.5:1 pitch stage, lateral layout (Craig 7:53 AM PT, D9; gear data cad/ankle_stage.scad, docs/mechanical/ANKLE_STAGE.md section 4) ---
 sg_cd = 35; sg_zin = 20; sg_zout = 50; sg_m = 1.0; sg_face = 10; sg_pt = 5; sg_gap = 0.5;
 sg_tip_out = sg_m * (sg_zout + 2) / 2;   // 26.0 output gear tip radius
 sg_tip_in  = sg_m * (sg_zin + 2) / 2;    // 11.0 pinion tip radius
@@ -156,7 +156,7 @@ z_fk  = h_p + max(p_corner, r_pl) + 1.0; // fork crossbar underside
 z_if  = z_fk + t_fk;                     // shank interface plane
 xf    = max(16.0, 11.0 * s + 5.0);       // fork crossbar half length (X)
 // P mount plate top: clipped at P's top face (sv_half over the axis) up to a 20 deg stop; past that it rises so the wall over the pocket end
-// stays the 0.96 mm of the 20 deg drawing (docs/ANKLE_JOINT.md 13.1: +3.25 mm at 30 deg). Pocket outer radius r_sp + pin_d / 2 + 0.75.
+// stays the 0.96 mm of the 20 deg drawing (docs/mechanical/ANKLE_JOINT.md 13.1: +3.25 mm at 30 deg). Pocket outer radius r_sp + pin_d / 2 + 0.75.
 plate_top = dorsi_deg <= 20 ? sv_half : max(sv_half, (r_sp + pin_d / 2 + 0.75) * sin(dorsi_deg + asin((pin_d / 2 + bump_t) / r_sp)) + (sv_half - (r_sp + pin_d / 2 + 0.75) * sin(20 + asin((pin_d / 2 + bump_t) / r_sp))));
 bar_w = 31.0 * s; bar_d = 22.0 * s;      // assumed shank section (sim bar_w x bar_d, old-femur section)
 ankle_h_sim = 0.530 * H - 2 * 110.0 * s; // sim ankle height (both axes)
@@ -285,7 +285,7 @@ module fork() {
             translate([0, y_fh1, 0]) rotate([90, 0, 0]) linear_extrude(t_a) hull() {
                 translate([x_p, h_p]) circle(r = r_bh); translate([x_p - xf, z_fk]) square([2 * xf, t_fk]); }
             // idler arm (medial): bearing boss, pin boss, rear half of the crossbar (keeps P's plug zone clear)
-            difference() {   // relieved where P's plug keep-out sweeps through dorsiflexion (section 13 of docs/ANKLE_JOINT.md)
+            difference() {   // relieved where P's plug keep-out sweeps through dorsiflexion (section 13 of docs/mechanical/ANKLE_JOINT.md)
                 translate([0, y_fi1, 0]) rotate([90, 0, 0]) linear_extrude(t_a) hull() {
                     translate([x_p, h_p]) circle(r = r_bi);
                     translate([x_p - r_sp, h_p]) circle(r = pin_d / 2 + 2);
@@ -394,7 +394,7 @@ else if (part == "check_roll") intersection() {
 
 // ================================================================ dorsiflexion headroom beyond the stop (Craig 2026-12-10 1:46 and 2:04 AM PT)
 // The fork's medial arm is relieved (plug_swept, dorsi_relief_deg) so it no longer meets P's 12 mm plug keep-out (an ESTIMATE) before 45 deg.
-// dorsi_clear = last clear dorsiflexion per size from the CAD bisection (bom/ankle_dorsi_stage.py, docs/ANKLE_JOINT.md section 13) with the
+// dorsi_clear = last clear dorsiflexion per size from the CAD bisection (bom/ankle_dorsi_stage.py, docs/mechanical/ANKLE_JOINT.md section 13) with the
 // crossbar at its 20 deg height: then the crossbar's front-bottom corner meets P's top face. (Measured with the 20 deg stop; the stop is now 30 deg, A3.)
 // With the crossbar raised (dorsi_deg = the angle, p_corner follows) nothing touched up to 69.5 deg (end of the scan) at any size.
 // To check a size at its limit:  openscad -D part=check_dorsi -D pitch=-DORSI_CLEAR -D dorsi_deg=DORSI_CLEAR -D p_corner_deg=20 ...  (empty = clear)
@@ -405,7 +405,7 @@ if (part == "check_dorsi") intersection() {   // the fork against everything bel
 }
 
 // ================================================================ 2.5:1 ankle stage keep-out (Craig 2026-12-10 1:46 AM PT)
-// Reserves the bounding box of docs/ANKLE_STAGE.md section 4 (73 x 55 x 66.6 mm per servo: servo + 2.5:1 spur stage, cad/ankle_stage.scad)
+// Reserves the bounding box of docs/mechanical/ANKLE_STAGE.md section 4 (73 x 55 x 66.6 mm per servo: servo + 2.5:1 spur stage, cad/ankle_stage.scad)
 // at HD-M, L and HD, for both servos, so the stage can drop in if the geared walking test confirms it. Default off: stock direct drive.
 // The stage's output shaft is 35 mm from the servo shaft, so for the joint axis to stay where it is drawn (the sim's) the servo moves 35 mm to
 // the gear's other side; the box is drawn in that position. Local frame as servo_body(): long side +X, horn +Z; the stage box is

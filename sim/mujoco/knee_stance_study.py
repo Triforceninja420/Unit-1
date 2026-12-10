@@ -1,5 +1,5 @@
 """XH540-W150-T knee + spring assist: standing at the config.h stance vs the option-I trimmed stance
-(docs/GAIT_GAP_PROPOSAL.md s9.4-9.5), mid and high mass cases, every size. Models go to a temp dir.
+(docs/mechanical/GAIT_GAP_PROPOSAL.md s9.4-9.5), mid and high mass cases, every size. Models go to a temp dir.
 Writes knee_stance_study.json (knee / ankle pitch % of stall, RMS/continuous, pass)."""
 import json
 import os
@@ -32,7 +32,7 @@ def main():
                            com_ahead_of_ankle_mm=r["com_offset_from_ankle_axis_x_mm"])
                 out.append(row)
                 print(row, flush=True)
-    json.dump(out, open(os.path.join(HERE, "knee_stance_study.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(HERE, "results", "knee_stance_study.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 // GYRO_CONFIG 0x1B, ACCEL_CONFIG 0x1C, data burst from 0x3B (accel xyz, temperature, gyro xyz, big endian),
 // temperature = raw / 340 + 36.53 deg C. The full-scale ranges are the ones the V0.8 balance controller already sets
 // (src/balance_controller.cpp writes 0x08 to both config registers): +-500 deg/s = 65.5 LSB/(deg/s) and +-4 g =
-// 8192 LSB/g. [doc: InvenSense register map, not re-fetched on 2026-12-10; step 5 of docs/BRINGUP_GUIDE.md reads
+// 8192 LSB/g. [doc: InvenSense register map, not re-fetched on 2026-12-10; step 5 of docs/build/BRINGUP_GUIDE.md reads
 // WHO_AM_I and the gravity vector on the real part before the driver is trusted.]
 #pragma once
 #include "imu.h"

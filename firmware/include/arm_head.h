@@ -1,6 +1,6 @@
 // Arm and head joint code: turns a joint angle goal into a safe servo command. For the shoulders (Dynamixel), elbows,
 // forearm roll, wrists (STS), neck tilt and head yaw (STS) it (1) clamps the goal to the firmware soft limit of
-// docs/JOINT_STOPS.md section 3.4 for the robot's size, with the coupled limits of section 3.2 in every pose
+// docs/mechanical/JOINT_STOPS.md section 3.4 for the robot's size, with the coupled limits of section 3.2 in every pose
 // (conservative, see joint_limits.h), (2) caps the speed to 30 % of no-load in the last 10 deg before a limit, and
 // (3) converts to counts through the zero table (joint_zero.h), refusing if the servo is not calibrated. It does not
 // talk to a bus: the caller sends the Move with dxl2.h or sts_bus.h. The eyes, jaw, thumb opposition, hands and toes
@@ -35,7 +35,7 @@ PlanResult planMove(JointLimits::SizeIdx size, const JointZero::Table &zeros, ui
                     float current_deg, Move &out);
 
 // Speed field for the bus layer. The no-load speed of each model at the robot's supply voltage is NOT in the repo
-// (TBD: servo datasheets at 12 V / 6 V, docs/SYSTEMS_SPEC.md section 11), so until it is filled in this returns the
+// (TBD: servo datasheets at 12 V / 6 V, docs/overview/SYSTEMS_SPEC.md section 11), so until it is filled in this returns the
 // slowest non-zero unit (1) instead of 0, which both protocols read as "maximum speed". Safe, and deliberately slow.
 // Dynamixel profile velocity unit is 0.229 rpm [doc: ROBOTIS e-Manual]; STS speed unit is steps/s [doc: hand_config.h].
 uint16_t speedUnits(ServoMap::Model model, float frac);

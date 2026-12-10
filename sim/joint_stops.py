@@ -1,7 +1,7 @@
 """Unit-1 joint stops: hard (physical) and soft (firmware) stops for the joints that used AAOS stand-in ranges.
 
     python sim/joint_stops.py --size M            print the table
-    python sim/joint_stops.py --size M --write    write docs/joint_stops_<size>.json (and the inertia-based impact
+    python sim/joint_stops.py --size M --write    write docs/mechanical/joint_stops/joint_stops_<size>.json (and the inertia-based impact
                                                   estimates when the MuJoCo package is importable)
 
 Joints: hip pitch / roll / yaw, ankle pitch / roll, shoulder pitch / roll / yaw, elbow, forearm roll, wrist flex /
@@ -12,7 +12,7 @@ Method (planar, the same point-sampled signed-distance sweep as sim/unit1_sim.py
 motion with the neighbouring joints at zero; the moving link and the parent obstacles are rectangles taken from the
 committed CAD where it is drawn (femur bar and the AK45-10 knee block of cad/ak45_knee_lib.scad, knee-assist anchor,
 pelvis bay with its hip relief, forefoot, palm, servo envelopes) and from the sim layout (cad/dock.scad body ratios via sim/mujoco/build_model.py) where it is not.
-Two clearances are checked at every angle: bare frame >= 0.5 mm (docs/DIMENSION_SHEET.md section 4a, Formlabs) and
+Two clearances are checked at every angle: bare frame >= 0.5 mm (docs/overview/DIMENSION_SHEET.md section 4a, Formlabs) and
 skin-on: both skins (3 mm Standard, Craig-approved; 5 mm Heavy at HD, HD-S, HD-M) may touch and compress to half their
 thickness (Dragon Skin 10, Shore 10A; Jade's call), i.e. bare-geometry clearance >= one skin thickness.
 
@@ -21,7 +21,7 @@ Stop rule (Jade's call for Craig's review, docs/DECISIONS.md):
   bumper first contact    = soft + 2 deg
   hard  = rigid stop      = soft + 5 deg      (the 5 deg buffer of sim/unit1_sim.py ANGLE_BUFFER_DEG)
 Undrawn clevis joints (elbow, wrist, ankle) report the setback the undrawn bracket must have so the hard stop is
-reachable (same requirement form as the knee's 31.5 mm in docs/SIM_RESULTS.md section 4).
+reachable (same requirement form as the knee's 31.5 mm in docs/sim/SIM_RESULTS.md section 4).
 Pose-dependent clashes (leg vs leg, arm vs torso when another joint moves) are firmware coupled limits, not hard stops.
 
 Craig's decisions 2026-12-10, 12:15 AM PT (docs/DECISIONS.md): shoulder pivot moved out so the hanging arm clears the bay side
@@ -55,9 +55,9 @@ PA = scad_params("palm.scad")
 KA = scad_params("knee_assist.scad")
 DX = scad_params("dxl_servos.scad")
 
-BARE_GAP = 0.5          # mm, docs/DIMENSION_SHEET.md 4a
+BARE_GAP = 0.5          # mm, docs/overview/DIMENSION_SHEET.md 4a
 SKIN_COMPRESS = 0.5     # skin-on limit: the two skins may touch and compress to half (Dragon Skin 10, Shore 10A; Jade's call)
-SKIN = 3.0              # mm, body skin (docs/SCALE.md, Craig-approved 3 mm body / 5 mm load patches)
+SKIN = 3.0              # mm, body skin (docs/overview/SCALE.md, Craig-approved 3 mm body / 5 mm load patches)
 BUFFER = ANGLE_BUFFER_DEG   # 5 deg, soft -> hard
 BUMPER_FIRST = 2.0      # deg past soft where the elastomer is first touched
 STEP = 0.25             # deg sweep step
@@ -65,11 +65,11 @@ STEP = 0.25             # deg sweep step
 # this much air between them, i.e. bare gap = 2 x skin + SH_REST_AIR (Jade's call for Craig's review)
 SH_REST_AIR = 1.0
 # decision 2 (relieve the bay's front-bottom edge): the relief's inner face keeps the bay wall (2 k mm) plus this clearance to
-# every content box (Formlabs 0.5 mm, docs/DIMENSION_SHEET.md 4a); contents are not moved (Craig's rule)
+# every content box (Formlabs 0.5 mm, docs/overview/DIMENSION_SHEET.md 4a); contents are not moved (Craig's rule)
 RELIEF_KEEP = 0.5
 SOLE_MIN = 6.0          # mm x s, thinnest foot floor under the ankle knuckle (ESTIMATE, Jade's call)
 
-# AAOS stand-in targets (sim/mujoco/build_model.py ROM, docs/SCALE.md cites goniometer.io)
+# AAOS stand-in targets (sim/mujoco/build_model.py ROM, docs/overview/SCALE.md cites goniometer.io)
 AAOS = dict(hip_flex=120, hip_ext=30, hip_abd=45, hip_add=30, hip_rot=45, ankle_dorsi=20, ankle_plantar=50,
             ankle_inv=35, ankle_ev=15, sh_flex=180, sh_ext=60, sh_abd=180, sh_add=40, sh_er=90, sh_ir=70, elbow_flex=150,
             pron=80, sup=80, wrist_flex=80, wrist_ext=70, radial=20, ulnar=30, neck_flex=45, neck_ext=45, neck_rot=60)
@@ -184,7 +184,7 @@ def clevis_setback(h_prox, p_ext, child_box_fn, angles, need, e_max=120.0):
 
 # ------------------------------------------------------------------ size layout
 # HD-S / HD-M (Craig adopted them 2026-12-09 11:58 PM PT; in sim/variants.py since c3cab91) are not yet rows of
-# cad/pelvis_bay.scad, so their core-set bay height is carried here (HD-S 123.1 mm with the 6S1P pack, docs/POWER_6S.md and
+# cad/pelvis_bay.scad, so their core-set bay height is carried here (HD-S 123.1 mm with the 6S1P pack, docs/electrical/POWER_6S.md and
 # SIZE_LADDER_PROPOSAL.md section 11.3; HD-M 145.0 mm = the 6S2P Nexus on end, core6(); was 131.5 mm with the 4S pack).
 EXTRA_SIZES = {"HD-S": dict(s=1.075, wall_k=1.5, H=483, bay_h=123.1, skin="Heavy"),
                "HD-M": dict(s=1.225, wall_k=1.5, H=550, bay_h=145.0, skin="Heavy")}   # 6S core sets (bom/pelvis_packaging.py core6, Craig 3:27 AM PT): HD-S 123.1, HD-M 145.0 (was 131.5, 4S)
@@ -597,8 +597,8 @@ def run(size):
                             knee_gap_both_at_hard_stop_mm=yaw_knee_gap))
         rows.append(r)
     # ---------------- ankle: NOT set here. Per the parent's 11:46 PM PT steer, the ankle stops are drawn by the separate ankle CAD job;
-    # this study only references them (docs/ANKLE_JOINT.md section 3). Dorsiflexion 30 deg / soft 28: Craig 2026-12-10 6:31 AM PT (A3).
-    note("ankle", "ankle pitch / roll stops are owned by the ankle CAD job (docs/ANKLE_JOINT.md section 3: bumper contact 30 deg up "
+    # this study only references them (docs/mechanical/ANKLE_JOINT.md section 3). Dorsiflexion 30 deg / soft 28: Craig 2026-12-10 6:31 AM PT (A3).
+    note("ankle", "ankle pitch / roll stops are owned by the ankle CAD job (docs/mechanical/ANKLE_JOINT.md section 3: bumper contact 30 deg up "
          "(Craig 6:31 AM PT, A3; was 20) / 50 deg down, roll 35 deg inversion / 15 deg eversion; firmware soft limits 28 / 48 and 33 / 13 deg, "
          "firmware/include/joint_limits.h ANKLE_PITCH_SOFT_DEG / ANKLE_ROLL_SOFT_DEG); not set here")
     # ---------------- shoulder roll: (y lateral, z up) about (sh_y, torso_h); abduction = +rotation
@@ -709,7 +709,7 @@ LUG_R = {"MX-64AT": 18.0, "XM540-W270-T": 18.0, "XM430-W350-T": 16.0, "STS3250":
 APPROACH_CAP = 0.30    # firmware speed cap in the last 10 deg before a soft limit, fraction of no-load speed (Jade's call)
 LUG_D = {18.0: 5.0, 16.0: 5.0, 14.0: 4.0, 10.0: 3.0}       # steel dowel lug diameter by lug radius (Jade's call; part pick: fabricator)
 FENCE_H = {18.0: 6.0, 16.0: 6.0, 14.0: 5.0, 10.0: 4.0}     # fence height, mm
-ANKLE_STAGE = 2.5      # 2.5:1 ankle stage: FAILED Craig's condition, option only (stock STS3250 stays); kept for the option rows, docs/ANKLE_STAGE.md
+ANKLE_STAGE = 2.5      # 2.5:1 ankle stage: FAILED Craig's condition, option only (stock STS3250 stays); kept for the option rows, docs/mechanical/ANKLE_STAGE.md
 MJ_JOINT = {"hip_pitch": "L_hip_pitch", "hip_roll": "L_hip_roll", "hip_yaw": "L_hip_yaw", "ankle_pitch": "L_ankle_pitch",
             "ankle_roll": "L_ankle_roll", "shoulder_pitch": "L_shoulder_pitch", "shoulder_roll": "L_shoulder_roll",
             "shoulder_yaw": "L_shoulder_yaw", "elbow": "L_elbow", "forearm_roll": "L_forearm_roll", "wrist_flex": "L_wrist_flex",
@@ -720,7 +720,7 @@ def joint_inertia(size):
     """Subtree inertia (kg m2) about each joint axis at the zero pose of the MuJoCo model (mid mass case), or None, and the
     mass source read from the model's meta file. build_model.py runs with its default mass model, which places the AK45-10
     knee block, the drawn ankles and the rear pod from sim/sim_mass.py and reconciles the total to sim/sim_mass.py
-    total_kg (never --no-ak45-mass, the old XH540-era knee mass that docs/SIM_MASS.md says made the leg inertias low)."""
+    total_kg (never --no-ak45-mass, the old XH540-era knee mass that docs/sim/SIM_MASS.md says made the leg inertias low)."""
     try:
         import json
         import mujoco
@@ -790,7 +790,7 @@ def scad_data(results):
     """cad/joint_stops_data.scad from the per-size results: one stop row per joint (hi = + direction in the sim's sign
     convention, left side; the right side mirrors roll / yaw / deviation; lo = - direction, magnitudes) and the
     context numbers for the hip-pitch / shoulder-roll context renders."""
-    L_ = ["// GENERATED by sim/joint_stops.py --scad from docs/joint_stops_<size>.json (do not edit by hand). Units: deg, mm.",
+    L_ = ["// GENERATED by sim/joint_stops.py --scad from docs/mechanical/joint_stops/joint_stops_<size>.json (do not edit by hand). Units: deg, mm.",
           "// JS_TABLE row: [size, s, wall_k, rows, ctx]",
           "//   rows: [joint, hi name, hi soft, hi bumper, hi hard, lo name, lo soft, lo bumper, lo hard, lug radius, dowel dia, fence height]",
           "//   ctx:  [bay_x, bay_y, hip_drop, bay_top, hip_y, bone_w, bone_d, L, p_ext, AK45 cup radius, yoke bridge radius,",
@@ -818,7 +818,7 @@ def scad_data(results):
     return "\n".join(L_) + "\n"
 
 
-DOC = os.path.join(REPO, "docs", "JOINT_STOPS.md")
+DOC = os.path.join(REPO, "docs", "mechanical", "JOINT_STOPS.md")
 BEGIN, END = "<!-- JOINT_STOPS:BEGIN (generated by sim/joint_stops.py --doc) -->", "<!-- JOINT_STOPS:END -->"
 NICE = {"hip_pitch": "Hip pitch", "hip_roll": "Hip roll", "hip_yaw": "Hip yaw", "shoulder_pitch": "Shoulder pitch",
         "shoulder_roll": "Shoulder roll", "shoulder_yaw": "Shoulder yaw", "elbow": "Elbow", "forearm_roll": "Forearm roll",
@@ -888,7 +888,7 @@ def doc_block(results):
       "Run-away = the joint arriving at no-load speed with the subtree inertia about its axis (MuJoCo model built by "
       "`sim/mujoco/build_model.py` with its default mass model, mid mass case, zero pose: that model places the AK45-10 knee block, "
       "the drawn ankles and the rear pod from `sim/sim_mass.py` and reconciles the total to `sim/sim_mass.py` `total_kg`, so the "
-      "leg inertias carry the knee block and ankle mass that `docs/SIM_MASS.md` found missing); "
+      "leg inertias carry the knee block and ankle mass that `docs/sim/SIM_MASS.md` found missing); "
       "the pad absorbs it over the 3° bumper arc (linear pad: peak = stall force + 2 KE / travel). Capped = the same with the firmware "
       "approach cap (30 % of no-load speed in the last 10° before a soft limit). All six sizes have a MuJoCo model row (HD-S and HD-M "
       "since they joined `sim/variants.py`).")
@@ -920,7 +920,7 @@ def doc_block(results):
 
 
 def fw_lines(results):
-    w = ["// Unit-1 joint soft limits (docs/JOINT_STOPS.md section 3.4; generated). Hard stops are 5 deg beyond each value.",
+    w = ["// Unit-1 joint soft limits (docs/mechanical/JOINT_STOPS.md section 3.4; generated). Hard stops are 5 deg beyond each value.",
          "// index: 0 S, 1 HD-S, 2 M, 3 HD-M, 4 L, 5 HD"]
     joints = []
     for r in results[0]["rows"]:
@@ -955,7 +955,7 @@ def fw_header(results, current):
     """Update the number tables of the driver-layer header firmware/include/joint_limits.h (Drivers 5/8, b759d9a) in place:
     SOFT_DEG rows (one per joint, {min, max} per size), COUPLED_HIP_ADDUCTION_DEG and COUPLED_SHOULDER_MIN_ABDUCTION_DEG
     (skin column of section 3.2). The rest of that header (namespace, clamp, mirroring, approach cap) is left as it is.
-    test/test_joint_limits.py checks the header against the docs/JOINT_STOPS.md section 3.4 block and the section 3.2 rows."""
+    test/firmware/test_joint_limits.py checks the header against the docs/mechanical/JOINT_STOPS.md section 3.4 block and the section 3.2 rows."""
     if "namespace JointLimits" not in current or "SOFT_DEG[LJ_COUNT][SIZE_COUNT][2]" not in current:
         raise SystemExit("firmware/include/joint_limits.h is not the driver-layer header; not rewritten")
     joints = []
@@ -1005,8 +1005,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", default="M", choices=SIZES)
     ap.add_argument("--write", action="store_true")
-    ap.add_argument("--doc", action="store_true", help="rewrite the generated block in docs/JOINT_STOPS.md from the JSON files")
-    ap.add_argument("--check", action="store_true", help="exit 1 if the generated block in docs/JOINT_STOPS.md is stale")
+    ap.add_argument("--doc", action="store_true", help="rewrite the generated block in docs/mechanical/JOINT_STOPS.md from the JSON files")
+    ap.add_argument("--check", action="store_true", help="exit 1 if the generated block in docs/mechanical/JOINT_STOPS.md is stale")
     ap.add_argument("--scad", action="store_true", help="regenerate cad/joint_stops_data.scad from the six JSON files")
     ap.add_argument("--firmware", action="store_true", help="regenerate firmware/include/joint_limits.h from the six JSON files")
     ap.add_argument("--design", action="store_true", help="re-derive HIP_RELIEF and HIP_RELIEF_120 for every size (slow)")
@@ -1017,7 +1017,7 @@ if __name__ == "__main__":
             print(f'    "{z}": neck {design_neck(z)} (computed in layout), relief {rel}, for 120: {r120}', flush=True)
         sys.exit(0)
     if a.doc or a.check:
-        res_all = [json.load(open(os.path.join(REPO, "docs", f"joint_stops_{z}.json"))) for z in SIZES]
+        res_all = [json.load(open(os.path.join(REPO, "docs", "mechanical", "joint_stops", f"joint_stops_{z}.json"))) for z in SIZES]
         cur = open(DOC, encoding="utf-8").read()
         new = splice(cur, doc_block(res_all))
         if a.check:
@@ -1026,7 +1026,7 @@ if __name__ == "__main__":
         print("wrote", DOC)
         sys.exit(0)
     if a.firmware:
-        res_all = [json.load(open(os.path.join(REPO, "docs", f"joint_stops_{z}.json"))) for z in SIZES]
+        res_all = [json.load(open(os.path.join(REPO, "docs", "mechanical", "joint_stops", f"joint_stops_{z}.json"))) for z in SIZES]
         cur = open(FW_HEADER).read()
         new_ = fw_header(res_all, cur)
         if new_ != cur:
@@ -1037,7 +1037,7 @@ if __name__ == "__main__":
         pass
         sys.exit(0)
     if a.scad:
-        res_all = [json.load(open(os.path.join(REPO, "docs", f"joint_stops_{z}.json"))) for z in SIZES]
+        res_all = [json.load(open(os.path.join(REPO, "docs", "mechanical", "joint_stops", f"joint_stops_{z}.json"))) for z in SIZES]
         open(os.path.join(REPO, "cad", "joint_stops_data.scad"), "w").write(scad_data(res_all))
         print("wrote cad/joint_stops_data.scad")
         sys.exit(0)
@@ -1052,8 +1052,8 @@ if __name__ == "__main__":
             print(r["joint"], r["dir"], i["stage"], {k: (round(v, 3) if isinstance(v, float) else v) for k, v in i.items()})
     if a.write:
         res["layout_notes"] = res["notes"]
-        json.dump(res, open(os.path.join(REPO, "docs", f"joint_stops_{a.size}.json"), "w"), indent=1)
-        print("wrote", os.path.join("docs", f"joint_stops_{a.size}.json"))
+        json.dump(res, open(os.path.join(REPO, "docs", "mechanical", "joint_stops", f"joint_stops_{a.size}.json"), "w"), indent=1)
+        print("wrote", os.path.join("docs", "mechanical", "joint_stops", f"joint_stops_{a.size}.json"))
 
     for r in res["rows"]:
         if r.get("extra"):

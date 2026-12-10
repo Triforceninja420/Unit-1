@@ -1,6 +1,6 @@
 // Unit-1: joint hard stops for the joints that used AAOS stand-in ranges (hip pitch / roll / yaw, ankle pitch / roll,
 // shoulder pitch / roll / yaw, elbow, forearm roll, wrist flex / deviation, neck tilt, head yaw). Units: mm, deg.
-// Craig-approved follow-up, 2026-12-09 11:28 PM PT. Spec, per-joint numbers and limiting factors: docs/JOINT_STOPS.md.
+// Craig-approved follow-up, 2026-12-09 11:28 PM PT. Spec, per-joint numbers and limiting factors: docs/mechanical/JOINT_STOPS.md.
 //
 // One stop set per joint, same three parts at every joint (style of the knee / toe / finger stops: parameters with their
 // source, asserts that fail the render if a stop cannot work):
@@ -10,7 +10,7 @@
 //            fence's end faces are the RIGID stops, at the hard-stop angle.
 //   "pad"    elastomer bumper in a pocket in each fence end face. It stands proud of the rigid face by the bumper arc
 //            (hard - bumper = 3 deg), so the dowel touches the pad at the bumper angle and bottoms on the fence at the hard
-//            angle. Pad material and part: for the fabricator (docs/JOINT_STOPS.md section 6).
+//            angle. Pad material and part: for the fabricator (docs/mechanical/JOINT_STOPS.md section 6).
 // Not here: the ankle (pitch / roll; drawn by the separate ankle CAD job, 20 deg up / 50 deg down) and the knee (changes with
 // the AK45-10 knee block of another job; cad/femur_knee.scad keeps its 0-135 deg stop).
 // The firmware soft limit sits 2 deg before the pad (soft = hard - 5 deg, the repo's 5 deg ROM buffer).
@@ -40,7 +40,7 @@ JS_BAY_X = C[0]; JS_BAY_Y = C[1]; JS_HIP_DROP = C[2]; JS_BAY_TOP = C[3]; JS_HIP_
 JS_L = C[7]; JS_P_EXT = C[8]; JS_KNEE_RB = C[9]; JS_KNEE_ROUT = C[10]; JS_RELIEF = [C[11], C[21]]; JS_ANCHOR = [C[12], C[13], C[14]];
 JS_SH_Y = C[15]; JS_TORSO_H = C[16]; JS_BAR_W = C[17]; JS_BAR_D = C[18]; JS_SKIN = C[19]; JS_SH_ABD = C[20];
 JS_SH_Y0 = C[22]; JS_NECK_Z = C[23]; JS_HEAD_D = C[24]; JS_HEAD_H = C[25];
-clear  = 0.5;                 // Formlabs minimum clearance between parts (docs/DIMENSION_SHEET.md 4a)
+clear  = 0.5;                 // Formlabs minimum clearance between parts (docs/overview/DIMENSION_SHEET.md 4a)
 plate_t = 3.0 * s * wall_k;   // fixed annulus thickness (ESTIMATE, not stress-checked)
 ring_t  = 3.0 * s * wall_k;   // moving annulus thickness (ESTIMATE)
 rim     = 1.5;                // fence / ring material either side of the dowel track

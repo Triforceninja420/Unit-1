@@ -3,7 +3,7 @@
 Public frame kit. Design owned by Craig.
 Not DittoBot. Not a soft-body order.
 
-Fill the Frame table in `../MEASUREMENT_CARD.md`. No walk claim until that table has numbers.
+Fill the Frame table in `docs/build/MEASUREMENT_CARD.md`. No walk claim until that table has numbers.
 
 ## Buy or borrow
 
@@ -24,7 +24,7 @@ Fill the Frame table in `../MEASUREMENT_CARD.md`. No walk claim until that table
 
 - Envelope and tests: `FRAME.md`
 - Steps: `BUILD.md`
-- Blank card: `../MEASUREMENT_CARD.md`
+- Blank card: `docs/build/MEASUREMENT_CARD.md`
 
 ## Borrow if cash is low
 

@@ -2,7 +2,7 @@
 challenging_tier.py and changes none of them). All numbers it produces are SIM ESTIMATES.
 
 What it does, per size, in order:
-  1. reads the soft limits from docs/joint_stops_<size>.json at run time and checks the built model (unit1_<size>.xml) carries
+  1. reads the soft limits from docs/mechanical/joint_stops/joint_stops_<size>.json at run time and checks the built model (unit1_<size>.xml) carries
      exactly those joint ranges (the model is built from the same file; a stale model stops the run: rebuild with
      build_model.py, or pass --build);
   2. Basic tier (the six movements of basic_tier.py, pass / fail by basic_report.py) with the walk setting of --walk-json;
@@ -41,9 +41,9 @@ TOL_DEG = 0.01
 
 
 def soft_limits(size, root=ROOT):
-    """{joint (left side): (min_deg, max_deg)} from docs/joint_stops_<size>.json: each row has a joint, a sign (-1: the soft limit is
+    """{joint (left side): (min_deg, max_deg)} from docs/mechanical/joint_stops/joint_stops_<size>.json: each row has a joint, a sign (-1: the soft limit is
     the minimum, +1: the maximum) and its soft angle in degrees. Read at call time, never cached."""
-    path = os.path.join(root, "docs", f"joint_stops_{size}.json")
+    path = os.path.join(root, "docs", "mechanical", "joint_stops", f"joint_stops_{size}.json")
     rows = json.load(open(path, encoding="utf-8")).get("rows", [])
     out = {}
     for r in rows:
@@ -201,7 +201,7 @@ def report_md(records, limits, ankle, walk_json):
         md.append(f"| {r['size']} | {'yes' if b['passed'] else 'NO'} | {', '.join(b['movements_not_passed']) or 'none'} | {sw['measured_peak_deg_s']:.0f} / {sw['bar_deg_s']} "
                   f"({'met' if sw['met'] else 'not met'}) | {i['status'] if i['status'] == 'NOT RUN' else ('pass' if i['passed'] else 'FAIL: ' + ', '.join(i['movements_not_passed']))} | "
                   f"{c['status']} |")
-    md += ["", "Soft limits read from docs/joint_stops_<size>.json (degrees, left side):", ""]
+    md += ["", "Soft limits read from docs/mechanical/joint_stops/joint_stops_<size>.json (degrees, left side):", ""]
     for sz, lim in limits.items():
         md.append(f"- {sz}: " + ", ".join(f"{j} {lo:g}..{hi:g}" for j, (lo, hi) in sorted(lim.items())))
     return "\n".join(md) + "\n"
@@ -211,7 +211,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sizes", default=",".join(SIZES))
     ap.add_argument("--out", default=os.path.join(HERE, "tier_revalidation_out"))
-    ap.add_argument("--walk-json", default=os.path.join(HERE, "walk_study.json"))
+    ap.add_argument("--walk-json", default=os.path.join(HERE, "results", "walk_study.json"))
     ap.add_argument("--ankle", default="stock", choices=["stock", "geared"], help="label only: which ankle model the built unit1_<size>.xml files carry")
     ap.add_argument("--build", action="store_true", help="rebuild each model with build_model.py first (stock, or --ankle geared with --stage-eff)")
     ap.add_argument("--stage-eff", type=float, default=1.0)
@@ -222,7 +222,7 @@ def main():
     limits = {sz: soft_limits(sz) for sz in sizes}
     if a.plan:
         for sz in sizes:
-            print(sz, "swing-end bar", SWING_END_BAR[sz], "deg/s;", len(limits[sz]), "soft limits from docs/joint_stops_%s.json" % sz)
+            print(sz, "swing-end bar", SWING_END_BAR[sz], "deg/s;", len(limits[sz]), "soft limits from docs/mechanical/joint_stops/joint_stops_%s.json" % sz)
         print("gate: Basic -> Intermediate (only if Basic passes) -> Challenging (only if Intermediate passes)")
         return 0
     if a.build:
@@ -234,7 +234,7 @@ def main():
     for sz in sizes:
         lim, bad = check_limits(sz)
         if bad:
-            raise SystemExit(f"{sz}: the built model differs from docs/joint_stops_{sz}.json: {bad}. Rebuild with build_model.py (or pass --build).")
+            raise SystemExit(f"{sz}: the built model differs from docs/mechanical/joint_stops/joint_stops_{sz}.json: {bad}. Rebuild with build_model.py (or pass --build).")
     runners = make_runners(a.out, a.walk_json)
     records = [run_gated(sz, *runners, swing_gate=not a.no_swing_gate) for sz in sizes]
     os.makedirs(a.out, exist_ok=True)

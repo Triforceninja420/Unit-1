@@ -1,5 +1,5 @@
 // HandBus on an STS half-duplex serial bus (Arduino HardwareSerial): STS bus B, Serial2 on
-// GPIO 4 / 6 / 7 (docs/pinout.md). Blocking reads with a short timeout.
+// GPIO 4 / 6 / 7 (docs/electrical/pinout.md). Blocking reads with a short timeout.
 #pragma once
 #include <Arduino.h>
 #include "hand.h"

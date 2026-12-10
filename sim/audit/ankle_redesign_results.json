@@ -137,8 +137,8 @@
    "cont_nm": 3.726527,
    "noload_deg_s": 180.0,
    "dm_per_ankle_g": 187.0,
-   "fit": "fits no size as drawn (docs/ANKLE_JOINT.md 13.2: 99 mm envelope vs 61.2-68.4 mm foot, 1.4-4.1 mm below the sole, crossbar +2.2-2.3 mm); worst at S/HD-S/M",
-   "source": "docs/ANKLE_STAGE.md section 2 (eta 0.95 ESTIMATE, 187 g per stage ESTIMATE)",
+   "fit": "fits no size as drawn (docs/mechanical/ANKLE_JOINT.md 13.2: 99 mm envelope vs 61.2-68.4 mm foot, 1.4-4.1 mm below the sole, crossbar +2.2-2.3 mm); worst at S/HD-S/M",
+   "source": "docs/mechanical/ANKLE_STAGE.md section 2 (eta 0.95 ESTIMATE, 187 g per stage ESTIMATE)",
    "rows": [
     {
      "size": "S",

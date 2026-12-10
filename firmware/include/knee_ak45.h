@@ -11,7 +11,7 @@
 //   the 15 s watchdog cuts regardless.
 // - Rest windows: at the rest threshold both knees move to the stage-1 spring stance at a slow rate and
 //   stay there until the winding estimate has cooled and the minimum rest time has passed.
-// Design and sources: docs/SYSTEMS_SPEC.md section 16; constants: knee_ak45_config.h.
+// Design and sources: docs/overview/SYSTEMS_SPEC.md section 16; constants: knee_ak45_config.h.
 #pragma once
 #include <stdint.h>
 #include "ak_can.h"

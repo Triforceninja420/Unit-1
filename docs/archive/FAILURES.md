@@ -3,7 +3,7 @@
 Design owned by Craig. Public kit. 2026-09-15.
 
 This file lists the ways the frame fails so builders can plan around them.
-It does **not** change locked numbers in `FRAME.md` or `../DESIGN.md`.
+It does **not** change locked numbers in `FRAME.md` or `docs/overview/DESIGN.md`.
 It does **not** mix DittoBot latch or coil numbers into the hips.
 
 ---
@@ -23,7 +23,7 @@ Hobby digital servos draw peak current at stall. A sagging LiPo or weak BEC cann
 - Log pack voltage during the first ten steps. Write the number on the card.
 
 **Locked behavior**
-If voltage sags, the gait freezes in squat/lock. Voice may stay on. This is the safe-reserve state from `../DESIGN.md`.
+If voltage sags, the gait freezes in squat/lock. Voice may stay on. This is the safe-reserve state from `docs/overview/DESIGN.md`.
 
 ---
 

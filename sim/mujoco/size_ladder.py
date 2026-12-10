@@ -1,4 +1,4 @@
-"""Sim-only rows for the two proposed HD-class sizes, HD-S and HD-M (docs/SIZE_LADDER_PROPOSAL.md, landed 0de5f81;
+"""Sim-only rows for the two proposed HD-class sizes, HD-S and HD-M (docs/overview/SIZE_LADDER_PROPOSAL.md, landed 0de5f81;
 proposal, not BOM columns). register() adds them to the in-memory sim/variants.py and bom/mass_budget.py tables of
 this process only; neither file is edited (the rows become real when the integration job adds them there).
 

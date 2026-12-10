@@ -2,7 +2,7 @@
 
 Controller loop: 100 Hz (firmware/include/config.h LOOP_PERIOD_MS = 10). At each tick the controller sees:
 
-IMU, BNO085 game rotation vector (Craig-decided IMU, docs/SYSTEMS_SPEC.md switch note), configured at 200 Hz:
+IMU, BNO085 game rotation vector (Craig-decided IMU, docs/overview/SYSTEMS_SPEC.md switch note), configured at 200 Hz:
   * typical latency 3.7 ms at 200 Hz (6.6 ms at 100 Hz): CEVA BNO08X datasheet 1000-3927 v1.17, section 6.8, Figure 6-15
     (https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf); max game-RV rate 400 Hz (Figure 6-16)
   * a new sample every 5 ms (zero-order hold), so the age at the tick is 3.7 to 8.7 ms
@@ -14,18 +14,18 @@ IMU, BNO085 game rotation vector (Craig-decided IMU, docs/SYSTEMS_SPEC.md switch
     gyros are 0.1-0.3 deg/s RMS at this bandwidth). Sensitivity at 0.02 rad/s is reported in the step-2 results.
   * the step-2 controller uses the IMU only for its gyro; tilt comes from leg kinematics + gyro (TiltEstimator)
 
-Joint encoders, 4096 counts / rev on every servo (docs/pinout.md protocol locks for STS; ROBOTIS e-Manual X-series and
-MX(2.0) Present Position resolution), read once per tick by SYNC READ at 1 Mbps (docs/pinout.md), 10 bits per byte:
-  * Dynamixel line, 14 servos (docs/pinout.md totals), Protocol 2.0 Sync Read of Present Position (4 bytes):
+Joint encoders, 4096 counts / rev on every servo (docs/electrical/pinout.md protocol locks for STS; ROBOTIS e-Manual X-series and
+MX(2.0) Present Position resolution), read once per tick by SYNC READ at 1 Mbps (docs/electrical/pinout.md), 10 bits per byte:
+  * Dynamixel line, 14 servos (docs/electrical/pinout.md totals), Protocol 2.0 Sync Read of Present Position (4 bytes):
     instruction 14 + N bytes, one 15-byte status packet per servo. With Return Delay Time 0 that is 2.4 ms for the last
     servo; with the factory default (250 x 2 us = 500 us per servo, ROBOTIS e-Manual X-series item 9) it is 9.4 ms.
     The model uses Return Delay Time 0 (a firmware setting, see README); ages: first servo ~0.3 ms, last 2.4 ms -> 1.4 ms mean
   * STS leg bus A, 14 servos (4 ankles + 10 toes): Feetech sync read, ~8 + N byte request, 8 + 2 byte reply per servo,
     response delay 0: ~1.3 ms for the last servo -> 0.8 ms mean age (ESTIMATE of the Feetech packet sizes)
-  * arms / head on STS B are read the same way (B is 45 servos after the thumb-opposition change, docs/pinout.md): ESTIMATE 2 ms mean age
+  * arms / head on STS B are read the same way (B is 45 servos after the thumb-opposition change, docs/electrical/pinout.md): ESTIMATE 2 ms mean age
 
 Command path: targets reach the servos after read + compute + write. Dynamixel SYNC WRITE of Goal Position for 14
-servos ~ 0.9 ms; STS A SYNC WRITE 1.1 ms (docs/pinout.md); compute 1 ms ESTIMATE. Command delay after the tick:
+servos ~ 0.9 ms; STS A SYNC WRITE 1.1 ms (docs/electrical/pinout.md); compute 1 ms ESTIMATE. Command delay after the tick:
 2.4 + 1.3 (both reads, sequential on one core: ESTIMATE) + 1 + 1.1 = 5.8 ms -> 6 ms (rounded to the 1 ms physics step).
 
 Servo internal position loops run inside the servos on their own encoders (no bus delay) - harness.servo_tau.

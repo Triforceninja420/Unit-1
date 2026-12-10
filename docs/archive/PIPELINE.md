@@ -25,7 +25,7 @@ near. Assisted motion is near. Free walk and housework are not this coupon.
 | Motion | W3 hoist-share steps, then a **new** hip class | Shuffle on hobby servos under 35 kg |
 | Chores | Not a SKU. Needs hands + walk + human-safe contact on a later chassis | “She can do the dishes” in a README |
 
-No companion claim on a blank `../MEASUREMENT_CARD.md`.
+No companion claim on a blank `docs/build/MEASUREMENT_CARD.md`.
 Adult-only. Operator 18+. Appearance 25+. No childlike sculpt or voice.
 
 ---
@@ -47,7 +47,7 @@ Follow `INDUSTRIAL.md`. Copy rows onto the card as you go.
 | I0 | Pick Path A (factory platinum + yoga/EVO skeleton) or Path B (shop stainless). Stand exists. E-stop tether exists. Dressed-mass estimate written | Path + stand + estimate on the card |
 | I1 | Bare chassis holds pose 10 min. Feet bolt to a plate **or** dedicated stand rated for dressed weight | No knee fold under estimated mass |
 | I2 | Skin on. Foam between tube and platinum. Service hatch at nape/back. No exposed steel. Weigh **dressed** | 32–38 kg target, flag >42, hard-stop planning at 50 |
-| I3 | Heat + one FSR + voice coupon per `../PHASE0.md`, then zoned pads 30 min ≤ 41 °C | Card numbers, not vibes |
+| I3 | Heat + one FSR + voice coupon per `docs/build/PHASE0.md`, then zoned pads 30 min ≤ 41 °C | Card numbers, not vibes |
 | I4 | Removable sleeves or washable factory tunnels. Wash + **dry**. 30 min leak-down. Sleeve circuit ≤ 42 °C hardware | Hygiene is a spec |
 | I5 | Local brain on-body or umbilical. WAN off until a down-row exists | Cloud is opt-in, not the chassis |
 
@@ -150,12 +150,12 @@ Path B is only faster if you already weld.
 ## Files this pipeline points at
 
 - `INDUSTRIAL.md` — body, heat, sleeves, W notes
-- `../PHASE0.md` — talk / heat coupon / mute / E-stop
+- `docs/build/PHASE0.md` — talk / heat coupon / mute / E-stop
 - `CONSTITUTION.md` — voice registers (shop vs adult; do not mix)
 - `OPTIONAL_SHELL.md` — lighter research hang; also does not walk
 - `FRAME.md` / `BUILD.md` — the droid that *does* shuffle, light
-- `../MEASUREMENT_CARD.md` — if it is blank, you do not have a companion or a walk
-- `../LOCKS.md` — paper locks
+- `docs/build/MEASUREMENT_CARD.md` — if it is blank, you do not have a companion or a walk
+- `docs/overview/LOCKS.md` — paper locks
 
 People can follow this without reading chat history.
 Fill the card. Then argue about W4.

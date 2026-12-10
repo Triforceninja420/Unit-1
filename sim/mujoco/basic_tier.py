@@ -115,7 +115,7 @@ def walk_steps(r, n, L, half_width, yaw_step=0.0):
 
 def walk_setting(size):
     """The size's walk_study.py result (fastest setting that completed all validation runs)."""
-    return json.load(open(os.path.join(HERE, "walk_study.json")))["result"][size]
+    return json.load(open(os.path.join(HERE, "results", "walk_study.json")))["result"][size]
 
 
 def slow_walk(r, L=0.03, n=10):
@@ -204,7 +204,7 @@ ARM_SWING_HZ_HUMAN = 0.9    # human gait arm-swing frequency at H = 1740 mm
 
 def arm_swing_freq(r):
     """Froude-scaled arm-swing frequency, 0.9 Hz x sqrt(1740 / H). basic_report.py scales the peak-velocity bar by the same
-    sqrt(1740 / H), so a fixed 0.9 Hz failed S, HD-S and M by test definition (docs/GEARED_ANKLE_STUDY.md 4c).
+    sqrt(1740 / H), so a fixed 0.9 Hz failed S, HD-S and M by test definition (docs/mechanical/GEARED_ANKLE_STUDY.md 4c).
     Jade's call for Craig's review (docs/DECISIONS.md, open-flag sweep, 2026-12-10)."""
     return ARM_SWING_HZ_HUMAN * math.sqrt(1740.0 / float(r.meta["H_mm"]))
 
@@ -233,7 +233,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", default="M")
     ap.add_argument("--mass-case", default="mid")
-    ap.add_argument("--out", default=os.path.join(HERE, "basic_results.json"))
+    ap.add_argument("--out", default=os.path.join(HERE, "results", "basic_results.json"))
     ap.add_argument("--controller", default="balance", choices=("balance", "legacy"))
     a = ap.parse_args()
     globals()["MODE"] = a.controller

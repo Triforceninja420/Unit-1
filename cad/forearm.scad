@@ -1,10 +1,10 @@
 // Unit-1: forearm, straight section that holds the three STS3032 (forearm roll, wrist flex, wrist deviation). Units: mm.
 // Craig approved the longer forearm at 2:53 AM PT 2026-12-10 (docs/OPEN_FLAGS.md D4 option 1, "do all the bracket fixes"): the 150 deg elbow and the 110 s mm
-// upper arm stay, the forearm link (elbow pivot to wrist axis) grows to `fl` per size. Numbers: bom/arm_wrist.py, docs/ARM_WRIST.md; the table below is
-// checked against them by test/test_head_arm.py.
+// upper arm stay, the forearm link (elbow pivot to wrist axis) grows to `fl` per size. Numbers: bom/arm_wrist.py, docs/mechanical/ARM_WRIST.md; the table below is
+// checked against them by test/mechanical/test_head_arm.py.
 // Frame: z runs along the bar, 0 at the elbow pivot, negative toward the wrist (the sim's limb frame); x forward (bar depth), y left (bar width).
-// Drawn here: the straight section only, from z = -tongue (the skin-on elbow setback of docs/JOINT_STOPS.md 3.2) to z = -fl (the wrist axis): a hollow bar
-// (wall 2.0 x wall_k) with three servo pockets in line, 1 mm ribs between them and 1 mm end walls; how the servos are inserted (side cover or end plate) is TBD (the stack of docs/ARM_WRIST.md, 3 x 28.5 + 4 = 89.5 mm).
+// Drawn here: the straight section only, from z = -tongue (the skin-on elbow setback of docs/mechanical/JOINT_STOPS.md 3.2) to z = -fl (the wrist axis): a hollow bar
+// (wall 2.0 x wall_k) with three servo pockets in line, 1 mm ribs between them and 1 mm end walls; how the servos are inserted (side cover or end plate) is TBD (the stack of docs/mechanical/ARM_WRIST.md, 3 x 28.5 + 4 = 89.5 mm).
 // NOT drawn (TBD): the elbow tongue and clevis, the wrist hinge and the deviation clevis, the tendon conduit and sheath path, the servo horn screw bosses
 // (need the Feetech drawing), cable windows. The part is therefore an envelope plus the servo fit, not a finished print file.
 //
@@ -23,7 +23,7 @@ VARIANTS = [["S",    1.000, 1.0, 31.000, 22.000, 56.75, 146.25, 110.00],
 V = VARIANTS[search([variant], VARIANTS)[0]];
 wall_k = V[2]; bw = V[3]; bd = V[4]; tongue = V[5]; fl = V[6];
 wall = 2.0 * wall_k;
-srv = [23.2, 12.1, 28.5];          // STS3032: across the bar width, bar depth, along the bar (docs/SCALE.md)
+srv = [23.2, 12.1, 28.5];          // STS3032: across the bar width, bar depth, along the bar (docs/overview/SCALE.md)
 gap = 1.0;                          // rib and end wall (ESTIMATE, as bom/arm_wrist.py END_WALL)
 len = 3 * srv[2] + 4 * gap;         // 89.5
 iw = bw - 2 * wall; id = bd - 2 * wall;

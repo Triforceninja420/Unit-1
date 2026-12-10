@@ -1,7 +1,7 @@
 // Unit-1 Bipedal Endoskeleton: Femur & Knee Segment
 // AK45 KNEE APPLIED (Craig-approved 2026-12-09 11:37 PM PT): the femur rendered by this file is now the CubeMars AK45-10
 // knee block femur (cad/ak45_knee_lib.scad, knee_block = "ak45", the default; all parts and six sizes: cad/ak45_knee.scad,
-// docs/AK45_KNEE_BLOCK.md). The XH540-era clevis femur below stays renderable with -D 'knee_block="xh540"' and in git
+// docs/mechanical/AK45_KNEE_BLOCK.md). The XH540-era clevis femur below stays renderable with -D 'knee_block="xh540"' and in git
 // (last commit with it as the default: 30d85d4). The parameters below are the XH540-era ones: they stay because
 // the sim (sim/unit1_sim.py, sim/mujoco/build_model.py) and the CI sanity check still read them, until the sim and mass
 // jobs switch to the AK45 numbers. bone_length, bone_depth and the 110 mm link are unchanged by the AK45 knee.
@@ -11,9 +11,9 @@
 // and mass as the XM540 (ROBOTIS e-Manual; the robotis.us page says 45 mm depth, check). The pocket below is
 // still sized to the MX-64AT; the XH540 fits inside it loosely (3.4 mm side play, 1.8 mm end play) and is 3 mm
 // deeper. A fitted pocket or adapter plate and the X540-frame hole pattern are open items
-// (docs/POLISH_NOTES.md); see cad/unit1_master.scad. Stall 7.1 N.m (XM540: 10.6), 70 rpm (XM540: 30).
+// (docs/overview/POLISH_NOTES.md); see cad/unit1_master.scad. Stall 7.1 N.m (XM540: 10.6), 70 rpm (XM540: 30).
 // This is the base (S) femur. The size variants (S / M / L / HD) are in unit1_master.scad, which
-// repeats these numbers; test/test_cad_consistency.py keeps the two equal.
+// repeats these numbers; test/mechanical/test_cad_consistency.py keeps the two equal.
 // The six parameters below that CI checks are bone_length, bone_width, bone_depth,
 // outer_radius, servo_pocket_w and pivot_pin_dia: keep their names and one-per-line form.
 
@@ -61,7 +61,7 @@ clevis_len      = 50.0;
 // through the pin. Wire: Alpha Wire 2840/7 32 AWG PTFE, OD 0.559 mm; conductor count TBD,
 // cross-hole sized for up to about 12 (packing estimate 2.25 mm).
 // Strength estimate (hand beam estimate, not a test): 259 N along the bone axis (3 x weight of
-// 8.79 kg, the high estimate of the skin-on total in docs/SYSTEMS_SPEC.md; the factor 3 is an
+// 8.79 kg, the high estimate of the skin-on total in docs/overview/SYSTEMS_SPEC.md; the factor 3 is an
 // assumption) on a 27 mm span gives about 74 MPa at the cross-hole. Yield of 304 tube is
 // about 34,000 psi = 234 MPa (Metals Depot, 304 round tube listing), a 3.2x margin. pin_fit_fix = 0.05 mm
 // is an assumption to tune on a test print.

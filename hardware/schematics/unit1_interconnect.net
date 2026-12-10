@@ -2,7 +2,7 @@
   (design (source "hardware/schematics/gen_interconnect.py") (tool "gen_interconnect.py")
     (comment "Unit-1 system interconnect, all six sizes; documentation netlist (no footprints). LOAD:* refs are harness end points."))
   (components
-    (comp (ref "BT1") (value "6S pack (6S1P build or Nexus 6S2P per size)") (fields (field (name "Description") "XT150 lead; docs/POWER_6S.md section 2")))
+    (comp (ref "BT1") (value "6S pack (6S1P build or Nexus 6S2P per size)") (fields (field (name "Description") "XT150 lead; docs/electrical/POWER_6S.md section 2")))
     (comp (ref "K1") (value "GV200MAB-1") (fields (field (name "Description") "main contactor; TinyBMS contactor mode; E-stop and service disconnect in its coil loop")))
     (comp (ref "F0") (value "MEGA 125 A") (fields (field (name "Description") "main fuse (Littelfuse MEGA 32 V)")))
     (comp (ref "BB1") (value "+B bus bar") (fields (field (name "Description") "main positive bus bar (load side of K1 and F0)")))
@@ -48,7 +48,7 @@
     (comp (ref "RT2") (value "120 ohm terminator") (fields (field (name "Description") "right-knee end of the CAN bus (fit per B32 step a)")))
     (comp (ref "U5") (value "opto input KILL_SENSE (zener threshold about 10 V), part TBD") (fields (field (name "Description") "+B present -> GPIO 15 HIGH")))
     (comp (ref "U6") (value "opto input POWER_SENSE (18.3 V comparator), part TBD") (fields (field (name "Description") "pack side present and >= 18.3 V -> GPIO 21 HIGH")))
-    (comp (ref "U7") (value "SN74LVC2G241 Dynamixel half-duplex buffer") (fields (field (name "Description") "docs/pinout.md")))
+    (comp (ref "U7") (value "SN74LVC2G241 Dynamixel half-duplex buffer") (fields (field (name "Description") "docs/electrical/pinout.md")))
     (comp (ref "U8") (value "STS A half-duplex buffer") (fields (field (name "Description") "DIR on GPIO 18")))
     (comp (ref "U9") (value "STS B half-duplex buffer") (fields (field (name "Description") "DIR on GPIO 7")))
     (comp (ref "H1") (value "Dynamixel star hub (ROBOTIS 3P Extension PCB)") (fields (field (name "Description") "DATA and GND only")))

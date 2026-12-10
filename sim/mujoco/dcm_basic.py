@@ -1,4 +1,4 @@
-"""Basic tier with the DCM walking controller (sim/mujoco/dcm_walk.py), docs/WALKING_CONTROLLER.md.
+"""Basic tier with the DCM walking controller (sim/mujoco/dcm_walk.py), docs/sim/WALKING_CONTROLLER.md.
 
 Same movements, metrics and bars as basic_tier.py / basic_report.py (size-scaled human bars), run with the new
 controller on the current hardware: stock STS3250 ankle (or the 2.5:1 geared stage when --xml-dir points at a tree
@@ -13,7 +13,7 @@ sensing (sensors.py: 100 Hz loop, delayed / quantised encoders, BNO085 gyro, 6 m
                               hold; reach = hand travel from the arms-raised start; the lean must hold 2 s
 
 Usage: python3 dcm_basic.py --size S [--mass-case mid] [--xml-dir DIR] [--params dcm_walk_params.json] --out FILE
-Needs MuJoCo; the committed results JSON is what test/test_walking_controller.py checks (CI has no MuJoCo).
+Needs MuJoCo; the committed results JSON is what test/sim/test_walking_controller.py checks (CI has no MuJoCo).
 """
 import argparse
 import json
@@ -320,10 +320,10 @@ LIMITS = dict(ankle_pitch_stall_nm=4.90, ankle_rms_bar_nm=1.05, knee_peak_nm=7.0
               geared_ratio=2.5, note="geared ankle: stall and RMS bar x 2.5 x stage efficiency (ESTIMATE, the "
                                      "geared_ankle_study.ratings() scaling)")
 ANKLES = dict(stock=("stock", 1.0), geared_eta100=("geared", 1.0), geared_eta95=("geared", 0.95))
-ANKLE_ADDED_KG = dict(stock=0.0, geared=0.748)     # +374 g per ankle, two ankles (docs/ANKLE_JOINT.md section 13)
+ANKLE_ADDED_KG = dict(stock=0.0, geared=0.748)     # +374 g per ankle, two ankles (docs/mechanical/ANKLE_JOINT.md section 13)
 
 
-# 2.5:1 stage envelope (docs/ANKLE_JOINT.md 13.2): medial overhang past the foot edge and the foot width, mm
+# 2.5:1 stage envelope (docs/mechanical/ANKLE_JOINT.md 13.2): medial overhang past the foot edge and the foot width, mm
 STAGE_MEDIAL_MM = {"S": 23.0, "HD-S": 21.2, "M": 19.4, "HD-M": 17.6, "L": 15.8, "HD": 15.8}
 FOOT_WIDTH_MM = {"S": 61.2, "HD-S": 63.0, "M": 64.8, "HD-M": 66.6, "L": 68.4, "HD": 68.4}
 # foot-centre half spacing of the standing model, mm (stage_gap(size, compute=True) re-measures it with MuJoCo)
@@ -425,7 +425,7 @@ def main():
     global KNEE_SPRING_NM
     KNEE_SPRING_NM = a.knee_spring
     if a.collect:
-        collect(a.collect, a.out or os.path.join(HERE, "walking_controller_results.json"))
+        collect(a.collect, a.out or os.path.join(HERE, "results", "walking_controller_results.json"))
         return
     p = json.load(open(a.params))["sizes"][a.size]
     if a.ankle.startswith("geared") and "geared" in p:      # settings re-tuned on the geared model, where found
@@ -435,7 +435,7 @@ def main():
                    rate_m_per_step=p["step_dial"]["rate_m_per_step"], results=dial_check(a.size, p, a.mass_case, a.xml_dir))
         for k, v in res["results"].items():
             print(k, "fell" if v["fell"] else "holds", round(v["mean_speed_m_s"], 3), flush=True)
-        json.dump(res, open(a.out or os.path.join(HERE, f"step_dial_{a.size}.json"), "w"), indent=1, default=float)
+        json.dump(res, open(a.out or os.path.join(HERE, "results", f"step_dial_{a.size}.json"), "w"), indent=1, default=float)
         return
     res = dict(size=a.size, mass_case=a.mass_case, ankle=a.ankle, xml_dir=a.xml_dir, params=p)
     for name, fn in MOVES:

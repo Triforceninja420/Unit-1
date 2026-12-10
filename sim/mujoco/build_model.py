@@ -12,13 +12,13 @@ Sources read from the repo at run time (nothing re-typed unless marked ESTIMATE 
   cad/dock.scad              body ratios (hip width 0.191 H, shoulder width 0.259 H, foot length 0.152 H,
                              hip height 0.530 H, shoulder height 0.818 H; Drillis & Contini via Winter, as cited there)
   firmware/include/config.h  stance target per size (x = -15 mm x s, y per size)
-  docs/SYSTEMS_SPEC.md       post-switch harness copper range per size
+  docs/overview/SYSTEMS_SPEC.md       post-switch harness copper range per size
   cad/hip_block.scad, cad/shoulder_block.scad
                              rendered with openscad when available (block volumes); otherwise the repo's numbers
-Servo limits: sim/mujoco/servos.py (manufacturer URLs). Joint ranges: AAOS human ROM, the table docs/SCALE.md cites
+Servo limits: sim/mujoco/servos.py (manufacturer URLs). Joint ranges: AAOS human ROM, the table docs/overview/SCALE.md cites
 (https://goniometer.io/rom-chart.pdf). Those are PLACEHOLDERS, not the robot's mechanical limits (not in the repo): TBD.
 
-Conventions: MJCF in metres / kg / radians. +x forward, +y robot-left, +z up (docs/DIMENSION_SHEET.md).
+Conventions: MJCF in metres / kg / radians. +x forward, +y robot-left, +z up (docs/overview/DIMENSION_SHEET.md).
 Joint sign (right-hand rule about the axis): hip / shoulder / elbow / knee / ankle / neck pitch axes are +y, so a
 positive angle swings a hanging limb BACKWARD; flexion is therefore negative for hip, shoulder, elbow, neck and wrist
 and positive for the knee (shank folds back) and ankle plantarflexion.
@@ -88,7 +88,7 @@ def block_volume_cm3(part):
         return None
 
 
-# Straighter stance (candidate B): docs/GAIT_GAP_PROPOSAL.md section 9.5 table on main after a82dfc9
+# Straighter stance (candidate B): docs/mechanical/GAIT_GAP_PROPOSAL.md section 9.5 table on main after a82dfc9
 # (flexion 25.0 / 20.0 / 15.5 / 14.5 deg; L moved from 16.0 deg / -282.5 mm to 15.5 deg / -282.7 mm when the L mass rose)
 STANCE_TRIM_Y = {"S": -214.3, "M": -248.6, "L": -282.7, "HD": -283.0,
                  "HD-S": round(SL.stance_y("HD-S"), 1), "HD-M": round(SL.stance_y("HD-M"), 1)}   # 20.0 / 16.0 deg
@@ -102,9 +102,9 @@ MIRRORED = ("roll", "yaw", "dev")
 
 
 def soft_limits(size):
-    """{joint: (min_deg, max_deg)} for the LEFT side from docs/joint_stops_<size>.json (joint-stops job; read when the
+    """{joint: (min_deg, max_deg)} for the LEFT side from docs/mechanical/joint_stops/joint_stops_<size>.json (joint-stops job; read when the
     model is built, since the values change between its commits), or {} when the file is missing."""
-    f = os.path.join(REPO, "docs", f"joint_stops_{size}.json")
+    f = os.path.join(REPO, "docs", "mechanical", "joint_stops", f"joint_stops_{size}.json")
     if not os.path.exists(f):
         return {}
     out = {}
@@ -134,7 +134,7 @@ def apply_soft_limits(size, bodies):
             lo, hi = -hi, -lo
         jt["lo"], jt["hi"] = lo, hi
     if lim:
-        est("joint_stops", f"joint ranges for {', '.join(sorted(lim))} from docs/joint_stops_{size}.json soft limits (read at build time)")
+        est("joint_stops", f"joint ranges for {', '.join(sorted(lim))} from docs/mechanical/joint_stops/joint_stops_{size}.json soft limits (read at build time)")
 
 
 def stance_target(size, s):
@@ -165,8 +165,8 @@ def _mass_budget():
 
 
 def switch_harness_g(size):
-    """Post-switch harness copper (low, high) grams from docs/SYSTEMS_SPEC.md section 12."""
-    txt = open(os.path.join(REPO, "docs", "SYSTEMS_SPEC.md"), encoding="utf-8").read()
+    """Post-switch harness copper (low, high) grams from docs/overview/SYSTEMS_SPEC.md section 12."""
+    txt = open(os.path.join(REPO, "docs", "overview", "SYSTEMS_SPEC.md"), encoding="utf-8").read()
     m = re.search(r"about ([\d,]+)–([\d,]+) g at S, ([\d,]+)–([\d,]+) g at M and ([\d,]+)–([\d,]+) g at L and HD", txt)
     if m is None:   # main after 2598a0d: copper re-derived in bom/mass_budget.py (CU_S_G x s, insulation x 1.34 high)
         mb = _mass_budget()
@@ -181,7 +181,7 @@ def switch_harness_g(size):
 
 
 # --------------------------------------------------------------------------- AAOS ROM placeholders (deg)
-# https://goniometer.io/rom-chart.pdf (the table docs/SCALE.md cites). PLACEHOLDER limits, see module docstring.
+# https://goniometer.io/rom-chart.pdf (the table docs/overview/SCALE.md cites). PLACEHOLDER limits, see module docstring.
 ROM = dict(hip_flex=120, hip_ext=30, hip_abd=45, hip_add=30, hip_rot=45, knee_flex=135, ankle_dorsi=30, ankle_plantar=50,
            ankle_inv=35, ankle_ev=15, sh_flex=180, sh_ext=60, sh_abd=180, sh_add=40, sh_er=90, sh_ir=70, elbow_flex=150,
            pron=80, sup=80, wrist_flex=80, wrist_ext=70, radial=20, ulnar=30, neck_flex=45, neck_ext=45, neck_rot=60)
@@ -202,10 +202,10 @@ class Body:
             parent.children.append(self)
 
 
-STAGE_EFF = SV.STAGE_EFF                 # geared ankle stage efficiency (docs/ANKLE_STAGE.md 0.95, ESTIMATE)
+STAGE_EFF = SV.STAGE_EFF                 # geared ankle stage efficiency (docs/mechanical/ANKLE_STAGE.md 0.95, ESTIMATE)
 STAGE_BACKLASH_DEG = SV.STAGE_BACKLASH_DEG   # ESTIMATE until the stage doc
 # Toe tendon routing (Craig 2026-12-10 ~12:09 AM PT: redesign to react against the shin, crossing the ankle, so the toes
-# offload the ankle; design job: docs/TOE_TENDON_REDESIGN.md). anchor "foot" = the current Bowden toes (sheath reacts on
+# offload the ankle; design job: docs/mechanical/TOE_TENDON_REDESIGN.md). anchor "foot" = the current Bowden toes (sheath reacts on
 # the foot: no ankle moment); "shin" = the sheath end is anchored on the shank r_ankle_mm behind the ankle axis, so a
 # tendon tension T flexes the toes (T x channel) and adds T x r_ankle_mm of plantarflexion at the ankle. Optional series
 # spring (N/mm, 0 = rigid) in the line. share = the fraction of the ankle's sagittal moment the controller routes through
@@ -215,7 +215,7 @@ ANKLE = "ideal"   # ideal: STS3250 without inertia / backlash (steps 1-2); stock
 AK45_MASS = True   # AK45-10 knee block mass and the rear pod placed explicitly, total = sim/sim_mass.py total_kg (False: the previous bom/mass_budget.py final() only)
 FOREARM_LONG = True   # Craig 2026-12-10 2:53 AM PT: forearm lengthened to hold the three STS3032 (bom/arm_wrist.py forearm_link(), cad/forearm.scad); False: the old 110 s forearm
 KNEE_SERVO = "AK45-10"   # Craig 2026-12-09 11:37 PM PT: AK45-10 V3.0 knees at all sizes (XH540-W150-T before); --knee-servo overrides
-ELBOW_SERVO = "STS3250"   # Craig 5:42 AM PT pick 4 "Upgrade" (docs/ELBOW_UPGRADE_STUDY.md, STS3250 class, +39 g per robot); STS3215 before
+ELBOW_SERVO = "STS3250"   # Craig 5:42 AM PT pick 4 "Upgrade" (docs/mechanical/ELBOW_UPGRADE_STUDY.md, STS3250 class, +39 g per robot); STS3215 before
 
 
 def build(size, mass_case):
@@ -241,9 +241,9 @@ def build(size, mass_case):
     foot_l = ratio("foot_l") * H
     hip_h = 0.530 * H          # dock.scad comment: hip height 0.530 H
     sh_h = 0.818 * H           # dock.scad comment: shoulder height 0.818 H
-    sh_w = 0.259 * H           # docs/SCALE.md: shoulder width 0.259 H
-    torso_h = sh_h - hip_h     # = 0.288 H, docs/SCALE.md
-    torso_d = 70.0 * s         # docs/SCALE.md: "assumed 70 mm depth" x s (variants.torso)
+    sh_w = 0.259 * H           # docs/overview/SCALE.md: shoulder width 0.259 H
+    torso_h = sh_h - hip_h     # = 0.288 H, docs/overview/SCALE.md
+    torso_d = 70.0 * s         # docs/overview/SCALE.md: "assumed 70 mm depth" x s (variants.torso)
     ankle_h = hip_h - 2 * L    # ground to ankle axis with straight legs; = 0.039 H (Winter) to within 0.5 mm
 
     # ---- bar sections from the CAD
@@ -324,7 +324,7 @@ def build(size, mass_case):
             x0 += w_ + 2 * FF["part_clearance"] + FF["forefoot_arm"]
         fw0 = x0                                               # = forefoot_w (unscaled)
         if side == "L":
-            # tendon drive per toe (docs/SCALE.md toe drive option B, tendon force check; firmware/NOTES.md sheath gap)
+            # tendon drive per toe (docs/overview/SCALE.md toe drive option B, tendon force check; firmware/NOTES.md sheath gap)
             sts = SERVOS["STS3032"]
             spool_r = 5.0                                       # mm, plain-spool design value (stepped spool radii not drawn: ESTIMATE)
             chan = TJ["tendon_row"] * TJ["big_toe_d"] * s       # mm, channel offset from the MTP axis (0.30 x toe depth, toe_joint.scad)
@@ -394,7 +394,7 @@ def build(size, mass_case):
     torso_w = hip_w
     pelvis.col = [dict(type="box", size=(torso_d / 2, torso_w / 2, torso_h / 2), pos=(0, 0, torso_h / 2))]
     pelvis.env, pelvis.env_c = (torso_d, torso_w, torso_h), (0, 0, torso_h / 2)
-    est("torso.box", f"torso collision / mass box {torso_d:.1f} x {torso_w:.1f} x {torso_h:.1f} mm: depth 70 x s (docs/SCALE.md 'assumed'), width = hip width 0.191 H "
+    est("torso.box", f"torso collision / mass box {torso_d:.1f} x {torso_w:.1f} x {torso_h:.1f} mm: depth 70 x s (docs/overview/SCALE.md 'assumed'), width = hip width 0.191 H "
         "(shoulder width 0.259 H is wider; arms hang outside the box), pelvis height not drawn (TBD): ESTIMATE")
     # head: neck tilt (servo in torso) -> neck (head-yaw servo) -> head
     neck_z = torso_h + 25.0
@@ -545,7 +545,7 @@ def build(size, mass_case):
         # drawn ankle joint (bom/ankle_joint.py): replaces the feet's 40 % share of the undrawn-structure guess and puts the ankle mass where
         # it is drawn (29.5-35.6 mm higher than the sim's lumping). Joint axes are NOT moved (pitch axis height pending Craig): masses only.
         a_items, a_servo_z = SM.ankle_items(size)
-        # D9 (Craig 7:53 AM PT, docs/ANKLE_JOINT.md 15.1): P's shaft sits SG_CD (35 mm) ahead of the pitch axis, turned end for end, so its body
+        # D9 (Craig 7:53 AM PT, docs/mechanical/ANKLE_JOINT.md 15.1): P's shaft sits SG_CD (35 mm) ahead of the pitch axis, turned end for end, so its body
         # centre moves SG_CD - (SV_L - 2 x SHAFT_FROM_END) = 7.78 mm forward; read from bom/ankle_joint.py, not hardcoded
         AJ = SM.AJ
         P_FWD_MM = AJ.SG_CD - (AJ.SV_L - 2.0 * AJ.SHAFT_FROM_END)
@@ -589,14 +589,14 @@ def build(size, mass_case):
             nm, g_, pos_, env_ = it[k_]
             it[k_] = (nm, g_, (pos_[0], pos_[1], pos_[2] - drop * target_g / g_), env_)
             est("alloc.pelvis_core", f"{size}: core set in the pelvis (Craig 2026-12-09 11:09 PM PT), torso electrical lump lowered "
-                f"{drop * target_g / g_:.1f} mm for the {drop} mm whole-robot CoM drop of docs/SIZE_LADDER_PROPOSAL.md section 10.1")
+                f"{drop * target_g / g_:.1f} mm for the {drop} mm whole-robot CoM drop of docs/overview/SIZE_LADDER_PROPOSAL.md section 10.1")
         est("alloc.budget", f"total reconciled to the sim total (bom/mass_budget.py final({size}) {b_lo:.2f}-{b_hi:.2f} kg + AK45-10 knee block) = {lo:.2f}-{hi:.2f} kg ({mass_case}); "
             f"the {target_g - have_g:+.0f} g difference is placed as a torso lump at mid torso height: ESTIMATE placement")
     if ANKLE == "geared":   # pitch AND roll stages: the pitch stage is in the sim total since Craig's 6:31 AM PT pick A1 (sim/sim_mass.py
         # PITCH_STAGE_G), so only the roll stage is added on top here (before: both, which double-counted the pitch stage)
         for b in bodies:
             if b.name.endswith("_shank"):
-                b.items.append(("ankle roll stage (docs/ANKLE_STAGE.md; the pitch stage is in the sim total)", SV.STAGE_MASS_G, (0, 0, -0.85 * L), None))
+                b.items.append(("ankle roll stage (docs/mechanical/ANKLE_STAGE.md; the pitch stage is in the sim total)", SV.STAGE_MASS_G, (0, 0, -0.85 * L), None))
         est("ankle_stage", f"geared ankle (pitch and roll): the pitch stage is in the sim total (sim/sim_mass.py); the roll stage, {SV.STAGE_MASS_G:.0f} g "
             "per leg at 0.85 L down the shank (ESTIMATE position), is added on top (an option row, not in the mass model)")
     elif ANKLE == "pitch_geared":
@@ -622,7 +622,7 @@ def mm3(v):
     return tuple(x * MM for x in v)
 
 
-# Knee spring assist re-sized for the XH540-W150-T: docs/GAIT_GAP_PROPOSAL.md section 9.4 (option I, approved by Craig
+# Knee spring assist re-sized for the XH540-W150-T: docs/mechanical/GAIT_GAP_PROPOSAL.md section 9.4 (option I, approved by Craig
 # 2026-12-09 22:17 PT; read from the gait-gap working copy, not yet on main when this was written). Constant-radius
 # cord drum, torque = r (F0 + k r theta) opposing flexion; k = 0.2 N/mm is the repo's ASSUMED rate (spring part TBD).
 KNEE_ASSIST = {  # size: (drum radius mm, preload at a straight knee N)
@@ -798,7 +798,7 @@ def main():
             f"flexion, rate 0.2 N/mm ASSUMED (spring part TBD); stage 2 not modelled. Knee actuator AK45-10: 7 N.m peak, 2.5 N.m rated, "
             f"{SERVOS['AK45-10']['noload_rpm']:.1f} rpm no-load at 22.2 V (linear line, ESTIMATE), reflected rotor {SV.AK45_ARMATURE:.2e} kg.m^2")
     elif KNEE_ASSIST_ON:
-        est("knee_spring", "knee spring assist modelled per docs/GAIT_GAP_PROPOSAL.md section 9.4 (XH540 re-size): r (F0 + k r theta) with k = 0.2 N/mm ASSUMED (spring part TBD); 0.346 N.m at a straight knee, 0.371 N.m at 68 deg (M)")
+        est("knee_spring", "knee spring assist modelled per docs/mechanical/GAIT_GAP_PROPOSAL.md section 9.4 (XH540 re-size): r (F0 + k r theta) with k = 0.2 N/mm ASSUMED (spring part TBD); 0.346 N.m at a straight knee, 0.371 N.m at 68 deg (M)")
     else:
         est("no_spring", "knee passive spring assist not modelled (--no-knee-assist): servo carries the whole load")
     est("self_collision", "no self-collision (robot geoms collide only with the floor)")

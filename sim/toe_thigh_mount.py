@@ -1,4 +1,4 @@
-"""Thigh mount of the toe spring line (docs/TOE_TENDON_REDESIGN.md section 12): where the spring goes, what it must be, and what the
+"""Thigh mount of the toe spring line (docs/mechanical/TOE_TENDON_REDESIGN.md section 12): where the spring goes, what it must be, and what the
 line does at the knee. All numbers are ESTIMATES unless a source is named; geometry is read from the CAD (see MEASURED).
 
     python3 sim/toe_thigh_mount.py spec        # per-size table as JSON
@@ -38,15 +38,15 @@ MEASURED = {
     "HD":   dict(fx0=-4.26, yoke_xmin=-7.80, cheek_r=19.88, yoke_dist=55.18, y_fi0=-34.750, h_p=71.95, ankle_h=23.52),
 }
 FX1 = 50.2                    # femur bar lateral face (all sizes)
-HIP_WIDTH = {"S": 85.8, "HD-S": 92.3, "M": 98.6, "HD-M": 105.0, "L": 111.5, "HD": 111.5}   # 0.191 H, docs/SIZE_LADDER_PROPOSAL.md (value not re-checked)
+HIP_WIDTH = {"S": 85.8, "HD-S": 92.3, "M": 98.6, "HD-M": 105.0, "L": 111.5, "HD": 111.5}   # 0.191 H, docs/overview/SIZE_LADDER_PROPOSAL.md (value not re-checked)
 
 # ---- layout rules (Jade's calls; the clearances are choices, not sourced) ----
 POST = 4.0            # eyelet axis outboard of cheek A's medial face (default; S is shorter, POST_SIZE)
 # S: the legs are 4.0 mm apart at the spring with POST 4.0, and the skin (3 mm Standard on each facing surface) needs 6.0 mm + the 0.5 mm clearance rule = 6.5 mm.
-# POST 2.75 mm moves the S spring axis 1.25 mm toward the leg centre on each leg: gap 6.5 mm, skin-on 0.5 mm (Jade's call, docs/TOE_TENDON_REDESIGN.md 12.8).
+# POST 2.75 mm moves the S spring axis 1.25 mm toward the leg centre on each leg: gap 6.5 mm, skin-on 0.5 mm (Jade's call, docs/mechanical/TOE_TENDON_REDESIGN.md 12.8).
 POST_SIZE = {"S": 2.75}
-SKIN_MM = {"S": 3.0, "M": 3.0, "L": 3.0, "HD-S": 5.0, "HD-M": 5.0, "HD": 5.0}   # docs/SPEC_SHEET.md: Standard 3 mm at S, M, L; Heavy 5 mm at the HD family
-SKIN_CLEAR = 0.5      # mm, the repo's bare clearance rule (docs/JOINT_STOPS.md)
+SKIN_MM = {"S": 3.0, "M": 3.0, "L": 3.0, "HD-S": 5.0, "HD-M": 5.0, "HD": 5.0}   # docs/overview/SPEC_SHEET.md: Standard 3 mm at S, M, L; Heavy 5 mm at the HD family
+SKIN_CLEAR = 0.5      # mm, the repo's bare clearance rule (docs/mechanical/JOINT_STOPS.md)
 
 
 def post(size):
@@ -63,7 +63,7 @@ ADJ_D, ADJ_L = 4.0, 30.0
 LINE_D = 0.8
 TRIM_MM = 5.0         # +-5 mm of preload trim (the section 4.2 +-15 N at 3 N/mm)
 KNEE_HARD_STOP = 140.0
-STANCE_KNEE_DEG = 24.91   # docs/SIM_RESULTS.md: the sim's stance knee flexion
+STANCE_KNEE_DEG = 24.91   # docs/sim/SIM_RESULTS.md: the sim's stance knee flexion
 MU = 0.2              # ESTIMATE: sliding friction of the line in the eyelet bell mouth (unsourced; bench TT8)
 RK_BOUND = 2.0        # mm, bound on the line's effective offset from the knee axis (bell radius 1.0 + 1.0 placement tolerance), used for sizing
 RK_DESIGN = (-0.5, 1.5)   # expected range: placement tolerance 0.5 mm behind to bell radius 1.0 + 0.5 in front (ESTIMATE)
@@ -215,7 +215,7 @@ def knee_effect(size, rk_mm):
 
 
 # ---- mass and centre of mass ----
-HW_G = {"688ZZ (ESTIMATE, docs/ANKLE_JOINT.md)": 3.5, "M3 screws, bracket and eyelet stud (ESTIMATE)": 1.5, "adjuster, turnbuckle or clamp (ESTIMATE)": 3.0,
+HW_G = {"688ZZ (ESTIMATE, docs/mechanical/ANKLE_JOINT.md)": 3.5, "M3 screws, bracket and eyelet stud (ESTIMATE)": 1.5, "adjuster, turnbuckle or clamp (ESTIMATE)": 3.0,
         "line 0.6 m and crimps (ESTIMATE)": 2.0}
 PRINTED_CM3 = dict(idler=2.2248, anchor=0.2017, fairlead=2 * 0.1704, eyelet_post=0.2202)
 THIGH_ANCHOR_CM3 = 1.9346            # cad/toe_tendon_spring.scad thigh_anchor at ARM = 12; +0.08 cm3 per mm of arm
@@ -240,7 +240,7 @@ def mass_com(size):
     parts = [(sp["mass_g"] + anchor_g + 0.5, z_thigh, "thigh"),
              (printed["eyelet_post"] + 0.5, knee_z, "knee"),
              (hw["adjuster, turnbuckle or clamp (ESTIMATE)"], z_adj, "shank"),
-             (printed["idler"] + hw["688ZZ (ESTIMATE, docs/ANKLE_JOINT.md)"] + printed["fairlead"] + hw["line 0.6 m and crimps (ESTIMATE)"], m["ankle_h"], "ankle"),
+             (printed["idler"] + hw["688ZZ (ESTIMATE, docs/mechanical/ANKLE_JOINT.md)"] + printed["fairlead"] + hw["line 0.6 m and crimps (ESTIMATE)"], m["ankle_h"], "ankle"),
              (printed["anchor"], 3.0, "foot")]
     dz = sum(2 * g * (z - m["com_z"]) for g, z, _ in parts) / (m["mass"] * 1000 + 2 * per_leg)
     # inertia about the knee of what rides on the shank and foot (thigh parts and the knee post add none); about the hip for the thigh parts
@@ -330,7 +330,7 @@ variant_for = T.thigh_variant
 def params_block():
     sp = spec()
     return {
-        "_doc": "docs/TOE_TENDON_REDESIGN.md section 12. Thigh mount: spring on the medial face of the thigh, line through an eyelet on the knee axis (medial of cheek A), free span down the medial side of the shank to the ankle idler. Spring numbers are a GENERIC spec (ESTIMATES); the part pick is the fabricator's.",
+        "_doc": "docs/mechanical/TOE_TENDON_REDESIGN.md section 12. Thigh mount: spring on the medial face of the thigh, line through an eyelet on the knee axis (medial of cheek A), free span down the medial side of the shank to the ankle idler. Spring numbers are a GENERIC spec (ESTIMATES); the part pick is the fabricator's.",
         "rule_rate": f"largest rate in 0.1 N/mm steps, cap {T.KS} N/mm, leaving {T.T_PLANT_MIN} N at the 50 deg plantar stop",
         "layout_mm": {"eyelet_post_from_yoke_face": POST, "eyelet_post_from_yoke_face_by_size": POST_SIZE, "clearance_hip_end": C_HIP, "anchor": ANCHOR_LEN, "clearance_knee_end": C_KNEE,
                       "spring_margin": MARGIN, "adjuster_envelope": [ADJ_D, ADJ_L], "trim_mm": TRIM_MM},

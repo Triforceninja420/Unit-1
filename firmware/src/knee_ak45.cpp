@@ -1,5 +1,5 @@
 // Two AK45-10 V3.0 knees over CAN (MIT mode): commands, feedback, faults, thermal derate, rest windows,
-// shedding and the controlled lowering. See include/knee_ak45.h and docs/SYSTEMS_SPEC.md section 16.
+// shedding and the controlled lowering. See include/knee_ak45.h and docs/overview/SYSTEMS_SPEC.md section 16.
 #include "knee_ak45.h"
 #include "knee_ak45_config.h"
 #include <math.h>

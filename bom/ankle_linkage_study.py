@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parallel-linkage ankle study (docs/ANKLE_LINKAGE_STUDY.md): kinematics, torque, speed, backlash, mass, inertia, part count.
+"""Parallel-linkage ankle study (docs/mechanical/ANKLE_LINKAGE_STUDY.md): kinematics, torque, speed, backlash, mass, inertia, part count.
 
 CONCEPT only. The drawn design of record is the direct-drive ankle (cad/ankle_joint.scad, bom/ankle_joint.py).
 Concept: a universal joint (two intersecting axes, pitch over roll, same order as the drawn ankle) at height h_u above the
@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 A = runpy.run_path(os.path.join(HERE, "ankle_joint.py"), run_name="ankle_joint_for_study")
 ORDER, VARIANTS = A["ORDER"], A["VARIANTS"]
 
-T_STALL, T_RATED, SPEED = 4.903, 1.57, 450.0    # N m, N m, deg/s: stock STS3250 (docs/ANKLE_STAGE.md)
+T_STALL, T_RATED, SPEED = 4.903, 1.57, 450.0    # N m, N m, deg/s: stock STS3250 (docs/mechanical/ANKLE_STAGE.md)
 SERVO_BACKLASH = 0.5                             # deg, datasheet limit (Feetech spec), inside the servo's position loop
 GRID_PITCH = list(range(-20, 51, 5))             # deg, dorsiflexion -20 .. plantarflexion +50 (the drawn stops)
 GRID_ROLL = list(range(-35, 16, 5))              # deg, inversion -35 .. eversion +15

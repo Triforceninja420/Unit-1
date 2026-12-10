@@ -1,5 +1,5 @@
 """Unit-1 whole-body audit report: reads sim/audit/upper_body_results.json (Part 1), lower_body_results.json (Part 2) and
-full_body_results.json (Part 3) and writes docs/BODY_AUDIT.md. Parts whose results file is missing are listed as running.
+full_body_results.json (Part 3) and writes docs/sim/BODY_AUDIT.md. Parts whose results file is missing are listed as running.
 Runs without MuJoCo (CI-safe).
 
     python3 sim/audit/body_audit_report.py [--collect RUN_DIR]     # --collect folds the per-size run JSONs first
@@ -23,8 +23,8 @@ SIZES = ("S", "HD-S", "M", "HD-M", "L", "HD")
 F = dict(up=os.path.join(HERE, "upper_body_results.json"), low=os.path.join(HERE, "lower_body_results.json"),
          full=os.path.join(HERE, "full_body_results.json"))
 WALK_PARAMS = os.path.join(HERE, "..", "mujoco", "dcm_walk_params.json")
-WALK_RESULTS = os.path.join(HERE, "..", "mujoco", "walking_controller_results.json")
-REACH_BOUND = os.path.join(HERE, "..", "mujoco", "reach_bound.json")
+WALK_RESULTS = os.path.join(HERE, "..", "mujoco", "results", "walking_controller_results.json")
+REACH_BOUND = os.path.join(HERE, "..", "mujoco", "results", "reach_bound.json")
 # median of study means, N.m/kg, bom/human_reference_values.py (Zhang et al. 2020 Tables 8 and 11)
 STS_KNEE_NM_KG = 1.126
 STAIR_KNEE_NM_KG = 0.910
@@ -78,7 +78,7 @@ def part1(L):
           "Shoulder, elbow, forearm, wrist, hand grip, pinch, finger ROM, arm strength and reach, neck and look radius. "
           "Code `sim/audit/upper_body.py` (MuJoCo statics on the `sim/mujoco/build_model.py` model plus analytic hand; the sim has no "
           "fingers, so the hand is analytic), results `sim/audit/upper_body_results.json`. ROM soft limits are from "
-          "`docs/joint_stops_S.json` and the other five sizes. Every robot number is an ESTIMATE (no hardware).", ""]
+          "`docs/mechanical/joint_stops/joint_stops_S.json` and the other five sizes. Every robot number is an ESTIMATE (no hardware).", ""]
     for s in SIZES:
         d = up["sizes"][s]
         b = d["bars"]
@@ -103,7 +103,7 @@ def part2(L, M):
         L += ["## Part 2: lower body", "", "Running.", ""]
         return None
     low = json.load(open(F["low"]))["sizes"]
-    js = {s: json.load(open(os.path.join(ROOT, "docs", f"joint_stops_{s}.json"))) for s in SIZES}
+    js = {s: json.load(open(os.path.join(ROOT, "docs", "mechanical", "joint_stops", f"joint_stops_{s}.json"))) for s in SIZES}
     L += ["## Part 2: lower body", "",
           "Hip, knee and ankle ROM and torque, single-leg stance, squat depth, step-up and sit-to-stand. Squat depth: "
           "`sim/audit/lower_body_sim.py` (the DCM controller's stand mode as-is, only its existing `knee_nom` stance "
@@ -183,8 +183,8 @@ def part3(L, M):
           "joint group peak / stall and RMS / continuous (continuous = the `sim/mujoco/servos.py` rating: 20 % of stall for Dynamixel, "
           "an ESTIMATE; AK45 2.5 N.m; STS rated). The delivered torque includes the sim's implicit damping term outside the "
           "clip, so a peak over 1.00 means the sim asked for more than the servo has. ZMP margin: measured CoP inside the "
-          "support hull, 5th percentile. Reach with a lean: the walking job's committed run (`sim/mujoco/walking_controller_results.json`) "
-          "and the static bound (`sim/mujoco/reach_bound.json`), not re-run.", ""]
+          "support hull, 5th percentile. Reach with a lean: the walking job's committed run (`sim/mujoco/results/walking_controller_results.json`) "
+          "and the static bound (`sim/mujoco/results/reach_bound.json`), not re-run.", ""]
 
     def worst(ld):
         p = max(ld, key=lambda j: ld[j]["peak_frac_stall"])
@@ -287,7 +287,7 @@ def summary(L, M):
     add("Look, vertical field of regard x human (stand-in -> spec camera)", lambda s: f"{row_of(s, 'field of regard vertical (neck tilt + FOV)')['ratio']:.2f} -> {row_of(s, 'field of regard vertical, spec camera (16:9 at 120 deg H)')['ratio']:.2f}")
     add("Push recovery fwd / back / side, N.s", lambda s: " / ".join(f"{full[s][x]['impulse_ns']:.1f}" for x in ("push_forward", "push_backward", "push_sideways")))
     L += ["## Scorecard at a glance (all sizes)", "", "| Movement | " + " | ".join(SIZES) + " |", "| :--- |" + " ---: |" * len(SIZES)] + lines + [
-        "", "Elbow continuous = STS3215 rated 4 kg.cm = 0.392 N.m (the STS3250 row: rated 16 kg.cm = 1.569 N.m, `docs/ELBOW_UPGRADE_STUDY.md`); shoulder continuous = 20 % of the MX-64AT stall (`sim/mujoco/servos.py` ESTIMATE).", ""]
+        "", "Elbow continuous = STS3215 rated 4 kg.cm = 0.392 N.m (the STS3250 row: rated 16 kg.cm = 1.569 N.m, `docs/mechanical/ELBOW_UPGRADE_STUDY.md`); shoulder continuous = 20 % of the MX-64AT stall (`sim/mujoco/servos.py` ESTIMATE).", ""]
 
 
 def main():
@@ -318,8 +318,8 @@ def main():
     part1(L)
     part2(L, M)
     part3(L, M)
-    open(os.path.join(ROOT, "docs", "BODY_AUDIT.md"), "w").write("\n".join(L) + "\n")
-    print("docs/BODY_AUDIT.md written")
+    open(os.path.join(ROOT, "docs", "sim", "BODY_AUDIT.md"), "w").write("\n".join(L) + "\n")
+    print("docs/sim/BODY_AUDIT.md written")
 
 
 if __name__ == "__main__":

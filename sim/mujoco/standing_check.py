@@ -67,7 +67,7 @@ def main():
     ap.add_argument("--seconds", type=float, default=30.0)
     ap.add_argument("--controller", default="balance", choices=("balance", "basic"))
     ap.add_argument("--seeds", default="0", help="sensor-noise seeds for the realistic runs, comma separated")
-    ap.add_argument("--out", default=os.path.join(HERE, "standing_check"))
+    ap.add_argument("--out", default=os.path.join(HERE, "results", "standing_check"))
     a = ap.parse_args()
     seeds = [int(x) for x in a.seeds.split(",")]
     jobs = [(s, c, m, a.seconds, a.controller, sd) for s, c in CASES for m in ("ideal", "real") for sd in (seeds if m == "real" else [0])]

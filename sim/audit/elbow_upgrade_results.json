@@ -6,7 +6,7 @@
   {
    "key": "STS3215",
    "rail": "6 V",
-   "fit": "current part (Craig-approved t327u, docs/SYSTEMS_SPEC.md section 10)",
+   "fit": "current part (Craig-approved t327u, docs/overview/SYSTEMS_SPEC.md section 10)",
    "mass_g": 55.0,
    "url": "https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf",
    "rows": [

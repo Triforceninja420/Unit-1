@@ -1,5 +1,5 @@
 {
- "_doc": "docs/TOE_TENDON_REDESIGN.md section 6. Ankle plantar spring line (option c, forefoot insertion). Apply in sim/mujoco/harness.py as a passive force each physics step: T = ks_N_per_mm*1000*max(0, x0_mm/1000 - ra_m*(q_ankle_pitch - q0_ankle_pitch)); qfrc_applied[ankle_pitch dof] += T*ra_m (plantarflexion +); the firmware feed-forward on ankle pitch subtracts the same T*ra_m. q0 = the settled stance ankle angle (set once after settle). Toe insertion (toes: true) adds T*rm_m/5 to each toe joint and -rm_m*(mean toe - q0_toe) to the stretch. ks is per size (sizes.<size>.ks_N_per_mm; 2.5 at S, 3 elsewhere). Knee crossing (thigh mount, section 12): add rk_m*(q_knee - q0_knee) to the stretch and qfrc_applied[knee dof] -= T*rk_m, rk = the line's effective offset from the knee axis (0 nominal, +-0.002 m bound; + = in front of the axis). All values are ESTIMATES.",
+ "_doc": "docs/mechanical/TOE_TENDON_REDESIGN.md section 6. Ankle plantar spring line (option c, forefoot insertion). Apply in sim/mujoco/harness.py as a passive force each physics step: T = ks_N_per_mm*1000*max(0, x0_mm/1000 - ra_m*(q_ankle_pitch - q0_ankle_pitch)); qfrc_applied[ankle_pitch dof] += T*ra_m (plantarflexion +); the firmware feed-forward on ankle pitch subtracts the same T*ra_m. q0 = the settled stance ankle angle (set once after settle). Toe insertion (toes: true) adds T*rm_m/5 to each toe joint and -rm_m*(mean toe - q0_toe) to the stretch. ks is per size (sizes.<size>.ks_N_per_mm; 2.5 at S, 3 elsewhere). Knee crossing (thigh mount, section 12): add rk_m*(q_knee - q0_knee) to the stretch and qfrc_applied[knee dof] -= T*rk_m, rk = the line's effective offset from the knee axis (0 nominal, +-0.002 m bound; + = in front of the axis). All values are ESTIMATES.",
  "insertion": "forefoot",
  "toes": false,
  "ra_m": 0.012,
@@ -56,7 +56,7 @@
   }
  },
  "thigh_mount": {
-  "_doc": "docs/TOE_TENDON_REDESIGN.md section 12. Thigh mount: spring on the medial face of the thigh, line through an eyelet on the knee axis (medial of cheek A), free span down the medial side of the shank to the ankle idler. Spring numbers are a GENERIC spec (ESTIMATES); the part pick is the fabricator's.",
+  "_doc": "docs/mechanical/TOE_TENDON_REDESIGN.md section 12. Thigh mount: spring on the medial face of the thigh, line through an eyelet on the knee axis (medial of cheek A), free span down the medial side of the shank to the ankle idler. Spring numbers are a GENERIC spec (ESTIMATES); the part pick is the fabricator's.",
   "rule_rate": "largest rate in 0.1 N/mm steps, cap 3.0 N/mm, leaving 4.6 N at the 50 deg plantar stop",
   "layout_mm": {
    "eyelet_post_from_yoke_face": 4.0,

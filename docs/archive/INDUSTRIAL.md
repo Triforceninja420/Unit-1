@@ -27,7 +27,7 @@ DittoBot 25 mm / Phase 0 20 mm / coil / cap-dump numbers stay in
 | Optional shell notes | `OPTIONAL_SHELL.md` — research hang | **No** |
 | **Industrial (this file)** | Stainless / yoga-class skeleton + platinum silicone + 12 V heat + local brain | **No** |
 
-No companion language until the Industrial tables on `../MEASUREMENT_CARD.md`
+No companion language until the Industrial tables on `docs/build/MEASUREMENT_CARD.md`
 (and the rows at the bottom of this file) are filled.
 Childlike sculpt or voice is not a variant.
 
@@ -298,7 +298,7 @@ Industrial does not mean cloud girlfriend.
 | Layer | What runs it |
 | :--- | :--- |
 | Heat + FSR + E-stop | MCU. Deterministic. No network |
-| Voice | Local VAD + STT + ≥3B Q4 LLM + Piper/Kokoro after `../PHASE0.md` card |
+| Voice | Local VAD + STT + ≥3B Q4 LLM + Piper/Kokoro after `docs/build/PHASE0.md` card |
 | Session machine | Idle → Preheat → Attend → Intimate → Cleanup (+ Fault) |
 | Safe-reserve | Pack or thermal headroom dies → heaters and sleeve motors drop. Voice may stay |
 | WAN | Off. A down row must exist on the card before an up row is allowed |
@@ -358,7 +358,7 @@ Never put the Jetson on a random tap.
 | I0 | Path chosen. Skeleton on a stand. Dressed-mass estimate. E-stop exists | this file |
 | I1 | Bare industrial chassis holds pose 10 min. Foot bolts or stand rated | this file + card |
 | I2 | Skin on. Dressed mass written. No exposed tube. Service hatch works | this file + card |
-| I3 | Phase 0 voice/heat/FSR coupon numbers, then zoned heat 30 min ≤ 41 °C | `../PHASE0.md` + this file |
+| I3 | Phase 0 voice/heat/FSR coupon numbers, then zoned heat 30 min ≤ 41 °C | `docs/build/PHASE0.md` + this file |
 | I4 | Sleeve wash/dry + leak-down + 42 °C sleeve cutout | this file + card |
 | I5 | Owned local brain on-body or umbilical. WAN still optional and off | this file |
 
@@ -382,7 +382,7 @@ V2.0 walking dressed shell is **not this repo**.
 
 ---
 
-## Measurement rows (copy onto `../MEASUREMENT_CARD.md`)
+## Measurement rows (copy onto `docs/build/MEASUREMENT_CARD.md`)
 
 One row per build. Add rows. Do not overwrite.
 
@@ -460,11 +460,11 @@ The industrial unit is a different machine.
 ## File pointers
 
 - Public walking droid: `FRAME.md`, `BUILD.md`, `MIN_PARTS.md`
-- Architecture / version ladder: `../DESIGN.md`
+- Architecture / version ladder: `docs/overview/DESIGN.md`
 - Soft-hang research that must not rewrite the Frame: `OPTIONAL_SHELL.md`
-- Voice coupon: `../PHASE0.md`, `CONSTITUTION.md`
-- Paper locks: `../LOCKS.md`
-- Blank numbers: `../MEASUREMENT_CARD.md`
+- Voice coupon: `docs/build/PHASE0.md`, `CONSTITUTION.md`
+- Paper locks: `docs/overview/LOCKS.md`
+- Blank numbers: `docs/build/MEASUREMENT_CARD.md`
 
 This file is the silicone sexdoll chassis.
 Keep the gold protocol droid in its own pile.

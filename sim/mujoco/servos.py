@@ -4,7 +4,7 @@ Every number is copied from a manufacturer page / datasheet (URL on each entry) 
 those numbers by the formula stated. Torque is in N.m, speed in rpm, mass in g, size (W, H, D) in mm.
 kg.cm -> N.m uses 0.0980665.
 
-The robot's rails (docs/SYSTEMS_SPEC.md section 10): 12 V class set to 11.5 V, and 6 V. For the three
+The robot's rails (docs/overview/SYSTEMS_SPEC.md section 10): 12 V class set to 11.5 V, and 6 V. For the three
 Dynamixel types the e-Manual lists stall torque and no-load speed at 11.1 V and 12.0 V, so the 11.5 V
 value is a LINEAR INTERPOLATION between those two published points (derived, not published).
 For the Feetech parts the datasheet gives one figure per rail (12 V, or 6 V); they are used as
@@ -12,7 +12,7 @@ published (the Feetech 12 V parts are not interpolated: no second point is publi
 """
 
 KGCM = 0.0980665
-RAIL_12 = 11.5          # V, docs/SYSTEMS_SPEC.md section 10 (12 V branch setpoint)
+RAIL_12 = 11.5          # V, docs/overview/SYSTEMS_SPEC.md section 10 (12 V branch setpoint)
 
 
 def _interp(v, v0, y0, v1, y1):
@@ -23,7 +23,7 @@ def _dxl(name, mass, dims, stall_11_1, stall_12, rpm_11_1, rpm_12, url, cont_fra
     stall = _interp(RAIL_12, 11.1, stall_11_1, 12.0, stall_12)
     rpm = _interp(RAIL_12, 11.1, rpm_11_1, 12.0, rpm_12)
     return dict(name=name, mass_g=mass, dims_mm=dims, stall_nm=stall, noload_rpm=rpm, rail_v=RAIL_12,
-                # continuous: ROBOTIS America "estimated rated torque" = 20 % of stall (docs/SYSTEMS_SPEC.md section 10)
+                # continuous: ROBOTIS America "estimated rated torque" = 20 % of stall (docs/overview/SYSTEMS_SPEC.md section 10)
                 cont_nm=cont_frac * stall,
                 basis=f"{name} e-Manual stall {stall_11_1}/{stall_12} N.m at 11.1/12.0 V, no-load {rpm_11_1}/{rpm_12} rpm; "
                       f"linear interpolation to {RAIL_12} V (derived)",
@@ -61,7 +61,7 @@ SERVOS = {
 
 # Per-toe actuator: one STS3032 per toe through its tendon (TOE1). TOE5 below is the old lumped 5-toe joint (kept for reference).
 # Lumped toe actuator (one MTP joint per foot = 5 STS3032 toes in parallel, tendon-driven from the shin).
-# docs/SCALE.md tendon check: 5 mm radius spool, toe channel offset 2.7 mm. Joint torque per toe =
+# docs/overview/SCALE.md tendon check: 5 mm radius spool, toe channel offset 2.7 mm. Joint torque per toe =
 # servo torque x 2.7 / 5; joint speed = servo speed x 5 / 2.7. Sheath friction ignored (optimistic).
 # ESTIMATE: the switch replaced take-up springs with stepped spools whose radii are not drawn yet; 5 mm is the
 # pre-switch figure.
@@ -71,19 +71,19 @@ SERVOS["TOE5"] = dict(name="TOE5 (5 x STS3032 via tendons)", mass_g=0.0, dims_mm
                       stall_nm=5 * _STS["stall_nm"] * _R, noload_rpm=_STS["noload_rpm"] / _R, rail_v=6.0,
                       cont_nm=5 * _STS["cont_nm"] * _R,
                       basis="5 x STS3032 (4.5 kg.cm stall, 111 rpm at 6 V) through a 5 mm spool and 2.7 mm toe channel offset "
-                            "(docs/SCALE.md); friction ignored; spool radius after the switch TBD",
+                            "(docs/overview/SCALE.md); friction ignored; spool radius after the switch TBD",
                       url=_STS["url"])
 SERVOS["TOE1"] = dict(name="TOE1 (1 x STS3032 via tendon)", mass_g=0.0, dims_mm=(0, 0, 0),
                       stall_nm=_STS["stall_nm"] * _R, noload_rpm=_STS["noload_rpm"] / _R, rail_v=6.0,
                       cont_nm=_STS["cont_nm"] * _R,
                       basis="1 x STS3032 (4.5 kg.cm stall, 111 rpm at 6 V) through a 5 mm spool and 2.7 mm toe channel offset "
-                            "(docs/SCALE.md); friction ignored; spool radius after the switch TBD",
+                            "(docs/overview/SCALE.md); friction ignored; spool radius after the switch TBD",
                       url=_STS["url"])
 
 
 # Geared ankle (Craig 2026-12-09 11:21 PM PT: approved for HD-M, L and HD pending the sim; it FAILED his condition, so it is an
-# OPTION ONLY and the robot keeps the stock STS3250, docs/ANKLE_STAGE.md status; kept as sim data): STS3250 + 2.5:1 spur
-# stage, numbers from docs/ANKLE_STAGE.md section 2 (stage design job, all ESTIMATES there): ratio 2.5 (50 / 20 teeth),
+# OPTION ONLY and the robot keeps the stock STS3250, docs/mechanical/ANKLE_STAGE.md status; kept as sim data): STS3250 + 2.5:1 spur
+# stage, numbers from docs/mechanical/ANKLE_STAGE.md section 2 (stage design job, all ESTIMATES there): ratio 2.5 (50 / 20 teeth),
 # efficiency 0.95 -> 11.65 N.m stall, 3.73 N.m rated, 180 deg/s no-load; stage inertia 3.6e-5 kg.m^2 at the joint;
 # backlash 0.38-0.61 deg at the joint (nominal 0.5 = gear 0.30 + servo 0.5 / 2.5); 187 g per stage on the shin side.
 _A = SERVOS["STS3250"]
@@ -94,18 +94,18 @@ STAGE_EFF = 0.95
 # roughly 0.5-5 g.cm^2) -> 0.0119 kg.m^2 at the servo output; x ratio^2 at the stage output, plus the stage.
 STS3250_ROTOR_KGM2 = 1.0e-7
 STS3250_OUT_ARMATURE = STS3250_ROTOR_KGM2 * 345 ** 2
-STAGE_ARMATURE = 3.6e-5           # kg.m^2 at the joint, docs/ANKLE_STAGE.md section 2
+STAGE_ARMATURE = 3.6e-5           # kg.m^2 at the joint, docs/mechanical/ANKLE_STAGE.md section 2
 # Backlash: STS3250 gear backlash <= 0.5 deg (Feetech spec PDF section 6-11), inside its own position loop (its encoder
-# is on its output). Stage gear backlash 0.30 deg nominal at the joint (0.18-0.41, docs/ANKLE_STAGE.md); the servo's
+# is on its output). Stage gear backlash 0.30 deg nominal at the joint (0.18-0.41, docs/mechanical/ANKLE_STAGE.md); the servo's
 # 0.5 deg is 0.20 deg at the joint. The servo encoder sits before the stage, so it does not see the gear play.
 STS3250_BACKLASH_DEG = 0.5
 STAGE_BACKLASH_DEG = 0.30
-STAGE_MASS_G = 187.0              # per stage, docs/ANKLE_STAGE.md section 2 (ESTIMATE); 2 per leg (pitch and roll)
+STAGE_MASS_G = 187.0              # per stage, docs/mechanical/ANKLE_STAGE.md section 2 (ESTIMATE); 2 per leg (pitch and roll)
 SERVOS["STS3250-G2.5"] = dict(name="STS3250 + 2.5:1 stage", mass_g=_A["mass_g"], dims_mm=_A["dims_mm"],
                               stall_nm=_A["stall_nm"] * ANKLE_RATIO * STAGE_EFF, noload_rpm=_A["noload_rpm"] / ANKLE_RATIO,
                               rail_v=_A["rail_v"], cont_nm=_A["cont_nm"] * ANKLE_RATIO * STAGE_EFF, ratio=ANKLE_RATIO,
                               basis="STS3250 (50 kg.cm stall, 75 rpm, 16 kg.cm rated at 12 V) through the 2.5:1 spur stage of "
-                                    "docs/ANKLE_STAGE.md, efficiency 0.95 (ESTIMATE): 11.65 N.m stall, 30 rpm = 180 deg/s, "
+                                    "docs/mechanical/ANKLE_STAGE.md, efficiency 0.95 (ESTIMATE): 11.65 N.m stall, 30 rpm = 180 deg/s, "
                                     "3.73 N.m rated (ideal 12.26 / 3.92)",
                               url=_A["url"])
 

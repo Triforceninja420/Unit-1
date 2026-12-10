@@ -1,26 +1,26 @@
 // AK45 KNEE (Craig-approved 2026-12-09 11:37 PM PT): the applied knee's drums (0.5 x bar depth, drum 2 on the floor-plate hub,
 // 4 mm release allowance) are in cad/ak45_knee_lib.scad (parts drum1 / drum2 of cad/ak45_knee.scad) and the stage-1 / stage-2
-// specs in docs/AK45_KNEE_BLOCK.md. The drums below are the XH540-era ones the sim still models; the keeper and gate (B29
+// specs in docs/mechanical/AK45_KNEE_BLOCK.md. The drums below are the XH540-era ones the sim still models; the keeper and gate (B29
 // release) are reused unchanged at the spring end.
-// Unit-1: knee passive spring assist (docs/SIM_RESULTS.md section 1; Craig-approved t331u). Units: mm.
+// Unit-1: knee passive spring assist (docs/sim/SIM_RESULTS.md section 1; Craig-approved t331u). Units: mm.
 // An extension spring in series with a cord wraps a drum concentric with the knee pin. The drum is fixed to
 // the tibia tongue (tibia not drawn yet, attachment screws TBD); the cord runs up the front of the femur to the
 // spring, which sits in a printed anchor on the femur's front face. Constant moment arm = drum radius, so the
 // assist torque is r x (F0 + k r theta): no over-center. Spring part TBD (rate assumed 0.2 N/mm).
-// 2026-12-09 10:17 PM PT (Craig-approved knee change, docs/GAIT_GAP_PROPOSAL.md section 9.4): the knee is now the
+// 2026-12-09 10:17 PM PT (Craig-approved knee change, docs/mechanical/GAIT_GAP_PROPOSAL.md section 9.4): the knee is now the
 // XH540-W150-T, so the assist is re-sized to 25 % of its 20 %-of-stall continuous rating, 0.25 x 0.2 x 7.1 =
 // 0.355 N.m (3.62 kg.cm; was 3.06 kg.cm for the MX-64AT). The drum radius (0.4 x bone depth) is unchanged, so no
 // printed part changes shape; the spring requirement does (cord tension at stance 40.3 / 35.1 / 31.0 / 24.8 N,
 // straight-knee preload 39.4 / 34.2 / 30.3 / 24.0 N, travel at least 20.7 / 23.8 / 27.0 / 33.7 mm for S / M / L / HD).
 //
-// 2026-12-09 10:26 PM PT (Craig's design decisions, docs/GAIT_GAP_PROPOSAL.md section 9.6): deep two-leg knee bends stay
+// 2026-12-09 10:26 PM PT (Craig's design decisions, docs/mechanical/GAIT_GAP_PROPOSAL.md section 9.6): deep two-leg knee bends stay
 // at 90 deg on every size, so a SECOND, stiffer spring stage engages only past engage_deg (60 deg; 56 deg at L, 52 deg at HD) through
 // a lost-motion dog on a second, free-turning drum on the same pin. It adds no torque below engage_deg, so it does not
 // load the swing (toe-off flexion about 47.6 deg) and does not touch the stance assist above. S needs no second stage
 // (90 deg margin 1.70x without it). The spring itself is TBD, for the fabricator to source to the section 9.6 spec;
 // no second anchor is drawn (its rate and envelope are in the doc, not in a part). All second-stage numbers are estimates.
 //
-// 2026-12-09 10:59 PM PT (Craig's decisions, docs/GAIT_GAP_PROPOSAL.md sections 9.6 and 15): (3) second-stage engagement 60 / 56 / 52 deg at
+// 2026-12-09 10:59 PM PT (Craig's decisions, docs/mechanical/GAIT_GAP_PROPOSAL.md sections 9.6 and 15): (3) second-stage engagement 60 / 56 / 52 deg at
 // M / L / HD (S has none; HD-S 60 and HD-M 56 are Jade's calls, no CAD row yet); (4) a commanded stage-2 RELEASE so the knee can kneel and sit
 // beyond the 100 deg spring-assisted cap: a cord keeper at the stage-2 spring that lets go of the cord terminal (parts "keeper", "gate",
 // "assembly_release", below); (5) the L knee pin is 3/8 in (9.525 mm) like HD. The keeper is fail-engaged (unpowered = latched), so a power
@@ -41,7 +41,7 @@ bone_depth = 22.0 * s * V[2];
 drum_r     = 0.4 * bone_depth;     // 8.8 mm at S
 drum_t     = 6.0;                  // axial thickness
 pin_od     = (variant == "HD" || variant == "L") ? 9.525 : 7.9375;   // 3/8 in tube at L and HD (Craig 2026-12-09 10:59 PM PT)
-bore       = pin_od + 0.15;        // running fit on the pin (+0.15 mm, docs/SCALE.md)
+bore       = pin_od + 0.15;        // running fit on the pin (+0.15 mm, docs/overview/SCALE.md)
 groove_w   = 2.0;                  // cord groove width (cord 1 mm, assumed)
 groove_d   = 1.0;
 cord_hole  = 1.4;
@@ -55,7 +55,7 @@ anchor_w   = 14.0;
 anchor_l   = spring_len + 14;
 anchor_h   = 11.0;
 
-// ---- second assist stage (deep-bend spring; docs/GAIT_GAP_PROPOSAL.md section 9.6) ----
+// ---- second assist stage (deep-bend spring; docs/mechanical/GAIT_GAP_PROPOSAL.md section 9.6) ----
 engage_deg = (variant == "HD") ? 52.0 : (variant == "L") ? 56.0 : 60.0;  // flexion at which the dog picks up drum 2 (L and HD earlier: their 60 deg margins are 1.48x and 1.36x)
 dog_d      = 3.0;                  // steel dowel, pressed into the main drum, projecting dog_h from its +z face
 dog_h      = 3.0;
@@ -129,7 +129,7 @@ module drum2() {
 }
 
 
-// ---- stage-2 release: commanded cord keeper (docs/GAIT_GAP_PROPOSAL.md section 15; estimates, parts TBD) ----
+// ---- stage-2 release: commanded cord keeper (docs/mechanical/GAIT_GAP_PROPOSAL.md section 15; estimates, parts TBD) ----
 // The stage-2 cord ends in a crimped ferrule that seats in this keeper, which is fixed to the second spring's slider.
 // A sliding gate plate has a keyhole: slot narrower than the ferrule = latched (cord tension reacts through the plate), round hole wider than the
 // ferrule = released (the ferrule passes through, the spring slider returns to its stop, drum 2 is free). A return spring holds the gate latched;

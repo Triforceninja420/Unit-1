@@ -1,6 +1,6 @@
-"""Ankle 2.5:1 spur stage on the Feetech STS3250 (docs/ANKLE_STAGE.md). Run: python3 bom/ankle_stage.py
+"""Ankle 2.5:1 spur stage on the Feetech STS3250 (docs/mechanical/ANKLE_STAGE.md). Run: python3 bom/ankle_stage.py
 
-Every servo and gear figure below is a vendor figure (source in docs/ANKLE_STAGE.md); everything marked ESTIMATE is derived here
+Every servo and gear figure below is a vendor figure (source in docs/mechanical/ANKLE_STAGE.md); everything marked ESTIMATE is derived here
 from those numbers with the formula in the function that computes it. Nothing was measured. Units: N.m, mm, g, kg.m^2.
 """
 import math
@@ -13,7 +13,7 @@ NOLOAD_RPM = 75.0
 STALL_A = 4.2
 SERVO_BACKLASH_DEG = 0.5       # "<= 0.5 deg", at the servo output shaft
 SERVO_MASS_G = 74.5
-# --- stage (Jade's call; docs/ANKLE_STAGE.md section 3) ---
+# --- stage (Jade's call; docs/mechanical/ANKLE_STAGE.md section 3) ---
 MODULE = 1.0
 Z_IN, Z_OUT = 20, 50           # KHK SS1-20 (pinion) and SS1-50 (gear), module 1, 20 deg, face width 10 mm
 FACE = 10.0
@@ -104,7 +104,7 @@ def reflected_inertia():
     return dict(gear=g, pinion=p, stage_at_joint=g + n ** 2 * p, servo_factor=n ** 2)
 
 
-# sourced stock-part prices (docs/ANKLE_STAGE.md section 6); the production gear, plates, shaft, horn adapter, fasteners: TBD
+# sourced stock-part prices (docs/mechanical/ANKLE_STAGE.md section 6); the production gear, plates, shaft, horn adapter, fasteners: TBD
 PRICE = dict(pinion=19.85, gear=45.87, bearing_each=3.25 / 10)
 
 

@@ -1,7 +1,7 @@
 // Joint soft limits, coupled limits and the approach-zone speed cap for the legs (non-knee), arms and head.
-// Source: docs/JOINT_STOPS.md section 3.4 (the generated block between its markers: degrees, sim sign convention for
+// Source: docs/mechanical/JOINT_STOPS.md section 3.4 (the generated block between its markers: degrees, sim sign convention for
 // the LEFT side; the right side mirrors roll, yaw and deviation) and section 3.2 (the coupled limits, skin column).
-// Hard stops are 5 deg beyond each soft limit (JOINT_STOPS.md). test/test_joint_limits.py parses the doc block and
+// Hard stops are 5 deg beyond each soft limit (JOINT_STOPS.md). test/firmware/test_joint_limits.py parses the doc block and
 // compares every number below, so a change to the doc fails CI until this table is regenerated.
 // Pure C++; the knee is not in this table (the AK45-10 has its own limits in knee_ak45_config.h).
 #pragma once
@@ -35,10 +35,10 @@ static const float SOFT_DEG[LJ_COUNT][SIZE_COUNT][2] = {
 };
 
 // Ankle soft limits, LEFT side, sim sign convention (pitch + = plantarflexion; roll + = eversion for the left foot, the right mirrors
-// roll). Same at all six sizes. Source: docs/ANKLE_JOINT.md section 3 and bom/ankle_joint.py stops() (the ankle stops are drawn by
+// roll). Same at all six sizes. Source: docs/mechanical/ANKLE_JOINT.md section 3 and bom/ankle_joint.py stops() (the ankle stops are drawn by
 // cad/ankle_joint.scad, not by sim/joint_stops.py, so they are not rows of SOFT_DEG). Soft = bumper contact - 2 deg.
 // Dorsiflexion soft limit 28 deg on the 30 deg contact stop: Craig 2026-12-10 6:31 AM PT (ankle pick A3; was 18 on 20).
-// test/test_ankle_joint.py checks these against bom/ankle_joint.py. Applying them in the leg command path is for the firmware owner.
+// test/mechanical/test_ankle_joint.py checks these against bom/ankle_joint.py. Applying them in the leg command path is for the firmware owner.
 constexpr float ANKLE_PITCH_SOFT_DEG[2] = {-28.0f, 48.0f};   // {dorsiflexion, plantarflexion}
 constexpr float ANKLE_ROLL_SOFT_DEG[2] = {-33.0f, 13.0f};    // {inversion, eversion}, left foot
 

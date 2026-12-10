@@ -1,7 +1,7 @@
 // Unit-1 Bipedal Endoskeleton: Toe Joint Segment (MTP)
 // Units: mm. Active scale (450-600 mm frame, 110 mm leg links).
 //
-// Drive: tendon (docs/SCALE.md toe-drive decision, option B). One STS3032 per toe
+// Drive: tendon (docs/overview/SCALE.md toe-drive decision, option B). One STS3032 per toe
 // sits on the shin; a closed tendon loop (plantar flexor + dorsal extensor line
 // on one spool) crosses the ankle and anchors in this segment. No servo or
 // servo cable sits in the foot.

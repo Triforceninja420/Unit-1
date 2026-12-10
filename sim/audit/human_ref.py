@@ -1,4 +1,4 @@
-"""Human reference values for the whole-body audit (docs/BODY_AUDIT.md). Every number is typed from the source named on
+"""Human reference values for the whole-body audit (docs/sim/BODY_AUDIT.md). Every number is typed from the source named on
 its line; unsourced values are None (TBD). Scaling rules (Jade's call for Craig's review, same family as
 sim/mujoco/basic_report.py): k = H_robot / 1740 mm; lengths x k; angles unchanged; times x sqrt(k); speeds x sqrt(k)
 (Froude); forces x (robot mass / human mass) and torques x (robot mass / human mass) x k (body-weight-relative, the

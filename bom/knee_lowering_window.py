@@ -1,9 +1,9 @@
-"""Lifted-window model of the AK45-10 knee lowering (docs/SYSTEMS_SPEC.md section 16.7): the NTC temperature
+"""Lifted-window model of the AK45-10 knee lowering (docs/overview/SYSTEMS_SPEC.md section 16.7): the NTC temperature
 at the end of a lowering that starts at the fault trigger, per size and skin factor, and the trigger chosen so the
 end stays at least 3 C under the driver board's 100 C maximum. ESTIMATES from the repo's own models:
   - knee torque along the lowering profile: bom/ak45_study.py (net_knee, high-end mass) with the applied stage 1 and
     the re-solved stage 2 of sim/ak45_knee.py,
-  - NTC response: docs/KNEE_THERMAL.md's two-exponential fit (bom/knee_thermal.py), 40 C air inside the skin,
+  - NTC response: docs/thermal/KNEE_THERMAL.md's two-exponential fit (bom/knee_thermal.py), 40 C air inside the skin,
   - winding lead: the firmware's first-order model (22.8 K at 1.9 A, 70.5 s).
 Profile: 30 deg/s to 90 deg, 2 s hold, 10 deg/s to 135 deg (firmware lowerProfileDeg). Window = from 30 deg.
 
@@ -139,9 +139,9 @@ def pick_trigger(limit_c=DRIVER_BOARD_MAX_C - MARGIN_C):
 
 
 # Hips, ankles and logic on the bus during a leg-only lowering, in watts: (total - knees) from the 12:23 AM PT table of
-# docs/SYSTEMS_SPEC.md 16.7 at 15.0 V (hold current at 11.5 V behind a 0.9 converter, GAIT_GAP_PROPOSAL 14.3) x 15 V.
+# docs/overview/SYSTEMS_SPEC.md 16.7 at 15.0 V (hold current at 11.5 V behind a 0.9 converter, GAIT_GAP_PROPOSAL 14.3) x 15 V.
 OTHERS_W = {"S": 55.5, "HD-S": 61.5, "M": 60.0, "HD-M": 66.0, "L": 64.5, "HD": 69.0}
-QUIET_STAND_A, WORST_REAL_A = 26.2, 51.6           # docs/POWER_6S.md at 18.0 V
+QUIET_STAND_A, WORST_REAL_A = 26.2, 51.6           # docs/electrical/POWER_6S.md at 18.0 V
 PACK_LIMITS = {"S": (50.0, 60.0), "HD-S": (50.0, 60.0), "M": (50.0, 60.0),
                "HD-M": (66.7, 95.0), "L": (66.7, 95.0), "HD": (66.7, 95.0)}   # sustained (A at 18.0 V), latch (A)
 

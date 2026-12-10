@@ -2,7 +2,7 @@
 """Unit-1 fuse and distribution PCB: copper width, loss and heat checks (estimates).
 
 Run:  python3 hardware/fuse_pcb/calc_fuse_pcb.py          prints the tables
-      python3 hardware/fuse_pcb/calc_fuse_pcb.py --check  checks docs/FUSE_PCB.md numbers block
+      python3 hardware/fuse_pcb/calc_fuse_pcb.py --check  checks docs/electrical/FUSE_PCB.md numbers block
 
 Copper sizing uses the Brooks and Adam (2015) fit of the IPC-2152 external-layer data,
 dT = 215.3 * I^2 * W^-1.15 * Th^-1.0 (W, Th in mils), and, for comparison, the IPC-2221
@@ -34,7 +34,7 @@ def r_per_m(w_mm, oz=CU, temp=20):
 
 
 # (position, board, group, fuse A, wire, bound A at 18.0 V input / branch output)
-# Input bounds: docs/POWER_6S.md branch table (input at 18.0 V). Logic input: 5 W / 0.9 / 18 V = 0.31 A.
+# Input bounds: docs/electrical/POWER_6S.md branch table (input at 18.0 V). Logic input: 5 W / 0.9 / 18 V = 0.31 A.
 INPUTS = [
     ("F_IN01", "leg",     "12 V left hip (converter input)",   20,  "8 AWG",  7.1),
     ("F_IN02", "leg",     "12 V right hip (converter input)",  20,  "8 AWG",  7.1),
@@ -52,7 +52,7 @@ INPUTS = [
     ("F_IN14", "non-leg", "6 V head and face (converter input)", 5, "12 AWG", 2.7),
     ("F_IN15", "non-leg", "SBC 12 V (converter input)",         7.5, "12 AWG", 3.1),
 ]
-# Output fuses: branch output bounds (docs/POWER_6S.md). Sub-fuses of the toes + arm branch at 7.5 A.
+# Output fuses: branch output bounds (docs/electrical/POWER_6S.md). Sub-fuses of the toes + arm branch at 7.5 A.
 OUTPUTS = [
     ("F_OUT01", "leg",     "12 V left hip",           20,  "8 AWG",  10.8),
     ("F_OUT02", "leg",     "12 V right hip",          20,  "8 AWG",  10.8),

@@ -1,4 +1,4 @@
-"""Static upper bound on the Basic forward reach (docs/WALKING_CONTROLLER.md section 5).
+"""Static upper bound on the Basic forward reach (docs/sim/WALKING_CONTROLLER.md section 5).
 
 Kinematic search on the model (no dynamics, no controller): both feet flat where they stand, the pelvis pitched
 forward by the lean (the trunk is rigid on the pelvis), both arms horizontal (shoulder flexion 90 deg + lean, the
@@ -178,14 +178,14 @@ if __name__ == "__main__":
         # per-size ankle from walking_controller_results.json (HD: geared stage); model folders via --xml-dir=<dir>
         # and --xml-dir-geared=<dir> (unit1_<size>.xml inside)
         kw = dict(a.split("=", 1) for a in sys.argv[1:] if a.startswith(("--xml", "--out=")))
-        pick = json.load(open(os.path.join(HERE, "walking_controller_results.json")))["pick"]
+        pick = json.load(open(os.path.join(HERE, "results", "walking_controller_results.json")))["pick"]
         hl = {}
         for s in sizes:
             g = pick[s]["ankle"] == "geared"
             d = kw.get("--xml-dir-geared" if g else "--xml-dir")
             hl[s] = hip_lean(s, xml=os.path.join(d, f"unit1_{s}.xml") if d else None, geared=g)
             print(s, json.dumps(hl[s]), flush=True)
-        json.dump(hl, open(kw.get("--out", os.path.join(HERE, "hip_lean_reach.json")), "w"), indent=1)
+        json.dump(hl, open(kw.get("--out", os.path.join(HERE, "results", "hip_lean_reach.json")), "w"), indent=1)
         sys.exit(0)
     if "--write" in sys.argv:
-        json.dump(out, open(os.path.join(HERE, "reach_bound.json"), "w"), indent=1)
+        json.dump(out, open(os.path.join(HERE, "results", "reach_bound.json"), "w"), indent=1)

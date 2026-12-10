@@ -1,4 +1,4 @@
-"""Margins of the DCM walking controller (docs/WALKING_CONTROLLER.md, tightening pass): per run, the peak delivered
+"""Margins of the DCM walking controller (docs/sim/WALKING_CONTROLLER.md, tightening pass): per run, the peak delivered
 torque as a fraction of the limit, the ZMP (measured CoP) margin inside the support polygon, and the standing
 fall-recovery margin (largest pelvis velocity kick survived without a step). Sim ESTIMATES.
 
@@ -123,7 +123,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sizes", default="HD-M,L,HD")
     ap.add_argument("--params", default=os.path.join(HERE, "dcm_walk_params.json"))
-    ap.add_argument("--results", default=os.path.join(HERE, "walking_controller_results.json"), help="for the ankle pick")
+    ap.add_argument("--results", default=os.path.join(HERE, "results", "walking_controller_results.json"), help="for the ankle pick")
     ap.add_argument("--xml-mid", required=True)
     ap.add_argument("--xml-high", required=True)
     ap.add_argument("--xml-geared-mid", default=None)

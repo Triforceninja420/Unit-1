@@ -75,7 +75,7 @@ Companion *look* wants human hips under silicone. Pick one skeleton.
 | Head + neck | 220–260 mm | 230–260 mm | Service module. Nape E-stop |
 
 CoM for W0: write dressed mass, CoM height above floor, and foot polygon
-on `../MEASUREMENT_CARD.md`. Guessing “Optimus is 57 kg therefore hip torque
+on `docs/build/MEASUREMENT_CARD.md`. Guessing “Optimus is 57 kg therefore hip torque
 is X” without your CoM is fanfic.
 
 ---

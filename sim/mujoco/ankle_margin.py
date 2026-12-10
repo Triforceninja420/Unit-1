@@ -79,7 +79,7 @@ def report(res, title):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--variant", default="", help="model tag of a variant build (e.g. _shintoe); default = the default models")
-    ap.add_argument("--out", default=os.path.join(HERE, "ankle_margin"))
+    ap.add_argument("--out", default=os.path.join(HERE, "results", "ankle_margin"))
     ap.add_argument("--workers", type=int, default=8)
     a = ap.parse_args()
     with ProcessPoolExecutor(a.workers) as ex:

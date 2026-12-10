@@ -1,10 +1,10 @@
 // Unit-1: optional carbon-fibre spar inserts for the HD-family femur bar (JAD-65, checklist item 46). Units: mm.
 // "Spar" = the femur bar of cad/ak45_knee_lib.scad (two side walls of 3.4 s wall_k, a 41.2 x 18 mm bay open at the back face, a
-// 22 s x (1 + (wall_k - 1) / 2) deep bar). The option (README.md, docs/BOM.md: "HD carbon-fiber spar inserts", pultruded flat bar
+// 22 s x (1 + (wall_k - 1) / 2) deep bar). The option (README.md, docs/parts/BOM.md: "HD carbon-fiber spar inserts", pultruded flat bar
 // 10 x 1 mm) is four strips per femur, standing in closed slots in the two side walls: one near the back face, one near the front
 // face, in each wall. Slots open at the hip end (the insertion end, filled with epoxy after the strips go in); they stop 8 mm short
 // of the neck's corner rounding. The shared library is included unchanged. Only wall_k = 1.5 sizes (HD, HD-S, HD-M) have the wall
-// thickness for the slots (wall >= 5 mm); the BOM option stays HD only. Numbers: bom/cf_spar.py, docs/CF_SPAR_INSERTS.md.
+// thickness for the slots (wall >= 5 mm); the BOM option stays HD only. Numbers: bom/cf_spar.py, docs/mechanical/CF_SPAR_INSERTS.md.
 //
 // openscad --hardwarnings -D 'variant="HD"' -D 'part="femur"' -o femur_cf_HD.stl cad/cf_spar.scad
 // part: "femur" (the AK45 femur with the slots), "strips" (the four strips), "assembly" (both), "section" (cut at y = mid slot).

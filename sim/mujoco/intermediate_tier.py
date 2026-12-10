@@ -1,7 +1,7 @@
 """Intermediate-tier tests for Unit-1 (size M by default): comfortable-speed walking, a 90 deg walking turn, squat depth,
 rise from a squat (the sit-to-stand proxy), bend toward the floor, and single-leg stance. Scripted controllers only (no
 learning), built on the Basic-tier primitives (basic_tier.py, gait.py). The tier's movement list is Jade's call for
-Craig's review (docs/GAIT_GAP_PROPOSAL.md names bending to the floor and sit-to-stand as Intermediate movements; stairs
+Craig's review (docs/mechanical/GAIT_GAP_PROPOSAL.md names bending to the floor and sit-to-stand as Intermediate movements; stairs
 need stair geometry in the MJCF, which does not exist: reported as NOT RUN, not as a pass).
 
 Usage:  python intermediate_tier.py [--size M] [--mass-case mid] [--out intermediate_results.json] [--only squat,rise] [--smoke]
@@ -263,7 +263,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", default="M")
     ap.add_argument("--mass-case", default="mid")
-    ap.add_argument("--out", default=os.path.join(HERE, "intermediate_results.json"))
+    ap.add_argument("--out", default=os.path.join(HERE, "results", "intermediate_results.json"))
     ap.add_argument("--only", default="")
     ap.add_argument("--controller", default="balance", choices=("balance", "legacy"), help="step 5: balance.py in the loop (default) or the step 1 scripted controller")
     ap.add_argument("--smoke", action="store_true", help="short runs that only prove the script executes; nothing is written")

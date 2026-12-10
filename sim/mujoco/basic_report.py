@@ -15,7 +15,7 @@ H_HUMAN_MM = 1740.0
 
 def main(src="basic_results.json"):
     tag = "" if src == "basic_results.json" else "_" + os.path.basename(src).split(".")[0].replace("basic_results_", "")
-    r = json.load(open(os.path.join(HERE, src)))
+    r = json.load(open(os.path.join(HERE, "results", src)))
     meta = json.load(open(os.path.join(HERE, f"unit1_{r['size']}.meta.json")))
     k = meta["H_mm"] / H_HUMAN_MM
     L, V, T, W = k, math.sqrt(k), math.sqrt(k), 1 / math.sqrt(k)
@@ -80,8 +80,8 @@ def main(src="basic_results.json"):
     lines += ["", f"Movements failing the scaled bar: {fails} of 6 (weight shift has no baseline: TBD).",
               "Gate (Craig, 22:21): 3 or more Basic failures park the Challenging tier." if fails >= 3 else "", "",
               "Sources: see baselines.py (each value with its citation)."]
-    open(os.path.join(HERE, f"basic_results{tag}.md"), "w").write("\n".join(lines) + "\n")
-    json.dump(dict(verdicts=verdicts, fails=fails), open(os.path.join(HERE, f"basic_verdicts{tag}.json"), "w"), indent=1)
+    open(os.path.join(HERE, "results", f"basic_results{tag}.md"), "w").write("\n".join(lines) + "\n")
+    json.dump(dict(verdicts=verdicts, fails=fails), open(os.path.join(HERE, "results", f"basic_verdicts{tag}.json"), "w"), indent=1)
     print("\n".join(lines))
 
 

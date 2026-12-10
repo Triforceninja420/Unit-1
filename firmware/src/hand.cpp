@@ -1,5 +1,5 @@
 // Hand controller implementation. Pure C++ (no Arduino headers): compiled into the firmware and,
-// unchanged, into the host test harness. See include/hand.h and docs/HANDS.md.
+// unchanged, into the host test harness. See include/hand.h and docs/mechanical/HANDS.md.
 #include "hand.h"
 #include "config.h"
 #include <math.h>
@@ -66,7 +66,7 @@ void HandController::setTorqueCap(int joint, uint16_t permille) {
 // ------------------------------------------------------------------ joint angle <-> servo counts
 float HandController::couplingDeg(int j) const {
     if (cal_.coupling_sign == 0) return 0.0f;
-    if (j >= NUM_BASE_JOINTS) return 0.0f;   // opposition joint: no coupling data (docs/HANDS.md)
+    if (j >= NUM_BASE_JOINTS) return 0.0f;   // opposition joint: no coupling data (docs/mechanical/HANDS.md)
     const int d = j / JOINTS_PER_DIGIT, jj = j % JOINTS_PER_DIGIT;
     const CouplingEntry *tab = (d == THUMB) ? THUMB_COUPLING : FINGER_COUPLING;
     float sum = 0.0f;

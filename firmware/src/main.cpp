@@ -1,7 +1,7 @@
 // Unit-1 stand firmware V0.8 (ESP32-S3-DevKitC-1, PlatformIO).
 // Open-loop stand with IMU PD trim; not a walk. Servo enable stays LOW until the IMU
 // initialises. The servo bus is TX-only (no ack, current or temperature read-back).
-// Pins and constants: config.h. Servo IDs and the other two controller lines: docs/pinout.md.
+// Pins and constants: config.h. Servo IDs and the other two controller lines: docs/electrical/pinout.md.
 // Knees (Craig 2026-12-09 11:37 PM PT): two CubeMars AK45-10 V3.0 on the CAN bus (TWAI, GPIO 13 / 14),
 // driven by KneeAk45 (knee_ak45.h); they no longer get STS frames. The knees refuse to enable until a
 // bench calibration is loaded (docs/BENCH_PROCEDURES.md B32).
@@ -22,11 +22,11 @@ static KneeAk45 knees(knee_can);
 static bool knee_enable_logged = false;
 static float knee_cmd_deg = 0.0f;
 
-// Kill-switch and power-loss sense inputs to the knee lowering (knee_ak45_config.h; docs/pinout.md).
+// Kill-switch and power-loss sense inputs to the knee lowering (knee_ak45_config.h; docs/electrical/pinout.md).
 // Fail-safe: HIGH = healthy; a LOW read (or a broken wire, internal pull-down) for SENSE_DEBOUNCE_LOOPS
-// consecutive loops is a trip. The BMS trip has no wire of its own (BMS link optional, docs/pinout.md): a BMS
+// consecutive loops is a trip. The BMS trip has no wire of its own (BMS link optional, docs/electrical/pinout.md): a BMS
 // trip opens the main contactor K1, so +B collapses and the kill sense (KILL_SENSE on +B) sees it, not the
-// power sense (pack side); docs/ELECTRONICS.md section 6.
+// power sense (pack side); docs/electrical/ELECTRONICS.md section 6.
 static uint8_t kill_low_loops = 0, power_low_loops = 0;
 static bool senseTrip(int pin, uint8_t &low_loops) {
     if (digitalRead(pin) == LOW) { if (low_loops < 255) low_loops++; }

@@ -25,11 +25,11 @@
 //   x 1.5 .. 45.2      printed cup wall (rim 0.5 mm behind the stator face; cheek A runs 1.0 mm off the stator ring)
 //   x 45.2 .. 50.2     aluminium floor plate (4 x M2.5 into the rear face, 3 radial M2.5 into the cup), axle hub beyond
 //   x 50.2 .. 60.7     plate hub, 10.5 mm (S: 6.5 mm spacer). The knee tube is glued through plate and hub (15.0 / 11.0 mm embedded).
-//                      0.25-4.25: B29 release allowance (the 19 mm stack of docs/GAIT_GAP_PROPOSAL.md section 15)
+//                      0.25-4.25: B29 release allowance (the 19 mm stack of docs/mechanical/GAIT_GAP_PROPOSAL.md section 15)
 //   x 54.45 .. 60.45   drum 2 (stage 2, free on the hub; M, L, HD, HD-S, HD-M)
 //   x 63.45 .. 69.45   drum 1 (stage 1, screwed to cheek B; S: x 57.2 .. 63.2)
 //   x 69.45 .. +tc     cheek B on the knee tube (printed running fit +0.15, the repo rule; bushing optional, fabricator)
-// Drums: radius 0.5 x bar depth (docs/AK45_DEEP_KNEE_PROPOSAL.md section 5; was 0.4), same groove, dowel and lug as
+// Drums: radius 0.5 x bar depth (docs/mechanical/AK45_DEEP_KNEE_PROPOSAL.md section 5; was 0.4), same groove, dowel and lug as
 // cad/knee_assist.scad; that file keeps the XH540-era drums the sim still models (item 5 switches the sim).
 // The knee AXIS and the link lengths do not move: hip-knee and knee-ankle stay 110 x s (firmware L1 = L2), so the leg
 // length is unchanged. The femur bar, its wire tunnel and the hip end are unchanged; the old knee-servo pocket is kept,
@@ -82,7 +82,7 @@ ak_xfl    = ak_mot_l;
 ak_xmed   = ak_xfl + ak_tp;
 // Stage-1 assist (spring torque at the stance flexion): 0.95 / 0.95 / 1.15 / 1.15 / 1.15 / 1.15 N.m at S / HD-S / M / HD-M / L / HD
 // (Craig 2026-12-10 12:47 AM PT, the in-between springs; replaces 1.25 / 0.85 / 1.25 / 1.25 / 1.25 / 1.25 of 12:30 AM PT). The drum
-// radius below (0.5 x bar depth) does not depend on it: the torque is set by the spring preload (docs/AK45_KNEE_BLOCK.md section 3).
+// radius below (0.5 x bar depth) does not depend on it: the torque is set by the spring preload (docs/mechanical/AK45_KNEE_BLOCK.md section 3).
 ak_st2    = variant != "S";        // stage 2 at M 60, L 56, HD 52, HD-S 60, HD-M 56 deg (Craig 10:59 PM PT; HD-S, HD-M Jade's calls)
 ak_engage = variant == "HD" ? 52.0 : (variant == "L" || variant == "HD-M") ? 56.0 : 60.0;
 ak_hub_l  = ak_st2 ? 10.5 : 6.5;
@@ -120,7 +120,7 @@ ak_win_x0 = ak_mot_l - ak_plug_x1 - 2.0;
 ak_win_x1 = ak_mot_l - ak_plug_x0 + 2.0;
 ak_win_w  = 14.0;                  // tangential window for the XT30 plug and cable (plug size TBD)
 
-// Toe-spring mounts (docs/TOE_TENDON_REDESIGN.md section 12, request to this job; docs/AK45_KNEE_BLOCK.md section 10).
+// Toe-spring mounts (docs/mechanical/TOE_TENDON_REDESIGN.md section 12, request to this job; docs/mechanical/AK45_KNEE_BLOCK.md section 10).
 // Cheek A cap: a Ø12 x 1.0 mm cap washer sits in a flush pocket on cheek A's medial face, on the knee axis, over the rotor-centre clearance hole.
 // An M3 stud through the cap stands ak_stud_proud proud of the face; the eyelet post (cad/toe_tendon_spring.scad, M3 tap hole 2.0 mm deep) screws on.
 // The pocket is flush so the post length is measured from the cheek face exactly as the toe job's table assumes. Cap and stud are bought or
@@ -195,7 +195,7 @@ module ak_femur() {
             cylinder(d = 2.9, h = ak_Rb + 1);
             translate([0, 0, ak_Rb - 1.5]) cylinder(d1 = 2.9, d2 = 5.9, h = 1.51);
         }
-        // toe-spring thigh anchor face: 2 x M3 through the bar's medial wall (docs/AK45_KNEE_BLOCK.md section 10)
+        // toe-spring thigh anchor face: 2 x M3 through the bar's medial wall (docs/mechanical/AK45_KNEE_BLOCK.md section 10)
         for (z = [-ak_anc_z, ak_anc_z]) translate([ak_xb0 - 1, -ak_pin_y + ak_anc_y, z]) rotate([0, 90, 0]) cylinder(d = ak_anc_d, h = ak_wall + 2);
         // lightening and cable bay (the old knee-servo pocket, shortened), open at the back face
         translate([xc - ak_bay_w / 2, -ak_pin_y + ak_bay_y0, -ak_h - 1]) cube([ak_bay_w, ak_bay_l, ak_bay_d + 1]);
@@ -262,7 +262,7 @@ module ak_yoke() {
 // bay open at Z = bar depth (a 180 deg turn about Y, not a mirror, so the part keeps its hand).
 module ak_femur_bar_frame() { translate([ak_xmed, ak_pin_y, ak_h]) rotate([0, 180, 0]) ak_femur(); }
 
-// ---------- drums (printed; drum 2, lug and dowel metal per docs/GAIT_GAP_PROPOSAL.md section 9.6) ----------
+// ---------- drums (printed; drum 2, lug and dowel metal per docs/mechanical/GAIT_GAP_PROPOSAL.md section 9.6) ----------
 module ak_groove(r, t) { translate([0, 0, t / 2 - 1.0]) difference() { cylinder(r = r + 1, h = 2.0); translate([0, 0, -1]) cylinder(r = r - 1.0, h = 4); } }
 module ak_drum1() {   // stage 1, fixed to cheek B by 2 x M2 at 90 / 270 deg on 0.75 r; dowel seat for the stage-2 dog on its -x face
     translate([ak_xd1, 0, 0]) rotate([0, 90, 0]) difference() {

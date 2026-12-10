@@ -1,7 +1,7 @@
 // IMU interface and drivers. SYSTEMS_SPEC names no IMU model (section 11 lists "ESP32-S3 DevKitC-1 and IMU", 3.3 V on
-// GPIO 8 / 9, docs/pinout.md); docs/BOM.md carries an Adafruit BNO085 as a STAND-IN that is NOT selected.
+// GPIO 8 / 9, docs/electrical/pinout.md); docs/parts/BOM.md carries an Adafruit BNO085 as a STAND-IN that is NOT selected.
 // So: one interface (ImuDriver), the MPU-6050 that the V0.8 balance controller already uses as the working driver, and
-// a BNO08x placeholder that fails begin() until the part is selected. Pure C++, host-tested in test/test_imu.py.
+// a BNO08x placeholder that fails begin() until the part is selected. Pure C++, host-tested in test/firmware/test_imu.py.
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
@@ -14,7 +14,7 @@ struct ImuSample {
     float quat[4];           // w, x, y, z
 };
 
-// I2C bus abstraction (the Arduino Wire adapter is written at bring-up: docs/BRINGUP_GUIDE.md step 5).
+// I2C bus abstraction (the Arduino Wire adapter is written at bring-up: docs/build/BRINGUP_GUIDE.md step 5).
 class I2cBus {
 public:
     virtual ~I2cBus() {}

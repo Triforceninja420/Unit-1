@@ -1,5 +1,5 @@
 // AK45-10 knee thermal model, torque derate curve, rest windows and the shedding cap (host-testable).
-// Model (estimate; parameters from the fast part of docs/KNEE_THERMAL.md's fit, refitted on the bench in B32):
+// Model (estimate; parameters from the fast part of docs/thermal/KNEE_THERMAL.md's fit, refitted on the bench in B32):
 //   winding estimate  T_w = T_ntc + dT   (the torque derate acts on it; rest and fault act on T_ntc)
 //   d(dT)/dt = (dT_rated * (I / I_rated)^2 - dT) / tau
 // i.e. a first-order copper-loss model scaled so that the rated (continuous) current gives the rise

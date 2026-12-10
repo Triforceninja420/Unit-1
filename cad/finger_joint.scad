@@ -2,7 +2,7 @@
 // Units: mm. Active scale (450-600 mm frame, 110 mm leg links).
 //
 // Tendon-driven. Servos live in the torso pack, one servo per joint, with the tendons
-// in Bowden sheaths (docs/SCALE.md, docs/DIMENSION_SHEET.md section 4a).
+// in Bowden sheaths (docs/overview/SCALE.md, docs/overview/DIMENSION_SHEET.md section 4a).
 // Each joint is a closed tendon loop: a palmar (flexor) line and a dorsal
 // (extensor) line on the same servo spool. Lines for distal joints pass through
 // the proximal segments in their own channels and anchor in the segment they move.

@@ -1,4 +1,4 @@
-// Caller-side hooks for the safety firmware requirements FR-1 and FR-4 (docs/SAFETY.md section 13). They only READ the
+// Caller-side hooks for the safety firmware requirements FR-1 and FR-4 (docs/overview/SAFETY.md section 13). They only READ the
 // knee controller's public state and the torso / session monitor's outputs; they do not change the knee safety code,
 // the stage-2 gate or main.cpp.
 //

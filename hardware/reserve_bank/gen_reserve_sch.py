@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reserve-bank electronics schematic (Unit-1, 6S bus, 10S supercap string), functional level.
-Every symbol is a generic stand-in; the required characteristics are in docs/RESERVE_BANK_ELECTRONICS.md.
+Every symbol is a generic stand-in; the required characteristics are in docs/electrical/RESERVE_BANK_ELECTRONICS.md.
 Wires are attached to exact pin connection points (Sch.pin); buses are split into segments that end at each
 tap, because KiCad 9 joins wires only at segment ends. Cross-block links use global labels of the same name."""
 import os, sys
