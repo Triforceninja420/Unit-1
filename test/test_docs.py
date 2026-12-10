@@ -1,4 +1,4 @@
-"""Doc consistency: the systems spec exists, is linked, and the 15 kg budget closes."""
+"""Doc consistency: the systems spec exists, is linked, and the 27.2 kg budget closes."""
 import os
 import re
 
@@ -24,11 +24,11 @@ def test_two_rails_and_no_later_addon_wording():
 
 
 def test_mass_budget_fits_limit():
-    """Totals in SYSTEMS_SPEC.md section 5 must stay under the 15 kg limit."""
+    """Totals in SYSTEMS_SPEC.md section 5 must stay under the 27.2 kg (60 lb) limit."""
     spec = read("docs/SYSTEMS_SPEC.md")
     row = [l for l in spec.splitlines() if l.startswith("| **Total**")][0]
     nums = [float(x.replace(",", "")) for x in re.findall(r"\*\*([\d,]+)\*\*", row)]
-    assert len(nums) == 2 and nums[0] < nums[1] < 15000
+    assert len(nums) == 2 and nums[0] < nums[1] < 27200
 
 
 def test_systems_spec_has_craigs_nine_sections():

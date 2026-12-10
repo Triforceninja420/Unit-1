@@ -130,12 +130,12 @@ def report():
     w("")
     w("Skin-on total mass per variant with its paired skin (kg, low–high; budget lines as in `SYSTEMS_SPEC.md` section 12, scaled as labeled in `sim/variants.py`):")
     w("")
-    w("| Variant | Total (kg) | Headroom to 15 kg (kg) | Printed frame (g) |")
+    w("| Variant | Total (kg) | Headroom to 27.2 kg (kg) | Printed frame (g) |")
     w("| :--- | :--- | :--- | :--- |")
     for n in VARIANTS:
         lo, hi = total_kg(n)
         pr = lines(n)[2][1]
-        w(f"| {n} | {lo:.2f}–{hi:.2f} | {15 - hi:.2f}–{15 - lo:.2f} | {pr:.0f} |")
+        w(f"| {n} | {lo:.2f}–{hi:.2f} | {27.2 - hi:.2f}–{27.2 - lo:.2f} | {pr:.0f} |")
     w("")
     w("Torso volume (gross box 0.288 H × 0.259 H × 70 s mm; torso contents after the S move of battery and converters to the pelvis, list below) and hip / shoulder block width "
       f"(two stacked blocks {2 * BLOCK_W:.1f} mm; stack height {BLOCK_STACK_H} mm):")

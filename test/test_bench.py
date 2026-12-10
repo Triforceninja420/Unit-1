@@ -81,7 +81,7 @@ def test_optimized_variant_decision_is_logged_and_applied():
     assert "CONDITION MET and APPLIED" in sec and "$15,000" in sec and "Superseded 9:33 PM" in sec and "$10,000" in sec and "$12,000" in sec
     assert "all four sizes" in sec and "Jade's call (t315u rule), review" in sec
     bom = read("docs/BOM.md")
-    for total in ("8202.21", "8290.79", "8391.16", "8493.03", "10318.88", "10363.78", "10494.44", "10787.59", "10594.88", "10639.78", "10770.44", "11063.59"):
+    for total in ("8202.21", "8290.79", "8391.16", "8493.03", "10318.88", "10363.78", "10494.44", "10787.59", "10594.88", "10639.78", "10961.72", "11063.59"):
         assert total in bom   # previous baseline (section 8) and current totals
     for total in ("8202.21", "8290.79", "8391.16", "8493.03"):
         assert f"{float(total):,.2f}" in sec   # the comparison row keeps the previous baseline

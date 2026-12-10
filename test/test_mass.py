@@ -1,5 +1,5 @@
-"""Post-switch mass budget (bom/mass_budget.py): the generated block in SYSTEMS_SPEC section 12 is current, the 15 kg
-cap is checked per size against the numbers the documents quote, and the two 2026-12-09 reconciliation findings hold."""
+"""Post-switch mass budget (bom/mass_budget.py): the generated block in SYSTEMS_SPEC section 12 is current, the 27.2 kg
+(60 lb) limit is checked per size against the numbers the documents quote, and the two 2026-12-09 reconciliation findings hold."""
 import os
 import subprocess
 import sys
@@ -40,15 +40,19 @@ def test_documents_quote_the_final_masses_and_the_cap_status():
     for n in M.SIZES:
         lo, hi = M.final(n)
         assert "| %s | %.2f | %.2f |" % (n, lo, hi) in spec
-    hd = M.final("HD")
-    assert hd[1] > M.CAP_KG and M.final("L")[1] < M.CAP_KG and M.final("M")[1] < M.CAP_KG and M.final("S")[1] < M.CAP_KG
-    assert "HD 14.14–16.33" in read("docs/SPEC_SHEET.md") or "14.14–16.33" in read("docs/SPEC_SHEET.md")
-    assert "14.14–16.33" in read("README.md") and "1.33 kg over" in read("docs/DECISIONS.md")
+    assert M.CAP_KG == 27.2                                   # 60 lb, Craig, 2026-12-09 10:22 PM PT (was 15 kg)
+    for n in M.SIZES:
+        assert M.final(n)[1] < M.CAP_KG, n                    # every size is under the limit at the high end
+    assert "14.14–16.33" in read("docs/SPEC_SHEET.md") and "14.14–16.33" in read("README.md")
+    assert "27.2 kg" in read("docs/DECISIONS.md") and "10:22 PM PT" in read("docs/DECISIONS.md")
+    assert "13.11–15.09" in read("docs/SPEC_SHEET.md")        # L now carries the Nexus pack (+276 g)
+    assert M.BATTERY["L"] == M.BATTERY["HD"] == (900, 900)
 
 
-def test_options_would_close_hd_and_are_not_applied():
+def test_trim_options_are_not_applied():
+    """The HD trim was dropped with the 15 kg cap; the options are kept as reference only."""
     opt = M.options("HD")
     hi = M.final("HD")[1]
     gauge = [v for k, v in opt.items() if k.startswith("Branch wire")][0]
-    assert hi - gauge[1] / 1000 < M.CAP_KG            # the harness option alone closes the cap
-    assert hi > M.CAP_KG                              # but it is not applied
+    assert hi - gauge[1] / 1000 < 15.0                # the harness option alone would have closed the old 15 kg cap
+    assert hi > 15.0                                  # but it is not applied (no longer needed)
