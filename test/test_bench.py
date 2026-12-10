@@ -12,7 +12,7 @@ def read(rel):
 def test_every_procedure_is_complete_and_has_a_result_row():
     s = read("docs/BENCH_PROCEDURES.md")
     heads = re.findall(r"^### (B\d+)\. ", s, flags=re.M)
-    assert heads == [f"B{i}" for i in range(1, 19)]
+    assert heads == [f"B{i}" for i in range(1, len(heads) + 1)] and len(heads) >= 23
     for h in heads:
         sec = s[s.index(f"### {h}. "):]
         nxt = re.search(r"^(### B\d+\. |## 3\.)", sec[5:], flags=re.M)

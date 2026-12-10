@@ -224,8 +224,38 @@ Why the repo totals differ from the pricing job's $8,919.46–$9,245.02: the job
 | Item | Status |
 | :--- | :--- |
 | Human-motion test protocol | Unit-1 has a human-motion test protocol (walking, turning, reaching, bending, posture and transitions, arm swing). **Hard acceptance criterion:** meet or exceed published human baselines for joint range of motion, gait timing, arm swing and balance during transitions. The baseline numbers are **TBD**, to be sourced from published clinical or gait data; none is invented here. **Known gap:** the straighter stance and the XM540 knees (about 30 rpm) likely miss human walking speed and knee bend. **DEFERRED** by Craig to a follow-up iteration after this switch and the human-motion sim results; the XM540 knees and the stance geometry are not changed. |
-| Hands (deferred backlog) | Basic grip ability **and** human-like finger movement (natural, coordinated finger motion; fine manipulation still not required). Out of scope for the 2026-12-09 switch; a later pass will verify both with the existing 15-DoF-per-hand STS3032 tendon fingers. No finger servo or gripper hardware is changed. |
+| Hands (deferred backlog) | Basic grip ability **and** human-like finger movement (natural, coordinated finger motion; fine manipulation still not required). Out of scope for the 2026-12-09 switch; a later pass will verify both with the existing 15-DoF-per-hand STS3032 tendon fingers. No finger servo or gripper hardware is changed. **Update 2026-12-09 (hand pass):** firmware module, host tests and `docs/HANDS.md` written; nothing is verified on hardware (B19 to B23). |
 
 ## Conflicts with locked specs
 
 The full list, (a)–(g) from the brief and (h)–(o) found in the work, is in `SYSTEMS_SPEC.md` section 14. Resolved by Craig: (a) rails, (b) mass, (c) skin-on. Craig-approved (t327u): knee pin, gate 6 order, ESP32-S3 UARTs. Craig-approved (t331u): (d) carbon-fiber wording, (e) spine contacts and magnets, (f) OVP for the 4S / 12 V buck, (g) DittoBot kill-switch duplication, (h) hand-placed docking, (i) torso volume, (k) block width, (l) knee continuous torque.
+
+## Hand pass: basic grips and human-like finger movement (2026-12-09, no hardware change)
+
+Craig's rule: the 30 STS3032 finger servos (thumbs included), the tendons and the stepped spools stay as designed; no gripper, sensor or servo is added or swapped. Result: the firmware hand module (`firmware/include/hand.h`, `firmware/src/hand.cpp` and the headers it includes), host tests (`test/test_hand.py`) and `docs/HANDS.md`. Sources and numbers are in `docs/HANDS.md`; bench procedures B19 to B23 in `docs/BENCH_PROCEDURES.md`.
+
+### Jade's call for Craig's review: easy calls made in this pass
+
+| Item | Call |
+| :--- | :--- |
+| Code layout | Header-only math, grip and frame code plus one controller class behind a `HandBus` interface; the same sources run in the firmware and in the host tests. `main.cpp` is not touched, so the hand is not yet wired into the stand loop |
+| Servo access | Goal position, speed, acceleration and torque limit (RAM registers) only; nothing in servo EEPROM is ever written |
+| Contact sensing | From present load (duty) and position lag; present current only if B20 shows it works |
+| Feedback rate | 5 servos read per 10 ms tick (each joint every 30 ms) |
+| Closing time | 0.5 s default, from the human aperture closure time of 480 to 654 ms; the planner lengthens it to keep the servo-side speed under 50 % of the spec-sheet no-load speed |
+| Synergy | Min-jerk trajectories; joint order from Li et al. 2023 (PIP first when closing, DIP and MCP first when opening, thumb first, little finger last); the delay sizes are proposals to be tuned in B22 |
+| Rest curl | The measured resting posture of Lee and Jung 2014 (means over all postures), clamped to the joint ranges |
+| Grips | Open, rest, power, pinch and hook; a lateral (key) grip is not implemented because no joint can produce the sideways force |
+| Thumb CMC range | Kept at 0 to 15 deg (the CAD also names a 20 deg extension; not used) |
+| Tests | The real firmware sources compiled with the host C++ compiler and driven from pytest (needs `g++` or `clang++`, present on the CI image) |
+
+### Needs Craig's OK: hard calls, conservative option taken
+
+| Item | Conservative option taken | What Craig decides |
+| :--- | :--- | :--- |
+| Torque cap per finger servo | 333 of 1000 (rated 1.5 / stall 4.5 kg·cm), hold 250, setter ceiling 500 | whether a higher cap is allowed once B21 gives force and temperature; a stronger grip costs servo heat and tendon and spool load |
+| Run before calibration | `enable()` refuses until the bench calibration (B19) sets `valid`; the design spool ratios are estimates for a plain 5 mm spool, not for the stepped spools | none, unless Craig wants an uncalibrated bench mode |
+| Coupling and sheath compensation | Both off until their signs are measured | none: the signs are bench facts |
+| Pinch | Implemented as a same-plane pose; it is expected to fail pad-to-pad because the thumb cannot oppose | whether to add a second thumb axis (a hardware change, `docs/SCALE.md` "Thumb CMC flag"), which this pass excludes |
+| Human-baseline fit | The hand is expected to miss human fast-grip speed by 2 to 3 times and to have no grip-force or touch data | whether the later test suite scores those against the human numbers as fails, and whether any servo, sensor or spool change follows |
+
