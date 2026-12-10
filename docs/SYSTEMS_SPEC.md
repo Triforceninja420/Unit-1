@@ -79,7 +79,7 @@ Order of thermal paths, as Craig set it:
 
 Craig-decided later: 4S or larger; 6 V / 12 V rails with the hips (and, by my per-joint log, the ankles) on 12 V; a third data line for the Dynamixel chain (power from the 12 V rail).
 
-> **6S change (2026-12-09, after Craig approved the AK45-10 knees at 11:37 PM PT; full spec `docs/POWER_6S.md`, model `bom/power_6s.py`).** The main pack goes from 4S to **6S Li-ion (25.2 V full, 21.6 V nominal, 18.0 V BMS cut)**, so the two AK45-10 knees run straight from the bus (their AK48 driver allows 15–28 V). **Craig-decided:** HD-S pack = 6S1P of 6 × Molicel P50B (11:43 PM PT); HD-S-only limit 50 A sustained, never above 60 A (11:55 PM PT). **Needs Craig's OK:** S 6S1P build (S pelvis still 13.1 mm over), M 6S2P build of 12 × P50B. **Jade's call for Craig's review:** HD-M, L, HD Nexus 6S2P P50B (216 Wh, 900 g, $252.00, 120 A, same as the 4S3P). The pack tables in this section below are the 4S record until the BOM rollup applies the 6S packs. **BMS settings at 6S (requirements):** 6 cells, Li-ion, charge cut 4.20 V per cell (25.2 V), discharge cut 3.0 V per cell (18.0 V; not lower, since 2.5 V per cell is the driver's 15 V minimum), overcurrent trip above the 95 A fault bin (above 60 A at HD-S, and at S and M if their 6S1P packs are approved), delay set in B31. **Coil driver:** supply 18.0–25.2 V (was 12.0–16.8 V); the GV200 'M' coil allows 36 V. **Charger:** the SkyRC B6neo manual (V1.1) lists Li-ion at 4.1 V per cell maximum and LiPo at 4.2 V, so the 4.20 V charge needs the LiPo program (this also corrects the "Li-ion 4.2 V/cell mode" below); fabricator to confirm.
+> **6S change (2026-12-09, after Craig approved the AK45-10 knees at 11:37 PM PT; full spec `docs/POWER_6S.md`, model `bom/power_6s.py`).** The main pack goes from 4S to **6S Li-ion (25.2 V full, 21.6 V nominal, 18.0 V BMS cut)**, so the two AK45-10 knees run straight from the bus (their AK48 driver allows 15–28 V). **Craig-decided:** HD-S pack = 6S1P of 6 × Molicel P50B (11:43 PM PT); HD-S-only limit 50 A sustained, never above 60 A (11:55 PM PT). **Needs Craig's OK (superseded):** S 6S1P build (S pelvis still 13.1 mm over), M 6S2P build of 12 × P50B. **Craig decided at 12:36 AM PT: S and M 6S1P with the 50/60 A limit, both packs in the rear pod** (S core set now 106.0 mm, +23.3 mm). **Jade's call for Craig's review:** HD-M, L, HD Nexus 6S2P P50B (216 Wh, 900 g, $252.00, 120 A, same as the 4S3P). The pack tables in this section below are the 4S record until the BOM rollup applies the 6S packs. **BMS settings at 6S (requirements):** 6 cells, Li-ion, charge cut 4.20 V per cell (25.2 V), discharge cut 3.0 V per cell (18.0 V; not lower, since 2.5 V per cell is the driver's 15 V minimum), overcurrent trip above the 95 A fault bin (above 60 A at HD-S, and at S and M (Craig 12:36 AM PT)), delay set in B31. **Coil driver:** supply 18.0–25.2 V (was 12.0–16.8 V); the GV200 'M' coil allows 36 V. **Charger:** the SkyRC B6neo manual (V1.1) lists Li-ion at 4.1 V per cell maximum and LiPo at 4.2 V, so the 4.20 V charge needs the LiPo program (this also corrects the "Li-ion 4.2 V/cell mode" below); fabricator to confirm. **Craig 12:36 AM PT:** S and M use the 6S1P with the 50/60 A limit and both packs sit in the rear pod; **12:37 AM PT:** the pod grows for the full 6S reserve bank (10S string, 536–640 cm³) (`docs/POWER_6S.md` section 10).
 
 | Item | Value | Status / basis |
 | :--- | :--- | :--- |
@@ -221,7 +221,7 @@ Counts: 14 Dynamixel (6 MX-64AT, 2 XM540-W270-T hip roll, 2 XH540-W150-T knee, 4
 
 ## 11. Power architecture, harness, fusing and E-stop current (Craig-approved, t327u; converters, fuses and SBC supply revised by Craig-approved electrical fixes, voice call 2026-12-09)
 
-> **6S change (2026-12-09; `docs/POWER_6S.md` sections 3–6).** Bus 18.0–25.2 V. The 12 converters, setpoints, trims and every fuse value stay (TDK input 10–53 V); the two 12 V hip/knee branches become hip branches (10.8 A bound); the AK45-10 knees take two new feeds from the bus bar, 15 A ATO on 10 AWG each (32 fuse positions, was 30). Main fuse 125 A MEGA and 2 AWG feed kept (bound 91.6 A with logic). **Current limit at 6S:** HD-S (Craig, 11:55 PM PT; S and M if their 6S1P packs are approved): 50 A sustained, never above 60 A, all shedding at once above 60 A, latched stop if still above 60 A after step 3. HD-M, L, HD (Jade's call for Craig's review): 1,200 W sustained (66.7 A at 18.0 V), 2 s peaks up to the 91.6 A bound, same shedding order, latch on a 100 ms bin above 95 A. The 4S text below is the 4S record.
+> **6S change (2026-12-09; `docs/POWER_6S.md` sections 3–6).** Bus 18.0–25.2 V. The 12 converters, setpoints, trims and every fuse value stay (TDK input 10–53 V); the two 12 V hip/knee branches become hip branches (10.8 A bound); the AK45-10 knees take two new feeds from the bus bar, 15 A ATO on 10 AWG each (32 fuse positions, was 30). Main fuse 125 A MEGA and 2 AWG feed kept (bound 91.6 A with logic). **Current limit at 6S:** HD-S (Craig, 11:55 PM PT; S and M (Craig 12:36 AM PT)): 50 A sustained, never above 60 A, all shedding at once above 60 A, latched stop if still above 60 A after step 3. HD-M, L, HD (Jade's call for Craig's review): 1,200 W sustained (66.7 A at 18.0 V), 2 s peaks up to the 91.6 A bound, same shedding order, latch on a 100 ms bin above 95 A. The 4S text below is the 4S record. **Craig 12:36 AM PT:** S and M use the 6S1P with the 50/60 A limit and both packs sit in the rear pod; **12:37 AM PT:** the pod grows for the full 6S reserve bank (10S string, 536–640 cm³) (`docs/POWER_6S.md` section 10).
 
 Ampacity source: the AWG tables at [rftools.io](https://rftools.io/reference/values/awg-wire-gauge/) and [Telewire Technologies](https://www.telewiretech.com/blogs/technical-resources/a-guide-to-awg-american-wire-gauge-for-custom-cable-wire-harness-assemblies), using the conservative **bundled power-transmission column** (2 AWG 130 A, 4 AWG 60 A, 6 AWG 37 A, 8 AWG 24 A, 10 AWG 15 A, 12 AWG 9.3 A).
 
@@ -304,12 +304,12 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 
 | Size | Low | High | Headroom to 27.2 kg (60 lb) at the high end | Published before this change |
 | :--- | :--- | :--- | :--- | :--- |
-| S | 10.91 | 12.94 | +14.26 | 8.55 to 10.21 |
-| M | 11.93 | 14.17 | +13.03 | 9.53 to 11.44 |
-| L | 13.37 | 15.85 | +11.35 | 10.75 to 12.94 |
-| HD | 14.40 | 17.09 | +10.11 | 11.78 to 14.19 |
-| HD-S | 12.15 | 14.40 | +12.80 | new size, never published |
-| HD-M | 13.76 | 16.29 | +10.91 | new size, never published |
+| S | 11.72 | 13.74 | +13.46 | 8.55 to 10.21 |
+| M | 12.80 | 14.99 | +12.21 | 9.53 to 11.44 |
+| L | 14.26 | 16.62 | +10.58 | 10.75 to 12.94 |
+| HD | 15.41 | 17.91 | +9.29 | 11.78 to 14.19 |
+| HD-S | 13.09 | 15.26 | +11.94 | new size, never published |
+| HD-M | 14.75 | 17.12 | +10.08 | new size, never published |
 
 **From the published figure to the final one (low to high, kg)**
 
@@ -324,7 +324,10 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | 6. + thumb opposition, 2 x STS3032 at 20 g (+40 g) | 10.76 to 12.30 | 11.77 to 13.51 | 13.15 to 15.13 | 14.18 to 16.37 | 12.10 to 13.86 | 13.55 to 15.58 |
 | 7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g  | 10.61 to 12.23 | 11.61 to 13.43 | 12.99 to 15.05 | 14.03 to 16.30 | 11.95 to 13.78 | 13.39 to 15.51 |
 | 8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates | 10.82 to 12.79 | 11.82 to 14.00 | 13.21 to 15.61 | 14.24 to 16.86 | 12.16 to 14.34 | 13.60 to 16.07 |
-| 9. 6S power system (AK45-10 knees; docs/POWER_6S.md): packs S and HD-S 6S1P 450 g, M 6S1P 450 g (needs Craig's OK), L, HD and HD-M Nexus 6S2P 900 g; knee feeds 10 AWG and two 15 A fuses = final (knee actuator mass not included: knee job) | 10.91 to 12.94 | 11.93 to 14.17 | 13.37 to 15.85 | 14.40 to 17.09 | 12.15 to 14.40 | 13.76 to 16.29 |
+| 9. 6S power system (AK45-10 knees; docs/POWER_6S.md): packs S and HD-S 6S1P 450 g, M 6S1P 450 g (needs Craig's OK), L, HD and HD-M Nexus 6S2P 900 g; knee feeds 10 AWG and two 15 A fuses (knee actuator mass not included: knee job) | 10.91 to 12.94 | 11.93 to 14.17 | 13.37 to 15.85 | 14.40 to 17.09 | 12.15 to 14.40 | 13.76 to 16.29 |
+| 10. Grown rear pod (Craig 12:36 AM PT S and M packs in the pod, 12:37 AM PT full 6S reserve bank): bank +180 g (0.60 kg 10S string vs 0.42 kg 7S placeholder); pod shell growth by surface area (GUESS) S +9-28, HD-S +6-21, M +14-37, HD-M/L/HD +5-17 g | 11.10 to 13.15 | 12.13 to 14.39 | 13.56 to 16.04 | 14.59 to 17.29 | 12.33 to 14.60 | 13.95 to 16.49 |
+| 11. AK45-10 knee block net of the XH540 it replaces, springs and CAN (GUESS), from sim/sim_mass.py knee_net_g (Jade's call for Craig's review, 12:59 AM PT) | 11.55 to 13.64 | 12.61 to 14.92 | 14.06 to 16.59 | 15.16 to 17.91 | 12.87 to 15.18 | 14.50 to 17.10 |
+| 12. Drawn ankle joints net of the replaced feet share of the undrawn-structure guess, from sim/sim_mass.py ankle_net_g (Jade's call for Craig's review, 12:59 AM PT) = final | 11.72 to 13.74 | 12.80 to 14.99 | 14.26 to 16.62 | 15.41 to 17.91 | 13.09 to 15.26 | 14.75 to 17.12 |
 
 **Electrical hardware, bottom-up (g, same at every size): 2200 to 2610**
 
@@ -459,12 +462,12 @@ Torso fill (gross box 0.288 H × 0.259 H × 70 s). "Model" is `sim/variants.py` 
 
 If the M bay is instead carved out of the 0.288 H trunk (no extra height), the core-set bay (98.6 × 80.5 × 142 mm = 1,127 cm³) leaves 472 cm³ of torso for 1,158–1,208 cm³ of model contents: 245–256 % full. Either way the selected contactor and fuse blocks do not fit the body (needs-OK 1a, closed by Craig 11:56 PM PT: the contactor, fuse distribution and backup bank go to the rear electronics pod, `docs/POWER_DIST_FIT_OPTIONS.md`; the TinyBMS fits the slot).
 
-CoM at M (ESTIMATE of position; numbers for the sim job, `sim/mujoco/` not edited). `sim/mujoco/build_model.py` lumps the pack and the electrical hardware at 0.5 × torso height = 74.3 mm above the hip plane. Moving a mass m to a bay centroid at half the bay height lowers the whole-robot CoM by m × Δz ÷ total mass (M total 11.93–14.17 kg):
+CoM at M (ESTIMATE of position; numbers for the sim job, `sim/mujoco/` not edited). `sim/mujoco/build_model.py` lumps the pack and the electrical hardware at 0.5 × torso height = 74.3 mm above the hip plane. Moving a mass m to a bay centroid at half the bay height lowers the whole-robot CoM by m × Δz ÷ total mass (M total 12.13–14.39 kg):
 
 | Case | Mass moved (g) | Bay height (mm) | Centroid above hip plane (mm) | Δz of the moved mass (mm) | Whole-robot CoM drop (mm, low / high total) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Core set in the bay (what fits) | 1,239 | 142 | 71.0 | 3.3 | 0.3 / 0.3 |
-| Whole electrical set, if it fitted a 72 mm bay (it does not) | 3,100 | 72 | 36.0 | 38.3 | 10.0 / 8.4 |
+| Whole electrical set, if it fitted a 72 mm bay (it does not) | 3,100 | 72 | 36.0 | 38.3 | 9.8 / 8.3 |
 
 <!-- pelvis_packaging.py END -->
 
