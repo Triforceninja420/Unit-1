@@ -2,14 +2,30 @@
 // Open-loop stand with IMU PD trim; not a walk. Servo enable stays LOW until the IMU
 // initialises. The servo bus is TX-only (no ack, current or temperature read-back).
 // Pins and constants: config.h. Servo IDs and the other two controller lines: docs/pinout.md.
+// Knees (Craig 2026-12-09 11:37 PM PT): two CubeMars AK45-10 V3.0 on the CAN bus (TWAI, GPIO 13 / 14),
+// driven by KneeAk45 (knee_ak45.h); they no longer get STS frames. The knees refuse to enable until a
+// bench calibration is loaded (docs/BENCH_PROCEDURES.md B32).
 #include <Arduino.h>
 #include <math.h>
 #include "config.h"
 #include "balance_controller.h"
+#include "knee_ak45.h"
+#include "knee_can_twai.h"
 
 uint32_t last_loop_time = 0;
 bool imu_ok = false;
 bool servos_enabled = false;
+
+static KneeCanTwai knee_can;
+static KneeAk45 knees(knee_can);
+static bool knee_enable_logged = false;
+static float knee_cmd_deg = 0.0f;
+
+// Kill switch, BMS trip and bus-loss inputs to the knee lowering. Their GPIOs are not assigned yet
+// (TBD with the power job and the fabricator; docs/SYSTEMS_SPEC.md section 16.7), so they read false.
+static bool readKillSwitch() { return false; }
+static bool readBmsTrip()    { return false; }
+static bool readPowerLoss()  { return false; }
 
 static int16_t degToCounts(float deg) {
     float raw = (float)EndoskeletonConfig::SERVO_CENTER_COUNT
@@ -97,6 +113,11 @@ void setup() {
     Serial1.begin(EndoskeletonConfig::BUS_SERVO_BAUD, SERIAL_8N1,
                   EndoskeletonConfig::PIN_BUS_RX, EndoskeletonConfig::PIN_BUS_TX);
 
+    if (!knee_can.begin()) {
+        Serial.println("[ERROR] Knee CAN (TWAI) start failed. Knees stay off.");
+    }
+    // No bench calibration exists yet (B32): KneeAk45::enable() refuses until setCalibration() gets one.
+
     imu_ok = initIMU();
     if (!imu_ok) {
         Serial.println("[ERROR] IMU init failed. Enable stays OFF.");
@@ -125,12 +146,30 @@ void loop() {
         trim = computeStabilizationTrim(0.0f, 0.0f, dt);
     }
 
-    if (!servos_enabled) {
-        return;
+    LegAngles left_leg, right_leg;
+    bool ik_ok = solveLegIK(EndoskeletonConfig::STANCE_X_MM, EndoskeletonConfig::STANCE_Y_MM, left_leg);
+    if (ik_ok) {
+        knee_cmd_deg = left_leg.knee_deg;
     }
 
-    LegAngles left_leg, right_leg;
-    if (!solveLegIK(EndoskeletonConfig::STANCE_X_MM, EndoskeletonConfig::STANCE_Y_MM, left_leg)) {
+    // Knees: runs every period (feedback, faults, lowering) whether or not the STS servos are enabled.
+    KneeInputs kin;
+    kin.cmd_deg[0] = kin.cmd_deg[1] = knee_cmd_deg;
+    kin.tff_nm[0] = kin.tff_nm[1] = 0.0f;          // gravity / spring feed-forward: TBD (sim, item 5)
+    kin.kill_switch = readKillSwitch();
+    kin.bms_trip = readBmsTrip();
+    kin.power_loss = readPowerLoss();
+    kin.shed_level = 0;                           // two-level current limit not implemented yet
+    kin.rest_stance_deg = knee_cmd_deg;           // this stand pose is the stage-1 spring stance
+    if (servos_enabled && knees.state() == KNEE_OFF && knees.faults() == 0) {
+        if (!knees.enable(now) && !knee_enable_logged) {
+            Serial.println("[WARN] Knees not enabled: calibration missing or no CAN feedback.");
+            knee_enable_logged = true;
+        }
+    }
+    knees.update(now, kin);
+
+    if (!servos_enabled || !ik_ok) {
         return;
     }
     right_leg = left_leg;
@@ -146,13 +185,11 @@ void loop() {
     float r_hip_r   = -trim.roll_trim_deg * 0.5f;
 
     sendBusServoPosition(Serial1, LEFT_LEG.hip_pitch,   degToCounts(l_hip_p), 10);
-    sendBusServoPosition(Serial1, LEFT_LEG.knee,        degToCounts(left_leg.knee_deg), 10);
     sendBusServoPosition(Serial1, LEFT_LEG.ankle_pitch, degToCounts(l_ankle_p), 10);
     sendBusServoPosition(Serial1, LEFT_LEG.hip_roll,    degToCounts(l_hip_r), 10);
     sendBusServoPosition(Serial1, LEFT_LEG.ankle_roll,  degToCounts(l_ankle_r), 10);
 
     sendBusServoPosition(Serial1, RIGHT_LEG.hip_pitch,   degToCounts(r_hip_p), 10);
-    sendBusServoPosition(Serial1, RIGHT_LEG.knee,        degToCounts(right_leg.knee_deg), 10);
     sendBusServoPosition(Serial1, RIGHT_LEG.ankle_pitch, degToCounts(r_ankle_p), 10);
     sendBusServoPosition(Serial1, RIGHT_LEG.hip_roll,    degToCounts(r_hip_r), 10);
     sendBusServoPosition(Serial1, RIGHT_LEG.ankle_roll,  degToCounts(r_ankle_r), 10);
