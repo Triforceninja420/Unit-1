@@ -1,0 +1,3622 @@
+{
+ "note": "ESTIMATES (MuJoCo sim). Pass 2 (Jade, Dec 10 2026): models rebuilt from main after the ankle job's f3b18b9 (2.5:1 pitch stage in the sim total, 30 deg stop, 28 deg firmware soft limit) and this job's b2866d7 (build_model.py --ankle pitch_geared), big toe on the inside (9868718), STS3250 elbows (+39 g gap line added sim-side). Walk searches score every candidate on three sensor-noise seeds (holds only if all three hold).",
+ "robustness_perturbations": [
+  "sensor seeds 1-4",
+  "knee spring x0.99",
+  "knee spring x1.01",
+  "floor friction x0.7",
+  "+3 % body mass at the pelvis"
+ ],
+ "bars": {
+  "slow_walk_m_s": {
+   "S": 0.483,
+   "HD-S": 0.501,
+   "M": 0.517,
+   "HD-M": 0.534,
+   "L": 0.55,
+   "HD": 0.55
+  },
+  "turn_s": {
+   "S": 0.777,
+   "HD-S": 0.806,
+   "M": 0.833,
+   "HD-M": 0.86,
+   "L": 0.886,
+   "HD": 0.886
+  }
+ },
+ "sizes": {
+  "S": {
+   "final_high_kg": 14.232,
+   "cases": {
+    "def": {
+     "label": "default: current skin, 1x foot skin, ball + oblique, 2.5:1 pitch stage",
+     "mass_sim_kg": 13.305,
+     "added_vs_base_kg": 0.071,
+     "high_kg": 14.303,
+     "margin_to_27_2_kg": 12.897,
+     "search": {
+      "speed_m_s": 0.276,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.28,
+       0.277,
+       0.276
+      ],
+      "L": 0.075,
+      "t_ss": 0.2690765185759795,
+      "t_ds": 0.08084581688581488,
+      "kneeT": 1.5
+     },
+     "robust": {
+      "held": 6,
+      "of": 8,
+      "seeds_held": 4,
+      "runs": {
+       "seed1": {
+        "fell": false,
+        "speed": 0.277
+       },
+       "seed2": {
+        "fell": false,
+        "speed": 0.276
+       },
+       "seed3": {
+        "fell": false,
+        "speed": 0.275
+       },
+       "seed4": {
+        "fell": false,
+        "speed": 0.273
+       },
+       "knee_x0.99": {
+        "fell": false,
+        "speed": 0.275
+       },
+       "knee_x1.01": {
+        "fell": false,
+        "speed": 0.274
+       },
+       "friction_x0.7": {
+        "fell": true,
+        "speed": 0.0
+       },
+       "mass_+3pct": {
+        "fell": true,
+        "speed": 0.0
+       }
+      }
+     },
+     "eval": {
+      "fell": false,
+      "speed_steady_m_s": 0.302,
+      "foot_roll": {
+       "strides": 3,
+       "heel_first": 3,
+       "foot_flat_pct": 14.3,
+       "heel_off_pct": 50.0,
+       "heel_off_strides": 3,
+       "toe_off_pct": 67.1,
+       "cycle_s": 0.7
+      },
+      "dorsiflexion": {
+       "stop_deg": 28.0,
+       "peak_dorsi_deg": 27.2,
+       "min_gap_to_stop_deg": 0.83,
+       "time_on_stop": 0.11,
+       "peak_plantar_deg": -14.9,
+       "toe_peak_dorsi_deg": 0.5
+      },
+      "impact": {
+       "touchdowns": 6,
+       "log_dt_ms": 10.0,
+       "peak_grf_bw": 0.269,
+       "peak_grf_bw_max": 0.37,
+       "loading_rate_bw_s": 14.2,
+       "knee_lr_peak_nm": 8.514,
+       "ankle_lr_peak_nm": 14.362
+      },
+      "cop_path": {
+       "x_strike": -29.27,
+       "x_toe_off": 33.71,
+       "y_toe_off": -0.71,
+       "y_range": 55.95,
+       "x_monotone": 0.58,
+       "units": "mm in the foot frame from the ankle (x forward, y + medial); x_monotone = share of samples with the CoP moving forward"
+      },
+      "heel_rise_chatter": 1.33,
+      "ankle_push_off_work_j_per_kg": 0.0086,
+      "saturation": {
+       "ankle_pitch": {
+        "torque": 0.021,
+        "range": 0.041,
+        "peak_over_stall": 1.25,
+        "peak_speed_over_noload": 0.88
+       },
+       "ankle_roll": {
+        "torque": 0.003,
+        "range": 0.0,
+        "peak_over_stall": 1.55,
+        "peak_speed_over_noload": 0.48
+       },
+       "elbow": {
+        "torque": 0.0,
+        "range": 0.002,
+        "peak_over_stall": 0.34,
+        "peak_speed_over_noload": 0.29
+       },
+       "forearm_roll": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.03,
+        "peak_speed_over_noload": 0.0
+       },
+       "head_yaw": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.06,
+        "peak_speed_over_noload": 0.01
+       },
+       "hip_pitch": {
+        "torque": 0.066,
+        "range": 0.0,
+        "peak_over_stall": 1.27,
+        "peak_speed_over_noload": 0.93
+       },
+       "hip_roll": {
+        "torque": 0.008,
+        "range": 0.0,
+        "peak_over_stall": 1.17,
+        "peak_speed_over_noload": 0.55
+       },
+       "hip_yaw": {
+        "torque": 0.015,
+        "range": 0.0,
+        "peak_over_stall": 1.21,
+        "peak_speed_over_noload": 0.51
+       },
+       "knee": {
+        "torque": 0.015,
+        "range": 0.0,
+        "peak_over_stall": 1.32,
+        "peak_speed_over_noload": 0.67
+       },
+       "neck_tilt": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.12,
+        "peak_speed_over_noload": 0.07
+       },
+       "shoulder_pitch": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.41,
+        "peak_speed_over_noload": 0.25
+       },
+       "shoulder_roll": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.14,
+        "peak_speed_over_noload": 0.07
+       },
+       "shoulder_yaw": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.01,
+        "peak_speed_over_noload": 0.01
+       },
+       "wrist_dev": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.12,
+        "peak_speed_over_noload": 0.03
+       },
+       "wrist_flex": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.47,
+        "peak_speed_over_noload": 0.12
+       }
+      },
+      "pelvis": {
+       "roll_range_deg": 5.93,
+       "yaw_range_deg": 29.67
+      },
+      "mass_kg": 13.305,
+      "margins": {
+       "walk_zmp_margin_p5_mm": null,
+       "basic_turn": {
+        "fell": true,
+        "yaw_deg": 94.90671616601759,
+        "dur_s": 0.7739999999999999
+       },
+       "push_fwd_m_s": 0.12656249999999997,
+       "push_back_m_s": 0.084375
+      }
+     },
+     "old_model_search": {
+      "speed_m_s": 0.282,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.284,
+       0.282,
+       0.289
+      ],
+      "L": 0.075,
+      "t_ss": 0.27064282440790904,
+      "t_ds": 0.07623518578456903,
+      "kneeT": 1.5
+     }
+    },
+    "flatsq": {
+     "label": "flat forefoot, square hinge (comparison)",
+     "mass_sim_kg": 13.304,
+     "added_vs_base_kg": 0.07,
+     "high_kg": 14.302,
+     "margin_to_27_2_kg": 12.898,
+     "search": {
+      "speed_m_s": 0.302,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.302,
+       0.308,
+       0.304
+      ],
+      "L": 0.075,
+      "t_ss": 0.258,
+      "t_ds": 0.076,
+      "kneeT": 1.5
+     },
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.287,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.298,
+       0.287,
+       0.289
+      ],
+      "L": 0.075,
+      "t_ss": 0.261,
+      "t_ds": 0.083,
+      "kneeT": 1.5
+     }
+    },
+    "full": {
+     "label": "full silicone body, pleated sleeves",
+     "mass_sim_kg": 15.522,
+     "added_vs_base_kg": 2.288,
+     "high_kg": 16.52,
+     "margin_to_27_2_kg": 10.68,
+     "search": {
+      "speed_m_s": 0.283,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.287,
+       0.283,
+       0.283
+      ],
+      "L": 0.075,
+      "t_ss": 0.279,
+      "t_ds": 0.077,
+      "kneeT": 1.5
+     },
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.269,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.273,
+       0.269,
+       0.276
+      ],
+      "L": 0.075,
+      "t_ss": 0.27,
+      "t_ds": 0.072,
+      "kneeT": 1.5
+     }
+    },
+    "bare": {
+     "label": "bare (no skin)",
+     "mass_sim_kg": 12.863,
+     "added_vs_base_kg": -0.371,
+     "high_kg": 13.862,
+     "margin_to_27_2_kg": 13.338,
+     "search": {
+      "speed_m_s": 0.279,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.288,
+       0.279,
+       0.282
+      ],
+      "L": 0.075,
+      "t_ss": 0.266,
+      "t_ds": 0.074,
+      "kneeT": 1.5
+     },
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.28,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.28,
+       0.285,
+       0.285
+      ],
+      "L": 0.075,
+      "t_ss": 0.27064282440790904,
+      "t_ds": 0.07623518578456903,
+      "kneeT": 1.5
+     }
+    },
+    "def_stock": {
+     "label": "default foot and skin, stock ankle actuator (no stage; comparison)",
+     "mass_sim_kg": 13.305,
+     "added_vs_base_kg": 0.071,
+     "high_kg": 14.303,
+     "margin_to_27_2_kg": 12.897,
+     "search": {
+      "speed_m_s": 0.264,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.271,
+       0.264,
+       0.268
+      ],
+      "L": 0.075,
+      "t_ss": 0.279,
+      "t_ds": 0.077,
+      "kneeT": 1.5
+     },
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.254,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.257,
+       0.262,
+       0.254
+      ],
+      "L": 0.075,
+      "t_ss": 0.276,
+      "t_ds": 0.078,
+      "kneeT": 1.5
+     }
+    }
+   },
+   "long_steps": {
+    "search": null,
+    "robust": null,
+    "step_range_m": null
+   },
+   "turn_search": {
+    "n": 2,
+    "t_ss": 0.209,
+    "t_ds": 0.081,
+    "held_3_seeds": 3,
+    "yaws": [
+     91.7,
+     97.3,
+     94.9
+    ],
+    "fell": [
+     false,
+     false,
+     false
+    ],
+    "dur_s": 0.58,
+    "under_bar": true,
+    "bar_s": 0.777,
+    "passes": true
+   },
+   "mass_com": {
+    "model_mid_kg": 13.305,
+    "com_from_ankle_axis_mm": {
+     "x": -7.33,
+     "z": 219.7,
+     "pose": "model qpos0 (the built stance), walk-mode default model (incl. foot skin + elbow gap line)"
+    },
+    "per_leg_kg": {
+     "shank": 0.4962,
+     "pitch_to_roll_body": 0.2927,
+     "foot_and_toes": 0.1022
+    },
+    "stage_items_g": [
+     {
+      "body": "shank",
+      "label": "ankle pitch 2.5:1 stage, output gear and shaft (turn with the fork; Cr",
+      "g": 89.2,
+      "x_mm": 0.0,
+      "y_mm": 49.1,
+      "z_mm": 46.5
+     },
+     {
+      "body": "ankle",
+      "label": "ankle pitch 2.5:1 stage, plates, posts, pinion, adapter, 3 x 688ZZ, fa",
+      "g": 111.0,
+      "x_mm": 17.4,
+      "y_mm": 48.1,
+      "z_mm": 41.3
+     },
+     {
+      "body": "shank",
+      "label": "ankle fork growth, stage drawn (D9)",
+      "g": 10.1,
+      "x_mm": -0.6,
+      "y_mm": 64.5,
+      "z_mm": 84.3
+     },
+     {
+      "body": "ankle",
+      "label": "ankle cradle growth, stage drawn (D9)",
+      "g": 6.3,
+      "x_mm": 32.5,
+      "y_mm": -0.6,
+      "z_mm": 38.4
+     }
+    ],
+    "pitch_servo_fwd_mm": 7.78,
+    "mass_com_json_main_high": {
+     "mass_kg": 14.232,
+     "com_x_from_ankle_mm": 7.674,
+     "com_z_from_ankle_mm": 217.88,
+     "shank_kg": 0.502
+    },
+    "mass_com_json_with_P_move_high": {
+     "mass_kg": 14.232,
+     "com_x_from_ankle_mm": 7.753,
+     "com_z_from_ankle_mm": 217.857,
+     "shank_kg": 0.502
+    }
+   },
+   "clearance": {
+    "lat_reach_mm": 65.72,
+    "lat_over_foot_mm": 28.5,
+    "width_added_mm": 36.67,
+    "min_to_other_leg_mm": 39.6,
+    "where": [
+     "L",
+     "L_stage_plates",
+     "R_foot_col0",
+     1.04
+    ],
+    "phase": "turn search best, seed 0",
+    "min_to_floor_mm": 19.3,
+    "turn_search_mm": [
+     39.6,
+     39.8,
+     40.1
+    ],
+    "turn_where": "L_stage_plates / R_foot_col0",
+    "walk_mm": 97.2,
+    "turn_runs_mm": [
+     43.7,
+     52.2,
+     39.6,
+     39.8,
+     40.1
+    ]
+   }
+  },
+  "HD-S": {
+   "final_high_kg": 15.834,
+   "cases": {
+    "def": {
+     "label": "default: current skin, 1x foot skin, ball + oblique, 2.5:1 pitch stage",
+     "mass_sim_kg": 14.837,
+     "added_vs_base_kg": 0.079,
+     "high_kg": 15.914,
+     "margin_to_27_2_kg": 11.286,
+     "search": {
+      "speed_m_s": 0.29,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.308,
+       0.29,
+       0.29
+      ],
+      "L": 0.0672,
+      "t_ss": 0.159,
+      "t_ds": 0.015,
+      "kneeT": 0.95
+     },
+     "robust": {
+      "held": 8,
+      "of": 8,
+      "seeds_held": 4,
+      "runs": {
+       "seed1": {
+        "fell": false,
+        "speed": 0.29
+       },
+       "seed2": {
+        "fell": false,
+        "speed": 0.29
+       },
+       "seed3": {
+        "fell": false,
+        "speed": 0.3
+       },
+       "seed4": {
+        "fell": false,
+        "speed": 0.294
+       },
+       "knee_x0.99": {
+        "fell": false,
+        "speed": 0.303
+       },
+       "knee_x1.01": {
+        "fell": false,
+        "speed": 0.302
+       },
+       "friction_x0.7": {
+        "fell": false,
+        "speed": 0.307
+       },
+       "mass_+3pct": {
+        "fell": false,
+        "speed": 0.284
+       }
+      }
+     },
+     "eval": {
+      "fell": false,
+      "speed_steady_m_s": 0.3575,
+      "foot_roll": {
+       "strides": 3,
+       "heel_first": 3,
+       "foot_flat_pct": 16.7,
+       "heel_off_pct": 52.099999999999994,
+       "heel_off_strides": 2,
+       "toe_off_pct": 60.0,
+       "cycle_s": 0.35
+      },
+      "dorsiflexion": {
+       "stop_deg": 28.0,
+       "peak_dorsi_deg": 29.3,
+       "min_gap_to_stop_deg": -1.32,
+       "time_on_stop": 0.142,
+       "peak_plantar_deg": -16.1,
+       "toe_peak_dorsi_deg": 0.6
+      },
+      "impact": {
+       "touchdowns": 6,
+       "log_dt_ms": 10.0,
+       "peak_grf_bw": 1.459,
+       "peak_grf_bw_max": 1.747,
+       "loading_rate_bw_s": 113.5,
+       "knee_lr_peak_nm": 6.765,
+       "ankle_lr_peak_nm": 8.131
+      },
+      "cop_path": {
+       "x_strike": -22.96,
+       "x_toe_off": 58.47,
+       "y_toe_off": 18.56,
+       "y_range": 51.17,
+       "x_monotone": 0.63,
+       "units": "mm in the foot frame from the ankle (x forward, y + medial); x_monotone = share of samples with the CoP moving forward"
+      },
+      "heel_rise_chatter": 0.33,
+      "ankle_push_off_work_j_per_kg": 0.0153,
+      "saturation": {
+       "ankle_pitch": {
+        "torque": 0.037,
+        "range": 0.072,
+        "peak_over_stall": 1.19,
+        "peak_speed_over_noload": 0.86
+       },
+       "ankle_roll": {
+        "torque": 0.014,
+        "range": 0.0,
+        "peak_over_stall": 1.29,
+        "peak_speed_over_noload": 0.41
+       },
+       "elbow": {
+        "torque": 0.0,
+        "range": 0.003,
+        "peak_over_stall": 0.39,
+        "peak_speed_over_noload": 0.31
+       },
+       "forearm_roll": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.04,
+        "peak_speed_over_noload": 0.01
+       },
+       "head_yaw": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.06,
+        "peak_speed_over_noload": 0.01
+       },
+       "hip_pitch": {
+        "torque": 0.05,
+        "range": 0.0,
+        "peak_over_stall": 1.4,
+        "peak_speed_over_noload": 0.72
+       },
+       "hip_roll": {
+        "torque": 0.072,
+        "range": 0.0,
+        "peak_over_stall": 1.3,
+        "peak_speed_over_noload": 0.65
+       },
+       "hip_yaw": {
+        "torque": 0.009,
+        "range": 0.0,
+        "peak_over_stall": 1.08,
+        "peak_speed_over_noload": 0.63
+       },
+       "knee": {
+        "torque": 0.012,
+        "range": 0.0,
+        "peak_over_stall": 1.3,
+        "peak_speed_over_noload": 0.45
+       },
+       "neck_tilt": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.09,
+        "peak_speed_over_noload": 0.05
+       },
+       "shoulder_pitch": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.54,
+        "peak_speed_over_noload": 0.31
+       },
+       "shoulder_roll": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.38,
+        "peak_speed_over_noload": 0.17
+       },
+       "shoulder_yaw": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.09,
+        "peak_speed_over_noload": 0.05
+       },
+       "wrist_dev": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.39,
+        "peak_speed_over_noload": 0.08
+       },
+       "wrist_flex": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.58,
+        "peak_speed_over_noload": 0.13
+       }
+      },
+      "pelvis": {
+       "roll_range_deg": 2.64,
+       "yaw_range_deg": 11.64
+      },
+      "mass_kg": 14.837,
+      "margins": {
+       "walk_zmp_margin_p5_mm": null,
+       "basic_turn": {
+        "fell": true,
+        "yaw_deg": 89.83868237942536,
+        "dur_s": 0.802
+       },
+       "push_fwd_m_s": 0.1453125,
+       "push_back_m_s": 0.0796875
+      }
+     },
+     "old_model_search": {
+      "speed_m_s": 0.254,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.254,
+       0.256,
+       0.271
+      ],
+      "L": 0.0672,
+      "t_ss": 0.158,
+      "t_ds": 0.032,
+      "kneeT": 0.95
+     }
+    },
+    "flatsq": {
+     "label": "flat forefoot, square hinge (comparison)",
+     "mass_sim_kg": 14.836,
+     "added_vs_base_kg": 0.078,
+     "high_kg": 15.912,
+     "margin_to_27_2_kg": 11.288,
+     "search": {
+      "speed_m_s": 0.299,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.299,
+       0.302,
+       0.302
+      ],
+      "L": 0.0672,
+      "t_ss": 0.159,
+      "t_ds": 0.015,
+      "kneeT": 0.95
+     },
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.288,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.3,
+       0.288,
+       0.294
+      ],
+      "L": 0.0672,
+      "t_ss": 0.153,
+      "t_ds": 0.037,
+      "kneeT": 0.95
+     }
+    },
+    "full": {
+     "label": "full silicone body, pleated sleeves",
+     "mass_sim_kg": 17.57,
+     "added_vs_base_kg": 2.812,
+     "high_kg": 18.646,
+     "margin_to_27_2_kg": 8.554,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.254,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.255,
+       0.262,
+       0.254
+      ],
+      "L": 0.0672,
+      "t_ss": 0.164,
+      "t_ds": 0.031,
+      "kneeT": 0.95
+     }
+    },
+    "bare": {
+     "label": "bare (no skin)",
+     "mass_sim_kg": 14.086,
+     "added_vs_base_kg": -0.672,
+     "high_kg": 15.162,
+     "margin_to_27_2_kg": 12.038,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.296,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.296,
+       0.299,
+       0.297
+      ],
+      "L": 0.0672,
+      "t_ss": 0.137,
+      "t_ds": 0.024,
+      "kneeT": 0.95
+     }
+    },
+    "def_stock": {
+     "label": "default foot and skin, stock ankle actuator (no stage; comparison)",
+     "mass_sim_kg": 14.837,
+     "added_vs_base_kg": 0.079,
+     "high_kg": 15.914,
+     "margin_to_27_2_kg": 11.286,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.258,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.271,
+       0.258,
+       0.268
+      ],
+      "L": 0.0672,
+      "t_ss": 0.182,
+      "t_ds": 0.034,
+      "kneeT": 0.95
+     }
+    }
+   },
+   "long_steps": {
+    "search": null,
+    "robust": null,
+    "step_range_m": null
+   },
+   "turn_search": {
+    "n": 2,
+    "t_ss": 0.12,
+    "t_ds": 0.036,
+    "held_3_seeds": 0,
+    "yaws": [
+     62.9,
+     62.9,
+     61.9
+    ],
+    "fell": [
+     true,
+     true,
+     true
+    ],
+    "dur_s": 0.312,
+    "under_bar": true,
+    "bar_s": 0.806,
+    "passes": false
+   },
+   "mass_com": {
+    "model_mid_kg": 14.837,
+    "com_from_ankle_axis_mm": {
+     "x": -7.59,
+     "z": 232.8,
+     "pose": "model qpos0 (the built stance), walk-mode default model (incl. foot skin + elbow gap line)"
+    },
+    "per_leg_kg": {
+     "shank": 0.6411,
+     "pitch_to_roll_body": 0.3232,
+     "foot_and_toes": 0.1417
+    },
+    "stage_items_g": [
+     {
+      "body": "shank",
+      "label": "ankle pitch 2.5:1 stage, output gear and shaft (turn with the fork; Cr",
+      "g": 90.7,
+      "x_mm": 0.0,
+      "y_mm": 49.4,
+      "z_mm": 48.7
+     },
+     {
+      "body": "ankle",
+      "label": "ankle pitch 2.5:1 stage, plates, posts, pinion, adapter, 3 x 688ZZ, fa",
+      "g": 111.0,
+      "x_mm": 17.3,
+      "y_mm": 48.1,
+      "z_mm": 43.5
+     },
+     {
+      "body": "shank",
+      "label": "ankle fork growth, stage drawn (D9)",
+      "g": 16.9,
+      "x_mm": -0.5,
+      "y_mm": 67.8,
+      "z_mm": 89.4
+     },
+     {
+      "body": "ankle",
+      "label": "ankle cradle growth, stage drawn (D9)",
+      "g": 7.1,
+      "x_mm": 33.3,
+      "y_mm": 2.1,
+      "z_mm": 39.3
+     }
+    ],
+    "pitch_servo_fwd_mm": 7.78,
+    "mass_com_json_main_high": {
+     "mass_kg": 15.834,
+     "com_x_from_ankle_mm": 8.037,
+     "com_z_from_ankle_mm": 232.809,
+     "shank_kg": 0.647
+    },
+    "mass_com_json_with_P_move_high": {
+     "mass_kg": 15.834,
+     "com_x_from_ankle_mm": 8.108,
+     "com_z_from_ankle_mm": 232.791,
+     "shank_kg": 0.647
+    }
+   },
+   "clearance": {
+    "lat_reach_mm": 69.39,
+    "lat_over_foot_mm": 32.17,
+    "width_added_mm": 36.67,
+    "min_to_other_leg_mm": 45.6,
+    "where": [
+     "L",
+     "L_stage_plates",
+     "R_foot_col0",
+     1.28
+    ],
+    "phase": "eval margins run 3",
+    "min_to_floor_mm": 26.2,
+    "turn_search_mm": [
+     68.9,
+     68.8,
+     68.6
+    ],
+    "turn_where": "L_stage_plates / R_foot_col0",
+    "walk_mm": 81.4,
+    "turn_runs_mm": [
+     46.6,
+     45.6,
+     68.9,
+     68.8,
+     68.6
+    ]
+   }
+  },
+  "M": {
+   "final_high_kg": 15.471,
+   "cases": {
+    "def": {
+     "label": "default: current skin, 1x foot skin, ball + oblique, 2.5:1 pitch stage",
+     "mass_sim_kg": 14.476,
+     "added_vs_base_kg": 0.088,
+     "high_kg": 15.559,
+     "margin_to_27_2_kg": 11.641,
+     "search": {
+      "speed_m_s": 0.277,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.278,
+       0.277,
+       0.277
+      ],
+      "L": 0.0846,
+      "t_ss": 0.137,
+      "t_ds": 0.023,
+      "kneeT": 0.95
+     },
+     "robust": {
+      "held": 6,
+      "of": 8,
+      "seeds_held": 4,
+      "runs": {
+       "seed1": {
+        "fell": false,
+        "speed": 0.277
+       },
+       "seed2": {
+        "fell": false,
+        "speed": 0.277
+       },
+       "seed3": {
+        "fell": false,
+        "speed": 0.274
+       },
+       "seed4": {
+        "fell": false,
+        "speed": 0.28
+       },
+       "knee_x0.99": {
+        "fell": false,
+        "speed": 0.28
+       },
+       "knee_x1.01": {
+        "fell": false,
+        "speed": 0.272
+       },
+       "friction_x0.7": {
+        "fell": true,
+        "speed": 0.0
+       },
+       "mass_+3pct": {
+        "fell": true,
+        "speed": 0.0
+       }
+      }
+     },
+     "eval": {
+      "fell": false,
+      "speed_steady_m_s": 0.3183,
+      "foot_roll": {
+       "strides": 3,
+       "heel_first": 3,
+       "foot_flat_pct": 16.1,
+       "heel_off_pct": 60.6,
+       "heel_off_strides": 2,
+       "toe_off_pct": 69.7,
+       "cycle_s": 0.33
+      },
+      "dorsiflexion": {
+       "stop_deg": 28.0,
+       "peak_dorsi_deg": 30.7,
+       "min_gap_to_stop_deg": -2.7,
+       "time_on_stop": 0.134,
+       "peak_plantar_deg": -14.9,
+       "toe_peak_dorsi_deg": 0.6
+      },
+      "impact": {
+       "touchdowns": 6,
+       "log_dt_ms": 10.0,
+       "peak_grf_bw": 1.467,
+       "peak_grf_bw_max": 1.822,
+       "loading_rate_bw_s": 87.1,
+       "knee_lr_peak_nm": 4.429,
+       "ankle_lr_peak_nm": 4.169
+      },
+      "cop_path": {
+       "x_strike": -19.48,
+       "x_toe_off": 59.25,
+       "y_toe_off": 17.52,
+       "y_range": 42.43,
+       "x_monotone": 0.58,
+       "units": "mm in the foot frame from the ankle (x forward, y + medial); x_monotone = share of samples with the CoP moving forward"
+      },
+      "heel_rise_chatter": 0.33,
+      "ankle_push_off_work_j_per_kg": 0.0118,
+      "saturation": {
+       "ankle_pitch": {
+        "torque": 0.061,
+        "range": 0.062,
+        "peak_over_stall": 1.05,
+        "peak_speed_over_noload": 1.14
+       },
+       "ankle_roll": {
+        "torque": 0.037,
+        "range": 0.0,
+        "peak_over_stall": 1.54,
+        "peak_speed_over_noload": 0.52
+       },
+       "elbow": {
+        "torque": 0.0,
+        "range": 0.003,
+        "peak_over_stall": 0.6,
+        "peak_speed_over_noload": 0.31
+       },
+       "forearm_roll": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.02,
+        "peak_speed_over_noload": 0.01
+       },
+       "head_yaw": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.04,
+        "peak_speed_over_noload": 0.01
+       },
+       "hip_pitch": {
+        "torque": 0.035,
+        "range": 0.0,
+        "peak_over_stall": 1.13,
+        "peak_speed_over_noload": 0.88
+       },
+       "hip_roll": {
+        "torque": 0.033,
+        "range": 0.0,
+        "peak_over_stall": 1.26,
+        "peak_speed_over_noload": 0.46
+       },
+       "hip_yaw": {
+        "torque": 0.003,
+        "range": 0.0,
+        "peak_over_stall": 1.14,
+        "peak_speed_over_noload": 0.48
+       },
+       "knee": {
+        "torque": 0.024,
+        "range": 0.0,
+        "peak_over_stall": 1.61,
+        "peak_speed_over_noload": 0.43
+       },
+       "neck_tilt": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.15,
+        "peak_speed_over_noload": 0.12
+       },
+       "shoulder_pitch": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.95,
+        "peak_speed_over_noload": 0.47
+       },
+       "shoulder_roll": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.2,
+        "peak_speed_over_noload": 0.07
+       },
+       "shoulder_yaw": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.04,
+        "peak_speed_over_noload": 0.02
+       },
+       "wrist_dev": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.24,
+        "peak_speed_over_noload": 0.05
+       },
+       "wrist_flex": {
+        "torque": 0.003,
+        "range": 0.0,
+        "peak_over_stall": 1.04,
+        "peak_speed_over_noload": 0.24
+       }
+      },
+      "pelvis": {
+       "roll_range_deg": 2.25,
+       "yaw_range_deg": 10.26
+      },
+      "mass_kg": 14.476,
+      "margins": {
+       "walk_zmp_margin_p5_mm": 11.898880750383059,
+       "basic_turn": {
+        "fell": true,
+        "yaw_deg": 93.5948859740655,
+        "dur_s": 0.83
+       },
+       "push_fwd_m_s": 0.15468749999999998,
+       "push_back_m_s": 0.084375
+      }
+     },
+     "old_model_search": {
+      "speed_m_s": 0.188,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.195,
+       0.188,
+       0.19
+      ],
+      "L": 0.0846,
+      "t_ss": 0.163,
+      "t_ds": 0.037,
+      "kneeT": 0.95
+     }
+    },
+    "flatsq": {
+     "label": "flat forefoot, square hinge (comparison)",
+     "mass_sim_kg": 14.474,
+     "added_vs_base_kg": 0.087,
+     "high_kg": 15.558,
+     "margin_to_27_2_kg": 11.642,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.248,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.257,
+       0.249,
+       0.248
+      ],
+      "L": 0.0846,
+      "t_ss": 0.137,
+      "t_ds": 0.02,
+      "kneeT": 0.95
+     }
+    },
+    "full": {
+     "label": "full silicone body, pleated sleeves",
+     "mass_sim_kg": 17.64,
+     "added_vs_base_kg": 3.252,
+     "high_kg": 18.723,
+     "margin_to_27_2_kg": 8.477,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.198,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.198,
+       0.199,
+       0.198
+      ],
+      "L": 0.0846,
+      "t_ss": 0.184,
+      "t_ds": 0.033,
+      "kneeT": 0.95
+     }
+    },
+    "bare": {
+     "label": "bare (no skin)",
+     "mass_sim_kg": 13.892,
+     "added_vs_base_kg": -0.495,
+     "high_kg": 14.976,
+     "margin_to_27_2_kg": 12.224,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.276,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.276,
+       0.281,
+       0.28
+      ],
+      "L": 0.0846,
+      "t_ss": 0.143,
+      "t_ds": 0.021,
+      "kneeT": 0.95
+     }
+    },
+    "def_stock": {
+     "label": "default foot and skin, stock ankle actuator (no stage; comparison)",
+     "mass_sim_kg": 14.476,
+     "added_vs_base_kg": 0.088,
+     "high_kg": 15.559,
+     "margin_to_27_2_kg": 11.641,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.0,
+      "holds_3_seeds": false,
+      "seeds_speed": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "L": 0.0846,
+      "t_ss": 0.14,
+      "t_ds": 0.02,
+      "kneeT": 0.95
+     }
+    }
+   },
+   "long_steps": {
+    "search": null,
+    "robust": null,
+    "step_range_m": null
+   },
+   "turn_search": {
+    "n": 2,
+    "t_ss": 0.325,
+    "t_ds": 0.051,
+    "held_3_seeds": 3,
+    "yaws": [
+     89.2,
+     90.0,
+     87.0
+    ],
+    "fell": [
+     false,
+     false,
+     false
+    ],
+    "dur_s": 0.752,
+    "under_bar": true,
+    "bar_s": 0.833,
+    "passes": true
+   },
+   "mass_com": {
+    "model_mid_kg": 14.476,
+    "com_from_ankle_axis_mm": {
+     "x": -7.43,
+     "z": 251.0,
+     "pose": "model qpos0 (the built stance), walk-mode default model (incl. foot skin + elbow gap line)"
+    },
+    "per_leg_kg": {
+     "shank": 0.5807,
+     "pitch_to_roll_body": 0.299,
+     "foot_and_toes": 0.1485
+    },
+    "stage_items_g": [
+     {
+      "body": "shank",
+      "label": "ankle pitch 2.5:1 stage, output gear and shaft (turn with the fork; Cr",
+      "g": 89.6,
+      "x_mm": -0.0,
+      "y_mm": 49.2,
+      "z_mm": 46.1
+     },
+     {
+      "body": "ankle",
+      "label": "ankle pitch 2.5:1 stage, plates, posts, pinion, adapter, 3 x 688ZZ, fa",
+      "g": 111.0,
+      "x_mm": 17.3,
+      "y_mm": 48.1,
+      "z_mm": 40.8
+     },
+     {
+      "body": "shank",
+      "label": "ankle fork growth, stage drawn (D9)",
+      "g": 12.7,
+      "x_mm": -0.5,
+      "y_mm": 64.7,
+      "z_mm": 84.8
+     },
+     {
+      "body": "ankle",
+      "label": "ankle cradle growth, stage drawn (D9)",
+      "g": 4.4,
+      "x_mm": 30.8,
+      "y_mm": -1.7,
+      "z_mm": 39.2
+     }
+    ],
+    "pitch_servo_fwd_mm": 7.78,
+    "mass_com_json_main_high": {
+     "mass_kg": 15.471,
+     "com_x_from_ankle_mm": 9.221,
+     "com_z_from_ankle_mm": 251.175,
+     "shank_kg": 0.587
+    },
+    "mass_com_json_with_P_move_high": {
+     "mass_kg": 15.471,
+     "com_x_from_ankle_mm": 9.293,
+     "com_z_from_ankle_mm": 251.157,
+     "shank_kg": 0.587
+    }
+   },
+   "clearance": {
+    "lat_reach_mm": 66.62,
+    "lat_over_foot_mm": 29.4,
+    "width_added_mm": 36.67,
+    "min_to_other_leg_mm": 37.3,
+    "where": [
+     "L",
+     "L_stage_plates",
+     "R_foot_col0",
+     1.92
+    ],
+    "phase": "eval margins run 2",
+    "min_to_floor_mm": 18.8,
+    "turn_search_mm": [
+     45.1,
+     45.3,
+     45.1
+    ],
+    "turn_where": "L_stage_plates / R_foot_col0",
+    "walk_mm": 94.6,
+    "turn_runs_mm": [
+     37.3,
+     43.2,
+     45.1,
+     45.3,
+     45.1
+    ]
+   }
+  },
+  "HD-M": {
+   "final_high_kg": 17.701,
+   "cases": {
+    "def": {
+     "label": "default: current skin, 1x foot skin, ball + oblique, 2.5:1 pitch stage",
+     "mass_sim_kg": 16.612,
+     "added_vs_base_kg": 0.099,
+     "high_kg": 17.801,
+     "margin_to_27_2_kg": 9.399,
+     "search": {
+      "speed_m_s": 0.297,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.299,
+       0.298,
+       0.297
+      ],
+      "L": 0.0855,
+      "t_ss": 0.282,
+      "t_ds": 0.033,
+      "kneeT": 0.95
+     },
+     "robust": {
+      "held": 6,
+      "of": 8,
+      "seeds_held": 3,
+      "runs": {
+       "seed1": {
+        "fell": false,
+        "speed": 0.298
+       },
+       "seed2": {
+        "fell": false,
+        "speed": 0.297
+       },
+       "seed3": {
+        "fell": false,
+        "speed": 0.298
+       },
+       "seed4": {
+        "fell": true,
+        "speed": 0.0
+       },
+       "knee_x0.99": {
+        "fell": false,
+        "speed": 0.299
+       },
+       "knee_x1.01": {
+        "fell": false,
+        "speed": 0.294
+       },
+       "friction_x0.7": {
+        "fell": false,
+        "speed": 0.291
+       },
+       "mass_+3pct": {
+        "fell": true,
+        "speed": 0.0
+       }
+      }
+     },
+     "eval": {
+      "fell": false,
+      "speed_steady_m_s": 0.3487,
+      "foot_roll": {
+       "strides": 3,
+       "heel_first": 2,
+       "foot_flat_pct": 23.4,
+       "heel_off_pct": 50.8,
+       "heel_off_strides": 3,
+       "toe_off_pct": 55.6,
+       "cycle_s": 0.63
+      },
+      "dorsiflexion": {
+       "stop_deg": 28.0,
+       "peak_dorsi_deg": 29.8,
+       "min_gap_to_stop_deg": -1.81,
+       "time_on_stop": 0.155,
+       "peak_plantar_deg": -13.5,
+       "toe_peak_dorsi_deg": 0.2
+      },
+      "impact": {
+       "touchdowns": 6,
+       "log_dt_ms": 10.0,
+       "peak_grf_bw": 1.247,
+       "peak_grf_bw_max": 1.364,
+       "loading_rate_bw_s": 50.0,
+       "knee_lr_peak_nm": 7.457,
+       "ankle_lr_peak_nm": 4.604
+      },
+      "cop_path": {
+       "x_strike": -15.22,
+       "x_toe_off": 40.56,
+       "y_toe_off": -34.93,
+       "y_range": 66.13,
+       "x_monotone": 0.66,
+       "units": "mm in the foot frame from the ankle (x forward, y + medial); x_monotone = share of samples with the CoP moving forward"
+      },
+      "heel_rise_chatter": 0.0,
+      "ankle_push_off_work_j_per_kg": 0.0052,
+      "saturation": {
+       "ankle_pitch": {
+        "torque": 0.022,
+        "range": 0.094,
+        "peak_over_stall": 1.18,
+        "peak_speed_over_noload": 0.84
+       },
+       "ankle_roll": {
+        "torque": 0.031,
+        "range": 0.0,
+        "peak_over_stall": 1.26,
+        "peak_speed_over_noload": 0.43
+       },
+       "elbow": {
+        "torque": 0.0,
+        "range": 0.002,
+        "peak_over_stall": 0.53,
+        "peak_speed_over_noload": 0.3
+       },
+       "forearm_roll": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.04,
+        "peak_speed_over_noload": 0.01
+       },
+       "head_yaw": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.05,
+        "peak_speed_over_noload": 0.01
+       },
+       "hip_pitch": {
+        "torque": 0.147,
+        "range": 0.0,
+        "peak_over_stall": 1.48,
+        "peak_speed_over_noload": 0.55
+       },
+       "hip_roll": {
+        "torque": 0.076,
+        "range": 0.0,
+        "peak_over_stall": 1.36,
+        "peak_speed_over_noload": 0.79
+       },
+       "hip_yaw": {
+        "torque": 0.007,
+        "range": 0.0,
+        "peak_over_stall": 1.33,
+        "peak_speed_over_noload": 0.56
+       },
+       "knee": {
+        "torque": 0.046,
+        "range": 0.0,
+        "peak_over_stall": 1.34,
+        "peak_speed_over_noload": 0.27
+       },
+       "neck_tilt": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.18,
+        "peak_speed_over_noload": 0.1
+       },
+       "shoulder_pitch": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.78,
+        "peak_speed_over_noload": 0.41
+       },
+       "shoulder_roll": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.39,
+        "peak_speed_over_noload": 0.16
+       },
+       "shoulder_yaw": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.06,
+        "peak_speed_over_noload": 0.03
+       },
+       "wrist_dev": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.43,
+        "peak_speed_over_noload": 0.1
+       },
+       "wrist_flex": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.96,
+        "peak_speed_over_noload": 0.12
+       }
+      },
+      "pelvis": {
+       "roll_range_deg": 7.59,
+       "yaw_range_deg": 21.6
+      },
+      "mass_kg": 16.612,
+      "margins": {
+       "walk_zmp_margin_p5_mm": null,
+       "basic_turn": {
+        "fell": true,
+        "yaw_deg": 101.6898343793601,
+        "dur_s": 0.856
+       },
+       "push_fwd_m_s": 0.15,
+       "push_back_m_s": 0.12187499999999998
+      }
+     },
+     "old_model_search": {
+      "speed_m_s": 0.26,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.264,
+       0.263,
+       0.26
+      ],
+      "L": 0.0855,
+      "t_ss": 0.29,
+      "t_ds": 0.034,
+      "kneeT": 0.95
+     }
+    },
+    "flatsq": {
+     "label": "flat forefoot, square hinge (comparison)",
+     "mass_sim_kg": 16.61,
+     "added_vs_base_kg": 0.097,
+     "high_kg": 17.799,
+     "margin_to_27_2_kg": 9.401,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.28,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.282,
+       0.281,
+       0.28
+      ],
+      "L": 0.0855,
+      "t_ss": 0.288,
+      "t_ds": 0.033,
+      "kneeT": 0.95
+     }
+    },
+    "full": {
+     "label": "full silicone body, pleated sleeves",
+     "mass_sim_kg": 20.452,
+     "added_vs_base_kg": 3.939,
+     "high_kg": 21.641,
+     "margin_to_27_2_kg": 5.559,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.0,
+      "holds_3_seeds": false,
+      "seeds_speed": [
+       0.0,
+       0.224,
+       0.23
+      ],
+      "L": 0.0855,
+      "t_ss": 0.28,
+      "t_ds": 0.041,
+      "kneeT": 0.95
+     }
+    },
+    "bare": {
+     "label": "bare (no skin)",
+     "mass_sim_kg": 15.637,
+     "added_vs_base_kg": -0.875,
+     "high_kg": 16.826,
+     "margin_to_27_2_kg": 10.374,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.277,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.286,
+       0.277,
+       0.283
+      ],
+      "L": 0.0855,
+      "t_ss": 0.288,
+      "t_ds": 0.027,
+      "kneeT": 0.95
+     }
+    },
+    "def_stock": {
+     "label": "default foot and skin, stock ankle actuator (no stage; comparison)",
+     "mass_sim_kg": 16.612,
+     "added_vs_base_kg": 0.099,
+     "high_kg": 17.801,
+     "margin_to_27_2_kg": 9.399,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.265,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.269,
+       0.265,
+       0.268
+      ],
+      "L": 0.0855,
+      "t_ss": 0.291,
+      "t_ds": 0.036,
+      "kneeT": 0.95
+     }
+    }
+   },
+   "long_steps": {
+    "search": null,
+    "robust": null,
+    "step_range_m": null
+   },
+   "turn_search": {
+    "n": 2,
+    "t_ss": 0.369,
+    "t_ds": 0.02,
+    "held_3_seeds": 3,
+    "yaws": [
+     86.9,
+     85.1,
+     87.9
+    ],
+    "fell": [
+     false,
+     false,
+     false
+    ],
+    "dur_s": 0.778,
+    "under_bar": true,
+    "bar_s": 0.86,
+    "passes": true
+   },
+   "mass_com": {
+    "model_mid_kg": 16.612,
+    "com_from_ankle_axis_mm": {
+     "x": -6.41,
+     "z": 261.8,
+     "pose": "model qpos0 (the built stance), walk-mode default model (incl. foot skin + elbow gap line)"
+    },
+    "per_leg_kg": {
+     "shank": 0.762,
+     "pitch_to_roll_body": 0.3315,
+     "foot_and_toes": 0.2009
+    },
+    "stage_items_g": [
+     {
+      "body": "shank",
+      "label": "ankle pitch 2.5:1 stage, output gear and shaft (turn with the fork; Cr",
+      "g": 91.2,
+      "x_mm": 0.0,
+      "y_mm": 49.6,
+      "z_mm": 48.7
+     },
+     {
+      "body": "ankle",
+      "label": "ankle pitch 2.5:1 stage, plates, posts, pinion, adapter, 3 x 688ZZ, fa",
+      "g": 111.0,
+      "x_mm": 17.3,
+      "y_mm": 48.1,
+      "z_mm": 43.4
+     },
+     {
+      "body": "shank",
+      "label": "ankle fork growth, stage drawn (D9)",
+      "g": 20.9,
+      "x_mm": -0.6,
+      "y_mm": 68.6,
+      "z_mm": 90.5
+     },
+     {
+      "body": "ankle",
+      "label": "ankle cradle growth, stage drawn (D9)",
+      "g": 3.8,
+      "x_mm": 26.5,
+      "y_mm": 1.6,
+      "z_mm": 42.3
+     }
+    ],
+    "pitch_servo_fwd_mm": 7.78,
+    "mass_com_json_main_high": {
+     "mass_kg": 17.701,
+     "com_x_from_ankle_mm": 10.847,
+     "com_z_from_ankle_mm": 263.262,
+     "shank_kg": 0.769
+    },
+    "mass_com_json_with_P_move_high": {
+     "mass_kg": 17.701,
+     "com_x_from_ankle_mm": 10.911,
+     "com_z_from_ankle_mm": 263.249,
+     "shank_kg": 0.769
+    }
+   },
+   "clearance": {
+    "lat_reach_mm": 70.75,
+    "lat_over_foot_mm": 33.53,
+    "width_added_mm": 36.67,
+    "min_to_other_leg_mm": 43.1,
+    "where": [
+     "L",
+     "L_stage_plates",
+     "R_foot_col0",
+     1.44
+    ],
+    "phase": "eval margins run 2",
+    "min_to_floor_mm": 34.7,
+    "turn_search_mm": [
+     51.9,
+     50.8,
+     53.1
+    ],
+    "turn_where": "L_stage_plates / R_foot_col0",
+    "walk_mm": 61.1,
+    "turn_runs_mm": [
+     43.1,
+     46.4,
+     51.9,
+     50.8,
+     53.1
+    ]
+   }
+  },
+  "L": {
+   "final_high_kg": 17.119,
+   "cases": {
+    "def": {
+     "label": "default: current skin, 1x foot skin, ball + oblique, 2.5:1 pitch stage",
+     "mass_sim_kg": 16.046,
+     "added_vs_base_kg": 0.11,
+     "high_kg": 17.229,
+     "margin_to_27_2_kg": 9.971,
+     "search": {
+      "speed_m_s": 0.311,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.321,
+       0.32,
+       0.311
+      ],
+      "L": 0.0726,
+      "t_ss": 0.233,
+      "t_ds": 0.015,
+      "kneeT": 0.95
+     },
+     "robust": {
+      "held": 8,
+      "of": 8,
+      "seeds_held": 4,
+      "runs": {
+       "seed1": {
+        "fell": false,
+        "speed": 0.32
+       },
+       "seed2": {
+        "fell": false,
+        "speed": 0.311
+       },
+       "seed3": {
+        "fell": false,
+        "speed": 0.319
+       },
+       "seed4": {
+        "fell": false,
+        "speed": 0.321
+       },
+       "knee_x0.99": {
+        "fell": false,
+        "speed": 0.314
+       },
+       "knee_x1.01": {
+        "fell": false,
+        "speed": 0.318
+       },
+       "friction_x0.7": {
+        "fell": false,
+        "speed": 0.302
+       },
+       "mass_+3pct": {
+        "fell": false,
+        "speed": 0.287
+       }
+      }
+     },
+     "eval": {
+      "fell": false,
+      "speed_steady_m_s": 0.3693,
+      "foot_roll": {
+       "strides": 3,
+       "heel_first": 3,
+       "foot_flat_pct": 14.6,
+       "heel_off_pct": null,
+       "heel_off_strides": 0,
+       "toe_off_pct": 58.8,
+       "cycle_s": 0.5
+      },
+      "dorsiflexion": {
+       "stop_deg": 28.0,
+       "peak_dorsi_deg": 29.8,
+       "min_gap_to_stop_deg": -1.85,
+       "time_on_stop": 0.178,
+       "peak_plantar_deg": -11.8,
+       "toe_peak_dorsi_deg": 0.0
+      },
+      "impact": {
+       "touchdowns": 6,
+       "log_dt_ms": 10.0,
+       "peak_grf_bw": 1.144,
+       "peak_grf_bw_max": 1.444,
+       "loading_rate_bw_s": 40.4,
+       "knee_lr_peak_nm": 6.868,
+       "ankle_lr_peak_nm": 8.003
+      },
+      "cop_path": {
+       "x_strike": -39.69,
+       "x_toe_off": -9.99,
+       "y_toe_off": -9.64,
+       "y_range": 62.4,
+       "x_monotone": 0.52,
+       "units": "mm in the foot frame from the ankle (x forward, y + medial); x_monotone = share of samples with the CoP moving forward"
+      },
+      "heel_rise_chatter": 0.67,
+      "ankle_push_off_work_j_per_kg": 0.0248,
+      "saturation": {
+       "ankle_pitch": {
+        "torque": 0.007,
+        "range": 0.088,
+        "peak_over_stall": 0.95,
+        "peak_speed_over_noload": 1.11
+       },
+       "ankle_roll": {
+        "torque": 0.014,
+        "range": 0.0,
+        "peak_over_stall": 1.16,
+        "peak_speed_over_noload": 0.3
+       },
+       "elbow": {
+        "torque": 0.0,
+        "range": 0.002,
+        "peak_over_stall": 0.55,
+        "peak_speed_over_noload": 0.28
+       },
+       "forearm_roll": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.05,
+        "peak_speed_over_noload": 0.01
+       },
+       "head_yaw": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.07,
+        "peak_speed_over_noload": 0.01
+       },
+       "hip_pitch": {
+        "torque": 0.073,
+        "range": 0.0,
+        "peak_over_stall": 1.16,
+        "peak_speed_over_noload": 0.83
+       },
+       "hip_roll": {
+        "torque": 0.05,
+        "range": 0.0,
+        "peak_over_stall": 1.19,
+        "peak_speed_over_noload": 0.34
+       },
+       "hip_yaw": {
+        "torque": 0.013,
+        "range": 0.0,
+        "peak_over_stall": 1.28,
+        "peak_speed_over_noload": 0.52
+       },
+       "knee": {
+        "torque": 0.022,
+        "range": 0.0,
+        "peak_over_stall": 1.23,
+        "peak_speed_over_noload": 0.34
+       },
+       "neck_tilt": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.2,
+        "peak_speed_over_noload": 0.11
+       },
+       "shoulder_pitch": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.83,
+        "peak_speed_over_noload": 0.45
+       },
+       "shoulder_roll": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.26,
+        "peak_speed_over_noload": 0.06
+       },
+       "shoulder_yaw": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.03,
+        "peak_speed_over_noload": 0.01
+       },
+       "wrist_dev": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.31,
+        "peak_speed_over_noload": 0.04
+       },
+       "wrist_flex": {
+        "torque": 0.011,
+        "range": 0.0,
+        "peak_over_stall": 1.11,
+        "peak_speed_over_noload": 0.21
+       }
+      },
+      "pelvis": {
+       "roll_range_deg": 1.49,
+       "yaw_range_deg": 15.53
+      },
+      "mass_kg": 16.046,
+      "margins": {
+       "walk_zmp_margin_p5_mm": null,
+       "basic_turn": {
+        "fell": true,
+        "yaw_deg": 106.09754797974068,
+        "dur_s": 0.882
+       },
+       "push_fwd_m_s": 0.15468749999999998,
+       "push_back_m_s": 0.0890625
+      }
+     },
+     "old_model_search": {
+      "speed_m_s": 0.304,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.307,
+       0.304,
+       0.312
+      ],
+      "L": 0.0726,
+      "t_ss": 0.234,
+      "t_ds": 0.015,
+      "kneeT": 0.95
+     }
+    },
+    "flatsq": {
+     "label": "flat forefoot, square hinge (comparison)",
+     "mass_sim_kg": 16.044,
+     "added_vs_base_kg": 0.108,
+     "high_kg": 17.227,
+     "margin_to_27_2_kg": 9.973,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.32,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.345,
+       0.33,
+       0.32
+      ],
+      "L": 0.0726,
+      "t_ss": 0.216,
+      "t_ds": 0.015,
+      "kneeT": 0.95
+     }
+    },
+    "full": {
+     "label": "full silicone body, pleated sleeves",
+     "mass_sim_kg": 20.426,
+     "added_vs_base_kg": 4.49,
+     "high_kg": 21.609,
+     "margin_to_27_2_kg": 5.591,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.248,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.265,
+       0.252,
+       0.248
+      ],
+      "L": 0.0726,
+      "t_ss": 0.193,
+      "t_ds": 0.015,
+      "kneeT": 0.95
+     }
+    },
+    "bare": {
+     "label": "bare (no skin)",
+     "mass_sim_kg": 15.299,
+     "added_vs_base_kg": -0.637,
+     "high_kg": 16.482,
+     "margin_to_27_2_kg": 10.718,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.306,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.306,
+       0.315,
+       0.319
+      ],
+      "L": 0.0726,
+      "t_ss": 0.241,
+      "t_ds": 0.015,
+      "kneeT": 0.95
+     }
+    },
+    "def_stock": {
+     "label": "default foot and skin, stock ankle actuator (no stage; comparison)",
+     "mass_sim_kg": 16.046,
+     "added_vs_base_kg": 0.11,
+     "high_kg": 17.229,
+     "margin_to_27_2_kg": 9.971,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.25,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.25,
+       0.252,
+       0.265
+      ],
+      "L": 0.0726,
+      "t_ss": 0.237,
+      "t_ds": 0.015,
+      "kneeT": 0.95
+     }
+    }
+   },
+   "long_steps": {
+    "search": null,
+    "robust": null,
+    "step_range_m": null
+   },
+   "turn_search": {
+    "n": 2,
+    "t_ss": 0.361,
+    "t_ds": 0.051,
+    "held_3_seeds": 3,
+    "yaws": [
+     86.6,
+     86.2,
+     89.5
+    ],
+    "fell": [
+     false,
+     false,
+     false
+    ],
+    "dur_s": 0.824,
+    "under_bar": true,
+    "bar_s": 0.886,
+    "passes": true
+   },
+   "mass_com": {
+    "model_mid_kg": 16.046,
+    "com_from_ankle_axis_mm": {
+     "x": -6.76,
+     "z": 284.0,
+     "pose": "model qpos0 (the built stance), walk-mode default model (incl. foot skin + elbow gap line)"
+    },
+    "per_leg_kg": {
+     "shank": 0.6717,
+     "pitch_to_roll_body": 0.3042,
+     "foot_and_toes": 0.2073
+    },
+    "stage_items_g": [
+     {
+      "body": "shank",
+      "label": "ankle pitch 2.5:1 stage, output gear and shaft (turn with the fork; Cr",
+      "g": 90.0,
+      "x_mm": 0.0,
+      "y_mm": 49.3,
+      "z_mm": 45.2
+     },
+     {
+      "body": "ankle",
+      "label": "ankle pitch 2.5:1 stage, plates, posts, pinion, adapter, 3 x 688ZZ, fa",
+      "g": 111.0,
+      "x_mm": 17.4,
+      "y_mm": 48.1,
+      "z_mm": 39.9
+     },
+     {
+      "body": "shank",
+      "label": "ankle fork growth, stage drawn (D9)",
+      "g": 15.5,
+      "x_mm": -0.5,
+      "y_mm": 65.6,
+      "z_mm": 84.7
+     },
+     {
+      "body": "ankle",
+      "label": "ankle cradle growth, stage drawn (D9)",
+      "g": 2.1,
+      "x_mm": 20.6,
+      "y_mm": -5.3,
+      "z_mm": 45.0
+     }
+    ],
+    "pitch_servo_fwd_mm": 7.78,
+    "mass_com_json_main_high": {
+     "mass_kg": 17.119,
+     "com_x_from_ankle_mm": 11.442,
+     "com_z_from_ankle_mm": 285.882,
+     "shank_kg": 0.679
+    },
+    "mass_com_json_with_P_move_high": {
+     "mass_kg": 17.119,
+     "com_x_from_ankle_mm": 11.508,
+     "com_z_from_ankle_mm": 285.869,
+     "shank_kg": 0.679
+    }
+   },
+   "clearance": {
+    "lat_reach_mm": 67.52,
+    "lat_over_foot_mm": 30.3,
+    "width_added_mm": 36.67,
+    "min_to_other_leg_mm": 3.0,
+    "where": [
+     "L",
+     "L_stage_plates",
+     "R_shank_col0",
+     1.68
+    ],
+    "phase": "eval margins run 2",
+    "min_to_floor_mm": 19.4,
+    "turn_search_mm": [
+     8.2,
+     9.9,
+     12.0
+    ],
+    "turn_where": "L_stage_plates / R_foot_col0",
+    "walk_mm": 90.0,
+    "turn_runs_mm": [
+     3.0,
+     22.5,
+     8.2,
+     9.9,
+     12.0
+    ]
+   }
+  },
+  "HD": {
+   "final_high_kg": 18.475,
+   "cases": {
+    "def": {
+     "label": "default: current skin, 1x foot skin, ball + oblique, 2.5:1 pitch stage",
+     "mass_sim_kg": 17.337,
+     "added_vs_base_kg": 0.11,
+     "high_kg": 18.585,
+     "margin_to_27_2_kg": 8.615,
+     "search": {
+      "speed_m_s": 0.287,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.293,
+       0.295,
+       0.287
+      ],
+      "L": 0.0655,
+      "t_ss": 0.135,
+      "t_ds": 0.015,
+      "kneeT": 0.95
+     },
+     "robust": {
+      "held": 6,
+      "of": 8,
+      "seeds_held": 4,
+      "runs": {
+       "seed1": {
+        "fell": false,
+        "speed": 0.295
+       },
+       "seed2": {
+        "fell": false,
+        "speed": 0.287
+       },
+       "seed3": {
+        "fell": false,
+        "speed": 0.291
+       },
+       "seed4": {
+        "fell": false,
+        "speed": 0.29
+       },
+       "knee_x0.99": {
+        "fell": false,
+        "speed": 0.29
+       },
+       "knee_x1.01": {
+        "fell": true,
+        "speed": 0.0
+       },
+       "friction_x0.7": {
+        "fell": true,
+        "speed": 0.0
+       },
+       "mass_+3pct": {
+        "fell": false,
+        "speed": 0.289
+       }
+      }
+     },
+     "eval": {
+      "fell": false,
+      "speed_steady_m_s": 0.3421,
+      "foot_roll": {
+       "strides": 3,
+       "heel_first": 3,
+       "foot_flat_pct": 23.3,
+       "heel_off_pct": 53.3,
+       "heel_off_strides": 1,
+       "toe_off_pct": 62.1,
+       "cycle_s": 0.3
+      },
+      "dorsiflexion": {
+       "stop_deg": 28.0,
+       "peak_dorsi_deg": 25.3,
+       "min_gap_to_stop_deg": 2.74,
+       "time_on_stop": 0.0,
+       "peak_plantar_deg": -8.1,
+       "toe_peak_dorsi_deg": 0.1
+      },
+      "impact": {
+       "touchdowns": 6,
+       "log_dt_ms": 10.0,
+       "peak_grf_bw": 1.309,
+       "peak_grf_bw_max": 1.507,
+       "loading_rate_bw_s": 54.3,
+       "knee_lr_peak_nm": 5.992,
+       "ankle_lr_peak_nm": 9.558
+      },
+      "cop_path": {
+       "x_strike": -24.96,
+       "x_toe_off": 52.63,
+       "y_toe_off": 30.22,
+       "y_range": 63.46,
+       "x_monotone": 0.64,
+       "units": "mm in the foot frame from the ankle (x forward, y + medial); x_monotone = share of samples with the CoP moving forward"
+      },
+      "heel_rise_chatter": 0.0,
+      "ankle_push_off_work_j_per_kg": 0.0134,
+      "saturation": {
+       "ankle_pitch": {
+        "torque": 0.035,
+        "range": 0.0,
+        "peak_over_stall": 1.23,
+        "peak_speed_over_noload": 0.87
+       },
+       "ankle_roll": {
+        "torque": 0.038,
+        "range": 0.0,
+        "peak_over_stall": 1.27,
+        "peak_speed_over_noload": 0.39
+       },
+       "elbow": {
+        "torque": 0.0,
+        "range": 0.003,
+        "peak_over_stall": 0.75,
+        "peak_speed_over_noload": 0.26
+       },
+       "forearm_roll": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.06,
+        "peak_speed_over_noload": 0.01
+       },
+       "head_yaw": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.07,
+        "peak_speed_over_noload": 0.01
+       },
+       "hip_pitch": {
+        "torque": 0.052,
+        "range": 0.0,
+        "peak_over_stall": 1.24,
+        "peak_speed_over_noload": 0.76
+       },
+       "hip_roll": {
+        "torque": 0.047,
+        "range": 0.0,
+        "peak_over_stall": 1.15,
+        "peak_speed_over_noload": 0.41
+       },
+       "hip_yaw": {
+        "torque": 0.019,
+        "range": 0.0,
+        "peak_over_stall": 1.27,
+        "peak_speed_over_noload": 0.63
+       },
+       "knee": {
+        "torque": 0.004,
+        "range": 0.0,
+        "peak_over_stall": 1.54,
+        "peak_speed_over_noload": 0.25
+       },
+       "neck_tilt": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.21,
+        "peak_speed_over_noload": 0.12
+       },
+       "shoulder_pitch": {
+        "torque": 0.025,
+        "range": 0.0,
+        "peak_over_stall": 1.16,
+        "peak_speed_over_noload": 0.49
+       },
+       "shoulder_roll": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.35,
+        "peak_speed_over_noload": 0.14
+       },
+       "shoulder_yaw": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.04,
+        "peak_speed_over_noload": 0.02
+       },
+       "wrist_dev": {
+        "torque": 0.0,
+        "range": 0.0,
+        "peak_over_stall": 0.38,
+        "peak_speed_over_noload": 0.09
+       },
+       "wrist_flex": {
+        "torque": 0.045,
+        "range": 0.0,
+        "peak_over_stall": 1.45,
+        "peak_speed_over_noload": 0.25
+       }
+      },
+      "pelvis": {
+       "roll_range_deg": 2.82,
+       "yaw_range_deg": 13.41
+      },
+      "mass_kg": 17.337,
+      "margins": {
+       "walk_zmp_margin_p5_mm": null,
+       "basic_turn": {
+        "fell": true,
+        "yaw_deg": 54.98470946734047,
+        "dur_s": 0.75
+       },
+       "push_fwd_m_s": 0.140625,
+       "push_back_m_s": 0.11249999999999999
+      }
+     },
+     "old_model_search": {
+      "speed_m_s": 0.262,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.273,
+       0.262,
+       0.269
+      ],
+      "L": 0.0655,
+      "t_ss": 0.15,
+      "t_ds": 0.019,
+      "kneeT": 0.95
+     }
+    },
+    "flatsq": {
+     "label": "flat forefoot, square hinge (comparison)",
+     "mass_sim_kg": 17.335,
+     "added_vs_base_kg": 0.108,
+     "high_kg": 18.582,
+     "margin_to_27_2_kg": 8.618,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.279,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.279,
+       0.285,
+       0.279
+      ],
+      "L": 0.0655,
+      "t_ss": 0.136,
+      "t_ds": 0.015,
+      "kneeT": 0.95
+     }
+    },
+    "full": {
+     "label": "full silicone body, pleated sleeves",
+     "mass_sim_kg": 21.841,
+     "added_vs_base_kg": 4.613,
+     "high_kg": 23.088,
+     "margin_to_27_2_kg": 4.112,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.198,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.223,
+       0.198,
+       0.215
+      ],
+      "L": 0.0655,
+      "t_ss": 0.174,
+      "t_ds": 0.017,
+      "kneeT": 0.95
+     }
+    },
+    "bare": {
+     "label": "bare (no skin)",
+     "mass_sim_kg": 16.238,
+     "added_vs_base_kg": -0.989,
+     "high_kg": 17.486,
+     "margin_to_27_2_kg": 9.714,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.288,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.307,
+       0.288,
+       0.294
+      ],
+      "L": 0.0655,
+      "t_ss": 0.135,
+      "t_ds": 0.015,
+      "kneeT": 0.95
+     }
+    },
+    "def_stock": {
+     "label": "default foot and skin, stock ankle actuator (no stage; comparison)",
+     "mass_sim_kg": 17.337,
+     "added_vs_base_kg": 0.11,
+     "high_kg": 18.585,
+     "margin_to_27_2_kg": 8.615,
+     "search": null,
+     "robust": null,
+     "eval": null,
+     "old_model_search": {
+      "speed_m_s": 0.281,
+      "holds_3_seeds": true,
+      "seeds_speed": [
+       0.309,
+       0.297,
+       0.281
+      ],
+      "L": 0.0655,
+      "t_ss": 0.144,
+      "t_ds": 0.015,
+      "kneeT": 0.95
+     }
+    }
+   },
+   "long_steps": {
+    "search": null,
+    "robust": null,
+    "step_range_m": null
+   },
+   "turn_search": {
+    "n": 2,
+    "t_ss": 0.354,
+    "t_ds": 0.048,
+    "held_3_seeds": 3,
+    "yaws": [
+     88.4,
+     90.7,
+     89.8
+    ],
+    "fell": [
+     false,
+     false,
+     false
+    ],
+    "dur_s": 0.804,
+    "under_bar": true,
+    "bar_s": 0.886,
+    "passes": true
+   },
+   "mass_com": {
+    "model_mid_kg": 17.337,
+    "com_from_ankle_axis_mm": {
+     "x": -6.18,
+     "z": 278.0,
+     "pose": "model qpos0 (the built stance), walk-mode default model (incl. foot skin + elbow gap line)"
+    },
+    "per_leg_kg": {
+     "shank": 0.8282,
+     "pitch_to_roll_body": 0.3355,
+     "foot_and_toes": 0.2346
+    },
+    "stage_items_g": [
+     {
+      "body": "shank",
+      "label": "ankle pitch 2.5:1 stage, output gear and shaft (turn with the fork; Cr",
+      "g": 91.5,
+      "x_mm": 0.0,
+      "y_mm": 49.6,
+      "z_mm": 48.4
+     },
+     {
+      "body": "ankle",
+      "label": "ankle pitch 2.5:1 stage, plates, posts, pinion, adapter, 3 x 688ZZ, fa",
+      "g": 111.0,
+      "x_mm": 17.4,
+      "y_mm": 48.1,
+      "z_mm": 43.1
+     },
+     {
+      "body": "shank",
+      "label": "ankle fork growth, stage drawn (D9)",
+      "g": 23.1,
+      "x_mm": -0.7,
+      "y_mm": 69.0,
+      "z_mm": 90.7
+     },
+     {
+      "body": "ankle",
+      "label": "ankle cradle growth, stage drawn (D9)",
+      "g": 2.5,
+      "x_mm": 16.0,
+      "y_mm": -1.3,
+      "z_mm": 48.7
+     }
+    ],
+    "pitch_servo_fwd_mm": 7.78,
+    "mass_com_json_main_high": {
+     "mass_kg": 18.475,
+     "com_x_from_ankle_mm": 11.893,
+     "com_z_from_ankle_mm": 280.251,
+     "shank_kg": 0.836
+    },
+    "mass_com_json_with_P_move_high": {
+     "mass_kg": 18.475,
+     "com_x_from_ankle_mm": 11.954,
+     "com_z_from_ankle_mm": 280.239,
+     "shank_kg": 0.836
+    }
+   },
+   "clearance": {
+    "lat_reach_mm": 71.42,
+    "lat_over_foot_mm": 34.2,
+    "width_added_mm": 36.67,
+    "min_to_other_leg_mm": 5.1,
+    "where": [
+     "L",
+     "L_stage_plates",
+     "R_shank_col0",
+     1.2
+    ],
+    "phase": "eval margins run 3",
+    "min_to_floor_mm": 30.2,
+    "turn_search_mm": [
+     38.3,
+     35.1,
+     37.6
+    ],
+    "turn_where": "L_stage_plates / R_sole_ball",
+    "walk_mm": 76.1,
+    "turn_runs_mm": [
+     9.1,
+     5.1,
+     38.3,
+     35.1,
+     37.6
+    ]
+   }
+  }
+ },
+ "previous_bests_robustness": {
+  "note": "the pass-1 bests (models before the toe fix and the real ankle; foot_skin_results.json) rerun under the 8 perturbations",
+  "results": {
+   "S|current_prop": {
+    "held": 3,
+    "of": 8,
+    "seeds_held": 2,
+    "search_speed": 0.281
+   },
+   "S|bare_prop": {
+    "held": 4,
+    "of": 8,
+    "seeds_held": 1,
+    "search_speed": 0.176
+   },
+   "S|full_prop": {
+    "held": 4,
+    "of": 8,
+    "seeds_held": 3,
+    "search_speed": 0.276
+   },
+   "S|current_stock": {
+    "held": 5,
+    "of": 8,
+    "seeds_held": 2,
+    "search_speed": 0.27
+   },
+   "HD-S|current_prop": {
+    "held": 5,
+    "of": 8,
+    "seeds_held": 3,
+    "search_speed": 0.261
+   },
+   "HD-S|bare_prop": {
+    "held": 6,
+    "of": 8,
+    "seeds_held": 3,
+    "search_speed": 0.28
+   },
+   "HD-S|full_prop": {
+    "held": 5,
+    "of": 8,
+    "seeds_held": 3,
+    "search_speed": 0.242
+   },
+   "HD-S|current_stock": {
+    "held": 0,
+    "of": 8,
+    "seeds_held": 0,
+    "search_speed": 0.231
+   },
+   "M|current_prop": {
+    "held": 3,
+    "of": 8,
+    "seeds_held": 1,
+    "search_speed": 0.29
+   },
+   "M|bare_prop": {
+    "held": 1,
+    "of": 8,
+    "seeds_held": 1,
+    "search_speed": 0.292
+   },
+   "M|full_prop": {
+    "held": 2,
+    "of": 8,
+    "seeds_held": 2,
+    "search_speed": 0.283
+   },
+   "M|current_stock": {
+    "held": 0,
+    "of": 8,
+    "seeds_held": 0,
+    "search_speed": 0.0
+   },
+   "HD-M|current_prop": {
+    "held": 5,
+    "of": 8,
+    "seeds_held": 3,
+    "search_speed": 0.241
+   },
+   "HD-M|bare_prop": {
+    "held": 2,
+    "of": 8,
+    "seeds_held": 1,
+    "search_speed": 0.271
+   },
+   "HD-M|full_prop": {
+    "held": 4,
+    "of": 8,
+    "seeds_held": 3,
+    "search_speed": 0.24
+   },
+   "HD-M|current_stock": {
+    "held": 0,
+    "of": 8,
+    "seeds_held": 0,
+    "search_speed": 0.0
+   },
+   "L|current_prop": {
+    "held": 3,
+    "of": 8,
+    "seeds_held": 1,
+    "search_speed": 0.321
+   },
+   "L|bare_prop": {
+    "held": 5,
+    "of": 8,
+    "seeds_held": 3,
+    "search_speed": 0.329
+   },
+   "L|full_prop": {
+    "held": 0,
+    "of": 8,
+    "seeds_held": 0,
+    "search_speed": 0.305
+   },
+   "L|current_stock": {
+    "held": 1,
+    "of": 8,
+    "seeds_held": 1,
+    "search_speed": 0.305
+   },
+   "HD|current_prop": {
+    "held": 3,
+    "of": 8,
+    "seeds_held": 0,
+    "search_speed": 0.29
+   },
+   "HD|bare_prop": {
+    "held": 2,
+    "of": 8,
+    "seeds_held": 1,
+    "search_speed": 0.29
+   },
+   "HD|full_prop": {
+    "held": 2,
+    "of": 8,
+    "seeds_held": 2,
+    "search_speed": 0.244
+   },
+   "HD|current_stock": {
+    "held": 0,
+    "of": 8,
+    "seeds_held": 0,
+    "search_speed": 0.288
+   }
+  }
+ },
+ "S_ball_oblique_standin": {
+  "note": "S, toe side fixed, sim-side stand-in for the 2.5:1 ankle (before f3b18b9), 1x foot skin, current skin",
+  "cases": {
+   "def_prop": {
+    "search": {
+     "speed_m_s": 0.258,
+     "holds_3_seeds": true,
+     "seeds_speed": [
+      0.258,
+      0.269,
+      0.278
+     ],
+     "L": 0.075,
+     "t_ss": 0.2701301464468443,
+     "t_ds": 0.07725428325419546,
+     "kneeT": 1.5
+    },
+    "robust": {
+     "held": 3,
+     "of": 8,
+     "seeds_held": 2,
+     "runs": {
+      "seed1": {
+       "fell": false,
+       "speed": 0.269
+      },
+      "seed2": {
+       "fell": false,
+       "speed": 0.278
+      },
+      "seed3": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "seed4": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "knee_x0.99": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "knee_x1.01": {
+       "fell": false,
+       "speed": 0.279
+      },
+      "friction_x0.7": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "mass_+3pct": {
+       "fell": true,
+       "speed": 0.0
+      }
+     }
+    },
+    "eval": {
+     "fell": false,
+     "speed_steady_m_s": 0.2863,
+     "foot_roll": {
+      "strides": 3,
+      "heel_first": 1,
+      "foot_flat_pct": 3.3,
+      "heel_off_pct": 51.4,
+      "heel_off_strides": 3,
+      "toe_off_pct": 62.3,
+      "cycle_s": 0.7
+     },
+     "dorsiflexion": {
+      "stop_deg": 28.0,
+      "peak_dorsi_deg": 28.2,
+      "min_gap_to_stop_deg": -0.25,
+      "time_on_stop": 0.192,
+      "peak_plantar_deg": -13.2,
+      "toe_peak_dorsi_deg": 0.5
+     },
+     "impact": {
+      "touchdowns": 6,
+      "log_dt_ms": 10.0,
+      "peak_grf_bw": 0.782,
+      "peak_grf_bw_max": 2.193,
+      "loading_rate_bw_s": 6.1,
+      "knee_lr_peak_nm": 8.014,
+      "ankle_lr_peak_nm": 13.749
+     },
+     "cop_path": {
+      "x_strike": -20.03,
+      "x_toe_off": 34.21,
+      "y_toe_off": 1.36,
+      "y_range": 52.95,
+      "x_monotone": 0.59,
+      "units": "mm in the foot frame from the ankle (x forward, y + medial); x_monotone = share of samples with the CoP moving forward"
+     },
+     "heel_rise_chatter": 1.17,
+     "ankle_push_off_work_j_per_kg": 0.0178,
+     "saturation": {
+      "ankle_pitch": {
+       "torque": 0.017,
+       "range": 0.105,
+       "peak_over_stall": 1.26,
+       "peak_speed_over_noload": 0.83
+      },
+      "ankle_roll": {
+       "torque": 0.015,
+       "range": 0.0,
+       "peak_over_stall": 1.29,
+       "peak_speed_over_noload": 0.61
+      },
+      "elbow": {
+       "torque": 0.0,
+       "range": 0.002,
+       "peak_over_stall": 0.34,
+       "peak_speed_over_noload": 0.3
+      },
+      "forearm_roll": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.03,
+       "peak_speed_over_noload": 0.0
+      },
+      "head_yaw": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.05,
+       "peak_speed_over_noload": 0.01
+      },
+      "hip_pitch": {
+       "torque": 0.067,
+       "range": 0.0,
+       "peak_over_stall": 1.25,
+       "peak_speed_over_noload": 0.91
+      },
+      "hip_roll": {
+       "torque": 0.01,
+       "range": 0.0,
+       "peak_over_stall": 1.22,
+       "peak_speed_over_noload": 0.5
+      },
+      "hip_yaw": {
+       "torque": 0.004,
+       "range": 0.0,
+       "peak_over_stall": 1.19,
+       "peak_speed_over_noload": 0.47
+      },
+      "knee": {
+       "torque": 0.013,
+       "range": 0.001,
+       "peak_over_stall": 1.42,
+       "peak_speed_over_noload": 0.61
+      },
+      "neck_tilt": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.08,
+       "peak_speed_over_noload": 0.07
+      },
+      "shoulder_pitch": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.44,
+       "peak_speed_over_noload": 0.28
+      },
+      "shoulder_roll": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.15,
+       "peak_speed_over_noload": 0.06
+      },
+      "shoulder_yaw": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.02,
+       "peak_speed_over_noload": 0.01
+      },
+      "wrist_dev": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.14,
+       "peak_speed_over_noload": 0.03
+      },
+      "wrist_flex": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.47,
+       "peak_speed_over_noload": 0.13
+      }
+     },
+     "pelvis": {
+      "roll_range_deg": 9.2,
+      "yaw_range_deg": 15.75
+     },
+     "mass_kg": 13.245,
+     "margins": {
+      "walk_zmp_margin_p5_mm": null,
+      "basic_turn": {
+       "fell": false,
+       "yaw_deg": 75.03772299576035,
+       "dur_s": 0.7739999999999999
+      },
+      "push_fwd_m_s": 0.12187499999999998,
+      "push_back_m_s": 0.084375
+     }
+    }
+   },
+   "flatsq_prop": {
+    "search": {
+     "speed_m_s": 0.273,
+     "holds_3_seeds": true,
+     "seeds_speed": [
+      0.273,
+      0.291,
+      0.294
+     ],
+     "L": 0.075,
+     "t_ss": 0.271,
+     "t_ds": 0.076,
+     "kneeT": 1.5
+    },
+    "robust": {
+     "held": 6,
+     "of": 8,
+     "seeds_held": 4,
+     "runs": {
+      "seed1": {
+       "fell": false,
+       "speed": 0.291
+      },
+      "seed2": {
+       "fell": false,
+       "speed": 0.294
+      },
+      "seed3": {
+       "fell": false,
+       "speed": 0.263
+      },
+      "seed4": {
+       "fell": false,
+       "speed": 0.284
+      },
+      "knee_x0.99": {
+       "fell": false,
+       "speed": 0.304
+      },
+      "knee_x1.01": {
+       "fell": false,
+       "speed": 0.271
+      },
+      "friction_x0.7": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "mass_+3pct": {
+       "fell": true,
+       "speed": 0.0
+      }
+     }
+    },
+    "eval": {
+     "fell": false,
+     "speed_steady_m_s": 0.2946,
+     "foot_roll": {
+      "strides": 3,
+      "heel_first": 2,
+      "foot_flat_pct": 10.1,
+      "heel_off_pct": 44.3,
+      "heel_off_strides": 3,
+      "toe_off_pct": 62.3,
+      "cycle_s": 0.69
+     },
+     "dorsiflexion": {
+      "stop_deg": 28.0,
+      "peak_dorsi_deg": 27.5,
+      "min_gap_to_stop_deg": 0.45,
+      "time_on_stop": 0.098,
+      "peak_plantar_deg": -14.4,
+      "toe_peak_dorsi_deg": 0.6
+     },
+     "impact": {
+      "touchdowns": 6,
+      "log_dt_ms": 10.0,
+      "peak_grf_bw": 0.432,
+      "peak_grf_bw_max": 2.407,
+      "loading_rate_bw_s": 18.8,
+      "knee_lr_peak_nm": 5.941,
+      "ankle_lr_peak_nm": 14.06
+     },
+     "cop_path": {
+      "x_strike": -27.68,
+      "x_toe_off": 30.21,
+      "y_toe_off": -8.28,
+      "y_range": 54.65,
+      "x_monotone": 0.55,
+      "units": "mm in the foot frame from the ankle (x forward, y + medial); x_monotone = share of samples with the CoP moving forward"
+     },
+     "heel_rise_chatter": 1.33,
+     "ankle_push_off_work_j_per_kg": 0.0066,
+     "saturation": {
+      "ankle_pitch": {
+       "torque": 0.023,
+       "range": 0.037,
+       "peak_over_stall": 1.27,
+       "peak_speed_over_noload": 0.91
+      },
+      "ankle_roll": {
+       "torque": 0.008,
+       "range": 0.0,
+       "peak_over_stall": 1.25,
+       "peak_speed_over_noload": 0.46
+      },
+      "elbow": {
+       "torque": 0.0,
+       "range": 0.002,
+       "peak_over_stall": 0.33,
+       "peak_speed_over_noload": 0.29
+      },
+      "forearm_roll": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.03,
+       "peak_speed_over_noload": 0.0
+      },
+      "head_yaw": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.05,
+       "peak_speed_over_noload": 0.01
+      },
+      "hip_pitch": {
+       "torque": 0.065,
+       "range": 0.002,
+       "peak_over_stall": 1.18,
+       "peak_speed_over_noload": 0.9
+      },
+      "hip_roll": {
+       "torque": 0.004,
+       "range": 0.0,
+       "peak_over_stall": 1.14,
+       "peak_speed_over_noload": 0.54
+      },
+      "hip_yaw": {
+       "torque": 0.01,
+       "range": 0.0,
+       "peak_over_stall": 1.15,
+       "peak_speed_over_noload": 0.5
+      },
+      "knee": {
+       "torque": 0.01,
+       "range": 0.001,
+       "peak_over_stall": 1.47,
+       "peak_speed_over_noload": 0.68
+      },
+      "neck_tilt": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.09,
+       "peak_speed_over_noload": 0.06
+      },
+      "shoulder_pitch": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.43,
+       "peak_speed_over_noload": 0.26
+      },
+      "shoulder_roll": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.14,
+       "peak_speed_over_noload": 0.07
+      },
+      "shoulder_yaw": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.01,
+       "peak_speed_over_noload": 0.01
+      },
+      "wrist_dev": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.12,
+       "peak_speed_over_noload": 0.04
+      },
+      "wrist_flex": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.45,
+       "peak_speed_over_noload": 0.12
+      }
+     },
+     "pelvis": {
+      "roll_range_deg": 9.11,
+      "yaw_range_deg": 21.09
+     },
+     "mass_kg": 13.244,
+     "margins": {
+      "walk_zmp_margin_p5_mm": null,
+      "basic_turn": {
+       "fell": true,
+       "yaw_deg": 91.28553319730975,
+       "dur_s": 0.7739999999999999
+      },
+      "push_fwd_m_s": 0.12656249999999997,
+      "push_back_m_s": 0.0796875
+     }
+    }
+   },
+   "ballsq_prop": {
+    "search": {
+     "speed_m_s": 0.267,
+     "holds_3_seeds": true,
+     "seeds_speed": [
+      0.267,
+      0.272,
+      0.268
+     ],
+     "L": 0.075,
+     "t_ss": 0.27,
+     "t_ds": 0.075,
+     "kneeT": 1.5
+    },
+    "robust": {
+     "held": 6,
+     "of": 8,
+     "seeds_held": 4,
+     "runs": {
+      "seed1": {
+       "fell": false,
+       "speed": 0.272
+      },
+      "seed2": {
+       "fell": false,
+       "speed": 0.268
+      },
+      "seed3": {
+       "fell": false,
+       "speed": 0.284
+      },
+      "seed4": {
+       "fell": false,
+       "speed": 0.284
+      },
+      "knee_x0.99": {
+       "fell": false,
+       "speed": 0.282
+      },
+      "knee_x1.01": {
+       "fell": false,
+       "speed": 0.28
+      },
+      "friction_x0.7": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "mass_+3pct": {
+       "fell": true,
+       "speed": 0.0
+      }
+     }
+    },
+    "eval": {
+     "fell": false,
+     "speed_steady_m_s": 0.2924,
+     "foot_roll": {
+      "strides": 3,
+      "heel_first": 3,
+      "foot_flat_pct": 13.2,
+      "heel_off_pct": 54.4,
+      "heel_off_strides": 3,
+      "toe_off_pct": 66.2,
+      "cycle_s": 0.68
+     },
+     "dorsiflexion": {
+      "stop_deg": 28.0,
+      "peak_dorsi_deg": 27.5,
+      "min_gap_to_stop_deg": 0.49,
+      "time_on_stop": 0.187,
+      "peak_plantar_deg": -13.4,
+      "toe_peak_dorsi_deg": 0.6
+     },
+     "impact": {
+      "touchdowns": 6,
+      "log_dt_ms": 10.0,
+      "peak_grf_bw": 0.305,
+      "peak_grf_bw_max": 0.365,
+      "loading_rate_bw_s": 9.7,
+      "knee_lr_peak_nm": 9.396,
+      "ankle_lr_peak_nm": 14.475
+     },
+     "cop_path": {
+      "x_strike": -25.55,
+      "x_toe_off": 42.33,
+      "y_toe_off": -6.88,
+      "y_range": 54.41,
+      "x_monotone": 0.63,
+      "units": "mm in the foot frame from the ankle (x forward, y + medial); x_monotone = share of samples with the CoP moving forward"
+     },
+     "heel_rise_chatter": 2.0,
+     "ankle_push_off_work_j_per_kg": 0.0107,
+     "saturation": {
+      "ankle_pitch": {
+       "torque": 0.024,
+       "range": 0.095,
+       "peak_over_stall": 1.25,
+       "peak_speed_over_noload": 0.87
+      },
+      "ankle_roll": {
+       "torque": 0.009,
+       "range": 0.0,
+       "peak_over_stall": 1.12,
+       "peak_speed_over_noload": 0.48
+      },
+      "elbow": {
+       "torque": 0.0,
+       "range": 0.002,
+       "peak_over_stall": 0.34,
+       "peak_speed_over_noload": 0.3
+      },
+      "forearm_roll": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.03,
+       "peak_speed_over_noload": 0.0
+      },
+      "head_yaw": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.05,
+       "peak_speed_over_noload": 0.01
+      },
+      "hip_pitch": {
+       "torque": 0.06,
+       "range": 0.009,
+       "peak_over_stall": 1.31,
+       "peak_speed_over_noload": 0.98
+      },
+      "hip_roll": {
+       "torque": 0.011,
+       "range": 0.0,
+       "peak_over_stall": 1.21,
+       "peak_speed_over_noload": 0.49
+      },
+      "hip_yaw": {
+       "torque": 0.005,
+       "range": 0.0,
+       "peak_over_stall": 1.18,
+       "peak_speed_over_noload": 0.48
+      },
+      "knee": {
+       "torque": 0.014,
+       "range": 0.008,
+       "peak_over_stall": 1.46,
+       "peak_speed_over_noload": 0.59
+      },
+      "neck_tilt": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.09,
+       "peak_speed_over_noload": 0.06
+      },
+      "shoulder_pitch": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.47,
+       "peak_speed_over_noload": 0.27
+      },
+      "shoulder_roll": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.22,
+       "peak_speed_over_noload": 0.09
+      },
+      "shoulder_yaw": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.03,
+       "peak_speed_over_noload": 0.02
+      },
+      "wrist_dev": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.22,
+       "peak_speed_over_noload": 0.05
+      },
+      "wrist_flex": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.47,
+       "peak_speed_over_noload": 0.12
+      }
+     },
+     "pelvis": {
+      "roll_range_deg": 8.43,
+      "yaw_range_deg": 9.55
+     },
+     "mass_kg": 13.245,
+     "margins": {
+      "walk_zmp_margin_p5_mm": 17.2139751795243,
+      "basic_turn": {
+       "fell": false,
+       "yaw_deg": 76.07136275158655,
+       "dur_s": 0.7739999999999999
+      },
+      "push_fwd_m_s": 0.12656249999999997,
+      "push_back_m_s": 0.084375
+     }
+    }
+   },
+   "flatob_prop": {
+    "search": {
+     "speed_m_s": 0.258,
+     "holds_3_seeds": true,
+     "seeds_speed": [
+      0.269,
+      0.261,
+      0.258
+     ],
+     "L": 0.075,
+     "t_ss": 0.261,
+     "t_ds": 0.082,
+     "kneeT": 1.5
+    },
+    "robust": {
+     "held": 3,
+     "of": 8,
+     "seeds_held": 3,
+     "runs": {
+      "seed1": {
+       "fell": false,
+       "speed": 0.261
+      },
+      "seed2": {
+       "fell": false,
+       "speed": 0.258
+      },
+      "seed3": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "seed4": {
+       "fell": false,
+       "speed": 0.253
+      },
+      "knee_x0.99": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "knee_x1.01": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "friction_x0.7": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "mass_+3pct": {
+       "fell": true,
+       "speed": 0.0
+      }
+     }
+    },
+    "eval": {
+     "fell": false,
+     "speed_steady_m_s": 0.2866,
+     "foot_roll": {
+      "strides": 3,
+      "heel_first": 2,
+      "foot_flat_pct": 4.5,
+      "heel_off_pct": 38.2,
+      "heel_off_strides": 1,
+      "toe_off_pct": 56.5,
+      "cycle_s": 0.68
+     },
+     "dorsiflexion": {
+      "stop_deg": 28.0,
+      "peak_dorsi_deg": 27.9,
+      "min_gap_to_stop_deg": 0.08,
+      "time_on_stop": 0.203,
+      "peak_plantar_deg": -15.1,
+      "toe_peak_dorsi_deg": 0.5
+     },
+     "impact": {
+      "touchdowns": 6,
+      "log_dt_ms": 10.0,
+      "peak_grf_bw": 1.801,
+      "peak_grf_bw_max": 2.077,
+      "loading_rate_bw_s": 152.9,
+      "knee_lr_peak_nm": 8.679,
+      "ankle_lr_peak_nm": 13.67
+     },
+     "cop_path": {
+      "x_strike": -16.28,
+      "x_toe_off": 33.85,
+      "y_toe_off": -29.09,
+      "y_range": 57.82,
+      "x_monotone": 0.51,
+      "units": "mm in the foot frame from the ankle (x forward, y + medial); x_monotone = share of samples with the CoP moving forward"
+     },
+     "heel_rise_chatter": 1.33,
+     "ankle_push_off_work_j_per_kg": 0.0059,
+     "saturation": {
+      "ankle_pitch": {
+       "torque": 0.024,
+       "range": 0.094,
+       "peak_over_stall": 1.25,
+       "peak_speed_over_noload": 0.88
+      },
+      "ankle_roll": {
+       "torque": 0.018,
+       "range": 0.0,
+       "peak_over_stall": 1.3,
+       "peak_speed_over_noload": 0.31
+      },
+      "elbow": {
+       "torque": 0.0,
+       "range": 0.002,
+       "peak_over_stall": 0.35,
+       "peak_speed_over_noload": 0.3
+      },
+      "forearm_roll": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.02,
+       "peak_speed_over_noload": 0.0
+      },
+      "head_yaw": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.05,
+       "peak_speed_over_noload": 0.01
+      },
+      "hip_pitch": {
+       "torque": 0.064,
+       "range": 0.0,
+       "peak_over_stall": 1.2,
+       "peak_speed_over_noload": 0.92
+      },
+      "hip_roll": {
+       "torque": 0.015,
+       "range": 0.0,
+       "peak_over_stall": 1.19,
+       "peak_speed_over_noload": 0.46
+      },
+      "hip_yaw": {
+       "torque": 0.007,
+       "range": 0.0,
+       "peak_over_stall": 1.14,
+       "peak_speed_over_noload": 0.42
+      },
+      "knee": {
+       "torque": 0.014,
+       "range": 0.0,
+       "peak_over_stall": 1.41,
+       "peak_speed_over_noload": 0.6
+      },
+      "neck_tilt": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.1,
+       "peak_speed_over_noload": 0.07
+      },
+      "shoulder_pitch": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.46,
+       "peak_speed_over_noload": 0.29
+      },
+      "shoulder_roll": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.15,
+       "peak_speed_over_noload": 0.08
+      },
+      "shoulder_yaw": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.02,
+       "peak_speed_over_noload": 0.01
+      },
+      "wrist_dev": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.14,
+       "peak_speed_over_noload": 0.04
+      },
+      "wrist_flex": {
+       "torque": 0.0,
+       "range": 0.0,
+       "peak_over_stall": 0.48,
+       "peak_speed_over_noload": 0.13
+      }
+     },
+     "pelvis": {
+      "roll_range_deg": 6.17,
+      "yaw_range_deg": 18.27
+     },
+     "mass_kg": 13.244,
+     "margins": {
+      "walk_zmp_margin_p5_mm": null,
+      "basic_turn": {
+       "fell": true,
+       "yaw_deg": 91.66730957133251,
+       "dur_s": 0.7739999999999999
+      },
+      "push_fwd_m_s": 0.12656249999999997,
+      "push_back_m_s": 0.0796875
+     }
+    }
+   }
+  }
+ }
+}

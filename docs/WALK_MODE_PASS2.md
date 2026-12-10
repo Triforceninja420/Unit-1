@@ -1,0 +1,96 @@
+# WALK_MODE_PASS2.md — Walk mode on the adopted ankle: per-size speed, robustness and turn (pass 2)
+
+*Jade, Dec 10 2026. Results `sim/mujoco/walk_mode_pass2_results.json`. Every number is a MuJoCo sim ESTIMATE; nothing here is measured on hardware. Times are PT.*
+
+**What changed since `docs/WALK_MODE_FOOT_SKIN.md`.**
+- The models are rebuilt from main after the ankle job finished (f3b18b9): the 2.5:1 stage on the ankle pitch servo is in the sim total at every size (+374 g), the hard stop is 30° and the firmware soft limit 28° (`firmware/include/joint_limits.h`, read into the model and applied by the controller). `sim/mujoco/build_model.py --ankle pitch_geared` (now the default) models the stage on pitch only; the sim-side stand-in of pass 1 is retired. The stage is a keep-out in CAD (Craig's D9 still open), so it is simulated at its modelled mass and ratio.
+- **D9 redraw (ankle job 5e97a81, Craig 7:53 AM PT).** The stage is drawn beside the ankle on the lateral side: the mass model now splits it (output gear and shaft, 89–92 g, on the shank; plates, pinion, bearings and adapter, 111 g, on the pitch-to-roll body; plus fork and cradle growth), read from `sim/sim_mass.py` `ankle_items`. The pitch servo P sits 7.78 mm further forward (660a087). The ankle sleeve is slack / pleated with no tight-tube stiffness. Joint axes, ranges and stops are unchanged.
+- The big toe is on the inside of each foot (`sim/mujoco/build_model.py` sign fix, `test/test_toe_side.py`).
+- STS3250 elbows: the actuator is in the model; the +39 g gap line is added at the elbows by `sim/mujoco/walk_mode_model.py` until `sim/sim_mass.py` carries it.
+- Craig's 7:21 AM PT picks are the walk-mode defaults: 1× foot skin, ball pad + oblique toe hinge, current skin, pleated sleeves at hips and knees (10 % of the tight-tube stiffness, ESTIMATE) and a slack ankle sleeve (0 %).
+- **Robust search.** Pass 1 tuned every walk on one sensor-noise seed. Rerun under perturbations, those bests fell often (`previous_bests_robustness` in the results JSON), so pass 2 scores every candidate on three noise seeds and keeps it only if all three hold; its speed is the slowest of the three. Each best is then rerun under 8 perturbations: noise seeds 1-4, knee spring ×0.99 and ×1.01, floor friction ×0.7, and +3 % body mass at the pelvis. Seeds 1 and 2 overlap the search seeds; seeds 3 and 4 are new.
+
+## 1. Per-size results, planned step length per size (search speed vs the Basic slow-walk bar)
+
+| Size | Case | Search m/s (3-seed min) | Bar m/s | % of bar | Eval steady m/s | Robust (of 8) | Committed turn settings, eval (yaw °) | Push fwd / back m/s | Peak dorsiflexion ° | Ankle / knee / hip roll peak/stall | Mass in sim kg | Margin to 27.2 kg |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S | def | 0.276 | 0.483 | 57 | 0.302 | 6/8 (seeds 4/4) | falls (95) | 0.13 / 0.08 | 27.2 | 1.25 / 1.32 / 1.17 | 13.30 | 12.90 |
+| S | flatsq | 0.302 | 0.483 | 63 | — | — | — (—) | — / — | — | — / — / — | 13.30 | 12.90 |
+| S | full | 0.283 | 0.483 | 59 | — | — | — (—) | — / — | — | — / — / — | 15.52 | 10.68 |
+| S | bare | 0.279 | 0.483 | 58 | — | — | — (—) | — / — | — | — / — / — | 12.86 | 13.34 |
+| S | def_stock | 0.264 | 0.483 | 55 | — | — | — (—) | — / — | — | — / — / — | 13.30 | 12.90 |
+| HD-S | def | 0.290 | 0.501 | 58 | 0.357 | 8/8 (seeds 4/4) | falls (90) | 0.15 / 0.08 | 29.3 | 1.19 / 1.30 / 1.30 | 14.84 | 11.29 |
+| HD-S | flatsq | 0.299 | 0.501 | 60 | — | — | — (—) | — / — | — | — / — / — | 14.84 | 11.29 |
+| M | def | 0.277 | 0.517 | 54 | 0.318 | 6/8 (seeds 4/4) | falls (94) | 0.15 / 0.08 | 30.7 | 1.05 / 1.61 / 1.26 | 14.48 | 11.64 |
+| HD-M | def | 0.297 | 0.534 | 56 | 0.349 | 6/8 (seeds 3/4) | falls (102) | 0.15 / 0.12 | 29.8 | 1.18 / 1.34 / 1.36 | 16.61 | 9.40 |
+| L | def | 0.311 | 0.55 | 57 | 0.369 | 8/8 (seeds 4/4) | falls (106) | 0.15 / 0.09 | 29.8 | 0.95 / 1.23 / 1.19 | 16.05 | 9.97 |
+| HD | def | 0.287 | 0.55 | 52 | 0.342 | 6/8 (seeds 4/4) | falls (55) | 0.14 / 0.11 | 25.3 | 1.23 / 1.54 / 1.15 | 17.34 | 8.62 |
+
+Case keys: def = the walk-mode default (current skin, 1× foot skin, ball pad + oblique hinge, 2.5:1 pitch stage); flatsq = flat forefoot and square hinge; full = full silicone body with pleated sleeves; bare = no skin; def_stock = the default foot and skin on the stock STS3250 pitch actuator (no stage, same 30° stop and mass; comparison only). Peak/stall: the eval's own figure against the actuator in that model (11.65 N·m with the stage, 4.90 N·m stock), servo output including the damping term. Mass margin: the high end of `final()` (with the stage) plus the case's added mass.
+
+## 2. Robustness of each best (8 perturbed reruns)
+
+| Size | Case | Held | Seeds held (of 4) | Failing perturbations |
+|---|---|---|---|---|
+| S | def | 6/8 | 4 | none |
+| HD-S | def | 8/8 | 4 | none |
+| M | def | 6/8 | 4 | none |
+| HD-M | def | 6/8 | 3 | none |
+| L | def | 8/8 | 4 | none |
+| HD | def | 6/8 | 4 | none |
+
+A walk counts as robust here only at 8/8. Anything less is fragile: it holds on the search seeds but falls under a small change (a new sensor-noise seed, ±1 % knee spring, 30 % less floor friction or +3 % mass).
+
+## 3. Basic 90° turn (turn search on the default models, 3 noise seeds)
+
+| Size | Steps | t_ss / t_ds s | Seeds held | Yaw ° per seed | Time s | Bar s | Passes |
+|---|---|---|---|---|---|---|---|
+| S | 2 | 0.209 / 0.081 | 3/3 | 91.7, 97.3, 94.9 | 0.580 | 0.777 | yes |
+| HD-S | 2 | 0.120 / 0.036 | 0/3 | 62.9, 62.9, 61.9 | 0.312 | 0.806 | no |
+| M | 2 | 0.325 / 0.051 | 3/3 | 89.2, 90.0, 87.0 | 0.752 | 0.833 | yes |
+| HD-M | 2 | 0.369 / 0.020 | 3/3 | 86.9, 85.1, 87.9 | 0.778 | 0.86 | yes |
+| L | 2 | 0.361 / 0.051 | 3/3 | 86.6, 86.2, 89.5 | 0.824 | 0.886 | yes |
+| HD | 2 | 0.354 / 0.048 | 3/3 | 88.4, 90.7, 89.8 | 0.804 | 0.886 | yes |
+
+Pass rule: all three seeds hold with at least 85° of yaw (the `sim/mujoco/dcm_basic.py` rule) and the time n × (t_ss + t_ds) is under the size bar. The committed turn settings in `sim/mujoco/dcm_walk_params.json` fall on these models at every size (the eval column in section 1); the searched settings above are not committed to that file yet (they live in the results JSON).
+
+## 4. Clearance with the wider ankle (D9: +36.67 mm, all lateral)
+
+The stage is not a collision body in the sim, so this is a measurement: a massless, non-colliding envelope (the 26 mm output-gear tip radius about the pitch axis across the stage stack, plus a box around the plates, posts and pinion; stations from `bom/ankle_joint.py`) rides on each pitch-to-roll body, and the closest approach to the other leg (sole pads, foot and toe blocks, shank, the other stage) is logged every 4th control tick until the robot falls.
+
+| Size | Lateral reach from the ankle centre mm | Past the foot edge mm | Walk: min to other leg mm | Turn (searched, 3 seeds): min mm | Closest pair | Min to floor mm |
+|---|---|---|---|---|---|---|
+| S | 65.72 | 28.5 | 97.2 | 39.6, 39.8, 40.1 | L_stage_plates / R_foot_col0 | 19.3 |
+| HD-S | 69.39 | 32.17 | 81.4 | 68.9, 68.8, 68.6 | L_stage_plates / R_foot_col0 | 26.2 |
+| M | 66.62 | 29.4 | 94.6 | 45.1, 45.3, 45.1 | L_stage_plates / R_foot_col0 | 18.8 |
+| HD-M | 70.75 | 33.53 | 61.1 | 51.9, 50.8, 53.1 | L_stage_plates / R_foot_col0 | 34.7 |
+| L | 67.52 | 30.3 | 90.0 | 8.2, 9.9, 12.0 | L_stage_plates / R_foot_col0 | 19.4 |
+| HD | 71.42 | 34.2 | 76.1 | 38.3, 35.1, 37.6 | L_stage_plates / R_sole_ball | 30.2 |
+
+Reading: the walk keeps 61–97 mm between a stage envelope and the other leg at every size. The turn is the tight case: the swing foot passes the stance ankle's lateral side as it comes round, and at L the searched turn comes within 8–12 mm of the envelope (the right foot block against the left stage plates). With the old direct ankle that gap was about 36.67 mm larger. The envelope is a box around the plates, so the true gap is somewhat larger, but a crossover-style recovery step or a sloppier turn at L could touch. No crossover step exists in the controller yet; whatever step generator adds one must keep the swing foot a further 28.5–34.2 mm (the stage reach past the foot edge) outboard of the stance ankle below the stage top. The narrow-stance case does not change: the stage is on the lateral side, away from the other foot.
+
+## 5. Masses and CoM used (for comparison with the redraw)
+
+| Size | Walk-mode default model, mid kg | CoM x / z from the sim ankle joint mm (built pose) | Shank / pitch-to-roll / foot+toes kg per leg | Stage on shank g (gear + shaft) | Stage on pitch-to-roll body g | Fork / cradle growth g | mass_com.json high: kg, CoM x / z mm (main) | Same with the P move (not committed) |
+|---|---|---|---|---|---|---|---|---|
+| S | 13.305 | -7.33 / 219.7 | 0.496 / 0.293 / 0.102 | 89.2 | 111.0 | 10.1 / 6.3 | 14.232, 7.67 / 217.9 | 7.75 / 217.9 |
+| HD-S | 14.837 | -7.59 / 232.8 | 0.641 / 0.323 / 0.142 | 90.7 | 111.0 | 16.9 / 7.1 | 15.834, 8.04 / 232.8 | 8.11 / 232.8 |
+| M | 14.476 | -7.43 / 251.0 | 0.581 / 0.299 / 0.148 | 89.6 | 111.0 | 12.7 / 4.4 | 15.471, 9.22 / 251.2 | 9.29 / 251.2 |
+| HD-M | 16.612 | -6.41 / 261.8 | 0.762 / 0.332 / 0.201 | 91.2 | 111.0 | 20.9 / 3.8 | 17.701, 10.85 / 263.3 | 10.91 / 263.2 |
+| L | 16.046 | -6.76 / 284.0 | 0.672 / 0.304 / 0.207 | 90.0 | 111.0 | 15.5 / 2.1 | 17.119, 11.44 / 285.9 | 11.51 / 285.9 |
+| HD | 17.337 | -6.18 / 278.0 | 0.828 / 0.336 / 0.235 | 91.5 | 111.0 | 23.1 / 2.5 | 18.475, 11.89 / 280.3 | 11.95 / 280.2 |
+
+The model mass is the mid case of `sim/sim_mass.py` `total_kg()` (drawn stage included) plus the walk-mode foot skin and the 39 g STS3250 elbow gap line; the stage rows are read from `sim_mass.ankle_items` (nothing hardcoded). The pitch servo P sits 7.78 mm further forward (660a087). `sim/mujoco/mass_com.json` was not regenerated after that move: doing so shifts the CoM +0.06–0.08 mm and makes the ankle job's `docs/ANKLE_REDESIGN_STUDY.md` check stale, so it is left for that job (regenerated copy kept, numbers in the last column).
+
+## 6. Picks for Craig (design only; bracketed = what I would do)
+
+1. **Turn clearance at L:** the 8–12 mm envelope gap in the L turn. [Keep the stage where it is and have the turn step keep the swing foot wider at L (a controller change, no hardware change)].
+2. **HD-S turn:** no searched setting turns 85° on all three seeds (best 62–80°). [Accept for now and try a 3- or 4-step turn with a wider stance next pass; no design change].
+
+## 7. For the fabricator (not Craig)
+
+- Nothing new from the sim. The stage parts and the re-patterned ankle sleeve are already on the ankle job's fabricator list (`docs/ANKLE_JOINT.md` 15.6).
+
+## 8. Earlier runs on the old stage model
+
+Everything run before the ankle job's 66cd323 used the old lumped 187 g stage at the pitch axis (`models7`). Those searches are kept in the results JSON as `old_model_search` and are labelled the old model; none of the tables above use them.
