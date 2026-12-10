@@ -55,8 +55,9 @@ def test_options_and_the_pick():
 
 def test_s_com_cases():
     c = C.com_options()
-    assert -4.0 < c["sym"] < -3.8 and -1.3 < c["fix"] < -1.1 and 1.5 < c["torso_d"] < 2.5
+    assert -4.0 < c["sym"] < -3.8 and -1.3 < c["fix0"] < -1.1 and 1.5 < c["torso_d"] < 2.5      # the earlier cases, before the layout move
     assert 6.0 < c["need"] < 9.0
+    assert c["fwd"] == 7.5 and abs(c["fix"]) < 0.1                                                  # Craig 3:27 AM PT: S CoM at 0 over the ankle axis with the 7.5 mm layout shift
 
 
 def test_dock_pod_x_is_one_source_of_truth():
@@ -87,3 +88,14 @@ def test_bookkeeping():
     e = d[i:]
     for frag in ("Jade's calls for Craig's review", "Needs Craig's OK", "For the fabricator", "116.0", "-1.2".replace("-", "−"), "138.0"):
         assert frag in e, frag
+
+
+def test_rigid_s_pod_move_does_not_fit_so_the_layout_carries_it():
+    """Craig 3:27 AM PT: the pod envelope stays at the bay back wall (a rigid 7.5 mm move would cut into the converter decks 2 mm behind the 2.0 mm wall,
+    the 116.3 mm pod face is wider than the 112.3 mm shell interior, and the 16.9 mm hip-extension clearance would fall to about 9.4 mm)."""
+    r0 = C.rows()[0]
+    inner_w = r0["g"]["W"] - 2 * C.T.WALL_MM * r0["g"]["k"]
+    assert r0["W"] > inner_w + 1.0 and abs(C.PD.pod_fwd("S") - 7.5) < 1e-9
+    assert C.PD.pod_fwd("S") > 2.0 * r0["g"]["k"] + 2.0                       # more than the wall plus the free gap behind it
+    assert 16.9 - C.PD.pod_fwd("S") < 10.0
+    assert abs(C.DS.geometry("S")["pod_x"] - 138.0) < 0.05                    # the dock POD_X is unchanged
