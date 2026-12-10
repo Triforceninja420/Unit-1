@@ -645,3 +645,8 @@ HD-S pack build: cell holder or bracket for 8 cells (2 rows of 4, about 89 × 46
 ### Open items
 
 The ankle CAD must provide the 73 × 55 × 66.6 mm stage space (the ankle is not drawn); sim step 3 (one-leg, walking, push, toe offload) with the stage numbers; the knee swing re-run for +0.37 kg per leg; HD-M's step-2 run (HD-M is not in `VARIANTS`); the integration changes listed in `docs/SIZE_LADDER_PROPOSAL.md` section 11.1 when HD-S is added.
+
+### Note, 11:37 PM PT: pack voltage to be revisited for 6S
+
+Craig approved the CubeMars AK45-10 knees, which need a 6S battery, pending a study. The HD-S 4S2P pick above stays as briefed, but its voltage is provisional: a 6S option from the P50B cells (6S2P, 12 cells, about 449 cm³ and a core set near 166 mm by scaling, ESTIMATE) is TBD and probably does not fit the 139.1 mm HD-S torso. No further 4S-specific optimization (`docs/SIZE_LADDER_PROPOSAL.md` section 11.1).
+
