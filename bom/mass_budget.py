@@ -36,7 +36,7 @@ ELEC = [
     ("Pololu D36V28F5 logic converter (3.3 g)", 3.3, 3.3),
     ("PN Labs Protect OVP modules x6 (28 g, vendor page)", 168, 168),
     ("Gigavac GV200MAB-1 contactor (380 g, Sensata datasheet)", 380, 380),
-    ("Blue Sea 5028 blade fuse blocks x5 (0.19 kg each, vendor spec)", 950, 950),
+    ("Blue Sea 5028 blade fuse blocks x5 (0.19 kg each, vendor spec; removed from the robot by the rear pod, Craig 11:56 PM PT: see POD)", 950, 950),
     ("Enepaq TinyBMS s516 150 A (97 g, Enepaq datasheet; replaces the 375 g DALY, Craig 11:11 PM PT)", 97, 97),
     ("TinyBMS current sensor LEM DHAB S/133 (82 g, LEM datasheet)", 82, 82),
     ("Main-feed current sensor, contactor coil driver and BMS cable kit (guess, parts TBD)", 40, 120),
@@ -45,6 +45,18 @@ ELEC = [
     ("Bus bars (guess)", 100, 250),
     ("Ring terminals, lugs, heat shrink (guess)", 60, 150),
 ]
+BLOCKS_5028_G = 950                                      # five Blue Sea 5028 blocks, removed from the totals (Craig 11:56 PM PT)
+# Rear electronics pod (Craig 2026-12-09 11:56 PM PT, needs-OK 1a): contactor, fuse distribution and backup bank leave the body.
+# Estimates unless marked. The GV200 main contactor (380 g, in ELEC) moves from the body into the pod; its mass is unchanged.
+POD = [
+    ("Rear pod: custom fuse/distribution PCB, two boards, with 30 Keystone 3568 holders and studs (estimate 231 g; replaces the five Blue Sea 5028 blocks, 950 g)", 231, 231),
+    ("Rear pod: TE EV100AAANA group contactors x2 (130 g each, TE datasheet; controlled stop)", 260, 260),
+    ("Rear pod: backup bank, 375 cm3 envelope, one 7S string of Maxwell BCAP0350 cells 0.42 kg (GAIT_GAP_PROPOSAL 14.8); chemistry TBD, must fit 375 cm3 or less (estimate)", 420, 420),
+    ("Rear pod: pod shell (estimate 150-300 g, resin/skin class; part not designed)", 150, 300),
+    ("Rear pod: controlled-stop electronics (comparator, watchdog, ideal diode, bank fuse, discharge resistors, indicator; GUESS)", 100, 300),
+]
+
+
 BATTERY = {"S": (490, 490), "M": (490, 490), "L": (900, 900), "HD": (900, 900)}   # S, M Turnigy Rapid 5000 4S 490 g; L and HD Nexus 4S3P P50B 900 g (L was the Panther 624 g while the cap was 15 kg)
 NEXUS_G = 900
 PANTHER_G = 624                                          # Turnigy Graphene Panther 6000 4S (HobbyKing global page)
@@ -55,6 +67,10 @@ PUBLISHED = {"S": (8.55, 10.21), "M": (9.53, 11.44), "L": (10.75, 12.94), "HD": 
 
 DALY_G = 375                                             # DALY R24TM-200A (manual), replaced at 11:11 PM PT 2026-12-09
 ELEC_BMS_ROWS = 3                                        # the three rows above that replace the DALY line
+
+
+def pod_total():
+    return sum(x[1] for x in POD), sum(x[2] for x in POD)
 
 
 def elec_total(bms_new=True):
@@ -77,7 +93,7 @@ def _key(d, start):
     return d[ks[0]]
 
 
-def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_factor=1.0, thumb=False, bms_new=True):
+def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_factor=1.0, thumb=False, bms_new=True, pod=True):
     """Total (low, high) in kg after the chosen corrections, built on the sim/variants.py lines."""
     ls, d = _lines(name, skin)
     s = V.VARIANTS[name]["s"]
@@ -97,6 +113,10 @@ def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_fa
     el = _key(d, "Converters, fuses")
     if elec:
         el[1], el[2] = elec_total(bms_new)
+        if pod:
+            pl, ph = pod_total()
+            el[1] += pl - BLOCKS_5028_G
+            el[2] += ph - BLOCKS_5028_G
     else:                                # the published method: guess line plus 2 converters (30 g) and 2 cut-offs (56 g)
         el[1], el[2] = 300 + 86, 600 + 86
     bt = _key(d, "Battery cells")
@@ -131,13 +151,14 @@ def ladder(name):
     """Steps from the published figure to the final one: (label, (low kg, high kg))."""
     return [
         ("Published section 12 (reproduced from its own stated deltas)", published_method(name)),
-        ("1. copper scaled by s (the publication subtracted an unscaled 818 g)", stage(name, hip=False, elec=False, battery=False, devkit=False, thumb=False)),
-        ("2. + hip blocks at 140.58 cm3 (+48.03 g)", stage(name, hip=True, elec=False, battery=False, devkit=False, thumb=False)),
-        ("3. bottom-up electrical hardware replaces the 300-600 g guess", stage(name, hip=True, elec=True, battery=False, devkit=False, thumb=False, bms_new=False)),
-        ("4. selected pack (S, M Rapid 490 g; L, HD Nexus 900 g)", stage(name, devkit=False, thumb=False, bms_new=False)),
-        ("5. Orin dev kit 175 g instead of the 28 g module (M, L, HD)", stage(name, thumb=False, bms_new=False)),
-        ("6. + thumb opposition, 2 x STS3032 at 20 g (+40 g)", stage(name, thumb=True, bms_new=False)),
-        ("7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g = final", stage(name, thumb=True)),
+        ("1. copper scaled by s (the publication subtracted an unscaled 818 g)", stage(name, hip=False, elec=False, battery=False, devkit=False, thumb=False, pod=False)),
+        ("2. + hip blocks at 140.58 cm3 (+48.03 g)", stage(name, hip=True, elec=False, battery=False, devkit=False, thumb=False, pod=False)),
+        ("3. bottom-up electrical hardware replaces the 300-600 g guess", stage(name, hip=True, elec=True, battery=False, devkit=False, thumb=False, bms_new=False, pod=False)),
+        ("4. selected pack (S, M Rapid 490 g; L, HD Nexus 900 g)", stage(name, devkit=False, thumb=False, bms_new=False, pod=False)),
+        ("5. Orin dev kit 175 g instead of the 28 g module (M, L, HD)", stage(name, thumb=False, bms_new=False, pod=False)),
+        ("6. + thumb opposition, 2 x STS3032 at 20 g (+40 g)", stage(name, thumb=True, bms_new=False, pod=False)),
+        ("7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g ", stage(name, thumb=True, pod=False)),
+        ("8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates = final", stage(name, thumb=True)),
     ]
 
 
@@ -182,6 +203,11 @@ def render_block():
     lines += ["", "**Electrical hardware, bottom-up (g, same at every size): %.0f to %.0f**" % (lo, hi), "",
               "| Item | Low | High |", "| :--- | :--- | :--- |"]
     for t, a, b in ELEC:
+        lines.append("| %s | %g | %g |" % (t, a, b))
+    pl, ph = pod_total()
+    lines += ["", "**Rear electronics pod, estimate (g, same at every size; Craig 11:56 PM PT, needs-OK 1a): %.0f to %.0f, less the five Blue Sea 5028 blocks it replaces (950 g) = net %+.0f to %+.0f g**" % (pl, ph, pl - BLOCKS_5028_G, ph - BLOCKS_5028_G), "",
+              "| Item | Low | High |", "| :--- | :--- | :--- |"]
+    for t, a, b in POD:
         lines.append("| %s | %g | %g |" % (t, a, b))
     lines += ["", "**Mass-trim options not applied, saving at HD (g, low to high; not needed under the 27.2 kg cap)**", "",
               "| Option | Saving |", "| :--- | :--- |"]
