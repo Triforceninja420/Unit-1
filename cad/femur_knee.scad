@@ -36,15 +36,15 @@ clevis_len      = 50.0;
 // speedymetals.com/p-4464-516-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx; also
 // U.S. Plastic Corp item 32948, ASTM A269/A213). Replaces the 5.15 x 4.39 mm hypodermic tube
 // (6 RW, the largest size on the New England Small Tube metric chart), which reaches about
-// 690 MPa at the cross-hole under the new load (252 N, estimate below). The pin is glued in the two
+// 707 MPa at the cross-hole under the new load (259 N, estimate below). The pin is glued in the two
 // clevis arms (pin_fit_fix); the tibia (not drawn) turns on it. A diametral cross-hole at
 // mid-length lines up with the 7 mm neutral-axis wire tunnel so leg wiring crosses the knee
 // through the pin. Wire: Alpha Wire 2840/7 32 AWG PTFE, OD 0.559 mm; conductor count TBD,
 // cross-hole sized for up to about 12 (packing estimate 2.25 mm).
-// Strength estimate (hand beam estimate, not a test): 252 N along the bone axis (3 x weight of
-// 8.55 kg, the high estimate of the skin-on total in docs/SYSTEMS_SPEC.md; the factor 3 is an
-// assumption) on a 27 mm span gives about 72 MPa at the cross-hole. Yield of 304 tube is
-// about 34,000 psi = 234 MPa (Metals Depot, 304 round tube listing), a 3.3x margin. pin_fit_fix = 0.05 mm
+// Strength estimate (hand beam estimate, not a test): 259 N along the bone axis (3 x weight of
+// 8.79 kg, the high estimate of the skin-on total in docs/SYSTEMS_SPEC.md; the factor 3 is an
+// assumption) on a 27 mm span gives about 74 MPa at the cross-hole. Yield of 304 tube is
+// about 34,000 psi = 234 MPa (Metals Depot, 304 round tube listing), a 3.2x margin. pin_fit_fix = 0.05 mm
 // is an assumption to tune on a test print.
 pin_od          = 7.9375;
 pin_id          = 4.6355;

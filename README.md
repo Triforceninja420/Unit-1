@@ -15,7 +15,7 @@ Modular high-torque humanoid endoskeleton meant to sit inside a flexible elastom
 | Parameter | Specification | Notes |
 | :--- | :--- | :--- |
 | Height | 450–600 mm | 1/3 to 1/4 scale. CAD / firmware use 110 mm links |
-| Mass limit | **≤ 15 kg (about 33.1 lb)** (Craig, 2026-12-09, t320u; was 3.5 kg earlier the same day, before that 1.2–1.8 kg) | A cap, not an estimate. Frame and servos alone are estimated at 4.45–4.90 kg and the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, magnets, harness, converters, skin) at 6.63–8.55 kg (`docs/SCALE.md`, `docs/SYSTEMS_SPEC.md`); all of those count toward the limit |
+| Mass limit | **≤ 15 kg (about 33.1 lb)** (Craig, 2026-12-09, t320u; was 3.5 kg earlier the same day, before that 1.2–1.8 kg) | A cap, not an estimate. Frame and servos alone are estimated at 4.45–4.90 kg and the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, magnets, harness, converters, skin) at 6.87–8.79 kg (`docs/SCALE.md`, `docs/SYSTEMS_SPEC.md`); all of those count toward the limit |
 | Lower body | 22 DoF = 12 legs (6 × 2) + 10 toes (5 × 2) | Leg IDs 1–12. 5 toes per foot (big toe + 4), one pivot each, tendon drive from shin-mounted servos |
 | Hands | 30 DoF = 2 × (4 fingers × 3 + thumb × 3) | Fingers MCP/PIP/DIP, thumb CMC/MCP/IP. One actuator per joint. Servos in a torso pack, tendons in Bowden sheaths |
 | Arms | 14 DoF = 2 × (3 shoulder + 1 elbow + 1 forearm roll + 2 wrist) | Locked 2026-12-09. Shoulders DYNAMIXEL (pitch and roll MX-64, yaw XL430, 12 V; Craig-decided tier, split PROPOSED), elbow STS3215, forearm roll and wrist STS3032 |

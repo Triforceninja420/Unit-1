@@ -29,3 +29,18 @@ def test_mass_budget_fits_limit():
     row = [l for l in spec.splitlines() if l.startswith("| **Total**")][0]
     nums = [float(x.replace(",", "")) for x in re.findall(r"\*\*([\d,]+)\*\*", row)]
     assert len(nums) == 2 and nums[0] < nums[1] < 15000
+
+
+def test_systems_spec_has_craigs_nine_sections():
+    spec = read("docs/SYSTEMS_SPEC.md")
+    for head in ["## 1. Charging dock", "## 2. Thermal", "## 3. Skin mount", "## 4. Eyeballs", "## 5. Battery",
+                 "## 6. Brain", "## 7. Jaw / lip-sync", "## 8. Emergency stop", "## 9. Voice"]:
+        assert head in spec, head
+    for phrase in ["IR beacon", "Battery at X percent. Returning to dock.", "Charging complete. Standing by.",
+                   "thermal paste", "carbon fiber", "steel discs", "hemispheres", "iris", "pupil", "beat",
+                   "TRAVEL", "failover", "companion app", "syllables", "Chest-cavity speaker array",
+                   "printable dock design", "independent of firmware"]:
+        assert phrase in spec, phrase
+    conflicts = spec[spec.index("## 14. Conflicts"):]
+    for item in "abcdefg":
+        assert f"\n| {item} |" in conflicts, item

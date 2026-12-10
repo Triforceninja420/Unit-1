@@ -10,14 +10,14 @@ This tree builds **one** robot. Firmware, CAD numbers, and the README table must
 | :--- | :--- |
 | Class | 1/3–1/4 scale articulated endoskeleton |
 | Height | 450–600 mm |
-| Mass limit | **≤ 15 kg (about 33.1 lb)**. Craig, 2026-12-09, t320u (was 3.5 kg set earlier the same day, t310u; before that 1.2–1.8 kg). A cap, not an estimate. Frame and servos alone are estimated at 4.45–4.90 kg; the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is 6.63–8.55 kg, which leaves 6.45–8.37 kg of headroom (see Mass and `SYSTEMS_SPEC.md`) |
+| Mass limit | **≤ 15 kg (about 33.1 lb)**. Craig, 2026-12-09, t320u (was 3.5 kg set earlier the same day, t310u; before that 1.2–1.8 kg). A cap, not an estimate. Frame and servos alone are estimated at 4.45–4.90 kg; the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is 6.87–8.79 kg, which leaves 6.21–8.13 kg of headroom (see Mass and `SYSTEMS_SPEC.md`) |
 | Leg links | L1 = L2 = 110 mm (`EndoskeletonConfig`) |
 | Stance IK target | x = −15 mm, y = −200 mm |
 | DoF this loop | **66** frame DoF = 12 legs + 10 toes + 30 fingers + 14 arms (7 per arm, locked 2026-12-09); head yaw makes 67. Arithmetic below |
 | Extremities | 5 articulated toes per foot (big toe + 4); thumb + 4 fingers per hand. Fingers MCP/PIP/DIP, thumb CMC/MCP/IP. One actuator per joint. Toes and fingers tendon-driven; extremity servo Feetech STS3032; hips, shoulders and knees are DYNAMIXEL (below). Finger servos sit in a torso pack and drive through Bowden sheaths |
-| Servo rails | Two (Craig-decided, t319u), each fused, each cut by the hardware E-stop enable: 12 V class (DYNAMIXEL MX-64 and XL430 on hips, shoulders and knees; ST-3215-C018 ankles) and 6 V (STS3032 extremities, forearm roll, wrists, head; STS3215 elbows). Battery 4S or larger. Details: `SYSTEMS_SPEC.md` |
+| Servo rails | Two (Craig-decided, t319u), each fused, each downstream of the hardware kill switch, which cuts all power independent of firmware and all three controller lines (`SYSTEMS_SPEC.md` section 8): 12 V class (DYNAMIXEL MX-64 and XL430 on hips, shoulders and knees; ST-3215-C018 ankles) and 6 V (STS3032 extremities, forearm roll, wrists, head; STS3215 elbows). Battery 4S or larger. Details: `SYSTEMS_SPEC.md` |
 | Walk claim | None. Open-loop stand + PD trim only |
-| Skin | **Skin-on is the fully operational condition** (Craig-decided, t319u). Removable elastomer skin, PROPOSED 3 mm body / 5 mm load patches, estimated 444–789 g (`SYSTEMS_SPEC.md` section 7). Not a walk or stand claim. The frame still has to pass bare (clearance requirement below) |
+| Skin | **Skin-on is the fully operational condition** (Craig-decided, t319u). Removable elastomer skin, PROPOSED 3 mm body / 5 mm load patches, estimated 444–789 g (`SYSTEMS_SPEC.md` section 13). Not a walk or stand claim. The frame still has to pass bare (clearance requirement below) |
 | Aesthetic | Bare exposed-frame endoskeleton (T-800-style brief). Style reference only: original geometry, no film-accurate replica, no official marks (`LOCKS.md` frozen item 6) |
 
 If you change L1/L2, change the stance target and this table in the same commit.
@@ -117,7 +117,7 @@ The Feetech STS3250 proposed earlier for shoulders and knees is **dropped** (no 
 
 - **Per joint (PROPOSED, conservative):** MX-64 on hip pitch, hip roll, shoulder pitch, shoulder roll and the knees (10 units); XL430 on hip yaw and shoulder yaw (4 units). **Flag:** the XL430 is *weaker* than the STS3250 (15.3 vs 50 kg·cm stall) and the STS3215 (19.5 kg·cm at 7.4 V), so Craig's XL430-over-Feetech torque premise does not hold; only the MX-64 is an upgrade. Where torque is needed the MX-64 is used.
 - **Drawn pockets (`cad/`, all render with `openscad --hardwarnings`):** `femur_knee.scad` carries an MX-64 pocket (41.2 × 62.1 mm, 18 mm deep, body 41 mm deep standing proud); `dxl_servos.scad` holds the envelope data; `hip_block.scad` (XL430 + 2 × MX-64) and `shoulder_block.scad` (2 × MX-64 + XL430) are 123.9 × 68.1 × 44.5 mm, 113.79 cm³ each (136.5 g at 1.20 g/cm³). Not drawn: axles, horns, links, interface to pelvis and torso. The MX-64 mounting-hole pattern is **not verified** (the ROBOTIS drawing PDFs downloaded empty); XL430 pattern from a third-party summary of the ROBOTIS drawing. Bodies are retained by envelope plus a cover plate (screws **TBD**).
-- **Flag (proportion):** a 124 mm block is wider than the human hip width (0.191 H, 86–115 mm at 450–600 mm) and the shoulder width 0.259 H (117–155 mm); two do not sit side by side at the hips. Layout is a Phase 4 item (`SYSTEMS_SPEC.md` conflict j).
+- **Flag (proportion):** a 124 mm block is wider than the human hip width (0.191 H, 86–115 mm at 450–600 mm) and the shoulder width 0.259 H (117–155 mm); two do not sit side by side at the hips. Layout is a Phase 4 item (`SYSTEMS_SPEC.md` section 14, item k).
 - **Flag (femur):** the femur bar goes from 31 × 22 mm to 48 × 22 mm for the MX-64 pocket; the clevis section stays 31 mm wide so the pin span is still 27 mm. Femur volume 40.53 → 47.68 cm³.
 - ST-3215-C018 (ankles, 12 V): 12 V rated, 4–14 V input (wiki 9–12.6 V, flagged), 900 mA rated, stall about 30 kg·cm / 2.7 A, 55 g, PA + GF plastic case, copper gears ([spec](https://www.feetech.cn/Data/feetechrc/upload/file/20260622/6391772519923113075854851.pdf)). Gear material differs between sources.
 
@@ -170,9 +170,9 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 | 12 V | 12 V class, worst case ≤ 12.0 V (setpoint PROPOSED 11.5 V) | DYNAMIXEL: 10 MX-64 (hip pitch/roll, shoulder pitch/roll, knees) + 4 XL430 (hip/shoulder yaw); Feetech ST-3215-C018 ×4 ankles | 18 | MX-64 10–14.8 V; XL430 6.5–12.0 V; C018 12 V rated |
 | 6 V | regulated 6.0 V | Feetech STS3032: 10 toes, 30 fingers, 2 × 3 forearm roll + wrist, 1 head; STS3215 ×2 elbows | 49 | STS3032 4.8–6 V (product page) / 4–7.4 V (spec); STS3215 6–7.4 V |
 
-- The earlier 6.0–7.4 V "main" rail is removed (Craig-decided). Hips, ankles and elbows are placed per joint in `SYSTEMS_SPEC.md` section 2.
-- Both rails are fused and cut by the **same hardware E-stop enable** (`LOCKS.md` frozen item 5). Common ground. Fuse and wire sizes, from the sourced stall currents, are in `SYSTEMS_SPEC.md` section 4.
-- 12 V source: a buck converter from a 4S (or larger) pack; a 3S pack (12.6 V maximum) cannot hold 12 V (`SYSTEMS_SPEC.md` section 3).
+- The earlier 6.0–7.4 V "main" rail is removed (Craig-decided). Hips, ankles and elbows are placed per joint in `SYSTEMS_SPEC.md` section 10.
+- Both rails are fused and downstream of the **hardware kill switch on the battery main feed**, which cuts all power independent of firmware and all three controller lines (Craig's spec item 8; meets `LOCKS.md` frozen item 5). Common ground. Fuse and wire sizes, from the sourced stall currents, are in `SYSTEMS_SPEC.md` section 11.
+- 12 V source: a buck converter from a 4S (or larger) pack; a 3S pack (12.6 V maximum) cannot hold 12 V (`SYSTEMS_SPEC.md` section 5).
 - The firmware sets no voltage (`config.h` has none). Earlier wrong figures, fixed: `README.md` / `pinout.md` 7.4–12 V and `DESIGN.md` 6–8.4 V.
 - **Flag:** `FRAME.md` (archived 160 cm coupon) has a locked "Bus | 6–8.4 V servo rail and/or 12 V" row. Not changed; coupon text.
 
@@ -182,16 +182,16 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 | :--- | :--- | :--- |
 | Standby / idle | 1.21 A Dynamixel (100 / 52 mA each); C018 idle TBD | 0.29 A (6 mA each) |
 | All moving, no load | TBD for Dynamixel (not in the e-Manual extract); C018 TBD | 7.35 A (150 mA each) |
-| All stalled | **57.4 A** (41.0 + 5.6 + 10.8) | 61.4 A (47 × 1.2 + 2 × 2.5); 66.2 A with eye/jaw |
+| All stalled | **57.4 A** (41.0 + 5.6 + 10.8) | 61.4 A (47 × 1.2 + 2 × 2.5); 67.5 A with the face servos (2 eyes + jaw STS3032, neck tilt STS3215) |
 
 - Servo count 14 + 4 + 2 + 47 = 67 (frame). Sources: ROBOTIS e-Manuals (stall currents), Feetech specs linked above.
 - Real draw depends on how many joints move at once; measure it.
 - **Gate:** `LOCKS.md` gate 6 says one new actuator class at a time until fuse / stall A is on the card. Dynamixel is a new class. Bring-up order (PROPOSED): STS3215 / C018 legs, STS3032 extremities, XL430, then MX-64. Each waits for the previous class's fuse and stall current on the card.
-- Battery, harness gauge and E-stop current: `SYSTEMS_SPEC.md` sections 3–4. All-stalled battery current bound 91.8 A (102 A at an assumed 90 % converter efficiency); main feed 2 AWG, fuse 100 A.
+- Battery, harness gauge and E-stop current: `SYSTEMS_SPEC.md` sections 5 and 11. All-stalled battery current bound 92.4 A (102.7 A at an assumed 90 % converter efficiency, face servos included); main feed 2 AWG, fuse 100 A.
 
 ### Mass (ESTIMATE — not measured)
 
-**Limit: ≤ 15 kg (about 33.1 lb). Craig, 2026-12-09, t320u.** It replaces ≤ 3.5 kg (t310u, same day), which replaced 1.2–1.8 kg. The limit is a cap. The frame-and-servo table below is the structure and actuators only; the **full skin-on budget** (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is in `SYSTEMS_SPEC.md` section 5 and comes to **6.63–8.55 kg**. The measurement card number replaces both. All figures are estimates.
+**Limit: ≤ 15 kg (about 33.1 lb). Craig, 2026-12-09, t320u.** It replaces ≤ 3.5 kg (t310u, same day), which replaced 1.2–1.8 kg. The limit is a cap. The frame-and-servo table below is the structure and actuators only; the **full skin-on budget** (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is in `SYSTEMS_SPEC.md` section 12 and comes to **6.87–8.79 kg**. The measurement card number replaces both. All figures are estimates.
 
 | Item | Basis | Mass |
 | :--- | :--- | :--- |
@@ -216,7 +216,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 - Resin density 1.20 g/cm³: Formlabs Tough 2000 (V1), post-cured ([Formlabs, Density of selected SLA resins](https://formlabs.com/support/Density-of-selected-Formlabs-SLA-resins/)). The V2 TDS gives 1.09 g/mL.
 - Change from the previous frame-and-servo estimate (3.24–3.68 kg): **+1.21 kg (low), +1.22 kg (high)**. Items: Dynamixel tiers and C018 ankles +0.65 kg of servo mass (2.85 vs 2.20 kg); hip and shoulder blocks +0.55 kg; wider femurs +0.02 kg.
 - Servos alone are 2.85 kg.
-- **Fit against 15 kg:** the full skin-on estimate of 6.63–8.55 kg leaves 6.45–8.37 kg of headroom (`SYSTEMS_SPEC.md` section 5). The guessed lines still set the spread; the first measured build will settle it.
+- **Fit against 15 kg:** the full skin-on estimate of 6.87–8.79 kg leaves 6.21–8.13 kg of headroom (`SYSTEMS_SPEC.md` section 12). The guessed lines still set the spread; the first measured build will settle it.
 - Battery, SBC, PCM, speakers, eyes, jaw, fan, magnets, harness copper, converters and skin are in `SYSTEMS_SPEC.md`, not this table.
 
 ### Knee torque and knee servo (estimate; PENDING Phase 3 sim confirmation)
@@ -224,19 +224,19 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 - **Knee servo: DYNAMIXEL MX-64AT, 12 V (Craig-decided class, t322u).** The Phase 3 sim still verifies the torque. Specs in the hip/shoulder/knee section above.
 - Geometry: at the stance target (x = −15, y = −200 mm) the hip–ankle distance is 200.56 mm and the knee sits 45.2 mm off the hip–ankle line (knee flexion 48.5°). Below each knee: tibia 49 g + 2 ankle C018 (110 g) + 5 toe STS3032 (100 g) + foot 60 g (guess) = 319 g.
 - **Corrected model (free body of the thigh and shank).** Torque on one knee = L · sin(θ/2) · (F − m_shank/2), with L = 11 cm (so L · sin(θ/2) = 4.52 cm at the stance flexion), F = total mass (one leg) or half of it (two legs), m_shank = 0.319 kg. The model used in commit C, (m − 2 × 0.319) × 4.52 cm, left out the shank's own moment about the knee and understated the torque (5.9 vs 6.6 kg·cm at 3.24 kg on two legs, 11.8 vs 13.9 on one). The table below uses the corrected model.
-- The full skin-on estimate (6.63–8.55 kg, `SYSTEMS_SPEC.md` section 5) is used for the check, as Craig directed (t320u); the 15 kg row is a stress case.
+- The full skin-on estimate (6.87–8.79 kg, `SYSTEMS_SPEC.md` section 12) is used for the check, as Craig directed (t320u); the 15 kg row is a stress case.
 
 | Total mass | Two legs | One leg | MX-64 vs continuous 12.2 (two / one) | MX-64 vs stall 61.2 (two / one) | XL430 vs stall 15.3 (two / one) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 3.24 kg (frame and servos only, previous estimate low) | 6.6 kg·cm | 13.9 kg·cm | 1.85× / 0.88× | 9.27× / 4.39× | 2.32× / 1.10× |
-| 6.63 kg (full skin-on estimate, low) | 14.3 kg·cm | 29.2 kg·cm | 0.86× / 0.42× | 4.29× / 2.09× | 1.07× / 0.52× |
-| 8.55 kg (full skin-on estimate, high) | 18.6 kg·cm | 37.9 kg·cm | 0.66× / 0.32× | 3.29× / 1.61× | 0.82× / 0.40× |
+| 6.87 kg (full skin-on estimate, low) | 14.8 kg·cm | 30.3 kg·cm | 0.83× / 0.40× | 4.13× / 2.02× | 1.03× / 0.50× |
+| 8.79 kg (full skin-on estimate, high) | 19.1 kg·cm | 39.0 kg·cm | 0.64× / 0.31× | 3.20× / 1.57× | 0.80× / 0.39× |
 | 15 kg (limit, a cap, not an estimate) | 33.2 kg·cm | 67.1 kg·cm | 0.37× / 0.18× | 1.84× / 0.91× | 0.46× / 0.23× |
 
 (Margins shown as two legs / one leg. Continuous = ROBOTIS America's estimated rated torque, 20 % of stall.)
 
-- **Result (static, estimate):** the MX-64 holds the knee within stall with 3.3–4.3× (two legs) and 1.6–2.1× (one leg) at the skin-on estimate. It does **not** hold it within the 20 %-of-stall continuous figure: 0.66–0.86× on two legs and 0.32–0.42× on one. That is a thermal-duty question (how long a hold at 1.2–2.3× the continuous rating is acceptable at 12 V), not a stall question; the sim and the measurement card own it. **Flag:** walking and landing loads are higher; static only.
-- The XL430 would not work as a knee: 0.82–1.07× of stall on two legs, 0.40–0.52× on one.
+- **Result (static, estimate):** the MX-64 holds the knee within stall with 3.2–4.1× (two legs) and 1.6–2.0× (one leg) at the skin-on estimate. It does **not** hold it within the 20 %-of-stall continuous figure: 0.64–0.83× on two legs and 0.31–0.40× on one. That is a thermal-duty question (how long a hold at 1.2–2.3× the continuous rating is acceptable at 12 V), not a stall question; the sim and the measurement card own it. **Flag:** walking and landing loads are higher; static only.
+- The XL430 would not work as a knee: 0.80–1.03× of stall on two legs, 0.39–0.50× on one.
 - **Options if the sim shows a shortfall (not applied):** a gear reduction at the knee (a linkage is already undrawn), a second MX-64 in parallel, or a stronger class. A larger Dynamixel class was not sourced.
 - Hip pitch, hip roll and ankle loads are Phase 3 sim items; the ankle C018 (rated 10 kg·cm, stall 30 kg·cm) is the likeliest short non-knee leg servo.
 - `cad/femur_knee.scad` now carries the MX-64 pocket (see above).
@@ -295,8 +295,8 @@ All pivots now use stock hollow stainless pins instead of solid pins or bolts. E
 
 - Same sizes appear on the Component Supply Company chart (hypodermictubes.com; page not re-opened when this was committed) and the [Connecticut Hypodermics chart](https://connhypo.com/custom-products/tubing-chart) (inch sizes). Bison lists standard hypodermic tube as T304/316 full-hard ([Bison Stainless Tube](https://bisonstainlesstube.com/standard-hypodermic-tubing/)). Supplier stock and lengths were not checked; a 1.4 mm cross-hole is drilled by the builder.
 - **Fit (assumption, tune on a test print).** Pin fixed in the clevis arms: bore = OD + 0.05 mm (glued). Part that turns on the pin: bore = OD + 0.15 mm. The 0.5 mm Formlabs clearance applies between printed parts, not to a pin bore.
-- **Upsized pins.** Toes and fingers go from Ø2.0 to Ø2.41 (the 2.0 mm solid pin could not carry a wire). The knee went from a 4 mm bolt to a 5.15 mm hypodermic tube (the 3.76 mm tube at the same cross-hole stressed to about 1,285 MPa (estimate) under 110 N), and then, with the heavier skin-on mass and 3 × weight, to a 7.94 mm stainless tube: the 5.15 mm tube (6 RW, the largest size on the chart) reaches about 690 MPa at the cross-hole under 252 N (3 × 8.55 kg), against a 304 yield of about 215–234 MPa. The lesser toe depth goes from 7 to 9 mm so the bigger bore keeps 0.5 mm from the tendon channels and all five toe axes sit on one line.
-- **Wall check (estimate).** Wall 0.305 mm (toe/finger) and 1.65 mm (knee). With the cross-hole, a beam estimate with the load along the bone axis (the hole sits on the outer fibre) gives about 287 MPa for a 21 N tendon reaction on a 12 mm span (toes and fingers) and, for the knee, about 72 MPa for 252 N (3 × 8.55 kg, the high skin-on estimate) on 27 mm with the 7.94 mm tube; yield of 304 tube is about 34,000 psi = 234 MPa ([Metals Depot](https://www.metalsdepot.com/stainless-steel-products/stainless-steel-round-tube)), a 3.3× margin on this static estimate. Loaded across the hole (vertical) it is 128 MPa at 36 N (toe); the knee tube across the hole is lower than along it. For comparison, general-purpose annealed 304 is about 215 MPa yield; full-hard tube is higher, but I did not find a figure for this tube. **Flag:** this is thin. The numbers are a hand beam estimate, not a test. Bench-test one pin before relying on it; if it bends, use the next size up (finger/toe 12 RW 2.77/2.16 needs 0.3 mm more depth).
+- **Upsized pins.** Toes and fingers go from Ø2.0 to Ø2.41 (the 2.0 mm solid pin could not carry a wire). The knee went from a 4 mm bolt to a 5.15 mm hypodermic tube (the 3.76 mm tube at the same cross-hole stressed to about 1,285 MPa (estimate) under 110 N), and then, with the heavier skin-on mass and 3 × weight, to a 7.94 mm stainless tube: the 5.15 mm tube (6 RW, the largest size on the chart) reaches about 707 MPa at the cross-hole under 259 N (3 × 8.79 kg), against a 304 yield of about 215–234 MPa. The lesser toe depth goes from 7 to 9 mm so the bigger bore keeps 0.5 mm from the tendon channels and all five toe axes sit on one line.
+- **Wall check (estimate).** Wall 0.305 mm (toe/finger) and 1.65 mm (knee). With the cross-hole, a beam estimate with the load along the bone axis (the hole sits on the outer fibre) gives about 287 MPa for a 21 N tendon reaction on a 12 mm span (toes and fingers) and, for the knee, about 74 MPa for 259 N (3 × 8.79 kg, the high skin-on estimate) on 27 mm with the 7.94 mm tube; yield of 304 tube is about 34,000 psi = 234 MPa ([Metals Depot](https://www.metalsdepot.com/stainless-steel-products/stainless-steel-round-tube)), a 3.2× margin on this static estimate. Loaded across the hole (vertical) it is 128 MPa at 36 N (toe); the knee tube across the hole is lower than along it. For comparison, general-purpose annealed 304 is about 215 MPa yield; full-hard tube is higher, but I did not find a figure for this tube. **Flag:** this is thin. The numbers are a hand beam estimate, not a test. Bench-test one pin before relying on it; if it bends, use the next size up (finger/toe 12 RW 2.77/2.16 needs 0.3 mm more depth).
 - **Wire (cited).** Alpha Wire 2840/7, 32 AWG 7/40 silver-plated copper, PTFE insulation, nominal OD 0.559 mm (0.022 in) ([Alpha Wire 2840/7](https://www.alphawire.com/products/wire/hook-up-wire/premium/2840_7)).
 - **Conductor count: TBD.** Sensor type is not chosen. Toe and finger path sized for 4 conductors (bundle 0.559 × (1 + √2) = 1.35 mm): tunnel Ø1.5, pin ID 1.80, cross-hole Ø1.4. Knee path sized for about 12 (cross-hole Ø2.4, pin ID 4.64, tunnel Ø7). The CAD asserts the 1.35 mm bundle fits in the tunnel, pin ID and cross-hole.
 - Pin mass is negligible (about 0.016 g/mm for the small tube, 304 at 7.9 g/cm³).

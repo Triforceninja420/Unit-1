@@ -5,7 +5,7 @@ Classic ESP32 DevKit pin numbers are the alt column only.
 
 ## Power
 
-- **Two servo rails (Craig-decided, t319u), same E-stop enable, common ground:** V_SERVO6 +6.0 V regulated (STS3032 extremities and head; STS3215 elbows, spec 6–7.4 V) and V_SERVO12 12 V class, worst case ≤ 12.0 V (DYNAMIXEL MX-64 and XL430 on hips, shoulders, knees; ST-3215-C018 ankles). Each rail has an inline fuse + TVS; sizes are in `docs/SYSTEMS_SPEC.md`. The Dynamixel TTL data line is a third controller line (data only). See `docs/SCALE.md`.
+- **Two servo rails (Craig-decided, t319u), both downstream of the hardware kill switch on the battery main feed (cuts all power, independent of firmware and all three controller lines; `docs/SYSTEMS_SPEC.md` section 8), common ground:** V_SERVO6 +6.0 V regulated (STS3032 extremities and head; STS3215 elbows, spec 6–7.4 V) and V_SERVO12 12 V class, worst case ≤ 12.0 V (DYNAMIXEL MX-64 and XL430 on hips, shoulders, knees; ST-3215-C018 ankles). Each rail has an inline fuse + TVS; sizes are in `docs/SYSTEMS_SPEC.md`. The Dynamixel TTL data line is a third controller line (data only). See `docs/SCALE.md`.
 - **V_LOGIC (+3.3 V DC):** MCU, IMU, transceiver logic. Separate buck, >= 1 A.
 - **Common ground.** Star at the pack negative.
 - **SERVO_ENABLE:** firmware-driven enable. Boot default is **disabled**.
