@@ -335,6 +335,14 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Pass:** `[none]`: stops within 0.5° of the soft limit and never touches the pad; speed at most 30 % of no-load in the approach zone; no coupled-limit pose makes contact.
 - **Record:** section 3 row B36; then `firmware/include/config.h` once the table is added.
 
+### B37. K1: knee skin surface against Craig's 41 °C cap (Craig 2026-12-10 12:10 AM PT; `docs/KNEE_THERMAL.md` section 7, `docs/SKIN_SURFACE_MODEL.md`)
+
+- **Measure:** the outside skin surface temperature over one AK45-10 knee, the air inside the skin, the housing and the driver's NTC (read over CAN, 0x29), against time and holding torque. (a) **K3, first:** the thermal conductivity of a cast 3 mm Dragon Skin 10 slab (heat flux and temperature drop across it; the 0.2 W/(m·K) of the model is generic and unsourced). (b) **K1:** the standing hold, from a 25 °C soak, at the stance torques of the decided springs (0.19–0.22 N·m with a 1.25 N·m stage 1, 0.55 N·m at HD-S with 0.85 N·m) and at the older heavier readings of 0.5 and 1.7 N·m, until flat or until the skin surface reaches 41 °C. (c) **Walking duty:** the walking RMS torque of `docs/KNEE_THERMAL.md` table E (2.3–2.5 N·m) until the skin surface reaches 41 °C; the minutes taken and the NTC reading at that moment. (d) **One-leg stance:** 1.7–2.0 N·m (the knee block's 1.67–1.98) until 41 °C, then 10 minutes of rest with the log running. (e) **K2:** repeat (b) to (d) in a 30 °C room with the O2 aluminium rear plate and sleeve fitted and not fitted. (f) **K5:** both knees under the skin in a 30 minute scene.
+- **Equipment:** one AK45-10 V3.0 with its AK48-2405-2D-A2 driver in a real printed cup, plate and a skin sample at the real thickness, a CAN reader for the NTC, K-type thermocouples (housing, in-skin air, outside surface at the end, the side and near a seam, room), a logger at 1 Hz or faster, a torque arm or a dummy load that holds the torque, a conductivity rig for (a) (hot plate, heat-flux sensor, two thermocouples), a 30 °C enclosure for (e).
+- **Conditions:** 25 °C soak, still room air, skin as worn, stop at a surface reading of 41 °C, a driver temperature of 90 °C or a thermocouple reading of 90 °C, whichever first; 21.6 V supply for the knee; room temperature logged.
+- **Pass:** (a) recorded, no pass value `[none]`; (b) the surface stays at or below 41 °C at every size's standing hold `[doc]` (Craig, 41 °C), and the fitted skin factor is within 3.3 ± 1.0 `[derived]` (`docs/KNEE_THERMAL.md` section 7); (c) the time to 41 °C is at least 4.5 min `[derived]` (the model's 4.5–10 min) and the NTC reading at that moment is recorded to replace the 45 / 50 °C tiers `[none]`; (d) the surface is at most 41 °C 10 minutes after the hold ends `[doc]`; (e) the plate's worth is recorded against the model's 0.8–1.2 W `[none]`; (f) the surface stays at or below 41 °C for the whole scene `[doc]` or the walking-time limit is recorded `[none]`.
+- **Record:** section 3 row B37; then `docs/KNEE_THERMAL.md` (skin factor, conductivity, the real NTC tiers, the walking-time limit) and the firmware job's thresholds (`firmware/`, owned by that job; not edited here).
+
 ## 3. Results (blank until measured)
 
 | Procedure | Date | Who | Measured | Pass or fail | Notes |
@@ -375,3 +383,4 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B34 | | | | | |
 | B35 | | | | | |
 | B36 | | | | | |
+| B37 | | | | | |

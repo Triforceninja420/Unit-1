@@ -194,7 +194,7 @@ Limits of this estimate: one lumped node pair, linear in loss power (winding res
 
 ## 6. For the fabricator (not Craig's items)
 
-- **Bench test K1 (new, not yet in `docs/BENCH_PROCEDURES.md`):** fit one AK45-10 in a sample of the real skin and frame pocket, log the driver's motor temperature over CAN at 1.7 N·m and at 2.9 N·m holding torque from a 30 °C soak, with a thermocouple on the housing, one on the air inside the skin and one on the outside skin surface (against the 41 °C cap), until the reading is flat or 90 °C; fit k and the time constants from it.
+- **Bench test K1 (now `docs/BENCH_PROCEDURES.md` B37):** fit one AK45-10 in a sample of the real skin and frame pocket, log the driver's motor temperature over CAN at 1.7 N·m and at 2.9 N·m holding torque from a 30 °C soak, with a thermocouple on the housing, one on the air inside the skin and one on the outside skin surface (against the 41 °C cap), until the reading is flat or 90 °C; fit k and the time constants from it.
 - Read the driver's configured over-temperature thresholds with the CubeMars upper computer (the user manual shows the fields as screens, not as numbers) and record them here; no vendor contact is needed or made.
 - Confirm where the NTC sits in the motor (CubeMars does not say).
 
@@ -297,7 +297,7 @@ Limits of this estimate: one lumped node pair, linear in loss power (winding res
 - **Sustained walking and one-leg stance against the 41 °C cap.** Table E: with a passive skin the cap holds only for standing holds; walking continuously (12–14 W) takes the skin to the cap in roughly 4.5–10 min, one-leg stance in 7–20 min. Options: (a) accept a **walking-time limit**: the firmware throttles at the NTC tiers below and the knee then rests or sits (the conservative option, taken); (b) **forced air** over the housing (a fan or blower; a part for the fabricator, not chosen here; it would have to raise the skin's heat loss from about 2 W to about 13 W, a factor 6 to 7, which no fan on a 135 cm² patch is likely to do); (c) a **hotter cap** for walking only (Craig's number to give; not Jade's call). The 41 °C figure itself is Craig's decision and is not changed here.
 - **HD-S at 0.85 N·m** meets the cap by 2.7 K at the knee block job's hold and fails it (45.5 °C) at Craig's heavier hold reading; the bench (K1, below) decides whether O2 is needed.
 
-**Bench steps (new; not yet in `docs/BENCH_PROCEDURES.md`; for the fabricator).**
+**Bench steps (now `docs/BENCH_PROCEDURES.md` B37; for the fabricator).**
 - **K1 (extended):** one AK45-10 in a real cup and a skin sample at the real thickness; thermocouples on the housing, the in-skin air, the outside skin surface (several points: over the end, the side, near the seam) and the room; driver NTC logged over CAN. Hold 1.7 and 0.5 N·m from a 25 °C soak until flat or until the skin surface reaches 41 °C, whichever first (stop at 41 °C). Fit the skin factor k and the three resistances; record the NTC reading at which the skin surface reaches 41 °C. **Pass:** skin surface at most 41 °C at the 0.5 N·m hold at 25 °C ambient, and the measured NTC value at 41 °C within 5 K of the firmware's tier 1.
 - **K2:** repeat K1 at 30 °C room (a warm room or a heated enclosure) with the O2 plate and sleeve fitted and not fitted; the difference is the plate's real worth against the 0.8–1.2 W estimate.
 - **K3 (conductivity, ahead of K1):** measure the cast Dragon Skin 10 sample's thermal conductivity (heat flux and temperature drop across a 3 mm slab) to replace the 0.2 W/m·K generic value.
