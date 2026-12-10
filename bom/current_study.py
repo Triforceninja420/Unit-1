@@ -8,7 +8,7 @@ named in SERVOS / ratings below.
 Model (per joint group):  I = n x (I_idle + (I_stall - I_idle) x f),  f = demanded torque / stall torque, capped at 1.
 A servo's supply current is at most its motor current, so I_stall x f is an upper estimate (the rail current of an
 H-bridge is the motor current times the PWM duty). Battery side: (11.5 V x I_12 + 6.0 V x I_6) / eta / V_batt plus the
-SBC (25 W mode; 50.4 W jack maximum in the bound row) and logic (5 W). V_batt = 12.0 V (4S at the 3.0 V/cell BMS cut,
+SBC (25 W mode; 50.4 W jack maximum in the bound row) logic (5 W) and the contactor hold plus BMS and sensors (2.7 W, added with the BMS change). V_batt = 12.0 V (4S at the 3.0 V/cell BMS cut,
 the repo's bound convention; at 14.8 V nominal every current is 0.81 x), eta = 0.90 (low end of the TDK i6A4W 90-97 %).
 """
 import math
@@ -25,6 +25,7 @@ END = "<!-- current_study.py END -->"
 
 V12, V6, VB, ETA = 11.5, 6.0, 12.0, 0.90
 P_SBC, P_SBC_MAX, P_LOGIC = 25.0, 50.4, 5.0
+P_PROT = 1.7 + 1.0        # W: GV200 coil hold 0.13 A at 12 V = 1.7 W (Sensata datasheet) + TinyBMS and two sensors about 1 W (GUESS; TinyBMS draw not read). Added 11:11 PM PT with the BMS change.
 # group: (count, rail V, stall A, idle A, stall N.m at the rail)  stall A / N.m: datasheets as in docs/SYSTEMS_SPEC.md s10-11 and
 # sim/mujoco/servos.py; idle: Dynamixel 0.10 A (XM430 0.052 A) from SYSTEMS_SPEC s5 standby; STS idle 0.05 A is a GUESS.
 G = {
@@ -51,7 +52,7 @@ MARGIN90 = {"S": 1.70, "M": 1.50, "L": 1.50, "HD": 1.50}           # GAIT_GAP_PR
 
 # ratings (sources in docs/CURRENT_LIMIT_STUDY.md)
 FUSE = 125.0
-BMS_CONT, BMS_PROT = 200.0, 300.0
+BMS_CONT, BMS_PROT = 150.0, 150.0     # TinyBMS s516 own switches: 150 A for 10 s (datasheet). In contactor mode they are not in the load path; the 125 A fuse is the overcurrent element
 PACK_NEXUS = 180.0
 
 # quiet standing, peak fraction of stall per joint, sim/mujoco/basic_results.json (M, mid mass), used at every size
@@ -103,7 +104,7 @@ def rails(f):
 
 def batt(f, sbc=P_SBC, vb=VB):
     i12, i6 = rails(f)
-    return (V12 * i12 + V6 * i6 + sbc + P_LOGIC) / ETA / vb
+    return (V12 * i12 + V6 * i6 + sbc + P_LOGIC + P_PROT) / ETA / vb
 
 
 def bound():
@@ -135,7 +136,7 @@ def batt_ak(name, f, sbc=P_SBC):
         knee_w = 2 * AK_BRANCH_A * VB6S          # proposal's bound: each knee at its 10 A board rating
     else:
         knee_w = 2 * min(AK_BRANCH_A * VB6S, AK_STALL_W * min(1.0, f.get("knee", 0)) ** 2 + mech)
-    return (V12 * i12 + V6 * i6 + sbc + P_LOGIC) / ETA / VB6S + knee_w / VB6S
+    return (V12 * i12 + V6 * i6 + sbc + P_LOGIC + P_PROT) / ETA / VB6S + knee_w / VB6S
 
 
 def option_rows():
@@ -190,7 +191,7 @@ def render():
     w("")
     w("Worst real case (not the all-stall bound) per size, battery side, against the comparison points:")
     w("")
-    w("| Size | Worst real case (A) | vs 100 A | vs bound | vs 125 A fuse | vs BMS 200 A cont. | vs pack |")
+    w("| Size | Worst real case (A) | vs 100 A | vs bound | vs 125 A fuse | vs TinyBMS 150 A (10 s; not in the load path) | vs pack |")
     w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
     for n, wr, wb in checks():
         pack = f"{wr / PACK_NEXUS * 100:.0f} % of the Nexus 180 A" if MB.BATTERY[n][0] > 700 else "Rapid: vendor 100C claim only (unverified)"

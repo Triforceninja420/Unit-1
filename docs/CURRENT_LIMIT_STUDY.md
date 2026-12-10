@@ -20,7 +20,7 @@ All currents below are **estimates** from datasheet stall currents and load frac
 | 600 % | 750 A | 0.1 s | 1 s |
 
   The temperature rerating curve exists only as a graph, and the UL sheet notes "temperature security margin is 20 %". The rerated value at the pelvis-bay temperature is **TBD**: it needs the bay temperature and the graph read by the fabricator or Littelfuse.
-- **BMS:** DALY Smart Active Balance 200 A continuous, 300 A discharge protection (DALY manual, section 5). **Pack:** Nexus 4S3P 180 A continuous at L and HD. The Rapid at S and M has only the vendor's 100C claim, which is unverified (B24).
+- **BMS (Craig, 2026-12-09 11:11 PM PT: the DALY R24TM-200A is replaced):** Enepaq TinyBMS s516, 150 A internal switches (50 A continuous, 150 A for 10 s; Enepaq datasheet Rev C), used in contactor mode: the GV200 contactor carries the load, so the TinyBMS switches are not in the load path and the 125 A fuse is the only overcurrent element. **Added load (this study, GUESS):** contactor coil hold 0.13 A at 12 V = 1.7 W (Sensata GV200 datasheet) plus the TinyBMS and two current sensors about 1 W (sensor 15 mA at 5 V each; TinyBMS draw not read) = 2.7 W, about +0.25 A battery side; the 3.6 A, 75 ms coil pick-up happens at power-on before the servos run and is not in the cases. With it every case rises by 0.2 to 0.3 A (the all-stall row 117.6 A to 117.9 A, 94 % of the fuse and 2.1 A below the 120 A fault bin). **Pack:** Nexus 4S3P 180 A continuous at L and HD. The Rapid at S and M has only the vendor's 100C claim, which is unverified (B24).
 
 ## Results
 
@@ -30,24 +30,24 @@ Bound with the current servo set (repo method): 12 V 69.2 A, 6 V 69.9 A, battery
 
 | Case | Duration (s) | S peak / 10 s RMS (A) | M | L | HD | HD-S, HD-M | AK60-6 + 6S knees (M, 18 V; proposal, not approved) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Quiet standing (sim, M) | 30 | 36.9 / 36.9 | 36.9 / 36.9 | 36.9 / 36.9 | 36.9 / 36.9 | pending (no size ladder in main) | 23.2 |
-| Sit-to-stand from a 90 deg two-leg bend | 1.5 | 53.6 / 39.9 | 56.0 / 40.4 | 57.5 / 40.7 | 57.5 / 40.7 | pending (no size ladder in main) | 38.1 |
-| 90 deg two-leg bend held (second knee spring engaged past 60 deg) | 10 | 40.8 / 40.8 | 42.5 / 42.5 | 43.7 / 43.7 | 44.2 / 44.2 | pending (no size ladder in main) | 27.5 |
-| Fall-recovery push (arms and legs at stall) | 1 | 72.2 / 41.8 | 72.2 / 41.8 | 72.2 / 41.8 | 72.2 / 41.8 | pending (no size ladder in main) | 53.2 |
-| Jump or drop landing (all leg joints at stall) | 0.3 | 70.1 / 38.3 | 70.1 / 38.3 | 70.1 / 38.3 | 70.1 / 38.3 | pending (no size ladder in main) | 56.2 |
-| Both arms lifted at once with a payload | 3 | 74.6 / 51.2 | 74.6 / 51.2 | 74.6 / 51.2 | 74.6 / 51.2 | pending (no size ladder in main) | 48.6 |
-| Turn in place 90 deg (sim, M; worst walking task) | 0.6 | 58.4 / 38.5 | 58.4 / 38.5 | 58.4 / 38.5 | 58.4 / 38.5 | pending (no size ladder in main) | 42.9 |
-| Stall event: both legs locked until the firmware trips | 5 | 60.5 / 50.1 | 60.5 / 50.1 | 60.5 / 50.1 | 60.5 / 50.1 | pending (no size ladder in main) | 42.1 |
-| Stall event: every servo stalled (repo bound, plus 5 W logic) | 5 | 117.6 / 87.2 | 117.6 / 87.2 | 117.6 / 87.2 | 117.6 / 87.2 | pending (no size ladder in main) | 91.5 |
+| Quiet standing (sim, M) | 30 | 37.2 / 37.2 | 37.2 / 37.2 | 37.2 / 37.2 | 37.2 / 37.2 | pending (no size ladder in main) | 23.4 |
+| Sit-to-stand from a 90 deg two-leg bend | 1.5 | 53.8 / 40.1 | 56.2 / 40.6 | 57.7 / 40.9 | 57.7 / 40.9 | pending (no size ladder in main) | 38.2 |
+| 90 deg two-leg bend held (second knee spring engaged past 60 deg) | 10 | 41.1 / 41.1 | 42.8 / 42.8 | 43.9 / 43.9 | 44.4 / 44.4 | pending (no size ladder in main) | 27.7 |
+| Fall-recovery push (arms and legs at stall) | 1 | 72.5 / 42.1 | 72.5 / 42.1 | 72.5 / 42.1 | 72.5 / 42.1 | pending (no size ladder in main) | 53.4 |
+| Jump or drop landing (all leg joints at stall) | 0.3 | 70.4 / 38.6 | 70.4 / 38.6 | 70.4 / 38.6 | 70.4 / 38.6 | pending (no size ladder in main) | 56.4 |
+| Both arms lifted at once with a payload | 3 | 74.8 / 51.4 | 74.8 / 51.4 | 74.8 / 51.4 | 74.8 / 51.4 | pending (no size ladder in main) | 48.7 |
+| Turn in place 90 deg (sim, M; worst walking task) | 0.6 | 58.6 / 38.8 | 58.6 / 38.8 | 58.6 / 38.8 | 58.6 / 38.8 | pending (no size ladder in main) | 43.0 |
+| Stall event: both legs locked until the firmware trips | 5 | 60.8 / 50.4 | 60.8 / 50.4 | 60.8 / 50.4 | 60.8 / 50.4 | pending (no size ladder in main) | 42.2 |
+| Stall event: every servo stalled (repo bound, plus 5 W logic) | 5 | 117.9 / 87.4 | 117.9 / 87.4 | 117.9 / 87.4 | 117.9 / 87.4 | pending (no size ladder in main) | 91.6 |
 
 Worst real case (not the all-stall bound) per size, battery side, against the comparison points:
 
-| Size | Worst real case (A) | vs 100 A | vs bound | vs 125 A fuse | vs BMS 200 A cont. | vs pack |
+| Size | Worst real case (A) | vs 100 A | vs bound | vs 125 A fuse | vs TinyBMS 150 A (10 s; not in the load path) | vs pack |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 74.6 | 75 % | 64 % | 60 % (no opening below 100 %) | 37 % | Rapid: vendor 100C claim only (unverified) |
-| M | 74.6 | 75 % | 64 % | 60 % (no opening below 100 %) | 37 % | Rapid: vendor 100C claim only (unverified) |
-| L | 74.6 | 75 % | 64 % | 60 % (no opening below 100 %) | 37 % | 41 % of the Nexus 180 A |
-| HD | 74.6 | 75 % | 64 % | 60 % (no opening below 100 %) | 37 % | 41 % of the Nexus 180 A |
+| S | 74.8 | 75 % | 64 % | 60 % (no opening below 100 %) | 50 % | Rapid: vendor 100C claim only (unverified) |
+| M | 74.8 | 75 % | 64 % | 60 % (no opening below 100 %) | 50 % | Rapid: vendor 100C claim only (unverified) |
+| L | 74.8 | 75 % | 64 % | 60 % (no opening below 100 %) | 50 % | 42 % of the Nexus 180 A |
+| HD | 74.8 | 75 % | 64 % | 60 % (no opening below 100 %) | 50 % | 42 % of the Nexus 180 A |
 
 Static limit options (sum of per-servo limits, battery side). "Uniform" scales every servo's current limit by the same factor; "6 V first" keeps every 12 V servo (legs, shoulders) at full stall current and trims only the 6 V servos (hands, toes, elbows, wrists, head):
 
@@ -65,7 +65,7 @@ Static limit options (sum of per-servo limits, battery side). "Uniform" scales e
 1. **No realistic case reaches 100 A.** The worst simultaneous case is about 75 A: both arms lifted with a payload while standing. Fall recovery is about 72 A and a landing about 70 A. Only the all-stall bound (117.2 A; 117.6 A with the 5 W logic supply) is over 100 A. Every size has the same servos, so the stall-limited cases are the same at every size. Size only changes the sub-stall cases (sit-to-stand and the 90° bend hold), by 1–4 A from S to HD.
 2. **The limit never needs to be higher than the bound.** A servo cannot draw much more than its stall current, so the 117.2 A bound is the physical ceiling of the present set. A limit at or above about 118 A is the same as no limit. "Higher than 100 A" therefore means somewhere between 100 A and the bound.
 3. **The 125 A fuse is not a nuisance-trip risk at any case.** Every case, the bound included, is below 100 % of the rating, where the datasheet gives at least 4 h before opening. Even 200 % (250 A) takes at least 1 s. The open item is temperature rerating: if the warm pelvis bay rerates the fuse by more than about 6 %, the 117.2 A bound would sit at or over the rerated rating. Even then a 5 s stall stays far inside the 4 h minimum. Sustained running near the bound is what to avoid.
-4. **BMS and pack:** the worst real case is 37 % of the BMS's 200 A continuous and 41 % of the Nexus's 180 A. The weak link is the S and M Rapid pack, whose rating is unverified; a sustained limit protects it more than it protects the fuse.
+4. **BMS and pack:** the worst real case is 50 % of the TinyBMS's 150 A (10 s; its switches are not in the load path in contactor mode) and 42 % of the Nexus's 180 A. The weak link is the S and M Rapid pack, whose rating is unverified; a sustained limit protects it more than it protects the fuse.
 5. **A static 100 A limit costs torque where it matters.** The proposal as written in `docs/SYSTEMS_SPEC.md` section 11 sets per-servo limits whose sum is 100 A. Spread uniformly, that leaves every servo 85 % of its stall current. The 90° two-leg bend margin at M, L and HD drops from 1.50× to **1.28×**, below Craig's 1.5× target. The sim already shows the ankles and knees saturating in walking and turning at M (`sim/mujoco/basic_results.json`). The cut buys nothing in the realistic cases, which stay under 75 A anyway.
 6. **AK60-6 knees on a 6S pack (cfff253, proposal, not approved):** the knees run from the pack, so every battery current falls (the M worst real case is about 56 A at 18 V). The repo-method bound is 91.5 A here with each knee at its 10 A board rating; the proposal itself gives 99.9 A because it routes the knee power through the converter efficiency. If the vendor's 22.7 A phase peak were all DC, the bound would be about 137.5 A (proposal), which is over the 125 A fuse. Any amp limit would also have to be re-derived for 18 V. Expressing the limit as **battery power (about 1,200 W sustained, which is 100 A at 12.0 V)** carries over to 6S unchanged.
 7. **HD-S (s ≈ 1.075) and HD-M (s ≈ 1.225): pending.** the size-ladder proposal is not on main, so their masses and links are not defined. They use the same servos, so the stall-limited cases and the bound are the same; only the sit-to-stand and bend-hold rows would move, by about the S–HD spread above.
@@ -100,4 +100,4 @@ Option A as written now (uniform 100 A) is **not recommended** because it breaks
 - The Rapid pack rating (B24).
 - HD-S and HD-M.
 
-**For the fabricator:** read the MEGA fuse rerating graph at the measured bay temperature, and log the pack current over the BMS CAN in B24 during the cases above to replace these estimates.
+**For the fabricator:** read the MEGA fuse rerating graph at the measured bay temperature, and log the pack current over the TinyBMS UART or CAN in B24 during the cases above to replace these estimates.
