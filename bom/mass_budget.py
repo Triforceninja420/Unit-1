@@ -22,6 +22,7 @@ CAP_KG = 27.2                                            # 60 lb = 27.22 kg: Cra
 
 # ---- inputs, each with its source -------------------------------------------------------------------------------
 SERVO_DELTA_G = 4 * 30 + 4 * 19.5 + 4 * 24.8             # XM540 or XH540 (both 165 g, so the 10:17 PM knee swap changes no mass) 4 x 30, STS3250 4 x 19.5, XM430 4 x 24.8 (SYSTEMS_SPEC s9)
+THUMB_OPP_G = 2 * 20                                     # thumb opposition: 2 x STS3032 at 20 g (docs/SCALE.md servo table); Craig-decided 2026-12-09 10:19 PM PT. Turret, tendon lines, sheaths and cables: TBD
 HIP_BLOCK_CM3, SHOULDER_BLOCK_CM3 = 140.58, V.BLOCK_STACK_CM3   # cad/hip_block.scad, cad/shoulder_block.scad rendered
 HIP_BLOCK_DELTA_G = 2 * (HIP_BLOCK_CM3 - SHOULDER_BLOCK_CM3) * V.B.RESIN   # two hip blocks, 48.03 g
 CU_S_G = 1726.0                                          # SYSTEMS_SPEC s11, copper at S; scales with s
@@ -65,13 +66,16 @@ def _key(d, start):
     return d[ks[0]]
 
 
-def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_factor=1.0):
+def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_factor=1.0, thumb=False):
     """Total (low, high) in kg after the chosen corrections, built on the sim/variants.py lines."""
     ls, d = _lines(name, skin)
     s = V.VARIANTS[name]["s"]
     fs = _key(d, "Frame servos")
     fs[1] += SERVO_DELTA_G
     fs[2] += SERVO_DELTA_G
+    if thumb:
+        fs[1] += THUMB_OPP_G
+        fs[2] += THUMB_OPP_G
     if hip:
         pf = _key(d, "Printed frame as drawn")
         pf[1] += HIP_BLOCK_DELTA_G
@@ -116,16 +120,17 @@ def ladder(name):
     """Steps from the published figure to the final one: (label, (low kg, high kg))."""
     return [
         ("Published section 12 (reproduced from its own stated deltas)", published_method(name)),
-        ("1. copper scaled by s (the publication subtracted an unscaled 818 g)", stage(name, hip=False, elec=False, battery=False, devkit=False)),
-        ("2. + hip blocks at 140.58 cm3 (+48.03 g)", stage(name, hip=True, elec=False, battery=False, devkit=False)),
-        ("3. bottom-up electrical hardware replaces the 300-600 g guess", stage(name, hip=True, elec=True, battery=False, devkit=False)),
-        ("4. selected pack (S, M Rapid 490 g; L, HD Nexus 900 g)", stage(name, devkit=False)),
-        ("5. Orin dev kit 175 g instead of the 28 g module (M, L, HD) = final", stage(name)),
+        ("1. copper scaled by s (the publication subtracted an unscaled 818 g)", stage(name, hip=False, elec=False, battery=False, devkit=False, thumb=False)),
+        ("2. + hip blocks at 140.58 cm3 (+48.03 g)", stage(name, hip=True, elec=False, battery=False, devkit=False, thumb=False)),
+        ("3. bottom-up electrical hardware replaces the 300-600 g guess", stage(name, hip=True, elec=True, battery=False, devkit=False, thumb=False)),
+        ("4. selected pack (S, M Rapid 490 g; L, HD Nexus 900 g)", stage(name, devkit=False, thumb=False)),
+        ("5. Orin dev kit 175 g instead of the 28 g module (M, L, HD)", stage(name, thumb=False)),
+        ("6. + thumb opposition, 2 x STS3032 at 20 g (+40 g) = final", stage(name, thumb=True)),
     ]
 
 
 def final(name):
-    return stage(name)
+    return stage(name, thumb=True)
 
 
 def options(name="HD"):
