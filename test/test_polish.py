@@ -112,7 +112,7 @@ def _id_rows():
 def test_servo_id_map_complete_and_unique():
     rows = _id_rows()
     all_ids = [i for ids, _, _ in rows for i in ids]
-    assert sorted(all_ids) == list(range(1, 72))
+    assert sorted(all_ids) == list(range(1, 74))
     count = {}
     for ids, servo, line in rows:
         count[line] = count.get(line, 0) + len(ids)
@@ -120,7 +120,7 @@ def test_servo_id_map_complete_and_unique():
             assert servo in ("MX-64AT", "XM540-W270-T", "XH540-W150-T", "XM430-W350-T")
         else:
             assert servo in ("STS3250", "STS3215", "STS3032")
-    assert count == {"Dynamixel": 14, "STS A": 14, "STS B": 43}
+    assert count == {"Dynamixel": 14, "STS A": 14, "STS B": 45}
     mx = sum(len(i) for i, s, _ in rows if s == "MX-64AT")
     x5 = sum(len(i) for i, s, _ in rows if s == "XM540-W270-T")
     x4 = sum(len(i) for i, s, _ in rows if s == "XM430-W350-T")
