@@ -596,10 +596,11 @@ def run(size):
                  extra=dict(swept_radius_mm=rad, gap_between_swept_thighs_mm=yaw_gap, knee_medial_reach_mm=reach,
                             knee_gap_both_at_hard_stop_mm=yaw_knee_gap))
         rows.append(r)
-    # ---------------- ankle: NOT set here. Per the parent's 11:46 PM PT steer, the ankle stops (20 deg up / 50 deg down,
-    # stock and 2.5:1) are drawn by the separate ankle CAD job; this study only references them (docs/ANKLE_JOINT.md section 3).
-    note("ankle", "ankle pitch / roll stops are owned by the ankle CAD job (docs/ANKLE_JOINT.md section 3: bumper contact 20 deg up / "
-         "50 deg down, roll 35 deg inversion / 15 deg eversion; firmware soft limits 18 / 48 and 33 / 13 deg); not set here")
+    # ---------------- ankle: NOT set here. Per the parent's 11:46 PM PT steer, the ankle stops are drawn by the separate ankle CAD job;
+    # this study only references them (docs/ANKLE_JOINT.md section 3). Dorsiflexion 30 deg / soft 28: Craig 2026-12-10 6:31 AM PT (A3).
+    note("ankle", "ankle pitch / roll stops are owned by the ankle CAD job (docs/ANKLE_JOINT.md section 3: bumper contact 30 deg up "
+         "(Craig 6:31 AM PT, A3; was 20) / 50 deg down, roll 35 deg inversion / 15 deg eversion; firmware soft limits 28 / 48 and 33 / 13 deg, "
+         "firmware/include/joint_limits.h ANKLE_PITCH_SOFT_DEG / ANKLE_ROLL_SOFT_DEG); not set here")
     # ---------------- shoulder roll: (y lateral, z up) about (sh_y, torso_h); abduction = +rotation
     bw = g["bar_w"] / 2
     arm_c = rect_pts(-bw, bw, -(g["p_ext"] + g["L"]), -g["p_ext"])

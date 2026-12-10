@@ -34,6 +34,14 @@ static const float SOFT_DEG[LJ_COUNT][SIZE_COUNT][2] = {
     {{-60.0f, 60.0f}, {-60.0f, 60.0f}, {-60.0f, 60.0f}, {-60.0f, 60.0f}, {-60.0f, 60.0f}, {-60.0f, 60.0f}},  // HEAD_YAW
 };
 
+// Ankle soft limits, LEFT side, sim sign convention (pitch + = plantarflexion; roll + = eversion for the left foot, the right mirrors
+// roll). Same at all six sizes. Source: docs/ANKLE_JOINT.md section 3 and bom/ankle_joint.py stops() (the ankle stops are drawn by
+// cad/ankle_joint.scad, not by sim/joint_stops.py, so they are not rows of SOFT_DEG). Soft = bumper contact - 2 deg.
+// Dorsiflexion soft limit 28 deg on the 30 deg contact stop: Craig 2026-12-10 6:31 AM PT (ankle pick A3; was 18 on 20).
+// test/test_ankle_joint.py checks these against bom/ankle_joint.py. Applying them in the leg command path is for the firmware owner.
+constexpr float ANKLE_PITCH_SOFT_DEG[2] = {-28.0f, 48.0f};   // {dorsiflexion, plantarflexion}
+constexpr float ANKLE_ROLL_SOFT_DEG[2] = {-33.0f, 13.0f};    // {inversion, eversion}, left foot
+
 constexpr float APPROACH_ZONE_DEG = 10.0f;     // JOINT_STOPS.md SOFT_APPROACH_ZONE_DEG
 constexpr float APPROACH_SPEED_FRAC = 0.30f;   // of the servo's no-load speed, SOFT_APPROACH_SPEED_FRAC
 constexpr float HARD_STOP_BEYOND_SOFT_DEG = 5.0f;

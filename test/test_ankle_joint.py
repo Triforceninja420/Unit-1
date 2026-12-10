@@ -44,8 +44,11 @@ def test_size_table_matches_the_master():
 
 def test_travel_matches_the_sim_rom():
     src = read("sim/mujoco/build_model.py")
-    for k, v in [("ankle_dorsi", 20), ("ankle_plantar", 50), ("ankle_inv", 35), ("ankle_ev", 15)]:
+    for k, v in [("ankle_plantar", 50), ("ankle_inv", 35), ("ankle_ev", 15)]:
         assert re.search(r"%s=%d\b" % (k, v), src), k
+    # Craig 6:31 AM PT (A3) drawn stop is 30 deg. sim/mujoco/build_model.py belongs to the walking job, which still carries the old 20 deg default
+    # in ROM (its walk-mode proposed-ankle case already uses 30 deg); accept either until that job updates it (flag in docs/DECISIONS.md).
+    assert re.search(r"ankle_dorsi=(20|30)\b", src)
 
 
 def test_geometry_holds():
@@ -108,3 +111,15 @@ def test_pre_wing_figures_are_kept_for_the_sim_mass_job():
         assert abs(A["mass"](n)["new"] - w) < 0.06, n
         assert abs(A["mass"](n, True)["new"] - A["mass"](n)["new"] - A["foot_widening"](n)["dmass"]) < 1e-9, n
         assert A["RENDERED_WING"][n][0] > A["RENDERED"][n]["heel_base"][0], n
+
+
+def test_firmware_ankle_soft_limits_match_the_stops():
+    """Craig 2026-12-10 6:31 AM PT (ankle pick A3): 30 deg dorsiflexion contact stop, 28 deg soft limit, all six sizes."""
+    src = read("firmware/include/joint_limits.h")
+    st = A["stops"]("S")
+    assert st["dorsi"] == 30.0 and st["soft"]["dorsi"] == 28.0
+    m = re.search(r"ANKLE_PITCH_SOFT_DEG\[2\] = \{(-?[\d.]+)f, (-?[\d.]+)f\}", src)
+    assert m and (float(m.group(1)), float(m.group(2))) == (-st["soft"]["dorsi"], st["soft"]["plantar"])
+    m = re.search(r"ANKLE_ROLL_SOFT_DEG\[2\] = \{(-?[\d.]+)f, (-?[\d.]+)f\}", src)
+    assert m and (float(m.group(1)), float(m.group(2))) == (-st["soft"]["inv"], st["soft"]["ev"])
+    assert all(A["stops"](n)["soft"] == st["soft"] for n in A["ORDER"])

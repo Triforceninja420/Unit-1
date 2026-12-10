@@ -11,7 +11,7 @@ Written 2026-12-09 (Craig-approved follow-up, 11:28 PM PT; scope widened to ever
 | Elbow, forearm | elbow, forearm roll | yes |
 | Wrist | flex, deviation | yes |
 | Neck | neck tilt, head yaw | yes |
-| Ankle | pitch, roll | **no**: owned by the ankle CAD job, which has landed its drawing (`docs/ANKLE_JOINT.md` section 3, all six sizes). Referenced only, not set here: bumper contact at **20° up / 50° down** (pitch) and **35° inversion / 15° eversion** (roll); rigid stops 24.34 / 54.34° and 39.47 / 17.77°; firmware soft limits 18 / 48° and 33 / 13° (Jade's call there). The 2.5 : 1 stage failed Craig's condition and is an option only (stock STS3250 stays). |
+| Ankle | pitch, roll | **no**: owned by the ankle CAD job, which has landed its drawing (`docs/ANKLE_JOINT.md` section 3, all six sizes). Referenced only, not set here: bumper contact at **30° up / 50° down** (pitch; 30° is Craig's 6:31 AM PT call A3 on 2026-12-10, was 20°) and **35° inversion / 15° eversion** (roll); rigid stops 34.34 / 54.34° and 39.47 / 17.77°; firmware soft limits 28 / 48° and 33 / 13° (`firmware/include/joint_limits.h` `ANKLE_PITCH_SOFT_DEG` / `ANKLE_ROLL_SOFT_DEG`). The 2.5 : 1 stage on the pitch servo is Craig's call A1 for all six sizes (6:31 AM PT), not yet drawn into the joint (`docs/ANKLE_JOINT.md` section 14). |
 | Knee | flexion 0–135° firmware, −5° / 140° hard (`cad/ak45_knee.scad`, `docs/AK45_KNEE_BLOCK.md`) | **no**: owned by the AK45-10 knee job. The knee **block** is used here as an obstacle (hip pitch, hip roll vs the other leg, hip yaw) |
 | Toes, fingers, thumb | MTP, MCP / PIP / DIP, CMC / MCP / IP, opposition | no: already stopped in `cad/toe_joint.scad`, `cad/finger_joint.scad`, `firmware/include/hand_config.h` |
 
@@ -280,9 +280,9 @@ Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | 0.0287 | 571.1 | 1530 | 51.4 | 427 |
-| Hip roll | XM540-W270-T | 18 | 570 | 0.0290 | 132.5 | 852 | 11.9 | 596 |
-| Hip yaw | XM430-W350-T | 16 | 246 | 0.0005 | 5.0 | 258 | 0.5 | 247 |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0345 | 686.9 | 1776 | 61.8 | 449 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0348 | 159.2 | 908 | 14.3 | 601 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0005 | 5.3 | 258 | 0.5 | 247 |
 | Shoulder roll | MX-64AT | 18 | 318 | 0.0202 | 401.4 | 1170 | 36.1 | 395 |
 | Shoulder pitch | MX-64AT | 18 | 318 | 0.0203 | 404.0 | 1175 | 36.4 | 395 |
 | Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0001 | 0.9 | 248 | 0.1 | 246 |
@@ -297,9 +297,9 @@ Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | 0.0418 | 832.2 | 2084 | 74.9 | 477 |
-| Hip roll | XM540-W270-T | 18 | 570 | 0.0421 | 192.6 | 979 | 17.3 | 607 |
-| Hip yaw | XM430-W350-T | 16 | 246 | 0.0006 | 6.7 | 262 | 0.6 | 247 |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0487 | 967.8 | 2372 | 87.1 | 503 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0489 | 223.8 | 1045 | 20.1 | 613 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0006 | 7.0 | 262 | 0.6 | 247 |
 | Shoulder roll | MX-64AT | 18 | 318 | 0.0318 | 631.6 | 1658 | 56.8 | 439 |
 | Shoulder pitch | MX-64AT | 18 | 318 | 0.0319 | 633.7 | 1663 | 57.0 | 439 |
 | Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0001 | 1.4 | 249 | 0.1 | 246 |
@@ -314,9 +314,9 @@ Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | 0.0450 | 894.0 | 2215 | 80.5 | 489 |
-| Hip roll | XM540-W270-T | 18 | 570 | 0.0452 | 206.7 | 1009 | 18.6 | 610 |
-| Hip yaw | XM430-W350-T | 16 | 246 | 0.0006 | 6.3 | 261 | 0.6 | 247 |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0532 | 1058.3 | 2564 | 95.2 | 520 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0535 | 244.6 | 1089 | 22.0 | 617 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0006 | 6.7 | 262 | 0.6 | 247 |
 | Shoulder roll | MX-64AT | 18 | 318 | 0.0331 | 657.7 | 1714 | 59.2 | 444 |
 | Shoulder pitch | MX-64AT | 18 | 318 | 0.0332 | 659.7 | 1718 | 59.4 | 444 |
 | Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0001 | 1.4 | 249 | 0.1 | 246 |
@@ -331,9 +331,9 @@ Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | 0.0649 | 1290.9 | 3057 | 116.2 | 564 |
-| Hip roll | XM540-W270-T | 18 | 570 | 0.0651 | 298.0 | 1203 | 26.8 | 627 |
-| Hip yaw | XM430-W350-T | 16 | 246 | 0.0008 | 8.8 | 267 | 0.8 | 248 |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0743 | 1478.0 | 3454 | 133.0 | 600 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0745 | 341.1 | 1294 | 30.7 | 636 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0008 | 9.2 | 268 | 0.8 | 248 |
 | Shoulder roll | MX-64AT | 18 | 318 | 0.0502 | 999.2 | 2438 | 89.9 | 509 |
 | Shoulder pitch | MX-64AT | 18 | 318 | 0.0503 | 1000.4 | 2441 | 90.0 | 509 |
 | Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0002 | 2.3 | 251 | 0.2 | 246 |
@@ -348,9 +348,9 @@ Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | 0.0675 | 1343.0 | 3168 | 120.9 | 574 |
-| Hip roll | XM540-W270-T | 18 | 570 | 0.0677 | 309.9 | 1228 | 27.9 | 630 |
-| Hip yaw | XM430-W350-T | 16 | 246 | 0.0008 | 8.3 | 266 | 0.7 | 248 |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0787 | 1565.3 | 3639 | 140.9 | 617 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0789 | 361.1 | 1337 | 32.5 | 639 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0008 | 8.7 | 267 | 0.8 | 248 |
 | Shoulder roll | MX-64AT | 18 | 318 | 0.0517 | 1027.2 | 2498 | 92.4 | 514 |
 | Shoulder pitch | MX-64AT | 18 | 318 | 0.0517 | 1028.3 | 2500 | 92.5 | 514 |
 | Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0002 | 2.3 | 251 | 0.2 | 246 |
@@ -365,9 +365,9 @@ Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | 0.0796 | 1583.6 | 3678 | 142.5 | 620 |
-| Hip roll | XM540-W270-T | 18 | 570 | 0.0798 | 365.2 | 1345 | 32.9 | 640 |
-| Hip yaw | XM430-W350-T | 16 | 246 | 0.0009 | 10.2 | 270 | 0.9 | 248 |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0905 | 1800.1 | 4138 | 162.0 | 662 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0907 | 415.1 | 1451 | 37.4 | 650 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0010 | 10.6 | 271 | 1.0 | 248 |
 | Shoulder roll | MX-64AT | 18 | 318 | 0.0620 | 1233.4 | 2935 | 111.0 | 553 |
 | Shoulder pitch | MX-64AT | 18 | 318 | 0.0621 | 1234.0 | 2936 | 111.1 | 554 |
 | Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0003 | 2.8 | 253 | 0.3 | 246 |
