@@ -56,7 +56,7 @@ def test_price_log_and_vendor_rechecks():
 def test_bom_stand_in_fixes():
     md = read("docs/BOM.md")
     assert "Leadertec PRO RIGGER 110 lb" in md and "0.80 mm" in md
-    assert ">= 120 A continuous" in md
+    assert ">= 135 A continuous" in md
     assert "LiTech" not in md and "brhfishing.com/?s=" not in md.split("## 7.")[0]
     cfg = read("firmware/include/config.h")
     assert "SHEATH_GAP_MM = 0.2f" in cfg      # the 0.80 mm line matches this constant unchanged
@@ -73,13 +73,15 @@ def test_gallery_captions_say_what_matches():
     assert "guess" not in sec.lower()
 
 
-def test_pending_optimized_variant_decision_is_logged_and_changes_nothing():
+def test_optimized_variant_decision_is_logged_and_applied():
     d = read("docs/DECISIONS.md")
     sec = d[d.index("## Pending, conditional: optimized variant switch"):]
     sec = sec[: sec.index("\n## ", 5)]
-    assert "PENDING" in sec and "$15,000" in sec and "Superseded 9:33 PM" in sec and "$10,000" in sec and "$12,000" in sec
+    assert "CONDITION MET and APPLIED" in sec and "$15,000" in sec and "Superseded 9:33 PM" in sec and "$10,000" in sec and "$12,000" in sec
     assert "all four sizes" in sec and "Jade's call (t315u rule), review" in sec
     bom = read("docs/BOM.md")
+    for total in ("8202.21", "8290.79", "8391.16", "8493.03", "10214.86", "10259.76", "10390.42", "10492.29"):
+        assert total in bom   # previous baseline (section 8) and current totals
     for total in ("8202.21", "8290.79", "8391.16", "8493.03"):
-        assert total in bom
-        assert f"{float(total):,.2f}" in sec
+        assert f"{float(total):,.2f}" in sec   # the comparison row keeps the previous baseline
+    assert "## Switch to the optimized variant" in d and "human-motion test protocol" in d and "TBD" in d

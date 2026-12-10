@@ -71,7 +71,7 @@ def test_key_numbers_agree_across_documents():
         "8.95": ["README.md", "docs/SPEC_SHEET.md", "docs/SCALE.md", "docs/SYSTEMS_SPEC.md"],
         "2.92": ["README.md", "docs/FAB_GUIDE.md", "docs/SIM_RESULTS.md"],
         "12.0 V": ["docs/SYSTEMS_SPEC.md", "docs/SPEC_SHEET.md", "docs/SCALE.md"],
-        "100 A": ["docs/SYSTEMS_SPEC.md", "docs/DECISIONS.md", "docs/FAB_GUIDE.md", "docs/BOM.md"],
+        "125 A": ["docs/SYSTEMS_SPEC.md", "docs/DECISIONS.md", "docs/FAB_GUIDE.md", "docs/BOM.md", "docs/BUILDERS_GUIDE.md"],
         "2 AWG": ["docs/SYSTEMS_SPEC.md", "docs/DECISIONS.md", "docs/BOM.md"],
     }
     for k, files in must.items():
@@ -95,5 +95,5 @@ def test_fuse_count_matches_documents():
     import runpy
     g = runpy.run_path(os.path.join(ROOT, "bom", "build_bom.py"), run_name="bom_module")
     n = sum(int(r["q"][0]) for r in g["rows"] if r["model"].startswith("Littelfuse ATO"))
-    assert n == 26
-    assert "26 ATO" in read("docs/DECISIONS.md")
+    assert n == 30
+    assert "Fuse count 30" in read("docs/SYSTEMS_SPEC.md")

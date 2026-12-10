@@ -50,7 +50,7 @@ def test_status_labels_and_requirements():
 
 
 def test_no_duplicate_single_items():
-    for key in ("Main DC contactor", "E-stop mushroom", "Overvoltage cut-off", "Main fuse 100 A", "Battery pack 4S1P"):
+    for key in ("Main DC contactor", "E-stop mushroom", "Overvoltage cut-off", "Main fuse 125 A", "Battery pack 4S1P"):
         n = sum(1 for r in ROWS if r["item"].startswith(key))
         assert n == 1, (key, n)
 
@@ -75,7 +75,7 @@ def test_builders_guide_sequence_and_sections():
              "Gate 4 \u2014 servo IDs", "Gate 5 \u2014 first motion at limited torque", "Gate 6 \u2014 docking test", "Gate 7 \u2014 skin last"]
     pos = [g.index(o) for o in order]
     assert pos == sorted(pos)
-    for needle in ("MX(2.0)", "11.5 V", "6.0 V", "## 9. Open decisions", "### Knee: MX-64AT versus MX-106T",
+    for needle in ("MX(2.0)", "11.5 V", "6.0 V", "## 9. Open decisions", "### Knee: XM540-W270-T",
                    "### Dynamixel lead time and stock risk", "### Remaining flagged items", "docs/FAB_GUIDE.md",
                    "What to order first"):
         assert needle in g, needle
@@ -96,6 +96,8 @@ def test_bom_totals_quoted_in_readme_and_spec_sheet_are_current():
 
 def test_imu_stand_in_matches_the_firmware_register_map():
     imu = [r for r in ROWS if r["item"].startswith("IMU")]
-    assert len(imu) == 1 and "MPU-6050" in imu[0]["model"]
+    assert len(imu) == 1 and "BNO085" in imu[0]["model"]
+    # the firmware still drives an MPU-6050 at 0x68: the driver change must stay flagged as open
+    assert "BNO08x driver" in read("firmware/NOTES.md") and "BNO085 firmware driver (open)" in read("docs/POLISH_NOTES.md")
     assert "0x68" in read("firmware/include/balance_controller.h")
     assert "0x6B" in read("firmware/src/balance_controller.cpp")

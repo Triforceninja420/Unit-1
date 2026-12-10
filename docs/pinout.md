@@ -63,34 +63,36 @@ IDs are unique across all 71 servos, so a mislabeled servo cannot alias another 
 
 | ID | Joint | Servo | Line |
 | :--- | :--- | :--- | :--- |
-| 1 | Left hip yaw | XL430-W250-T | Dynamixel |
-| 2, 3 | Left hip roll, hip pitch | MX-64AT | Dynamixel |
-| 4 | Left knee | MX-64AT | Dynamixel |
-| 5, 6 | Left ankle pitch, ankle roll | ST-3215-C018 | STS A |
-| 7 | Right hip yaw | XL430-W250-T | Dynamixel |
-| 8, 9 | Right hip roll, hip pitch | MX-64AT | Dynamixel |
-| 10 | Right knee | MX-64AT | Dynamixel |
-| 11, 12 | Right ankle pitch, ankle roll | ST-3215-C018 | STS A |
+| 1 | Left hip yaw | XM430-W350-T | Dynamixel |
+| 2 | Left hip roll | XM540-W270-T | Dynamixel |
+| 3 | Left hip pitch | MX-64AT | Dynamixel |
+| 4 | Left knee | XM540-W270-T | Dynamixel |
+| 5, 6 | Left ankle pitch, ankle roll | STS3250 | STS A |
+| 7 | Right hip yaw | XM430-W350-T | Dynamixel |
+| 8 | Right hip roll | XM540-W270-T | Dynamixel |
+| 9 | Right hip pitch | MX-64AT | Dynamixel |
+| 10 | Right knee | XM540-W270-T | Dynamixel |
+| 11, 12 | Right ankle pitch, ankle roll | STS3250 | STS A |
 | 13–17 | Left toes: big toe, then the four lesser toes medial to lateral | STS3032 | STS A |
 | 18–22 | Right toes, same order | STS3032 | STS A |
 | 23–37 | Left hand: index, middle, ring, little finger (MCP, PIP, DIP each; 23–34), then thumb CMC, MCP, IP (35–37) | STS3032 | STS B |
 | 38–52 | Right hand, same order | STS3032 | STS B |
 | 53 | Head yaw (the 67th DoF, V1.1) | STS3032 | STS B |
 | 54, 55 | Left shoulder pitch, shoulder roll | MX-64AT | Dynamixel |
-| 56 | Left shoulder yaw | XL430-W250-T | Dynamixel |
+| 56 | Left shoulder yaw | XM430-W350-T | Dynamixel |
 | 57 | Left elbow | STS3215 | STS B |
 | 58, 59, 60 | Left forearm roll, wrist flexion, wrist deviation | STS3032 | STS B |
 | 61, 62 | Right shoulder pitch, shoulder roll | MX-64AT | Dynamixel |
-| 63 | Right shoulder yaw | XL430-W250-T | Dynamixel |
+| 63 | Right shoulder yaw | XM430-W350-T | Dynamixel |
 | 64 | Right elbow | STS3215 | STS B |
 | 65, 66, 67 | Right forearm roll, wrist flexion, wrist deviation | STS3032 | STS B |
 | 68, 69 | Eyes (one servo per hemisphere) | STS3032 | STS B |
 | 70 | Jaw | STS3032 | STS B |
 | 71 | Neck tilt | STS3215 | STS B |
 
-Totals: Dynamixel line 14 (IDs 1–4, 7–10, 54–56, 61–63: 10 MX-64AT + 4 XL430); STS A 14 and STS B 43 (57 Feetech servos). The STS split is the one recommended in `docs/SCALE.md` (channel and wiring budget): A is legs and toes (4 ankles + 10 toes, 106 bytes = 1.1 ms per SYNC WRITE at 1 Mbps), B is arms, hands, head and face (43 servos, 309 bytes = 3.1 ms; estimates). A uses the pins `config.h` already defines, so the V0.8 bus stays as the leg bus. The Dynamixel line carries only data; its power is the 12 V branches.
+Totals: Dynamixel line 14 (IDs 1–4, 7–10, 54–56, 61–63: 6 MX-64AT + 4 XM540-W270-T + 4 XM430-W350-T, servo choice Craig-decided 2026-12-09; the IDs did not change); STS A 14 and STS B 43 (57 Feetech servos). The STS split is the one recommended in `docs/SCALE.md` (channel and wiring budget): A is legs and toes (4 ankles + 10 toes, 106 bytes = 1.1 ms per SYNC WRITE at 1 Mbps), B is arms, hands, head and face (43 servos, 309 bytes = 3.1 ms; estimates). A uses the pins `config.h` already defines, so the V0.8 bus stays as the leg bus. The Dynamixel line carries only data; its power is the 12 V branches.
 
-Protocol locks: STS lines use Feetech / Waveshare STS-style writes to goal position register 0x2A, 4096 counts / rev, center 2048. Dynamixel line: Protocol 2.0 for every servo (the MX-64AT is flashed to MX(2.0) firmware, Craig-approved; the XL430 is Protocol 2.0 natively). Baud rate on the Dynamixel line: **1,000,000 bps** (Jade's call, `docs/DECISIONS.md`, for review), the same rate as the STS buses; it is value 3 in the XL430 Baud Rate (8) table (ROBOTIS e-Manual), and the same index must be confirmed for the MX(2.0) firmware at gate 4. The XL430 and MX-64AT data line is 5 V logic (ROBOTIS e-Manual XL430-W250 specification: "TTL Multidrop Bus (5V Logic)").
+Protocol locks: STS lines use Feetech / Waveshare STS-style writes to goal position register 0x2A, 4096 counts / rev, center 2048. Dynamixel line: Protocol 2.0 for every servo (the MX-64AT is flashed to MX(2.0) firmware, Craig-approved; the XM540-W270-T and XM430-W350-T are Protocol 2.0 natively). Topology: a star from one passive TTL hub (ROBOTIS 3P Extension PCB), one spur per limb plus the controller; DATA and GND only through the hub, no VDD between spurs (Craig-approved 2026-12-09; `docs/SYSTEMS_SPEC.md` section 10). Baud rate on the Dynamixel line: **1,000,000 bps** (Jade's call, `docs/DECISIONS.md`, for review), the same rate as the STS buses; it is value 3 in the X-series Baud Rate (8) table (ROBOTIS e-Manual), and the same index must be confirmed for the MX(2.0) firmware at gate 4. The Dynamixel data line is 5 V logic (ROBOTIS e-Manual X-series specification: "TTL Multidrop Bus (5V Logic)").
 
 ## Head eyes
 
@@ -99,4 +101,4 @@ The earlier version of this file listed ESP32-CAM eye modules, an NVIDIA Orin ho
 - **Eyes:** two servo-driven hemispheres (2 × Feetech STS3032, 6 V, IDs 68–69) on the shared neck tilt (1 × STS3215, ID 71), with an LED behind a clear lens for the pupil glow (`docs/SYSTEMS_SPEC.md` section 4). The eyes themselves have no camera; the vision camera is the separate module below.
 - **Compute:** one ESP32-S3 motion controller with three UARTs, plus a Jetson Orin Nano class SBC for inference (`docs/SYSTEMS_SPEC.md` section 6). There is no CAN bus and no STM32 node in the spec.
 - **Camera or vision input:** Arducam IMX219 B0191 (SparkFun SEN-28170, MIPI CSI-2, about 5 g) on the SBC's CSI port, mounted on the brow above the eyes; Jade's call for Craig's review (`docs/DECISIONS.md`). No S3 GPIO is used. The head is not drawn, so the fit is TBD; the module's 15-pin ribbon does not fit the dev kit's 22-pin connector and needs the Arducam CB014 cable (price TBD, `docs/BOM.md` section 4); its power draw is TBD.
-- **SBC link:** the Jetson Orin Nano Super Developer Kit talks to the S3 over its native USB (GPIO 19 and 20), which the S3 would share with the console (all three UARTs are on servos). The firmware change is TBD, not made.
+- **SBC link (Craig-approved 2026-12-09):** the SBC (dev kit at M, L, HD; bare module and compact carrier at S) talks to the S3 over its native USB (GPIO 19 and 20), shared with the console (all three UARTs are on servos). The firmware change is TBD, not made. The SBC's VBUS must not back-feed the 5 V logic rail: data-and-ground-only cable or a VBUS isolation diode (`docs/SYSTEMS_SPEC.md` section 6).

@@ -33,6 +33,23 @@ mx64_h  = 61.1;
 mx64_d  = 41.0;
 mx64_mass_g = 135;   // MX-64AT (aluminum front housing); MX-64T is 126 g
 
+// Optimized variant and best parts (Craig-decided, 2026-12-09): XM540-W270-T on knees and hip roll,
+// XM430-W350-T on hip and shoulder yaw (ROBOTIS e-Manual, fetched 2026-12-09):
+//  XM430-W350-T  emanual.robotis.com/docs/en/dxl/x/xm430-w350/  28.5 x 46.5 x 34 mm (same envelope as the XL430),
+//    82 g, stall 4.1 N.m at 12.0 V / 2.3 A, input 10.0-14.8 V, JST EHR-03 TTL connector.
+//  XM540-W270-T  emanual.robotis.com/docs/en/dxl/x/xm540-w270/  33.5 x 58.5 x 44 mm, 165 g,
+//    stall 10.6 N.m at 12.0 V / 4.4 A, input 10.0-14.8 V, JST EHR-03 TTL connector.
+// Hole patterns for both are NOT in the repo (ROBOTIS drawings not read); pockets retain the body
+// envelope plus a cover plate, as for the MX-64. The XM540 body is 3 mm deeper (44 vs 41 mm).
+xm430_w = 28.5;
+xm430_h = 46.5;
+xm430_d = 34.0;
+xm430_mass_g = 82;
+xm540_w = 33.5;
+xm540_h = 58.5;
+xm540_d = 44.0;
+xm540_mass_g = 165;
+
 xl430_bottom_pattern = [16, 12];     // M2.5, <= 4.0 mm deep
 xl430_side_pair      = 12;           // M2.5 pair spacing on each side face
 dxl_clearance        = 0.5;          // Formlabs minimum clearance between parts, per side

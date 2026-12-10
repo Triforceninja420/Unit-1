@@ -31,7 +31,7 @@ Order in this sequence. Lead times are the vendor figures read on 2026-12-09 and
 
 | Order | Item | Why first | Source figure |
 | :--- | :--- | :--- | :--- |
-| 1 | Dynamixel MX-64AT × 10 and XL430-W250-T × 4 | Highest cost ($3,794.60 for these 14; all 71 servos are $5,845.03 at every size, `docs/BOM.md` section 1) and stock risk | ROBOTIS America lists MX-64AT $425.39 and XL430 $27.50 as **Sold out**; the ROBOTIS web shop (MX-64AT $369.90 and XL430 $23.90, snapshot) was in migration and returned HTTP 503, XL430 lead time 20–40 days shown earlier, MX-64AT out of stock; RobotShop listed the MX-64AT at $425.39 in stock (`docs/SCALE.md`) |
+| 1 | Dynamixel MX-64AT × 6, XM540-W270-T × 4, XM430-W350-T × 4 (Craig-decided 2026-12-09) | Highest cost ($5,392.52 for these 14, `docs/BOM.md` section 1) and stock risk: all three are listed sold out at robotis.us and en.robotis.com is offline until 2026-12-14 (`docs/POLISH_NOTES.md` item 24) | ROBOTIS America lists MX-64AT $425.39 and XL430 $27.50 as **Sold out**; the ROBOTIS web shop (MX-64AT $369.90 and XL430 $23.90, snapshot) was in migration and returned HTTP 503, XL430 lead time 20–40 days shown earlier, MX-64AT out of stock; RobotShop listed the MX-64AT at $425.39 in stock (`docs/SCALE.md`) |
 | 2 | TDK-Lambda converters × 10 (stand-in) | Longest quoted lead time | 22 weeks (Newark) to 30 weeks (OnlineComponents, stock 0), `docs/POLISH_NOTES.md` item 12. Because each branch needs one, there is no parallel fallback: if you cannot get this part, choose a part that meets the requirement in `docs/BOM.md` section 3 before ordering anything else electrical |
 | 3 | Pololu D36V28F5 (logic converter stand-in) | Check stock when ordering (the earlier D24V50F5 backorder note was wrong) | `docs/BOM.md` section 7, `docs/POLISH_NOTES.md` item 19 |
 | 4 | Battery pack, BMS | Safety item; the BMS stand-in is now a 120 A part whose $72 price is unverified | `docs/BOM.md` section 7 |
@@ -73,11 +73,11 @@ The assembly order is in `docs/FAB_GUIDE.md` section 5; do not skip a step and d
 
 The branch layout, wire gauges, fuse ratings and the worst-case proof are in `docs/SYSTEMS_SPEC.md` section 11; the pins are in `docs/pinout.md`. Build in this order:
 
-1. **Main path:** pack → XT150-class connector → contactor (contacts) → 100 A MEGA fuse → bus bar, in 2 AWG (0.8 m run in the BOM). The kill switch operates the contactor coil only (`docs/SYSTEMS_SPEC.md` section 8): no MCU, SBC or bus signal in that loop.
+1. **Main path:** pack → XT150-class connector → contactor (contacts) → 125 A MEGA fuse → bus bar, in 2 AWG (about 0.3 m: battery, contactor, main fuse and bus bar are co-located, Craig-approved 2026-12-09). The kill switch operates the contactor coil only (`docs/SYSTEMS_SPEC.md` section 8): no MCU, SBC or bus signal in that loop.
 2. **Branches:** for each of the 4 + 5 + 1 converters, input fuse → converter → (12 V branches only) overvoltage cut-off → output fuse → load wire. Use the fuse value from the section 11 table (standard ATO ratings 3, 5, 7.5, 10, 15 or 20 A only; no fuse above 20 A in this design). Never join two converter outputs.
 3. **Trim:** fit the 0.1 % trim resistor on each converter (1.95 kΩ for 11.5 V, 5.90 kΩ for 6.0 V, 1.82 kΩ for the 12.0 V SBC branch; formula and datasheet in `docs/SYSTEMS_SPEC.md` section 11).
 4. **Ground:** common ground, star point at the pack negative (`docs/pinout.md`).
-5. **Signal and data wiring:** the servo lines are three-wire TTL. Feetech STS: 5264-style 3-pin cables (BOM). Dynamixel: MX-64 uses Molex 3-pin cables, XL430 uses JST EHR-03; an MX-to-XL430 hop needs a hybrid cable that the repo has not selected (`docs/SYSTEMS_SPEC.md` section 10; `docs/BOM.md` section 4).
+5. **Signal and data wiring:** the servo lines are three-wire TTL. Feetech STS: 5264-style 3-pin cables (BOM). Dynamixel: MX-64 uses Molex 3-pin cables, XM540 and XM430 use JST EHR-03; the line is a star from the 3P Extension PCB hub, one spur per limb, with VDD not carried between spurs; an MX-to-XL430 hop needs a hybrid cable that the repo has not selected (`docs/SYSTEMS_SPEC.md` section 10; `docs/BOM.md` section 4).
 6. **Label every wire and fuse** with the branch name from the section 11 table and the servo IDs behind it.
 7. **Weigh the harness.** The mass budget counts one conductor per run (about 818 g); with return conductors it is about 1,636 g (`docs/POLISH_NOTES.md` item 17). The real number will be higher than the budget says.
 8. **Continuity and isolation, power off:** for every branch, ohm the output to ground with the converter fitted (no short), and confirm that no two branch outputs are connected to each other.
@@ -112,7 +112,7 @@ Still on the bench supply with a current limit of 2 A. Install **one** converter
 
 At each branch, repeat the reading with the supply at 12.5 V and at 16.8 V (the pack cutoff and full charge). **Stop if any 12 V branch reads above 12.0 V at any supply voltage**: the XL430 is rated 12.0 V maximum. Then set each 12 V branch's overvoltage cut-off by measurement to trip between 11.9 V and 12.0 V (the band is tight, `docs/POLISH_NOTES.md` item 13), by feeding the cut-off from the bench supply and raising the voltage slowly. Check the 5 V logic converter output (5 V) and the 3.3 V rail.
 
-The headroom of the 12 V branches at 12.5 V in and 19.1 A load is **unverified** (`docs/POLISH_NOTES.md` item 12). If you have an electronic load, test one leg branch at 12.5 V in, 19.1 A out, with a fuse and a thermal probe on the converter; otherwise leave this as an open item and record that it was not tested.
+The headroom of the 12 V branches at 12.5 V in and full branch load (15.2 A hip/knee, the largest 12 V bound since the 2026-12-09 switch) is **unverified** (`docs/POLISH_NOTES.md` item 12). If you have an electronic load, test one hip/knee branch at 12.5 V in, 15.2 A out, with a fuse and a thermal probe on the converter; otherwise leave this as an open item and record that it was not tested.
 
 Pass: every branch reads within its limit across 12.5–16.8 V in, the OVPs trip at 11.9–12.0 V, no converter above 60 °C after 10 minutes unloaded (the 60 °C figure is a builder's precaution, not a repo number).
 
@@ -127,9 +127,9 @@ Pass: every branch reads within its limit across 12.5–16.8 V in, the OVPs trip
 
 Power a single servo from the bench supply at the voltage for its class (never above 11.5 V for the 12 V class, 12.0 V being the XL430 limit; 6.0 V for the STS3032/3215). Connect only that servo to its adapter.
 
-- **Dynamixel MX-64AT (10):** flash each to **MX(2.0) firmware** with Dynamixel Wizard 2.0 so one Protocol 2.0 driver covers the chain (`docs/SYSTEMS_SPEC.md` section 10); then set ID and baud rate (1,000,000 bps, `docs/pinout.md`). Do **not** put two unflashed servos on the bus.
-- **Dynamixel XL430-W250-T (4):** Protocol 2.0 natively; set ID and baud rate (1,000,000 bps, value 3 in its Baud Rate table).
-- **Feetech STS3032 / STS3215 / ST-3215-C018:** new servos share one factory ID (check the servo datasheet), so connect one at a time and set its ID.
+- **Dynamixel MX-64AT (6):** flash each to **MX(2.0) firmware** with Dynamixel Wizard 2.0 so one Protocol 2.0 driver covers the chain (`docs/SYSTEMS_SPEC.md` section 10); then set ID and baud rate (1,000,000 bps, `docs/pinout.md`). Do **not** put two unflashed servos on the bus.
+- **Dynamixel XM540-W270-T (4) and XM430-W350-T (4):** Protocol 2.0 natively; set ID and baud rate (1,000,000 bps, value 3 in its Baud Rate table).
+- **Feetech STS3032 / STS3215 / STS3250:** new servos share one factory ID (check the servo datasheet), so connect one at a time and set its ID.
 - **ID plan:** all 71 IDs are assigned in `docs/pinout.md` (unique across both buses; 14 on the Dynamixel line, 14 on STS A, 43 on STS B). The assignment is a documentation-only proposal that no hardware has checked, and the V0.8 firmware does not use it yet (it sends the twelve leg IDs on one STS bus). Set each servo to the ID in that table and label it; if you change an ID, change the table.
 - Label each servo with its ID and bus.
 - Pass: each servo answers a ping at its new ID and its goal-position register moves it by a small, measured angle.
@@ -141,7 +141,7 @@ Order (from `docs/SYSTEMS_SPEC.md` section 10): the Feetech STS3215 / C018 leg s
 - Power each branch from the bench supply with current limit **at or just below that branch's fuse rating**, one branch at a time, fuse installed.
 - Limit torque in the servo registers before the first command (Dynamixel PWM Limit and Current Limit in the control table; Feetech torque-limit register). The repo specifies no limit value: start low (a builder's suggestion is about 20 % of rated) and record what you use.
 - Move one joint a few degrees; check direction, zero position and bare-frame range (`docs/FAB_GUIDE.md` section 5, step 8; zero clearance for toes and fingers). Fix cable routing before proceeding; tendons must not pinch.
-- Log stall current for each servo class against the budget in `docs/SYSTEMS_SPEC.md` section 5 (MX-64 4.1 A, XL430 1.4 A, C018 2.7 A, STS3215 2.5 A, STS3032 1.2 A).
+- Log stall current for each servo class against the budget in `docs/SYSTEMS_SPEC.md` section 5 (MX-64 4.1 A, XM540 4.4 A, XM430 2.3 A, STS3250 4.2 A, STS3215 2.5 A, STS3032 1.2 A).
 - Do not walk. The firmware lock is open-loop stand plus IMU PD trim; a walk is not built (`README.md`). Stand on a gantry or support harness first, then on the floor only at the stance target (−15, −212 mm at S).
 - Log the knee temperature standing on two legs before any skin goes on (`docs/FAB_GUIDE.md` section 5, step 8).
 
@@ -174,7 +174,9 @@ Only after the bare frame passes gates 1–6 and the knee temperature log: cast 
 
 ## 9. Open decisions
 
-### Knee: MX-64AT versus MX-106T
+### Knee: XM540-W270-T (2026-12-09); earlier MX-64AT versus MX-106T
+
+Since the 2026-12-09 switch (Craig-decided) the knee is the XM540-W270-T. Its CAD pocket is not fitted yet (`docs/POLISH_NOTES.md` item 23) and the sim has not been re-run with it. The rest of this subsection records the earlier MX-64AT decision.
 
 Decided (Craig-approved, t331u): **MX-64AT at every size**, with a straighter stance and a passive spring assist. The re-run (`docs/SIM_RESULTS.md` sections 1 and 7) showed:
 
@@ -208,7 +210,7 @@ All items are in `docs/POLISH_NOTES.md` (1–22). The ones that change what you 
 | 8 | MX-64 hole pattern unverified (B8; the ROBOTIS drawing download returned HTTP 500) |
 | 12, 13 | The converter is a stand-in with a 22–30 week lead time; the 12 V OVP band (11.9–12.0 V) is tight |
 | 17 | Harness copper mass is counted for one conductor |
-| 18 | The battery-side current bound (92.4 A at 12.0 V, 102.7 A at 90 %) is not re-derived per converter |
+| 18 | The battery-side current bound (about 114.7 A at 90 % since the 2026-12-09 switch; 102.7 A before) is an estimate against the 125 A main fuse; firmware current budget ≤ 100 A is a requirement, not implemented |
 | 19 | Resolved on paper: the logic converter stand-in is now the Pololu D36V28F5; check its stock when ordering |
 | 20 | Resolved: the BOM tendon line is now 0.80 mm, matching the firmware constant; its USD price is unverified |
 | 21 | Resolved: the BMS stand-in requirement is at least 120 A (about 121 cm³ for the stand-in); its price is unverified |

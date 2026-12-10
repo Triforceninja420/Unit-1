@@ -37,7 +37,7 @@ Carbon fiber is not used anywhere as drawn. Carbon-fiber spar inserts for HD are
 | Toe, finger and thumb pins | 304 hypodermic 13 RW (OD 2.41, ID 1.80 mm) | per `SCALE.md` pin table | cut to each joint width, Ø1.4 mm cross-hole |
 | Knee spring cord and extension springs | 1 mm cord (assumed), extension spring OD 6 mm, rate 0.2 N/mm (part TBD) | 2 | cord over the printed drum, spring in the printed anchor (`cad/knee_assist.scad`) |
 | Tendon take-up springs | extension spring OD 2.4 mm, rate 0.10 N/mm (part TBD) | 40 | one in each `cad/tendon_takeup.scad` carrier |
-| Heat spreaders | 1.5 mm aluminum sheet | 20 | cut to each servo footprint (MX-64 40.2 × 61.1, XL430 28.5 × 46.5, C018 45.2 × 24.7 mm) |
+| Heat spreaders | 1.5 mm aluminum sheet | 20 | cut to each servo footprint (MX-64 40.2 × 61.1, XM540 33.5 × 58.5, XM430 28.5 × 46.5, STS3250 45.2 × 24.7 mm) |
 | Skin discs | 10 × 1 mm steel | 40 | bought or punched |
 | Dock dowels | 6 mm steel or printed | 2 per column joint | — |
 
@@ -47,13 +47,14 @@ Pin fits: fixed +0.05 mm, running +0.15 mm on the bore diameter (assumptions; tu
 
 | Class | Joints | Qty | Rail | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| ROBOTIS MX-64AT | hip pitch and roll, shoulder pitch and roll, knees | 10 | 12 V | Craig-approved; separate load-bearing pivots (radial limit 40 N) |
-| ROBOTIS XL430-W250-T | hip yaw, shoulder yaw | 4 | 12 V | Craig-approved |
-| Feetech ST-3215-C018 | ankles | 4 | 12 V | Craig-approved |
+| ROBOTIS MX-64AT | hip pitch, shoulder pitch and roll | 6 | 12 V | Craig-decided; separate load-bearing pivots (radial limit 40 N) |
+| ROBOTIS XM540-W270-T | knees, hip roll | 4 | 12 V | Craig-decided 2026-12-09; knee pocket not fitted yet (`docs/POLISH_NOTES.md` item 23) |
+| ROBOTIS XM430-W350-T | hip yaw, shoulder yaw | 4 | 12 V | Craig-decided 2026-12-09 (best parts; two arm branches) |
+| Feetech STS3250 | ankles | 4 | 12 V | Craig-decided 2026-12-09 |
 | Feetech STS3215 | elbows ×2, neck tilt ×1 | 3 | 6 V | elbows Craig-approved; neck tilt Craig-approved (t331u) |
 | Feetech STS3032 | toes, fingers, thumbs and the remaining arm joints (47), eyes ×2, jaw ×1 | 50 | 6 V | face servos Craig-approved (t331u) |
 
-Total 71 servos (67 frame + 4 face). Dynamixel cost for the 14 MX-64AT/XL430: $3,794.60 (ROBOTIS web shop snapshot, Craig-approved). The Feetech parts and every other part are priced in `docs/BOM.md` (floor estimate; stand-ins and TBD rows are labeled there). The MX-106T ($589.90) is not needed: the stance fix and spring assist clear the one-leg knee stall at every size.
+Total 71 servos (67 frame + 4 face). Dynamixel cost for the 14: $5,392.52 (MX-64AT at the $369.90 snapshot, XM540 and XM430 at robotis.us prices; previous baseline $3,794.60). The Feetech parts and every other part are priced in `docs/BOM.md` (floor estimate; stand-ins and TBD rows are labeled there). The MX-106T ($589.90) is not needed: the stance fix and spring assist clear the one-leg knee stall at every size.
 
 ## 5. Assembly order
 
@@ -61,7 +62,7 @@ Total 71 servos (67 frame + 4 face). Dynamixel cost for the 14 MX-64AT/XL430: $3
 2. **Print and post-cure** the frame parts. Check the clearance gauge: every joint must reach its full range on the bare frame (`SCALE.md`, bare-frame clearance requirement).
 3. **Cut and drill the pins**; dry-fit each joint with its pin and check the 0.5 mm gaps through the sweep before gluing.
 4. **Legs first:** heat spreader under each servo with thermal paste, servos into the femur and the stacked hip blocks (slide in along Y, cover plate closes), knee pins glued, knee drum on the tibia and spring anchor on the femur (`cad/knee_assist.scad`; set the spring preload at a straight knee), tibia (not drawn yet; child setback ≥ 31.5 mm, tongue ≤ 21 mm), ankles, forefoot and toes.
-5. **Torso:** power path in this order — battery main feed, **kill switch on the main feed** (independent of firmware and all three lines), 100 A main fuse, bus bar, then per branch an input fuse, a converter, an output fuse (`SYSTEMS_SPEC.md` section 11: 4 × 12 V trimmed to 11.5 V, 5 × 6 V trimmed to 6.0 V, 1 × SBC at 12.0 V, one 5 V logic converter), with the OVP between each 12 V converter and its output fuse (Craig-approved, t331u and voice call 2026-12-09). Set each converter's trim resistor and measure it before connecting any load. Then the PCM brick (429 g), SBC, hand servo pack, speakers, fan. At S the battery and converters go in the pelvis (Craig-approved, t331u); the S torso is still 110–115 % full (flagged).
+5. **Torso:** power path in this order — battery main feed, **kill switch on the main feed** (independent of firmware and all three lines), 125 A main fuse, bus bar (co-located with the battery, about 0.3 m of 2 AWG), then per branch an input fuse, a converter, an output fuse (`SYSTEMS_SPEC.md` section 11: 4 × 12 V trimmed to 11.5 V, 5 × 6 V trimmed to 6.0 V, 1 × SBC at 12.0 V, one 5 V logic converter), with the OVP between each 12 V converter and its output fuse (Craig-approved, t331u and voice call 2026-12-09). Set each converter's trim resistor and measure it before connecting any load. Then the PCM brick (429 g), SBC, hand servo pack, speakers, fan. At S the battery and converters go in the pelvis (Craig-approved, t331u); the S torso is still 110–115 % full (flagged).
 6. **Arms and hands:** shoulder blocks, elbows, Bowden sheaths routed outside the bars on cable guides, tendons strung through a take-up carrier per loop (`cad/tendon_takeup.scad`, Craig-approved t331u); firmware adds the elbow sheath compensation (`firmware/NOTES.md`).
 7. **Head:** eye hemispheres on the shared neck tilt, jaw servo, LED pupils.
 8. **Gate checks bare-frame:** kill switch cuts all power with firmware running; range-of-motion sweep; stand on two legs at the stance target (−15, −212 mm at S) and log the knee temperature before any skin goes on.

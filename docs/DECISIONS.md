@@ -167,7 +167,7 @@ Four open hardware selections closed for Craig's review. None changes a lock or 
 
 ## Pending, conditional: optimized variant switch (Craig-decided, voice, 2026-12-09; threshold amended twice at 9:33 PM PT)
 
-**Status: PENDING the price result. Nothing in the BOM or the design changes now.**
+**Status: CONDITION MET and APPLIED (2026-12-09, 9:37 PM PT).** The optimized-variant price result put every size under $15,000 (S $8,919.46, M $9,008.04, L $9,143.15, HD $9,245.02, from the separate pricing job), so main switched to the optimized variant; see the next section. The rows below are kept as the decision history.
 
 | Item | Decision |
 | :--- | :--- |
@@ -175,7 +175,56 @@ Four open hardware selections closed for Craig's review. None changes a lock or 
 | Interpretation (Jade's call (t315u rule), review) | The switch applies only if all four sizes (S, M, L, HD) are at or below about $15,000, floor estimate, excluding shipping and tax. Mixed results, or any total above about $15,000, go back to Craig. |
 | Superseded 9:33 PM | Earlier thresholds, history only: about $10,000 (9:24 PM, with totals from $10,000 to about $10,500 going back to Craig), then about $12,000 (9:33 PM, with totals above about $12,000 going back to Craig). Both are replaced by the $15,000 threshold above. |
 | Current BOM for comparison | Pro-rata floor totals today: S $8,202.21, M $8,290.79, L $8,391.16, HD $8,493.03 (`docs/BOM.md` section 1). |
-| Effect today | None. No BOM row, design value or lock is changed by this entry. |
+| Effect | At the time of the entry, none. Applied on 2026-12-09 at 9:37 PM PT (next section). The "current BOM for comparison" row is the previous baseline. |
+
+## Switch to the optimized variant, best parts, two arm branches (2026-12-09, 9:37–9:45 PM PT)
+
+Tags: **Craig-decided (conditional switch met, 2026-12-09)** for the swaps SW1–SW7 and locks 1–4; **Craig-decided (best parts, 9:38 PM)** for taking the top-spec part wherever a part was held back for cost only; **Craig-decided (9:39–9:40 PM)** for two arm branches and the XM430 on shoulder yaw; **Craig-approved (2026-12-09)** for the six design-review items. The $15,000 figure is a sanity check, not a block (Craig, 9:38 PM).
+
+| Item | Decision | Effect |
+| :--- | :--- | :--- |
+| SW1 / SW2 | Dynamixel XM540-W270-T on both knees and both hip rolls (4), replacing the MX-64AT | $482.89 each (robotis.us product data); knee one-leg stall margin at high mass 5.16 / 5.04 / 5.05 / 5.04× (S/M/L/HD) and hip roll 2.51× (M), 2.17× (L), 1.87× (HD), per the optimized-variant analysis (sim/ not re-run); 30 rpm against the MX-64's 63 rpm |
+| SW3 | Feetech STS3250 ankles (4), replacing the ST-3215-C018 | same envelope and connector; stall 4.2 A each; rated 6–12 V |
+| SW4a/b/c | Each 12 V leg branch split into a hip/knee branch and an ankle branch: +2 TDK converters, +2 PN Labs cut-offs, +4 × 10 A fuses | hip/knee bound 15.2 A, ankle 8.4 A |
+| SW5 | MEGA main fuse 125 A (was 100 A) | battery-side all-stall bound about 114.7 A (estimate) |
+| SW6 | Adafruit BNO085 IMU (was MPU-6050) | **open:** the firmware still drives an MPU-6050 at 0x68; a BNO08x driver is needed |
+| SW7 | Turnigy Graphene Panther 4S 6000 mAh at L and HD only | S and M keep the 5000 mAh pack (torso fill) |
+| Lock 1 (kept) | Surge and overvoltage protection stay as separate PN Labs modules | no 20 A converter with a built-in OVP that trips at or below 12.0 V was found |
+| Lock 2 (superseded) | Single 12 V arm branch, applied 9:37 PM, **superseded 9:39 PM** by Craig: two arm branches restored (one converter, one cut-off and one fuse pair per arm) | the −$69.47 saving is undone |
+| Lock 3 (kept) | The 20 A output fuses stay | the TDK i6A4W overcurrent threshold is 27 A, above 20 A |
+| Lock 4 | Stepped (unequal-radius) printed spools replace the 40 take-up springs and carriers | **open:** spool CAD not drawn; residual loop error needs a re-simulation; the thumb does not fit one ratio |
+| Best parts: hip yaw | XM430-W350-T on both hip yaws (was XL430-W250-T) | $310.39 each (robotis.us product data, 2026-12-09); same 28.5 × 46.5 × 34 mm envelope; 82 g; stall 2.3 A |
+| Shoulder yaw (resolved, Craig-decided 9:39–9:40 PM) | XM430-W350-T on both shoulder yaws with two arm branches; non-negotiable per Craig | per-arm stall bound 10.5 A (2 × 4.1 + 2.3) on a 20 A converter; arm fuses 10 A → 15 A (10 AWG, 15 A bundled); same envelope, so the shoulder block does not change |
+| Shoulder pitch and roll | Stay MX-64AT | not a cost tradeoff: an XM540 halves the speed and nothing there is short of torque |
+| Not a cost tradeoff (kept) | XM540 on hip pitch (speed, no deficiency), Dynamixel ankles (fit, 17.6 A), a 6S pack (new BMS, charger, fuses, trims), the Panther at S and M (torso fill) | unchanged |
+| Fingers and toes | Stay STS3032 | a Dynamixel does not fit the finger and toe envelopes or the mass budget |
+| Review 1: SBC power profile | The SBC drops to its 7 W mode whenever it is not running inference | requirement in `SYSTEMS_SPEC.md` section 6; PCM and runtime figures are review estimates (about 44–47 min PCM, 55–64 min runtime), sim not re-run |
+| Review 2: SBC link | SBC to ESP32-S3 over the S3's native USB, shared with the console | firmware decision open; VBUS must not back-feed the 5 V logic rail |
+| Review 3: harness | Copper re-derived from the branch layout with return conductors (about 1.73 kg at S); battery, contactor, main fuse and bus bar co-located; main feed about 0.3 m; branch-wire BOM rows now priced for both conductors | mass check in `SYSTEMS_SPEC.md` section 12 |
+| Review 4: firmware current budget | Firmware sets servo current or torque limits so the simultaneous draw stays under the main fuse | register support unverified |
+| Review 5: Dynamixel star hub | One spur per limb from a passive TTL hub (ROBOTIS 3P Extension PCB, $4.03) instead of one daisy chain | VDD must not pass through the hub between branches |
+| Review 6: S compute | Size S uses a bare Orin Nano 8 GB module and a compact carrier to fix the torso overflow; M, L and HD keep the dev kit | module $449.00 UNVERIFIED (Octopart listing of Arrow); carrier TBD |
+| Totals (pro-rata, `bom/build_bom.py`) | S $10,214.86, M $10,259.76, L $10,390.42, HD $10,492.29 (whole packs S $10,438.24, M $10,538.08, L $10,653.85, HD $10,755.72) | previous baseline S $8,202.21, M $8,290.79, L $8,391.16, HD $8,493.03 (`docs/BOM.md` section 8); margin to $15,000 at least $4,507.71 (HD) |
+
+Why the repo totals differ from the pricing job's $8,919.46–$9,245.02: the job started from an older baseline, priced one arm branch and kept the XL430s. The repo adds the best-part XM430s (+$1,145.96), the second arm branch, the S module (+$50.00 over the dev kit), the hub (+$4.03), the two-conductor branch wire and the 10 AWG ankle wire, and the shorter main feed.
+
+### Jade's call (t315u rule), review: calls made while applying the switch
+
+| Item | Call |
+| :--- | :--- |
+| Arm fuses | 10 A → 15 A, because the XM430 raises the per-arm stall bound to 10.5 A, above 10 A; 15 A is the 10 AWG bundled rating, so the wire stays 10 AWG |
+| Ankle-branch wire | 10 AWG (a 10 A fuse needs more than the 9.3 A of 12 AWG); priced with the existing 10 AWG row |
+| Hip block CAD | Hip roll pocket changed to the XM540 envelope and the yaw pockets to the XM430 (same size as the XL430); the hip stack grows from 129.5 to 132.5 mm |
+| Knee CAD | Not changed; annotated. The XM540 fits loosely inside the MX-64 femur pocket; a fitted pocket changes `bone_width`, the CI-checked keys and the variant table, which need a sim re-run |
+| BMS stand-in requirement | Raised from ≥ 120 A to ≥ 135 A continuous (1.17 × the new 114.7 A bound, the same ratio as before). The DALY 120 A stand-in no longer meets it and is flagged, not replaced |
+| Previous baseline | Kept in `docs/BOM.md` section 8 for comparison |
+
+### Known limitations and deferred items (Craig, 9:43–9:45 PM)
+
+| Item | Status |
+| :--- | :--- |
+| Human-motion test protocol | Unit-1 has a human-motion test protocol (walking, turning, reaching, bending, posture and transitions, arm swing). **Hard acceptance criterion:** meet or exceed published human baselines for joint range of motion, gait timing, arm swing and balance during transitions. The baseline numbers are **TBD**, to be sourced from published clinical or gait data; none is invented here. **Known gap:** the straighter stance and the XM540 knees (about 30 rpm) likely miss human walking speed and knee bend. **DEFERRED** by Craig to a follow-up iteration after this switch and the human-motion sim results; the XM540 knees and the stance geometry are not changed. |
+| Hands (deferred backlog) | Basic grip ability **and** human-like finger movement (natural, coordinated finger motion; fine manipulation still not required). Out of scope for the 2026-12-09 switch; a later pass will verify both with the existing 15-DoF-per-hand STS3032 tendon fingers. No finger servo or gripper hardware is changed. |
 
 ## Conflicts with locked specs
 

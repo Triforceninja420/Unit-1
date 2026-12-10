@@ -68,6 +68,6 @@ def test_femur_knee_pin_stock():
 
 
 def test_servo_blocks_use_cluster():
-    for fn, kinds in [("hip_block.scad", '["xl", "mx", "mx"]'), ("shoulder_block.scad", '["mx", "mx", "xl"]')]:
+    for fn, kinds in [("hip_block.scad", '["xm430", "xm540", "mx"]'), ("shoulder_block.scad", '["mx", "mx", "xm430"]')]:
         src = open(os.path.join(CAD, fn), encoding="utf-8").read()
         assert "include <servo_cluster.scad>" in src and kinds in src, fn

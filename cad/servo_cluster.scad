@@ -12,11 +12,15 @@ module rblock(w, l, d, r) {
     hull() for (x = [r, w - r]) for (y = [r, l - r]) translate([x, y, 0]) cylinder(r=r, h=d);
 }
 
-// servos: list of kinds, "xl" or "mx". Stacked layout (Craig-approved t331u, replaces the side-by-side block of
+// servos: list of kinds, "xl", "xm430", "xm540" or "mx". Stacked layout (Craig-approved t331u, replaces the side-by-side block of
 // commit G): the pockets stack vertically in Z; each servo slides in along Y from the +Y end and a cover plate
 // (not drawn) closes it. 47.2 mm wide instead of 123.9 mm (docs/SCALE.md, "Hip and shoulder block width").
 module servo_cluster(kinds) {
-    dims = [for (k = kinds) k == "xl" ? [xl430_w, xl430_h, xl430_d] : [mx64_w, mx64_h, mx64_d]];
+    // kinds: "xl" (XL430), "xm430" (XM430-W350, same envelope as the XL430), "xm540" (XM540-W270), "mx" (MX-64)
+    dims = [for (k = kinds) k == "xl" ? [xl430_w, xl430_h, xl430_d]
+                           : k == "xm430" ? [xm430_w, xm430_h, xm430_d]
+                           : k == "xm540" ? [xm540_w, xm540_h, xm540_d]
+                           : [mx64_w, mx64_h, mx64_d]];
     maxw = max([for (d = dims) pocket_w(d[0])]);
     maxh = max([for (d = dims) pocket_h(d[1])]);
     dz = [for (d = dims) d[2] + 0.5];
