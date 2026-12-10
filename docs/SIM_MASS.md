@@ -21,13 +21,13 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Generic sim/variants.py total (old sim mass of the planar sim) | 7.25-8.60 | 8.26-9.81 | 7.97-9.48 | 9.27-11.05 | 8.81-10.51 | 9.84-11.75 |
-| Design budget bom/mass_budget.py budget_final() (ladder steps 1-10: 6S, pod; XH540-era knees) | 11.10-13.13 | 12.33-14.58 | 12.13-14.36 | 13.95-16.49 | 13.56-16.04 | 14.59-17.29 |
+| Design budget bom/mass_budget.py budget_final() (ladder steps 1-10: 6S, pod; XH540-era knees) | 11.18-13.21 | 12.47-14.72 | 12.20-14.44 | 14.07-16.61 | 13.62-16.10 | 14.70-17.40 |
 | Knee adoption on top, g (AK45-10 block net of the XH540, springs and CAN GUESS) | 448 to 498 | 532 to 582 | 479 to 529 | 558 to 608 | 498 to 548 | 575 to 625 |
 | Drawn ankle joints on top, g (2 x (drawn parts - the replaced 40 % feet share of the undrawn guess); low end carries the low share) | 174 to 96 | 227 to 81 | 187 to 69 | 242 to 27 | 202 to 30 | 249 to -8 |
-| **Sim total = budget_final() + knee adoption + drawn ankles = final() (ladder steps 11, 12)** | **11.72-13.72** | **13.09-15.25** | **12.80-14.96** | **14.75-17.12** | **14.26-16.62** | **15.41-17.91** |
-| Sim total minus the generic total, kg | 4.47 to 5.12 | 4.83 to 5.43 | 4.82 to 5.48 | 5.47 to 6.07 | 5.45 to 6.12 | 5.57 to 6.16 |
-| Margin to the 27.2 kg cap at the high end, kg | 13.48 | 11.95 | 12.24 | 10.08 | 10.58 | 9.29 |
-| High end as a share of the cap, % | 50.4 | 56.0 | 55.0 | 63.0 | 61.1 | 65.8 |
+| **Sim total = budget_final() + knee adoption + drawn ankles = final() (ladder steps 11, 12)** | **11.80-13.80** | **13.23-15.38** | **12.87-15.04** | **14.87-17.25** | **14.32-16.68** | **15.52-18.02** |
+| Sim total minus the generic total, kg | 4.55 to 5.20 | 4.97 to 5.57 | 4.90 to 5.55 | 5.60 to 6.20 | 5.51 to 6.18 | 5.68 to 6.27 |
+| Margin to the 27.2 kg cap at the high end, kg | 13.40 | 11.82 | 12.16 | 9.95 | 10.52 | 9.18 |
+| High end as a share of the cap, % | 50.7 | 56.6 | 55.3 | 63.4 | 61.3 | 66.2 |
 
 **B. Why the generic total is light: the budget corrections, line by line (g, low to high, summing to final() - generic)**
 
@@ -40,8 +40,9 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Bottom-up electrical hardware (12 TDK, OVP, GV200, BMS, sensors, fuses, bus bars) + rear pod (fuse PCB, 2 x EV100, 375 cm3 bank, shell, stop electronics) - the five Blue Sea blocks + 6S knee fuses, instead of the 300-600 g guess (variants 'Converters, fuses, kill switch, BMS') | 2,131 to 2,611 | 2,131 to 2,611 | 2,131 to 2,611 | 2,131 to 2,611 | 2,131 to 2,611 | 2,131 to 2,611 |
 | Grown rear pod (Craig 12:37 AM PT): 10S reserve bank +180 g and shell growth by surface area (GUESS) (variants 'Converters, fuses') | 189 to 189 | 186 to 186 | 194 to 194 | 185 to 197 | 185 to 196 | 185 to 196 |
 | Selected 6S pack (450 g or 900 g) instead of the 327-480 g cell guess (variants 'Battery cells') | 123 to -30 | 123 to -30 | 123 to -30 | 573 to 420 | 573 to 420 | 573 to 420 |
+| Lengthened forearms, both arms (Craig 2:53 AM PT 2026-12-10, docs/ARM_WRIST.md): printed bar, skin and sheaths over the added length, bom/arm_wrist.py mass_extra_g (ESTIMATE) | 78 to 78 | 137 to 137 | 73 to 73 | 123 to 123 | 59 to 59 | 111 to 111 |
 | Orin Nano Super dev kit 175 g instead of the 28 g module (variants 'SBC module'; all sizes but S) | none | 147 to 147 | 147 to 147 | 147 to 147 | 147 to 147 | 147 to 147 |
-| **Total, kg** | **3.85 to 4.52** | **4.07 to 4.77** | **4.16 to 4.88** | **4.67 to 5.44** | **4.75 to 5.54** | **4.75 to 5.54** |
+| **Total, kg** | **3.93 to 4.60** | **4.21 to 4.91** | **4.23 to 4.95** | **4.80 to 5.56** | **4.81 to 5.60** | **4.86 to 5.65** |
 
 **C. The knee-block lines on top of final() (g, low to high)**
 
@@ -71,7 +72,7 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Rear pod mass in the model, g (budget POD rows + the GV200) | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 |
 | Pod centroid aft of the torso mid-depth, mm (0.5 x torso depth + 0.5 x pod depth, less the contents' forward layout shift: S 7.5 mm, Craig 3:27 AM PT) | 61.7 | 71.4 | 68.8 | 69.7 | 71.2 | 71.2 |
 | Pod centroid height above the hip axis, mm | -10.1 | 8.0 | 3.3 | 13.5 | 25.7 | 25.7 |
-| Whole-robot CoM shift aft from the pod alone, mm (high end) | 8.5 | 8.9 | 8.7 | 7.7 | 8.1 | 7.5 |
+| Whole-robot CoM shift aft from the pod alone, mm (high end) | 8.5 | 8.8 | 8.7 | 7.6 | 8.1 | 7.5 |
 | Thigh CoM toward the knee, mm (knee job, sim/ak45_knee.py) | +45.9 | +44.3 | +51.1 | +46.8 | +54.5 | +47.5 |
 | Shank CoM below the knee, mm: before -> after | 55.0 -> 51.6 | 59.1 -> 53.5 | 63.2 -> 58.0 | 67.4 -> 59.2 | 71.5 -> 64.2 | 71.5 -> 61.7 |
 
