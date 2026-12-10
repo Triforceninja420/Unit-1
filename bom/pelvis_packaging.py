@@ -139,9 +139,10 @@ PACK_6S1P_BUILD = ("6S1P build, 6 x Molicel P50B (HD-S pack)", (67.65, 46.1, 73.
 HDS_PACK = PACK_6S1P_BUILD
 
 
-EXTRA = {   # size-ladder proposal (docs/SIZE_LADDER_PROPOSAL.md, not approved): s, H, pack footprint across the bay width (mm)
+EXTRA = {   # size-ladder sizes HD-S and HD-M (docs/SIZE_LADDER_PROPOSAL.md, ADOPTED by Craig 2026-12-09 11:58 PM PT): s, H, pack footprint across the bay width (mm).
+            # slot() below is the 4S record (HD-M with the 4S Nexus flat, 93 mm across); the current 6S slot is slot6(), from PACKS_6S (HD-M Nexus 6S2P on end, 72 mm across)
     "HD-S": dict(s=1.075, H=483, pack_w=67.65),    # Craig 11:43 PM PT: 6S1P build (PACK_6S1P_BUILD), cells upright, 67.65 mm across, 73.15 mm high; was the 4S2P (73.0) and before it the Nexus (72.0)
-    "HD-M": dict(s=1.225, H=550, pack_w=93.0),     # Nexus flat (93 x 71 base)
+    "HD-M": dict(s=1.225, H=550, pack_w=93.0),     # 4S record: Nexus flat (93 x 71 base). Current (6S): Nexus 6S2P on end, 72 mm across (PACKS_6S, slot6)
 }
 
 
@@ -289,7 +290,7 @@ def render():
     w("")
     w("TinyBMS standing on edge in the free slot beside the pack (layout of `cad/pelvis_bay.scad`; board 95 mm tall × 65 mm deep × 9 mm thick, "
       "cooling plate not included: with it the board is 12.4 mm thick and does not fit the S or HD-M slot, TBD). HD-S and HD-M are the "
-      "unapproved size-ladder proposal (`docs/SIZE_LADDER_PROPOSAL.md`), checked here only for the slot:")
+      "size-ladder sizes HD-S and HD-M (adopted by Craig 2026-12-09 11:58 PM PT, `docs/SIZE_LADDER_PROPOSAL.md`), checked here only for the slot (4S record; the 6S slot is below):")
     w("")
     w("| Size | Bay height (mm) | Free slot width (mm) | Spare after the 9 mm board (mm) | Board height + 5 mm floor | Fits |")
     w("| :--- | :--- | :--- | :--- | :--- | :--- |")

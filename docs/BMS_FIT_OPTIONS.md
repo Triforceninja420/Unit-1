@@ -13,10 +13,12 @@ Prices are the seller's listed prices on 2026-12-09. EUR is converted at the ECB
 | S | 85.8 × 70.0 × 150 | 11.6 × 70.0 × 144 (beside the Rapid and the two converter decks) | 129.3 × 116.3 × 70.0 | torso 110–115 % full on the model guesses |
 | M | 98.6 × 80.5 × 142 | 24.4 × 80.5 × 136 | 148.6 × 133.6 × 80.5 | torso 72–76 % on the model guesses |
 | L, HD | 111.5 × 91.0 × 117 (drawn; the L / HD electronics stay in the torso) | 16.5 × 91.0 × 111 (beside the Nexus) | 168.2 × 151.3 × 91.0 | torso 62–70 % on the model guesses |
-| HD-S (s 1.075, H 483; proposal) | 92.3 × 75.3 × 171 (Nexus on end; `docs/SIZE_LADDER_PROPOSAL.md` section 6.6) | about 18 × 75.3 × 165 beside the Nexus on end (estimate; converters above it) | 139.1 × 125.1 × 75.3 | bay taller than the torso (flagged in the proposal) |
-| HD-M (s 1.225, H 550; proposal) | 105.1 × 85.8 × 131 (Nexus flat) | 10.1 × 85.8 × 125 beside the Nexus (estimate) | 158.4 × 142.5 × 85.8 | as at M |
+| HD-S (s 1.075, H 483; adopted 11:58 PM PT) | 92.3 × 75.3 × 171 (Nexus on end; `docs/SIZE_LADDER_PROPOSAL.md` section 6.6) | about 18 × 75.3 × 165 beside the Nexus on end (estimate; converters above it) | 139.1 × 125.1 × 75.3 | bay taller than the torso (flagged in the proposal) |
+| HD-M (s 1.225, H 550; adopted 11:58 PM PT) | 105.1 × 85.8 × 131 (Nexus flat; the 4S record, see the 6S update below) | 10.1 × 85.8 × 125 beside the Nexus (estimate) | 158.4 × 142.5 × 85.8 | as at M |
 
 *Update, 2026-12-09 11:21 PM PT: Craig picked the custom 4S2P P50B pack for HD-S, which stands on its 46 × 73 mm end (89 mm tall): the HD-S bay is then 92.3 × 75.3 × 137 mm and the free slot beside the pack is 17.3 mm wide (8.3 mm spare after the 9 mm board; `docs/SIZE_LADDER_PROPOSAL.md` section 11). The HD-S row above shows the Nexus pack it was written for.*
+
+*Update, 2026-12-10 about 4:20 AM PT (HD-M was called a "Nexus-flat proposal" above; brought up to current): HD-S and HD-M are adopted sizes (Craig, 2026-12-09 11:58 PM PT). In the 6S power system HD-M carries the Nexus 6S2P P50B standing on end in the pelvis bay, 72 mm across the bay width and 145.0 mm core-set height (`bom/pelvis_packaging.py` `PACKS_6S` and `core6()`; DECISIONS: "HD-M stands it on end in the pelvis"). The HD-M bay is then 105.0 × 85.8 × 145.0 mm, under the 158.4 mm torso, and the free slot beside the pack is 31.0 mm wide, 22.0 mm spare after the 9 mm TinyBMS (`slot6()`), so option A fits with room. The 4S rows above (Nexus flat, 93 mm across, 10.1 mm slot, 1.1 mm spare) are the record of the BMS proposal. `cad/pelvis_bay.scad` now draws HD-S (6S1P build) and HD-M (Nexus 6S2P on end) (87ce509, Craig's calls 4:19 AM PT).*
 
 With the real part sizes every torso is over 100 % full (needs-OK 1a), so a slot in the pelvis bay is the only space that is actually free. A 176.7 mm part fits none of these spaces.
 

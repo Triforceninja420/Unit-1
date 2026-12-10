@@ -19,16 +19,17 @@
   "dxl_servos.scad": "ce28e085286cfc2a",
   "femur_knee.scad": "f3957b9122412869",
   "finger_joint.scad": "96681a6d3ab9b758",
+  "forearm.scad": "f3e19ed428970d7d",
   "forefoot.scad": "0d7814168939c4e3",
   "head_shell.scad": "213004703c74184a",
   "hip_block.scad": "08535a35cf6defa3",
   "joint_stops.scad": "8a4549db2c5d96b5",
-  "joint_stops_data.scad": "eb6f902ede7a4783",
+  "joint_stops_data.scad": "dbd699f167cb1f09",
   "knee_assist.scad": "cc24b58636ac3442",
   "knee_block_ak45.scad": "23a58956d597228f",
   "knee_pad.scad": "e5aae2ff698ab9b4",
   "palm.scad": "8d39ec8aae305a9a",
-  "pelvis_bay.scad": "7116a3cd6c32ae45",
+  "pelvis_bay.scad": "9c6a954adb9ce876",
   "servo_cluster.scad": "788c58d8a1c727ca",
   "shoulder_block.scad": "66b27d96ab6216d5",
   "tendon_takeup.scad": "f57aae8dbbfe78b4",
@@ -36,6 +37,7 @@
   "toe_joint.scad": "d5cf9bae13349503",
   "toe_tendon_spring.scad": "01ef39324a031de5",
   "torso_shell.scad": "6a355be7abd051e3",
+  "torso_vents.scad": "2335808ac962ff43",
   "unit1_master.scad": "436a0f280c91eb8e"
  },
  "parts": [
@@ -2675,6 +2677,61 @@
       11.54,
       20.0,
       16.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Forearm: straight section with three STS3032 pockets",
+   "file": "forearm.scad",
+   "qty": 2,
+   "per_size": {
+    "S": {
+     "vol": 19.486,
+     "bbox": [
+      22.0,
+      31.0,
+      89.5
+     ]
+    },
+    "HD-S": {
+     "vol": 29.3027,
+     "bbox": [
+      23.65,
+      33.33,
+      89.5
+     ]
+    },
+    "M": {
+     "vol": 23.0847,
+     "bbox": [
+      25.3,
+      35.65,
+      89.5
+     ]
+    },
+    "HD-M": {
+     "vol": 34.3222,
+     "bbox": [
+      26.95,
+      37.98,
+      89.5
+     ]
+    },
+    "L": {
+     "vol": 26.8061,
+     "bbox": [
+      28.6,
+      40.3,
+      89.5
+     ]
+    },
+    "HD": {
+     "vol": 36.878,
+     "bbox": [
+      28.6,
+      40.3,
+      89.5
      ]
     }
    }
