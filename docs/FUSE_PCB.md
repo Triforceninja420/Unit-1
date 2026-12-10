@@ -18,7 +18,7 @@ KiCad DRC on both boards: **0 unconnected items**, 0 errors. Warnings only: silk
 
 ## 2. Fuse positions: 32, not 30
 
-The approved pod text (`docs/POWER_DIST_FIT_OPTIONS.md`) says 30 Keystone 3568 holders. Each AK45-10 knee now has its own 15 A fuse on 10 AWG, fed from the bus (6S job), so the input board grows from 13 to 15 positions. **The boards are designed for 32 positions: 15 input + 17 output.** Logged in `docs/DECISIONS.md`. (The wiring job counts 37 fuse positions in the robot, adding 4 on the safety board and 1 charge fuse at the spine, `docs/ELECTRONICS.md` section 3; those 5 are not on these two boards.)
+The approved pod text (`docs/POWER_DIST_FIT_OPTIONS.md`) says 30 Keystone 3568 holders. Each AK45-10 knee now has its own 15 A fuse on 10 AWG, fed from the bus (6S job), so the input board grows from 13 to 15 positions. **The boards are designed for 32 positions: 15 input + 17 output.** Logged in `docs/DECISIONS.md`. **Reconciled with the wiring job's 37 (`docs/ELECTRONICS.md` sections 3 and 11): final count 37 fuse positions in the robot = 32 on these two fuse boards (15 input + 17 output) + 5 elsewhere (4 on the safety board: the bank feed fuse and the three contactor coil circuits; 1 charge fuse at the spine contacts).** The BOM still carries 30 Keystone 3568 holders, so it is 7 holders short of 37 (2 for the knee feeds on the input board, 5 off the boards). For the fabricator: the holder count in the BOM.
 
 ### 2.1 Input board (15): converter inputs and knee feeds
 
