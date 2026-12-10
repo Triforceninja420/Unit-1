@@ -1,0 +1,66 @@
+id,kind,count,from,to,conductors,gauge_or_cable,fuse_A,voltage_class,run_mm_S,run_mm_HD-S,run_mm_M,run_mm_HD-M,run_mm_L,run_mm_HD
+IN-HIP-L,power,2,F-board (leg),hip converter,+ and - (return),10 AWG,10,BUS,150,161,172,184,195,195
+IN-HIP-R,power,2,F-board (leg),hip converter,+ and - (return),10 AWG,10,BUS,150,161,172,184,195,195
+IN-ANK-L,power,2,F-board (leg),ankle converter,+ and - (return),12 AWG,7.5,BUS,150,161,172,184,195,195
+IN-ANK-R,power,2,F-board (leg),ankle converter,+ and - (return),12 AWG,7.5,BUS,150,161,172,184,195,195
+IN-ARM-L,power,2,F-board (non-leg),arm converter,+ and - (return),10 AWG,10,BUS,150,161,172,184,195,195
+IN-ARM-R,power,2,F-board (non-leg),arm converter,+ and - (return),10 AWG,10,BUS,150,161,172,184,195,195
+IN-HAND-L,power,2,F-board (non-leg),hand-pack converter,+ and - (return),10 AWG,10,BUS,150,161,172,184,195,195
+IN-HAND-R,power,2,F-board (non-leg),hand-pack converter,+ and - (return),10 AWG,10,BUS,150,161,172,184,195,195
+IN-TOEARM-L,power,2,F-board (non-leg),toes+arm converter,+ and - (return),12 AWG,7.5,BUS,150,161,172,184,195,195
+IN-TOEARM-R,power,2,F-board (non-leg),toes+arm converter,+ and - (return),12 AWG,7.5,BUS,150,161,172,184,195,195
+IN-HEAD,power,2,F-board (non-leg),head converter,+ and - (return),14 AWG,5,BUS,150,161,172,184,195,195
+IN-SBC,power,2,F-board (non-leg),SBC converter,+ and - (return),14 AWG,5,BUS,150,161,172,184,195,195
+IN-LOGIC,power,2,F-board (leg),logic converter,+ and - (return),16 AWG,3,BUS,150,161,172,184,195,195
+OUT-HIP-L,power,2,hip converter + OVP,hip limb hub (3 Dynamixel),+ and - (return),10 AWG,15,V115,125,134,144,153,162,162
+OUT-HIP-R,power,2,hip converter + OVP,hip limb hub (3 Dynamixel),+ and - (return),10 AWG,15,V115,125,134,144,153,162,162
+OUT-ANK-L,power,2,ankle converter + OVP,ankle hub (2 STS3250),+ and - (return),10 AWG,10,V115,500,538,575,612,650,650
+OUT-ANK-R,power,2,ankle converter + OVP,ankle hub (2 STS3250),+ and - (return),10 AWG,10,V115,500,538,575,612,650,650
+OUT-ARM-L,power,2,arm converter + OVP,shoulder limb hub (3 Dynamixel),+ and - (return),10 AWG,15,V115,234,252,269,287,305,305
+OUT-ARM-R,power,2,arm converter + OVP,shoulder limb hub (3 Dynamixel),+ and - (return),10 AWG,15,V115,234,252,269,287,305,305
+OUT-HAND-L,power,2,hand-pack converter,hand pack (16 STS3032),+ and - (return),8 AWG,20,V6,125,134,144,153,162,162
+OUT-HAND-R,power,2,hand-pack converter,hand pack (16 STS3032),+ and - (return),8 AWG,20,V6,125,134,144,153,162,162
+OUT-TOEARM-L,power,2,toes+arm converter,F-board sub-branch split,+ and - (return),10 AWG,15,V6,150,161,172,184,195,195
+OUT-TOEARM-R,power,2,toes+arm converter,F-board sub-branch split,+ and - (return),10 AWG,15,V6,150,161,172,184,195,195
+SUB-TOES-L,power,2,F-board sub-branch,"toe hub (5 STS3032, shin)",+ and - (return),12 AWG,7.5,V6,431,464,496,528,561,561
+SUB-TOES-R,power,2,F-board sub-branch,"toe hub (5 STS3032, shin)",+ and - (return),12 AWG,7.5,V6,431,464,496,528,561,561
+SUB-ARM6-L,power,2,F-board sub-branch,elbow + forearm hub (STS3215 + 3 STS3032),+ and - (return),12 AWG,7.5,V6,541,581,621,662,703,703
+SUB-ARM6-R,power,2,F-board sub-branch,elbow + forearm hub (STS3215 + 3 STS3032),+ and - (return),12 AWG,7.5,V6,541,581,621,662,703,703
+OUT-HEAD,power,2,head converter,"head hub (yaw, eyes, jaw, neck tilt)",+ and - (return),10 AWG,10,V6,280,302,322,343,365,365
+OUT-SBC,power,2,SBC converter,SBC DC jack,+ and - (return),12 AWG,5,V12,125,134,144,153,162,162
+OUT-LOGIC,power,2,logic converter,controller board 5 V,+ and - (return),12 AWG,3,V5,100,108,115,122,130,130
+KNEE-L,power,2,F-board (leg),AK45-10 driver XT30(2+2),+ and - (return),10 AWG,15,BUS,312,336,359,383,406,406
+KNEE-R,power,2,F-board (leg),AK45-10 driver XT30(2+2),+ and - (return),10 AWG,15,BUS,312,336,359,383,406,406
+BANK,power,2,reserve bank +,leg bus +L,+ and - (return),10 AWG,15,BUS,75,81,86,92,98,98
+COIL-K1,power,2,pack side of K1 (tap),GV200 coil driver,+ and - (return),14 AWG,5,BUS,75,81,86,92,98,98
+COIL-K2,power,2,+B bus bar,EV100 non-leg coil,+ and - (return),16 AWG,3,BUS,75,81,86,92,98,98
+COIL-K3,power,2,+L leg bus,EV100 leg coil (via latch),+ and - (return),16 AWG,3,BUS,75,81,86,92,98,98
+CHARGE,power,2,spine pogo contacts (3 + 3),+B via charge ideal diode,+ and - (return),12 AWG,7.5,BUS,125,134,144,153,162,162
+CAN-L,signal,1,"controller (transceiver, mid-bus tap)",left knee XT30(2+2),"CAN_H, CAN_L twisted + CAN_GND","120 ohm shielded twisted pair, 22-24 AWG + drain (Jade's call)",,LOGIC,312,336,359,383,406,406
+CAN-R,signal,1,"controller (transceiver, mid-bus tap)",right knee XT30(2+2),"CAN_H, CAN_L twisted + CAN_GND",as CAN-L,,LOGIC,312,336,359,383,406,406
+DXL-LEG-L,signal,1,Dynamixel star hub,left hip limb hub,"DATA, GND",24 AWG pair (no VDD through the star hub),,LOGIC,125,134,144,153,162,162
+DXL-LEG-R,signal,1,Dynamixel star hub,right hip limb hub,"DATA, GND",as DXL-LEG-L,,LOGIC,125,134,144,153,162,162
+DXL-ARM-L,signal,1,Dynamixel star hub,left shoulder limb hub,"DATA, GND",as DXL-LEG-L,,LOGIC,234,252,269,287,305,305
+DXL-ARM-R,signal,1,Dynamixel star hub,right shoulder limb hub,"DATA, GND",as DXL-LEG-L,,LOGIC,234,252,269,287,305,305
+STSA-L,signal,1,STS A hub (controller),left ankle hub and toe hub,"DATA, GND",24 AWG pair,,LOGIC,500,538,575,612,650,650
+STSA-R,signal,1,STS A hub (controller),right ankle hub and toe hub,"DATA, GND",24 AWG pair,,LOGIC,500,538,575,612,650,650
+STSB-HAND-L,signal,1,STS B hub (controller),left hand pack,"DATA, GND",24 AWG pair,,LOGIC,125,134,144,153,162,162
+STSB-HAND-R,signal,1,STS B hub (controller),right hand pack,"DATA, GND",24 AWG pair,,LOGIC,125,134,144,153,162,162
+STSB-ARM-L,signal,1,STS B hub (controller),left elbow + forearm hub,"DATA, GND",24 AWG pair,,LOGIC,541,581,621,662,703,703
+STSB-ARM-R,signal,1,STS B hub (controller),right elbow + forearm hub,"DATA, GND",24 AWG pair,,LOGIC,541,581,621,662,703,703
+STSB-HEAD,signal,1,STS B hub (controller),head hub,"DATA, GND",24 AWG pair,,LOGIC,280,302,322,343,365,365
+SENSE-KILL,signal,1,+B bus bar (load side of K1 and the MEGA),controller opto U5,"+B via 4.7 kohm at the tap, return","24 AWG pair, resistor at the bus-bar end",,LOGIC,150,161,172,184,195,195
+SENSE-PWR,signal,1,pack side of K1 (18.3 V comparator),controller opto U6,"pack + via the comparator board, return","24 AWG pair, resistor at the tap end",,LOGIC,150,161,172,184,195,195
+LEG-CUT,signal,1,controller GPIO 1,safety board cut latch,"LEG_CUT, GND",24 AWG pair,,LOGIC,150,161,172,184,195,195
+SERVO-EN,signal,1,controller GPIO 5,servo converter ON/OFF inputs,"SERVO_ENABLE, GND","24 AWG pair, fanned out to 11 converter ON/OFF pins",,LOGIC,150,161,172,184,195,195
+USB-LINK,signal,1,SBC USB host port,DevKitC-1 USB port (GPIO 19/20),"D+, D-, GND, shield (VBUS not connected)","USB 2.0 cable, 90 ohm pair, VBUS conductor cut",,LOGIC,250,269,287,306,325,325
+BMS-UART,signal,1,TinyBMS,SBC USB host port,isolated USB-UART (TinyBMS set cable),vendor cable,,LOGIC,250,269,287,306,325,325
+IMU-I2C,signal,1,controller GPIO 8/9,IMU,"SDA, SCL, 3V3, GND",4-core 26-28 AWG,,LOGIC,100,108,115,122,130,130
+IR-L,signal,1,controller GPIO 39,left back IR receiver,"OUT, 3V3, GND",3-core 26-28 AWG,,LOGIC,125,134,144,153,162,162
+IR-R,signal,1,controller GPIO 42,right back IR receiver,"OUT, 3V3, GND",3-core 26-28 AWG,,LOGIC,125,134,144,153,162,162
+EYE,signal,1,controller Q1 (GPIO 40),eye LED pair (head),"5V_AUX, LED return (switched)",2-core 24 AWG,,LOGIC,280,302,322,343,365,365
+FAN,signal,1,"controller Q2 (GPIO 41, 47)",torso fan,"5V_AUX, switched return, TACH",3-core 26 AWG,,LOGIC,150,161,172,184,195,195
+AUDIO-I2S,signal,1,SBC 40-pin header,amplifier,"BCLK, LRCLK, DIN, 5V_AUX, GND",5-core 26 AWG,,LOGIC,150,161,172,184,195,195
+SPK-L,signal,1,amplifier,left chest driver,"SPK+, SPK-",2-core 22 AWG,,LOGIC,150,161,172,184,195,195
+SPK-R,signal,1,amplifier,right chest driver,"SPK+, SPK-",2-core 22 AWG,,LOGIC,150,161,172,184,195,195
+DOCK-SENSE,signal,1,spine pogo strip,SBC (pins TBD),2 sense contacts,2-core 26 AWG,,LOGIC,125,134,144,153,162,162
