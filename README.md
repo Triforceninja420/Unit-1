@@ -15,7 +15,7 @@ Unit-1 is a design for a 450–600 mm, 71-servo articulated humanoid endoskeleto
 | See the whole design on one page | `docs/SPEC_SHEET.md` |
 | Build it | `docs/BUILDERS_GUIDE.md` (order of work, gates, what to buy), then `docs/FAB_GUIDE.md` (printing and assembly) |
 | Buy the parts | `docs/BOM.md` (`docs/BOM.csv`) |
-| Check the engineering | `docs/SYSTEMS_SPEC.md` (power, battery, brain, thermals, skin, dock), `docs/CURRENT_LIMIT_STUDY.md` (peak battery current per size; two-level limit approved by Craig), `docs/BMS_FIT_OPTIONS.md` (BMS fit options, proposal needing Craig's OK), `docs/POWER_DIST_FIT_OPTIONS.md` (contactor and fuse-distribution fit options, research only, needs Craig's OK), `docs/SCALE.md` (sizes, masses, servos), `docs/SIM_RESULTS.md` |
+| Check the engineering | `docs/SYSTEMS_SPEC.md` (power, battery, brain, thermals, skin, dock), `docs/CURRENT_LIMIT_STUDY.md` (peak battery current per size; two-level limit approved by Craig), `docs/POWER_6S.md` (6S power system for the AK45-10 knees; HD-S 6S1P pack), `docs/BMS_FIT_OPTIONS.md` (BMS fit options, proposal needing Craig's OK), `docs/POWER_DIST_FIT_OPTIONS.md` (contactor and fuse-distribution fit options, research only, needs Craig's OK), `docs/SCALE.md` (sizes, masses, servos), `docs/SIM_RESULTS.md` |
 | See what is decided and what is open | `docs/DECISIONS.md`, `docs/LOCKS.md`, `docs/POLISH_NOTES.md` |
 | Wire it | `docs/pinout.md` (pins, servo IDs, power) |
 | Measure it (open items) | `docs/BENCH_PROCEDURES.md` (what to measure, pass values, where to record) |
@@ -89,7 +89,7 @@ The knee passes stall and a continuous two-leg stand at every size with a straig
 | Path | Contents |
 | :--- | :--- |
 | `cad/` | OpenSCAD parts: `femur_knee.scad` (CI-checked parameters), `unit1_master.scad` (S/M/L/HD variants), `hip_block.scad`, `shoulder_block.scad` (stacked layout), `servo_cluster.scad`, `dxl_servos.scad`, `knee_assist.scad`, `tendon_takeup.scad`, `toe_joint.scad`, `forefoot.scad`, `finger_joint.scad`, `palm.scad`, `dock.scad`, `ankle_stage.scad` (2.5:1 ankle stage concept, pending the sim) |
-| `bom/` | `build_bom.py`: the bill of materials as data; `python3 bom/build_bom.py` regenerates `docs/BOM.md` and `docs/BOM.csv`; `mass_budget.py` (mass per size), `pelvis_packaging.py` (pelvis and torso fit with the selected parts), `current_study.py` (peak-load battery current), `ankle_stage.py` (ankle stage numbers) |
+| `bom/` | `build_bom.py`: the bill of materials as data; `python3 bom/build_bom.py` regenerates `docs/BOM.md` and `docs/BOM.csv`; `mass_budget.py` (mass per size), `pelvis_packaging.py` (pelvis and torso fit with the selected parts), `current_study.py` (peak-load battery current), `power_6s.py` (6S battery current and the HD-S pack check), `ankle_stage.py` (ankle stage numbers) |
 | `sim/` | `budget.py` (mass and current budget), `unit1_sim.py` (models), `variants.py` (S/M/L/HD), `run_sim.py` (writes `docs/SIM_RESULTS.md`) |
 | `firmware/` | ESP32-S3 stand firmware (PlatformIO); `NOTES.md` lists the approved firmware requirements; the hand module (`hand.h`, `hand.cpp` and friends) is described in `docs/HANDS.md` |
 | `test/` | pytest: CAD consistency, docs, sim, variants, fab guide, links, BOM, bench procedures |
