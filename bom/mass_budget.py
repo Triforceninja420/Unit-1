@@ -200,7 +200,7 @@ def ladder(name):
         ("10. Grown rear pod (Craig 12:36 AM PT S and M packs in the pod, 12:37 AM PT full 6S reserve bank): bank +180 g (0.60 kg 10S string vs 0.42 kg 7S placeholder); pod shell growth by surface area (GUESS) S +9-28, HD-S +6-21, M +14-37, HD-M/L/HD +5-17 g", stage(name, thumb=True)),
         ("10a. Lengthened forearms, both arms (Craig 2:53 AM PT 2026-12-10, docs/ARM_WRIST.md): forearm link S +36.25, HD-S +36.50, M +27.25, HD-M +27.50, L +18.25, HD +23.00 mm; printed bar, skin and sheaths over the added length, from bom/arm_wrist.py mass_extra_g (ESTIMATE)", stage(name, thumb=True, six=True, forearm=True)),
         ("11. AK45-10 knee block net of the XH540 it replaces, springs and CAN (GUESS), from sim/sim_mass.py knee_net_g (Jade's call for Craig's review, 12:59 AM PT)", _add_g(name, 0)),
-        ("12. Drawn ankle joints net of the replaced feet share of the undrawn-structure guess, from sim/sim_mass.py ankle_net_g (Jade's call for Craig's review, 12:59 AM PT) = final", _add_g(name, 1)),
+        ("12. Drawn ankle joints net of the replaced feet share of the undrawn-structure guess (Jade's call for Craig's review, 12:59 AM PT) plus the 2.5:1 stage on both ankle pitch servos, 2 x 187 g (Craig 6:31 AM PT 2026-12-10, ankle pick A1; ESTIMATE), from sim/sim_mass.py ankle_net_g = final", _add_g(name, 1)),
     ]
 
 
@@ -218,7 +218,8 @@ def knee_ankle_net_g(name):
 
 def final(name):
     """Published mass, kg (low, high): budget_final() + the AK45-10 knee block net of the XH540 + the drawn ankles net of the replaced
-    undrawn share (Jade's call for Craig's review, 12:59 AM PT; numbers from sim/sim_mass.py)."""
+    undrawn share (Jade's call for Craig's review, 12:59 AM PT) + the two ankle pitch stages, 374 g (Craig 6:31 AM PT, A1); numbers from
+    sim/sim_mass.py."""
     lo, hi = budget_final(name)
     (kl, kh), (al, ah) = knee_ankle_net_g(name)
     return lo + (kl + al) / 1000.0, hi + (kh + ah) / 1000.0

@@ -10,7 +10,8 @@ The sim's mass has three layers, and only the top one is the design mass:
                                          system. It carries the XH540-era knee (165 g per knee, old femur): the AK45-10 knee
                                          block is NOT in it (its header says "knee actuator mass not included: knee job").
   3. total_kg(n) here                    final(n) + the AK45-10 knee block (net of the XH540 it replaces) + the drawn ankle joint
-                                         (net of the 40 % feet share of the undrawn-structure guess it replaces) = the sim total.
+                                         (net of the 40 % feet share of the undrawn-structure guess it replaces) + the two ankle
+                                         pitch stages (Craig 6:31 AM PT, A1) = the sim total.
                                          sim/mujoco/build_model.py reconciles every model to this and places the pod and the
                                          knee blocks explicitly (the knee-block and pod numbers below).
 
@@ -67,12 +68,25 @@ def ankle_per_g(n):
     return m["new"], m["budget"][0], m["budget"][1]
 
 
+# 2.5:1 spur stage on each ankle PITCH servo, all six sizes (Craig 2026-12-10 6:31 AM PT, ankle pick A1; roll stays direct drive):
+# 187 g per stage (docs/ANKLE_STAGE.md section 2, lightened custom output gear; ESTIMATE), one per ankle, the same at every size.
+# Placed with the pitch servo (shank side in this model, at the pitch servo's drawn height): ESTIMATE of allocation.
+PITCH_STAGE_G = 187.0
+
+
+def pitch_stage_net_g(n):
+    """The two ankle pitch stages, per robot, g (low = high): 2 x 187 = 374 g (bom/ankle_redesign_study.py option B)."""
+    return 2.0 * PITCH_STAGE_G
+
+
 def ankle_net_g(n):
-    """Drawn ankles on top of final(n), per robot, (low, high) g: 2 x (drawn parts - the replaced budget share). The low total
-    carries the LOW guess share (so the drawn parts add more), the high total the high share: the range stays monotone with the
-    budget's own low and high ends. Gross added mass per ankle (docs/ANKLE_JOINT.md): 111.4 / 159.2 / 131.1 / 188.9 / 154.9 / 205.6 g."""
+    """Drawn ankles on top of final(n), per robot, (low, high) g: 2 x (drawn parts - the replaced budget share) + the two pitch stages
+    (A1). The low total carries the LOW guess share (so the drawn parts add more), the high total the high share: the range stays
+    monotone with the budget's own low and high ends. Gross added mass per ankle without the stage (docs/ANKLE_JOINT.md): 111.4 /
+    159.2 / 131.1 / 188.9 / 154.9 / 205.6 g."""
     new, b_lo, b_hi = ankle_per_g(n)
-    return 2.0 * (new - b_lo), 2.0 * (new - b_hi)
+    st = pitch_stage_net_g(n)
+    return 2.0 * (new - b_lo) + st, 2.0 * (new - b_hi) + st
 
 
 def budget_kg(n):
@@ -193,7 +207,8 @@ def ankle_items(n):
     items = [("shank", "ankle fork (printed)", R["fork"][0] * AJ.RESIN, *rel(R["fork"])),
              ("ankle", "ankle cradle (printed)", R["cradle"][0] * AJ.RESIN, *rel(R["cradle"])),
              ("ankle", "ankle hardware (2 x 688ZZ, 2 stubs, dowel, screws; ESTIMATE)", hw, 0.0, 0.0, 0.5 * (L["h_p"] + L["h_r"]) - z0),
-             ("foot", "ankle heel base (printed)", R["heel_base"][0] * AJ.RESIN, *rel(R["heel_base"]))]
+             ("foot", "ankle heel base (printed)", R["heel_base"][0] * AJ.RESIN, *rel(R["heel_base"])),
+             ("shank", "ankle pitch 2.5:1 stage (Craig 6:31 AM PT A1; docs/ANKLE_STAGE.md, ESTIMATE)", PITCH_STAGE_G, 0.0, 0.0, L["h_p"] - z0)]
     servo_z = dict(pitch=L["h_p"] - z0, roll=L["h_r"] - z0)
     return items, servo_z
 
@@ -203,7 +218,9 @@ def ankle_lines(n):
     new, b_lo, b_hi = ankle_per_g(n)
     m = AJ.mass(n)
     return [("2 x drawn ankle structure (fork, cradle, heel base; printed 1.20 g/cm3) and hardware, servos excluded (bom/ankle_joint.py)", 2 * new, 2 * new),
-            ("less the feet's 40 % share of the undrawn-structure guess that it replaces (x2 feet)", -2 * b_lo, -2 * b_hi)]
+            ("less the feet's 40 % share of the undrawn-structure guess that it replaces (x2 feet)", -2 * b_lo, -2 * b_hi),
+            ("2 x 2.5:1 stage on the ankle pitch servo, 187 g each (Craig 2026-12-10 6:31 AM PT, ankle pick A1; docs/ANKLE_STAGE.md, ESTIMATE)",
+             pitch_stage_net_g(n), pitch_stage_net_g(n))]
 
 
 def f(x, d=2):
