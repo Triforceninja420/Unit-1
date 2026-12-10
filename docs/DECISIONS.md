@@ -2055,3 +2055,17 @@ Work that follows: trailing-heel rise (toe-off) in `sim/mujoco/dcm_walk.py`, the
 **120° relief conflicts (parked item, cuts unchanged):** HD-S TinyBMS 23.5, decks 22.7 → pack 16.8, TinyBMS 23.5. HD-M pack 21.2, TinyBMS 19.7 → pack 15.4, TinyBMS 19.7, decks 18.3. L pack 17.6, TinyBMS 15.9 → pack 11.0, TinyBMS 15.9, decks 10.7. HD pack 22.6, TinyBMS 21.1 → pack 16.9, TinyBMS 21.1, decks 16.6. S and M unchanged. The pack-depth part of the HD-M, L and HD change also predates the sync (same `cd12899` cause).
 
 **Flag (not applied):** `--design` now gives a deeper applied relief at HD-M (10°, 10.08 × 1.78 mm; stored 10°, 7.2 × 1.27) and L (45°, 13.44 × 13.44; stored 35°, 10.46 × 7.32), also on the unmodified code. The applied `HIP_RELIEF` and the approved hip-flexion limits are left as they are.
+
+## 2026-12-10, about 5:45 AM PT — Heel lift, S knee spring 1.5 vs 0.95, hip-lean reach (Jade)
+
+Follow-up to Craig's 5:06 AM PT calls. All numbers are MuJoCo sim ESTIMATES; details in `docs/WALKING_CONTROLLER.md` (sections "Heel lift" and "Hip-lean forward reach"), data in `sim/mujoco/heel_lift_results.json` and `sim/mujoco/hip_lean_reach.json`.
+
+**Heel lift (call a, controller only).** Trailing-heel rise about the toe line added to `sim/mujoco/dcm_walk.py` (`heel_deg` 0 by default, so every existing run is unchanged). 20° dorsiflexion stop kept, no torque-limit raise, no new hardware, stricter fall check (feet under 30% of weight for 0.1 s). Result at S, stock ankle, 1.5 N·m knee: no improvement. Step-length dial 6 / 7.5 / 8 / 10 / 12 / 13 cm: flat 0.203 / 0.196 / fell ×4; heel 15° 0.199 / fell ×5; heel 8° fell at every point; the 6→13 cm switch fell in every case. Cadence ×0.9 and ×0.8 with heel lift fell everywhere. The best hold stays 0.203 m/s at 6 cm (flat), against the 0.483 m/s bar and the old 7.5 cm 0.197 m/s. Not ported to the other five sizes, since the brief made that conditional on S improving.
+- Jade's call for Craig's review: the rise runs in double support only, because a single-support heel rise at S needs about 5.07 N·m at the ankle against the 4.90 N·m stall (estimate).
+
+**S knee spring (call c).** 1.5 N·m is not at least as good as 0.95: with the Basic S gains, the slow walk fell after 7 of 10 steps and the 90° turn fell with 1.5, while both held with 0.95 (0.210 m/s walk). Retuned at 1.5, the dial walk is no faster (0.203 m/s). The S spring stays at 0.95 N·m; no change to the spec, joint or firmware files. `dcm_basic.py --knee-spring` was added for the comparison.
+
+**Hip-lean reach (call d).** No size reaches its bar. Static bound with the 45° tilt rule: 0.089 / 0.089 / 0.097 / 0.086 / 0.089 / 0.090 m (S / HD-S / M / HD-M / L / HD) against 0.109 / 0.118 / 0.126 / 0.134 / 0.142 / 0.142 m. Without the tilt rule (informative only): 0.104 / 0.104 / 0.113 / 0.094 / 0.093 / 0.090 m. Limiters: the CoM reaching the foot front edge at S, HD-S and M; ankle stall and static hip pitch torque over its 5.72 N·m stall at HD-M, L and HD. The reach test definition is unchanged.
+- Needs Craig (pick one; Jade recommends 1):
+  1. Set the Basic reach bar to what the body reaches now (about 0.085–0.095 m).
+  2. Keep the bar and change the geometry: a longer forefoot and a longer arm or a shoulder placed further forward.
