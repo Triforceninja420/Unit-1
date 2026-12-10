@@ -87,7 +87,7 @@ The full set of generated tables is in section 7. The first of them is this comp
    - The preload adjuster is a miniature turnbuckle or set-screw line clamp in the free span of the line below the knee (envelope Ø4 × 30 mm, `part="adjuster_env"`; the part is TBD for the fabricator). It sets ±5 mm of line, or ±15 N at 3 N/mm. A preload of zero gives back today's behaviour.
    - The 14 × 12 × 30 mm tensioner block and slider of the shank layout (`part="tensioner"`, `"slider"`) are **superseded**: no drawn space fits them (section 12.2). They stay in the CAD file only because `tools/print_manifest.py` still lists them.
 2. **Through the knee eyelet, then down the medial side of the shank to the idler.**
-   - The line runs straight down the plane x = x_E (the medial plane, 4.0 mm outboard of cheek A's face) to the **eyelet post** (`part="eyelet_post"`) on the knee axis. A line through the knee axis has no moment arm about it and does not change length with knee flexion (section 12.5).
+   - The line runs straight down the plane x = x_E (the medial plane, 4.0 mm outboard of cheek A's face; 2.75 mm at S, section 12.8) to the **eyelet post** (`part="eyelet_post"`) on the knee axis. A line through the knee axis has no moment arm about it and does not change length with knee flexion (section 12.5).
    - From the eyelet it runs in free space to the **idler** (`part="idler"`), coaxial with the ankle **pitch** axis. The idler is a printed pulley on its own 688ZZ, with the line centre at **r_a = 12.0 mm**. The groove bottom is 11.6 mm and the flanges 14.0 mm, so the flange stands 2.0 mm above the line centre and keeps the line in place.
    - Because the idler is coaxial with the axis, the moment arm is exactly 12.0 mm at every pitch angle.
    - Placement (Jade's call): **medial**, on an 8 mm extension of the cradle's medial stub, outboard of the fork's medial arm (`docs/ANKLE_JOINT.md` section 1). It reuses the existing stub, so no new shaft is needed. The medial knee eyelet lines up with it to within 0.4–4.0 mm of lateral drift over 63–98 mm of shank.
@@ -226,7 +226,7 @@ Table order:
 
 | Size | Toe servo RMS, N·m (before → after; rated 0.147, 0.67 × = 0.098) | Toe servo peak, N·m (before → after; stall 0.441) | Added per leg (g) | Added per robot (g) | CoM height change (mm) | Knee swing inertia added (%) | If the 5 toe servos moved from L/2 to L/4 below the knee: knee inertia (%) |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| S | 0.057 → 0.056 | 0.348 → 0.319 | 21.3 | 42.7 | -0.55 | +2.05 | −4.3 |
+| S | 0.057 → 0.056 | 0.348 → 0.319 | 21.2 | 42.5 | -0.54 | +2.05 | −4.3 |
 | HD-S | 0.067 → 0.067 | 0.354 → 0.333 | 22.9 | 45.8 | -0.52 | +1.55 | −3.2 |
 | M | 0.070 → 0.070 | 0.354 → 0.337 | 24.3 | 48.6 | -0.60 | +1.71 | −3.5 |
 | HD-M | 0.079 → 0.079 | 0.355 → 0.349 | 24.6 | 49.3 | -0.53 | +1.26 | −2.5 |
@@ -309,7 +309,7 @@ python3 sim/toe_tendon_study.py spec      # numbers
 python3 sim/toe_tendon_study.py write     # sim/toe_tendon_params.json + section 7 tables
 python3 sim/toe_thigh_mount.py spec      # thigh-mount numbers (section 12)
 python3 sim/toe_thigh_mount.py measure   # re-measure the CAD numbers it uses (openscad and trimesh; slow)
-openscad --hardwarnings -D 'part="idler"' -o idler.stl cad/toe_tendon_spring.scad   # parts: idler eyelet_post thigh_anchor anchor fairlead spring_env adjuster_env all (superseded: tensioner slider)
+openscad --hardwarnings -D 'part="eyelet_post"' -D 'variant="S"' -o eyelet_post.stl cad/toe_tendon_spring.scad   # variant sets the post length (S 2.75 mm) and the anchor arm; parts: idler eyelet_post thigh_anchor anchor fairlead spring_env adjuster_env all (superseded: tensioner slider)
 ```
 
 ## 12. Thigh mount (Craig: S gets a thigh spring, 2:01 AM PT; the layout for all sizes is Jade's call, needs Craig's OK)
@@ -324,7 +324,7 @@ All numbers here are **ESTIMATES** unless a source is named. Geometry is measure
 ### 12.2 Layout (left leg; right is the mirror)
 
 1. **Spring** on the femur's medial face, above the knee, axis in the plane x = x_E at z = 0 (the front-back centre line), upper hook on the **thigh anchor** (`thigh_anchor`, 2 × M3 into the femur's medial face, 5 mm below the femur's hip end plus 4 mm to the hook pin), lower end 4 mm above cheek A's swept circle.
-2. **Eyelet post** on cheek A's medial face, on the knee axis, 4.0 mm out from the face. Its Ø1.4 cross bore with 1.0 mm bell mouths is the eyelet E. The line runs straight down x = x_E from the spring to E.
+2. **Eyelet post** on cheek A's medial face, on the knee axis, 4.0 mm out from the face (**2.75 mm at S**, Jade's call, section 12.8). Its Ø1.4 cross bore with 1.0 mm bell mouths is the eyelet E. The line runs straight down x = x_E from the spring to E.
 3. **Free span below the knee:** from E the line runs straight to the tangent point on the ankle idler (medial, line radius 12 mm). It tilts 7.0–10.9° toward the back (it is tangent to the idler, which is behind the pitch axis) and drifts 0.35–4.0 mm in x. Nothing drawn lies in that space; the nearest drawn parts are the yoke's medial face (3.6 mm from the line at the eyelet) and the ankle fork's medial arm.
 4. **Preload adjuster** (Ø4 × 30 mm envelope) in that free span, hanging on the line, ≥ 1.15 mm from the yoke face and 2.0 mm from the fork arm (table 12.2).
 5. **Why not the shank, the lateral side or the hollow tube?**
@@ -352,7 +352,7 @@ The stack: hip end to knee axis (100 × s), less 5 mm at the hip end (the hip bl
 
 | Size | Eyelet x (knee frame) | Spring pocket medial edge x | Pocket to femur bar face (mm) | Line to cheek A face (mm) | Adjuster (Ø4) to yoke face / fork arm face (mm) | Line drift, eyelet to idler (mm) | Tilt of the shank line toward the back (°) | Knee to pitch axis (mm) | Free span below the yoke end (mm) |
 | :--- | ---: | ---: | ---: | ---: | :--- | ---: | ---: | ---: | ---: |
-| S | -8.00 | -14.70 | 3.50 | 3.60 | 1.15 / 2.00 | +1.15 | 10.9 | 63.47 | 16.3 |
+| S | -6.75 | -13.45 | 2.25 | 2.35 | 0.82 / 2.00 | -0.10 | 10.9 | 63.47 | 16.3 |
 | HD-S | -10.45 | -15.90 | 3.03 | 3.60 | 3.57 / 2.00 | -2.16 | 9.9 | 69.50 | 19.1 |
 | M | -8.60 | -13.68 | 4.70 | 3.60 | 1.79 / 2.00 | +0.34 | 8.6 | 80.38 | 30.3 |
 | HD-M | -11.35 | -16.30 | 2.90 | 3.60 | 4.10 / 2.00 | -3.38 | 8.0 | 86.04 | 32.4 |
@@ -361,14 +361,14 @@ The stack: hip end to knee axis (100 × s), less 5 mm at the hip end (the hip bl
 
 **Table 12.3: width and knee sweep**
 
-| Size | Spring pocket, medial reach from the leg centre line (mm) | Knee block, same (mm) | Ankle idler, same (mm) | Inner gap between the two legs at the hip width, spring / knee block alone / ankle (mm) | Shank line to the spring pocket: closest over 0–140° knee (mm) | First contact (° knee) |
-| :--- | ---: | ---: | ---: | :--- | ---: | ---: |
-| S | 40.9 | 30.2 | 36.5 | 4.0 / 25.4 / 12.7 | 4.7 | 155 |
-| HD-S | 40.0 | 30.6 | 40.2 | 12.3 / 31.2 / 11.8 | 6.2 | 160 |
-| M | 39.4 | 30.3 | 37.5 | 19.9 / 38.0 / 23.7 | 7.0 | 160 |
-| HD-M | 39.7 | 30.7 | 41.6 | 25.7 / 43.6 / 21.8 | 7.5 | 160 |
-| L | 39.1 | 30.4 | 38.4 | 33.3 / 50.7 / 34.8 | 7.9 | 165 |
-| HD | 39.6 | 30.8 | 42.2 | 32.3 / 50.0 / 27.0 | 8.4 | 165 |
+| Size | Spring pocket, medial reach from the leg centre line (mm) | Knee block, same (mm) | Ankle idler, same (mm) | Inner gap between the two legs at the hip width, spring / knee block alone / ankle (mm) | Skin-on gap at the spring (gap − 2 × skin; rule ≥ 0.5 mm) | Shank line to the spring pocket: closest over 0–140° knee (mm) | First contact (° knee) |
+| :--- | ---: | ---: | ---: | :--- | ---: | ---: | ---: |
+| S | 39.7 | 30.2 | 36.5 | 6.5 / 25.4 / 12.7 | 0.5 OK | 4.7 | 155 |
+| HD-S | 40.0 | 30.6 | 40.2 | 12.3 / 31.2 / 11.8 | 2.3 OK | 6.2 | 160 |
+| M | 39.4 | 30.3 | 37.5 | 19.9 / 38.0 / 23.7 | 13.9 OK | 7.0 | 160 |
+| HD-M | 39.7 | 30.7 | 41.6 | 25.7 / 43.6 / 21.8 | 15.7 OK | 7.5 | 160 |
+| L | 39.1 | 30.4 | 38.4 | 33.3 / 50.7 / 34.8 | 27.3 OK | 7.9 | 165 |
+| HD | 39.6 | 30.8 | 42.2 | 32.3 / 50.0 / 27.0 | 22.3 OK | 8.4 | 165 |
 
 **Table 12.4: knee torque, line length and AK45 thermal**
 
@@ -422,6 +422,7 @@ The sim has no line friction. The line slides through the eyelet whenever the an
 
 **Needs Craig's OK (conservative option taken):**
 1. **S legs 4.0 mm apart at the thigh spring.** At the S hip width (85.8 mm) the medial thigh spring leaves a 4.0 mm gap between the legs, against 25.4 mm for the knee blocks alone and 12.7 mm at the ankle idlers. The other sizes keep 12.3 / 19.9 / 25.7 / 33.3 / 32.3 mm. Conservative: build as drawn and tell the pelvis job that the S thighs have no abduction room; the alternative is a lateral spring at S with the line crossing 77 mm sideways below the knee (not drawn).
+   **Checked with skin and fixed (Jade's call for Craig's review, 3:30 AM PT):** the 4.0 mm gap is for the bare pockets. With 3 mm Standard skin on each facing surface the skin-on gap is 4.0 − 6.0 = **−2.0 mm: the skins collide at rest** (the repo's bare clearance rule is 0.5 mm, so 6.5 mm of bare gap is needed). The eyelet post at S is shortened from 4.0 to **2.75 mm** (`POST_SIZE` in `sim/toe_thigh_mount.py`, `post` in `cad/toe_tendon_spring.scad`): the spring axis moves 1.25 mm toward the leg centre on each leg, the gap is **6.5 mm, skin-on 0.5 mm** (Table 12.3 now has the column; every other size passes by 2.3 mm or more). What it costs at S: line to cheek A 3.6 → 2.35 mm, spring pocket to the femur face 3.5 → 2.25 mm, adjuster to the yoke face 1.15 → 0.82 mm, line drift +1.15 → −0.10 mm, the anchor arm 10.2 → 8.95 mm; nothing else in the table moves and the spring, rate and sim inputs are unchanged. The post's head is 3 mm thick, so a 2.75 mm post leaves a 1.25 mm base. The lateral spring at S stays the alternative. Skin over the pocket is a bulge 3 mm thick on a 13.4 mm pocket: the skin job should cut the skin to follow it.
 2. **The preload adjuster moves from a 30 mm printed tensioner block to a bought turnbuckle or line clamp** (Ø4 × 30 mm, TBD).
 3. **HD eyelet friction** has 10 % margin (section 12.7). Conservative: keep it, bench TT8 first; if friction is over 8 %, switch the HD eyelet to a pulley (extending knee torque 0.16 N·m).
 

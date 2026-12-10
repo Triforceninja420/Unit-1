@@ -41,7 +41,17 @@ FX1 = 50.2                    # femur bar lateral face (all sizes)
 HIP_WIDTH = {"S": 85.8, "HD-S": 92.3, "M": 98.6, "HD-M": 105.0, "L": 111.5, "HD": 111.5}   # 0.191 H, docs/SIZE_LADDER_PROPOSAL.md (value not re-checked)
 
 # ---- layout rules (Jade's calls; the clearances are choices, not sourced) ----
-POST = 4.0            # eyelet axis outboard of cheek A's medial face
+POST = 4.0            # eyelet axis outboard of cheek A's medial face (default; S is shorter, POST_SIZE)
+# S: the legs are 4.0 mm apart at the spring with POST 4.0, and the skin (3 mm Standard on each facing surface) needs 6.0 mm + the 0.5 mm clearance rule = 6.5 mm.
+# POST 2.75 mm moves the S spring axis 1.25 mm toward the leg centre on each leg: gap 6.5 mm, skin-on 0.5 mm (Jade's call, docs/TOE_TENDON_REDESIGN.md 12.8).
+POST_SIZE = {"S": 2.75}
+SKIN_MM = {"S": 3.0, "M": 3.0, "L": 3.0, "HD-S": 5.0, "HD-M": 5.0, "HD": 5.0}   # docs/SPEC_SHEET.md: Standard 3 mm at S, M, L; Heavy 5 mm at the HD family
+SKIN_CLEAR = 0.5      # mm, the repo's bare clearance rule (docs/JOINT_STOPS.md)
+
+
+def post(size):
+    """Eyelet axis distance from cheek A's medial face, mm."""
+    return POST_SIZE.get(size, POST)
 C_HIP = 5.0           # clearance from the femur's hip end to the anchor (the hip block is NOT drawn at the femur's end: unverified)
 ANCHOR_LEN = 4.0      # anchor bracket's hook pin to the spring's upper hook
 C_KNEE = 4.0          # clearance from cheek A's swept circle to the spring's lower end
@@ -87,7 +97,7 @@ def layout(size):
     c = MEASURED[size]
     hip = 100.0 * S_OF[size]
     xc = (c["fx0"] + FX1) / 2
-    x_e = c["yoke_xmin"] - POST
+    x_e = c["yoke_xmin"] - post(size)
     knee_ankle = 110.0 * S_OF[size]
     l2 = c["ankle_h"] + knee_ankle - c["h_p"]            # knee axis to pitch axis
     x_i = xc + c["y_fi0"] - IDLER_Y
@@ -134,13 +144,14 @@ def clearances(size, sp=None):
     fork_face = lay["xc"] + c["y_fi0"]
     edge = x_s - pr
     return dict(
-        line_to_yoke_mm=POST - LINE_D / 2,
+        line_to_yoke_mm=post(size) - LINE_D / 2,
         pocket_to_bar_mm=c["fx0"] - (x_s + pr),
         pocket_medial_x=edge,
         pocket_from_centre=lay["xc"] - edge,
         knee_medial_from_centre=lay["xc"] - c["yoke_xmin"],
         ankle_medial_from_centre=lay["xc"] - (fork_face - IDLER_OUT),
         inner_gap_spring=HIP_WIDTH[size] - 2 * (lay["xc"] - edge),
+        skin_on_gap_spring=HIP_WIDTH[size] - 2 * (lay["xc"] - edge) - 2 * SKIN_MM[size],
         inner_gap_knee=HIP_WIDTH[size] - 2 * (lay["xc"] - c["yoke_xmin"]),
         inner_gap_ankle=HIP_WIDTH[size] - 2 * (lay["xc"] - (fork_face - IDLER_OUT)),
         adj_to_yoke_mm=c["yoke_xmin"] - (xl(c["yoke_dist"]) + ADJ_D / 2),
@@ -275,11 +286,11 @@ def tables():
     w.append("")
     w.append("**Table 12.3: width and knee sweep**")
     w.append("")
-    w.append("| Size | Spring pocket, medial reach from the leg centre line (mm) | Knee block, same (mm) | Ankle idler, same (mm) | Inner gap between the two legs at the hip width, spring / knee block alone / ankle (mm) | Shank line to the spring pocket: closest over 0–140° knee (mm) | First contact (° knee) |")
-    w.append("| :--- | ---: | ---: | ---: | :--- | ---: | ---: |")
+    w.append("| Size | Spring pocket, medial reach from the leg centre line (mm) | Knee block, same (mm) | Ankle idler, same (mm) | Inner gap between the two legs at the hip width, spring / knee block alone / ankle (mm) | Skin-on gap at the spring (gap − 2 × skin; rule ≥ 0.5 mm) | Shank line to the spring pocket: closest over 0–140° knee (mm) | First contact (° knee) |")
+    w.append("| :--- | ---: | ---: | ---: | :--- | ---: | ---: | ---: |")
     for s in SIZES:
         x, q = sp[s], sp[s]["clear"]
-        w.append(f"| {s} | {q['pocket_from_centre']:.1f} | {q['knee_medial_from_centre']:.1f} | {q['ankle_medial_from_centre']:.1f} | {q['inner_gap_spring']:.1f} / {q['inner_gap_knee']:.1f} / {q['inner_gap_ankle']:.1f} | {x['sweep_min_0_140']:.1f} | {x['sweep_touch_deg'] if x['sweep_touch_deg'] is not None else 'none to 180'} |")
+        w.append(f"| {s} | {q['pocket_from_centre']:.1f} | {q['knee_medial_from_centre']:.1f} | {q['ankle_medial_from_centre']:.1f} | {q['inner_gap_spring']:.1f} / {q['inner_gap_knee']:.1f} / {q['inner_gap_ankle']:.1f} | {q['skin_on_gap_spring']:.1f} {'OK' if q['skin_on_gap_spring'] >= SKIN_CLEAR - 1e-9 else 'INTERFERES'} | {x['sweep_min_0_140']:.1f} | {x['sweep_touch_deg'] if x['sweep_touch_deg'] is not None else 'none to 180'} |")
     w.append("")
     # knee effect and ankle RMS per size
     w.append("**Table 12.4: knee torque, line length and AK45 thermal**")
@@ -321,7 +332,7 @@ def params_block():
     return {
         "_doc": "docs/TOE_TENDON_REDESIGN.md section 12. Thigh mount: spring on the medial face of the thigh, line through an eyelet on the knee axis (medial of cheek A), free span down the medial side of the shank to the ankle idler. Spring numbers are a GENERIC spec (ESTIMATES); the part pick is the fabricator's.",
         "rule_rate": f"largest rate in 0.1 N/mm steps, cap {T.KS} N/mm, leaving {T.T_PLANT_MIN} N at the 50 deg plantar stop",
-        "layout_mm": {"eyelet_post_from_yoke_face": POST, "clearance_hip_end": C_HIP, "anchor": ANCHOR_LEN, "clearance_knee_end": C_KNEE,
+        "layout_mm": {"eyelet_post_from_yoke_face": POST, "eyelet_post_from_yoke_face_by_size": POST_SIZE, "clearance_hip_end": C_HIP, "anchor": ANCHOR_LEN, "clearance_knee_end": C_KNEE,
                       "spring_margin": MARGIN, "adjuster_envelope": [ADJ_D, ADJ_L], "trim_mm": TRIM_MM},
         "rk_mm": {"bound_for_sizing_and_sim": RK_BOUND, "expected_range": list(RK_DESIGN)},
         "sizes": {s: {"ks_N_per_mm": sp[s]["k"], "T0_N": round(sp[s]["ext"]["spring"]["T0_n"], 3),

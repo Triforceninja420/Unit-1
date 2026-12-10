@@ -91,6 +91,7 @@ def _stl_volume_cm3(out):
 
 @pytest.mark.skipif(shutil.which("openscad") is None, reason="openscad not installed")
 def test_cad_renders_clean_and_volumes():
+    # volumes are the 4.0 mm post (every size but S) and the generic 12 mm anchor arm (ARM is per size in the CAD: -D ARM overrides it)
     scad = os.path.join(ROOT, "cad", "toe_tendon_spring.scad")
     want = dict(TM.PRINTED_CM3, thigh_anchor=TM.THIGH_ANCHOR_CM3)
     want["fairlead"] = want["fairlead"] / 2
@@ -99,7 +100,7 @@ def test_cad_renders_clean_and_volumes():
     for part, cm3 in parts:
         with tempfile.TemporaryDirectory() as d:
             out = os.path.join(d, "p.stl")
-            r = subprocess.run(["openscad", "--hardwarnings", "-D", f'part="{part}"', "-o", out, scad], capture_output=True, text=True)
+            r = subprocess.run(["openscad", "--hardwarnings", "-D", f'part="{part}"', "-D", 'variant="M"', "-D", "ARM=12.0", "-o", out, scad], capture_output=True, text=True)
             assert r.returncode == 0, r.stderr
             assert "WARNING" not in r.stderr, r.stderr
             if cm3 is None:
@@ -143,14 +144,17 @@ def test_thigh_rate_rule_and_spring_fit():
 def test_thigh_clearances_and_knee_sweep():
     for s in T.SIZES:
         q = TM.clearances(s)
-        assert q["pocket_to_bar_mm"] >= 2.5, s
-        assert q["adj_to_yoke_mm"] >= 1.0 and q["adj_to_fork_mm"] >= 2.0 - 1e-9, s
-        assert abs(q["line_to_yoke_mm"] - 3.6) < 1e-9
+        # S eyelet post is 2.75 mm (skin fix, doc 12.8): pocket-to-bar 2.25 and adjuster-to-yoke 0.82 mm, above the 0.5 mm bare rule
+        assert q["pocket_to_bar_mm"] >= (2.0 if s == "S" else 2.5), s
+        assert q["adj_to_yoke_mm"] >= (0.5 if s == "S" else 1.0) and q["adj_to_fork_mm"] >= 2.0 - 1e-9, s
+        assert abs(q["line_to_yoke_mm"] - (TM.post(s) - 0.4)) < 1e-9
+        assert q["skin_on_gap_spring"] >= TM.SKIN_CLEAR - 1e-9, s                 # the skins on the two facing thighs clear by the 0.5 mm rule
         sw, touch = TM.sweep(s)
         assert min(v for t, v in sw.items() if t <= 140) >= 4.5, s              # the shank line clears the thigh pocket over 0..140 deg
         assert touch is None or touch >= 150, s                                  # first contact well past the knee hard stop
         assert 6.9 <= TM.layout(s)["alpha_deg"] <= 11.0 and abs(TM.layout(s)["drift"]) <= 4.1, s
-    assert abs(TM.clearances("S")["inner_gap_spring"] - 4.0) < 0.1            # the flagged item: S legs 4.0 mm apart at the thigh spring
+    assert abs(TM.clearances("S")["inner_gap_spring"] - 6.5) < 0.1            # S legs were 4.0 mm apart (post 4.0), 6.5 mm with the 2.75 mm post
+    assert TM.POST_SIZE == {"S": 2.75} and TM.post("M") == 4.0
     assert min(TM.clearances(s)["inner_gap_spring"] for s in T.SIZES if s != "S") > 12.0
 
 

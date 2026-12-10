@@ -18,6 +18,7 @@
 // part: "idler", "eyelet_post", "thigh_anchor", "anchor", "fairlead", "spring_env", "adjuster_env", "all"; superseded: "tensioner", "slider"
 
 part = "all";
+variant = "S";   // S, HD-S, M, HD-M, L, HD: sets the eyelet post length and the thigh anchor arm (sim/toe_thigh_mount.py layout, doc section 12)
 $fn = 64;
 
 RA        = 12.0;   // line-centre radius on the idler = ankle moment arm (mm)
@@ -41,8 +42,9 @@ module idler() {
 
 // Eyelet post: screws into cheek A's medial face (shank yoke, knee job's part; a boss and an M3 tap there are a request to the knee job),
 // on the knee axis. Local frame: z = the knee axis (pointing medial), base at z = 0. The cross bore along Y is the line eyelet:
-// its centre is E, POST = 4.0 mm from the cheek face, with a 1.0 mm bell-mouth radius at both ends (the line bears on the bell).
-POST   = 4.0;
+// its centre is E, POST = 4.0 mm from the cheek face (2.75 mm at S, so the S legs clear each other with 3 mm skin on each facing
+// surface, docs/TOE_TENDON_REDESIGN.md 12.8), with a 1.0 mm bell-mouth radius at both ends (the line bears on the bell).
+POST   = variant == "S" ? 2.75 : 4.0;
 HEAD_D = 7.0;
 HEAD_T = 3.0;
 module eyelet_post() {
@@ -61,7 +63,9 @@ module eyelet_post() {
 // Thigh anchor: bolts to the femur's medial face with 2 x M3 along X, an arm carries the spring's upper hook pin to the spring axis.
 // Local frame: x = femur medial face normal (the plate's back face at x = 0, arm grows toward -x = medial), y along the femur (distal +),
 // z front. ARM = distance from the femur medial face to the spring axis (x_E - fx0 per size, doc section 12).
-ARM = 12.0;
+// ARM by variant = |x_E - fx0| from sim/toe_thigh_mount.py layout (S 8.95, HD-S 8.48, M 9.78, HD-M 7.85, L 9.36, HD 7.54).
+ARM_V = [["S", 8.95], ["HD-S", 8.48], ["M", 9.78], ["HD-M", 7.85], ["L", 9.36], ["HD", 7.54]];
+ARM = ARM_V[search([variant], ARM_V)[0]][1];
 module thigh_anchor(arm = ARM) {
     difference() {
         union() {
