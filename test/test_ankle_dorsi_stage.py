@@ -28,8 +28,9 @@ def test_scad_dorsi_clear_table_matches_the_script():
     assert all(K["DORSI_CLEAR"][n] > K["DORSI_CLEAR_DRAWN"][n] for n in K["ORDER"])
 
 
-def test_the_stop_is_not_moved():
-    assert re.search(r"^dorsi_deg\s*=\s*20\.0;", SCAD, re.M)
+def test_the_stop_is_craigs_30_deg_and_the_study_keeps_its_20_deg_reference():
+    # Craig 2026-12-10 6:31 AM PT (ankle pick A3): the drawn stop moved to 30 deg; this study stays measured against the 20 deg drawing
+    assert re.search(r"^dorsi_deg\s*=\s*30\.0;", SCAD, re.M)
     assert K["DORSI"] == 20.0
     assert re.search(r'^stage_mode = "off";', SCAD, re.M)
 

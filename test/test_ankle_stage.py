@@ -24,12 +24,14 @@ def test_stage_numbers_in_the_document():
     assert "%.0f g" % A["per_robot"]()["mass_g"] in doc or "%.3f" % (A["per_robot"]()["mass_g"] / 1000) in doc
 
 
-def test_stage_failed_is_option_only_and_keeps_the_sts3250():
+def test_stage_is_craigs_pitch_pick_at_all_sizes_and_keeps_the_sts3250():
+    # Craig 2026-12-10 6:31 AM PT, ankle pick A1: the stage on the pitch servo at all six sizes (was: failed his condition, option only)
     doc = read("docs/ANKLE_STAGE.md")
-    assert "FAILED CRAIG'S CONDITION — OPTION ONLY" in doc.splitlines()[0]
+    assert "CRAIG'S PICK A1" in doc.splitlines()[0] and "ALL SIX SIZES" in doc.splitlines()[0]
     assert "APPROVED PENDING SIM STEP 3" not in doc
     src = read("bom/build_bom.py")
-    assert "failed craig's condition; option only" in src.lower()
+    assert "failed craig's condition" not in src.lower() and "Craig 6:31 AM PT A1" in src
+    assert 'Ankle pitch stage pinion, 1 per ankle (2 per robot, all six sizes; Craig 6:31 AM PT A1)","KHK SS1-20' in src
     assert "pending sim step 3" not in src.lower()
     assert "Feetech STS3250 (ST-3250-C001, 12 V)" in src          # the servo row is not removed
 
