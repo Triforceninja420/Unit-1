@@ -64,8 +64,28 @@ SIZES6 = ("S", "HD-S", "M", "HD-M", "L", "HD")
 CASE_SIZE = {"S": "S", "HD-S": "M", "M": "M", "HD-M": "L", "L": "L", "HD": "HD"}   # HD-S, HD-M: the heavier neighbour's cases (conservative)
 
 
+def mass6(n):
+    """(low, high) kg with this file's 6S pack per size (equals bom/mass_budget.py final when BATTERY agrees with PACKS)."""
+    import mass_budget as MB
+    if n not in MB.SIZES:
+        return None
+    lo, hi = MB.stage(n, thumb=True, six=True)
+    d = (PACKS[n][3] - MB.BATTERY[n][1]) / 1000.0
+    return lo + d, hi + d
+
+
 def case_rows():
-    """[(name, dur, {size: (peak A, 10 s RMS A)})] on 6S at 18.0 V."""
+    """[(name, dur, {size: (peak A, 10 s RMS A)})] on 6S at 18.0 V; knee loads use mass6() (this file's packs)."""
+    import mass_budget as MB
+    kg0 = CS.knee_gross
+    CS.knee_gross = lambda size: kg0(size) * mass6(size)[1] / MB.stage(size, thumb=True, six=True)[1]
+    try:
+        return _case_rows()
+    finally:
+        CS.knee_gross = kg0
+
+
+def _case_rows():
     out = []
     names = [c[0] for c in CS.cases("S")]
     stand = batt6(CS.STAND)
@@ -92,7 +112,7 @@ def sustained_a(vb=V_FLOOR):
 
 # ---- HD-S pack: 6S1P of 6 x Molicel P50B (Craig, 2026-12-09 11:43 PM PT) ----------------------------------------
 HDS_4S2P = dict(wh=144.0, runtime=(111, 128), mass=(11.95, 13.78), cost=11144.22, cells=8)   # docs/SIZE_LADDER_PROPOSAL.md s11
-LADDER_4S = {"HD-S": (12.156197187388985, 14.342922023326485), "HD-M": (13.602147115133858, 16.066218810446358)}   # docs/SIZE_LADDER_PROPOSAL.md rows with the rear pod (0615da5): HD-M 4S; HD-S 12.01-14.19 with the 6S1P, + 0.15 kg = its 4S2P
+LADDER_4S = {"HD-S": (12.16, 14.34), "HD-M": (13.60, 16.06)}   # docs/SIZE_LADDER_PROPOSAL.md rows with the rear pod (0615da5): HD-M 4S; HD-S 12.01-14.19 with the 6S1P, + 0.15 kg = its 4S2P
 # (used only while HD-S and HD-M are outside bom/mass_budget.py SIZES)
 SCALE = {"S": 1.00, "HD-S": 1.075, "M": 1.15, "HD-M": 1.225, "L": 1.30, "HD": 1.30}
 CELL_USD = 9.99                # Molicel P50B, 18650batterystore (as sourced at 11:21 PM PT; not re-fetched)
@@ -126,7 +146,7 @@ def hds():
 PACKS = {
     "S": ("6S1P build, 6 x P50B", 6, 108.0, 450, 60.0, "cell datasheet", 6 * 9.99, "needs Craig's OK"),
     "HD-S": ("6S1P build, 6 x P50B", 6, 108.0, 450, 60.0, "cell datasheet", 6 * 9.99, "Craig 11:43 PM PT"),
-    "M": ("6S2P build, 12 x P50B", 12, 216.0, 900, 120.0, "cell datasheet x 2", 12 * 9.99, "needs Craig's OK"),
+    "M": ("6S1P build, 6 x P50B", 6, 108.0, 450, 60.0, "cell datasheet", 6 * 9.99, "needs Craig's OK (conservative; 6S2P options below)"),
     "HD-M": ("Nexus 6S2P P50B", 12, 216.0, 900, 120.0, "maker", 252.00, "Jade's call for Craig's review"),
     "L": ("Nexus 6S2P P50B", 12, 216.0, 900, 120.0, "maker", 252.00, "Jade's call for Craig's review"),
     "HD": ("Nexus 6S2P P50B", 12, 216.0, 900, 120.0, "maker", 252.00, "Jade's call for Craig's review"),
@@ -135,7 +155,15 @@ PACKS_4S = {"S": ("Turnigy Rapid 4S 5000", 74.0, 490, 36.76), "HD-S": ("4S2P bui
             "M": ("Turnigy Rapid 4S 5000", 74.0, 490, 36.76), "HD-M": ("Nexus 4S3P P50B", 216.0, 900, 252.00),
             "L": ("Nexus 4S3P P50B", 216.0, 900, 252.00), "HD": ("Nexus 4S3P P50B", 216.0, 900, 252.00)}
 RUNTIME_PER_WH = (57 / 74.0, 66 / 74.0)       # SYSTEMS_SPEC s5: linear in energy (74 Wh -> 57-66 min); same load, ESTIMATE
-LOW_LIMIT = ("S", "HD-S")                      # 1P packs: the HD-S limit (Craig approved 11:55 PM PT for HD-S; S needs Craig's OK)
+LOW_LIMIT = ("S", "HD-S", "M")                 # 1P packs: the HD-S limit (Craig approved 11:55 PM PT for HD-S; S and M need Craig's OK)
+# M 6S2P alternatives (not applied): (name, pelvis_packaging item name, mass g, Wh, A, price USD or None for build TBD)
+M_ALT = [("6S2P build, 12 x P50B (4 x 3 lying, about 73.15 x 67.65 x 89.2 mm, ESTIMATE)", "PACK_6S2P_BUILD", 900, 216.0, 120.0, 12 * 9.99),
+         ("Nexus 6S2P P50B (139 x 48 x 72 mm, maker)", "NEXUS_6S2P", 900, 216.0, 120.0, 252.00)]
+# S options for a pack that does not fit (geometry from bom/pelvis_packaging.py core6_with; volumes ESTIMATE)
+S_OPTS = [("a. main MEGA fuse and holder (98 cm3) move to the rear pod beside the GV200 (lengthens the unfused feed from the pack)", dict(drop=("MEGA",))),
+          ("b. the six OVP cut-off modules (101 cm3) move to the rear pod", dict(drop=("OVP",))),
+          ("c. S torso 13.1 mm taller: just fits, no margin (S proportions change; CAD and sim follow)", dict(extra_h=13.1)),
+          ("d. pack in the rear pod (about 228 cm3 plus mount and 450 g at the back; pod volume TBD), rest of the core set in the pelvis", dict(pack=("none", (1.0, 1.0, 1.0), 1, 0)))]
 KNEE_FEED_A = 15.0                             # ATO fuse per knee feed, 10 AWG (15 A bundled): >= the 10 A driver maximum
 
 
@@ -155,7 +183,7 @@ def pack_rows():
             fit = (None, t[3], t[4])
         lim = 50.0 if n in LOW_LIMIT else sustained_a()
         if n in MB.SIZES:
-            lo, hi = MB.stage(n, thumb=True, six=True)      # the 6S final (same as MB.final once it is 6S)
+            lo, hi = mass6(n)
         else:
             lo = hi = None
         out.append(dict(n=n, nm=nm, cells=cells, wh=wh, g=g, cont=cont, src=src, usd=usd, st=st, old=o, fit=fit,
@@ -275,7 +303,7 @@ def render():
     w(f"| Cost, pro-rata (cells only; build materials TBD) | $11,144.22 | **${h['cost']:,.2f}** | {(CELLS - HDS_4S2P['cells']) * CELL_USD:+.2f} |")
     w(f"| CoM (bay centroid vs the torso lump centre, ESTIMATE) | 0.28 mm lower | bay centroid {0.5 * n['h']:.1f} mm, {h['dz']:.1f} mm below the lump centre: {h['cm'] * h['dz'] / h['mass'][0] / 1000:.2f} / {h['cm'] * h['dz'] / h['mass'][1] / 1000:.2f} mm lower | |")
     w("")
-    w("**Packs per size on 6S** (bound with logic %.1f A; worst real %.1f A; sustained limit %.1f A at 18.0 V, 50 A at S and HD-S)" % (bound_logic(), worst_real(), sustained_a()))
+    w("**Packs per size on 6S** (bound with logic %.1f A; worst real %.1f A; sustained limit %.1f A at 18.0 V, 50 A at S, HD-S and M)" % (bound_logic(), worst_real(), sustained_a()))
     w("")
     w("| Size | 4S pack (before) | 6S pack | Energy | Mass | Continuous rating | vs bound / worst real / sustained | Fit (bay height vs torso, slot spare; L, HD: torso fill) | Standing runtime | Pack price delta | Status |")
     w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
@@ -291,6 +319,40 @@ def render():
           f"{ok(r['ratio_bound'])} / {ok(r['ratio_real'])} / {ok(r['ratio_sus'])} | {fit} | {r['rt'][0]:.0f}–{r['rt'][1]:.0f} min | "
           f"{r['usd'] - o[3]:+.2f}{' + build TBD' if 'build' in r['nm'] else ''} | {r['st']} |")
     w("")
+    w("**Current check per size (18.0 V cut; worst real = the largest non-stall case of that size's load cases)**")
+    w("")
+    w("| Size | Pack rating | Limit | Worst real peak | Real peak / rating | 1.2 × limit ≤ rating | Bound after shedding |")
+    w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+    cr = case_rows()
+    for r in pack_rows():
+        n = r["n"]
+        wr = max(x[2][n][0] for x in cr if "bound" not in x[0])
+        low = n in LOW_LIMIT
+        lim = "50 A sustained, never above 60 A, shed at once above 60 A, latch" if low else f"1,200 W ({sustained_a():.1f} A at 18.0 V), 2 s peaks to the bound"
+        w(f"| {n} | {r['cont']:.0f} A | {lim} | {wr:.1f} A | {wr / r['cont'] * 100:.0f} % | " + (f"{1.2 * r['lim']:.0f} A ≤ {r['cont']:.0f} A: yes" if 1.2 * r["lim"] <= r["cont"] + 1e-9 else f"{1.2 * r['lim']:.0f} A > {r['cont']:.0f} A: **no**") + " | "
+          + ("held to 60 A by the shed-and-latch rule" if low else f"{bound_logic():.1f} A ({r['ratio_bound']:.2f} × rating)") + " |")
+    w("")
+    import pelvis_packaging as P
+    w("**M: 6S1P against the 6S2P options** (core set in the M pelvis, 75 % packing ESTIMATE; packing that exactly fills the torso in the last column)")
+    w("")
+    w("| M pack | Mass | Energy | Rating | Core set vs torso | Margin | Packing needed to fit | Limit it needs |")
+    w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+    c = P.core6_with("M")
+    w(f"| **{PACKS['M'][0]}** (proposed) | {PACKS['M'][3]} g | {PACKS['M'][2]:.0f} Wh | 60 A | {c['h']:.1f} vs {c['th']:.1f} mm | **{c['th'] - c['h']:+.1f} mm** | ≤ {c['need_eff'] * 100:.1f} % | the HD-S limit |")
+    for nm, item, g, wh, a_, usd in M_ALT:
+        c = P.core6_with("M", pack=getattr(P, item))
+        w(f"| {nm} | {g} g | {wh:.0f} Wh | {a_:.0f} A | {c['h']:.1f} vs {c['th']:.1f} mm | **{c['th'] - c['h']:+.1f} mm** | ≤ {c['need_eff'] * 100:.1f} % | the 1,200 W limit |")
+    w("")
+    w("**S: no 6S pack fits the S trunk.** Options (core set in the S pelvis with the 6S1P unless stated; 75 % packing ESTIMATE):")
+    w("")
+    w("| Option | Core set vs torso | Margin |")
+    w("| :--- | :--- | :--- |")
+    c = P.core6_with("S")
+    w(f"| as is (6S1P, everything in the pelvis) | {c['h']:.1f} vs {c['th']:.1f} mm | **{c['th'] - c['h']:+.1f} mm** |")
+    for nm, kw in S_OPTS:
+        c = P.core6_with("S", **kw)
+        w(f"| {nm} | {c['h']:.1f} vs {c['th']:.1f} mm | **{c['th'] - c['h']:+.1f} mm** |")
+    w("")
     w("**Mass against the 27.2 kg cap (power-system changes only; the AK45-10 knee mass is added by the knee job)**")
     w("")
     w("| Size | Before 6S (kg) | With the 6S packs, knee feeds and fuses (kg) | Headroom at the high end |")
@@ -299,7 +361,7 @@ def render():
     for n in SIZES6:
         if n in MB.SIZES:
             a = MB.stage(n, thumb=True, six=False)
-            b = MB.stage(n, thumb=True, six=True)
+            b = mass6(n)
         else:
             a = LADDER_4S[n]
             sc = SCALE[n]

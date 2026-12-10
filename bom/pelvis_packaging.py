@@ -175,7 +175,7 @@ def extra_core(name, pack_item):
 PACK_6S2P_BUILD = ("6S2P build, 12 x Molicel P50B (M pack)", (73.15, 67.65, 89.2), 1, 900,
                    "ESTIMATE: 4 x 3 cells lying down (89.2 x 67.65 mm grid, 73.15 mm cell length), 12 x 75 g")
 NEXUS_6S2P = ("Nexus 6S2P P50B 10 Ah (L, HD, HD-M pack)", (139.0, 48.0, 72.0), 1, 900, "maker page (nexusbatterysystems.com/products/6s2p-p50b)")
-PACKS_6S = {"S": (PACK_6S1P_BUILD, 67.65), "HD-S": (PACK_6S1P_BUILD, 67.65), "M": (PACK_6S2P_BUILD, 73.15),
+PACKS_6S = {"S": (PACK_6S1P_BUILD, 67.65), "HD-S": (PACK_6S1P_BUILD, 67.65), "M": (PACK_6S1P_BUILD, 67.65),   # M: 6S1P (conservative fit; the 6S2P options are in docs/POWER_6S.md s2)
             "HD-M": (NEXUS_6S2P, 72.0), "L": (NEXUS_6S2P, None), "HD": (NEXUS_6S2P, None)}   # L, HD: in the torso, no pelvis bay
 SIZES6 = ("S", "HD-S", "M", "HD-M", "L", "HD")
 PELVIS_6S = ("S", "HD-S", "M", "HD-M")
@@ -198,6 +198,17 @@ def core6(name):
     tallest = max(fit_height(i[1], W, D) for i in its)
     h = max(v_tot * 1000.0 / (W * D * PACK_EFF), tallest + FLOOR_MM)
     return dict(W=W, D=D, th=th, vol=v_tot, h=h, pack_h=fit_height(pk[1], W, D), mass=sum(i[2] * i[3] for i in its) + TINY[3])
+
+
+def core6_with(name, pack=None, drop=(), extra_h=0.0):
+    """core6() with another pack, some core items moved out (name prefixes in drop) and the torso height raised by extra_h mm."""
+    W, D, th = dims6(name)
+    pk = pack or PACKS_6S[name][0]
+    its = [pk] + [i for i in COMMON if i[0].startswith(CORE) and not i[0].startswith("Enepaq") and not i[0].startswith(tuple(drop))]
+    v_tot = sum(vol(i) for i in its)
+    tallest = max(fit_height(i[1], W, D) for i in its)
+    h = max(v_tot * 1000.0 / (W * D * PACK_EFF), tallest + FLOOR_MM)
+    return dict(W=W, D=D, th=th + extra_h, vol=v_tot, h=h, need_eff=v_tot * 1000.0 / (W * D * (th + extra_h)))
 
 
 def slot6(name):

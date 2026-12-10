@@ -23,8 +23,8 @@ Bound on 6S (repo method, every converter-fed servo at stall, SBC 50.4 W, 18.0 V
 | Case | Duration (s) | S peak / 10 s RMS (A) | HD-S | M | HD-M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Quiet standing (sim, M) | 30 | 26.2 / 26.2 | 26.2 / 26.2 | 26.2 / 26.2 | 26.2 / 26.2 | 26.2 / 26.2 | 26.2 / 26.2 |
-| Sit-to-stand from a 90 deg two-leg bend | 1.5 | 38.1 / 28.3 | 40.2 / 28.7 | 40.2 / 28.7 | 40.8 / 28.8 | 40.8 / 28.8 | 40.8 / 28.8 |
-| 90 deg two-leg bend held (second knee spring engaged past 60 deg) | 10 | 29.2 / 29.2 | 30.7 / 30.7 | 30.7 / 30.7 | 31.4 / 31.4 | 31.4 / 31.4 | 31.7 / 31.7 |
+| Sit-to-stand from a 90 deg two-leg bend | 1.5 | 38.1 / 28.3 | 40.0 / 28.7 | 40.0 / 28.7 | 40.8 / 28.8 | 40.8 / 28.8 | 40.8 / 28.8 |
+| 90 deg two-leg bend held (second knee spring engaged past 60 deg) | 10 | 29.2 / 29.2 | 30.6 / 30.6 | 30.6 / 30.6 | 31.4 / 31.4 | 31.4 / 31.4 | 31.7 / 31.7 |
 | Fall-recovery push (arms and legs at stall) | 1 | 51.2 / 29.6 | 51.2 / 29.6 | 51.2 / 29.6 | 51.2 / 29.6 | 51.2 / 29.6 | 51.2 / 29.6 |
 | Jump or drop landing (all leg joints at stall) | 0.3 | 49.8 / 27.2 | 49.8 / 27.2 | 49.8 / 27.2 | 49.8 / 27.2 | 49.8 / 27.2 | 49.8 / 27.2 |
 | Both arms lifted at once with a payload | 3 | 51.6 / 35.7 | 51.6 / 35.7 | 51.6 / 35.7 | 51.6 / 35.7 | 51.6 / 35.7 | 51.6 / 35.7 |
@@ -53,25 +53,54 @@ HD-S and HD-M use the cases of the heavier neighbouring size (M and L), which is
 | Cost, pro-rata (cells only; build materials TBD) | $11,144.22 | **$11,124.24** | -19.98 |
 | CoM (bay centroid vs the torso lump centre, ESTIMATE) | 0.28 mm lower | bay centroid 61.6 mm, 8.0 mm below the lump centre: 0.81 / 0.70 mm lower | |
 
-**Packs per size on 6S** (bound with logic 91.6 A; worst real 51.6 A; sustained limit 66.7 A at 18.0 V, 50 A at S and HD-S)
+**Packs per size on 6S** (bound with logic 91.6 A; worst real 51.6 A; sustained limit 66.7 A at 18.0 V, 50 A at S, HD-S and M)
 
 | Size | 4S pack (before) | 6S pack | Energy | Mass | Continuous rating | vs bound / worst real / sustained | Fit (bay height vs torso, slot spare; L, HD: torso fill) | Standing runtime | Pack price delta | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | S | Turnigy Rapid 4S 5000, 74 Wh, 490 g | 6S1P build, 6 x P50B | 108 Wh | 450 g (-40) | 60 A (cell datasheet) | **0.65 ×** / **1.16 ×** / 1.20 × | 142.4 vs 129.3 mm: **over by 13.1**; slot 7.1 spare | 83–96 min | +23.18 + build TBD | needs Craig's OK |
 | HD-S | 4S2P build, 8 x P50B, 144 Wh, 600 g | 6S1P build, 6 x P50B | 108 Wh | 450 g (-150) | 60 A (cell datasheet) | **0.65 ×** / **1.16 ×** / 1.20 × | 123.1 vs 139.1 mm: fits, 16.0 spare; slot 13.6 spare | 83–96 min | -19.98 + build TBD | Craig 11:43 PM PT |
-| M | Turnigy Rapid 4S 5000, 74 Wh, 490 g | 6S2P build, 12 x P50B | 216 Wh | 900 g (+410) | 120 A (cell datasheet x 2) | 1.31 × / 2.33 × / 1.80 × | 143.6 vs 148.6 mm: fits, 5.0 spare; slot 14.4 spare | 166–193 min | +83.12 + build TBD | needs Craig's OK |
+| M | Turnigy Rapid 4S 5000, 74 Wh, 490 g | 6S1P build, 6 x P50B | 108 Wh | 450 g (-40) | 60 A (cell datasheet) | **0.65 ×** / **1.16 ×** / 1.20 × | 107.7 vs 148.6 mm: fits, 40.9 spare; slot 19.9 spare | 83–96 min | +23.18 + build TBD | needs Craig's OK (conservative; 6S2P options below) |
 | HD-M | Nexus 4S3P P50B, 216 Wh, 900 g | Nexus 6S2P P50B | 216 Wh | 900 g (+0) | 120 A (maker) | 1.31 × / 2.33 × / 1.80 × | 145.0 vs 158.4 mm: fits, 13.4 spare; slot 22.0 spare | 166–193 min | +0.00 | Jade's call for Craig's review |
 | L | Nexus 4S3P P50B, 216 Wh, 900 g | Nexus 6S2P P50B | 216 Wh | 900 g (+0) | 120 A (maker) | 1.31 × / 2.33 × / 1.80 × | torso 170–172 % full (4S: 170–172 %; needs-OK 1a pod) | 166–193 min | +0.00 | Jade's call for Craig's review |
 | HD | Nexus 4S3P P50B, 216 Wh, 900 g | Nexus 6S2P P50B | 216 Wh | 900 g (+0) | 120 A (maker) | 1.31 × / 2.33 × / 1.80 × | torso 170–172 % full (4S: 170–172 %; needs-OK 1a pod) | 166–193 min | +0.00 | Jade's call for Craig's review |
+
+**Current check per size (18.0 V cut; worst real = the largest non-stall case of that size's load cases)**
+
+| Size | Pack rating | Limit | Worst real peak | Real peak / rating | 1.2 × limit ≤ rating | Bound after shedding |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| S | 60 A | 50 A sustained, never above 60 A, shed at once above 60 A, latch | 51.6 A | 86 % | 60 A ≤ 60 A: yes | held to 60 A by the shed-and-latch rule |
+| HD-S | 60 A | 50 A sustained, never above 60 A, shed at once above 60 A, latch | 51.6 A | 86 % | 60 A ≤ 60 A: yes | held to 60 A by the shed-and-latch rule |
+| M | 60 A | 50 A sustained, never above 60 A, shed at once above 60 A, latch | 51.6 A | 86 % | 60 A ≤ 60 A: yes | held to 60 A by the shed-and-latch rule |
+| HD-M | 120 A | 1,200 W (66.7 A at 18.0 V), 2 s peaks to the bound | 51.6 A | 43 % | 80 A ≤ 120 A: yes | 91.6 A (1.31 × rating) |
+| L | 120 A | 1,200 W (66.7 A at 18.0 V), 2 s peaks to the bound | 51.6 A | 43 % | 80 A ≤ 120 A: yes | 91.6 A (1.31 × rating) |
+| HD | 120 A | 1,200 W (66.7 A at 18.0 V), 2 s peaks to the bound | 51.6 A | 43 % | 80 A ≤ 120 A: yes | 91.6 A (1.31 × rating) |
+
+**M: 6S1P against the 6S2P options** (core set in the M pelvis, 75 % packing ESTIMATE; packing that exactly fills the torso in the last column)
+
+| M pack | Mass | Energy | Rating | Core set vs torso | Margin | Packing needed to fit | Limit it needs |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **6S1P build, 6 x P50B** (proposed) | 450 g | 108 Wh | 60 A | 107.7 vs 148.6 mm | **+40.9 mm** | ≤ 54.4 % | the HD-S limit |
+| 6S2P build, 12 x P50B (4 x 3 lying, about 73.15 x 67.65 x 89.2 mm, ESTIMATE) | 900 g | 216 Wh | 120 A | 143.6 vs 148.6 mm | **+5.0 mm** | ≤ 72.5 % | the 1,200 W limit |
+| Nexus 6S2P P50B (139 x 48 x 72 mm, maker) | 900 g | 216 Wh | 120 A | 150.1 vs 148.6 mm | **-1.5 mm** | ≤ 75.8 % | the 1,200 W limit |
+
+**S: no 6S pack fits the S trunk.** Options (core set in the S pelvis with the 6S1P unless stated; 75 % packing ESTIMATE):
+
+| Option | Core set vs torso | Margin |
+| :--- | :--- | :--- |
+| as is (6S1P, everything in the pelvis) | 142.4 vs 129.3 mm | **-13.1 mm** |
+| a. main MEGA fuse and holder (98 cm3) move to the rear pod beside the GV200 (lengthens the unfused feed from the pack) | 120.6 vs 129.3 mm | **+8.7 mm** |
+| b. the six OVP cut-off modules (101 cm3) move to the rear pod | 119.9 vs 129.3 mm | **+9.4 mm** |
+| c. S torso 13.1 mm taller: just fits, no margin (S proportions change; CAD and sim follow) | 142.4 vs 142.4 mm | **+0.0 mm** |
+| d. pack in the rear pod (about 228 cm3 plus mount and 450 g at the back; pod volume TBD), rest of the core set in the pelvis | 106.0 vs 129.3 mm | **+23.3 mm** |
 
 **Mass against the 27.2 kg cap (power-system changes only; the AK45-10 knee mass is added by the knee job)**
 
 | Size | Before 6S (kg) | With the 6S packs, knee feeds and fuses (kg) | Headroom at the high end |
 | :--- | :--- | :--- | :--- |
 | S | 10.82–12.79 | **10.91–12.94** | 14.26 kg |
-| HD-S | 12.16–14.34 | **12.15–14.40** | 12.80 kg |
-| M | 11.82–14.00 | **12.38–14.62** | 12.58 kg |
-| HD-M | 13.60–16.07 | **13.76–16.29** | 10.91 kg |
+| HD-S | 12.16–14.34 | **12.15–14.39** | 12.81 kg |
+| M | 11.82–14.00 | **11.93–14.17** | 13.03 kg |
+| HD-M | 13.60–16.06 | **13.76–16.29** | 10.91 kg |
 | L | 13.21–15.61 | **13.37–15.85** | 11.35 kg |
 | HD | 14.24–16.86 | **14.40–17.09** | 10.11 kg |
 
@@ -142,8 +171,8 @@ The table in the generated block above gives every size. The rule applied is the
 
 - **L and HD: Nexus 6S2P P50B** (Jade's call for Craig's review). Same 216 Wh, same 900 g and same $252.00 as the 4S3P it replaces, 120 A maker rating (1.31 × the 91.6 A bound, 1.80 × the 66.7 A sustained limit). It is 139 × 48 × 72 mm (480 cm³ against 475), so the L and HD torso fill barely moves (170–172 %; the contactor and fuse blocks are the 1a pod's problem, not the pack's). The 6S3P (324 Wh, 1,350 g, 180 A, $378.00) is the option if Craig wants more runtime; not applied.
 - **HD-M: Nexus 6S2P P50B** (Jade's call for Craig's review). It stands on end in the pelvis (139 mm tall): core set 145.0 mm against the 158.4 mm torso, 13.4 mm spare; slot 22.0 mm spare. Same energy, mass and price as the 4S3P.
-- **M: 6S2P build of 12 × P50B** (needs Craig's OK; conservative). 4 × 3 cells lying down, about 73.15 × 67.65 × 89.2 mm, 900 g, 216 Wh, 120 A from the cell rating. Core set 143.6 mm against the 148.6 mm torso, 5.0 mm spare. It is the only 6S pack found that meets the current rule and fits the M bay: the Nexus 6S2P needs about 150 mm (its 139 mm length cannot lie in the 98.6 × 80.5 mm footprint), and a 6S1P would fail the current checks as at HD-S. Cost: +410 g against the Rapid, for 2.92 × the energy (216 against 74 Wh).
-- **S: 6S1P build of 6 × P50B**, as Craig chose for HD-S (needs Craig's OK). **S still does not fit:** the core set needs 142.4 mm against the 129.3 mm torso, 13.1 mm over. That is 7.1 mm better than the 4S Rapid (149.5 mm, the known open S problem), not a fix. It carries the same cell-current shortfall as HD-S, so if Craig approves it, S takes the HD-S limit (below). No 6S pack that fits the S bay was found: a 6S2P needs about 190 mm and the Nexus 6S1P about 145 mm.
+- **M: 6S1P build of 6 × P50B** (needs Craig's OK; **conservative recommendation**, same as the AK45 study). Core set **107.7 mm against the 148.6 mm torso, 40.9 mm spare**; 108 Wh, 450 g (−40 g), 60 A. It needs the HD-S limit (50 A sustained, never above 60 A). **6S2P options at M (same table in the block):** the 4 × 3 build fits with **5.0 mm** spare at 75 % packing (72.5 % would fill the torso) and takes the 1,200 W limit; the Nexus 6S2P is **1.5 mm over** at 75 % (needs ≤ 75.8 % packing to fit). The AK45 study (4570729) flagged the Nexus 6S2P's 1.5 mm miss and proposed the 6S1P; my earlier 6S2P build listing was wrong as the applied pick. **Conservative pick applied until Craig answers: 6S1P + HD-S limit.** If Craig wants the energy and the 1,200 W limit, take the 6S2P build (5.0 mm spare at 75 %).
+- **S: no 6S pack fits the S trunk** (needs Craig's OK; same as on 4S). The only near-size pack is a **6S1P build of 6 × P50B**: core set **142.4 mm against the 129.3 mm torso, 13.1 mm over** (7.1 mm better than the 4S Rapid's 20.2 mm over, still a fail). A 6S2P needs about 190 mm; the Nexus 6S1P about 145 mm. Options in the block: (a) move the MEGA fuse and holder (98 cm³) to the rear pod → **+8.7 mm**; (b) move the six OVP modules (101 cm³) to the rear pod → **+9.4 mm**; (c) raise the S torso by 13.1 mm → just fits, no margin (S proportions change); (d) put the pack itself in the rear pod → **+23.3 mm** (pod volume TBD). Smaller cells than the P50B were not sourced. **Conservative recommendation: keep the 6S1P + HD-S limit as the pack, and take option (a) or (b)** (one part moves to the pod Craig already approved; no S-proportion change). Until Craig picks, S stays logged as not fitting.
 - **HD-S: 6S1P of 6 × P50B** (Craig, 11:43 PM PT), section 1.
 
 **For the fabricator:** the M 12-cell build (holder for 4 × 3 cells lying down, busbar for 120 A, 6S balance leads, cell matching, capacity check, temperature sensors, mount, weigh: about 900 g); the S 6-cell build as for HD-S; the Nexus 6S2P order for L, HD and HD-M with the lead re-terminated in the XT150 as before; stock, lead time and shipping for all of them.
@@ -179,9 +208,9 @@ The **same 12 TDK-Lambda i6A4W020A033V stand-ins stay**, one per branch, none pa
 
 ## 6. Battery current limit on 6S (keeps Craig's structure)
 
-Craig's two-level limit (11:00 PM PT) carries over with the same structure. The new numbers are **Jade's call for Craig's review** for M, HD-M, L and HD; **Craig approved the HD-S limit at 11:55 PM PT**; S takes the HD-S limit only if Craig approves the S pack.
+Craig's two-level limit (11:00 PM PT) carries over with the same structure. The new numbers are **Jade's call for Craig's review** for M, HD-M, L and HD; **Craig approved the HD-S limit at 11:55 PM PT**; S and M take the HD-S limit only if Craig approves their 6S1P packs.
 
-| Element | 4S (Craig, 11:00 PM PT) | **6S, M, HD-M, L, HD** (Jade's call for Craig's review) | **6S, HD-S** (Craig approved 11:55 PM PT; S if its pack is approved) |
+| Element | 4S (Craig, 11:00 PM PT) | **6S, M, HD-M, L, HD** (Jade's call for Craig's review) | **6S, HD-S** (Craig approved 11:55 PM PT; S and M if their 6S1P packs are approved) |
 | :--- | :--- | :--- | :--- |
 | Sustained limit (10 s average, 100 ms bins) | 100 A (1,200 W at 12.0 V) | **1,200 W**, computed from bus voltage × current: 66.7 A at 18.0 V, 47.6 A at 25.2 V | **50 A** (900 W at 18.0 V) |
 | Peak allowance | ≤ 2 s, up to the 117.2 A bound | ≤ 2 s, up to the **91.6 A** bound | ≤ 2 s, **never above 60 A** |
@@ -221,7 +250,7 @@ Why watts for the larger packs: the pack voltage now swings 18.0–25.2 V, and a
 
 ## 9. Open items
 
-- **Needs Craig's OK:** the S pack (6S1P, and it still overflows the S torso by 13.1 mm) and its HD-S-style limit; the M pack (6S2P build, +410 g); the bank pick (section 7).
+- **Needs Craig's OK:** the S pack (no 6S pack fits; 6S1P is 13.1 mm over; options a–d in section 2) and its HD-S-style limit; the M pack (6S1P + HD-S limit, conservative; or a 6S2P); the bank pick (section 7).
 - **Jade's calls for Craig's review:** the L, HD and HD-M Nexus 6S2P; the 6S limit numbers for M, HD-M, L and HD (section 6); keeping every fuse value and the 125 A MEGA; the 18.3 V trigger; the knee feed fuses at 15 A on 10 AWG.
 - **Not solved here:** needs-OK 1a (the contactor and fuse-block home; the 1a pod job's 75 A bound and 750 cm³ bank assumptions are superseded by section 1–7's 91.6 A and 536 cm³); the two extra fuse positions for the knee feeds; regeneration at full charge; the AK45-10 knee mass and cost (knee job); the BOM rollup (other job).
 - **For the fabricator:** pack builds and orders (section 2), the knee-feed fuse holders, the coil driver and E-stop switch at 25.2 V, the charger program check with SkyRC, the bleeder and discharge resistors, and the 7S LiFePO4 search if Craig wants option 4.

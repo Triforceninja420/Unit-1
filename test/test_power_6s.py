@@ -54,3 +54,16 @@ def test_reserve_and_branches():
 def test_hds_limit_is_logged_as_approved():
     t = open(os.path.join(ROOT, "docs", "POWER_6S.md"), encoding="utf-8").read()
     assert "Craig approved it at 11:55 PM PT" in t and "never above 60 A" in t
+
+
+def test_m_is_6s1p_and_s_does_not_fit():
+    import power_6s as P6
+    import pelvis_packaging as P
+    m = next(r for r in P6.pack_rows() if r["n"] == "M")
+    assert "6S1P" in m["nm"] and m["cont"] == 60.0 and "M" in P6.LOW_LIMIT
+    assert m["fit"][0] < m["fit"][1]                     # M 6S1P fits with margin
+    s = next(r for r in P6.pack_rows() if r["n"] == "S")
+    assert s["fit"][0] > s["fit"][1]                     # S does not fit
+    # 6S2P build fits M with 5 mm; Nexus is 1.5 mm over (AK45 study)
+    assert P.core6_with("M", pack=P.PACK_6S2P_BUILD)["h"] < P.core6_with("M", pack=P.PACK_6S2P_BUILD)["th"]
+    assert P.core6_with("M", pack=P.NEXUS_6S2P)["h"] > P.core6_with("M", pack=P.NEXUS_6S2P)["th"]
