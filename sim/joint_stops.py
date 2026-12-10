@@ -397,7 +397,7 @@ LUG_R = {"MX-64AT": 18.0, "XM540-W270-T": 18.0, "XM430-W350-T": 16.0, "STS3250":
 APPROACH_CAP = 0.30    # firmware speed cap in the last 10 deg before a soft limit, fraction of no-load speed (Jade's call)
 LUG_D = {18.0: 5.0, 16.0: 5.0, 14.0: 4.0, 10.0: 3.0}       # steel dowel lug diameter by lug radius (Jade's call; part pick: fabricator)
 FENCE_H = {18.0: 6.0, 16.0: 6.0, 14.0: 5.0, 10.0: 4.0}     # fence height, mm
-ANKLE_STAGE = 2.5      # approved 2.5:1 ankle stage (HD-M, L, HD; pending the sim), docs/SIZE_LADDER_PROPOSAL.md section 10
+ANKLE_STAGE = 2.5      # 2.5:1 ankle stage: FAILED Craig's condition, option only (stock STS3250 stays); kept for the option rows, docs/ANKLE_STAGE.md
 MJ_JOINT = {"hip_pitch": "L_hip_pitch", "hip_roll": "L_hip_roll", "hip_yaw": "L_hip_yaw", "ankle_pitch": "L_ankle_pitch",
             "ankle_roll": "L_ankle_roll", "shoulder_pitch": "L_shoulder_pitch", "shoulder_roll": "L_shoulder_roll",
             "shoulder_yaw": "L_shoulder_yaw", "elbow": "L_elbow", "forearm_roll": "L_forearm_roll", "wrist_flex": "L_wrist_flex",

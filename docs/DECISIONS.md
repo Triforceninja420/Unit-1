@@ -542,7 +542,7 @@ Craig answered items 1–3 of `docs/SIZE_LADDER_PROPOSAL.md` section 7.2. Work a
 | :--- | :--- | :--- |
 | 1 | **HD-S pack:** A, Nexus 4S2P P50B (off the shelf, 120 A, 144 Wh, core set 141.1 mm: 2.0 mm over at 75 % packing) or B, a 4S2P build from 8 Molicel P50B (120 A, 144 Wh, 136.7 mm: fits). Both meet the two-level limit (1.20 × 100 A sustained) but not the old 1.20 × 117.2 A rule; runtime 0.67 × the Nexus 4S3P, 1.95 × the Rapid | **B** (only one that fits at the 75 % estimate) |
 | 2 | **Ankle targets:** continuous ≥ 3.65 N·m (1.5 × the 2.43 N·m largest sim RMS), stall ≥ 6.2 N·m (1.5 × the 4.13 N·m toe-edge torque); toe offload from sim step 3 may lower them | Accept as the working targets |
-| 3 | **Ankle part:** STS3250 + 2.5:1 stage (12.26 / 3.92 N·m, 180 °/s, same bus, current bound unchanged), or STS3095-C002 (+480 g, +$56.04 per robot, does not fit the envelope, battery-side bound 141.1 A > 125 A fuse), or XM540-W270-T (+$1,631.60 per robot, bus move) | **STS3250 + 2.5:1** at HD-M, L and HD |
+| 3 | **Ankle part:** STS3250 + 2.5:1 stage (12.26 / 3.92 N·m, 180 °/s, same bus, current bound unchanged), or STS3095-C002 (+480 g, +$56.04 per robot, does not fit the envelope, battery-side bound 141.1 A > 125 A fuse), or XM540-W270-T (+$1,631.60 per robot, bus move) | **STS3250 + 2.5:1** at HD-M, L and HD. **→ Update 2026-12-10: the stage FAILED Craig's condition (parent relay 11:46 PM PT, sim step 3 entry); option only, the stock STS3250 stays.** |
 | 4 | **M pack (optional):** a 4S2P pack also fits the M bay better than the Rapid (about 120–123 mm vs 142 mm against 148.6 mm), with 1.95 × the energy, +110 g | Not applied; Craig's choice |
 
 ### Jade's calls for Craig's review
@@ -621,7 +621,7 @@ Craig picked both open items of the 11:09 PM PT answers. Work: `docs/SIZE_LADDER
 | # | Decision (Craig, 11:21 PM PT) | What was done |
 | :--- | :--- | :--- |
 | 1 | **HD-S pack: the custom 4S2P built from 8 × Molicel P50B** (option B of section 10.2), TinyBMS not the DALY. **Do not apply 4S2P to M** (only offered) | Applied to the HD-S row (mass 11.95–13.78 kg, cost $11,144.22 + build materials TBD, core set **136.7 mm against 139.1 mm: fits**, about 600 g, cells $79.92, 144 Wh, runtime 111–128 min estimate, 120 A continuous). Model: `PACK_4S2P_BUILD` and the HD-S slot width in `bom/pelvis_packaging.py`, SYSTEMS_SPEC slot row regenerated, HD-S behind the `if n in VARIANTS` guard in `PELVIS_AT`. M unchanged |
-| 2 | **Ankle at HD-M, L and HD: STS3250 + a 2.5 : 1 stage, APPROVED PENDING the sim** (speed check, 180 °/s at the output; and, per the sim job's 11:23 PM PT note, sim step 3, which decides whether the stage is needed) | Stage designed (`docs/ANKLE_STAGE.md`, `cad/ankle_stage.scad`, renders with `--hardwarnings`). BOM: four **OPTION rows marked "pending sim step 3"**, not in totals; the STS3250 row stays. Sim numbers (ratio, output torque, speed, reflected inertia, backlash) in `docs/ANKLE_STAGE.md` section 2 |
+| 2 | **Ankle at HD-M, L and HD: STS3250 + a 2.5 : 1 stage, APPROVED PENDING the sim** (speed check, 180 °/s at the output; and, per the sim job's 11:23 PM PT note, sim step 3, which decides whether the stage is needed) | Stage designed (`docs/ANKLE_STAGE.md`, `cad/ankle_stage.scad`, renders with `--hardwarnings`). BOM: four **OPTION rows marked "pending sim step 3"**, not in totals; the STS3250 row stays. Sim numbers (ratio, output torque, speed, reflected inertia, backlash) in `docs/ANKLE_STAGE.md` section 2. **→ Update 2026-12-10: the stage FAILED Craig's condition (parent relay 11:46 PM PT, sim step 3 entry); option only, the stock STS3250 stays.** |
 
 ### Jade's calls for Craig's review
 
@@ -733,7 +733,7 @@ Bench check of the stock STS3250 at the ankle:
 - The sim still models the knees as XH540 and `docs/SIM_RESULTS.md` is the old baseline (sim job).
 - Human knee torque per kg, hand joint lag and grip and pinch force reference values: TBD, not sourced here (`docs/GAIT_GAP_PROPOSAL.md` section 2.1, `docs/HANDS.md`).
 - Seated-crouch contact at the 135° stop (padding), skin thermal conductivity, PCM-vent positions and skin-magnet pull against skin tear: TBD or bench (`docs/GAIT_GAP_PROPOSAL.md` section 14.2, `docs/SYSTEMS_SPEC.md` sections 2 and 3).
-- Ankle stage: production gear and pinion hardened and custom (catalogue FLAG in `docs/ANKLE_STAGE.md`), backlash set choice, the ankle joint interface (the ankle is not drawn), the servo output bearing radial limit (bench A5).
+- Ankle stage (FAILED Craig's condition; option only, these flags apply only if it is revived): production gear and pinion hardened and custom (catalogue FLAG in `docs/ANKLE_STAGE.md`), backlash set choice, the ankle joint interface (the ankle is not drawn), the servo output bearing radial limit (bench A5).
 - The AK60-6 and 6S tables in `docs/GAIT_GAP_PROPOSAL.md` section 12 are a closed option; their TBD items are left as history.
 
 ### For the fabricator (not Craig's items)
@@ -942,3 +942,13 @@ Logged under Craig's name. `docs/SIZE_LADDER_PROPOSAL.md` is now status **adopte
 **Bench risk (item 2):** the faulted knee's behaviour depends on the driver's command-timeout behaviour (TBD, PM does not state it). If it goes limp, the robot sags on that side while the healthy knee holds: an asymmetric collapse. B32 step (k) measures it.
 
 **Open for Craig (design):** whether the lifted window should also cover the kill-switch, BMS-trip and over-temperature lowerings.
+
+## 2026-12-10, 12:40 AM PT — Ankle 2.5 : 1 stage: failed Craig's condition, option only (status sweep)
+
+The repo still showed the stage as "approved pending the sim" in several places. Per the parent's relay (11:46 PM PT, logged in the sim step 3 entry above, restated at 12:28 AM PT), the stage **failed Craig's condition**: it is an **option only**, it is not built, and the **stock Feetech STS3250 stays at every size**. Updated to say so (labels and status only; no numbers, quantities, prices or totals changed):
+- `docs/ANKLE_STAGE.md` title and a status block at the top (the design text is kept as a record); `cad/ankle_stage.scad` header; `test/test_ankle_stage.py`.
+- BOM: the four option rows read "FAILED CRAIG'S CONDITION; option only ... not built; stock STS3250 stays" instead of "PENDING SIM STEP 3" (`bom/build_bom.py`, `docs/BOM.md`, `docs/BOM.csv` regenerated; still OPTION, not in totals).
+- `docs/SIZE_LADDER_PROPOSAL.md` sections 1, 10.3, 11 and the 11.2 status row; the 11:09 PM PT row 3 and 11:21 PM PT row 2 decision tables above and the 11:45 PM PT design-flag line carry an update note (history kept).
+- Comments in `sim/mujoco/servos.py` and `sim/joint_stops.py` (the geared model and the stage option rows stay as data); `docs/ANKLE_JOINT.md` section 9 wording.
+
+The record does not say which part of Craig's condition the stage failed (its speed check passed in step 3); that is left as written.

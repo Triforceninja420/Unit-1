@@ -115,7 +115,7 @@ The sim hangs both ankle servos at its ankle point (17.97–23.52 mm high) and t
 
 - Measure on an STS3250 sample: shaft offset (9.0 vs about 10.3 mm), idler-face M2 hole positions, horn seat height and diameter and its bolt pattern, idler boss height (1.5 mm drawn), plug height (12 mm keep-out drawn).
 - Parts to source (TBD, no prices): bumper pad material and pads (1.5 mm, 4 per ankle); 8 mm hardened stubs, 6 mm press socket plus the arm thickness plus retention (2 per ankle); 4 mm steel dowels, 9 mm (1 per ankle); M2 and M3 screws (the repo kits in the BOM may cover them); M3 heat-set inserts in the shank; adhesive for the forefoot bond. 688ZZ: 2 per ankle, 8 per robot, sourced in `docs/ANKLE_STAGE.md` section 5.
-- Ankle stage space: not reserved. If sim step 3 ever calls for the stage, the ankle must be redrawn (the stage's 52 mm gear does not fit beside P or R here).
+- Ankle stage space: not reserved. If the stage option (it failed Craig's condition; option only) is ever revived, the ankle must be redrawn (the stage's 52 mm gear does not fit beside P or R here).
 - No BOM rows are added in this commit (the parts above are unsourced); the BOM job can add them as TBD rows.
 
 ## 10. Bench tests

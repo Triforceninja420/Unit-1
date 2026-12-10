@@ -22,7 +22,7 @@ Masses are `bom/mass_budget.py` final() with the 6S power system and the rear po
 *Update, Craig 2026-12-09 11:56 PM PT (rear electronics pod, option A, with the 375 cm³ backup-bank envelope; needs-OK 1a closed): every mass above includes the pod estimate (+0.21 to +0.56 kg: two EV100 contactors 260 g + mini-blade PCB 231 g − five Blue Sea 5028 blocks 950 g + bank 420 g + pod shell 150–300 g + stop electronics 100–300 g), and every cost includes the BOM swap (+$286.04 per robot: −$164.95 for the five 5028 blocks, +$425.40 for two EV100s, +$25.59 for 30 Keystone holders; boards and pod shell TBD).*
 
 - **Craig's decisions, 11:09 PM PT (section 10):** HD-M's core set moves to the pelvis (applied; bay 131.5 mm vs 158.4 mm, model torso fill 60–62 %, CoM 1.3–1.5 mm lower); HD-S gets a smaller 4S pack (recommended: a 4S2P Molicel P50B build, 136.7 mm core set, fits; needs Craig's pick); a stronger ankle at HD-M, L and HD (recommended: STS3250 with a 2.5:1 stage; needs Craig's OK).
-- **Craig's picks, 11:21 PM PT (section 11):** the HD-S pack is the **custom 4S2P built from 8 × Molicel P50B** (option B of 10.2; core set 136.7 mm against the 139.1 mm torso, fits; about 600 g; cells $79.92, build materials TBD; applied to the HD-S row above and to the model's HD-S slot data); the ankle at HD-M, L and HD is the **STS3250 with a 2.5 : 1 stage, approved pending the sim** (design in `docs/ANKLE_STAGE.md`; BOM option rows, not in totals). Numbers in sections 2–6 and 10 below that name the Nexus pack at HD-S (cost, mass, the 171 mm bay, the 148–156 % torso fill) are the **before** state; section 11 gives HD-S with the picked pack.
+- **Craig's picks, 11:21 PM PT (section 11):** the HD-S pack is the **custom 4S2P built from 8 × Molicel P50B** (option B of 10.2; core set 136.7 mm against the 139.1 mm torso, fits; about 600 g; cells $79.92, build materials TBD; applied to the HD-S row above and to the model's HD-S slot data); the ankle at HD-M, L and HD is the **STS3250 with a 2.5 : 1 stage, approved pending the sim** (design in `docs/ANKLE_STAGE.md`; BOM option rows, not in totals). **(Update 2026-12-10: FAILED Craig's condition, option only; the stock STS3250 stays, `docs/ANKLE_STAGE.md` status.)** Numbers in sections 2–6 and 10 below that name the Nexus pack at HD-S (cost, mass, the 171 mm bay, the 148–156 % torso fill) are the **before** state; section 11 gives HD-S with the picked pack.
 - **Craig's decision, 11:43 PM PT (section 11.3):** the HD-S pack is a **6S1P of 6 × Molicel P50B** (for the AK45-10 knees' 6S bus), replacing the 4S2P: 108 Wh, about 450 g, core set **123.1 mm against the 139.1 mm torso (16.0 mm spare)**, runtime about 83–96 min. It fails the cell-current checks at the carried-over 1,200 W limit and at the all-stall bound, so HD-S has its own lower current limit: **50 A sustained, never above 60 A, all shedding at once above 60 A, latched stop if still over after step 3 (Craig-approved, 11:55 PM PT;** `docs/POWER_6S.md` sections 1 and 6).
 - **Mass:** both new sizes are under the 27.2 kg (60 lb) cap: high ends 14.08 kg (HD-S) and 15.50 kg (HD-M), 13.1 and 11.7 kg of headroom at the high end (after the 11:11 PM PT BMS change, −76 to −156 g; were 14.16 and 15.58 kg).
 - **Cost** (floor estimates, pro-rata, same method as the existing totals, **including the two thumb-opposition servos that are now on main**, +$78.96 per robot at every size): HD-S $11,316.30, HD-M $11,439.67 (with Craig's 11:11 PM PT BMS change, +$365.17 ex-VAT at every size: TinyBMS set and sensor replace the DALY; they were $10,951.13 and $11,074.50 with the DALY), which is $3,683.70 and $3,560.33 under the $15,000 sanity check.
@@ -389,7 +389,7 @@ Runtime is scaled linearly with energy from `docs/SYSTEMS_SPEC.md` section 11 (s
 
 **Also for S and M:** a 4S2P pack fits the **M** bay better than the Rapid (123.4 mm for A, 119.6 mm for B, vs 142.0 mm, against 148.6 mm) with 1.95 × the energy, for +110 g; that is a separate design choice for Craig, not applied. It does **not** rescue **S**: 163.1 mm (A) and 158.1 mm (B) vs the 129.3 mm torso (the Rapid already fails S at 149.5 mm).
 
-### 10.3 Stronger ankle for HD-M, L and HD (Craig approved the STS3250 + 2.5 : 1 stage at 11:21 PM PT, pending the sim; design in `docs/ANKLE_STAGE.md`)
+### 10.3 Stronger ankle for HD-M, L and HD (Craig approved the STS3250 + 2.5 : 1 stage at 11:21 PM PT, pending the sim; it FAILED his condition and is an option only, the stock STS3250 stays; design in `docs/ANKLE_STAGE.md`)
 
 **Update, 11:23 PM PT: sim step 2 (4e8f991) changes the picture.** With the balance controller the stock STS3250 stands at L and HD with ankle RMS 0.87–0.89 × its continuous rating and peaks of 31–34 % of stall (1.5–1.7 N·m) in quiet standing, against the old Basic-tier 0.68–1.55 × and 100 % of stall quoted below. Sim step 3 decides whether the stage is needed at all, so the stage's BOM rows are options marked "pending sim step 3", and the requirement section of `docs/ANKLE_STAGE.md` carries both sets of numbers. The static one-leg need (1.52 / 1.48 / 1.60 N·m) is unchanged by the sim.
 
@@ -416,7 +416,7 @@ Runtime is scaled linearly with energy from `docs/SYSTEMS_SPEC.md` section 11 (s
 
 ## 11. Craig's picks of 11:21 PM PT (2026-12-09)
 
-Written about 11:50 PM PT against main at 554884c (the TinyBMS is on main). Logged in `docs/DECISIONS.md`. Two picks: (1) the HD-S pack is option B of 10.2, the **custom 4S2P from 8 × Molicel P50B**; (2) the HD-M / L / HD ankle is the **STS3250 + 2.5 : 1 stage, approved pending the sim** (design: `docs/ANKLE_STAGE.md`). 4S2P is **not** applied to M (it was only offered).
+Written about 11:50 PM PT against main at 554884c (the TinyBMS is on main). Logged in `docs/DECISIONS.md`. Two picks: (1) the HD-S pack is option B of 10.2, the **custom 4S2P from 8 × Molicel P50B**; (2) the HD-M / L / HD ankle is the **STS3250 + 2.5 : 1 stage, approved pending the sim** (design: `docs/ANKLE_STAGE.md`). **(Update 2026-12-10: FAILED Craig's condition, option only; the stock STS3250 stays, `docs/ANKLE_STAGE.md` status.)** 4S2P is **not** applied to M (it was only offered).
 
 ### 11.1 HD-S with the 4S2P P50B build (applied)
 
@@ -462,7 +462,7 @@ The AK45-10 knees need a 6S bus, and the 6S2P from the same cells would need abo
 
 **Logged as Craig's decision** (`docs/DECISIONS.md`, 11:43 PM PT entry; the limit in the 11:55 PM PT entry). **For the fabricator:** the 6-cell holder (3 × 2, upright, about 67.65 × 46.1 × 73.15 mm), nickel strip or busbar for 60 A, the 6S balance leads to the TinyBMS, the XT150 lead, cell matching and a capacity check, the temperature sensors, the mount, weighing the pack, and rechecking the cell price and stock (6 × $9.99 as sourced at 11:21 PM PT; the store page got a 403 at 11:41 PM PT).
 
-### 11.2 Ankle: STS3250 + 2.5 : 1 stage (approved pending the sim)
+### 11.2 Ankle: STS3250 + 2.5 : 1 stage (was approved pending the sim; FAILED Craig's condition, option only; stock STS3250 stays)
 
 Full design, numbers for the sim job, BOM option rows, bench tests and the fabricator list are in **`docs/ANKLE_STAGE.md`** with the concept CAD `cad/ankle_stage.scad`. Summary:
 
@@ -474,6 +474,6 @@ Full design, numbers for the sim job, BOM option rows, bench tests and the fabri
 | Sourced parts per robot (stock gears and bearings; custom parts TBD) | **+$266.78** | +$266.78 | +$266.78 |
 | Cost with the stage (pro-rata, + TBD) | $11,706.45 | $11,672.29 | $11,774.50 |
 | Battery-side current bound | unchanged | unchanged | unchanged |
-| Status | BOM option rows, **pending sim step 3**, not in totals; the STS3250 row stays | | |
+| Status | **FAILED Craig's condition: option only, not built.** BOM option rows, not in totals; the stock STS3250 stays at every size | | |
 
 Stage envelope 73 × 55 × 66.6 mm with the servo; it cannot fit the 45.22 × 24.72 × 35 mm servo pocket and the ankle is not drawn, so the fit is open (`docs/ANKLE_STAGE.md` section 4). Distal mass rises 0.37 kg per leg: the knee swing model needs a re-run.
