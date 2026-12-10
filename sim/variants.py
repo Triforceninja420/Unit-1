@@ -80,7 +80,7 @@ def total_kg(name, skin=None):
 # Craig-approved (t331u): at size S the battery and converters live in the pelvis, not the torso.
 # Craig-approved 2026-12-09 10:40 PM PT: M does the same. The volumes here are the original guesses; the check with the
 # selected hardware (part boxes, orientation fit, CoM) is bom/pelvis_packaging.py.
-PELVIS_AT = {n: ("Battery 4S1P 5.0 Ah, 72 Wh", "Converters, fuses, kill switch, BMS") for n in ("S", "M")}
+PELVIS_AT = {n: ("Battery 4S1P 5.0 Ah, 72 Wh", "Converters, fuses, kill switch, BMS") for n in ("S", "M", "HD-M") if n in VARIANTS}  # HD-M: Craig 2026-12-09 11:09 PM PT
 
 
 def torso(name):

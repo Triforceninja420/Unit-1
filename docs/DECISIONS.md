@@ -496,3 +496,34 @@ The stage-2 spring for each new size (spec in `docs/SIZE_LADDER_PROPOSAL.md` sec
 ### Gaps found (listed for the other jobs; none fixed here)
 
 `bom/build_bom.py` hard-codes four size columns; `sim/variants.py` torso volumes are guesses and `PELVIS_AT` covers S and M only; the CAD master and `knee_assist.scad` tables need two rows; `firmware/include/config.h` has no HD-S / HD-M stance; `sim/mujoco/build_model.py` (`STANCE_TRIM_Y`, `KNEE_ASSIST`), `sim/mujoco/standing_check.py` and `sim/mujoco/knee_stance_study.py` need entries; `sim/mujoco/gain_study.json`, `standing_result_*.json` and the README lines that describe them predate the integral-gain fix (the brief's "stood at 24.5, fell at 19.6 N·m/rad" matches none of them); `docs/GAIT_GAP_PROPOSAL.md` section 12 carries HD-S / HD-M at placeholder masses; `bom/current_study.py` has four sizes; the tests and docs that count four sizes. Details and numbers: `docs/SIZE_LADDER_PROPOSAL.md` section 8.
+
+## 2026-12-09, 11:09 PM PT — Craig's decisions on the size-ladder questions (HD-S pack, HD-M layout, stronger ankle)
+
+Craig answered items 1–3 of `docs/SIZE_LADDER_PROPOSAL.md` section 7.2. Work and numbers: section 10 of that document. With Craig's 11:12 PM PT pick of BMS option A (Enepaq TinyBMS s516 on edge in the bay slot, GV200 contactor as the disconnect) assumed throughout.
+
+### Craig's decisions
+
+| # | Decision (Craig, 11:09 PM PT) | What was done |
+| :--- | :--- | :--- |
+| 1 | **HD-S: find a smaller 4S pack** so the pelvis core set fits under the 139.1 mm torso | Researched; options in section 10.2. **No BOM change**; the pick is Craig's |
+| 2 | **HD-M: battery and electronics in the pelvis, as at M** | Applied: `sim/variants.py` `PELVIS_AT` lists HD-M behind an `if n in VARIANTS` guard (a no-op until the integration job adds HD-M to `VARIANTS`; an unguarded key would raise a KeyError). Bay 131.5 mm vs 158.4 mm torso, model torso fill 74–84 % → 60–62 %, robot CoM 1.3–1.5 mm lower (estimates, section 10.1) |
+| 3 | **A stronger ankle for HD-M, L and HD** | Requirement and candidates in section 10.3. **No BOM change** until Craig approves |
+
+### Needs Craig's pick / OK
+
+| # | Question | Recommendation |
+| :--- | :--- | :--- |
+| 1 | **HD-S pack:** A, Nexus 4S2P P50B (off the shelf, 120 A, 144 Wh, core set 141.1 mm: 2.0 mm over at 75 % packing) or B, a 4S2P build from 8 Molicel P50B (120 A, 144 Wh, 136.7 mm: fits). Both meet the two-level limit (1.20 × 100 A sustained) but not the old 1.20 × 117.2 A rule; runtime 0.67 × the Nexus 4S3P, 1.95 × the Rapid | **B** (only one that fits at the 75 % estimate) |
+| 2 | **Ankle targets:** continuous ≥ 3.65 N·m (1.5 × the 2.43 N·m largest sim RMS), stall ≥ 6.2 N·m (1.5 × the 4.13 N·m toe-edge torque); toe offload from sim step 3 may lower them | Accept as the working targets |
+| 3 | **Ankle part:** STS3250 + 2.5:1 stage (12.26 / 3.92 N·m, 180 °/s, same bus, current bound unchanged), or STS3095-C002 (+480 g, +$56.04 per robot, does not fit the envelope, battery-side bound 141.1 A > 125 A fuse), or XM540-W270-T (+$1,631.60 per robot, bus move) | **STS3250 + 2.5:1** at HD-M, L and HD |
+| 4 | **M pack (optional):** a 4S2P pack also fits the M bay better than the Rapid (about 120–123 mm vs 142 mm against 148.6 mm), with 1.95 × the energy, +110 g | Not applied; Craig's choice |
+
+### Jade's calls for Craig's review
+
+- Pack criterion at HD-S: the two-level limit (≥ 1.20 × 100 A sustained, 117.2 A peak within the continuous rating), as approved; the old 1.20 × all-stall rule would exclude every pack that fits.
+- Rejected: CNHL G+Plus 4S 3000 70C (136 mm on end, 142.0 mm core set, the Rapid's failure; 44.4 Wh) and a 4S3P Molicel P30B build (90–108 A, below 120 A).
+- HD-M `PELVIS_AT` applied with a guard rather than waiting for the integration job, so the decision is in the model now and nothing breaks.
+
+### For the fabricator (not Craig's items)
+
+Cell sourcing and the 4S2P P50B pack build (spot-welded nickel, wrap, balance leads to the TinyBMS, XT150 lead; materials and cost TBD), or the Nexus 4S2P order if Craig picks A; the bay layout and the bus-bar position if A is picked; the ankle gear or linkage stage parts and drawing (mass, cost, envelope TBD) once Craig approves; bench check of the stage efficiency and the ankle speed.
