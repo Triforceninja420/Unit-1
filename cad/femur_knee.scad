@@ -5,13 +5,20 @@ $fn = 48;
 
 // --- Parameters ---
 bone_length     = 110.0;
-bone_width      = 28.0;
+bone_width      = 31.0;  // was 28.0; widened so the STS3215 pocket keeps ~2.65 mm side walls
 bone_depth      = 22.0;
 outer_radius    = 6.0;   // Radiused corners prevent cutting or pinching skin
 
-servo_pocket_w  = 20.5;
-servo_pocket_l  = 40.5;
-servo_pocket_d  = 18.0;
+// Servo pocket sized to the Feetech STS3215 body, 45.2 x 24.7 x 35 mm
+// (Feetech STS3215 spec: feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf),
+// plus servo_clearance per side (0.5 mm = Formlabs minimum clearance between parts).
+// Was 20.5 x 40.5, which fit no cited servo class.
+servo_body_l    = 45.2;
+servo_body_w    = 24.7;
+servo_clearance = 0.5;
+servo_pocket_w  = servo_body_w + 2*servo_clearance;  // 25.7
+servo_pocket_l  = servo_body_l + 2*servo_clearance;  // 46.2
+servo_pocket_d  = 18.0;  // unchanged; servo stands proud of the 22 mm bone as before
 
 wire_tunnel_dia = 7.0;   // Internal conduit down the neutral bending axis
 pivot_pin_dia   = 4.0;   // Knee hinge bolt (M4)

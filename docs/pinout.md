@@ -5,7 +5,7 @@ Classic ESP32 DevKit pin numbers are the alt column only.
 
 ## Power
 
-- **V_SERVO (+7.4 V to +12.0 V DC):** daisy-chained bus servos. Inline fuse + TVS.
+- **V_SERVO (+6.0 V to +7.4 V DC, regulated):** daisy-chained STS3215-class bus servos (spec operating range 6–7.4 V). Inline fuse + TVS. Extremity servos (STS3032) run on a separate regulated 6.0 V rail (`docs/SCALE.md`).
 - **V_LOGIC (+3.3 V DC):** MCU, IMU, transceiver logic. Separate buck, >= 1 A.
 - **Common ground.** Star at the pack negative.
 - **SERVO_ENABLE:** firmware-driven enable. Boot default is **disabled**.

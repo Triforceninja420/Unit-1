@@ -2,21 +2,22 @@
 Project: Unit-1 / Protocol Frame
 Inventor: Craig Edward Ralls
 Status: Public Frame kit locked (articulated extremities added)
-Date: 2026-09-15 (updated 2026-12-09)
+Date: 2026-09-15 (updated 2026-12-09: extremities, toe drive, rails, aesthetic wording, arm proposal)
 
 ## 1. Core architecture
 
 - Heterogeneous modules: Frame / Plates / Voice (optional)
-- Servo rail 6–8.4 V. Logic 5 V / 3.3 V. Never mains in the pelvis
+- Servo rail 6.0–7.4 V regulated (STS3215 operating range; a full 2S pack at 8.4 V goes through a regulator). Separate regulated 6.0 V extremity rail. Logic 5 V / 3.3 V. Never mains in the pelvis
 - 4-state machine: Idle → Stand → Shuffle → Halt (+ Fault)
 - Safe-reserve: if pack voltage sags, gait freezes in a squat/lock, voice can stay
 - E-stop cuts servo enable. Hardware, not an app button
-- Protocol-droid *style*. Your plates. Not a licensed costume
+- Bare exposed-frame endoskeleton look. Original geometry. Style reference only: no film-accurate replica, no official marks, not a licensed costume
 - Articulated toes and fingers required on the bare frame for full range and rubber-doll / Terminator-style skinning
-- Extremity lock (2026-12-09): 5 toes per foot (big toe + 4), one pivot and one actuator each; thumb + 4 fingers per hand, fingers MCP/PIP/DIP, thumb CMC/MCP/IP, one actuator per joint. Frame DoF 12 → 52. Budget in `SCALE.md`
+- Extremity lock (2026-12-09): 5 toes per foot (big toe + 4), one pivot and one actuator each; thumb + 4 fingers per hand, fingers MCP/PIP/DIP, thumb CMC/MCP/IP, one actuator per joint. Frame DoF 12 → 52. Toes tendon-driven from the shin; extremity servo STS3032. Budget in `SCALE.md`
+- Arms (proposal, not locked): 7 DoF per arm (3 shoulder, elbow, forearm roll, 2 wrist) → 66 frame DoF, 67 with head yaw. See `SCALE.md`
 - V1 aesthetic: bare exposed-frame endoskeleton (T-800-style brief). Style reference only, original geometry. Removable elastomer skin is a later add-on, not V1
 
-This is the project anyone builds if they want a C-3PO-like droid in the shop that can also take a flexible skin.
+This is the project anyone builds if they want a bare, exposed-frame humanoid endoskeleton in the shop that can later take a flexible skin.
 
 ## 2. Version ladder
 
@@ -41,7 +42,7 @@ Not this repo. Not closed-loop parkour. Not DittoBot programmable matter.
 | Item | Locked value |
 | :--- | :--- |
 | Height | 160–168 cm (coupon) / 450–600 mm (active) |
-| Bare mass | 8–14 kg (coupon); ~1.2–1.8 kg (active scale) |
+| Bare mass | 8–14 kg (coupon); ~1.2–1.8 kg (active scale). Active-scale estimate ≈ 2.85–3.19 kg with proposed arms; proposed 3.5 kg **PROPOSED — needs Craig sign-off** (`SCALE.md`) |
 | Walk | Open-loop hobby-servo gait on Frame / light plates only |
 | Extremities | 5 toes per foot + thumb and 4 fingers per hand (MCP/PIP/DIP; thumb CMC/MCP/IP), one actuator per joint |
 | Frame DoF (active scale) | 52 = 12 legs + 10 toes + 30 fingers; 53 with head yaw. Arithmetic in `SCALE.md` |

@@ -1,15 +1,15 @@
 # LOCKS.md — Unit-1 paper locks — 2026-09-15
 
 Design owned by Craig.
-Public kit = protocol-droid frame anyone can build.
-This file stamps process. It does **not** change DittoBot geometry. It does **not** mint V2.0. It does **not** license C-3PO.
+Public kit = bare exposed-frame endoskeleton anyone can build.
+This file stamps process. It does **not** change DittoBot geometry. It does **not** mint V2.0. It does **not** license any film character or costume.
 
 ## Stacks stay unmixed
 
 | Stack | What it is | Where |
 | :--- | :--- | :--- |
 | DittoBot Phase 0 / 25 mm | Voxel latch coupons | `DittoBot/` |
-| Unit-1 Frame | Public C-3PO-style biped. Hobby servos. Open-loop gait | `FRAME.md`, `BUILD.md` |
+| Unit-1 Frame | Public exposed-frame endoskeleton biped. Hobby servos. Open-loop gait | `FRAME.md`, `BUILD.md` |
 | Unit-1 Voice | Optional local TTS | `CONSTITUTION.md`, `PHASE0.md` |
 | Optional shell | Later cover / adult hang. Does not walk | `OPTIONAL_SHELL.md` |
 
@@ -54,3 +54,7 @@ Do not paste 32 kg soft-shell mass into the Frame torque box.
 2. Optional plates under 2 kg. Re-run ten steps.
 3. Optional polite voice between steps.
 4. Optional shell is later and separate. It does not inherit the walk.
+
+## Proposed, not applied (needs Craig)
+
+- Frozen item 2 still names a film character. Frozen text is not edited without Craig. Proposed wording: "**Open-loop only** on this coupon. Wobble is allowed; open-loop stand and shuffle is the bar." (2026-12-09)
