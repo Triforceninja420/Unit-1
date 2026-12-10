@@ -363,14 +363,14 @@ Skin weight classes (Dragon Skin 10, 1.07 g/cm³; area 0.122 m² at H 450 mm, sc
 
 Skin-on total mass per variant with its paired skin (kg, low–high; budget lines as in `docs/overview/SYSTEMS_SPEC.md` section 12, scaled as labeled in `sim/variants.py`):
 
-| Variant | Total (kg) | Headroom to 27.2 kg (kg) | Printed frame (g) |
+| Variant | Total (kg) | Headroom to 40.82 kg (kg) | Printed frame (g) |
 | :--- | :--- | :--- | :--- |
-| S | 7.25–8.60 | 18.60–19.95 | 1131 |
-| M | 7.97–9.48 | 17.72–19.23 | 1493 |
-| L | 8.81–10.51 | 16.69–18.39 | 1928 |
-| HD | 9.84–11.75 | 15.45–17.36 | 2472 |
-| HD-S | 8.26–9.81 | 17.39–18.94 | 1650 |
-| HD-M | 9.27–11.05 | 16.15–17.93 | 2173 |
+| S | 7.25–8.60 | 32.22–33.57 | 1131 |
+| M | 7.97–9.48 | 31.34–32.85 | 1493 |
+| L | 8.81–10.51 | 30.31–32.01 | 1928 |
+| HD | 9.84–11.75 | 29.07–30.98 | 2472 |
+| HD-S | 8.26–9.81 | 31.01–32.56 | 1650 |
+| HD-M | 9.27–11.05 | 29.77–31.55 | 2173 |
 
 Torso volume (gross box 0.288 H × 0.259 H × 70 s mm; torso contents after the S and M move of battery and converters to the pelvis, list below) and hip / shoulder block width (two stacked blocks 94.4 mm; stack height 129.5 mm):
 
