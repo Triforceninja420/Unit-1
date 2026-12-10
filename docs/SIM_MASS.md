@@ -23,11 +23,11 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Generic sim/variants.py total (old sim mass of the planar sim) | 7.25-8.60 | 8.26-9.81 | 7.97-9.48 | 9.27-11.05 | 8.81-10.51 | 9.84-11.75 |
 | Design budget bom/mass_budget.py budget_final() (ladder steps 1-10: 6S, pod; XH540-era knees) | 11.18-13.21 | 12.47-14.72 | 12.20-14.44 | 14.07-16.61 | 13.62-16.10 | 14.70-17.40 |
 | Knee adoption on top, g (AK45-10 block net of the XH540, springs and CAN GUESS) | 448 to 498 | 532 to 582 | 479 to 529 | 558 to 608 | 498 to 548 | 575 to 625 |
-| Drawn ankle joints on top, g (2 x (drawn parts - the replaced 40 % feet share of the undrawn guess); low end carries the low share) | 548 to 470 | 601 to 455 | 561 to 443 | 616 to 401 | 576 to 404 | 623 to 366 |
-| **Sim total = budget_final() + knee adoption + drawn ankles = final() (ladder steps 11, 12)** | **12.18-14.17** | **13.60-15.76** | **13.24-15.41** | **15.24-17.62** | **14.69-17.06** | **15.90-18.39** |
-| Sim total minus the generic total, kg | 4.92 to 5.57 | 5.34 to 5.95 | 5.27 to 5.93 | 5.97 to 6.57 | 5.88 to 6.55 | 6.06 to 6.64 |
-| Margin to the 27.2 kg cap at the high end, kg | 13.03 | 11.44 | 11.79 | 9.58 | 10.14 | 8.81 |
-| High end as a share of the cap, % | 52.1 | 57.9 | 56.7 | 64.8 | 62.7 | 67.6 |
+| Drawn ankle joints on top, g (2 x (drawn parts - the replaced 40 % feet share of the undrawn guess); low end carries the low share) | 607 to 529 | 678 to 533 | 623 to 504 | 696 to 481 | 639 to 467 | 705 to 448 |
+| **Sim total = budget_final() + knee adoption + drawn ankles = final() (ladder steps 11, 12)** | **12.23-14.23** | **13.68-15.83** | **13.30-15.47** | **15.32-17.70** | **14.75-17.12** | **15.98-18.47** |
+| Sim total minus the generic total, kg | 4.98 to 5.63 | 5.42 to 6.02 | 5.33 to 5.99 | 6.05 to 6.65 | 5.94 to 6.61 | 6.14 to 6.72 |
+| Margin to the 27.2 kg cap at the high end, kg | 12.97 | 11.37 | 11.73 | 9.50 | 10.08 | 8.73 |
+| High end as a share of the cap, % | 52.3 | 58.2 | 56.9 | 65.1 | 62.9 | 67.9 |
 
 **B. Why the generic total is light: the budget corrections, line by line (g, low to high, summing to final() - generic)**
 
@@ -61,7 +61,7 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2 x drawn ankle structure (fork, cradle, heel base; printed 1.20 g/cm3) and hardware, servos excluded (bom/ankle_joint.py) | 222.8 | 318.5 | 262.3 | 377.8 | 309.8 | 411.3 |
 | less the feet's 40 % share of the undrawn-structure guess that it replaces (x2 feet) | -49.2 to -127.2 | -91.7 to -237.0 | -74.8 to -193.5 | -135.7 to -350.7 | -108.1 to -279.5 | -162.1 to -419.2 |
-| **Net per robot, g** | **547.6 to 469.6** | **600.8 to 455.4** | **561.4 to 442.8** | **616.2 to 401.1** | **575.7 to 404.4** | **623.1 to 366.1** |
+| **Net per robot, g** | **607.1 to 529.1** | **678.2 to 532.9** | **622.8 to 504.2** | **696.2 to 481.1** | **638.8 to 467.5** | **705.3 to 448.3** |
 | Gross drawn ankle per ankle, g (servos excluded) | 111.4 | 159.2 | 131.1 | 188.9 | 154.9 | 205.6 |
 | Drawn ankle CoM above the sim's lumping, mm (both servos included; axes not moved) | +29.5 | +34.0 | +29.8 | +35.2 | +29.6 | +35.6 |
 
@@ -72,7 +72,7 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Rear pod mass in the model, g (budget POD rows + the GV200) | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 |
 | Pod centroid aft of the torso mid-depth, mm (0.5 x torso depth + 0.5 x pod depth, less the contents' forward layout shift: S 7.5 mm, Craig 3:27 AM PT) | 61.7 | 71.4 | 68.8 | 69.7 | 71.2 | 71.2 |
 | Pod centroid height above the hip axis, mm | -10.1 | 8.0 | 3.3 | 13.5 | 25.7 | 25.7 |
-| Whole-robot CoM shift aft from the pod alone, mm (high end) | 8.2 | 8.6 | 8.4 | 7.5 | 7.9 | 7.3 |
+| Whole-robot CoM shift aft from the pod alone, mm (high end) | 8.2 | 8.5 | 8.4 | 7.4 | 7.9 | 7.3 |
 | Thigh CoM toward the knee, mm (knee job, sim/ak45_knee.py) | +45.9 | +44.3 | +51.1 | +46.8 | +54.5 | +47.5 |
 | Shank CoM below the knee, mm: before -> after | 55.0 -> 51.6 | 59.1 -> 53.5 | 63.2 -> 58.0 | 67.4 -> 59.2 | 71.5 -> 64.2 | 71.5 -> 61.7 |
 

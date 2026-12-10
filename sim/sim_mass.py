@@ -85,8 +85,14 @@ def ankle_net_g(n):
     monotone with the budget's own low and high ends. Gross added mass per ankle without the stage (docs/ANKLE_JOINT.md): 111.4 /
     159.2 / 131.1 / 188.9 / 154.9 / 205.6 g."""
     new, b_lo, b_hi = ankle_per_g(n)
-    st = pitch_stage_net_g(n)
+    st = pitch_stage_net_g(n) + d9_net_g(n)
     return 2.0 * (new - b_lo) + st, 2.0 * (new - b_hi) + st
+
+
+def d9_net_g(n):
+    """The stage drawn beside the ankle (Craig 2026-12-10 7:53 AM PT, D9), per robot, g (low = high, ESTIMATE): 2 x (fork and cradle growth
+    against the frozen RENDERED volumes + the drawn stage over the 187 g estimate); bom/ankle_joint.py d9_delta_g."""
+    return 2.0 * AJ.d9_delta_g(n, PITCH_STAGE_G)["total"]
 
 
 def budget_kg(n):
@@ -202,13 +208,23 @@ def ankle_items(n):
     Mapping (ESTIMATE): fork and the pitch servo on the shank side, cradle, roll servo and hardware on the pitch-to-roll body, heel base on the foot.
     Returns (items, servo_z) where servo_z gives the new z of the two STS3250 items."""
     L, R, hw = AJ.layout(n), AJ.RENDERED[n], AJ.hardware_g(n)
+    SO, SF = AJ.d9_stage_com(n, "out"), AJ.d9_stage_com(n, "fixed")   # the stage as drawn (D9, docs/ANKLE_JOINT.md section 15)
     z0, x0 = L["ankle_h_sim"], L["x_p"]
     rel = lambda c: (c[1] - x0, c[2], c[3] - z0)  # noqa: E731
     items = [("shank", "ankle fork (printed)", R["fork"][0] * AJ.RESIN, *rel(R["fork"])),
              ("ankle", "ankle cradle (printed)", R["cradle"][0] * AJ.RESIN, *rel(R["cradle"])),
              ("ankle", "ankle hardware (2 x 688ZZ, 2 stubs, dowel, screws; ESTIMATE)", hw, 0.0, 0.0, 0.5 * (L["h_p"] + L["h_r"]) - z0),
              ("foot", "ankle heel base (printed)", R["heel_base"][0] * AJ.RESIN, *rel(R["heel_base"])),
-             ("shank", "ankle pitch 2.5:1 stage (Craig 6:31 AM PT A1; docs/ANKLE_STAGE.md, ESTIMATE)", PITCH_STAGE_G, 0.0, 0.0, L["h_p"] - z0)]
+             ("shank", "ankle pitch 2.5:1 stage, output gear and shaft (turn with the fork; Craig 6:31 AM PT A1, 7:53 AM PT D9; ESTIMATE)",
+              SO["mass"], *rel((0.0, SO["x"], SO["y"], SO["z"]))),
+             ("ankle", "ankle pitch 2.5:1 stage, plates, posts, pinion, adapter, 3 x 688ZZ, fasteners (on the cradle; D9; ESTIMATE)",
+              SF["mass"], *rel((0.0, SF["x"], SF["y"], SF["z"])))]
+    # D9 growth of the fork (shank) and cradle (pitch-to-roll body) over the frozen RENDERED parts, placed so that the frozen part plus the growth
+    # sits at the drawn D9 centroid
+    for body, k, lab in (("shank", "fork", "ankle fork growth, stage drawn (D9)"), ("ankle", "cradle", "ankle cradle growth, stage drawn (D9)")):
+        mo, mn = R[k][0] * AJ.RESIN, AJ.RENDERED_D9[n][k][0] * AJ.RESIN
+        c = [0.0] + [(mn * AJ.RENDERED_D9[n][k][i] - mo * R[k][i]) / (mn - mo) for i in (1, 2, 3)]
+        items.append((body, lab, mn - mo, *rel(c)))
     servo_z = dict(pitch=L["h_p"] - z0, roll=L["h_r"] - z0)
     return items, servo_z
 
@@ -220,7 +236,9 @@ def ankle_lines(n):
     return [("2 x drawn ankle structure (fork, cradle, heel base; printed 1.20 g/cm3) and hardware, servos excluded (bom/ankle_joint.py)", 2 * new, 2 * new),
             ("less the feet's 40 % share of the undrawn-structure guess that it replaces (x2 feet)", -2 * b_lo, -2 * b_hi),
             ("2 x 2.5:1 stage on the ankle pitch servo, 187 g each (Craig 2026-12-10 6:31 AM PT, ankle pick A1; docs/ANKLE_STAGE.md, ESTIMATE)",
-             pitch_stage_net_g(n), pitch_stage_net_g(n))]
+             pitch_stage_net_g(n), pitch_stage_net_g(n)),
+            ("2 x the stage drawn beside the ankle (Craig 7:53 AM PT, D9): fork and cradle growth plus the drawn stage over 187 g (bom/ankle_joint.py d9_delta_g, ESTIMATE)",
+             d9_net_g(n), d9_net_g(n))]
 
 
 def f(x, d=2):

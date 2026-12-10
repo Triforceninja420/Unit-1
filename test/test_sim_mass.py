@@ -33,7 +33,10 @@ def test_total_is_budget_plus_knee_block_plus_ankle_exactly():
         b, k, a, t = M.budget_final(n), SM.knee_net_g(n), SM.ankle_net_g(n), SM.total_kg(n)
         assert abs(t[0] - (b[0] + (k[0] + a[0]) / 1000)) < 1e-12 and abs(t[1] - (b[1] + (k[1] + a[1]) / 1000)) < 1e-12
         assert 0.40 < k[0] / 1000 < k[1] / 1000 < 0.70, n       # AK45-10 block net of the XH540: 0.45-0.62 kg per robot
-        assert -0.01 + 0.374 < a[1] / 1000 < a[0] / 1000 < 0.26 + 0.374, n   # drawn ankles net of the replaced undrawn share (-8 to +249 g) plus the two 187 g pitch stages (A1)
+        # drawn ankles net of the replaced undrawn share (-8 to +249 g) plus the two 187 g pitch stages (A1) plus the stage drawn beside the
+        # ankle (Craig 7:53 AM PT D9: +59.5 to +82.2 g per robot, bom/ankle_joint.py d9_delta_g)
+        assert -0.01 + 0.374 + 0.05 < a[1] / 1000 < a[0] / 1000 < 0.26 + 0.374 + 0.09, n
+        assert 0.05 < SM.d9_net_g(n) / 1000 < 0.09, n
         assert SM.pitch_stage_net_g(n) == 374.0, n
 
 
