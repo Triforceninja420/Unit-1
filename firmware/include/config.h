@@ -8,8 +8,16 @@ namespace EndoskeletonConfig {
     constexpr float L1 = 110.0f;
     constexpr float L2 = 110.0f;
 
+    // Stance target for the 110 mm links (size S). Straighter than the old (-15, -200) mm = 48.5 deg
+    // knee flexion: (-15, -212) mm = 29.95 deg, at or below the two-leg continuous-hold limit of the
+    // MX-64AT knee (Craig-approved t331u; docs/SIM_RESULTS.md). Other sizes (links 110 mm x s):
+    //   M s=1.15: y = -246.9 mm (24.0 deg);  L s=1.30: y = -281.4 mm (19.0 deg);  HD s=1.30: y = -282.2 mm (17.0 deg)
+    // with x = -15 mm x s. These need L1 / L2 scaled to match.
     constexpr float STANCE_X_MM = -15.0f;
-    constexpr float STANCE_Y_MM = -200.0f;
+    constexpr float STANCE_Y_MM = -212.0f;
+    // Tendon sheath lost-motion compensation (Craig-approved t331u): sheath ID 1.0 mm over a 0.8 mm line.
+    // Add SHEATH_GAP_MM per radian of sheath bend to the spool command (firmware/NOTES.md).
+    constexpr float SHEATH_GAP_MM = 0.2f;
 
     constexpr uint32_t SERIAL_DEBUG_BAUD = 115200;
     constexpr uint32_t BUS_SERVO_BAUD    = 1000000;

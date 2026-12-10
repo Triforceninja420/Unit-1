@@ -24,7 +24,9 @@ Classic ESP32 DevKit pin numbers are the alt column only.
 
 V0.8 firmware is TX-only on the servo bus. DIR is driven TX before each packet.
 
-## Bus servo IDs
+## Bus servo IDs (V0.8 coupon firmware)
+
+This table is the V0.8 firmware map, which is locked (`docs/LOCKS.md`). The hip, knee and ankle classes in the current spec (MX-64AT knees and hip pitch/roll, XL430 hip yaw, ST-3215-C018 ankles; `docs/SYSTEMS_SPEC.md` section 10) are not on this STS-style map; their ID assignment is TBD (flagged in `docs/POLISH_NOTES.md`).
 
 | ID | Axis |
 | :--- | :--- |
@@ -43,16 +45,10 @@ V0.8 firmware is TX-only on the servo bus. DIR is driven TX before each packet.
 
 Protocol lock: Feetech / Waveshare STS-style write to goal position register 0x2A, 4096 counts / rev, center 2048.
 
-## Head Eye Cameras (ESP32-CAM modules)
+## Head eyes
 
-Stereo pair mounted in the eye sockets, giving the platform natural gaze-coupled vision.
-Each eye is an independent ESP32-CAM (OV2640, 2 MP) on its own small carrier.
+The earlier version of this file listed ESP32-CAM eye modules, an NVIDIA Orin host and a head STM32 node (CAN IDs 0x020 and 0x022). None of them is in `docs/SYSTEMS_SPEC.md`, so they are removed here. The current spec has:
 
-- **Left eye:** ESP32-CAM, streams MJPEG or raw frames over CAN to the Orin.
-- **Right eye:** ESP32-CAM, same stack, second stream.
-- **CAN ID:** 0x022 (Node -> Host, frame metadata + compressed image chunks).
-- **Power:** 5.0 V rail (shared with cameras/servo logic), ~300 mA peak per module during capture.
-- **Thermal:** passive heatsink on each module; eye sockets vent through the neck cavity.
-- **IR:** optional 850 nm LED ring per socket for low-light, switched with the 5 V rail.
-- **Mounting:** each module seats in a 3D-printed cradle bonded to the neck armature, aligned so the optical axes converge ~1.5 m ahead at the nominal 22° knee flexion stance.
-- **Note:** the S3 DevKitC-1 has no CSI/USB-host bandwidth for this; the eye modules are self-contained and do not consume S3 GPIOs. The head STM32 node (0x020) remains responsible for jaw/eye servos only.
+- **Eyes:** two servo-driven hemispheres (2 × Feetech STS3032, 6 V, IDs 68–69) on the shared neck tilt (1 × STS3215, ID 71), with an LED behind a clear lens for the pupil glow (`docs/SYSTEMS_SPEC.md` section 4). No camera is specified.
+- **Compute:** one ESP32-S3 motion controller with three UARTs, plus a Jetson Orin Nano class SBC for inference (`docs/SYSTEMS_SPEC.md` section 6). There is no CAN bus and no STM32 node in the spec.
+- **Camera or vision input:** TBD. Not selected; the SBC 5 V and the S3 GPIOs are not allocated to one.

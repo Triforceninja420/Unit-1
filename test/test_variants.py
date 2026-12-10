@@ -38,8 +38,8 @@ def test_scale_block_current():
 
 
 def test_variant_masses_and_checks():
-    assert [round(x, 2) for x in V.total_kg("S")] == [7.20, 8.47]
-    assert [round(x, 2) for x in V.total_kg("HD")] == [9.77, 11.59]
+    assert [round(x, 2) for x in V.total_kg("S")] == [7.25, 8.60]
+    assert [round(x, 2) for x in V.total_kg("HD")] == [9.84, 11.75]
     assert all(V.total_kg(n)[1] < 15 for n in V.VARIANTS)
     g, lo, hi = V.torso("S")
     assert lo > g                       # S torso overfull

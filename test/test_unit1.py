@@ -6,7 +6,7 @@ import pytest
 L1 = 110.0
 L2 = 110.0
 STANCE_X_MM = -15.0
-STANCE_Y_MM = -200.0
+STANCE_Y_MM = -212.0   # mirrors firmware/include/config.h (checked in test_sim.py)
 STEPS_PER_DEGREE = 4096.0 / 360.0
 SERVO_CENTER_COUNT = 2048
 STS_REG_GOAL_POSITION = 0x2A
@@ -106,7 +106,7 @@ class TestSolveLegIK:
 
     def test_knee_angle_range(self):
         # knee should always be between 0 and 180 for reachable poses
-        for x, y in [(-15, -200), (0, -150), (50, -180), (-50, -180)]:
+        for x, y in [(-15, -212), (0, -150), (50, -180), (-50, -180)]:
             r = solve_leg_ik(x, y)
             if r:
                 assert 0 <= r[1] <= 180

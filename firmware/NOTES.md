@@ -1,0 +1,16 @@
+# firmware/NOTES.md — notes that change the firmware (Craig-approved t331u)
+
+Nothing here is flashed yet; the firmware in `src/` is the open-loop stand with IMU PD trim. These are requirements for the next firmware pass. Numbers come from `docs/SIM_RESULTS.md`.
+
+## Stance target
+- `STANCE_Y_MM` is now −212.0 mm (was −200.0): knee flexion 29.95° at the 110 mm links (was 48.5°). The knee holds the stance at 1.33–1.80× of its continuous rating at the base size (1.00–1.24× without the spring assist). Other sizes need their own target and links: see the comment in `include/config.h`.
+- Do not command a deeper stance for more than short periods: below the stance flexion the knee hold exceeds the continuous rating (an 8.95 kg unit at 48.5° holds 0.63× of continuous on two legs).
+
+## Elbow sheath lost-motion compensation
+- Uncompensated, the elbow sheath moves the line 0.524 mm over 150° and the torso-to-palm path 1.431 mm over 410° of bend, against a 0.377 mm limit (`SIM_RESULTS.md` section 5).
+- Compensation: for each tendon loop whose sheath crosses a joint, add to the spool command `SHEATH_GAP_MM × θ_rad` of every joint the sheath crosses, using that joint's measured angle. `SHEATH_GAP_MM = 0.2` (1.0 mm sheath ID − 0.8 mm line), which is 0.0035 mm per degree. Sign: the line moves relative to the sheath in the direction of the bend; fix the sign on the bench.
+- Residual from the 4096-count elbow encoder: 0.0003 mm. Not modelled: sheath friction and hysteresis (flagged in `docs/POLISH_NOTES.md`).
+- The same term applies to the proximal-joint coupling of the finger and thumb chains (`SIM_RESULTS.md`, coupling table): compensate the distal spool by the proximal angle.
+
+## Tendon take-up springs
+- Each closed loop has a spring take-up (`cad/tendon_takeup.scad`, 16 mm stroke). Firmware treats the loop as a position command at the spool; it needs no extra state. The spring absorbs the loop-length error of the joint's own flexor/extensor pair (up to 14.06 mm peak to peak, finger PIP).

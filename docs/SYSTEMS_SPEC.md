@@ -7,7 +7,7 @@ How to read it:
 - **Craig's spec** = Craig's t317u text, quoted verbatim at the top of each of sections 1–9.
 - **Craig-decided** = a later decision by Craig (t319u, t320u, t322u, t323u).
 - **Craig-approved (t327u)** = an item I proposed that Craig signed off.
-- **PROPOSED — needs Craig sign-off** = a new hard call where I took the most conservative option.
+- **Craig-approved (t331u)** = an item I proposed under the most conservative option, approved by Craig in one batch (t331u). Approval is not a pass: the weak spots, with numbers, are in `POLISH_NOTES.md` (Flagged for review).
 - **TBD** = no sourced number yet; nothing is invented for it. A **guess** is a labelled placeholder used only to close the mass budget.
 - A figure with no source on this page is a calculation from cited figures or a labelled assumption.
 
@@ -37,9 +37,9 @@ Craig's later decisions that shape every section: rails fold into **6 V / 12 V**
 
 Order of thermal paths, as Craig set it:
 
-1. **Primary: PCM brick in the torso.** PureTemp 37: latent heat 210 kJ/kg, melt 36.5 °C (window 34.5–38.5 °C), solid 920 / liquid 840 kg/m³. Sized for a **30 min** scene (top of Craig's 20–30 min). **Phase 3 sim (`SIM_RESULTS.md`):** standing skin-on, torso heat is 41.4–43.9 W, so 30 min needs 355–376 g; 129 g lasts 10–11 min (FAIL), 429 g lasts 34–36 min (PASS). **PROPOSED:** PCM brick fixed at 429 g. Servo heat into the brick is **TBD** and is a Phase 3 / Phase 5 sim item. The melt window sits below the 41 °C skin cap (`PHASE0.md`, `MEASUREMENT_CARD.md`). PCM volume at 920 kg/m³: 466 cm³ for the 429 g brick.
+1. **Primary: PCM brick in the torso.** PureTemp 37: latent heat 210 kJ/kg, melt 36.5 °C (window 34.5–38.5 °C), solid 920 / liquid 840 kg/m³. Sized for a **30 min** scene (top of Craig's 20–30 min). **Phase 3 sim (`SIM_RESULTS.md`):** standing skin-on, torso heat is 41.4–43.9 W, so 30 min needs 355–376 g; 129 g lasts 10–11 min (FAIL), 429 g lasts 34–36 min (PASS). **Craig-approved (t331u):** PCM brick fixed at 429 g. Servo heat into the brick is **TBD** and is a Phase 3 / Phase 5 sim item. The melt window sits below the 41 °C skin cap (`PHASE0.md`, `MEASUREMENT_CARD.md`). PCM volume at 920 kg/m³: 466 cm³ for the 429 g brick.
 2. **Secondary: vents along the back and sides.** Positions **TBD**; they must sit clear of the skin snap seams (section 3) or have skin openings.
-3. **Heat spreaders:** aluminium brackets under the servos, into the frame. **PROPOSED:** 1.5 mm plate under the 20 large servos (10 MX-64, 4 XL430, 4 C018, 2 STS3215 elbows) = 148 g at 2.70 g/cm³ (handbook density). Thermal paste between servo case and bracket. **Flag:** the MX-64AT has an aluminium front housing; the C018 case is PA + GF plastic, a poor heat path. **Flag:** the frame is SLA resin, not carbon fibre (section 14 item d); resin is a poor heat sink (conductivity **TBD**), so the spreaders mostly move heat toward the PCM and vents, not into the frame.
+3. **Heat spreaders:** aluminium brackets under the servos, into the frame. **Craig-approved (t331u):** 1.5 mm plate under the 20 large servos (10 MX-64, 4 XL430, 4 C018, 2 STS3215 elbows) = 148 g at 2.70 g/cm³ (handbook density). Thermal paste between servo case and bracket. **Flag:** the MX-64AT has an aluminium front housing; the C018 case is PA + GF plastic, a poor heat path. **Flag:** the frame is SLA resin, not carbon fibre (section 14 item d); resin is a poor heat sink (conductivity **TBD**), so the spreaders mostly move heat toward the PCM and vents, not into the frame.
 4. **Tertiary: one small torso fan.** Part **TBD**; mass in the guess line.
 
 - Skin-on seals convection, so the Phase 3 and Phase 5 sims carry a skin-on thermal check (heat into PCM, PCM time to full melt, knee servo duty). No skin thermal conductivity is sourced yet (**TBD**).
@@ -50,7 +50,7 @@ Order of thermal paths, as Craig set it:
 > **Craig's spec:** "SKIN MOUNT: Magnetic snap points along spine, pelvis, and limb seams. Skin has embedded steel discs that click on and peel off in one piece without tools."
 
 - **Snap points:** magnets on the frame along the spine, pelvis and limb seams; steel discs embedded in the skin. One-piece removal, no tools.
-- **PROPOSED:** 40 snap points; frame magnet K&J D42 class (0.75 g, 1.29 kg N52 pull); skin disc 10 mm × 1 mm steel (0.62 g at 7.85 g/cm³, handbook density). 40 × 1.37 g = 55 g, in the budget.
+- **Craig-approved (t331u):** 40 snap points; frame magnet K&J D42 class (0.75 g, 1.29 kg N52 pull); skin disc 10 mm × 1 mm steel (0.62 g at 7.85 g/cm³, handbook density). 40 × 1.37 g = 55 g, in the budget.
 - Pull per point versus the skin's peel and tear strength (Dragon Skin 10 tear 102 pli) is **TBD** by bench test: too strong a magnet tears the skin around the disc on removal; too weak and the skin creeps under load.
 - Conflicts: spine snap points versus the spine pogo contacts and the dock's alignment magnets (section 14 item e).
 
@@ -59,8 +59,8 @@ Order of thermal paths, as Craig set it:
 > **Craig's spec:** "EYEBALLS: Two servo-driven hemispheres on shared neck tilt. Glossy shell, printed iris, clear lens over LED for pupil glow. LED pulses on audio beat for lip-sync selling."
 
 - **Actuators:** two eye servos (one per hemisphere) on a shared neck-tilt axis. Added to the servo and rail tables (section 10) and the mass budget (section 12).
-  - Eye servos: **PROPOSED** 2 × Feetech STS3032, 6 V, IDs 68–69.
-  - Neck tilt: **PROPOSED** 1 × Feetech STS3215, 6 V, ID 71. It carries the head (eyes, jaw, head-yaw stage). Head mass and centre of mass are not drawn; at a guessed 150–300 g at 3 cm the static torque is 0.45–0.9 kg·cm, so the STS3215 (4 kg·cm rated at 6 V) gives 4.4–8.9× where an STS3032 (1.5 kg·cm) would give 1.7–3.3×. Conservative choice: STS3215.
+  - Eye servos: **Craig-approved (t331u)** 2 × Feetech STS3032, 6 V, IDs 68–69.
+  - Neck tilt: **Craig-approved (t331u)** 1 × Feetech STS3215, 6 V, ID 71. It carries the head (eyes, jaw, head-yaw stage). Head mass and centre of mass are not drawn; at a guessed 150–300 g at 3 cm the static torque is 0.45–0.9 kg·cm, so the STS3215 (4 kg·cm rated at 6 V) gives 4.4–8.9× where an STS3032 (1.5 kg·cm) would give 1.7–3.3×. Conservative choice: STS3215.
 - **Eye build:** glossy hemispherical shell, printed iris, clear lens over an LED for pupil glow. Diameter, LED part and lens material **TBD** (Phase 4 sets the head scale per size).
 - **LED behaviour:** pupil LED pulses on the audio beat (shared with section 7). Driven from the SBC's audio analysis; the LED driver output (SBC GPIO or the ESP32) is **TBD**.
 
@@ -91,14 +91,14 @@ Craig-decided later: 4S or larger; 6 V / 12 V rails with the hips (and, by my pe
 - **SBC:** NVIDIA Jetson Orin Nano module (Jetson Nano class): 28 g, 69.6 × 45 mm, 5 V module input, 7 W / 15 W (8 GB) or 5 W / 10 W (4 GB); the developer kit is 100 × 79 × 21 mm. Carrier, heat sink and their mass **TBD**.
 - **LOCAL profile:** inference requests go only to an Ollama endpoint on the home network; no cloud traffic. Ollama binds 127.0.0.1:11434 by default; a LAN endpoint needs `OLLAMA_HOST=0.0.0.0:11434` on the serving machine and Ollama has no built-in authentication, so the endpoint must be limited to the home network (firewall or authenticating reverse proxy) ([Ollama FAQ](https://github.com/ollama/ollama/blob/main/docs/faq.md)). Behaviour with no endpoint reachable: offline, no fallback (privacy profile).
 - **TRAVEL profile:** cloud fallback enabled, with **automatic failover to whichever answers first** (request sent to the local endpoint, if reachable, and the cloud provider; the first complete answer is used). Cloud provider, timeouts and cancellation of the slower request: **TBD**.
-- **Profile toggle:** one toggle in the **companion app** switches LOCAL / TRAVEL. The app is not in this repo; its platform and the SBC link (Wi-Fi/Bluetooth) are **TBD**. Default at power-up: **PROPOSED** LOCAL (privacy-first).
+- **Profile toggle:** one toggle in the **companion app** switches LOCAL / TRAVEL. The app is not in this repo; its platform and the SBC link (Wi-Fi/Bluetooth) are **TBD**. Default at power-up: **Craig-approved (t331u)** LOCAL (privacy-first).
 - **Separation of motion and inference:** the ESP32-S3 closes the 10 ms motion loop (`LOOP_PERIOD_MS = 10`) on its own; the SBC never sits in that loop, so slow inference cannot stall a step. This matches `LOCKS.md` gate 4 ("Gait loop must not wait on a cloud API"). SBC-to-ESP32 interface: **TBD** (all three ESP32-S3 UARTs are used by the servo lines; section 10).
 
 ## 7. Jaw / lip-sync
 
 > **Craig's spec:** "JAW/LIP-SYNC: Jaw servo driven by audio waveform in real time from SBC. Mouth opens/closes with syllables. LED pupil glow pulses on beat."
 
-- **Jaw servo:** **PROPOSED** 1 × Feetech STS3032, 6 V, ID 70 (jaw mass and torque not drawn; a small hinged jaw is within 1.5 kg·cm rated, unverified).
+- **Jaw servo:** **Craig-approved (t331u)** 1 × Feetech STS3032, 6 V, ID 70 (jaw mass and torque not drawn; a small hinged jaw is within 1.5 kg·cm rated, unverified).
 - **Signal path:** the SBC computes the audio envelope in real time and sends jaw targets to the ESP32-S3, which writes the jaw servo on the STS bus. The ESP32 keeps the bus timing; the SBC never writes the bus directly. Update rate and latency: **TBD**.
 - **Mouth opens and closes with syllables:** syllable rate against the STS3032's speed is **TBD** (speed not extracted in this pass; check before claiming sync).
 - **Pupil glow pulses on beat:** shared with section 4.
@@ -108,7 +108,7 @@ Craig-decided later: 4S or larger; 6 V / 12 V rails with the hips (and, by my pe
 > **Craig's spec:** "EMERGENCY STOP: Physical hardware kill switch on torso cutting all power instantly, independent of firmware and both controller lines."
 
 - **Requirement (Craig, extended to the third line by the parent's brief):** a physical kill switch on the torso cuts **all power** (both servo rails, the SBC 5 V and the 3.3 V logic), instantly, and works **independent of firmware and of all three controller lines** (the two STS bus branches and the Dynamixel data line).
-- **Implementation (PROPOSED):** the switch breaks the **battery main feed** upstream of every converter. Either the switch carries the main current itself, or it sits in the coil loop of a normally-open DC contactor that is held closed only through the switch (opening the switch drops the contactor with no firmware involved). Rating: ≥ 100 A continuous DC at ≥ 16.8 V; DC interrupt rating **TBD**; part not selected. No GPIO, MCU, SBC or bus signal is in this path.
+- **Implementation (Craig-approved, t331u):** the switch breaks the **battery main feed** upstream of every converter. Either the switch carries the main current itself, or it sits in the coil loop of a normally-open DC contactor that is held closed only through the switch (opening the switch drops the contactor with no firmware involved). Rating: ≥ 100 A continuous DC at ≥ 16.8 V; DC interrupt rating **TBD**; part not selected. No GPIO, MCU, SBC or bus signal is in this path.
 - **Convention (mirrors Craig's DittoBot convention by reference only, no ratings copied):** normally-closed, break-to-open, series; one-way until manually reset; no firmware re-enable.
 - `SERVO_ENABLE` (GPIO 5, `pinout.md`) stays as a *secondary*, firmware-controlled enable. It is not the E-stop. `LOCKS.md` frozen item 5 ("E-stop cuts servo enable") is met a fortiori: cutting the battery feed also removes servo power.
 - Main feed 2 AWG with a 100 A main fuse (Craig-approved, t327u; section 11).
@@ -118,7 +118,7 @@ Craig-decided later: 4S or larger; 6 V / 12 V rails with the hips (and, by my pe
 > **Craig's spec:** "VOICE: Chest-cavity speaker array."
 
 - **Chest-cavity speaker array** driven by the SBC (TTS, the spoken dock status lines of section 1, lip-sync audio of section 7).
-- Driver count, size, amplifier and enclosure volume: **TBD**. **PROPOSED:** two small full-range drivers as the minimum array. Mass in the guess line of section 12; volume competes with the torso contents (section 14 item i).
+- Driver count, size, amplifier and enclosure volume: **TBD**. **Craig-approved (t331u):** two small full-range drivers as the minimum array. Mass in the guess line of section 12; volume competes with the torso contents (section 14 item i).
 
 ---
 
@@ -130,15 +130,15 @@ Rails: **12 V class** and **6 V**, plus 5 V (SBC) and 3.3 V (logic). All are dow
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Hip pitch, hip roll | 4 | DYNAMIXEL MX-64AT | 12 V | MX-64 10.0–14.8 V, stall 6.0 N·m / 4.1 A at 12 V ([ROBOTIS MX-64](https://emanual.robotis.com/docs/en/dxl/mx/mx-64/)) | class Craig-decided; split Craig-approved (t327u) |
 | Hip yaw | 2 | DYNAMIXEL XL430-W250-T | 12 V | 6.5–12.0 V, stall 1.5 N·m / 1.4 A at 12 V ([ROBOTIS XL430](https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/)) | Craig-approved (t327u) |
-| Knee | 2 | DYNAMIXEL MX-64AT | 12 V | weight-bearing; only the MX-64 is an upgrade over the old STS3250 | Craig-decided; continuous thermal duty open (Phase 3) |
+| Knee | 2 | DYNAMIXEL MX-64AT | 12 V | weight-bearing; only the MX-64 is an upgrade over the old STS3250; straighter stance and passive spring assist (item l) | Craig-decided; stance and spring Craig-approved (t331u) |
 | Ankle pitch, ankle roll | 4 | Feetech ST-3215-C018 | 12 V | 12 V rated, 4–14 V input, 900 mA rated, stall about 30 kg·cm / 2.7 A, 55 g ([spec](https://www.feetech.cn/Data/feetechrc/upload/file/20260622/6391772519923113075854851.pdf)) | Craig-approved (t327u) |
 | Shoulder pitch, roll | 4 | DYNAMIXEL MX-64AT | 12 V | as hip | Craig-approved (t327u) |
 | Shoulder yaw | 2 | DYNAMIXEL XL430-W250-T | 12 V | 1.8 kg·cm static vs 15.3 kg·cm stall | Craig-approved (t327u) |
 | Elbow | 2 | Feetech STS3215 | 6 V | rated 4 kg·cm at 6 V vs 1.8 kg·cm (2.2×) | Craig-approved (t327u) |
 | Forearm roll, wrist ×2, fingers, thumbs, toes, head yaw | 47 | Feetech STS3032 | 6 V | 4.8–6 V product page / 4–7.4 V spec | Craig-decided (t322u, t323u) |
-| Eyes | 2 | Feetech STS3032 | 6 V | section 4 | Craig's spec; servo class **PROPOSED** |
-| Jaw | 1 | Feetech STS3032 | 6 V | section 7 | Craig's spec; servo class **PROPOSED** |
-| Neck tilt | 1 | Feetech STS3215 | 6 V | section 4 torque estimate | Craig's spec; servo class **PROPOSED** |
+| Eyes | 2 | Feetech STS3032 | 6 V | section 4 | Craig's spec; servo class **Craig-approved (t331u)** |
+| Jaw | 1 | Feetech STS3032 | 6 V | section 7 | Craig's spec; servo class **Craig-approved (t331u)** |
+| Neck tilt | 1 | Feetech STS3215 | 6 V | section 4 torque estimate | Craig's spec; servo class **Craig-approved (t331u)** |
 
 Counts: 14 Dynamixel (10 MX-64AT, 4 XL430), 4 C018, 3 STS3215, 50 STS3032 = **71 servos** (67 frame + 4 face). Face servos are not in the 66/67 frame-DoF count.
 
@@ -171,7 +171,7 @@ Ampacity source: the AWG tables at [rftools.io](https://rftools.io/reference/val
 | :--- | :--- | :--- | :--- |
 | Frame servos: 10 MX-64AT, 4 XL430, 2 STS3215, 4 C018, 47 STS3032 | 2,849 | 2,849 | 135, 57.2, 55, 55, 20 g each |
 | Face servos: 2 eyes + jaw (STS3032), neck tilt (STS3215) | 115 | 115 | 3 × 20 + 55 g |
-| Printed frame as drawn: femurs 114, 6 other bars 292, hip and shoulder blocks 546, toes 9, fingers 65, palms 46, forefeet 26 | 1,099 | 1,099 | STL volume × 1.20 g/cm³ (`SCALE.md`) |
+| Printed frame as drawn: femurs 114, 6 other bars 292, hip and shoulder blocks 579 (stacked layout, 120.57 cm³ each), toes 9, fingers 65, palms 46, forefeet 26 | 1,131 | 1,131 | STL volume × 1.20 g/cm³ (`SCALE.md`) |
 | Undrawn structure (pelvis, torso, heels, ankles) | 123 | 318 | guess |
 | Torso servo pack | 100 | 200 | guess |
 | Bowden sheaths | 103 | 103 | `SCALE.md` |
@@ -179,17 +179,19 @@ Ampacity source: the AWG tables at [rftools.io](https://rftools.io/reference/val
 | ESP32-S3, IMU, signal wiring | 120 | 220 | guess |
 | Harness copper (+ insulation, high) | 818 | 1,096 | section 11 |
 | Converters, fuses, kill switch / contactor, BMS | 300 | 600 | **guess**; parts not selected |
-| Aluminium heat spreaders, 1.5 mm, under 20 servos | 148 | 148 | section 2 (PROPOSED) |
+| Aluminium heat spreaders, 1.5 mm, under 20 servos | 148 | 148 | section 2 (Craig-approved, t331u) |
 | SBC module | 28 | 28 | carrier and heat sink **TBD** |
-| PCM brick | 429 | 429 | section 2; Phase 3 sim needs ≥ 376 g for 30 min (PROPOSED: fixed at 429 g) |
+| PCM brick | 429 | 429 | section 2; Phase 3 sim needs ≥ 376 g for 30 min (Craig-approved, t331u: fixed at 429 g) |
 | Battery cells | 327 | 480 | section 5 |
 | Skin | 444 | 789 | section 13 |
-| Skin snap magnets and steel discs, 40 points | 55 | 55 | section 3 (PROPOSED count) |
+| Skin snap magnets and steel discs, 40 points | 55 | 55 | section 3 (count Craig-approved, t331u) |
+| Knee assist springs, cords and drums ×2 | 15 | 40 | `cad/knee_assist.scad` (drum + anchor ≈ 8 g each side) + spring and cord; **guess** |
+| Tendon take-up carriers and springs ×40 | 40 | 90 | `cad/tendon_takeup.scad` (0.94 cm³ housing + slider + spring ≈ 1.6 g each); **guess** |
 | Speakers, eye shells / LEDs / lenses, IR receivers and beacon parts, fan, dock contacts | 50 | 150 | **guess**; parts not selected |
-| **Total** | **7,167** | **8,788** | |
+| **Total** | **7,254** | **8,950** | |
 
-- **Fits 15 kg with 6.21–7.83 kg of headroom** on these estimates (Craig-decided limit). The guess lines set most of the spread; the first weighed build replaces them.
-- **Phase 3 checks the leg joints at this estimate (7.17–8.79 kg), not at the 15 kg cap** (Craig-decided, t320u). 15 kg stays as a stress case.
+- **Fits 15 kg with 6.05–7.75 kg of headroom** on these estimates (Craig-decided limit). The guess lines set most of the spread; the first weighed build replaces them.
+- **Phase 3 checks the leg joints at this estimate (7.25–8.95 kg), not at the 15 kg cap** (Craig-decided, t320u). 15 kg stays as a stress case.
 
 ## 13. Skin (engineering spec; Craig-approved, t327u)
 
@@ -218,18 +220,18 @@ Items (a)–(g) are the parent's list; (h)–(o) are further conflicts found in 
 | # | Conflict | Resolution | Status |
 | :--- | :--- | :--- | :--- |
 | a | **Rails.** Earlier docs had three rails (12 V, 6.0–7.4 V, 6.0 V); Craig's spec item 5 names a 6 V and a 12 V rail | Two rails, 6 V and 12 V, hips on 12 V | **Resolved, Craig-decided** (t319u, t322u, t323u) |
-| b | **Mass.** The old 3.5 kg limit cannot hold the systems (servos alone 2.85 kg; full budget 7.17–8.79 kg) | Limit raised to 15 kg; the estimate is under it with 6.21–7.83 kg headroom | **Resolved, Craig-decided** (t320u); now under 15 kg |
+| b | **Mass.** The old 3.5 kg limit cannot hold the systems (servos alone 2.85 kg; full budget 7.25–8.95 kg) | Limit raised to 15 kg; the estimate is under it with 6.05–7.75 kg headroom | **Resolved, Craig-decided** (t320u); now under 15 kg |
 | c | **Skin-on.** "Skin is a later add-on, not V1" in README, DESIGN, DIMENSION_SHEET, SCALE | Skin-on is the fully operational condition; wording replaced. Frame must still pass full ROM bare | **Resolved, Craig-decided** (t319u) |
-| d | **"Carbon fiber frame"** (spec item 2) vs the repo: printed SLA resin parts (Formlabs Tough 2000, 1.20 g/cm³), stainless pins; no carbon fibre anywhere in `cad/` | Locked CAD and mass numbers stay on resin. Carbon fibre is carried as a Phase 4 option (Heavy-Duty spar inserts) only; the Heavy-Duty variant as drawn is resin with walls × 1.5. Heat spreaders route heat to PCM and vents, since resin is a poor heat sink | **PROPOSED — needs Craig sign-off** |
-| e | **Spine pogo pins vs skin coverage; skin magnets vs dock alignment magnets.** The skin covers the spine where the pogo contacts must be exposed. Spine snap magnets (frame) and the skin's steel discs sit near the dock's alignment magnets, which can pull on the discs and misalign or lift the skin | Skin gets a framed opening over the contact pad (no skin over contacts). No snap points within a keep-out zone around the dock contact and alignment-magnet area (distance **TBD**, needs a bench pull test); dock alignment magnets use an alternating-polarity pattern so the frame's snap magnets cannot seat on them | **PROPOSED — needs Craig sign-off** |
-| f | **4S pack for the 12 V buck.** 4S is 16.8 V at full charge; the XL430 maximum is 12.0 V; a buck that fails short (high-side switch shorted) would put up to 16.8 V on the rail. At the low end a 4S pack at 3.0 V/cell (12.0 V) cannot hold an 11.5 V output | Buck setpoint 11.5 V (Craig-approved). **PROPOSED:** overvoltage protection on the 12 V rail (crowbar or OVP cut-off below 12.0 V, upstream of the XL430s); converter cutoff about 3.125 V/cell. MX-64 tolerates up to 14.8 V; the C018 lists 4–14 V | setpoint Craig-approved; OVP **PROPOSED** |
-| g | **Duplication with the DittoBot kill-switch conventions.** Unit-1's E-stop mirrors DittoBot's convention (NC, break-to-open, series, one-way, no firmware re-enable). Copying text or ratings across repos would let them drift apart or mix stacks (`LOCKS.md`: stacks stay unmixed) | Unit-1 states its own requirement (section 8) and cites the DittoBot convention by name only; no DittoBot ratings, tests or files are copied; DittoBot is untouched | **PROPOSED — needs Craig sign-off** |
-| h | **Walk-in docking** (spec item 1) vs the firmware lock "Not a walk" and frozen items 2 and 4 | Docking is by hand placement until a walk is on the measurement card; the IR lock-on and seating hardware are built now | **PROPOSED — needs Craig sign-off** |
-| i | **Torso volume.** Torso ≈ 1,050 cm³ gross (`SCALE.md`). Hand pack 480 cm³ + PCM 466 cm³ (429 g) = 946 cm³ before battery, SBC (dev kit 166 cm³), bucks, speakers, fan | Phase 4 (`SCALE.md`, Size variants): contents 1,424–1,616 cm³; S torso 1,053 cm³ FAIL (135–154 %), M 89–101 %, L and Heavy-Duty 62–70 % PASS. At S the battery and converters move to the pelvis | **PROPOSED — needs Craig sign-off** |
+| d | **"Carbon fiber frame"** (spec item 2) vs the repo: printed SLA resin parts (Formlabs Tough 2000, 1.20 g/cm³), stainless pins; no carbon fibre anywhere in `cad/` | Locked CAD and mass numbers stay on resin. Carbon fibre is carried as a Phase 4 option (Heavy-Duty spar inserts) only; the Heavy-Duty variant as drawn is resin with walls × 1.5. Heat spreaders route heat to PCM and vents, since resin is a poor heat sink | **Craig-approved (t331u)** |
+| e | **Spine pogo pins vs skin coverage; skin magnets vs dock alignment magnets.** The skin covers the spine where the pogo contacts must be exposed. Spine snap magnets (frame) and the skin's steel discs sit near the dock's alignment magnets, which can pull on the discs and misalign or lift the skin | Skin gets a framed opening over the contact pad (no skin over contacts). No snap points within a keep-out zone around the dock contact and alignment-magnet area (distance **TBD**, needs a bench pull test); dock alignment magnets use an alternating-polarity pattern so the frame's snap magnets cannot seat on them | **Craig-approved (t331u)** |
+| f | **4S pack for the 12 V buck.** 4S is 16.8 V at full charge; the XL430 maximum is 12.0 V; a buck that fails short (high-side switch shorted) would put up to 16.8 V on the rail. At the low end a 4S pack at 3.0 V/cell (12.0 V) cannot hold an 11.5 V output | Buck setpoint 11.5 V (Craig-approved). **Craig-approved (t331u):** overvoltage protection on the 12 V rail (crowbar or OVP cut-off below 12.0 V, upstream of the XL430s); converter cutoff about 3.125 V/cell. MX-64 tolerates up to 14.8 V; the C018 lists 4–14 V | setpoint Craig-approved; OVP **Craig-approved (t331u)** |
+| g | **Duplication with the DittoBot kill-switch conventions.** Unit-1's E-stop mirrors DittoBot's convention (NC, break-to-open, series, one-way, no firmware re-enable). Copying text or ratings across repos would let them drift apart or mix stacks (`LOCKS.md`: stacks stay unmixed) | Unit-1 states its own requirement (section 8) and cites the DittoBot convention by name only; no DittoBot ratings, tests or files are copied; DittoBot is untouched | **Craig-approved (t331u)** |
+| h | **Walk-in docking** (spec item 1) vs the firmware lock "Not a walk" and frozen items 2 and 4 | Docking is by hand placement until a walk is on the measurement card; the IR lock-on and seating hardware are built now | **Craig-approved (t331u)** |
+| i | **Torso volume.** Torso ≈ 1,050 cm³ gross (`SCALE.md`). Hand pack 480 cm³ + PCM 466 cm³ (429 g) = 946 cm³ before battery, SBC (dev kit 166 cm³), bucks, speakers, fan | Battery and converters moved to the pelvis at S (266–408 cm³; needs 44–68 mm of pelvis height in an 85.8 × 70 mm footprint, pelvis height not drawn). **S torso is still over: contents 1,158–1,208 cm³ against 1,053 cm³ gross (110–115 %), flagged.** M 89–101 %, L and Heavy-Duty 62–70 % (`SCALE.md`, Size variants) | **Craig-approved (t331u)**; S torso flagged |
 | j | **Frozen item 5 "E-stop cuts servo enable"** vs spec item 8 "cutting all power instantly" | Spec item 8 is stricter and meets item 5; frozen text unchanged | Craig's spec governs |
-| k | **Hip and shoulder block width** (124 mm) vs human hip width 0.191 H (86–115 mm; value from Winter Fig. 4.1, not re-checked) | Phase 4: side-by-side FAIL in all variants. Stacked layout 47.2 mm wide (master `part="hip_block"`): hips PASS for M, L, Heavy-Duty, FAIL by 8.6 mm at S; shoulders PASS (`SCALE.md`, Size variants) | **PROPOSED — needs Craig sign-off** |
-| l | **Knee continuous torque.** MX-64 continuous (20 % of stall) is below the knee hold torque at the skin-on estimate (0.64–0.79× on two legs) | **Phase 3 result: FAIL for a continuous stand**: RMS-torque rule allows the two-leg hold 41–63 % of the time; straighter stance (knee flexion ≤ 30.4–37.9° vs 48.5°), knee gear reduction or a second MX-64 per knee (`SIM_RESULTS.md`) | **PROPOSED — needs Craig sign-off** |
-| m | **Knee pin.** 6 RW (5.15 mm) reaches about 707 MPa under the new load | 5/16 in × 0.065 in 304 tube, about 74 MPa at 259 N (3 × 8.79 kg) vs about 234 MPa yield (3.2×) | **Craig-approved** (t327u) |
+| k | **Hip and shoulder block width** (124 mm) vs human hip width 0.191 H (86–115 mm; value from Winter Fig. 4.1, not re-checked) | Stacked layout implemented in `cad/hip_block.scad` and `cad/shoulder_block.scad` (47.2 × 65.1 × 129.5 mm, 120.57 cm³; render-checked). Two hip blocks 94.4 mm: PASS for M, L, Heavy-Duty; **FAIL by 8.6 mm at S** (flagged); shoulders PASS | **Craig-approved (t331u)**; S hips flagged |
+| l | **Knee continuous torque.** MX-64 continuous (20 % of stall) was below the knee hold torque at the old stance (0.63–0.78× on two legs) | **Fixed (Craig-approved t331u):** straighter stance target (-15, -212) mm = 29.95° knee flexion at S (was 48.5°), plus a passive spring assist (`cad/knee_assist.scad`, 3.06 kg·cm at the stance). Two-leg hold is now 1.33–1.80× of continuous at the base size; one-leg stall margin 2.79–3.58×. Per size and mass in `SIM_RESULTS.md` section 7. MX-106T and gear reduction not needed | **Craig-approved (t331u)**; skin-on duty unquantified, flagged |
+| m | **Knee pin.** 6 RW (5.15 mm) reaches about 707 MPa under the new load | 5/16 in × 0.065 in 304 tube, about 75 MPa at 263 N (3 × 8.95 kg) vs about 234 MPa yield (3.1×) | **Craig-approved** (t327u) |
 | n | **Gate 6: one new actuator class at a time** vs Dynamixel and C018 | Bring-up order in section 10 | **Craig-approved** (t327u) |
 | o | **ESP32-S3 UARTs.** Two STS branches + Dynamixel line use all three | Console on USB, SBC link TBD | **Craig-approved** (t327u) |
 

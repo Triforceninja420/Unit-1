@@ -4,16 +4,16 @@ Estimates and design values from the repo; nothing here is a measured build. Whe
 
 ## 1. Pick a variant
 
-| Variant | Scale s | Height H | Link | Skin-on mass (est.) | Paired skin class | Status from the Phase 5 sim |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 1.00 | 449 mm | 110.0 mm | 7.20–8.47 kg | Standard (3 mm + 5 mm patches) | legs within stall; torso overfull (135–154 %), hips 8.6 mm over width |
-| M | 1.15 | 516 mm | 126.5 mm | 7.91–9.34 kg | Standard | one-leg knee 1.28× at the high mass (under 1.5×); torso 89–101 % |
-| L | 1.30 | 584 mm | 143.0 mm | 8.74–10.35 kg | Standard | one-leg knee 1.02×; ankle under continuous on one leg |
-| Heavy-Duty | 1.30 | 584 mm | 143.0 mm | 9.77–11.59 kg | Heavy (5 mm) | one-leg knee 0.91× (cannot hold a one-leg stance on one MX-64AT) |
+| Variant | Scale s | Height H | Link | Skin-on mass (est.) | Paired skin class | Stance flexion | Status from the sim (high mass) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| S | 1.00 | 449 mm | 110.0 mm | 7.25–8.60 kg | Standard (3 mm + 5 mm patches) | 30.0° | knee one leg 2.92× of stall; torso 110–115 % full, hips 8.6 mm over width (flagged) |
+| M | 1.15 | 516 mm | 126.5 mm | 7.97–9.48 kg | Standard | 24.0° | knee 2.85×; hip roll one leg 1.42× (under 1.5×, flagged); torso 89–101 % |
+| L | 1.30 | 584 mm | 143.0 mm | 8.81–10.51 kg | Standard | 19.0° | knee 2.86×; hip roll 1.23×; ankle one leg 0.96× of continuous (flagged) |
+| Heavy-Duty | 1.30 | 584 mm | 143.0 mm | 9.84–11.75 kg | Heavy (5 mm) | 17.0° | knee 2.85×; hip roll 1.06×; ankle 0.86× of continuous (flagged) |
 
-In every variant the knee fails a continuous 20–30 min stand at the locked stance target (`SIM_RESULTS.md` sections 1 and 7). The fixes are PROPOSED and need Craig's sign-off: straighter stance, knee gear reduction, or a second MX-64AT per knee (L and Heavy-Duty at least).
+The knee passes stall and a continuous two-leg stand at every size with the straighter stance and the passive spring assist (`SIM_RESULTS.md` sections 1 and 7; Craig-approved t331u). The MX-106T is not needed.
 
-Variant-to-skin pairings (PROPOSED — needs Craig sign-off): S, M, L with Standard; Heavy-Duty with Heavy. Light (2.0 mm) is listed for weight only (S 260 g, M 343 g, L 440 g); it is thinner than the Craig-approved 3 mm spec.
+Variant-to-skin pairings (Craig-approved (t331u)): S, M, L with Standard; Heavy-Duty with Heavy. Light (2.0 mm) is listed for weight only (S 260 g, M 343 g, L 440 g); it is thinner than the Craig-approved 3 mm spec.
 
 ## 2. Printers and materials
 
@@ -24,7 +24,7 @@ Variant-to-skin pairings (PROPOSED — needs Craig sign-off): S, M, L with Stand
 | Skin | Cast | Smooth-On Dragon Skin 10, 1.07 g/cm³ | Thickness by class; 40 snap points with 10 × 1 mm steel discs |
 | Heat spreaders | Sheet, cut | Aluminium 1.5 mm | Under the 20 large servos (148 g) |
 
-Carbon fibre is not used anywhere as drawn. Carbon-fibre spar inserts for Heavy-Duty are PROPOSED only (`SYSTEMS_SPEC.md` 14 d).
+Carbon fibre is not used anywhere as drawn. Carbon-fibre spar inserts for Heavy-Duty are an approved option, not drawn (`SYSTEMS_SPEC.md` 14 d).
 
 ## 3. Machined and cut metal parts
 
@@ -33,6 +33,8 @@ Carbon fibre is not used anywhere as drawn. Carbon-fibre spar inserts for Heavy-
 | Knee pin, S / M / L | 304 tube 5/16 × 0.065 in (OD 7.9375, ID 4.6355 mm), Speedy Metals 4464 | 2 | cut to the clevis width (31.00 / 35.65 / 40.30 mm), deburr, Ø2.4 mm diametral cross-hole at mid-length |
 | Knee pin, Heavy-Duty | 304 tube 3/8 × 0.065 in (OD 9.525, ID 6.223 mm), Speedy Metals 4468 | 2 | cut to 45.50 mm, Ø2.4 mm cross-hole at mid-length |
 | Toe, finger and thumb pins | 304 hypodermic 13 RW (OD 2.41, ID 1.80 mm) | per `SCALE.md` pin table | cut to each joint width, Ø1.4 mm cross-hole |
+| Knee spring cord and extension springs | 1 mm cord (assumed), extension spring OD 6 mm, rate 0.2 N/mm (part TBD) | 2 | cord over the printed drum, spring in the printed anchor (`cad/knee_assist.scad`) |
+| Tendon take-up springs | extension spring OD 2.4 mm, rate 0.10 N/mm (part TBD) | 40 | one in each `cad/tendon_takeup.scad` carrier |
 | Heat spreaders | 1.5 mm aluminium sheet | 20 | cut to each servo footprint (MX-64 40.2 × 61.1, XL430 28.5 × 46.5, C018 45.2 × 24.7 mm) |
 | Skin discs | 10 × 1 mm steel | 40 | bought or punched |
 | Dock dowels | 6 mm steel or printed | 2 per column joint | — |
@@ -46,31 +48,31 @@ Pin fits: fixed +0.05 mm, running +0.15 mm on the bore diameter (assumptions; tu
 | ROBOTIS MX-64AT | hip pitch and roll, shoulder pitch and roll, knees | 10 | 12 V | Craig-approved; separate load-bearing pivots (radial limit 40 N) |
 | ROBOTIS XL430-W250-T | hip yaw, shoulder yaw | 4 | 12 V | Craig-approved |
 | Feetech ST-3215-C018 | ankles | 4 | 12 V | Craig-approved |
-| Feetech STS3215 | elbows ×2, neck tilt ×1 | 3 | 6 V | elbows Craig-approved; neck tilt PROPOSED |
-| Feetech STS3032 | toes, fingers, thumbs and the remaining arm joints (47), eyes ×2, jaw ×1 | 50 | 6 V | face servos PROPOSED |
+| Feetech STS3215 | elbows ×2, neck tilt ×1 | 3 | 6 V | elbows Craig-approved; neck tilt Craig-approved (t331u) |
+| Feetech STS3032 | toes, fingers, thumbs and the remaining arm joints (47), eyes ×2, jaw ×1 | 50 | 6 V | face servos Craig-approved (t331u) |
 
-Total 71 servos (67 frame + 4 face). Dynamixel cost for the 14 MX-64AT/XL430: $3,794.60 (ROBOTIS web shop snapshot, Craig-approved). The Feetech parts are unpriced (TBD). If the second-knee-servo fix is signed off, add 2 MX-64AT ($739.80 at the same price) and re-run the budget.
+Total 71 servos (67 frame + 4 face). Dynamixel cost for the 14 MX-64AT/XL430: $3,794.60 (ROBOTIS web shop snapshot, Craig-approved). The Feetech parts are unpriced (TBD). The MX-106T ($589.90) is not needed: the stance fix and spring assist clear the one-leg knee stall at every size.
 
 ## 5. Assembly order
 
 1. **Bench-test every servo** on its rail and set IDs (IDs 68–71 are eyes, jaw, neck tilt). Program the Dynamixels for MX(2.0) firmware on the three ESP32-S3 UARTs.
 2. **Print and post-cure** the frame parts. Check the clearance gauge: every joint must reach its full range on the bare frame (`SCALE.md`, bare-frame clearance requirement).
 3. **Cut and drill the pins**; dry-fit each joint with its pin and check the 0.5 mm gaps through the sweep before gluing.
-4. **Legs first:** heat spreader under each servo with thermal paste, servos into the femur and hip blocks, knee pins glued, tibia (not drawn yet; child setback ≥ 31.5 mm, tongue ≤ 21 mm), ankles, forefoot and toes.
-5. **Torso:** power path in this order — battery main feed, **kill switch on the main feed** (independent of firmware and all three lines), fuses, 12 V buck (11.5 V setpoint) and 6 V buck, OVP on the 12 V rail (PROPOSED). Then the PCM brick (429 g), SBC, hand servo pack, speakers, fan. At S the torso is overfull: battery and converters go in the pelvis (PROPOSED).
-6. **Arms and hands:** shoulder blocks, elbows, Bowden sheaths routed outside the bars on cable guides, tendons strung with a take-up spring per loop (PROPOSED fix for the loop-length error).
+4. **Legs first:** heat spreader under each servo with thermal paste, servos into the femur and the stacked hip blocks (slide in along Y, cover plate closes), knee pins glued, knee drum on the tibia and spring anchor on the femur (`cad/knee_assist.scad`; set the spring preload at a straight knee), tibia (not drawn yet; child setback ≥ 31.5 mm, tongue ≤ 21 mm), ankles, forefoot and toes.
+5. **Torso:** power path in this order — battery main feed, **kill switch on the main feed** (independent of firmware and all three lines), fuses, 12 V buck (11.5 V setpoint) and 6 V buck, OVP on the 12 V rail (Craig-approved, t331u). Then the PCM brick (429 g), SBC, hand servo pack, speakers, fan. At S the battery and converters go in the pelvis (Craig-approved, t331u); the S torso is still 110–115 % full (flagged).
+6. **Arms and hands:** shoulder blocks, elbows, Bowden sheaths routed outside the bars on cable guides, tendons strung through a take-up carrier per loop (`cad/tendon_takeup.scad`, Craig-approved t331u); firmware adds the elbow sheath compensation (`firmware/NOTES.md`).
 7. **Head:** eye hemispheres on the shared neck tilt, jaw servo, LED pupils.
-8. **Gate checks bare-frame:** kill switch cuts all power with firmware running; range-of-motion sweep; stand on two legs for the measured knee temperature before any skin goes on.
+8. **Gate checks bare-frame:** kill switch cuts all power with firmware running; range-of-motion sweep; stand on two legs at the stance target (−15, −212 mm at S) and log the knee temperature before any skin goes on.
 9. **Skin last:** steel discs cast in, snap onto the frame magnets; keep the skin opening over the spine contacts and the snap keep-out round the dock magnets (TBD by bench test).
 
 ## 6. Skin-on thermals (estimates, standing on two legs)
 
 | Variant | Torso heat (W) | Limb heat (W) | PCM 429 g lasts | PCM needed for 30 min | Runtime on 72 Wh |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 41.4–43.4 | 43.5–50.9 | 34.6–36.2 min | 355–372 g | 41.2–45.8 min |
-| M | 42.4–44.7 | 51.8–60.9 | 33.6–35.4 min | 363–383 g | 36.8–41.3 min |
-| L | 43.4–46.1 | 61.7–72.8 | 32.6–34.6 min | 372–395 g | 32.7–37.0 min |
-| Heavy-Duty | 45.1–48.2 | 68.8–81.3 | 31.2–33.3 min | 387–413 g | 30.0–34.1 min |
+| S | 39.9–41.8 | 29.6–35.6 | 35.9–37.6 min | 342–358 g | 50.2–55.9 min |
+| M | 40.2–42.2 | 31.5–37.9 | 35.5–37.4 min | 344–362 g | 48.5–54.3 min |
+| L | 40.3–42.6 | 33.2–40.1 | 35.2–37.2 min | 346–365 g | 47.0–52.9 min |
+| Heavy-Duty | 41.5–44.0 | 35.5–42.9 | 34.1–36.2 min | 356–377 g | 44.7–50.5 min |
 
 The PCM brick covers a 30 min scene in all four. Limb heat (knee and ankle holds) goes into the skin; skin thermal conductivity is not sourced, so limb surface temperature is **TBD**. The PCM melt window (34.5–38.5 °C) is below the 41 °C skin cap. Vents are secondary, the torso fan tertiary.
 
@@ -89,4 +91,4 @@ Vertical standing dock for SYSTEMS_SPEC section 1: Unit-1 stands with its feet i
 
 - **Render check:** all four variants (`-D 'variant="S|M|L|HD"'`) and every part (`-D 'part="base|head|column"' -D 'seg=N'`) render with `openscad --hardwarnings`, no warnings.
 - **Print:** PETG, 3 perimeters, 20–30 % infill (assumed settings); glue the head to the column; magnets glued polarity-marked.
-- **TBD:** contact pad part, IR LEDs and beacon driver, charger and its current limit, contact count against the 2 A per contact figure, walk-in docking (hand-placed until a walk is on the measurement card, PROPOSED).
+- **TBD:** contact pad part, IR LEDs and beacon driver, charger and its current limit, contact count against the 2 A per contact figure, walk-in docking (hand-placed until a walk is on the measurement card, Craig-approved t331u).

@@ -3,6 +3,7 @@
 Usage: python sim/run_sim.py            (writes docs/SIM_RESULTS.md)
        python sim/run_sim.py --check    (exit 1 if docs/SIM_RESULTS.md is stale)
 """
+import math
 import os
 import sys
 
@@ -30,25 +31,42 @@ def report():
     w("Planar estimates from the CAD constants (`cad/*.scad`), the mass budget (`sim/budget.py`, mirrors `SYSTEMS_SPEC.md` section 12) "
       "and the stated assumptions. Nothing here is a measurement. Base size: 110 mm links, H 450–600 mm.\n")
     w(f"Skin-on total mass used for the leg checks (Craig-decided, t320u): **{lo:.2f}–{hi:.2f} kg** (limit 15 kg, a stress case below).\n")
-    w("Assumptions: CoM held within 10 mm of the ankle and hip axes by the PD trim; hip joints 100 mm apart; knee at the stance IK target "
-      f"(flexion {S.STANCE_FLEX:.1f}°); continuous torque = ROBOTIS America's 20 %-of-stall estimate (Dynamixel) or Feetech rated torque; "
+    w("Assumptions: CoM held within 10 mm of the ankle and hip axes by the PD trim; hip joints 100 mm apart; "
+      f"knee at the stance IK target (-15, -212) mm = flexion {S.STANCE_FLEX:.2f}° (Craig-approved t331u; was (-15, -200) mm = {S.STANCE_FLEX_OLD:.1f}°); "
+      "continuous torque = ROBOTIS America's 20 %-of-stall estimate (Dynamixel) or Feetech rated torque; "
       "hold duty by the RMS-torque rule, duty ≤ (continuous / hold)²; converter efficiency 90 %; SBC 15 W.\n")
 
-    w("## 1. Knee (MX-64AT) and its continuous thermal duty\n")
-    w("| Total mass | Stance | Knee torque (kg·cm) | Commit-C model | Margin vs stall 61.2 | vs continuous 12.2 | Allowed hold duty | Max flexion for continuous hold | Hold current | XL430 vs stall |")
-    w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
-    for r in S.knee_rows([lo, hi, 15.0]):
-        w(f"| {r['mass']:.2f} kg | {'two legs' if r['stance'] == 2 else 'one leg'} | {r['torque']:.1f} | {r['torque_C']:.1f} | "
-          f"{r['stall_margin']:.2f}× | {r['cont_margin']:.2f}× | {100 * r['duty']:.1f} % | {r['flex_cont']:.1f}° | {r['i_hold']:.2f} A | {r['xl_margin']:.2f}× |")
+    w("## 1. Knee (MX-64AT): straighter stance, passive spring assist, continuous thermal duty\n")
+    spring = S.knee_spring(S.drum_radius_mm("S"))
+    w(f"**Passive spring assist (design element, Craig-approved t331u; `cad/knee_assist.scad`):** extension spring in series with a cord over a drum of radius "
+      f"{spring['r']:.1f} mm on the knee pin (constant moment arm; no over-centre). Sized to carry {100 * S.ASSIST_FRACTION:.0f} % of the continuous rating at the stance flexion: "
+      f"{spring['assist']:.2f} kg·cm = {spring['f_stance']:.1f} N at the cord; assumed spring rate {spring['k']} N/mm, preload {spring['f0']:.1f} N at a straight knee; "
+      f"torque {spring['t0']:.2f} kg·cm at 0°, {spring['t135']:.2f} kg·cm at 135° ({spring['f_135']:.1f} N, spring stretch {spring['stretch_135']:.1f} mm). "
+      "It also loads the servo in flexed holds by that amount (flagged for review).\n")
+    w("| Total mass | Stance | Flexion | Free-body torque (kg·cm) | Spring assist | Servo torque (kg·cm) | Margin vs stall 61.2 | vs continuous 12.2 | Allowed hold duty | Hold current | XL430 vs stall (no spring) |")
+    w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+    for m in (lo, hi, 15.0):
+        for r in S.knee_rows([m], S.STANCE_FLEX, S.LINK, spring["assist"]):
+            w(f"| {m:.2f} kg | {'two legs' if r['stance'] == 2 else 'one leg'} | {r['flex']:.1f}° | {r['raw']:.1f} | {r['assist']:.2f} | {r['torque']:.1f} | "
+              f"{r['stall_margin']:.2f}× | {r['cont_margin']:.2f}× | {100 * r['duty']:.1f} % | {r['i_hold']:.2f} A | {S.SRV['XL430-W250-T']['stall'] / r['raw']:.2f}× |")
     w("")
-    kr = {(round(r['mass'], 3), r['stance']): r for r in S.knee_rows([lo, hi])}
-    a, b = kr[(round(lo, 3), 2)], kr[(round(hi, 3), 2)]
-    w(f"- **Thermal duty result: FAIL for a continuous stand.** On two legs at the stance target the knee hold is {b['cont_margin']:.2f}–{a['cont_margin']:.2f}× of the continuous figure, "
-      f"so the RMS rule allows the hold for {100 * b['duty']:.0f}–{100 * a['duty']:.0f} % of the time, not 100 %. A 20–30 min standing scene at this posture exceeds the knee's continuous rating "
-      "(open-air rating; skin-on is worse by an unquantified amount).")
-    w(f"- **Within stall: PASS** ({b['stall_margin']:.2f}–{a['stall_margin']:.2f}× on two legs, {kr[(round(hi, 3), 1)]['stall_margin']:.2f}–{kr[(round(lo, 3), 1)]['stall_margin']:.2f}× on one).")
-    w(f"- **Posture fix (PROPOSED, not applied — the stance target is locked):** a straighter stance holds the knee within its continuous figure on two legs at knee flexion ≤ {b['flex_cont']:.1f}° (high mass) / ≤ {a['flex_cont']:.1f}° (low mass), against {S.STANCE_FLEX:.1f}° now. Alternatives: a knee gear reduction, or a second MX-64 per knee.")
-    w("- The commit-C model under-counts the knee torque (column 4); the corrected free-body model is used throughout.\n")
+    w("Before the fix (old stance 48.5°, no spring), at the same masses, for comparison:\n")
+    w("| Total mass | Stance | Free-body torque (kg·cm) | Margin vs stall | vs continuous | Allowed hold duty |")
+    w("| :--- | :--- | :--- | :--- | :--- | :--- |")
+    for m in (lo, hi):
+        for r in S.knee_rows([m], S.STANCE_FLEX_OLD):
+            w(f"| {m:.2f} kg | {'two legs' if r['stance'] == 2 else 'one leg'} | {r['torque']:.1f} | {r['stall_margin']:.2f}× | {r['cont_margin']:.2f}× | {100 * r['duty']:.1f} % |")
+    w("")
+    a, b = S.knee_rows([lo], S.STANCE_FLEX, S.LINK, spring["assist"])[0], S.knee_rows([hi], S.STANCE_FLEX, S.LINK, spring["assist"])[0]
+    a1, b1 = S.knee_rows([lo], S.STANCE_FLEX, S.LINK, spring["assist"])[1], S.knee_rows([hi], S.STANCE_FLEX, S.LINK, spring["assist"])[1]
+    w(f"- **Thermal duty result: PASS for a continuous two-leg stand at the new stance.** Servo hold is {b['cont_margin']:.2f}–{a['cont_margin']:.2f}× of the continuous figure "
+      "(≥ 1× means the hold can run indefinitely by the RMS rule). Without the spring the margin is "
+      f"{S.SRV['MX-64AT']['cont'] / b['raw']:.2f}–{S.SRV['MX-64AT']['cont'] / a['raw']:.2f}×. This is an open-air rating; skin-on is worse by an unquantified amount (flagged).")
+    w(f"- **One leg, within stall: PASS** ({b1['stall_margin']:.2f}–{a1['stall_margin']:.2f}× against the 1.5× criterion; "
+      f"{S.SRV['MX-64AT']['stall'] / b1['raw']:.2f}–{S.SRV['MX-64AT']['stall'] / a1['raw']:.2f}× without the spring). One leg is not a continuous hold ({b1['cont_margin']:.2f}–{a1['cont_margin']:.2f}× of continuous, duty {100 * b1['duty']:.0f}–{100 * a1['duty']:.0f} %).")
+    w("- The straighter stance is the fix that works; the spring is margin. The knee flexion for a continuous hold without the spring is "
+      f"{S.max_flex_for(hi, 2, S.SRV['MX-64AT']['cont']):.1f}° (high mass) / {S.max_flex_for(lo, 2, S.SRV['MX-64AT']['cont']):.1f}° (low mass) at the base size.")
+    w("- The commit-C model under-counts the knee torque; the corrected free-body model is used throughout.\n")
 
     w("## 2. Other leg joints (Craig: flag any non-knee leg servo that falls short)\n")
     w("| Total mass | Stance | Joint | Torque (kg·cm) | Margin vs stall | vs continuous | Allowed hold duty | Stall ≥ 1.5× | Continuous ≥ 1× |")
@@ -65,15 +83,16 @@ def report():
     w("- **Flag: ankle (C018) in single support** at a 10 mm CoM offset: continuous margin is thin at the high mass (see table). Hip pitch passes everywhere.\n")
 
     w("## 3. Skin-on thermals: PCM brick and runtime (standing, two legs)\n")
-    rows_lo, need_lo = S.pcm_rows(lo, (129, 429))
-    rows_hi, need_hi = S.pcm_rows(hi, (129, 429))
+    sa = spring["assist"]
+    rows_lo, need_lo = S.pcm_rows(lo, (129, 429), S.LINK, S.STANCE_FLEX, sa)
+    rows_hi, need_hi = S.pcm_rows(hi, (129, 429), S.LINK, S.STANCE_FLEX, sa)
     w("| Total mass | Torso heat (W) | Limb heat (W) | Battery draw (W) | PCM 129 g lasts | PCM 429 g lasts | PCM needed for 30 min | Runtime on 72 Wh (90 % usable) |")
     w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
     for m, rows, need in ((lo, rows_lo, need_lo), (hi, rows_hi, need_hi)):
-        w(f"| {m:.2f} kg | {rows[0]['torso_w']:.1f} | {rows[0]['limb_w']:.1f} | {rows[0]['total_w']:.1f} | {rows[0]['minutes']:.1f} min | {rows[1]['minutes']:.1f} min | {need:.0f} g | {S.runtime_min(m):.1f} min |")
+        w(f"| {m:.2f} kg | {rows[0]['torso_w']:.1f} | {rows[0]['limb_w']:.1f} | {rows[0]['total_w']:.1f} | {rows[0]['minutes']:.1f} min | {rows[1]['minutes']:.1f} min | {need:.0f} g | {S.runtime_min(m, flex=S.STANCE_FLEX, assist=sa):.1f} min |")
     w("")
-    w(f"- **PCM result:** 129 g lasts about {rows_hi[0]['minutes']:.0f}–{rows_lo[0]['minutes']:.0f} min (FAIL for a 20–30 min scene); 429 g lasts {rows_hi[1]['minutes']:.0f}–{rows_lo[1]['minutes']:.0f} min (PASS). "
-      f"**PROPOSED:** fix the PCM brick at 429 g (≥ {need_hi:.0f} g needed); the mass budget now carries 429 g at both ends.")
+    w(f"- **PCM result:** 129 g lasts {rows_hi[0]['minutes']:.1f}–{rows_lo[0]['minutes']:.1f} min (FAIL for a 20–30 min scene); 429 g lasts {rows_hi[1]['minutes']:.1f}–{rows_lo[1]['minutes']:.1f} min (PASS). "
+      f"**Craig-approved (t331u):** PCM brick fixed at 429 g (≥ {need_hi:.0f} g needed); the mass budget carries 429 g at both ends.")
     w("- Torso heat = SBC, converter loss, standby of the shoulder and hip Dynamixels, hip pitch holds, hand-pack idle. Limb heat (knee and ankle holds) stays in the limbs under the skin; "
       "no skin thermal conductivity is sourced, so limb temperature is not computed (**TBD**).")
     w("- The PCM melt window (34.5–38.5 °C) is below the 41 °C skin cap.\n")
@@ -95,56 +114,75 @@ def report():
     for r in S.tendon_rows():
         w(f"| {r['joint']} | {r['flex']:.0f} | {r['e_max']:.2f} | {r['df']:.2f} | {r['de']:.2f} | {r['spool']:.2f} | {f(r['wrap_from'], 0) + '°' if r['wrap_from'] is not None else 'no wrap'} | {yn(r['ok'])} |")
     w("")
-    w("- **Finding (FAIL, all 8 joints):** the flexor and extensor lines do not change length by equal and opposite amounts, so a rigid closed loop on one spool goes slack or over-tight by up to the error shown. "
-      "**PROPOSED fix:** a spring take-up (tensioner) in each loop sized for the largest error, or split flexor/extensor spools. The CAD channel geometry is unchanged.\n")
+    w("- **Finding (FAIL, all 8 joints, as drawn):** the flexor and extensor lines do not change length by equal and opposite amounts, so a rigid closed loop on one spool goes slack or over-tight by up to the error shown. "
+      "**Fix (Craig-approved t331u): a take-up spring in every loop** (`cad/tendon_takeup.scad`, one per loop, 40 loops: 15 per hand, 5 per foot). The CAD channel geometry is unchanged.\n")
+    w(f"Take-up spring check: carrier stroke {S.TAKEUP_STROKE_MM:.0f} mm, assumed spring rate {S.TAKEUP_RATE_N_MM} N/mm, preload {S.TAKEUP_PRELOAD_N} N at mid-stroke; "
+      f"criterion: own-loop error peak-to-peak ≤ stroke and tension swing about the mean (rate × error / 2) ≤ {100 * S.TAKEUP_MAX_SWING:.0f} % of the preload.\n")
+    w("| Joint | Loop error max (mm) | Peak-to-peak (mm) | Tension swing (N) | Result with take-up |")
+    w("| :--- | :--- | :--- | :--- | :--- |")
+    for r in S.takeup_rows():
+        w(f"| {r['joint']} | {r['e_max']:.2f} | {r['e_pp']:.2f} | ±{r['swing']:.2f} | {yn(r['ok'])} |")
+    w("")
     w("| Distal loop | Passes through | Spool-equivalent travel (mm) | Loop error (mm) | Distal motion if uncompensated (deg) | Result |")
     w("| :--- | :--- | :--- | :--- | :--- | :--- |")
     for r in S.coupling_rows():
         w(f"| {r['loop']} | {r['through']} | {r['spool']:.2f} | {r['err']:.2f} | {r['induced']:.1f} | {yn(r['ok'])} |")
     w("")
-    w("- **Coupling (elbow, wrist and ankle sheaths below; finger chains above):** a proximal joint drags the distal loops through it; firmware must compensate the spool by the proximal angle.\n")
+    w("- **Coupling (finger chains):** a proximal joint drags the distal loops through it; firmware compensates the spool by the proximal angle (`firmware/NOTES.md`). The take-up springs above cover only each loop's own error.\n")
     w("| Joint the sheath crosses | ROM (deg) | Lost motion, free sheath (mm) | Guided-sheath shift (mm) | Limit (mm) | Result |")
     w("| :--- | :--- | :--- | :--- | :--- | :--- |")
     for r in S.sheath_rows():
         w(f"| {r['joint']} | {r['rom']:.0f} | {r['lost']:.3f} | {f(r['guided'], 2)} | {r['limit']:.3f} | {yn(r['ok'])} |")
     w("")
-    w("- Criterion: lost motion ≤ 10 % of the smallest finger line travel (DIP). **Elbow and the whole torso-to-palm path FAIL**; wrist and ankle PASS. "
-      "PROPOSED: compensate elbow angle in firmware, or a smaller sheath clearance (sheath 1.0 mm ID over 0.8 mm line).\n")
-    w("## 6. Summary\n")
+    gap = S.SHEATH_ID - S.LINE_DIA
+    w("- Criterion: lost motion ≤ 10 % of the smallest finger line travel (DIP). **Elbow and the whole torso-to-palm path FAIL uncompensated**; wrist and ankle PASS.")
+    w(f"- **Firmware compensation (Craig-approved t331u; `firmware/NOTES.md`):** the sheath gap is {gap:.1f} mm (1.0 mm ID over a 0.8 mm line), so each radian of sheath bend moves the line "
+      f"{gap:.1f} mm relative to the sheath. The spool command adds {gap * math.pi / 180:.5f} mm per degree of elbow angle (0.524 mm at 150°); for the whole path, the same term on shoulder pitch + elbow + wrist (1.431 mm at 410°). "
+      f"Residual from the 4096-count elbow encoder resolution: {gap * math.radians(360 / 4096):.5f} mm. Not modelled: sheath friction and hysteresis (flagged).\n")
+    w("## 6. Summary (base size)\n")
     w("| Check | Result |")
     w("| :--- | :--- |")
-    w("| Knee within stall, skin-on estimate | PASS |")
-    w("| Knee continuous thermal duty, 20–30 min stand at the stance target | **FAIL** (PROPOSED: straighter stance, gear reduction or doubled servo) |")
+    w("| Knee within stall, one leg, at the new stance with spring | PASS |")
+    w("| Knee continuous thermal duty, 20–30 min two-leg stand at the new stance (29.95°) | PASS (open-air rating; skin-on unquantified) |")
     w("| Hip pitch | PASS |")
-    w("| Hip roll, single support | within stall; below continuous (short duty) — flag |")
-    w("| Ankle C018, single support at 10 mm CoM offset | within stall; continuous thin at high mass — flag |")
+    w("| Hip roll, single support | within stall; below continuous (short duty) — flagged |")
+    w("| Ankle C018, single support at 10 mm CoM offset | within stall; continuous thin at high mass — flagged |")
     w("| PCM 429 g, 30 min standing | PASS (129 g FAIL) |")
     w("| Segment clearance, toes and fingers | PASS (8 of 8) |")
-    w("| Tendon closed loops | **FAIL** (8 of 8; PROPOSED take-up spring) |")
-    w("| Elbow sheath lost motion | **FAIL** (PROPOSED firmware compensation) |")
+    w("| Tendon closed loops as drawn | FAIL (8 of 8); PASS with the take-up spring (8 of 8) |")
+    w("| Elbow sheath lost motion | FAIL uncompensated; firmware compensation specified, residual from encoder resolution only |")
     w("")
     variant_section(w)
     return "\n".join(L) + "\n"
 
 
 def variant_section(w):
-    w("## 7. Size variants S / M / L / Heavy-Duty (Phase 5)\n")
+    w("## 7. Size variants S / M / L / Heavy-Duty (Phase 5, re-run with the knee fix)\n")
     w("Same models as sections 1–3, run per variant with its link length (110 mm × s), its skin-on mass with the paired skin class "
       "(`sim/variants.py`, `SCALE.md` Size variants), leg mass scaled by s³ and the shank mass held at the base value (conservative for the knee). "
-      "Stance knee flexion is the same in every variant (the stance target scales with the links). Knee pin: 3 × body weight (high mass) on one pin, "
-      "span = clevis slot + one arm, stress at the 2.4 mm cross-hole against 234 MPa yield.\n")
-    w("| Variant | Mass (kg) | Knee, two legs (kg·cm) | vs stall | vs continuous | Hold duty | Flexion for continuous hold | Knee, one leg vs stall | Hip pitch, one leg vs stall | Hip roll, one leg vs stall / continuous | Ankle C018, one leg vs stall / continuous |")
-    w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+      "**Stance (Craig-approved t331u):** the knee flexion is the lower of 30° and the two-leg continuous-hold limit at the high mass (floored to 0.5°), "
+      "with a passive spring assist of 25 % of the continuous rating at that flexion (drum radius 0.4 × bar depth). "
+      "Knee pin: 3 × body weight (high mass) on one pin, span = clevis slot + one arm, stress at the 2.4 mm cross-hole against 234 MPa yield.\n")
     res = []
     for n in V.VARIANTS:
         lo, hi = V.total_kg(n)
-        r = S.variant_rows(n, lo, hi)
-        res.append(r)
-        for tag in ("lo", "hi"):
+        res.append(S.variant_rows(n, lo, hi))
+    w("| Variant | Stance flexion | Stance target (x, y) mm | Spring drum r (mm) | Cord force at stance (N) | Spring torque at 0° / 135° (kg·cm) |")
+    w("| :--- | :--- | :--- | :--- | :--- | :--- |")
+    for r in res:
+        sc = V.VARIANTS[r["name"]]["s"]
+        d = 2 * 110 * sc * math.cos(math.radians(r["flex"]) / 2)
+        x = 15.0 * sc
+        w(f"| {r['name']} | {r['flex']:.1f}° | ({-x:.1f}, {-math.sqrt(d * d - x * x):.1f}) | {r['spring']['r']:.1f} | {r['spring']['f_stance']:.1f} | {r['spring']['t0']:.2f} / {r['spring']['t135']:.2f} |")
+    w("")
+    w("| Variant | Mass (kg) | Knee, two legs, servo (kg·cm) | vs stall | vs continuous | Hold duty | Knee, one leg vs stall (no spring) | Hip pitch, one leg vs stall | Hip roll, one leg vs stall / continuous | Ankle C018, one leg vs stall / continuous |")
+    w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+    for r in res:
+        for tag, m in (("lo", r["m_lo"]), ("hi", r["m_hi"])):
             x = r[tag]
             k2, k1, hp, hr, an = x["knee2"], x["knee1"], x["hippitch"], x["hiproll"], x["ankle1"]
-            w(f"| {n} | {(lo if tag == 'lo' else hi):.2f} | {k2['torque']:.1f} | {k2['stall_margin']:.2f}× | {k2['cont_margin']:.2f}× | {100 * k2['duty']:.1f} % | "
-              f"{x['flex_cont']:.1f}° | {k1['stall_margin']:.2f}× {yn(k1['ok_stall'])} | {hp['stall_margin']:.2f}× | "
+            w(f"| {r['name']} | {m:.2f} | {k2['torque']:.1f} | {k2['stall_margin']:.2f}× | {k2['cont_margin']:.2f}× | {100 * k2['duty']:.1f} % | "
+              f"{k1['stall_margin']:.2f}× {yn(k1['ok_stall'])} ({x['knee1_nospring_stall']:.2f}×) | {hp['stall_margin']:.2f}× | "
               f"{hr['stall_margin']:.2f}× / {hr['cont_margin']:.2f}× {yn(hr['ok_stall'])} | {an['stall_margin']:.2f}× / {an['cont_margin']:.2f}× |")
     w("")
     w("| Variant | Knee pin | Pin load (N) | Span (mm) | Stress (MPa) | Margin vs yield | Torso heat (W) | Limb heat (W) | PCM 429 g lasts | PCM needed, 30 min | Runtime, 72 Wh |")
@@ -158,18 +196,22 @@ def variant_section(w):
           f"{rows[0]['minutes']:.1f}–{rows_lo[0]['minutes']:.1f} min | {need_lo:.0f}–{need:.0f} g | {r['hi']['runtime']:.1f}–{r['lo']['runtime']:.1f} min |")
     w("")
     w("Criteria as in sections 1–2: stall margin ≥ 1.5×, continuous ≥ 1× for an unlimited hold, PCM ≥ 30 min, pin margin > 1 at the 3 × load.\n")
-    bad = [r["name"] for r in res if not r["hi"]["knee1"]["ok_stall"]]
-    w(f"- **Knee, one leg, within stall (≥ 1.5×):** FAIL at the high mass in {', '.join(bad) if bad else 'none'}; "
-      + ", ".join(f"{r['name']} {r['hi']['knee1']['stall_margin']:.2f}×" for r in res) + ". "
-      "**PROPOSED — needs Craig sign-off:** a second MX-64AT per knee (or a knee gear reduction) for L and Heavy-Duty; M with the same option held open.")
-    w("- **Knee continuous stand: FAIL in all four** (two-leg hold " + ", ".join(f"{r['name']} {r['hi']['knee2']['cont_margin']:.2f}–{r['lo']['knee2']['cont_margin']:.2f}×" for r in res)
-      + "). The straighter-stance fix shrinks with size: flexion for a continuous hold " + ", ".join(f"{r['name']} {r['hi']['flex_cont']:.1f}–{r['lo']['flex_cont']:.1f}°" for r in res) + f" vs {S.STANCE_FLEX:.1f}°.")
+    need106 = [r["name"] for r in res if r["hi"]["mx106_needed"]]
+    w("- **Knee, one leg, within stall (≥ 1.5×): PASS in all four** at the high mass with the stance fix and spring: "
+      + ", ".join(f"{r['name']} {r['hi']['knee1']['stall_margin']:.2f}×" for r in res)
+      + "; without the spring " + ", ".join(f"{r['name']} {r['hi']['knee1_nospring_stall']:.2f}×" for r in res) + ".")
+    w("- **MX-106T contingency (Craig t331u): " + ("TRIGGERED for " + ", ".join(need106) if need106 else "not triggered") + ".** "
+      f"The stance fix alone already clears 1.5× at M, L and Heavy-Duty. For reference the MX-106T (8.4 N·m = {S.MX106['stall']:.1f} kg·cm at 12 V, "
+      f"{S.MX106['dims'][0]} × {S.MX106['dims'][1]} × {S.MX106['dims'][2]} mm, {S.MX106['mass_g']} g, ${S.MX106['price']:.2f} vs ${S.MX106['mx64_price']:.2f}; figures supplied by Craig) "
+      "would give " + ", ".join(f"{r['name']} {r['hi']['mx106_margin']:.2f}×" for r in res) + " one-leg stall margin. The MX-64AT stays in all four; no gear reduction or second MX-64.")
+    w("- **Knee continuous stand: PASS in all four** (two-leg hold vs continuous, high–low mass: " + ", ".join(f"{r['name']} {r['hi']['knee2']['cont_margin']:.2f}–{r['lo']['knee2']['cont_margin']:.2f}×" for r in res)
+      + "). The flexion that would be needed without the spring: " + ", ".join(f"{r['name']} {r['hi']['flex_cont']:.1f}°" for r in res) + ".")
     w("- **Hip roll, one leg:** within stall but under 1.5× for " + ", ".join(f"{r['name']} {r['hi']['hiproll']['stall_margin']:.2f}×" for r in res if not r["hi"]["hiproll"]["ok_stall"])
-      + " at the high mass — flag; short-duty single-leg holds.")
+      + " at the high mass — flagged; short-duty single-leg holds (Craig-approved).")
     w("- **Ankle C018, one leg:** below its continuous rating at the high mass for " + ", ".join(f"{r['name']} {r['hi']['ankle1']['cont_margin']:.2f}×" for r in res if r["hi"]["ankle1"]["cont_margin"] < 1)
-      + " — flag.")
+      + " — flagged (Craig-approved short-duty holds).")
     w("- **Knee pin: PASS in all four** (" + ", ".join(f"{r['name']} {r['pin_margin']:.2f}×" for r in res) + "); L has the least margin with the 5/16 in pin.")
-    w("- **PCM 429 g: PASS in all four** (≥ 30 min); runtime on the 72 Wh pack falls to " + f"{min(r['hi']['runtime'] for r in res):.1f} min at Heavy-Duty, high mass.")
+    w("- **PCM 429 g: PASS in all four** (≥ 30 min); runtime on the 72 Wh pack is " + f"{min(r['hi']['runtime'] for r in res):.1f}–{max(r['lo']['runtime'] for r in res):.1f} min across the four (straighter stance lowers the knee current).")
     w("- Limb heat goes into the skin; no skin thermal conductivity is sourced, so limb surface temperature stays **TBD** in every variant.")
 
 

@@ -15,6 +15,7 @@ def test_fab_guide_sections():
               "## 5. Assembly order", "## 6. Skin-on thermals", "## 7. Printable charging dock (`cad/dock.scad`)"]:
         assert h in t, h
     assert "kill switch on the main feed" in t
+    assert "knee_assist.scad" in t and "tendon_takeup.scad" in t
 
 
 def test_dock_variants_match():
@@ -24,10 +25,25 @@ def test_dock_variants_match():
 
 
 def test_pin_stress_matches_approved_pin():
-    # approved knee pin: about 74 MPa at 259 N on a 27 mm span (SCALE.md)
-    assert abs(S.pin_stress(7.9375, 4.6355, 2.4, 3 * 8.79 * S.G, 27.0) - 74) < 1.0
+    # approved knee pin: about 75 MPa at 263 N (3 x 8.95 kg) on a 27 mm span (SCALE.md)
+    assert abs(S.pin_stress(7.9375, 4.6355, 2.4, 3 * 8.95 * S.G, 27.0) - 75) < 1.0
 
 
-def test_variant_knee_trend():
-    m = [S.variant_rows(n, *V.total_kg(n))["hi"]["knee1"]["stall_margin"] for n in V.VARIANTS]
-    assert m[0] > 1.5 and m[3] < 1.0 and m == sorted(m, reverse=True)
+def test_fab_thermal_table_matches_sim():
+    t = open(os.path.join(ROOT, "docs", "FAB_GUIDE.md"), encoding="utf-8").read()
+    for n in V.VARIANTS:
+        r = S.variant_rows(n, *V.total_kg(n))
+        rows, need = r["hi"]["pcm"]
+        rows_lo, need_lo = r["lo"]["pcm"]
+        assert f"{rows[0]['minutes']:.1f}–{rows_lo[0]['minutes']:.1f} min" in t, n
+        assert f"{r['hi']['runtime']:.1f}–{r['lo']['runtime']:.1f} min" in t, n
+
+
+def test_knee_assist_and_takeup_scad_match_sim():
+    src = open(os.path.join(ROOT, "cad", "knee_assist.scad"), encoding="utf-8").read()
+    assert "drum_r     = 0.4 * bone_depth" in src
+    for n in V.VARIANTS:
+        v = V.VARIANTS[n]
+        assert abs(S.drum_radius_mm(n) - 0.4 * 22.0 * v["s"] * (1 + (v["wall_k"] - 1) / 2)) < 1e-9
+    tk = open(os.path.join(ROOT, "cad", "tendon_takeup.scad"), encoding="utf-8").read()
+    assert f"stroke      = {S.TAKEUP_STROKE_MM:.1f};" in tk

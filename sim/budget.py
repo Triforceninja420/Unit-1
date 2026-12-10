@@ -24,7 +24,7 @@ FACE_SERVOS = SERVOS[5:]
 
 # printed parts, cm3 from the rendered STLs
 PRINTED_CM3 = {"femur x2": 2 * 47.68, "tibia, upper arm, forearm x6 (= old femur)": 6 * 40.53,
-               "hip and shoulder blocks x4": 4 * 113.79, "toes x2 feet": 2 * 3.75, "fingers x2 hands": 2 * 27.26,
+               "hip and shoulder blocks x4 (stacked layout)": 4 * 120.57, "toes x2 feet": 2 * 3.75, "fingers x2 hands": 2 * 27.26,
                "palms x2": 2 * 19.13, "forefeet x2": 2 * 10.78}
 
 HARNESS_CU_G = 817.79      # docs/SYSTEMS_SPEC.md section 11
@@ -46,8 +46,9 @@ def lines():
         ("Tendon lines, pins, fasteners (guess)", 60, 110), ("ESP32-S3, IMU, signal wiring (guess)", 120, 220),
         ("Harness copper (+ insulation, high)", HARNESS_CU_G, HARNESS_CU_G * 1.34),
         ("Converters, fuses, kill switch, BMS (guess)", 300, 600), ("Aluminium heat spreaders", SPREADERS_G, SPREADERS_G),
-        ("SBC module", 28, 28), ("PCM brick (429 g, Phase 3 sim: >= 376 g needed for 30 min)", 429, 429), ("Battery cells", 327, 480), ("Skin", SKIN_G[0], SKIN_G[1]),
-        ("Skin snap magnets and discs", SNAP_G, SNAP_G), ("Speakers, eye parts, IR, fan, dock contacts (guess)", 50, 150),
+        ("SBC module", 28, 28), ("PCM brick (429 g, Craig-approved; sim: >= 376 g for 30 min)", 429, 429), ("Battery cells", 327, 480), ("Skin", SKIN_G[0], SKIN_G[1]),
+        ("Skin snap magnets and discs", SNAP_G, SNAP_G), ("Knee assist springs, cords, drums x2 (guess)", 15, 40),
+        ("Tendon take-up carriers and springs x40 (guess)", 40, 90), ("Speakers, eye parts, IR, fan, dock contacts (guess)", 50, 150),
     ]
 
 

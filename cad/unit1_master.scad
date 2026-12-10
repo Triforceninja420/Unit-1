@@ -96,5 +96,5 @@ module master_femur() {
 }
 
 if (part == "femur") master_femur();
-else if (part == "hip_block") servo_cluster(["xl", "mx", "mx"], layout = "stack");
-else if (part == "shoulder_block") servo_cluster(["mx", "mx", "xl"], layout = "stack");
+else if (part == "hip_block") servo_cluster(["xl", "mx", "mx"]);
+else if (part == "shoulder_block") servo_cluster(["mx", "mx", "xl"]);

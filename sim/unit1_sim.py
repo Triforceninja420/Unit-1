@@ -222,8 +222,10 @@ def tendon_rows():
         ths = np.arange(-ext, flex + 1e-9, 1.0)
         e_max, trav_f, trav_e, wrap_from = 0.0, 0.0, 0.0, None
         sc_max = 0.0
+        errs = []
         for th in ths:
             (df, wf), (de, we) = line_dL(dp, dc, -1, th), line_dL(dp, dc, +1, th)
+            errs.append(df + de)
             e_max = max(e_max, abs(df + de))
             trav_f = min(trav_f, df)
             trav_e = max(trav_e, de)
@@ -233,24 +235,45 @@ def tendon_rows():
         spool = (de - df) / 2          # spool travel (mm) to take up the flexor and pay out the extensor
         arm_eff = spool / math.radians(flex) if flex else 0.0
         nominal = FJ["tendon_row"] * dc
-        rows.append(dict(joint=name, flex=flex, e_max=e_max, df=df, de=de, spool=spool, arm_eff=arm_eff,
+        rows.append(dict(joint=name, flex=flex, e_max=e_max, e_pp=max(errs) - min(errs), df=df, de=de, spool=spool, arm_eff=arm_eff,
                          nominal=nominal, wrap_from=wrap_from, ok=e_max <= LOOP_TOL_MM))
     # toes
     for name, dtoe, flex, ext in [("Big toe MTP", TJ["big_toe_d"], TJ["big_toe_mtp_flex"], TJ["big_toe_mtp_ext"]),
                                   ("Lesser toe MTP", TJ["lesser_toe_d"], TJ["lesser_toe_mtp_flex"], TJ["lesser_toe_mtp_ext"])]:
         ths = np.arange(-ext, flex + 1e-9, 1.0)
         e_max, wrap_from = 0.0, None
+        errs = []
         for th in ths:
             (df, wf), (de, we) = line_dL(dtoe, dtoe, -1, th), line_dL(dtoe, dtoe, +1, th)
+            errs.append(df + de)
             e_max = max(e_max, abs(df + de))
             if (wf or we) and wrap_from is None and th > 0:
                 wrap_from = th
         df, de = line_dL(dtoe, dtoe, -1, flex)[0], line_dL(dtoe, dtoe, +1, flex)[0]
         spool = (de - df) / 2
-        rows.append(dict(joint=name, flex=flex, e_max=e_max, df=df, de=de, spool=spool,
+        rows.append(dict(joint=name, flex=flex, e_max=e_max, e_pp=max(errs) - min(errs), df=df, de=de, spool=spool,
                          arm_eff=spool / math.radians(flex), nominal=TJ["tendon_row"] * dtoe, wrap_from=wrap_from,
                          ok=e_max <= LOOP_TOL_MM))
     return rows
+
+
+# Tendon take-up spring (Craig-approved t331u; cad/tendon_takeup.scad): one per closed loop, in series with the loop at the spool end.
+TAKEUP_STROKE_MM = 16.0     # carrier travel; covers the largest own-loop error peak-to-peak
+TAKEUP_RATE_N_MM = 0.10     # ASSUMPTION: spring rate, part TBD
+TAKEUP_PRELOAD_N = 2.0      # ASSUMPTION: preload at mid-stroke, keeps the loop taut
+TAKEUP_MAX_SWING = 0.5      # criterion: tension swing about the mean <= 50 % of the preload
+
+
+def takeup_rows():
+    """Per joint type: required stroke (own-loop error, peak to peak), tension swing, and result. The error
+    seen by the spring is the own-loop error only; pass-through (proximal joint) errors are compensated at the
+    spool in firmware (coupling_rows)."""
+    out = []
+    for r in tendon_rows():
+        swing = TAKEUP_RATE_N_MM * r["e_pp"] / 2
+        out.append(dict(joint=r["joint"], e_max=r["e_max"], e_pp=r["e_pp"], swing=swing,
+                        ok=(r["e_pp"] <= TAKEUP_STROKE_MM and swing <= TAKEUP_MAX_SWING * TAKEUP_PRELOAD_N)))
+    return out
 
 
 def coupling_rows():
@@ -318,7 +341,11 @@ SHANK_ASSY = 0.319     # kg below each knee: tibia + 2 ankle servos + 5 toe serv
 LEG_BELOW_HIP_ROLL = 0.135 + 0.057 + 0.135 + SHANK_ASSY   # hip pitch MX-64 + femur + knee MX-64 + shank, kg
 COM_OFFSET_CM = 1.0    # ASSUMPTION: CoM held within 10 mm of the ankle / hip axis by the PD trim (sagittal and lateral)
 HIP_HALF_SPACING_CM = 5.0   # ASSUMPTION: hip joints 100 mm apart (human hip width 0.191 H is 86-115 mm)
-STANCE_FLEX = 2 * math.degrees(math.acos(200.56 / (2 * 110.0)))   # knee flexion at the stance IK target, deg
+STANCE_FLEX_OLD = 2 * math.degrees(math.acos(200.56 / (2 * 110.0)))   # old stance target (-15, -200) mm: 48.5 deg
+STANCE_X, STANCE_Y = 15.0, 212.0       # mm, firmware/include/config.h (Craig-approved t331u: straighter stance)
+STANCE_FLEX = 2 * math.degrees(math.acos(math.hypot(STANCE_X, STANCE_Y) / (2 * 110.0)))   # 29.97 deg at S
+STANCE_CAP_DEG = 30.0  # Craig t331u: stance flexion at or below this, or below the continuous-hold limit if lower
+KG_CM_TO_N_MM = 98.0665
 
 
 def knee_torque(mass_kg, flex_deg, stance, link=LINK, shank=SHANK_ASSY):
@@ -346,6 +373,35 @@ def max_flex_for(mass, stance, torque_limit, link=LINK):
     return best
 
 
+ASSIST_FRACTION = 0.25     # passive spring assist carries 25 % of the continuous rating at the stance flexion (Craig-approved design element)
+SPRING_RATE_N_MM = 0.20    # ASSUMPTION: extension spring rate, N/mm, part TBD
+
+
+def knee_spring(drum_r_mm, flex=STANCE_FLEX, cont=None):
+    """Passive knee assist: an extension spring in series with a cord that wraps a drum of radius r concentric
+    with the knee pin (anchored on the femur, wrapped over the drum, tied to the tibia). Constant moment arm r, so
+    stretch = r * theta and torque = r * (F0 + k r theta); no over-centre. Sized so the assist at the stance
+    flexion is ASSIST_FRACTION of the continuous rating. Returns a dict (torques in kg*cm, forces in N)."""
+    cont = SRV["MX-64AT"]["cont"] if cont is None else cont
+    t_assist = ASSIST_FRACTION * cont
+    th = math.radians(flex)
+    f_stance = t_assist * KG_CM_TO_N_MM / drum_r_mm
+    f0 = f_stance - SPRING_RATE_N_MM * drum_r_mm * th
+    def torque(theta_deg):
+        t = math.radians(theta_deg)
+        return drum_r_mm * (f0 + SPRING_RATE_N_MM * drum_r_mm * t) / KG_CM_TO_N_MM
+    return dict(r=drum_r_mm, k=SPRING_RATE_N_MM, f0=f0, f_stance=f_stance, assist=t_assist, torque=torque,
+                f_135=f0 + SPRING_RATE_N_MM * drum_r_mm * math.radians(135.0), t0=torque(0.0), t135=torque(135.0),
+                stretch_135=drum_r_mm * math.radians(135.0))
+
+
+def stance_flex_for(mass_hi, link):
+    """Stance knee flexion (deg) for a size: the lower of the 30 deg cap and the continuous-hold limit at the high
+    mass on two legs (no spring credit), floored to 0.5 deg."""
+    lim = max_flex_for(mass_hi, 2, SRV["MX-64AT"]["cont"], link)
+    return min(STANCE_CAP_DEG, math.floor(lim * 2) / 2)
+
+
 def hold_duty(torque, cont):
     """Allowed time fraction at a hold torque by the RMS-torque rule: copper loss ~ I^2 ~ torque^2,
     so mean(torque^2) <= cont^2 gives duty <= (cont / torque)^2 (capped at 1). Assumes the 20 %-of-stall
@@ -358,7 +414,7 @@ def hold_current(torque, srv):
     return srv["i_stall"] * torque / srv["stall"]
 
 
-def leg_rows(mass, link=LINK, flex=STANCE_FLEX):
+def leg_rows(mass, link=LINK, flex=STANCE_FLEX, assist=0.0):
     """Static leg-joint checks at the given total mass (kg). Margins vs stall and vs continuous."""
     mx, c018 = SRV["MX-64AT"], SRV["ST-3215-C018"]
     upper = mass - 2 * LEG_BELOW_HIP_ROLL * (link / LINK) ** 3     # legs scale with volume
@@ -366,7 +422,7 @@ def leg_rows(mass, link=LINK, flex=STANCE_FLEX):
     for stance in (2, 1):
         share = 1.0 if stance == 1 else 0.5
         cases = [
-            ("Knee (MX-64AT)", knee_torque(mass, flex, stance, link), mx),
+            ("Knee (MX-64AT)", max(0.01, knee_torque(mass, flex, stance, link) - assist), mx),
             ("Hip pitch (MX-64AT), CoM 10 mm off the hip axis", upper * share * COM_OFFSET_CM, mx),
             ("Ankle pitch (C018), CoM 10 mm off the ankle axis", (mass - 0.06) * share * COM_OFFSET_CM, c018),
             ("Ankle roll (C018), CoM 10 mm off the ankle axis", (mass - 0.06) * share * COM_OFFSET_CM, c018),
@@ -380,16 +436,19 @@ def leg_rows(mass, link=LINK, flex=STANCE_FLEX):
     return rows
 
 
-def knee_rows(masses):
+def knee_rows(masses, flex=STANCE_FLEX, link=LINK, assist=0.0):
+    """Knee (MX-64AT) rows per mass and stance. torque = free-body torque; net = torque minus the spring assist."""
     rows = []
+    mx = SRV["MX-64AT"]
     for mass in masses:
         for stance in (2, 1):
-            t = knee_torque(mass, STANCE_FLEX, stance)
-            mx = SRV["MX-64AT"]
-            rows.append(dict(mass=mass, stance=stance, torque=t, torque_C=knee_torque_C(mass, STANCE_FLEX, stance),
+            raw = knee_torque(mass, flex, stance, link)
+            t = max(0.01, raw - assist)
+            rows.append(dict(mass=mass, stance=stance, flex=flex, raw=raw, assist=assist, torque=t,
+                             torque_C=knee_torque_C(mass, flex, stance, link),
                              stall_margin=mx["stall"] / t, cont_margin=mx["cont"] / t, duty=hold_duty(t, mx["cont"]),
                              xl_margin=SRV["XL430-W250-T"]["stall"] / t,
-                             flex_cont=max_flex_for(mass, stance, mx["cont"]),
+                             flex_cont=max_flex_for(mass, stance, mx["cont"], link),
                              i_hold=hold_current(t, mx)))
     return rows
 
@@ -399,13 +458,13 @@ CONV_EFF = 0.90           # ASSUMPTION: converter efficiency
 SBC_W = 15.0              # Jetson Orin Nano 15 W mode (upper)
 
 
-def standing_heat(mass, link=LINK):
+def standing_heat(mass, link=LINK, flex=STANCE_FLEX, assist=0.0):
     """Heat (W) while standing on two legs, holding the stance. Every hold is electrical power to heat.
     Returns (torso W, limb W, total input W). Torso: SBC, converter loss, Dynamixel standby of the 4 shoulder
     and 6 hip servos (pelvis counted as torso), STS idle of the 30 hand-pack servos, hip pitch hold.
     Limbs: knee and ankle holds, standby of knee servos and ankle/arm STS idle."""
     mx, c018 = SRV["MX-64AT"], SRV["ST-3215-C018"]
-    knee_i = hold_current(knee_torque(mass, STANCE_FLEX, 2, link), mx)
+    knee_i = hold_current(max(0.01, knee_torque(mass, flex, 2, link) - assist), mx)
     upper = mass - 2 * LEG_BELOW_HIP_ROLL * (link / LINK) ** 3
     hip_i = hold_current(upper * 0.5 * COM_OFFSET_CM, mx)
     ank_i = hold_current((mass - 0.06) * 0.5 * COM_OFFSET_CM, c018)
@@ -417,8 +476,8 @@ def standing_heat(mass, link=LINK):
     return SBC_W + torso_servo + conv_loss, limb_servo, load + conv_loss
 
 
-def pcm_rows(mass, pcm_g=(129, 429), link=LINK):
-    torso_w, limb_w, total_w = standing_heat(mass, link)
+def pcm_rows(mass, pcm_g=(129, 429), link=LINK, flex=STANCE_FLEX, assist=0.0):
+    torso_w, limb_w, total_w = standing_heat(mass, link, flex, assist)
     rows = []
     for g in pcm_g:
         t_min = g / 1000 * PCM_LATENT / torso_w / 60
@@ -428,8 +487,8 @@ def pcm_rows(mass, pcm_g=(129, 429), link=LINK):
     return rows, need_30
 
 
-def runtime_min(mass, wh=72.0, usable=0.9, link=LINK):
-    return wh * usable / standing_heat(mass, link)[2] * 60
+def runtime_min(mass, wh=72.0, usable=0.9, link=LINK, flex=STANCE_FLEX, assist=0.0):
+    return wh * usable / standing_heat(mass, link, flex, assist)[2] * 60
 
 
 # ---------------- Phase 5: size variants ----------------
@@ -451,21 +510,43 @@ def pin_stress(od, idd, hole, force_n, span):
     return force_n * span / 4 * r / inertia
 
 
+def drum_radius_mm(name):
+    """Knee spring drum radius: 0.4 x bar depth of the variant (cad/unit1_master.scad bone_depth)."""
+    import variants as Vr
+    v = Vr.VARIANTS[name]
+    return 0.4 * 22.0 * v["s"] * (1 + (v["wall_k"] - 1) / 2)
+
+
+# MX-106T contingency (Craig t331u: only if the one-leg knee still fails stall at M, L or HD with the stance fix and spring).
+# Figures as given by Craig: 8.4 N*m at 12 V = 85.65 kg*cm, 40.2 x 65.1 x 46 mm, 153 g, $589.90 vs $369.90 (ROBOTIS shop).
+MX106 = dict(stall=8.4 * 10.19716, mass_g=153, dims=(40.2, 65.1, 46.0), price=589.90, mx64_price=369.90)
+
+
 def variant_rows(name, mass_lo, mass_hi):
-    """Leg, pin, PCM and runtime checks for one size variant (sim/variants.py)."""
+    """Leg, pin, PCM and runtime checks for one size variant (sim/variants.py), at the variant's stance flexion
+    and with its knee spring assist."""
     import variants as Vr
     v = Vr.VARIANTS[name]
     s, k = v["s"], v["wall_k"]
     link = LINK * s
     mx = SRV["MX-64AT"]
-    out = dict(name=name, link=link, lo=mass_lo, hi=mass_hi)
+    flex = stance_flex_for(mass_hi, link)
+    spring = knee_spring(drum_radius_mm(name), flex)
+    asst = spring["assist"]
+    out = dict(name=name, link=link, m_lo=mass_lo, m_hi=mass_hi, flex=flex, spring=spring)
     for tag, m in (("lo", mass_lo), ("hi", mass_hi)):
-        rows = {(r["stance"], r["joint"].split(" (")[0]): r for r in leg_rows(m, link)}
+        rows = {(r["stance"], r["joint"].split(" (")[0]): r for r in leg_rows(m, link, flex, asst)}
+        raw = {st: knee_torque(m, flex, st, link) for st in (1, 2)}
         out[tag] = dict(
             knee2=rows[(2, "Knee")], knee1=rows[(1, "Knee")], hiproll=rows[(1, "Hip roll")],
-            hippitch=rows[(1, "Hip pitch")], ankle1=rows[(1, "Ankle pitch")],
+            hippitch=rows[(1, "Hip pitch")], ankle1=rows[(1, "Ankle pitch")], raw=raw,
+            knee1_nospring_stall=mx["stall"] / raw[1], knee2_nospring_cont=mx["cont"] / raw[2],
             flex_cont=max_flex_for(m, 2, mx["cont"], link),
-            pcm=pcm_rows(m, (429,), link), runtime=runtime_min(m, link=link))
+            pcm=pcm_rows(m, (429,), link, flex, asst), runtime=runtime_min(m, link=link, flex=flex, assist=asst),
+            xl_margin=SRV["XL430-W250-T"]["stall"] / raw[2])
+        t1 = rows[(1, "Knee")]["torque"]
+        out[tag]["mx106_needed"] = rows[(1, "Knee")]["stall_margin"] < 1.5
+        out[tag]["mx106_margin"] = MX106["stall"] / t1
     span = 23.0 * s + 4.0 * s * k
     force = PIN_LOAD_FACTOR * mass_hi * G
     out["pin_mpa"] = pin_stress(v["pin"][0], v["pin"][1], PIN_XHOLE, force, span)

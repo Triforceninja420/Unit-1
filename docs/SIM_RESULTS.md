@@ -2,44 +2,55 @@
 
 Planar estimates from the CAD constants (`cad/*.scad`), the mass budget (`sim/budget.py`, mirrors `SYSTEMS_SPEC.md` section 12) and the stated assumptions. Nothing here is a measurement. Base size: 110 mm links, H 450–600 mm.
 
-Skin-on total mass used for the leg checks (Craig-decided, t320u): **7.17–8.79 kg** (limit 15 kg, a stress case below).
+Skin-on total mass used for the leg checks (Craig-decided, t320u): **7.25–8.95 kg** (limit 15 kg, a stress case below).
 
-Assumptions: CoM held within 10 mm of the ankle and hip axes by the PD trim; hip joints 100 mm apart; knee at the stance IK target (flexion 48.5°); continuous torque = ROBOTIS America's 20 %-of-stall estimate (Dynamixel) or Feetech rated torque; hold duty by the RMS-torque rule, duty ≤ (continuous / hold)²; converter efficiency 90 %; SBC 15 W.
+Assumptions: CoM held within 10 mm of the ankle and hip axes by the PD trim; hip joints 100 mm apart; knee at the stance IK target (-15, -212) mm = flexion 29.95° (Craig-approved t331u; was (-15, -200) mm = 48.5°); continuous torque = ROBOTIS America's 20 %-of-stall estimate (Dynamixel) or Feetech rated torque; hold duty by the RMS-torque rule, duty ≤ (continuous / hold)²; converter efficiency 90 %; SBC 15 W.
 
-## 1. Knee (MX-64AT) and its continuous thermal duty
+## 1. Knee (MX-64AT): straighter stance, passive spring assist, continuous thermal duty
 
-| Total mass | Stance | Knee torque (kg·cm) | Commit-C model | Margin vs stall 61.2 | vs continuous 12.2 | Allowed hold duty | Max flexion for continuous hold | Hold current | XL430 vs stall |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 7.17 kg | two legs | 15.5 | 14.8 | 3.95× | 0.79× | 62.5 % | 37.9° | 1.04 A | 0.99× |
-| 7.17 kg | one leg | 31.7 | 29.5 | 1.93× | 0.39× | 14.9 % | 18.2° | 2.12 A | 0.48× |
-| 8.79 kg | two legs | 19.1 | 18.4 | 3.20× | 0.64× | 40.9 % | 30.4° | 1.28 A | 0.80× |
-| 8.79 kg | one leg | 39.0 | 36.8 | 1.57× | 0.31× | 9.8 % | 14.8° | 2.61 A | 0.39× |
-| 15.00 kg | two legs | 33.2 | 32.5 | 1.84× | 0.37× | 13.6 % | 17.4° | 2.22 A | 0.46× |
-| 15.00 kg | one leg | 67.1 | 64.9 | 0.91× | 0.18× | 3.3 % | 8.6° | 4.50 A | 0.23× |
+**Passive spring assist (design element, Craig-approved t331u; `cad/knee_assist.scad`):** extension spring in series with a cord over a drum of radius 8.8 mm on the knee pin (constant moment arm; no over-centre). Sized to carry 25 % of the continuous rating at the stance flexion: 3.06 kg·cm = 34.1 N at the cord; assumed spring rate 0.2 N/mm, preload 33.2 N at a straight knee; torque 2.98 kg·cm at 0°, 3.35 kg·cm at 135° (37.3 N, spring stretch 20.7 mm). It also loads the servo in flexed holds by that amount (flagged for review).
 
-- **Thermal duty result: FAIL for a continuous stand.** On two legs at the stance target the knee hold is 0.64–0.79× of the continuous figure, so the RMS rule allows the hold for 41–63 % of the time, not 100 %. A 20–30 min standing scene at this posture exceeds the knee's continuous rating (open-air rating; skin-on is worse by an unquantified amount).
-- **Within stall: PASS** (3.20–3.95× on two legs, 1.57–1.93× on one).
-- **Posture fix (PROPOSED, not applied — the stance target is locked):** a straighter stance holds the knee within its continuous figure on two legs at knee flexion ≤ 30.4° (high mass) / ≤ 37.9° (low mass), against 48.5° now. Alternatives: a knee gear reduction, or a second MX-64 per knee.
-- The commit-C model under-counts the knee torque (column 4); the corrected free-body model is used throughout.
+| Total mass | Stance | Flexion | Free-body torque (kg·cm) | Spring assist | Servo torque (kg·cm) | Margin vs stall 61.2 | vs continuous 12.2 | Allowed hold duty | Hold current | XL430 vs stall (no spring) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 7.25 kg | two legs | 29.9° | 9.9 | 3.06 | 6.8 | 9.00× | 1.80× | 100.0 % | 0.46 A | 1.55× |
+| 7.25 kg | one leg | 29.9° | 20.2 | 3.06 | 17.1 | 3.58× | 0.72× | 51.2 % | 1.15 A | 0.76× |
+| 8.95 kg | two legs | 29.9° | 12.3 | 3.06 | 9.2 | 6.65× | 1.33× | 100.0 % | 0.62 A | 1.25× |
+| 8.95 kg | one leg | 29.9° | 25.0 | 3.06 | 21.9 | 2.79× | 0.56× | 31.2 % | 1.47 A | 0.61× |
+| 15.00 kg | two legs | 29.9° | 20.9 | 3.06 | 17.8 | 3.44× | 0.69× | 47.3 % | 1.19 A | 0.73× |
+| 15.00 kg | one leg | 29.9° | 42.2 | 3.06 | 39.1 | 1.56× | 0.31× | 9.8 % | 2.62 A | 0.36× |
+
+Before the fix (old stance 48.5°, no spring), at the same masses, for comparison:
+
+| Total mass | Stance | Free-body torque (kg·cm) | Margin vs stall | vs continuous | Allowed hold duty |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 7.25 kg | two legs | 15.7 | 3.90× | 0.78× | 61.0 % |
+| 7.25 kg | one leg | 32.1 | 1.91× | 0.38× | 14.6 % |
+| 8.95 kg | two legs | 19.5 | 3.14× | 0.63× | 39.4 % |
+| 8.95 kg | one leg | 39.7 | 1.54× | 0.31× | 9.5 % |
+
+- **Thermal duty result: PASS for a continuous two-leg stand at the new stance.** Servo hold is 1.33–1.80× of the continuous figure (≥ 1× means the hold can run indefinitely by the RMS rule). Without the spring the margin is 1.00–1.24×. This is an open-air rating; skin-on is worse by an unquantified amount (flagged).
+- **One leg, within stall: PASS** (2.79–3.58× against the 1.5× criterion; 2.45–3.03× without the spring). One leg is not a continuous hold (0.56–0.72× of continuous, duty 31–51 %).
+- The straighter stance is the fix that works; the spring is margin. The knee flexion for a continuous hold without the spring is 29.8° (high mass) / 37.4° (low mass) at the base size.
+- The commit-C model under-counts the knee torque; the corrected free-body model is used throughout.
 
 ## 2. Other leg joints (Craig: flag any non-knee leg servo that falls short)
 
 | Total mass | Stance | Joint | Torque (kg·cm) | Margin vs stall | vs continuous | Allowed hold duty | Stall ≥ 1.5× | Continuous ≥ 1× |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 7.17 kg | two legs | Hip pitch (MX-64AT), CoM 10 mm off the hip axis | 2.94 | 20.83× | 4.17× | 100.0 % | PASS | PASS |
-| 7.17 kg | two legs | Ankle pitch (C018), CoM 10 mm off the ankle axis | 3.55 | 8.44× | 2.81× | 100.0 % | PASS | PASS |
-| 7.17 kg | two legs | Ankle roll (C018), CoM 10 mm off the ankle axis | 3.55 | 8.44× | 2.81× | 100.0 % | PASS | PASS |
-| 7.17 kg | one leg | Hip pitch (MX-64AT), CoM 10 mm off the hip axis | 5.87 | 10.41× | 2.08× | 100.0 % | PASS | PASS |
-| 7.17 kg | one leg | Ankle pitch (C018), CoM 10 mm off the ankle axis | 7.11 | 4.22× | 1.41× | 100.0 % | PASS | PASS |
-| 7.17 kg | one leg | Ankle roll (C018), CoM 10 mm off the ankle axis | 7.11 | 4.22× | 1.41× | 100.0 % | PASS | PASS |
-| 7.17 kg | one leg | Hip roll (MX-64AT), pelvis level, upper-body CoM at midline | 29.37 | 2.08× | 0.42× | 17.4 % | PASS | FAIL |
-| 8.79 kg | two legs | Hip pitch (MX-64AT), CoM 10 mm off the hip axis | 3.75 | 16.32× | 3.27× | 100.0 % | PASS | PASS |
-| 8.79 kg | two legs | Ankle pitch (C018), CoM 10 mm off the ankle axis | 4.36 | 6.87× | 2.29× | 100.0 % | PASS | PASS |
-| 8.79 kg | two legs | Ankle roll (C018), CoM 10 mm off the ankle axis | 4.36 | 6.87× | 2.29× | 100.0 % | PASS | PASS |
-| 8.79 kg | one leg | Hip pitch (MX-64AT), CoM 10 mm off the hip axis | 7.50 | 8.16× | 1.63× | 100.0 % | PASS | PASS |
-| 8.79 kg | one leg | Ankle pitch (C018), CoM 10 mm off the ankle axis | 8.73 | 3.44× | 1.15× | 100.0 % | PASS | PASS |
-| 8.79 kg | one leg | Ankle roll (C018), CoM 10 mm off the ankle axis | 8.73 | 3.44× | 1.15× | 100.0 % | PASS | PASS |
-| 8.79 kg | one leg | Hip roll (MX-64AT), pelvis level, upper-body CoM at midline | 37.48 | 1.63× | 0.33× | 10.7 % | PASS | FAIL |
+| 7.25 kg | two legs | Hip pitch (MX-64AT), CoM 10 mm off the hip axis | 2.98 | 20.52× | 4.11× | 100.0 % | PASS | PASS |
+| 7.25 kg | two legs | Ankle pitch (C018), CoM 10 mm off the ankle axis | 3.60 | 8.34× | 2.78× | 100.0 % | PASS | PASS |
+| 7.25 kg | two legs | Ankle roll (C018), CoM 10 mm off the ankle axis | 3.60 | 8.34× | 2.78× | 100.0 % | PASS | PASS |
+| 7.25 kg | one leg | Hip pitch (MX-64AT), CoM 10 mm off the hip axis | 5.96 | 10.26× | 2.05× | 100.0 % | PASS | PASS |
+| 7.25 kg | one leg | Ankle pitch (C018), CoM 10 mm off the ankle axis | 7.19 | 4.17× | 1.39× | 100.0 % | PASS | PASS |
+| 7.25 kg | one leg | Ankle roll (C018), CoM 10 mm off the ankle axis | 7.19 | 4.17× | 1.39× | 100.0 % | PASS | PASS |
+| 7.25 kg | one leg | Hip roll (MX-64AT), pelvis level, upper-body CoM at midline | 29.81 | 2.05× | 0.41× | 16.9 % | PASS | FAIL |
+| 8.95 kg | two legs | Hip pitch (MX-64AT), CoM 10 mm off the hip axis | 3.83 | 15.98× | 3.20× | 100.0 % | PASS | PASS |
+| 8.95 kg | two legs | Ankle pitch (C018), CoM 10 mm off the ankle axis | 4.45 | 6.75× | 2.25× | 100.0 % | PASS | PASS |
+| 8.95 kg | two legs | Ankle roll (C018), CoM 10 mm off the ankle axis | 4.45 | 6.75× | 2.25× | 100.0 % | PASS | PASS |
+| 8.95 kg | one leg | Hip pitch (MX-64AT), CoM 10 mm off the hip axis | 7.66 | 7.99× | 1.60× | 100.0 % | PASS | PASS |
+| 8.95 kg | one leg | Ankle pitch (C018), CoM 10 mm off the ankle axis | 8.89 | 3.37× | 1.12× | 100.0 % | PASS | PASS |
+| 8.95 kg | one leg | Ankle roll (C018), CoM 10 mm off the ankle axis | 8.89 | 3.37× | 1.12× | 100.0 % | PASS | PASS |
+| 8.95 kg | one leg | Hip roll (MX-64AT), pelvis level, upper-body CoM at midline | 38.29 | 1.60× | 0.32× | 10.2 % | PASS | FAIL |
 
 - **Flag: hip roll (MX-64AT) in single support** holds the level pelvis only within stall; it is below its continuous figure, so single-leg holds are short-duty. This is a lateral-lean bound with the upper-body CoM at the pelvis midline; shifting the CoM over the stance foot lowers it.
 - **Flag: ankle (C018) in single support** at a 10 mm CoM offset: continuous margin is thin at the high mass (see table). Hip pitch passes everywhere.
@@ -48,10 +59,10 @@ Assumptions: CoM held within 10 mm of the ankle and hip axes by the PD trim; hip
 
 | Total mass | Torso heat (W) | Limb heat (W) | Battery draw (W) | PCM 129 g lasts | PCM 429 g lasts | PCM needed for 30 min | Runtime on 72 Wh (90 % usable) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 7.17 kg | 41.4 | 43.4 | 84.7 | 10.9 min | 36.3 min | 355 g | 45.9 min |
-| 8.79 kg | 43.9 | 52.8 | 96.6 | 10.3 min | 34.2 min | 376 g | 40.2 min |
+| 7.25 kg | 39.9 | 29.6 | 69.5 | 11.3 min | 37.6 min | 342 g | 55.9 min |
+| 8.95 kg | 42.3 | 37.1 | 79.4 | 10.7 min | 35.5 min | 362 g | 49.0 min |
 
-- **PCM result:** 129 g lasts about 10–11 min (FAIL for a 20–30 min scene); 429 g lasts 34–36 min (PASS). **PROPOSED:** fix the PCM brick at 429 g (≥ 376 g needed); the mass budget now carries 429 g at both ends.
+- **PCM result:** 129 g lasts 10.7–11.3 min (FAIL for a 20–30 min scene); 429 g lasts 35.5–37.6 min (PASS). **Craig-approved (t331u):** PCM brick fixed at 429 g (≥ 362 g needed); the mass budget carries 429 g at both ends.
 - Torso heat = SBC, converter loss, standby of the shoulder and hip Dynamixels, hip pitch holds, hand-pack idle. Limb heat (knee and ankle holds) stays in the limbs under the skin; no skin thermal conductivity is sourced, so limb temperature is not computed (**TBD**).
 - The PCM melt window (34.5–38.5 °C) is below the 41 °C skin cap.
 
@@ -86,7 +97,20 @@ Criterion: loop-length error over the ROM ≤ 0.5 mm (assumed take-up a closed l
 | Big toe MTP | 45 | 9.22 | 1.98 | 3.32 | 0.67 | 30° | FAIL |
 | Lesser toe MTP | 40 | 4.51 | 1.59 | 2.92 | 0.67 | 30° | FAIL |
 
-- **Finding (FAIL, all 8 joints):** the flexor and extensor lines do not change length by equal and opposite amounts, so a rigid closed loop on one spool goes slack or over-tight by up to the error shown. **PROPOSED fix:** a spring take-up (tensioner) in each loop sized for the largest error, or split flexor/extensor spools. The CAD channel geometry is unchanged.
+- **Finding (FAIL, all 8 joints, as drawn):** the flexor and extensor lines do not change length by equal and opposite amounts, so a rigid closed loop on one spool goes slack or over-tight by up to the error shown. **Fix (Craig-approved t331u): a take-up spring in every loop** (`cad/tendon_takeup.scad`, one per loop, 40 loops: 15 per hand, 5 per foot). The CAD channel geometry is unchanged.
+
+Take-up spring check: carrier stroke 16 mm, assumed spring rate 0.1 N/mm, preload 2.0 N at mid-stroke; criterion: own-loop error peak-to-peak ≤ stroke and tension swing about the mean (rate × error / 2) ≤ 50 % of the preload.
+
+| Joint | Loop error max (mm) | Peak-to-peak (mm) | Tension swing (N) | Result with take-up |
+| :--- | :--- | :--- | :--- | :--- |
+| Finger MCP | 13.79 | 13.79 | ±0.69 | PASS |
+| Finger PIP | 14.06 | 14.06 | ±0.70 | PASS |
+| Finger DIP | 11.06 | 11.06 | ±0.55 | PASS |
+| Thumb CMC | 2.13 | 2.13 | ±0.11 | PASS |
+| Thumb MCP | 7.66 | 7.66 | ±0.38 | PASS |
+| Thumb IP | 12.17 | 12.17 | ±0.61 | PASS |
+| Big toe MTP | 9.22 | 9.22 | ±0.46 | PASS |
+| Lesser toe MTP | 4.51 | 4.51 | ±0.23 | PASS |
 
 | Distal loop | Passes through | Spool-equivalent travel (mm) | Loop error (mm) | Distal motion if uncompensated (deg) | Result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -97,7 +121,7 @@ Criterion: loop-length error over the ROM ≤ 0.5 mm (assumed take-up a closed l
 | Thumb IP | CMC | 0.76 | 2.13 | 14.5 | FAIL |
 | Thumb IP | MCP | 0.57 | 7.66 | 10.8 | FAIL |
 
-- **Coupling (elbow, wrist and ankle sheaths below; finger chains above):** a proximal joint drags the distal loops through it; firmware must compensate the spool by the proximal angle.
+- **Coupling (finger chains):** a proximal joint drags the distal loops through it; firmware compensates the spool by the proximal angle (`firmware/NOTES.md`). The take-up springs above cover only each loop's own error.
 
 | Joint the sheath crosses | ROM (deg) | Lost motion, free sheath (mm) | Guided-sheath shift (mm) | Limit (mm) | Result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -107,50 +131,59 @@ Criterion: loop-length error over the ROM ≤ 0.5 mm (assumed take-up a closed l
 | Ankle dorsiflexion | 20 | 0.070 | 2.79 | 0.377 | PASS |
 | Torso to palm, total bend (shoulder pitch 180, elbow 150, wrist 80) | 410 | 1.431 | — | 0.377 | FAIL |
 
-- Criterion: lost motion ≤ 10 % of the smallest finger line travel (DIP). **Elbow and the whole torso-to-palm path FAIL**; wrist and ankle PASS. PROPOSED: compensate elbow angle in firmware, or a smaller sheath clearance (sheath 1.0 mm ID over 0.8 mm line).
+- Criterion: lost motion ≤ 10 % of the smallest finger line travel (DIP). **Elbow and the whole torso-to-palm path FAIL uncompensated**; wrist and ankle PASS.
+- **Firmware compensation (Craig-approved t331u; `firmware/NOTES.md`):** the sheath gap is 0.2 mm (1.0 mm ID over a 0.8 mm line), so each radian of sheath bend moves the line 0.2 mm relative to the sheath. The spool command adds 0.00349 mm per degree of elbow angle (0.524 mm at 150°); for the whole path, the same term on shoulder pitch + elbow + wrist (1.431 mm at 410°). Residual from the 4096-count elbow encoder resolution: 0.00031 mm. Not modelled: sheath friction and hysteresis (flagged).
 
-## 6. Summary
+## 6. Summary (base size)
 
 | Check | Result |
 | :--- | :--- |
-| Knee within stall, skin-on estimate | PASS |
-| Knee continuous thermal duty, 20–30 min stand at the stance target | **FAIL** (PROPOSED: straighter stance, gear reduction or doubled servo) |
+| Knee within stall, one leg, at the new stance with spring | PASS |
+| Knee continuous thermal duty, 20–30 min two-leg stand at the new stance (29.95°) | PASS (open-air rating; skin-on unquantified) |
 | Hip pitch | PASS |
-| Hip roll, single support | within stall; below continuous (short duty) — flag |
-| Ankle C018, single support at 10 mm CoM offset | within stall; continuous thin at high mass — flag |
+| Hip roll, single support | within stall; below continuous (short duty) — flagged |
+| Ankle C018, single support at 10 mm CoM offset | within stall; continuous thin at high mass — flagged |
 | PCM 429 g, 30 min standing | PASS (129 g FAIL) |
 | Segment clearance, toes and fingers | PASS (8 of 8) |
-| Tendon closed loops | **FAIL** (8 of 8; PROPOSED take-up spring) |
-| Elbow sheath lost motion | **FAIL** (PROPOSED firmware compensation) |
+| Tendon closed loops as drawn | FAIL (8 of 8); PASS with the take-up spring (8 of 8) |
+| Elbow sheath lost motion | FAIL uncompensated; firmware compensation specified, residual from encoder resolution only |
 
-## 7. Size variants S / M / L / Heavy-Duty (Phase 5)
+## 7. Size variants S / M / L / Heavy-Duty (Phase 5, re-run with the knee fix)
 
-Same models as sections 1–3, run per variant with its link length (110 mm × s), its skin-on mass with the paired skin class (`sim/variants.py`, `SCALE.md` Size variants), leg mass scaled by s³ and the shank mass held at the base value (conservative for the knee). Stance knee flexion is the same in every variant (the stance target scales with the links). Knee pin: 3 × body weight (high mass) on one pin, span = clevis slot + one arm, stress at the 2.4 mm cross-hole against 234 MPa yield.
+Same models as sections 1–3, run per variant with its link length (110 mm × s), its skin-on mass with the paired skin class (`sim/variants.py`, `SCALE.md` Size variants), leg mass scaled by s³ and the shank mass held at the base value (conservative for the knee). **Stance (Craig-approved t331u):** the knee flexion is the lower of 30° and the two-leg continuous-hold limit at the high mass (floored to 0.5°), with a passive spring assist of 25 % of the continuous rating at that flexion (drum radius 0.4 × bar depth). Knee pin: 3 × body weight (high mass) on one pin, span = clevis slot + one arm, stress at the 2.4 mm cross-hole against 234 MPa yield.
 
-| Variant | Mass (kg) | Knee, two legs (kg·cm) | vs stall | vs continuous | Hold duty | Flexion for continuous hold | Knee, one leg vs stall | Hip pitch, one leg vs stall | Hip roll, one leg vs stall / continuous | Ankle C018, one leg vs stall / continuous |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 7.20 | 15.5 | 3.93× | 0.79× | 62.0 % | 37.7° | 1.92× PASS | 10.36× | 2.07× / 0.41× PASS | 4.20× / 1.40× |
-| S | 8.47 | 18.4 | 3.32× | 0.66× | 44.1 % | 31.6° | 1.63× PASS | 8.52× | 1.70× / 0.34× PASS | 3.57× / 1.19× |
-| M | 7.91 | 19.7 | 3.10× | 0.62× | 38.4 % | 29.5° | 1.52× PASS | 10.29× | 1.79× / 0.36× PASS | 3.82× / 1.27× |
-| M | 9.34 | 23.4 | 2.61× | 0.52× | 27.2 % | 24.7° | 1.28× FAIL | 8.30× | 1.44× / 0.29× FAIL | 3.23× / 1.08× |
-| L | 8.74 | 24.7 | 2.47× | 0.49× | 24.5 % | 23.4° | 1.21× FAIL | 10.36× | 1.59× / 0.32× PASS | 3.46× / 1.15× |
-| L | 10.35 | 29.5 | 2.08× | 0.42× | 17.2 % | 19.6° | 1.02× FAIL | 8.15× | 1.25× / 0.25× FAIL | 2.92× / 0.97× |
-| HD | 9.77 | 27.8 | 2.20× | 0.44× | 19.4 % | 20.8° | 1.08× FAIL | 8.82× | 1.36× / 0.27× FAIL | 3.09× / 1.03× |
-| HD | 11.59 | 33.1 | 1.85× | 0.37× | 13.6 % | 17.4° | 0.91× FAIL | 6.99× | 1.07× / 0.22× FAIL | 2.60× / 0.87× |
+| Variant | Stance flexion | Stance target (x, y) mm | Spring drum r (mm) | Cord force at stance (N) | Spring torque at 0° / 135° (kg·cm) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| S | 30.0° | (-15.0, -212.0) | 8.8 | 34.1 | 2.98 / 3.35 |
+| M | 24.0° | (-17.2, -246.9) | 10.1 | 29.7 | 2.97 / 3.46 |
+| L | 19.0° | (-19.5, -281.4) | 11.4 | 26.2 | 2.97 / 3.60 |
+| HD | 17.0° | (-19.5, -282.2) | 14.3 | 21.0 | 2.94 / 3.92 |
+
+| Variant | Mass (kg) | Knee, two legs, servo (kg·cm) | vs stall | vs continuous | Hold duty | Knee, one leg vs stall (no spring) | Hip pitch, one leg vs stall | Hip roll, one leg vs stall / continuous | Ankle C018, one leg vs stall / continuous |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| S | 7.25 | 6.8 | 8.98× | 1.80× | 100.0 % | 3.57× PASS (3.03×) | 10.26× | 2.05× / 0.41× PASS | 4.17× / 1.39× |
+| S | 8.60 | 8.7 | 7.01× | 1.40× | 100.0 % | 2.92× PASS (2.54×) | 8.37× | 1.67× / 0.33× PASS | 3.51× / 1.17× |
+| M | 7.97 | 7.0 | 8.73× | 1.75× | 100.0 % | 3.50× PASS (2.98×) | 10.18× | 1.77× / 0.35× PASS | 3.79× / 1.26× |
+| M | 9.48 | 9.0 | 6.80× | 1.36× | 100.0 % | 2.85× PASS (2.50×) | 8.14× | 1.42× / 0.28× FAIL | 3.18× / 1.06× |
+| L | 8.81 | 7.0 | 8.79× | 1.76× | 100.0 % | 3.53× PASS (3.00×) | 10.25× | 1.58× / 0.32× PASS | 3.43× / 1.14× |
+| L | 10.51 | 9.0 | 6.83× | 1.37× | 100.0 % | 2.86× PASS (2.51×) | 7.98× | 1.23× / 0.25× FAIL | 2.87× / 0.96× |
+| HD | 9.84 | 7.0 | 8.74× | 1.75× | 100.0 % | 3.52× PASS (2.99×) | 8.74× | 1.34× / 0.27× FAIL | 3.07× / 1.02× |
+| HD | 11.75 | 9.0 | 6.78× | 1.36× | 100.0 % | 2.85× PASS (2.50×) | 6.86× | 1.06× / 0.21× FAIL | 2.57× / 0.86× |
 
 | Variant | Knee pin | Pin load (N) | Span (mm) | Stress (MPa) | Margin vs yield | Torso heat (W) | Limb heat (W) | PCM 429 g lasts | PCM needed, 30 min | Runtime, 72 Wh |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 7.938 / 4.636 mm | 249 | 27.00 | 71.0 | 3.29× | 41.4–43.4 | 43.5–50.9 | 34.6–36.2 min | 355–372 g | 41.2–45.8 min |
-| M | 7.938 / 4.636 mm | 275 | 31.05 | 90.0 | 2.60× | 42.4–44.7 | 51.8–60.9 | 33.6–35.4 min | 363–383 g | 36.8–41.3 min |
-| L | 7.938 / 4.636 mm | 304 | 35.10 | 112.8 | 2.07× | 43.4–46.1 | 61.7–72.8 | 32.6–34.6 min | 372–395 g | 32.7–37.0 min |
-| HD | 9.525 / 6.223 mm | 341 | 37.70 | 73.8 | 3.17× | 45.1–48.2 | 68.8–81.3 | 31.2–33.3 min | 387–413 g | 30.0–34.1 min |
+| S | 7.938 / 4.636 mm | 253 | 27.00 | 72.1 | 3.24× | 39.9–41.8 | 29.6–35.6 | 35.9–37.6 min | 342–358 g | 50.2–55.9 min |
+| M | 7.938 / 4.636 mm | 279 | 31.05 | 91.4 | 2.56× | 40.2–42.2 | 31.5–37.9 | 35.5–37.4 min | 344–362 g | 48.5–54.3 min |
+| L | 7.938 / 4.636 mm | 309 | 35.10 | 114.5 | 2.04× | 40.3–42.6 | 33.2–40.1 | 35.2–37.2 min | 346–365 g | 47.0–52.9 min |
+| HD | 9.525 / 6.223 mm | 346 | 37.70 | 74.8 | 3.13× | 41.5–44.0 | 35.5–42.9 | 34.1–36.2 min | 356–377 g | 44.7–50.5 min |
 
 Criteria as in sections 1–2: stall margin ≥ 1.5×, continuous ≥ 1× for an unlimited hold, PCM ≥ 30 min, pin margin > 1 at the 3 × load.
 
-- **Knee, one leg, within stall (≥ 1.5×):** FAIL at the high mass in M, L, HD; S 1.63×, M 1.28×, L 1.02×, HD 0.91×. **PROPOSED — needs Craig sign-off:** a second MX-64AT per knee (or a knee gear reduction) for L and Heavy-Duty; M with the same option held open.
-- **Knee continuous stand: FAIL in all four** (two-leg hold S 0.66–0.79×, M 0.52–0.62×, L 0.42–0.49×, HD 0.37–0.44×). The straighter-stance fix shrinks with size: flexion for a continuous hold S 31.6–37.7°, M 24.7–29.5°, L 19.6–23.4°, HD 17.4–20.8° vs 48.5°.
-- **Hip roll, one leg:** within stall but under 1.5× for M 1.44×, L 1.25×, HD 1.07× at the high mass — flag; short-duty single-leg holds.
-- **Ankle C018, one leg:** below its continuous rating at the high mass for L 0.97×, HD 0.87× — flag.
-- **Knee pin: PASS in all four** (S 3.29×, M 2.60×, L 2.07×, HD 3.17×); L has the least margin with the 5/16 in pin.
-- **PCM 429 g: PASS in all four** (≥ 30 min); runtime on the 72 Wh pack falls to 30.0 min at Heavy-Duty, high mass.
+- **Knee, one leg, within stall (≥ 1.5×): PASS in all four** at the high mass with the stance fix and spring: S 2.92×, M 2.85×, L 2.86×, HD 2.85×; without the spring S 2.54×, M 2.50×, L 2.51×, HD 2.50×.
+- **MX-106T contingency (Craig t331u): not triggered.** The stance fix alone already clears 1.5× at M, L and Heavy-Duty. For reference the MX-106T (8.4 N·m = 85.7 kg·cm at 12 V, 40.2 × 65.1 × 46.0 mm, 153 g, $589.90 vs $369.90; figures supplied by Craig) would give S 4.08×, M 3.99×, L 4.01×, HD 3.99× one-leg stall margin. The MX-64AT stays in all four; no gear reduction or second MX-64.
+- **Knee continuous stand: PASS in all four** (two-leg hold vs continuous, high–low mass: S 1.40–1.80×, M 1.36–1.75×, L 1.37–1.76×, HD 1.36–1.75×). The flexion that would be needed without the spring: S 31.1°, M 24.3°, L 19.3°, HD 17.2°.
+- **Hip roll, one leg:** within stall but under 1.5× for M 1.42×, L 1.23×, HD 1.06× at the high mass — flagged; short-duty single-leg holds (Craig-approved).
+- **Ankle C018, one leg:** below its continuous rating at the high mass for L 0.96×, HD 0.86× — flagged (Craig-approved short-duty holds).
+- **Knee pin: PASS in all four** (S 3.24×, M 2.56×, L 2.04×, HD 3.13×); L has the least margin with the 5/16 in pin.
+- **PCM 429 g: PASS in all four** (≥ 30 min); runtime on the 72 Wh pack is 44.7–55.9 min across the four (straighter stance lowers the knee current).
 - Limb heat goes into the skin; no skin thermal conductivity is sourced, so limb surface temperature stays **TBD** in every variant.

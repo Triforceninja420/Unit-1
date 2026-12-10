@@ -10,14 +10,14 @@ This tree builds **one** robot. Firmware, CAD numbers, and the README table must
 | :--- | :--- |
 | Class | 1/3–1/4 scale articulated endoskeleton |
 | Height | 450–600 mm |
-| Mass limit | **≤ 15 kg (about 33.1 lb)**. Craig, 2026-12-09, t320u (was 3.5 kg set earlier the same day, t310u; before that 1.2–1.8 kg). A cap, not an estimate. Frame and servos alone are estimated at 4.45–4.90 kg; the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is 7.17–8.79 kg, which leaves 6.21–7.83 kg of headroom (see Mass and `SYSTEMS_SPEC.md`) |
+| Mass limit | **≤ 15 kg (about 33.1 lb)**. Craig, 2026-12-09, t320u (was 3.5 kg set earlier the same day, t310u; before that 1.2–1.8 kg). A cap, not an estimate. Frame and servos alone are estimated at 4.48–4.93 kg; the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is 7.25–8.95 kg, which leaves 6.05–7.75 kg of headroom (see Mass and `SYSTEMS_SPEC.md`) |
 | Leg links | L1 = L2 = 110 mm (`EndoskeletonConfig`) |
-| Stance IK target | x = −15 mm, y = −200 mm |
+| Stance IK target | x = −15 mm, y = −212 mm (knee flexion 29.95°; was y = −200 mm, 48.5°; Craig-approved t331u, straighter stance for the knee duty, `SIM_RESULTS.md`) |
 | DoF this loop | **66** frame DoF = 12 legs + 10 toes + 30 fingers + 14 arms (7 per arm, locked 2026-12-09); head yaw makes 67. Arithmetic below |
 | Extremities | 5 articulated toes per foot (big toe + 4); thumb + 4 fingers per hand. Fingers MCP/PIP/DIP, thumb CMC/MCP/IP. One actuator per joint. Toes and fingers tendon-driven; extremity servo Feetech STS3032; hips, shoulders and knees are DYNAMIXEL (below). Finger servos sit in a torso pack and drive through Bowden sheaths |
 | Servo rails | Two (Craig-decided, t319u), each fused, each downstream of the hardware kill switch, which cuts all power independent of firmware and all three controller lines (`SYSTEMS_SPEC.md` section 8): 12 V class (DYNAMIXEL MX-64 and XL430 on hips, shoulders and knees; ST-3215-C018 ankles) and 6 V (STS3032 extremities, forearm roll, wrists, head; STS3215 elbows). Battery 4S or larger. Details: `SYSTEMS_SPEC.md` |
 | Walk claim | None. Open-loop stand + PD trim only |
-| Skin | **Skin-on is the fully operational condition** (Craig-decided, t319u). Removable elastomer skin, PROPOSED 3 mm body / 5 mm load patches, estimated 444–789 g (`SYSTEMS_SPEC.md` section 13). Not a walk or stand claim. The frame still has to pass bare (clearance requirement below) |
+| Skin | **Skin-on is the fully operational condition** (Craig-decided, t319u). Removable elastomer skin, Craig-approved 3 mm body / 5 mm load patches, estimated 444–789 g (`SYSTEMS_SPEC.md` section 13). Not a walk or stand claim. The frame still has to pass bare (clearance requirement below) |
 | Aesthetic | Bare exposed-frame endoskeleton (T-800-style brief). Style reference only: original geometry, no film-accurate replica, no official marks (`LOCKS.md` frozen item 6) |
 
 If you change L1/L2, change the stance target and this table in the same commit.
@@ -88,7 +88,7 @@ Craig decided on 2026-12-09 (t310u): 7 joints per arm, stronger 12 V shoulder se
 
 | Joint | Axes | DoF | Servo | Rail | Human ROM reference (AAOS) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Shoulder | pitch (flexion/extension), roll (abduction), yaw (internal/external rotation) | 3 | DYNAMIXEL MX-64AT (pitch, roll) + XL430 (yaw), PROPOSED split | 12 V | flexion 180°, extension 60°, abduction 180°, internal rotation 70°, external rotation 90° |
+| Shoulder | pitch (flexion/extension), roll (abduction), yaw (internal/external rotation) | 3 | DYNAMIXEL MX-64AT (pitch, roll) + XL430 (yaw), Craig-approved split | 12 V | flexion 180°, extension 60°, abduction 180°, internal rotation 70°, external rotation 90° |
 | Elbow | flexion | 1 | Feetech STS3215 | 6 V | flexion 150° |
 | Forearm roll | pronation/supination | 1 | Feetech STS3032 | 6 V | pronation 80°, supination 80° |
 | Wrist | flexion/extension, radial/ulnar deviation | 2 | Feetech STS3032 | 6 V | flexion 80°, extension 70°, radial deviation 20°, ulnar deviation 30° |
@@ -115,7 +115,7 @@ The Feetech STS3250 proposed earlier for shoulders and knees is **dropped** (no 
 | Protocol, link | Protocol 2.0, TTL half duplex | Protocol 1.0 default, 2.0 with MX(2.0) firmware; TTL | e-Manuals |
 | Connector | JST EHR-03 | Molex 3-pin TTL | e-Manuals |
 
-- **Per joint (PROPOSED, conservative):** MX-64 on hip pitch, hip roll, shoulder pitch, shoulder roll and the knees (10 units); XL430 on hip yaw and shoulder yaw (4 units). **Flag:** the XL430 is *weaker* than the STS3250 (15.3 vs 50 kg·cm stall) and the STS3215 (19.5 kg·cm at 7.4 V), so Craig's XL430-over-Feetech torque premise does not hold; only the MX-64 is an upgrade. Where torque is needed the MX-64 is used.
+- **Per joint (Craig-approved, t331u):** MX-64 on hip pitch, hip roll, shoulder pitch, shoulder roll and the knees (10 units); XL430 on hip yaw and shoulder yaw (4 units). **Flag:** the XL430 is *weaker* than the STS3250 (15.3 vs 50 kg·cm stall) and the STS3215 (19.5 kg·cm at 7.4 V), so Craig's XL430-over-Feetech torque premise does not hold; only the MX-64 is an upgrade. Where torque is needed the MX-64 is used.
 - **Drawn pockets (`cad/`, all render with `openscad --hardwarnings`):** `femur_knee.scad` carries an MX-64 pocket (41.2 × 62.1 mm, 18 mm deep, body 41 mm deep standing proud); `dxl_servos.scad` holds the envelope data; `hip_block.scad` (XL430 + 2 × MX-64) and `shoulder_block.scad` (2 × MX-64 + XL430) are 123.9 × 68.1 × 44.5 mm, 113.79 cm³ each (136.5 g at 1.20 g/cm³). Not drawn: axles, horns, links, interface to pelvis and torso. The MX-64 mounting-hole pattern is **not verified** (the ROBOTIS drawing PDFs downloaded empty); XL430 pattern from a third-party summary of the ROBOTIS drawing. Bodies are retained by envelope plus a cover plate (screws **TBD**).
 - **Flag (proportion):** a 124 mm block is wider than the human hip width (0.191 H, 86–115 mm at 450–600 mm) and the shoulder width 0.259 H (117–155 mm); two do not sit side by side at the hips. Layout is a Phase 4 item (`SYSTEMS_SPEC.md` section 14, item k).
 - **Flag (femur):** the femur bar goes from 31 × 22 mm to 48 × 22 mm for the MX-64 pocket; the clevis section stays 31 mm wide so the pin span is still 27 mm. Femur volume 40.53 → 47.68 cm³.
@@ -167,7 +167,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 
 | Rail | Voltage | Servos | Count | Why |
 | :--- | :--- | :--- | :--- | :--- |
-| 12 V | 12 V class, worst case ≤ 12.0 V (setpoint PROPOSED 11.5 V) | DYNAMIXEL: 10 MX-64 (hip pitch/roll, shoulder pitch/roll, knees) + 4 XL430 (hip/shoulder yaw); Feetech ST-3215-C018 ×4 ankles | 18 | MX-64 10–14.8 V; XL430 6.5–12.0 V; C018 12 V rated |
+| 12 V | 12 V class, worst case ≤ 12.0 V (setpoint 11.5 V, Craig-approved) | DYNAMIXEL: 10 MX-64 (hip pitch/roll, shoulder pitch/roll, knees) + 4 XL430 (hip/shoulder yaw); Feetech ST-3215-C018 ×4 ankles | 18 | MX-64 10–14.8 V; XL430 6.5–12.0 V; C018 12 V rated |
 | 6 V | regulated 6.0 V | Feetech STS3032: 10 toes, 30 fingers, 2 × 3 forearm roll + wrist, 1 head; STS3215 ×2 elbows | 49 | STS3032 4.8–6 V (product page) / 4–7.4 V (spec); STS3215 6–7.4 V |
 
 - The earlier 6.0–7.4 V "main" rail is removed (Craig-decided). Hips, ankles and elbows are placed per joint in `SYSTEMS_SPEC.md` section 10.
@@ -186,12 +186,12 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 
 - Servo count 14 + 4 + 2 + 47 = 67 (frame). Sources: ROBOTIS e-Manuals (stall currents), Feetech specs linked above.
 - Real draw depends on how many joints move at once; measure it.
-- **Gate:** `LOCKS.md` gate 6 says one new actuator class at a time until fuse / stall A is on the card. Dynamixel is a new class. Bring-up order (PROPOSED): STS3215 / C018 legs, STS3032 extremities, XL430, then MX-64. Each waits for the previous class's fuse and stall current on the card.
+- **Gate:** `LOCKS.md` gate 6 says one new actuator class at a time until fuse / stall A is on the card. Dynamixel is a new class. Bring-up order (Craig-approved, t331u): STS3215 / C018 legs, STS3032 extremities, XL430, then MX-64. Each waits for the previous class's fuse and stall current on the card.
 - Battery, harness gauge and E-stop current: `SYSTEMS_SPEC.md` sections 5 and 11. All-stalled battery current bound 92.4 A (102.7 A at an assumed 90 % converter efficiency, face servos included); main feed 2 AWG, fuse 100 A.
 
 ### Mass (ESTIMATE — not measured)
 
-**Limit: ≤ 15 kg (about 33.1 lb). Craig, 2026-12-09, t320u.** It replaces ≤ 3.5 kg (t310u, same day), which replaced 1.2–1.8 kg. The limit is a cap. The frame-and-servo table below is the structure and actuators only; the **full skin-on budget** (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is in `SYSTEMS_SPEC.md` section 12 and comes to **7.17–8.79 kg**. The measurement card number replaces both. All figures are estimates.
+**Limit: ≤ 15 kg (about 33.1 lb). Craig, 2026-12-09, t320u.** It replaces ≤ 3.5 kg (t310u, same day), which replaced 1.2–1.8 kg. The limit is a cap. The frame-and-servo table below is the structure and actuators only; the **full skin-on budget** (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is in `SYSTEMS_SPEC.md` section 12 and comes to **7.25–8.95 kg**. The measurement card number replaces both. All figures are estimates.
 
 | Item | Basis | Mass |
 | :--- | :--- | :--- |
@@ -200,7 +200,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 | Servos, Feetech ST-3215-C018 × 4 (ankles) + STS3215 × 2 (elbows) | 55 g each (Feetech spec) | 330 g |
 | Servos, STS3032 × 47 (10 toes + 30 fingers + 6 forearm/wrist + 1 head) | 20 g each (Feetech spec) | 940 g |
 | Femur × 2 | 47.68 cm³ each (MX-64 pocket), from `cad/femur_knee.scad` STL × 1.20 g/cm³ | 114 g |
-| Hip blocks × 2 and shoulder blocks × 2 | 113.79 cm³ each, `cad/hip_block.scad` / `cad/shoulder_block.scad` STL × 1.20 g/cm³ | 546 g |
+| Hip blocks × 2 and shoulder blocks × 2 | 120.57 cm³ each (stacked layout), `cad/hip_block.scad` / `cad/shoulder_block.scad` STL × 1.20 g/cm³ | 579 g |
 | Tibia × 2, upper arm × 2, forearm × 2 | assumed equal to the previous femur, 40.53 cm³ (no CAD yet) | 292 g |
 | Toes, 2 feet | 3.75 cm³ per foot, `cad/toe_joint.scad` STL × 1.20 g/cm³ | 9 g |
 | Fingers + thumbs, 2 hands | 27.26 cm³ per hand (4 × 4.57 + 8.98), `cad/finger_joint.scad` STL × 1.20 g/cm³ | 65 g |
@@ -211,35 +211,38 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 | Bowden sheaths | 60 sheaths × 0.33 m × 5.2 g/m (PTFE 1 × 2 mm, 2.2 g/cm³ general value) | 103 g |
 | Tendon lines, pins, fasteners | guess | 60–110 g |
 | Electronics: ESP32-S3 board, IMU, signal wiring | guess | 120–220 g |
-| **Total (frame and servos only)** | | **≈ 4.45–4.90 kg** |
+| **Total (frame and servos only)** | | **≈ 4.48–4.93 kg** |
 
 - Resin density 1.20 g/cm³: Formlabs Tough 2000 (V1), post-cured ([Formlabs, Density of selected SLA resins](https://formlabs.com/support/Density-of-selected-Formlabs-SLA-resins/)). The V2 TDS gives 1.09 g/mL.
-- Change from the previous frame-and-servo estimate (3.24–3.68 kg): **+1.21 kg (low), +1.22 kg (high)**. Items: Dynamixel tiers and C018 ankles +0.65 kg of servo mass (2.85 vs 2.20 kg); hip and shoulder blocks +0.55 kg; wider femurs +0.02 kg.
+- Change from the previous frame-and-servo estimate (3.24–3.68 kg): **+1.24 kg (low), +1.25 kg (high)**. Items: Dynamixel tiers and C018 ankles +0.65 kg of servo mass (2.85 vs 2.20 kg); hip and shoulder blocks +0.58 kg; wider femurs +0.02 kg.
 - Servos alone are 2.85 kg.
-- **Fit against 15 kg:** the full skin-on estimate of 7.17–8.79 kg leaves 6.21–7.83 kg of headroom (`SYSTEMS_SPEC.md` section 12). The guessed lines still set the spread; the first measured build will settle it.
+- **Fit against 15 kg:** the full skin-on estimate of 7.25–8.95 kg leaves 6.05–7.75 kg of headroom (`SYSTEMS_SPEC.md` section 12). The guessed lines still set the spread; the first measured build will settle it.
 - Battery, SBC, PCM, speakers, eyes, jaw, fan, magnets, harness copper, converters and skin are in `SYSTEMS_SPEC.md`, not this table.
 
-### Knee torque and knee servo (estimate; Phase 3 sim: within stall, continuous stand FAIL — `SIM_RESULTS.md`)
+### Knee torque and knee servo (estimate; Phase 3 / 5 sim with the straighter stance and spring assist — `SIM_RESULTS.md`)
 
-- **Knee servo: DYNAMIXEL MX-64AT, 12 V (Craig-decided class, t322u).** Phase 3 sim (`SIM_RESULTS.md`): within stall at the base size; a continuous stand at the stance target FAILS (PROPOSED fixes listed there). Specs in the hip/shoulder/knee section above.
-- Geometry: at the stance target (x = −15, y = −200 mm) the hip–ankle distance is 200.56 mm and the knee sits 45.2 mm off the hip–ankle line (knee flexion 48.5°). Below each knee: tibia 49 g + 2 ankle C018 (110 g) + 5 toe STS3032 (100 g) + foot 60 g (guess) = 319 g.
-- **Corrected model (free body of the thigh and shank).** Torque on one knee = L · sin(θ/2) · (F − m_shank/2), with L = 11 cm (so L · sin(θ/2) = 4.52 cm at the stance flexion), F = total mass (one leg) or half of it (two legs), m_shank = 0.319 kg. The model used in commit C, (m − 2 × 0.319) × 4.52 cm, left out the shank's own moment about the knee and understated the torque (5.9 vs 6.6 kg·cm at 3.24 kg on two legs, 11.8 vs 13.9 on one). The table below uses the corrected model.
-- The full skin-on estimate (7.17–8.79 kg, `SYSTEMS_SPEC.md` section 12) is used for the check, as Craig directed (t320u); the 15 kg row is a stress case.
+- **Knee servo: DYNAMIXEL MX-64AT, 12 V (Craig-decided class, t322u), in all four size variants.** Specs in the hip/shoulder/knee section above.
+- **Old stance (before t331u):** target (x = −15, y = −200 mm), hip–ankle distance 200.56 mm, knee flexion 48.5°. Below each knee: tibia 49 g + 2 ankle C018 (110 g) + 5 toe STS3032 (100 g) + foot 60 g (guess) = 319 g.
+- **Corrected model (free body of the thigh and shank).** Torque on one knee = L · sin(θ/2) · (F − m_shank/2), with L = 11 cm, F = total mass (one leg) or half of it (two legs), m_shank = 0.319 kg. The model used in commit C, (m − 2 × 0.319) × L sin(θ/2), left out the shank's own moment about the knee and understated the torque (5.9 vs 6.6 kg·cm at 3.24 kg on two legs). The corrected model is used throughout.
+- The full skin-on estimate (7.25–8.95 kg, `SYSTEMS_SPEC.md` section 12) is used for the check, as Craig directed (t320u); the 15 kg row is a stress case.
+
+Old stance (48.5°), no spring, for the record (margins two legs / one leg):
 
 | Total mass | Two legs | One leg | MX-64 vs continuous 12.2 (two / one) | MX-64 vs stall 61.2 (two / one) | XL430 vs stall 15.3 (two / one) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 3.24 kg (frame and servos only, previous estimate low) | 6.6 kg·cm | 13.9 kg·cm | 1.85× / 0.88× | 9.27× / 4.39× | 2.32× / 1.10× |
-| 7.17 kg (full skin-on estimate, low) | 15.5 kg·cm | 31.7 kg·cm | 0.79× / 0.39× | 3.95× / 1.93× | 0.99× / 0.48× |
-| 8.79 kg (full skin-on estimate, high) | 19.1 kg·cm | 39.0 kg·cm | 0.64× / 0.31× | 3.20× / 1.57× | 0.80× / 0.39× |
+| 7.25 kg (full skin-on estimate, low) | 15.7 kg·cm | 32.1 kg·cm | 0.78× / 0.38× | 3.90× / 1.91× | 0.97× / 0.48× |
+| 8.95 kg (full skin-on estimate, high) | 19.5 kg·cm | 39.7 kg·cm | 0.63× / 0.31× | 3.14× / 1.54× | 0.78× / 0.39× |
 | 15 kg (limit, a cap, not an estimate) | 33.2 kg·cm | 67.1 kg·cm | 0.37× / 0.18× | 1.84× / 0.91× | 0.46× / 0.23× |
 
-(Margins shown as two legs / one leg. Continuous = ROBOTIS America's estimated rated torque, 20 % of stall.)
-
-- **Result (static, estimate):** the MX-64 holds the knee within stall with 3.2–4.0× (two legs) and 1.6–1.9× (one leg) at the skin-on estimate. It does **not** hold it within the 20 %-of-stall continuous figure: 0.64–0.79× on two legs and 0.31–0.39× on one. That is a thermal-duty question (how long a hold at 1.2–2.3× the continuous rating is acceptable at 12 V), not a stall question. **Phase 3 sim result (`SIM_RESULTS.md`): FAIL for a continuous stand** — the RMS-torque rule allows the two-leg hold for 41–63 % of the time; a straighter stance (knee flexion ≤ 30.4–37.9° vs 48.5° now) holds it within the continuous figure (PROPOSED, the stance target is locked). **Flag:** walking and landing loads are higher; static only.
-- The XL430 would not work as a knee: 0.80–0.99× of stall on two legs, 0.39–0.48× on one.
-- **Options if the sim shows a shortfall (not applied):** a gear reduction at the knee (a linkage is already undrawn), a second MX-64 in parallel, or a stronger class. A larger Dynamixel class was not sourced.
-- Hip pitch, hip roll and ankle loads are Phase 3 sim items; the ankle C018 (rated 10 kg·cm, stall 30 kg·cm) is the likeliest short non-knee leg servo.
-- `cad/femur_knee.scad` now carries the MX-64 pocket (see above).
+- **Old result:** within stall (3.1–3.9× two legs, 1.5–1.9× one leg) but below the 20 %-of-stall continuous figure (0.63–0.78× on two legs): a continuous stand failed (RMS rule: hold allowed 39–61 % of the time).
+- **Fix (Craig-approved, t331u), cheapest conservative path first:**
+  1. **Straighter stance:** knee flexion at or below the two-leg continuous-hold limit at the high mass, capped at 30°. S: target (−15, −212) mm = 29.95°, `firmware/include/config.h`. Per size: S 30.0°, M 24.0°, L 19.0°, Heavy-Duty 17.0° (`SIM_RESULTS.md` section 7 gives the targets in mm).
+  2. **Passive spring assist:** extension spring and cord over a drum on the knee pin (`cad/knee_assist.scad`), 3.06 kg·cm (25 % of continuous) at the stance flexion; assumed spring rate 0.2 N/mm, part TBD.
+  3. **Result at the base size:** two-leg hold 6.8–9.2 kg·cm = 1.33–1.80× of continuous (without the spring 1.00–1.24×); one leg 17.1–21.9 kg·cm = 2.79–3.58× of stall. Per size, high mass: one-leg stall S 2.92×, M 2.85×, L 2.86×, Heavy-Duty 2.85×; two-leg continuous 1.36–1.40×.
+  4. **MX-106T (8.4 N·m at 12 V, 40.2 × 65.1 × 46 mm, 153 g, $589.90 vs $369.90 at the ROBOTIS shop; figures from Craig) is not needed:** the one-leg knee clears 1.5× at every size with the MX-64AT. No gear reduction or second MX-64 either.
+- The XL430 would not work as a knee: 0.61–0.76× of stall on one leg at the new stance (1.25–1.55× on two legs only).
+- `cad/femur_knee.scad` carries the MX-64 pocket (see above). Remaining weak spots (skin-on duty unquantified, spring adds a constant flexion load, a near-straight stance leaves little knee range for balance trim) are in `POLISH_NOTES.md`.
 
 ### Actuator cost (estimate; unit prices sourced 2026-12-09)
 
@@ -249,7 +252,7 @@ Prices from the ROBOTIS web shop ([XL430-W250-T](https://en.robotis.com/shop_en/
 | :--- | :--- | :--- | :--- |
 | XL430-only: 14 × XL430 | 14 × $23.90 = **$334.60** | 14 × $27.50 = $385.00 | No: 0.4–1.1× of stall at the knee |
 | MX-64-only: 14 × MX-64AT | 14 × $369.90 = **$5,178.60** | 14 × $425.39 = $5,955.46 | Yes within stall; 4 yaw joints oversized (+4 × 77.8 g) |
-| **Recommended mix:** 10 × MX-64AT + 4 × XL430 | 10 × $369.90 + 4 × $23.90 = **$3,794.60** | 10 × $425.39 + 4 × $27.50 = $4,363.90 | Yes (PROPOSED split) |
+| **Recommended mix:** 10 × MX-64AT + 4 × XL430 | 10 × $369.90 + 4 × $23.90 = **$3,794.60** | 10 × $425.39 + 4 × $27.50 = $4,363.90 | Yes (split Craig-approved, t327u) |
 
 - The mix costs $1,384.00 less than MX-64-only on the ROBOTIS web shop ($1,591.56 less at ROBOTIS America) and saves 4 × 77.8 g = 311 g.
 - **Unpriced (TBD):** ST-3215-C018 × 4, STS3215 × 2, STS3032 × 47 (+4), Dynamixel interface board and cables (the XL430 JST and MX-64 Molex connectors differ), converters, contactor, fuses, battery, SBC, skin material, resin. No total BOM cost is claimed.
@@ -329,8 +332,8 @@ All values were fetched 2026-12-09. AAOS = American Academy of Orthopaedic Surge
 
 - **One master, one scale parameter.** `cad/unit1_master.scad` holds the variant table and draws the leg segment (femur and knee clevis) for any variant: `openscad -D 'variant="M"' -o femur_M.stl cad/unit1_master.scad`. `part="hip_block"` / `"shoulder_block"` draws the stacked servo blocks. All four variants render with `openscad --hardwarnings`; the S femur is identical to `cad/femur_knee.scad` (47.68 cm³, a test checks the constants).
 - **What scales with s:** link length, bar depth, spar wall, wire tunnel, clevis slot, arms and length. **What does not:** servo pockets (MX-64AT knee pocket 41.2 × 62.1 × 18 mm in every variant), the servo blocks, servo count. Pockets step only between real servo classes; no larger sourced class than the MX-64AT is in the repo, so the knee stays on it in all four (Phase 5 sim checks the torque).
-- **S = the base size** (110 mm links, H ≈ 449 mm, the bottom of the locked 450–600 mm class). M and L stay inside the class. **Heavy-Duty** is the L geometry with spar walls × 1.5, a deeper bar (× 1.25), the 3/8 × 0.065 in 304 knee pin (Speedy Metals 4468, OD 9.525 / ID 6.223 mm) and the Heavy skin class. Resin stays the material in all four; carbon-fibre spar inserts for Heavy-Duty are PROPOSED only (`SYSTEMS_SPEC.md` 14 d).
-- **Mass scaling (estimates, as labelled in `sim/variants.py`):** femur from each render; tibia, upper arm and forearm by the same femur ratio; toes, fingers, palms, forefeet and undrawn structure × s³ (undrawn × 1.5 for Heavy-Duty); sheaths, tendon lines and harness copper × s; skin by H² and class; servos, battery (4S1P 5.0 Ah), PCM (429 g), SBC, converters and the other guess lines fixed. Variant totals use the stacked block volume (120.57 cm³) and each variant's own height, so S (7.20–8.47 kg) differs from the base budget (7.17–8.79 kg, skin over 0.45–0.60 m, side-by-side blocks).
+- **S = the base size** (110 mm links, H ≈ 449 mm, the bottom of the locked 450–600 mm class). M and L stay inside the class. **Heavy-Duty** is the L geometry with spar walls × 1.5, a deeper bar (× 1.25), the 3/8 × 0.065 in 304 knee pin (Speedy Metals 4468, OD 9.525 / ID 6.223 mm) and the Heavy skin class. Resin stays the material in all four; carbon-fibre spar inserts for Heavy-Duty are an approved option only, not drawn (`SYSTEMS_SPEC.md` 14 d).
+- **Mass scaling (estimates, as labelled in `sim/variants.py`):** femur from each render; tibia, upper arm and forearm by the same femur ratio; toes, fingers, palms, forefeet and undrawn structure × s³ (undrawn × 1.5 for Heavy-Duty); sheaths, tendon lines and harness copper × s; skin by H² and class; servos, battery (4S1P 5.0 Ah), PCM (429 g), SBC, converters and the other guess lines fixed. Variant totals use the stacked block volume (120.57 cm³) and each variant's own height, so S (7.25–8.60 kg) differs from the base budget (7.25–8.95 kg, skin over 0.45–0.60 m).
 
 <!-- VARIANTS:BEGIN (generated by sim/variants.py) -->
 
@@ -354,19 +357,21 @@ Skin-on total mass per variant with its paired skin (kg, low–high; budget line
 
 | Variant | Total (kg) | Headroom to 15 kg (kg) | Printed frame (g) |
 | :--- | :--- | :--- | :--- |
-| S | 7.20–8.47 | 6.53–7.80 | 1131 |
-| M | 7.91–9.34 | 5.66–7.09 | 1493 |
-| L | 8.74–10.35 | 4.65–6.26 | 1928 |
-| HD | 9.77–11.59 | 3.41–5.23 | 2472 |
+| S | 7.25–8.60 | 6.40–7.75 | 1131 |
+| M | 7.97–9.48 | 5.52–7.03 | 1493 |
+| L | 8.81–10.51 | 4.49–6.19 | 1928 |
+| HD | 9.84–11.75 | 3.25–5.16 | 2472 |
 
-Torso volume (gross box 0.288 H × 0.259 H × 70 s mm; contents 1424–1616 cm³, list below) and hip / shoulder block width (two stacked blocks 94.4 mm; stack height 129.5 mm):
+Torso volume (gross box 0.288 H × 0.259 H × 70 s mm; torso contents after the S move of battery and converters to the pelvis, list below) and hip / shoulder block width (two stacked blocks 94.4 mm; stack height 129.5 mm):
 
 | Variant | Torso gross (cm³) | Fill | Torso | Hip width 0.191 H (mm) | Hip blocks | Shoulder width 0.259 H (mm) | Shoulder blocks | Torso height 0.288 H vs stack |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 1053 | 135–154 % | FAIL | 85.8 | FAIL (+8.6 mm) | 116.3 | PASS | 129.3 vs 129.5 FAIL |
+| S | 1053 | 110–115 % | FAIL | 85.8 | FAIL (+8.6 mm) | 116.3 | PASS | 129.3 vs 129.5 FAIL |
 | M | 1599 | 89–101 % | MARGINAL | 98.6 | PASS | 133.6 | PASS | 148.6 vs 129.5 PASS |
 | L | 2315 | 62–70 % | PASS | 111.5 | PASS | 151.3 | PASS | 168.2 vs 129.5 PASS |
 | HD | 2315 | 62–70 % | PASS | 111.5 | PASS | 151.3 | PASS | 168.2 vs 129.5 PASS |
+
+S pelvis (battery and converters, 266–408 cm³): footprint 0.191 H × 70 s = 6003 mm² (85.8 × 70 mm) needs 44–68 mm of pelvis height; the pelvis height is not drawn (TBD). Torso contents without them: 1158–1208 cm³ against 1053 cm³ gross.
 
 Torso contents (cm³, low–high): Hand servo pack (30 STS3032) 480–480 (SCALE.md, Arms); PCM brick 429 g 466–466 (429 g / 0.92 g/cm3); Battery 4S1P 5.0 Ah, 72 Wh 206–288 (estimate: 250-350 Wh/L, pack not selected); SBC (Jetson-class dev kit) 166–166 (SYSTEMS_SPEC section 6); Converters, fuses, kill switch, BMS 60–120 (guess, parts not selected); Chest speakers 30–80 (guess, parts not selected); Torso fan 40 x 40 x 10 mm 16–16 (assumed size).
 
@@ -374,14 +379,15 @@ Torso contents (cm³, low–high): Hand servo pack (30 STS3032) 480–480 (SCALE
 
 Phase 5 sim on all four variants: `SIM_RESULTS.md` section 7. Build steps, metal parts and the printable dock: `FAB_GUIDE.md`.
 
-#### Hip and shoulder block width (open item k)
+#### Hip and shoulder block width (conflict k)
 
-- Side-by-side blocks (`hip_block.scad`, `shoulder_block.scad`, commit G) are 123.9 mm wide: two hips need 247.8 mm against a human hip width of 0.191 H = 86–112 mm. FAIL in every variant.
-- **Stacked layout (PROPOSED — needs Craig sign-off):** the three pockets stack vertically, each servo slides in from the +Y end and a cover plate (not drawn) closes it. 47.2 × 65.1 × 129.5 mm, 120.57 cm³ (+6.78 cm³ per block). Two blocks need 94.4 mm: hips PASS for M, L and Heavy-Duty, FAIL by 8.6 mm at S; shoulders PASS in all four. At S the 129.5 mm stack equals the 129.3 mm shoulder-to-hip height. The committed blocks keep the side-by-side layout until Craig signs off; the master draws the stack.
+- The side-by-side blocks of commit G were 123.9 mm wide: two hips need 247.8 mm against a human hip width of 0.191 H = 86–112 mm. FAIL in every variant. **Replaced (Craig-approved, t331u)** by the stacked layout in `hip_block.scad`, `shoulder_block.scad` and the master (`servo_cluster.scad` is stack-only now).
+- **Stacked layout:** the three pockets stack vertically, each servo slides in from the +Y end and a cover plate (not drawn) closes it. 47.2 × 65.1 × 129.5 mm, 120.57 cm³ (+6.78 cm³ per block, +32.5 g for four), render-checked with `--hardwarnings`. Two blocks need 94.4 mm: hips PASS for M, L and Heavy-Duty, **FAIL by 8.6 mm at S (flagged for review)**; shoulders PASS in all four. At S the 129.5 mm stack is 0.2 mm taller than the 129.3 mm shoulder-to-hip height (flagged).
 
 #### Torso volume (conflict i)
 
-- Torso contents are 1,424–1,616 cm³ (list above; battery, converters and speakers are estimates). The S torso (1,053 cm³) is overfull at 135–154 %; M is 89–101 %; L and Heavy-Duty 62–70 %. **PROPOSED — needs Craig sign-off:** at S, the battery and converters move to the pelvis; M is built with the same option held open; L and Heavy-Duty hold everything in the torso.
+- Torso contents are 1,424–1,616 cm³ (list below; battery, converters and speakers are estimates). **Craig-approved (t331u): at S the battery and converters (266–408 cm³) move to the pelvis.** That leaves 1,158–1,208 cm³ in the S torso against 1,053 cm³ gross: **still 110–115 % full (flagged)**. M is 89–101 %; L and Heavy-Duty 62–70 %.
+- The S pelvis needs 44–68 mm of height for the moved items in an 85.8 × 70 mm footprint; the pelvis height is not drawn (TBD).
 
 ## Archived envelope (docs only)
 
