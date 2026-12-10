@@ -44,9 +44,13 @@ def test_documents_quote_the_final_masses_and_the_cap_status():
     assert M.CAP_KG == 27.2                                   # 60 lb, Craig, 2026-12-09 10:22 PM PT (was 15 kg)
     for n in M.SIZES:
         assert M.final(n)[1] < M.CAP_KG, n                    # every size is under the limit at the high end
-    assert "14.24–16.86" in read("docs/SPEC_SHEET.md") and "14.24–16.86" in read("README.md")   # with the rear electronics pod (Craig 11:56 PM PT)
+    hd = "%.2f–%.2f" % M.final("HD")                         # 6S power system with the rear electronics pod (Craig 11:56 PM PT)
+    assert hd in read("docs/SPEC_SHEET.md") and hd in read("README.md"), hd
     assert "27.2 kg" in read("docs/DECISIONS.md") and "10:22 PM PT" in read("docs/DECISIONS.md")
-    assert "13.21–15.61" in read("docs/SPEC_SHEET.md")        # L now carries the Nexus pack (+276 g)
+    assert "%.2f–%.2f" % M.final("L") in read("docs/SPEC_SHEET.md")   # L carries the Nexus pack (6S2P on 6S)
+    ladder = read("docs/SIZE_LADDER_PROPOSAL.md")
+    for n in M.SIZES:
+        assert "| %.2f–%.2f |" % M.final(n) in ladder, n         # the size table carries the final() figures
     assert M.BATTERY["L"] == M.BATTERY["HD"] == (900, 900)
 
 

@@ -10,12 +10,14 @@ Written 2026-12-09, about 11:04 PM PT, against main at commit 935b810 (the sim a
 
 | Size | Scale s | Height H | Skin-on mass, kg (low–high) | Headroom to 27.2 kg (high – low end) | Parts cost, pro-rata |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 1.00 | 449 mm | 10.82–12.79 | 14.41–16.38 kg | $11,325.05 |
-| **HD-S** (with Craig's 6S1P pack, 11:43 PM PT; section 11.3) | 1.075 | 483 mm | 12.01–14.19 | 13.01–15.19 kg | $11,409.71 (regenerated BOM, after the pod swap) + pack build materials (TBD) |
-| M | 1.15 | 516 mm | 11.82–14.00 | 13.20–15.38 kg | $11,369.95 |
-| **HD-M** | 1.225 | 550 mm | 13.60–16.06 | 11.14–13.60 kg | $11,725.71 |
-| L | 1.30 | 584 mm | 13.21–15.61 | 11.59–13.99 kg | $11,691.55 |
-| HD | 1.30 | 584 mm | 14.24–16.86 | 10.34–12.96 kg | $11,793.76 |
+| S | 1.00 | 449 mm | 10.91–12.94 | 14.26–16.29 kg | $11,325.05 |
+| **HD-S** (with Craig's 6S1P pack, 11:43 PM PT; section 11.3) | 1.075 | 483 mm | 12.15–14.40 | 12.80–15.05 kg | $11,409.71 (regenerated BOM, after the pod swap) + pack build materials (TBD) |
+| M | 1.15 | 516 mm | 11.93–14.17 | 13.03–15.27 kg | $11,369.95 |
+| **HD-M** | 1.225 | 550 mm | 13.76–16.29 | 10.91–13.44 kg | $11,725.71 |
+| L | 1.30 | 584 mm | 13.37–15.85 | 11.35–13.83 kg | $11,691.55 |
+| HD | 1.30 | 584 mm | 14.40–17.09 | 10.11–12.80 kg | $11,793.76 |
+
+Masses are `bom/mass_budget.py` final() with the 6S power system and the rear pod (`docs/POWER_6S.md`: S, HD-S and M 6S1P 450 g, HD-M, L and HD Nexus 6S2P 900 g, knee feeds and fuses); the AK45-10 knee actuator mass is added by the knee job and is not in these figures.
 
 *Update, Craig 2026-12-09 11:56 PM PT (rear electronics pod, option A, with the 375 cm³ backup-bank envelope; needs-OK 1a closed): every mass above includes the pod estimate (+0.21 to +0.56 kg: two EV100 contactors 260 g + mini-blade PCB 231 g − five Blue Sea 5028 blocks 950 g + bank 420 g + pod shell 150–300 g + stop electronics 100–300 g), and every cost includes the BOM swap (+$286.04 per robot: −$164.95 for the five 5028 blocks, +$425.40 for two EV100s, +$25.59 for 30 Keystone holders; boards and pod shell TBD).*
 
