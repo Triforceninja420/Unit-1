@@ -2,6 +2,8 @@
 
 Written 2026-12-10, about 6:20 AM PT (Jade), for Craig's 5:42 AM PT call on audit pick 1: "Open the design", assuming the hybrid foot of his 5:54 AM PT pick (section 1b). **Study only.** The stock STS3250 ankle, the 20° dorsiflexion stop and the per-size stage pick of `docs/WALKING_CONTROLLER.md` (geared only at HD) stay the approved spec; nothing in CAD, firmware, the sim or the mass model is changed here. The real choices are the numbered picks of section 6. Every number is an **ESTIMATE** unless a source is named. Data: `sim/audit/ankle_redesign_results.json`.
 
+**Status, 2026-12-10, about 7:30 AM PT: Craig chose at 6:31 AM PT.** A1 (a): the 2.5:1 stage on the pitch servo at all six sizes, roll direct (option B below; this reverses his 5:06 AM PT call that kept S, HD-S and M stock). A2 (a): HD at 1.17x against the 1.20 target accepted, with the stage efficiency bench-tested first (`docs/BENCH_PROCEDURES.md` B44). A3 (b): a 30° dorsiflexion hard stop with a 28° firmware soft limit at all sizes. Applied in `cad/ankle_joint.scad`, `firmware/include/joint_limits.h`, the mass model (+374 g per robot) and the BOM; the stage is reserved but not yet drawn into the joint (`docs/ANKLE_JOINT.md` section 14). The study text below is kept as written; its 20° figures are the reference it was written against.
+
 ## 1. Targets
 
 - **Torque.** A single-support heel rise puts the whole robot over the toe (MTP) line, so the ankle pitch must hold M × g × (MTP ahead of the ankle axis). The walking job's S figure is 12.72 kg × 9.81 × 0.0406 m = 5.07 N·m against the 4.90 N·m STS3250 stall. This study uses the **complete-design high mass** (`bom/mass_gaps.py`, the real robot, not the sim's mid mass) and adds each option's own mass. Target (Jade's call for Craig's review): **stall ≥ 1.20 × the heel-rise torque**, for dynamics and supply sag. Information: a human's peak plantarflexion moment in walking is 1.6 N·m/kg ([Winter, as cited](https://www.skiersynergy.com/images/pages/Docs/documents/Dynamic%20Biomechanics%20of%20the%20Foot.pdf)); scaled to the robot that is 1.6 × M × k (k = H / 1740). The most demanding essential daily movement needs 1.9 N·m/kg ([Grimmer et al. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7805781/)).
@@ -78,19 +80,19 @@ A series elastic element is not listed as a torque option: in series it stores a
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | B. 2.5:1 spur stage on the pitch STS3250 (roll stays direct) | mass added, g | 374 | 374 | 374 | 374 | 374 | 374 |
 |  | complete high mass, kg (margin to 27.2) | 15.64 (11.56) | 16.58 (10.62) | 16.81 (10.39) | 18.49 (8.71) | 17.96 (9.24) | 19.29 (7.91) |
-|  | CoM shift from the ankle axis, x / z mm | +0.09 / -5.4 | -0.10 / -5.3 | -0.07 / -5.7 | -0.16 / -5.4 | -0.17 / -6.0 | -0.18 / -5.5 |
+|  | CoM shift from the ankle axis, x / z mm | +0.09 / -5.4 | -0.11 / -5.3 | -0.07 / -5.7 | -0.17 / -5.4 | -0.18 / -6.0 | -0.18 / -5.5 |
 | C. XM540-W270-T class direct on pitch | mass added, g | 181 | 181 | 181 | 181 | 181 | 181 |
 |  | complete high mass, kg (margin to 27.2) | 15.45 (11.75) | 16.39 (10.81) | 16.61 (10.59) | 18.30 (8.90) | 17.77 (9.43) | 19.10 (8.10) |
-|  | CoM shift from the ankle axis, x / z mm | +0.05 / -2.6 | -0.05 / -2.6 | -0.03 / -2.8 | -0.08 / -2.6 | -0.09 / -3.0 | -0.09 / -2.7 |
+|  | CoM shift from the ankle axis, x / z mm | +0.04 / -2.6 | -0.05 / -2.6 | -0.04 / -2.8 | -0.08 / -2.6 | -0.09 / -3.0 | -0.09 / -2.7 |
 | D. MX-64AT direct on pitch | mass added, g | 121 | 121 | 121 | 121 | 121 | 121 |
 |  | complete high mass, kg (margin to 27.2) | 15.39 (11.81) | 16.33 (10.87) | 16.55 (10.65) | 18.24 (8.96) | 17.71 (9.49) | 19.04 (8.16) |
-|  | CoM shift from the ankle axis, x / z mm | +0.03 / -1.8 | -0.03 / -1.8 | -0.02 / -1.9 | -0.05 / -1.8 | -0.06 / -2.0 | -0.06 / -1.8 |
+|  | CoM shift from the ankle axis, x / z mm | +0.03 / -1.8 | -0.04 / -1.8 | -0.02 / -1.9 | -0.05 / -1.8 | -0.06 / -2.0 | -0.06 / -1.8 |
 | E. XH540-W150-T direct on pitch | mass added, g | 181 | 181 | 181 | 181 | 181 | 181 |
 |  | complete high mass, kg (margin to 27.2) | 15.45 (11.75) | 16.39 (10.81) | 16.61 (10.59) | 18.30 (8.90) | 17.77 (9.43) | 19.10 (8.10) |
-|  | CoM shift from the ankle axis, x / z mm | +0.05 / -2.6 | -0.05 / -2.6 | -0.03 / -2.8 | -0.08 / -2.6 | -0.09 / -3.0 | -0.09 / -2.7 |
+|  | CoM shift from the ankle axis, x / z mm | +0.04 / -2.6 | -0.05 / -2.6 | -0.04 / -2.8 | -0.08 / -2.6 | -0.09 / -3.0 | -0.09 / -2.7 |
 | F. AK45-10 on pitch | mass added, g | 375 | 375 | 375 | 375 | 375 | 375 |
 |  | complete high mass, kg (margin to 27.2) | 15.65 (11.55) | 16.58 (10.62) | 16.81 (10.39) | 18.50 (8.70) | 17.96 (9.24) | 19.29 (7.91) |
-|  | CoM shift from the ankle axis, x / z mm | +0.09 / -5.4 | -0.10 / -5.4 | -0.07 / -5.7 | -0.16 / -5.4 | -0.18 / -6.1 | -0.18 / -5.5 |
+|  | CoM shift from the ankle axis, x / z mm | +0.09 / -5.4 | -0.11 / -5.4 | -0.07 / -5.7 | -0.17 / -5.4 | -0.18 / -6.1 | -0.18 / -5.5 |
 
 Reading: **B (the 2.5:1 stage) meets the target at S through L** (1.25–1.87×) and misses it only at HD (1.17×), where it still clears the heel rise itself. **C (XM540 class)** lifts the heel at every size but meets the target only at S, HD-S and M (1.04–1.15× at HD-M, L, HD), and needs an ankle drawn from scratch. D never lifts the heel; E and F lift it only at S (1.11, 1.12×). The mass is not a constraint: the heaviest case (B at HD) leaves about 8 kg under the cap. Both B and C lower the CoM by a few mm (mass added at the foot), which helps standing balance but adds swing inertia (B: ×2.15–2.50 at the knee for both stages, `docs/ANKLE_JOINT.md` 13.2; pitch-only is about half the added mass).
 

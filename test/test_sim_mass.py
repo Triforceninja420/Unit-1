@@ -25,7 +25,7 @@ def test_six_sizes_under_the_cap_with_margin():
     for n in SM.SIZES:
         lo, hi = SM.total_kg(n)
         assert lo < hi < SM.CAP_KG, n
-        assert SM.CAP_KG - hi > 9.0, n                          # the thinnest margin is HD, 9.49 kg at the time of writing
+        assert SM.CAP_KG - hi > 8.5, n                          # the thinnest margin is HD: 9.49 kg at first writing, 8.81 kg with the ankle pitch stage (A1)
 
 
 def test_total_is_budget_plus_knee_block_plus_ankle_exactly():
@@ -33,7 +33,8 @@ def test_total_is_budget_plus_knee_block_plus_ankle_exactly():
         b, k, a, t = M.budget_final(n), SM.knee_net_g(n), SM.ankle_net_g(n), SM.total_kg(n)
         assert abs(t[0] - (b[0] + (k[0] + a[0]) / 1000)) < 1e-12 and abs(t[1] - (b[1] + (k[1] + a[1]) / 1000)) < 1e-12
         assert 0.40 < k[0] / 1000 < k[1] / 1000 < 0.70, n       # AK45-10 block net of the XH540: 0.45-0.62 kg per robot
-        assert -0.01 < a[1] / 1000 < a[0] / 1000 < 0.26, n      # drawn ankles net of the replaced undrawn share: -8 to +249 g per robot
+        assert -0.01 + 0.374 < a[1] / 1000 < a[0] / 1000 < 0.26 + 0.374, n   # drawn ankles net of the replaced undrawn share (-8 to +249 g) plus the two 187 g pitch stages (A1)
+        assert SM.pitch_stage_net_g(n) == 374.0, n
 
 
 def test_ankle_gross_masses_match_the_ankle_doc():
