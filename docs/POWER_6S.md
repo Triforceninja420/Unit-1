@@ -193,7 +193,7 @@ The **same 12 TDK-Lambda i6A4W020A033V stand-ins stay**, one per branch, none pa
 
 - **Direct from the bus bar**, one feed per knee: a **15 A** ATO blade fuse on **10 AWG** (15 A bundled), out and return, about 0.6 m per leg (ESTIMATE). The fuse is at or above the driver's 10 A maximum output and at or below the wire, so it meets the fuse rule. That adds **two fuse positions**: 32 instead of 30, two more than the rear pod PCB's 30 Keystone 3568 holders (Craig 11:56 PM PT). For now they are two inline holders (part TBD, counted in `bom/mass_budget.py`); the pod board needs two more positions.
 - **Voltage window:** 25.2 V full to the 18.0 V BMS cut is inside the AK48-2405-2D-A2's 15–28 V allowable range (2.8 V margin at full charge, 3.0 V at the cut). The P50B's own 2.5 V/cell floor (15.0 V) is exactly the driver minimum, so the BMS cut must stay at 3.0 V/cell or higher.
-- **Regeneration (open, bench):** a decelerating knee pumps current back into the bus. At full charge the margin to the driver's 28 V is 2.8 V; the pack absorbs it in normal running, but with the contactor open and only the reserve bank on the bus the bank's capacitance sets the rise. Check in B32; a clamp or brake resistor is TBD.
+- **Regeneration (open, bench):** a decelerating knee pumps current back into the bus. At full charge the margin to the driver's 28 V is 2.8 V; the pack absorbs it in normal running, but with the contactor open and only the reserve bank on the bus the bank's capacitance sets the rise. Check in B31 (6S update); a clamp or brake resistor is TBD.
 - **Mass:** the feeds and fuses add about 0.13–0.20 kg at S (scaled by s; insulation guess +34 %), in `bom/mass_budget.py` step 8.
 
 ## 5. BMS, contactor, fuses and wiring at 6S
@@ -246,7 +246,7 @@ Why watts for the larger packs: the pack voltage now swings 18.0–25.2 V, and a
 - **B27:** the limit in watts (M, HD-M, L, HD) and in amps at HD-S and S, with the numbers of section 6; check the power computation at 18.0, 21.6 and 25.2 V.
 - **B28 / B30:** the 6S window and the 25.2 V discharge (section 7).
 - **B31:** TinyBMS at 6 cells, cuts 25.2 / 18.0 V, overcurrent trip above the fault bin (above 60 A at HD-S and S).
-- **B32 (new):** the 6S power system: converters at 18.0 V and 25.2 V in, knee feed fuses, AK45-10 input voltage at full charge during deceleration (regeneration), the charger's LiPo program on the P50B packs.
+- **B31 (6S update, not a new number: B32 is the knee CAN bring-up):** also the rest of the 6S power system: converters at 18.0 V and 25.2 V in, knee feed fuses, AK45-10 input voltage at full charge during deceleration (regeneration), the charger's LiPo program on the P50B packs.
 
 ## 9. Open items
 

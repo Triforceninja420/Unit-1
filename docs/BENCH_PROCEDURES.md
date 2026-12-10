@@ -221,6 +221,8 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 
 ### B24. BMS, contactor, pack and E-stop switch (items 21 and 29)
 
+- **6S update (2026-12-09, `docs/POWER_6S.md` section 8):** the packs are 6S (25.2 V full, 18.0 V cut): bench supply at 25.2 V instead of 16.8 V; pack voltage drop at the worst real 51.6 A and, on the 6S2P packs, at the 91.6 A bound for 2 s (on the 6S1P packs at 60 A only); the GV200 coil driver at 18.0–25.2 V; the E-stop switch DC rating at 25.2 V.
+
 - **Measure:** (a) the voltage drop across the main path, battery B− through the main-feed sensor to the load side of the GV200 contactor (TinyBMS in contactor mode since 11:11 PM PT; its own switches are not in the path), at 20 A, 60 A and 100 A DC; (b) the TinyBMS protection thresholds as configured (charge cut, discharge cut, discharge overcurrent trip, short circuit) against the settings; (c) the contactor coil pick-up and hold current and the E-stop switch contact voltage drop and temperature at the 3.6 A pick-up; (d) the Nexus (L, HD) or Rapid pack (Panther if the L fallback is used) voltage sag and surface temperature at a held 100 A for 60 s; (e) the temperature of the XT150 re-termination of the Nexus QS8 lead at 100 A.
 - **Equipment:** DC electronic load rated at least 120 A at 20 V (or a resistor bank), shunt or clamp meter with 0.1 A resolution, 4.5-digit multimeter, thermocouple or infrared thermometer, bench supply for the coil check, the TinyBMS configuration tool (Enepaq UART or Bluetooth).
 - **Conditions:** the real pack, BMS, contactor, 125 A MEGA fuse and 2 AWG main feed in the final layout, a current-limited start (gate 1, E-stop test first); stop at 60 °C on any surface; never discharge below 12.0 V pack.
@@ -246,6 +248,8 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 
 ### B27. Two-level battery current limit (Craig-decided 2026-12-09 11:00 PM PT; `docs/SYSTEMS_SPEC.md` section 11)
 
+- **6S update (2026-12-09, `docs/POWER_6S.md` section 8):** 6S thresholds: HD-S (Craig-approved 11:55 PM PT; S and M if their 6S1P packs are approved) 50 A sustained, never above 60 A, all steps at once above 60 A, latch if still above 60 A after step 3; HD-M, L, HD 1,200 W sustained computed from bus voltage × current (check at 18.0, 21.6 and 25.2 V), latch on a 100 ms bin above 95 A.
+
 - **Measure:** time from overload to each shedding step, the per-servo limits written at each level, recovery timing, the fault latch, and the main-feed sensor reading against a reference shunt.
 - **Equipment:** DC electronic load rated at least 130 A at 20 V on the bus bar (to add a known current beside the servos), reference shunt with 0.1 A resolution, the main-feed current sensor (part TBD), logging over USB, the real pack or a bench supply rated at least 130 A.
 - **Conditions:** firmware with the limit implemented; the robot on a stand with the servos powered and holding a pose (about 37 A quiet-standing estimate); the load steps add current on top; stop at 60 °C on any surface; E-stop test first (gate 1).
@@ -253,6 +257,8 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Record:** section 3 row B27; then `docs/SYSTEMS_SPEC.md` section 11 and `firmware/NOTES.md`.
 
 ### B28. Knee controlled lowering on power loss (Craig 2026-12-09 10:57 PM PT; revised for the parent answers on the hip and ankle holds and the slow continuation to 135°; `docs/GAIT_GAP_PROPOSAL.md` section 14)
+
+- **6S update (2026-12-09, `docs/POWER_6S.md` section 8):** 6S window: trigger 18.3 V, the bank must stay at or above 15.0 V (AK48 driver minimum) to the end of the lowering; log the AK45-10 DC current per phase to replace the torque ÷ 1.4 N·m/A upper estimate (`docs/GAIT_GAP_PROPOSAL.md` 14.8a).
 
 - **Measure:** time from the trigger to 90°, the 2 s hold, and from 90° to the 135° flexion stop; the knee angle against time (descent rates 30°/s and 10°/s); the reserve bank voltage at the trigger, at 90°, and at 135°; the knee current at 90° and at 135°; the hip and ankle servo currents during the lowering; whether the XH540-W150-T gearbox holds with torque off (back-driving torque); whether there is any free drop after the hold.
 - **Equipment:** one robot or a leg test rig with the real leg branches (two hip/knee, two ankle) and the reserve bank (parts TBD), a bench supply with a switch to cut the bus, the angle and current read-back over the Dynamixel and STS lines, a logging oscilloscope on the bank, a spring scale or torque wrench for the torque-off back-drive test.
@@ -269,6 +275,8 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Record:** section 3 row B29; then `docs/GAIT_GAP_PROPOSAL.md` section 15.
 ### B30. Kill switch as a controlled stop, watchdog, service disconnect and bank discharge (Craig 2026-12-09 11:23 PM PT; `docs/GAIT_GAP_PROPOSAL.md` section 14.4, `docs/SYSTEMS_SPEC.md` section 8)
 
+- **6S update (2026-12-09, `docs/POWER_6S.md` section 8):** 6S bank discharge from 25.2 V (10S string about 11.1 kJ): bleed about 10.6 Ω for 10 min, service discharge about 1.06 Ω for 60 s (about 600 W peak); below 5 V in both.
+
 - **Measure:** on a kill-switch press, the time until the non-leg branches (SBC, arms, hands, head, 6 V toe/arm) are dead and the time until the leg branches are dead; whether the legs run the lowering (angle against time as in B28); the time of the watchdog full cut; on the service disconnect, the time until every branch and the reserve bank are dead; the bank voltage against time while it discharges.
 - **Equipment:** the robot or a power-distribution rig with the kill switch, the non-leg and leg contactors, the watchdog timer, the service disconnect and the discharge resistors (parts TBD), voltage probes on each branch and on the bank, a timer or oscilloscope.
 - **Conditions:** bench supply in place of the pack, 12.8–16.8 V; legs loaded with the size's mass on a stand; three repeats of each action; the bank charged to 16.8 V before the discharge checks.
@@ -276,6 +284,8 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Record:** section 3 row B30; then `docs/SYSTEMS_SPEC.md` section 8 and `docs/GAIT_GAP_PROPOSAL.md` section 14.4.
 
 ### B31. BMS trip opens the contactor: coil driver, clamp and balancing (Craig-decided 2026-12-09 11:11 PM PT; `docs/SYSTEMS_SPEC.md` section 5, "BMS change")
+
+- **6S update (2026-12-09, `docs/POWER_6S.md` section 8):** TinyBMS at 6 cells: charge cut 4.20 V per cell (25.2 V), discharge cut 3.0 V per cell (18.0 V, not lower: 15.0 V is the AK48 minimum), overcurrent trip above 95 A (above 60 A at HD-S, S and M); also check the converters at 18.0 and 25.2 V in, the knee-feed 15 A fuses, the AK45-10 input voltage during a hard deceleration at full charge (regeneration against the 28 V driver maximum), and the B6neo LiPo program (4.20 V per cell) on the P50B packs.
 
 - **Measure:** for each trip condition, the time from the event to the GV200 contactor opening and the load current at that moment; the coil driver's drive, hold current and turn-off voltage spike; the E-stop independence; the cell-balancing result at the end of a charge.
 - **Equipment:** bench supply and cell simulator (or four bench supplies) for the TinyBMS cell inputs, decade resistor for the temperature inputs, DC electronic load rated at least 130 A at 20 V, oscilloscope with a current probe on the coil and a differential probe across the driver, auxiliary contact or continuity logger on the contactor, the TinyBMS configuration tool, the real coil driver (part TBD) and E-stop switch.
