@@ -34,10 +34,12 @@ SNAP_G = 40 * (0.75 + math.pi / 4 * 1.0 ** 2 * 0.1 * STEEL)
 
 
 def servo_mass(lst):
+    """Total mass in grams of a servo list of (name, count, mass g, ...) tuples."""
     return sum(n * m for _, n, m, *_ in lst)
 
 
 def lines():
+    """Mass lines (name, low g, high g) for the base size; guess lines are labeled in the name."""
     printed = sum(PRINTED_CM3.values()) * RESIN
     fs, face = servo_mass(FRAME_SERVOS), servo_mass(FACE_SERVOS)
     return [
@@ -53,11 +55,13 @@ def lines():
 
 
 def total_kg():
+    """(low, high) total mass of the base size in kg."""
     ls = lines()
     return sum(l[1] for l in ls) / 1000, sum(l[2] for l in ls) / 1000
 
 
 def stall_current(rail):
+    """Sum of servo stall currents (A) on a rail given in volts (6 or 12): a sizing bound, not a duty cycle."""
     return sum(n * a for _, n, _, a, r, *_ in SERVOS if r == rail)
 
 

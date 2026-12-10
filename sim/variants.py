@@ -45,10 +45,12 @@ TORSO_CONTENTS = [
 
 
 def skin_g(H, cls):
+    """Skin mass in grams at height H (mm) for a skin class (Light, Standard or Heavy)."""
     return SKIN_AREA_M2_AT_450 * 1e4 * (H / 450.0) ** 2 * SKIN_CLASSES[cls] / 10 * SKIN_DENSITY
 
 
 def lines(name, skin=None):
+    """Mass lines (name, low g, high g) for a size variant; skin defaults to the variant's paired class."""
     v = VARIANTS[name]
     s, k = v["s"], v["wall_k"]
     fr = v["femur_cm3"] / BASE_FEMUR
@@ -70,6 +72,7 @@ def lines(name, skin=None):
 
 
 def total_kg(name, skin=None):
+    """(low, high) total mass of a size variant in kg."""
     ls = lines(name, skin)
     return sum(x[1] for x in ls) / 1000, sum(x[2] for x in ls) / 1000
 
@@ -98,11 +101,13 @@ def pelvis(name):
 
 
 def widths(name):
+    """Hip, shoulder and torso-height targets (mm, fractions of H) and the stacked block width."""
     H = VARIANTS[name]["H"]
     return dict(hip=0.191 * H, shoulder=0.259 * H, torso_h=0.288 * H, blocks=2 * BLOCK_W)
 
 
 def report():
+    """The variant block that is spliced into docs/SCALE.md."""
     L = []
     w = L.append
     w(BEGIN)
@@ -157,6 +162,7 @@ def report():
 
 
 def splice(doc, block):
+    """Replace the text between the BEGIN and END markers of doc with block."""
     a, b = doc.index(BEGIN), doc.index(END) + len(END)
     return doc[:a] + block + doc[b:]
 

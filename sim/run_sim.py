@@ -16,14 +16,17 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "docs", "SIM_RESULTS.md")
 
 
 def f(x, n=2):
+    """Format x with n decimals, or an em dash for None."""
     return "—" if x is None else f"{x:.{n}f}"
 
 
 def yn(b):
+    """PASS or FAIL for a boolean."""
     return "PASS" if b else "FAIL"
 
 
 def report():
+    """Build the whole docs/SIM_RESULTS.md text from the models and the budget."""
     lo, hi = B.total_kg()
     L = []
     w = L.append

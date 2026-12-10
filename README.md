@@ -8,7 +8,6 @@ Unit-1 is an open design for a 450–600 mm, 71-servo articulated humanoid endos
 
 **Contents:** [Quick links](#quick-links) · [Gallery](#gallery-craigs-renders) · [Scope and locks](#scope-and-locks) · [System Overview](#system-overview) · [Bench bar](#bench-bar-v08) · [Size variants](#size-variants) · [Repository layout](#repository-layout) · [Check it locally](#check-it-locally)
 
-
 ## Quick links
 
 | To do this | Read |
@@ -52,7 +51,7 @@ Craig's concept renders, stored in the repo root. They show the look: a bare T-8
 | Hands | 30 DoF = 2 × (4 fingers × 3 + thumb × 3) | Fingers MCP/PIP/DIP, thumb CMC/MCP/IP. One actuator per joint. Servos in a torso pack, tendons in Bowden sheaths |
 | Arms | 14 DoF = 2 × (3 shoulder + 1 elbow + 1 forearm roll + 2 wrist) | Locked 2026-12-09. Shoulders Dynamixel (pitch and roll MX-64, yaw XL430, 12 V; Craig-decided tier, split Craig-approved t327u), elbow STS3215, forearm roll and wrist STS3032 |
 | Frame DoF | **66** (67 with V1.1 head yaw) = 12 legs + 10 toes + 30 fingers + 14 arms | Was 12 counted. Arithmetic, servo, wiring and power budget in `docs/SCALE.md` |
-| Joints | Tiered: Dynamixel on hips, shoulders, knees; Feetech serial bus elsewhere | Feetech STS bus, 1 Mbps, register 0x2A writes: toes/hands/wrists/head STS3032, elbows STS3215, ankles ST-3215-C018 (12 V). Dynamixel MX-64 (hip pitch/roll, shoulder pitch/roll, knees) and XL430 (hip/shoulder yaw) on a third data line (Craig-decided; MX(2.0) firmware, Craig-approved). Knee: straighter stance (29.95°) plus passive spring assist, passes stall and continuous duty in the Phase 3 / 5 sim (`docs/SIM_RESULTS.md`) |
+| Joints | Tiered: Dynamixel on hips, shoulders, knees; Feetech serial bus elsewhere | Feetech STS buses (two branches, 1 Mbps, register 0x2A writes; one is wired in the V0.8 firmware): toes/hands/wrists/head STS3032, elbows STS3215, ankles ST-3215-C018 (12 V). Dynamixel MX-64 (hip pitch/roll, shoulder pitch/roll, knees) and XL430 (hip/shoulder yaw) on a third data line (Craig-decided; IDs and pins in `docs/pinout.md`; MX(2.0) firmware, Craig-approved). Knee: straighter stance (29.95°) plus passive spring assist, passes stall and continuous duty in the Phase 3 / 5 sim (`docs/SIM_RESULTS.md`) |
 | Skin clearance | Fillets, enclosed pivots, radiused edges | Prevents tear / friction lock on bare frame |
 | Power | 3.3 V logic / two regulated servo rails, 12 V and 6 V (Craig-decided), from one 4S1P 5.0 Ah (72 Wh) LiPo brick (Craig-approved t327u), 12 V rail set to 11.5 V | 12 V class: Dynamixel (14 servos) and C018 ankles. 6 V: STS3032 and STS3215 elbows. Each rail is split into independent converter branches (none paralleled), each fused (standard ratings ≤ 20 A), all cut by the hardware E-stop, common ground; the SBC has its own 12.0 V branch. Stall-current sizing of wire and fuses in `docs/SYSTEMS_SPEC.md` |
 | Brain | ESP32-S3, 100 Hz loop | Enable pin defaults OFF |

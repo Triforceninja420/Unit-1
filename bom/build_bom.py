@@ -1,3 +1,10 @@
+"""Unit-1 bill of materials as data.
+
+Add rows with add(); python3 bom/build_bom.py regenerates docs/BOM.md and docs/BOM.csv (and any extra CSV paths given
+on the command line). Each row has quantities for S, M, L and HD, a pack size and price (pro-rata cost is the subtotal;
+whole-pack cost is the closer figure for one robot), a source link and a status: selected, stand-in, option or TBD.
+The docs are generated: do not edit them by hand. test/test_bom.py checks they are current.
+"""
 import csv, math
 D="2026-12-09"
 SIZES=["S","M","L","HD"]; SC=[1.0,1.15,1.30,1.30]
@@ -88,7 +95,7 @@ add("metal/pins/fasteners","Toe/finger/thumb pins 13 RW hypodermic (40 joints x 
 add("metal/pins/fasteners","Pivot bearings for MX-64 radial-load relief (10 pivots, flanged 6x10x3)","MF106ZZ 10-pack (FastEddy)",same(10),"ea",10,12.99,"https://www.fasteddybearings.com/products/6x10x3-flanged-metal-shielded-bearing-mf106-zz-10-units","estimate","Pivot design is a Phase-4 item in repo (SYSTEMS_SPEC s10); 1 bearing/MX-64 is my estimate. Page shows 'Sold out' on a variant.")
 add("metal/pins/fasteners","Tendon take-up springs (30 finger/thumb loops + 10 toe loops)","Harfington 20-pc extension spring kit 0.5x5x50 mm",same(40),"ea",20,8.39,"https://www.harfington.com/products/p-2034905","estimate","Repo proposes one spring per loop; 40 loops derived from 15 joints/hand x 2 + 10 toes. Spring sizing not specified.")
 add("metal/pins/fasteners","Bowden sheaths PTFE 1x2 mm (60 x 0.33 m x s)","Harfington PTFE tube 1 mm ID/2 mm OD, 5 m",[60*0.33*s for s in SC],"m",5,11.20,"https://www.harfington.com/products/p-1093749","estimate","Length from repo mass line (60 sheaths x 0.33 m), scaled by s. In stock.")
-add("metal/pins/fasteners","Tendon line (60 x 0.33 m x 1.25 + 5 m toe lines, x s)","Nylon-coated 0.5 mm stainless wire, 100 m",[(60*0.33*1.25+5)*s for s in SC],"m",100,23.99,"https://brhfishing.com/product/0-5mm-100-meters-26-pound-fishing-steel-nylon-coated-1x7-stainless-steel-leader-wire-super-soft-lines","stand-in, not selected","Repo: line not sourced (0.5-0.8 mm). Lengths estimated (+25% over sheath, +5 m toes); page not fetched (search extract).")
+add("metal/pins/fasteners","Tendon line (60 x 0.33 m x 1.25 + 5 m toe lines, x s)","Nylon-coated 0.5 mm stainless wire, 100 m",[(60*0.33*1.25+5)*s for s in SC],"m",100,23.99,"https://brhfishing.com/?s=0.5mm+stainless+steel+nylon+coated+wire","stand-in, not selected","Repo: line not sourced (0.5-0.8 mm). Lengths estimated (+25% over sheath, +5 m toes); the product page returned 404 when re-checked on 2026-12-09, so the link is the shop search page and the price is unverified. The firmware constant assumes a 0.8 mm line (POLISH_NOTES item 20).")
 add("metal/pins/fasteners","Fasteners (M3 socket-head kit, 1 per build)","Harfington M3 300-pc kit",same(1),"kit",1,11.14,"https://www.harfington.com/products/p-1753374","estimate","MX-64 hole pattern unverified in repo, screw sizes TBD. M2/M2.5 screws, heat-set inserts, horn screws NOT priced.")
 add("metal/pins/fasteners","M2 / M2.5 / M3 socket-head screw kit, 480 pc (servo-horn, cover and cable-guide screws)","Harfington M2/M2.5/M3 480-pc socket-head kit",same(1),"kit",1,14.77,"https://www.harfington.com/products/p-1697245","stand-in, not selected","$14.77 for the 480-piece M2/M2.5/M3 variant on the Harfington page (fetched 2026-12-09). Exact screw lengths per joint are not listed in the repo; the kit spans typical servo-horn lengths. Any M2/M2.5 stainless socket-head assortment with lengths 4-16 mm works.")
 add("metal/pins/fasteners","M2 brass heat-set inserts, 100 pc (short)","Prusa/CNC Kitchen M2 short heat-set inserts, 100 pc",same(1),"pack",1,11.99,"https://www.prusa3d.com/product/heat-set-inserts-m2-short-100-pcs/","stand-in, not selected","$11.99, in stock on the Prusa page (fetched 2026-12-09). Count of 100 is an estimate: the repo does not list insert positions.")

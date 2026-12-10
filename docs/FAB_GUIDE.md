@@ -57,7 +57,7 @@ Total 71 servos (67 frame + 4 face). Dynamixel cost for the 14 MX-64AT/XL430: $3
 
 ## 5. Assembly order
 
-1. **Bench-test every servo** on its rail and set IDs (IDs 68–71 are eyes, jaw, neck tilt). Program the Dynamixels for MX(2.0) firmware on the three ESP32-S3 UARTs.
+1. **Bench-test every servo** on its rail and set IDs (IDs 68–71 are eyes, jaw, neck tilt). Flash the MX-64ATs to MX(2.0) firmware; the ID of each servo and its bus are in `docs/pinout.md`.
 2. **Print and post-cure** the frame parts. Check the clearance gauge: every joint must reach its full range on the bare frame (`SCALE.md`, bare-frame clearance requirement).
 3. **Cut and drill the pins**; dry-fit each joint with its pin and check the 0.5 mm gaps through the sweep before gluing.
 4. **Legs first:** heat spreader under each servo with thermal paste, servos into the femur and the stacked hip blocks (slide in along Y, cover plate closes), knee pins glued, knee drum on the tibia and spring anchor on the femur (`cad/knee_assist.scad`; set the spring preload at a straight knee), tibia (not drawn yet; child setback ≥ 31.5 mm, tongue ≤ 21 mm), ankles, forefoot and toes.

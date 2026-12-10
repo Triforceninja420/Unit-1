@@ -31,7 +31,7 @@ Order in this sequence. Lead times are the vendor figures read on 2026-12-09 and
 
 | Order | Item | Why first | Source figure |
 | :--- | :--- | :--- | :--- |
-| 1 | Dynamixel MX-64AT × 10 and XL430-W250-T × 4 | Highest cost ($5,845.03 of servos at every size, `docs/BOM.md` section 1) and stock risk | ROBOTIS America lists MX-64AT $425.39 and XL430 $27.50 as **Sold out**; the ROBOTIS web shop (MX-64AT $369.90 and XL430 $23.90, snapshot) was in migration and returned HTTP 503, XL430 lead time 20–40 days shown earlier, MX-64AT out of stock; RobotShop listed the MX-64AT at $425.39 in stock (`docs/SCALE.md`) |
+| 1 | Dynamixel MX-64AT × 10 and XL430-W250-T × 4 | Highest cost ($3,794.60 for these 14; all 71 servos are $5,845.03 at every size, `docs/BOM.md` section 1) and stock risk | ROBOTIS America lists MX-64AT $425.39 and XL430 $27.50 as **Sold out**; the ROBOTIS web shop (MX-64AT $369.90 and XL430 $23.90, snapshot) was in migration and returned HTTP 503, XL430 lead time 20–40 days shown earlier, MX-64AT out of stock; RobotShop listed the MX-64AT at $425.39 in stock (`docs/SCALE.md`) |
 | 2 | TDK-Lambda converters × 10 (stand-in) | Longest quoted lead time | 22 weeks (Newark) to 30 weeks (OnlineComponents, stock 0), `docs/POLISH_NOTES.md` item 12. Because each branch needs one, there is no parallel fallback: if you cannot get this part, choose a part that meets the requirement in `docs/BOM.md` section 3 before ordering anything else electrical |
 | 3 | Pololu D24V50F5 (logic converter stand-in) | On backorder | `docs/POLISH_NOTES.md` item 19 |
 | 4 | Battery pack, BMS | Safety item and the BMS stand-in had 1 unit in stock | `docs/BOM.md` |
@@ -50,7 +50,7 @@ Do not order the MX-106T: it is not needed (section 9).
 - Tube cutter or saw and deburring tools for the stainless pins (`docs/FAB_GUIDE.md` section 3), a 2.4 mm and a 1.4 mm drill.
 - Crimp tools: a hydraulic or hammer crimper for 2 AWG lugs, and a crimper suited to the JST SEH-001T-P0.6 contacts (see `docs/BOM.md` section 4).
 - Soldering station, heat gun, multimeter, and a **current-limited bench supply** that covers 0–20 V and at least the fuse rating of the branch you test (20 A for the largest branches).
-- An oscilloscope is recommended to time the E-stop (no timing figure is specified in the repo; the `E-stop drop time` field of `docs/MEASUREMENT_CARD.md` is blank).
+- An oscilloscope is recommended to time the E-stop (no timing figure is specified in the repo; the kill-switch drop-time row of the bring-up card in `docs/MEASUREMENT_CARD.md` is blank).
 - For the Dynamixels: a USB interface for the TTL bus and the ROBOTIS Dynamixel Wizard 2.0 software (firmware update and recovery are in its Tools menu, per the ROBOTIS e-Manual; ROBOTIS lists the U2D2 as its USB interface; price not fetched).
 - For the Feetech STS servos: a bus adapter that speaks the STS protocol (`docs/pinout.md` locks the Feetech / Waveshare STS protocol). Part not selected.
 - Casting equipment for the skin (Dragon Skin 10 is a two-part silicone; molds are printed or machined, not in the BOM).
@@ -89,7 +89,7 @@ Each gate has a pass criterion. Stop at the first failure; do not continue to th
 ### Gate 0 — pre-power inspection (battery and bench supply off)
 
 - Servos, ESP32-S3, SBC and IMU **unplugged**. Converters, fuses, bus bar, contactor, kill switch and OVPs fitted. Fuses **out** of the 10 converter inputs.
-- Checks: polarity of the main feed; continuity of the kill-switch coil loop; no short between battery positive and negative at the bus bar (ohm out, then 0 Ω = fail); wire gauge matches the branch table.
+- Checks: polarity of the main feed; continuity of the kill switch coil loop; no short between battery positive and negative at the bus bar (ohm out, then 0 Ω = fail); wire gauge matches the branch table.
 
 ### Gate 1 — E-stop test first
 
@@ -130,7 +130,7 @@ Power a single servo from the bench supply at the voltage for its class (never a
 - **Dynamixel MX-64AT (10):** flash each to **MX(2.0) firmware** with Dynamixel Wizard 2.0 so one Protocol 2.0 driver covers the chain (`docs/SYSTEMS_SPEC.md` section 10); then set ID and baud rate. Do **not** put two unflashed servos on the bus.
 - **Dynamixel XL430-W250-T (4):** Protocol 2.0 natively; set ID and baud rate.
 - **Feetech STS3032 / STS3215 / ST-3215-C018:** new servos share one factory ID (check the servo datasheet), so connect one at a time and set its ID.
-- **ID plan:** all 71 IDs are assigned in `docs/pinout.md` (unique across both buses; 14 on the Dynamixel line, 31 on STS A, 26 on STS B). The assignment is a documentation-only proposal that no hardware has checked, and the V0.8 firmware does not use it yet (it sends the twelve leg IDs on one STS bus). Set each servo to the ID in that table and label it; if you change an ID, change the table.
+- **ID plan:** all 71 IDs are assigned in `docs/pinout.md` (unique across both buses; 14 on the Dynamixel line, 14 on STS A, 43 on STS B). The assignment is a documentation-only proposal that no hardware has checked, and the V0.8 firmware does not use it yet (it sends the twelve leg IDs on one STS bus). Set each servo to the ID in that table and label it; if you change an ID, change the table.
 - Label each servo with its ID and bus.
 - Pass: each servo answers a ping at its new ID and its goal-position register moves it by a small, measured angle.
 
@@ -162,7 +162,7 @@ Only after the bare frame passes gates 1–6 and the knee temperature log: cast 
 ## 8. Known gaps a builder must close
 
 1. The tibia, torso and head are not drawn and there is no pelvis housing in `cad/` (section 1).
-2. IDs for the Dynamixel and most Feetech joints, and the pins for the second STS branch and the Dynamixel line, are not assigned (gates 3 and 4).
+2. The servo IDs and the pins for the second STS branch and the Dynamixel line are assigned only on paper (`docs/pinout.md`): the firmware does not drive them and no hardware has checked them (gates 3 and 4; `docs/POLISH_NOTES.md` item 22).
 3. The SBC-to-ESP32 interface is TBD because all three UARTs are used (`docs/SYSTEMS_SPEC.md` section 6). The companion app is not in the repo.
 4. No camera or vision input is specified (`docs/pinout.md`).
 5. The unpriced rows in `docs/BOM.md` section 4.

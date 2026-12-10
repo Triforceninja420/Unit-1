@@ -23,7 +23,7 @@ Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**. The first block is wh
 | STS_B_TX | 4 | n/a | Out | Second STS branch (`Serial2`), 1 Mbps. Assigned, not yet in firmware |
 | STS_B_RX | 6 | n/a | In | As above |
 | STS_B_DIR | 7 | n/a | Out | As above. HIGH = TX |
-| DXL_TX | 10 | n/a | Out | Dynamixel TTL line (UART0 remapped from GPIO 43/44; the console is on USB). Baud rate is set at bring-up (`docs/BUILDERS_GUIDE.md` gate 4). Assigned, not yet in firmware |
+| DXL_TX | 10 | n/a | Out | Dynamixel TTL line (UART0 remapped from GPIO 43/44: `docs/SYSTEMS_SPEC.md` section 14 item o moves the console to native USB, which needs a firmware build change; today `Serial` is UART0). Baud rate is set at bring-up (`docs/BUILDERS_GUIDE.md` gate 4). Assigned, not yet in firmware |
 | DXL_RX | 11 | n/a | In | As above |
 | DXL_DIR | 12 | n/a | Out | Half-duplex buffer direction, HIGH = TX. The buffer part is not selected |
 
@@ -44,25 +44,25 @@ IDs are unique across all 71 servos, so a mislabeled servo cannot alias another 
 | 7 | Right hip yaw | XL430-W250-T | Dynamixel |
 | 8, 9 | Right hip roll, hip pitch | MX-64AT | Dynamixel |
 | 10 | Right knee | MX-64AT | Dynamixel |
-| 11, 12 | Right ankle pitch, ankle roll | ST-3215-C018 | STS B |
+| 11, 12 | Right ankle pitch, ankle roll | ST-3215-C018 | STS A |
 | 13–17 | Left toes: big toe, then the four lesser toes medial to lateral | STS3032 | STS A |
-| 18–22 | Right toes, same order | STS3032 | STS B |
-| 23–37 | Left hand: index, middle, ring, little finger (MCP, PIP, DIP each; 23–34), then thumb CMC, MCP, IP (35–37) | STS3032 | STS A |
+| 18–22 | Right toes, same order | STS3032 | STS A |
+| 23–37 | Left hand: index, middle, ring, little finger (MCP, PIP, DIP each; 23–34), then thumb CMC, MCP, IP (35–37) | STS3032 | STS B |
 | 38–52 | Right hand, same order | STS3032 | STS B |
-| 53 | Head yaw (the 67th DoF, V1.1) | STS3032 | STS A |
+| 53 | Head yaw (the 67th DoF, V1.1) | STS3032 | STS B |
 | 54, 55 | Left shoulder pitch, shoulder roll | MX-64AT | Dynamixel |
 | 56 | Left shoulder yaw | XL430-W250-T | Dynamixel |
-| 57 | Left elbow | STS3215 | STS A |
-| 58, 59, 60 | Left forearm roll, wrist flexion, wrist deviation | STS3032 | STS A |
+| 57 | Left elbow | STS3215 | STS B |
+| 58, 59, 60 | Left forearm roll, wrist flexion, wrist deviation | STS3032 | STS B |
 | 61, 62 | Right shoulder pitch, shoulder roll | MX-64AT | Dynamixel |
 | 63 | Right shoulder yaw | XL430-W250-T | Dynamixel |
 | 64 | Right elbow | STS3215 | STS B |
 | 65, 66, 67 | Right forearm roll, wrist flexion, wrist deviation | STS3032 | STS B |
-| 68, 69 | Eyes (one servo per hemisphere) | STS3032 | STS A |
-| 70 | Jaw | STS3032 | STS A |
-| 71 | Neck tilt | STS3215 | STS A |
+| 68, 69 | Eyes (one servo per hemisphere) | STS3032 | STS B |
+| 70 | Jaw | STS3032 | STS B |
+| 71 | Neck tilt | STS3215 | STS B |
 
-Totals: Dynamixel line 14 (IDs 1–4, 7–10, 54–56, 61–63: 10 MX-64AT + 4 XL430); STS A 31 and STS B 26 (57 Feetech servos). The STS split follows the body halves so each bus stays with its 6 V branches (`docs/SYSTEMS_SPEC.md` section 11): A is the left side plus the head and face, B is the right side. The Dynamixel line carries only data; its power is the 12 V branches.
+Totals: Dynamixel line 14 (IDs 1–4, 7–10, 54–56, 61–63: 10 MX-64AT + 4 XL430); STS A 14 and STS B 43 (57 Feetech servos). The STS split is the one recommended in `docs/SCALE.md` (channel and wiring budget): A is legs and toes (4 ankles + 10 toes, 106 bytes = 1.1 ms per SYNC WRITE at 1 Mbps), B is arms, hands, head and face (43 servos, 309 bytes = 3.1 ms; estimates). A uses the pins `config.h` already defines, so the V0.8 bus stays as the leg bus. The Dynamixel line carries only data; its power is the 12 V branches.
 
 Protocol locks: STS lines use Feetech / Waveshare STS-style writes to goal position register 0x2A, 4096 counts / rev, center 2048. Dynamixel line: Protocol 2.0 for every servo (the MX-64AT is flashed to MX(2.0) firmware, Craig-approved; the XL430 is Protocol 2.0 natively). The Dynamixel baud rate is not yet chosen: set at gate 4 (`docs/BUILDERS_GUIDE.md`).
 

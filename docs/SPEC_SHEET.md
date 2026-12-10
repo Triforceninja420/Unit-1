@@ -4,7 +4,6 @@ Design values and estimates from the repo; nothing measured yet. Status tags: **
 
 **Related documents:** `README.md` (overview and quick links) · `BUILDERS_GUIDE.md` (order of work and bring-up gates) · `FAB_GUIDE.md` (print and assembly) · `BOM.md` (parts and prices) · `SYSTEMS_SPEC.md` (power, battery, brain, thermals, skin, dock) · `SCALE.md` (sizes and servos) · `SIM_RESULTS.md` · `pinout.md` (pins and servo IDs) · `DECISIONS.md` and `LOCKS.md` (what is decided).
 
-
 | Item | Value | Status / source |
 | :--- | :--- | :--- |
 | Class | 450–600 mm articulated biped endoskeleton, skin-on operating condition | Craig-decided (t319u) |
@@ -17,7 +16,7 @@ Design values and estimates from the repo; nothing measured yet. Status tags: **
 | Bill of materials (floor estimate, 2026-12-09; excludes shipping, tax, tools, molds, printers) | S $8,198.96 / M $8,287.54 / L $8,387.92 / HD $8,489.79 (pro-rata subtotal); stand-ins and TBD rows labeled | `BOM.md` (generated), `BUILDERS_GUIDE.md` |
 | Power | 4S1P 5.0 Ah LiPo, 72 Wh; 12 V servo rail at 11.5 V (4 branches, worst case 11.96 V ≤ 12.0 V), 6 V rail (5 branches), 12.0 V SBC branch (Jetson dev-kit jack 9–20 V, 4.2 A max); one converter per branch, none paralleled; every fuse a standard rating ≤ 20 A, stall-sum bounds 57.4 A (12 V), 67.5 A (6 V) | rail split Craig-approved (t327u); branch converters, fuses and SBC supply Craig-approved (voice call 2026-12-09); parts STAND-IN, not selected |
 | E-stop | physical kill switch on the battery main feed, independent of firmware and all three data lines | Craig's spec item 8; implementation Craig-approved (t331u) |
-| Controllers | ESP32-S3 motion controller, 100 Hz, three UARTs (Feetech bus, Dynamixel MX(2.0), third line); Jetson-class SBC for inference, LOCAL / TRAVEL profiles (LOCAL at power-up) | UARTs Craig-approved; SBC part TBD |
+| Controllers | ESP32-S3 motion controller, 100 Hz, three UARTs (two Feetech STS buses, one Dynamixel MX(2.0) line); Jetson-class SBC for inference, LOCAL / TRAVEL profiles (LOCAL at power-up) | UARTs Craig-approved; SBC part TBD |
 | Stance | knee flexion 29.95° at S, target (−15, −212) mm (was 48.5°); M 24.0°, L 19.0°, HD 17.0° | Craig-approved (t331u) |
 | Knee | MX-64AT in all sizes; passive spring assist 3.06 kg·cm at the stance (`cad/knee_assist.scad`); 5/16 × 0.065 in 304 tube pin (3/8 in on HD), 75 MPa at 263 N vs 234 MPa yield | pin Craig-approved (t327u); assist, HD pin Craig-approved (t331u) |
 | Knee sim (base size) | two legs 6.8–9.2 kg·cm servo torque = 9.00–6.65× of stall, 1.80–1.33× of continuous; one leg 2.79–3.58× of stall | Phase 3 re-run |

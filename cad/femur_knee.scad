@@ -1,6 +1,7 @@
 // Unit-1 Bipedal Endoskeleton: Femur & Knee Clevis Segment
 // Units: mm. The bone bar holds the MX-64AT knee servo pocket and ends in the knee clevis.
-// Size variants (S / M / L / HD) are set from unit1_master.scad, which includes this file.
+// This is the base (S) femur. The size variants (S / M / L / HD) are in unit1_master.scad, which
+// repeats these numbers; test/test_cad_consistency.py keeps the two equal.
 // The six parameters below that CI checks are bone_length, bone_width, bone_depth,
 // outer_radius, servo_pocket_w and pivot_pin_dia: keep their names and one-per-line form.
 

@@ -54,6 +54,7 @@ These are Craig's own decisions, not mine.
 ## Craig-approved (t327u)
 
 Items I proposed that Craig signed off on 2026-12-09 (t327u).
+
 | Item | Value |
 | :--- | :--- |
 | XL430 / MX-64 split | 10 × MX-64AT (hip pitch/roll, shoulder pitch/roll, knees) + 4 × XL430 (hip yaw, shoulder yaw) |
@@ -132,7 +133,7 @@ Easy calls made under Craig's instruction (t341u) to polish the repo. None chang
 
 | Item | Call | Where |
 | :--- | :--- | :--- |
-| Servo ID map | All 71 IDs assigned: the locked leg map 1–12 and the DIMENSION_SHEET ranges kept; Dynamixel shoulders are the first three IDs of each arm range (54–56, 61–63); STS servos split between two buses by body half (A: left side plus head and face, 31 servos; B: right side, 26) | `docs/pinout.md` |
+| Servo ID map | All 71 IDs assigned: the locked leg map 1–12 and the DIMENSION_SHEET ranges kept; Dynamixel shoulders are the first three IDs of each arm range (54–56, 61–63); STS servos split between two buses as `SCALE.md` recommends (A: ankles and toes, 14 servos; B: arms, hands, head and face, 43) | `docs/pinout.md` |
 | Controller pins | STS bus B on GPIO 4 / 6 / 7 and the Dynamixel line on GPIO 10 / 11 / 12, chosen from the ESP32-S3-DevKitC-1 header table to avoid strapping pins (0, 3, 45, 46), USB (19, 20), UART0 defaults (43, 44), octal-PSRAM pins (35–37) and the existing assignments. **Unverified on hardware; `config.h` and the firmware are unchanged** | `docs/pinout.md`, `docs/POLISH_NOTES.md` item 22 |
 | IMU stand-in | BOM IMU changed from the Adafruit BNO055 (4646, $29.95) to the Adafruit MPU-6050 (3886, $12.95), because the firmware writes MPU-6050 registers at I2C address 0x68 and the BNO055 would fail the firmware's IMU init. BOM totals fall by $17.00 per variant (S 8,198.96 / M 8,287.54 / L 8,387.92 / HD 8,489.79 pro-rata) | `bom/build_bom.py`, `docs/BOM.md` |
 | Spelling and terms | US spelling; "Dynamixel"; "HD" defined as Heavy-Duty at first use per document; "E-stop" | whole repo |

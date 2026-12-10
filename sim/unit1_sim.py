@@ -53,6 +53,7 @@ def rot(p, th):
 
 
 def rect_boundary(y0, y1, z0, z1, step=0.1):
+    """Boundary points (y, z) of a rectangle, sampled every step mm."""
     pts = []
     for y in np.arange(y0, y1 + 1e-9, step):
         pts += [(y, z0), (y, z1)]
@@ -93,6 +94,7 @@ def first_contact(ths, gaps, direction):
 
 # ---------------------------------------------------------------- joint list from the CAD
 def finger_joints():
+    """The finger and thumb joint list (parent depth, child depth, ROM) from the CAD constants."""
     d, ln = FJ["finger_d"], FJ["finger_len"]
     td = FJ["thumb_d"]
     return [
@@ -171,6 +173,7 @@ def min_setback_for(rom, h_prox, p_ext, h_dist):
 
 
 def hinge_rows():
+    """Minimum child setback and maximum tongue depth for the knee and elbow clevis over their ROM."""
     h = FK["bone_depth"] / 2
     p_ext = 10.0   # femur_knee.scad: pivot is 10 mm from the end of the bar (bone_length - 10)
     rows = []
@@ -328,6 +331,7 @@ def sheath_rows():
 
 
 def friction_delivery(theta_rad, mu):
+    """Fraction of line tension that survives a wrap of theta_rad at friction mu (capstan, exp(-mu theta))."""
     return math.exp(-mu * theta_rad)
 
 
@@ -477,6 +481,7 @@ def standing_heat(mass, link=LINK, flex=STANCE_FLEX, assist=0.0):
 
 
 def pcm_rows(mass, pcm_g=(129, 429), link=LINK, flex=STANCE_FLEX, assist=0.0):
+    """Time for each PCM brick mass to melt at the standing heat load."""
     torso_w, limb_w, total_w = standing_heat(mass, link, flex, assist)
     rows = []
     for g in pcm_g:
@@ -488,6 +493,7 @@ def pcm_rows(mass, pcm_g=(129, 429), link=LINK, flex=STANCE_FLEX, assist=0.0):
 
 
 def runtime_min(mass, wh=72.0, usable=0.9, link=LINK, flex=STANCE_FLEX, assist=0.0):
+    """Standing runtime in minutes from the usable pack energy and the standing heat load."""
     return wh * usable / standing_heat(mass, link, flex, assist)[2] * 60
 
 

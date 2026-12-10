@@ -120,7 +120,7 @@ def test_servo_id_map_complete_and_unique():
             assert servo in ("MX-64AT", "XL430-W250-T")
         else:
             assert servo in ("ST-3215-C018", "STS3215", "STS3032")
-    assert count == {"Dynamixel": 14, "STS A": 31, "STS B": 26}
+    assert count == {"Dynamixel": 14, "STS A": 14, "STS B": 43}
     mx = sum(len(i) for i, s, _ in rows if s == "MX-64AT")
     xl = sum(len(i) for i, s, _ in rows if s == "XL430-W250-T")
     assert (mx, xl) == (10, 4)
