@@ -29,7 +29,7 @@ jobs:
           set -u
           fail=0
           OUT=../docs/img
-          mkdir -p $OUT/joint_stops $OUT/ak45_knee $OUT/ankle
+          mkdir -p $OUT/joint_stops $OUT/ak45_knee $OUT/ankle $OUT/forearm
           R() { xvfb-run -a openscad --hardwarnings --colorscheme=Tomorrow "$@" || { echo "RENDER FAILED: $*"; fail=1; }; }
           SIZES="S HD-S M HD-M L HD"
           # joint stops: one overview per size, the hip and shoulder layout contexts per size, every joint at M
@@ -52,6 +52,10 @@ jobs:
           for s in $SIZES; do
             R --imgsize=1000,1000 --viewall --autocenter -D "variant=\"$s\"" -D 'part="assembly"' ankle_joint.scad -o $OUT/ankle/ankle_${s}_iso.png
           done
+          # forearm (Craig 2:53 AM PT 2026-12-10, docs/ARM_WRIST.md): the bar cut open along its length with the three servo envelopes, all six sizes
+          for s in $SIZES; do
+            R --imgsize=700,700 --camera=0,0,-45,75,0,90,330 -D "variant=\"$s\"" -D 'part="assembly"' forearm.scad -o $OUT/forearm/forearm_${s}_section.png
+          done
           find $OUT -name '*.png' | wc -l
           exit $fail
 
@@ -66,7 +70,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/img
           if git diff --cached --quiet; then echo "no image changes"; exit 0; fi
-          git commit -m "Render CAD images (joint stops, AK45 knee, ankle) with OpenSCAD in CI"
+          git commit -m "Render CAD images (joint stops, AK45 knee, ankle, forearm) with OpenSCAD in CI"
           for i in 1 2 3 4 5; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             sleep $((i * 5))
