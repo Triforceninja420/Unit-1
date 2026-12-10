@@ -41,7 +41,7 @@ GRID = dict(h=(6.0, 9.0, 12.0), t_sk=(0.002, 0.003, 0.005), k_sk=(0.15, 0.2, 0.3
             k_cup=(0.15, 0.2, 0.3), R_int=(1.0, 2.0, 3.0), T_amb=(25.0, 30.0))
 VENT_W = 1.0                      # two 3 cm2 mesh vents, natural draft, Cd 0.4, 5 cm stack, cavity air at the cap: about 1.0 W (formula in the doc)
 HOLDS = [("two-leg hold, no spring (Craig 1.65-1.71)", 1.68), ("two-leg hold, 0.355 N.m assist (Craig 1.3-1.4)", 1.35)]
-DECIDED_TA = {"S": 1.25, "HD-S": 0.85, "M": 1.25, "HD-M": 1.25, "L": 1.25, "HD": 1.25}   # Craig, 2026-12-10 12:31 AM PT: S 1.25 (accepts 0.938 of the swing bar), HD-S 0.85, the rest 1.25
+DECIDED_TA = {"S": 0.95, "HD-S": 0.95, "M": 1.15, "HD-M": 1.15, "L": 1.15, "HD": 1.15}   # Craig, 2026-12-10 12:47 AM PT: the in-between springs (the 12:31 AM PT picks were S 1.25, HD-S 0.85, the rest 1.25)
 PROPOSED_TA = {"S": 0.45, "HD-S": 0.85, "M": 1.25, "HD-M": 1.25, "L": 1.25, "HD": 1.25}   # the knee-block job's earlier pick (S 0.45), kept for the record
 TA_SET = [0.355, 0.75, 1.00, 1.25, 1.50]       # stage-1 torque at the stance flexion (bom/ak45_study.py TA_SET)
 SIZES = A.ORDER
@@ -238,7 +238,7 @@ def render():
     ps0 = [heat(tau0, x) for x in (A_LOW, A_CENTRAL, A_HIGH)]
     a(f"| none (no spring) | {f2(tau0)} | {f2(ps0[0])} / {f2(ps0[1])} / {f2(ps0[2])} | {f1(surface_c(ps0[1]))} / {f1(surface_c(ps0[2]))} | {f1(ntc_at(ps0[1]))} | | |")
     a("")
-    a("**D. Craig's stage-1 springs (S 1.25, HD-S 0.85, the rest 1.25 N.m; 12:31 AM PT) against the cap** (central network, ambient 25 C; hold A = the knee-block job's two-leg stance net from `bom/ak45_study.py`; hold B = Craig's design hold 1.35 N.m shifted by the same assist, the heavier reading)")
+    a("**D. Craig's stage-1 springs (S 0.95, HD-S 0.95, the rest 1.15 N.m; 12:47 AM PT) against the cap** (central network, ambient 25 C; hold A = the knee-block job's two-leg stance net from `bom/ak45_study.py`; hold B = Craig's design hold 1.35 N.m shifted by the same assist, the heavier reading)")
     a("")
     a("| Quantity | " + " | ".join(SIZES) + " |")
     a("| :--- | " + " | ".join(["---:"] * len(SIZES)) + " |")
@@ -251,7 +251,7 @@ def render():
         a(f"| Hold {lab}: skin surface as drawn (B0), central / high (C) | " + " | ".join(f"{f1(surface_c(heat(hd[n])))} / {f1(surface_c(heat(hd[n], A_HIGH)))}" for n in SIZES) + " |")
         a(f"| Hold {lab}: **verdict at the central heat** | " + " | ".join(verdict_cap(heat(hd[n]), net[n]) for n in SIZES) + " |")
     a("")
-    a("**E. Sustained one-leg stance and walking against the cap** (central network, as drawn, ambient 25 C; torques from `bom/ak45_study.py` `duty_rows` and the one-leg static hold, at Craig's springs and at 1.25 N.m everywhere (the HD-S comparison); time = minutes from a cold start until the NTC reaches the cap-limit reading, lumped 262 g motor + housing at 0.45 / 0.60 / 0.90 J/(g K): **an estimate, bench item**)")
+    a("**E. Sustained one-leg stance and walking against the cap** (central network, as drawn, ambient 25 C; torques from `bom/ak45_study.py` `duty_rows` and the one-leg static hold, at Craig's springs and at 1.25 N.m everywhere (the 12:31 AM PT choice for S, M, HD-M, L and HD, kept as the reference); time = minutes from a cold start until the NTC reaches the cap-limit reading, lumped 262 g motor + housing at 0.45 / 0.60 / 0.90 J/(g K): **an estimate, bench item**)")
     a("")
     a("| Quantity | " + " | ".join(SIZES) + " |")
     a("| :--- | " + " | ".join(["---:"] * len(SIZES)) + " |")

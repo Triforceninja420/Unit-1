@@ -14,7 +14,7 @@ Status: model and numbers by Jade for Craig's review (2026-12-10); **generated b
 | Input | Value | Source or label |
 | :--- | :--- | :--- |
 | Cap | 41 °C outside skin surface | Craig, `docs/KNEE_THERMAL.md` section 7 |
-| Knee heat | P = 1 W + a·τ², a = 1.02 / 2.05 / 2.72 W/N·m²; Craig's springs S 1.25, HD-S 0.85, rest 1.25 N·m | `bom/knee_skin_thermal.py` (driver standby sourced; copper loss estimate) |
+| Knee heat | P = 1 W + a·τ², a = 1.02 / 2.05 / 2.72 W/N·m²; Craig's springs S 0.95, HD-S 0.95, rest 1.15 N·m (12:47 AM PT) | `bom/knee_skin_thermal.py` (driver standby sourced; copper loss estimate) |
 | Torso heat, standing | 39.6 – 43.9 W | `docs/SIM_RESULTS.md` section 3, `docs/SYSTEMS_SPEC.md` section 2 (not re-run at 6S) |
 | PCM brick | 429 g PureTemp 37, 210 kJ/kg, melts at 36.5 °C (window 34.5–38.5 °C) | `docs/SYSTEMS_SPEC.md` section 2 |
 | Torso box | W 0.259 H × height 0.288 H × depth 70 s mm; all six faces counted as skin-covered (generous) | `sim/variants.py` torso volume |
@@ -29,10 +29,10 @@ Status: model and numbers by Jade for Craig's review (2026-12-10); **generated b
 
 | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Two-leg standing: heat (W) / skin outside surface, as drawn, central (°C) | 1.08 / 33.8 | 1.62 / 38.3 | 1.10 / 34.0 | 1.09 / 33.9 | 1.08 / 33.9 | 1.10 / 34.0 |
-| Walking (RMS torque): heat (W) | 12.3 | 13.6 | 13.0 | 13.0 | 13.0 | 13.5 |
-| Walking: minutes from cold until the skin reaches 41 °C, 0.45 / 0.60 / 0.90 J/(g·K) | 5.0 / 6.6 / 9.9 | 4.5 / 5.9 / 8.9 | 4.7 / 6.2 / 9.3 | 4.7 / 6.2 / 9.3 | 4.7 / 6.3 / 9.4 | 4.5 / 6.0 / 9.0 |
-| One-leg stance: heat (W) / minutes to 41 °C, central | 6.7 / 13.1 | 9.0 / 9.3 | 7.0 / 12.5 | 6.8 / 12.9 | 6.8 / 13.1 | 7.1 / 12.4 |
+| Two-leg standing: heat (W) / skin outside surface, as drawn, central (°C) | 1.50 / 37.3 | 1.41 / 36.6 | 1.20 / 34.9 | 1.19 / 34.8 | 1.18 / 34.7 | 1.21 / 35.0 |
+| Walking (RMS torque): heat (W) | 13.8 | 13.0 | 13.4 | 13.4 | 13.3 | 13.9 |
+| Walking: minutes from cold until the skin reaches 41 °C, 0.45 / 0.60 / 0.90 J/(g·K) | 4.4 / 5.9 / 8.8 | 4.7 / 6.2 / 9.3 | 4.5 / 6.0 / 9.0 | 4.5 / 6.0 / 9.1 | 4.6 / 6.1 / 9.1 | 4.3 / 5.8 / 8.7 |
+| One-leg stance: heat (W) / minutes to 41 °C, central | 9.0 / 9.4 | 8.2 / 10.4 | 7.8 / 11.1 | 7.6 / 11.5 | 7.5 / 11.6 | 7.8 / 11.0 |
 
 ### 3.2 Rear electronics pod (back face only counted, then all five outer faces)
 
@@ -60,7 +60,7 @@ Status: model and numbers by Jade for Craig's review (2026-12-10); **generated b
 
 ## 4. Ranking and what it means
 
-1. **Hottest by flux: the knees in walking and one-leg stance.** 6.7–13.6 W through about 135 cm² (about 500–1,000 W/m²) against the 1.95 W the skin sheds there; the 41 °C line is crossed in about 4.5–10 min of walking from cold (estimate). Standing, the knees are the coolest of the three (33.8–38.3 °C).
+1. **Hottest by flux: the knees in walking and one-leg stance.** 7.5–13.9 W through about 135 cm² (about 500–1,000 W/m²) against the 1.95 W the skin sheds there; the 41 °C line is crossed in about 4.3–9.3 min of walking from cold (estimate). Standing, the knees are the coolest of the three (34.7–37.3 °C).
 2. **Next: the torso, after the PCM saturates.** While the brick melts the skin over the torso sits near 33.5 °C (the brick's 36.5 °C behind the layers) and sheds only 5–8 W; the brick takes the other 31–39 W for **38–48 min** (the repo's own 44–47 min estimate is inside that). After that the torso box cannot shed the heat through the skin: the steady outside skin temperature is **65–101 °C** (smallest robot hottest) and **28–35 W** has to leave by another path to hold 41 °C. The 6S pack runtimes (57–66 min at S and M, 165–192 min at L and HD, `docs/POWER_6S.md`) exceed the PCM hold at every size; this is the largest open thermal gap in the repo, flagged without numbers in `docs/SYSTEMS_SPEC.md` section 2 (vents TBD, fan part TBD).
 3. **The pod: set by the coils.** The pod's back face can shed only 4.7–6.2 W at 41 °C. With the 2.7 W coil estimate it sits at 32–34 °C (central h); with the 7.7 W datasheet sum it is at **45–51 °C, over the cap at every size** if the back face alone sheds it, and about 36 °C if all five outer faces do (the sides face the torso interior, so the back-only case is the realistic one). At the 91.6 A bound the GV200 contacts add 3.4 W (the EV100, fuse-board and bank heat are TBD) for the seconds a peak lasts. Coil drive is therefore the lever: PWM or economizer, and the real 6S coil current, decide whether the pod holds 41 °C.
 
