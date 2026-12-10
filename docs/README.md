@@ -19,7 +19,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 | `docs/overview/DIMENSION_SHEET.md` | Unit‑1 companion module dimension sheet |
 | `docs/overview/LOCKS.md` | Unit-1 paper locks — 2026-09-15 |
 | `docs/overview/POLISH_NOTES.md` | Phase 6 repo polish (2026-12-09) |
-| `docs/overview/SAFETY.md` | hazard analysis for Unit-1 (a robot of up to 27.2 kg) and the full-robot E-stop requirement |
+| `docs/overview/SAFETY.md` | hazard analysis for Unit-1 (a robot of up to 40.82 kg) and the full-robot E-stop requirement |
 | `docs/overview/SCALE.md` | which machine this repo is |
 | `docs/overview/SIZE_LADDER_PROPOSAL.md` | two new HD-class sizes, HD-S and HD-M (ADOPTED by Craig 2026-12-09 11:58 PM PT; originally a proposal) |
 | `docs/overview/SPEC_SHEET.md` | Unit-1 one-page spec sheet (2026-12-09) |

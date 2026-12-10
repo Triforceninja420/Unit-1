@@ -6,6 +6,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path[:0] = [os.path.join(ROOT, "bom"), os.path.join(ROOT, "sim")]
 import ak45_study as A  # noqa: E402
+import mass_budget as MB  # noqa: E402
 
 
 def test_doc_block_matches_script():
@@ -23,7 +24,7 @@ def test_speed_meets_target_at_the_cut():
 
 def test_mass_under_cap():
     for n in A.ORDER:
-        assert A.mass_new(n)[1] < 27.2, n
+        assert A.mass_new(n)[1] < MB.CAP_KG, n
 
 
 def test_cad_table_six_sizes():

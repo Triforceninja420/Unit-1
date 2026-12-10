@@ -1,6 +1,6 @@
-# SAFETY.md — hazard analysis for Unit-1 (a robot of up to 27.2 kg) and the full-robot E-stop requirement
+# SAFETY.md — hazard analysis for Unit-1 (a robot of up to 40.82 kg) and the full-robot E-stop requirement
 
-Written 2026-12-10 by Jade for Craig's review. **Status: design-level hazard analysis. Nothing here is measured, no hardware exists, and no bench procedure has been run.** Every number is a design value, a vendor figure or an estimate, tagged as in `docs/BENCH_PROCEDURES.md`: `[doc]` quoted from a named document, `[derived]` computed from numbers in this repository (the computation is shown), `[none]` a choice or estimate with no source. Anything unsourced is TBD. Nothing in this file changes an approved spec (sizes, 27.2 kg cap, AK45-10 knees, 6S packs, rear pod, joint-stop decisions, stock STS3250 ankle).
+Written 2026-12-10 by Jade for Craig's review. **Status: design-level hazard analysis. Nothing here is measured, no hardware exists, and no bench procedure has been run.** Every number is a design value, a vendor figure or an estimate, tagged as in `docs/BENCH_PROCEDURES.md`: `[doc]` quoted from a named document, `[derived]` computed from numbers in this repository (the computation is shown), `[none]` a choice or estimate with no source. Anything unsourced is TBD. Nothing in this file changes an approved spec (sizes, the mass cap (40.82 kg since Craig 3:02 PM PT 2026-12-10; 27.2 kg when this file was written), AK45-10 knees, 6S packs, rear pod, joint-stop decisions, stock STS3250 ankle).
 
 **Scope.** The robot is an engineering prototype: a 449–584 mm articulated biped with a Dragon Skin cover that is a mechanical and thermal covering. The robot and its skin are engineering only; this document covers no other use and no claim of regulatory compliance is made (section 2). Procurement and manufacturing items are in "For the fabricator" (section 12), not for Craig.
 
@@ -74,8 +74,8 @@ Ratings are severity (S), likelihood (L) and risk (R = S × L), inherent and the
 | H7 | Electric shock or burn from the 25.2 V DC bus, the exposed dock pogo contacts (power at up to 5 A) or the charger | 2 × 2 = 4 (medium) | Insulated terminals; the dock contacts live only when a robot is seated and sensed (design TBD); the charger on a GFCI outlet | 2 × 1 = 2 (low) | B24, gate 6 |
 | H8 | Burn from a hot surface: knee, converter, pod or pack against the 41 °C skin cap | 2 × 3 = 6 (medium) | Knee NTC tiers (45 / 50 °C skin tiers, not yet in firmware; rest window at 80 °C; derate from 80 °C; fault and lowering at 83 °C, section 6.5); PCM brick; pod and converter vents; the skin surface model | 2 × 2 = 4 (medium); see the pod item in section 13 | B37, B32, B9 |
 | H9 | Fall or tip-over of the robot: 29–52 J of energy and a 0.21–0.25 s drop in an uncontrolled leg cut (section 7) | 3 × 3 = 9 (high) | Gantry or harness for every powered test until the robot has stood on its own at its stance; clear zone; controlled lowering at 30°/s and 10°/s in place of a cut; the hardware cut only after 135°; first floor tests at the stance only | 2 × 2 = 4 (medium) | B28, B30, B39, B5 |
-| H10 | Lifting injury or a dropped robot (13.4–17.7 kg high-end, up to the 27.2 kg cap) | 3 × 3 = 9 (high) | Lift only by the gantry points or two people under the pelvis and torso; never by a limb, the head or the skin; no manual lift above 15 kg alone (Jade's call, `[none]`) | 2 × 2 = 4 (medium) | B9 (weigh-in), harness check G1 |
-| H11 | Gantry or harness failure; shock load when a powered robot is arrested | 3 × 2 = 6 (medium) | Rated at least 2 kN (7.5 × the 27.2 kg weight of 267 N; Jade's call, section 7); slack so the robot falls at most 25 mm before the line loads; inspect before each session | 3 × 1 = 3 (low) | harness check G1, B39 |
+| H10 | Lifting injury or a dropped robot (13.4–17.7 kg high-end, up to the 40.82 kg cap) | 3 × 3 = 9 (high) | Lift only by the gantry points or two people under the pelvis and torso; never by a limb, the head or the skin; no manual lift above 15 kg alone (Jade's call, `[none]`) | 2 × 2 = 4 (medium) | B9 (weigh-in), harness check G1 |
+| H11 | Gantry or harness failure; shock load when a powered robot is arrested | 3 × 2 = 6 (medium) | Rated at least 3 kN (7.5 × the 40.82 kg weight of 400 N; Jade's call, section 7; was 2 kN for the 27.2 kg cap, raised with Craig's 3:02 PM PT 2026-12-10 cap change); slack so the robot falls at most 25 mm before the line loads; inspect before each session | 3 × 1 = 3 (low) | harness check G1, B39 |
 | H12 | Firmware or control failure (section 8) | 3 × 3 = 9 (high) | Fail-safe sense inputs, latched faults, controlled lowering, hardware watchdog, calibration required before the knees enable, current-limit shedding, kill switch independent of firmware | 3 × 1 to 3 × 2 = 3–6 | B32, B28, B36, B27, B39 |
 | H13 | Magnets: 40 skin snap magnets (K&J D42-class pull 1.29 kg each, `docs/overview/SYSTEMS_SPEC.md` section 1) and the dock magnets pinch skin and fingers when parts snap together; they disturb implanted medical devices | 2 × 3 = 6 (medium) | Fit and remove the skin slowly with fingers clear; keep magnets away from implanted medical devices and magnetic media; magnet pockets recessed | 2 × 2 = 4 (medium) | FAB_GUIDE gate 7 |
 | H14 | Remote or network command causes motion (TRAVEL profile, companion app, voice); the cloud failover design is on hold: TRAVEL is local-only until a provider is named and the companion app is deferred (Craig, 2:53 AM PT 2026-12-10) | 3 × 2 = 6 (medium) | The network is down by default (`docs/build/PHASE0.md`); no remote command may enable torque, clear a fault, raise a torque or speed limit or override the kill switch; remote commands go through the same limit table | 3 × 1 = 3 (low) | firmware review, B36 |
@@ -93,7 +93,7 @@ Ratings are severity (S), likelihood (L) and risk (R = S × L), inherent and the
 | Reserve bank (10S string), kJ at 25.2 V | 11.1 | 11.1 | 11.1 | 11.1 | 11.1 | 11.1 | `docs/electrical/POWER_6S.md`; ~~the pod's 375 cm³ envelope is smaller than this string (536 cm³) so the real bank is TBD (Jade review row 20)~~ the pod now carries the 536 cm³ bank envelope at S, HD-S and M (536–640 cm³ at HD-M, L, HD); the bank is one 10S string of Maxwell BCAP0350 (35 F, 27 V, 0.60 kg, 536 cm³ before mounting and balancing; `docs/electrical/POWER_6S.md` section 7, `docs/electrical/RESERVE_BANK_ELECTRONICS.md`) |
 | Knee stage-1 spring, energy in the travel to 135°, J per knee | 2.3 | 2.3 | 2.8 | 2.8 | 2.8 | 2.9 | (F₀ + F₁₃₅) ÷ 2 × (drum radius × 135°) from `docs/mechanical/AK45_KNEE_BLOCK.md` table C `[derived]` |
 | Knee stage-2 spring, energy to 135° with the keeper latched, J per knee | none | 0.10 | 0.17 | 2.4 | 2.7 | 3.7 | 5 N × x + ½ rate x², x = drum radius × (135° − engagement), rates of table C `[derived]` |
-| Free-fall potential of the whole robot from the CoM height (0.6 H estimate, drop to 0.05 m), J | 29 | 35 | 37 | 46 | 48 | 52 | m g (0.6 H − 0.05) at the high-end mass `[derived]`; 58–80 J at the 27.2 kg cap |
+| Free-fall potential of the whole robot from the CoM height (0.6 H estimate, drop to 0.05 m), J | 29 | 35 | 37 | 46 | 48 | 52 | m g (0.6 H − 0.05) at the high-end mass `[derived]`; 88–120 J at the 40.82 kg cap (58–80 J at the earlier 27.2 kg cap) |
 | Shoulder-roll arm kinetic energy at no load (run-away case), mJ | 304 | TBD | 544 | TBD | 916 | 1,059 | `docs/mechanical/JOINT_STOPS.md` section 3.3 (no HD-S or HD-M model row yet) |
 
 ### 6.2 Knee springs after power is cut
@@ -152,14 +152,14 @@ The cord rating basis in `docs/mechanical/AK45_KNEE_BLOCK.md` table C is 2 × th
 
 **Fall numbers `[derived]`, estimates.** CoM height taken as 0.6 H (Jade's call; no CoM height is in the repo, and the sim places the CoM only horizontally, `docs/sim/SIM_MASS.md` table D), dropping to a lying CoM of 0.05 m, free fall with no resistance:
 
-| Size | CoM drop (m) | Fall time (s) | Impact speed (m/s) | Energy at the high-end mass (J) | Energy at 27.2 kg (J) |
+| Size | CoM drop (m) | Fall time (s) | Impact speed (m/s) | Energy at the high-end mass (J) | Energy at 40.82 kg, the cap (J) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| S | 0.219 | 0.211 | 2.07 | 28.9 | 58.5 |
-| HD-S | 0.240 | 0.221 | 2.17 | 35.2 | 64.0 |
-| M | 0.260 | 0.230 | 2.26 | 37.4 | 69.3 |
-| HD-M | 0.280 | 0.239 | 2.34 | 46.4 | 74.7 |
-| L | 0.300 | 0.247 | 2.43 | 48.3 | 80.2 |
-| HD | 0.300 | 0.247 | 2.43 | 52.2 | 80.2 |
+| S | 0.219 | 0.211 | 2.07 | 28.9 | 87.8 |
+| HD-S | 0.240 | 0.221 | 2.17 | 35.2 | 96.0 |
+| M | 0.260 | 0.230 | 2.26 | 37.4 | 104.0 |
+| HD-M | 0.280 | 0.239 | 2.34 | 46.4 | 112.1 |
+| L | 0.300 | 0.247 | 2.43 | 48.3 | 120.4 |
+| HD | 0.300 | 0.247 | 2.43 | 52.2 | 120.4 |
 
 Free-fall distance in a time t is ½ g t²: 0.49 mm in 10 ms and 9.9 mm in 45 ms. **Consequence:** an uncontrolled leg cut (stop category 0) puts the robot on the floor in about a fifth to a quarter of a second, with no time for anyone to react; that is why Craig chose a controlled lowering for the legs. The lowering moves the CoM down at most **0.040–0.052 m/s** (the hip-to-ankle height 2 L cos(θ/2) with the 30°/s and 10°/s rates, L = 110 s mm) `[derived]`, a landing energy of 0.011–0.024 J at the high-end mass: about 2,000 times less than the fall.
 
@@ -167,11 +167,11 @@ Free-fall distance in a time t is ½ g t²: 0.49 mm in 10 ms and 9.9 mm in 45 ms
 
 **Clear zone (Jade's call, `[none]`).** A powered robot stands inside a clear circle of radius 1 m, which is above its height (0.449–0.584 m), plus the arm reach; the people in the room are outside it except the operator at the kill switch. The operator wears no loose sleeves or jewellery near the limbs.
 
-**Lifting.** Robot mass is 13.4–17.7 kg at the high end (27.2 kg is the cap). Lift by the gantry's lifting point or the harness only. Without a gantry, two people lift by the pelvis and the torso, never by a limb or the head. One person alone lifts at most 15 kg (Jade's call, `[none]`; the repo has no lifting standard) and so cannot lift an L or HD robot alone. Power is off and the shanks are strapped (section 6.2).
+**Lifting.** Robot mass is 13.4–17.7 kg at the high end (40.82 kg is the cap). Lift by the gantry's lifting point or the harness only. Without a gantry, two people lift by the pelvis and the torso, never by a limb or the head. One person alone lifts at most 15 kg (Jade's call, `[none]`; the repo has no lifting standard) and so cannot lift an L or HD robot alone. Power is off and the shanks are strapped (section 6.2).
 
 **Gantry and harness during bring-up (G1).**
 - The harness holds the robot at the torso or pelvis hard points (TBD, the torso and the pelvis are not drawn, `docs/build/BUILDERS_GUIDE.md` section 8); it must not load a limb, the head or the skin.
-- **Slack:** the robot falls at most 25 mm before the line loads (Jade's call): a 25 mm fall is 0.70 m/s and 6.7 J at 27.2 kg. A dynamic load factor of 1 + √(1 + 2 h ÷ δ) for a static stretch δ of 5–10 mm gives 3.4–4.3 times the weight, so **the rig is rated for at least 2 kN** (the 4.3× case at the 267 N weight is 1.15 kN, so 2 kN carries a factor of 1.7) `[derived]`.
+- **Slack:** the robot falls at most 25 mm before the line loads (Jade's call): a 25 mm fall is 0.70 m/s and 10.0 J at 40.82 kg. A dynamic load factor of 1 + √(1 + 2 h ÷ δ) for a static stretch δ of 5–10 mm gives 3.4–4.3 times the weight, so **the rig is rated for at least 3 kN** (the 4.3× case at the 400 N weight of the 40.82 kg cap is 1.72 kN, so 3 kN carries a factor of 1.7, the factor 2 kN carried at the earlier 27.2 kg cap) `[derived]`.
 - The gantry's rating, the line, the hoist and the frame are for the fabricator to choose to this requirement; they are not in the BOM.
 - Walk the harness check (G1) before every powered session: line condition, hook latched, slack, floor clear, kill switch reachable.
 - First floor test: at the stance target only (`docs/build/BUILDERS_GUIDE.md` section 7 gate 5), the gantry slack set to catch a fall, the line unloaded.
@@ -266,7 +266,7 @@ Follow the gates of `docs/build/BUILDERS_GUIDE.md` section 7 in order (gate 0 in
 
 ## 12. For the fabricator (not Craig's items)
 
-- The gantry or harness rig rated for at least 2 kN with 25 mm of slack, and the torso and pelvis hard points it hangs from.
+- The gantry or harness rig rated for at least 3 kN with 25 mm of slack, and the torso and pelvis hard points it hangs from.
 - A second tethered kill switch for gantry sessions, and the switch's DC rating at 25.2 V.
 - The reserve bank's bank-feed fuse **F_BANK, 30 A on 6 AWG** (Littelfuse 297 MINI 30 A: 26 / 24 / 22 / 20 A allowed at 20 / 40 / 60 / 80 °C, against the 18.5 A worst lifted-window current; `docs/DECISIONS.md`, about 1:15 AM PT entry; the fuse PCB and reserve-bank job resized it so it cannot open during a lowering). This is the bank short-circuit protection; the discharge resistors, the bleeder switch and the indicator stay (`docs/mechanical/GAIT_GAP_PROPOSAL.md` 14.4).
 - A **second main contactor in series with the GV200** (section 9.3): same rating class, continuous and DC break at least 125 A, its DC break rating at 17–25 V, its mass and its volume in the rear pod to be found.
@@ -280,7 +280,7 @@ Follow the gates of `docs/build/BUILDERS_GUIDE.md` section 7 in order (gate 0 in
 
 ## 13. Open items and Craig's list
 
-**Jade's calls for Craig's review (made, easy):** the severity × likelihood scale and the acceptance rule (section 3); the CoM height of 0.6 H for fall energy (section 7); the 1 m clear zone and the 15 kg one-person limit; the harness rating of 2 kN and 25 mm slack; the E-stop requirement E1–E7 with 25 ms, 50 ms, 10 ms, 50 ms and the per-size profile + 0.55 s (section 9), replacing the two 0.1 s figures of B30; using the GV200 auxiliary contact to detect a welded contact; the cord rating for the 135° latched load; "run CAN-loss tests on the gantry only"; the fault-threshold rule of section 6.5 (3 °C under the driver limit, kept); the "do not lift an unpowered robot out of the seated crouch" rule.
+**Jade's calls for Craig's review (made, easy):** the severity × likelihood scale and the acceptance rule (section 3); the CoM height of 0.6 H for fall energy (section 7); the 1 m clear zone and the 15 kg one-person limit; the harness rating of 3 kN (2 kN before the 40.82 kg cap) and 25 mm slack; the E-stop requirement E1–E7 with 25 ms, 50 ms, 10 ms, 50 ms and the per-size profile + 0.55 s (section 9), replacing the two 0.1 s figures of B30; using the GV200 auxiliary contact to detect a welded contact; the cord rating for the 135° latched load; "run CAN-loss tests on the gantry only"; the fault-threshold rule of section 6.5 (3 °C under the driver limit, kept); the "do not lift an unpowered robot out of the seated crouch" rule.
 
 **Resolved by the parent relay of 1:21 AM PT (all logged as Jade's call for Craig's review, conservative option):**
 1. **Bank short-circuit protection: resolved.** The fuse board job resized the bank-feed fuse F_BANK to 30 A on 6 AWG so it cannot open during a lowering (`docs/DECISIONS.md`, about 1:15 AM PT entry). Section 12.

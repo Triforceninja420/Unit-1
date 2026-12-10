@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, "sim"))
 
 import ankle_joint as AJ  # noqa: E402
 import sim_mass as SM  # noqa: E402
+import mass_budget as MB  # noqa: E402
 
 
 def _read(p):
@@ -49,7 +50,7 @@ def test_drawn_stage_mass_and_the_model():
         stage = [i for i in items if "2.5:1 stage" in i[1]]
         assert len(stage) == 2 and abs(sum(i[2] for i in stage) - g["total"]) < 1e-9
         assert {i[0] for i in stage} == {"shank", "ankle"}                    # output gear with the fork, the rest on the cradle
-        assert SM.total_kg(n)[1] < 27.2 - 7.5, n
+        assert SM.total_kg(n)[1] < MB.CAP_KG - 7.5, n
         assert AJ.RENDERED_D9[n]["heel_base"][0] == AJ.RENDERED_WING[n][0]    # the heel base is unchanged by D9
 
 
