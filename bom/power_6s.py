@@ -260,6 +260,19 @@ def cap_f(e, v1=RES_V1, v2=RES_V2):
     return 2 * e / (v1 ** 2 - v2 ** 2)
 
 
+MOUNT_ALLOW = (1.10, 1.19)       # mounting and balancing on top of the bare string: the 590-640 cm3 mounted vs 536 cm3 bare of docs/RESERVE_BANK_ELECTRONICS.md (a guess)
+CAPPED_SIZES = ("S", "HD-S", "M")   # bank envelope capped at 536 cm3: Jade's call for M and HD-S (1:21 AM PT), S Craig's decision (1:23 AM PT)
+
+
+def hold_max_s(n, c_f):
+    """Longest 90 deg hold (s) the bank of c_f farads can fund in the 18.3 -> 15.0 V window, with the rest of the lowering unchanged (ESTIMATE).
+    The hold power is the energy of the 2 s hold divided by 2 s (knees at the 90 deg torque, hips and ankles holding, logic)."""
+    e_full, e_nohold = reserve(n)[0], reserve(n, hold=False)[0]
+    p_hold = (e_full - e_nohold) / 2.0
+    avail = 0.5 * c_f * (RES_V1 ** 2 - RES_V2 ** 2)
+    return 2.0 + (avail - e_full) / p_hold, p_hold
+
+
 BANK_10S = (35.0, 27.0, 0.60, 536.0)     # 10 x Maxwell BCAP0350 (2.7 V 350 F, 60 g, 53.6 cm3): F, V, kg, cm3 (mounting and balancing not included)
 BANK_2MOD = (29.0, 32.0, 1.26, 1704.0)   # 2 x Maxwell BMOD0058 E016 (16 V 58 F, 0.63 kg, 852 cm3) in series
 
@@ -391,6 +404,11 @@ def render():
     need = max(cap_f(rows[n][0]) for n in SIZES6)
     w(f"| One 10S string of 350 F cells ({BANK_10S[0]:.0f} F, {BANK_10S[1]:.0f} V, {BANK_10S[2]:.2f} kg, {BANK_10S[3]:.0f} cm³) | " + " | ".join(("covers" if BANK_10S[0] >= cap_f(rows[n][0]) else "short") + f", {BANK_10S[0] / cap_f(rows[n][0]):.2f} ×" for n in SIZES6) + " |")
     w(f"| Two 16 V 58 F modules in series ({BANK_2MOD[0]:.0f} F, {BANK_2MOD[1]:.0f} V, {BANK_2MOD[2]:.2f} kg, {BANK_2MOD[3]:,.0f} cm³) | " + " | ".join(("covers" if BANK_2MOD[0] >= cap_f(rows[n][0]) else "short") + f", {BANK_2MOD[0] / cap_f(rows[n][0]):.2f} ×" for n in SIZES6) + " |")
+    c_lo, c_hi = BANK_10S[0] / MOUNT_ALLOW[1], BANK_10S[0] / MOUNT_ALLOW[0]
+    w("| Pod bank envelope, cm³ (S, HD-S and M capped at 536: Jade's call 1:21 AM PT, S Craig's decision 1:23 AM PT) | " + " | ".join("536" if n in CAPPED_SIZES else "536–640" for n in SIZES6) + " |")
+    w("| Longest 90° hold the 35 F string funds (s; the spec is 2 s) | " + " | ".join(f"{hold_max_s(n, BANK_10S[0])[0]:.1f}" for n in SIZES6) + " |")
+    w(f"| If the 536 cm³ must also hold the mounting and balancing (bare string then 450–487 cm³, the same F per cm³: {c_lo:.1f}–{c_hi:.1f} F, ESTIMATE): covers | " + " | ".join(f"{c_lo / cap_f(rows[n][0]):.2f}–{c_hi / cap_f(rows[n][0]):.2f} ×" for n in SIZES6) + " |")
+    w("| Same case, longest 90° hold (s) | " + " | ".join(f"{hold_max_s(n, c_lo)[0]:.1f}–{hold_max_s(n, c_hi)[0]:.1f}" for n in SIZES6) + " |")
     e10 = 0.5 * BANK_10S[0] * V_FULL ** 2
     w(f"| Stored at 25.2 V, 10S string | " + " | ".join(f"{e10 / 1000:.1f} kJ" for n in SIZES6) + " |")
     w("")

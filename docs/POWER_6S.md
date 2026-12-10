@@ -97,9 +97,9 @@ HD-S and HD-M use the cases of the heavier neighbouring size (M and L), which is
 
 | Size | Before 6S (kg) | With the 6S packs, knee feeds and fuses (kg) | Headroom at the high end |
 | :--- | :--- | :--- | :--- |
-| S | 11.01–12.99 | **11.10–13.15** | 14.05 kg |
-| HD-S | 12.34–14.54 | **12.33–14.60** | 12.60 kg |
-| M | 12.02–14.21 | **12.13–14.39** | 12.81 kg |
+| S | 11.01–12.98 | **11.10–13.13** | 14.07 kg |
+| HD-S | 12.34–14.53 | **12.33–14.58** | 12.62 kg |
+| M | 12.02–14.19 | **12.13–14.36** | 12.84 kg |
 | HD-M | 13.79–16.26 | **13.95–16.49** | 10.71 kg |
 | L | 13.39–15.81 | **13.56–16.04** | 11.16 kg |
 | HD | 14.42–17.05 | **14.59–17.29** | 9.91 kg |
@@ -133,6 +133,10 @@ HD-S and HD-M use the cases of the heavier neighbouring size (M and L), which is
 | Peak knee DC current per knee / lowering current at 15.0 V | 3.58 A / 10.9 A | 3.84 A / 11.9 A | 3.80 A / 11.5 A | 3.43 A / 11.3 A | 3.43 A / 11.1 A | 3.43 A / 11.5 A |
 | One 10S string of 350 F cells (35 F, 27 V, 0.60 kg, 536 cm³) | covers, 1.41 × | covers, 1.25 × | covers, 1.28 × | covers, 1.24 × | covers, 1.27 × | covers, 1.23 × |
 | Two 16 V 58 F modules in series (29 F, 32 V, 1.26 kg, 1,704 cm³) | covers, 1.17 × | covers, 1.04 × | covers, 1.06 × | covers, 1.03 × | covers, 1.05 × | covers, 1.02 × |
+| Pod bank envelope, cm³ (S, HD-S and M capped at 536: Jade's call 1:21 AM PT, S Craig's decision 1:23 AM PT) | 536 | 536 | 536 | 536–640 | 536–640 | 536–640 |
+| Longest 90° hold the 35 F string funds (s; the spec is 2 s) | 5.6 | 4.2 | 4.4 | 4.1 | 4.3 | 4.0 |
+| If the 536 cm³ must also hold the mounting and balancing (bare string then 450–487 cm³, the same F per cm³: 29.4–31.8 F, ESTIMATE): covers | 1.19–1.28 × | 1.05–1.14 × | 1.08–1.16 × | 1.04–1.13 × | 1.06–1.15 × | 1.03–1.12 × |
+| Same case, longest 90° hold (s) | 3.6–4.5 | 2.4–3.2 | 2.7–3.4 | 2.4–3.1 | 2.5–3.3 | 2.3–3.0 |
 | Stored at 25.2 V, 10S string | 11.1 kJ | 11.1 kJ | 11.1 kJ | 11.1 kJ | 11.1 kJ | 11.1 kJ |
 
 <!-- power_6s.py END -->

@@ -21,13 +21,13 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Generic sim/variants.py total (old sim mass of the planar sim) | 7.25-8.60 | 8.26-9.81 | 7.97-9.48 | 9.27-11.05 | 8.81-10.51 | 9.84-11.75 |
-| Design budget bom/mass_budget.py final() (6S, pod; XH540-era knees) | 11.10-13.15 | 12.33-14.60 | 12.13-14.39 | 13.95-16.49 | 13.56-16.04 | 14.59-17.29 |
+| Design budget bom/mass_budget.py final() (6S, pod; XH540-era knees) | 11.10-13.13 | 12.33-14.58 | 12.13-14.36 | 13.95-16.49 | 13.56-16.04 | 14.59-17.29 |
 | Knee adoption on top, g (AK45-10 block net of the XH540, springs and CAN GUESS) | 448 to 498 | 532 to 582 | 479 to 529 | 558 to 608 | 498 to 548 | 575 to 625 |
 | Drawn ankle joints on top, g (2 x (drawn parts - the replaced 40 % feet share of the undrawn guess); low end carries the low share) | 174 to 96 | 227 to 81 | 187 to 69 | 242 to 27 | 202 to 30 | 249 to -8 |
-| **Sim total = final() + knee adoption + drawn ankles** | **11.72-13.74** | **13.09-15.26** | **12.80-14.99** | **14.75-17.12** | **14.26-16.62** | **15.41-17.91** |
-| Sim total minus the generic total, kg | 4.47 to 5.14 | 4.83 to 5.45 | 4.82 to 5.50 | 5.47 to 6.07 | 5.45 to 6.12 | 5.57 to 6.16 |
-| Margin to the 27.2 kg cap at the high end, kg | 13.46 | 11.94 | 12.21 | 10.08 | 10.58 | 9.29 |
-| High end as a share of the cap, % | 50.5 | 56.1 | 55.1 | 63.0 | 61.1 | 65.8 |
+| **Sim total = final() + knee adoption + drawn ankles** | **11.72-13.72** | **13.09-15.25** | **12.80-14.96** | **14.75-17.12** | **14.26-16.62** | **15.41-17.91** |
+| Sim total minus the generic total, kg | 4.47 to 5.12 | 4.83 to 5.43 | 4.82 to 5.48 | 5.47 to 6.07 | 5.45 to 6.12 | 5.57 to 6.16 |
+| Margin to the 27.2 kg cap at the high end, kg | 13.48 | 11.95 | 12.24 | 10.08 | 10.58 | 9.29 |
+| High end as a share of the cap, % | 50.4 | 56.0 | 55.0 | 63.0 | 61.1 | 65.8 |
 
 **B. Why the generic total is light: the budget corrections, line by line (g, low to high, summing to final() - generic)**
 
@@ -38,10 +38,10 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Hip blocks 140.58 cm3 instead of the stacked 120.57 cm3 (variants 'Printed frame as drawn') | 48 to 48 | 48 to 48 | 48 to 48 | 48 to 48 | 48 to 48 | 48 to 48 |
 | Harness copper with return conductors (1,726 g at S x s) and the 6S knee feeds (113 g at S x s), instead of one conductor 818 g x s (variants 'Harness copper') | 1,021 to 1,369 | 1,098 to 1,471 | 1,175 to 1,574 | 1,251 to 1,676 | 1,328 to 1,779 | 1,328 to 1,779 |
 | Bottom-up electrical hardware (12 TDK, OVP, GV200, BMS, sensors, fuses, bus bars) + rear pod (fuse PCB, 2 x EV100, 375 cm3 bank, shell, stop electronics) - the five Blue Sea blocks + 6S knee fuses, instead of the 300-600 g guess (variants 'Converters, fuses, kill switch, BMS') | 2,131 to 2,611 | 2,131 to 2,611 | 2,131 to 2,611 | 2,131 to 2,611 | 2,131 to 2,611 | 2,131 to 2,611 |
-| Grown rear pod (Craig 12:37 AM PT): 10S reserve bank +180 g and shell growth by surface area (GUESS) (variants 'Converters, fuses') | 189 to 208 | 186 to 201 | 194 to 217 | 185 to 197 | 185 to 196 | 185 to 196 |
+| Grown rear pod (Craig 12:37 AM PT): 10S reserve bank +180 g and shell growth by surface area (GUESS) (variants 'Converters, fuses') | 189 to 189 | 186 to 186 | 194 to 194 | 185 to 197 | 185 to 196 | 185 to 196 |
 | Selected 6S pack (450 g or 900 g) instead of the 327-480 g cell guess (variants 'Battery cells') | 123 to -30 | 123 to -30 | 123 to -30 | 573 to 420 | 573 to 420 | 573 to 420 |
 | Orin Nano Super dev kit 175 g instead of the 28 g module (variants 'SBC module'; all sizes but S) | none | 147 to 147 | 147 to 147 | 147 to 147 | 147 to 147 | 147 to 147 |
-| **Total, kg** | **3.85 to 4.54** | **4.07 to 4.79** | **4.16 to 4.90** | **4.67 to 5.44** | **4.75 to 5.54** | **4.75 to 5.54** |
+| **Total, kg** | **3.85 to 4.52** | **4.07 to 4.77** | **4.16 to 4.88** | **4.67 to 5.44** | **4.75 to 5.54** | **4.75 to 5.54** |
 
 **C. The knee-block lines on top of final() (g, low to high)**
 
