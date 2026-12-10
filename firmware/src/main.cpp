@@ -120,7 +120,7 @@ void loop() {
         updateOrientation(dt);
     }
 
-    BalanceOffsets trim = {0.0f, 0.0f);
+    BalanceOffsets trim = {0.0f, 0.0f};
     if (imu_ok) {
         trim = computeStabilizationTrim(0.0f, 0.0f, dt);
     }
