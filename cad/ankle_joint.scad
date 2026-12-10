@@ -157,6 +157,12 @@ module servo_body() {
     color("silver") translate([0, 0, sv_boss]) cylinder(d = horn_d, h = horn_top - sv_boss);
     color("silver") translate([0, 0, -sv_case - idler_h]) cylinder(d = idler_d, h = idler_h);
 }
+dorsi_relief_deg = 45;   // the fork's medial arm is relieved for this much dorsiflexion (or dorsi_deg, if larger); the stop stays at dorsi_deg
+relief_c = 1.0;          // mm clearance around the swept plug keep-out
+module plug_zone_c(c) { translate([plug_u0 - c, -plug_v - c, -sv_case - plug_h - c]) cube([plug_u1 - plug_u0 + 2 * c, 2 * plug_v + 2 * c, plug_h + 2 * c]); }
+module plug_swept(to) {   // P's plug keep-out swept through 0..to deg of dorsiflexion, in the fork's own frame (roll 0 pose)
+    for (a = [0 : 0.5 : to]) translate([x_p, 0, h_p]) rotate([0, -a, 0]) translate([-x_p, 0, -h_p]) to_P() plug_zone_c(relief_c);
+}
 module plug_zone() { translate([plug_u0, -plug_v, -sv_case - plug_h]) cube([plug_u1 - plug_u0, 2 * plug_v, plug_h]); }
 module idler_holes(depth) {   // on the idler face, going -Z
     for (u = hole_u) for (v = [-hole_v, hole_v]) translate([u, v, -sv_case - depth]) cylinder(d = 2.4, h = depth + 0.01);
@@ -251,10 +257,13 @@ module fork() {
             translate([0, y_fh1, 0]) rotate([90, 0, 0]) linear_extrude(t_a) hull() {
                 translate([x_p, h_p]) circle(r = r_bh); translate([x_p - xf, z_fk]) square([2 * xf, t_fk]); }
             // idler arm (medial): bearing boss, pin boss, rear half of the crossbar (keeps P's plug zone clear)
-            translate([0, y_fi1, 0]) rotate([90, 0, 0]) linear_extrude(t_a) hull() {
-                translate([x_p, h_p]) circle(r = r_bi);
-                translate([x_p - r_sp, h_p]) circle(r = pin_d / 2 + 2);
-                translate([x_p - xf, z_fk]) square([xf - 3, t_fk]); }
+            difference() {   // relieved where P's plug keep-out sweeps through dorsiflexion (section 13 of docs/ANKLE_JOINT.md)
+                translate([0, y_fi1, 0]) rotate([90, 0, 0]) linear_extrude(t_a) hull() {
+                    translate([x_p, h_p]) circle(r = r_bi);
+                    translate([x_p - r_sp, h_p]) circle(r = pin_d / 2 + 2);
+                    translate([x_p - xf, z_fk]) square([xf - 3, t_fk]); }
+                plug_swept(max(dorsi_relief_deg, dorsi_deg));
+            }
             // stop pin (dowel) protruding into the cradle pocket
             translate([x_p - r_sp, y_fi1 - 3, h_p]) rotate([-90, 0, 0]) cylinder(d = pin_d, h = 3 + clr + 5.5);
         }
@@ -319,12 +328,14 @@ else if (part == "check_roll") intersection() {
     union() { heel_base(); foot_env(); to_R() { servo_body(); plug_zone(); } }
 }
 
-// ================================================================ dorsiflexion headroom beyond the stop (Craig 2026-12-10 1:46 AM PT)
-// Last clear dorsiflexion per size from the CAD bisection (bom/ankle_dorsi_stage.py, docs/ANKLE_JOINT.md section 13): the fork's medial arm
-// then meets P's 12 mm plug keep-out (an ESTIMATE). The stop is NOT moved: dorsi_deg stays 20. To check a size at its limit:
-//   openscad -D part=check_pitch -D pitch=-DORSI_CLEAR -D dorsi_deg=DORSI_CLEAR -D p_corner_deg=20 ... (empty = clear)
-dorsi_clear = variant == "S" ? 27.5 : variant == "HD-S" ? 25.0 : variant == "M" ? 27.0 : variant == "HD-M" ? 24.5 : variant == "L" ? 26.5 : 24.0;
-if (part == "check_dorsi") intersection() {   // the fork at the last clear angle against everything below it, stop pocket and crossbar as for dorsi_clear
+// ================================================================ dorsiflexion headroom beyond the stop (Craig 2026-12-10 1:46 and 2:04 AM PT)
+// The fork's medial arm is relieved (plug_swept, dorsi_relief_deg) so it no longer meets P's 12 mm plug keep-out (an ESTIMATE) before 45 deg.
+// dorsi_clear = last clear dorsiflexion per size from the CAD bisection (bom/ankle_dorsi_stage.py, docs/ANKLE_JOINT.md section 13) with the
+// crossbar at its 20 deg height: then the crossbar's front-bottom corner meets P's top face. The stop is NOT moved: dorsi_deg stays 20.
+// With the crossbar raised (dorsi_deg = the angle, p_corner follows) nothing touched up to 69.5 deg (end of the scan) at any size.
+// To check a size at its limit:  openscad -D part=check_dorsi -D pitch=-DORSI_CLEAR -D dorsi_deg=DORSI_CLEAR -D p_corner_deg=20 ...  (empty = clear)
+dorsi_clear = variant == "S" ? 33.0 : variant == "HD-S" ? 32.0 : variant == "M" ? 31.0 : variant == "HD-M" ? 30.5 : variant == "L" ? 29.5 : 29.5;
+if (part == "check_dorsi") intersection() {   // the fork against everything below it
     at_pitch() fork();
     union() { at_roll() { cradle(); to_P() { servo_body(); plug_zone(); } } heel_base(); foot_env(); to_R() { servo_body(); plug_zone(); } }
 }
@@ -336,7 +347,7 @@ if (part == "check_dorsi") intersection() {   // the fork at the last clear angl
 // the gear's other side; the box is drawn in that position. Local frame as servo_body(): long side +X, horn +Z; the stage box is
 // x -12..61, y +-27.5, z -31.6..35 about the servo shaft, the output gear at x = +35. This is a keep-out only: no stage parts, no
 // redrawn fork, cradle or heel base. The drawn structure that sits inside it is what the stage would replace (part "stage_report").
-stage_ok = (variant == "HD-M" || variant == "L" || variant == "HD");
+stage_ok = true;   // all six sizes (Craig 2026-12-10 2:04 AM PT: basic motion at every size is a hard requirement)
 st_x = 73; st_y = 55; st_z = 66.6; st_cd = 35;
 module stage_box(flip) {   // joint (output) axis at the local origin, servo moved st_cd to the other side
     translate([flip ? -61 + st_cd : -12 - st_cd, -st_y / 2, -31.6]) cube([st_x, st_y, st_z]);
