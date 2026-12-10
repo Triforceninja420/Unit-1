@@ -66,7 +66,7 @@ Still open. The first three cannot be signed off until the work produces them.
 
 | Phase | Item | Conservative default used |
 | :--- | :--- | :--- |
-| S | MX-64 knee continuous thermal duty: hold torque is 0.64–0.83× of the 20 %-of-stall continuous figure on two legs | **Open until the Phase 3 sim** |
+| S | MX-64 knee continuous thermal duty: hold torque is 0.64–0.79× of the 20 %-of-stall continuous figure on two legs; **Phase 3 sim: FAIL for a continuous stand** (hold allowed 41–63 % of the time) | PROPOSED: straighter stance (knee flexion ≤ 30.4–37.9°, stance target locked so not applied), or knee gear reduction / second MX-64 |
 | S | Hip and shoulder block width 124 mm exceeds human hip width at this scale | **Open until the Phase 4 layout** |
 | S | Unselected parts and TBDs (converters, OVP, contactor, fuses, cells, IR, speakers, LEDs, fan, SBC carrier) | sourced numbers only; `SYSTEMS_SPEC.md` section 15 |
 | C | Rewording of frozen item 2 in docs/LOCKS.md | proposal only, not applied |
@@ -84,6 +84,11 @@ Still open. The first three cannot be signed off until the work produces them.
 | S2 | Conflict i: torso volume likely overfull; PCM / battery may move to the pelvis | checked per size in Phase 4 |
 | S2 | Default brain profile at power-up: LOCAL | privacy-first |
 | S2 | Chest speaker array minimum: two full-range drivers | parts TBD |
+| P3 | PCM brick fixed at 429 g (sim: ≥ 376 g for a 30 min standing scene; 129 g lasts 10–11 min) | budget low end +300 g, total 7.17–8.79 kg |
+| P3 | Hip roll (MX-64AT) single-support hold below continuous (0.33–0.42×) | short-duty single-leg holds; shift CoM over the stance foot |
+| P3 | Tendon closed loops: loop-length error 2.1–14.1 mm vs 0.5 mm (8 of 8 FAIL) | spring take-up in each loop, or split spools |
+| P3 | Elbow and torso-to-palm sheath lost motion above the 0.377 mm limit | firmware elbow-angle compensation, tighter sheath clearance |
+| P3 | Knee and elbow child setback 31.5 / 52.0 mm and tongue depth ≤ 21 mm | tibia / forearm CAD (Phase 4) follows these |
 
 ## Conflicts with locked specs
 

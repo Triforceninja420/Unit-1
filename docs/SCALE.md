@@ -10,7 +10,7 @@ This tree builds **one** robot. Firmware, CAD numbers, and the README table must
 | :--- | :--- |
 | Class | 1/3–1/4 scale articulated endoskeleton |
 | Height | 450–600 mm |
-| Mass limit | **≤ 15 kg (about 33.1 lb)**. Craig, 2026-12-09, t320u (was 3.5 kg set earlier the same day, t310u; before that 1.2–1.8 kg). A cap, not an estimate. Frame and servos alone are estimated at 4.45–4.90 kg; the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is 6.87–8.79 kg, which leaves 6.21–8.13 kg of headroom (see Mass and `SYSTEMS_SPEC.md`) |
+| Mass limit | **≤ 15 kg (about 33.1 lb)**. Craig, 2026-12-09, t320u (was 3.5 kg set earlier the same day, t310u; before that 1.2–1.8 kg). A cap, not an estimate. Frame and servos alone are estimated at 4.45–4.90 kg; the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is 7.17–8.79 kg, which leaves 6.21–7.83 kg of headroom (see Mass and `SYSTEMS_SPEC.md`) |
 | Leg links | L1 = L2 = 110 mm (`EndoskeletonConfig`) |
 | Stance IK target | x = −15 mm, y = −200 mm |
 | DoF this loop | **66** frame DoF = 12 legs + 10 toes + 30 fingers + 14 arms (7 per arm, locked 2026-12-09); head yaw makes 67. Arithmetic below |
@@ -191,7 +191,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 
 ### Mass (ESTIMATE — not measured)
 
-**Limit: ≤ 15 kg (about 33.1 lb). Craig, 2026-12-09, t320u.** It replaces ≤ 3.5 kg (t310u, same day), which replaced 1.2–1.8 kg. The limit is a cap. The frame-and-servo table below is the structure and actuators only; the **full skin-on budget** (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is in `SYSTEMS_SPEC.md` section 12 and comes to **6.87–8.79 kg**. The measurement card number replaces both. All figures are estimates.
+**Limit: ≤ 15 kg (about 33.1 lb). Craig, 2026-12-09, t320u.** It replaces ≤ 3.5 kg (t310u, same day), which replaced 1.2–1.8 kg. The limit is a cap. The frame-and-servo table below is the structure and actuators only; the **full skin-on budget** (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is in `SYSTEMS_SPEC.md` section 12 and comes to **7.17–8.79 kg**. The measurement card number replaces both. All figures are estimates.
 
 | Item | Basis | Mass |
 | :--- | :--- | :--- |
@@ -216,7 +216,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 - Resin density 1.20 g/cm³: Formlabs Tough 2000 (V1), post-cured ([Formlabs, Density of selected SLA resins](https://formlabs.com/support/Density-of-selected-Formlabs-SLA-resins/)). The V2 TDS gives 1.09 g/mL.
 - Change from the previous frame-and-servo estimate (3.24–3.68 kg): **+1.21 kg (low), +1.22 kg (high)**. Items: Dynamixel tiers and C018 ankles +0.65 kg of servo mass (2.85 vs 2.20 kg); hip and shoulder blocks +0.55 kg; wider femurs +0.02 kg.
 - Servos alone are 2.85 kg.
-- **Fit against 15 kg:** the full skin-on estimate of 6.87–8.79 kg leaves 6.21–8.13 kg of headroom (`SYSTEMS_SPEC.md` section 12). The guessed lines still set the spread; the first measured build will settle it.
+- **Fit against 15 kg:** the full skin-on estimate of 7.17–8.79 kg leaves 6.21–7.83 kg of headroom (`SYSTEMS_SPEC.md` section 12). The guessed lines still set the spread; the first measured build will settle it.
 - Battery, SBC, PCM, speakers, eyes, jaw, fan, magnets, harness copper, converters and skin are in `SYSTEMS_SPEC.md`, not this table.
 
 ### Knee torque and knee servo (estimate; PENDING Phase 3 sim confirmation)
@@ -224,19 +224,19 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 - **Knee servo: DYNAMIXEL MX-64AT, 12 V (Craig-decided class, t322u).** The Phase 3 sim still verifies the torque. Specs in the hip/shoulder/knee section above.
 - Geometry: at the stance target (x = −15, y = −200 mm) the hip–ankle distance is 200.56 mm and the knee sits 45.2 mm off the hip–ankle line (knee flexion 48.5°). Below each knee: tibia 49 g + 2 ankle C018 (110 g) + 5 toe STS3032 (100 g) + foot 60 g (guess) = 319 g.
 - **Corrected model (free body of the thigh and shank).** Torque on one knee = L · sin(θ/2) · (F − m_shank/2), with L = 11 cm (so L · sin(θ/2) = 4.52 cm at the stance flexion), F = total mass (one leg) or half of it (two legs), m_shank = 0.319 kg. The model used in commit C, (m − 2 × 0.319) × 4.52 cm, left out the shank's own moment about the knee and understated the torque (5.9 vs 6.6 kg·cm at 3.24 kg on two legs, 11.8 vs 13.9 on one). The table below uses the corrected model.
-- The full skin-on estimate (6.87–8.79 kg, `SYSTEMS_SPEC.md` section 12) is used for the check, as Craig directed (t320u); the 15 kg row is a stress case.
+- The full skin-on estimate (7.17–8.79 kg, `SYSTEMS_SPEC.md` section 12) is used for the check, as Craig directed (t320u); the 15 kg row is a stress case.
 
 | Total mass | Two legs | One leg | MX-64 vs continuous 12.2 (two / one) | MX-64 vs stall 61.2 (two / one) | XL430 vs stall 15.3 (two / one) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 3.24 kg (frame and servos only, previous estimate low) | 6.6 kg·cm | 13.9 kg·cm | 1.85× / 0.88× | 9.27× / 4.39× | 2.32× / 1.10× |
-| 6.87 kg (full skin-on estimate, low) | 14.8 kg·cm | 30.3 kg·cm | 0.83× / 0.40× | 4.13× / 2.02× | 1.03× / 0.50× |
+| 7.17 kg (full skin-on estimate, low) | 15.5 kg·cm | 31.7 kg·cm | 0.79× / 0.39× | 3.95× / 1.93× | 0.99× / 0.48× |
 | 8.79 kg (full skin-on estimate, high) | 19.1 kg·cm | 39.0 kg·cm | 0.64× / 0.31× | 3.20× / 1.57× | 0.80× / 0.39× |
 | 15 kg (limit, a cap, not an estimate) | 33.2 kg·cm | 67.1 kg·cm | 0.37× / 0.18× | 1.84× / 0.91× | 0.46× / 0.23× |
 
 (Margins shown as two legs / one leg. Continuous = ROBOTIS America's estimated rated torque, 20 % of stall.)
 
-- **Result (static, estimate):** the MX-64 holds the knee within stall with 3.2–4.1× (two legs) and 1.6–2.0× (one leg) at the skin-on estimate. It does **not** hold it within the 20 %-of-stall continuous figure: 0.64–0.83× on two legs and 0.31–0.40× on one. That is a thermal-duty question (how long a hold at 1.2–2.3× the continuous rating is acceptable at 12 V), not a stall question; the sim and the measurement card own it. **Flag:** walking and landing loads are higher; static only.
-- The XL430 would not work as a knee: 0.80–1.03× of stall on two legs, 0.39–0.50× on one.
+- **Result (static, estimate):** the MX-64 holds the knee within stall with 3.2–4.0× (two legs) and 1.6–1.9× (one leg) at the skin-on estimate. It does **not** hold it within the 20 %-of-stall continuous figure: 0.64–0.79× on two legs and 0.31–0.39× on one. That is a thermal-duty question (how long a hold at 1.2–2.3× the continuous rating is acceptable at 12 V), not a stall question. **Phase 3 sim result (`SIM_RESULTS.md`): FAIL for a continuous stand** — the RMS-torque rule allows the two-leg hold for 41–63 % of the time; a straighter stance (knee flexion ≤ 30.4–37.9° vs 48.5° now) holds it within the continuous figure (PROPOSED, the stance target is locked). **Flag:** walking and landing loads are higher; static only.
+- The XL430 would not work as a knee: 0.80–0.99× of stall on two legs, 0.39–0.48× on one.
 - **Options if the sim shows a shortfall (not applied):** a gear reduction at the knee (a linkage is already undrawn), a second MX-64 in parallel, or a stronger class. A larger Dynamixel class was not sourced.
 - Hip pitch, hip roll and ankle loads are Phase 3 sim items; the ankle C018 (rated 10 kg·cm, stall 30 kg·cm) is the likeliest short non-knee leg servo.
 - `cad/femur_knee.scad` now carries the MX-64 pocket (see above).
