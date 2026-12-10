@@ -129,7 +129,7 @@ The Feetech STS3250 proposed earlier for shoulders and knees is **dropped** (no 
 - **Upper arm:** the upper-arm section (femur-style, 110 × 31 × 22 mm) has 75 cm³ gross and already holds the elbow servo pocket. At 50 % fill it holds at most about 4 of the 15 servos. It cannot take the pack.
 - **Torso:** at H ≈ 449 mm, shoulder-to-hip height is 0.288 H ≈ 129 mm and shoulder width 0.259 H ≈ 116 mm (Drillis & Contini 1966, Winter Fig. 4.1). With an assumed 70 mm depth that is ≈ 1,050 cm³ gross. The 480 cm³ pack takes ≈ 46 % of it (the 240 cm³ of servos alone is 23 %). The torso also has to hold the brain, regulators and fuses, so this is tight but it fits on volume.
 - **Decision: one torso servo pack, 30 STS3032, shoulder level.** It also keeps 600 g of servo mass on the trunk instead of the arm.
-- **Forearm now holds only** the forearm-roll servo and two wrist servos (3 × STS3032 = 24 cm³), plus a tendon conduit. It stays at the 110 mm built length (human proportion 0.146 H ≈ 66 mm; 3 servos of 28.5 mm do not fit in 66 mm). **Flag:** the forearm is about 1.7× human length.
+- **Forearm now holds only** the forearm-roll servo and two wrist servos (3 × STS3032 = 24 cm³), plus a tendon conduit. At the old 110 mm built length (human proportion 0.146 H ≈ 66 mm; 3 servos of 28.5 mm do not fit in 66 mm) it could not hold its three servos behind the elbow tongue that lets the elbow reach 150°. **Updated (Craig, 2:53 AM PT 2026-12-10, `docs/ARM_WRIST.md`):** the forearm is lengthened and the 150° elbow kept; the forearm link (elbow pivot to wrist axis) is now S 146.25, HD-S 154.75, M 153.75, HD-M 162.25, L 161.25, HD 166.00 mm (+18.25 to +36.50 mm). The upper arm stays 110 s. **Flag:** the forearm is now about 2.2–2.5× human length at S to HD.
 
 #### Tendon routing: Bowden sheaths
 
@@ -144,7 +144,7 @@ The Feetech STS3250 proposed earlier for shoulders and knees is **dropped** (no 
 
 #### Torque margins (estimates; margin = servo rated torque ÷ static torque)
 
-Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.20 g/cm³, palm 20 g (guess; the drawn palm is 23 g and the hand 56 g against the 53 g assumed, a change under 1 % of shoulder torque, not recomputed), arm held horizontal. Arm ≈ 322 g: upper arm with elbow servo 104 g, forearm structure + roll servo 69 g, wrist servos 40 g, hand 53 g, sheaths 51 g (30 × 0.33 m × 5.2 g/m; PTFE 2.2 g/cm³, a general value), lines 5 g. Shoulder roll and yaw servos (2 × 74.5 g) are carried by the pitch servo at an assumed 3 cm.
+Assumptions: 110 mm upper arm and forearm (same section as the femur; the table is for the old 110 mm forearm: with the lengthened forearm of Craig's 2:53 AM PT 2026-12-10 the S shoulder-pitch margin is 2.36× → 2.00× and the elbow 2.38× → 1.77×, `docs/ARM_WRIST.md` section 2), resin 1.20 g/cm³, palm 20 g (guess; the drawn palm is 23 g and the hand 56 g against the 53 g assumed, a change under 1 % of shoulder torque, not recomputed), arm held horizontal. Arm ≈ 322 g: upper arm with elbow servo 104 g, forearm structure + roll servo 69 g, wrist servos 40 g, hand 53 g, sheaths 51 g (30 × 0.33 m × 5.2 g/m; PTFE 2.2 g/cm³, a general value), lines 5 g. Shoulder roll and yaw servos (2 × 74.5 g) are carried by the pitch servo at an assumed 3 cm.
 
 | Joint | Static torque | Servo | Rated / continuous | Margin |
 | :--- | :--- | :--- | :--- | :--- |
