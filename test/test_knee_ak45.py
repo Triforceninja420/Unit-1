@@ -826,3 +826,17 @@ def test_arm_payload_interlock_one_knee_can_loss(lib):
 def test_arm_interlock_documented():
     spec = read("docs/SYSTEMS_SPEC.md")
     assert "armLiftBlocked" in spec and "gateArmLift" in spec and "Jade's call for Craig's review (12:58 AM PT)" in spec
+
+
+def test_leg_cut_pin_and_bms_trip_wording():
+    cfg = read("firmware/include/knee_ak45_config.h")
+    pins = {k: int(v) for k, v in re.findall(r"constexpr int\s+(PIN_\w+)\s*=\s*(\d+);", cfg)}
+    assert pins["PIN_LEG_CUT"] == 1                      # docs/ELECTRONICS.md section 6: LEG_CUT on GPIO 1
+    assert len(set(pins.values())) == len(pins), pins    # no two knee pins share a GPIO
+    main = read("firmware/src/main.cpp")
+    assert "pinMode(KneeAk45Config::PIN_LEG_CUT, OUTPUT)" in main
+    assert re.search(r"digitalWrite\(KneeAk45Config::PIN_LEG_CUT,\s*knees\.cutRequested\(\)\s*\?\s*HIGH\s*:\s*LOW\)", main)
+    assert main.index("digitalWrite(KneeAk45Config::PIN_LEG_CUT, LOW)") < main.index("pinMode(KneeAk45Config::PIN_LEG_CUT, OUTPUT)")
+    spec = read("docs/SYSTEMS_SPEC.md")
+    assert "KILL_SENSE on +B" in spec and "A BMS trip removes the pack" not in spec and "output pin TBD" not in spec
+    assert "a BMS cut shows on the power sense" not in read("firmware/NOTES.md")
