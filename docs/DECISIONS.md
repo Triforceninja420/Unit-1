@@ -1134,7 +1134,6 @@ no size binds in the rendered stop and dog checks.
 - Stage-1 springs: low-rate (0.2 N/mm), high-preload extension springs, probably custom; requirements in
   `docs/AK45_KNEE_BLOCK.md` table C and the BOM spring rows. No part picked.
 
-<<<<<<< Updated upstream
 ## 2026-12-10, 12:46 AM PT — Resolving the review flags of the 12:35 AM PT delegation (parent relay)
 
 The parent relay resolved the five flags and three stale-text notes of the 35-row review above. Rows 4, 6, 9, 20, 21, 23 and 33 of that table are updated by this entry; nothing else in it changes.
@@ -1154,7 +1153,6 @@ The parent relay resolved the five flags and three stale-text notes of the 35-ro
 **Generator note:** `bom/build_bom.py` blanks the quantity columns of every TBD row. A flag `keep_qty` (set only when a row's note contains "PRICE SET TO TBD 2026-12-10") keeps the quantities and prints TBD in the price column, so the two rows show their known quantities.
 
 **For the fabricator (not Craig's items):** a priced page for the tendon line spool size and a distributor page for the SN74LVC2G241; the bank-feed fuse part.
-=======
 ## 2026-12-10, 12:55 AM PT — Safety: hazard analysis and the full-robot E-stop requirement (`docs/SAFETY.md`, B38; Jade's calls for Craig's review)
 
 **What was added.** `docs/SAFETY.md` (hazard analysis: pinch and crush per joint, stored energy, battery handling, charging and storage, thermal, falls and tip-over, lifting and gantry or harness use, firmware failure modes, the kill switch, a safe first power-up, a severity × likelihood register with mitigations and verification), and bench test **B38** (full-robot E-stop). Standards: only the public summaries of ISO 13482:2014, ISO 13849-1:2023 and the IEC 60204-1 stop categories were read; no clause number is cited and no compliance is claimed.
@@ -1174,7 +1172,6 @@ The parent relay resolved the five flags and three stale-text notes of the 35-ro
 **For the fabricator (not Craig's items).** A gantry or harness rated for at least 2 kN with 25 mm of slack and torso or pelvis hard points; a second tethered kill switch; the bank-side fuse, discharge resistors, bleeder switch and indicator; cord, ferrule and crimp ratings per the rule above; a cord and drum cover; covers for the pod bus bars; the packs' short-circuit current and the GV200's DC break rating at 17–25 V and 125 A; cell storage and charge data; carrier rules for the 108 and 216 Wh packs; safety data sheets for the resin, Dragon Skin and PureTemp 37; the scope and probes for B38.
 
 **Stale text noted for its owners, not changed here.** `docs/BUILDERS_GUIDE.md` section 7 gate 1 step 3 ("no figure is specified") and its 14.8 V, 12 V-lamp 4S wording; B30's two 0.1 s figures; `docs/KNEE_THERMAL.md` still says the firmware's 95 °C fault.
->>>>>>> Stashed changes
 
 ## 2026-12-10, 12:58 AM PT — Arm-payload interlock during lifted-window lowerings (Jade's call for Craig's review, at Craig's request)
 
