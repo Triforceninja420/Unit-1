@@ -18,14 +18,16 @@ def test_generated_doc_is_current():
 def test_final_is_unchanged_and_gaps_are_additive():
     # final() before the lengthened forearms: S 11.72-13.72, HD-S 13.09-15.25, M 12.80-14.96, HD-M 14.75-17.12, L 14.26-16.62, HD 15.41-17.91.
     # Now includes the longer forearms (+58.6 to +137.2 g per robot, bom/arm_wrist.py mass_extra_g; Craig 2:53 AM PT 2026-12-10).
-    want = {"S": (11.80, 13.80), "HD-S": (13.23, 15.38), "M": (12.87, 15.04), "HD-M": (14.87, 17.25), "L": (14.32, 16.68), "HD": (15.52, 18.02)}
+    # Now also includes the 2.5:1 ankle pitch stage at all sizes (+374 g per robot, sim/sim_mass.py PITCH_STAGE_G; Craig 6:31 AM PT 2026-12-10, A1);
+    # before it: S 11.80-13.80, HD-S 13.23-15.38, M 12.87-15.04, HD-M 14.87-17.25, L 14.32-16.68, HD 15.52-18.02.
+    want = {"S": (12.18, 14.17), "HD-S": (13.60, 15.76), "M": (13.24, 15.41), "HD-M": (15.24, 17.62), "L": (14.69, 17.06), "HD": (15.90, 18.39)}
     for n, w in want.items():
         lo, hi = M.final(n)
         assert abs(lo - w[0]) < 0.006 and abs(hi - w[1]) < 0.006, n               # final() is not touched by this layer
         g = G.gaps_g(n)
         assert 0 < g[0] < g[1], n
         assert abs(G.complete_kg(n)[1] - hi - g[1] / 1000.0) < 1e-9, n
-        assert G.complete_kg(n)[1] < G.CAP_KG - 8.0, n                              # every size stays well under the 27.2 kg cap
+        assert G.complete_kg(n)[1] < G.CAP_KG - 7.5, n                              # every size stays well under the 27.2 kg cap (HD 7.99 kg with the ankle pitch stage; was 8.0)
 
 
 def test_gap_lines_are_labeled_and_sourced():
@@ -59,7 +61,8 @@ def test_com_moves_aft_and_s_goes_behind_the_ankle():
     # S pod contents centroid 7.5 mm forward by layout (Craig 3:27 AM PT): the dock-convention case (pod stays at the pelvis-bay back wall,
     # com(S, False)) is +0.08 mm at the 100.1 mm torso and +0.13 mm at the accepted 116.0 mm S torso (+97 g of torso shell and skin, in front of the ankle axis).
     # The symmetric-growth convention com(S, True) is -4.0 mm, behind the ankle.
-    assert G.com("S")["complete"][0] < 0.0 and abs(G.com("S", False)["complete"][0]) < 0.2
+    # With the 2.5:1 ankle pitch stage (Craig 6:31 AM PT 2026-12-10, A1) the dock-convention case is +0.48 mm (was +0.13 mm), still about 0 over the axis.
+    assert G.com("S")["complete"][0] < 0.0 and abs(G.com("S", False)["complete"][0]) < 0.6
 
 
 def test_s_torso_deepening_is_in_the_gaps():

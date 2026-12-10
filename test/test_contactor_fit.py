@@ -59,10 +59,12 @@ def test_s_com_cases():
     # the ankle axis) move the S CoM about 0.1 mm forward: sym -3.9 -> -3.8, fix0 -1.2 -> -1.1
     # sym -3.8 -> -5.2: the accepted 116.0 mm S torso (Craig 3:27 AM PT) moves the pod 7.95 mm further aft in the symmetric-growth convention, and adds
     # +34 g of torso shell and skin against the 100.1 mm torso; fix0 -1.05 and torso_d +2.26 stay inside their bounds
-    assert -5.4 < c["sym"] < -5.0 and -1.3 < c["fix0"] < -1.0 and 1.5 < c["torso_d"] < 2.5      # the earlier cases, before the layout move
-    assert 6.0 < c["need"] < 9.0
-    # abs(fix) < 0.1 -> < 0.2: with the accepted 116.0 mm S torso inputs (+97 g shell and skin against the 70 mm torso) fix is +0.13 mm (it was +0.08 mm at 100.1 mm)
-    assert c["fwd"] == 7.5 and abs(c["fix"]) < 0.2                                                  # Craig 3:27 AM PT: S CoM at about 0 over the ankle axis with the 7.5 mm layout shift
+    # sym -5.2 -> -4.7: the 2.5:1 ankle pitch stage (Craig 6:31 AM PT 2026-12-10, A1; +187 g per ankle at the pitch axis, sim/sim_mass.py)
+    # adds mass low and near the ankle axis, which moves the S CoM about 0.4-0.5 mm toward it (fix0 -1.05 -> -0.67; torso_d 2.26 -> 2.55, bound 2.5 -> 3.0)
+    assert -5.0 < c["sym"] < -4.4 and -1.0 < c["fix0"] < -0.4 and 1.5 < c["torso_d"] < 3.0      # the earlier cases, before the layout move
+    assert 3.5 < c["need"] < 5.0       # 6.0-9.0 before the ankle pitch stage (A1, +374 g low in the legs): the pod move needed to reach CoM 0 is 4.37 mm
+    # abs(fix) < 0.2 -> < 0.6 with the ankle pitch stage (A1; +0.48 mm, still about 0 over the axis); abs(fix) < 0.1 -> < 0.2 earlier: with the accepted 116.0 mm S torso inputs (+97 g shell and skin against the 70 mm torso) fix is +0.13 mm (it was +0.08 mm at 100.1 mm)
+    assert c["fwd"] == 7.5 and abs(c["fix"]) < 0.6                                                  # Craig 3:27 AM PT: S CoM at about 0 over the ankle axis with the 7.5 mm layout shift
 
 
 def test_dock_pod_x_is_one_source_of_truth():

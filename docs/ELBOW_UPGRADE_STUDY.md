@@ -84,8 +84,8 @@ Written 2026-12-10, about 6:30 AM PT (Jade), for Craig's 5:42 AM PT call on audi
 | Human-scaled elbow torque, N·m | 2.54 | 3.05 | 3.18 | 3.90 | 4.00 | 4.32 |
 | STS3250 stall ÷ human-scaled | 1.93 | 1.61 | 1.54 | 1.26 | 1.23 | 1.13 |
 | Shoulder hold ÷ continuous, before → after | 0.76 → 0.78 | 1.16 → 1.18 | 1.13 → 1.15 | 1.66 → 1.68 | 1.60 → 1.62 | 1.96 → 1.98 |
-| Complete high mass, kg (margin to 27.2) | 15.23 (11.97) | 16.16 (11.04) | 16.37 (10.83) | 18.05 (9.15) | 17.50 (9.70) | 18.83 (8.37) |
-| CoM shift from the ankle axis, x / z mm | +0.05 / +0.02 | +0.03 / +0.04 | +0.03 / +0.03 | +0.02 / +0.05 | +0.02 / +0.04 | +0.02 / +0.05 |
+| Complete high mass, kg (margin to 27.2) | 15.61 (11.59) | 16.53 (10.67) | 16.75 (10.45) | 18.42 (8.78) | 17.87 (9.33) | 19.21 (7.99) |
+| CoM shift from the ankle axis, x / z mm | +0.05 / +0.03 | +0.03 / +0.05 | +0.03 / +0.04 | +0.02 / +0.06 | +0.02 / +0.05 | +0.02 / +0.06 |
 
 **The STS3250 is the clear pick.** It is the only candidate that fits the drawn elbow pocket (the same Feetech case as the STS3215), it holds the forearm continuously with 1.69–4.03 × margin at every size (the STS3215 held it at 0.42–1.01 ×), and its stall reaches **1.13–1.93 × the human-scaled elbow torque** (was 0.37–0.64). It costs **+39.0 g per robot** (+19.5 g per elbow) and moves the CoM by a fraction of a millimetre. The XM430-W350-T is weaker and heavier; the MX-64AT and XM540 are stronger at stall but 80–110 g heavier per elbow and need a new upper-arm pocket. The shoulder's own-arm hold rises by about 0.02 N·m (+0.02 of its continuous rating at every size); the shoulder is a separate audit issue (pick 2, hold until bench-tested).
 
