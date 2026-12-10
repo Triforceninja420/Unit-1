@@ -302,3 +302,11 @@ Craig's rule: the 30 STS3032 finger servos (thumbs included), the tendons and th
 | Pinch | Implemented as a same-plane pose; it is expected to fail pad-to-pad because the thumb cannot oppose | whether to add a second thumb axis (a hardware change, `docs/SCALE.md` "Thumb CMC flag"), which this pass excludes |
 | Human-baseline fit | The hand is expected to miss human fast-grip speed by 2 to 3 times and to have no grip-force or touch data | whether the later test suite scores those against the human numbers as fails, and whether any servo, sensor or spool change follows |
 
+## Follow-up: firmware build fix and CI build check (Jade's call for Craig's review, 2026-12-09)
+
+| Item | Call |
+| :--- | :--- |
+| `firmware/src/main.cpp` line 123 | `BalanceOffsets trim = {0.0f, 0.0f);` had a closing parenthesis where a brace belongs; changed to `{0.0f, 0.0f}`. Nothing else in `main.cpp` changed and the hand module is still not wired into the stand loop |
+| CI firmware build | The GitHub Actions workflow now runs the PlatformIO build of the existing env `esp32-s3-devkitc-1` (`pio run -d firmware`) after the unit tests. `platformio.ini` leaves `platform = espressif32` unpinned, so CI installs the current release (9.0.0 on 2026-12-09, arduino-esp32 4.4); a later release could change the result, and pinning it would be a separate decision |
+| Extra compile error found by that build | The hand module's state name `HandState::DISABLED` collides with the Arduino core macro `#define DISABLED 0x00`, so the PlatformIO build failed on `hand.h` even after the brace fix. The state is renamed `TORQUE_OFF` (value 0 unchanged); it is a name only, no behaviour change. `docs/HANDS.md` and the Python test names still say `DISABLED` for that state (same value); they are updated in the thumb-servo pass. This touches two hand-module files outside the three files named for this follow-up; it is needed for the build to pass |
+
