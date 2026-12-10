@@ -2,9 +2,9 @@
 
 **Status.** Craig greenlit this design study at 11:33 PM PT on 2026-12-09, after deciding at 11:23 PM PT to keep the XH540-W150-T and accept the speed gap. At **11:37 PM PT he approved the AK45-10 V3.0 for the knees at all six sizes, with a stiffer stage-1 knee spring plus firmware heat throttling as the continuous-torque fix, pending the fit, mass and thermal checks below** (logged in `docs/DECISIONS.md`). This document is those checks plus the adoption checklist (section 10). **Nothing adopted is changed here:** `bom/`, `docs/BOM.md`, the `VARIANTS` table in `cad/unit1_master.scad`, `cad/femur_knee.scad`, `cad/knee_assist.scad`, the firmware and the sim still describe the XH540-W150-T knee on the 4S pack. New files: this document, `cad/knee_block_ak45.scad` (the knee block, all six sizes), `bom/ak45_study.py` (every number in the generated block) and `test/test_ak45_study.py`.
 
-Written against main at e48179d. HD-S already carries Craig's 6S1P pack (11:43 PM PT, `docs/POWER_6S.md`), and another job is writing the AK45 knee firmware (`firmware/include/knee_ak45_config.h`). Where this document and `docs/POWER_6S.md` overlap on the power chain, `docs/POWER_6S.md` is the owner and its numbers govern; the differences are listed in section 4.3. Sizes are ordered by height: S (s 1.00, H 449), HD-S (s 1.075, H 483), M (s 1.15, H 516), HD-M (s 1.225, H 550), L (s 1.30, H 584), HD (s 1.30, wall factor 1.5, H 584). HD-S and HD-M are the size-ladder proposal (`docs/SIZE_LADDER_PROPOSAL.md`), not `VARIANTS` rows. **Every figure is an estimate** from vendor pages, the repo's own static models and the CAD renders; nothing is measured. A value that could not be sourced is **TBD**. Prices are vendor-page prices read 2026-12-09.
+> **Superseded (Craig, 12:47 AM PT, 2026-12-10): the stage-1 spring is S 0.95, HD-S 0.95, M 1.15, HD-M 1.15, L 1.15, HD 1.15 N·m** (`docs/AK45_KNEE_BLOCK.md` section 3). The 1.25 N·m stage-1 spring recommended below (sections 1, 5 and the recommendation list) is the study's proposal and is superseded; its numbers are kept as a record.
 
-**Update, Craig 12:47 AM PT on 2026-12-10.** The stage-1 springs applied are S and HD-S 0.95 N·m and M, HD-M, L, HD 1.15 N·m (`sim/ak45_knee.py` `pick_ta`, which `bom/ak45_study.py` now reads for every default). The generated tables A to H below follow those values. The prose of sections 1 to 5 and 14 is the 11:37 PM PT proposal at 1.25 N·m and is kept as written for the record; where it quotes a 1.25 N·m result, the 1.250 row of table C2 still carries it and the applied numbers are in tables C, D, E and G. The current walking, turn and thermal verdicts are in `docs/KNEE_THERMAL.md` and `docs/AK45_KNEE_BLOCK.md`.
+Written against main at e48179d. HD-S already carries Craig's 6S1P pack (11:43 PM PT, `docs/POWER_6S.md`), and another job is writing the AK45 knee firmware (`firmware/include/knee_ak45_config.h`). Where this document and `docs/POWER_6S.md` overlap on the power chain, `docs/POWER_6S.md` is the owner and its numbers govern; the differences are listed in section 4.3. Sizes are ordered by height: S (s 1.00, H 449), HD-S (s 1.075, H 483), M (s 1.15, H 516), HD-M (s 1.225, H 550), L (s 1.30, H 584), HD (s 1.30, wall factor 1.5, H 584). HD-S and HD-M are the size-ladder proposal (`docs/SIZE_LADDER_PROPOSAL.md`), not `VARIANTS` rows. **Every figure is an estimate** from vendor pages, the repo's own static models and the CAD renders; nothing is measured. A value that could not be sourced is **TBD**. Prices are vendor-page prices read 2026-12-09.
 
 ## 1. Verdict
 
@@ -171,7 +171,7 @@ See tables B and B2.
 ## 5. Knee comparison and the stiffer stage-1 spring
 
 **Stage-1 re-size (Jade's pick within Craig's 11:37 PM PT approval):**
-- **Torque:** 1.25 N·m at the stance flexion, up from 0.355 N·m, rising to 1.30–1.38 N·m at 135°. The rate stays at 0.2 N/mm and the drum radius is 0.5 × the bar depth (11.0–17.9 mm).
+- **Torque:** ~~1.25 N·m~~ **Superseded (Craig, 12:47 AM PT, 2026-12-10): the stage-1 spring is S 0.95, HD-S 0.95, M 1.15, HD-M 1.15, L 1.15, HD 1.15 N·m** (`docs/AK45_KNEE_BLOCK.md` section 3) at the stance flexion, up from 0.355 N·m, rising to 1.30–1.38 N·m at 135°. The rate stays at 0.2 N/mm and the drum radius is 0.5 × the bar depth (11.0–17.9 mm).
 - **Spring requirement for the fabricator:** cord tension at the stance 70–114 N, travel 25.9–42.1 mm from 0° to 135°.
 - **Why 1.25 N·m (table C2):**
   - 1.00 N·m leaves walking below the rating at M, HD-M, L and HD (0.97–0.99×);
@@ -197,7 +197,7 @@ Rated 2.5 N·m continuous; 7 N·m is the peak.
 
 | Option | Standing | Walking (RMS) | Basic-tier moves | Mass | Complexity | Depth cost | Fits all six on 6S? |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **(1) Stiffer stage-1 spring, 1.25 N·m (recommended, approved)** | 11.3–16.8× | **1.01–1.09×** | turn 1.00–1.08×; sit-to-stand window 1.37–1.86×; 90° bend held 0.54–0.73× (time-limited) | +20 to +50 g per robot (GUESS) | low: same drum, cord and anchor concept, stronger spring | none: the drum fits the 19 mm stack and the anchor stays flush | yes; speed at the 18.0 V cut 1.01–1.14× |
+| **(1) Stiffer stage-1 spring, ~~1.25 N·m~~ (recommended, approved; superseded by Craig 12:47 AM PT: S 0.95, HD-S 0.95, others 1.15 N·m)** | 11.3–16.8× | **1.01–1.09×** | turn 1.00–1.08×; sit-to-stand window 1.37–1.86×; 90° bend held 0.54–0.73× (time-limited) | +20 to +50 g per robot (GUESS) | low: same drum, cord and anchor concept, stronger spring | none: the drum fits the 19 mm stack and the anchor stays flush | yes; speed at the 18.0 V cut 1.01–1.14× |
 | **(2) Firmware thermal management with the motor NTC (approved, alongside (1))** | enforces the limit; adds no margin | with the 0.355 spring alone, walking is allowed for 62–72 % of the time with standing rests; with (1), unlimited at these RMS figures | times the 90° bend hold and the deep-bend moves | 0 | medium: CAN reads of the NTC and current; a first-order I²t model, with R_th and τ from a bench test (TBD) | none | yes |
 | (3) A second parallel AK45-10 per knee | 2× | about 2× | about 2× | +262 g + mount per knee | high: two drivers per knee, load sharing on CAN | width +47.5 mm per knee: the inner knee gap goes **negative at every size** (−35 to −60 mm), or the knee sticks out about 100 mm laterally | **no (rejected)** |
 | (4) The existing second spring at 60/56/52° | no effect: it engages above the standing flexion (14.5–25°) | no effect in stance (loading response about 15°); adds load only in late swing above 52–60° | carries the deep bend, kneeling up to the 100° release, and the lowering | already in the design | — | — | **confirmed** (re-solved in table D) |
@@ -263,7 +263,7 @@ Rated 2.5 N·m continuous; 7 N·m is the peak.
 
 **Recommendation (needs Craig's OK where marked):**
 
-1. **Adopt the AK45-10 V3.0 at all six sizes, with the 1.25 N·m stage-1 spring and the NTC thermal throttle.** Craig approved this at 11:37 PM PT, pending these checks. The checks pass on fit, mass and speed. Continuous torque passes thinly (walking 1.01–1.09×), and the throttle is what makes it safe.
+1. **Adopt the AK45-10 V3.0 at all six sizes, with the ~~1.25 N·m~~ stage-1 spring and the NTC thermal throttle** (**Superseded (Craig, 12:47 AM PT, 2026-12-10): the stage-1 spring is S 0.95, HD-S 0.95, M 1.15, HD-M 1.15, L 1.15, HD 1.15 N·m** (`docs/AK45_KNEE_BLOCK.md` section 3)). Craig approved this at 11:37 PM PT, pending these checks. The checks pass on fit, mass and speed. Continuous torque passes thinly (walking 1.01–1.09×), and the throttle is what makes it safe.
 2. **Needs Craig's OK: the pack and current limit at S, M and HD-S.** The conservative option, taken in this document, is a 6S1P with the sustained limit at 50 A / 900 W and the peak at 60 A. The alternatives are:
    - (a) accept the 6S2P at M at an assumed 76 % packing, gaining 1.2× and full peaks there;
    - (b) a larger M or HD-S bay;
@@ -273,7 +273,7 @@ Rated 2.5 N·m continuous; 7 N·m is the peak.
 4. **Jade's calls for Craig's review:**
    - the layout of section 3: lateral cup, medial drums and arm, aluminium tibia plate;
    - the 0.25 mm motor fit;
-   - the stage-1 torque of 1.25 N·m;
+   - ~~the stage-1 torque of 1.25 N·m~~ **Superseded (Craig, 12:47 AM PT, 2026-12-10): the stage-1 spring is S 0.95, HD-S 0.95, M 1.15, HD-M 1.15, L 1.15, HD 1.15 N·m** (`docs/AK45_KNEE_BLOCK.md` section 3);
    - ~~no stage 2 and no release at HD-S~~ **HD-S keeps stage 2 and the release** (superseded 2026-12-10, review row 21);
    - M keeps a light stage 2;
    - one 6S pack, not a split;
