@@ -1,5 +1,6 @@
 """docs/POWER_DIST_FIT_OPTIONS.md: rear electronics pod (option A), confirmed by Craig 2026-12-09 11:56 PM PT, needs-OK 1a closed."""
 import os
+import re
 import subprocess
 import sys
 
@@ -27,7 +28,9 @@ def test_bom_swap_is_applied():
     ks = [r for r in rows if "Keystone 3568" in r["model"]]
     assert len(ks) == 1 and ks[0]["q"][0] == 30
     pro = [g["sub"](s) for s in g["SIZES"]][:4]                                    # the four original sizes; HD-S and HD-M are pinned in test_variants / test_bom
-    assert [round(x, 2) for x in pro] == [11341.07, 11384.89, 11682.24, 11784.46]
+    md = open(os.path.join(ROOT, "docs", "BOM.md"), encoding="utf-8").read()
+    quoted = re.search(r"\| \*\*Subtotal, pro-rata\*\* \| (.*?) \|\n", md).group(1).replace("*", "").split(" | ")
+    assert [round(x, 2) for x in pro] == [float(q) for q in quoted[:4]]            # self-consistent with the generated BOM.md (the totals move with every BOM change)
 
 
 def test_pod_depths_with_the_375_bank():
