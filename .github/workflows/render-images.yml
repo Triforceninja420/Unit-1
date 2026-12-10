@@ -1,0 +1,74 @@
+# Renders the PNG images of the CAD (joint stops, AK45 knee, ankle) with OpenSCAD and commits them to docs/img/.
+# Why this exists: the connector commit path used for most of this repo takes text files only, so PNGs cannot be
+# pushed from the box. Run it by hand: Actions > Render CAD images > Run workflow (or `gh workflow run render-images.yml`).
+# It never runs on push, so it cannot loop. Commits made with GITHUB_TOKEN do not start the CI workflow; run CI by hand
+# or push any text commit afterwards if a CI run on the image commit is wanted.
+name: Render CAD images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install OpenSCAD and Xvfb
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openscad xvfb
+          openscad --version
+
+      - name: Render
+        working-directory: cad
+        run: |
+          set -u
+          fail=0
+          OUT=../docs/img
+          mkdir -p $OUT/joint_stops $OUT/ak45_knee $OUT/ankle
+          R() { xvfb-run -a openscad --hardwarnings --colorscheme=Tomorrow "$@" || { echo "RENDER FAILED: $*"; fail=1; }; }
+          SIZES="S HD-S M HD-M L HD"
+          # joint stops: one overview per size, the hip and shoulder layout contexts per size, every joint at M
+          for s in $SIZES; do
+            R --imgsize=1200,900 --viewall --autocenter -D "size=\"$s\"" -D 'part="overview"' -D explode=14 joint_stops.scad -o $OUT/joint_stops/overview_$s.png
+            for c in hip shoulder; do
+              R --imgsize=1000,1000 --camera=0,0,0,0,0,0,500 --viewall --autocenter --projection=o -D "size=\"$s\"" -D "part=\"${c}_context\"" joint_stops.scad -o $OUT/joint_stops/${c}_context_$s.png
+            done
+          done
+          for j in hip_yaw hip_roll hip_pitch shoulder_pitch shoulder_roll shoulder_yaw elbow forearm_roll wrist_flex wrist_dev neck_tilt head_yaw; do
+            R --imgsize=900,900 --viewall --autocenter -D 'size="M"' -D 'part="set"' -D "joint=\"$j\"" -D explode=14 joint_stops.scad -o $OUT/joint_stops/M_$j.png
+          done
+          # AK45 knee block assembly at S, M and HD, straight (0 deg) and bent (90 deg)
+          for s in S M HD; do
+            for k in 0 90; do
+              R --imgsize=1000,1000 --viewall --autocenter -D "variant=\"$s\"" -D 'part="assembly"' -D "knee=$k" ak45_knee.scad -o $OUT/ak45_knee/asm_${s}_k$k.png
+            done
+          done
+          # ankle assembly, all six sizes
+          for s in $SIZES; do
+            R --imgsize=1000,1000 --viewall --autocenter -D "variant=\"$s\"" -D 'part="assembly"' ankle_joint.scad -o $OUT/ankle/ankle_${s}_iso.png
+          done
+          find $OUT -name '*.png' | wc -l
+          exit $fail
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cad-images
+          path: docs/img
+
+      - name: Commit the images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/img
+          if git diff --cached --quiet; then echo "no image changes"; exit 0; fi
+          git commit -m "Render CAD images (joint stops, AK45 knee, ankle) with OpenSCAD in CI"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
