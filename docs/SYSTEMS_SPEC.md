@@ -178,7 +178,7 @@ Branch sums: 12 V 57.4 A (= 19.1 + 19.1 + 9.6 + 9.6), 6 V 67.5 A (= 18.0 + 18.0 
 
 **Not verified (flagged, `POLISH_NOTES.md`):** the headroom at 12.5 V in and 19.1 A (no numeric dropout in the datasheet; bench check with a supply at 12.5 V); the OVP trip band; the input-current figures above (efficiency 97 % at 11.5 V, 90 % at 6 V assumed; the 20 A part's datasheet range is 90–97 %); lead time (22 weeks quoted by Newark, 30 weeks by OnlineComponents); the Pololu D24V50F5 logic stand-in is on backorder.
 
-- At 90 % converter efficiency the all-stalled battery bound (102.7 A) is just above the 100 A main fuse; the fuse stays below the 130 A wire. Standard-size fuse parts and the bus bar (≥ 100 A, ≥ 32 V DC) are **TBD**; the stand-ins are named in this section.
+- At 90 % converter efficiency the all-stalled battery bound (102.7 A) is just above the 100 A main fuse; the fuse stays below the 130 A wire. Standard-size fuse parts and the bus bar (≥ 100 A, ≥ 32 V DC) are **TBD**; the stand-ins are named in this section. Priced stand-ins, the requirement spec each substitute must meet and the TBD guidance are in `docs/BOM.md`.
 - **Copper mass** (assumed run lengths of the earlier draft, copper only, one conductor, 8.96 g/cm³ handbook density): **818 g**; insulation **TBD** (guess +34 % at the high end). The branch architecture changes the run lengths; the 818 g is not re-derived (flagged).
 
 ## 12. Mass budget against the 15 kg limit (ESTIMATE, not measured)
@@ -252,5 +252,7 @@ Items (a)–(g) are the parent's list; (h)–(o) are further conflicts found in 
 | o | **ESP32-S3 UARTs.** Two STS branches + Dynamixel line use all three | Console on USB, SBC link TBD | **Craig-approved** (t327u) |
 
 ## 15. Open TBD list
+
+Priced stand-ins, requirement specs and buying guidance for each TBD row: `docs/BOM.md`. Order of work and bring-up: `docs/BUILDERS_GUIDE.md`.
 
 IR beacon and receiver parts; walk-in docking (firmware); state-of-charge method and charge-complete criterion; cell datasheet, C rating, pack volume; converter parts (stand-ins in section 11), OVP, contactor and fuse parts, bus bar; servo temperature limits; skin thermal conductivity, fatigue and disc pull-out; snap keep-out distance; eye diameter, LED and lens; jaw and neck-tilt loads; STS3032 speed vs syllable rate; speaker drivers and amplifier; cloud provider, failover timeouts, companion app; SBC carrier and SBC–ESP32 link; MX-64 hole pattern; C018 idle current; Ecoflex 00-30 elongation.

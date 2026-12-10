@@ -1,0 +1,264 @@
+import csv, math
+D="2026-12-09"
+SIZES=["S","M","L","HD"]; SC=[1.0,1.15,1.30,1.30]
+CAT_ORDER=["servos","power/electrical","harness","brain/audio/sensors","thermal","skin+snaps","frame material","metal/pins/fasteners","dock"]
+rows=[]
+def add(cat,item,model,q,unit,pack_qty,pack_price,url,status,note="",variant="common"):
+    rows.append(dict(cat=cat,item=item,model=model,q=[round(x,3) for x in q],unit=unit,pack_qty=pack_qty,pack_price=pack_price,
+        unit_price=round(pack_price/pack_qty,4),url=url,status=status,note=note,variant=variant))
+same=lambda n:[n]*4
+sc=lambda n:[n*s for s in SC]
+R_WEB="https://en.robotis.com/shop_en/item.php?it_id="
+rob_note="ROBOTIS web shop page returned 503 'shop migration' (offline 2026-12-10 00:00 KST to 12-14 09:00 KST) when re-checked today; price is the repo/parent snapshot of 2026-12-09, not re-fetched."
+# ---- servos
+add("servos","Hip pitch/roll + shoulder pitch/roll (8)","DYNAMIXEL MX-64AT",same(8),"ea",1,369.90,R_WEB+"902-0098-000","selected",rob_note+" Listed out of stock at web shop. ROBOTIS America (fetched today) $425.39, Sold out: https://robotis.us/products/dynamixel-mx-64at")
+add("servos","Knees (2)","DYNAMIXEL MX-64AT",same(2),"ea",1,369.90,R_WEB+"902-0098-000","selected","MX-64AT at every size: the straighter stance plus spring assist clear the one-leg stall check (SIM_RESULTS s1 and s7), so the MX-106T is not needed.")
+add("servos","Knees (2) - MX-106T OPTION, not in totals (sim says not needed)","DYNAMIXEL MX-106T",[0,2,2,2],"ea",1,589.90,R_WEB+"902-0061-000","option, not needed",rob_note+" Kept for reference only: $589.90 is the web-shop price passed from the parent. ROBOTIS America (fetched today) $678.39, Sold out: https://robotis.us/products/dynamixel-mx-106t",variant="OPT")
+add("servos","Hip yaw + shoulder yaw (4)","DYNAMIXEL XL430-W250-T",same(4),"ea",1,23.90,R_WEB+"902-0135-000","selected",rob_note+" Web shop lead time 20-40 days per repo. ROBOTIS America $27.50 Sold out: https://robotis.us/products/dynamixel-xl430-w250-t")
+add("servos","Ankle pitch/roll (4)","Feetech ST-3215-C018 (12 V)",same(4),"ea",1,29.99,"https://shop.babsco.com/products/feetech-sts3215-c018-30kg-high-torque-smart-servo-12v","selected","Part selected in repo; vendor (BABSCO, in stock) is my pick. Cheaper listing: ZennixTek $25.00 https://www.zennixtek.com/products/feetech-st-3215-c018-servo-motor")
+add("servos","Elbows x2 + neck tilt x1","Feetech STS3215 C001 (6-7.4 V)",same(3),"ea",1,26.99,"https://shop.babsco.com/products/feetech-sts3215-c001-19-5kg-standard-smart-servo-7-4v","selected","Repo says 'STS3215 at 6 V'; C001 is the 4-7.4 V variant. Vendor my pick, in stock.")
+add("servos","Toes, fingers, thumbs, forearm/wrist, head yaw (47) + eyes x2 + jaw x1 = 50","Feetech STS3032 (ST-3032-C001)",same(50),"ea",1,36.99,"https://shop.babsco.com/products/feetech-sts3032-c001-4-5kg-single-shaft-compact-smart-servo-6v","selected","Repo count 50 matches your brief (47 frame + 3 face). Vendor my pick, in stock; other listings $39 (ZennixTek).")
+# ---- power
+add("power/electrical","Battery pack 4S1P 5.0 Ah LiPo","Turnigy Rapid 4S 5000mAh 100C XT90",same(1),"ea",1,25.99,"https://hobbyking.com/turnigy-rapid-5000mah-4s-14-4v-100c-lipo-battery-pack-w-xt90-connector.html","stand-in, not selected","Cells not selected in repo. Page: 490 g, 136x44x43.5 mm (repo budget 327-480 g, 206-288 cm3) - 10 g over budget high end. In stock. Hobbyking list $30.89 / sale $25.99.")
+TDK="https://www.newark.com/tdk-lambda/i6a4w020a033v-001-r/dc-dc-converter-3-3v-to-40v-20a/dp/81Y1493"
+TDKDS="https://product.tdk.com/system/files/dam/doc/product/power/switching-power/dc-dc-converter/specification/i6a4w_spec.pdf"
+CONV="TDK-Lambda i6A4W020A033V-001-R (9-53 V in, 3.3-15 V adjustable out, 20 A, 15 g, 33 x 22.9 x 12.1 mm)"
+add("power/electrical","DC-DC converters, one per branch, no paralleling: 12 V servo branches x4 (left leg, right leg, left arm, right arm; trimmed to 11.5 V), 6 V servo branches x5 (left hand pack, right hand pack, left toes+arm, right toes+arm, head and face; trimmed to 6.0 V), SBC branch x1 (trimmed to 12.0 V)",CONV,same(10),"ea",1,43.89,TDK,"stand-in, not selected","Newark price at 10+ ($43.94 at 1+); 'available to order', manufacturer lead time 22 weeks (OnlineComponents quotes 30 weeks, stock 0): LONG LEAD. Datasheet ("+TDKDS+"): output tolerance +/-4 % over all input, load and temperature to end of life; trim resistor Rup = 0.6 x 36500 / (Vo - 2.59) - 511 ohm (12 V: 1.82 kohm in the datasheet table); not internally fused, input fuse max 30 A; parallel operation not possible; Vin > Vo, operating input 10 V min. Replaces Pololu D24V150F12/F6 (fixed 12 V +/-4 % exceeds the XL430 12.0 V max; D24V150F12 minimum operating voltage 14.5 V, 15.2 V at 15 A, above the 12.5 V pack cutoff).")
+add("power/electrical","Converter trim resistors Rup, 0.1 % (1.95 kohm x4 for 11.5 V, 1.82 kohm x1 for 12.0 V, 5.90 kohm x5 for 6.0 V)","(TBD - not priced)",same(0),"ea",1,0,"","unpriced","TBD - guidance: 0.1 % thin-film, <= 25 ppm/C, 0603 or axial, soldered between TRIM and Vout(-) as close to the module as possible (datasheet recommendation 1).")
+add("power/electrical","Converter input/output capacitors (per datasheet typical application circuit)","(TBD - not priced)",same(0),"ea",1,0,"","unpriced","TBD - guidance: datasheet typical circuit shows Cin 22 uF and Cout 100 uF + 0.1 uF + 22 uF (low-ESR, rated >= 25 V on the input); check the PDF before ordering.")
+add("power/electrical","Logic 5 V converter (ESP32-S3 DevKitC-1 5 V pin; IMU on the board's 3.3 V)","Pololu D24V50F5 (5 V 5 A)",same(1),"ea",1,32.95,"https://www.pololu.com/category/131/step-down-buck-voltage-regulators","stand-in, not selected","Requirement: 5 V +/-5 %, >= 1 A, input 12.5-16.8 V, output current limit. Price from category table (fetched); product page https://www.pololu.com/product/2851 shows 'backorder' today. No longer the SBC supply (the SBC branch now has its own converter).")
+add("power/electrical","Main DC contactor >=100 A (E-stop)","Albright SW80 100/125 A SPST-NO (coil voltage selectable)",same(1),"ea",1,74.00,"https://tecknowledgey.com/product/albright-sw80/","stand-in, not selected","Contactor not selected in repo. $74.00 listed; coil voltage chosen at order. Interrupt rating TBD in repo. Another seller's SW80-832PL was Sold out.")
+add("power/electrical","E-stop mushroom switch (NC, latching, in contactor coil loop)","22 mm latching E-stop 1NO+1NC",same(1),"ea",1,9.99,"https://belmontwarehouse.com/products/emergency-stop-push-button-switch-red-mushroom-cap-22mm-1no-1nc-ac-600v-10a","stand-in, not selected","Contact AC-rated 10 A; used only in the contactor coil loop.")
+add("power/electrical","Overvoltage cut-off on each 12 V servo branch output (left leg, right leg, left arm, right arm), trip set to 12.0 V by bench measurement","PN Labs Protect (5-30 V OVC, 25 A)",same(4),"ea",1,24.99,"https://pnlabs.ca/shop/protect-5-30v-dc-power-protection-module","stand-in, not selected","Page: adjustable OVC 5-30 V, 25 A, accuracy 3 % or better with a high-tolerance resistor, OVC Res = (OVC - 1.95) / 2.89 kohm (12.0 V = 3.48 kohm); auto-recovers 0.5-1 V below the limit. The 3 % band overlaps the converter worst case, so set the trip by measurement (SYSTEMS_SPEC s11). USD price read from page JSON (CAD $34.99 also listed).")
+add("power/electrical","Main fuse 100 A","Littelfuse MEGA 32 V 100 A (70-5101)",same(1),"ea",1,5.91,"https://www.electricalhub.com/littelfuse-mega-fuses","stand-in, not selected","In stock.")
+add("power/electrical","MEGA fuse holder (main)","Littelfuse MEGA fuse holder",same(1),"ea",1,11.99,"https://www.fusetaps.com/shop/","stand-in, not selected","")
+FUSE="https://www.12voltpower.com/product/littelfuse-ato-blade-fuses-32vdc/"
+add("power/electrical","Blade fuse 3 A (logic converter in/out x2)","Littelfuse ATO 0287003",same(2),"ea",1,0.25,FUSE,"estimate","Listing says 'from $0.25' for 1-40 A; per-rating price not isolated.")
+add("power/electrical","Blade fuse 5 A (SBC branch out, head-and-face 6 V input)","Littelfuse ATO 0287005",same(2),"ea",1,0.25,FUSE,"estimate","Listing says 'from $0.25' for 1-40 A; per-rating price not isolated.")
+add("power/electrical","Blade fuse 7.5 A (SBC input, 6 V toes+arm inputs x2, 6 V sub-branches x4)","Littelfuse ATO 0287075",same(7),"ea",10,3.40,"https://www.electricalhub.com/littelfuse-ato75-ato-fast-acting-blade-fuses","stand-in, not selected","10-pack $3.40.")
+add("power/electrical","Blade fuse 10 A (12 V arm in/out x4, head-and-face 6 V out)","Littelfuse ATO 0287010",same(5),"ea",1,0.25,"https://www.lvelectronics.com/details/item?itemid=LITTELFUSE+0287010.PXCN","stand-in, not selected","")
+add("power/electrical","Blade fuse 15 A (6 V hand-pack inputs x2, 6 V toes+arm outputs x2)","Littelfuse ATO 0287015",same(4),"ea",1,0.25,FUSE,"estimate","Listing says 'from $0.25' for 1-40 A; per-rating price not isolated.")
+add("power/electrical","Blade fuse 20 A (12 V leg in/out x4, 6 V hand-pack outputs x2)","Littelfuse ATO 0287020",same(6),"ea",10,2.05,"https://www.wirecare.com/products/lf-0287020-pxcn-littelfuse-ato-20a-32v-blade-fuse-yellow-10-piece-pack","stand-in, not selected","10-pack $2.05.")
+add("power/electrical","Blade fuse blocks, 6 circuit, 30 A per circuit / 100 A per block, 32 V DC (2 input blocks, 3 output blocks)","Blue Sea 5025",same(5),"ea",1,43.69,"https://powerwerx.com/blue-sea-5025-6circuit-fuse-block","stand-in, not selected","Page: '100 Amp max per block, 30 Amp max per circuit', 32 V DC. All 26 blade fuses are <= 20 A, inside the circuit rating; per-block sums 60-83 A (SYSTEMS_SPEC s11).")
+add("power/electrical","Battery distribution bus bar (feeds the 11 converter input fuses)","(TBD - not priced)",same(0),"ea",1,0,"","unpriced","TBD - guidance: >= 100 A continuous, >= 32 V DC, tin-plated copper, >= 11 outputs or two bars, insulated cover, M5 or 10-32 studs.")
+# ---- harness
+FT=lambda m:[m*2*s/0.3048 for s in SC]
+W="Run lengths from repo commit ce91435 (SYSTEMS_SPEC s11 'assumed run lengths', one conductor); x2 for return conductor (my assumption, repo copper mass counts one conductor), x scale s. "
+W="Run lengths are my estimate for the branch architecture (SYSTEMS_SPEC s11): 0.3 m per converter input run and 0.3 m per output run, one conductor, x2 for the return conductor, x scale s; they are not in the repo. "
+add("harness","Main feed 2 AWG silicone (0.8 m)","Geo Eco Systems 2 AWG ultra-flex silicone",FT(0.8),"ft",1,8.25,"https://geoecosystems.com/product/2-awg-battery-cable","estimate","Run length from repo (SYSTEMS_SPEC s11 'assumed run lengths', one conductor); x2 for return conductor (my assumption, repo copper mass counts one conductor), x scale s. Sold by the foot.")
+add("harness","8 AWG branch wire: 12 V leg in/out (2 x 1.2 m) + 6 V hand-pack outputs (2 x 0.6 m) = 3.6 m","Powerwerx 8 AWG silicone, 25 ft",FT(3.6/2),"ft",25,52.84,"https://powerwerx.com/silicone-wire-8-awg-25-ft-black","estimate",W+"Priced pro-rata from the 25 ft spool ($52.84).")
+add("harness","10 AWG branch wire: 12 V arm in/out (2 x 1.2 m), 6 V hand-pack inputs and toes+arm outputs (4 x 0.6 m), head-and-face in/out (1.2 m) = 6.0 m","Powerwerx 10 AWG silicone, 25 ft",FT(6.0/2),"ft",25,25.37,"https://powerwerx.com/silicone-wire-10-awg-25-ft-black","estimate",W+"Pro-rata from the 25 ft spool.")
+add("harness","12 AWG branch wire: toes+arm 6 V inputs (2 x 0.6 m), sub-branches, SBC in/out (1.2 m), logic in/out (1.2 m) = 3.6 m","Powerwerx 12 AWG silicone, 25 ft",FT(3.6/2),"ft",25,17.59,"https://powerwerx.com/silicone-wire-12-awg-25-ft-red","estimate",W+"Pro-rata from the 25 ft spool.")
+add("harness","Joint sensor / signal wire 32 AWG PTFE, silver-plated copper, 100 ft spool","Alpha Wire 2840/7",same(0),"ft",100,99.39,"https://www.govolition.com/product/V8-AW-2840%2F7-BK005","unpriced","TBD - guidance: quantity unknown because the repo has not fixed the joint-sensor type or conductor count. Sourced reference price $99.39 per 100 ft spool (govolition.com page fetched 2026-12-09; volume tiers $91.74 and lower). Any 32 AWG, 7-strand, PTFE (or equivalent 150 C, >= 0.15 mm OD jacket-thin) insulated wire is acceptable. Excluded from totals.")
+add("harness","Dynamixel MX-64AT 3-pin (Molex-style) TTL cable, 100 mm, 10-pack, x2 packs (chain jumpers between MX-64ATs and from the controller)","ROBOTIS Robot Cable-3P 100 mm (SKU 903-0075-000)",[2,2,2,2],"pack",1,16.33,"https://robotis.us/products/robot-cable-3p-100mm-10pcs","stand-in, not selected","$16.33 per 10-pack on the ROBOTIS America page (fetched 2026-12-09); the page shows SOLD OUT. Quantity 2 packs is an estimate (10 MX-64ATs, two ports each, plus spares); the daisy-chain topology is not fixed in the repo. 60 mm and 200 mm variants exist (not fetched today).")
+add("harness","Feetech 3-pin TTL servo cable, 5264-style both ends, 200 mm (one per Feetech servo: 57 = 50 STS3032 + 3 STS3215 + 4 ST-3215-C018)","FEETECH DZ-XC00-0186 (200 mm)",same(57),"ea",1,2.49,"https://shop.babsco.com/products/feetech-3-pin-ttl-servo-cable-5264","stand-in, not selected","$2.49 each, in stock at BABSCO (page fetched 2026-12-09). A 400 mm variant (DZ-XC00-0672) exists for longer runs; its price was not isolated, so the 200 mm part is used for every size. Longer runs at M/L/HD may need 400 mm cables: TBD.")
+add("harness","Dynamixel XL430-W250-T JST EHR-03 housings + SEH-001T-P0.6 contacts for the molex-to-JST hybrid cables (4 XL430s, 2 ports each) and any cable you crimp yourself","JST EHR-03 + SEH-001T-P0.6 (Digi-Key 455-1001-ND family)",same(0),"lot",1,0,"","unpriced","TBD - guidance: the Digi-Key page returned HTTP 403 to the fetch, so no price is quoted. XL430 uses JST EHR-03 (3-pos, 2.5 mm pitch) housings with SEH-001T-P0.6 crimp contacts; buy >= 20 housings and >= 60 contacts (spares), plus a crimp tool for SEH-001T-P0.6 (the contact's JST datasheet names the applicable tool). Alternative: the ROBOTIS Robot Cable-X3P 180 mm 10-pack ($21.85 in this BOM) already carries JST ends. Mixed MX-64 (Molex 3-pin) and XL430 (JST) chains need one hybrid cable or an in-line Molex-to-JST adapter: TBD, not a stock ROBOTIS part number verified today.")
+add("harness","Ring lugs 2-12 AWG tinned copper + adhesive heat-shrink kit (battery, contactor, bus bar, main feed, branch ends)","Nilight 150-pc copper wire lugs and heat-shrink kit (2-10 AWG)",same(1),"kit",1,18.99,"https://www.nilight.com/products/nilight-150pcs-copper-wire-lugs-and-heat-shrink-tubing-2-4-6-8-10-awg-heavy-duty-battery-terminal-crimp-connectors-70-pcs-copper-lugs-80-pcs-3-1-heatshrink-tubing-assortment-kit-2-years-warranty","stand-in, not selected","$18.99 on the Nilight page (fetched 2026-12-09): the page shows SOLD OUT. Also needs a hydraulic or hammer crimp tool for 2 AWG lugs (tool excluded from the BOM). Any equivalent kit that includes 2 AWG and 8, 10 and 12 AWG lugs works.")
+add("harness","Heat-shrink assortment for signal wire and servo joints (3:1 adhesive-lined preferred)","SparkFun Heat Shrink Kit",same(1),"kit",1,10.95,"https://www.sparkfun.com/heat-shrink-kit.html","stand-in, not selected","$10.95 in stock on the SparkFun page (fetched 2026-12-09). Any assortment with 1.5-12 mm sizes at 2:1 or 3:1 works.")
+add("harness","Battery / contactor / bus-bar connectors: XT150 pairs (pack pigtail to contactor, contactor to bus bar, dock charge path)","AMASS XT150 male+female pair",same(3),"pair",1,2.00,"https://spintend.com/products/amass-xt150-connector-male-and-female","stand-in, not selected","$2.00 per pair, Add to Cart live on the Spintend page (fetched 2026-12-09). Count of 3 pairs is an estimate. The battery stand-in ships with XT90; replace it with an XT150 pigtail because the stall bound is 102.7 A (an XT90-class connector is not claimed in this repo to carry it).")
+# ---- brain / audio / sensors
+add("brain/audio/sensors","Onboard SBC (Jetson Nano class)","NVIDIA Jetson Orin Nano Super Developer Kit (8 GB)",same(1),"ea",1,399.00,"https://www.sparkfun.com/nvidia-jetson-orin-nano-developer-kit.html","stand-in, not selected","Repo: Orin Nano module, carrier TBD; dev kit (100x79x21 mm) used as the priced stand-in. Power: DC jack 9-20 V, 4.2 A max (NVIDIA Jetson Orin Nano Developer Kit Carrier Board Specification s1.2 and Table 5-2 DCJ_IN, quoted by NVIDIA staff at https://forums.developer.nvidia.com/t/power-supply-for-jetson-orin-nano/362326); fed from its own 12.0 V converter branch, not from 5 V. In stock. Micro Center $349.99 in-store only.")
+add("brain/audio/sensors","Motion controller","Espressif ESP32-S3-DevKitC-1-N8R8",same(1),"ea",1,14.25,"https://www.viridisflame.com/productdetail/esp32-s3-devkitc-1-n8r8","stand-in, not selected","Repo locks the S3 DevKitC-1 family; DigiKey N8 listing is obsolete, Adafruit 'no longer stocked'. This vendor ships from $40 (not included).")
+add("brain/audio/sensors","IMU","Adafruit BNO055 STEMMA QT (4646)",same(1),"ea",1,29.95,"https://www.adafruit.com/product/4646","stand-in, not selected","IMU part not named in repo. In stock.")
+add("brain/audio/sensors","Chest speaker drivers (>=2)","Adafruit 40 mm 4 ohm 5 W speaker (3968)",same(2),"ea",1,4.95,"https://www.adafruit.com/product/3968","stand-in, not selected","In stock. Driver count 2 = repo minimum.")
+add("brain/audio/sensors","Speaker amplifier (one per driver)","Adafruit MAX98357A I2S 3 W amp (3006)",same(2),"ea",1,5.95,"https://www.adafruit.com/product/3006","stand-in, not selected","Amplifier TBD in repo.")
+add("brain/audio/sensors","IR receiver on robot (x2)","Adafruit TSOP38238 (157)",same(2),"ea",1,1.95,"https://www.adafruit.com/product/157","stand-in, not selected","Receiver count TBD in repo; 2 assumed.")
+add("brain/audio/sensors","Eye pupil LEDs (2 eyes; 5-pack)","Adafruit NeoPixel Diffused 5 mm (1938)",same(1),"pack",1,4.95,"https://www.adafruit.com/product/1938","stand-in, not selected","Adafruit page shows Out of stock today. LED part TBD in repo.")
+add("brain/audio/sensors","Eye clear lenses (2) over LED","clear cast-acrylic half-sphere cabochon",same(0),"ea",1,0,"https://plasticsco.co.uk/products/cast-acrylic-clear-8mm-to-38mm-dia-for-decorative-items-craft-projects","unpriced","TBD - guidance: eye aperture diameter is not fixed in the repo. Buy 2 plus 2 spares, optically clear cast acrylic (PMMA) half-sphere, diameter = the eye socket opening in the head cad (measure the printed head); available in 8-38 mm in multi-packs. The only sourced listing found (plasticsco.co.uk) is priced in GBP, so no USD price is claimed.")
+add("brain/audio/sensors","Dynamixel TTL cables (chain of 14; 2 x 10-pack)","ROBOTIS Robot Cable-X3P 180 mm (10 pcs)",same(2),"pack",1,21.85,"https://robotis.us/products/robot-cable-x3p-180mm-10pcs","stand-in, not selected","Adapter cables TBD in repo; X3P fits XL430 (JST); MX-64 3-pin Molex cables not priced. Sold out at ROBOTIS America today; web shop 903-0249-000 not re-fetched.")
+# ---- thermal
+add("thermal","PCM brick, 429 g","PureTemp 37X (repo says PureTemp 37)",same(0.429),"kg",3.175,189.00,"https://puretemp.octochemstore.com/shop/puretemp-37x","stand-in, not selected","Octochem sells 37X at $189 per 1 gal / 7 lb; equivalence of '37X' to the repo's 'PureTemp 37' is unverified. Brick enclosure is UNPRICED (not designed). Pro-rata on 7 lb pack.")
+add("thermal","Heat spreaders 1.5 mm Al (148 g at 2.70 g/cm3 -> 365 cm2, +30% cut waste)","RMP 6061-T6 sheet 12x12x0.063 in",same(365.2*1.3),"cm2",929.03,10.25,"https://www.rmpstore.com/RMP-6061-T6-Aluminum-Sheet-12-Inch-x-12-Inch-x-0063-Inch-Thick--NO-PVC_p_4508.html","estimate","Spreader plate sizes fixed by servo footprint, same for all sizes. Page: $10.25 sale (reg $16.95), In Stock. Pro-rata on a 12x12 in sheet.")
+add("thermal","Thermal paste (servo case to mount; ~1 tube per build)","ARCTIC MX-4 4 g",same(1),"tube",1,7.49,"https://www.newegg.com/arctic-cooling-ac-mx4/p/2MB-000S-00016","estimate","Quantity estimated (20 spreaders x ~0.2 g).")
+add("thermal","Torso fan 40x40x10 5 V","Noctua NF-A4x10 5V",same(1),"ea",1,15.95,"https://www.quietpcusa.com/Noctua-NF-A4x10-5V-Quiet-Cooling-Fan-40mm","stand-in, not selected","Page shows 'Out of stock' today. Fan TBD in repo.")
+# ---- skin
+SK=[442,583,747,1099]
+add("skin+snaps","Dragon Skin 10 skin, paired class (+20% waste est.)","Smooth-On Dragon Skin 10 Medium, trial kit 0.91 kg",[g*1.2/1000 for g in SK],"kg",0.91,37.50,"https://www.reynoldsam.com/dragon-skin-10-medium","selected","Masses from repo (Standard 442/583/747 g S/M/L; Heavy 1,099 g HD) +20% waste (my assumption). Reynolds Advanced Materials, trial size $37.50 (also 1 gal 7.26 kg $233.28). Pro-rata; mold/pigment/release not priced.")
+add("skin+snaps","Frame snap magnets, 40 points","K&J Magnetics D42-N52",same(40),"ea",1,0.52,"https://www.kjmagnetics.com/d42-n52-neodymium-disc-magnet","selected","In stock. D42 N42 version $0.41.")
+add("skin+snaps","Skin embedded steel discs 10x1 mm","Magnet Baron metal discs 10x1 mm, 50 pcs",same(40),"ea",50,16.99,"https://themagnetbaron.com/products/metal-discs-50pcs-10mm-x-1mm-approximately-3-8-x-1-32","stand-in, not selected","40 points per repo. Page shows both 'in stock' and a 'Sold out' variant label.")
+# ---- frame
+FR=[1131,1493,1928,2472]
+add("frame material","SLA resin for printed frame (+25% supports/failed prints est.)","Formlabs Tough 2000 Resin V2, 1 L",[g/1.2*1.25/1000 for g in FR],"L",1,149.00,"https://store.goengineer.com/products/formlabs-tough-2000-resin-v2","selected","Printed-frame masses from repo (SCALE s Size variants), /1.20 g/cm3 to volume; +25% allowance is my assumption. Formlabs' own store needs login; reseller price $149/L (in stock per search). Printer not priced.")
+add("frame material","HD carbon-fibre spar inserts (OPTION, not in totals)","Pultruded CF flat bar 10x1x1000 mm",[0,0,0,16*0.143],"m",1,8.99,"https://carbonkevlarsupply.com/products/1-1mm-x-10mm-1000mm-pultruded-flat-carbon-fiber-bar-100-pultruded-high-strength-carbon-fiber-used-for-drones-radio-controlled-vehicles-projects-requiring-high-strength-components","estimate","OPTION ONLY. Repo has no CF quantity or drawing; estimate = 2 strips x 8 long bars x 143 mm. Excluded from every total below.",variant="CF")
+# ---- metal/pins/fasteners
+cw=[31.00,35.65,40.30,None]
+add("metal/pins/fasteners","Knee pin 5/16 x 0.065 in 304 tube (2 pins/robot + 1/8 in cut allowance)","Speedy Metals 4464",[ (2*cw[0]/25.4+0.25),(2*cw[1]/25.4+0.25),(2*cw[2]/25.4+0.25),0],"in",1,0.83,"https://speedymetals.com/p-4464-516-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx","selected","By-the-inch base price; shipping / minimum order not included.")
+add("metal/pins/fasteners","Knee pin 3/8 x 0.065 in 304 tube (HD; 2 x 45.5 mm + allowance)","Speedy Metals 4468",[0,0,0,2*45.5/25.4+0.25],"in",1,0.73,"https://www.speedymetals.com/p-4468-38-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx","selected","By-the-inch base price.")
+add("metal/pins/fasteners","Toe/finger/thumb pins 13 RW hypodermic (40 joints x ~12 mm)","Component Supply HTX-13R-30, 30 in",same(1),"tube",1,12.00,"https://www.componentsupplycompany.com/product/hypodermic-tubing/304ss-regular-wall/htx-13r-30/","estimate","Repo cites the 13 RW size (OD 2.41 / ID 1.80 mm) but no supplier. 40 joints x ~12 mm ~ 21 in incl. cuts -> one 30 in tube.")
+add("metal/pins/fasteners","Pivot bearings for MX-64 radial-load relief (10 pivots, flanged 6x10x3)","MF106ZZ 10-pack (FastEddy)",same(10),"ea",10,12.99,"https://www.fasteddybearings.com/products/6x10x3-flanged-metal-shielded-bearing-mf106-zz-10-units","estimate","Pivot design is a Phase-4 item in repo (SYSTEMS_SPEC s10); 1 bearing/MX-64 is my estimate. Page shows 'Sold out' on a variant.")
+add("metal/pins/fasteners","Tendon take-up springs (30 finger/thumb loops + 10 toe loops)","Harfington 20-pc extension spring kit 0.5x5x50 mm",same(40),"ea",20,8.39,"https://www.harfington.com/products/p-2034905","estimate","Repo proposes one spring per loop; 40 loops derived from 15 joints/hand x 2 + 10 toes. Spring sizing not specified.")
+add("metal/pins/fasteners","Bowden sheaths PTFE 1x2 mm (60 x 0.33 m x s)","Harfington PTFE tube 1 mm ID/2 mm OD, 5 m",[60*0.33*s for s in SC],"m",5,11.20,"https://www.harfington.com/products/p-1093749","estimate","Length from repo mass line (60 sheaths x 0.33 m), scaled by s. In stock.")
+add("metal/pins/fasteners","Tendon line (60 x 0.33 m x 1.25 + 5 m toe lines, x s)","Nylon-coated 0.5 mm stainless wire, 100 m",[(60*0.33*1.25+5)*s for s in SC],"m",100,23.99,"https://brhfishing.com/product/0-5mm-100-metres-26-pound-fishing-steel-nylon-coated-1x7-stainless-steel-leader-wire-super-soft-lines","stand-in, not selected","Repo: line not sourced (0.5-0.8 mm). Lengths estimated (+25% over sheath, +5 m toes); page not fetched (search extract).")
+add("metal/pins/fasteners","Fasteners (M3 socket-head kit, 1 per build)","Harfington M3 300-pc kit",same(1),"kit",1,11.14,"https://www.harfington.com/products/p-1753374","estimate","MX-64 hole pattern unverified in repo, screw sizes TBD. M2/M2.5 screws, heat-set inserts, horn screws NOT priced.")
+add("metal/pins/fasteners","M2 / M2.5 / M3 socket-head screw kit, 480 pc (servo-horn, cover and cable-guide screws)","Harfington M2/M2.5/M3 480-pc socket-head kit",same(1),"kit",1,14.77,"https://www.harfington.com/products/p-1697245","stand-in, not selected","$14.77 for the 480-piece M2/M2.5/M3 variant on the Harfington page (fetched 2026-12-09). Exact screw lengths per joint are not listed in the repo; the kit spans typical servo-horn lengths. Any M2/M2.5 stainless socket-head assortment with lengths 4-16 mm works.")
+add("metal/pins/fasteners","M2 brass heat-set inserts, 100 pc (short)","Prusa/CNC Kitchen M2 short heat-set inserts, 100 pc",same(1),"pack",1,11.99,"https://www.prusa3d.com/product/heat-set-inserts-m2-short-100-pcs/","stand-in, not selected","$11.99, in stock on the Prusa page (fetched 2026-12-09). Count of 100 is an estimate: the repo does not list insert positions.")
+add("metal/pins/fasteners","M2.5 brass heat-set inserts (>= 50 pc)","M2.5 knurled brass heat-set inserts",same(0),"pack",1,0,"https://www.amazon.com/Kadrick-Threaded-Insert-Kit/dp/B0D44VCBDL","unpriced","TBD - guidance: M2.5 x 0.45 mm thread, 3.5 mm OD, 3-4 mm long, knurled brass; buy >= 50. A 300-pc M2/M2.5 kit (Kadrick, M2 3-5 mm and M2.5 3-4 mm) was found in search results but not fetched, so no price is quoted.")
+# ---- dock
+DV=[702.38,772.91,844.18,844.18]
+add("dock","Printable dock, PETG (solid volume x 1.27 g/cm3, 100% fill = upper bound)","Prusament PETG 1 kg",[v*1.27/1000 for v in DV],"kg",1,25.49,"https://www.prusa3d.com/en/product/prusament-petg-prusa-orange-1kg/","estimate","Solid volumes from FAB_GUIDE s7; 1.27 g/cm3 PETG density is my assumption; real infill 20-30% uses less. In stock.")
+add("dock","Dock alignment magnets (2, alternating polarity)","K&J D42-N52",same(2),"ea",1,0.52,"https://www.kjmagnetics.com/d42-n52-neodymium-disc-magnet","selected","")
+add("dock","Dock column dowels 6x20 mm (2 per column joint: S 1 joint, M/L/HD 2)","Harfington 30-pc 304 dowel pins 6x20 mm",[2,4,4,4],"ea",30,8.89,"https://www.harfington.com/products/p-2084086","stand-in, not selected","Repo: '6 mm steel or printed'.")
+add("dock","Robot-side spine pogo contacts (3+3 power + 2 sense; 3 x 3-pos strips)","Mill-Max 811-22-003-30-050101",same(3),"strip",1,3.43,"https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/811-22-003-30-050101/21298909","stand-in, not selected","Repo cites Mill-Max 811/813 family, 2 A/contact; this is a 3-pos SMD strip, 336 in stock, 4-week lead.")
+add("dock","Dock IR beacon LEDs (x2) + driver","Adafruit 940 nm IR LED (387)",same(2),"ea",1,0.75,"https://www.adafruit.com/product/387","stand-in, not selected","Beacon/driver TBD in repo; LED only (driver parts not priced).")
+add("dock","4S LiPo charger for the dock","SkyRC B6 Neo 200 W 10 A",same(1),"ea",1,47.99,"https://www.racedayquads.com/products/skyrc-b6-neo-200w-10a-1-6s-dc-smart-charger-xt60","stand-in, not selected","Charger/current limit TBD in repo. Needs a 10-28 V DC supply (not priced). In stock.")
+add("dock","Dock contact target pads (4 x 8x8x0.6 mm), mating the robot-side 2 A spring contacts","(pad part TBD in repo)",same(0),"ea",1,0,"","unpriced","TBD - guidance: 8 x 8 mm x 0.6 mm pads, hard gold or ENIG-plated copper (a 0.6 mm or 1.6 mm FR-4 board with four ENIG pads from any PCB fab is the simplest source), flat to 0.1 mm, each pad rated >= 2 A with the pogo contact in the repo. Order 8 (4 + spares). No sourced price.")
+add("power/electrical","Battery BMS / balance board, 4S, mounted with the pack","LiTech HS-028 4S 100 A BMS (HS-028LI04SSP100A001)",same(1),"ea",1,99.00,"https://litechpower.com/product/4s-100a-li-ion-bms-hs-028li04ssp100a001/","stand-in, not selected","$99.00 (1-300 pcs); the page shows 1 in stock, can be backordered (fetched 2026-12-09). Specs on the page: 100 A continuous charge and discharge, over-discharge detect 2.80 V +/- 0.05 V, balancing yes, 180 x 100 x 20 mm. The repo does not fix BMS volume or mass: 180 x 100 x 20 mm is 360 cm3 and is flagged. A cheaper listing, LaskaKit HX-4S-F100A at EUR 8.10 (in stock), is priced in EUR and not used.")
+add("thermal","PCM enclosure (seals the 429 g PureTemp brick, 466 cm3, against the heat spreaders)","(not specified in repo)",same(0),"ea",1,0,"","unpriced","TBD - guidance: sealed aluminium (1.5 mm, as the heat spreaders) or printed-resin box, internal volume >= 466 cm3 + 5 % expansion allowance, leak-tight to the PCM at 38.5 C, one face thermally bonded to the spreader. Fabricate from the BOM sheet and resin; no purchased part is specified.")
+add("dock","Dock DC supply for the 4S charger (24 V, >= 6.5 A, 156 W)","Mean Well LRS-150-24",same(1),"ea",1,18.80,"https://www.bravoelectro.com/lrs-150-24.html","stand-in, not selected","$18.80 each, Add to Cart live on the Bravo Electro page (fetched 2026-12-09); 156 W, 24 V, 6.5 A. The SkyRC B6 Neo DC input is 10.0-28.0 V, 12 A, 200 W max (SkyRC manual V1.1).")
+
+
+# ---------------------------------------------------------------- requirement specs
+# Every row whose status is "STAND-IN, not selected" carries the specification a substitute must meet.
+REQ=[
+(r"Turnigy Rapid 4S","4S1P Li-ion/LiPo pack, 4 cells in series; capacity >= 5.0 Ah; continuous discharge rating (C x Ah) >= 102.7 A (the stall bound, SYSTEMS_SPEC 11); pack voltage 12.5-16.8 V in use (12.5 V cutoff); cell mass 327-480 g (the repo's cell-mass range, SYSTEMS_SPEC 3; fit in the torso cavity is not verified for a substitute); balance lead; connector rated >= 100 A (see XT150 row: the stand-in's XT90 is replaced). Cell datasheet must be attached."),
+(r"TDK-Lambda i6A4W","One converter per branch, never paralleled. 12 V servo branches (4): trimmable to 11.5 V nominal, worst-case output <= 12.0 V over all conditions to end of life, output current >= 19.1 A (legs) or 9.6 A (arms); 6 V servo branches (5): 6.0 V nominal, worst case <= 7.4 V (servo maximum, 4-7.4 V parts), >= 18.0 A (hand packs), 12.1 A (toes+arm), 7.3 A (head and face); SBC branch: output within the SBC's input window (see Jetson row), >= 4.2 A. Input window must cover 12.5-16.8 V with full output at 12.5 V (the datasheet's 'Vin > Vo' with no numeric dropout is not enough: verify on a bench at 12.5 V in). The stand-in is 15 g each; a heavier substitute must be re-checked against the mass budget. Full proof: SYSTEMS_SPEC 11."),
+(r"Pololu D24V50F5","5 V +/- 5 % logic regulator, >= 1 A (budget is ESP32-S3 + IMU; the 5 A rating is far above need), input range covers 12.5-16.8 V pack-voltage swing with margin, short-circuit and thermal protection."),
+(r"Albright SW80","Normally-open DC contactor, >= 100 A continuous, DC-rated for >= 32 V and interrupting >= 102.7 A; coil operates over 12.5-16.8 V (or a coil voltage derived from the pack by a component, not firmware), coil drawn only through the E-stop switch loop."),
+(r"22 mm latching E-stop","Red 22 mm mushroom, latching twist-release, normally-closed contact rated for the contactor coil current at >= 16.8 V DC; it must break the coil loop with no firmware in the path."),
+(r"PN Labs Protect","Overvoltage cut-off on each 12 V servo branch output: >= 20 A continuous (branch bound 19.1 A), trip threshold adjustable and set by measurement to 11.9-12.0 V (not 11.7 V, below the 11.956 V worst-case output), disconnects the load, fast-acting (microseconds-class), >= 32 V survivable input. XL430 limit is 12.0 V maximum."),
+(r"Littelfuse MEGA 32 V 100 A","Standard 100 A fuse (MEGA/AMG class), >= 32 V DC, interrupt rating >= the pack's prospective short-circuit current, protects the 2 AWG main feed."),
+(r"MEGA fuse holder","Holder for the 100 A MEGA fuse, >= 100 A continuous, >= 32 V DC, accepts 2 AWG lugs."),
+(r"Littelfuse ATO 0287","Standard ATO/ATC blade fuse of the rating printed in the row (3, 5, 7.5, 10, 15 or 20 A), >= 32 V DC; ratings above 20 A are not used (no 36 A); each fuse must be >= the branch stall/peak draw and protect its wire (SYSTEMS_SPEC 11 fuse rule)."),
+(r"Blue Sea 5025","Blade fuse block, >= 6 circuits, >= 30 A per circuit, >= 100 A per block (or >= the sum of the fuses installed), >= 32 V DC, accepts 8-12 AWG ring lugs on the output side."),
+(r"Geo Eco Systems 2 AWG","2 AWG fine-strand copper, silicone or equivalent insulation rated >= 105 C, 0.8 m for the main feed; ampacity >= the 100 A main fuse."),
+(r"Powerwerx 8 AWG","8 AWG fine-strand copper, silicone or equivalent insulation rated >= 105 C; used on the 19.1 A and 18.0 A branches; the 20 A fuse must protect it."),
+(r"Powerwerx 10 AWG","10 AWG fine-strand copper, silicone or equivalent insulation rated >= 105 C; used on the 9.6 A branches and hand-pack inputs."),
+(r"Powerwerx 12 AWG","12 AWG fine-strand copper, silicone or equivalent insulation rated >= 105 C; used on the 12.1 A, 7.3 A and SBC sub-branches."),
+(r"Robot Cable-3P","3-pin TTL cable with the 3-pin Molex-style connector used by MX-64AT; length per hop (100 mm is the stand-in); >= 20 pieces."),
+(r"FEETECH DZ-XC00","3-pin TTL cable with 5264-style connectors both ends (Feetech STS/ST servo bus), black-red-white, 200 mm (longer where the joints are further apart); one per Feetech servo plus spares."),
+(r"Nilight 150-pc","Tinned copper ring lugs for 2, 8, 10 and 12 AWG (stud size matching the contactor, bus bar and fuse-block posts) with adhesive-lined heat-shrink; hydraulic or hammer crimp tool needed for 2 AWG (tool not in BOM)."),
+(r"SparkFun Heat Shrink","Heat-shrink assortment covering 1.5-12 mm, 2:1 or 3:1 shrink ratio, rated >= 105 C."),
+(r"AMASS XT150","Connector pair rated >= 100 A continuous (XT150 is rated 150 A by the manufacturer), >= 32 V DC; fits 2 AWG or 8 AWG pigtail; non-reversible shell."),
+(r"Jetson Orin Nano","Single-board computer, Jetson Orin Nano class (8 GB, GPU inference) with an input range that includes the SBC branch output (11.52-12.46 V) and >= 4.2 A. Developer-kit DC jack: 9-20 V, 4.2 A max (NVIDIA Carrier Board Specification 1.2 and Table 5-2); a bare module takes 5-20 V. Mass fits the SBC budget in SYSTEMS_SPEC 3 and fits the torso keep-out."),
+(r"ESP32-S3-DevKitC","ESP32-S3 DevKitC-1-compatible module (the stand-in is the N8R8: 8 MB flash, 8 MB PSRAM); I2C on GPIO 8/9 as in firmware/include/config.h, 5 V input; the pin map in config.h must be re-checked for any other board."),
+(r"BNO055","I2C 9-DoF IMU with onboard fusion (BNO055-class), 3.3 V logic, I2C on the ESP32-S3 pins in config.h."),
+(r"3968","Two (minimum, Craig-approved) full-range drivers: 4-8 ohm, >= 3 W, <= 40 mm diameter, to fit the torso baffle."),
+(r"MAX98357A","I2S class-D amplifier, >= 3 W into 4 ohm, one per driver, 3.3 V logic."),
+(r"TSOP38238","38 kHz demodulating IR receiver, 3.3 V, for the 38 kHz dock beacon; two on the robot."),
+(r"NeoPixel Diffused","Addressable diffused 5 mm RGB LED, 5 V, data line matches the controller; two eye pupils, behind the clear lenses."),
+(r"Robot Cable-X3P","3-pin TTL cable with JST EHR-03 ends both sides (XL430 style), 180 mm; >= 14 cables."),
+(r"PureTemp 37","Organic phase-change material, melt window 34.5-38.5 C (PureTemp 37-class), 429 g needed for the 466 cm3 brick (0.92 g/cm3); confirm product name (repo says '37', stand-in is '37X') and latent heat before purchase."),
+(r"RMP 6061","6061-T6 (or 1100) aluminium sheet, 1.5 mm thick, >= 365 cm2 plus 30 % cut waste, flat."),
+(r"ARCTIC MX-4","Non-conductive thermal paste, >= 3 W/mK, >= 4 g per build."),
+(r"Noctua NF-A4x10","40 x 40 x 10 mm, 5 V DC fan, <= 0.1 A, quiet (<= 20 dBA), PWM optional; torso airflow."),
+(r"Magnet Baron","Steel (ferromagnetic) discs 10 x 1 mm, cast into the skin opposite the D42 snap magnets; >= 40 discs."),
+(r"HTX-13R","304 stainless hypodermic tube, 13 RW (OD about 2.4 mm), 30 in, for toe/finger/thumb pins (40 joints x ~12 mm)."),
+(r"MF106ZZ","Flanged 6 x 10 x 3 mm shielded ball bearings, radial-load relief on the MX-64 pivots (10 pivots)."),
+(r"Harfington 20-pc extension spring","Extension spring for the take-up housing (cad/tendon_takeup.scad): about 0.10 N/mm, 2 N preload, >= 16 mm stroke, outer diameter that fits the housing bore. The stand-in's rate, preload and OD are not verified against these values (flagged)."),
+(r"Harfington PTFE tube","PTFE tube 1 mm ID / 2 mm OD, flexible, for Bowden sheaths (19.8 ft total)."),
+(r"Nylon-coated 0.5 mm","Nylon-coated 7x7 or 1x19 stainless tendon line. NOTE: the repo's SHEATH_GAP_MM = 0.2 assumes a 0.8 mm line in a 1.0 mm sheath bore; the 0.5 mm stand-in does not match it. Either buy 0.8 mm line, or re-derive SHEATH_GAP_MM = 0.5 and re-run the sheath-friction calculation before use (flagged)."),
+(r"Harfington M3 300-pc","M3 socket-head screw assortment, stainless, lengths 6-25 mm, >= 300 pc."),
+(r"Harfington M2/M2.5/M3 480","M2/M2.5/M3 socket-head screws, stainless, 4-16 mm lengths, >= 480 pc."),
+(r"Prusa/CNC Kitchen M2","M2 x 0.4 brass knurled heat-set inserts, 3-4 mm long, >= 100 pc."),
+(r"Prusament PETG","1.75 mm PETG filament, 1 kg, for the dock (any brand, any print-ready PETG)."),
+(r"Harfington 30-pc 304 dowel","6 x 20 mm stainless dowel pins, >= 8 pc (2 per column joint)."),
+(r"Mill-Max 811","Spring-loaded contacts, >= 2 A continuous and 3 A peak per contact (the Mill-Max 811/813 figures used in SYSTEMS_SPEC 2), 3 + 3 power and 2 sense positions, height/travel to match the dock pad gap (cad/dock*)."),
+(r"940 nm IR LED","940 nm IR LED, >= 100 mA pulsed at 38 kHz, two for the dock beacon plus a MOSFET driver; matches the TSOP38238 receivers."),
+(r"SkyRC B6 Neo","4S LiPo/Li-ion balance charger, >= 5 A charge current, input window includes the dock supply (B6 Neo: 10.0-28.0 V DC, 12 A max, 200 W)."),
+(r"LiTech HS-028","4S BMS, >= 100 A continuous discharge and charge, balancing, over-discharge cutoff no lower than 2.8 V per cell and compatible with the converters' 12.5 V pack cutoff (the BMS is the last-resort protection, not the working cutoff); mounted with the pack; volume stated in the row is flagged."),
+(r"Mean Well LRS-150-24","DC supply whose output lies inside the charger's DC input window (SkyRC B6 Neo: 10-28 V, 12 A max) and gives >= 100 W (4S 5 A charge = 84 W at 16.8 V); 24 V 6.5 A (156 W) is the stand-in."),
+(r"Pultruded CF","OPTION: pultruded carbon-fibre flat bar 10 x 1 mm for HD spar inserts only; not in totals."),
+]
+import re
+def req_for(r):
+    key=r["model"]+" | "+r["item"]
+    for pat,txt in REQ:
+        if re.search(pat,key): return txt
+    return ""
+STATUS_MAP={"selected":"selected","stand-in, not selected":"STAND-IN, not selected","estimate":"STAND-IN, not selected","unpriced":"TBD","option, not needed":"OPTION (not in totals)"}
+for r in rows:
+    old=r["status"]; r["status"]=STATUS_MAP[old]
+    if r["variant"]=="CF": r["status"]="OPTION (not in totals)"
+    r["req"]=req_for(r) if r["status"].startswith("STAND-IN") or r["status"].startswith("OPTION") else ""
+    if r["status"]=="TBD":
+        r["req"]=r["note"] if r["note"].startswith("TBD") else "TBD - guidance: "+r["note"]
+    if r["status"]=="STAND-IN, not selected" and not r["req"]:
+        raise SystemExit("missing requirement spec: "+r["item"])
+rows.sort(key=lambda r:CAT_ORDER.index(r["cat"]))
+def dash(t): return t.replace("TBD - guidance:","TBD \u2014 guidance:")
+
+# ---------------------------------------------------------------- compute
+def line_cost(r,i): return r["q"][i]*r["unit_price"]
+def counted(r): return r["status"] not in ("TBD","OPTION (not in totals)")
+def totals():
+    out={s:{c:0.0 for c in CAT_ORDER} for s in SIZES}
+    for r in rows:
+        if not counted(r): continue
+        for i,s in enumerate(SIZES): out[s][r["cat"]]+=line_cost(r,i)
+    return out
+def whole_pack(i):
+    tot=0.0
+    for r in rows:
+        if not counted(r): continue
+        q=r["q"][i]
+        tot+= (math.ceil(q/r["pack_qty"]-1e-9)*r["pack_price"]) if r["pack_qty"]>1 else q*r["unit_price"]
+    return tot
+T=totals()
+sub=lambda s:sum(T[s].values())
+def rowtotals(r): return [("" if not counted(r) else round(line_cost(r,i),2)) for i in range(4)]
+def packbasis(r): return "" if r["pack_qty"]==1 else "pro-rata of %g %s pack at $%.2f"%(r["pack_qty"],r["unit"],r["pack_price"])
+def fnum(x): return ("%g"%x)
+
+# ---------------------------------------------------------------- outputs
+import os,sys
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSV_PATH=os.path.join(ROOT,"docs","BOM.csv"); MD_PATH=os.path.join(ROOT,"docs","BOM.md")
+HDR=["category","item","part/model","qty_S","qty_M","qty_L","qty_HD","unit","unit_price_usd","pack_basis","source_url","date_checked","status","knee_variant","line_total_S","line_total_M","line_total_L","line_total_HD","requirement_or_guidance","notes"]
+def csv_rows():
+    for r in rows:
+        yield [r["cat"],r["item"],r["model"]]+(["TBD"]*4 if r["status"]=="TBD" else [fnum(x) for x in r["q"]])+[r["unit"],("" if r["status"]=="TBD" else r["unit_price"]),packbasis(r),r["url"],D,r["status"],r["variant"]]+rowtotals(r)+[dash(r["req"]),dash(r["note"])]
+def write_csv(path):
+    with open(path,"w",newline="",encoding="utf-8") as f:
+        w=csv.writer(f,lineterminator="\n"); w.writerow(HDR)
+        for x in csv_rows(): w.writerow(x)
+def esc(t): return str(t).replace("|","/").replace("\n"," ")
+def md():
+    o=[]
+    o.append("# Unit-1 bill of materials\n")
+    o.append("> **Floor estimate as of 2026-12-09.** Excludes shipping, tax, tools, molds and printers. The ROBOTIS prices are a snapshot taken while the ROBOTIS shop was in migration (web shop returned HTTP 503 on 2026-12-09; the repo/parent snapshot prices were kept and could not be re-fetched). Pack-sold consumables are priced pro-rata in the subtotal (a lower bound for a single robot); the whole-pack row rounds up every pack-sold item to whole packs and is the closer figure for building one robot. Wire is priced per length, and rows marked TBD are in neither figure.\n")
+    o.append("Generated by `bom/build_bom.py`; machine-readable copy: `docs/BOM.csv`. Regenerate with `python3 bom/build_bom.py` (it overwrites both files). Do not edit this file by hand.\n")
+    o.append("## Status vocabulary\n")
+    o.append("- **selected**: the repo names this exact part.\n- **STAND-IN, not selected**: a representative part priced for the estimate; the repo does not select it. Any substitute must meet the requirement spec in the table in section 3.\n- **TBD**: not priced; the row carries `TBD \u2014 guidance:` with the spec needed to buy it. Not in totals.\n- **OPTION (not in totals)**: a variant not needed by the current design.\n")
+    o.append("## 1. Totals per size (USD, floor estimate)\n")
+    o.append("| Category | S | M | L | HD |\n|---|---:|---:|---:|---:|")
+    for c in CAT_ORDER: o.append("| %s | %s |"%(c," | ".join("%.2f"%T[s][c] for s in SIZES)))
+    o.append("| **Subtotal, pro-rata** | %s |"%(" | ".join("**%.2f**"%sub(s) for s in SIZES)))
+    o.append("| **One robot, whole packs** | %s |"%(" | ".join("**%.2f**"%whole_pack(i) for i,s in enumerate(SIZES))))
+    o.append("")
+    o.append("MX-64AT knees at every size; the MX-106T is an option not in totals (SIM_RESULTS s1/s7). TBD rows are not in the totals; their number is stated in section 4.\n")
+    o.append("## 2. Bill of materials by category\n")
+    for c in CAT_ORDER:
+        o.append("### %s\n"%c)
+        o.append("| Item | Part | Qty S/M/L/HD | Unit $ | Status | Source |\n|---|---|---|---:|---|---|")
+        for r in rows:
+            if r["cat"]!=c: continue
+            q="TBD" if r["status"]=="TBD" else ("/".join(fnum(x) for x in r["q"]) if len(set(r["q"]))>1 else fnum(r["q"][0]))
+            up="" if r["status"]=="TBD" else "%.4g"%r["unit_price"]
+            src=("[link](%s)"%r["url"]) if r["url"] else ""
+            o.append("| %s | %s | %s %s | %s | %s | %s |"%(esc(r["item"]),esc(r["model"]),q,r["unit"],up,r["status"],src))
+        o.append("")
+    o.append("## 3. Requirement specs for every STAND-IN\n")
+    o.append("A substitute part is acceptable when it meets the requirement in the second column.\n")
+    o.append("| Stand-in | Requirement a substitute must meet |\n|---|---|")
+    for r in rows:
+        if r["status"].startswith("STAND-IN") or r["status"].startswith("OPTION"):
+            o.append("| %s: %s | %s |"%(esc(r["model"]),esc(r["item"][:90]),esc(r["req"])))
+    o.append("")
+    tbd=[r for r in rows if r["status"]=="TBD"]
+    o.append("## 4. Unpriced items (TBD) and how to buy them\n")
+    o.append("%d rows are not priced and are excluded from the totals above.\n"%len(tbd))
+    o.append("| Item | Guidance |\n|---|---|")
+    for r in tbd: o.append("| %s | %s |"%(esc(r["item"]),esc(dash(r["req"]))))
+    o.append("")
+    o.append("## 5. ROBOTIS status\n")
+    o.append("- The ROBOTIS web shop (`en.robotis.com`) returned HTTP 503 (shop migration, offline 2026-12-10 00:00 KST to 2026-12-14 09:00 KST) when re-checked on 2026-12-09, so MX-64AT $369.90, XL430-W250-T $23.90 and MX-106T $589.90 are the repo snapshot prices, not re-fetched.\n- ROBOTIS America (`robotis.us`, fetched 2026-12-09): MX-64AT $425.39 and XL430-W250-T $27.50, both listed Sold out; Robot Cable-3P 100 mm 10 pcs $16.33, Sold out.\n- Lead time and stock risk are tracked in `docs/BUILDERS_GUIDE.md`, \"Open decisions\".\n")
+    o.append("## 6. Source dates\n")
+    o.append("All prices were read from the linked vendor pages on 2026-12-09 unless a row says otherwise; prices change and stock was not reserved.\n")
+    return "\n".join(o)
+
+if __name__=="__main__":
+    args=sys.argv[1:]
+    write_csv(CSV_PATH); open(MD_PATH,"w",encoding="utf-8",newline="\n").write(md())
+    for a in args: write_csv(a)
+    print("rows",len(rows),"TBD",sum(r["status"]=="TBD" for r in rows))
+    for i,s in enumerate(SIZES): print(s,"pro-rata %.2f whole-pack %.2f"%(sub(s),whole_pack(i)))

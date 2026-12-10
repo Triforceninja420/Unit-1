@@ -1,0 +1,212 @@
+# BUILDERS_GUIDE.md — building Unit-1 from the documents alone
+
+Written 2026-12-09. **Status: nobody has built Unit-1.** Nothing in this repository is a measured result; every number is a design value, a vendor figure or an estimate, and each is labelled where it matters. This guide is the order in which to use the other documents. It does not repeat them: where a procedure or table already exists elsewhere it links there.
+
+How the documents divide the work:
+
+| Question | Document |
+| :--- | :--- |
+| What do I buy, what does it cost, what can I substitute? | `docs/BOM.md` (generated `docs/BOM.csv`, script `bom/build_bom.py`) |
+| Which size, which parts to print or cut, assembly order, dock | `docs/FAB_GUIDE.md` |
+| Power, fuses, E-stop, converters, battery, thermal, skin, dock electronics | `docs/SYSTEMS_SPEC.md` (section 11 is the power architecture) |
+| Dimensions, tiers, torque, size variants | `docs/SCALE.md`, `docs/SPEC_SHEET.md`, `docs/SIM_RESULTS.md` |
+| Why a choice was made, and who approved it | `docs/DECISIONS.md`, `docs/LOCKS.md` |
+| What is weak or unverified | `docs/POLISH_NOTES.md` |
+| Pins and IDs | `docs/pinout.md`, `firmware/include/config.h`, `firmware/NOTES.md` |
+| Where to log your measurements | `docs/MEASUREMENT_CARD.md`, `docs/PHASE0.md` |
+
+## 1. Before you order: choose a size
+
+Pick S, M, L or Heavy-Duty from the table in `docs/FAB_GUIDE.md` section 1 (S is the CAD and firmware default; the other sizes need their own stance target and scaled links, see the comment in `firmware/include/config.h`). Quantities in `docs/BOM.md` are given for all four sizes in one table. The knee is the MX-64AT at every size (section 9 below).
+
+Three facts to know before spending anything:
+
+1. **Not everything is drawn.** The CAD in `cad/` covers the legs, feet, toes, hands, shoulder and hip blocks, knee assist, tendon take-up carriers and the dock. The tibia, torso and head are not drawn (`docs/FAB_GUIDE.md` section 5, `README.md` gallery captions), and `cad/` has no pelvis housing for the battery and converters. A builder must design those against the clearances in `docs/SCALE.md`; the pelvis and torso volumes needed are in `docs/SCALE.md` and `docs/POLISH_NOTES.md` item 5.
+2. **Many parts are stand-ins.** `docs/BOM.md` marks every part the repo does not select as **STAND-IN, not selected** and states the requirement a substitute must meet (BOM section 3). Treat the named product as an example only.
+3. **Some items cannot be priced from the documents.** `docs/BOM.md` section 4 lists them with `TBD — guidance:` text sufficient to buy them (trim resistors, bus bar, 32 AWG sensor wire quantity, JST contacts, M2.5 inserts, eye lenses, PCM enclosure, dock pads).
+
+## 2. What to order first (long-lead and risky items)
+
+Order in this sequence. Lead times are the vendor figures read on 2026-12-09 and can change; none was reserved.
+
+| Order | Item | Why first | Source figure |
+| :--- | :--- | :--- | :--- |
+| 1 | DYNAMIXEL MX-64AT × 10 and XL430-W250-T × 4 | Highest cost ($5,845.03 of servos at every size, `docs/BOM.md` section 1) and stock risk | ROBOTIS America lists MX-64AT $425.39 and XL430 $27.50 as **Sold out**; the ROBOTIS web shop (MX-64AT $369.90 and XL430 $23.90, snapshot) was in migration and returned HTTP 503, XL430 lead time 20–40 days shown earlier, MX-64AT out of stock; RobotShop listed the MX-64AT at $425.39 in stock (`docs/SCALE.md`) |
+| 2 | TDK-Lambda converters × 10 (stand-in) | Longest quoted lead time | 22 weeks (Newark) to 30 weeks (OnlineComponents, stock 0), `docs/POLISH_NOTES.md` item 12. Because each branch needs one, there is no parallel fallback: if you cannot get this part, choose a part that meets the requirement in `docs/BOM.md` section 3 before ordering anything else electrical |
+| 3 | Pololu D24V50F5 (logic converter stand-in) | On backorder | `docs/POLISH_NOTES.md` item 19 |
+| 4 | Battery pack, BMS | Safety item and the BMS stand-in had 1 unit in stock | `docs/BOM.md` |
+| 5 | Feetech servos × 57 and cables × 57 | In stock at the vendor when read | `docs/BOM.md` |
+| 6 | Resin, PETG, Dragon Skin 10, magnets | Needed at print and skin steps | `docs/BOM.md` |
+| 7 | Fuses, wire, lugs, connectors, fasteners, inserts | Cheap, short lead | `docs/BOM.md` |
+
+Do not order the MX-106T: it is not needed (section 9).
+
+## 3. Tools and facilities that are not in the BOM
+
+`docs/BOM.md` excludes tools, molds and printers. A builder also needs:
+
+- **SLA printer** of the Form 3 class (the CAD uses the 0.5 mm Formlabs part clearance) and post-cure; **FDM printer** with a 220 × 220 × 250 mm volume for the dock (`docs/FAB_GUIDE.md` section 2).
+- OpenSCAD to export STL (`openscad --hardwarnings -D 'variant="M"' -o femur_M.stl cad/unit1_master.scad`; every part renders with `--hardwarnings` in CI).
+- Tube cutter or saw and deburring tools for the stainless pins (`docs/FAB_GUIDE.md` section 3), a 2.4 mm and a 1.4 mm drill.
+- Crimp tools: a hydraulic or hammer crimper for 2 AWG lugs, and a crimper suited to the JST SEH-001T-P0.6 contacts (see `docs/BOM.md` section 4).
+- Soldering station, heat gun, multimeter, and a **current-limited bench supply** that covers 0–20 V and at least the fuse rating of the branch you test (20 A for the largest branches).
+- An oscilloscope is recommended to time the E-stop (no timing figure is specified in the repo; the `E-stop drop time` field of `docs/MEASUREMENT_CARD.md` is blank).
+- For the Dynamixels: a USB interface for the TTL bus and the ROBOTIS DYNAMIXEL Wizard 2.0 software (firmware update and recovery are in its Tools menu, per the ROBOTIS e-Manual; ROBOTIS lists the U2D2 as its USB interface; price not fetched).
+- For the Feetech STS servos: a bus adapter that speaks the STS protocol (`docs/pinout.md` locks the Feetech / Waveshare STS protocol). Part not selected.
+- Casting equipment for the skin (Dragon Skin 10 is a two-part silicone; molds are printed or machined, not in the BOM).
+
+## 4. Print and machine
+
+Follow `docs/FAB_GUIDE.md` sections 2 and 3 exactly; they list every printed part group, the material, and every pin with its stock and cut length. Notes that are not in that guide:
+
+1. Export each STL from the `.scad` file in `cad/`; variant parts come from `cad/unit1_master.scad` with `-D 'variant="S|M|L|HD"'`. `cad/dxl_servos.scad` and `cad/servo_cluster.scad` are library files and render empty by design.
+2. Print and post-cure, then run the bare-frame clearance gauge (`docs/FAB_GUIDE.md` section 5, step 2) before gluing anything.
+3. Pin fits (+0.05 mm fixed, +0.15 mm running on the bore) are assumptions; tune them on a test print.
+4. The MX-64 hole pattern is unverified (`docs/POLISH_NOTES.md` item 8): the pockets hold the servo by its envelope plus a cover plate. Check the first printed pocket against a real servo before printing the rest.
+5. The tendon line in the BOM stand-in is 0.5 mm; the firmware constant `SHEATH_GAP_MM = 0.2` assumes 0.8 mm. Buy 0.8 mm line or re-derive the constant (`docs/BOM.md` section 3).
+
+## 5. Assemble
+
+The assembly order is in `docs/FAB_GUIDE.md` section 5; do not skip a step and do not reorder it. This guide changes only one thing: **do not connect any servo until sections 7 and 8 gates 0–3 have passed.** Do the mechanical assembly of legs, arms and torso with servos fitted but their cables unplugged where practical.
+
+## 6. Build the harness
+
+The branch layout, wire gauges, fuse ratings and the worst-case proof are in `docs/SYSTEMS_SPEC.md` section 11; the pins are in `docs/pinout.md`. Build in this order:
+
+1. **Main path:** pack → XT150-class connector → contactor (contacts) → 100 A MEGA fuse → bus bar, in 2 AWG (0.8 m run in the BOM). The kill switch operates the contactor coil only (`docs/SYSTEMS_SPEC.md` section 8): no MCU, SBC or bus signal in that loop.
+2. **Branches:** for each of the 4 + 5 + 1 converters, input fuse → converter → (12 V branches only) overvoltage cut-off → output fuse → load wire. Use the fuse value from the section 11 table (standard ATO ratings 3, 5, 7.5, 10, 15 or 20 A only; no fuse above 20 A in this design). Never join two converter outputs.
+3. **Trim:** fit the 0.1 % trim resistor on each converter (1.95 kΩ for 11.5 V, 5.90 kΩ for 6.0 V, 1.82 kΩ for the 12.0 V SBC branch; formula and datasheet in `docs/SYSTEMS_SPEC.md` section 11).
+4. **Ground:** common ground, star point at the pack negative (`docs/pinout.md`).
+5. **Signal and data wiring:** the servo lines are three-wire TTL. Feetech STS: 5264-style 3-pin cables (BOM). Dynamixel: MX-64 uses Molex 3-pin cables, XL430 uses JST EHR-03; an MX-to-XL430 hop needs a hybrid cable that the repo has not selected (`docs/SYSTEMS_SPEC.md` section 10; `docs/BOM.md` section 4).
+6. **Label every wire and fuse** with the branch name from the section 11 table and the servo IDs behind it.
+7. **Weigh the harness.** The mass budget counts one conductor per run (about 818 g); with return conductors it is about 1,636 g (`docs/POLISH_NOTES.md` item 17). The real number will be higher than the budget says.
+8. **Continuity and isolation, power off:** for every branch, ohm the output to ground with the converter fitted (no short), and confirm that no two branch outputs are connected to each other.
+
+## 7. Safe power-up and bring-up sequence
+
+Each gate has a pass criterion. Stop at the first failure; do not continue to the next gate. Log every reading in `docs/MEASUREMENT_CARD.md` (a copy, not the repo original). A lithium pack stores enough current to melt wire: keep the pack disconnected until gate 1 has passed on a bench supply.
+
+### Gate 0 — pre-power inspection (battery and bench supply off)
+
+- Servos, ESP32-S3, SBC and IMU **unplugged**. Converters, fuses, bus bar, contactor, kill switch and OVPs fitted. Fuses **out** of the 10 converter inputs.
+- Checks: polarity of the main feed; continuity of the kill-switch coil loop; no short between battery positive and negative at the bus bar (ohm out, then 0 Ω = fail); wire gauge matches the branch table.
+
+### Gate 1 — E-stop test first
+
+1. Replace the pack with the bench supply set to 14.8 V and current limit 1 A. Keep all converter input fuses out. Connect nothing downstream except a 12 V test lamp or meter on the bus bar.
+2. Close the kill switch: the contactor must close and the bus bar must read the supply voltage.
+3. Press the kill switch: the contactor must open and the bus bar must read 0 V. Record the drop time with a scope if you have one (**no figure is specified in the repo**).
+4. Repeat 5 times. The switch is **normally closed, break-to-open, latching** and must stay open until manually reset; the firmware cannot re-enable it (`docs/SYSTEMS_SPEC.md` section 8).
+5. Pass: contactor opens every time, bus bar reads 0 V every time, nothing but the switch is in the coil loop.
+6. Repeat later with the controller running (gate 3) and again with a servo moving (gate 5): the kill switch must cut all power with firmware running (`docs/FAB_GUIDE.md` section 5, step 8).
+
+### Gate 2 — rails unloaded, before any servo is connected
+
+Still on the bench supply with a current limit of 2 A. Install **one** converter input fuse at a time, measure the converter output with no load, then remove the fuse again.
+
+| Branch type | Trim | Expected unloaded output | Hard limit |
+| :--- | :--- | :--- | :--- |
+| 12 V servo branch × 4 | 1.95 kΩ | 11.489 V computed from the datasheet formula (11.5 V nominal) | ≤ 12.0 V; worst-case 11.956 V (`docs/SYSTEMS_SPEC.md` section 11) |
+| 6 V servo branch × 5 | 5.90 kΩ | 6.006 V computed | worst-case 6.25 V; servos are 4–7.4 V parts |
+| SBC branch × 1 | 1.82 kΩ | 11.985 V computed | worst-case 12.47 V; the dev-kit jack accepts 9–20 V |
+
+At each branch, repeat the reading with the supply at 12.5 V and at 16.8 V (the pack cutoff and full charge). **Stop if any 12 V branch reads above 12.0 V at any supply voltage**: the XL430 is rated 12.0 V maximum. Then set each 12 V branch's overvoltage cut-off by measurement to trip between 11.9 V and 12.0 V (the band is tight, `docs/POLISH_NOTES.md` item 13), by feeding the cut-off from the bench supply and raising the voltage slowly. Check the 5 V logic converter output (5 V) and the 3.3 V rail.
+
+The headroom of the 12 V branches at 12.5 V in and 19.1 A load is **unverified** (`docs/POLISH_NOTES.md` item 12). If you have an electronic load, test one leg branch at 12.5 V in, 19.1 A out, with a fuse and a thermal probe on the converter; otherwise leave this as an open item and record that it was not tested.
+
+Pass: every branch reads within its limit across 12.5–16.8 V in, the OVPs trip at 11.9–12.0 V, no converter above 60 °C after 10 minutes unloaded (the 60 °C figure is a builder's precaution, not a repo number).
+
+### Gate 3 — controller lines
+
+1. Flash the ESP32-S3 from `firmware/` with PlatformIO. Boot default: `SERVO_ENABLE` low, status LED heartbeat when the loop is alive.
+2. Power the ESP32-S3 (5 V from the logic converter) and the IMU only. Pass: the IMU initialises; on an IMU failure the firmware prints `[ERROR]` and keeps the enable pin low (`README.md` bench bar).
+3. Verify each controller line with a scope or logic analyser **before** connecting servos: the STS bus (TX 17, RX 16, DIR 18 in `firmware/include/config.h`, 1 Mbps) is implemented. **The repo does not assign pins to the second STS branch or to the Dynamixel TTL line** (`docs/SYSTEMS_SPEC.md` section 10 says all three ESP32-S3 UARTs are used; pins are TBD), so a builder must choose them and record them in `docs/pinout.md` before gate 4.
+4. Repeat gate 1 with the controller running.
+
+### Gate 4 — servo IDs, one servo at a time, on the bench
+
+Power a single servo from the bench supply at the voltage for its class (never above 11.5 V for the 12 V class, 12.0 V being the XL430 limit; 6.0 V for the STS3032/3215). Connect only that servo to its adapter.
+
+- **Dynamixel MX-64AT (10):** flash each to **MX(2.0) firmware** with DYNAMIXEL Wizard 2.0 so one Protocol 2.0 driver covers the chain (`docs/SYSTEMS_SPEC.md` section 10); then set ID and baud rate. Do **not** put two unflashed servos on the bus.
+- **DYNAMIXEL XL430-W250-T (4):** Protocol 2.0 natively; set ID and baud rate.
+- **Feetech STS3032 / STS3215 / ST-3215-C018:** new servos share one factory ID (check the servo datasheet), so connect one at a time and set its ID.
+- **ID plan:** the repo fixes only IDs 68–69 (eyes), 70 (jaw) and 71 (neck tilt) and the older 1–12 leg map in `docs/pinout.md`, which is the V0.8 STS-only map and does not cover the Dynamixel hips, knees and shoulders. **The ID plan for the other joints is not in the repo: write yours into `docs/pinout.md` before assembly** (unique IDs per bus).
+- Label each servo with its ID and bus.
+- Pass: each servo answers a ping at its new ID and its goal-position register moves it by a small, measured angle.
+
+### Gate 5 — first motion at limited torque
+
+Order (from `docs/SYSTEMS_SPEC.md` section 10): the Feetech STS3215 / C018 leg servos, then the STS3032 extremities, then the XL430, then the MX-64, each class only after the previous class's **fuse and stall current are logged**.
+
+- Power each branch from the bench supply with current limit **at or just below that branch's fuse rating**, one branch at a time, fuse installed.
+- Limit torque in the servo registers before the first command (Dynamixel PWM Limit and Current Limit in the control table; Feetech torque-limit register). The repo specifies no limit value: start low (a builder's suggestion is about 20 % of rated) and record what you use.
+- Move one joint a few degrees; check direction, zero position and bare-frame range (`docs/FAB_GUIDE.md` section 5, step 8; zero clearance for toes and fingers). Fix cable routing before proceeding; tendons must not pinch.
+- Log stall current for each servo class against the budget in `docs/SYSTEMS_SPEC.md` section 5 (MX-64 4.1 A, XL430 1.4 A, C018 2.7 A, STS3215 2.5 A, STS3032 1.2 A).
+- Do not walk. The firmware lock is open-loop stand plus IMU PD trim; a walk is not built (`README.md`). Stand on a gantry or support harness first, then on the floor only at the stance target (−15, −212 mm at S).
+- Log the knee temperature standing on two legs before any skin goes on (`docs/FAB_GUIDE.md` section 5, step 8).
+
+### Gate 6 — docking test
+
+Auto walk-in docking is not built (`docs/POLISH_NOTES.md` item 6): the dock is a stand and the robot is placed by hand.
+
+1. With the charger **off and disconnected from the pack**, place the robot in the dock; the magnets must seat it and the 3 + 3 power pogo contacts and 2 sense contacts must touch their pads. Check each contact with a meter.
+2. Check polarity from the dock supply to the robot's charge input with the multimeter before connecting.
+3. Set the charger to 4S, with a current limit at or below 0.5C (2.5 A; two contacts per polarity suffice at 2.5 A, three at 5 A, `docs/SYSTEMS_SPEC.md` section 1). The pack's own charge limit is **TBD** (cell datasheet).
+4. Watch the first charge: pack temperature, balance, contact temperature, supply current. Stop at the first anomaly. The BMS is the last-resort protection, not the working cutoff.
+5. The IR beacon and receivers (carrier frequency and parts TBD in the repo) are tested only after the power contacts pass.
+
+### Gate 7 — skin last
+
+Only after the bare frame passes gates 1–6 and the knee temperature log: cast the skin (Dragon Skin 10, 40 steel discs), snap it onto the frame magnets, keep the opening over the spine contacts. Re-log temperatures with the skin on, with the PCM installed (`docs/FAB_GUIDE.md` section 6).
+
+## 8. Known gaps a builder must close
+
+1. The tibia, torso and head are not drawn and there is no pelvis housing in `cad/` (section 1).
+2. IDs for the Dynamixel and most Feetech joints, and the pins for the second STS branch and the Dynamixel line, are not assigned (gates 3 and 4).
+3. The SBC-to-ESP32 interface is TBD because all three UARTs are used (`docs/SYSTEMS_SPEC.md` section 6). The companion app is not in the repo.
+4. No camera or vision input is specified (`docs/pinout.md`).
+5. The unpriced rows in `docs/BOM.md` section 4.
+6. No simulation result is a measurement; the measurement card is blank.
+
+## 9. Open decisions
+
+### Knee: MX-64AT versus MX-106T
+
+Decided (Craig-approved, t331u): **MX-64AT at every size**, with a straighter stance and a passive spring assist. The re-run (`docs/SIM_RESULTS.md` sections 1 and 7) showed:
+
+| Size | Stance flexion | One-leg knee, high mass, margin of stall |
+| :--- | :--- | :--- |
+| S | 30.0° (29.95° at the target −15, −212 mm) | 2.92× |
+| M | 24.0° | 2.85× |
+| L | 19.0° | 2.86× |
+| HD | 17.0° | 2.85× |
+
+The base two-leg hold at the stance is 1.33–1.80× of the MX-64AT continuous rating (1.00–1.24× without the spring assist), and the spring gives 3.06 kg·cm at the stance. The MX-106T is not needed and not in the totals. It would be reconsidered only if the bench test shows the one-leg knee failing: the stance flexion is the main lever (below it the knee hold exceeds the continuous rating; `firmware/NOTES.md`).
+
+### Dynamixel lead time and stock risk
+
+- ROBOTIS America lists the MX-64AT ($425.39) and the XL430-W250-T ($27.50) as **Sold out**; the Robot Cable-3P 100 mm 10-pack is also sold out.
+- The ROBOTIS web shop was in a migration window (offline 2026-12-10 00:00 KST to 2026-12-14 09:00 KST) and returned HTTP 503 when re-checked, so web-shop prices in the BOM are a snapshot that could not be refreshed.
+- The 14 Dynamixels cost $3,794.60 at the web-shop snapshot prices (10 × $369.90 + 4 × $23.90). At the ROBOTIS America prices (not in stock) the same set would cost 10 × $425.39 + 4 × $27.50 = $4,363.90.
+- If the MX-64AT cannot be obtained, the mechanical design assumes its 40 N radial limit and its footprint; any substitute needs the same stall torque (6.0 N·m at 12 V) and a new pocket.
+
+### Remaining flagged items
+
+All items are in `docs/POLISH_NOTES.md` (1–19). The ones that change what you do while building:
+
+| Item | What it means for a builder |
+| :--- | :--- |
+| 2 | S hip stacked blocks are 8.6 mm wider than the width target |
+| 3 | Tendon loop errors pass only with the take-up springs, whose part is not selected |
+| 4 | Hip roll and ankle holds are short-duty at higher masses; watch temperature |
+| 5 | The S torso is 110–115 % full |
+| 6 | Docking is by hand |
+| 8 | MX-64 hole pattern unverified |
+| 12, 13 | The converter is a stand-in with a 22–30 week lead time; the 12 V OVP band (11.9–12.0 V) is tight |
+| 17 | Harness copper mass is counted for one conductor |
+| 18 | The battery-side current bound (92.4 A at 12.0 V, 102.7 A at 90 %) is not re-derived per converter |
+| 19 | The logic converter is on backorder |
+
+## 10. If you change the BOM
+
+Edit the rows in `bom/build_bom.py`, then run `python3 bom/build_bom.py` to regenerate `docs/BOM.csv` and `docs/BOM.md`. The tests check that every STAND-IN row has a requirement and every TBD row has guidance.

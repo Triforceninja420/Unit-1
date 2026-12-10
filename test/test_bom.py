@@ -1,0 +1,83 @@
+"""The generated BOM files match the script, and the builder documents carry what they promise."""
+import csv
+import io
+import os
+import re
+import runpy
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+G = runpy.run_path(os.path.join(ROOT, "bom", "build_bom.py"), run_name="bom_module")
+ROWS = G["rows"]
+
+
+def read(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        return f.read()
+
+
+def test_generated_files_are_current():
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(G["HDR"])
+    for r in G["csv_rows"]():
+        w.writerow(r)
+    assert buf.getvalue() == read("docs/BOM.csv"), "docs/BOM.csv is stale: run python3 bom/build_bom.py"
+    assert G["md"]() == read("docs/BOM.md"), "docs/BOM.md is stale: run python3 bom/build_bom.py"
+
+
+def test_bom_header_states_the_limits():
+    md = read("docs/BOM.md")
+    head = md[:1500]
+    assert "Floor estimate as of 2026-12-09" in head
+    for w in ("shipping", "tax", "tools", "molds", "printers"):
+        assert w in head
+    assert "snapshot" in head and "migration" in head
+
+
+def test_status_labels_and_requirements():
+    allowed = {"selected", "STAND-IN, not selected", "TBD", "OPTION (not in totals)"}
+    for r in ROWS:
+        assert r["status"] in allowed, r["item"]
+        if r["status"] == "STAND-IN, not selected":
+            assert len(r["req"]) > 40, "stand-in without a requirement spec: " + r["item"]
+        if r["status"] == "TBD":
+            assert r["req"].startswith("TBD - guidance:") and len(r["req"]) > 80, r["item"]
+    with open(os.path.join(ROOT, "docs", "BOM.csv"), encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["status"] == "TBD":
+                assert row["requirement_or_guidance"].startswith("TBD \u2014 guidance:")
+                assert row["line_total_S"] == ""
+
+
+def test_no_duplicate_single_items():
+    for key in ("Main DC contactor", "E-stop mushroom", "Overvoltage cut-off", "Main fuse 100 A", "Battery pack 4S1P"):
+        n = sum(1 for r in ROWS if r["item"].startswith(key))
+        assert n == 1, (key, n)
+
+
+def test_required_unpriced_items_are_covered():
+    text = " ".join(r["item"] + " " + r["model"] for r in ROWS).lower()
+    for k in ("jst ehr-03", "5264", "robot cable-3p", "heat-shrink", "32 awg", "m2.5", "heat-set", "eye clear lenses",
+              "contact target pads", "bms", "pcm enclosure", "dock dc supply", "xt150"):
+        assert k in text, k
+
+
+def test_spec_sheet_totals_match_bom():
+    sheet = read("docs/SPEC_SHEET.md")
+    for s in G["SIZES"]:
+        total = sum(G["T"][s].values())
+        assert "%s $%s" % (s, "{:,.2f}".format(total)) in sheet, s
+
+
+def test_builders_guide_sequence_and_sections():
+    g = read("docs/BUILDERS_GUIDE.md")
+    order = ["Gate 0", "Gate 1 \u2014 E-stop test first", "Gate 2 \u2014 rails unloaded", "Gate 3 \u2014 controller lines",
+             "Gate 4 \u2014 servo IDs", "Gate 5 \u2014 first motion at limited torque", "Gate 6 \u2014 docking test", "Gate 7 \u2014 skin last"]
+    pos = [g.index(o) for o in order]
+    assert pos == sorted(pos)
+    for needle in ("MX(2.0)", "11.5 V", "6.0 V", "## 9. Open decisions", "### Knee: MX-64AT versus MX-106T",
+                   "### Dynamixel lead time and stock risk", "### Remaining flagged items", "docs/FAB_GUIDE.md",
+                   "What to order first"):
+        assert needle in g, needle
+    assert "BUILDERS_GUIDE.md" in read("README.md")
+    assert "BOM.md" in read("README.md")

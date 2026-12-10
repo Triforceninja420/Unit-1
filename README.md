@@ -8,7 +8,7 @@ Modular high-torque humanoid endoskeleton meant to sit inside a flexible elastom
 **Firmware lock:** open-loop stand + IMU PD trim. Not a walk.  
 **Not DittoBot.** Voxel latch numbers stay in the other repo.
 
-**One-page spec sheet:** `docs/SPEC_SHEET.md`. **Build guide and printable dock:** `docs/FAB_GUIDE.md`. **Sim results:** `docs/SIM_RESULTS.md`. **Decisions and approvals:** `docs/DECISIONS.md`. **Weak spots flagged for review:** `docs/POLISH_NOTES.md`.
+**One-page spec sheet:** `docs/SPEC_SHEET.md`. **Build guide and printable dock:** `docs/FAB_GUIDE.md`. **Sim results:** `docs/SIM_RESULTS.md`. **Decisions and approvals:** `docs/DECISIONS.md`. **Weak spots flagged for review:** `docs/POLISH_NOTES.md`. **Bill of materials:** `docs/BOM.md` (`docs/BOM.csv`). **Builder's guide (start here to build):** `docs/BUILDERS_GUIDE.md`.
 
 **Contents:** [System Overview](#system-overview) · [Bench bar](#bench-bar-v08) · [Gallery](#gallery-craigs-renders) · [Size variants](#size-variants) · [Repository layout](#repository-layout) · [Check it locally](#check-it-locally)
 
@@ -75,10 +75,11 @@ The knee passes stall and a continuous two-leg stand at every size with a straig
 | Path | Contents |
 | :--- | :--- |
 | `cad/` | OpenSCAD parts: `femur_knee.scad` (CI-checked parameters), `unit1_master.scad` (S/M/L/HD variants), `hip_block.scad`, `shoulder_block.scad` (stacked layout), `servo_cluster.scad`, `dxl_servos.scad`, `knee_assist.scad`, `tendon_takeup.scad`, `toe_joint.scad`, `forefoot.scad`, `finger_joint.scad`, `palm.scad`, `dock.scad` |
+| `bom/` | `build_bom.py`: the bill of materials as data; `python3 bom/build_bom.py` regenerates `docs/BOM.md` and `docs/BOM.csv` |
 | `sim/` | `budget.py` (mass and current budget), `unit1_sim.py` (models), `variants.py` (S/M/L/HD), `run_sim.py` (writes `docs/SIM_RESULTS.md`) |
 | `firmware/` | ESP32-S3 stand firmware (PlatformIO); `NOTES.md` lists the approved firmware requirements |
 | `test/` | pytest: CAD consistency, docs, sim, variants, fab guide, links |
-| `docs/` | Current: `docs/SYSTEMS_SPEC.md`, `docs/SCALE.md`, `docs/DECISIONS.md`, `docs/SIM_RESULTS.md`, `docs/FAB_GUIDE.md`, `docs/SPEC_SHEET.md`, `docs/POLISH_NOTES.md`, `docs/LOCKS.md`, `docs/DESIGN.md`, `docs/pinout.md`, `docs/DIMENSION_SHEET.md`, `docs/PHASE0.md`, `docs/MEASUREMENT_CARD.md` |
+| `docs/` | Current: `docs/SYSTEMS_SPEC.md`, `docs/SCALE.md`, `docs/DECISIONS.md`, `docs/SIM_RESULTS.md`, `docs/FAB_GUIDE.md`, `docs/BUILDERS_GUIDE.md`, `docs/BOM.md`, `docs/BOM.csv`, `docs/SPEC_SHEET.md`, `docs/POLISH_NOTES.md`, `docs/LOCKS.md`, `docs/DESIGN.md`, `docs/pinout.md`, `docs/DIMENSION_SHEET.md`, `docs/PHASE0.md`, `docs/MEASUREMENT_CARD.md` |
 | `docs/archive/` | Older design notes, moved here (only their file links were repointed; superseded numbers possible): `BUILD`, `FRAME`, `MASTER_DESIGN`, `OPTIMUS_MAP`, `UBHP-1`, `INDUSTRIAL`, `PIPELINE`, `TORQUE`, `MIN_PARTS`, `OPTIONAL_SHELL`, `VISION`, `CONSTITUTION`, `FAILURES` |
 | repo root | `Unit-1_*_Render.jpg` (Craig's renders), `.gitignore` |
 
@@ -89,5 +90,6 @@ pip install pytest numpy
 pytest test -q                      # same tests CI runs
 python sim/run_sim.py               # regenerate docs/SIM_RESULTS.md
 python sim/variants.py --write      # regenerate the variant block in docs/SCALE.md
+python3 bom/build_bom.py            # regenerate docs/BOM.md and docs/BOM.csv
 openscad --hardwarnings -D 'variant="M"' -o femur_M.stl cad/unit1_master.scad
 ```

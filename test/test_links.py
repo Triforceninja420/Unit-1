@@ -41,7 +41,7 @@ def test_file_references_resolve():
                 continue
             where = [base, ROOT]
             if "/" not in t:  # a bare source file name may live in a source directory
-                where += [os.path.join(ROOT, d) for d in ("cad", "sim", "test", "firmware", "firmware/include", "firmware/src")]
+                where += [os.path.join(ROOT, d) for d in ("cad", "sim", "test", "bom", "firmware", "firmware/include", "firmware/src")]
             if not any(os.path.exists(os.path.join(w, t)) for w in where):
                 bad.append((os.path.relpath(f, ROOT), t))
     assert not bad, bad

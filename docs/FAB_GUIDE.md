@@ -1,6 +1,6 @@
 # FAB_GUIDE.md — building Unit-1 (Phase 5, 2026-12-09)
 
-Estimates and design values from the repo; nothing here is a measured build. Where a part is not selected it says **TBD**. Numbers come from `docs/SCALE.md` (Size variants), `docs/SIM_RESULTS.md` (section 7) and `docs/SYSTEMS_SPEC.md`.
+Estimates and design values from the repo; nothing here is a measured build. Where a part is not selected it says **TBD**. **Order list and costs:** `docs/BOM.md`. **Order of work, power-up and bring-up gates:** `docs/BUILDERS_GUIDE.md`. Numbers come from `docs/SCALE.md` (Size variants), `docs/SIM_RESULTS.md` (section 7) and `docs/SYSTEMS_SPEC.md`.
 
 ## 1. Pick a variant
 
@@ -51,7 +51,7 @@ Pin fits: fixed +0.05 mm, running +0.15 mm on the bore diameter (assumptions; tu
 | Feetech STS3215 | elbows ×2, neck tilt ×1 | 3 | 6 V | elbows Craig-approved; neck tilt Craig-approved (t331u) |
 | Feetech STS3032 | toes, fingers, thumbs and the remaining arm joints (47), eyes ×2, jaw ×1 | 50 | 6 V | face servos Craig-approved (t331u) |
 
-Total 71 servos (67 frame + 4 face). Dynamixel cost for the 14 MX-64AT/XL430: $3,794.60 (ROBOTIS web shop snapshot, Craig-approved). The Feetech parts are unpriced (TBD). The MX-106T ($589.90) is not needed: the stance fix and spring assist clear the one-leg knee stall at every size.
+Total 71 servos (67 frame + 4 face). Dynamixel cost for the 14 MX-64AT/XL430: $3,794.60 (ROBOTIS web shop snapshot, Craig-approved). The Feetech parts and every other part are priced in `docs/BOM.md` (floor estimate; stand-ins and TBD rows are labelled there). The MX-106T ($589.90) is not needed: the stance fix and spring assist clear the one-leg knee stall at every size.
 
 ## 5. Assembly order
 
