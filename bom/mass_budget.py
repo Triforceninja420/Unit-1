@@ -57,7 +57,7 @@ POD = [
 ]
 
 
-BATTERY_4S = {"S": (490, 490), "M": (490, 490), "L": (900, 900), "HD": (900, 900), "HD-S": (450, 450), "HD-M": (900, 900)}   # 4S packs: S, M Turnigy Rapid 5000 4S 490 g; L and HD Nexus 4S3P P50B 900 g (L was the Panther 624 g while the cap was 15 kg)
+BATTERY_4S = {"S": (490, 490), "M": (490, 490), "L": (900, 900), "HD": (900, 900), "HD-S": (600, 600), "HD-M": (900, 900)}   # 4S packs: S, M Turnigy Rapid 5000 4S 490 g; L, HD and HD-M Nexus 4S3P P50B 900 g (L was the Panther 624 g while the cap was 15 kg); HD-S the 4S2P build of 8 x P50B, 600 g ESTIMATE (Craig 11:21 PM PT, superseded by the 6S1P of 11:43 PM PT: the 4S record of the 6S comparison, not a pack that is built)
 # 6S packs for the AK45-10 knees (Craig approved the knees 11:37 PM PT; packs per docs/POWER_6S.md section 2): S 6S1P build of 6 x Molicel P50B
 # (about 450 g, ESTIMATE; needs Craig's OK), M 6S2P build of 12 x P50B (about 900 g, ESTIMATE; needs Craig's OK), L and HD Nexus 6S2P P50B
 # (900 g, maker page; Jade's call for Craig's review). HD-S: 6S1P build of 6 x P50B, 450 g ESTIMATE (Craig 11:43 PM PT; it is also the HD-S entry of BATTERY_4S: no 4S pack exists at HD-S);

@@ -69,9 +69,9 @@ HD-S and HD-M use the cases of the heavier neighbouring size (M and L), which is
 | Size | Before 6S (kg) | With the 6S packs, knee feeds and fuses (kg) | Headroom at the high end |
 | :--- | :--- | :--- | :--- |
 | S | 10.82–12.79 | **10.91–12.94** | 14.26 kg |
-| HD-S | 12.16–14.34 | **12.15–14.39** | 12.81 kg |
+| HD-S | 12.16–14.34 | **12.15–14.40** | 12.80 kg |
 | M | 11.82–14.00 | **12.38–14.62** | 12.58 kg |
-| HD-M | 13.60–16.06 | **13.76–16.29** | 10.91 kg |
+| HD-M | 13.60–16.07 | **13.76–16.29** | 10.91 kg |
 | L | 13.21–15.61 | **13.37–15.85** | 11.35 kg |
 | HD | 14.24–16.86 | **14.40–17.09** | 10.11 kg |
 

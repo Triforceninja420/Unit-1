@@ -92,7 +92,7 @@ def sustained_a(vb=V_FLOOR):
 
 # ---- HD-S pack: 6S1P of 6 x Molicel P50B (Craig, 2026-12-09 11:43 PM PT) ----------------------------------------
 HDS_4S2P = dict(wh=144.0, runtime=(111, 128), mass=(11.95, 13.78), cost=11144.22, cells=8)   # docs/SIZE_LADDER_PROPOSAL.md s11
-LADDER_4S = {"HD-S": (12.16, 14.34), "HD-M": (13.60, 16.06)}   # docs/SIZE_LADDER_PROPOSAL.md rows with the rear pod (0615da5): HD-M 4S; HD-S 12.01-14.19 with the 6S1P, + 0.15 kg = its 4S2P
+LADDER_4S = {"HD-S": (12.156197187388985, 14.342922023326485), "HD-M": (13.602147115133858, 16.066218810446358)}   # docs/SIZE_LADDER_PROPOSAL.md rows with the rear pod (0615da5): HD-M 4S; HD-S 12.01-14.19 with the 6S1P, + 0.15 kg = its 4S2P
 # (used only while HD-S and HD-M are outside bom/mass_budget.py SIZES)
 SCALE = {"S": 1.00, "HD-S": 1.075, "M": 1.15, "HD-M": 1.225, "L": 1.30, "HD": 1.30}
 CELL_USD = 9.99                # Molicel P50B, 18650batterystore (as sourced at 11:21 PM PT; not re-fetched)
