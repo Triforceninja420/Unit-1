@@ -202,11 +202,15 @@ def catalogue():
     add(group="Hands", name="Thumb opposition turret, moving (drum + riser)", file="thumb_opposition.scad",
         defs={}, sizevar=None, kind="s3", qty=2, material="Tough 2000", process="SLA",
         orient="laid flat on the drum face", shell="turret")
-    for part, label, q in [("idler", "Toe spring line: idler pulley", 2), ("tensioner", "Toe spring line: tensioner", 2),
-                           ("slider", "Toe spring line: slider", 2), ("anchor", "Toe spring line: anchor", 2),
+    for part, label, q in [("idler", "Toe spring line: idler pulley", 2), ("anchor", "Toe spring line: forefoot anchor", 2),
                            ("fairlead", "Toe spring line: fairlead", 4)]:
         add(group="Toe tendon spring line", name=label, file="toe_tendon_spring.scad", defs={"part": part},
             sizevar=None, kind="fixed", qty=q, material="Tough 2000", process="SLA", orient="laid flat on the largest face")
+    # thigh mount (docs/TOE_TENDON_REDESIGN.md section 12): the post length (2.75 mm at S) and the anchor arm depend on the size
+    for part, label, orient in [("eyelet_post", "Toe spring line: eyelet post (on cheek A, knee axis)", "laid flat on the base"),
+                                ("thigh_anchor", "Toe spring line: thigh anchor (femur medial face, 2 x M3)", "laid flat on the plate face")]:
+        add(group="Toe tendon spring line", name=label, file="toe_tendon_spring.scad", defs={"part": part},
+            sizevar="variant", kind="size", qty=2, material="Tough 2000", process="SLA", orient=orient)
     add(group="Charging dock", name="Dock: base plate", file="dock.scad", defs={"part": "base"}, sizevar="variant",
         kind="size", qty=1, material="PETG", process="FDM", orient="flat on the plate bottom")
     add(group="Charging dock", name="Dock: contact head", file="dock.scad", defs={"part": "head"}, sizevar="variant",

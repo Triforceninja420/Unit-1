@@ -134,3 +134,17 @@ def test_stable_parts_re_measure_to_the_saved_volumes():
         vol, bb = PM.part_measure(tris)
         assert vol == pytest.approx(r["per_size"][sz][0], rel=2e-3), name
         assert bb == pytest.approx(r["per_size"][sz][1], abs=0.05), name
+
+
+def test_bom_resin_covers_the_drawn_parts():
+    """The BOM's SLA resin quantity (L, +25 %) is at or above what the drawn printed parts alone need (the manifest's totals lines)."""
+    import csv
+    import re
+    doc = open(os.path.join(ROOT, "docs", "PRINT_MANIFEST.md")).read()
+    drawn = {m.group(1): float(m.group(2)) for m in re.finditer(r"\*\*Totals, (\S+) \(estimates\):\*\*.*?\(([\d.]+) L with the BOM's", doc)}
+    assert set(drawn) == {"S", "M", "L", "HD", "HD-S", "HD-M"}
+    rows = list(csv.reader(open(os.path.join(ROOT, "docs", "BOM.csv"))))
+    row = next(r for r in rows if r[1].startswith("SLA resin for printed frame"))
+    for i, size in enumerate(rows[0][3:9]):
+        size = size.replace("qty_", "")
+        assert float(row[3 + i]) >= drawn[size] - 1e-9, (size, row[3 + i], drawn[size])

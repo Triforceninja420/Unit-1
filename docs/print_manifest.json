@@ -9,32 +9,33 @@
   "HD"
  ],
  "cad_sha256_16": {
-  "ak45_knee.scad": "2c8ca9ad82fa5f30",
-  "ak45_knee_lib.scad": "30a6e1b923085dab",
-  "ankle_joint.scad": "b7d8820c3dd1980b",
+  "ak45_knee.scad": "624a392a8f6029f0",
+  "ak45_knee_lib.scad": "1480980f8adeae40",
+  "ankle_joint.scad": "915518186d3ca8ca",
   "ankle_linkage.scad": "e0c853f8d1ae751d",
   "ankle_stage.scad": "7ecac963c52983a6",
   "cf_spar.scad": "a4dd3531bd6b4be5",
-  "dock.scad": "e5e341e2fc6524e0",
+  "dock.scad": "d4c9875aa8febc07",
   "dxl_servos.scad": "ce28e085286cfc2a",
   "femur_knee.scad": "f3957b9122412869",
   "finger_joint.scad": "96681a6d3ab9b758",
   "forefoot.scad": "0d7814168939c4e3",
+  "head_shell.scad": "213004703c74184a",
   "hip_block.scad": "08535a35cf6defa3",
-  "joint_stops.scad": "937287f32bfb842c",
-  "joint_stops_data.scad": "b8b0c05a0fabe3fb",
+  "joint_stops.scad": "8a4549db2c5d96b5",
+  "joint_stops_data.scad": "eb6f902ede7a4783",
   "knee_assist.scad": "cc24b58636ac3442",
   "knee_block_ak45.scad": "23a58956d597228f",
   "knee_pad.scad": "e5aae2ff698ab9b4",
   "palm.scad": "8d39ec8aae305a9a",
-  "pelvis_bay.scad": "074ab921dae38c94",
+  "pelvis_bay.scad": "7116a3cd6c32ae45",
   "servo_cluster.scad": "788c58d8a1c727ca",
   "shoulder_block.scad": "66b27d96ab6216d5",
   "tendon_takeup.scad": "f57aae8dbbfe78b4",
   "thumb_opposition.scad": "f020e447ab0ec2f2",
   "toe_joint.scad": "d5cf9bae13349503",
-  "toe_tendon_spring.scad": "0a8085d7bd809943",
-  "torso_shell.scad": "5cab3351b16d08c5",
+  "toe_tendon_spring.scad": "01ef39324a031de5",
+  "torso_shell.scad": "6a355be7abd051e3",
   "unit1_master.scad": "436a0f280c91eb8e"
  },
  "parts": [
@@ -44,7 +45,7 @@
    "qty": 2,
    "per_size": {
     "S": {
-     "vol": 74.4349,
+     "vol": 74.4015,
      "bbox": [
       48.7,
       133.22,
@@ -52,7 +53,7 @@
      ]
     },
     "HD-S": {
-     "vol": 133.0905,
+     "vol": 133.0318,
      "bbox": [
       52.17,
       143.01,
@@ -60,7 +61,7 @@
      ]
     },
     "M": {
-     "vol": 102.3407,
+     "vol": 102.3019,
      "bbox": [
       49.02,
       149.49,
@@ -68,7 +69,7 @@
      ]
     },
     "HD-M": {
-     "vol": 177.3948,
+     "vol": 177.3286,
      "bbox": [
       53.7,
       159.52,
@@ -76,7 +77,7 @@
      ]
     },
     "L": {
-     "vol": 135.7328,
+     "vol": 135.6839,
      "bbox": [
       50.04,
       165.77,
@@ -84,7 +85,7 @@
      ]
     },
     "HD": {
-     "vol": 202.4695,
+     "vol": 202.3983,
      "bbox": [
       54.46,
       167.77,
@@ -99,7 +100,7 @@
    "qty": 2,
    "per_size": {
     "S": {
-     "vol": 35.335,
+     "vol": 35.2723,
      "bbox": [
       71.2,
       65.65,
@@ -107,7 +108,7 @@
      ]
     },
     "HD-S": {
-     "vol": 55.4796,
+     "vol": 55.4169,
      "bbox": [
       82.35,
       68.93,
@@ -115,7 +116,7 @@
      ]
     },
     "M": {
-     "vol": 46.2202,
+     "vol": 46.1574,
      "bbox": [
       78.65,
       68.56,
@@ -123,7 +124,7 @@
      ]
     },
     "HD-M": {
-     "vol": 68.9967,
+     "vol": 68.934,
      "bbox": [
       84.15,
       72.44,
@@ -131,7 +132,7 @@
      ]
     },
     "L": {
-     "vol": 55.9412,
+     "vol": 55.8784,
      "bbox": [
       79.85,
       71.47,
@@ -139,7 +140,7 @@
      ]
     },
     "HD": {
-     "vol": 77.5689,
+     "vol": 77.5062,
      "bbox": [
       85.05,
       75.06,
@@ -209,7 +210,7 @@
    "qty": 2,
    "per_size": {
     "S": {
-     "vol": 20.0082,
+     "vol": 19.8539,
      "bbox": [
       40.0,
       58.1,
@@ -217,7 +218,7 @@
      ]
     },
     "HD-S": {
-     "vol": 36.2677,
+     "vol": 36.0896,
      "bbox": [
       40.83,
       65.45,
@@ -225,7 +226,7 @@
      ]
     },
     "M": {
-     "vol": 25.2644,
+     "vol": 25.1044,
      "bbox": [
       41.65,
       59.9,
@@ -233,7 +234,7 @@
      ]
     },
     "HD-M": {
-     "vol": 45.5746,
+     "vol": 45.3884,
      "bbox": [
       42.48,
       68.15,
@@ -241,7 +242,7 @@
      ]
     },
     "L": {
-     "vol": 31.1987,
+     "vol": 31.0326,
      "bbox": [
       43.3,
       61.7,
@@ -249,7 +250,7 @@
      ]
     },
     "HD": {
-     "vol": 50.6856,
+     "vol": 50.4956,
      "bbox": [
       43.3,
       69.5,
@@ -539,7 +540,7 @@
    "qty": 2,
    "per_size": {
     "S": {
-     "vol": 8.3208,
+     "vol": 8.3122,
      "bbox": [
       51.0,
       51.0,
@@ -547,7 +548,7 @@
      ]
     },
     "HD-S": {
-     "vol": 11.5308,
+     "vol": 11.5223,
      "bbox": [
       51.0,
       51.0,
@@ -555,7 +556,7 @@
      ]
     },
     "M": {
-     "vol": 9.1456,
+     "vol": 9.1032,
      "bbox": [
       51.0,
       51.0,
@@ -563,7 +564,7 @@
      ]
     },
     "HD-M": {
-     "vol": 12.7257,
+     "vol": 12.7172,
      "bbox": [
       51.0,
       51.0,
@@ -571,7 +572,7 @@
      ]
     },
     "L": {
-     "vol": 9.962,
+     "vol": 9.9112,
      "bbox": [
       51.0,
       51.0,
@@ -1663,7 +1664,7 @@
      ]
     },
     "HD-M": {
-     "vol": 9.0467,
+     "vol": 8.9783,
      "bbox": [
       42.0,
       42.0,
@@ -1671,7 +1672,7 @@
      ]
     },
     "L": {
-     "vol": 7.0531,
+     "vol": 7.014,
      "bbox": [
       42.0,
       42.0,
@@ -1679,7 +1680,7 @@
      ]
     },
     "HD": {
-     "vol": 9.5164,
+     "vol": 9.3894,
      "bbox": [
       42.0,
       42.0,
@@ -2459,117 +2460,7 @@
    }
   },
   {
-   "name": "Toe spring line: tensioner",
-   "file": "toe_tendon_spring.scad",
-   "qty": 2,
-   "per_size": {
-    "S": {
-     "vol": 3.512,
-     "bbox": [
-      14.0,
-      12.0,
-      30.0
-     ]
-    },
-    "HD-S": {
-     "vol": 3.512,
-     "bbox": [
-      14.0,
-      12.0,
-      30.0
-     ]
-    },
-    "M": {
-     "vol": 3.512,
-     "bbox": [
-      14.0,
-      12.0,
-      30.0
-     ]
-    },
-    "HD-M": {
-     "vol": 3.512,
-     "bbox": [
-      14.0,
-      12.0,
-      30.0
-     ]
-    },
-    "L": {
-     "vol": 3.512,
-     "bbox": [
-      14.0,
-      12.0,
-      30.0
-     ]
-    },
-    "HD": {
-     "vol": 3.512,
-     "bbox": [
-      14.0,
-      12.0,
-      30.0
-     ]
-    }
-   }
-  },
-  {
-   "name": "Toe spring line: slider",
-   "file": "toe_tendon_spring.scad",
-   "qty": 2,
-   "per_size": {
-    "S": {
-     "vol": 0.29,
-     "bbox": [
-      8.0,
-      8.0,
-      6.0
-     ]
-    },
-    "HD-S": {
-     "vol": 0.29,
-     "bbox": [
-      8.0,
-      8.0,
-      6.0
-     ]
-    },
-    "M": {
-     "vol": 0.29,
-     "bbox": [
-      8.0,
-      8.0,
-      6.0
-     ]
-    },
-    "HD-M": {
-     "vol": 0.29,
-     "bbox": [
-      8.0,
-      8.0,
-      6.0
-     ]
-    },
-    "L": {
-     "vol": 0.29,
-     "bbox": [
-      8.0,
-      8.0,
-      6.0
-     ]
-    },
-    "HD": {
-     "vol": 0.29,
-     "bbox": [
-      8.0,
-      8.0,
-      6.0
-     ]
-    }
-   }
-  },
-  {
-   "name": "Toe spring line: anchor",
+   "name": "Toe spring line: forefoot anchor",
    "file": "toe_tendon_spring.scad",
    "qty": 2,
    "per_size": {
@@ -2679,55 +2570,165 @@
    }
   },
   {
+   "name": "Toe spring line: eyelet post (on cheek A, knee axis)",
+   "file": "toe_tendon_spring.scad",
+   "qty": 2,
+   "per_size": {
+    "S": {
+     "vol": 0.1575,
+     "bbox": [
+      8.0,
+      8.0,
+      4.25
+     ]
+    },
+    "HD-S": {
+     "vol": 0.2202,
+     "bbox": [
+      8.0,
+      8.0,
+      5.5
+     ]
+    },
+    "M": {
+     "vol": 0.2202,
+     "bbox": [
+      8.0,
+      8.0,
+      5.5
+     ]
+    },
+    "HD-M": {
+     "vol": 0.2202,
+     "bbox": [
+      8.0,
+      8.0,
+      5.5
+     ]
+    },
+    "L": {
+     "vol": 0.2202,
+     "bbox": [
+      8.0,
+      8.0,
+      5.5
+     ]
+    },
+    "HD": {
+     "vol": 0.2202,
+     "bbox": [
+      8.0,
+      8.0,
+      5.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "Toe spring line: thigh anchor (femur medial face, 2 x M3)",
+   "file": "toe_tendon_spring.scad",
+   "qty": 2,
+   "per_size": {
+    "S": {
+     "vol": 1.6906,
+     "bbox": [
+      12.95,
+      20.0,
+      16.0
+     ]
+    },
+    "HD-S": {
+     "vol": 1.653,
+     "bbox": [
+      12.48,
+      20.0,
+      16.0
+     ]
+    },
+    "M": {
+     "vol": 1.757,
+     "bbox": [
+      13.78,
+      20.0,
+      16.0
+     ]
+    },
+    "HD-M": {
+     "vol": 1.6026,
+     "bbox": [
+      11.85,
+      20.0,
+      16.0
+     ]
+    },
+    "L": {
+     "vol": 1.7234,
+     "bbox": [
+      13.36,
+      20.0,
+      16.0
+     ]
+    },
+    "HD": {
+     "vol": 1.5778,
+     "bbox": [
+      11.54,
+      20.0,
+      16.0
+     ]
+    }
+   }
+  },
+  {
    "name": "Dock: base plate",
    "file": "dock.scad",
    "qty": 1,
    "per_size": {
     "S": {
-     "vol": 355.8712,
+     "vol": 357.2349,
      "bbox": [
       170.45,
-      274.6,
+      275.6,
       8.0
      ]
     },
     "HD-S": {
-     "vol": 347.1738,
+     "vol": 343.1683,
      "bbox": [
       178.82,
-      256.53,
+      253.73,
       8.0
      ]
     },
     "M": {
-     "vol": 380.3835,
+     "vol": 373.8033,
      "bbox": [
       186.94,
-      268.45,
+      264.05,
       8.0
      ]
     },
     "HD-M": {
-     "vol": 376.3943,
+     "vol": 363.4263,
      "bbox": [
       195.3,
-      255.28,
+      246.98,
       8.0
      ]
     },
     "L": {
-     "vol": 401.6857,
+     "vol": 386.3701,
      "bbox": [
       203.66,
-      261.21,
+      251.81,
       8.0
      ]
     },
     "HD": {
-     "vol": 403.315,
+     "vol": 387.9994,
      "bbox": [
       203.66,
-      262.21,
+      252.81,
       8.0
      ]
     }
