@@ -1432,3 +1432,33 @@ On main in `7cfbcc0` (`bom/ankle_dorsi_stage.py`, `test/test_ankle_dorsi_stage.p
 **Needs Craig's OK:** nothing new; the stop angle waits for the tier job.
 
 **For the fabricator (not Craig's items):** nothing new.
+
+## 2026-12-10 1:42 AM PT: regen braking, charging dock on 6S, and the 536 cm³ bank cap (Jade; Craig's 1:21 AM PT job; JAD regen/dock)
+
+Nothing here changes an approved spec (sizes, 27.2 kg cap, AK45-10 knees on 6S, the pod, the joint-stop decisions, the stock STS3250 ankle). Docs `docs/REGEN_BRAKING.md` (generator `bom/regen_study.py`, test `test/test_regen.py`) and `docs/CHARGING_DOCK.md` (generator `bom/dock_study.py`, test `test/test_dock.py`); bench items B42 and B43.
+
+**Craig's decision (1:23 AM PT): the S reserve bank envelope is capped at 536 cm³, like M and HD-S** (cap on M and HD-S was Jade's call 1:21 AM PT). Effects, applied in `bom/mass_budget.py`, `bom/power_dist_study.py`, `bom/power_6s.py` and the SIZE_LADDER, SYSTEMS_SPEC, SPEC_SHEET and POWER_6S numbers:
+- **Pod depth:** S 100.0 mm (was 105.1 at 640 cm³), M 80.4 (was 85), HD-S 74.2 (was 78). **S is still 30.0 mm deeper than the 70 mm torso: the cap did not make the S pod flush.** The pack-free S pod would still be 88.9 mm deep; reaching 70 mm needs about 616 cm³ less pod demand.
+- **Craig's decision (1:40 AM PT): deepen the S torso shell by about 30 mm so the pod sits flush.** The flush fit comes from the torso deepening, not from the bank cap. The backlog job draws it. The dock contacts stay on the pod's rear face, reachable with the deeper torso (`docs/CHARGING_DOCK.md` section 1); `POD_X` for S in `cad/dock.scad` assumes the pod does not move.
+- **Mass delta (high end, against the 640 cm³ envelope):** S −19 g, M −23 g, HD-S −15 g. Published ranges: S 11.72–13.72 kg (headroom 13.48–15.48), M 12.80–14.96 (12.24–14.40), HD-S 13.09–15.25 (11.95–14.11); totals under the 27.2 kg cap everywhere. The torso deepening's mass is not in these numbers.
+- **Lowering window and hold (one 10S string of 350 F cells, 35 F, 536 cm³ bare):** S needs 24.8 F for the full lowering (1,363 J), the string covers it 1.41×, longest 90° hold 5.6 s against the 2 s spec; HD-S 1.25× and 4.2 s; M 1.28× and 4.4 s. If the 536 cm³ must also hold mounting and balancing (bare string 450–487 cm³, 29.4–31.8 F, ESTIMATE): S 1.19–1.28× and 3.6–4.5 s, HD-S 1.05–1.14× and 2.4–3.2 s, M 1.08–1.16× and 2.7–3.4 s, all above 2 s. The supercap part pick stays with the fabricator.
+- **Hip-extension hard-stop clearance, skin on:** unchanged by the cap (the pod grows backward only): S 16.9, HD-S 14.6, M 19.0, HD-M 18.0, L 21.1, HD 15.1 mm; the minimum stays 14.6 mm.
+
+**Jade's calls for Craig's review: regeneration**
+- Knee regeneration cannot reach the pack or the bank (D1 and Q2 are one-way, the converters are bucks). The earlier POWER_6S text "the pack absorbs it" is corrected. **Requirement: D1 stays reverse-blocking.**
+- Power per size (both knees): controlled lowering 4.3–4.9 W, fast crouch 13–15 W, walking weight acceptance 24–30 W, bound (7.0 N·m at the 157.5 rpm no-load speed) 231 W. The first two stay under the legs' idle sink (16.0 W) so the bus stays at 25.2 V; walking exceeds idle by 8–14 W; the bound exceeds it by 215 W and takes the bus from 25.2 V to the driver's 28 V in 0.35 ms (1 mF GUESS).
+- **Brake clamp on +LEG:** 26.3 V on, 26.0 V off, 2.7 Ω, response 50 µs, pulse at least 61 J; peak bus 26.3 V (walking), 26.7 V (bound). Parts TBD (fabricator). **Firmware speed limit on knee braking** (the firmware job's).
+- The PN Labs Protect module cannot be used on a knee (its ideal diode blocks regeneration and it cannot see hub regeneration).
+- **Ankle hubs:** the STS3250 12.0 V limit against the 11.956 V worst converter output leaves no regeneration margin: bench B42, then a firmware limit, bulk C or TVS.
+
+**Jade's calls for Craig's review: dock**
+- **Dock contacts move from the spine to the pod's rear face** (contact height 0.144 H above the hip axis, inside the pod face at all six sizes; the 90 mm head clears the pod's bottom edge by 16.1 mm at S, the tightest).
+- Charge limit 5 A: 1.0C on 6S1P (S, HD-S, M), 0.5C on 6S2P (HD-M, L, HD); the cell standard rate (5.0 A) is the P50B datasheet value. 4 + 4 contacts for faster 6S2P charging is an option, not applied.
+- Dock supply: 126 W out, about 140 W in; Mean Well LRS-150-24 stays (margin 1.11×); the old 84 W text was the 4S figure. SkyRC B6neo in LiPo "Charge" mode.
+- Contact layout 3 + 3 power + 2 sense (Craig-approved t327u) as two 16 × 12 power pads and two 10 × 12 sense pads; two tapered Ø5 guide pins and 9 mm pod sockets (the foot recesses alone give ±7 to ±12 mm at the pod face against ±4 mm pad tolerance); the dock base splits into two dowelled sections (255–275 mm deep against the 219 mm bed).
+- A 7th PN Labs Protect module on the charge path (trip 26.2 V, +$24.99) and a 7.5 A fuse in the dock cable, on top of the robot-side 7.5 A fuse.
+- BOM: dock PETG volumes re-rendered (S 882.81, M 959.25, L 1033.25, HD 1034.88, HD-S 900.46, HD-M 981.61 cm³); 7th Protect module; dowels +3 per base seam; clamp row and dock-cable fuse row TBD (unpriced; the robot-side charge fuse was already in the harness). Totals (pro-rata) S 11,372.78, M 11,416.79, L 11,714.24, HD 11,816.50, HD-S 11,433.14, HD-M 11,748.43.
+
+**Needs Craig:** nothing blocks. For his review: the contact move, the clamp, the 7th module, the guide pins and split base, the 4 + 4 option; still open from before: the unfused 2 AWG run in the S and M pods, the ankle hub regeneration margin (after B42).
+
+**For the fabricator (not Craig's items).** Clamp parts; the contact part and pad material; pod face contact plate and guide sockets; the skin's framed opening; 7th module mounting and trim; the dock cable fuse holder; dowels and PETG; the pod shell cost. Charge-complete criterion stays TBD.

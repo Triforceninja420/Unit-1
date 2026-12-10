@@ -51,7 +51,7 @@ flowchart LR
   SBC[Jetson SBC] <-->|"USB, VBUS cut"| CTRL
   BMS -. "isolated USB-UART" .-> SBC
   SBC -->|"I2S + 5V_AUX"| AMP[Amplifier + 2 chest drivers]
-  DOCK["Spine pogo contacts"] -->|"7.5 A fuse + ideal diode"| BB
+  DOCK["Pod rear-face pogo contacts"] -->|"7.5 A fuse + ideal diode"| BB
 ```
 
 Ground: one star at the pack negative (`docs/pinout.md`); every converter in the repo is non-isolated, so all returns, the logic ground and the USB ground are the same net (`-B` in the netlist). The only isolation barrier is inside the CAN transceiver (section 5).
@@ -73,7 +73,7 @@ The structure is the approved one (Craig, 2026-12-09 11:23 PM PT controlled stop
 - **Service disconnect (3 poles):** A opens the K1 coil loop, B opens the K3 coil loop (robot limp at once), C closes the bank discharge resistor (about 1.06 Ω, below 5 V in 60 s at 6S, `docs/POWER_6S.md` section 7). The switched bleeder (about 10.6 Ω) is on the same pole or a relay (fabricator).
 - **Bank placement:** load side of K1 (14.7), on +L through a **charge limiter** in series with the bank, bypassed by a diode for discharge (Jade's call for Craig's review). Without the limiter the 35 F string would pull an uncontrolled inrush through D1 at every power-up. With a 5 A limit (estimate), the 10S supercap option charges to 18.3 V in about 35 × 18.3 ÷ 5 = **128 s** after power-up; the real wait depends on the bank chemistry Craig has not picked yet. The firmware must not stand the robot before the bank is charged: that is folded into POWER_SENSE (section 6).
 - **Bank fuse:** **30 A on 6 AWG** between the bank and +L (Jade's call for Craig's review; replaces the 15 A). A bank-feed fuse must not open during an emergency lowering, so it is sized above the 18.5 A worst lifted-window bus current with margin for the MINI derating (30 A: 24 A allowed at 40 °C, 22 A at 60 °C, 20 A at 80 °C). The bank feed wire is 6 AWG (power-transmission ampacity 37 A ≥ 30 A; 10 AWG at 15 A was short). The bank-feed fuse requirement itself is settled as Jade's call (row 23 of the 12:35 AM PT review in `docs/DECISIONS.md`; `docs/RESERVE_BANK_ELECTRONICS.md` section 3). **Its interrupt rating must exceed the bank's prospective short-circuit current** (bank ESR TBD; the Littelfuse 297 interrupts 1 kA at 32 V), fabricator check.
-- **Charge path:** the 3 + 3 spine pogo contacts (Craig-approved t327u) feed +B through a 7.5 A fuse and an ideal diode, so the exposed contacts are dead when the robot is off the dock. Charging current then flows +B → F0 → K1 → pack, so a BMS charge fault (K1 open) stops it. 5 A is the 1C charge of the 5 Ah packs (`docs/POWER_6S.md` section 5); 3 contacts × 2 A = 6 A covers it (`docs/SYSTEMS_SPEC.md` section 1).
+- **Charge path:** the 3 + 3 pogo contacts (Craig-approved t327u; **moved from the spine to the pod's rear face, Jade's call for Craig's review, 2026-12-10**) feed +B through a 7.5 A fuse, a 7th PN Labs Protect module (over-voltage trip 26.2 V; the TinyBMS in contactor mode does not open the contactor on an over-voltage fault) and an ideal diode, so the exposed contacts are dead when the robot is off the dock. The dock cable carries its own 7.5 A fuse (`docs/CHARGING_DOCK.md`). Charging current then flows +B → F0 → K1 → pack, so a BMS charge fault (K1 open) stops it. 5 A is the 1C charge of the 5 Ah packs (`docs/POWER_6S.md` section 5); 3 contacts × 2 A = 6 A covers it (`docs/SYSTEMS_SPEC.md` section 1).
 
 ## 3. Wire gauges for 6S
 
