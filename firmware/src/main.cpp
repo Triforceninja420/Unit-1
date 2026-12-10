@@ -24,8 +24,9 @@ static float knee_cmd_deg = 0.0f;
 
 // Kill-switch and power-loss sense inputs to the knee lowering (knee_ak45_config.h; docs/pinout.md).
 // Fail-safe: HIGH = healthy; a LOW read (or a broken wire, internal pull-down) for SENSE_DEBOUNCE_LOOPS
-// consecutive loops is a trip. The BMS trip has no wire yet (BMS link optional, docs/pinout.md): a BMS
-// cut removes the pack, which the power sense sees.
+// consecutive loops is a trip. The BMS trip has no wire of its own (BMS link optional, docs/pinout.md): a BMS
+// trip opens the main contactor K1, so +B collapses and the kill sense (KILL_SENSE on +B) sees it, not the
+// power sense (pack side); docs/ELECTRONICS.md section 6.
 static uint8_t kill_low_loops = 0, power_low_loops = 0;
 static bool senseTrip(int pin, uint8_t &low_loops) {
     if (digitalRead(pin) == LOW) { if (low_loops < 255) low_loops++; }
@@ -118,6 +119,8 @@ void setup() {
     pinMode(EndoskeletonConfig::PIN_STATUS_LED, OUTPUT);
     pinMode(KneeAk45Config::PIN_KILL_SENSE, INPUT_PULLDOWN);
     pinMode(KneeAk45Config::PIN_POWER_SENSE, INPUT_PULLDOWN);
+    digitalWrite(KneeAk45Config::PIN_LEG_CUT, LOW);   // LOW = run; set the level before the pin becomes an output
+    pinMode(KneeAk45Config::PIN_LEG_CUT, OUTPUT);
     pinMode(EndoskeletonConfig::PIN_SERVO_ENABLE, OUTPUT);
     pinMode(EndoskeletonConfig::PIN_BUS_DIR, OUTPUT);
     digitalWrite(EndoskeletonConfig::PIN_BUS_DIR, LOW);
@@ -188,6 +191,8 @@ void loop() {
         }
     }
     knees.update(now, kin);
+    // Leg-branch cut: HIGH (latched state KNEE_CUT) opens the leg contactor K3; LOW = run (pull-down at the pin).
+    digitalWrite(KneeAk45Config::PIN_LEG_CUT, knees.cutRequested() ? HIGH : LOW);
 
     if (!servos_enabled || !ik_ok) {
         return;

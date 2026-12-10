@@ -136,6 +136,10 @@ namespace KneeAk45Config {
     //      fabricator. ----
     constexpr int      PIN_KILL_SENSE   = 15;   // main feed downstream of the hardware kill switch
     constexpr int      PIN_POWER_SENSE  = 21;   // battery bus present (pack side)
+    // Leg-branch cut output (docs/ELECTRONICS.md section 6; Jade's call for Craig's review): active HIGH, LOW = run, with an
+    // external 10 k pull-down so a reset or a dead MCU does not drop the legs. HIGH for 20 ms or more latches the leg
+    // contactor K3 open; main.cpp drives it HIGH while KneeAk45::cutRequested() (state KNEE_CUT, latched).
+    constexpr int      PIN_LEG_CUT      = 1;
     constexpr uint8_t  SENSE_DEBOUNCE_LOOPS = 3; // [none] 3 consecutive LOW reads (30 ms) = trip
 
     // ---- Battery current-limit shedding (Craig-decided 2026-12-09 11:00 PM PT; docs/SYSTEMS_SPEC.md
