@@ -1,4 +1,6 @@
-# SIZE_LADDER_PROPOSAL.md — two new HD-class sizes, HD-S and HD-M (PROPOSAL, no hardware file changed)
+# SIZE_LADDER_PROPOSAL.md — two new HD-class sizes, HD-S and HD-M (ADOPTED by Craig 2026-12-09 11:58 PM PT; originally a proposal)
+
+**Status: adopted.** Craig answered "Yes Small HD and Medium HD are official sizes" at 11:58 PM PT on 2026-12-09; HD-S and HD-M are now rows of `sim/variants.py`, `cad/unit1_master.scad`, `cad/dock.scad` and the BOM (`docs/BOM.md`), and the sentence below that says this document changes no file describes its state when written. Where a figure here differs from the regenerated BOM, `docs/BOM.md` and `docs/SPEC_SHEET.md` are authoritative.
 
 Written 2026-12-09, about 11:04 PM PT, against main at commit 935b810 (the sim as of its step 3/3, the BOM and mass budget with the two thumb-opposition servos), at Craig's request of 10:36 PM PT. **This document is a proposal.** It changes no file in `bom/`, `cad/`, `sim/`, `firmware/` or `test/`; integration (the variant tables, the BOM columns, the mass budget, the CAD master table and the tests) comes after Craig's review. Everything is an estimate from the repo's own models (`sim/variants.py`, `bom/mass_budget.py`, `bom/build_bom.py`, `cad/unit1_master.scad`, `cad/knee_assist.scad`, `sim/unit1_sim.py`, `docs/GAIT_GAP_PROPOSAL.md`, `sim/mujoco/`) unless a line says it came from a MuJoCo run. A value that could not be sourced is **TBD**. Craig designs and specifies and does not build Unit-1: procurement and physical sourcing are listed under **For the fabricator** (section 7.3), not as his questions.
 
@@ -9,7 +11,7 @@ Written 2026-12-09, about 11:04 PM PT, against main at commit 935b810 (the sim a
 | Size | Scale s | Height H | Skin-on mass, kg (low–high) | Headroom to 27.2 kg (high – low end) | Parts cost, pro-rata |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | S | 1.00 | 449 mm | 10.82–12.79 | 14.41–16.38 kg | $11,325.05 |
-| **HD-S** (with Craig's 6S1P pack, 11:43 PM PT; section 11.3) | 1.075 | 483 mm | 12.01–14.19 | 13.01–15.19 kg | $11,410.28 + pack build materials (TBD) |
+| **HD-S** (with Craig's 6S1P pack, 11:43 PM PT; section 11.3) | 1.075 | 483 mm | 12.01–14.19 | 13.01–15.19 kg | $11,409.71 (regenerated BOM, after the pod swap) + pack build materials (TBD) |
 | M | 1.15 | 516 mm | 11.82–14.00 | 13.20–15.38 kg | $11,369.95 |
 | **HD-M** | 1.225 | 550 mm | 13.60–16.06 | 11.14–13.60 kg | $11,725.71 |
 | L | 1.30 | 584 mm | 13.21–15.61 | 11.59–13.99 kg | $11,691.55 |

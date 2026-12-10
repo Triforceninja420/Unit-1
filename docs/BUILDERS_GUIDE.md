@@ -17,7 +17,7 @@ How the documents divide the work:
 
 ## 1. Before you order: choose a size
 
-Pick S, M, L or HD (Heavy-Duty) from the table in `docs/FAB_GUIDE.md` section 1 (S is the CAD and firmware default; the other sizes need their own stance target and scaled links, see the comment in `firmware/include/config.h`). Quantities in `docs/BOM.md` are given for all four sizes in one table. The knee is the MX-64AT at every size (section 9 below).
+Pick S, HD-S, M, HD-M, L or HD (Heavy-Duty; HD-S and HD-M adopted 2026-12-09 11:58 PM PT) from the table in `docs/FAB_GUIDE.md` section 1 (S is the CAD and firmware default; the other sizes need their own stance target and scaled links, see the comment in `firmware/include/config.h`). Quantities in `docs/BOM.md` are given for all six sizes in one table. The knee is the MX-64AT at every size (section 9 below).
 
 Three facts to know before spending anything:
 
