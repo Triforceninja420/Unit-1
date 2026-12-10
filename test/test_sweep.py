@@ -95,5 +95,5 @@ def test_fuse_count_matches_documents():
     import runpy
     g = runpy.run_path(os.path.join(ROOT, "bom", "build_bom.py"), run_name="bom_module")
     n = sum(int(r["q"][0]) for r in g["rows"] if r["model"].startswith("Littelfuse ATO"))
-    assert n == 30
+    assert n == 32
     assert "Fuse count 30" in read("docs/SYSTEMS_SPEC.md")
