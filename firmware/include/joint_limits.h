@@ -20,7 +20,7 @@ enum LimJoint : uint8_t {
 
 // {min, max} per size, LEFT side (generated from JOINT_STOPS.md section 3.4).
 static const float SOFT_DEG[LJ_COUNT][SIZE_COUNT][2] = {
-    {{-102.5f, 30.0f}, {-95.5f, 30.0f}, {-98.5f, 30.0f}, {-92.0f, 30.0f}, {-95.0f, 30.0f}, {-91.0f, 30.0f}},  // HIP_PITCH
+    {{-103.0f, 30.0f}, {-96.0f, 30.0f}, {-101.0f, 30.0f}, {-92.5f, 30.0f}, {-98.0f, 30.0f}, {-91.0f, 30.0f}},  // HIP_PITCH
     {{-30.0f, 45.0f}, {-30.0f, 45.0f}, {-30.0f, 45.0f}, {-30.0f, 45.0f}, {-30.0f, 45.0f}, {-30.0f, 45.0f}},  // HIP_ROLL
     {{-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}},  // HIP_YAW
     {{-40.0f, 180.0f}, {-40.0f, 180.0f}, {-40.0f, 180.0f}, {-40.0f, 180.0f}, {-40.0f, 180.0f}, {-40.0f, 180.0f}},  // SHOULDER_ROLL
@@ -30,7 +30,7 @@ static const float SOFT_DEG[LJ_COUNT][SIZE_COUNT][2] = {
     {{-80.0f, 80.0f}, {-80.0f, 80.0f}, {-80.0f, 80.0f}, {-80.0f, 80.0f}, {-80.0f, 80.0f}, {-80.0f, 80.0f}},  // FOREARM_ROLL
     {{-80.0f, 70.0f}, {-80.0f, 70.0f}, {-80.0f, 70.0f}, {-80.0f, 70.0f}, {-80.0f, 70.0f}, {-80.0f, 70.0f}},  // WRIST_FLEX
     {{-30.0f, 20.0f}, {-30.0f, 20.0f}, {-30.0f, 20.0f}, {-30.0f, 20.0f}, {-30.0f, 20.0f}, {-30.0f, 20.0f}},  // WRIST_DEV
-    {{-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-41.5f, 41.5f}, {-43.0f, 43.0f}, {-38.5f, 38.5f}},  // NECK_TILT
+    {{-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}},  // NECK_TILT
     {{-60.0f, 60.0f}, {-60.0f, 60.0f}, {-60.0f, 60.0f}, {-60.0f, 60.0f}, {-60.0f, 60.0f}, {-60.0f, 60.0f}},  // HEAD_YAW
 };
 
@@ -40,9 +40,9 @@ constexpr float HARD_STOP_BEYOND_SOFT_DEG = 5.0f;
 
 // Coupled limits, skin column of JOINT_STOPS.md section 3.2 (the conservative one; the bare value is smaller).
 // Hip adduction against the other (straight) leg: adduction is limited to this many degrees.
-static const float COUPLED_HIP_ADDUCTION_DEG[SIZE_COUNT] = {17.5f, 16.5f, 20.5f, 19.0f, 23.0f, 20.2f};
+static const float COUPLED_HIP_ADDUCTION_DEG[SIZE_COUNT] = {9.0f, 9.8f, 12.5f, 13.0f, 15.5f, 14.5f};
 // Shoulder minimum abduction to clear the torso / pelvis-bay side.
-static const float COUPLED_SHOULDER_MIN_ABDUCTION_DEG[SIZE_COUNT] = {23.5f, 32.25f, 21.0f, 29.0f, 19.0f, 27.75f};
+static const float COUPLED_SHOULDER_MIN_ABDUCTION_DEG[SIZE_COUNT] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
 
 // Joints whose right-side limits and commands are the negative of the left (JOINT_STOPS.md: "the right side mirrors
 // roll, yaw and deviation").
