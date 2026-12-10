@@ -8,6 +8,16 @@ table). Do the steps **in order**; each one has a pass condition, and a failed s
 How to read the references: **B##** is a bench test in `docs/BENCH_PROCEDURES.md` (measure, equipment, conditions, pass, record). The
 servo ID map is in `docs/pinout.md` ("Servo IDs and lines"); the joint limits are in `docs/JOINT_STOPS.md` (section 3.4).
 
+**What the firmware can and cannot do today (read this first).** The driver layer for this guide is written and host-tested but
+has never run on hardware, and `firmware/src/main.cpp` is still the V0.8 stand loop (all twelve leg IDs on the one STS bus with the
+fixed 2048-count centre of `degToCounts`; the Dynamixel and second STS lines are assigned in `docs/pinout.md` but not in that loop).
+So until the loop is moved onto the new layer (**TBD**, after B25 settles the ankle line), steps 4 to 9 are run with the bus
+tools named in them and a test sketch built on the driver headers: `firmware/include/dxl2.h` (Dynamixel Protocol 2.0 packets),
+`firmware/include/sts_bus.h` (Feetech STS frames), `firmware/include/servo_map.h` (the 73-ID map), `firmware/include/imu_mpu6050.h`
+(IMU), `firmware/include/joint_zero.h` (zeros, directions, mirroring), `firmware/include/joint_limits.h` and
+`firmware/include/arm_head.h` (soft limits, arm and head planner). Their host tests are `test/test_dxl2.py`,
+`test/test_sts_servo_map.py`, `test/test_imu.py`, `test/test_joint_zero.py`, `test/test_joint_limits.py` and `test/test_arm_head.py`.
+
 ## 0. Before anything is powered
 
 1. **Read `docs/SAFETY.md` first.** The robot has a main contactor, a hardware kill switch and a one-way manual service disconnect
@@ -75,16 +85,22 @@ toes, 23–52 the hands, 53 head yaw, 54–56 and 61–63 the shoulders (MX-64AT
    the line answers a Protocol 2.0 ping with its model number.
 3. **CAN, knees: B32 steps (a) and (b)** (60 Ω across CAN_H and CAN_L with both terminators, 0x29 feedback at 500 Hz). Do not
    enable the knees yet.
-4. **Scan.** Ping every ID on its line and compare with the table above: 12 on the Dynamixel line, 14 on STS A, 45 on STS B, 2 on CAN.
-   The scan sends no motion command.
+4. **Scan.** Ping every ID on its line and compare with the table above (`ServoMap::TABLE` in `firmware/include/servo_map.h` is that
+   table, checked row by row against `docs/pinout.md` by `test/test_sts_servo_map.py`): 12 on the Dynamixel line, 14 on STS A, 45 on
+   STS B, 2 on CAN. The scan sends no motion command: `Dxl2::buildPing` and `StsBus::buildPing` are the only frames used, and the
+   answers are checked with `Dxl2::parseStatus` (CRC-16) and `StsBus::parsePingAnswer` (checksum). The UART and direction-pin
+   adapter that moves these bytes (one class per line; GPIO 10 / 11 / 12 for Dynamixel, 17 / 16 / 18 for STS A, 4 / 6 / 7 for STS B)
+   is **TBD**: it is written at the first bring-up, with B16 and B17 as its timing checks.
 - **Pass:** all 73 IDs answer, none twice; the status packets have good checksums; STS A and B read their present position near
   the value the horn was left at.
 
 ## 5. IMU
 
 The IMU part is **not selected** (`docs/BOM.md` carries an Adafruit BNO085 as a STAND-IN). The V0.8 balance controller
-(`firmware/src/balance_controller.cpp`) talks to an MPU-6050-style part at I2C address 0x68 on GPIO 8 / 9 (`docs/pinout.md`). Scan the I2C bus, read WHO_AM_I (0x75, expect 0x68
-for an MPU-6050) and read the gravity vector with the robot hanging still: it must read about 1 g on the vertical axis and about 0
+(`firmware/src/balance_controller.cpp`) talks to an MPU-6050-style part at I2C address 0x68 on GPIO 8 / 9 (`docs/pinout.md`). The driver is `Mpu6050` in `firmware/include/imu_mpu6050.h` (behind the `ImuDriver` interface of `firmware/include/imu.h`; a
+`Bno08xUnselected` placeholder refuses to start, so nothing runs on an unwritten driver). It sets the same ranges as the V0.8
+controller (+-500 deg/s, +-4 g). The Arduino `Wire` adapter for its `I2cBus` is **TBD** (written at this step). Scan the I2C bus,
+read WHO_AM_I (0x75, expect 0x68 for an MPU-6050) and read the gravity vector with the robot hanging still: it must read about 1 g on the vertical axis and about 0
 g on the other two; rotate by hand and the gyro must follow. If you fit another part, record it and its mounting in
 `docs/BENCH_PROCEDURES.md` section 3; the driver for it is **TBD**.
 
@@ -106,30 +122,47 @@ hardware-error flag** (Dynamixel Hardware Error Status, STS status byte).
 
 ## 8. Leg zero calibration and left/right mirroring (each leg on a jig, foot off the floor)
 
+The zero table is `JointZero::Table` (`firmware/include/joint_zero.h`): one zero, one direction and one "captured" flag per servo ID,
+stored as a 300-byte blob with a CRC-16. Until a servo's zero is captured, every angle-to-count conversion for it **refuses**.
+Writing the blob to flash (NVS) and reading it back at boot is **TBD**; the blob format and its refusal of any corrupted copy are
+host-tested (`test/test_joint_zero.py`).
+
 1. **Mount the horns at their marked zero** (the zero pose: leg straight down, thigh vertical, shank in line, sole level and
    parallel to the pelvis, feet pointing forward). Do this with torque off.
 2. **Capture the zero counts** of the five non-knee leg joints per leg (hip yaw, hip roll, hip pitch, ankle pitch, ankle roll) by
-   reading the present position at the zero pose. Hold the pose with a jig, not by hand.
-3. **Direction and mirroring.** Pitch joints have the same sign on both sides; roll and yaw joints are mirror images: the same
-   command moves the right leg the opposite way in the world (`docs/JOINT_STOPS.md` section 3.4: "the right side mirrors roll, yaw
-   and deviation"). Check each joint by a small command (+5°) and confirm the direction on a protractor, then record the direction
-   sign. The ankle line in `solveLegIK` is a known finding (B25): check the sole is level at three targets before trusting it.
+   reading the present position at the zero pose (`Table::captureZero`). Hold the pose with a jig, not by hand. The knee has no
+   entry in this table (it is on CAN; its zero comes from B32). `Table::legCounts` converts all five joints of a leg or none.
+3. **Direction and mirroring.** A command is an angle in the left-side convention of `docs/JOINT_STOPS.md` section 3.4. Pitch joints
+   have the same sign on both sides; roll and yaw joints (and ankle roll) are mirror images: the same shared command is the
+   negative counts direction on the right (`JOINT_STOPS.md`: "the right side mirrors roll, yaw and deviation"). That is the
+   **default** of `Table::defaultDir()`, a design rule and not a measurement. Check each joint by a small command (+5°),
+   confirm the direction on a protractor, and override a wrong one with `Table::setDir()`. The ankle line in `solveLegIK` is a known finding (B25): check the sole is level at three targets before trusting it.
 4. **Range check.** The range around each zero must fit inside 0 to 4095 counts (one revolution, 4096 counts, for Dynamixel and STS
    alike) with the soft limits of `docs/JOINT_STOPS.md`; if the horn zero puts a limit past a count of 0 or 4095, re-mount the horn
    one spline tooth over and capture again.
 5. **B25** (pitch-chain sign and zero: is the stance foot flat?) and **B33 / B36** for the stops and the firmware soft limits.
-- **Pass:** B25 passes on both legs, the foot is flat at the stance, left and right joints mirror as above, and the saved zeros
-  survive a power cycle (the zeros are stored with a checksum; a bad checksum means "uncalibrated" and the legs refuse to move).
+- **Pass:** B25 passes on both legs, the foot is flat at the stance, left and right joints mirror as above, and (once the flash
+  storage exists, **TBD**) the saved zeros survive a power cycle: a blob with a bad CRC is refused and the table stays uncalibrated.
 
 ## 9. Arms and head
 
-Soft limits come from `docs/JOINT_STOPS.md` section 3.4 (degrees; the table is generated per size). Do **B33** (stop angles), **B34**
+Soft limits come from `docs/JOINT_STOPS.md` section 3.4 (degrees; the table is generated per size): `firmware/include/joint_limits.h`
+holds them (`test/test_joint_limits.py` fails if the doc block and the header ever differ), and `ArmHead::planMove` in
+`firmware/include/arm_head.h` clamps a goal to them, caps the speed in the approach zone, converts to counts through the zero table
+and refuses an uncalibrated servo, a joint with no soft-limit row (eyes, jaw, hands, toes: **TBD**) or a CAN knee. Do **B33** (stop angles), **B34**
 (stop impact), **B35** (clearance sweep with skin including the coupled poses) and **B36** (soft limits, the approach zone (speed at most 30 % of no-load
 in the last 10°) and the coupled limits). Coupled limits (hip adduction against the other leg, shoulder minimum
-abduction) are applied conservatively until B35 measures the pose dependence: The lip-sync jaw is an interface only: no part of it moves the jaw until the closed
-and open counts of servo ID 70 are measured (**TBD**, B-step to be added with the jaw design).
+abduction, skin column of section 3.2) are applied in **every** pose until B35 measures the pose dependence (Jade's call,
+conservative): as a result the planner will not command an arm to hang at shoulder roll 0 (it goes to the coupled minimum, 19.0 to
+32.25° of abduction depending on size). The speed in the 10° approach zone is 30 % of the servo's no-load speed as a fraction; the
+fraction-to-units conversion needs the no-load speeds, which are not in the repo (**TBD**), so `ArmHead::speedUnits` returns the
+slowest non-zero unit (a goal speed of 0 means maximum speed on both protocols). The lip-sync hook (`ArmHead::LipSyncHook`) is an
+interface only, with a null implementation: nothing moves the jaw until the closed and open counts of servo ID 70 are measured
+(**TBD**, B-step to be added with the jaw design).
 - **While a knee lowering is running** (kill switch, BMS trip, power loss, any fault) the arm payload lift is blocked by the
-  interlock of `docs/SYSTEMS_SPEC.md` 16.7. Verify that no arm payload lift starts during a lowering in B30.
+  interlock of `docs/SYSTEMS_SPEC.md` 16.7: the arm code passes every payload-lift request through
+  `ArmHead::payloadLiftRequest(knees.armLiftBlocked(), request)`, which calls the knee code's `gateArmLift`. Verify that no arm
+  payload lift starts during a lowering in B30.
 
 ## 10. First stand and the first walk
 
@@ -151,5 +184,7 @@ the build or the orders.
 
 ## TBD
 
-The IMU part and its driver; the jaw counts; the pose dependence of the coupled limits (B35); the per-size rest stance of the knees;
+The IMU part (the MPU-6050 driver is the working one; the BNO08x driver is a placeholder); the UART, direction-pin and `Wire` adapters
+for the buses and the IMU; moving `main.cpp` onto the zero table, the servo map and the soft limits; flash storage of the zero table;
+the definition of the zero pose of each joint (this guide proposes a straight leg with a level sole; B25 confirms it); the servo no-load speeds for the approach-zone cap; soft limits for the eyes, jaw, toes, hands and thumb opposition; the jaw counts; the pose dependence of the coupled limits (B35); the per-size rest stance of the knees;
 the knee calibration zeros and directions (B32); the horn zero of every joint (this guide, step 8).
