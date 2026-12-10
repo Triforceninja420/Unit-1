@@ -1,6 +1,6 @@
 # BUILDERS_GUIDE.md — building Unit-1 from the documents alone
 
-Written 2026-12-09. **Status: nobody has built Unit-1.** Nothing in this repository is a measured result; every number is a design value, a vendor figure or an estimate, and each is labeled where it matters. This guide is the order in which to use the other documents. It does not repeat them: where a procedure or table already exists elsewhere it links there.
+Written 2026-12-09. **Status: nobody has built Unit-1.** Nothing in this repository is a measured result; every number is a design value, a vendor figure or an estimate, and each is labeled where it matters. **Current design in one line (2026-12-10; where older text below disagrees, this wins):** six sizes (S, HD-S, M, HD-M, L, HD), mass cap 27.2 kg, one 6S pack (18.0–25.2 V), CubeMars AK45-10 knees on CAN straight from the pack (soft flexion limit 135°), stock Feetech STS3250 ankles, rear electronics pod (GV200 main contactor, a second series contactor, 2 × EV100AAANA group contactors, the custom mini-blade fuse PCB, the reserve bank of one 10S BCAP0350 string). Open items, sorted by who acts on them: `docs/OPEN_FLAGS.md`. This guide is the order in which to use the other documents. It does not repeat them: where a procedure or table already exists elsewhere it links there.
 
 How the documents divide the work:
 
@@ -31,7 +31,7 @@ Order in this sequence. Lead times are the vendor figures read on 2026-12-09 and
 
 | Order | Item | Why first | Source figure |
 | :--- | :--- | :--- | :--- |
-| 1 | Dynamixel MX-64AT × 6, XM540-W270-T × 2 (hip roll), XH540-W150-T × 2 (knees, Craig-approved 2026-12-09 10:17 PM PT), XM430-W350-T × 4 | Highest cost ($5,668.52 for these 14, `docs/BOM.md` section 1) and stock risk: all four are listed sold out at robotis.us and en.robotis.com is offline until 2026-12-14 (`docs/POLISH_NOTES.md` item 24) | ROBOTIS America lists MX-64AT $425.39 and XL430 $27.50 as **Sold out**; the ROBOTIS web shop (MX-64AT $369.90 and XL430 $23.90, snapshot) was in migration and returned HTTP 503, XL430 lead time 20–40 days shown earlier, MX-64AT out of stock; RobotShop listed the MX-64AT at $425.39 in stock (`docs/SCALE.md`) |
+| 1 | Dynamixel MX-64AT × 6, XM540-W270-T × 2 (hip roll), XM430-W350-T × 4; **knees: CubeMars AK45-10 V3.0 × 2** (Craig-approved 2026-12-09 11:37 PM PT; the XH540-W150-T × 2 of 10:17 PM PT is superseded) | Highest cost ($5,668.52 for the 14 with the earlier XH540 knees; $4,426.74 for the current 12 Dynamixel, derived, plus 2 × $155.90 AK45-10; `docs/BOM.md` section 1) and stock risk: all four are listed sold out at robotis.us and en.robotis.com is offline until 2026-12-14 (`docs/POLISH_NOTES.md` item 24) | ROBOTIS America lists MX-64AT $425.39 and XL430 $27.50 as **Sold out**; the ROBOTIS web shop (MX-64AT $369.90 and XL430 $23.90, snapshot) was in migration and returned HTTP 503, XL430 lead time 20–40 days shown earlier, MX-64AT out of stock; RobotShop listed the MX-64AT at $425.39 in stock (`docs/SCALE.md`) |
 | 2 | TDK-Lambda converters × 10 (stand-in) | Longest quoted lead time | 22 weeks (Newark) to 30 weeks (OnlineComponents, stock 0), `docs/POLISH_NOTES.md` item 12. Because each branch needs one, there is no parallel fallback: if you cannot get this part, choose a part that meets the requirement in `docs/BOM.md` section 3 before ordering anything else electrical |
 | 3 | Pololu D36V28F5 (logic converter stand-in) | Check stock when ordering (the earlier D24V50F5 backorder note was wrong) | `docs/BOM.md` section 7, `docs/POLISH_NOTES.md` item 19 |
 | 4 | Battery pack, BMS | Safety item; BMS is the Enepaq TinyBMS s516 150 A in contactor mode with the GV200 contactor as the disconnect and a Hall current sensor (Craig, 11:11 PM PT; EUR prices converted, ex-VAT; passive 150 mA balancing; the contactor coil driver and the ±2 % main-feed sensor are TBD parts), HD pack the Nexus 4S3P P50B; configure Li-ion 4S, 4.20 V charge cut, about 3.0 V discharge cut | `docs/BOM.md` section 7 |
@@ -110,11 +110,11 @@ Still on the bench supply with a current limit of 2 A. Install **one** converter
 | 6 V servo branch × 5 | 5.90 kΩ | 6.006 V computed | worst-case 6.25 V; servos are 4–7.4 V parts |
 | SBC branch × 1 | 1.82 kΩ | 11.985 V computed | worst-case 12.47 V; the dev-kit jack accepts 9–20 V |
 
-At each branch, repeat the reading with the supply at 12.5 V and at 16.8 V (the pack cutoff and full charge). **Stop if any 12 V branch reads above 12.0 V at any supply voltage**: the XL430 is rated 12.0 V maximum. Then set each 12 V branch's overvoltage cut-off by measurement to trip between 11.9 V and 12.0 V (the band is tight, `docs/POLISH_NOTES.md` item 13), by feeding the cut-off from the bench supply and raising the voltage slowly. Check the 5 V logic converter output (5 V) and the 3.3 V rail.
+At each branch, repeat the reading with the supply at ~~12.5 V and at 16.8 V~~ **18.0 V and at 25.2 V** (the 6S pack cutoff and full charge, `docs/POWER_6S.md`). **Stop if any 12 V branch reads above 12.0 V at any supply voltage**: the XL430 is rated 12.0 V maximum. Then set each 12 V branch's overvoltage cut-off by measurement to trip between 11.9 V and 12.0 V (the band is tight, `docs/POLISH_NOTES.md` item 13), by feeding the cut-off from the bench supply and raising the voltage slowly. Check the 5 V logic converter output (5 V) and the 3.3 V rail.
 
-The headroom of the 12 V branches at 12.5 V in and full branch load (15.7 A hip/knee with the XH540 knees, the largest 12 V bound) is **unverified** (`docs/POLISH_NOTES.md` item 12). If you have an electronic load, test one hip/knee branch at 12.5 V in, 15.7 A out, with a fuse and a thermal probe on the converter; otherwise leave this as an open item and record that it was not tested.
+The headroom of the 12 V branches at ~~12.5 V~~ **18.0 V** in and full branch load (~~15.7 A hip/knee with the XH540 knees~~; the knees now run from the pack, so the 15.7 A figure is a conservative upper bound for the hip branch) is **unverified** (`docs/POLISH_NOTES.md` item 12). If you have an electronic load, test one hip/knee branch at 12.5 V in, 15.7 A out, with a fuse and a thermal probe on the converter; otherwise leave this as an open item and record that it was not tested.
 
-Pass: every branch reads within its limit across 12.5–16.8 V in, the OVPs trip at 11.9–12.0 V, no converter above 60 °C after 10 minutes unloaded (the 60 °C figure is a builder's precaution, not a repo number).
+Pass: every branch reads within its limit across ~~12.5–16.8 V~~ **18.0–25.2 V** in, the OVPs trip at 11.9–12.0 V, no converter above 60 °C after 10 minutes unloaded (the 60 °C figure is a builder's precaution, not a repo number).
 
 ### Gate 3 — controller lines
 
@@ -128,7 +128,7 @@ Pass: every branch reads within its limit across 12.5–16.8 V in, the OVPs trip
 Power a single servo from the bench supply at the voltage for its class (never above 11.5 V for the 12 V class, 12.0 V being the XL430 limit; 6.0 V for the STS3032/3215). Connect only that servo to its adapter.
 
 - **Dynamixel MX-64AT (6):** flash each to **MX(2.0) firmware** with Dynamixel Wizard 2.0 so one Protocol 2.0 driver covers the chain (`docs/SYSTEMS_SPEC.md` section 10); then set ID and baud rate (1,000,000 bps, `docs/pinout.md`). Do **not** put two unflashed servos on the bus.
-- **Dynamixel XM540-W270-T (2, hip roll), XH540-W150-T (2, knees) and XM430-W350-T (4):** Protocol 2.0 natively; set ID and baud rate (1,000,000 bps, value 3 in its Baud Rate table).
+- **Dynamixel XM540-W270-T (2, hip roll) and XM430-W350-T (4)** (the knees are AK45-10 on CAN: bring them up with `docs/BRINGUP_GUIDE.md` and B32, not on the Dynamixel line)**:** Protocol 2.0 natively; set ID and baud rate (1,000,000 bps, value 3 in its Baud Rate table).
 - **Feetech STS3032 / STS3215 / STS3250:** new servos share one factory ID (check the servo datasheet), so connect one at a time and set its ID.
 - **ID plan:** all 71 IDs are assigned in `docs/pinout.md` (unique across both buses; 14 on the Dynamixel line, 14 on STS A, 43 on STS B). The assignment is a documentation-only proposal that no hardware has checked, and the V0.8 firmware does not use it yet (it sends the twelve leg IDs on one STS bus). Set each servo to the ID in that table and label it; if you change an ID, change the table.
 - Label each servo with its ID and bus.
@@ -175,6 +175,8 @@ Only after the bare frame passes gates 1–6 and the knee temperature log: cast 
 ## 9. Open decisions
 
 ### Knee: XH540-W150-T (2026-12-09); earlier XM540-W270-T, MX-64AT versus MX-106T
+
+**Superseded (Craig, 2026-12-09 11:37 PM PT): the knee is the CubeMars AK45-10 V3.0 on 6S, CAN IDs 4 and 10, soft flexion 0–135° (Craig kept 135° on 2026-12-10), stage-1 springs S 0.95, HD-S 0.95, M / HD-M / L / HD 1.15 N·m (Craig 12:47 AM PT). Current design: `docs/AK45_KNEE_BLOCK.md`, `docs/SYSTEMS_SPEC.md` section 16, `docs/KNEE_THERMAL.md`. The text below is the history.**
 
 Since 10:17 PM PT on 2026-12-09 (Craig-approved, `docs/GAIT_GAP_PROPOSAL.md`) the knee is the XH540-W150-T (7.1 N·m, 70 rpm, same body and 165 g as the XM540-W270-T it replaced, which was the knee from the 9:37 PM switch to then), with a re-sized spring assist (0.355 N·m; spring part TBD). Its CAD pocket is not fitted yet (`docs/POLISH_NOTES.md` item 23) and the sim has not been re-run with it. The rest of this subsection records the earlier MX-64AT decision.
 

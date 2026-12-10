@@ -7,7 +7,7 @@ Date: 2026-09-15 (updated 2026-12-09: extremities, toe drive, rails, aesthetic w
 ## 1. Core architecture
 
 - Heterogeneous modules: Frame / Plates / Voice (optional)
-- Servo rails: two (Craig-decided, t319u): 12 V class (Dynamixel MX-64 and XL430 on hips, shoulders and knees; ST-3215-C018 ankles, worst case ≤ 12.0 V) and regulated 6.0 V (STS3032 extremities and head, STS3215 elbows), from a 4S or larger LiPo. Each fused, all cut by the hardware E-stop. Logic 5 V / 3.3 V. Never mains in the pelvis
+- Servo rails: two (Craig-decided, t319u): 12 V class (~~Dynamixel MX-64 and XL430 on hips, shoulders and knees; ST-3215-C018 ankles~~ **current: Dynamixel MX-64AT, XM540-W270-T and XM430-W350-T on hips and shoulders; STS3250 ankles**, worst case ≤ 12.0 V) and regulated 6.0 V (STS3032 extremities and head, STS3215 elbows), from ~~a 4S or larger LiPo~~ **one 6S pack (18.0–25.2 V, `docs/POWER_6S.md`)**. **The knees are CubeMars AK45-10 actuators on CAN, fed straight from the 6S pack** (Craig 2026-12-09 11:37 PM PT; `docs/AK45_KNEE_BLOCK.md`). Each fused, all cut by the hardware E-stop. Logic 5 V / 3.3 V. Never mains in the pelvis
 - 4-state machine: Idle → Stand → Shuffle → Halt (+ Fault)
 - Safe-reserve: if pack voltage sags, gait freezes in a squat/lock, voice can stay
 - E-stop is a hardware kill switch on the battery main feed: it cuts all power, including servo enable. Not an app button (`SYSTEMS_SPEC.md` section 8)
