@@ -58,11 +58,11 @@ POD = [
 
 
 BATTERY_4S = {"S": (490, 490), "M": (490, 490), "L": (900, 900), "HD": (900, 900), "HD-S": (600, 600), "HD-M": (900, 900)}   # 4S packs: S, M Turnigy Rapid 5000 4S 490 g; L, HD and HD-M Nexus 4S3P P50B 900 g (L was the Panther 624 g while the cap was 15 kg); HD-S the 4S2P build of 8 x P50B, 600 g ESTIMATE (Craig 11:21 PM PT, superseded by the 6S1P of 11:43 PM PT: the 4S record of the 6S comparison, not a pack that is built)
-# 6S packs for the AK45-10 knees (Craig approved the knees 11:37 PM PT; packs per docs/POWER_6S.md section 2): S 6S1P build of 6 x Molicel P50B
-# (about 450 g, ESTIMATE; needs Craig's OK), M 6S2P build of 12 x P50B (about 900 g, ESTIMATE; needs Craig's OK), L and HD Nexus 6S2P P50B
+# 6S packs for the AK45-10 knees (Craig approved the knees 11:37 PM PT; packs per docs/POWER_6S.md section 2): S, HD-S and M 6S1P build of 6 x Molicel P50B
+# (about 450 g, ESTIMATE; HD-S Craig 11:43 PM PT; S and M need Craig's OK, S still does not fit; M is the conservative pick, the 6S2P build 900 g is the option). L and HD Nexus 6S2P P50B
 # (900 g, maker page; Jade's call for Craig's review). HD-S: 6S1P build of 6 x P50B, 450 g ESTIMATE (Craig 11:43 PM PT; it is also the HD-S entry of BATTERY_4S: no 4S pack exists at HD-S);
 # HD-M: Nexus 900 g as L and HD (Jade's call for Craig's review; the 4S3P is the BOM row, a 6S2P Nexus is the 6S job's call).
-BATTERY = {"S": (450, 450), "M": (900, 900), "L": (900, 900), "HD": (900, 900), "HD-S": (450, 450), "HD-M": (900, 900)}
+BATTERY = {"S": (450, 450), "M": (450, 450), "L": (900, 900), "HD": (900, 900), "HD-S": (450, 450), "HD-M": (900, 900)}
 # 6S knee feeds: the knees leave the 12 V hip/knee branches and get their own pack-voltage feed per leg, 10 AWG pair (5.26 mm2, out and
 # return) about 0.6 m per leg (ESTIMATE), scaled by s like the rest of the copper, insulation +34 % at the high end as in CU_INSUL_HIGH;
 # plus two 15 A ATO blade fuses in inline holders (GUESS 10-20 g each, parts TBD).
@@ -174,7 +174,7 @@ def ladder(name):
         ("6. + thumb opposition, 2 x STS3032 at 20 g (+40 g)", stage(name, thumb=True, bms_new=False, pod=False, six=False)),
         ("7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g ", stage(name, thumb=True, pod=False, six=False)),
         ("8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates", stage(name, thumb=True, six=False)),
-        ("9. 6S power system (AK45-10 knees; docs/POWER_6S.md): packs S and HD-S 6S1P 450 g, M 6S2P build 900 g, L, HD and HD-M Nexus 6S2P 900 g; knee feeds 10 AWG and two 15 A fuses = final (knee actuator mass not included: knee job)", stage(name, thumb=True)),
+        ("9. 6S power system (AK45-10 knees; docs/POWER_6S.md): packs S and HD-S 6S1P 450 g, M 6S1P 450 g (needs Craig's OK), L, HD and HD-M Nexus 6S2P 900 g; knee feeds 10 AWG and two 15 A fuses = final (knee actuator mass not included: knee job)", stage(name, thumb=True)),
     ]
 
 
