@@ -69,9 +69,9 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Rear pod mass in the model, g (budget POD rows + the GV200) | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 |
-| Pod centroid aft of the torso mid-depth, mm (0.5 x torso depth + 0.5 x pod depth) | 69.2 | 71.4 | 68.8 | 69.7 | 71.2 | 71.2 |
+| Pod centroid aft of the torso mid-depth, mm (0.5 x torso depth + 0.5 x pod depth, less the contents' forward layout shift: S 7.5 mm, Craig 3:27 AM PT) | 61.7 | 71.4 | 68.8 | 69.7 | 71.2 | 71.2 |
 | Pod centroid height above the hip axis, mm | -10.1 | 8.0 | 3.3 | 13.5 | 25.7 | 25.7 |
-| Whole-robot CoM shift aft from the pod alone, mm (high end) | 9.5 | 8.9 | 8.7 | 7.7 | 8.1 | 7.5 |
+| Whole-robot CoM shift aft from the pod alone, mm (high end) | 8.5 | 8.9 | 8.7 | 7.7 | 8.1 | 7.5 |
 | Thigh CoM toward the knee, mm (knee job, sim/ak45_knee.py) | +45.9 | +44.3 | +51.1 | +46.8 | +54.5 | +47.5 |
 | Shank CoM below the knee, mm: before -> after | 55.0 -> 51.6 | 59.1 -> 53.5 | 63.2 -> 58.0 | 67.4 -> 59.2 | 71.5 -> 64.2 | 71.5 -> 61.7 |
 
