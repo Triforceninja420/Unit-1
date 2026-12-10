@@ -1,7 +1,7 @@
 // Unit-1: pelvis electronics bay (Craig-approved t331u at S; 2026-12-09 10:40 PM PT at M). Units: mm.
 // Envelope study, not a finished part: the bay sits on the hip plane between the hip-yaw mounts, footprint
 // hip width 0.191 H x depth 70 s (same footprint as sim/variants.py pelvis() and bom/pelvis_packaging.py).
-// It holds the "core set" that fits: the pack (Turnigy Rapid on end at S and M, Nexus 4S3P flat at L and HD),
+// It holds the "core set" that fits: the pack (Nexus 6S2P on end at L and HD; at S and M the 6S1P pack is in the rear pod),
 // 12 TDK i6A4W converters on two vertical decks, 6 OVP modules, the MEGA fuse and holder, two bus bars and the
 // logic converter, plus (Craig, 2026-12-09 11:11 PM PT) the Enepaq TinyBMS s516 standing on edge in the free slot
 // beside the pack (95 x 65 x 9 mm; replaces the DALY BMS). The Gigavac contactor and the five Blue Sea 5028 blocks do
@@ -15,8 +15,10 @@
 // the 6S core sets of bom/pelvis_packaging.py core6() (S 106.0, M 106.0, L and HD 145.0 mm; the HD-S 123.1 and HD-M 145.0 mm rows live in
 // sim/joint_stops.py EXTRA_SIZES). At S and M the pack is NOT in the bay (it was the 4S Rapid on end, 136 mm); the pack's old
 // footprint is left empty so the converter decks and the TinyBMS do not move (the rule "contents are not moved"); the S and M bay is now set
-// by the TinyBMS (95 mm + 5 mm) plus the 6 mm floor. L and HD still DRAW the 4S Nexus flat (93 x 71 x 72), only the bay height follows the 6S2P
-// Nexus standing on end (139 mm): the 6S pack box at L and HD is not drawn (open, bom/pelvis_packaging.py PACKS_6S).
+// by the TinyBMS (95 mm + 5 mm) plus the 6 mm floor. L and HD now DRAW the 6S2P Nexus (4:05 AM PT, Jade's call, the pelvis-housing item): 139 x 48 x 72 mm
+// (maker page nexusbatterysystems.com/products/6s2p-p50b, bom/pelvis_packaging.py NEXUS_6S2P) standing on end, 72 mm across the bay width and 48 mm deep (the 72 mm depth cut into the approved hip relief at L),
+// against the -X wall, with the two converter decks beside it exactly as at S and M (they cannot sit on top: 5 + 139 + 2 + 22.9 mm is over the 145 mm bay).
+// The bay height is unchanged (145.0 mm); the TinyBMS slot is 9.3 mm wide at L and HD (spare 0.3 mm: tight, flagged in docs/PELVIS_HOUSING.md).
 // Hip relief (Craig 2026-12-10 12:15 AM PT, docs/DECISIONS.md joint-stop decisions): the front-bottom edge is cut back over
 // each thigh's strip for hip flexion (sim/joint_stops.py HIP_RELIEF, sized so the shell keeps its wall + 0.5 mm over every
 // content box; contents are not moved). The +Y end is the front (Jade's call). The two front floor bosses move back behind
@@ -38,18 +40,18 @@ wall = 2.0 * V[3];        // printed shell wall, resin (ESTIMATE; not stress-che
 torso_h = 0.288 * H;
 
 rapid = [44, 43.5, 136];  // on end (SYSTEMS_SPEC s5: 136 x 44 x 43.5)
-nexus = [93, 71, 72];     // flat (93 x 71 x 72)
-use_rapid = (variant == "S" || variant == "M");
-pk = use_rapid ? rapid : nexus;
+nexus = [72, 48, 139];    // Nexus 6S2P P50B 10 Ah on end: 72 across (X), 48 deep (Y), 139 high (Z); the 72 mm side lies across the bay so the 48 mm depth clears the hip relief (48 deep keeps 0.5 mm; 72 deep did not) (was the 4S3P flat, 93 x 71 x 72, until 4:05 AM PT)
+use_rapid = true;         // decks beside the pack at every drawn size (name kept: it is the layout S and M always had)
+pack_in_bay = (variant == "L" || variant == "HD");   // S, M: the 6S1P pack is in the rear pod; the Rapid footprint below only keeps the decks and the TinyBMS where they were
+pk = pack_in_bay ? nexus : rapid;
 tdk = [12.1, 33, 22.9];   // converter on edge (TDK 33 x 22.9 x 12.1)
 gap = 1;                  // between converter rows
 tiny = [9, 65, 95];       // Enepaq TinyBMS s516 on edge: 9 thick (X), 65 deep (Y), 95 high (Z), without the cooling plate
-// free slot beside the pack and converter decks (S, M: pack + two decks; L, HD: the Nexus alone)
+// free slot beside the pack and converter decks (the pack, or its empty footprint, plus two decks at every drawn size)
 slot_x0 = use_rapid ? 1 + pk[0] + 2 + 2 * tdk[0] + 2 : 1 + pk[0];   // from the -X wall
 slot_w  = W - slot_x0 - 1;
 
 assert(pk[0] <= W && pk[1] <= D, "pack does not fit the pelvis footprint");
-pack_in_bay = !use_rapid;   // S, M: the 6S1P pack is in the rear pod; the Rapid footprint below only keeps the decks and the TinyBMS where they were
 assert(!pack_in_bay || pk[2] + 5 <= bay_h, "pack taller than the bay");
 // converter decks must stay inside the bay
 assert(2 + 2 * tdk[1] + gap <= D, "converter rows exceed the bay depth");
@@ -58,7 +60,7 @@ assert(use_rapid ? (1 + pk[0] + 2 + 2 * tdk[0] + 2 <= W && 5 + 3 * (tdk[2] + 2) 
 assert(slot_w >= tiny[0], "TinyBMS does not fit the slot");
 assert(tiny[2] + 5 <= bay_h && tiny[1] + 2 <= D, "TinyBMS does not fit the bay height or depth");
 echo(str("PELVIS_BAY ", variant, " TinyBMS slot ", slot_w, " mm, spare ", slot_w - tiny[0], " mm"));
-echo(str("PELVIS_BAY ", variant, " inner ", W, " x ", D, " x ", bay_h, " mm; pack ", use_rapid ? "in the rear pod (6S1P)" : "Nexus flat (4S, drawn)",
+echo(str("PELVIS_BAY ", variant, " inner ", W, " x ", D, " x ", bay_h, " mm; pack ", pack_in_bay ? "Nexus 6S2P on end (drawn)" : "in the rear pod (6S1P)",
          "; torso height ", torso_h, (bay_h > torso_h ? " (bay taller than the torso: flagged)" : "")));
 
 // [name, relief along the floor cx, up the front face cz, strip width from the side wall's outer face] (outer shell, mm;
