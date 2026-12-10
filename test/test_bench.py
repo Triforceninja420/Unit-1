@@ -57,7 +57,7 @@ def test_bom_stand_in_fixes():
     md = read("docs/BOM.md")
     assert "Leadertec PRO RIGGER 110 lb" in md and "0.80 mm" in md
     csv = read("docs/BOM.csv")
-    assert "at least 136 A continuous" in csv and "DALY Smart Active Balance BMS 4S-8S 200 A" in md
+    assert "TinyBMS s516" in csv and "TinyBMS s516" in md and "DALY Smart Active Balance BMS 4S-8S 200 A" not in md.split("## 7.")[0]
     assert "LiTech" not in md and "brhfishing.com/?s=" not in md.split("## 7.")[0]
     cfg = read("firmware/include/config.h")
     assert "SHEATH_GAP_MM = 0.2f" in cfg      # the 0.80 mm line matches this constant unchanged
