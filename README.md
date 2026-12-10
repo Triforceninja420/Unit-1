@@ -15,7 +15,7 @@ Unit-1 is a design for a 450–600 mm, 71-servo articulated humanoid endoskeleto
 | See the whole design on one page | `docs/SPEC_SHEET.md` |
 | Build it | `docs/BUILDERS_GUIDE.md` (order of work, gates, what to buy), then `docs/FAB_GUIDE.md` (printing and assembly) |
 | Buy the parts | `docs/BOM.md` (`docs/BOM.csv`) |
-| Check the engineering | `docs/SYSTEMS_SPEC.md` (power, battery, brain, thermals, skin, dock), `docs/CURRENT_LIMIT_STUDY.md` (peak battery current per size and the firmware current-limit options; recommendation needs Craig's OK), `docs/SCALE.md` (sizes, masses, servos), `docs/SIM_RESULTS.md` |
+| Check the engineering | `docs/SYSTEMS_SPEC.md` (power, battery, brain, thermals, skin, dock), `docs/CURRENT_LIMIT_STUDY.md` (peak battery current per size; two-level limit approved by Craig), `docs/BMS_FIT_OPTIONS.md` (BMS fit options, proposal needing Craig's OK), `docs/SCALE.md` (sizes, masses, servos), `docs/SIM_RESULTS.md` |
 | See what is decided and what is open | `docs/DECISIONS.md`, `docs/LOCKS.md`, `docs/POLISH_NOTES.md` |
 | Wire it | `docs/pinout.md` (pins, servo IDs, power) |
 | Measure it (open items) | `docs/BENCH_PROCEDURES.md` (what to measure, pass values, where to record) |
