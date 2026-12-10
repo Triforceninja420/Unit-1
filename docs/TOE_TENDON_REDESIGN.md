@@ -144,12 +144,12 @@ The ankle job owns these parts. Nothing of theirs is edited here. What this desi
 | Toe sheaths | **Unchanged.** Same 10 tunnels, same free loop to the shin |
 | Spring and tensioner | **No home in the drawn shank.** At `docs/ANKLE_JOINT.md`'s geometry only 32.22–64.77 mm of shank is left between the fork plate and the knee axis, against about 81 mm needed (ESTIMATE). This is the same squeeze that keeps the five toe servos off the S shank. See section 9, item 1 |
 
-**Foot widening (Craig, 12:48 AM PT, all six sizes: the foot is widened to cover the roll servo's overhang).** The new foot outline has not landed in CAD yet. What the spring line needs from the wider foot:
-- The line leaves the heel base's rear stub on the roll axis and runs forward in a 1.4 mm sole channel on the roll-axis line to the forefoot anchor at the MTP line. Widening is lateral, so this centreline path can stay where it is.
+**Foot widening (Craig, 12:48 AM PT, all six sizes: the foot is widened to cover the roll servo's overhang).** Landed in ankle layout 2/n (e015960): a lateral wing on the heel base, foot width now 61.22–68.42 mm, lateral side only, so the roll axis and the toe block stay on the foot centreline and the medial gap between the feet is unchanged. What the spring line needs from the wider foot:
+- The line leaves the heel base's rear stub on the roll axis and runs forward in a 1.4 mm sole channel on the roll-axis line to the forefoot anchor at the MTP line. The widening is lateral only, so this centreline path stays where it is, and the 2.0 mm bore in the rear roll stub is unaffected.
 - Keep the anchor clear of any new sole edge or skin-mount feature, and keep the existing 10 toe-sheath tunnels where they are.
-- The lateral fallback for the idler (outboard of the fork's lateral arm) gets tighter if the foot grows outward there; the medial idler is unaffected by an outward widening but the gap to the other foot must still be checked.
+- The wing is as high as the sole block (the deck's top, 9 s + 2 mm), below the pitch axis and the idler. The lateral idler fallback (outboard of the fork's lateral arm) is on the side that now carries the roll servo overhang, so the medial idler stays the pick. The medial idler and the gap to the other foot are unaffected by the widening.
 
-The ankle drawing puts the pitch axis 64.50–71.95 mm above the ground, against 17.97–23.52 mm in the sim; that is its own Needs-OK item. The 12 mm arm does not depend on that height. The sim results here use the sim's ankle height.
+The ankle drawing puts the pitch axis 64.50–71.95 mm above the ground, against 17.97–23.52 mm in the sim; Craig finalized that layout at 12:48 AM PT (keep the leg height). The 12 mm arm does not depend on that height. The sim results here use the sim's ankle height.
 
 ## 6. Sim parameters and how the sim job applies them
 
