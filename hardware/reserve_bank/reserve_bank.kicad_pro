@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "filename": "reserve_bank.kicad_pro",
+    "version": 1
+  },
+  "text_variables": {
+    "COPPER": "4 oz outer layers",
+    "POSITIONS": "32 (15 input + 17 output)"
+  }
+}
