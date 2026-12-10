@@ -79,7 +79,7 @@ clevis_arm      = 1.6;                  // clevis side-arm thickness
 tongue_w        = finger_w - 2*(clevis_arm + part_clearance);   // 7.8
 
 tendon_dia      = 1.2;                  // channel for 0.5-0.8 mm braided line / PTFE liner
-tendon_col      = 1.6;                  // channel column offset from centerline (X)
+tendon_col      = 1.7;                  // channel column offset from centerline (X); was 1.6, which left 0.4 mm between adjacent channels, 1.7 leaves 0.5
 tendon_row      = 0.30;                 // channel row offset as a fraction of depth (Z), palmar / dorsal
 anchor_dia      = 1.0;                  // cross-hole to knot / crimp a line
 wire_tunnel_dia = 1.5;                  // neutral-axis conduit (fingertip sensor wiring)

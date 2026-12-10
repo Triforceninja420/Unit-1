@@ -135,7 +135,7 @@ Craig decided on 2026-12-09 (t310u): 7 joints per arm, stronger 12 V shoulder se
 
 #### Torque margins (estimates; margin = servo rated torque ÷ static torque)
 
-Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.20 g/cm³, palm 20 g (guess), arm held horizontal. Arm ≈ 322 g: upper arm with elbow servo 104 g, forearm structure + roll servo 69 g, wrist servos 40 g, hand 53 g, sheaths 51 g (30 × 0.33 m × 5.2 g/m; PTFE 2.2 g/cm³, a general value), lines 5 g. Shoulder roll and yaw servos (2 × 74.5 g) are carried by the pitch servo at an assumed 3 cm.
+Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.20 g/cm³, palm 20 g (guess; the drawn palm is 23 g and the hand 56 g against the 53 g assumed, a change under 1 % of shoulder torque, not recomputed), arm held horizontal. Arm ≈ 322 g: upper arm with elbow servo 104 g, forearm structure + roll servo 69 g, wrist servos 40 g, hand 53 g, sheaths 51 g (30 × 0.33 m × 5.2 g/m; PTFE 2.2 g/cm³, a general value), lines 5 g. Shoulder roll and yaw servos (2 × 74.5 g) are carried by the pitch servo at an assumed 3 cm.
 
 | Joint | Static torque | Servo | Rated | Margin |
 | :--- | :--- | :--- | :--- | :--- |
@@ -194,7 +194,9 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 | Tibia × 2, upper arm × 2, forearm × 2 | assumed equal to the femur (no CAD yet) | 292 g |
 | Toes, 2 feet | 3.75 cm³ per foot, `cad/toe_joint.scad` STL × 1.20 g/cm³ | 9 g |
 | Fingers + thumbs, 2 hands | 27.26 cm³ per hand (4 × 4.57 + 8.98), `cad/finger_joint.scad` STL × 1.20 g/cm³ | 65 g |
-| Undrawn structure: pelvis, torso, shoulder and hip brackets, feet, palms | guess: 4–8 femur equivalents | 195–390 g |
+| Palms × 2 | 19.13 cm³ each, `cad/palm.scad` STL × 1.20 g/cm³ | 46 g |
+| Forefeet × 2 | 10.78 cm³ each, `cad/forefoot.scad` STL × 1.20 g/cm³ | 26 g |
+| Undrawn structure: pelvis, torso, shoulder and hip brackets, heels and ankles | guess: 4–8 femur equivalents (195–390 g) minus the 72 g of palms and forefeet now drawn | 123–318 g |
 | Torso servo pack: bracket, 30 spools, tendon anchors | guess | 100–200 g |
 | Bowden sheaths | 60 sheaths × 0.33 m × 5.2 g/m (PTFE 1 × 2 mm, 2.2 g/cm³ general value) | 103 g |
 | Tendon lines, pins, fasteners | guess | 60–110 g |
@@ -234,6 +236,27 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 - Minimum gap between adjacent parts through the sweep: 0.5 mm, the minimum clearance Formlabs recommends between printed parts ([Formlabs Form 3 design specifications](https://formlabs.com/eu/support/Design-specifications-for-3D-models-form-3/)).
 - Per-joint range-of-motion limits are named CAD parameters (Phase 2: `cad/toe_joint.scad`, `cad/finger_joint.scad`). Values and sources are in the table below.
 - The skin is designed around a frame that already passes this; the skin never fixes a frame clash.
+
+### Palm and forefoot (F, 2026-12-09)
+
+`cad/palm.scad` and `cad/forefoot.scad` are the mounting blocks for the finger stacks and the toes. Both are parametric, render headless with `openscad --hardwarnings`, print flat, and use the hollow 13 RW pin (2.41 / 1.80 mm) and the same radiused-edge, neutral-axis-tunnel conventions as the joints.
+
+| | Palm | Forefoot |
+| :--- | :--- | :--- |
+| Bounding box (X × Y × Z) | 66 × 41 × 12 mm (palm block 51 × 41 × 10; thumb block 14 × 32 × 12 beside it) | 48 × 34.5 × 9 mm |
+| Volume (rendered) | 19.13 cm³ (23 g at 1.20 g/cm³) | 10.78 cm³ (13 g) |
+| Mounts | 4 finger MCP clevises (slot 8.8 mm, arms 1.6 mm, pitch 13 mm) and the thumb CMC clevis (slot 10.8 mm) | big toe slot 11 mm and 4 lesser-toe slots 7 mm, 6 arms 1.5 mm, toe centres at x = 7, 17.5, 26, 34.5, 43 mm |
+| Axle | one 51 mm tube through the four MCP clevises; one 14 mm tube for the thumb | one 48 mm tube through all six arms and five toes |
+| Sheath seats (Ø2.1 mm for the 2 mm OD sheath) | 30: 6 per digit (3 columns × 2 rows at 3.2 mm pitch), 6 mm deep, at the wrist face | 10: 2 per toe, 6 mm deep, at the heel face |
+| Line channels (Ø1.2) | seat to finger channel columns (x offsets −1.7, 0, +1.7 mm, rows at 0.2 and 0.8 of depth), slanted about 4° for the fingers and about 6° for the thumb | seat to toe channel rows (z = 1.8, 7.2 mm), under 1° |
+| Wire tunnel | Ø1.5 mm per digit, wrist face to slot, continues into the finger tunnel through the pin cross-hole | same, one per toe |
+| Assumed lengths | wrist face to MCP axis 36 mm; wrist face to CMC axis 26 mm | heel face to MTP axis 30 mm |
+
+- **Interference check (CGAL intersection, run once, not in CI).** Palm with the proximal phalanx from `finger_joint.scad` at 0°, 45° and ±95° of rotation about the MCP axis (the sign convention of the flex direction was not checked, so both signs were run at 95°): empty intersection. Forefoot with the big toe (0°, 75° and −50°, i.e. ROM + 5°) and a lesser toe (±45°): empty. A control with the part shifted 1 mm sideways gave a non-empty intersection, so the test can detect overlap.
+- **Consistency.** `test/test_cad_consistency.py` checks the constants repeated across palm, forefoot, finger and toe files, and that all four use the same pin stock. CAD asserts check the seat-to-tunnel, seat-to-face, seat-to-seat and pin-bore-to-channel gaps against the 0.5 mm part clearance.
+- **Ankle coupling.** The toe sheaths end in the forefoot and the sheath is continuous through the ankle. A sheath fixed at both ends does not change the line length when it bends, to first order, so the ankle does not move the toes in this design. Friction and the bend limit of the sheath are Phase 3 items.
+- **Not drawn:** the wrist joint and forearm interface (the palm's wrist face is flat), the ankle and heel interface, opposition of the thumb (the CMC axis is parallel to the finger axes, V1 locked DoF), and any cable clamp for the sheaths (the seats rely on the printed bore; add a set screw or glue if a bench pull test shows slip).
+- **Line-channel spacing.** Adjacent line channels in the finger were 0.4 mm apart (columns 1.6 mm, channel Ø1.2 mm). `tendon_col` in `finger_joint.scad` is now 1.7 mm (0.5 mm wall, the part-clearance value, a print-wall assumption). Finger volume is unchanged to 0.01 cm³.
 
 ### Hollow pivot pins and wire path (2026-12-09)
 
