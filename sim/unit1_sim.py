@@ -346,8 +346,8 @@ LEG_BELOW_HIP_ROLL = 0.135 + 0.057 + 0.135 + SHANK_ASSY   # hip pitch MX-64 + fe
 COM_OFFSET_CM = 1.0    # ASSUMPTION: CoM held within 10 mm of the ankle / hip axis by the PD trim (sagittal and lateral)
 HIP_HALF_SPACING_CM = 5.0   # ASSUMPTION: hip joints 100 mm apart (human hip width 0.191 H is 86-115 mm)
 STANCE_FLEX_OLD = 2 * math.degrees(math.acos(200.56 / (2 * 110.0)))   # old stance target (-15, -200) mm: 48.5 deg
-STANCE_X, STANCE_Y = 15.0, 212.0       # mm, firmware/include/config.h (Craig-approved t331u: straighter stance)
-STANCE_FLEX = 2 * math.degrees(math.acos(math.hypot(STANCE_X, STANCE_Y) / (2 * 110.0)))   # 29.97 deg at S
+STANCE_X, STANCE_Y = 15.0, 214.3       # mm, firmware/include/config.h (straighter stance, Craig 2026-12-09 10:40 PM PT; was 212.0, t331u)
+STANCE_FLEX = 2 * math.degrees(math.acos(math.hypot(STANCE_X, STANCE_Y) / (2 * 110.0)))   # 25.0 deg at S (was 29.97)
 STANCE_CAP_DEG = 30.0  # Craig t331u: stance flexion at or below this, or below the continuous-hold limit if lower
 KG_CM_TO_N_MM = 98.0665
 

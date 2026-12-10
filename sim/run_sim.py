@@ -35,7 +35,7 @@ def report():
       "and the stated assumptions. Nothing here is a measurement. Base size: 110 mm links, H 450–600 mm.\n")
     w(f"Skin-on total mass used for the leg checks (Craig-decided, t320u): **{lo:.2f}–{hi:.2f} kg** (the limit was 15 kg and is now 27.2 kg since 2026-12-09 10:22 PM PT; the 15 kg row below is a stress case that was not re-run at 27.2 kg).\n")
     w("Assumptions: CoM held within 10 mm of the ankle and hip axes by the PD trim; hip joints 100 mm apart; "
-      f"knee at the stance IK target (-15, -212) mm = flexion {S.STANCE_FLEX:.2f}° (Craig-approved t331u; was (-15, -200) mm = {S.STANCE_FLEX_OLD:.1f}°); "
+      f"knee at the stance IK target (-{S.STANCE_X:g}, -{S.STANCE_Y:g}) mm = flexion {S.STANCE_FLEX:.2f}° (straighter stance, Craig 2026-12-09 10:40 PM PT; t331u had (-15, -212) mm = 29.95°, before that (-15, -200) mm = {S.STANCE_FLEX_OLD:.1f}°); "
       "continuous torque = ROBOTIS America's 20 %-of-stall estimate (Dynamixel) or Feetech rated torque; "
       "hold duty by the RMS-torque rule, duty ≤ (continuous / hold)²; converter efficiency 90 %; SBC 15 W.\n")
 

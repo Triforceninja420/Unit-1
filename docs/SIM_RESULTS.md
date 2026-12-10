@@ -4,20 +4,20 @@ Planar estimates from the CAD constants (`cad/*.scad`), the mass budget (`sim/bu
 
 Skin-on total mass used for the leg checks (Craig-decided, t320u): **7.25–8.95 kg** (the limit was 15 kg and is now 27.2 kg since 2026-12-09 10:22 PM PT; the 15 kg row below is a stress case that was not re-run at 27.2 kg).
 
-Assumptions: CoM held within 10 mm of the ankle and hip axes by the PD trim; hip joints 100 mm apart; knee at the stance IK target (-15, -212) mm = flexion 29.95° (Craig-approved t331u; was (-15, -200) mm = 48.5°); continuous torque = ROBOTIS America's 20 %-of-stall estimate (Dynamixel) or Feetech rated torque; hold duty by the RMS-torque rule, duty ≤ (continuous / hold)²; converter efficiency 90 %; SBC 15 W.
+Assumptions: CoM held within 10 mm of the ankle and hip axes by the PD trim; hip joints 100 mm apart; knee at the stance IK target (-15, -214.3) mm = flexion 24.91° (straighter stance, Craig 2026-12-09 10:40 PM PT; t331u had (-15, -212) mm = 29.95°, before that (-15, -200) mm = 48.5°); continuous torque = ROBOTIS America's 20 %-of-stall estimate (Dynamixel) or Feetech rated torque; hold duty by the RMS-torque rule, duty ≤ (continuous / hold)²; converter efficiency 90 %; SBC 15 W.
 
 ## 1. Knee (MX-64AT): straighter stance, passive spring assist, continuous thermal duty
 
-**Passive spring assist (design element, Craig-approved t331u; `cad/knee_assist.scad`):** extension spring in series with a cord over a drum of radius 8.8 mm on the knee pin (constant moment arm; no over-center). Sized to carry 25 % of the continuous rating at the stance flexion: 3.06 kg·cm = 34.1 N at the cord; assumed spring rate 0.2 N/mm, preload 33.2 N at a straight knee; torque 2.98 kg·cm at 0°, 3.35 kg·cm at 135° (37.3 N, spring stretch 20.7 mm). It also loads the servo in flexed holds by that amount (flagged for review).
+**Passive spring assist (design element, Craig-approved t331u; `cad/knee_assist.scad`):** extension spring in series with a cord over a drum of radius 8.8 mm on the knee pin (constant moment arm; no over-center). Sized to carry 25 % of the continuous rating at the stance flexion: 3.06 kg·cm = 34.1 N at the cord; assumed spring rate 0.2 N/mm, preload 33.3 N at a straight knee; torque 2.99 kg·cm at 0°, 3.36 kg·cm at 135° (37.5 N, spring stretch 20.7 mm). It also loads the servo in flexed holds by that amount (flagged for review).
 
 | Total mass | Stance | Flexion | Free-body torque (kg·cm) | Spring assist | Servo torque (kg·cm) | Margin vs stall 61.2 | vs continuous 12.2 | Allowed hold duty | Hold current | XL430 vs stall (no spring) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 7.25 kg | two legs | 29.9° | 9.9 | 3.06 | 6.8 | 9.00× | 1.80× | 100.0 % | 0.46 A | 1.55× |
-| 7.25 kg | one leg | 29.9° | 20.2 | 3.06 | 17.1 | 3.58× | 0.72× | 51.2 % | 1.15 A | 0.76× |
-| 8.95 kg | two legs | 29.9° | 12.3 | 3.06 | 9.2 | 6.65× | 1.33× | 100.0 % | 0.62 A | 1.25× |
-| 8.95 kg | one leg | 29.9° | 25.0 | 3.06 | 21.9 | 2.79× | 0.56× | 31.2 % | 1.47 A | 0.61× |
-| 15.00 kg | two legs | 29.9° | 20.9 | 3.06 | 17.8 | 3.44× | 0.69× | 47.3 % | 1.19 A | 0.73× |
-| 15.00 kg | one leg | 29.9° | 42.2 | 3.06 | 39.1 | 1.56× | 0.31× | 9.8 % | 2.62 A | 0.36× |
+| 7.25 kg | two legs | 24.9° | 8.2 | 3.06 | 5.2 | 11.84× | 2.37× | 100.0 % | 0.35 A | 1.86× |
+| 7.25 kg | one leg | 24.9° | 16.8 | 3.06 | 13.8 | 4.44× | 0.89× | 79.0 % | 0.92 A | 0.91× |
+| 8.95 kg | two legs | 24.9° | 10.2 | 3.06 | 7.2 | 8.52× | 1.71× | 100.0 % | 0.48 A | 1.49× |
+| 8.95 kg | one leg | 24.9° | 20.9 | 3.06 | 17.8 | 3.44× | 0.69× | 47.3 % | 1.19 A | 0.73× |
+| 15.00 kg | two legs | 24.9° | 17.4 | 3.06 | 14.4 | 4.26× | 0.85× | 72.7 % | 0.96 A | 0.88× |
+| 15.00 kg | one leg | 24.9° | 35.2 | 3.06 | 32.1 | 1.90× | 0.38× | 14.5 % | 2.15 A | 0.43× |
 
 Before the fix (old stance 48.5°, no spring), at the same masses, for comparison:
 
@@ -28,8 +28,8 @@ Before the fix (old stance 48.5°, no spring), at the same masses, for compariso
 | 8.95 kg | two legs | 19.5 | 3.14× | 0.63× | 39.4 % |
 | 8.95 kg | one leg | 39.7 | 1.54× | 0.31× | 9.5 % |
 
-- **Thermal duty result: PASS for a continuous two-leg stand at the new stance.** Servo hold is 1.33–1.80× of the continuous figure (≥ 1× means the hold can run indefinitely by the RMS rule). Without the spring the margin is 1.00–1.24×. This is an open-air rating; skin-on is worse by an unquantified amount (flagged).
-- **One leg, within stall: PASS** (2.79–3.58× against the 1.5× criterion; 2.45–3.03× without the spring). One leg is not a continuous hold (0.56–0.72× of continuous, duty 31–51 %).
+- **Thermal duty result: PASS for a continuous two-leg stand at the new stance.** Servo hold is 1.71–2.37× of the continuous figure (≥ 1× means the hold can run indefinitely by the RMS rule). Without the spring the margin is 1.20–1.49×. This is an open-air rating; skin-on is worse by an unquantified amount (flagged).
+- **One leg, within stall: PASS** (3.44–4.44× against the 1.5× criterion; 2.93–3.64× without the spring). One leg is not a continuous hold (0.69–0.89× of continuous, duty 47–79 %).
 - The straighter stance is the fix that works; the spring is margin. The knee flexion for a continuous hold without the spring is 29.8° (high mass) / 37.4° (low mass) at the base size.
 - The commit-C model under-counts the knee torque; the corrected free-body model is used throughout.
 
@@ -59,10 +59,10 @@ Before the fix (old stance 48.5°, no spring), at the same masses, for compariso
 
 | Total mass | Torso heat (W) | Limb heat (W) | Battery draw (W) | PCM 129 g lasts | PCM 429 g lasts | PCM needed for 30 min | Runtime on 72 Wh (90 % usable) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 7.25 kg | 39.9 | 29.6 | 69.5 | 11.3 min | 37.6 min | 342 g | 55.9 min |
-| 8.95 kg | 42.3 | 37.1 | 79.4 | 10.7 min | 35.5 min | 362 g | 49.0 min |
+| 7.25 kg | 39.6 | 27.0 | 66.6 | 11.4 min | 37.9 min | 340 g | 58.4 min |
+| 8.95 kg | 41.9 | 33.9 | 75.8 | 10.8 min | 35.8 min | 359 g | 51.3 min |
 
-- **PCM result:** 129 g lasts 10.7–11.3 min (FAIL for a 20–30 min scene); 429 g lasts 35.5–37.6 min (PASS). **Craig-approved (t331u):** PCM brick fixed at 429 g (≥ 362 g needed); the mass budget carries 429 g at both ends.
+- **PCM result:** 129 g lasts 10.8–11.4 min (FAIL for a 20–30 min scene); 429 g lasts 35.8–37.9 min (PASS). **Craig-approved (t331u):** PCM brick fixed at 429 g (≥ 359 g needed); the mass budget carries 429 g at both ends.
 - Torso heat = SBC, converter loss, standby of the shoulder and hip Dynamixels, hip pitch holds, hand-pack idle. Limb heat (knee and ankle holds) stays in the limbs under the skin; no skin thermal conductivity is sourced, so limb temperature is not computed (**TBD**).
 - The PCM melt window (34.5–38.5 °C) is below the 41 °C skin cap.
 
