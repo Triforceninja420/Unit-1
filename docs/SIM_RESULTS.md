@@ -2,7 +2,7 @@
 
 Planar estimates from the CAD constants (`cad/*.scad`), the mass budget (`sim/budget.py`, mirrors `SYSTEMS_SPEC.md` section 12) and the stated assumptions. Nothing here is a measurement. Base size: 110 mm links, H 450–600 mm.
 
-Skin-on total mass used for the leg checks (Craig-decided, t320u): **7.25–8.95 kg** (limit 15 kg, a stress case below).
+Skin-on total mass used for the leg checks (Craig-decided, t320u): **7.25–8.95 kg** (the limit was 15 kg and is now 27.2 kg since 2026-12-09 10:22 PM PT; the 15 kg row below is a stress case that was not re-run at 27.2 kg).
 
 Assumptions: CoM held within 10 mm of the ankle and hip axes by the PD trim; hip joints 100 mm apart; knee at the stance IK target (-15, -212) mm = flexion 29.95° (Craig-approved t331u; was (-15, -200) mm = 48.5°); continuous torque = ROBOTIS America's 20 %-of-stall estimate (Dynamixel) or Feetech rated torque; hold duty by the RMS-torque rule, duty ≤ (continuous / hold)²; converter efficiency 90 %; SBC 15 W.
 
