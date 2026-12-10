@@ -23,11 +23,33 @@ Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**. The first block is wh
 | STS_B_TX | 4 | n/a | Out | Second STS branch (`Serial2`), 1 Mbps. Assigned, not yet in firmware |
 | STS_B_RX | 6 | n/a | In | As above |
 | STS_B_DIR | 7 | n/a | Out | As above. HIGH = TX |
-| DXL_TX | 10 | n/a | Out | Dynamixel TTL line (UART0 remapped from GPIO 43/44: `docs/SYSTEMS_SPEC.md` section 14 item o moves the console to native USB, which needs a firmware build change; today `Serial` is UART0). Baud rate is set at bring-up (`docs/BUILDERS_GUIDE.md` gate 4). Assigned, not yet in firmware |
+| DXL_TX | 10 | n/a | Out | Dynamixel TTL line (UART0 remapped from GPIO 43/44: `docs/SYSTEMS_SPEC.md` section 14 item o moves the console to native USB, which needs a firmware build change; today `Serial` is UART0). Baud rate 1,000,000 (see Protocol locks). Assigned, not yet in firmware |
 | DXL_RX | 11 | n/a | In | As above |
 | DXL_DIR | 12 | n/a | Out | Half-duplex buffer direction, HIGH = TX. The buffer part is not selected |
 
 Pins deliberately not used (Espressif ESP32-S3-DevKitC-1 user guide, header block, [v1.1](https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)): GPIO 0, 3, 45, 46 (strapping), 19, 20 (USB), 43, 44 (UART0 default pins), 35, 36, 37 (internal flash/PSRAM link on octal-PSRAM modules such as the N8R8 stand-in), and 38 / 48 (the on-board RGB LED, depending on board revision). Free for the still-undecided SBC link or a camera: GPIO 1, 13, 14, 15, 21, 39, 40, 41, 42, 47. The **classic ESP32 alt** column reads n/a for the new rows because no classic-ESP32 build is planned.
+
+## Pin verification (2026-12-09)
+
+Checked against the Espressif ESP32-S3-DevKitC-1 v1.1 user guide (header block J1 and J3, [link](https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)) and the ESP32-S3 Series Datasheet v2.2 (section 2.3.4 GPIO restrictions, Table 2-1 Pin Overview, Table 3-1 strapping pins). The datasheet puts GPIO 0, 3, 45, 46 on strapping duty (priority 3), GPIO 19 and 20 on USB Serial/JTAG, GPIO 39–42 on JTAG, GPIO 43 and 44 on UART0, GPIO 33–37 on the 8-line flash/PSRAM interface and GPIO 26–32 on the in-package flash and PSRAM. The N8R8 module is the BOM stand-in (octal PSRAM), so GPIO 35, 36 and 37 are not available; the guide says so for octal modules.
+
+| Function | GPIO | Header and position | Names in the guide | Restricted by the datasheet? | State at reset (Table 2-1) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| STS A TX | 17 | J1 pin 10 | U1TXD, ADC2_CH6 | No | No pull, input enable on after reset |
+| STS A RX | 16 | J1 pin 9 | U0CTS, XTAL_32K_N | No (this is the XTAL_32K_N pin; the user guide's component list shows no 32 kHz crystal) | No pull, input disabled |
+| STS A DIR | 18 | J1 pin 11 | U1RXD, CLK_OUT3 | No | No pull, input enable on after reset |
+| I2C SDA | 8 | J1 pin 12 | SUBSPICS1 | No | No pull |
+| I2C SCL | 9 | J1 pin 15 | FSPIHD | No | No pull |
+| SERVO_ENABLE | 5 | J1 pin 5 | TOUCH5 | No | No pull, input disabled |
+| STATUS_LED | 2 | J3 pin 5 | TOUCH2 | No | No pull, input enable on |
+| STS B TX | 4 | J1 pin 4 | TOUCH4 | No | No pull, input disabled |
+| STS B RX | 6 | J1 pin 6 | TOUCH6 | No | No pull, input disabled |
+| STS B DIR | 7 | J1 pin 7 | TOUCH7 | No | No pull, input disabled |
+| DXL TX | 10 | J1 pin 16 | FSPICS0 | No | No pull |
+| DXL RX | 11 | J1 pin 17 | FSPID | No | No pull |
+| DXL DIR | 12 | J1 pin 18 | FSPICLK | No | No pull |
+
+Result: all 13 pins are on the headers, none is a strapping, USB, JTAG, UART0, flash or PSRAM pin, and no two functions share a pin. The pins that need a defined level while the chip resets float (the datasheet lists no pull on them), so **fit an external 10 kΩ pull-down to ground on SERVO_ENABLE (GPIO 5) and on the three direction pins (GPIO 18, 7, 12)**; that holds the servo rail disabled and every bus buffer in receive until firmware starts. Each pull-down is a requirement of this document; it is not yet in the BOM, which carries no resistors for it (`docs/BOM.md` section 4 lists the unpriced parts). The remaining checks need a real board: `docs/BENCH_PROCEDURES.md` B18.
 
 V0.8 firmware is TX-only on the servo bus. DIR is driven TX before each packet. It also sends all twelve leg IDs on the one STS bus (`Serial1`); with Dynamixel hips and knees that routing must be rewritten, which has not been done (the firmware is unchanged).
 
@@ -64,7 +86,7 @@ IDs are unique across all 71 servos, so a mislabeled servo cannot alias another 
 
 Totals: Dynamixel line 14 (IDs 1–4, 7–10, 54–56, 61–63: 10 MX-64AT + 4 XL430); STS A 14 and STS B 43 (57 Feetech servos). The STS split is the one recommended in `docs/SCALE.md` (channel and wiring budget): A is legs and toes (4 ankles + 10 toes, 106 bytes = 1.1 ms per SYNC WRITE at 1 Mbps), B is arms, hands, head and face (43 servos, 309 bytes = 3.1 ms; estimates). A uses the pins `config.h` already defines, so the V0.8 bus stays as the leg bus. The Dynamixel line carries only data; its power is the 12 V branches.
 
-Protocol locks: STS lines use Feetech / Waveshare STS-style writes to goal position register 0x2A, 4096 counts / rev, center 2048. Dynamixel line: Protocol 2.0 for every servo (the MX-64AT is flashed to MX(2.0) firmware, Craig-approved; the XL430 is Protocol 2.0 natively). The Dynamixel baud rate is not yet chosen: set at gate 4 (`docs/BUILDERS_GUIDE.md`).
+Protocol locks: STS lines use Feetech / Waveshare STS-style writes to goal position register 0x2A, 4096 counts / rev, center 2048. Dynamixel line: Protocol 2.0 for every servo (the MX-64AT is flashed to MX(2.0) firmware, Craig-approved; the XL430 is Protocol 2.0 natively). Baud rate on the Dynamixel line: **1,000,000 bps** (Jade's call, `docs/DECISIONS.md`, for review), the same rate as the STS buses; it is value 3 in the XL430 Baud Rate (8) table (ROBOTIS e-Manual), and the same index must be confirmed for the MX(2.0) firmware at gate 4. The XL430 and MX-64AT data line is 5 V logic (ROBOTIS e-Manual XL430-W250 specification: "TTL Multidrop Bus (5V Logic)").
 
 ## Head eyes
 

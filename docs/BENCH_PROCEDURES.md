@@ -1,0 +1,198 @@
+# BENCH_PROCEDURES.md — measurements that close the open items in POLISH_NOTES
+
+Written 2026-12-09. **Status: nobody has run any of these procedures.** Every "expected" value is a design value, a vendor figure or an estimate from this repository, labeled by source. Nothing here is a measured result until a row in section 3 is filled in.
+
+Each procedure lists what to measure, the equipment, the conditions, the pass value and where that value comes from, and where the result is recorded. **Source tags:** `[doc]` the value is quoted from a document named in the line; `[derived]` it is computed from numbers in this repository (the computation is shown); `[none]` the repository has no source for the value, so the value given is a proposal for Craig to confirm. No procedure fixes a design value: a failed pass value is a finding for `docs/DECISIONS.md`, not a reason to edit a lock.
+
+Run the safety gates of `docs/BUILDERS_GUIDE.md` section 7 first (gate 1, the E-stop test, before anything that powers a servo). Use a current-limited bench supply for every power-up.
+
+## 1. Which item each procedure closes
+
+| POLISH_NOTES item | Bench procedure | Section 2 |
+| :--- | :--- | :--- |
+| 1 knee after the fix | B1 knee hold torque and temperature; B2 spring assist rate and preload | B1, B2 |
+| 2 S hips, stacked block | B3 printed block width, and a desk check of the 0.191 H source | B3 |
+| 3 tendon loop errors | B4 tendon length error against joint angle | B4 |
+| 4 hip roll and ankle short-duty holds | B5 single-leg hold time | B5 |
+| 5 S torso fill | B6 torso fill with real parts | B6 |
+| 7 knee pin load basis | B7 knee pin proof load | B7 |
+| 8 MX-64 hole pattern | B8 caliper measurement of the servo | B8 |
+| 11 other weak points (mass guesses), 17 harness copper | B9 weigh-in | B9 |
+| 12 converter headroom and lead time | B10 converter output across input voltage and load; B14 live vendor data | B10, B14 |
+| 13 12 V setpoint and OVP trip | B11 setpoint and overvoltage cut-off trip | B11 |
+| 14 fuse ratings, 18 battery-side current | B12 branch stall current and main-fuse sum; B14 live vendor data | B12, B14 |
+| 15 SBC supply | B13 SBC input current | B13 |
+| 19 logic converter | B15 5 V rail; B14 stock check | B15, B14 |
+| 20 tendon line against SHEATH_GAP_MM | B4 (gap check step) | B4 |
+| 22 ID plan and controller lines | B16 STS bus timing; B17 Dynamixel line timing, buffer and baud; B18 pins on a real board | B16, B17, B18 |
+
+Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 (requirement), 20 (BOM line), 21 (BMS stand-in). Item 10 (TBD parts) is a list of parts nobody has selected; it is closed by purchasing decisions, not measurements (`docs/BOM.md` section 4 has the requirement for each).
+
+## 2. Procedures
+
+### B1. Knee hold torque and temperature (item 1)
+
+- **Measure:** MX-64AT temperature and current while holding the knee at the S stance with the hold torque the sim predicts.
+- **Equipment:** one MX-64AT on a printed S femur with the knee clevis (`cad/femur_knee.scad`) and a rigid tibia stub; a torque arm of known length with a load cell (accuracy 0.5 % of full scale or better, full scale at least 100 N); bench supply at 11.5 V with a current meter; K-type thermocouple taped to the servo case; Dynamixel Wizard 2.0 or the control table (Present Temperature).
+- **Conditions:** 11.5 V; knee flexion 29.95° (S stance, `docs/SIM_RESULTS.md` section 1); hold torque 6.8 kg·cm, then 9.2 kg·cm (the two-leg base range at 7.25–8.95 kg), 30 minutes each, spring assist off, then on (B2). Room temperature recorded.
+- **Pass:** the servo holds the arm at both torques for 30 minutes; thermocouple temperature at most 70 °C `[none]` (ROBOTIS lists -5 to +80 °C operating temperature for the MX-64, docs.robotis.com MX-64 page; the 10 °C margin is proposed here; the XL430 is lower, -5 to +72 °C, e-Manual XL430-W250). Compare the measured hold current with the sim's hold current column (`docs/SIM_RESULTS.md` section 1); the two-leg continuous margin to confirm is 1.33–1.80× `[doc]`.
+- **Record:** section 3 row B1; then edit `docs/POLISH_NOTES.md` item 1 and, if the result differs from the sim, add a row to `docs/DECISIONS.md`.
+
+### B2. Knee spring assist rate and preload (item 1, points b and g)
+
+- **Measure:** force against extension of the spring and cord, and the assist torque at the drum.
+- **Equipment:** the spring part once chosen (TBD, `docs/BOM.md` section 4); a force gauge with 0.1 N resolution; a ruler or caliper (0.1 mm); the printed drum and anchor (`cad/knee_assist.scad`).
+- **Conditions:** spring installed in the anchor, cord over the drum, tibia stub clamped; take force at five extensions from the installed length to 135° of knee flexion.
+- **Pass:** spring rate 0.2 N/mm and preload 33.2 N at a straight knee at S `[doc]` (`docs/SIM_RESULTS.md` section 1); a tolerance of ±10 % is proposed `[none]`. Assist torque at the stance flexion 3.06 kg·cm (`docs/SPEC_SHEET.md`) within the same ±10 %.
+- **Record:** section 3 row B2; then `docs/POLISH_NOTES.md` item 1 and `docs/BOM.md` (spring row, section 4).
+
+### B3. S hip stacked-block width (item 2)
+
+- **Measure:** the width of two printed stacked hip blocks side by side at the S hip spacing, and the human hip-width ratio the check is based on.
+- **Equipment:** printed `cad/hip_block.scad` ×2; digital caliper (0.02 mm); the book Winter, *Biomechanics and Motor Control of Human Movement*, 4th ed., Fig. 4.1.
+- **Conditions:** blocks printed at S scale in the repository resin or any SLA resin; measure after post-cure.
+- **Pass:** measured overall width 94.4 mm ± 0.5 mm `[derived]` (2 × 47.2 mm, `docs/SYSTEMS_SPEC.md` section 14 item k); the width is then compared with the hip width at S, 0.191 H = 85.8 mm `[doc]`. The 0.191 H value appears in two reproductions of Winter's figure found on 2026-12-09, but their text did not show which body width carries it; confirm in the book that 0.191 H is the hip width. The expected result is the documented 8.6 mm excess, which is a design finding to take to Craig, not a pass.
+- **Record:** section 3 row B3; then `docs/POLISH_NOTES.md` item 2.
+
+### B4. Tendon length error against joint angle, and the sheath-gap check (items 3 and 20)
+
+- **Measure:** the tendon displacement at the spool end against the commanded joint angle for the printed finger and toe joints, and the gap between line and sheath.
+- **Equipment:** printed `cad/finger_joint.scad` and `cad/palm.scad` (and `cad/toe_joint.scad`, `cad/forefoot.scad`), the 0.80 mm line and 1.0 mm bore PTFE sheath of `docs/BOM.md`, the take-up carrier (`cad/tendon_takeup.scad`), a dial indicator or linear encoder (0.01 mm), a protractor or an angle encoder, a drill-bit or pin gauge set for the sheath bore.
+- **Conditions:** sheath bent through the elbow and wrist angles used in `docs/SIM_RESULTS.md` section 5; take readings every 10° over the joint range; line tension 2.0 N (the preload in `docs/POLISH_NOTES.md` item 3).
+- **Pass:** line-length error at most 0.5 mm per joint `[doc]` (`docs/SIM_RESULTS.md`, the tendon-loop criterion); the sim predicts 2.13–14.06 mm before the take-up spring, so the passing result is a take-up spring that brings every loop under 0.5 mm. Sheath gap: a 1.0 mm gauge pin passes the sheath bore and the line is 0.80 mm ± 0.02 mm (measure the coil) so the gap is 0.2 mm, the value `SHEATH_GAP_MM = 0.2` assumes `[doc]` (`firmware/include/config.h`).
+- **Record:** section 3 row B4; then `docs/POLISH_NOTES.md` items 3 and 20, and `firmware/NOTES.md` if the compensation constant has to change.
+
+### B5. Single-leg hold time at hip roll and ankle (item 4)
+
+- **Measure:** how long a servo holds the single-leg load before its temperature reaches the limit.
+- **Equipment:** one MX-64AT (hip roll) and one ST-3215-C018 (ankle) on a torque arm with a load cell as in B1; thermocouples; stopwatch.
+- **Conditions:** hip roll 29.8–38.3 kg·cm and ankle (pitch) at the base-size single-leg torque `[doc]` (`docs/SIM_RESULTS.md` section 2); each held until the case reaches 70 °C or 5 minutes, whichever comes first.
+- **Pass:** hold time at least the duty the sim allows: hip roll 16.9–10.2 % duty `[doc]`; the minimum single-leg hold time a walk needs is not stated in the repository `[none]`, so record the time to 70 °C and give it to Craig.
+- **Record:** section 3 row B5; then `docs/POLISH_NOTES.md` item 4 and the `docs/SIM_RESULTS.md` flags.
+
+### B6. S torso fill with real parts (item 5)
+
+- **Measure:** the volume the real parts occupy in a printed torso mock-up at S.
+- **Equipment:** printed S torso shell to the internal dimensions in `docs/SCALE.md` (the torso is not drawn, so the shell is built from the stated 1,053 cm³ gross volume); the real hand packs, PCM brick, SBC dev kit, speakers and fan; water-fill or caliper volume.
+- **Conditions:** parts laid out with cable bend radius allowed; battery and converters in the pelvis as in `docs/SYSTEMS_SPEC.md` section 14 item i.
+- **Pass:** total part volume fits inside 1,053 cm³ gross `[doc]`; the sim estimate to confirm is 1,158–1,208 cm³ (110–115 %), so a fit is a better result than the paper figure.
+- **Record:** section 3 row B6; then `docs/POLISH_NOTES.md` item 5 and `docs/SCALE.md` torso section.
+
+### B7. Knee pin proof load (item 7)
+
+- **Measure:** permanent deflection of the 5/16 in × 0.065 in 304 tube knee pin under the design load.
+- **Equipment:** a pin from the BOM, a three-point bend fixture on the 27 mm span (`docs/SCALE.md`), a dial indicator (0.01 mm), a load cell or calibrated weights.
+- **Conditions:** load 263 N (3 × 8.95 kg) applied and released ten times.
+- **Pass:** no permanent deflection above 0.05 mm `[none]`; the predicted stress is 75 MPa against 234 MPa yield `[doc]` (`docs/SYSTEMS_SPEC.md` section 14 item m). Then increase the load until permanent set appears and record that load; for the S pin it should be at least 3.1× 263 N `[derived]` (234 MPa yield ÷ 75 MPa; the least factor among the sizes is 2.04×, L, `docs/POLISH_NOTES.md` item 7).
+- **Record:** section 3 row B7; then `docs/POLISH_NOTES.md` item 7.
+
+### B8. MX-64AT mounting pattern (item 8)
+
+- **Measure:** the screw-hole positions and thread size on the servo case.
+- **Equipment:** a real MX-64AT, digital caliper (0.02 mm), M2.5 and M3 thread gauges or screws.
+- **Conditions:** none beyond a clean servo. The ROBOTIS drawing download (`http://en.robotis.com/service/download.php?no=139`) returned HTTP 500 on 2026-12-09, so the drawing could not be read; if it opens in a browser, use it and still check one servo.
+- **Pass:** every hole position within 0.1 mm of the drawing `[none]` (no tolerance is published in the repository); the pockets in `cad/dxl_servos.scad` then get the screw positions.
+- **Record:** section 3 row B8; then `docs/POLISH_NOTES.md` item 8 and `cad/dxl_servos.scad` header.
+
+### B9. Weigh-in (items 11 and 17)
+
+- **Measure:** the mass of every line of the mass budget and of the harness.
+- **Equipment:** a scale with 0.1 g resolution for parts and 1 g for assemblies.
+- **Conditions:** weigh each part as built: springs, take-up carriers, converters, fuses, kill switch or contactor, BMS, harness with insulation and with all return conductors.
+- **Pass:** each line inside the low–high range of `docs/SYSTEMS_SPEC.md` section 12 `[doc]`; the harness against 818 g (one conductor) and 1,636 g (with returns, estimate) `[derived]`; total inside 7.25–8.95 kg, and below 15 kg `[doc]`. Item 17 sensitivity already computed from the sim: if the total were 0.818 kg higher (9.77 kg at the high end, base size), the one-leg knee stall margin is 2.52× (≥ 1.5× holds), the two-leg knee continuous margin 1.18× (≥ 1× holds), the ankle one-leg continuous margin 1.03×, and the one-leg hip roll stall margin falls to 1.44×, below the 1.5× criterion `[derived]` from `sim/unit1_sim.py`.
+- **Record:** section 3 row B9; then `docs/SYSTEMS_SPEC.md` section 12 table and `docs/POLISH_NOTES.md` items 11 and 17.
+
+### B10. Converter output across input voltage and load (item 12)
+
+- **Measure:** converter output voltage at the pack cutoff and at full charge, at no load and at branch load.
+- **Equipment:** adjustable bench supply 0–20 V with a current limit above the branch current; electronic load or a resistor bank for the branch current; 4.5-digit multimeter; oscilloscope for ripple.
+- **Conditions:** one converter at a time, trimmed per `docs/BOM.md` (1.95 kΩ for 11.5 V); input at 12.5 V, 14.4 V and 16.8 V; load at 0 A and at the branch bound (19.1 A legs, 9.6 A arms) `[doc]` (`docs/SYSTEMS_SPEC.md` section 11); 5 minutes at load, converter case temperature recorded. The same sweep for the 6 V and 12.0 V (SBC) converters at their bounds.
+- **Pass:** output never above 12.0 V at any input or load `[doc]` (XL430 maximum); at 12.5 V in and full load the output stays regulated, 11.04–11.96 V `[derived]` (11.5 V ± 4 %, the datasheet output tolerance); at least 10.0 V in every condition `[doc]` (MX-64 lower input limit, docs.robotis.com MX-64 page). A 12.5 V input that does not hold regulation at 19.1 A is the headroom failure that item 12 flags.
+- **Record:** section 3 row B10; then `docs/POLISH_NOTES.md` items 12 and 13 and `docs/SYSTEMS_SPEC.md` section 11 "Not verified".
+
+### B11. 12 V setpoint and overvoltage cut-off trip (item 13)
+
+- **Measure:** the trimmed output of each 12 V converter, and the voltage at which each cut-off trips.
+- **Equipment:** 4.5-digit multimeter; bench supply with 0.01 V resolution for the cut-off test; a resistive load of 1 A.
+- **Conditions:** converter input 14.4 V, no servo connected; for the cut-off, ramp the voltage at its input from 11.5 V in 0.01 V steps with the load connected.
+- **Pass:** converter output 11.482–11.496 V at the 1.95 kΩ trim `[derived]` (the datasheet trim formula over the 0.1 % resistor tolerance) (`docs/SYSTEMS_SPEC.md` section 11), and in any case below 11.96 V; cut-off trips between 11.9 V and 12.0 V and not at 11.7 V `[doc]` (`docs/POLISH_NOTES.md` item 13). Do this before any XL430 is connected.
+- **Record:** section 3 row B11, one line per branch; then `docs/POLISH_NOTES.md` item 13 and `docs/BUILDERS_GUIDE.md` gate 2.
+
+### B12. Branch stall current and the sum against the main fuse (items 14 and 18)
+
+- **Measure:** the stall current of each branch and the input current of each converter at that load.
+- **Equipment:** bench supply with a current limit set at or just below the branch fuse rating (as in `docs/BUILDERS_GUIDE.md` gate 5); DC clamp meter or a shunt with 0.1 A resolution; the servos of one branch.
+- **Conditions:** one branch at a time, fuses installed; command every servo of the branch against a hard stop for under 1 second; read the peak output and input current. Then log the peak input current of all ten converters.
+- **Pass:** each branch's measured stall current at or below its bound: 19.1 A legs, 9.6 A arms, 18.0 A hand packs, 12.1 A toes + arm, 7.3 A head and face `[doc]`; no fuse opens at that load, so each fuse sits above the true stall draw; the sum of the measured converter input currents at most 100 A `[doc]` (the main fuse) with the estimates being 18.1, 9.1, 9.6, 6.5, 3.9 and 4.5 A per branch type (`docs/POLISH_NOTES.md` item 18). An all-branch stall at once is not run; the sum is made from the single-branch results.
+- **Record:** section 3 row B12; then `docs/SYSTEMS_SPEC.md` section 11 and `docs/POLISH_NOTES.md` items 14 and 18.
+
+### B13. SBC input current (item 15)
+
+- **Measure:** the current the Jetson dev kit draws at its DC jack.
+- **Equipment:** bench supply at 12.0 V with a current meter; the dev kit; a CPU and GPU stress load.
+- **Conditions:** 25 W power mode, stress load for 10 minutes, 12.0 V at the jack.
+- **Pass:** at most 4.2 A `[doc]` (the jack maximum, NVIDIA carrier-board specification as quoted on the NVIDIA forum, `docs/SYSTEMS_SPEC.md` section 6); the figure to expect is about 2.1 A `[derived]` (25 W ÷ 12 V). The output fuse is 5 A, so a draw between 4.2 A and 5 A is a fail.
+- **Record:** section 3 row B13; then `docs/POLISH_NOTES.md` item 15.
+
+### B14. Live vendor data: converter lead time, fuse prices, logic converter stock (items 12, 14 and 19)
+
+- **Measure:** what the vendors list today. Nothing in this repository fetches vendor pages; a person reads each page and appends a row to the price verification log (`docs/BOM.md` section 7, from `PRICE_LOG` in `bom/build_bom.py`).
+- **Equipment:** a web browser.
+- **Conditions:** TDK-Lambda i6A4W020A033V-001-R at Newark and OnlineComponents (lead time in weeks, stock); the Littelfuse ATO 3 A, 5 A and 15 A listings (the BOM carries "from" prices); the Pololu D24V50F5 page (product 2851) stock status.
+- **Pass:** there is no pass value; record the date, URL, outcome and price. A lead time above the 22–30 weeks in `docs/POLISH_NOTES.md` item 12 is a schedule finding.
+- **Record:** `docs/BOM.md` section 7 (`PRICE_LOG` in `bom/build_bom.py`), then `docs/POLISH_NOTES.md` items 12, 14 and 19.
+
+### B15. 5 V logic rail (item 19)
+
+- **Measure:** the logic converter output at the ESP32-S3 DevKitC-1 5 V pin.
+- **Equipment:** multimeter; bench supply; a 1 A load or the DevKit with Wi-Fi on.
+- **Conditions:** input 12.5 V, 14.4 V and 16.8 V; load 0 A and 1 A.
+- **Pass:** 4.75–5.25 V `[derived]` (the 5 V ± 5 % in the BOM requirement, `docs/BOM.md` section 3); the stand-in's own fixed ± 4 % tolerance is acceptable only for this pin (`docs/POLISH_NOTES.md` item 19).
+- **Record:** section 3 row B15; then `docs/POLISH_NOTES.md` item 19.
+
+### B16. STS bus A and B frame timing (item 22)
+
+- **Measure:** the time on the wire of one SYNC WRITE on each Feetech bus.
+- **Equipment:** logic analyzer (at least 8 MS/s) on the STS A and STS B TX pins (GPIO 17 and GPIO 4).
+- **Conditions:** firmware writing goal positions to all IDs of each bus at 1 Mbps (the V0.8 write is TX-only).
+- **Pass:** frame time at most 1.2 × the byte count × 10 bits ÷ 1 Mbps `[derived]`: bus A 106 bytes = 1.06 ms (limit 1.3 ms), bus B 309 bytes = 3.09 ms (limit 3.7 ms); one loop is 10 ms (`LOOP_PERIOD_MS = 10`), so each bus finishes inside the loop. The 1.2 factor is a proposed margin `[none]`.
+- **Record:** section 3 row B16; then `docs/pinout.md` totals line and `docs/POLISH_NOTES.md` item 22.
+
+### B17. Dynamixel line: buffer, baud rate and cycle time (item 22)
+
+- **Measure:** signal levels at the servo end of the data line, and the time of a write plus a read cycle for all 14 servos.
+- **Equipment:** oscilloscope (at least 100 MHz) and logic analyzer on DXL_TX, DXL_RX, DXL_DIR and the servo data line; the half-duplex bus buffer, whichever part is chosen (the buffer part is not selected, `docs/pinout.md`).
+- **Conditions:** 1,000,000 baud (the call logged in `docs/DECISIONS.md`); Protocol 2.0 on all 14 servos (the MX-64AT flashed to MX(2.0) firmware); a sync write of goal position and a sync read of present position, with the Return Delay Time set to 0 and then left at its default.
+- **Pass:** data line from at most 0.5 V to at least 4.5 V and a rise time at most 100 ns, 10 % of the 1 µs bit `[none]` (ROBOTIS states 5 V logic for the XL430, e-Manual XL430-W250 specification, but gives no numeric thresholds in the pages read); DXL_DIR low (receive) during reset; write frame 84 bytes = 0.84 ms; read cycle with return delay 0 about 3.2 ms (request 28 bytes plus 14 replies of 15 bytes, `[derived]`, estimate); with the default return delay of 250 (500 µs, ROBOTIS control table) the read adds about 7 ms and the cycle is about 9.7 ms, which leaves almost no margin in a 10 ms loop; the cycle must be at most 10 ms.
+- **Record:** section 3 row B17; then `docs/pinout.md` protocol-locks paragraph, `docs/BUILDERS_GUIDE.md` gate 4, `docs/POLISH_NOTES.md` item 22.
+
+### B18. Pins on a real DevKitC-1 N8R8 (item 22)
+
+- **Measure:** the pin states from reset release through firmware start, and a boot with every line connected.
+- **Equipment:** ESP32-S3-DevKitC-1-N8R8, oscilloscope or logic analyzer on GPIO 5, 7, 12 and 18, the three UARTs wired as in `docs/pinout.md`, 10 kΩ pull-down resistors to ground on those four pins.
+- **Conditions:** power the board from the 5 V pin; press reset; record 2 seconds.
+- **Pass:** the board boots and starts the firmware with all 13 pin rows wired; GPIO 5 (SERVO_ENABLE) at most 0.3 V `[none]` from reset until the firmware raises it; GPIO 7, 12 and 18 (direction pins) low until the first packet. The datasheet lists no pull-up or pull-down on these pins at reset (`ESP32-S3 Series Datasheet v2.2`, Table 2-1 Pin Overview, "At Reset" column), so the external pull-downs are what hold them low `[doc]`. After the console move to native USB (`docs/SYSTEMS_SPEC.md` section 14 item o, a firmware change not yet made) the console is on GPIO 19 and 20 and GPIO 43 and 44 are not used for it.
+- **Record:** section 3 row B18; then `docs/pinout.md` verification section and `docs/POLISH_NOTES.md` item 22.
+
+## 3. Results (blank until measured)
+
+| Procedure | Date | Who | Measured | Pass or fail | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| B1 | | | | | |
+| B2 | | | | | |
+| B3 | | | | | |
+| B4 | | | | | |
+| B5 | | | | | |
+| B6 | | | | | |
+| B7 | | | | | |
+| B8 | | | | | |
+| B9 | | | | | |
+| B10 | | | | | |
+| B11 | | | | | |
+| B12 | | | | | |
+| B13 | | | | | |
+| B14 | | | | | |
+| B15 | | | | | |
+| B16 | | | | | |
+| B17 | | | | | |
+| B18 | | | | | |

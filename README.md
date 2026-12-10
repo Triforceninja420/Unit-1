@@ -4,7 +4,7 @@
 
 Unit-1 is a design for a 450–600 mm, 71-servo articulated humanoid endoskeleton (legs, five-toe feet, tendon-driven hands, seven-joint arms, eyes and jaw) that sits inside a removable elastomer / TPE skin without pinching or stalling its actuators. The repository holds the OpenSCAD CAD, the mass, torque and thermal simulations, the bill of materials, the ESP32-S3 stand firmware, and a builder's guide that orders the work from a first power-up to a skin-on unit.
 
-**Status (2026-12-09):** design and simulation stage. No physical unit has been built or measured; every number is from CAD, simulation or a datasheet unless it is labeled as measured, and the open items are listed in `docs/POLISH_NOTES.md`. Firmware is V0.8: open-loop stand with IMU PD trim, not a walk. Skin-on mass estimate 7.25–11.75 kg across the four size variants against a 15 kg cap; bill of materials $8,198.96 (S) to $8,489.79 (HD) at pro-rata pack cost.
+**Status (2026-12-09):** design and simulation stage. No physical unit has been built or measured; every number is from CAD, simulation or a datasheet unless it is labeled as measured, and the open items are listed in `docs/POLISH_NOTES.md`. Firmware is V0.8: open-loop stand with IMU PD trim, not a walk. Skin-on mass estimate 7.25–11.75 kg across the four size variants against a 15 kg cap; bill of materials $8,182.73 (S) to $8,473.56 (HD) at pro-rata pack cost.
 
 **Contents:** [Quick links](#quick-links) · [Gallery](#gallery-craigs-renders) · [Scope and locks](#scope-and-locks) · [System Overview](#system-overview) · [Bench bar](#bench-bar-v08) · [Size variants](#size-variants) · [Repository layout](#repository-layout) · [Check it locally](#check-it-locally)
 
@@ -18,20 +18,21 @@ Unit-1 is a design for a 450–600 mm, 71-servo articulated humanoid endoskeleto
 | Check the engineering | `docs/SYSTEMS_SPEC.md` (power, battery, brain, thermals, skin, dock), `docs/SCALE.md` (sizes, masses, servos), `docs/SIM_RESULTS.md` |
 | See what is decided and what is open | `docs/DECISIONS.md`, `docs/LOCKS.md`, `docs/POLISH_NOTES.md` |
 | Wire it | `docs/pinout.md` (pins, servo IDs, power) |
+| Measure it (open items) | `docs/BENCH_PROCEDURES.md` (what to measure, pass values, where to record) |
 
 ## Gallery (Craig's renders)
 
-Craig's concept renders, stored in the repo root. They show the look: a bare T-800-style frame (style reference only). The renders show carbon-fiber and machined-metal panels; the frame as drawn in `cad/` is printed SLA resin (carbon fiber is an approved HD option, not drawn), and the CAD is original geometry and the source of truth for dimensions. Captions below describe what each image shows; each will be joined by a render of the matching CAD part when one exists.
+Craig's concept renders, stored in the repo root. They show the look: a bare T-800-style frame (style reference only). The renders show carbon-fiber and machined-metal panels; the frame as drawn in `cad/` is printed SLA resin (carbon fiber is an approved HD option, not drawn), and the CAD is original geometry and the source of truth for dimensions. Each caption below was written from the image itself and says whether a CAD part in `cad/` matches it; none matches exactly, because the CAD is a simplified printed design and these renders are a style reference.
 
 | Frame | Upper torso | Knees |
 | :---: | :---: | :---: |
 | ![Unit-1 frame render](Unit-1_Frame_Render.jpg) | ![Unit-1 upper torso render](Unit-1_Upper_Torso_Render.jpg) | ![Unit-1 knee render](Unit-1_Knee_Render.jpg) |
-| `Unit-1_Frame_Render.jpg` — full standing frame, head to feet. CAD so far: legs, feet, hands, servo blocks; no full assembly | `Unit-1_Upper_Torso_Render.jpg` — head, neck, chest, shoulders and upper arms. CAD: `cad/shoulder_block.scad`; torso and head not drawn | `Unit-1_Knee_Render.jpg` — pelvis and both legs, hips to shins, with the knee joints. CAD: `cad/femur_knee.scad`, `cad/hip_block.scad`, `cad/knee_assist.scad` |
+| `Unit-1_Frame_Render.jpg`: full standing figure, three-quarter front view, white background. Skull-faced head, neck, ribbed chest with white and black panels, arms with five-fingered hands, legs with black textured shin panels, feet with toes. No matching CAD (there is no full assembly) | `Unit-1_Upper_Torso_Render.jpg`: head, neck column, chest and both shoulders, cropped at the upper abdomen and forearms. Skull-faced head, rib-like chest braces, carbon-weave shoulder plates. No matching CAD (torso and head are not drawn; `cad/shoulder_block.scad` is a servo block and does not look like these shoulders) | `Unit-1_Knee_Render.jpg`: both legs from the hip housings to the upper shins, cropped at mid-shin. A knee pivot on each leg, and a cylinder-and-rod member beside each thigh. No matching CAD (`cad/femur_knee.scad` is a bar with a knee clevis and `cad/knee_assist.scad` is a spring drum; neither has a cylinder-and-rod member) |
 
 | Ankle and foot | Hand |
 | :---: | :---: |
 | ![Unit-1 ankle render](Unit-1_Ankle_Render.jpg) | ![Unit-1 hand render](Unit-1_Hand_Render.jpg) |
-| `Unit-1_Ankle_Render.jpg` — ankle and foot with five articulated toes. CAD: `cad/forefoot.scad`, `cad/toe_joint.scad` | `Unit-1_Hand_Render.jpg` — wrist cylinder, palm, four fingers and a thumb. CAD: `cad/palm.scad`, `cad/finger_joint.scad` |
+| `Unit-1_Ankle_Render.jpg`: side view of the lower shin, ankle joint and foot with five toes, each with several segments. Partial match: `cad/forefoot.scad` and `cad/toe_joint.scad` draw the five-toe forefoot, but each CAD toe is one rigid segment and the ankle is not drawn | `Unit-1_Hand_Render.jpg`: wrist cylinder, palm with strips across the back, four fingers and a thumb, each with several segments. Partial match: `cad/palm.scad` and `cad/finger_joint.scad` draw a palm with four fingers and a thumb, each finger with three joints; the look differs |
 
 ## Scope and locks
 
@@ -92,7 +93,7 @@ The knee passes stall and a continuous two-leg stand at every size with a straig
 | `sim/` | `budget.py` (mass and current budget), `unit1_sim.py` (models), `variants.py` (S/M/L/HD), `run_sim.py` (writes `docs/SIM_RESULTS.md`) |
 | `firmware/` | ESP32-S3 stand firmware (PlatformIO); `NOTES.md` lists the approved firmware requirements |
 | `test/` | pytest: CAD consistency, docs, sim, variants, fab guide, links |
-| `docs/` | Current: `docs/SYSTEMS_SPEC.md`, `docs/SCALE.md`, `docs/DECISIONS.md`, `docs/SIM_RESULTS.md`, `docs/FAB_GUIDE.md`, `docs/BUILDERS_GUIDE.md`, `docs/BOM.md`, `docs/BOM.csv`, `docs/SPEC_SHEET.md`, `docs/POLISH_NOTES.md`, `docs/LOCKS.md`, `docs/DESIGN.md`, `docs/pinout.md`, `docs/DIMENSION_SHEET.md`, `docs/PHASE0.md`, `docs/MEASUREMENT_CARD.md` |
+| `docs/` | Current: `docs/SYSTEMS_SPEC.md`, `docs/SCALE.md`, `docs/DECISIONS.md`, `docs/SIM_RESULTS.md`, `docs/FAB_GUIDE.md`, `docs/BUILDERS_GUIDE.md`, `docs/BENCH_PROCEDURES.md`, `docs/BOM.md`, `docs/BOM.csv`, `docs/SPEC_SHEET.md`, `docs/POLISH_NOTES.md`, `docs/LOCKS.md`, `docs/DESIGN.md`, `docs/pinout.md`, `docs/DIMENSION_SHEET.md`, `docs/PHASE0.md`, `docs/MEASUREMENT_CARD.md` |
 | `docs/archive/` | Older design notes, moved here (only their file links were repointed; superseded numbers possible): `BUILD`, `FRAME`, `MASTER_DESIGN`, `OPTIMUS_MAP`, `UBHP-1`, `INDUSTRIAL`, `PIPELINE`, `TORQUE`, `MIN_PARTS`, `OPTIONAL_SHELL`, `VISION`, `CONSTITUTION`, `FAILURES` |
 | `.github/` | `.github/workflows/ci.yml` (pytest and the SCAD parameter check) and issue templates |
 | repo root | `Unit-1_*_Render.jpg` (Craig's renders), `.gitignore` (Python caches, STL exports, virtualenvs) |

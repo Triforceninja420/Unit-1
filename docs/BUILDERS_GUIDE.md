@@ -34,7 +34,7 @@ Order in this sequence. Lead times are the vendor figures read on 2026-12-09 and
 | 1 | Dynamixel MX-64AT × 10 and XL430-W250-T × 4 | Highest cost ($3,794.60 for these 14; all 71 servos are $5,845.03 at every size, `docs/BOM.md` section 1) and stock risk | ROBOTIS America lists MX-64AT $425.39 and XL430 $27.50 as **Sold out**; the ROBOTIS web shop (MX-64AT $369.90 and XL430 $23.90, snapshot) was in migration and returned HTTP 503, XL430 lead time 20–40 days shown earlier, MX-64AT out of stock; RobotShop listed the MX-64AT at $425.39 in stock (`docs/SCALE.md`) |
 | 2 | TDK-Lambda converters × 10 (stand-in) | Longest quoted lead time | 22 weeks (Newark) to 30 weeks (OnlineComponents, stock 0), `docs/POLISH_NOTES.md` item 12. Because each branch needs one, there is no parallel fallback: if you cannot get this part, choose a part that meets the requirement in `docs/BOM.md` section 3 before ordering anything else electrical |
 | 3 | Pololu D24V50F5 (logic converter stand-in) | On backorder | `docs/POLISH_NOTES.md` item 19 |
-| 4 | Battery pack, BMS | Safety item and the BMS stand-in had 1 unit in stock | `docs/BOM.md` |
+| 4 | Battery pack, BMS | Safety item; the BMS stand-in is now a 120 A part whose $72 price is unverified | `docs/BOM.md` section 7 |
 | 5 | Feetech servos × 57 and cables × 57 | In stock at the vendor when read | `docs/BOM.md` |
 | 6 | Resin, PETG, Dragon Skin 10, magnets | Needed at print and skin steps | `docs/BOM.md` |
 | 7 | Fuses, wire, lugs, connectors, fasteners, inserts | Cheap, short lead | `docs/BOM.md` |
@@ -159,6 +159,10 @@ Auto walk-in docking is not built (`docs/POLISH_NOTES.md` item 6): the dock is a
 
 Only after the bare frame passes gates 1–6 and the knee temperature log: cast the skin (Dragon Skin 10, 40 steel discs), snap it onto the frame magnets, keep the opening over the spine contacts. Re-log temperatures with the skin on, with the PCM installed (`docs/FAB_GUIDE.md` section 6).
 
+### Bench procedures that close the open items
+
+`docs/BENCH_PROCEDURES.md` gives the measurement, equipment, conditions, pass value and place to record the result for every open item. Use them at these gates: gate 2 (rails unloaded): B10 converter output across input voltage and load, B11 setpoint and overvoltage cut-off trip; gate 3 (controller lines): B15 5 V logic rail, B18 pins on a real board; gate 4 (servo IDs): B8 MX-64AT mounting holes, B16 STS bus timing, B17 Dynamixel line; gate 5 (first motion): B1 and B2 knee, B5 single-leg holds, B12 branch stall currents, B13 SBC current. Print and fit checks before assembly: B3, B4, B6, B7. Weigh-in at any time: B9. Vendor checks before ordering: B14.
+
 ## 8. Known gaps a builder must close
 
 1. The tibia, torso and head are not drawn and there is no pelvis housing in `cad/` (section 1).
@@ -206,8 +210,8 @@ All items are in `docs/POLISH_NOTES.md` (1–22). The ones that change what you 
 | 17 | Harness copper mass is counted for one conductor |
 | 18 | The battery-side current bound (92.4 A at 12.0 V, 102.7 A at 90 %) is not re-derived per converter |
 | 19 | The logic converter is on backorder |
-| 20 | The BOM tendon line (0.5 mm) does not match the firmware constant, which assumes 0.8 mm: buy 0.8 mm line |
-| 21 | The BMS stand-in is 360 cm³ and rated 100 A, at the battery-side current bound |
+| 20 | Resolved: the BOM tendon line is now 0.80 mm, matching the firmware constant; its USD price is unverified |
+| 21 | Resolved: the BMS stand-in requirement is at least 120 A (about 121 cm³ for the stand-in); its price is unverified |
 | 22 | Servo IDs and pins are assigned on paper (`docs/pinout.md`); bench verification is open |
 
 ## 10. If you change the BOM
