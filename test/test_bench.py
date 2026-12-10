@@ -77,7 +77,7 @@ def test_pending_optimized_variant_decision_is_logged_and_changes_nothing():
     d = read("docs/DECISIONS.md")
     sec = d[d.index("## Pending, conditional: optimized variant switch"):]
     sec = sec[: sec.index("\n## ", 5)]
-    assert "PENDING" in sec and "$10,000" in sec and "$10,500" in sec
+    assert "PENDING" in sec and "$12,000" in sec and "Superseded 9:33 PM" in sec and "$10,000" in sec
     assert "all four sizes" in sec and "Jade's call (t315u rule), review" in sec
     bom = read("docs/BOM.md")
     for total in ("8202.21", "8290.79", "8391.16", "8493.03"):

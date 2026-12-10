@@ -165,14 +165,15 @@ Four open hardware selections closed for Craig's review. None changes a lock or 
 | Stand-ins | every part the repo does not select is labeled **STAND-IN, not selected** with the requirement a substitute must meet; every unpriced item has a sourced price or `TBD — guidance:` |
 | Builder's guide | `docs/BUILDERS_GUIDE.md`: what to order first, print and machine, harness, safe power-up sequence, open decisions |
 
-## Pending, conditional: optimized variant switch (Craig-decided, voice, 2026-12-09 9:24 PM PT)
+## Pending, conditional: optimized variant switch (Craig-decided, voice, 2026-12-09; threshold amended 9:33 PM PT)
 
 **Status: PENDING the price result. Nothing in the BOM or the design changes now.**
 
 | Item | Decision |
 | :--- | :--- |
-| Craig's decision | A performance-optimized BOM variant is being priced as a separate proposal. If its per-size totals come in at around $10,000 or below, the main design switches to the optimized variant. If they come in significantly above, the current BOM stays and the optimized variant is documented as an optional upgrade path. |
-| Interpretation (Jade's call (t315u rule), review) | The switch applies only if all four sizes (S, M, L, HD) are at or below $10,000, floor estimate, excluding shipping and tax. Mixed results, or any total between $10,000 and about $10,500, go back to Craig. |
+| Craig's decision | A performance-optimized BOM variant is being priced as a separate proposal. If its per-size totals come in at around $12,000 or below, the main design switches to the optimized variant. If they come in significantly above, the current BOM stays and the optimized variant is documented as an optional upgrade path. |
+| Interpretation (Jade's call (t315u rule), review) | The switch applies only if all four sizes (S, M, L, HD) are at or below about $12,000, floor estimate, excluding shipping and tax. Mixed results, or any total above about $12,000, go back to Craig. |
+| Superseded 9:33 PM | The 9:24 PM threshold of about $10,000 (with totals from $10,000 to about $10,500 going back to Craig) is superseded by the $12,000 threshold above. Kept here as history only. |
 | Current BOM for comparison | Pro-rata floor totals today: S $8,202.21, M $8,290.79, L $8,391.16, HD $8,493.03 (`docs/BOM.md` section 1). |
 | Effect today | None. No BOM row, design value or lock is changed by this entry. |
 
