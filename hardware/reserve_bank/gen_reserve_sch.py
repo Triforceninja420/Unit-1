@@ -25,7 +25,7 @@ def power_path(s, b):
     T = s.text
     T("POWER PATH. 6S bus 18.0-25.2 V. Reserve bank C1 = one 10S string of 350 F supercapacitors (35 F, 27 V) in the rear pod (Craig 2026-12-10 12:37 AM PT: the pod grows to fit it).", 15.24, 15.24, 2.0)
     T("Ideal-diode OR-ing: Q1 passes +B to +L and blocks bank back-feed into +B; Q2 passes bank power to +L. The bank charges only through the current-limited charge path U4 + D_CHG.", 15.24, 20.32, 1.5)
-    T("F_BANK is the bank feed fuse DOWNSTREAM of the isolating diode Q2: a short on the load side cannot be fed unprotected by the bank (requirement settled as Jade's call, pending Craig's review).", 15.24, 24.13, 1.5)
+    T("F_BANK is the bank feed fuse DOWNSTREAM of the isolating diode Q2: a short on the load side cannot be fed unprotected by the bank (Jade's call for Craig's review). Rating 30 A on 6 AWG, above the 18.5 A worst lifted-window bus current incl. fuse derating; replaces the 15 A.", 15.24, 24.13, 1.5)
     yb, ybk = 50.8, 96.52
     xa, xc, kor = 40.64, 30.48, 101.6
 
@@ -52,7 +52,7 @@ def power_path(s, b):
     c1 = b.P("Device", "C_Polarized", "C1", "reserve bank 10S x 350 F", 25.4, ybk + 3.81, ref_at=(15.24, 100.33), val_at=(15.24, 102.87))
     b.gnd("#GND1", c1(2))
     q2 = b.P("Device", "D", "Q2", "ideal diode, bank to +L", 60.96, ybk, angle=180, ref_at=(58.42, 91.44), val_at=(52.07, 100.33))
-    fb = b.P("Device", "Fuse", "F_BANK", "15 A bank feed fuse", 83.82, ybk, angle=90, ref_at=(81.28, 91.44), val_at=(76.2, 100.33))
+    fb = b.P("Device", "Fuse", "F_BANK", "30 A bank feed fuse", 83.82, ybk, angle=90, ref_at=(81.28, 91.44), val_at=(76.2, 100.33))
     b.L(q2(1), fb(1))
     b.L(fb(2), (kor, ybk))
     b.L((kor, ybk), (kor, yb))

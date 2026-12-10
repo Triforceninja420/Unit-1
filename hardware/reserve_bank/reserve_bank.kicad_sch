@@ -1985,7 +1985,7 @@
   )
   (text "POWER PATH. 6S bus 18.0-25.2 V. Reserve bank C1 = one 10S string of 350 F supercapacitors (35 F, 27 V) in the rear pod (Craig 2026-12-10 12:37 AM PT: the pod grows to fit it)." (at 15.24 15.24 0) (effects (font (size 2.0 2.0)) (justify left)) (uuid "3ad7a714-d6ad-52de-a81c-2bfcb0349cee"))
   (text "Ideal-diode OR-ing: Q1 passes +B to +L and blocks bank back-feed into +B; Q2 passes bank power to +L. The bank charges only through the current-limited charge path U4 + D_CHG." (at 15.24 20.32 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "dfa4b287-3393-58a0-8f72-68813216cda1"))
-  (text "F_BANK is the bank feed fuse DOWNSTREAM of the isolating diode Q2: a short on the load side cannot be fed unprotected by the bank (requirement settled as Jade's call, pending Craig's review)." (at 15.24 24.13 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "28e0a46d-145a-575c-ada0-2abff5aca8f7"))
+  (text "F_BANK is the bank feed fuse DOWNSTREAM of the isolating diode Q2: a short on the load side cannot be fed unprotected by the bank (Jade's call for Craig's review). Rating 30 A on 6 AWG, above the 18.5 A worst lifted-window bus current incl. fuse derating; replaces the 15 A." (at 15.24 24.13 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "28e0a46d-145a-575c-ada0-2abff5aca8f7"))
   (global_label "MAIN_BUS_+B" (shape passive) (at 20.32 50.8 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "daa4a1d1-2f85-5429-b6a8-f470667075a1"))
   (symbol (lib_id "Device:D") (at 45.72 50.8 180) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "559fa023-07b3-5ac8-88da-80096c8b6ea8")
@@ -2068,7 +2068,7 @@
   (symbol (lib_id "Device:Fuse") (at 83.82 96.52 90) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7726b903-aad0-53d6-bcaa-c72baa18fe96")
     (property "Reference" "F_BANK" (at 81.28 91.44 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Value" "15 A bank feed fuse" (at 76.2 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "30 A bank feed fuse" (at 76.2 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "" (at 83.82 96.52 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 83.82 96.52 0) (effects (font (size 1.27 1.27)) hide))
 
