@@ -1,8 +1,10 @@
 // Unit-1: ankle joint (pitch over roll), two Feetech STS3250 in direct drive, with hard stops and bumpers. Units: mm.
 // docs/ANKLE_JOINT.md has the layout, per-size table, stop angles, mass, fit check and bench tests; bom/ankle_joint.py
 // repeats the layout formulas and test/test_ankle_joint.py keeps the two equal. The 2.5:1 stage (cad/ankle_stage.scad) on the PITCH
-// servo is Craig's call for all six sizes (2026-12-10 6:31 AM PT, ankle pick A1; roll stays direct), but it is NOT drawn into this joint yet:
-// its keep-out (stage_mode "pitch") overlaps the drawn foot, sole plane, fork and cradle at every size (docs/ANKLE_JOINT.md section 14).
+// servo is Craig's call for all six sizes (2026-12-10 6:31 AM PT, ankle pick A1; roll stays direct). It is DRAWN here in the lateral layout
+// Craig picked at 7:53 AM PT (D9): P moves 35 mm forward with its long side pointing back, the gear pair stands lateral of the roll servo's
+// end (stage_on, default true), the output shaft is the pitch axis and the fork's lateral arm clamps it outboard of the outer plate
+// (docs/ANKLE_JOINT.md section 15). stage_on = false draws the earlier direct-drive joint for comparison.
 //
 // Chain (sim/mujoco/build_model.py order): shank -> FORK -> pitch axis -> P servo (body on the CRADLE) -> CRADLE ->
 // roll axis -> R servo (body on the HEEL BASE) -> HEEL BASE (foot) -> forefoot (cad/forefoot.scad) bolted in front.
@@ -28,6 +30,7 @@
 
 variant = "S";
 part    = "assembly";
+stage_on = true;      // Craig 7:53 AM PT (D9): the 2.5:1 pitch stage drawn in the lateral layout (false = the earlier direct drive)
 stage_mode = "off";   // "off" (direct drive as drawn, the default), "pitch": reserve the decided 2.5:1 pitch stage space (A1), "keepout": both servos (study)
 stage_p_flip = false; // gear side of P's stage: false = forward (+X, long side forward), true = rearward
 stage_r_flip = false; // gear side of R's stage: false = lateral (+Y), true = medial
@@ -96,6 +99,7 @@ t_fk = 6.0 * s * wall_k;                 // fork crossbar (shank interface plate
 r_bi = 9.5;                              // boss around a 688ZZ seat (1.5 mm wall; keeps the plug zone clear)
 r_bh = horn_d / 2 + 1.0;                 // boss on a horn
 
+
 // --- roll joint (R fixed to the foot) ---
 z_deck = ff_h + lap_t;                   // R rests here
 h_r    = z_deck + sv_half;               // roll axis height
@@ -124,7 +128,22 @@ h_p  = z_cb + t_cb + sv_half;            // P lies on the crossbar
 y_Pi = -(sv_case + horn_top - t_mp - clr) / 2;    // P idler face (stack centred on y = 0)
 y_fi1 = y_Pi - t_mp - clr;               // fork idler arm inner face
 y_fi0 = y_fi1 - t_a;
-y_fh0 = y_Pi + sv_case + horn_top;       // fork horn arm inner face
+// --- 2.5:1 pitch stage, lateral layout (Craig 7:53 AM PT, D9; gear data cad/ankle_stage.scad, docs/ANKLE_STAGE.md section 4) ---
+sg_cd = 35; sg_zin = 20; sg_zout = 50; sg_m = 1.0; sg_face = 10; sg_pt = 5; sg_gap = 0.5;
+sg_tip_out = sg_m * (sg_zout + 2) / 2;   // 26.0 output gear tip radius
+sg_tip_in  = sg_m * (sg_zin + 2) / 2;    // 11.0 pinion tip radius
+sg_adapt_d = 12;                         // horn adapter (pinion shaft) diameter
+sg_lat_c   = 2.0;                        // inner plate medial face past R's lateral end (sv_long)
+sg_ring_out = 14; sg_ring_in = 12;       // plate rings around the output and pinion bearings
+xPs = x_p + (stage_on ? sg_cd : 0);      // P shaft X (the pitch axis when direct)
+dP  = stage_on ? -1 : 1;                 // P long side: +X direct, -X with the stage (body runs back toward the pitch axis)
+cb_front = max(X_F, xPs + (dP > 0 ? sv_long : shaft_from_end) + 1.0);   // crossbar front: under P's front end
+y_S0  = sv_long + sg_lat_c;              // stage inner plate medial face (38.22 mm)
+y_Sg  = y_S0 + sg_pt + sg_gap;           // gear plane medial face
+y_So  = y_Sg + sg_face + sg_gap;         // outer plate medial face
+y_fh0 = stage_on ? y_So + sg_pt + sg_gap : y_Pi + sv_case + horn_top;   // fork lateral arm inner face (on the output shaft / on P's horn)
+sg_posts = [[x_p - 24, h_p - 20], [x_p + 21, h_p - 23], [x_p + 38, h_p - 17]];   // M3 tie posts (d6), outside both gear tips, all below the
+                                         // axis so the fork crossbar sweeping overhead (radius >= z_fk - h_p) passes the plate tops
 y_fh1 = y_fh0 + t_a;
 r_sp  = 20.0;                            // pitch stop pin radius (pin points backward, -X)
 d_pin_a = asin((pin_d / 2) / r_sp);      // pin edge offset
@@ -173,7 +192,7 @@ module plug_zone() { translate([plug_u0, -plug_v, -sv_case - plug_h]) cube([plug
 module idler_holes(depth) {   // on the idler face, going -Z
     for (u = hole_u) for (v = [-hole_v, hole_v]) translate([u, v, -sv_case - depth]) cylinder(d = 2.4, h = depth + 0.01);
 }
-module to_P() { translate([x_p, y_Pi + sv_case, h_p]) rotate([-90, 0, 0]) children(); }
+module to_P() { translate([xPs, y_Pi + sv_case, h_p]) rotate([-90, 0, 0]) rotate([0, 0, stage_on ? 180 : 0]) children(); }
 module to_R() { multmatrix([[0, 0, 1, x_Rb + sv_case], [1, 0, 0, 0], [0, 1, 0, h_r], [0, 0, 0, 1]]) children(); }
 
 // ================================================================ heel base (foot): sole block, deck, R mount plate
@@ -211,15 +230,18 @@ module cradle() {
     color("steelblue") difference() {
         union() {
             // crossbar under P, from the rear arm to the front arm, medial plate to past R's lateral end
-            translate([x_ra0, y_Pi - t_mp, z_cb]) cube([X_F - x_ra0, sv_long + 1.0 - (y_Pi - t_mp), t_cb]);
+            translate([x_ra0, y_Pi - t_mp, z_cb]) cube([cb_front - x_ra0, (stage_on ? y_S0 : sv_long + 1.0) - (y_Pi - t_mp), t_cb]);
             // P mount plate (XZ outline: P section + rear disc for the stop window), down to the crossbar
             translate([0, y_Pi, 0]) rotate([90, 0, 0]) linear_extrude(t_mp) intersection() {
                 hull() {
-                    translate([x_p - shaft_from_end, h_p - sv_half]) square([sv_L, sv_W]);
+                    translate([xPs - (dP > 0 ? shaft_from_end : sv_long), h_p - sv_half]) square([sv_L, sv_W]);
                     translate([x_p, h_p]) circle(r = r_pl);
-                    translate([x_ra0, z_cb]) square([X_F - x_ra0, 0.01]);
+                    translate([x_ra0, z_cb]) square([cb_front - x_ra0, 0.01]);
                 }
-                translate([x_ra0 - 50, z_cb]) square([200, h_p + plate_top - z_cb]);
+                union() {   // raised top only behind the axis (the stop pocket); with the stage, P's top face in front of it (D9)
+                    translate([x_ra0 - 50, z_cb]) square([(stage_on ? x_p - x_ra0 + 50 : 200), h_p + plate_top - z_cb]);
+                    if (stage_on) translate([x_p - 0.01, z_cb]) square([150, h_p + sv_half - z_cb]);
+                }
             }
             // front roll arm (on R's horn) and rear roll arm (688ZZ on the stub)
             for (a = [[x_hf, r_bh, 12], [x_ra0, r_bi, 12]]) translate([a[0], 0, 0]) rotate([90, 0, 90]) linear_extrude(t_a)
@@ -233,12 +255,12 @@ module cradle() {
         }
         // P mount plate: stub socket (medial), idler pocket, M2 holes (heads counterbored medially), plug window
         translate([x_p, y_Pi - t_mp - 0.01, h_p]) rotate([-90, 0, 0]) cylinder(d = stub_d, h = stub_sock);
-        translate([x_p, y_Pi - 2, h_p]) rotate([-90, 0, 0]) cylinder(d = idler_d + 1, h = 2.01);
+        translate([xPs, y_Pi - 2, h_p]) rotate([-90, 0, 0]) cylinder(d = idler_d + 1, h = 2.01);
         for (u = hole_u) for (v = [-hole_v, hole_v]) {
-            translate([x_p + u, y_Pi - t_mp - 1, h_p + v]) rotate([-90, 0, 0]) cylinder(d = 2.4, h = t_mp + 2);
-            translate([x_p + u, y_Pi - t_mp - 0.01, h_p + v]) rotate([-90, 0, 0]) cylinder(d = 4.2, h = 2.2);
+            translate([xPs + dP * u, y_Pi - t_mp - 1, h_p + v]) rotate([-90, 0, 0]) cylinder(d = 2.4, h = t_mp + 2);
+            translate([xPs + dP * u, y_Pi - t_mp - 0.01, h_p + v]) rotate([-90, 0, 0]) cylinder(d = 4.2, h = 2.2);
         }
-        translate([x_p + plug_u0 - clr, y_Pi - t_mp - 1, h_p - plug_v]) cube([plug_u1 - plug_u0 + 2 * clr, t_mp + 2, 2 * plug_v]);
+        translate([(dP > 0 ? xPs + plug_u0 : xPs - plug_u1) - clr, y_Pi - t_mp - 1, h_p - plug_v]) cube([plug_u1 - plug_u0 + 2 * clr, t_mp + 2, 2 * plug_v]);
         // pitch stop pocket: annular sector for the fork pin, 6 mm deep from the medial face
         translate([0, y_Pi - t_mp - 0.01, 0]) rotate([-90, 0, 0]) linear_extrude(6.01) translate([x_p, -h_p])
             mirror([0, 1, 0]) sector(r_sp - pin_d / 2 - 0.75, r_sp + pin_d / 2 + 0.75, 180 - dorsi_deg - d_end_a, 180 + plantar_deg + d_end_a);
@@ -274,7 +296,8 @@ module fork() {
             translate([x_p - r_sp, y_fi1 - 3, h_p]) rotate([-90, 0, 0]) cylinder(d = pin_d, h = 3 + clr + 5.5);
         }
         translate([x_p, y_fi0 - 1, h_p]) rotate([-90, 0, 0]) cylinder(d = brg_od, h = t_a + 2);              // 688ZZ seat
-        translate([x_p, y_fh0 - 0.01, h_p]) rotate([-90, 0, 0]) cylinder(d = horn_d + 0.5, h = 1.0);           // horn recess
+        if (!stage_on) translate([x_p, y_fh0 - 0.01, h_p]) rotate([-90, 0, 0]) cylinder(d = horn_d + 0.5, h = 1.0);   // horn recess
+        else translate([x_p, y_fh0 - 1, h_p]) rotate([-90, 0, 0]) cylinder(d = brg_id, h = t_a + 2);         // output shaft bore (8 mm)
         for (sx = [-1, 1]) for (sy = [-1, 1])                                                                  // shank interface, 4 x M3
             translate([x_p + sx * (bar_d / 2 - 4), sy * (bar_w / 2 - 4), z_fk - 1]) cylinder(d = 3.4, h = t_fk + 2);
     }
@@ -299,6 +322,41 @@ module bumpers() {
 
 module servos() { to_P() servo_body(); to_R() servo_body(); }
 
+// ================================================================ 2.5:1 pitch stage, lateral layout (Craig 7:53 AM PT, D9)
+// Fixed to the cradle: two 5 mm 6061 plates (inner plate bolted to the crossbar's lateral end face, M3, TBD), three d6 tie posts, the pinion
+// on a 12 mm horn adapter from P's 25T horn out to the gear plane, its 8 mm stub in the outer plate's 688ZZ. On the fork: the 50 T output
+// gear (drawn as its tip-radius disc, an envelope) on the 8 mm output shaft (the pitch axis), in a 688ZZ in each plate, clamped in the fork's
+// lateral arm. Gear rim, web and teeth: cad/ankle_stage.scad. Plate thickness and post positions: ESTIMATE.
+module xz_at(y0, t) { translate([0, y0 + t, 0]) rotate([90, 0, 0]) linear_extrude(t) children(); }   // XZ outline extruded y0 .. y0 + t
+module sg_plate_outline() {
+    difference() {
+        hull() { translate([x_p, h_p]) circle(r = sg_ring_out); translate([xPs, h_p]) circle(r = sg_ring_in);
+                 for (q = sg_posts) translate(q) circle(r = 4.5); }
+        translate([x_p, h_p]) circle(d = brg_od);
+        for (q = sg_posts) translate(q) circle(d = 3.2);
+    }
+}
+module stage_fixed() {
+    color("lightsteelblue") {
+        xz_at(y_S0, sg_pt) difference() { sg_plate_outline(); translate([xPs, h_p]) circle(r = sg_adapt_d / 2 + 1); }
+        xz_at(y_So, sg_pt) difference() { sg_plate_outline(); translate([xPs, h_p]) circle(d = brg_od); }
+        for (q = sg_posts) translate([q[0], y_S0 + sg_pt - 0.01, q[1]]) rotate([-90, 0, 0]) cylinder(d = 6, h = y_So - y_S0 - sg_pt + 0.02);
+    }
+    color("silver") {
+        translate([xPs, y_Pi + sv_case + horn_top, h_p]) rotate([-90, 0, 0]) cylinder(d = sg_adapt_d, h = y_Sg - (y_Pi + sv_case + horn_top));
+        translate([xPs, y_Sg, h_p]) rotate([-90, 0, 0]) cylinder(r = sg_tip_in, h = sg_face);
+        translate([xPs, y_Sg + sg_face, h_p]) rotate([-90, 0, 0]) cylinder(d = brg_id, h = y_So + sg_pt - 0.5 - (y_Sg + sg_face));
+    }
+}
+module stage_out() {   // moves with the fork
+    color("slategray") {
+        translate([x_p, y_Sg, h_p]) rotate([-90, 0, 0]) difference() { cylinder(r = sg_tip_out, h = sg_face); translate([0, 0, -1]) cylinder(d = brg_id, h = sg_face + 2); }
+        translate([x_p, y_S0 + 0.5, h_p]) rotate([-90, 0, 0]) cylinder(d = brg_id, h = y_fh1 - (y_S0 + 0.5));
+    }
+}
+module stage_fixed_env() { stage_fixed(); translate([x_p, y_Sg, h_p]) rotate([-90, 0, 0]) cylinder(r = sg_tip_out, h = sg_face); }   // + gear disc
+
+
 module foot_env() {   // forefoot block and the toe sweep keep-out, for the fit check
     color("tan", 0.4) translate([x_ff, -ff_w / 2, 0]) cube([rear - x_ff, ff_w, ff_h]);
     color("tan", 0.25) translate([x_slot, -ff_w / 2, 0]) cube([foot_l - x_slot, ff_w, toe_sweep_h]);
@@ -310,8 +368,8 @@ module at_pitch() { at_roll() translate([x_p, 0, h_p]) rotate([0, -pitch, 0]) tr
 
 if (part == "assembly") {
     heel_base(); foot_env(); to_R() servo_body();
-    at_roll() { cradle(); to_P() servo_body(); bumpers(); }   // all pads ride on the cradle
-    at_pitch() fork();
+    at_roll() { cradle(); to_P() servo_body(); bumpers(); if (stage_on) stage_fixed(); }   // all pads ride on the cradle
+    at_pitch() { fork(); if (stage_on) stage_out(); }
 }
 else if (part == "fork") fork();
 else if (part == "cradle") cradle();
@@ -361,7 +419,8 @@ module stage_box(flip) {   // joint (output) axis at the local origin, servo mov
 module stage_P() { at_roll() to_P() stage_box(stage_p_flip); }
 module stage_R() { to_R() stage_box(stage_r_flip); }
 module stage_keepout() { if (stage_ok) { color("red", 0.25) stage_P(); if (stage_mode != "pitch") color("orange", 0.25) stage_R(); } }
-module ground_slab() { translate([-300, -300, -100]) cube([700, 600, 100]); }
+ground_z = 0;   // raise the ground plane for a clearance bisection (checks only)
+module ground_slab() { translate([-300, -300, -100 + ground_z]) cube([700, 600, 100]); }
 if (stage_mode == "keepout" || stage_mode == "pitch") { assembly_placeholder(); }
 if (part == "stage_P_fork") intersection() { stage_P(); at_pitch() fork(); }
 if (part == "stage_P_foot") intersection() { stage_P(); foot_env(); }
@@ -375,3 +434,25 @@ if (part == "stage_foot") intersection() { stage_keepout(); foot_env(); }
 if (part == "stage_PR") intersection() { stage_P(); stage_R(); }
 if (part == "stage_P_heel") intersection() { stage_P(); heel_base(); }
 if (part == "stage_R_cradle") intersection() { stage_R(); at_roll() cradle(); }
+
+// ================================================================ stage interference checks (Craig 7:53 AM PT, D9; empty = clear)
+// check_stage_roll: everything on the cradle side of the stage (plates, posts, pinion, gear disc) against the foot side (heel base, R and its
+// plug keep-out, forefoot and toe sweep, ground) at the pose roll. check_stage_fork: the fork against the cradle-mounted stage parts at the pose
+// pitch / roll (the output gear and shaft turn with the fork). check_stage_cradle: the stage against the cradle, P and P's plug keep-out (the
+// inner plate butts on the crossbar's lateral end face, so a zero-volume touch there is expected). check_gear_P: the output gear disc against P.
+if (part == "stage") { stage_fixed(); stage_out(); }
+if (part == "stage_plates") stage_fixed();
+if (part == "check_stage_roll") intersection() { at_roll() stage_fixed_env(); union() { heel_base(); foot_env(); to_R() { servo_body(); plug_zone(); } ground_slab(); } }
+if (part == "check_stage_fork") intersection() { at_pitch() fork(); at_roll() stage_fixed(); }
+if (part == "check_stage_cradle") intersection() { stage_fixed_env(); union() { cradle(); to_P() { servo_body(); plug_zone(); } } }
+if (part == "check_gear_P") intersection() { at_pitch() stage_out(); at_roll() { to_P() { servo_body(); plug_zone(); } cradle(); } }
+if (part == "sg_plates") {   // the two plates and the tie posts only (mass: 6061)
+    xz_at(y_S0, sg_pt) difference() { sg_plate_outline(); translate([xPs, h_p]) circle(r = sg_adapt_d / 2 + 1); }
+    xz_at(y_So, sg_pt) difference() { sg_plate_outline(); translate([xPs, h_p]) circle(d = brg_od); }
+    for (q = sg_posts) translate([q[0], y_S0 + sg_pt - 0.01, q[1]]) rotate([-90, 0, 0]) cylinder(d = 6, h = y_So - y_S0 - sg_pt + 0.02);
+}
+// check_ground: everything that moves with the leg (cradle, P, the stage, the fork and the output shaft) against the ground plane z = 0 at the pose
+if (part == "check_ground") intersection() {
+    union() { at_roll() { cradle(); to_P() servo_body(); if (stage_on) stage_fixed_env(); } at_pitch() { fork(); if (stage_on) stage_out(); } }
+    ground_slab();
+}

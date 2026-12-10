@@ -47,6 +47,21 @@ RENDERED_WING = {   # heel base with the lateral wing (cad/ankle_joint.scad now)
     "HD-S": (30.25, 12.4, 9.3, 11.1),
     "HD-M": (36.45, 15.8, 7.2, 11.1),
 }
+# Craig 2026-12-10 7:53 AM PT, D9: the 2.5:1 pitch stage DRAWN beside the ankle on the lateral side (cad/ankle_joint.scad stage_on = true;
+# docs/ANKLE_JOINT.md section 15). Stage stack outboard of R's lateral end: inner plate, 10 mm gear plane, outer plate, then the fork's lateral arm
+# on the output shaft (the pitch axis). Constants repeated from the SCAD (sg_*):
+SG_CD, SG_PT, SG_GAP, SG_FACE, SG_LAT_C, SG_ADAPT_D = 35.0, 5.0, 0.5, 10.0, 2.0, 12.0
+ALU = 2.70                # g/cm3, 6061 (plates, tie posts, horn adapter; docs/ANKLE_STAGE.md section 2)
+# rendered with the stage drawn (D9, 30 deg stop): part -> (cm3, centroid x, y, z mm) at the neutral pose. "stage_plates" = the two plates and the
+# three tie posts only (part "sg_plates"). RENDERED above stays frozen (sim/sim_mass.py reads it); the growth is added by d9_delta_g().
+RENDERED_D9 = {   # cad/ankle_joint.scad stage_on = true, rendered 2026-12-10 about 8:30 AM PT (OpenSCAD 2021.01, --hardwarnings)
+    "S":    {"fork": (28.44, 12.1, 19.9, 89.7), "cradle": (37.86, 25.2, -1.2, 51.4), "heel_base": (27.95, 12.0, 10.4, 11.1), "stage_plates": (21.40, 24.2, 48.6, 55.6)},
+    "HD-S": {"fork": (50.32, 13.2, 19.8, 95.2), "cradle": (56.93, 24.8, 1.2, 51.9), "heel_base": (30.25, 12.4, 9.3, 11.1), "stage_plates": (21.40, 25.2, 48.6, 59.3)},
+    "M":    {"fork": (35.83, 14.2, 20.0, 92.6), "cradle": (40.68, 29.2, -0.7, 52.6), "heel_base": (33.71, 15.8, 8.4, 11.1), "stage_plates": (21.40, 26.2, 48.6, 57.7)},
+    "HD-M": {"fork": (62.99, 15.3, 19.9, 98.6), "cradle": (61.83, 28.5, 1.6, 53.3), "heel_base": (36.45, 15.8, 7.2, 11.1), "stage_plates": (21.40, 27.2, 48.6, 61.8)},
+    "L":    {"fork": (44.12, 16.3, 20.2, 95.4), "cradle": (43.62, 33.5, -0.4, 53.9), "heel_base": (41.04, 18.7, 6.2, 11.1), "stage_plates": (21.40, 28.3, 48.6, 59.8)},
+    "HD":   {"fork": (69.93, 16.3, 20.0, 100.3), "cradle": (64.68, 30.7, 1.7, 54.1), "heel_base": (40.23, 17.3, 6.0, 11.1), "stage_plates": (21.40, 28.3, 48.6, 63.0)},
+}
 UNDRAWN_G = (123.0, 318.0)   # sim/variants.py undrawn structure (x s^3 x wall_k); 40 % to the feet (build_model.py)
 
 
@@ -77,7 +92,21 @@ def layout(n):
                 z_fk=z_fk, z_if=z_fk + t_fk, x_p=0.20 * foot_l, x_ra0=x_ra0, X_F=X_F, heel_overhang=max(0.0, -x_ra0),
                 width=width, t_a=t_a, t_cb=t_cb, t_fk=t_fk, ankle_h_sim=0.530 * H - 220.0 * s, knee_h=knee_h,
                 shank_left=knee_h - (z_fk + t_fk), r_lateral=SV_LONG - ff_w / 2, ev_face=ev_face, mp_top=mp_top, fork_half=width / 2,
-                fork_med_over=max(0.0, width / 2 - ff_w / 2))
+                fork_med_over=max(0.0, width / 2 - ff_w / 2), **_d9_layout(y_pi, t_a, foot_lat, ff_w))
+
+
+def _d9_layout(y_pi, t_a, foot_lat, ff_w):
+    """D9 lateral stage (Craig 7:53 AM PT): Y stations of the stage stack and the fork, the drawn ankle width and the lateral reach."""
+    y_fi0 = y_pi - T_MP - CLR - t_a                     # fork medial arm outer face (unchanged)
+    y_s0 = SV_LONG + SG_LAT_C                          # inner plate, against the cradle crossbar's lateral end (R's end + 2 mm)
+    y_sg = y_s0 + SG_PT + SG_GAP                       # gear plane
+    y_so = y_sg + SG_FACE + SG_GAP                     # outer plate
+    y_fh0 = y_so + SG_PT + SG_GAP                      # fork lateral arm inner face, on the output shaft
+    y_fh1 = y_fh0 + t_a
+    width_direct = (y_pi + SV_CASE + HORN_TOP + t_a) - y_fi0
+    return dict(y_fi0=y_fi0, y_S0=y_s0, y_Sg=y_sg, y_So=y_so, y_fh0=y_fh0, y_fh1=y_fh1, width_d9=y_fh1 - y_fi0,
+                width_added=(y_fh1 - y_fi0) - width_direct, lat_reach=y_fh1, lat_over_foot=y_fh1 - foot_lat,
+                adapter_l=y_sg - (y_pi + SV_CASE + HORN_TOP), shaft_l=y_fh1 - (y_s0 + 0.5), p_fwd=SG_CD)
 
 
 def stops(n):
@@ -181,6 +210,58 @@ def sim_axes(n):
                 p_shift_ev=d * math.sin(math.radians(EV)), p_drop_ev=d * (1 - math.cos(math.radians(EV))),
                 shank_g=fork_g, shank_z=R["fork"][3] - L["h_p"], ankle_g=ank_g, ankle_z=ank_z - L["h_p"],
                 foot_g=foot_g, foot_z=foot_z - L["h_r"], servo_dx=c, p_servo_y=y_pi + SV_CASE / 2)
+
+
+def d9_stage_com(n, group=None):
+    """Centre of mass of one drawn stage (D9), mm, foot frame at the neutral pose (ESTIMATE). group "out": the output gear and shaft, which
+    turn with the fork (shank); group "fixed": plates, posts, fasteners, the three 688ZZ, pinion and adapter, which ride on the cradle (the
+    pitch-to-roll body); None: the whole stage. Plates and posts at their rendered centroid; gear, shaft and two 688ZZ on the pitch axis;
+    pinion, adapter and the third 688ZZ on P's shaft (35 mm forward)."""
+    import os
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ankle_stage as ST
+    L, g = layout(n), d9_stage_g(n)
+    pl = RENDERED_D9[n]["stage_plates"]
+    y_mesh = L["y_Sg"] + SG_FACE / 2
+    items = [("fixed", g["plates"] + ST.FASTENERS_G, pl[1], pl[2], pl[3]),
+             ("out", ST.gear_parts()["mass_kg"] * 1000, L["x_p"], y_mesh, L["h_p"]),
+             ("out", g["shaft"], L["x_p"], 0.5 * (L["y_S0"] + 0.5 + L["y_fh1"]), L["h_p"]),
+             ("fixed", 2 * ST.BEARING_G, L["x_p"], 0.5 * (L["y_S0"] + L["y_So"] + SG_PT), L["h_p"]),
+             ("fixed", ST.pinion_parts()["mass_kg"] * 1000, L["x_p"] + SG_CD, y_mesh, L["h_p"]),
+             ("fixed", g["adapter"], L["x_p"] + SG_CD, L["y_Sg"] - L["adapter_l"] / 2, L["h_p"]),
+             ("fixed", ST.BEARING_G, L["x_p"] + SG_CD, L["y_So"] + SG_PT / 2, L["h_p"])]
+    items = [i[1:] for i in items if group is None or i[0] == group]
+    m = sum(i[0] for i in items)
+    return dict(mass=m, x=sum(i[0] * i[1] for i in items) / m, y=sum(i[0] * i[2] for i in items) / m, z=sum(i[0] * i[3] for i in items) / m)
+
+
+def d9_stage_g(n):
+    """One pitch stage as drawn (D9), g, ESTIMATE: the estimate of docs/ANKLE_STAGE.md section 2 (bom/ankle_stage.py stage_mass_g) with its
+    plates/posts and shaft replaced by the drawn ones (6061 plates and posts, 8 mm steel shaft to the fork's outer face) plus the 12 mm 6061
+    horn adapter (solid; not in the 187 g estimate)."""
+    import os
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ankle_stage as ST
+    L = layout(n)
+    plates = RENDERED_D9[n]["stage_plates"][0] * ALU
+    shaft = STEEL * math.pi * 4.0 ** 2 * L["shaft_l"] / 1000
+    adapter = ALU * math.pi * (SG_ADAPT_D / 2) ** 2 * L["adapter_l"] / 1000
+    base = ST.stage_mass_g() - ST.PLATES_G - ST.SHAFT_G
+    return dict(total=base + plates + shaft + adapter, plates=plates, shaft=shaft, adapter=adapter, base=base,
+                estimate=ST.stage_mass_g())
+
+
+def d9_delta_g(n, stage_est=187.0):
+    """Per ankle, g (ESTIMATE): what the drawn D9 layout adds on top of the frozen RENDERED fork and cradle and the 187 g stage estimate that
+    final() already carries: fork growth + cradle growth (resin, against RENDERED; includes the 30 deg stop's +6 to +10 g per robot that
+    section 14 left out) + (drawn stage - 187 g). The heel base is unchanged by D9."""
+    R, D = RENDERED[n], RENDERED_D9[n]
+    fork = (D["fork"][0] - R["fork"][0]) * RESIN
+    cradle = (D["cradle"][0] - R["cradle"][0]) * RESIN
+    stage = d9_stage_g(n)["total"] - stage_est
+    return dict(fork=fork, cradle=cradle, stage=stage, total=fork + cradle + stage)
 
 
 def main():

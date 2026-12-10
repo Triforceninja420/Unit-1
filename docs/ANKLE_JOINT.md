@@ -4,6 +4,8 @@ Written 2026-12-10, about 12:20 AM PT, against main at 30d85d4. Craig approved a
 
 **Status: finalized, 2026-12-10, about 1:10 AM PT.** Craig answered the three needs-OK items at 12:48 AM PT (section 8): (1) keep the leg height and the raised ankle axis as drawn; (2) widen the foot so it covers R's lateral overhang at all six sizes (done: a lateral wing on the heel base, section 2); (3) study a parallel-linkage ankle as an alternative, not a replacement (ANKLE_LINKAGE_STUDY, a separate document). The numbers the sim and firmware need for the offset pitch and roll axes are in section 11; their files are not edited here.
 
+**Update, 2026-12-10, about 8:50 AM PT (Craig's calls D9 and D10, 7:53 AM PT; section 15).** The 2.5:1 pitch stage is now **drawn** beside the ankle on the lateral side at all six sizes (`stage_on = true`), clear through the full range; the ankle is 36.67 mm wider (lateral), +59.5 to +82.2 g per robot; the knee-yoke overlap is left until the walking results are in.
+
 **Update, 2026-12-10, about 7:30 AM PT (Craig's ankle picks, 6:31 AM PT; section 14).** A1: the 2.5:1 stage goes on the **pitch** servo at **all six sizes** (roll stays direct; this reverses his 5:06 AM PT call that kept S, HD-S and M stock). A2: HD's 1.17× heel-rise margin against the 1.20 target is accepted, with the stage's real efficiency bench-tested first (`docs/BENCH_PROCEDURES.md` B44). A3: the dorsiflexion stop moves to **30°** with a **28°** firmware soft limit at all sizes. This drawing now carries the 30° stop (sections 2 and 3). The stage is **not drawn into the joint**: its keep-out (`stage_mode="pitch"`) overlaps the fork, the cradle, the roll servo and the heel base at every size (section 14.2), so the fork, cradle and heel base need a redraw before it can be built.
 
 **Formerly not in scope (superseded by A1 above):** the 2.5:1 ankle stage (`docs/ANKLE_STAGE.md`, `cad/ankle_stage.scad`) was an option only and this joint was the stock Feetech STS3250 in direct drive.
@@ -290,13 +292,15 @@ Written 2026-12-10, about 7:30 AM PT. Craig's calls (parent relay, 6:31 AM PT): 
 | L | 7.60 / 10.13 / 10.33 / 17.49 | 15.27 | 1.95 | 0.07 / 0.76 | clear |
 | HD | 11.57 / 14.31 / 14.51 / 26.68 | 26.19 | 0.50 | 0.00 / 0.22 | clear |
 
-The fork overlap sits in its lateral arm (Y +23 to +35 mm, Z from 53–61 mm up to the crossbar) and, through the pitch range, the medial region (Y −14.55 mm); the cradle overlap is the P mount plate and the cradle's lateral side (Y −14.55 to +37.22 mm). The stage moves P 35 mm off the joint axis, so the fork arm, the P plate and the cradle must be redrawn around the gear pair, and the stage's output shaft becomes the pitch axis. **This was not forced into the drawing**: the redraw is CAD work for a later pass, and its layout choices are Craig's (14.4).
+The fork overlap sits in its lateral arm (Y +23 to +35 mm, Z from 53–61 mm up to the crossbar) and, through the pitch range, the medial region (Y −14.55 mm); the cradle overlap is the P mount plate and the cradle's lateral side (Y −14.55 to +37.22 mm). The stage moves P 35 mm off the joint axis, so the fork arm, the P plate and the cradle must be redrawn around the gear pair, and the stage's output shaft becomes the pitch axis. **This was not forced into the drawing**: the redraw is CAD work for a later pass, and its layout choices are Craig's (14.4). (Superseded by section 15: drawn per Craig's 7:53 AM PT call D9.)
 
 **Mass and CoM (ESTIMATE).** 187 g per stage (`docs/ANKLE_STAGE.md` section 2), one per ankle: **+374 g per robot** at every size, added to `final()` through `sim/sim_mass.py` `PITCH_STAGE_G` (placed at the pitch axis on the shank; Jade's call for Craig's review). Whole-robot CoM (`sim/mujoco/mass_com.json`): 4.5–5.4 mm lower and within ±0.15 mm fore-aft.
 
 **Heel-rise margin with the stage (option B):** stall over heel-rise need S 1.869, HD-S 1.639, M 1.516, HD-M 1.291, L 1.252, **HD 1.165** (A2 accepts it). The break-even stage efficiency at HD is about 0.815; the bench pass (η ≥ 0.92) gives about 1.13×.
 
 ### 14.3 Final masses (sim total, `final()`, high end, kg; margin to the 27.2 kg cap)
+
+As of 7:30 AM PT, with the 187 g stage estimate; with the stage drawn (D9) see section 15.4.
 
 | Size | final() low–high | Margin | With the undrawn items (`docs/MASS_GAPS.md`) | Margin |
 |---|---|---|---|---|
@@ -307,7 +311,7 @@ The fork overlap sits in its lateral arm (Y +23 to +35 mm, Z from 53–61 mm up 
 | L | 14.69–17.06 | 10.14 | 17.87 | 9.33 |
 | HD | 15.90–18.39 | 8.81 | 19.21 | 7.99 |
 
-### 14.4 Needs Craig's OK (open picks)
+### 14.4 Needs Craig's OK (open picks) — both resolved by Craig at 7:53 AM PT (D9: item 1, the lateral stage, drawn in section 15; D10: item 2, left until the walking results are in)
 
 1. **How the stage is packaged.** Redraw the fork, cradle and heel base around a stage beside P on the lateral side (the keep-out is wider than the foot; section 13.2), or stand it above the pitch axis (raises the shank plane further), or move the stage to the shank and drive the pitch through a link. Not chosen here.
 2. **The knee-yoke overlap** (14.1): shorten or reshape the yoke, or raise the knee, at S, HD-S, M, HD-M and HD. Shared with the knee job.
@@ -321,3 +325,76 @@ The fork overlap sits in its lateral arm (Y +23 to +35 mm, Z from 53–61 mm up 
 ### 14.6 For the fabricator
 
 The stage parts at all six sizes, one stage per ankle (2 per robot): pinion, output gear, 3 × 688ZZ per stage, plates, shaft, horn adapter, eccentric cups and fasteners (`bom/build_bom.py`, `docs/ANKLE_STAGE.md` section 9). Bench test B44 (stage efficiency and HD heel-lift margin) comes before building the stage into a robot.
+
+## 15. The pitch stage drawn beside the ankle (Craig 2026-12-10, 7:53 AM PT, D9)
+
+Written 2026-12-10, about 8:50 AM PT, against main at d6bde02. Craig's calls (parent relay, 7:53 AM PT): **D9** redraw the fork, cradle and heel base so the 2.5:1 pitch stage fits **beside the ankle on the lateral side**; **D10** leave the knee-yoke overlap (14.1) until the walking results are in. The stage is now **drawn, not a keep-out**, at all six sizes: `cad/ankle_joint.scad` `stage_on = true` (set it false for the earlier direct drive; `stage_mode` and the 13.2/14.2 keep-out stay off). Checks: OpenSCAD 2021.01 with `--hardwarnings`, 336 interference and volume renders plus a bisection of the margins (about 600 renders); nothing built.
+
+### 15.1 Layout
+
+- **Why lateral of R's end.** The output gear's tip radius is 26.0 mm about the pitch axis. In any plane over the roll servo R it meets R before the eversion stop, so the gear plane sits outboard of R's lateral end (y = 36.22 mm): eversion carries the stage outward, inversion lifts it over R.
+- **Stack, Y from the centre plane (same at every size):** inner plate 38.22–43.22 mm (bolted to the cradle crossbar's lateral end, which now runs out to 38.22), gear plane 43.72–53.72, outer plate 54.22–59.22, then the fork's lateral arm from 59.72 mm, one arm thickness (t_a) wide. The 50-tooth output gear is on the pitch axis on an 8 mm shaft that also carries the fork's lateral arm (the arm's horn recess is replaced by an 8 mm bore); the medial side (688ZZ on the stub, stop pin and pocket) is unchanged.
+- **P moves 35 mm forward and turns end for end:** its shaft is 35 mm ahead of the pitch axis with the long side pointing back, so the servo body spans x_p − 1.22 to x_p + 44.0 mm (was x_p − 9.0 to x_p + 36.22): the body centre moves **7.78 mm forward**. The 20-tooth pinion sits on P's shaft through a **20.67 mm long, 12 mm horn adapter** from P's horn face (y = 23.05) to the gear plane. The cradle's P idler pocket, M2 ear holes and plug window move with it; the crossbar runs forward to cover P's new front end.
+- **Plates:** 5 mm, the hull of a 14 mm ring at the output, a 12 mm ring at the pinion and three 6 mm tie posts **below the axis** at (x_p − 24, h_p − 20), (x_p + 21, h_p − 23), (x_p + 38, h_p − 17) mm, so the fork crossbar sweeping overhead clears the plate tops. With the stage on, P's mount plate is clipped at P's top face in front of the pitch axis (the raised 30° pocket wall stays behind it); the first run without that clip touched the fork at −34.34° (1.5 × 10⁻⁶ cm³) and was fixed before the checks below.
+- **Heel base: unchanged.** Its lateral wing ends at 37.22 mm, 1.0 mm inside the inner plate; no redraw was needed (rendered volume identical to `RENDERED_WING`).
+
+### 15.2 Interference at full range (empty intersection = clear)
+
+Per size: the stage on the cradle (plates, posts, pinion, adapter and the gear disc) against the heel base, the forefoot and toe sweep, R with its plug keep-out and the ground at roll −35, −30, −20, −10, 0, 5, 10, 15°; the fork against the stage at pitch −34.34 (rigid dorsiflexion stop), −30 (bumper contact), −20, 0, 25, 50, 54.34°; the output gear against P and the cradle; the fork against everything below it at pitch −34.34, −30, 0, 25, 50 × roll −35, 0, 15; the cradle and P against the foot side at roll −35, −30, −20, 0, 15 × pitch 0 and −30; everything that moves with the leg against the ground at pitch −34.34, 0, 54.34 × roll −35, 15. **All clear at all six sizes.** Expected contacts only: the rigid parts meet at −36° (stop pin, 0.006 cm³, as drawn before) and the inner plate and adapter touch their mating faces (zero volume, the bolted and splined joints).
+
+Margins (bisection, 6–7 steps; first contact):
+
+| Size | Stage vs fork, dorsiflexion (rigid stop 34.34°) | Plantarflexion (rigid 54.34°) | Stage vs foot side, inversion (rigid 39.47°) | Eversion (rigid 17.77°) | Stage above ground at full eversion / inversion, mm | Lowest moving part above ground, mm |
+|---|---|---|---|---|---|---|
+| S | 40.5° | 94.3° | ≥ 79° (end of scan) | 35.4° | 20.6 / ≥ 39 | 11.9 (pitch −34.34°, roll −35°) |
+| HD-S | 39.4° | 94.3° | ≥ 79° (end of scan) | 38.2° | 24.4 / ≥ 39 | 12.5 (pitch −34.34°, roll −35°) |
+| M | 38.8° | 93.5° | ≥ 79° (end of scan) | 37.5° | 23.1 / ≥ 39 | 13.1 (pitch −34.34°, roll −35°) |
+| HD-M | 37.7° | 93.5° | ≥ 79° (end of scan) | 40.3° | 26.9 / ≥ 39 | 14.4 (pitch −34.34°, roll −35°) |
+| L | 37.1° | 93.5° | ≥ 79° (end of scan) | 38.9° | 25.0 / ≥ 39 | 15.0 (pitch −34.34°, roll −35°) |
+| HD | 37.1° | 93.5° | ≥ 79° (end of scan) | 41.7° | 28.1 / ≥ 39 | 15.0 (pitch −34.34°, roll −35°) |
+
+The tightest is the fork crossbar over the plate top in dorsiflexion: 2.8° (L, HD) to 6.1° (S) past the rigid stop. Ground figures are to a flat floor with the foot flat.
+
+### 15.3 Width and the skin (engineering only)
+
+| Size | Ankle width, direct drive → with the stage, mm | Added (all lateral) | Lateral reach from the centre plane | Past the foot's lateral edge (37.22 mm) | Foot width |
+|---|---|---|---|---|---|
+| S | 58.10 → 94.77 | +36.67 | 65.72 | 28.50 | 61.22 |
+| HD-S | 65.45 → 102.12 | +36.67 | 69.39 | 32.17 | 63.02 |
+| M | 59.90 → 96.57 | +36.67 | 66.62 | 29.40 | 64.82 |
+| HD-M | 68.15 → 104.82 | +36.67 | 70.75 | 33.53 | 66.62 |
+| L | 61.70 → 98.37 | +36.67 | 67.52 | 30.30 | 68.42 |
+| HD | 69.50 → 106.17 | +36.67 | 71.42 | 34.20 | 68.42 |
+
+The shank interface bolts stay centred on y = 0, so the fork is now asymmetric (one arm 36.67 mm further out). **Foot skin:** unaffected below the deck (the stage stays 20.6–28.1 mm above the ground and inside the foot's length; it is over the heel, not under the sole). **Ankle skin:** the existing sleeve does not fit over it as is. The sleeve has to cover a lateral bulge 28.5–34.2 mm past the foot edge (ankle cross-section about 95–106 mm wide at the plates instead of 58–70 mm), and three parts move against each other inside it: the fork's lateral arm (with the shank, −34 to +54° of pitch), the plates (with the cradle, −35 to +15° of roll) and the foot. A re-patterned sleeve with a pleat or slack over the lateral stage (as `docs/DECISIONS.md` already asks for at the ankles) is needed; the sleeve's radius grows by about half the added width, which raises the walking model's sleeve bending stiffness (k ∝ r²) if it keeps a tight tube.
+
+### 15.4 Mass and centre of mass (ESTIMATE)
+
+Per stage as drawn: the 187 g estimate (`docs/ANKLE_STAGE.md` section 2) with its plates and shaft replaced by the drawn ones and the horn adapter added: plates and posts 21.40 cm³ of 6061 = 57.8 g (estimate 49.0), shaft 10.7–12.9 g (estimate 12.0), adapter 6.3 g (not in the estimate): **200.3–202.5 g per stage**. The fork and cradle grow against the frozen `RENDERED` volumes (which also carries the 30° stop's growth that section 14 left out). All of it is now in `final()` through `sim/sim_mass.py` `d9_net_g` (`bom/ankle_joint.py` `d9_delta_g`, `RENDERED_D9`):
+
+| Size | Fork, cm³ (frozen → drawn) | Cradle, cm³ | Per robot added, g | final() low–high, kg | Margin, kg | Complete high (`docs/MASS_GAPS.md`), kg | Margin, kg | Whole-robot CoM shift (x fwd / z), mm |
+|---|---|---|---|---|---|---|---|---|
+| S | 20.01 → 28.44 | 32.57 → 37.86 | +59.5 | 12.23–14.23 | 12.97 | 15.67 | 11.53 | +0.12 / -0.73 |
+| HD-S | 36.27 → 50.32 | 50.99 → 56.93 | +77.4 | 13.68–15.83 | 11.37 | 16.61 | 10.59 | +0.14 / -0.89 |
+| M | 25.26 → 35.83 | 37.04 → 40.68 | +61.4 | 13.30–15.47 | 11.73 | 16.81 | 10.39 | +0.12 / -0.82 |
+| HD-M | 45.57 → 62.99 | 58.64 → 61.83 | +80.0 | 15.32–17.70 | 9.50 | 18.50 | 8.70 | +0.11 / -0.94 |
+| L | 31.20 → 44.12 | 41.90 → 43.62 | +63.1 | 14.75–17.12 | 10.08 | 17.94 | 9.26 | +0.11 / -0.88 |
+| HD | 50.69 → 69.93 | 62.61 → 64.68 | +82.2 | 15.98–18.47 | 8.73 | 19.29 | 7.91 | +0.11 / -0.99 |
+
+Every size stays under the 27.2 kg cap (HD complete high end 7.91 kg under it). In the sim mass items (`sim_mass.ankle_items`) the stage is split by what it rides on: output gear and shaft (89.2–91.5 g) with the fork on the shank, on the pitch axis about 49 mm lateral; plates, posts, pinion, adapter, three 688ZZ and fasteners (111.0 g) on the pitch-to-roll body, about 17.4 mm ahead of the pitch axis and 48 mm lateral. Each shank body is 72–88 g lighter than before (the cradle-side stage parts moved to the pitch-to-roll body); the left and right stages mirror, so the whole-robot CoM moves only 0.11–0.14 mm forward and 0.73–0.99 mm down (`sim/mujoco/mass_com.json`, high case). At S the dock-convention CoM over the ankle axis goes from +0.48 to +0.61 mm (`docs/MASS_GAPS.md`; still about 0, Craig's 3:27 AM PT target), and the pod move needed for CoM 0 from 4.37 to 3.47 mm (`docs/CONTACTOR_FIT.md`).
+
+### 15.5 Jade's calls for Craig's review
+
+- The stage mass split between the shank (output gear and shaft) and the pitch-to-roll body (the rest), at the drawn positions.
+- The drawn fork and cradle growth is now added to `final()` (section 14 had left the 30° stop's +6 to +10 g out).
+- Solid 6061 for the 12 mm horn adapter; tie posts below the axis; a 2 mm gap between R's end and the inner plate; P turned end for end so its body sits over the foot.
+
+### 15.6 For the fabricator (not Craig's items)
+
+Per stage (2 per robot, all sizes): the two 5 mm 6061 plates in the drawn outline (part `sg_plates`) and three 6 mm tie posts with M3 tie rods; the 8 mm output shaft, which now also carries the fork's lateral arm (shaft-to-arm clamp, key or pin TBD); the 20.67 mm long 12 mm horn adapter (bore and Feetech horn pattern TBD); M3 bolts from the inner plate into the cradle crossbar's lateral end (count TBD); the fork, cradle and P-plate reprints; the rest as section 14.6 and `docs/ANKLE_STAGE.md` section 9. Bench B44 before building it in.
+
+### 15.7 For the walking job (its files are not edited here)
+
+- The mass model it reads (`sim/sim_mass.py` `ankle_items`, `total_kg`) now carries the drawn stage: +59.5 to +82.2 g per robot, the split above, and lighter shanks; `sim/mujoco/mass_com.json` was re-run with `sim/mujoco/mass_com.py` (no sim file edited). Walking results run before this commit used the 187 g stage at the pitch axis.
+- The pitch servo P's body centre is 7.78 mm further forward (and the pinion 35 mm forward on its shaft); `sim/mujoco/build_model.py` places P's servo item, so it does not see this yet.
+- The joint axes, ranges and stops are unchanged (30° dorsiflexion stop, rigid 34.34°; plantar 50, inversion 35, eversion 15°). The ankle is 36.67 mm wider on the lateral side: foot-to-foot and ankle-to-ankle clearance in narrow stance and crossover steps, and the ankle sleeve's radius if the walk-mode sleeve model keeps a tight tube.
