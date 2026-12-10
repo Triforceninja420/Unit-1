@@ -45,9 +45,9 @@ Reading the numbers:
 
 ## 3. Open items
 
-**Needs Craig's OK (conservative option first):**
-1. **Face style.** Craig's renders show a skull-faced head; this shell is the engineering envelope (box, eyes, jaw, camera) and does not set the outer look. The conservative option is to build the envelope as drawn and let the skin and any cosmetic face plate carry the look. Say if the face should be a skull-style bare face, with the eyes and jaw visible, or fully skinned.
-2. **Eyes at S and HD-S are tight across the width** (section 2). Conservative: keep 0.35 w. Alternative: widen the S head (changes the neck stop numbers, so a joint-stop job re-run).
+**Resolved by Craig at 2:53 AM PT 2026-12-10 ("do all the bracket fixes"; the conservative picks, both applied):**
+1. **Face style.** Build the drawn envelope and leave the look (skull-style bare face with eyes and jaw visible, or fully skinned) open as a later choice. `cad/head_shell.scad` already draws the envelope at all six sizes (box, eye sockets, jaw, camera slot), so no geometry changes; the skin and any cosmetic face plate carry the look when it is picked. Not yet decided: which look.
+2. **Eyes at S and HD-S are tight across the width** (section 2: 2.4 mm at S, 1.8 mm at HD-S from the eye to the inner wall, against the 0.5 mm bare gap rule). Keep the eye size at 0.35 × the head width. The wider S head (which would re-run the neck stops) is not taken. These two walls stay the tightest numbers in the head; do not enlarge the eyes at S or HD-S.
 
 **Jade's calls for Craig's review:**
 - Eye diameter 0.35 × head width, centres ±0.21 × head width (human interpupillary distance is about 0.42 of head breadth; not sourced in the repo, ESTIMATE), height 0.62 of the box.
