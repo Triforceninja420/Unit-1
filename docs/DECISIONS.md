@@ -1175,3 +1175,7 @@ The parent relay resolved the five flags and three stale-text notes of the 35-ro
 
 **Stale text noted for its owners, not changed here.** `docs/BUILDERS_GUIDE.md` section 7 gate 1 step 3 ("no figure is specified") and its 14.8 V, 12 V-lamp 4S wording; B30's two 0.1 s figures; `docs/KNEE_THERMAL.md` still says the firmware's 95 °C fault.
 >>>>>>> Stashed changes
+
+## 2026-12-10, 12:58 AM PT — Arm-payload interlock during lifted-window lowerings (Jade's call for Craig's review, at Craig's request)
+
+Craig asked (relayed 12:58 AM PT) for a small interlock so that, while a knee lowering with the lifted window is active, the arm payload lift is blocked or shed, so the conservative 62.6–67.4 A coincidence at S, HD-S and M (arms lifted with a payload, 51.6 A, plus the lifted knees) cannot exceed the 60 A limit. **Jade's call, the conservative option:** `KneeAk45::armLiftBlocked()` is true from the start of every lowering except the operator's until the cut (and for a one-knee CAN-loss lowering until its 10 s window is used up); `gateArmLift(blocked, requested)` returns 0 while blocked (block a new lift, shed a running one: the arms hold or lower). It is blocked from the start of the lowering, not from the 30° window start, so no lift is running when the window opens. The operator lowering is not an emergency and does not block the arms. Wiring: `main.cpp` has no arm payload code yet; the arm joint code of the drivers job calls `gateArmLift`. Tests in `test_knee_ak45.py`; SYSTEMS_SPEC 16.7 and 16.9 (the open item is closed).
