@@ -79,3 +79,31 @@ SERVOS["TOE1"] = dict(name="TOE1 (1 x STS3032 via tendon)", mass_g=0.0, dims_mm=
                       basis="1 x STS3032 (4.5 kg.cm stall, 111 rpm at 6 V) through a 5 mm spool and 2.7 mm toe channel offset "
                             "(docs/SCALE.md); friction ignored; spool radius after the switch TBD",
                       url=_STS["url"])
+
+
+# Geared ankle (Craig 2026-12-09 11:21 PM PT: approved for HD-M, L and HD pending sim step 3): STS3250 + 2.5:1 spur
+# stage, numbers from docs/ANKLE_STAGE.md section 2 (stage design job, all ESTIMATES there): ratio 2.5 (50 / 20 teeth),
+# efficiency 0.95 -> 11.65 N.m stall, 3.73 N.m rated, 180 deg/s no-load; stage inertia 3.6e-5 kg.m^2 at the joint;
+# backlash 0.38-0.61 deg at the joint (nominal 0.5 = gear 0.30 + servo 0.5 / 2.5); 187 g per stage on the shin side.
+_A = SERVOS["STS3250"]
+ANKLE_RATIO = 2.5
+STAGE_EFF = 0.95
+# Reflected rotor inertia at the STS3250 output: J_rotor x 345^2 (gear ratio 1/345, Feetech spec PDF section 6-10).
+# J_rotor of its coreless motor is not published: 1.0 g.cm^2 = 1e-7 kg.m^2 ESTIMATE (16-22 mm coreless motors list
+# roughly 0.5-5 g.cm^2) -> 0.0119 kg.m^2 at the servo output; x ratio^2 at the stage output, plus the stage.
+STS3250_ROTOR_KGM2 = 1.0e-7
+STS3250_OUT_ARMATURE = STS3250_ROTOR_KGM2 * 345 ** 2
+STAGE_ARMATURE = 3.6e-5           # kg.m^2 at the joint, docs/ANKLE_STAGE.md section 2
+# Backlash: STS3250 gear backlash <= 0.5 deg (Feetech spec PDF section 6-11), inside its own position loop (its encoder
+# is on its output). Stage gear backlash 0.30 deg nominal at the joint (0.18-0.41, docs/ANKLE_STAGE.md); the servo's
+# 0.5 deg is 0.20 deg at the joint. The servo encoder sits before the stage, so it does not see the gear play.
+STS3250_BACKLASH_DEG = 0.5
+STAGE_BACKLASH_DEG = 0.30
+STAGE_MASS_G = 187.0              # per stage, docs/ANKLE_STAGE.md section 2 (ESTIMATE); 2 per leg (pitch and roll)
+SERVOS["STS3250-G2.5"] = dict(name="STS3250 + 2.5:1 stage", mass_g=_A["mass_g"], dims_mm=_A["dims_mm"],
+                              stall_nm=_A["stall_nm"] * ANKLE_RATIO * STAGE_EFF, noload_rpm=_A["noload_rpm"] / ANKLE_RATIO,
+                              rail_v=_A["rail_v"], cont_nm=_A["cont_nm"] * ANKLE_RATIO * STAGE_EFF, ratio=ANKLE_RATIO,
+                              basis="STS3250 (50 kg.cm stall, 75 rpm, 16 kg.cm rated at 12 V) through the 2.5:1 spur stage of "
+                                    "docs/ANKLE_STAGE.md, efficiency 0.95 (ESTIMATE): 11.65 N.m stall, 30 rpm = 180 deg/s, "
+                                    "3.73 N.m rated (ideal 12.26 / 3.92)",
+                              url=_A["url"])

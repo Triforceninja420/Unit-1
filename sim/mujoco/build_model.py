@@ -37,7 +37,11 @@ sys.path.insert(0, os.path.join(REPO, "sim"))
 sys.path.insert(0, HERE)
 import budget as B  # noqa: E402
 import variants as V  # noqa: E402
+import servos as SV  # noqa: E402
+import size_ladder as SL  # noqa: E402
 from servos import SERVOS  # noqa: E402
+
+SL.register(V)      # HD-S and HD-M (proposal rows, sim only; sim/variants.py is not edited)
 
 G = 9.80665
 MM = 1e-3
@@ -83,7 +87,8 @@ def block_volume_cm3(part):
 
 # Straighter stance (candidate B): docs/GAIT_GAP_PROPOSAL.md section 9.5 table on main after a82dfc9
 # (flexion 25.0 / 20.0 / 15.5 / 14.5 deg; L moved from 16.0 deg / -282.5 mm to 15.5 deg / -282.7 mm when the L mass rose)
-STANCE_TRIM_Y = {"S": -214.3, "M": -248.6, "L": -282.7, "HD": -283.0}
+STANCE_TRIM_Y = {"S": -214.3, "M": -248.6, "L": -282.7, "HD": -283.0,
+                 "HD-S": round(SL.stance_y("HD-S"), 1), "HD-M": round(SL.stance_y("HD-M"), 1)}   # 20.0 / 16.0 deg
 STANCE_MODE = "trim"   # Craig 2026-12-09 10:40 PM PT: the straighter option-I stance is the default
 
 
@@ -115,6 +120,7 @@ def _mass_budget():
     spec = importlib.util.spec_from_file_location("mass_budget", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    SL.register(V, mod)
     return mod
 
 
@@ -127,6 +133,10 @@ def switch_harness_g(size):
         s = V.VARIANTS[size]["s"]
         return [mb.CU_S_G * s, mb.CU_S_G * mb.CU_INSUL_HIGH * s]
     g = [int(x.replace(",", "")) for x in m.groups()]
+    if size not in ("S", "M", "L", "HD"):       # HD-S, HD-M: the bom/mass_budget.py rule (copper x s)
+        mb = _mass_budget()
+        s = V.VARIANTS[size]["s"]
+        return [mb.CU_S_G * s, mb.CU_S_G * mb.CU_INSUL_HIGH * s]
     return {"S": g[0:2], "M": g[2:4], "L": g[4:6], "HD": g[4:6]}[size]
 
 
@@ -152,6 +162,9 @@ class Body:
             parent.children.append(self)
 
 
+STAGE_EFF = SV.STAGE_EFF                 # geared ankle stage efficiency (docs/ANKLE_STAGE.md 0.95, ESTIMATE)
+STAGE_BACKLASH_DEG = SV.STAGE_BACKLASH_DEG   # ESTIMATE until the stage doc
+ANKLE = "ideal"   # ideal: STS3250 without inertia / backlash (steps 1-2); stock: + rotor inertia and 0.5 deg backlash; geared: STS3250 + 2.5:1 stage
 KNEE_SERVO = "XH540-W150-T"   # Craig's 2026-12-09 knee swap (XM540-W270-T before); --knee-servo overrides
 
 
@@ -460,8 +473,22 @@ def build(size, mass_case):
         pelvis.items.append(("budget reconciliation to bom/mass_budget.py final() (torso electrical hardware, pack, dev kit)",
                              target_g - have_g, (0, 0, torso_h * 0.5), None))
         budget = dict(final_kg=[lo, hi], target_g=target_g, before_g=have_g, delta_g=target_g - have_g)
+        drop = SL.COM_DROP_MM.get(size, 0.0)
+        if drop:   # core set in the pelvis: lower the torso electrical lump so the whole-robot CoM drops by `drop` mm
+            it = pelvis.items
+            k_ = next(i for i, x in enumerate(it) if x[0].startswith("torso electronics"))
+            nm, g_, pos_, env_ = it[k_]
+            it[k_] = (nm, g_, (pos_[0], pos_[1], pos_[2] - drop * target_g / g_), env_)
+            est("alloc.pelvis_core", f"{size}: core set in the pelvis (Craig 2026-12-09 11:09 PM PT), torso electrical lump lowered "
+                f"{drop * target_g / g_:.1f} mm for the {drop} mm whole-robot CoM drop of docs/SIZE_LADDER_PROPOSAL.md section 10.1")
         est("alloc.budget", f"total reconciled to bom/mass_budget.py final({size}) = {lo:.2f}-{hi:.2f} kg ({mass_case}); "
             f"the {target_g - have_g:+.0f} g difference is placed as a torso lump at mid torso height: ESTIMATE placement")
+    if ANKLE == "geared":   # the two stages per leg sit on the shin side of the ankle (docs/ANKLE_STAGE.md); not in the budget
+        for b in bodies:
+            if b.name.endswith("_shank"):
+                b.items.append(("ankle stages x2 (pitch, roll), docs/ANKLE_STAGE.md", 2 * SV.STAGE_MASS_G, (0, 0, -0.85 * L), None))
+        est("ankle_stage", f"geared ankle: 2 x {SV.STAGE_MASS_G:.0f} g stages per leg at 0.85 L down the shank (ESTIMATE position), added on top of "
+            "the mass budget (the stage is an option row, not in the budget)")
     meta = dict(size=size, s=s, H_mm=H, mass_case=mass_case, link_mm=L, mass_budget=budget, hip_width_mm=hip_w, shoulder_width_mm=sh_w,
                 torso_height_mm=torso_h, ankle_height_mm=ankle_h, foot_length_mm=foot_l, foot_width_mm=foot_w,
                 stance=stance, toe_drive=meta_toe, harness_g_range=harness, hip_block_cm3=hipv, shoulder_block_cm3=shv,
@@ -486,7 +513,7 @@ def mm3(v):
 # 2026-12-09 22:17 PT; read from the gait-gap working copy, not yet on main when this was written). Constant-radius
 # cord drum, torque = r (F0 + k r theta) opposing flexion; k = 0.2 N/mm is the repo's ASSUMED rate (spring part TBD).
 KNEE_ASSIST = {  # size: (drum radius mm, preload at a straight knee N)
-    "S": (8.8, 39.4), "M": (10.1, 34.2), "L": (11.4, 30.3), "HD": (14.3, 24.0)}
+    "S": (8.8, 39.4), "M": (10.1, 34.2), "L": (11.4, 30.3), "HD": (14.3, 24.0), **SL.KNEE_ASSIST}
 KNEE_ASSIST_RATE_N_MM = 0.2
 KNEE_ASSIST_ON = True
 
@@ -531,11 +558,29 @@ def write_mjcf(bodies, meta, path, kp_rad=0.10, kv_ratio=0.06, armature=0.0):
             armature_ = armature
             stall = sv["stall_nm"]
             kp = stall / kp_rad
+            backlash, enc_backlash, enc_ratio = 0.0, 0.0, 1.0
+            skey = j["servo"]
+            if j["group"] in ("ankle_pitch", "ankle_roll") and ANKLE != "ideal":
+                # step 3: ankle actuator realism (rotor inertia, gear backlash); same output stiffness and damping in
+                # both variants (the servo P / D registers are set so the closed-loop output impedance is unchanged)
+                if ANKLE == "geared":
+                    skey = "STS3250-G2.5"
+                    sv = SERVOS[skey]
+                    n_ = sv["ratio"]
+                    stall = sv["stall_nm"] * STAGE_EFF / SV.STAGE_EFF
+                    armature_ = armature + SV.STS3250_OUT_ARMATURE * n_ ** 2 + SV.STAGE_ARMATURE
+                    backlash = math.radians(SV.STS3250_BACKLASH_DEG / n_ + STAGE_BACKLASH_DEG)
+                    enc_backlash = math.radians(STAGE_BACKLASH_DEG)
+                    enc_ratio = n_
+                else:
+                    armature_ = armature + SV.STS3250_OUT_ARMATURE
+                    backlash = math.radians(SV.STS3250_BACKLASH_DEG)
             # the servo's velocity feedback (kv) is written as implicit joint damping for numerical stability on the
             # light distal links; harness.py adds kv * qd_ref as feed-forward so tracking is unaffected
             w(f'{pad}  <joint name="{j["name"]}" type="hinge" axis="{fmt(j["axis"])}" range="{math.radians(j["lo"]):.6g} {math.radians(j["hi"]):.6g}" '
               f'armature="{armature_}" damping="{kp * kv_ratio:.6g}"{knee_spring_attr(meta, j["name"])}/>')
-            acts.append((j["name"], j["servo"], j["group"], stall, kp, kp * kv_ratio, sv["noload_rpm"] * 2 * math.pi / 60))
+            acts.append((j["name"], skey, j["group"], stall, kp, kp * kv_ratio,
+                         sv["noload_rpm"] * 2 * math.pi / 60, backlash, enc_backlash, enc_ratio))
         for k, g in enumerate(b.col):
             sz = mm3(g["size"])
             w(f'{pad}  <geom name="{b.name}_col{k}" type="box" size="{fmt(sz)}" pos="{fmt(mm3(g["pos"]))}" mass="1e-6"/>')
@@ -557,7 +602,7 @@ def write_mjcf(bodies, meta, path, kp_rad=0.10, kv_ratio=0.06, armature=0.0):
     emit(pelvis, 2)
     w("  </worldbody>")
     w("  <actuator>")
-    for name, sv, grp, stall, kp, kv, w0 in acts:
+    for name, sv, grp, stall, kp, kv, w0, *_ in acts:
         # torque motor; the PD law and the torque-speed limit are applied in harness.py (servo model)
         w(f'    <motor name="{name}_act" joint="{name}" gear="1" ctrlrange="{-stall:.6g} {stall:.6g}"/>')
     w("  </actuator>")
@@ -578,7 +623,14 @@ def main():
     ap.add_argument("--stance", default="trim", choices=["config", "trim"], help="config.h stance or the option-I trim (GAIT_GAP_PROPOSAL s9.5)")
     ap.add_argument("--tag", default="", help="suffix for the output file names (studies)")
     ap.add_argument("--knee-servo", default=KNEE_SERVO, choices=["XH540-W150-T", "XM540-W270-T"])
+    ap.add_argument("--ankle", default="ideal", choices=["ideal", "stock", "geared"],
+                    help="ankle actuator: ideal STS3250 (steps 1-2), stock STS3250 with rotor inertia and backlash, or geared STS3250 + 2.5:1 (step 3)")
+    ap.add_argument("--stage-eff", type=float, default=SV.STAGE_EFF, help="geared ankle: stage efficiency (sensitivity)")
+    ap.add_argument("--stage-backlash-deg", type=float, default=SV.STAGE_BACKLASH_DEG, help="geared ankle: stage backlash (sensitivity)")
     a = ap.parse_args()
+    globals()["ANKLE"] = a.ankle
+    globals()["STAGE_EFF"] = a.stage_eff
+    globals()["STAGE_BACKLASH_DEG"] = a.stage_backlash_deg
     globals()["KNEE_SERVO"] = a.knee_servo
     globals()["KNEE_ASSIST_ON"] = not a.no_knee_assist
     globals()["STANCE_MODE"] = a.stance
@@ -598,7 +650,9 @@ def main():
     est("self_collision", "no self-collision (robot geoms collide only with the floor)")
     est("servo_boxes", "servo mass boxes use datasheet W x H x D at the joint origin (knee: femur pocket position from CAD); orientation / offset from the true axis not drawn: ESTIMATE")
     est("neck", "neck tilt (STS3215, SYSTEMS_SPEC s10) and head yaw (STS3032) both modelled; head yaw is placed above neck tilt: ESTIMATE of order")
-    meta.update(actuators=[dict(joint=n, servo=s_, group=g, stall_nm=st, kp=kp, kv=kv, noload_rad_s=w0) for n, s_, g, st, kp, kv, w0 in acts],
+    meta.update(actuators=[dict(joint=n, servo=s_, group=g, stall_nm=st, kp=kp, kv=kv, noload_rad_s=w0, backlash_rad=bl,
+                                enc_backlash_rad=ebl, enc_ratio=er) for n, s_, g, st, kp, kv, w0, bl, ebl, er in acts],
+                ankle=ANKLE,
                 servos=SERVOS, estimates=ESTIMATES, gains=dict(kp_rad=a.kp_rad, kv_ratio=a.kv_ratio, armature=a.armature))
     body_mass = {b.name: (b.struct_g + sum(i[1] for i in b.items)) / 1000 for b in bodies}
     meta["body_mass_kg"] = body_mass

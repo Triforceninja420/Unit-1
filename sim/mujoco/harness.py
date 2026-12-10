@@ -69,6 +69,14 @@ class Robot:
         # MX(2.0) (ROBOTIS e-Manual control tables), and the Feetech STS default I coefficient is 0. The earlier 3.0 was my
         # own ESTIMATE and was the source of the 1.8 / 3.1 Hz standing limit cycle (446 mm/s CoP sway).
         self.ki_ratio = 0.0
+        # gear backlash (step 3, ankles only, build_model --ankle stock / geared): dead band of the full play on the
+        # position error (no torque while the output floats inside the play); the encoder sits on the servo output, so
+        # it reads the stage input: true angle + the part of the play inside the stage (enc_backlash)
+        self.backlash = np.array([a.get("backlash_rad", 0.0) for a in self.acts])
+        self.enc_backlash = np.array([a.get("enc_backlash_rad", 0.0) for a in self.acts])
+        self.enc_ratio = np.array([a.get("enc_ratio", 1.0) for a in self.acts])
+        self.q_ref_last = None
+        self.qd_peak = np.zeros(len(self.names))      # peak |joint speed| since reset (rad/s), per physics step
         self.integ = np.zeros(len(self.names))
         self.tau_ff = np.zeros(len(self.names))
         # toe tendon coupling (build_model meta toe_drive): ankle pitch / roll bend the sheaths and shift each toe
@@ -94,6 +102,8 @@ class Robot:
         self.sat_run[:] = 0
         self.integ[:] = 0
         self.tau_ff = np.zeros(len(self.names))
+        self.q_ref_last = None
+        self.qd_peak[:] = 0
         return d
 
     # ------------------------------------------------------------------ servo model
@@ -105,6 +115,9 @@ class Robot:
             qd_ref = np.zeros_like(q)
         # kv * (-qd) acts through the implicit joint damping in the MJCF; kv * qd_ref is the feed-forward term
         e = q_ref - q
+        if self.backlash.any():
+            hb = 0.5 * self.backlash
+            e = e - np.clip(e, -hb, hb)
         ki = self.kp * self.ki_ratio
         self.integ = np.clip(self.integ + e * self.m.opt.timestep, -0.5 * self.stall / np.maximum(ki, 1e-9), 0.5 * self.stall / np.maximum(ki, 1e-9))
         tau = self.kp * e + ki * self.integ + self.kv * qd_ref + self.tau_ff
@@ -125,8 +138,19 @@ class Robot:
             q = self.d.qpos[self.qadr]
             q_ref = q_ref.copy()
             q_ref[self.toe_ix] -= self.toe_c * np.abs(q[self.toe_ankle]).sum(1)
+        self.q_ref_last = q_ref
         self.d.ctrl[:] = self.servo_tau(q_ref, qd_ref)
         mujoco.mj_step(self.m, self.d)
+        np.maximum(self.qd_peak, np.abs(self.d.qvel[self.vadr]), out=self.qd_peak)
+
+    def encoder_pos(self):
+        """What the servo encoders read (no delay / quantization): the joint angle, plus the stage play when the
+        encoder is on the stage input (geared ankle)."""
+        q = self.d.qpos[self.qadr].copy()
+        if self.q_ref_last is not None and self.enc_backlash.any():
+            hb = 0.5 * self.enc_backlash
+            q += np.clip(self.q_ref_last - q, -hb, hb)
+        return q
 
     def toe_compensation(self, q_meas):
         """Spool-command correction for the sheath coupling, from measured ankle angles (0 if toe_comp is off)."""
