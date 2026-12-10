@@ -441,3 +441,10 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Conditions:** pod-face mock-up at the six pod_x values of `cad/dock.scad`; 25 °C room.
 - **Pass:** contact rise at or below 30 K at 5 A `[none]` (Jade's call); the pins capture a ±4 mm offset and ±3° yaw and the sense pads make contact `[none]`; the 7th module trips at 26.2 V -3 % / +3 % `[doc]`; the charge ends at 25.2 ± 0.1 V with every cell at or below 4.20 V `[doc]`; the fuse opens `[doc]`.
 - **Record:** section 3 row B43; then `docs/CHARGING_DOCK.md` sections 2 and 5.
+
+### B5 addendum. Pass bar for the single-leg hold time (Jade's call for Craig's review, 2026-12-10; `docs/DECISIONS.md` entry of 2:20 AM PT)
+
+- **Pass:** at least **45 s** at the full base-size single-leg torque with the case under 70 °C at 45 s `[doc]` (the human one-leg stance, eyes open, ages 18-39: mean 43.3 ± 5.1 s, test stopped at 45 s, Springer et al. 2007, J Geriatr Phys Ther 30(1):8-15). A walk needs only 0.20 to 0.23 s per step `[derived]`, so this bar is stricter than walking and is there for the "meet or exceed human numbers" rule. Keep the 5-minute run to 70 °C and record the time to 70 °C either way.
+- **Parts:** use the fitted parts, XM540-W270-T for the hip roll and the stock STS3250 for the ankle, not the MX-64AT and ST-3215-C018 named in B5 above.
+- **If it fails:** the result is a firmware one-leg stand time limit with a rest rule, reported to Craig; no hardware change.
+- **Record:** section 3 row B5, with the time to 70 °C.

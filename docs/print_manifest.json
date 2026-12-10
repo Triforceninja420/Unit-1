@@ -10,7 +10,7 @@
  ],
  "cad_sha256_16": {
   "ak45_knee.scad": "2c8ca9ad82fa5f30",
-  "ak45_knee_lib.scad": "91200a347f2095da",
+  "ak45_knee_lib.scad": "30a6e1b923085dab",
   "ankle_joint.scad": "b7d8820c3dd1980b",
   "ankle_linkage.scad": "e0c853f8d1ae751d",
   "ankle_stage.scad": "7ecac963c52983a6",
@@ -34,6 +34,7 @@
   "thumb_opposition.scad": "f020e447ab0ec2f2",
   "toe_joint.scad": "d5cf9bae13349503",
   "toe_tendon_spring.scad": "0a8085d7bd809943",
+  "torso_shell.scad": "5cab3351b16d08c5",
   "unit1_master.scad": "436a0f280c91eb8e"
  },
  "parts": [
