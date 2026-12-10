@@ -40,8 +40,10 @@ is the straighter one (`trim`, GAIT_GAP_PROPOSAL s9.5 candidate B: 25.0 / 20.0 /
 - `gait.py`: footstep plan -> ZMP reference -> preview CoM -> leg IK -> servo targets; `hold_plan` for pose tests.
 - `metrics.py`: CoP sway (path, velocity, 95 % ellipse), torque load vs stall / continuous, saturation runs, walking
   speed and steps, swing amplitude and peak velocity, Froude speed.
-- `baselines.py`: human baselines with citations; unsourced values are `None` (TBD).
+- `baselines.py`: human baselines with citations (`BASIC`, `INTERMEDIATE`, `CHALLENGING`); unsourced values are `None` (TBD). Knee moment per kg, grip and pinch force: `bom/human_reference_values.py`.
 - `basic_tier.py`, `basic_report.py`: the six Basic movements and the results table.
+- `intermediate_tier.py`: the Intermediate tier (comfortable walk, 90 deg walking turn, squat depth, rise from a squat as the sit-to-stand proxy, bend to the floor, single-leg stance; stairs NOT RUN, no stair geometry). `python intermediate_tier.py [--only name,name] [--smoke]` writes `intermediate_results.json` / `.md` against the size-scaled bars of `baselines.py` `INTERMEDIATE`. Written 2026-12-10 and **not run for results**: only `--smoke` (short runs that prove the script executes) was run, and it writes nothing.
+- `challenging_tier.py`: the Challenging tier (running as an analytic knee-torque and range check, vertical jump, jumping jack). **Parked by Craig's gate** (3 or more Basic failures; `basic_verdicts.json` has 4): it prints the gate and exits 3 without running anything unless `--override-gate` is given (smoke test, or Craig's go-ahead).
 - `stand_test.py`, `gain_study.py`, `knee_stance_study.py`: standing checkpoint and studies; `*_result*.json`, `*.md`: outputs.
 
 ## Servo model (all 38 actuators, every Dynamixel and Feetech)
