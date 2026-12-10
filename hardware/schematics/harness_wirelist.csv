@@ -1,4 +1,6 @@
 id,kind,count,from,to,conductors,gauge_or_cable,fuse_A,voltage_class,run_mm_S,run_mm_HD-S,run_mm_M,run_mm_HD-M,run_mm_L,run_mm_HD
+MAIN-UNFUSED,power,2,pack + and - terminals,"F0 MEGA 125 A (S, M: in the pod at the pack terminals)",+ and - (return),1/0 AWG,125,BUS,50,322,50,368,390,390
+MAIN-FUSED,power,2,F0 MEGA 125 A,"K1 GV200, +B / -B bus bars",+ and - (return),1/0 AWG,125,BUS,250,0,295,0,0,0
 IN-HIP-L,power,2,F-board (leg),hip converter,+ and - (return),10 AWG,10,BUS,150,161,172,184,195,195
 IN-HIP-R,power,2,F-board (leg),hip converter,+ and - (return),10 AWG,10,BUS,150,161,172,184,195,195
 IN-ANK-L,power,2,F-board (leg),ankle converter,+ and - (return),12 AWG,7.5,BUS,150,161,172,184,195,195
@@ -35,7 +37,7 @@ BANK,power,2,reserve bank +,leg bus +L,+ and - (return),6 AWG,30,BUS,75,81,86,92
 COIL-K1,power,2,pack side of K1 (tap),GV200 coil driver,+ and - (return),14 AWG,5,BUS,75,81,86,92,98,98
 COIL-K2,power,2,+B bus bar,EV100 non-leg coil,+ and - (return),16 AWG,3,BUS,75,81,86,92,98,98
 COIL-K3,power,2,+L leg bus,EV100 leg coil (via latch),+ and - (return),16 AWG,3,BUS,75,81,86,92,98,98
-CHARGE,power,2,spine pogo contacts (3 + 3),+B via charge ideal diode,+ and - (return),12 AWG,7.5,BUS,125,134,144,153,162,162
+CHARGE,power,2,pod rear-face pogo contacts (3 + 3 power),+B via charge ideal diode,+ and - (return),12 AWG,7.5,BUS,125,134,144,153,162,162
 CAN-L,signal,1,"controller (transceiver, mid-bus tap)",left knee XT30(2+2),"CAN_H, CAN_L twisted + CAN_GND","120 ohm shielded twisted pair, 22-24 AWG + drain (Jade's call)",,LOGIC,312,336,359,383,406,406
 CAN-R,signal,1,"controller (transceiver, mid-bus tap)",right knee XT30(2+2),"CAN_H, CAN_L twisted + CAN_GND",as CAN-L,,LOGIC,312,336,359,383,406,406
 DXL-LEG-L,signal,1,Dynamixel star hub,left hip limb hub,"DATA, GND",24 AWG pair (no VDD through the star hub),,LOGIC,125,134,144,153,162,162
@@ -63,4 +65,4 @@ FAN,signal,1,"controller Q2 (GPIO 41, 47)",torso fan,"5V_AUX, switched return, T
 AUDIO-I2S,signal,1,SBC 40-pin header,amplifier,"BCLK, LRCLK, DIN, 5V_AUX, GND",5-core 26 AWG,,LOGIC,150,161,172,184,195,195
 SPK-L,signal,1,amplifier,left chest driver,"SPK+, SPK-",2-core 22 AWG,,LOGIC,150,161,172,184,195,195
 SPK-R,signal,1,amplifier,right chest driver,"SPK+, SPK-",2-core 22 AWG,,LOGIC,150,161,172,184,195,195
-DOCK-SENSE,signal,1,spine pogo strip,SBC (pins TBD),2 sense contacts,2-core 26 AWG,,LOGIC,125,134,144,153,162,162
+DOCK-SENSE,signal,1,pod rear-face pogo strip,SBC (pins TBD),2 sense contacts,2-core 26 AWG,,LOGIC,125,134,144,153,162,162

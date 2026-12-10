@@ -58,6 +58,8 @@ def path_mm(key, s, H):
     """One-way run length in mm for a route key (ESTIMATE). H is the size's height in mm."""
     torso = TORSO_H * H
     sh = SHOULDER_W * H / 2
+    if key == "main":   # pack -> K1 -> MEGA -> bus bar, co-located: about 0.3 m as in the BOM harness row, no routing factor
+        return round(300 * s)
     p = {  # (straight path at this size in mm, joint groups crossed)
         "pod_conv": (120 * s, 0),                                # rear pod fuse board -> converter (pelvis bay; torso at L, HD)
         "pod_int": (60 * s, 0),                                  # inside the pod (bank, coils, sense taps)
@@ -89,6 +91,16 @@ def pc(name, n, frm, to, bound, f4, w4, route, vclass, basis, f6=None, w6=None, 
                   route=route, vclass=vclass, basis=basis, note=note))
 
 
+# main feed: 1/0 AWG with the 125 A MEGA (Craig decided G-1, 2026-12-10 1:09 AM PT; was 2 AWG)
+# S and M: pack in the rear pod (Craig 12:36 AM PT, 53a38ac): F0 MEGA in the pod at the pack terminals, so the unfused
+# 1/0 run is a few cm (50 mm used, ESTIMATE). Jade's call for Craig's review (conservative).
+# HD-S, HD-M, L, HD: pack in the pelvis; the unfused run stays the about 0.3 m x s co-located main feed.
+pc("MAIN-UNFUSED", 1, "pack + and - terminals", "F0 MEGA 125 A (S, M: in the pod at the pack terminals)", 91.6, 125, "2", "main", "BUS",
+   "unfused 1/0 run ahead of F0; S, M 50 mm (few cm, ESTIMATE, fuse at the pack terminals in the pod); HD-S, HD-M, L, HD about 0.3 m x s",
+   f6=125, w6="1/0")
+pc("MAIN-FUSED", 1, "F0 MEGA 125 A", "K1 GV200, +B / -B bus bars", 91.6, 125, "2", "main", "BUS",
+   "fused 1/0 run after F0; S, M: the rest of the about 0.3 m x s main feed; other sizes: pod-internal, bus bar or short 1/0 (0 mm listed, TBD)",
+   f6=125, w6="1/0")
 # converter inputs (6S input currents dropped by about a third): resized with HEADROOM
 pc("IN-HIP", 2, "F-board (leg)", "hip converter", 7.1, 20, "8", "pod_conv", "BUS", "6S input at 18.0 V")
 pc("IN-ANK", 2, "F-board (leg)", "ankle converter", 5.5, 10, "10", "pod_conv", "BUS", "6S input at 18.0 V")
@@ -123,7 +135,7 @@ pc("COIL-K1", 1, "pack side of K1 (tap)", "GV200 coil driver", 3.6, None, None, 
    "GV200 'M' coil pick-up 3.6 A for 75 ms (POWER_DIST_FIT_OPTIONS)")
 pc("COIL-K2", 1, "+B bus bar", "EV100 non-leg coil", 1.5, None, None, "pod_int", "BUS", "EV100 pick-up 1.5 A up to 100 ms")
 pc("COIL-K3", 1, "+L leg bus", "EV100 leg coil (via latch)", 1.5, None, None, "pod_int", "BUS", "EV100 pick-up 1.5 A up to 100 ms")
-pc("CHARGE", 1, "spine pogo contacts (3 + 3)", "+B via charge ideal diode", 5.0, None, None, "back", "BUS",
+pc("CHARGE", 1, "pod rear-face pogo contacts (3 + 3 power)", "+B via charge ideal diode", 5.0, None, None, "back", "BUS",
    "5 A charge (1C of a 5 Ah pack; SkyRC B6neo, POWER_6S s5)")
 
 # group feeds inside the pod are bus bar (POWER_DIST_FIT_OPTIONS: 'bar-fed'); listed for the totals only
@@ -156,7 +168,16 @@ for c in P:
     c["amp6"] = AWG[c["w6"]][3]
 
 
+POD_PACK = ("S", "M")          # pack in the rear pod (Craig 12:36 AM PT; bom/pelvis_packaging.py PACK_IN_POD)
+UNFUSED_AT_PACK_MM = 50        # a few cm from the pack terminals to F0 at the terminals (ESTIMATE)
+
+
 def length(c, s, H):
+    if c["name"] in ("MAIN-UNFUSED", "MAIN-FUSED"):
+        total = path_mm("main", s, H)
+        if s in [x[1] for x in SIZES if x[0] in POD_PACK]:
+            return UNFUSED_AT_PACK_MM if c["name"] == "MAIN-UNFUSED" else total - UNFUSED_AT_PACK_MM
+        return total if c["name"] == "MAIN-UNFUSED" else 0
     return path_mm(c["route"], s, H)
 
 
@@ -190,7 +211,7 @@ SIG = [
     ("AUDIO-I2S", "BCLK, LRCLK, DIN, 5V_AUX, GND", "5-core 26 AWG", "SBC 40-pin header", "amplifier", "torso"),
     ("SPK-L", "SPK+, SPK-", "2-core 22 AWG", "amplifier", "left chest driver", "torso"),
     ("SPK-R", "SPK+, SPK-", "2-core 22 AWG", "amplifier", "right chest driver", "torso"),
-    ("DOCK-SENSE", "2 sense contacts", "2-core 26 AWG", "spine pogo strip", "SBC (pins TBD)", "back"),
+    ("DOCK-SENSE", "2 sense contacts", "2-core 26 AWG", "pod rear-face pogo strip", "SBC (pins TBD)", "back"),
 ]
 
 # --------------------------------------------------------------------------- netlist model
@@ -243,9 +264,9 @@ COMPS = [
     ("FAN1", "torso fan 40 x 40 x 10 mm 5 V (NF-A4x10 5V stand-in)", "tach on GPIO 47"),
     ("IR1", "IR receiver L, demodulating, part TBD", "GPIO 39"), ("IR2", "IR receiver R, part TBD", "GPIO 42"),
     ("U32", "IMU (BNO085)", "I2C GPIO 8/9"),
-    ("J1", "spine pogo strip (3 + 3 power, 2 sense)", "Mill-Max 811 stand-in"),
-    ("D2", "charge ideal diode, part TBD", "spine contacts -> +B; contacts dead when undocked"),
-    ("FS2", "charge fuse 7.5 A MINI", "at the spine contacts"),
+    ("J1", "pod rear-face pogo strip (3 + 3 power, 2 sense)", "Mill-Max 811 stand-in"),
+    ("D2", "charge ideal diode, part TBD", "pod rear-face contacts -> +B; contacts dead when undocked"),
+    ("FS2", "charge fuse 7.5 A MINI", "at the pod rear-face contacts"),
 ]
 N = []  # (net name, [(ref, pin), ...])
 
@@ -254,9 +275,9 @@ def net(name, *nodes):
     N.append((name, list(nodes)))
 
 
-net("PACK+", ("BT1", "+"), ("K1", "A"), ("U1", "PACK+"), ("FS1", "COIL-K1_IN"), ("U6", "SENSE_IN"))
-net("K1_OUT", ("K1", "B"), ("F0", "1"))
-net("+B", ("F0", "2"), ("BB1", "1"), ("K2", "A"), ("D1", "A"), ("U5", "SENSE_IN"), ("FS1", "COIL-K2_IN"), ("U3", "B_LOSS_IN"), ("D2", "K"))
+net("PACK+", ("BT1", "+"), ("F0", "1"), ("U1", "PACK+"), ("FS1", "COIL-K1_IN"), ("U6", "SENSE_IN"))   # F0 MEGA at the pack terminals (Jade's call, DECISIONS 2:25 AM PT)
+net("F0_OUT", ("F0", "2"), ("K1", "A"))
+net("+B", ("K1", "B"), ("BB1", "1"), ("K2", "A"), ("D1", "A"), ("U5", "SENSE_IN"), ("FS1", "COIL-K2_IN"), ("U3", "B_LOSS_IN"), ("D2", "K"))
 net("+NL", ("K2", "B"), ("FB1", "BUS_NONLEG"))
 net("+L", ("D1", "K"), ("FS1", "BANK_OUT"), ("K3", "A"), ("FS1", "COIL-K3_IN"), ("U3", "VSUP"))
 net("BANK+", ("C1", "+"), ("FS1", "BANK_IN"), ("R1", "1"), ("R2", "1"))
@@ -432,7 +453,7 @@ def block():
     nout = sum(c["n"] for c in P if c["name"].startswith(("OUT-", "SUB-")))
     nsafe = sum(c["n"] for c in P if c["name"] in ("BANK", "COIL-K1", "COIL-K2", "COIL-K3"))
     w("- Fuse positions: input board **%d** (8 non-leg + 5 leg converter inputs + 2 knee feeds), output board **%d**, "
-      "safety board **%d** (bank, three coils), plus the charge fuse at the spine contacts: %d in total against the 30 holders "
+      "safety board **%d** (bank, three coils), plus the charge fuse at the pod rear-face contacts: %d in total against the 30 holders "
       "in the BOM." % (nin, nout, nsafe, nin + nout + nsafe + 1))
     w("")
     w("**Run lengths per size (one-way, mm, ESTIMATE).** Straight path from the body landmarks × %.2f routing factor + %d mm "
@@ -447,7 +468,7 @@ def block():
     for name, cond, cable, frm, to, route in SIG:
         w("| %s | %s | %s |" % (name, cable.split(",")[0], " | ".join(str(path_mm(route, s, H)) for _, s, H in SIZES)))
     w("")
-    w("**Power copper per size (branch and feed pairs above; the 2 AWG main feed and the pod bus bars excluded; ESTIMATE, "
+    w("**Power copper per size (pairs above, main feed included since Craig's G-1 decision (1/0 AWG); the pod bus bars excluded; ESTIMATE, "
       "conductor only, insulation TBD).**")
     w("")
     w("| Size | 6S gauges (cm³ / g) | Same runs at the 4S gauges (cm³ / g) | Change (g) |")

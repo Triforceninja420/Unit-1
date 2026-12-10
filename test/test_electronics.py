@@ -26,6 +26,8 @@ def test_generated_outputs_are_current():
 def test_fuse_rule_on_every_power_circuit():
     g = model()
     for c in g["P"]:
+        if c["name"] in ("MAIN-UNFUSED", "MAIN-FUSED"):       # MEGA fuse, not a mini-blade circuit; checked below
+            continue
         amp = g["AWG"][c["w6"]][3]
         assert c["f6"] in g["FUSES"], c["name"]
         assert c["bound"] <= c["f6"] <= amp, c["name"]          # bound <= fuse <= wire ampacity
@@ -38,7 +40,20 @@ def test_main_feed_flag_uses_the_cited_column():
     g = model()
     assert g["AWG"]["2"][3] == 94 and g["AWG"]["1/0"][3] == 150
     t = read("docs/ELECTRONICS.md")
-    assert "G-1" in t and "94 A" in t and "HOLD" in t
+    assert "G-1" in t and "94 A" in t
+    assert "HOLD" not in t.split("<!-- BEGIN GENERATED")[0] or "no longer on HOLD" in t   # Craig decided G-1, 1:09 AM PT
+    main = [c for c in g["P"] if c["name"] == "MAIN-UNFUSED"][0]
+    assert main["w6"] == "1/0" and main["f6"] == 125
+    assert main["bound"] <= main["f6"] <= g["AWG"]["1/0"][3]      # 91.6 <= 125 <= 150 A
+    import csv as _csv, io as _io
+    wl = list(_csv.reader(_io.StringIO(read("hardware/schematics/harness_wirelist.csv"))))
+    unf = [l for l in wl if l[0] == "MAIN-UNFUSED"][0]
+    fus = [l for l in wl if l[0] == "MAIN-FUSED"][0]
+    hdr = wl[0]
+    col = {n: hdr.index("run_mm_%s" % n) for n in ("S", "HD-S", "M", "HD-M", "L", "HD")}
+    assert unf[col["S"]] == "50" and unf[col["M"]] == "50"            # fuse at the pack terminals in the pod (Jade's call)
+    assert unf[col["HD-S"]] == "322"                                  # HD-S pack stays in the pelvis
+    assert int(fus[col["S"]]) == 250 and int(fus[col["M"]]) == 295    # rest of the about 0.3 m x s main feed
 
 
 def _netlist():
@@ -107,4 +122,6 @@ def test_wirelist_covers_every_circuit_and_size():
     # runs grow with the scale and L and HD share a geometry
     for c in g["P"]:
         L = [g["length"](c, s, H) for _, s, H in g["SIZES"]]
+        if c["name"] in ("MAIN-UNFUSED", "MAIN-FUSED"):
+            continue    # S and M: fuse at the pack terminals in the pod, so the unfused run drops to 50 mm there
         assert L == sorted(L) and L[-1] == L[-2], c["name"]

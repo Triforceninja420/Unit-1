@@ -22,7 +22,7 @@ flowchart LR
     BB["+B bus bar"]
     K2[K2 EV100 non-leg]
     D1[D1 ideal diode]
-    BANK["C1 reserve bank, 375 cm3, chemistry TBD"]
+    BANK["C1 reserve bank: one 10S Maxwell BCAP0350 string, 35 F, 27 V, 536 cm3 bare"]
     K3[K3 EV100 leg]
     FB1N["FB1 input board, non-leg section (8)"]
     FB1L["FB1 input board, leg section (5 + 2 knee)"]
@@ -34,7 +34,7 @@ flowchart LR
     FB2["FB2 output board (17)"]
     CTRL["Controller board: ESP32-S3 DevKitC-1, isolated CAN transceiver, opto inputs, bus buffers"]
   end
-  BT1 --> K1 --> F0 --> BB
+  BT1 --> F0 --> K1 --> BB
   BMS -. contactor output .-> K1
   BB --> K2 --> FB1N --> CONVN --> FB2
   BB --> D1 --> BANK
@@ -60,6 +60,8 @@ Ground: one star at the pack negative (`docs/pinout.md`); every converter in the
 
 The structure is the approved one (Craig, 2026-12-09 11:23 PM PT controlled stop, `docs/GAIT_GAP_PROPOSAL.md` sections 14.4 and 14.7; rear pod option A, 11:56 PM PT). This section fixes where each contactor, coil and sense point sits so the harness can be built; the wiring choices are Jade's calls for Craig's review.
 
+**S pod layout (Craig approved the 7.5 mm shift at 3:27 AM PT and the in-pod contents layout at 4:01 AM PT, d5278be; `docs/DECISIONS.md`).** The S pod keeps its envelope and the dock `POD_X` (S 138.0 mm), but its contents centroid sits **7.5 mm forward** of the envelope centre, **50.5 mm from the front face**, which puts the pack (450 g), the reserve bank and the second contactor (380 g) in the front half of the pod (`bom/power_dist_study.py` `POD_FWD_MM`). The S CoM is then +0.007 mm from the ankle axis (+0.0 mm rounded; ESTIMATE). The 125 A MEGA at the S pack terminals (Jade's call above) sits in that front half too.
+
 | Node | What it is | Fed from | Dies when |
 | :--- | :--- | :--- | :--- |
 | PACK+ | pack side of K1 | pack via XT150 | pack or its connector fails |
@@ -79,12 +81,25 @@ The structure is the approved one (Craig, 2026-12-09 11:23 PM PT controlled stop
 
 The generated gauge table is in section 11. Findings:
 
-- **G-1, needs Craig's OK: the 2 AWG main feed is under-rated for the 125 A MEGA on the cited ampacity column.** `docs/SYSTEMS_SPEC.md` section 11 cites the rftools/Telewire "bundled power-transmission column" with **2 AWG 130 A**. The rftools table gives **94 A** for 2 AWG in that column; 130 A is the NEC 310.16 **90 °C** column for no more than three conductors (Telewire), not the power-transmission column. At 94 A the fuse rule (fuse ≤ wire ampacity) fails: 125 A > 94 A. On the 90 °C column it passes (125 ≤ 130), but with the 40 °C inside-the-skin ambient that column derates by 0.91 (Telewire, NEC 310.15(B)) to 118 A, which fails again. The 6S bound (91.6 A) itself is under 94 A, so this is a protection-coordination error, not an overload. Options, each with its fuse rule check: **(a) conservative: 1/0 AWG main feed, keep the 125 A MEGA** (power-transmission column 150 A; about +0.3 m × 2 × 19.9 mm² = 11.9 cm³ ≈ **+107 g at S**, scaled by s); (b) **1 AWG + a 100 A MEGA** (119 A ≥ 100 A ≥ 91.6 A bound; about +47 g at S; `docs/POWER_6S.md` already lists the 100 A MEGA as an option); (c) keep 2 AWG and accept the 90 °C column without the ambient derating (not recommended). Until Craig answers, the harness table keeps the approved **2 AWG** and marks it **HOLD**. The XT150 rating against the fuse is TBD (fabricator).
+- **G-1, decided by Craig (2026-12-10, 1:09 AM PT): 1/0 AWG main feed, 125 A MEGA kept.** Before the decision: `docs/SYSTEMS_SPEC.md` section 11 cited the rftools/Telewire "bundled power-transmission column" with **2 AWG 130 A**. The rftools table gives **94 A** for 2 AWG in that column; 130 A is the NEC 310.16 **90 °C** column for no more than three conductors (Telewire), not the power-transmission column. At 94 A the fuse rule (fuse ≤ wire ampacity) failed: 125 A > 94 A. On the 90 °C column it passed (125 ≤ 130), but with the 40 °C inside-the-skin ambient that column derates by 0.91 (Telewire, NEC 310.15(B)) to 118 A, which fails again. The 6S bound (91.6 A) itself is under 94 A, so this was a protection-coordination error, not an overload. **Applied:** MAIN-FEED is **1/0 AWG**, power-transmission ampacity **150 A**; 91.6 A ≤ 125 A ≤ 150 A, so the fuse rule holds. Copper: about +0.3 m × 2 × (53.49 − 33.63) mm² = 11.9 cm³ ≈ **+107 g at S** (HD-S +115, M +123, HD-M +131, L and HD +139 g, scaled by s). Option (b), 1 AWG with a 100 A MEGA (about +47 g at S), was not chosen. The harness table (section 11) and the wire list now carry 1/0 AWG. Lugs, crimp tool and terminals for 1/0 AWG: for the fabricator.
+- **MEGA position, S and M (Jade's call for Craig's review, conservative):** on S and M the pack now sits in the rear pod (Craig 12:36 AM PT, commit 53a38ac), so the **125 A MEGA fuse F0 goes in the pod at the pack terminals**, ahead of K1. The unfused 1/0 run (pack terminals → F0) is then **a few cm** (50 mm used in the wire list, ESTIMATE) instead of the about 0.2–0.4 m co-located main feed. The rest of that main feed (F0 → K1 → bus bars) is fused. **HD-S keeps its pack in the pelvis**, so its unfused run stays about 0.3 m × s (322 mm); HD-M, L and HD are not changed by this call (their packs are not in the pod). The wire list splits MAIN-FEED into **MAIN-UNFUSED** (pack → F0) and **MAIN-FUSED** (F0 → K1 → bus bars); for the sizes with the pack in the pelvis the fused part is not separated (0 mm listed, TBD). Total 1/0 length is unchanged, so the copper mass is unchanged.
+- **Unfused run in the S and M pods (regen and dock job note, main 0d2d623): fused by the MEGA position above; no separate justification needed.** The note calls it a "2 AWG" run; since Craig's G-1 decision (1:09 AM PT) the main feed is **1/0 AWG**, so the run is 1/0. With F0 in the pod at the pack terminals, the only unfused conductor between the pack + terminal and F0 is **50 mm** (a few cm, ESTIMATE) on S and M, against **about 0.2–0.4 m** if F0 stayed in the pelvis (POWER_6S section 10). Numbers (supply + return loop, copper 1.724e-8 Ω·m, 1/0 AWG 53.49 mm²): the 50 mm loop is **32 µΩ**, so **3.0 mV and 0.27 W** at the 91.6 A battery-side bound; the 0.3 m loop would be 193 µΩ, 17.7 mV and 1.62 W. A bolted fault anywhere past F0 is cleared by F0 (125 A MEGA; 91.6 A bound ≤ 125 A ≤ 150 A wire). A fault inside the 50 mm unfused stub is not cleared by F0; it is left to the pack BMS discharge/short-circuit cut-off, whose trip level and the packs' prospective short-circuit current are **TBD** (`docs/SAFETY.md` H5). The shorter stub lowers that exposure: 50 mm of cable and two terminations instead of 0.2–0.4 m running through the pod wall. The BOM's "Main-feed extension at S and M" row (1/0 AWG) is the length past F0, so it is fused. For the fabricator: route F0 within a few cm of the pack terminals in the S and M pods.
+- **Where the 125 A MEGA sits at S and M: in the pod, at the pack terminals (Jade's call for Craig's review, conservative; decided 2:25 AM PT).** Comparison of the two places, S and M (HD-S keeps its pack and F0 in the pelvis):
+
+| | F0 in the pod at the pack terminals (chosen) | F0 in the pelvis |
+| :--- | :--- | :--- |
+| Unfused 1/0 run, pack terminals → F0 | **50 mm** (few cm, ESTIMATE) | **about 0.2–0.4 m** through the pod wall (POWER_6S section 10) |
+| Loop resistance, supply + return (1/0 AWG 53.49 mm², 1.724e-8 Ω·m) | 32 µΩ | 129–258 µΩ |
+| Drop / loss at the 91.6 A bound | 3.0 mV / 0.27 W | 11.8–23.6 mV / 1.1–2.2 W |
+| Fault in the unfused stub (pack short-circuit current not in the repo, TBD) | 50 mm of cable and two terminations exposed | 0.2–0.4 m exposed, through the pod wall |
+| Space | MEGA + holder 70 × 40 × 35 mm = 98 cm³ (GUESS, holder not selected): **+4.8 mm pod depth at S, +3.8 mm at M** if it is not already in the pod demand (the pod model counts contactors, fuse boards, sensors and bank; the MEGA is in the pelvis core set) | no pod depth; takes 98 cm³ of the S/M pelvis core bay, which lost the pack to the pod |
+
+  Space with the second series contactor: the backlog second-contactor study (`docs/CONTACTOR_FIT.md`, on main) decided as a Jade's call that **the second contactor stays in the pod** and **the torso follows the pod**: torso S 116.0 mm, M 93.3 mm (pod depth with the contactor). The grown pod with the contactor is S 116.0 / M 93.3 mm, so it is flush with that torso. Adding the MEGA + holder (98 cm³) on top gives **S 120.7 mm (+4.8) and M 97.1 mm (+3.8)**, i.e. about 4.8 / 3.8 mm beyond the torso that follows the contactor pod, unless the MEGA is already inside the pod demand (it is in the pelvis core set of `bom/pelvis_packaging.py`). The unfused-length gain (50 mm against 0.2–0.4 m) does not depend on this, so the pod position stands; the extra 4–5 mm of pod/torso depth is for the fabricator and the contactor-fit job to absorb. For the fabricator: an in-pod MEGA holder position at the pack terminals on S and M.
 - **Knee feeds: 15 A on 10 AWG checks out** (the 6S job's proposal): bound 10 A (the AK48-2405's maximum output, DRV 1.1; the DC input is at most the phase current), fuse 15 A ≥ 1.25 × 10 A, ampacity 15 A ≥ fuse, 0.15 % drop at L and HD. 12 AWG would cap the fuse at 7.5 A, under the 10 A bound, so 10 AWG is the minimum. **Connector caveat:** the driver's XT30(2+2) may not take a 10 AWG conductor (its accepted size is TBD, fabricator). If it does not, the reduction is a pigtail of at most **100 mm** rated by the chassis-wiring column (16 AWG 22 A ≥ the 15 A fuse), Jade's call for Craig's review; the XT30's own current rating against the 15 A fuse is TBD.
 - **Converter inputs resized for 6S (Jade's call for Craig's review).** The input currents fell by about a third at 18.0 V, so every input fuse and wire is re-picked with the rule in section 11 (fuse ≥ 1.25 × bound, wire ampacity ≥ fuse): hips 20 A / 8 AWG → **10 A / 10 AWG**, ankles 10 / 10 → **7.5 / 12**, arms and hand packs 15 / 10 → **10 / 10**, head 5 / 12 → **5 / 14**, SBC 7.5 / 12 → **5 / 14**, logic 3 / 12 → **3 / 16**; toes+arm unchanged. Tighter fuses clear a converter-input fault faster, which the 6S job noted the kept values did not. This replaces the 6S job's "keep every fuse value" call only if accepted; the BOM and `docs/SYSTEMS_SPEC.md` section 11 still carry the 4S values.
 - **Hip outputs:** the hip branch bound fell from 15.7 A to 10.8 A when the knee left it, so **15 A / 10 AWG** replaces 20 A / 8 AWG (Jade's call for Craig's review). All other outputs are unchanged by 6S and keep their approved values.
-- **Copper:** about 53–69 g less power copper per robot than the same runs at the 4S gauges (section 11). **Flag for the BOM and mass job:** the geometric runs here give about **0.60–0.78 kg** of branch copper (plus about 0.18 kg for the 2 AWG main feed at S), against the BOM's 3.6 m / 8.4 m / 3.6 m run model behind the "about 1.73 kg at S" in `docs/SYSTEMS_SPEC.md` section 11. Both are estimates; the BOM figure is the conservative one and is not changed here.
-- **Fuse positions:** 15 input + 17 output on the two fuse boards (32, as the 6S job found), plus 4 on the safety board (bank and the three coil circuits) and 1 charge fuse at the spine: **37** against the 30 Keystone 3568 holders in the BOM. The input board needs **two separate bus sections** (non-leg after K2, leg after K3); the original single bar-fed input bus does not work with the controlled stop. For the fabricator: the board layout and 7 more holders.
+- **Copper:** about 54–70 g **more** power copper per robot than the same runs at the 4S gauges (section 11), because the main feed is now 1/0 AWG and counted in that table (branch copper alone is still about 53–69 g less). **Flag for the BOM and mass job:** the geometric runs here give about **0.60–0.78 kg** of branch copper (plus about 0.29 kg for the 1/0 AWG main feed at S, 0.18 kg as 2 AWG), against the BOM's 3.6 m / 8.4 m / 3.6 m run model behind the "about 1.73 kg at S" in `docs/SYSTEMS_SPEC.md` section 11. Both are estimates; the BOM figure is the conservative one and is not changed here.
+- **Fuse positions:** 15 input + 17 output on the two fuse boards (32, as the 6S job found), plus 4 on the safety board (bank and the three coil circuits) and 1 charge fuse at the pod rear-face contacts: **37** against the 30 Keystone 3568 holders in the BOM. The input board needs **two separate bus sections** (non-leg after K2, leg after K3); the original single bar-fed input bus does not work with the controlled stop. For the fabricator: the board layout and 7 more holders.
 
 ## 4. Harness build spec
 
@@ -149,7 +164,7 @@ Insulation colors: red for positive, black for every return, the signal colors f
 
 - **Power for the non-motion extras (Jade's call for Craig's review): the SBC's 5 V auxiliary output** (dev kit 40-pin header 5 V pins; on the S compact carrier, a 5 V auxiliary output is added to its requirement). They then fall inside the SBC branch's 4.2 A jack bound, are cut with the non-leg group at a kill press, and never drain the reserve bank during a lowering. The logic converter keeps only the controller, IMU, transceiver, buffers and opto outputs. The header pin's current limit is TBD (bench and fabricator); the estimated total below is about 0.7 A.
 - **Eye pupil LEDs:** one LED per eye behind the clear lens (`docs/SYSTEMS_SPEC.md` section 4), both on one PWM so they pulse together on the beat. **Driver:** a logic-level N-MOSFET low-side switch on the controller board, gate on **GPIO 40** (LEDC PWM, ≥ 1 kHz so the pulse has no visible flicker; Jade's call), each LED with its own series resistor at the head. Harness: 2-core 24 AWG, 5V_AUX and the switched return, through the neck connector. LED part, color, current (about 20 mA each assumed) and resistor values TBD (fabricator). The beat comes from the SBC's audio analysis over the USB link, the same path as the jaw targets (`docs/SYSTEMS_SPEC.md` section 7), so the ESP32 keeps the timing.
-- **IR receivers (dock beacon):** two demodulating IR receivers on the back of the pelvis, left and right of the spine contacts (the robot stands back to the dock, `docs/SYSTEMS_SPEC.md` section 1), outputs on **GPIO 39** (left) and **GPIO 42** (right), 3.3 V supply, 3-core 26–28 AWG; two receivers give a left/right bearing for the walk-in (Jade's call). Carrier frequency and parts TBD; the dock's emitter needs its own modulator powered from the dock supply (dock-side electronics TBD). The walk-in itself is beyond the current firmware lock (`docs/SYSTEMS_SPEC.md` section 1), so docking is by hand until then; the pins only reserve the hardware.
+- **IR receivers (dock beacon):** two demodulating IR receivers on the back of the pelvis, left and right of the pod rear-face contacts (the robot stands back to the dock, `docs/SYSTEMS_SPEC.md` section 1), outputs on **GPIO 39** (left) and **GPIO 42** (right), 3.3 V supply, 3-core 26–28 AWG; two receivers give a left/right bearing for the walk-in (Jade's call). Carrier frequency and parts TBD; the dock's emitter needs its own modulator powered from the dock supply (dock-side electronics TBD). The walk-in itself is beyond the current firmware lock (`docs/SYSTEMS_SPEC.md` section 1), so docking is by hand until then; the pins only reserve the hardware.
 - **Speakers and amplifier:** two small full-range chest drivers (Craig-approved t331u). **Amplifier: a 2-channel I2S-input class-D amplifier on the SBC's I2S pins**, powered from 5V_AUX (Jade's call; the dev kit has no analog audio jack in the repo's sources, and I2S keeps the audio digital up to the amplifier). Requirement: I2S input, 5 V supply, ≥ 1 W per channel into the driver impedance (driver TBD), a shutdown pin held by the SBC; part TBD (fabricator). On the S carrier, I2S availability is a carrier requirement; a USB audio adapter is the fallback. Speaker pairs 22 AWG.
 - **Torso fan:** the 40 × 40 × 10 mm 5 V fan of the BOM (stand-in Noctua NF-A4x10 5V, ≤ 0.1 A) on 5V_AUX through a logic-level MOSFET low-side switch on **GPIO 41** (on/off or slow PWM; a 4-wire PWM fan would take the GPIO directly), tach on **GPIO 47** with a pull-up to 3.3 V. GPIO 47 runs at 3.3 V on the N8R8 stand-in (ESP32-S3R8, 3.3 V VDD_SPI) but at **1.8 V on R16V / R8V modules** (ESP32-S3 datasheet note on VDD_SPI), so a controller-board change to such a module must move the tach.
 - **5V_AUX budget (estimate):** amplifier about 0.5 A at full output (two 1 W channels at an assumed 85 % efficiency: 2 W ÷ 0.85 ÷ 5 V = 0.47 A; driver and amplifier TBD), fan ≤ 0.1 A (BOM), eye LEDs about 0.04 A (20 mA each assumed): about **0.7 A**.
@@ -180,9 +195,9 @@ After these, only GPIO 48 is free (v1.1 boards only). **No ADC1 pin is left** (G
 
 ## 10. Open items
 
-**Needs Craig's OK**
+**Decided by Craig**
 
-1. **G-1, main feed vs the 125 A fuse** (section 3): conservative option (a) 1/0 AWG with the 125 A MEGA, about +107 g at S; option (b) 1 AWG with a 100 A MEGA, about +47 g. The approved 2 AWG stays in the table on HOLD until then.
+1. **G-1, decided by Craig (2026-12-10, 1:09 AM PT):** 1/0 AWG main feed, 125 A MEGA kept (option (a)). Nothing about the main feed waits for Craig now.
 
 **Jade's calls for Craig's review (made here)**
 
@@ -198,10 +213,11 @@ After these, only GPIO 48 is free (v1.1 boards only). **No ADC1 pin is left** (G
 **For the fabricator (never Craig's)**
 
 Parts and checks: the isolated CAN transceiver and its supply; the two 120 Ω terminators (after B32 a); the CAN cable; the opto inputs (CTR ≥ 50 % at 1 mA), zeners, the 18.3 V comparator or supervisor and its supply; the safety board (comparator, 15 s timer, latch, EV100 high-side driver ≥ 2.5 A); the GV200 coil driver (18.0–25.2 V, 3.6 A pick-up); the 50 A leg ideal diode and the charge ideal diode; the bank charge limiter, bank fuse (interrupt rating vs the bank's short-circuit current), discharge and bleed resistors and the 3-pole service disconnect; 37 fuse positions (7 more holders) with the two-section input bus; the leg, arm and head disconnect connectors (≥ 15 A per power contact at 25.2 V DC); the XT30(2+2) conductor size and current rating; the XT150 rating; custom limb hubs where the ROBOTIS 3P Extension PCB is not rated for the limb current; the MOSFETs, IR receivers, eye LEDs and resistors, the I2S amplifier; silicone wire ODs and bend radii; heat-shrink labels and bands; the no-VBUS USB cable; a digital-output main-feed current sensor; the TDK ON/OFF polarity for SERVO_ENABLE; the 5V_AUX current available at the dev kit header and on the S carrier.
+- **Main feed 1/0 AWG (Craig decided G-1, 2026-12-10, 1:09 AM PT):** the 1/0 AWG silicone wire itself (price TBD, no sourced 1/0 listing yet), tinned-copper 1/0 AWG ring lugs for the XT150 pigtail, K1 GV200, F0 MEGA holder and bus-bar studs (stud size to match those posts), a hydraulic crimper rated for 1/0 AWG, and adhesive-lined heat-shrink for 1/0 AWG. The Nilight 2–10 AWG lug kit in the BOM does not cover 1/0 AWG. Whether the XT150 and the MEGA holder accept 1/0 AWG conductors is TBD.
 
 **TBD (not decisions)**
 
-Bank chemistry (Craig's pending pick) and hence its charge time and ESR; the TinyBMS CAN bit rate and IDs (not needed with the USB-UART route); the AK48-2405 on-board terminator (B32 a); speaker driver, impedance and amplifier power; IR carrier frequency and the dock emitter circuit; eye LED current; dock sense-contact use; the first-article run lengths.
+Reserve bank: one 10S Maxwell BCAP0350 string (35 F, 27 V; Jade's call, DECISIONS about 2:20 AM PT), so only its charge time and ESR stay TBD; the TinyBMS CAN bit rate and IDs (not needed with the USB-UART route); the AK48-2405 on-board terminator (B32 a); speaker driver, impedance and amplifier power; IR carrier frequency and the dock emitter circuit; eye LED current; dock sense-contact use; the first-article run lengths.
 
 **Bench:** B38 in `docs/BENCH_PROCEDURES.md` (harness and interconnect checks).
 
@@ -213,6 +229,8 @@ Bank chemistry (Craig's pending pick) and hence its charge time and ESR; the Tin
 
 | Circuit | × | From → to | Bound (A) | 4S fuse / wire (BOM, §11) | **6S fuse / wire** | Ampacity (A) | Fuse ÷ bound | Drop at L/HD | Basis |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| MAIN-UNFUSED | 1 | pack + and - terminals → F0 MEGA 125 A (S, M: in the pod at the pack terminals) | 91.6 | 125 A / 2 AWG | **125 A / 1/0 AWG** | 150 | 1.36 | 0.13 % | unfused 1/0 run ahead of F0; S, M 50 mm (few cm, ESTIMATE, fuse at the pack terminals in the pod); HD-S, HD-M, L, HD about 0.3 m x s |
+| MAIN-FUSED | 1 | F0 MEGA 125 A → K1 GV200, +B / -B bus bars | 91.6 | 125 A / 2 AWG | **125 A / 1/0 AWG** | 150 | 1.36 | 0.00 % | fused 1/0 run after F0; S, M: the rest of the about 0.3 m x s main feed; other sizes: pod-internal, bus bar or short 1/0 (0 mm listed, TBD) |
 | IN-HIP | 2 | F-board (leg) → hip converter | 7.1 | 20 A / 8 AWG | **10 A / 10 AWG** | 15 | 1.41 | 0.05 % | 6S input at 18.0 V |
 | IN-ANK | 2 | F-board (leg) → ankle converter | 5.5 | 10 A / 10 AWG | **7.5 A / 12 AWG** | 9.3 | 1.36 | 0.06 % | 6S input at 18.0 V |
 | IN-ARM | 2 | F-board (non-leg) → arm converter | 6.9 | 15 A / 10 AWG | **10 A / 10 AWG** | 15 | 1.45 | 0.05 % | 6S input at 18.0 V |
@@ -236,16 +254,18 @@ Bank chemistry (Craig's pending pick) and hence its charge time and ESR; the Tin
 | COIL-K1 | 1 | pack side of K1 (tap) → GV200 coil driver | 3.6 | new | **5 A / 14 AWG** | 5.9 | 1.39 | 0.03 % | GV200 'M' coil pick-up 3.6 A for 75 ms (POWER_DIST_FIT_OPTIONS) |
 | COIL-K2 | 1 | +B bus bar → EV100 non-leg coil | 1.5 | new | **3 A / 16 AWG** | 3.7 | 2.00 | 0.02 % | EV100 pick-up 1.5 A up to 100 ms |
 | COIL-K3 | 1 | +L leg bus → EV100 leg coil (via latch) | 1.5 | new | **3 A / 16 AWG** | 3.7 | 2.00 | 0.02 % | EV100 pick-up 1.5 A up to 100 ms |
-| CHARGE | 1 | spine pogo contacts (3 + 3) → +B via charge ideal diode | 5 | new | **7.5 A / 12 AWG** | 9.3 | 1.50 | 0.05 % | 5 A charge (1C of a 5 Ah pack; SkyRC B6neo, POWER_6S s5) |
+| CHARGE | 1 | pod rear-face pogo contacts (3 + 3 power) → +B via charge ideal diode | 5 | new | **7.5 A / 12 AWG** | 9.3 | 1.50 | 0.05 % | 5 A charge (1C of a 5 Ah pack; SkyRC B6neo, POWER_6S s5) |
 
 - Group feed **non-leg (K2)**: 42.8 A at 18.0 V (sum of the member bounds; bus bar inside the pod, not wire).
 - Group feed **leg (diode + K3)**: 45.5 A at 18.0 V (sum of the member bounds; bus bar inside the pod, not wire).
-- Fuse positions: input board **15** (8 non-leg + 5 leg converter inputs + 2 knee feeds), output board **17**, safety board **4** (bank, three coils), plus the charge fuse at the spine contacts: 37 in total against the 30 holders in the BOM.
+- Fuse positions: input board **15** (8 non-leg + 5 leg converter inputs + 2 knee feeds), output board **17**, safety board **4** (bank, three coils), plus the charge fuse at the pod rear-face contacts: 37 in total against the 30 holders in the BOM.
 
 **Run lengths per size (one-way, mm, ESTIMATE).** Straight path from the body landmarks × 1.25 routing factor + 50 mm service loop per joint group crossed (both scaled by s). Power runs are a pair (+ and return), so the conductor length is twice the run, and × 2 again for left and right circuits.
 
 | Run | Gauge / cable | S | HD-S | M | HD-M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| MAIN-UNFUSED | 1/0 AWG pair | 50 | 322 | 50 | 368 | 390 | 390 |
+| MAIN-FUSED | 1/0 AWG pair | 250 | 0 | 295 | 0 | 0 | 0 |
 | IN-HIP (L and R) | 10 AWG pair | 150 | 161 | 172 | 184 | 195 | 195 |
 | IN-ANK (L and R) | 12 AWG pair | 150 | 161 | 172 | 184 | 195 | 195 |
 | IN-ARM (L and R) | 10 AWG pair | 150 | 161 | 172 | 184 | 195 | 195 |
@@ -299,15 +319,15 @@ Bank chemistry (Craig's pending pick) and hence its charge time and ESR; the Tin
 | SPK-R | 2-core 22 AWG | 150 | 161 | 172 | 184 | 195 | 195 |
 | DOCK-SENSE | 2-core 26 AWG | 125 | 134 | 144 | 153 | 162 | 162 |
 
-**Power copper per size (branch and feed pairs above; the 2 AWG main feed and the pod bus bars excluded; ESTIMATE, conductor only, insulation TBD).**
+**Power copper per size (pairs above, main feed included since Craig's G-1 decision (1/0 AWG); the pod bus bars excluded; ESTIMATE, conductor only, insulation TBD).**
 
 | Size | 6S gauges (cm³ / g) | Same runs at the 4S gauges (cm³ / g) | Change (g) |
 | :--- | :--- | :--- | :--- |
-| S | 67.9 / 608 | 73.8 / 661 | -53 |
-| HD-S | 73.0 / 654 | 79.3 / 711 | -57 |
-| M | 78.0 / 699 | 84.8 / 760 | -61 |
-| HD-M | 83.2 / 745 | 90.5 / 810 | -65 |
-| L | 88.3 / 791 | 96.0 / 860 | -69 |
-| HD | 88.3 / 791 | 96.0 / 860 | -69 |
+| S | 100.0 / 896 | 94.0 / 842 | +54 |
+| HD-S | 107.4 / 963 | 101.0 / 905 | +58 |
+| M | 114.9 / 1030 | 108.0 / 968 | +62 |
+| HD-M | 122.6 / 1098 | 115.2 / 1032 | +66 |
+| L | 130.0 / 1165 | 122.2 / 1095 | +70 |
+| HD | 130.0 / 1165 | 122.2 / 1095 | +70 |
 
 <!-- gen_interconnect.py END -->
