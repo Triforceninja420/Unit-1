@@ -61,11 +61,11 @@ The joint stop work (`docs/JOINT_STOPS.md`) gives the travel and the load at eve
 
 ## 5. Hazard register
 
-Ratings are severity (S), likelihood (L) and risk (R = S × L), inherent and then residual with the mitigations in the row built and verified. "Bench" lists the procedures in `docs/BENCH_PROCEDURES.md` that verify the mitigation; **B38** is the full-robot E-stop test added with this file (section 9).
+Ratings are severity (S), likelihood (L) and risk (R = S × L), inherent and then residual with the mitigations in the row built and verified. "Bench" lists the procedures in `docs/BENCH_PROCEDURES.md` that verify the mitigation; **B39** is the full-robot E-stop test added with this file (section 9).
 
 | ID | Hazard | Inherent S × L = R | Mitigations | Residual S × L = R | Verification |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| H1 | Pinch or crush at a joint (section 4): finger, hand, hair, clothing or cable caught between limb parts | 3 × 3 = 9 (high) | Rigid stops with pads; firmware soft limits and the 30 % approach cap (not yet in code); bring-up torque at about 20 % of rated; hands clear of the limbs while any servo is powered; skin snug but compressible to half its thickness; kill switch within reach; ≥ 1 m clear zone (section 7) | 3 × 2 = 6 (medium) once the limit table exists; 9 until then | B33, B34, B35, B36, B21, B38 |
+| H1 | Pinch or crush at a joint (section 4): finger, hand, hair, clothing or cable caught between limb parts | 3 × 3 = 9 (high) | Rigid stops with pads; firmware soft limits and the 30 % approach cap (not yet in code); bring-up torque at about 20 % of rated; hands clear of the limbs while any servo is powered; skin snug but compressible to half its thickness; kill switch within reach; ≥ 1 m clear zone (section 7) | 3 × 2 = 6 (medium) once the limit table exists; 9 until then | B33, B34, B35, B36, B21, B39 |
 | H2 | Stored spring energy: knee stage-1 and stage-2 springs and cords; a cord or ferrule failure whips or snaps a knee open | 3 × 2 = 6 (medium) | Cord and ferrule rated for the 135° latched load, not the 100° design point (section 6.3); the keeper is fail-engaged; shield over the cord path; lift and handle as in H9 | 2 × 1 = 2 (low) | B2, B7, B29 |
 | H3 | Tendon and sheath hand pinch; spool entanglement | 2 × 3 = 6 (medium) | Torque cap and stop-on-contact; spool covers; tendons routed in sheaths | 2 × 2 = 4 (medium) | B19, B20, B21, B23 |
 | H4 | Lithium cell fire or venting (6S Li-ion, 108 or 216 Wh) from overcharge, over-discharge, over-current, damage or a short | 4 × 2 = 8 (high) | BMS with 4.20 V per cell charge cut and 3.0 V per cell discharge cut; two pack temperature sensors; 125 A MEGA fuse; 30 branch fuses; pack in a rigid holder away from the skin; charging rules in section 6.4; a fire-safe charging container; the extinguisher type for a lithium-ion fire is the cell maker's guidance (TBD, not sourced) | 4 × 1 = 4 (medium) | B24, B31, B27, B9 |
@@ -73,10 +73,10 @@ Ratings are severity (S), likelihood (L) and risk (R = S × L), inherent and the
 | H6 | Reserve bank: 11.1 kJ (10S string at 25.2 V) stays live after the pack and kill switch are off; a short downstream of the diode is fed by the bank (`docs/DECISIONS.md`, Jade review row 23: needs Craig's OK) | 3 × 2 = 6 (medium) | Switched bleeder (below 5 V in 10 min) and service discharge (below 5 V in 60 s); an indicator that shows below 5 V; a bank-side fuse (part and value TBD) | 3 × 1 = 3 (low) only with the bank-side fuse; 6 until it exists | B30 |
 | H7 | Electric shock or burn from the 25.2 V DC bus, the exposed dock pogo contacts (power at up to 5 A) or the charger | 2 × 2 = 4 (medium) | Insulated terminals; the dock contacts live only when a robot is seated and sensed (design TBD); the charger on a GFCI outlet | 2 × 1 = 2 (low) | B24, gate 6 |
 | H8 | Burn from a hot surface: knee, converter, pod or pack against the 41 °C skin cap | 2 × 3 = 6 (medium) | Knee NTC tiers (45 / 50 °C skin tiers, not yet in firmware; rest window at 80 °C; derate from 80 °C; fault and lowering at 83 °C, section 6.5); PCM brick; pod and converter vents; the skin surface model | 2 × 2 = 4 (medium); see the pod item in section 13 | B37, B32, B9 |
-| H9 | Fall or tip-over of the robot: 29–52 J of energy and a 0.21–0.25 s drop in an uncontrolled leg cut (section 7) | 3 × 3 = 9 (high) | Gantry or harness for every powered test until the robot has stood on its own at its stance; clear zone; controlled lowering at 30°/s and 10°/s in place of a cut; the hardware cut only after 135°; first floor tests at the stance only | 2 × 2 = 4 (medium) | B28, B30, B38, B5 |
+| H9 | Fall or tip-over of the robot: 29–52 J of energy and a 0.21–0.25 s drop in an uncontrolled leg cut (section 7) | 3 × 3 = 9 (high) | Gantry or harness for every powered test until the robot has stood on its own at its stance; clear zone; controlled lowering at 30°/s and 10°/s in place of a cut; the hardware cut only after 135°; first floor tests at the stance only | 2 × 2 = 4 (medium) | B28, B30, B39, B5 |
 | H10 | Lifting injury or a dropped robot (13.4–17.7 kg high-end, up to the 27.2 kg cap) | 3 × 3 = 9 (high) | Lift only by the gantry points or two people under the pelvis and torso; never by a limb, the head or the skin; no manual lift above 15 kg alone (Jade's call, `[none]`) | 2 × 2 = 4 (medium) | B9 (weigh-in), harness check G1 |
-| H11 | Gantry or harness failure; shock load when a powered robot is arrested | 3 × 2 = 6 (medium) | Rated at least 2 kN (7.5 × the 27.2 kg weight of 267 N; Jade's call, section 7); slack so the robot falls at most 25 mm before the line loads; inspect before each session | 3 × 1 = 3 (low) | harness check G1, B38 |
-| H12 | Firmware or control failure (section 8) | 3 × 3 = 9 (high) | Fail-safe sense inputs, latched faults, controlled lowering, hardware watchdog, calibration required before the knees enable, current-limit shedding, kill switch independent of firmware | 3 × 1 to 3 × 2 = 3–6 | B32, B28, B36, B27, B38 |
+| H11 | Gantry or harness failure; shock load when a powered robot is arrested | 3 × 2 = 6 (medium) | Rated at least 2 kN (7.5 × the 27.2 kg weight of 267 N; Jade's call, section 7); slack so the robot falls at most 25 mm before the line loads; inspect before each session | 3 × 1 = 3 (low) | harness check G1, B39 |
+| H12 | Firmware or control failure (section 8) | 3 × 3 = 9 (high) | Fail-safe sense inputs, latched faults, controlled lowering, hardware watchdog, calibration required before the knees enable, current-limit shedding, kill switch independent of firmware | 3 × 1 to 3 × 2 = 3–6 | B32, B28, B36, B27, B39 |
 | H13 | Magnets: 40 skin snap magnets (K&J D42-class pull 1.29 kg each, `docs/SYSTEMS_SPEC.md` section 1) and the dock magnets pinch skin and fingers when parts snap together; they disturb implanted medical devices | 2 × 3 = 6 (medium) | Fit and remove the skin slowly with fingers clear; keep magnets away from implanted medical devices and magnetic media; magnet pockets recessed | 2 × 2 = 4 (medium) | FAB_GUIDE gate 7 |
 | H14 | Remote or network command causes motion (TRAVEL profile, companion app, voice); the cloud failover design is open | 3 × 2 = 6 (medium) | The network is down by default (`docs/PHASE0.md`); no remote command may enable torque, clear a fault, raise a torque or speed limit or override the kill switch; remote commands go through the same limit table | 3 × 1 = 3 (low) | firmware review, B36 |
 | H15 | Materials: resin printing, Dragon Skin casting, PCM (PureTemp 37), solder and fumes | 2 × 2 = 4 (medium) | Read each maker's safety data sheet before use (not read for this file: TBD); ventilation and gloves per the sheet | 2 × 1 = 2 (low) | fabricator |
@@ -163,7 +163,7 @@ Constants are read from `firmware/include/knee_ak45_config.h` on main at 9150ee2
 | ID | Failure | What happens | Hazard it leaves | Mitigation and status | Bench |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | F1 | **Power loss** (pack, BMS cut, fuse, connector) | The knees run the lowering from the reserve: 30°/s to 90°, 2 s hold, 10°/s to 135°, then a disable frame, then the leg-branch cut; the heat throttle and shed cap are lifted from 30° (up to 7.0 N·m, at most 10 s), as in every lowering but the operator's | The reserve is the only power for 8.67–9.02 s; at some sizes the 135° margin is only 1.09–1.15× (M, HD-S) | Craig accepted the thinner margin (12:13 AM PT); bank sizing 24.8–28.5 F on 6S `[doc]` | B28 |
-| F2 | **Kill switch pressed** | Non-leg loads dead by hardware; legs lowered from the reserve; leg-branch cut at 135° or at the 15 s hardware watchdog | the legs' 9 s of motion near people | section 9; the E-stop requirement | B30, B38 |
+| F2 | **Kill switch pressed** | Non-leg loads dead by hardware; legs lowered from the reserve; leg-branch cut at 135° or at the 15 s hardware watchdog | the legs' 9 s of motion near people | section 9; the E-stop requirement | B30, B39 |
 | F3 | **BMS trip** | Contactor opens; reserve runs the lowering | as F1; no wire carries the trip yet (`readBmsTrip()` returns false): the power-sense input sees the pack vanish | power sense GPIO 21 (fail-safe) | B31, B32 |
 | F4 | **CAN loss of one knee** (50 ms without a 0x29 frame) | Only the faulted knee lowers; the healthy knee keeps the caller's target, no leg cut (Craig, 12:23 AM PT) | **The robot lists to the lowered side** (leg-length difference 61–172 mm, section 7). What the faulted driver does with no command is unmeasured: a driver that goes limp makes it sag; one that holds its last target might resist the lowering | Test on a gantry only; keep the caller from commanding a gait while either knee lowers (conservative; firmware change for the firmware job); B32 step k measures the driver's timeout | B32 |
 | F5 | **CAN loss of both knees, bus-off or failed sends** | Lowering of both knees from the last known state, with no read-back: timed end, disable 0.5 s after the profile, 15 s watchdog | the knees cannot be commanded at all: only the drivers' own behaviour acts | the hardware watchdog and the kill switch; B32 | B32 |
@@ -182,19 +182,19 @@ Constants are read from `firmware/include/knee_ak45_config.h` on main at 9150ee2
 
 Craig's spec (item 8): a physical hardware kill switch on the torso, independent of firmware and the three controller lines. Craig's 11:23 PM PT decision made it a controlled stop (stop category 1 by analogy for the legs, category 0 for everything else): on a press the non-leg loads (SBC, arms, hands, head and face, the 6 V branches) are cut at once through a contactor in their feeds; the leg branches and the logic converter stay on the reserve and run the lowering; the leg-branch contactor opens at the end; a hardware max-time watchdog forces the full cut at 15 s; a separate manual service disconnect removes everything, the bank included (`docs/SYSTEMS_SPEC.md` section 8, `docs/GAIT_GAP_PROPOSAL.md` section 14.4). `docs/BUILDERS_GUIDE.md` gate 1 notes that **no drop-time figure exists for the full robot**; the 200 ms in `docs/PHASE0.md` is for the Phase 0 heater coupon only (a different device) and is not used here. B30 carries two figures of 0.1 s `[none]` (non-leg branches dead, service disconnect) that are not derived from anything; the requirement below replaces them (Jade's call).
 
-### 9.2 Requirement (Jade's call for Craig's review; every figure an estimate until B38 is run)
+### 9.2 Requirement (Jade's call for Craig's review; every figure an estimate until B39 is run)
 
 Time zero is the moment the kill switch contact starts to open (or, for the service disconnect, its handle moves), measured with a scope on the switch contacts and each branch.
 
 | ID | Requirement | Figure | Derivation |
 | :--- | :--- | :--- | :--- |
-| E1 | Non-leg group contactor main contacts open | **at most 25 ms** | The EV100AAANA group contactor's release time is 10 ms `[doc]` (TE datasheet, read 2026-12-10); 25 ms leaves 15 ms for the switch, the coil-loop decay and the driver. The GV200 main contactor's release time is 12 ms including arc time at the maximum break current `[doc]` (Sensata/Gigavac GV200 sheet, Rev 9; the sheet is for the series, the PWM "M" coil is not listed separately, so B38 measures it) |
+| E1 | Non-leg group contactor main contacts open | **at most 25 ms** | The EV100AAANA group contactor's release time is 10 ms `[doc]` (TE datasheet, read 2026-12-10); 25 ms leaves 15 ms for the switch, the coil-loop decay and the driver. The GV200 main contactor's release time is 12 ms including arc time at the maximum break current `[doc]` (Sensata/Gigavac GV200 sheet, Rev 9; the sheet is for the series, the PWM "M" coil is not listed separately, so B39 measures it) |
 | E2 | Every non-leg servo rail (arms, hands, head, the 6 V branches, the SBC) below 10 % of its nominal voltage | **at most 50 ms** | Pinch hazard: an arm driven at no load keeps moving until the rail is gone. MX-64AT shoulder no-load speed 60.2 rpm = 361°/s at the 11.5 V rail `[derived]` (`sim/mujoco/servos.py`); a wrist at 220 s mm reach moves at 1.39 m/s (S) to 1.80 m/s (L, HD). In 50 ms that is **69–90 mm, less than one link length** (110 s = 110–143 mm). The earlier 0.1 s would allow 139–180 mm, more than one link length at every size. 50 ms is the largest round figure that keeps the extra travel under one link length; it is also 4–5 times the contactors' release times. |
 | E3 | Leg supply continuity: no interruption of the leg branches at the changeover to the reserve | **at most 10 ms**, and the knee driver input never below 15.0 V and the leg converter input never below their 10 V minimum | Fall hazard: a gap t lets the CoM free-fall ½ g t²: 0.49 mm in 10 ms; 1 mm is 14 ms. The knee driver's working range starts at 15 V `[doc]` |
 | E4 | First lowering command sent to a knee | **at most 50 ms** after time zero | `SENSE_DEBOUNCE_LOOPS` 3 × `CONTROL_PERIOD_MS` 10 ms = 30 ms, plus up to one loop (10 ms) of phase and 10 ms of CAN `[derived]`. The knees hold the stance until then; in 50 ms the CoM would free-fall 12 mm if unsupported, which they are not |
-| E5 | Safe state: both knees at 135° ± 3°, knee torque off and the leg-branch contactor open | **at most the planned profile + 0.55 s**: S 9.22, HD-S 9.38, M 9.38, HD-M 9.52, L 9.53, HD 9.57 s; hard cap 15 s | The profile is 8.67–9.02 s `[doc]`; 0.5 s is the firmware's grace (`LOWER_DONE_GRACE_MS`) and 0.05 s is E4. The 15 s hardware watchdog is the backstop: **in B38 the full cut must come from the knees reaching 135°, not from the watchdog**, or the test fails |
+| E5 | Safe state: both knees at 135° ± 3°, knee torque off and the leg-branch contactor open | **at most the planned profile + 0.55 s**: S 9.22, HD-S 9.38, M 9.38, HD-M 9.52, L 9.53, HD 9.57 s; hard cap 15 s | The profile is 8.67–9.02 s `[doc]`; 0.5 s is the firmware's grace (`LOWER_DONE_GRACE_MS`) and 0.05 s is E4. The 15 s hardware watchdog is the backstop: **in B39 the full cut must come from the knees reaching 135°, not from the watchdog**, or the test fails |
 | E6 | Service disconnect: all power, including the reserve bank, removed | **at most 50 ms**; bank below 5 V in 60 s | Same 50 ms as E2. With all power gone the robot is limp and falls in 0.21–0.25 s (section 7): use it only for fire or maintenance, with the robot on the gantry or already seated (Jade's call) |
-| E7 | Firmware independence | the kill switch, the non-leg contactor, the leg contactor and the 15 s watchdog work with the MCU and SBC powered, hung or off | Craig's spec; B38 repeats E1–E5 with the firmware stopped on purpose |
+| E7 | Firmware independence | the kill switch, the non-leg contactor, the leg contactor and the 15 s watchdog work with the MCU and SBC powered, hung or off | Craig's spec; B39 repeats E1–E5 with the firmware stopped on purpose |
 
 **Why one figure is not enough.** A single "drop time" would hide the real hazards: the arms must be dead within a link length of travel (E1, E2), but the legs must not be dead at all until they are down (E3–E5). The legs' "drop" is the lowering time, and the figure that matters for a fall is E3.
 
@@ -214,10 +214,10 @@ Time zero is the moment the kill switch contact starts to open (or, for the serv
 | H3 | B19, B20, B21, B23 |
 | H4, H5, H6, H7 | B24 (BMS, contactor, pack, E-stop switch), B31 (BMS trip), B27 (current limit), B30 (bank discharge) |
 | H8, H17 | B37 (skin surface), B32 (knee thermal), B9 |
-| H9, H11, F1–F6 | B28 (lowering), B30 (kill switch), B32 (CAN and thermal), **B38** (full-robot E-stop), G1 (harness check) |
+| H9, H11, F1–F6 | B28 (lowering), B30 (kill switch), B32 (CAN and thermal), **B39** (full-robot E-stop), G1 (harness check) |
 | H10 | B9 (weigh-in), G1 |
-| H12 | B32, B28, B36, B27, B38 |
-| E1–E7 | **B38** |
+| H12 | B32, B28, B36, B27, B39 |
+| E1–E7 | **B39** |
 
 ## 11. Safe first power-up
 
@@ -227,7 +227,7 @@ Follow the gates of `docs/BUILDERS_GUIDE.md` section 7 in order (gate 0 inspecti
 
 **P1. Before any power (gate 0).** The harness check G1 done and the robot hanging, feet off the floor. Pack disconnected. Every fuse out of the branch inputs. Joint stops and pads fitted (B33). The sense wires for the kill switch (GPIO 15) and the power loss (GPIO 21) wired, or tied to 3.3 V on the bench, so the knees do not lower at once.
 
-**P2. Bench supply only (gates 1–3).** Current-limited supply, not the pack. Gate 1: run **B38 steps 1–3** (the contactor and the non-leg timing) before anything moves. Gate 2: one converter fuse at a time. Gate 3: firmware on with the servos unplugged.
+**P2. Bench supply only (gates 1–3).** Current-limited supply, not the pack. Gate 1: run **B39 steps 1–3** (the contactor and the non-leg timing) before anything moves. Gate 2: one converter fuse at a time. Gate 3: firmware on with the servos unplugged.
 
 **P3. One servo at a time (gate 4).** Torque limits set before the first command (F11), about 20 % of rated. Hands off the limb while a servo is powered.
 
@@ -235,7 +235,7 @@ Follow the gates of `docs/BUILDERS_GUIDE.md` section 7 in order (gate 0 inspecti
 
 **P5. Knee and lowering tests.** B32 on the gantry; B28 and the CAN-loss tests (F4) on the gantry only. Watch the leg-length asymmetry.
 
-**P6. Full-robot E-stop (B38).** Run all of B38 on the gantry with the legs loaded, with the firmware running and again with it stopped.
+**P6. Full-robot E-stop (B39).** Run all of B39 on the gantry with the legs loaded, with the firmware running and again with it stopped.
 
 **P7. Standing on the floor.** Only after P2–P6 pass and the temperature log is clean: the stance target only, the gantry slack set to catch a fall, nobody inside the clear zone. After a fall, stop; inspect the frame, the pins and the pack.
 
@@ -253,7 +253,7 @@ Follow the gates of `docs/BUILDERS_GUIDE.md` section 7 in order (gate 0 inspecti
 - The prospective short-circuit current of the packs and the GV200's DC break rating at about 17–25 V and 125 A (questions already on the fabricator list in `docs/POWER_DIST_FIT_OPTIONS.md`).
 - Cell storage and charge data from the P50B datasheet; carrier rules for the 108 and 216 Wh packs; a charging container.
 - Safety data sheets for the resin, Dragon Skin, PureTemp 37 and any adhesive.
-- The scope, switch and rail probes for B38.
+- The scope, switch and rail probes for B39.
 
 ## 13. Open items and Craig's list
 
@@ -268,4 +268,4 @@ Follow the gates of `docs/BUILDERS_GUIDE.md` section 7 in order (gate 0 inspecti
 
 **Stale or conflicting text for the file owners (not changed here):** `docs/BUILDERS_GUIDE.md` section 7 gate 1 step 3 says no figure exists (see section 9.2) and its 14.8 V, 12 V lamp and 4S wording is out of date for 6S; B30's two 0.1 s figures; `docs/KNEE_THERMAL.md` still says the firmware's 95 °C fault (the thermal job, per the 12:42 AM PT entry); the JOINT_STOPS run-away range in the hand-off message ("0.9–1.9 kN") covers S and M only.
 
-**Open (TBD):** the CoM height; the cell and BMS temperature limits; the packs' short-circuit current; the GV200's DC break rating at pack voltage; the reserve bank's chemistry and part; the joint soft-limit table in firmware; the knee run-away loads and the HD-S and HD-M run-away loads; all bench results (every row of B38 is blank).
+**Open (TBD):** the CoM height; the cell and BMS temperature limits; the packs' short-circuit current; the GV200's DC break rating at pack voltage; the reserve bank's chemistry and part; the joint soft-limit table in firmware; the knee run-away loads and the HD-S and HD-M run-away loads; all bench results (every row of B39 is blank).
