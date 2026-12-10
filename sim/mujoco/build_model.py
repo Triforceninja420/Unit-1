@@ -38,6 +38,7 @@ sys.path.insert(0, HERE)
 import budget as B  # noqa: E402
 import variants as V  # noqa: E402
 import servos as SV  # noqa: E402
+import sim_mass as SM  # noqa: E402  (the sim's mass: bom/mass_budget.py final() + the AK45-10 knee block)
 import size_ladder as SL  # noqa: E402
 from servos import SERVOS  # noqa: E402
 
@@ -161,6 +162,7 @@ class Body:
 STAGE_EFF = SV.STAGE_EFF                 # geared ankle stage efficiency (docs/ANKLE_STAGE.md 0.95, ESTIMATE)
 STAGE_BACKLASH_DEG = SV.STAGE_BACKLASH_DEG   # ESTIMATE until the stage doc
 ANKLE = "ideal"   # ideal: STS3250 without inertia / backlash (steps 1-2); stock: + rotor inertia and 0.5 deg backlash; geared: STS3250 + 2.5:1 stage
+AK45_MASS = True   # AK45-10 knee block mass and the rear pod placed explicitly, total = sim/sim_mass.py total_kg (False: the previous bom/mass_budget.py final() only)
 KNEE_SERVO = "XH540-W150-T"   # Craig's 2026-12-09 knee swap (XM540-W270-T before); --knee-servo overrides
 
 
@@ -458,17 +460,49 @@ def build(size, mass_case):
         if b.skin:
             b.items.append(("skin (Dragon Skin 10, area-weighted)", skin_g * area(b) / tot_area, b.env_c, b.env))
 
-    # reconcile the total with bom/mass_budget.py final() (bottom-up electrical hardware, selected pack, dev kit) when
-    # it exists: the difference is a torso lump (that hardware lives in the torso)
+    # ---- AK45-10 knee block and rear electronics pod, placed explicitly (sim/sim_mass.py; JAD sim-mass fix 2026-12-10).
+    # Before this the model carried the XH540-era knee (165 g servo item, old femur) and put the whole difference to the budget
+    # (rear pod, pack, dev kit, electronics, copper) into one torso lump at mid torso height.
+    if AK45_MASS:
+        thigh_items, shank_items = SM.knee_items(size)
+        for side in ("L", "R"):
+            thb = next(b for b in bodies if b.name == f"{side}_thigh")
+            thb.struct_g -= v["femur_cm3"] * B.RESIN                       # the XH540-era femur (counted with the hip-block thirds above)
+            thb.items = [i for i in thb.items if not i[0].endswith(f"({side}_knee)")]   # the 165 g XH540 servo item
+            for lab, g_, y_up in thigh_items:
+                thb.items.append((f"{lab} ({side} knee)", g_, (0, 0, -L + y_up), None))
+            skb = next(b for b in bodies if b.name == f"{side}_shank")
+            for lab, g_, y_dn in shank_items:
+                skb.items.append((f"{lab} ({side} knee)", g_, (0, 0, -y_dn), None))
+        gs = SM.knee_net_g(size)
+        spring_can = rng(*SM.KNEE_SPRING_G) + rng(*SM.KNEE_CAN_G)
+        for side in ("L", "R"):
+            thb = next(b for b in bodies if b.name == f"{side}_thigh")
+            thb.items.append((f"stage-1 spring, anchor, CAN transceiver and wire ({side} knee; GUESS, half of the pair)", spring_can / 2, (0, 0, -L + 40.0 * s), None))
+        est("alloc.ak45", f"AK45-10 knee block (sim/ak45_knee.py rendered masses and centroids) replaces the XH540 servo item and the old femur: net "
+            f"{gs[0]:.0f}-{gs[1]:.0f} g per robot with the spring / CAN GUESS lines (spring and CAN GUESS placed 40 mm x s above the axis: ESTIMATE); "
+            "the sim's knee ACTUATOR model (torque, speed, spring) is still the XH540 until the walking job switches it")
+    if AK45_MASS:
+        pod_lo, pod_hi = SM.pod_g(size)
+        pg = SM.pod_geometry(size)
+        pelvis.items.append(("rear electronics pod (GV200, 2 x EV100, fuse PCB, backup bank, shell, stop electronics)", rng(pod_lo, pod_hi),
+                             (pg["x_mm"], 0, pg["z_mm"]), None))
+        est("alloc.pod", f"rear pod {rng(pod_lo, pod_hi):.0f} g placed {-pg['x_mm']:.1f} mm aft of the torso mid-depth and {pg['z_mm']:.1f} mm above the hip axis "
+            "(bom/power_dist_study.py convention, 375 cm3 bank; pod CAD not drawn: ESTIMATE)")
+
+    # reconcile the total with the sim total (bom/mass_budget.py final() + the AK45-10 knee block, sim/sim_mass.py): the difference
+    # (pack, electronics, dev kit, copper beyond what is placed above) is a torso lump (that hardware lives in the torso / pelvis)
     mb = _mass_budget()
     budget = None
     if mb is not None:
-        lo, hi = mb.final(size)
+        b_lo, b_hi = mb.final(size)
+        lo, hi = SM.total_kg(size) if AK45_MASS else (b_lo, b_hi)
         target_g = 1000 * {"low": lo, "high": hi, "mid": 0.5 * (lo + hi)}[mass_case]
         have_g = sum(b.struct_g + sum(i[1] for i in b.items) for b in bodies)
         pelvis.items.append(("budget reconciliation to bom/mass_budget.py final() (torso electrical hardware, pack, dev kit)",
                              target_g - have_g, (0, 0, torso_h * 0.5), None))
-        budget = dict(final_kg=[lo, hi], target_g=target_g, before_g=have_g, delta_g=target_g - have_g)
+        budget = dict(final_kg=[lo, hi], budget_final_kg=[b_lo, b_hi], knee_net_g=list(SM.knee_net_g(size)) if AK45_MASS else None,
+                      target_g=target_g, before_g=have_g, delta_g=target_g - have_g)
         drop = SL.COM_DROP_MM.get(size, 0.0)
         if drop:   # core set in the pelvis: lower the torso electrical lump so the whole-robot CoM drops by `drop` mm
             it = pelvis.items
@@ -477,7 +511,7 @@ def build(size, mass_case):
             it[k_] = (nm, g_, (pos_[0], pos_[1], pos_[2] - drop * target_g / g_), env_)
             est("alloc.pelvis_core", f"{size}: core set in the pelvis (Craig 2026-12-09 11:09 PM PT), torso electrical lump lowered "
                 f"{drop * target_g / g_:.1f} mm for the {drop} mm whole-robot CoM drop of docs/SIZE_LADDER_PROPOSAL.md section 10.1")
-        est("alloc.budget", f"total reconciled to bom/mass_budget.py final({size}) = {lo:.2f}-{hi:.2f} kg ({mass_case}); "
+        est("alloc.budget", f"total reconciled to the sim total (bom/mass_budget.py final({size}) {b_lo:.2f}-{b_hi:.2f} kg + AK45-10 knee block) = {lo:.2f}-{hi:.2f} kg ({mass_case}); "
             f"the {target_g - have_g:+.0f} g difference is placed as a torso lump at mid torso height: ESTIMATE placement")
     if ANKLE == "geared":   # the two stages per leg sit on the shin side of the ankle (docs/ANKLE_STAGE.md); not in the budget
         for b in bodies:
@@ -619,12 +653,14 @@ def main():
     ap.add_argument("--stance", default="trim", choices=["config", "trim"], help="config.h stance or the option-I trim (GAIT_GAP_PROPOSAL s9.5)")
     ap.add_argument("--tag", default="", help="suffix for the output file names (studies)")
     ap.add_argument("--knee-servo", default=KNEE_SERVO, choices=["XH540-W150-T", "XM540-W270-T"])
+    ap.add_argument("--no-ak45-mass", action="store_true", help="previous mass model: bom/mass_budget.py final() only (XH540-era knee, whole difference in one torso lump)")
     ap.add_argument("--ankle", default="ideal", choices=["ideal", "stock", "geared"],
                     help="ankle actuator: ideal STS3250 (steps 1-2), stock STS3250 with rotor inertia and backlash, or geared STS3250 + 2.5:1 (step 3)")
     ap.add_argument("--stage-eff", type=float, default=SV.STAGE_EFF, help="geared ankle: stage efficiency (sensitivity)")
     ap.add_argument("--stage-backlash-deg", type=float, default=SV.STAGE_BACKLASH_DEG, help="geared ankle: stage backlash (sensitivity)")
     a = ap.parse_args()
     globals()["ANKLE"] = a.ankle
+    globals()["AK45_MASS"] = not a.no_ak45_mass
     globals()["STAGE_EFF"] = a.stage_eff
     globals()["STAGE_BACKLASH_DEG"] = a.stage_backlash_deg
     globals()["KNEE_SERVO"] = a.knee_servo
