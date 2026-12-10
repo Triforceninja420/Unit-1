@@ -1084,3 +1084,21 @@ Craig answered the three needs-OK items of the ankle drawing (`docs/ANKLE_JOINT.
 **Jade's calls for Craig's review:** none in this entry (the calls made while doing items 1 to 3 are listed in the entries that report them).
 
 **For the fabricator (not Craig's items):** nothing new in this entry.
+
+## 2026-12-10, 12:47 AM PT — Craig: knee stage-1 springs switch to the in-between values
+
+**Craig's decision:** stage-1 assist at the stance flexion = **0.95 N·m at S, 0.95 at HD-S, 1.15 at M, HD-M, L and HD**.
+This replaces the picks of about 12:30 AM PT (S 1.25, HD-S 0.85, others 1.25; commits 3d48361, 687d92f, db7d280).
+
+Unchanged: stage-2 engagement (none on S, 60° HD-S and M, 56° L and HD-M, 52° HD); B29 release at the 98° request only in
+supported postures; flexion capped at 100° while ARMED; drum radius 0.5 × bar depth; stage-1 rate 0.2 N/mm.
+
+Per-size checks (ESTIMATE, `docs/AK45_KNEE_BLOCK.md` table G): swing at 22.2 V = 96.2 / 99.3 / 100.9 / 103.6 / 106.6 / 106.4 %
+of the raised bar; one-leg stance margin 1.27 / 1.33 / 1.38 / 1.40 / 1.41 / 1.37×; two-leg heat margin 23 / 27 / 38 / 39 / 39 /
+38 %; one-leg hold time to the 41 °C cap 7.0–17.5 min. S and HD-S are under the raised bar at 22.2 V (30 and 5 °/s short);
+no size binds in the rendered stop and dog checks.
+
+### For the fabricator (not Craig's items)
+
+- Stage-1 springs: low-rate (0.2 N/mm), high-preload extension springs, probably custom; requirements in
+  `docs/AK45_KNEE_BLOCK.md` table C and the BOM spring rows. No part picked.
