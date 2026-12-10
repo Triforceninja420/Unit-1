@@ -371,3 +371,25 @@ Applied in `docs/GAIT_GAP_PROPOSAL.md` (sections 3, 4.1, 6, 9.5, 9.6, 10, 11) an
 | Second spring part | **TBD, for the fabricator to source to the proposal section 9.6 spec**; drum 2, lug and dowel material also the fabricator's. Not added to the BOM | none for Craig |
 | Stance strategy | **Open.** The configured stance (29.95° / 24° / 19° / 17°) and the straighter stance (25.0° / 20.0° / 15.5° / 14.5°) are both kept as candidates while the sim job compares them. This replaces the earlier recommendation of the straighter stance and the 60° (L) and 54° (HD) bend caps | which stance |
 | Weight cap | **60 lb (27.2 kg)**, replacing the 15 kg figure; the "HD over the cap" framing is removed from the proposal. The 15 kg wording in other pages is not changed by this commit | none |
+
+## Craig-decided (2026-12-09, 10:19 PM PT): the four hand questions
+
+The four hard calls of the hand pass above are decided. Craig's standing rule (10:25 PM PT): Craig designs and specifies Unit-1 and does not build it, so stock, ordering and drawing-download questions are not for him; they are marked TBD for the fabricator.
+
+| # | Decision | What changed |
+| :--- | :--- | :--- |
+| 1 | **Add a second thumb servo per hand** (thumb opposition/rotation across the palm) to enable a true fingertip pinch. Hardware change approved | Servo: Feetech STS3032, same family and bus B as the other finger joints (fits torque and torso-pack space on the same basis as the existing thumb CMC servo). IDs 72 (left) and 73 (right) on STS bus B. CAD: `cad/thumb_opposition.scad`. Firmware: joint 15, `PINCH` commands the opposition. Docs: `docs/HANDS.md` section 10, bench B26, `docs/pinout.md`. Parts, mass and 6 V current: see the BOM/mass/power commit |
+| 2 | **No pre-calibration bench mode**; keep the safety gate | `enable()` still refuses until the calibration is valid. Unchanged |
+| 3 | **Torque caps stay at 333 closing / 250 hold** until B21 measures force and heat | Unchanged |
+| 4 | **In the human-baseline tests the hand's speed and grip-force gaps are documented known limits, not failures**, but are still tracked as metrics | Recorded here and in `docs/HANDS.md` section 8 |
+
+### Jade's call for Craig's review: design choices in the opposition axis (not questions for Craig)
+
+| Item | Call |
+| :--- | :--- |
+| Axis | Z, normal to the palm, through the thumb CMC axis of the palm; the thumb swings across the palm in a plane parallel to the palm |
+| Lift | Thumb carried 12 mm above the palm top (palm depth 10 mm + 2 mm gap, gap `[none]`), because in the palm plane the thumb overlaps the straight fingers from about 25 deg |
+| Range | 0 to 70 deg, AAOS abduction (`cad/finger_joint.scad`) |
+| Pinch opposition angle | 70 deg proposal `[none]`, set by B26 |
+| Power grasp | Opposition stays 0 `[none]` |
+| Not drawn | Turret tendon routing, extra sheath seats, bearing, strength: TBD for the fabricator |

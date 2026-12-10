@@ -62,11 +62,11 @@ All targets are joint angles inside the ranges above. A closing grip stops each 
 | :--- | :--- | :--- | :--- |
 | `OPEN` | all joints 0 deg | n/a | extension stops |
 | `REST` | published resting posture (section 5), clamped to the ranges | n/a | Lee and Jung 2014 |
-| `POWER` | all 15 joints to the range limit, stop on contact | at least 2 digits in contact | `[none]` the count of 2 |
-| `PINCH` | thumb and index to the range limit, other digits at rest curl, stop on contact | thumb **and** index in contact | `[none]`; see known limits: pad opposition is not possible as drawn |
+| `POWER` | the 15 base joints to the range limit, opposition joint stays 0, stop on contact | at least 2 digits in contact | `[none]` the count of 2 |
+| `PINCH` | thumb and index to the range limit, other digits at rest curl, stop on contact | thumb **and** index in contact | `[none]`; the opposition joint is commanded to 70 deg (section 10); whether the pads meet is a B26 finding |
 | `HOOK` | finger MCP 0, PIP and DIP to the range limit, thumb open, stop on contact | at least 2 fingers in contact | `[none]` |
 
-The state machine: `DISABLED`, `IDLE`, `CLOSING`, `HOLDING` (required digits in contact), `CLOSED_EMPTY` (the closing finished and the required contacts are missing: closed on nothing), `OPENING`, `FAULT`. A new command releases every contact and re-plans from the present state, with no jump in position, speed or acceleration (the quintic starts from the present position, speed and acceleration).
+The state machine: `TORQUE_OFF` (torque off; named `DISABLED` in the first version, renamed because the Arduino core defines a `DISABLED` macro), `IDLE`, `CLOSING`, `HOLDING` (required digits in contact), `CLOSED_EMPTY` (the closing finished and the required contacts are missing: closed on nothing), `OPENING`, `FAULT`. A new command releases every contact and re-plans from the present state, with no jump in position, speed or acceleration (the quintic starts from the present position, speed and acceleration).
 
 **Lateral (key) grip is not implemented.** It squeezes the thumb pad against the side of the index finger, which needs thumb adduction or opposition and finger-to-finger force across the palm; every joint here is a flexion joint in the same plane, so no joint can produce that force (`cad/palm.scad`: "this hand cannot oppose").
 
@@ -105,17 +105,46 @@ Human data used or still TBD for the later human-baseline test (Craig's hard cri
 
 ## 8. Known limits: what this tendon hand cannot do against a human hand
 
-1. **No opposition.** The thumb CMC axis is parallel to the finger axes and there is no abduction (`cad/palm.scad`, `docs/SCALE.md` "Thumb CMC flag"). Pad-to-pad pinch and lateral (key) grip are not achievable as drawn. `PINCH` is a pose that closes thumb and index in the same plane; it can only succeed when an object sits where both digits reach it, and whether it ever does is a B23 finding. A second thumb axis is a hardware change and is outside this pass.
+1. **Opposition: added as a design (Craig-decided 2026-12-09), not verified.** The V1 thumb CMC axis is parallel to the finger axes (`cad/palm.scad`). A second thumb axis per hand (joint 15, STS3032, IDs 72 left and 73 right) turns the thumb about an axis normal to the palm, so it swings across the palm; see section 10. Whether the thumb pad meets the index pad (true fingertip pinch) is not simulated and is a B26 finding. The lateral (key) grip is still not implemented.
 2. **No finger spread.** Every finger joint flexes; none abducts, so a hand cannot spread to span a large object or hold two objects between fingers.
 3. **Force is small and not measured.** `docs/SCALE.md`: about 3 kgf at the spool, 1.5 to 2.1 kgf at the finger after an assumed (unsourced) sheath friction, 0.4 to 0.8 kg·cm at the joint, "Grip force and toe push-off are not V1 claims". The hand holds light objects at best. Sheath friction and hysteresis are not modeled (`firmware/NOTES.md`).
-4. **Speed.** Human peak flexion speeds in a fast grip are 1110 to 1394 deg/s for long-finger joints (Li et al. 2023). With the 50 % servo derating the finger joints reach 424 to 511 deg/s, 2.2 to 3.1 times slower `[derived]` (thumb IP 418 against 738, 1.8 times; thumb MCP 446 against 375 is not limited). Even at the full no-load servo speed the joints reach 849 to 1023 deg/s (before sheath and spool losses). Rapid grip-and-release (10 cycles in 5 s) will fail the human-baseline speed criterion.
+4. **Speed.** Human peak flexion speeds in a fast grip are 1110 to 1394 deg/s for long-finger joints (Li et al. 2023). With the 50 % servo derating the finger joints reach 424 to 511 deg/s, 2.2 to 3.1 times slower `[derived]` (thumb IP 418 against 738, 1.8 times; thumb MCP 446 against 375 is not limited). Even at the full no-load servo speed the joints reach 849 to 1023 deg/s (before sheath and spool losses). Rapid grip-and-release (10 cycles in 5 s) will fail the human-baseline speed criterion. **Craig-decided 2026-12-09 (10:19 PM PT):** in the human-baseline tests the hand's speed and grip-force gaps are documented known limits, not failures, and are still tracked as metrics.
 5. **No touch.** There are no fingertip force, pressure or slip sensors (none may be added). Contact is inferred from motor duty and position lag. Load is duty cycle, not newtons (`[doc]` memory table), so object weight, grip force and slip are not measurable; the module cannot tell a finger on an object from a snag in a sheath. Object size is known only from where the joints stop.
 6. **Latency.** 30 ms between samples of each joint means the finger presses on (up to the torque cap) for a few samples before it stops.
 7. **Each joint is independent.** There is no mechanically adaptive underactuation: wrapping an object depends on the per-joint stop, and the stepped spools' residual loop error (Lock 4) is not re-simulated (`docs/POLISH_NOTES.md` item 27).
 8. **Ranges.** Extension stops are 0 (no hyperextension), against a human finger that extends past neutral; thumb CMC has 15 deg of flexion and no abduction (AAOS 70).
 9. **Unverified servo facts.** Present-current feedback (B20), the load behavior at the torque limit (does the duty saturate at the cap?), the STS bus reply delay and the thermal limit of holding at 250 (B21).
-10. **Build status.** `firmware/src/main.cpp` line `BalanceOffsets trim = {0.0f, 0.0f);` has a mismatched bracket, so the firmware project does not compile today regardless of this module; it is not a hand file and is not changed here. The hand sources compile on their own with `-std=c++11 -Wall -Wextra -Werror` (the host tests).
+10. **Build status.** The mismatched bracket in `firmware/src/main.cpp` (`BalanceOffsets trim = {0.0f, 0.0f);`) is fixed, and CI now runs the PlatformIO build of the firmware (see `docs/DECISIONS.md`, follow-up section). The hand sources also compile on their own with `-std=c++11 -Wall -Wextra -Werror` (the host tests). `main.cpp` does not call the hand module yet.
 
 ## 9. Tests
 
 `pytest test/test_hand.py` compiles `firmware/src/hand.cpp` and `firmware/src/hand_bus_sts.cpp` (the real firmware sources) with `test/hand_harness.cpp` and a stand-in `test/arduino_stub/Arduino.h`, then drives them through ctypes. A C++ compiler is required (`g++`, `clang++` or `c++`, or the command in `HAND_CXX`); CI has `g++`. The tests cover the quintic and speed-limit math, the synergy order, the STS frames against the existing `main.cpp` packet, the contact detector, every grip and the grasp rule, and the controller on a simulated servo bus (stop on contact, torque cap never exceeded, staggered closing, smoothness, retargeting, faults, calibration signs). The simulated servo is a first-order follower with a load proportional to position error, so the tests check the module's logic, not how a real STS3032 behaves; B20 to B23 do that.
+
+## 10. Second thumb axis: opposition (Craig-decided 2026-12-09)
+
+Craig approved adding one more thumb servo per hand (thumb opposition/rotation across the palm) to enable a true fingertip pinch. This section is the design; nothing is built or measured.
+
+### Servo
+- **Choice: Feetech STS3032, the same servo as the other finger joints.** Same STS family and bus B, 6 V, body 23.2 x 12.1 x 28.5 mm, 20 g, stall 4.5 kg-cm and rated 1.5 kg-cm at 6 V, stall 1.2 A `[doc]` (`docs/SCALE.md` servo table). No alternative is needed: the opposition joint turns the thumb about its base and carries no more load than the existing thumb CMC joint, which is an STS3032. Price and mass are the BOM line for the STS3032 (`docs/BOM.md`).
+- **Where it sits:** in the torso servo pack with the other hand servos (`docs/SCALE.md`: the pack is one torso pack, tight but fits on volume). Two more servos add 2 x 8.0 cm3 = 16 cm3 of servo body `[derived]` (23.2 x 12.1 x 28.5 mm). Whether the pack bracket has room is for the fabricator (TBD).
+- **IDs:** 72 (left) and 73 (right), the next free IDs after 71 (`docs/pinout.md`). They are not contiguous with the hand IDs 23-37 and 38-52, so `HandController::id()` maps joint 15 to `opp_id_`.
+
+### Joint and CAD
+- **Axis:** Z, normal to the palm plane, through the thumb CMC axis of the palm (x = -8, y = -10). Rotation about Z swings the thumb across the palm in a plane parallel to the palm. 0 deg = thumb beside the palm, as drawn today; positive = toward the fingers.
+- **Range:** 0 to 70 deg, the AAOS thumb CMC abduction value (`cad/finger_joint.scad` `thumb_cmc_abd`) `[doc]`.
+- **Lift:** in the palm plane the thumb overlaps the straight fingers from about 25 deg (OpenSCAD pose renders, this pass). The thumb is therefore carried on a riser that lifts it 12 mm above the palm top (palm depth 10 mm plus a 2 mm gap `[none]`), so it passes over the palm and the straight fingers. Renders at 0 and 70 deg with `--hardwarnings`: `cad/thumb_opposition.scad`.
+- **Turret:** a vertical 13 RW hypodermic pin (OD 2.41 mm, the stock pivot pin) is the opposition axis; a drum of radius 6 mm `[none]` on the moving part is the tendon pulley. Tendon routing from the drum to the wrist face, the two extra sheath seats, the bearing and the strength are **not drawn: TBD for the fabricator**.
+- **Thumb pad orientation.** Swinging across the palm does not turn the thumb pad to face the finger pads. Whether the pad meets the index pad depends on the turret lift and on thumb and index flexion; this is not simulated. B26 checks it.
+
+### Firmware
+- Joint index 15 (`HandConfig::OPPOSITION_JOINT`), 16 joints per hand. The 15 base joints keep their indices and IDs.
+- `PINCH` commands the opposition joint to `PINCH_OPPOSITION_DEG` = 70 deg `[none]`, moves with the thumb in the synergy (no extra lag `[none]`), and stops on contact like the other joints. `POWER`, `HOOK`, `OPEN` and `REST` leave it at 0 `[none]`.
+- A contact on the opposition joint counts as thumb contact for the grasp rule.
+- Torque caps are unchanged: 333 closing, 250 hold (`docs/DECISIONS.md`).
+- Spool ratio: drum radius 6 mm / spool radius 5 mm = 1.2 `[none]`; the calibration gate (`valid`) still applies, and no uncalibrated bench mode is added.
+
+### Bus timing (B16 recheck)
+SYNC WRITE frame = 8 + count x (1 + n) bytes, n = data bytes per servo. Bus B had 43 servos; with 2 opposition servos it has 45.
+- V0.8-style frame, n = 6: 8 + 7 x 45 = 323 bytes = 3.23 ms at 1 Mbps; with the 1.2 margin 3.88 ms `[derived]`.
+- Hand-module frame, n = 7: 8 + 8 x 45 = 368 bytes = 3.68 ms; with the 1.2 margin 4.42 ms `[derived]`.
+- The loop is 10 ms, so both fit, but the margined hand-module frame (4.42 ms) is above the 3.7 ms limit written in B16, which assumed 309 bytes. B16's limit and byte count need updating when B16 is run.

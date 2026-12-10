@@ -26,7 +26,7 @@ Run the safety gates of `docs/BUILDERS_GUIDE.md` section 7 first (gate 1, the E-
 | 20 tendon line against SHEATH_GAP_MM | B4 (gap check step) | B4 |
 | 21 BMS, 29 margins (BMS, contactor, pack, E-stop) | B24 BMS, contactor, pack and E-stop switch checks | B24 |
 | 22 ID plan and controller lines | B16 STS bus timing; B17 Dynamixel line timing, buffer and baud; B18 pins on a real board | B16, B17, B18 |
-| Hands pass (`docs/HANDS.md`; the deferred backlog line in POLISH_NOTES, not a numbered item) | B19 spool calibration; B20 free-motion load, lag, current; B21 torque cap and contact force; B22 motion timing against human data; B23 grip checks | B19, B20, B21, B22, B23 |
+| Hands pass (`docs/HANDS.md`; the deferred backlog line in POLISH_NOTES, not a numbered item) | B19 spool calibration; B20 free-motion load, lag, current; B21 torque cap and contact force; B22 motion timing against human data; B23 grip checks; B26 thumb opposition axis | B19, B20, B21, B22, B23, B26 |
 
 Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 (requirement), 20 (BOM line), 21 (BMS stand-in; its bench check is B19). Item 10 (TBD parts) is a list of parts nobody has selected; it is closed by purchasing decisions, not measurements (`docs/BOM.md` section 4 has the requirement for each).
 
@@ -233,6 +233,14 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Pass:** (a) thigh within 1° of the IK hip angle and (b) shank within 1° of hip − knee (forward positive) `[none]`; (c) sole within 2° of horizontal at all three targets `[none]` (proposal: a level sole is the IK's stated intent; a sole error that grows with the hip angle, about 2 x hip, confirms the formula bug, a constant error is a zero offset); both legs move the same way in the sagittal plane (if the shared command moves the right leg the opposite way, a per-side sign is missing); the knee bends forward at x = +5 mm as at x = −5 mm (the `side` term in `solveLegIK` selects the backward-knee solution for x >= 0: a second finding).
 - **Record:** section 3 row B25; then `sim/mujoco/README.md` (firmware finding) and the `firmware/src/main.cpp` owner. Proposed fix if confirmed (not applied): `ankle_rad = hip_rad - knee_rad` in this frame (equivalently `-(hip_rad + (-knee_rad))`), per-joint sign and zero constants for each servo, and no `side` flip of the knee solution.
 
+### B26. Thumb opposition axis: range, clearance and true fingertip pinch (hands, `docs/HANDS.md` section 10)
+
+- **Measure:** the opposition angle at which the thumb first touches the palm or a straight finger, the angle at which the thumb pad meets the index pad, and whether the pinch holds a thin object between the thumb and index pads.
+- **Equipment:** the printed palm with the opposition turret (`cad/thumb_opposition.scad`, turret and tendon routing TBD for the fabricator), the opposition STS3032 (ID 72 left, 73 right) on a 6.0 V bench supply with a current limit, a goniometer or photographed protractor (1 deg), a thin card and a 10 mm object.
+- **Conditions:** 6.0 V; opposition moved slowly by hand with torque off, then by the servo through the hand module `PINCH` grip; fingers straight and fingers curled; five repeats.
+- **Pass:** the servo reaches the commanded opposition angle within 3 deg `[none]` without touching the palm or a straight finger over the range used for `PINCH`; the thumb pad meets the index pad and holds the thin card in at least 9 of 10 attempts `[none]`. The AAOS abduction range of 70 deg `[doc]` (`cad/finger_joint.scad`) is the design range; if contact happens earlier, the measured angle replaces `PINCH_OPPOSITION_DEG`.
+- **Record:** section 3 row B26; then `docs/HANDS.md` section 10 and `firmware/include/hand_config.h` (`PINCH_OPPOSITION_DEG`).
+
 ## 3. Results (blank until measured)
 
 | Procedure | Date | Who | Measured | Pass or fail | Notes |
@@ -262,3 +270,4 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B23 | | | | | |
 | B24 | | | | | |
 | B25 | | | | | |
+| B26 | | | | | |
