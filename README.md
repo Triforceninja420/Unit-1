@@ -92,7 +92,7 @@ The knee passes stall and a continuous two-leg stand at every size with a straig
 | `bom/` | `build_bom.py`: the bill of materials as data; `python3 bom/build_bom.py` regenerates `docs/BOM.md` and `docs/BOM.csv` |
 | `sim/` | `budget.py` (mass and current budget), `unit1_sim.py` (models), `variants.py` (S/M/L/HD), `run_sim.py` (writes `docs/SIM_RESULTS.md`) |
 | `firmware/` | ESP32-S3 stand firmware (PlatformIO); `NOTES.md` lists the approved firmware requirements |
-| `test/` | pytest: CAD consistency, docs, sim, variants, fab guide, links |
+| `test/` | pytest: CAD consistency, docs, sim, variants, fab guide, links, BOM, bench procedures |
 | `docs/` | Current: `docs/SYSTEMS_SPEC.md`, `docs/SCALE.md`, `docs/DECISIONS.md`, `docs/SIM_RESULTS.md`, `docs/FAB_GUIDE.md`, `docs/BUILDERS_GUIDE.md`, `docs/BENCH_PROCEDURES.md`, `docs/BOM.md`, `docs/BOM.csv`, `docs/SPEC_SHEET.md`, `docs/POLISH_NOTES.md`, `docs/LOCKS.md`, `docs/DESIGN.md`, `docs/pinout.md`, `docs/DIMENSION_SHEET.md`, `docs/PHASE0.md`, `docs/MEASUREMENT_CARD.md` |
 | `docs/archive/` | Older design notes, moved here (only their file links were repointed; superseded numbers possible): `BUILD`, `FRAME`, `MASTER_DESIGN`, `OPTIMUS_MAP`, `UBHP-1`, `INDUSTRIAL`, `PIPELINE`, `TORQUE`, `MIN_PARTS`, `OPTIONAL_SHELL`, `VISION`, `CONSTITUTION`, `FAILURES` |
 | `.github/` | `.github/workflows/ci.yml` (pytest and the SCAD parameter check) and issue templates |

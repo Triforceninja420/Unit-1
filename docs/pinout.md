@@ -9,7 +9,7 @@
 
 ## MCU pins (S3 DevKitC-1 lock)
 
-Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**. The first block is what `firmware/include/config.h` defines today. The second block is the assignment for the other two controller lines; it is documentation only: neither `config.h` nor the firmware uses it yet.
+Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**. The first seven rows (GPIO 17, 16, 18, 8, 9, 5, 2) are what `firmware/include/config.h` defines today. The last six rows (GPIO 4, 6, 7, 10, 11, 12) are the assignment for the other two controller lines; they are documentation only: neither `config.h` nor the firmware uses them yet.
 
 | Function | S3 GPIO | Classic ESP32 alt | Dir | Notes |
 | :--- | :--- | :--- | :--- | :--- |

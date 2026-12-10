@@ -63,7 +63,7 @@ Follow `docs/FAB_GUIDE.md` sections 2 and 3 exactly; they list every printed par
 2. Print and post-cure, then run the bare-frame clearance gauge (`docs/FAB_GUIDE.md` section 5, step 2) before gluing anything.
 3. Pin fits (+0.05 mm fixed, +0.15 mm running on the bore) are assumptions; tune them on a test print.
 4. The MX-64 hole pattern is unverified (`docs/POLISH_NOTES.md` item 8): the pockets hold the servo by its envelope plus a cover plate. Check the first printed pocket against a real servo before printing the rest.
-5. The tendon line in the BOM stand-in is 0.5 mm; the firmware constant `SHEATH_GAP_MM = 0.2` assumes 0.8 mm. Buy 0.8 mm line or re-derive the constant (`docs/BOM.md` section 3).
+5. The tendon line in the BOM stand-in is 0.80 mm, which matches the firmware constant `SHEATH_GAP_MM = 0.2` (0.8 mm line in a 1.0 mm sheath, `docs/POLISH_NOTES.md` item 20). Measure the coil and the sheath bore before cutting line (`docs/BENCH_PROCEDURES.md` B4); a thinner line needs the constant re-derived.
 
 ## 5. Assemble
 
@@ -120,15 +120,15 @@ Pass: every branch reads within its limit across 12.5–16.8 V in, the OVPs trip
 
 1. Flash the ESP32-S3 from `firmware/` with PlatformIO. Boot default: `SERVO_ENABLE` low, status LED heartbeat when the loop is alive.
 2. Power the ESP32-S3 (5 V from the logic converter) and the IMU only. Pass: the IMU initialises; on an IMU failure the firmware prints `[ERROR]` and keeps the enable pin low (`README.md` bench bar).
-3. Verify each controller line with a scope or logic analyzer **before** connecting servos: the STS bus (TX 17, RX 16, DIR 18 in `firmware/include/config.h`, 1 Mbps) is implemented. The second STS branch (TX 4, RX 6, DIR 7) and the Dynamixel TTL line (TX 10, RX 11, DIR 12) have pins **assigned in `docs/pinout.md`** (documentation only: `firmware/include/config.h` and the firmware do not drive them yet, and no hardware has checked the choice; the Dynamixel line needs a half-duplex buffer part that is not selected). Check each pin against the DevKitC-1 header before wiring, and record any change in `docs/pinout.md`.
+3. Verify each controller line with a scope or logic analyzer **before** connecting servos: the STS bus (TX 17, RX 16, DIR 18 in `firmware/include/config.h`, 1 Mbps) is implemented. The second STS branch (TX 4, RX 6, DIR 7) and the Dynamixel TTL line (TX 10, RX 11, DIR 12) have pins **assigned in `docs/pinout.md`** (documentation only: `firmware/include/config.h` and the firmware do not drive them yet, and no hardware has checked the choice; the Dynamixel line needs a half-duplex buffer part that is not selected). The pins were checked against the Espressif documents on paper (`docs/pinout.md` "Pin verification", which also requires 10 kΩ pull-downs to ground on GPIO 5, 7, 12 and 18); check them on the real board (`docs/BENCH_PROCEDURES.md` B18) and record any change in `docs/pinout.md`.
 4. Repeat gate 1 with the controller running.
 
 ### Gate 4 — servo IDs, one servo at a time, on the bench
 
 Power a single servo from the bench supply at the voltage for its class (never above 11.5 V for the 12 V class, 12.0 V being the XL430 limit; 6.0 V for the STS3032/3215). Connect only that servo to its adapter.
 
-- **Dynamixel MX-64AT (10):** flash each to **MX(2.0) firmware** with Dynamixel Wizard 2.0 so one Protocol 2.0 driver covers the chain (`docs/SYSTEMS_SPEC.md` section 10); then set ID and baud rate. Do **not** put two unflashed servos on the bus.
-- **Dynamixel XL430-W250-T (4):** Protocol 2.0 natively; set ID and baud rate.
+- **Dynamixel MX-64AT (10):** flash each to **MX(2.0) firmware** with Dynamixel Wizard 2.0 so one Protocol 2.0 driver covers the chain (`docs/SYSTEMS_SPEC.md` section 10); then set ID and baud rate (1,000,000 bps, `docs/pinout.md`). Do **not** put two unflashed servos on the bus.
+- **Dynamixel XL430-W250-T (4):** Protocol 2.0 natively; set ID and baud rate (1,000,000 bps, value 3 in its Baud Rate table).
 - **Feetech STS3032 / STS3215 / ST-3215-C018:** new servos share one factory ID (check the servo datasheet), so connect one at a time and set its ID.
 - **ID plan:** all 71 IDs are assigned in `docs/pinout.md` (unique across both buses; 14 on the Dynamixel line, 14 on STS A, 43 on STS B). The assignment is a documentation-only proposal that no hardware has checked, and the V0.8 firmware does not use it yet (it sends the twelve leg IDs on one STS bus). Set each servo to the ID in that table and label it; if you change an ID, change the table.
 - Label each servo with its ID and bus.
@@ -205,14 +205,14 @@ All items are in `docs/POLISH_NOTES.md` (1–22). The ones that change what you 
 | 4 | Hip roll and ankle holds are short-duty at higher masses; watch temperature |
 | 5 | The S torso is 110–115 % full |
 | 6 | Docking is by hand |
-| 8 | MX-64 hole pattern unverified |
+| 8 | MX-64 hole pattern unverified (B8; the ROBOTIS drawing download returned HTTP 500) |
 | 12, 13 | The converter is a stand-in with a 22–30 week lead time; the 12 V OVP band (11.9–12.0 V) is tight |
 | 17 | Harness copper mass is counted for one conductor |
 | 18 | The battery-side current bound (92.4 A at 12.0 V, 102.7 A at 90 %) is not re-derived per converter |
 | 19 | The logic converter is on backorder |
 | 20 | Resolved: the BOM tendon line is now 0.80 mm, matching the firmware constant; its USD price is unverified |
 | 21 | Resolved: the BMS stand-in requirement is at least 120 A (about 121 cm³ for the stand-in); its price is unverified |
-| 22 | Servo IDs and pins are assigned on paper (`docs/pinout.md`); bench verification is open |
+| 22 | Servo IDs and pins are assigned on paper and the pins were checked against the Espressif documents (`docs/pinout.md`); bus timing, the Dynamixel buffer and a real-board check are open (B16–B18); the firmware does not use the pins yet |
 
 ## 10. If you change the BOM
 
