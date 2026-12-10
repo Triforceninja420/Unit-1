@@ -157,9 +157,12 @@ void KneeAk45::sendDisable(int i) {
 }
 
 // Torque cap of a knee that is running the lowering profile. Craig 2026-12-10 12:13 AM PT: the heat
-// throttle and the shed cap stay active. Craig 2026-12-10 12:23 AM PT: in the power-loss lowering only,
+// throttle and the shed cap stay active. Craig 2026-12-10 12:23 AM PT: in the power-loss lowering,
 // both are lifted (cap = LIFT_MAX_NM = the 7 N*m peak) from the profile setpoint LIFT_START_DEG for at
-// most LIFT_TIME_CAP_MS (bounds: Jade's call for Craig's review, SYSTEMS_SPEC 16.7).
+// most LIFT_TIME_CAP_MS (bounds: Jade's call for Craig's review, SYSTEMS_SPEC 16.7). Craig 2026-12-10
+// 12:42 AM PT: the lift now applies to every lowering (power loss, kill, BMS trip, any fault including
+// over-temperature and a one-knee CAN loss). The operator-requested lowering keeps the caps (Jade's call:
+// it is a planned stop, not an emergency, so there is no reason to run past the heat and current limits).
 float KneeAk45::loweringCap(int i, uint8_t shed_level, bool lift_allowed, uint32_t now_ms) {
     float th_cap = KneeThermal::thermalCapNm(t_[i].winding_c, kDerate);
     float cap = KneeThermal::kneeCapNm(th_cap, shed_level, C::SHED_LEG_FACTOR, C::SHED_LEG_FLOOR,
@@ -273,7 +276,7 @@ void KneeAk45::update(uint32_t now_ms, const KneeInputs &in) {
                 uint32_t el = (uint32_t)(now_ms - single_t0_[i]);
                 float rate = 0.0f;
                 sp_[i] = lowerProfileDeg(single_start_[i], el / 1000.0f, &rate);
-                sendMit(i, sp_[i], rate, C::KP_LOWER, C::KD_LOWER, in.tff_nm[i], loweringCap(i, in.shed_level, false, now_ms), now_ms);
+                sendMit(i, sp_[i], rate, C::KP_LOWER, C::KD_LOWER, in.tff_nm[i], loweringCap(i, in.shed_level, true, now_ms), now_ms);
                 float end_s = lowerProfileEndS(single_start_[i]);
                 if ((el / 1000.0f >= end_s + C::LOWER_DONE_GRACE_MS / 1000.0f || el >= C::LOWER_WATCHDOG_MS) &&
                     !t_[i].disable_ack && t_[i].disable_sent < C::DISABLE_RETRIES)
@@ -309,7 +312,7 @@ void KneeAk45::update(uint32_t now_ms, const KneeInputs &in) {
             sp_[i] = lowerProfileDeg(lower_start_[i], t, &rate);
             float e = lowerProfileEndS(lower_start_[i]);
             if (e > end_s) end_s = e;
-            float cap = loweringCap(i, in.shed_level, cause_ == LOWER_POWER, now_ms);
+            float cap = loweringCap(i, in.shed_level, cause_ != LOWER_OPERATOR, now_ms);
             sendMit(i, sp_[i], rate, C::KP_LOWER, C::KD_LOWER, in.tff_nm[i], cap, now_ms);
             if (!(fresh(i, now_ms) && t_[i].flex_deg >= C::LOWER_END_DEG - C::LOWER_DONE_TOL_DEG)) done = false;
         }

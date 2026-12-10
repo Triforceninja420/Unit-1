@@ -84,7 +84,7 @@ namespace KneeAk45Config {
 
     // ---- Lifted window at the end of the power-loss lowering (Craig 2026-12-10 12:23 AM PT: lift the heat
     //      throttle and the battery current-limit cap for the final part so the knee holds the profile to
-    //      135 deg). Bounds, Jade's call for Craig's review (docs/SYSTEMS_SPEC.md 16.7): ----
+    //      135 deg; 12:42 AM PT: in every lowering except an operator-requested one). Bounds, Jade's call for Craig's review (docs/SYSTEMS_SPEC.md 16.7): ----
     constexpr float    LIFT_START_DEG    = 30.0f;   // profile setpoint at or past 30 deg knee flexion: the
                                                     // required torque first exceeds the 2.0 N*m floor at
                                                     // 32.75 deg at HD, the worst size (bom/ak45_study.py)
@@ -118,9 +118,13 @@ namespace KneeAk45Config {
     constexpr float TH_REST_EXIT_C    = 70.0f; // rest window may end at or below this ...
     constexpr uint32_t REST_MIN_MS    = 60000; // ... and after at least this long [none]
     constexpr float REST_HANDOFF_DPS  = 10.0f; // [none] knee moves to the spring stance at this rate
-    constexpr float TH_FAULT_C        = 95.0f; // NTC: fault and controlled lowering (5 C under the driver's
-                                               // 100 C maximum [doc] DRV 1.1); the drivers' own error codes
-                                               // 1 (motor over-temperature) and 6 (MOSFET) also fault
+    constexpr float TH_FAULT_C        = 83.0f; // NTC: fault and controlled lowering. Craig 2026-12-10 12:42 AM PT: low
+                                               // enough that a lowering which starts here ends under the driver's
+                                               // 100 C maximum [doc] DRV 1.1 with the limits lifted, at every size
+                                               // and skin factor, with at least 3 C margin: worst end 95.1 C
+                                               // (96.1 C in the all-slow bound), bom/knee_lowering_window.py.
+                                               // The drivers' own error codes 1 (motor over-temperature) and 6
+                                               // (MOSFET) also fault, at their own, unpublished thresholds.
 
     // ---- Stage-2 spring release gate (GAIT_GAP_PROPOSAL section 15; B29). Craig: allowed only in supported postures. ----
     constexpr float STAGE2_ARMED_LIMIT_DEG = 100.0f;  // [doc] section 15.4: ARMED limits flexion to 100 deg

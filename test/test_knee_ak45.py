@@ -263,6 +263,28 @@ def test_thermal_constants_follow_knee_thermal_fit(lib):
     assert k(T_FAULT) < kt.DRIVER_BOARD_MAX_C
 
 
+def test_fault_trigger_keeps_every_lowering_3c_under_the_driver_limit(lib):
+    """Craig 2026-12-10 12:42 AM PT: a lowering that starts at the fault trigger ends under the driver board's 100 C
+    with >= 3 C margin at every size and skin factor, in the lifted window (bom/knee_lowering_window.py: the study's
+    torque along the profile, the KNEE_THERMAL two-exponential NTC model, stage-1 springs of 12:47 AM PT)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("knee_window_study", os.path.join(ROOT, "bom", "knee_lowering_window.py"))
+    w = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(w)
+    k = lib.k_const
+    trig = k(T_FAULT)
+    limit = w.DRIVER_BOARD_MAX_C - w.MARGIN_C
+    assert w.trigger_ok(int(trig))                                  # worst end <= 97 C, one sensor step above the trigger
+    assert not w.trigger_ok(int(trig) + 1)                          # and the trigger is the highest whole degree that is
+    end, _n, _k = w.worst_end(trig, w.SENSOR_STEP_C)
+    bound, _n, _k = w.worst_end(trig, w.SENSOR_STEP_C, True)
+    assert end <= limit and bound <= limit
+    assert k(REST_IN) + 2.0 <= trig < k(T_FLOOR)                    # the rest window still comes first
+    assert w.SPRING_NM == {"S": 0.95, "HD-S": 0.95, "M": 1.15, "HD-M": 1.15, "L": 1.15, "HD": 1.15}
+    spec_md = read("docs/SYSTEMS_SPEC.md")
+    assert f"{end:.1f}" in spec_md and f"{bound:.1f}" in spec_md and "Craig's decision 12:42 AM PT" in spec_md
+
+
 def test_mit_ranges_follow_sw_parameter_table():
     cfg = read("firmware/include/knee_ak45_config.h")
     assert "{ -12.56f, 12.56f, -20.0f, 20.0f, -8.0f, 8.0f, 0.0f, 500.0f, 0.0f, 5.0f }" in cfg   # SW 2.2, page 31
@@ -279,7 +301,7 @@ def test_derate_curve(lib):
     assert all(a >= b - 1e-6 for a, b in zip(caps, caps[1:]))
     # the floor stays above the two-leg stance hold without the spring (1.65-1.71 N*m, AK45 study)
     assert k(CAP_FLOOR) > 1.71
-    assert k(T_FAULT) < 100.0                                  # under the driver's 100 C maximum (DRV 1.1)
+    assert k(T_FAULT) <= 97.0                                  # 3 C under the driver's 100 C maximum (DRV 1.1), 12:42 AM PT
 
 
 def test_shedding_factor_and_cap(lib):
@@ -434,12 +456,12 @@ def test_power_loss_lift_window(lib):
     """Lifted window (Craig 12:23 AM PT; bounds Jade's call): power-loss lowering, profile setpoint >= 30 deg."""
     assert start(lib, flex=25.0) == 1
     for i in (0, 1):
-        lib.sim_set_temp(i, 92)                                     # NTC 92: derated, under the 95 C fault
+        lib.sim_set_temp(i, 82)                                     # NTC 82: hot, under the 83 C fault
     run(lib, 100, shed=3)
     run(lib, 10, power=1, shed=3)
     assert lib.sim_state() == LOWERING and lib.sim_cause() == CAUSE_POWER
     assert lib.sim_sp(0) < 30.0 and lib.sim_lift(0) == 0
-    assert lib.sim_cap(0) < 3.0                                     # before 30 deg: caps on
+    assert lib.sim_cap(0) == pytest.approx(5.95)                    # before 30 deg: caps on (shed level 3)
     for _ in range(100):
         run(lib, 10, power=1, shed=3)
         if lib.sim_lift(0):
@@ -456,7 +478,7 @@ def test_power_loss_lift_lasts_until_the_cut(lib):
     assert start(lib, flex=40.0) == 1
     for i in (0, 1):
         lib.sim_set_follow(i, 0)
-        lib.sim_set_temp(i, 92)
+        lib.sim_set_temp(i, 82)
     run(lib, 10, power=1)
     assert lib.sim_state() == LOWERING and lib.sim_lift(0) == 1 and lib.sim_cap(0) == pytest.approx(7.0)
     end = lib.k_profile_end(40.0)
@@ -466,16 +488,72 @@ def test_power_loss_lift_lasts_until_the_cut(lib):
     assert lib.sim_state() == CUT and lib.sim_lift(0) == 0          # the cut ends the lifted window
 
 
-def test_lift_only_for_power_loss(lib):
+def lifted_at_30deg(lib, **trig):
+    for _ in range(300):
+        run(lib, 10, shed=3, **trig)
+        if lib.sim_sp(0) >= 30.0:
+            break
+    run(lib, 10, shed=3, **trig)
+    return lib.sim_lift(0), lib.sim_lift(1), lib.sim_cap(0), lib.sim_cap(1)
+
+
+@pytest.mark.parametrize("trig,cause", [({"kill": 1}, CAUSE_KILL), ({"bms": 1}, CAUSE_BMS), ({"power": 1}, CAUSE_POWER)])
+def test_lift_in_kill_bms_and_power_loss_lowerings(lib, trig, cause):
+    """Craig 2026-12-10 12:42 AM PT: the lifted window applies to every lowering but the operator's."""
+    assert start(lib, flex=20.0) == 1
+    for i in (0, 1):
+        lib.sim_set_temp(i, 82)
+    run(lib, 100, shed=3)
+    run(lib, 10, shed=3, **trig)
+    assert lib.sim_state() == LOWERING and lib.sim_cause() == cause
+    assert lib.sim_lift(0) == 0 and lib.sim_cap(0) == pytest.approx(5.95)       # below 30 deg: capped
+    assert lifted_at_30deg(lib, **trig) == (1, 1, pytest.approx(7.0), pytest.approx(7.0))
+
+
+def test_lift_in_the_over_temperature_lowering_at_the_new_trigger(lib):
+    assert start(lib, flex=20.0) == 1
+    run(lib, 100, shed=3)
+    lib.sim_set_temp(0, int(lib.k_const(T_FAULT)))                  # NTC at the trigger
+    run(lib, 20, shed=3)
+    assert lib.sim_state() == LOWERING and lib.sim_cause() == CAUSE_FAULT and lib.sim_faults() & KF_OT
+    assert lib.sim_lift(0) == 0 and lib.sim_cap(0) < 7.0
+    assert lifted_at_30deg(lib) == (1, 1, pytest.approx(7.0), pytest.approx(7.0))
+    run(lib, 15000, shed=3)
+    assert lib.sim_state() == CUT and lib.sim_flex(0) == pytest.approx(135.0, abs=0.1)
+
+
+def test_no_fault_below_the_trigger_and_fault_at_it(lib):
+    assert start(lib) == 1
+    lib.sim_set_temp(0, int(lib.k_const(T_FAULT)) - 1)
+    run(lib, 100)
+    assert lib.sim_faults() & KF_OT == 0 and lib.sim_state() in (RUN, REST)
+    lib.sim_set_temp(0, int(lib.k_const(T_FAULT)))
+    run(lib, 20)
+    assert lib.sim_faults() & KF_OT and lib.sim_state() == LOWERING
+
+
+def test_lift_in_the_one_knee_can_loss_lowering(lib):
+    assert start(lib, flex=20.0) == 1
+    run(lib, 200, cmd=20.0, shed=3)
+    lib.sim_set_fb(1, 0)
+    run(lib, 80, cmd=20.0, shed=3)
+    assert lib.sim_single(1) == 1 and lib.sim_state() == RUN
+    for _ in range(400):
+        run(lib, 10, cmd=20.0, shed=3)
+        if lib.sim_sp(1) >= 30.0:
+            break
+    run(lib, 10, cmd=20.0, shed=3)
+    assert lib.sim_lift(1) == 1 and lib.sim_cap(1) == pytest.approx(7.0)
+    assert lib.sim_lift(0) == 0 and lib.sim_cap(0) == pytest.approx(5.95)       # the healthy knee keeps its caps
+
+
+def test_operator_lowering_keeps_the_caps(lib):
+    """Jade's call (12:42 AM PT): an operator-requested lowering is planned, not an emergency; it keeps the caps."""
     assert start(lib, flex=60.0) == 1
     lib.sim_operator_lower()
     run(lib, 100, shed=3)
-    assert lib.sim_state() == LOWERING and lib.sim_sp(0) >= 60.0
+    assert lib.sim_state() == LOWERING and lib.sim_cause() == CAUSE_OP and lib.sim_sp(0) >= 60.0
     assert lib.sim_lift(0) == 0 and lib.sim_cap(0) == pytest.approx(5.95)
-    assert start(lib, flex=60.0) == 1
-    run(lib, 10, kill=1, shed=3)
-    run(lib, 100, kill=1, shed=3)
-    assert lib.sim_cause() == CAUSE_KILL and lib.sim_lift(0) == 0 and lib.sim_cap(0) == pytest.approx(5.95)
 
 
 @pytest.mark.parametrize("which,cause", [("kill", CAUSE_KILL), ("bms", CAUSE_BMS), ("power", CAUSE_POWER)])
@@ -509,7 +587,7 @@ def test_lowering_keeps_thermal_and_shed_caps(lib):
     assert lib.sim_state() == LOWERING and lib.sim_cause() == CAUSE_OP
     assert lib.sim_cap(0) == pytest.approx(5.95)                    # still capped while lowering
     for i in (0, 1):
-        lib.sim_set_temp(i, 92)                                     # NTC 92: derated, under the 95 C fault
+        lib.sim_set_temp(i, 92)                                     # NTC 92: derated (fault latched, the cause stays the operator's)
     run(lib, 100, shed=0)
     assert lib.sim_state() == LOWERING and lib.sim_cap(0) < 3.0
     run(lib, 15000)
@@ -570,12 +648,12 @@ def test_rest_window_hands_off_to_spring_stance_and_returns(lib):
 def test_overtemp_fault_is_on_the_ntc_not_the_estimate(lib):
     assert start(lib) == 1
     for i in (0, 1):
-        lib.sim_set_temp(i, 94)
-        lib.sim_set_iq(i, 5.0)                                      # estimate far above 95 C
+        lib.sim_set_temp(i, 82)
+        lib.sim_set_iq(i, 5.0)                                      # estimate far above the 83 C trigger
     run(lib, 60000)
     assert lib.sim_faults() & KF_OT == 0 and lib.sim_state() == REST
     assert lib.sim_cap(0) == pytest.approx(lib.k_const(CAP_FLOOR))  # derated to the floor
-    lib.sim_set_temp(0, 95)
+    lib.sim_set_temp(0, 83)
     run(lib, 20)
     assert lib.sim_faults() & KF_OT and lib.sim_state() == LOWERING
 
@@ -583,7 +661,7 @@ def test_overtemp_fault_is_on_the_ntc_not_the_estimate(lib):
 def test_rest_handoff_rate(lib):
     assert start(lib, flex=60.0) == 1
     for i in (0, 1):
-        lib.sim_set_temp(i, 90)                                     # NTC over the rest threshold at once
+        lib.sim_set_temp(i, 82)                                     # NTC over the rest threshold at once
     run(lib, 10, cmd=60.0, rest=25.0)
     assert lib.sim_state() == REST
     run(lib, 1000, cmd=60.0, rest=25.0)
