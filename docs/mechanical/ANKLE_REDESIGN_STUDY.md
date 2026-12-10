@@ -74,24 +74,24 @@ A series elastic element is not listed as a torque option: in series it stores a
 | E. XH540-W150-T direct on pitch | 1.07 | 0.93 | 0.86 | 0.73 | 0.71 | 0.66 |
 | F. AK45-10 on pitch | 1.08 | 0.95 | 0.87 | 0.75 | 0.72 | 0.67 |
 
-**Mass and centre of mass against the 27.2 kg cap (both ankles; added mass placed at the ankle axis, ESTIMATE)**
+**Mass and centre of mass against the 40.82 kg cap (both ankles; added mass placed at the ankle axis, ESTIMATE)**
 
 | Option | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | B. 2.5:1 spur stage on the pitch STS3250 (roll stays direct) | mass added, g | 374 | 374 | 374 | 374 | 374 | 374 |
-|  | complete high mass, kg (margin to 27.2) | 15.70 (11.50) | 16.66 (10.54) | 16.87 (10.33) | 18.57 (8.63) | 18.02 (9.18) | 19.38 (7.82) |
+|  | complete high mass, kg (margin to 40.82) | 15.70 (25.12) | 16.66 (24.16) | 16.87 (23.95) | 18.57 (22.25) | 18.02 (22.80) | 19.38 (21.44) |
 |  | CoM shift from the ankle axis, x / z mm | +0.08 / -5.3 | -0.11 / -5.3 | -0.08 / -5.7 | -0.17 / -5.3 | -0.18 / -6.0 | -0.18 / -5.5 |
 | C. XM540-W270-T class direct on pitch | mass added, g | 181 | 181 | 181 | 181 | 181 | 181 |
-|  | complete high mass, kg (margin to 27.2) | 15.51 (11.69) | 16.46 (10.74) | 16.68 (10.52) | 18.38 (8.82) | 17.83 (9.37) | 19.18 (8.02) |
+|  | complete high mass, kg (margin to 40.82) | 15.51 (25.31) | 16.46 (24.36) | 16.68 (24.14) | 18.38 (22.44) | 17.83 (22.99) | 19.18 (21.64) |
 |  | CoM shift from the ankle axis, x / z mm | +0.04 / -2.6 | -0.05 / -2.6 | -0.04 / -2.8 | -0.08 / -2.6 | -0.09 / -2.9 | -0.09 / -2.7 |
 | D. MX-64AT direct on pitch | mass added, g | 121 | 121 | 121 | 121 | 121 | 121 |
-|  | complete high mass, kg (margin to 27.2) | 15.45 (11.75) | 16.40 (10.80) | 16.62 (10.58) | 18.32 (8.88) | 17.77 (9.43) | 19.12 (8.08) |
+|  | complete high mass, kg (margin to 40.82) | 15.45 (25.37) | 16.40 (24.42) | 16.62 (24.20) | 18.32 (22.50) | 17.77 (23.05) | 19.12 (21.70) |
 |  | CoM shift from the ankle axis, x / z mm | +0.03 / -1.8 | -0.04 / -1.7 | -0.03 / -1.9 | -0.06 / -1.8 | -0.06 / -2.0 | -0.06 / -1.8 |
 | E. XH540-W150-T direct on pitch | mass added, g | 181 | 181 | 181 | 181 | 181 | 181 |
-|  | complete high mass, kg (margin to 27.2) | 15.51 (11.69) | 16.46 (10.74) | 16.68 (10.52) | 18.38 (8.82) | 17.83 (9.37) | 19.18 (8.02) |
+|  | complete high mass, kg (margin to 40.82) | 15.51 (25.31) | 16.46 (24.36) | 16.68 (24.14) | 18.38 (22.44) | 17.83 (22.99) | 19.18 (21.64) |
 |  | CoM shift from the ankle axis, x / z mm | +0.04 / -2.6 | -0.05 / -2.6 | -0.04 / -2.8 | -0.08 / -2.6 | -0.09 / -2.9 | -0.09 / -2.7 |
 | F. AK45-10 on pitch | mass added, g | 375 | 375 | 375 | 375 | 375 | 375 |
-|  | complete high mass, kg (margin to 27.2) | 15.71 (11.49) | 16.66 (10.54) | 16.87 (10.33) | 18.58 (8.62) | 18.02 (9.18) | 19.38 (7.82) |
+|  | complete high mass, kg (margin to 40.82) | 15.71 (25.11) | 16.66 (24.16) | 16.87 (23.95) | 18.58 (22.24) | 18.02 (22.80) | 19.38 (21.44) |
 |  | CoM shift from the ankle axis, x / z mm | +0.08 / -5.3 | -0.11 / -5.3 | -0.08 / -5.7 | -0.17 / -5.4 | -0.18 / -6.0 | -0.18 / -5.5 |
 
 Reading: **B (the 2.5:1 stage) meets the target at S through L** (1.25–1.87×) and misses it only at HD (1.17×), where it still clears the heel rise itself. **C (XM540 class)** lifts the heel at every size but meets the target only at S, HD-S and M (1.04–1.15× at HD-M, L, HD), and needs an ankle drawn from scratch. D never lifts the heel; E and F lift it only at S (1.11, 1.12×). The mass is not a constraint: the heaviest case (B at HD) leaves about 8 kg under the cap. Both B and C lower the CoM by a few mm (mass added at the foot), which helps standing balance but adds swing inertia (B: ×2.15–2.50 at the knee for both stages, `docs/mechanical/ANKLE_JOINT.md` 13.2; pitch-only is about half the added mass).
