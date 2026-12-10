@@ -7,7 +7,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | File | What it is |
 | :--- | :--- |
 | `test/repo/test_bench.py` | Bench procedures, POLISH_NOTES status lines, BOM price log and the gallery captions stay consistent. |
-| `test/repo/test_docs.py` | Doc consistency: the systems spec exists, is linked, and the 27.2 kg budget closes. |
+| `test/repo/test_docs.py` | Doc consistency: the systems spec exists, is linked, and the mass budget closes under the cap (`bom/mass_budget.py` CAP_KG, 40.82 kg since Craig 3:02 PM PT 2026-12-10). |
 | `test/repo/test_folder_readmes.py` | Every folder README lists every tracked file of its folder (repository reorganisation, Jade's call for Craig's review, 2026-12-10) |
 | `test/repo/test_jad67_calls.py` | JAD-67: the four items closed as Jade's calls are logged, with reasoning, in DECISIONS and the B5 addendum is appended. |
 | `test/repo/test_links.py` | Every file reference in the markdown docs must resolve |
@@ -107,6 +107,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/sim/test_toe_side.py` | Big toe on the inside of each foot (sim/mujoco/build_model.py; Jade, walk-mode round 3) |
 | `test/sim/test_variants.py` | Phase 4 size variants: master SCAD vs femur_knee.scad and sim/variants.py, generated SCALE block. |
 | `test/sim/test_walk_d9.py` | D9 drawn ankle stage in the sim models (Jade, walk-mode pass 2; Craig 7:53 AM PT D9, ankle job 5e97a81) |
+| `test/sim/test_walk_speed_requirements.py` | Walk pass 3 speed targets and actuator requirements (`sim/walk_speed_requirements.py`): JSON current, slow bars unchanged, cap from CAP_KG, full silicone body sized to the human targets with the lighter configurations at least as fast, the trapezoidal swing profile |
 | `test/sim/test_walking_controller.py` | DCM walking controller (docs/sim/WALKING_CONTROLLER.md): saved results and the planner math |
 
 ## parts/ — BOM, mass, print manifest, component data
@@ -115,6 +116,6 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | :--- | :--- |
 | `test/parts/test_bom.py` | The generated BOM files match the script, and the builder documents carry what they promise. |
 | `test/parts/test_component_data.py` | docs/parts/COMPONENT_DATA.md: the sourced numbers are the ones in the opened documents, the generated block is current, and the head-load estimates keep their stated ... |
-| `test/parts/test_mass.py` | Post-switch mass budget (bom/mass_budget.py): the generated block in SYSTEMS_SPEC section 12 is current, the 27.2 kg (60 lb) limit is checked per size against the ... |
+| `test/parts/test_mass.py` | Post-switch mass budget (bom/mass_budget.py): the generated block in SYSTEMS_SPEC section 12 is current, the 40.82 kg (90 lb) cap (was 27.2 kg) is checked per size against the ... |
 | `test/parts/test_mass_gaps.py` | Mass-budget gaps (backlog 155, bom/mass_gaps.py): the additive layer on top of final(), the pod depth with the second contactor, and the CoM. |
 | `test/parts/test_print_manifest.py` | tools/print_manifest.py and docs/parts/PRINT_MANIFEST.md: the catalogue matches the CAD, the doc block is the one the saved measurements build, the totals are ... |
