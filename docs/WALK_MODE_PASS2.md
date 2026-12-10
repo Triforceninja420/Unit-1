@@ -31,7 +31,11 @@
 | M | def_stock | 0.239 | 0.517 | 46 | — | — | — (—) | — / — | — | — / — / — | 14.48 | 11.64 |
 | HD-M | def | 0.297 | 0.534 | 56 | 0.349 | 6/8 (seeds 3/4) | falls (102) | 0.15 / 0.12 | 29.8 | 1.18 / 1.34 / 1.36 | 16.61 | 9.40 |
 | HD-M | flatsq | 0.302 | 0.534 | 57 | — | — | — (—) | — / — | — | — / — / — | 16.61 | 9.40 |
+| HD-M | full | 0.246 | 0.534 | 46 | — | — | — (—) | — / — | — | — / — / — | 20.45 | 5.56 |
+| HD-M | bare | 0.321 | 0.534 | 60 | — | — | — (—) | — / — | — | — / — / — | 15.64 | 10.37 |
+| HD-M | def_stock | 0.286 | 0.534 | 54 | — | — | — (—) | — / — | — | — / — / — | 16.61 | 9.40 |
 | L | def | 0.311 | 0.55 | 57 | 0.369 | 8/8 (seeds 4/4) | falls (106) | 0.15 / 0.09 | 29.8 | 0.95 / 1.23 / 1.19 | 16.05 | 9.97 |
+| L | flatsq | 0.311 | 0.55 | 57 | — | — | — (—) | — / — | — | — / — / — | 16.04 | 9.97 |
 | HD | def | 0.287 | 0.55 | 52 | 0.342 | 6/8 (seeds 4/4) | falls (55) | 0.14 / 0.11 | 25.3 | 1.23 / 1.54 / 1.15 | 17.34 | 8.62 |
 
 Case keys: def = the walk-mode default (current skin, 1× foot skin, ball pad + oblique hinge, 2.5:1 pitch stage); flatsq = flat forefoot and square hinge; full = full silicone body with pleated sleeves; bare = no skin; def_stock = the default foot and skin on the stock STS3250 pitch actuator (no stage, same 30° stop and mass; comparison only). Peak/stall: the eval's own figure against the actuator in that model (11.65 N·m with the stage, 4.90 N·m stock), servo output including the damping term. Mass margin: the high end of `final()` (with the stage) plus the case's added mass.
@@ -54,11 +58,13 @@ A walk counts as robust here only at 8/8. Anything less is fragile: it holds on 
 | Size | Steps | t_ss / t_ds s | Seeds held | Yaw ° per seed | Time s | Bar s | Passes | Stage clearance in the turn mm |
 |---|---|---|---|---|---|---|---|---|
 | S | 2 | 0.264 / 0.094 | 3/3 | 93.0, 93.1, 92.3 | 0.716 | 0.777 | yes | 39.6, 39.8, 40.1 |
-| HD-S | 2 | 0.282 / 0.020 | 0/3 | 80.4, 78.0, 78.9 | 0.604 | 0.806 | no | — |
+| HD-S | 2 | 0.225 / 0.030 | 3/3 | 89.3, 88.5, 89.3 | 0.510 | 0.806 | yes | 49.0, 48.9, 48.9 |
 | M | 2 | 0.345 / 0.056 | 3/3 | 90.5, 90.6, 90.3 | 0.802 | 0.833 | yes | 45.1, 45.3, 45.1 |
 | HD-M | 2 | 0.373 / 0.054 | 3/3 | 101.3, 112.5, 103.1 | 0.854 | 0.86 | yes | 51.9, 50.8, 53.1 |
 | L | 2 | 0.381 / 0.031 | 3/3 | 128.9, 118.8, 128.2 | 0.824 | 0.886 | yes | 34.7, 40.1, 36.6 |
 | HD | 2 | 0.354 / 0.048 | 3/3 | 88.4, 90.7, 89.8 | 0.804 | 0.886 | yes | 38.3, 35.1, 37.6 |
+
+HD-S needed a longer search: the first two (4 and 8 generations) never reached 85° on all seeds (62–80°); the clearance-aware search from those starting points (8 generations, 32 per generation) found 0.510 s, 3/3, 49 mm clearance. A commanded-yaw overshoot gene was tried and not used by the winner (90°).
 
 L uses a second, clearance-aware turn search (score penalised when the stage envelope comes within 20 mm of the other leg; new genes: turn stance width factor and commanded yaw): 0.748 s, 3/3, at least 28.9 mm. The first L turn (0.824 s) came within 8.2–12.0 mm. Widening the turn stance alone (×1.15–1.45 on the first turn) lost the yaw and did not open the gap reliably.
 
@@ -77,7 +83,7 @@ The stage is not a collision body in the sim, so this is a measurement: a massle
 | L | 67.52 | 30.3 | 90.0 | 8.2, 9.9, 12.0 | L_stage_plates / R_foot_col0 | 19.4 |
 | HD | 71.42 | 34.2 | 76.1 | 38.3, 35.1, 37.6 | L_stage_plates / R_sole_ball | 30.2 |
 
-Reading: the walk keeps 61–97 mm between a stage envelope and the other leg at every size. The turn is the tight case: the swing foot passes the stance ankle's lateral side as it comes round, and at L the first searched turn came within 8–12 mm of the envelope (the right foot block against the left stage plates; with the old direct ankle that gap was about 36.67 mm larger). The clearance-aware L turn (section 3) keeps at least 28.9 mm. The section-4 table shows the first L turn. The envelope is a box around the plates, so the true gap is somewhat larger, but a crossover-style recovery step or a sloppier turn at L could touch. No crossover step exists in the controller yet; whatever step generator adds one must keep the swing foot a further 28.5–34.2 mm (the stage reach past the foot edge) outboard of the stance ankle below the stage top. The narrow-stance case does not change: the stage is on the lateral side, away from the other foot.
+Reading: the walk keeps 61–97 mm between a stage envelope and the other leg at every size. The turn is the tight case: the swing foot passes the stance ankle's lateral side as it comes round, and at L the first searched turn came within 8–12 mm of the envelope (the right foot block against the left stage plates; with the old direct ankle that gap was about 36.67 mm larger). The clearance-aware L turn (section 3) keeps at least 28.9 mm. The turn column above is the first turn search at each size (HD-S: a falling candidate); the clearance of the final turns is in section 3. The envelope is a box around the plates, so the true gap is somewhat larger, but a crossover-style recovery step or a sloppier turn at L could touch. No crossover step exists in the controller yet; whatever step generator adds one must keep the swing foot a further 28.5–34.2 mm (the stage reach past the foot edge) outboard of the stance ankle below the stage top. The narrow-stance case does not change: the stage is on the lateral side, away from the other foot.
 
 ## 5. Masses and CoM used (for comparison with the redraw)
 
@@ -95,7 +101,6 @@ The model mass is the mid case of `sim/sim_mass.py` `total_kg()` (drawn stage in
 ## 6. Picks for Craig (design only; bracketed = what I would do)
 
 1. **Turn clearance at L:** the first L turn passed the stage within 8–12 mm; the clearance-aware turn keeps 29 mm or more. [Keep the stage where it is and require 20 mm of stage clearance in every turn and step search (controller rule, no hardware change)].
-2. **HD-S turn:** no searched setting turns 85° on all three seeds (best 62–80°). [Accept for now and try a 3- or 4-step turn with a wider stance next pass; no design change].
 
 ## 7. For the fabricator (not Craig)
 
