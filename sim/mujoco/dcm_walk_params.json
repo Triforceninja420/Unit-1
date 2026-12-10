@@ -59,8 +59,8 @@
    },
    "turn": {
     "n": 2,
-    "t_ss": 0.285,
-    "t_ds": 0.102,
+    "t_ss": 0.228,
+    "t_ds": 0.0816,
     "ctrl": {
      "fb": "adm",
      "tstart": 0.6,
@@ -103,7 +103,8 @@
     "search": {
      "src": "rtt_S_stock.json",
      "dur": 0.7739999999999999,
-     "yaw": 98.45198034934894
+     "yaw": 98.45198034934894,
+     "tightened_x": 0.8
     }
    },
    "geared": {
@@ -490,51 +491,51 @@
    },
    "turn": {
     "n": 2,
-    "t_ss": 0.341,
-    "t_ds": 0.06,
+    "t_ss": 0.319,
+    "t_ds": 0.056,
     "ctrl": {
      "fb": "adm",
      "tstart": 0.6,
      "k_adm": [
-      -1.3833792161983598,
-      -0.3863107382941809
+      -1.063557346619969,
+      -0.23434727335101085
      ],
-     "adm_tau": 0.03,
+     "adm_tau": 0.08,
      "adm_lim": 0.02,
-     "step_gain": 1.0,
-     "freeze": 0.7,
+     "step_gain": 0.6,
+     "freeze": 0.5,
      "lift": 0.015,
      "land_ph": 0.75,
-     "knee_nom": 10,
-     "knee_min": 6,
+     "knee_nom": 20,
+     "knee_min": 3,
      "posture": [
-      0,
+      1.5,
       0.5
      ],
      "kv": {
-      "hip_pitch": 0.7129190673050163,
-      "knee": 0.7657173938082718,
-      "ankle_pitch": 1.1415121430832633,
-      "hip_roll": 3.4016534675153673,
-      "ankle_roll": 0.6170105155058725
+      "hip_pitch": 1.122511848816092,
+      "knee": 1.0309247848535323,
+      "ankle_pitch": 1.2742729188015298,
+      "hip_roll": 4.659732681830132,
+      "ankle_roll": 0.7821063815416239
      },
      "roll": [
-      0.0,
-      0.01
+      0.005,
+      0.005
      ],
-     "hip_d": 0,
+     "hip_d": 0.08,
      "k_xi": 5,
-     "swing_world": 1,
+     "swing_world": 0.5,
      "swing_id": 0,
      "press": 0.004,
-     "step_fb": "meas",
+     "step_fb": "cmd",
      "z_ramp": 0.4,
-     "e_max": 0.03
+     "e_max": 0.01
     },
     "search": {
-     "src": "rtt_HD-S_stock.json",
-     "dur": 0.802,
-     "yaw": 98.12051665927247
+     "src": "tt_HD-S.json",
+     "dur": 0.75,
+     "yaw": 95.38329662740807
     }
    },
    "geared": {
@@ -647,8 +648,8 @@
    },
    "turn": {
     "n": 2,
-    "t_ss": 0.353,
-    "t_ds": 0.062,
+    "t_ss": 0.3177,
+    "t_ds": 0.0558,
     "ctrl": {
      "fb": "adm",
      "tstart": 0.6,
@@ -691,7 +692,8 @@
     "search": {
      "src": "rtt_M_stock.json",
      "dur": 0.83,
-     "yaw": 91.78388866668635
+     "yaw": 91.78388866668635,
+     "tightened_x": 0.9
     }
    },
    "geared": {
@@ -796,21 +798,21 @@
   "HD-M": {
    "walk": {
     "L": 0.0855,
-    "t_ss": 0.293,
-    "t_ds": 0.041,
+    "t_ss": 0.3060155967564882,
+    "t_ds": 0.042821295109269686,
     "ctrl": {
      "fb": "adm",
      "tstart": 0.6,
      "k_adm": [
-      -1.0967325770936691,
-      -0.7397903356825198
+      -1.105095013384556,
+      -0.9165097459290983
      ],
      "adm_tau": 0.08,
      "adm_lim": 0.02,
-     "step_gain": 1.0,
+     "step_gain": 1.1415596146872011,
      "freeze": 0.7,
      "lift": 0.03,
-     "land_ph": 0.85,
+     "land_ph": 0.9,
      "knee_nom": null,
      "knee_min": 3,
      "posture": [
@@ -829,18 +831,19 @@
       0.01
      ],
      "hip_d": 0.08,
-     "k_xi": 3,
+     "k_xi": 2.516705877540457,
      "swing_world": 0.5,
      "swing_id": 1,
      "press": 0.002,
      "step_fb": "meas",
      "z_ramp": 0.2,
-     "e_max": 0.01
+     "e_max": 0.013820518327269465
     },
     "search": {
      "src": "rt_HD-M_stock.json",
      "sp": 0.21,
-     "models": "main 80a0fc3+"
+     "models": "main 80a0fc3+",
+     "high_mass_tuned": "tune_high.py (HD-M), walk and turn hold at mid and high mass"
     }
    },
    "reach": {
@@ -852,22 +855,22 @@
    },
    "turn": {
     "n": 2,
-    "t_ss": 0.364,
-    "t_ds": 0.064,
+    "t_ss": 0.3265573496104801,
+    "t_ds": 0.05732668206328178,
     "ctrl": {
      "fb": "adm",
      "tstart": 0.6,
      "k_adm": [
-      -0.23387475220561227,
-      -0.3571341017124291
+      -0.29261124323336923,
+      -0.30205194927686624
      ],
      "adm_tau": 0.01,
      "adm_lim": 0.02,
-     "step_gain": 0,
+     "step_gain": 0.0,
      "freeze": 0.5,
-     "lift": 0.015,
+     "lift": 0.02,
      "land_ph": 0.95,
-     "knee_nom": 15,
+     "knee_nom": 20,
      "knee_min": 6,
      "posture": [
       1.5,
@@ -885,7 +888,7 @@
       0.01
      ],
      "hip_d": 0.04,
-     "k_xi": 5,
+     "k_xi": 6.336259271633475,
      "swing_world": 0.5,
      "swing_id": 1,
      "press": 0,
@@ -894,9 +897,10 @@
      "e_max": 0.01
     },
     "search": {
-     "src": "rtt_HD-M_stock.json",
-     "dur": 0.856,
-     "yaw": 107.8414774735223
+     "src": "tt_HD-M.json",
+     "dur": 0.75,
+     "yaw": 95.64489188503325,
+     "high_mass_tuned": "tune_high.py (HD-M), walk and turn hold at mid and high mass"
     }
    },
    "geared": {
@@ -1008,8 +1012,8 @@
    },
    "turn": {
     "n": 2,
-    "t_ss": 0.375,
-    "t_ds": 0.066,
+    "t_ss": 0.319,
+    "t_ds": 0.056,
     "ctrl": {
      "fb": "adm",
      "tstart": 0.6,
@@ -1050,9 +1054,9 @@
      "e_max": 0.01
     },
     "search": {
-     "src": "rtt_L_stock.json",
-     "dur": 0.882,
-     "yaw": 94.84651077603495
+     "src": "tt_L.json",
+     "dur": 0.75,
+     "yaw": 101.01399883221045
     }
    },
    "geared": {
@@ -1311,18 +1315,18 @@
     },
     "turn": {
      "n": 2,
-     "t_ss": 0.375,
-     "t_ds": 0.066,
+     "t_ss": 0.315,
+     "t_ds": 0.06,
      "ctrl": {
       "fb": "adm",
       "tstart": 0.6,
       "k_adm": [
-       -0.9146807473379741,
-       -0.48655634666076525
+       -0.8609192283928214,
+       -0.5991439000209534
       ],
-      "adm_tau": 0.01,
+      "adm_tau": 0.08,
       "adm_lim": 0.02,
-      "step_gain": 1.0,
+      "step_gain": 0.6,
       "freeze": 0.7,
       "lift": 0.015,
       "land_ph": 0.85,
@@ -1344,17 +1348,18 @@
        0.005
       ],
       "hip_d": 0.15,
-      "k_xi": 3,
+      "k_xi": 1,
       "swing_world": 0.5,
       "swing_id": 1,
       "press": 0.004,
       "step_fb": "meas",
-      "z_ramp": 0.2,
+      "z_ramp": 0.4,
       "e_max": 0.01
      },
      "search": {
-      "src": "rtt_HD_g100.json",
-      "dur": 0.882
+      "src": "tt_HD.json",
+      "dur": 0.75,
+      "yaw": 98.08216920788986
      }
     }
    }

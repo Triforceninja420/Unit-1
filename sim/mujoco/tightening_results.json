@@ -1,0 +1,625 @@
+{
+ "note": "sim ESTIMATES; Craig 4:16 AM PT tightening pass; controller-side levers only",
+ "timing": {
+  "S": {
+   "before": {
+    "ankle": "stock",
+    "walk_speed": 0.21027493645532655,
+    "walk_bar": 0.4825831475019341,
+    "walk_tss": 0.245,
+    "walk_tds": 0.029,
+    "turn_s": 0.7739999999999999,
+    "turn_bar": 0.7772128586083782,
+    "turn_tss": 0.285,
+    "turn_tds": 0.102,
+    "turn_yaw_deg": 98.45198034934894,
+    "worst_utilisation": 1.4769271244158857
+   },
+   "after": {
+    "ankle": "stock",
+    "walk_speed": 0.21027493645532655,
+    "walk_bar": 0.4825831475019341,
+    "walk_tss": 0.245,
+    "walk_tds": 0.029,
+    "turn_s": 0.6192,
+    "turn_bar": 0.7772128586083782,
+    "turn_tss": 0.228,
+    "turn_tds": 0.0816,
+    "turn_yaw_deg": 109.0270975962269,
+    "worst_utilisation": 1.4769271244158857
+   }
+  },
+  "HD-S": {
+   "before": {
+    "ankle": "stock",
+    "walk_speed": 0.21566285997472298,
+    "walk_bar": 0.5005212799913086,
+    "walk_tss": 0.242,
+    "walk_tds": 0.038,
+    "turn_s": 0.802,
+    "turn_bar": 0.8061026930386339,
+    "turn_tss": 0.341,
+    "turn_tds": 0.06,
+    "turn_yaw_deg": 98.12051665927247,
+    "worst_utilisation": 2.5969295522838203
+   },
+   "after": {
+    "ankle": "stock",
+    "walk_speed": 0.21566285997472298,
+    "walk_bar": 0.5005212799913086,
+    "walk_tss": 0.242,
+    "walk_tds": 0.038,
+    "turn_s": 0.75,
+    "turn_bar": 0.8061026930386339,
+    "turn_tss": 0.319,
+    "turn_tds": 0.056,
+    "turn_yaw_deg": 95.38329662740807,
+    "worst_utilisation": 1.45134546581046
+   }
+  },
+  "M": {
+   "before": {
+    "ankle": "stock",
+    "walk_speed": 0.23827912893796513,
+    "walk_bar": 0.5173373474189571,
+    "walk_tss": 0.299,
+    "walk_tds": 0.042,
+    "turn_s": 0.83,
+    "turn_bar": 0.833185412158952,
+    "turn_tss": 0.353,
+    "turn_tds": 0.062,
+    "turn_yaw_deg": 91.78388866668635,
+    "worst_utilisation": 1.6617581913231143
+   },
+   "after": {
+    "ankle": "stock",
+    "walk_speed": 0.23827912893796513,
+    "walk_bar": 0.5173373474189571,
+    "walk_tss": 0.299,
+    "walk_tds": 0.042,
+    "turn_s": 0.747,
+    "turn_bar": 0.833185412158952,
+    "turn_tss": 0.3177,
+    "turn_tds": 0.0558,
+    "turn_yaw_deg": 88.54235756551456,
+    "worst_utilisation": 1.6617581913231143
+   }
+  },
+  "HD-M": {
+   "before": {
+    "ankle": "stock",
+    "walk_speed": 0.210229887204697,
+    "walk_bar": 0.5341095285667042,
+    "walk_tss": 0.293,
+    "walk_tds": 0.041,
+    "turn_s": 0.856,
+    "turn_bar": 0.860197451270587,
+    "turn_tss": 0.364,
+    "turn_tds": 0.064,
+    "turn_yaw_deg": 107.8414774735223,
+    "worst_utilisation": 1.8359297303519855
+   },
+   "after": {
+    "ankle": "stock",
+    "walk_speed": 0.20585485020991595,
+    "walk_bar": 0.5341095285667042,
+    "walk_tss": 0.3060155967564882,
+    "walk_tds": 0.042821295109269686,
+    "turn_s": 0.7677680633475238,
+    "turn_bar": 0.860197451270587,
+    "turn_tss": 0.3265573496104801,
+    "turn_tds": 0.05732668206328178,
+    "turn_yaw_deg": 103.01909050920614,
+    "worst_utilisation": 2.1063977641041824
+   }
+  },
+  "L": {
+   "before": {
+    "ankle": "stock",
+    "walk_speed": 0.2220026627737578,
+    "walk_bar": 0.5503708258774365,
+    "walk_tss": 0.229,
+    "walk_tds": 0.046,
+    "turn_s": 0.882,
+    "turn_bar": 0.8863866985183978,
+    "turn_tss": 0.375,
+    "turn_tds": 0.066,
+    "turn_yaw_deg": 94.84651077603495,
+    "worst_utilisation": 2.0048137677425975
+   },
+   "after": {
+    "ankle": "stock",
+    "walk_speed": 0.2220026627737578,
+    "walk_bar": 0.5503708258774365,
+    "walk_tss": 0.229,
+    "walk_tds": 0.046,
+    "turn_s": 0.75,
+    "turn_bar": 0.8863866985183978,
+    "turn_tss": 0.319,
+    "turn_tds": 0.056,
+    "turn_yaw_deg": 101.01399883221045,
+    "worst_utilisation": 2.043099872446063
+   }
+  },
+  "HD": {
+   "before": {
+    "ankle": "geared",
+    "walk_speed": 0.130787721882841,
+    "walk_bar": 0.5503708258774365,
+    "walk_tss": 0.175,
+    "walk_tds": 0.073,
+    "turn_s": 0.882,
+    "turn_bar": 0.8863866985183978,
+    "turn_tss": 0.375,
+    "turn_tds": 0.066,
+    "turn_yaw_deg": 98.71809680843754,
+    "worst_utilisation": 1.2778403261600424
+   },
+   "after": {
+    "ankle": "geared",
+    "walk_speed": 0.130787721882841,
+    "walk_bar": 0.5503708258774365,
+    "walk_tss": 0.175,
+    "walk_tds": 0.073,
+    "turn_s": 0.75,
+    "turn_bar": 0.8863866985183978,
+    "turn_tss": 0.315,
+    "turn_tds": 0.06,
+    "turn_yaw_deg": 98.08216920788986,
+    "worst_utilisation": 1.2778403261600424
+   }
+  }
+ },
+ "margins": {
+  "before": {
+   "HD-M": {
+    "mid": {
+     "walk": {
+      "fell": false,
+      "speed": 0.210229887204697,
+      "yaw": 5.695284189938741,
+      "dur": 0.0,
+      "t_ss": 0.293,
+      "t_ds": 0.041,
+      "peak_frac": {
+       "ankle_pitch": 1.4552494825592996,
+       "knee": 1.3871357973669487,
+       "hip_pitch": 1.297764324934553,
+       "hip_roll": 1.2356140855951756
+      },
+      "zmp_margin_p5_mm": 0.5215755363182482,
+      "zmp_margin_min_mm": 0.18745261659278967
+     },
+     "turn": {
+      "fell": false,
+      "speed": -0.008371180228801308,
+      "yaw": 107.8414774735223,
+      "dur": 0.856,
+      "t_ss": 0.364,
+      "t_ds": 0.064,
+      "peak_frac": {
+       "ankle_pitch": 1.0375895405077513,
+       "knee": 0.8877720541160634,
+       "hip_pitch": 1.268802326504962,
+       "hip_roll": 1.018060910279053
+      },
+      "zmp_margin_p5_mm": 0.6799244232833621,
+      "zmp_margin_min_mm": 0.2107658699804595
+     },
+     "push_fwd": 0.20156249999999998,
+     "push_back": 0.1453125
+    },
+    "high": {
+     "walk": {
+      "fell": true,
+      "speed": 0.0,
+      "yaw": -10.876843575982052,
+      "dur": 0.0,
+      "t_ss": 0.293,
+      "t_ds": 0.041,
+      "peak_frac": {
+       "ankle_pitch": 1.3775675993548209,
+       "knee": 1.8030945612477633,
+       "hip_pitch": 1.2570176887723188,
+       "hip_roll": 1.3465270212872105
+      },
+      "zmp_margin_p5_mm": 0.5472187359461849,
+      "zmp_margin_min_mm": 0.11828676749537961
+     },
+     "turn": {
+      "fell": false,
+      "speed": 0.007280419287050466,
+      "yaw": 96.79400528551146,
+      "dur": 0.856,
+      "t_ss": 0.364,
+      "t_ds": 0.064,
+      "peak_frac": {
+       "ankle_pitch": 1.0977163719772318,
+       "knee": 0.9874711201362043,
+       "hip_pitch": 1.3711062043165614,
+       "hip_roll": 1.1304099522683178
+      },
+      "zmp_margin_p5_mm": 0.7274724477778111,
+      "zmp_margin_min_mm": 0.3315537616247298
+     },
+     "push_fwd": 0.196875,
+     "push_back": 0.140625
+    }
+   },
+   "L": {
+    "mid": {
+     "walk": {
+      "fell": false,
+      "speed": 0.2220026627737578,
+      "yaw": 7.055205294678704,
+      "dur": 0.0,
+      "t_ss": 0.229,
+      "t_ds": 0.046,
+      "peak_frac": {
+       "ankle_pitch": 1.6723090540926102,
+       "knee": 1.6487022960028939,
+       "hip_pitch": 1.4187344792157748,
+       "hip_roll": 1.2897468424356084
+      },
+      "zmp_margin_p5_mm": 0.6257290523849871,
+      "zmp_margin_min_mm": 0.1993363116848181
+     },
+     "turn": {
+      "fell": false,
+      "speed": -0.021177963684318495,
+      "yaw": 94.84651077603495,
+      "dur": 0.882,
+      "t_ss": 0.375,
+      "t_ds": 0.066,
+      "peak_frac": {
+       "ankle_pitch": 1.22790238103965,
+       "knee": 0.9588686917320766,
+       "hip_pitch": 1.2095437477818725,
+       "hip_roll": 1.0702818529976859
+      },
+      "zmp_margin_p5_mm": 5.614267426724061,
+      "zmp_margin_min_mm": 0.2833941575931513
+     },
+     "push_fwd": 0.20156249999999998,
+     "push_back": 0.1453125
+    },
+    "high": {
+     "walk": {
+      "fell": true,
+      "speed": 0.0,
+      "yaw": 9.592018663699955,
+      "dur": 0.0,
+      "t_ss": 0.229,
+      "t_ds": 0.046,
+      "peak_frac": {
+       "ankle_pitch": 1.5206589384110427,
+       "knee": 1.4511757395521176,
+       "hip_pitch": 1.3085406962186261,
+       "hip_roll": 1.264096288153201
+      },
+      "zmp_margin_p5_mm": 0.7001401047605496,
+      "zmp_margin_min_mm": 0.22750411544908306
+     },
+     "turn": {
+      "fell": false,
+      "speed": -0.012379737109926025,
+      "yaw": 97.90476354351028,
+      "dur": 0.882,
+      "t_ss": 0.375,
+      "t_ds": 0.066,
+      "peak_frac": {
+       "ankle_pitch": 1.276260523382753,
+       "knee": 0.9275580948982737,
+       "hip_pitch": 1.2428749903522827,
+       "hip_roll": 0.9947868856894654
+      },
+      "zmp_margin_p5_mm": 4.765090554200383,
+      "zmp_margin_min_mm": 0.2669105225695712
+     },
+     "push_fwd": 0.1921875,
+     "push_back": 0.140625
+    }
+   },
+   "HD": {
+    "mid": {
+     "walk": {
+      "fell": false,
+      "speed": 0.130787721882841,
+      "yaw": 7.569543430939649,
+      "dur": 0.0,
+      "t_ss": 0.175,
+      "t_ds": 0.073,
+      "peak_frac": {
+       "ankle_pitch": 1.1870923474097215,
+       "knee": 1.2778403261600424,
+       "hip_pitch": 1.3410813383559739,
+       "hip_roll": 1.225419957837523
+      },
+      "zmp_margin_p5_mm": 0.3766152845135766,
+      "zmp_margin_min_mm": 0.12254101743836815
+     },
+     "turn": {
+      "fell": false,
+      "speed": -0.015892122502939022,
+      "yaw": 98.71809680843754,
+      "dur": 0.882,
+      "t_ss": 0.375,
+      "t_ds": 0.066,
+      "peak_frac": {
+       "ankle_pitch": 0.99157774848558,
+       "knee": 1.0137974421987261,
+       "hip_pitch": 1.3496278413587155,
+       "hip_roll": 1.3762921779376418
+      },
+      "zmp_margin_p5_mm": 9.748468948977923,
+      "zmp_margin_min_mm": 0.21076998696669
+     },
+     "push_fwd": 0.21562499999999998,
+     "push_back": 0.1640625
+    },
+    "high": {
+     "walk": {
+      "fell": true,
+      "speed": 0.0,
+      "yaw": 2.726646601801619,
+      "dur": 0.0,
+      "t_ss": 0.175,
+      "t_ds": 0.073,
+      "peak_frac": {
+       "ankle_pitch": 1.2032830054589922,
+       "knee": 1.5177498663111224,
+       "hip_pitch": 1.2393547629144308,
+       "hip_roll": 1.3108264726950274
+      },
+      "zmp_margin_p5_mm": 0.3454010787975805,
+      "zmp_margin_min_mm": 0.2005626764876538
+     },
+     "turn": {
+      "fell": false,
+      "speed": -0.0034478314233407216,
+      "yaw": 72.62617867143818,
+      "dur": 0.882,
+      "t_ss": 0.375,
+      "t_ds": 0.066,
+      "peak_frac": {
+       "ankle_pitch": 1.0173340120517511,
+       "knee": 1.1394975710565247,
+       "hip_pitch": 1.3441674674546027,
+       "hip_roll": 1.3248827276151738
+      },
+      "zmp_margin_p5_mm": 6.99836821972858,
+      "zmp_margin_min_mm": 0.1348059744984612
+     },
+     "push_fwd": 0.20625,
+     "push_back": 0.159375
+    }
+   }
+  },
+  "after": {
+   "HD-M": {
+    "mid": {
+     "walk": {
+      "fell": false,
+      "speed": 0.20585485020991595,
+      "yaw": 4.635365255826581,
+      "dur": 0.0,
+      "t_ss": 0.3060155967564882,
+      "t_ds": 0.042821295109269686,
+      "peak_frac": {
+       "ankle_pitch": 1.4175780914666052,
+       "knee": 1.2138996194234852,
+       "hip_pitch": 1.3581122269765322,
+       "hip_roll": 1.2308335489489959
+      },
+      "zmp_margin_p5_mm": 0.4108274760981966,
+      "zmp_margin_min_mm": 0.2369536454478505
+     },
+     "turn": {
+      "fell": false,
+      "speed": -0.009104326122415008,
+      "yaw": 103.01909050920614,
+      "dur": 0.7677680633475238,
+      "t_ss": 0.3265573496104801,
+      "t_ds": 0.05732668206328178,
+      "peak_frac": {
+       "ankle_pitch": 1.031598322121438,
+       "knee": 0.9971030709292588,
+       "hip_pitch": 1.243487117026788,
+       "hip_roll": 1.0526979833350625
+      },
+      "zmp_margin_p5_mm": 1.545786891939232,
+      "zmp_margin_min_mm": 0.3016776371041271
+     },
+     "push_fwd": 0.20156249999999998,
+     "push_back": 0.1453125
+    },
+    "high": {
+     "walk": {
+      "fell": false,
+      "speed": 0.2083135542588807,
+      "yaw": 0.9815310108378615,
+      "dur": 0.0,
+      "t_ss": 0.3060155967564882,
+      "t_ds": 0.042821295109269686,
+      "peak_frac": {
+       "ankle_pitch": 1.4497376152455126,
+       "knee": 1.2585430631548147,
+       "hip_pitch": 1.3585341202572778,
+       "hip_roll": 1.290966123779875
+      },
+      "zmp_margin_p5_mm": 0.4600590974922496,
+      "zmp_margin_min_mm": 0.28979689930084607
+     },
+     "turn": {
+      "fell": false,
+      "speed": -0.006580489367603102,
+      "yaw": 96.93521099041448,
+      "dur": 0.7677680633475238,
+      "t_ss": 0.3265573496104801,
+      "t_ds": 0.05732668206328178,
+      "peak_frac": {
+       "ankle_pitch": 1.0475491299109911,
+       "knee": 1.0927291843460376,
+       "hip_pitch": 1.3247058002796133,
+       "hip_roll": 1.081375299103747
+      },
+      "zmp_margin_p5_mm": 1.4830098383352537,
+      "zmp_margin_min_mm": 0.30565539856878615
+     },
+     "push_fwd": 0.196875,
+     "push_back": 0.140625
+    }
+   },
+   "L": {
+    "mid": {
+     "walk": {
+      "fell": false,
+      "speed": 0.2220026627737578,
+      "yaw": 7.055205294678704,
+      "dur": 0.0,
+      "t_ss": 0.229,
+      "t_ds": 0.046,
+      "peak_frac": {
+       "ankle_pitch": 1.6723090540926102,
+       "knee": 1.6487022960028939,
+       "hip_pitch": 1.4187344792157748,
+       "hip_roll": 1.2897468424356084
+      },
+      "zmp_margin_p5_mm": 0.6257290523849871,
+      "zmp_margin_min_mm": 0.1993363116848181
+     },
+     "turn": {
+      "fell": false,
+      "speed": -0.004260722959114596,
+      "yaw": 101.01399883221045,
+      "dur": 0.75,
+      "t_ss": 0.319,
+      "t_ds": 0.056,
+      "peak_frac": {
+       "ankle_pitch": 1.2931270597202809,
+       "knee": 1.0360148272798684,
+       "hip_pitch": 1.1760290387510128,
+       "hip_roll": 1.0533603577582613
+      },
+      "zmp_margin_p5_mm": 2.0344947354056404,
+      "zmp_margin_min_mm": 0.3041686762486217
+     },
+     "push_fwd": 0.20156249999999998,
+     "push_back": 0.1453125
+    },
+    "high": {
+     "walk": {
+      "fell": true,
+      "speed": 0.0,
+      "yaw": 9.592018663699955,
+      "dur": 0.0,
+      "t_ss": 0.229,
+      "t_ds": 0.046,
+      "peak_frac": {
+       "ankle_pitch": 1.5206589384110427,
+       "knee": 1.4511757395521176,
+       "hip_pitch": 1.3085406962186261,
+       "hip_roll": 1.264096288153201
+      },
+      "zmp_margin_p5_mm": 0.7001401047605496,
+      "zmp_margin_min_mm": 0.22750411544908306
+     },
+     "turn": {
+      "fell": false,
+      "speed": -0.000312823332478143,
+      "yaw": 100.04158347912222,
+      "dur": 0.75,
+      "t_ss": 0.319,
+      "t_ds": 0.056,
+      "peak_frac": {
+       "ankle_pitch": 1.2695941375334916,
+       "knee": 1.0074103824616536,
+       "hip_pitch": 1.21600844029031,
+       "hip_roll": 1.0577416636809207
+      },
+      "zmp_margin_p5_mm": 4.672031234138262,
+      "zmp_margin_min_mm": 0.31257642289588894
+     },
+     "push_fwd": 0.1921875,
+     "push_back": 0.140625
+    }
+   },
+   "HD": {
+    "mid": {
+     "walk": {
+      "fell": false,
+      "speed": 0.130787721882841,
+      "yaw": 7.569543430939649,
+      "dur": 0.0,
+      "t_ss": 0.175,
+      "t_ds": 0.073,
+      "peak_frac": {
+       "ankle_pitch": 1.1870923474097215,
+       "knee": 1.2778403261600424,
+       "hip_pitch": 1.3410813383559739,
+       "hip_roll": 1.225419957837523
+      },
+      "zmp_margin_p5_mm": 0.3766152845135766,
+      "zmp_margin_min_mm": 0.12254101743836815
+     },
+     "turn": {
+      "fell": false,
+      "speed": 0.014080770558894087,
+      "yaw": 98.08216920788986,
+      "dur": 0.75,
+      "t_ss": 0.315,
+      "t_ds": 0.06,
+      "peak_frac": {
+       "ankle_pitch": 1.0925484590989738,
+       "knee": 1.1707302972826186,
+       "hip_pitch": 1.388461396598643,
+       "hip_roll": 1.3071612444206855
+      },
+      "zmp_margin_p5_mm": 4.040596245780817,
+      "zmp_margin_min_mm": 0.21102230561153207
+     },
+     "push_fwd": 0.21562499999999998,
+     "push_back": 0.1640625
+    },
+    "high": {
+     "walk": {
+      "fell": true,
+      "speed": 0.0,
+      "yaw": 2.726646601801619,
+      "dur": 0.0,
+      "t_ss": 0.175,
+      "t_ds": 0.073,
+      "peak_frac": {
+       "ankle_pitch": 1.2032830054589922,
+       "knee": 1.5177498663111224,
+       "hip_pitch": 1.2393547629144308,
+       "hip_roll": 1.3108264726950274
+      },
+      "zmp_margin_p5_mm": 0.3454010787975805,
+      "zmp_margin_min_mm": 0.2005626764876538
+     },
+     "turn": {
+      "fell": true,
+      "speed": 0.0,
+      "yaw": 115.00122610041421,
+      "dur": 0.75,
+      "t_ss": 0.315,
+      "t_ds": 0.06,
+      "peak_frac": {
+       "ankle_pitch": 1.1235200899418085,
+       "knee": 1.242326169086746,
+       "hip_pitch": 1.365794057836808,
+       "hip_roll": 1.2316411096890079
+      },
+      "zmp_margin_p5_mm": 1.4663066180968052,
+      "zmp_margin_min_mm": 0.20433780278030134
+     },
+     "push_fwd": 0.20625,
+     "push_back": 0.159375
+    }
+   }
+  }
+ },
+ "walk_note": "5 % shorter step times fell at S, HD-S, M and L; at HD-M the 5 % shorter set held in the screening run but fell in the full Basic run, so it was not kept; at HD 10 % shorter held but walked slower (0.072 m/s)",
+ "margins_note": "**What changed and what did not.** HD-M: the high-mass slow walk now holds (it fell before), from a search over the walking gains, nominal knee bend, swing lift and landing phase and the step times at mid and high mass; its turn went from 0.856 to 0.768 s. L and HD: no setting found in the same search (4 generations \u00d7 20 per size) holds the slow walk at high mass, and the HD turn does not complete 90\u00b0 at high mass before or after (73\u00b0 short before, falls at the tightened 0.75 s); both stay open. Peak torque over 1.0 of the limit is unchanged by the levers (1.2\u20131.8 of the limit; the largest are the ankle and knee through the implicit D term in braking), and the ZMP 5th-percentile margin during the walk stays under 1 mm at every size (the stabiliser works the CoP to the edge of the foot), so these are thin margins, not comfortable ones. Standing push recovery is unchanged (the stand mode was not touched): 0.19\u20130.22 m/s forward, 0.14\u20130.16 m/s backward, about the same at high mass. ESTIMATES."
+}
