@@ -1957,3 +1957,22 @@ Controller in `sim/mujoco/dcm_walk.py`, Basic tier and ankle pick in `sim/mujoco
 - **Unfused run (pack terminals → F0, 1/0 AWG since Craig's G-1 decision):** **50 mm** in the pod against **about 0.2–0.4 m** in the pelvis (POWER_6S section 10). Loop resistance (supply + return): 32 µΩ against 129–258 µΩ; at the 91.6 A bound 3.0 mV / 0.27 W against 11.8–23.6 mV / 1.1–2.2 W. A fault inside the unfused stub is not cleared by F0 and relies on the pack BMS; the packs' prospective short-circuit current is TBD (`docs/SAFETY.md` H5), so the shorter stub is the conservative choice.
 - **Space:** MEGA + holder 98 cm³ (70 × 40 × 35 mm, GUESS) = **+4.8 mm pod depth at S, +3.8 mm at M** if not already in the pod demand. With the second series contactor the gaps layer has S 116.0 mm (torso 100.1) and M 93.3 mm (torso 80.5). Coordination: the backlog second-contactor study (`docs/CONTACTOR_FIT.md`, now on main) keeps the second contactor in the pod and makes the torso follow the pod (S 116.0, M 93.3 mm). With the MEGA added the pod is S 120.7 / M 97.1 mm, about 4.8 / 3.8 mm beyond that torso unless the MEGA is already in the pod demand. The unfused-length gain does not depend on that outcome.
 - Written in `docs/ELECTRONICS.md` section 3. For the fabricator: in-pod MEGA holder position at the pack terminals on S and M.
+
+## 2026-12-10, 4:19 AM PT — Craig's calls: TinyBMS slot about 1.0 mm spare at L and HD; HD-S and HD-M drawn in the pelvis bay (Jade)
+
+**Craig's call (4:19 AM PT, from the 4:19 AM brackets):** (1) widen the TinyBMS slot in `cad/pelvis_bay.scad` at L and HD from 9.344 mm (spare 0.344 mm) to about 1.0 mm spare; (2) draw HD-S and HD-M in `cad/pelvis_bay.scad` with their current packs.
+
+**Applied:**
+- **L and HD slot:** the gap between the two converter decks along X is 1.344 mm (was 2.0). Outer bay, pack orientation (72 across, 48 deep), pack-to-deck gap (2 mm) and wall gaps (1 mm) unchanged. **Slot 10.000 mm, spare 1.000 mm** at L and HD. Bay height unchanged at 145.0 mm. Hip-relief keep unchanged (L pack 7.12, TinyBMS 2.24, decks 7.40; HD no relief).
+- **HD-S drawn:** 6S1P build of 6 × P50B, 67.65 × 46.1 × 73.15 mm, about 450 g (ESTIMATE; Craig 11:43 PM PT), in the bay. The 12 converters sit in a 2 × 2 × 3 stack on top of the pack, flat on the 12.1 mm side (top 120.45 mm against the 123.1 mm bay). Slot **22.603 mm, spare 13.603**. Hip-relief keep pack 2.25, TinyBMS 0.61.
+- **HD-M drawn:** Nexus 6S2P on end, 72 × 48 × 139 mm, as at L and HD (6S power entry: "HD-M stands it on end in the pelvis"; `docs/BMS_FIT_OPTIONS.md` and `bom/pelvis_packaging.py` still say Nexus-flat proposal). The 12 converters stand on end on the 33 mm side in one 12.1 mm column between the pack and the TinyBMS, 3 along Y × 4 levels (top 143.0 mm against the 145.0 mm bay). Slot **14.950 mm, spare 5.950**. Hip-relief keep pack 2.50, TinyBMS 1.03, decks 1.49.
+- S and M unchanged: slot 11.559 / 2.559 and 24.356 / 15.356.
+- Tests: new `test/test_pelvis_bay.py` renders all six sizes with `--hardwarnings` and checks the slot, bay height, relief keep and packs. Details: `docs/PELVIS_HOUSING.md` section 5.
+
+**Jade's calls for Craig's review:** taking the 0.656 mm from the deck-to-deck X gap rather than growing the bay (growing it would move the side walls that set the shoulder pivots and start the thigh strips); the HD-S 2 × 2 × 3 flat stack on the pack and the HD-M single column of converters on end (the converter orientation on its 33 mm side is new; the maker's mounting orientation for the TDK i6A4W is not checked).
+
+**Joint stops:** no limit changed. Flag for the joint-stops job: `sim/joint_stops.py` `bay_contents()` has no HD-S pack and models the L, HD and HD-M decks on top of the pack; the committed `relief_keep_mm` L 0.52 and HD-M 0.51 would read 2.24 and 1.03 on a re-run (already so on main before this change).
+
+**Mass:** delta 0 g (no part added or removed).
+
+**For the fabricator (never Craig):** the converter mounting orientation in the HD-S flat stack and the HD-M on-end column, the TinyBMS thickness tolerance in the 10.0 mm L / HD slot, and a fit check with real parts.

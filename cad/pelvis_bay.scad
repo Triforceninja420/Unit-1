@@ -18,7 +18,22 @@
 // by the TinyBMS (95 mm + 5 mm) plus the 6 mm floor. L and HD now DRAW the 6S2P Nexus (4:05 AM PT, Jade's call, the pelvis-housing item): 139 x 48 x 72 mm
 // (maker page nexusbatterysystems.com/products/6s2p-p50b, bom/pelvis_packaging.py NEXUS_6S2P) standing on end, 72 mm across the bay width and 48 mm deep (the 72 mm depth cut into the approved hip relief at L),
 // against the -X wall, with the two converter decks beside it exactly as at S and M (they cannot sit on top: 5 + 139 + 2 + 22.9 mm is over the 145 mm bay).
-// The bay height is unchanged (145.0 mm); the TinyBMS slot is 9.3 mm wide at L and HD (spare 0.3 mm: tight, flagged in docs/PELVIS_HOUSING.md).
+// The bay height is unchanged (145.0 mm); the TinyBMS slot was 9.3 mm wide at L and HD (spare 0.3 mm) until Craig's 4:19 AM PT call (below).
+// TinyBMS SLOT (Craig's call, 4:19 AM PT): widen the L and HD slot to about 1.0 mm spare. The outer bay, the pack and the 2 mm pack-to-deck
+// gap stay where they are; the gap between the two converter decks along X goes from 2.0 to 1.344 mm at L and HD, so the slot is 10.000 mm
+// (spare 1.000 mm; was 9.344 / 0.344). Growing the bay instead would move its side walls, which set the shoulder pivots and the thigh strips.
+//
+// HD-S AND HD-M DRAWN (Craig's call, 4:19 AM PT), same rules as the other sizes (1 mm to the walls, 2 mm between contents, contents centred
+// front-back, wall + 0.5 mm from the hip relief):
+// HD-S: the 6S1P build of 6 x P50B (Craig 11:43 PM PT), 67.65 x 46.1 x 73.15 mm, about 450 g (ESTIMATE), in the bay, 67.65 mm across. The two
+//   converter decks side by side would not fit beside it (short by 14.6 mm) and no single column of decks fits either (short by 2.5 mm), and one layer of
+//   6 x 2 on top of the pack would run 2.35 mm over the TinyBMS slot. So the 12 converters stand on the 12.1 mm side, flat, in a 2 x 2 x 3
+//   stack on top of the pack (33 across x 22.9 deep each): 5 + 73.15 + 2 + 3 x 12.1 + 2 x 2 = 120.45 mm against the 123.1 mm bay.
+// HD-M: the Nexus 6S2P P50B on end (docs/DECISIONS.md, 6S power entry: "HD-M stands it on end in the pelvis"), 72 x 48 x 139 mm, as at L and HD.
+//   Two decks side by side do not fit beside it (short by 6.15 mm, and by 0.15 mm even with every X gap at 0), and on top 5 + 139 + 2 + 22.9 =
+//   168.9 mm is over the 145.0 mm bay. So all 12 converters stand on end on the 33 mm side in one 12.1 mm column between the pack and
+//   the TinyBMS: 3 along Y (22.9 mm each) x 4 levels, 5 + 4 x 33 + 3 x 2 = 143.0 mm against the 145.0 mm bay; the column sits 2 mm off the rear wall.
+//
 // Hip relief (Craig 2026-12-10 12:15 AM PT, docs/DECISIONS.md joint-stop decisions): the front-bottom edge is cut back over
 // each thigh's strip for hip flexion (sim/joint_stops.py HIP_RELIEF, sized so the shell keeps its wall + 0.5 mm over every
 // content box; contents are not moved). The +Y end is the front (Jade's call). The two front floor bosses move back behind
@@ -27,10 +42,11 @@
 // part: "bay" (printed shell with bosses), "assembly" (shell + part envelopes, render check)
 variant = "M";
 part    = "assembly";
+sec_z   = 20;             // plan-section height for part "top"
 $fn = 32;
 
 // [name, s, H, wall_k, core-set bay height (bom/pelvis_packaging.py)]
-VARIANTS = [["S", 1.00, 449, 1.0, 106.0], ["M", 1.15, 516, 1.0, 106.0], ["L", 1.30, 584, 1.0, 145.0], ["HD", 1.30, 584, 1.5, 145.0]];
+VARIANTS = [["S", 1.00, 449, 1.0, 106.0], ["HD-S", 1.075, 483, 1.5, 123.1], ["M", 1.15, 516, 1.0, 106.0], ["HD-M", 1.225, 550, 1.5, 145.0], ["L", 1.30, 584, 1.0, 145.0], ["HD", 1.30, 584, 1.5, 145.0]];
 V = VARIANTS[search([variant], VARIANTS)[0]];
 s = V[1]; H = V[2];
 W = 0.191 * H;            // inner width (hip width)
@@ -39,28 +55,36 @@ bay_h = V[4];
 wall = 2.0 * V[3];        // printed shell wall, resin (ESTIMATE; not stress-checked)
 torso_h = 0.288 * H;
 
-rapid = [44, 43.5, 136];  // on end (SYSTEMS_SPEC s5: 136 x 44 x 43.5)
+rapid = [44, 43.5, 136];  // on end (SYSTEMS_SPEC s5: 136 x 44 x 43.5); S and M: the old footprint only, the 6S1P pack is in the rear pod
+hds_pack = [67.65, 46.1, 73.15];   // HD-S 6S1P build, 6 x Molicel P50B, 3 x 2 grid, cells upright (bom/pelvis_packaging.py PACK_6S1P_BUILD, ESTIMATE), about 450 g
 nexus = [72, 48, 139];    // Nexus 6S2P P50B 10 Ah on end: 72 across (X), 48 deep (Y), 139 high (Z); the 72 mm side lies across the bay so the 48 mm depth clears the hip relief (48 deep keeps 0.5 mm; 72 deep did not) (was the 4S3P flat, 93 x 71 x 72, until 4:05 AM PT)
-use_rapid = true;         // decks beside the pack at every drawn size (name kept: it is the layout S and M always had)
-pack_in_bay = (variant == "L" || variant == "HD");   // S, M: the 6S1P pack is in the rear pod; the Rapid footprint below only keeps the decks and the TinyBMS where they were
-pk = pack_in_bay ? nexus : rapid;
+// (use_rapid, true since 4:05 AM PT, is replaced by deck_layout below)
+pack_in_bay = (variant == "L" || variant == "HD" || variant == "HD-S" || variant == "HD-M");   // S, M: the 6S1P pack is in the rear pod; the Rapid footprint below only keeps the decks and the TinyBMS where they were
+pk = variant == "HD-S" ? hds_pack : (pack_in_bay ? nexus : rapid);
+// deck layout: "beside" = two decks side by side in X beside the pack (S, M, L, HD); "top" = 2 x 2 x 3 stack on top of the pack (HD-S);
+// "tandem" = all 12 converters in one 12.1 mm column, 3 along Y x 4 levels, beside the pack (HD-M)
+deck_layout = variant == "HD-S" ? "top" : (variant == "HD-M" ? "tandem" : "beside");
+beside = deck_layout == "beside";
+deck_gap_x = (variant == "L" || variant == "HD") ? 1.344 : 2;   // between the two decks along X (Craig 4:19 AM PT: 1.344 at L and HD, was 2)
 tdk = [12.1, 33, 22.9];   // converter on edge (TDK 33 x 22.9 x 12.1)
 gap = 1;                  // between converter rows
 tiny = [9, 65, 95];       // Enepaq TinyBMS s516 on edge: 9 thick (X), 65 deep (Y), 95 high (Z), without the cooling plate
 // free slot beside the pack and converter decks (the pack, or its empty footprint, plus two decks at every drawn size)
-slot_x0 = use_rapid ? 1 + pk[0] + 2 + 2 * tdk[0] + 2 : 1 + pk[0];   // from the -X wall
+slot_x0 = beside ? 1 + pk[0] + 2 + 2 * tdk[0] + deck_gap_x : (deck_layout == "tandem" ? 1 + pk[0] + 2 + tdk[0] + 2 : 1 + pk[0]);   // from the -X wall
 slot_w  = W - slot_x0 - 1;
 
 assert(pk[0] <= W && pk[1] <= D, "pack does not fit the pelvis footprint");
 assert(!pack_in_bay || pk[2] + 5 <= bay_h, "pack taller than the bay");
 // converter decks must stay inside the bay
 assert(2 + 2 * tdk[1] + gap <= D, "converter rows exceed the bay depth");
-assert(use_rapid ? (1 + pk[0] + 2 + 2 * tdk[0] + 2 <= W && 5 + 3 * (tdk[2] + 2) <= bay_h)
-                 : (2 + 6 * (tdk[0] + 2) <= W && 5 + pk[2] + 2 + tdk[2] <= bay_h), "converter decks do not fit");   // S, M: decks stay where the 4S layout put them
+assert(beside ? (1 + pk[0] + 2 + 2 * tdk[0] + deck_gap_x <= W && 5 + 3 * (tdk[2] + 2) <= bay_h)
+     : deck_layout == "tandem" ? (slot_x0 <= W && 2 + 3 * 22.9 + 2 * gap <= D && 5 + 4 * 33 + 3 * 2 <= bay_h)
+                 : (2 * 33 + gap <= pk[0] && 5 + pk[2] + 2 + 3 * 12.1 + 2 * 2 <= bay_h), "converter decks do not fit");   // S, M: decks stay where the 4S layout put them
 assert(slot_w >= tiny[0], "TinyBMS does not fit the slot");
 assert(tiny[2] + 5 <= bay_h && tiny[1] + 2 <= D, "TinyBMS does not fit the bay height or depth");
 echo(str("PELVIS_BAY ", variant, " TinyBMS slot ", slot_w, " mm, spare ", slot_w - tiny[0], " mm"));
-echo(str("PELVIS_BAY ", variant, " inner ", W, " x ", D, " x ", bay_h, " mm; pack ", pack_in_bay ? "Nexus 6S2P on end (drawn)" : "in the rear pod (6S1P)",
+echo(str("PELVIS_BAY ", variant, " inner ", W, " x ", D, " x ", bay_h, " mm; pack ", !pack_in_bay ? "in the rear pod (6S1P)" : (variant == "HD-S" ? "6S1P build 67.65 x 46.1 x 73.15 (drawn)" : "Nexus 6S2P on end (drawn)"),
+         "; decks ", deck_layout,
          "; torso height ", torso_h, (bay_h > torso_h ? " (bay taller than the torso: flagged)" : "")));
 
 // [name, relief along the floor cx, up the front face cz, strip width from the side wall's outer face] (outer shell, mm;
@@ -74,10 +98,14 @@ rlen = sqrt(rcx * rcx + rcz * rcz);
 rA = [D / 2 + wall - rcx, -wall];
 rn = rcx > 0 ? [-rcz / rlen, rcx / rlen] : [0, 1];
 function relief_keep(y, z) = rcx > 0 ? rn[0] * (y - rA[0]) + rn[1] * (z - rA[1]) - wall : 1e9;
+// front face (Y) of the converter decks that stand on the floor: two rows of 33 beside the pack, or HD-M's 3 x 22.9 column 2 mm off the rear wall
+deck_front_y = deck_layout == "tandem" ? -D / 2 + 2 + 3 * 22.9 + 2 * gap : -D / 2 + 2 + 2 * tdk[1] + gap;
 // content front-bottom corners in a strip (the 5 mm mounting zone under them counts as content), +Y front
 assert(!pack_in_bay || relief_keep(pk[1] / 2, 0) >= 0.5, "hip relief cuts into the pack");
 assert(relief_keep(tiny[1] / 2, 0) >= 0.5, "hip relief cuts into the TinyBMS");
-assert(!use_rapid || relief_keep(-D / 2 + 2 + 2 * tdk[1] + gap, 0) >= 0.5, "hip relief cuts into the converter decks");
+assert(deck_layout == "top" || relief_keep(deck_front_y, 0) >= 0.5, "hip relief cuts into the converter decks");
+echo(str("PELVIS_BAY ", variant, " hip-relief keep (wall-less, >= 0.5): pack ", pack_in_bay ? relief_keep(pk[1] / 2, 0) : 1e9,
+         ", TinyBMS ", relief_keep(tiny[1] / 2, 0), ", converter decks ", deck_layout == "top" ? 1e9 : relief_keep(deck_front_y, 0)));
 // front floor bosses (r 4, 5 high) behind the relief's inner face + 0.5 mm
 boss_yf = rcx > 0 ? min(D / 2 - 5, rA[0] + ((wall + 0.5) - rn[1] * (0 - rA[1])) / rn[0] - 4) : D / 2 - 5;
 echo(str("PELVIS_BAY ", variant, " hip relief ", rcx, " x ", rcz, " mm over ", rstrip, " mm strips; front bosses at y ", boss_yf));
@@ -113,19 +141,26 @@ module bay() {
 }
 
 module contents() {
-    // pack against the -X wall (L, HD only; at S and M the pack is in the rear pod and its old footprint stays empty)
+    // pack against the -X wall (HD-S, HD-M, L, HD; at S and M the pack is in the rear pod and its old footprint stays empty)
     if (pack_in_bay) color("orange") translate([-W / 2 + 1, -pk[1] / 2, 5]) cube(pk);
     // TinyBMS on edge in the slot, against the +X wall
     color("red") translate([W / 2 - 1 - tiny[0], -tiny[1] / 2, 5]) cube(tiny);
-    // converter decks: two vertical decks of 6 converters on edge beside the Rapid (S, M) or on top of the Nexus (L, HD)
-    if (use_rapid) {
+    // converter decks: two vertical decks of 6 converters on edge side by side beside the pack (S, M, L, HD), a 2 x 2 x 3 stack on
+    // top of the pack (HD-S), or all 12 in one column, 3 along Y x 4 levels, beside the pack (HD-M)
+    if (beside) {
         for (k = [0, 1], j = [0 : 2], i = [0, 1])
-            color("green") translate([-W / 2 + 1 + pk[0] + 2 + k * (tdk[0] + 2), -D / 2 + 2 + i * (tdk[1] + gap), 5 + j * (tdk[2] + 2)]) cube(tdk);
+            color("green") translate([-W / 2 + 1 + pk[0] + 2 + k * (tdk[0] + deck_gap_x), -D / 2 + 2 + i * (tdk[1] + gap), 5 + j * (tdk[2] + 2)]) cube(tdk);
+    } else if (deck_layout == "tandem") {
+        // HD-M: 12 converters on end (33 high), 3 along Y (22.9 deep), 4 levels, one 12.1 mm column, 2 mm off the rear inner wall
+        for (j = [0 : 3], i = [0 : 2])
+            color("green") translate([-W / 2 + 1 + pk[0] + 2, -D / 2 + 2 + i * (22.9 + gap), 5 + j * (33 + 2)]) cube([12.1, 22.9, 33]);
     } else {
-        for (j = [0 : 5], i = [0, 1])
-            color("green") translate([-W / 2 + 2 + j * (tdk[0] + 2), -D / 2 + 2 + i * (tdk[1] + gap), 5 + pk[2] + 2]) cube(tdk);
+        // HD-S: 12 converters flat on the 12.1 mm side, 2 across (33) x 2 deep (22.9) x 3 levels, on top of the pack, centred on it
+        for (k = [0, 1], j = [0 : 2], i = [0, 1])
+            color("green") translate([-W / 2 + 1 + (pk[0] - (2 * 33 + gap)) / 2 + k * (33 + gap), -(2 * 22.9 + gap) / 2 + i * (22.9 + gap), 5 + pk[2] + 2 + j * (12.1 + 2)]) cube([33, 22.9, 12.1]);
     }
 }
 
 if (part == "bay") bay();
+else if (part == "top") projection(cut = true) translate([0, 0, -sec_z]) { bay(); contents(); }   // plan section sec_z mm above the inner floor
 else { bay(); %contents(); }
