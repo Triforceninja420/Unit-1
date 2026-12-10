@@ -117,7 +117,7 @@ void KneeAk45::checkFaults(uint32_t now_ms) {
         }
         float fl = t_[i].flex_deg;
         if (fl < C::FB_SANE_MIN_DEG || fl > C::FB_SANE_MAX_DEG) faults_ |= KF_ROM;
-        if (t_[i].winding_c >= C::TH_FAULT_C || t_[i].ntc_c >= C::TH_FAULT_C) faults_ |= KF_OVERTEMP;
+        if (t_[i].ntc_c >= C::TH_FAULT_C) faults_ |= KF_OVERTEMP;   // NTC basis (KNEE_THERMAL.md)
     }
 }
 
@@ -220,7 +220,7 @@ void KneeAk45::update(uint32_t now_ms, const KneeInputs &in) {
 
     if (state_ == KNEE_RUN || state_ == KNEE_REST) {
         float hot = -1000.0f;
-        for (int i = 0; i < 2; i++) if (t_[i].seen && t_[i].winding_c > hot) hot = t_[i].winding_c;
+        for (int i = 0; i < 2; i++) if (t_[i].seen && t_[i].ntc_c > hot) hot = t_[i].ntc_c;   // NTC basis
         bool rest = rest_.update(hot, now_ms);
         if (state_ == KNEE_RUN && rest) state_ = KNEE_REST;
         else if (state_ == KNEE_REST && !rest) {
@@ -256,8 +256,12 @@ void KneeAk45::update(uint32_t now_ms, const KneeInputs &in) {
             sp_[i] = lowerProfileDeg(lower_start_[i], t, &rate);
             float e = lowerProfileEndS(lower_start_[i]);
             if (e > end_s) end_s = e;
-            // Safety over motor life: the lowering may use the peak torque whatever the thermal or shed cap.
-            sendMit(i, sp_[i], rate, C::KP_LOWER, C::KD_LOWER, in.tff_nm[i], C::TORQUE_PEAK_NM, now_ms);
+            // Craig 2026-12-10 12:13 AM PT: the heat throttle and the torque limits stay active during the
+            // lowering (same caps as RUN), and the lowering still ends at 135 deg.
+            float th_cap = KneeThermal::thermalCapNm(t_[i].winding_c, kDerate);
+            float cap = KneeThermal::kneeCapNm(th_cap, in.shed_level, C::SHED_LEG_FACTOR, C::SHED_LEG_FLOOR,
+                                               C::TORQUE_PEAK_NM);
+            sendMit(i, sp_[i], rate, C::KP_LOWER, C::KD_LOWER, in.tff_nm[i], cap, now_ms);
             if (!(fresh(i, now_ms) && t_[i].flex_deg >= C::LOWER_END_DEG - C::LOWER_DONE_TOL_DEG)) done = false;
         }
         bool cut = (t >= end_s && done) || (t >= end_s + C::LOWER_DONE_GRACE_MS / 1000.0f) ||

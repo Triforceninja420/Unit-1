@@ -39,11 +39,12 @@ namespace KneeAk45Config {
     constexpr float DRIVER_T_MAX_C      = 100.0f;   // [doc] DRV 1.1 maximum allowable driver board temperature
     constexpr float AMBIENT_T_MAX_C     = 50.0f;    // [doc] PP operating ambient -20..50 C
 
-    // MIT ranges for the AK45-10. Speed and torque: [doc] SW 2.2 table (-20..20 rad/s, -8..8 N*m).
-    // Position +-12.5 rad and Kp 0-500, Kd 0-5: TBD for the AK45-10. Neither manual lists them for this
-    // model; they are the values that reproduce PM 4.4.1's MIT examples bit for bit (PM 4.2 lists 0-500 /
-    // 0-5 for the AK80-9 only). B32 step (c) confirms them before any loaded test.
-    constexpr AkCan::MitRanges MIT = { -12.5f, 12.5f, -20.0f, 20.0f, -8.0f, 8.0f, 0.0f, 500.0f, 0.0f, 5.0f };
+    // MIT ranges for the AK45-10 [doc] SW 2.2 "Parameter Range" table (page 31): speed -20..20 rad/s and
+    // torque -8..8 N*m in the AK45-10 row; position -12.56..12.56 rad, Kp 0-500 and Kd 0-5 in merged cells
+    // that span every model, the AK45-10 included (SW's pack_cmd example uses the same P_MIN/P_MAX).
+    // PM 4.4.1's MIT examples reproduce with +-12.5 rad instead (an older range; test EX_RANGES); B32 step (c)
+    // confirms on the drivers. A wrong range by 0.06 rad would put about 0.65 deg of error at 135 deg.
+    constexpr AkCan::MitRanges MIT = { -12.56f, 12.56f, -20.0f, 20.0f, -8.0f, 8.0f, 0.0f, 500.0f, 0.0f, 5.0f };
 
     // ---- Joint geometry ----
     constexpr float KNEE_ROM_MIN_DEG    = 0.0f;     // knee ROM 0-135 deg (spec)
@@ -81,21 +82,43 @@ namespace KneeAk45Config {
     constexpr uint32_t LOWER_DONE_GRACE_MS = 500;   // [none] cut this long after the profile ends even if the
                                                     // read-back never arrives
 
-    // ---- Thermal model (first order, winding rise over the NTC; estimates for the B32 fit) ----
-    constexpr float TH_DT_RATED_K   = 25.0f;   // [none] steady winding rise over the NTC at the rated current
-    constexpr float TH_TAU_S        = 60.0f;   // [none] winding-to-NTC time constant
-    // Derate curve on the winding estimate (Jade's call for Craig's review; bench fit B32):
-    constexpr float TH_DERATE_START_C = 70.0f; // full peak torque at or below
-    constexpr float TH_RATED_C        = 85.0f; // linear down to the rated torque here
-    constexpr float TH_FLOOR_C        = 90.0f; // linear down to the floor here
+    // ---- Thermal model and thresholds (aligned 2026-12-10 with docs/KNEE_THERMAL.md, the two-exponential fit
+    //      to CubeMars's AK45-10 V3.0 temperature-rise curves; every value is an estimate for the B32 / K1 fit) ----
+    // Two signals per knee:
+    //   NTC    = the driver-reported temperature (0x29 Data[6]); the quantity KNEE_THERMAL.md models.
+    //            Rest window and over-temperature fault act on it.
+    //   T_est  = NTC + dT, dT first order (below): a lead term for the winding above the sensor during
+    //            current bursts. Only the torque derate acts on it.
+    // dT steady at the rated 1.9 A = the fit's fast part at the rated 2.5 N*m without the moving-loss term:
+    // 0.344 x 10.63 K/(N*m)^2 x 2.5^2 = 22.8 K [derived, KNEE_THERMAL.md section 2]; tau = the fit's fast
+    // time constant t1 = 70.5 s (1.17 min) [derived, same]. Reading the fast part as the winding's lead over the sensor
+    // is an estimate (CubeMars does not say where the NTC sits).
+    constexpr float TH_DT_RATED_K   = 22.8f;
+    constexpr float TH_TAU_S        = 70.5f;
+    // Derate curve on T_est (Jade's call for Craig's review; bench fit B32):
+    constexpr float TH_DERATE_START_C = 80.0f; // full peak torque at or below (KNEE_THERMAL.md placeholder throttle)
+    constexpr float TH_RATED_C        = 90.0f; // linear down to the rated torque here
+    constexpr float TH_FLOOR_C        = 95.0f; // linear down to the floor here
     constexpr float TORQUE_FLOOR_NM   = 2.0f;  // [none] above the 1.65-1.71 N*m two-leg stance hold without
                                                // the spring (AK45 study estimate), so the stance never sags
-    constexpr float TH_REST_ENTER_C   = 85.0f; // rest window starts (hand-off to the stage-1 spring stance)
-    constexpr float TH_REST_EXIT_C    = 70.0f; // rest window may end below this ...
+    // Rest window on the NTC reading (Jade's call for Craig's review): enter at the 80 C placeholder throttle
+    // of KNEE_THERMAL.md, so a two-leg hold below 1.74 / 1.44 / 1.23 N*m (skin factor 1.0 / 1.5 / 2.0, 40 C
+    // air) never rests, and a one-leg hold (2.8-3.0 N*m) rests after about 2.1-2.8 min.
+    constexpr float TH_REST_ENTER_C   = 80.0f; // rest window starts (hand-off to the stage-1 spring stance)
+    constexpr float TH_REST_EXIT_C    = 70.0f; // rest window may end at or below this ...
     constexpr uint32_t REST_MIN_MS    = 60000; // ... and after at least this long [none]
     constexpr float REST_HANDOFF_DPS  = 10.0f; // [none] knee moves to the spring stance at this rate
-    constexpr float TH_FAULT_C        = 95.0f; // winding estimate or NTC: fault and controlled lowering
-                                               // (5 C under the driver's 100 C maximum [doc] DRV 1.1)
+    constexpr float TH_FAULT_C        = 95.0f; // NTC: fault and controlled lowering (5 C under the driver's
+                                               // 100 C maximum [doc] DRV 1.1); the drivers' own error codes
+                                               // 1 (motor over-temperature) and 6 (MOSFET) also fault
+
+    // ---- Kill-switch and power-loss sense inputs (Jade's call for Craig's review; free pins in
+    //      docs/pinout.md). Fail-safe: HIGH = healthy, LOW = trip, internal pull-down, so a broken or
+    //      unplugged sense wire reads as a trip. The 3.3 V level shifting (optocoupler or divider) is for the
+    //      fabricator. ----
+    constexpr int      PIN_KILL_SENSE   = 15;   // main feed downstream of the hardware kill switch
+    constexpr int      PIN_POWER_SENSE  = 21;   // battery bus present (pack side)
+    constexpr uint8_t  SENSE_DEBOUNCE_LOOPS = 3; // [none] 3 consecutive LOW reads (30 ms) = trip
 
     // ---- Battery current-limit shedding (Craig-decided 2026-12-09 11:00 PM PT; docs/SYSTEMS_SPEC.md
     //      section 11). Leg factors per shed level 0-3; legs never below 85 %. The 6S thresholds are being

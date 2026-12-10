@@ -242,8 +242,29 @@ def test_documented_thermal_numbers(lib):
     ss = k(DT_RATED) * (k(PEAK_A) / k(RATED_A)) ** 2
     assert f"{ss:.1f} K" in spec
     for ntc in (30, 50):
-        s = derived_peak_seconds(lib, ntc, k(REST_IN))
+        s = derived_peak_seconds(lib, ntc, k(T_START))
         assert f"{s:.1f} s" in spec, (ntc, s)
+
+
+def test_thermal_constants_follow_knee_thermal_fit(lib):
+    """TH_DT_RATED_K and TH_TAU_S come from the fast part of docs/KNEE_THERMAL.md's fit (bom/knee_thermal.py)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("knee_thermal_study", os.path.join(ROOT, "bom", "knee_thermal.py"))
+    kt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(kt)
+    f = kt.fits()
+    a, _c = kt.law(f)
+    w1, t1_min, _t2 = kt.shape(f)
+    k = lib.k_const
+    assert k(DT_RATED) == pytest.approx(w1 * a * 2.5 ** 2, abs=0.05)   # fast part at rated torque, hold law
+    assert k(TAU) == pytest.approx(t1_min * 60.0, abs=0.5)
+    assert k(T_START) == kt.PLACEHOLDER_THROTTLE == k(REST_IN)        # the study's 80 C throttle placeholder
+    assert k(T_FAULT) < kt.DRIVER_BOARD_MAX_C
+
+
+def test_mit_ranges_follow_sw_parameter_table():
+    cfg = read("firmware/include/knee_ak45_config.h")
+    assert "{ -12.56f, 12.56f, -20.0f, 20.0f, -8.0f, 8.0f, 0.0f, 500.0f, 0.0f, 5.0f }" in cfg   # SW 2.2, page 31
 
 
 def test_derate_curve(lib):
@@ -270,12 +291,12 @@ def test_shedding_factor_and_cap(lib):
 
 def test_rest_scheduler_hysteresis_and_minimum_time(lib):
     k = lib.k_const
-    temps = [60, 84.9, 85.0, 80, 69, 69, 69, 71, 69]
+    temps = [60, 79.9, 80.0, 75, 69, 69, 69, 71, 69]
     times = [0, 1000, 2000, 3000, 4000, 30000, 61999, 62000, 62001]
     out = (I * len(temps))()
     lib.th_rest_run(farr(temps), (U32 * len(times))(*times), len(temps), out)
     assert list(out) == [0, 0, 1, 1, 1, 1, 1, 1, 0]
-    assert k(REST_MIN) == 60000 and k(REST_IN) == 85 and k(REST_OUT) == 70
+    assert k(REST_MIN) == 60000 and k(REST_IN) == 80 and k(REST_OUT) == 70
 
 
 def test_bus_current_estimate_matches_vendor_points(lib):
@@ -408,18 +429,25 @@ def test_triggers_run_the_controlled_lowering(lib, which, cause):
     assert lib.sim_state() == CUT
     assert abs(lib.sim_lower_elapsed() - (lib.k_profile_end(25.0))) < 0.6
     assert lib.sim_flex(0) == pytest.approx(135.0, abs=0.1) and lib.sim_flex(1) == pytest.approx(135.0, abs=0.1)
-    assert lib.sim_cap(0) == pytest.approx(7.0)                     # lowering uses the peak cap
+    assert lib.sim_cap(0) == pytest.approx(7.0)                     # cool and no shedding: the full peak
 
 
-def test_lowering_ignores_thermal_and_shed_caps(lib):
+def test_lowering_keeps_thermal_and_shed_caps(lib):
+    """Craig 2026-12-10 12:13 AM PT: heat throttle and torque limits stay active during the lowering."""
     assert start(lib) == 1
-    for i in (0, 1):
-        lib.sim_set_temp(i, 88)
     run(lib, 100, shed=3)
-    assert lib.sim_cap(0) < 3.0
+    assert lib.sim_cap(0) == pytest.approx(5.95)                    # shed level 3 alone
     lib.sim_operator_lower()
     run(lib, 100, shed=3)
-    assert lib.sim_state() == LOWERING and lib.sim_cause() == CAUSE_OP and lib.sim_cap(0) == pytest.approx(7.0)
+    assert lib.sim_state() == LOWERING and lib.sim_cause() == CAUSE_OP
+    assert lib.sim_cap(0) == pytest.approx(5.95)                    # still capped while lowering
+    for i in (0, 1):
+        lib.sim_set_temp(i, 92)                                     # NTC 92: derated, under the 95 C fault
+    run(lib, 100, shed=0)
+    assert lib.sim_state() == LOWERING and lib.sim_cap(0) < 3.0
+    run(lib, 15000)
+    assert lib.sim_state() == CUT
+    assert lib.sim_flex(0) == pytest.approx(135.0, abs=0.1)         # the lowering still ends at 135 deg
 
 
 def test_driver_error_code_faults(lib):
@@ -445,39 +473,50 @@ def test_overtemperature_and_rom_faults(lib):
 def test_rest_window_hands_off_to_spring_stance_and_returns(lib):
     assert start(lib, flex=40.0) == 1
     for i in (0, 1):
-        lib.sim_set_temp(i, 64)
-        lib.sim_set_iq(i, 1.9)                                      # rated current: winding -> 64 + 25 C
-    run(lib, 1000, cmd=40.0, rest=25.0)
-    assert lib.sim_state() == RUN
-    for _ in range(300):                                             # until the estimate crosses 85 C
-        run(lib, 1000, cmd=40.0, rest=25.0)
-        if lib.sim_state() == REST:
-            break
+        lib.sim_set_temp(i, 79)                                     # KNEE_THERMAL: no-spring hold, k 1.0, 40 C air
+        lib.sim_set_iq(i, 1.9)                                      # rated current: estimate -> 79 + 22.8 C
+    run(lib, 600000, cmd=40.0, rest=25.0)
+    assert lib.sim_state() == RUN                                   # the estimate alone never starts a rest
+    assert lib.sim_winding(0) > lib.k_const(REST_IN)
+    assert lib.sim_cap(0) < 7.0                                     # ... but it derates the peak
+    for i in (0, 1):
+        lib.sim_set_temp(i, 80)                                     # NTC reaches the 80 C placeholder throttle
+    run(lib, 20, cmd=40.0, rest=25.0)
     assert lib.sim_state() == REST and lib.sim_rest_count() == 1
-    assert lib.sim_winding(0) >= lib.k_const(REST_IN)
     run(lib, 2000, cmd=40.0, rest=25.0)
     assert lib.sim_sp(0) == pytest.approx(25.0, abs=0.01)           # at the spring stance
-    assert lib.sim_cap(0) < 2.5                                     # derated
     for i in (0, 1):
-        lib.sim_set_temp(i, 40)
+        lib.sim_set_temp(i, 74)                                     # spring-assisted hold, k 1.5: 74-78 C
         lib.sim_set_iq(i, 0.0)
-    run(lib, 30000, cmd=40.0, rest=25.0)
-    assert lib.sim_state() == REST                                  # minimum rest time not over
-    for _ in range(400):
-        run(lib, 100, cmd=40.0, rest=25.0)
-        if lib.sim_state() == RUN:
-            break
-    assert lib.sim_state() == RUN and lib.sim_winding(0) <= lib.k_const(REST_OUT)
+    run(lib, 120000, cmd=40.0, rest=25.0)
+    assert lib.sim_state() == REST                                  # above the 70 C exit: stays on the spring
+    for i in (0, 1):
+        lib.sim_set_temp(i, 70)
+    run(lib, 20, cmd=40.0, rest=25.0)
+    assert lib.sim_state() == RUN
     run(lib, 500, cmd=40.0, rest=25.0)
     assert 25.0 < lib.sim_sp(0) < 40.0                              # returns at the slow hand-off rate
     run(lib, 2000, cmd=40.0, rest=25.0)
     assert lib.sim_sp(0) == pytest.approx(40.0, abs=0.01)
 
 
+def test_overtemp_fault_is_on_the_ntc_not_the_estimate(lib):
+    assert start(lib) == 1
+    for i in (0, 1):
+        lib.sim_set_temp(i, 94)
+        lib.sim_set_iq(i, 5.0)                                      # estimate far above 95 C
+    run(lib, 60000)
+    assert lib.sim_faults() & KF_OT == 0 and lib.sim_state() == REST
+    assert lib.sim_cap(0) == pytest.approx(lib.k_const(CAP_FLOOR))  # derated to the floor
+    lib.sim_set_temp(0, 95)
+    run(lib, 20)
+    assert lib.sim_faults() & KF_OT and lib.sim_state() == LOWERING
+
+
 def test_rest_handoff_rate(lib):
     assert start(lib, flex=60.0) == 1
     for i in (0, 1):
-        lib.sim_set_temp(i, 90)                                     # winding at the rest threshold at once
+        lib.sim_set_temp(i, 90)                                     # NTC over the rest threshold at once
     run(lib, 10, cmd=60.0, rest=25.0)
     assert lib.sim_state() == REST
     run(lib, 1000, cmd=60.0, rest=25.0)
