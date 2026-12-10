@@ -19,6 +19,127 @@ Written 2026-12-10 from about 5:10 AM PT by Jade (Craig's ask: one audit of ever
 - thumb CMC abduction / opposition: human CMC abduction 70 deg (AAOS); the opposition axis is a design, not in the sim
 - palm cupping (4th/5th metacarpal): human TBD
 
+## Scorecard at a glance (all sizes)
+
+| Movement | S | HD-S | M | HD-M | L | HD |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Slow walk speed, m/s (x bar) | 0.202 (0.42) | 0.215 (0.43) | 0.239 (0.46) | 0.191 (0.36) fell at stop | 0.229 (0.42) fell at stop | 0.161 (0.29) fell at stop |
+| 90 deg turn, s (x bar) | 0.619 (0.80) | 0.750 (0.93) | 0.747 (0.90) | 0.768 (0.89) | 0.750 (0.85) | 0.882 (1.00) fell |
+| Walk worst peak / stall | 1.27 | 1.37 | 1.64 | 1.65 | 1.45 | 1.44 |
+| Walk worst RMS / continuous | 1.67 | 1.87 | 2.19 | 2.74 | 3.29 | 2.94 |
+| Squat knee flexion held, deg (human 154) | 29.1 | 29.2 | 29.2 | 29.2 | 29.2 | 29.2 |
+| Single-leg stance hip roll RMS / cont | 2.72 | 3.30 | 3.39 | 4.20 | 4.30 | 4.64 |
+| Hip flexion ROM, deg (human 120) | 103 | 96 | 101 | 93 | 98 | 91 |
+| Reach with lean, m (x bar) | 0.075 (0.69) | 0.068 (0.58) | 0.079 (0.63) | 0.077 (0.58) | 0.090 (0.63) | 0.072 (0.50) |
+| Elbow torque x human-scaled | 0.64 | 0.53 | 0.51 | 0.41 | 0.40 | 0.37 |
+| Elbow own-forearm load x continuous | 0.99 | 1.46 | 1.43 | 2.03 | 1.98 | 2.36 |
+| Shoulder own-arm load (arm forward) x continuous | 0.76 | 1.16 | 1.13 | 1.66 | 1.60 | 1.96 |
+| Power grip, N (human-scaled) | 4.4-113.0 (65) | 4.4-113.0 (73) | 4.4-113.0 (71) | 4.4-113.0 (82) | 4.4-113.0 (79) | 4.4-113.0 (86) |
+| Look, horizontal field of regard x human | 0.54 | 0.54 | 0.54 | 0.54 | 0.54 | 0.54 |
+| Push recovery fwd / back / side, N.s | 2.4 / 1.5 / 5.2 | 2.7 / 1.7 / 6.4 | 2.7 / 1.8 / 6.6 | 3.2 / 2.3 / 8.3 | 3.1 / 2.3 / 8.1 | 3.5 / 2.5 / 8.9 |
+
+Elbow continuous = STS3215 rated 4 kg.cm = 0.392 N.m; shoulder continuous = 20 % of the MX-64AT stall (`sim/mujoco/servos.py` ESTIMATE).
+
+## Ranked body issues (all three parts)
+
+Ranked by how much human-like motion each one blocks. Type: controller, geometry, actuator, mass or sim gap. Picks for Craig
+are at the end; recommendations in [brackets]. Controller fixes go to the walking-controller job (heel lift), which owns
+`sim/mujoco/dcm_walk.py` and the `sim/mujoco/walk_*.py` scripts; nothing in the controller was changed here.
+
+1. **Walking is 0.29-0.46 of the slow-walk bar at every size (0.161-0.239 m/s against 0.483-0.550), and 0.24-0.38 of a
+   Froude-matched human comfortable walk.** Long steps fall: the back foot stays flat and the stance ankle runs into the
+   20 deg dorsiflexion stop (walking job, step dial at S: 7.5 cm holds, 8-13 cm fall). New in this audit: on main as of
+   24f047d (the forearm and torso masses now folded into the model), HD-M, L and HD lose foot support at the final stop at
+   mid mass (they completed 10 / 10 / 6 steps), and HD falls in the turn, where the committed walking run (before the mass
+   fold) held at mid mass. Type: **controller** (heel lift, retune for the current masses), then geometry (dorsiflexion stop).
+   The walking job's heel-lift round (DECISIONS, about 5:45 AM PT) found no gain at S: a single-support heel rise needs
+   about 5.07 N.m at the ankle against the STS3250's 4.90 N.m stall (estimate), so toe-off is ankle-torque-limited, not
+   just a control problem. Fix options: retune on the current models (controller, needed anyway for HD-M / L / HD);
+   more ankle pitch torque at the small sizes (the geared stage does not fit at S / HD-S / M); a deeper dorsiflexion stop;
+   or a lower Basic speed bar for now. [Retune now; then open ankle torque and dorsiflexion together as one design pick.]
+2. **Leg actuators run past their ratings in walking, turning and single-leg stance.** Worst peak / stall 1.27-1.65 in the
+   walk (hip pitch MX-64AT at S, ankle pitch STS3250 at HD-S / HD-M, AK45 knee at M / L / HD); worst RMS / continuous
+   1.67-3.29 (hip roll XM540 and hip pitch). Single-leg stance holds the 27 s window at every size but the stance hip roll
+   runs at 2.72-4.64 x its continuous rating, so it would overheat long before a human's 43 s. Type: **actuator**, partly
+   controller (the delivered torque includes the sim's implicit damping outside the clip, and the Dynamixel continuous
+   rating is an ESTIMATE of 20 % of stall). Fix options: torque-aware gains and damping in the controller and a measured
+   continuous rating (bench) before any hardware change; a bigger hip roll / hip pitch actuator class (major). [Controller and
+   bench rating first; bring the hip actuator class back to Craig only if the peaks stay above 1.0 after that.]
+3. **Squat depth is 29 deg of knee flexion at every size (human 154 heels down); sit-to-stand and step-up cannot be shown.**
+   The 40 deg hold falls with the stance ankle at the 20 deg dorsiflexion stop (foot flat, trunk upright, DCM stand mode).
+   A chair-height sit needs about 90 deg. Hip flexion is **not** the limiter here (the hip sat at 8-16 deg). Type:
+   **geometry** (dorsiflexion stop) plus **controller** (no heels-up or trunk-lean squat mode). Fix options: a heels-up /
+   trunk-lean squat in the controller; a deeper dorsiflexion stop; add a chair and step to the audit model. [Controller
+   heels-up squat plus a chair and step in the audit model first; dorsiflexion stays Craig's parked pick.]
+4. **Elbow is too weak for its own forearm.** The STS3215 needs 0.99-2.36 x its continuous rating just to hold the forearm
+   horizontal (24-57 % of stall), leaves 0.33-0.69 kg of payload at stall and about 0 continuous, and is 0.37-0.64 of the
+   human-scaled elbow torque. The shoulder holding the straight arm forward is 0.76-1.96 x its continuous rating (over 1 at
+   every size but S). The longer forearms made this worse. Type: **actuator** (and mass: forearm and hand). Fix options:
+   a stronger elbow actuator class; move forearm mass (wrist servos) toward the elbow; shorter forearms (geometry). [Stronger
+   elbow actuator class; the part pick goes to the fabricator.]
+5. **Functional reach with a lean is 0.50-0.69 of the bar.** Even the static bound with no tilt limit (0.104-0.115 m) is
+   under the 0.109-0.142 m bar: the support edge is only 55-71 mm ahead of the ankle, so the CoM cannot move far enough
+   forward. The arms themselves are long (arm-only reach 1.58-1.69 x a scaled human). Type: **geometry** (foot support),
+   not controller. The walking job's hip-lean check (about 5:45 AM PT) agrees: no size reaches its bar (limiters: CoM at the
+   foot front edge at S / HD-S / M; ankle stall and the 5.72 N.m hip pitch stall at HD-M / L / HD). That pick is already
+   with Craig from the walking job (set the bar to about 0.085-0.095 m, or a longer forefoot and arm), so it is not
+   repeated below.
+6. **Look radius is 0.54 of a human horizontally (171.5 deg against 320) and 0.58 vertically (129.8 against 225).** The
+   stand-in camera's 62.2 deg diagonal lens gives about 51.5 x 39.8 deg (derived, 4:3), the eyes do not carry the camera,
+   and head yaw is +-60 (AAOS 60; other tables 80) against a 65 deg hard stop. Type: **geometry / sensor spec**. Fix
+   options: a wide-angle camera spec (part pick for the fabricator); head yaw +-80 (needs the 65 deg hard stop and the cable
+   loop changed, major); cameras in the eyes. [Spec a wide-angle camera, at least about 120 deg horizontal.]
+7. **Hand: no key pinch, opposition unverified, no finger spread; tip pinch 0.42-0.56 of the scaled human; finger speed
+   0.46.** Power grip is 4.4-113 N at the firmware cap depending on wrap and sheath friction (scaled human 65-86 N), so it
+   is undetermined until bench B23. Craig decided on 2026-12-09 that hand speed and grip-force gaps are known limits, not
+   failures. Type: actuator / geometry, parked (articulation item 6). [No change now; bench B23 / B26 settle grip and pinch.]
+8. **Bend to the floor fails in the sim (the balance.py proxy falls at 10 deg).** Hip flexion soft limits are 91-103 deg
+   against 120, but the static bound holds a 67.5-77.5 deg trunk lean, so the first limiter is the controller (no
+   bend mode), then hip flexion. Type: **controller**, then geometry. [Add a bend mode to the controller; hip 120 deg stays
+   on the parked list.]
+9. **Push recovery is standing-only (no stepping).** Backward is the weakest at 1.5-2.5 N.s (a 0.117-0.150 m/s kick).
+   Human value TBD. Type: **controller** (no capture step when standing). [Add a stepping recovery to the controller.]
+10. **Missing degrees of freedom** (spine twist / bend, neck side bend, shoulder girdle, knee twist, finger spread, thumb
+    abduction): parked later-phase items, listed above. No action.
+
+What passes: quiet standing (0.05-0.12 of the sway bar), the 90 deg turn (0.80-0.93 of the time bar at S-L; HD 1.00 but
+fell at the end), arm swing to 36 deg p2p, every upper-body ROM row against AAOS (neck side bend is a missing DOF), hip
+extension / abduction / adduction / rotation, knee 135, ankle ROM, single-leg stance hold time, the knee's peak torque for
+sit-to-stand and stairs (analytic), arm-only and overhead reach.
+
+### Easy fixes applied (Jade's calls for Craig's review, logged in docs/DECISIONS.md)
+
+- `sim/mujoco/intermediate_tier.py` squat report printed "knee limit nan" when the first drop fell: `knee_limit_deg` is now
+  set up front (before: nan, after: 135 deg from the model). Re-ran the squat case at S: unchanged result, limit now prints.
+- No soft limit, head yaw or CAD change was made: head yaw +-80 needs the 65 deg hard stop moved (major), and nothing else
+  in Parts 1-3 was a soft-limit gap inside existing stops.
+
+### Picks for Craig (major, not applied)
+
+1. Walking speed, now that heel lift gave no gain at S: open the ankle design (more ankle pitch torque at S / HD-S / M
+   and dorsiflexion past 20 deg, as one pick), or accept a lower Basic speed bar for now. [Open the ankle design; the
+   controller retune on the current masses goes ahead either way.]
+2. Hip actuators: hold the actuator class until the controller is torque-aware and the continuous rating is measured on the
+   bench. [Hold for now.]
+3. Squat / sit-to-stand: try a heels-up, trunk-lean squat in the controller before reopening the 20 deg dorsiflexion stop.
+   [Controller first.]
+4. Elbow: upgrade the elbow to a stronger actuator class, since it cannot hold its own forearm at its continuous rating at
+   five of six sizes. [Upgrade; the part goes to the fabricator.]
+5. Reach: already pending from the walking job's hip-lean check (set the bar to about 0.085-0.095 m, or change the foot and
+   arm geometry). This audit agrees with that job's recommendation. [Set the bar to what the body reaches now.]
+6. Look radius: add a wide-angle camera requirement (at least about 120 deg horizontal) to the camera spec. [Yes.]
+7. Head yaw +-80: move the 65 deg hard stop and lengthen the camera / eye cable loop. [Not now; the wide-angle camera gets
+   more coverage for less change.]
+8. Deeper hip reliefs found by `sim/joint_stops.py --design` at HD-M (10 deg, 10.08 x 1.78 mm, against the stored 7.2 x
+   1.27) and L (45 deg, 13.44 x 13.44, against the stored 35 deg, 10.46 x 7.32). They could raise hip flexion at those two
+   sizes, but hip flexion is not what limits squat or bend-to-floor in this audit (the dorsiflexion stop and the controller
+   are), so the degrees gained were not quantified. [Hold until a bend mode exists and hip flexion becomes the limiter.]
+
+### For the fabricator
+
+- Elbow actuator part pick (if pick 4 is taken), wide-angle camera part pick (if pick 6 is taken), and the measured
+  continuous torque of the hip roll and hip pitch servos (bench).
+
 ## Part 1: upper body
 
 Shoulder, elbow, forearm, wrist, hand grip, pinch, finger ROM, arm strength and reach, neck and look radius. Code `sim/audit/upper_body.py` (MuJoCo statics on the `sim/mujoco/build_model.py` model plus analytic hand; the sim has no fingers, so the hand is analytic), results `sim/audit/upper_body_results.json`. ROM soft limits are from `docs/joint_stops_S.json` and the other five sizes. Every robot number is an ESTIMATE (no hardware).
@@ -389,5 +510,101 @@ Hip, knee and ankle ROM and torque, single-leg stance, squat depth, step-up and 
 
 ## Part 3: full body
 
-Running.
+Standing, walking, the 90 deg turn, bend to the floor, push recovery, arm swing and the combined reach with a lean. Code `sim/audit/full_body_sim.py`: the DCM walking controller on main as-is (`sim/mujoco/dcm_walk.py`, `sim/mujoco/dcm_walk_params.json`, nothing changed), stock STS3250 ankle at every size (the approved spec; the walking job's HD pick was the geared stage), mid mass, realistic sensing, seed 0. Results `sim/audit/full_body_results.json`. Torque columns: worst joint group peak / stall and RMS / continuous (continuous = the `sim/mujoco/servos.py` rating: 20 % of stall for Dynamixel, an ESTIMATE; AK45 2.5 N.m; STS rated). The delivered torque includes the sim's implicit damping term outside the clip, so a peak over 1.00 means the sim asked for more than the servo has. ZMP margin: measured CoP inside the support hull, 5th percentile. Reach with a lean: the walking job's committed run (`sim/mujoco/walking_controller_results.json`) and the static bound (`sim/mujoco/reach_bound.json`), not re-run.
+
+### Part 3, size S
+
+| Movement | Unit-1 | Human (scaled) | Unit | Ratio | Result | Peak / stall | RMS / cont | ZMP p5 mm | Limiter / note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| quiet standing 30 s (CoP mean velocity) | 0.193 | 4.233 | mm/s | 0.05 | PASS | ankle_pitch 0.16 | hip_pitch 0.47 | 18.8 | lower is better |
+| slow walk, 10 steps (speed) | 0.202 | 0.483 | m/s | 0.42 | FAIL | hip_pitch 1.27 | hip_pitch 1.67 | 0.5 | step 63.6 mm, t_ss 0.245 s; long steps fall (ankle at the 20 deg stop, back heel flat) |
+| walk vs human comfortable, Froude-matched by leg length | 0.202 | 0.586-0.684 | m/s | 0.34 | FAIL |  |  | TBD | 1.2-1.4 m/s x sqrt(leg 220 mm / 922 mm) |
+| 90 deg turn in place (duration) | 0.619 | 0.777 | s | 0.80 | PASS | hip_pitch 1.25 | hip_roll 1.35 | 0.6 | 2 steps, yaw 104 deg; lower is better |
+| bend to the floor (hip flexion held) | 0.000 | 120.000 | deg | 0.00 | FAIL |  |  | TBD | balance.py proxy fell at 10.0 deg (controller); static bound holds a 77.5 deg trunk lean; hip soft limit 103 deg |
+| push recovery forward (no step) | 2.400 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.188 m/s (+-0.0047); human value TBD (no source) |
+| push recovery backward (no step) | 1.500 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.117 m/s (+-0.0047); human value TBD (no source) |
+| push recovery sideways (no step) | 5.160 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.403 m/s (+-0.0047); human value TBD (no source) |
+| arm swing 16 deg p2p at 1.77 Hz | 16.364 | 16.000 | deg p2p | 1.02 | PASS | elbow 0.45 | hip_pitch 0.48 | TBD | peak 91 deg/s |
+| arm swing 36 deg p2p at 1.77 Hz | 32.672 | 36.000 | deg p2p | 0.91 | PASS | elbow 0.80 | elbow 0.76 | TBD | peak 135 deg/s |
+| functional reach with a lean (committed run) | 0.075 | 0.109 | m | 0.69 | FAIL |  |  | TBD | lean 42.5 deg; static bound 0.087 m (45 deg tilt) / 0.104 m (no tilt limit): geometry (support edge 55 mm ahead of the ankle) |
+
+### Part 3, size HD-S
+
+| Movement | Unit-1 | Human (scaled) | Unit | Ratio | Result | Peak / stall | RMS / cont | ZMP p5 mm | Limiter / note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| quiet standing 30 s (CoP mean velocity) | 0.255 | 4.391 | mm/s | 0.06 | PASS | knee 0.15 | hip_pitch 0.55 | 20.2 | lower is better |
+| slow walk, 10 steps (speed) | 0.215 | 0.501 | m/s | 0.43 | FAIL | ankle_pitch 1.37 | hip_roll 1.87 | 0.7 | step 67.2 mm, t_ss 0.242 s; long steps fall (ankle at the 20 deg stop, back heel flat) |
+| walk vs human comfortable, Froude-matched by leg length | 0.215 | 0.608-0.709 | m/s | 0.35 | FAIL |  |  | TBD | 1.2-1.4 m/s x sqrt(leg 236 mm / 922 mm) |
+| 90 deg turn in place (duration) | 0.750 | 0.806 | s | 0.93 | PASS | hip_pitch 1.21 | hip_roll 1.99 | 6.0 | 2 steps, yaw 96 deg; lower is better |
+| bend to the floor (hip flexion held) | 0.000 | 120.000 | deg | 0.00 | FAIL |  |  | TBD | balance.py proxy fell at 10.0 deg (controller); static bound holds a 75.0 deg trunk lean; hip soft limit 96 deg |
+| push recovery forward (no step) | 2.750 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.192 m/s (+-0.0047); human value TBD (no source) |
+| push recovery backward (no step) | 1.744 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.122 m/s (+-0.0047); human value TBD (no source) |
+| push recovery sideways (no step) | 6.371 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.445 m/s (+-0.0047); human value TBD (no source) |
+| arm swing 16 deg p2p at 1.71 Hz | 16.532 | 16.000 | deg p2p | 1.03 | PASS | elbow 0.54 | hip_pitch 0.55 | TBD | peak 89 deg/s |
+| arm swing 36 deg p2p at 1.71 Hz | 33.334 | 36.000 | deg p2p | 0.93 | PASS | elbow 1.02 | elbow 1.00 | TBD | peak 139 deg/s |
+| functional reach with a lean (committed run) | 0.068 | 0.118 | m | 0.58 | FAIL |  |  | TBD | lean 32.5 deg; static bound 0.087 m (45 deg tilt) / 0.104 m (no tilt limit): geometry (support edge 59 mm ahead of the ankle) |
+
+### Part 3, size M
+
+| Movement | Unit-1 | Human (scaled) | Unit | Ratio | Result | Peak / stall | RMS / cont | ZMP p5 mm | Limiter / note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| quiet standing 30 s (CoP mean velocity) | 0.368 | 4.538 | mm/s | 0.08 | PASS | hip_pitch 0.11 | hip_pitch 0.53 | 22.3 | lower is better |
+| slow walk, 10 steps (speed) | 0.239 | 0.517 | m/s | 0.46 | FAIL | knee 1.64 | hip_roll 2.19 | 0.4 | step 84.6 mm, t_ss 0.299 s; long steps fall (ankle at the 20 deg stop, back heel flat) |
+| walk vs human comfortable, Froude-matched by leg length | 0.239 | 0.629-0.733 | m/s | 0.38 | FAIL |  |  | TBD | 1.2-1.4 m/s x sqrt(leg 253 mm / 922 mm) |
+| 90 deg turn in place (duration) | 0.747 | 0.833 | s | 0.90 | PASS | ankle_roll 1.40 | hip_pitch 1.73 | 6.5 | 2 steps, yaw 89 deg; lower is better |
+| bend to the floor (hip flexion held) | 0.000 | 120.000 | deg | 0.00 | FAIL |  |  | TBD | balance.py proxy fell at 10.0 deg (controller); static bound holds a 75.0 deg trunk lean; hip soft limit 101 deg |
+| push recovery forward (no step) | 2.681 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.192 m/s (+-0.0047); human value TBD (no source) |
+| push recovery backward (no step) | 1.831 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.131 m/s (+-0.0047); human value TBD (no source) |
+| push recovery sideways (no step) | 6.605 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.473 m/s (+-0.0047); human value TBD (no source) |
+| arm swing 16 deg p2p at 1.65 Hz | 16.517 | 16.000 | deg p2p | 1.03 | PASS | elbow 0.53 | hip_pitch 0.53 | TBD | peak 86 deg/s |
+| arm swing 36 deg p2p at 1.65 Hz | 34.307 | 36.000 | deg p2p | 0.95 | PASS | elbow 0.98 | elbow 0.98 | TBD | peak 139 deg/s |
+| functional reach with a lean (committed run) | 0.079 | 0.126 | m | 0.63 | FAIL |  |  | TBD | lean 42.5 deg; static bound 0.094 m (45 deg tilt) / 0.113 m (no tilt limit): geometry (support edge 63 mm ahead of the ankle) |
+
+### Part 3, size HD-M
+
+| Movement | Unit-1 | Human (scaled) | Unit | Ratio | Result | Peak / stall | RMS / cont | ZMP p5 mm | Limiter / note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| quiet standing 30 s (CoP mean velocity) | 0.476 | 4.685 | mm/s | 0.10 | PASS | hip_pitch 0.11 | hip_pitch 0.54 | 25.1 | lower is better |
+| slow walk, 10 steps (speed) | 0.191 | 0.534 | m/s | 0.36 | FAIL (lost support at the stop) | ankle_pitch 1.65 | hip_roll 2.74 | 0.4 | step 85.5 mm, t_ss 0.3060155967564882 s; long steps fall (ankle at the 20 deg stop, back heel flat) |
+| walk vs human comfortable, Froude-matched by leg length | 0.191 | 0.649-0.757 | m/s | 0.29 | FAIL |  |  | TBD | 1.2-1.4 m/s x sqrt(leg 270 mm / 922 mm) |
+| 90 deg turn in place (duration) | 0.768 | 0.860 | s | 0.89 | PASS | hip_pitch 1.25 | hip_pitch 2.31 | 1.2 | 2 steps, yaw 99 deg; lower is better |
+| bend to the floor (hip flexion held) | 0.000 | 120.000 | deg | 0.00 | FAIL |  |  | TBD | balance.py proxy fell at 10.0 deg (controller); static bound holds a 70.0 deg trunk lean; hip soft limit 93 deg |
+| push recovery forward (no step) | 3.237 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.202 m/s (+-0.0047); human value TBD (no source) |
+| push recovery backward (no step) | 2.333 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.145 m/s (+-0.0047); human value TBD (no source) |
+| push recovery sideways (no step) | 8.280 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.516 m/s (+-0.0047); human value TBD (no source) |
+| arm swing 16 deg p2p at 1.60 Hz | 16.742 | 16.000 | deg p2p | 1.05 | PASS | elbow 0.60 | hip_pitch 0.54 | TBD | peak 84 deg/s |
+| arm swing 36 deg p2p at 1.60 Hz | 34.633 | 36.000 | deg p2p | 0.96 | PASS | elbow 1.20 | elbow 1.24 | TBD | peak 143 deg/s |
+| functional reach with a lean (committed run) | 0.077 | 0.134 | m | 0.58 | FAIL |  |  | TBD | lean 42.5 deg; static bound 0.088 m (45 deg tilt) / 0.107 m (no tilt limit): geometry (support edge 67 mm ahead of the ankle) |
+
+### Part 3, size L
+
+| Movement | Unit-1 | Human (scaled) | Unit | Ratio | Result | Peak / stall | RMS / cont | ZMP p5 mm | Limiter / note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| quiet standing 30 s (CoP mean velocity) | 0.574 | 4.828 | mm/s | 0.12 | PASS | hip_pitch 0.12 | hip_pitch 0.55 | 26.4 | lower is better |
+| slow walk, 10 steps (speed) | 0.229 | 0.550 | m/s | 0.42 | FAIL (lost support at the stop) | knee 1.45 | hip_roll 3.29 | 0.7 | step 72.6 mm, t_ss 0.229 s; long steps fall (ankle at the 20 deg stop, back heel flat) |
+| walk vs human comfortable, Froude-matched by leg length | 0.229 | 0.668-0.780 | m/s | 0.34 | FAIL |  |  | TBD | 1.2-1.4 m/s x sqrt(leg 286 mm / 922 mm) |
+| 90 deg turn in place (duration) | 0.750 | 0.886 | s | 0.85 | PASS | ankle_roll 1.41 | hip_pitch 2.81 | 2.2 | 2 steps, yaw 102 deg; lower is better |
+| bend to the floor (hip flexion held) | 0.000 | 120.000 | deg | 0.00 | FAIL |  |  | TBD | balance.py proxy fell at 10.0 deg (controller); static bound holds a 75.0 deg trunk lean; hip soft limit 98 deg |
+| push recovery forward (no step) | 3.124 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.202 m/s (+-0.0047); human value TBD (no source) |
+| push recovery backward (no step) | 2.252 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.145 m/s (+-0.0047); human value TBD (no source) |
+| push recovery sideways (no step) | 8.064 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.520 m/s (+-0.0047); human value TBD (no source) |
+| arm swing 16 deg p2p at 1.55 Hz | 16.719 | 16.000 | deg p2p | 1.04 | PASS | elbow 0.58 | hip_pitch 0.55 | TBD | peak 81 deg/s |
+| arm swing 36 deg p2p at 1.55 Hz | 35.556 | 36.000 | deg p2p | 0.99 | PASS | elbow 1.17 | elbow 1.25 | TBD | peak 143 deg/s |
+| functional reach with a lean (committed run) | 0.090 | 0.142 | m | 0.63 | FAIL |  |  | TBD | lean 42.5 deg; static bound 0.094 m (45 deg tilt) / 0.115 m (no tilt limit): geometry (support edge 71 mm ahead of the ankle) |
+
+### Part 3, size HD
+
+| Movement | Unit-1 | Human (scaled) | Unit | Ratio | Result | Peak / stall | RMS / cont | ZMP p5 mm | Limiter / note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| quiet standing 30 s (CoP mean velocity) | 0.563 | 4.828 | mm/s | 0.12 | PASS | hip_pitch 0.12 | hip_pitch 0.55 | 27.1 | lower is better |
+| slow walk, 10 steps (speed) | 0.161 | 0.550 | m/s | 0.29 | FAIL (lost support at the stop) | knee 1.44 | hip_pitch 2.94 | 2.0 | step 69.2 mm, t_ss 0.192 s; long steps fall (ankle at the 20 deg stop, back heel flat) |
+| walk vs human comfortable, Froude-matched by leg length | 0.161 | 0.668-0.780 | m/s | 0.24 | FAIL |  |  | TBD | 1.2-1.4 m/s x sqrt(leg 286 mm / 922 mm) |
+| 90 deg turn in place (duration) | 0.882 | 0.886 | s | 1.00 | FAIL (fell) | ankle_pitch 1.21 | hip_pitch 2.83 | 2.4 | 2 steps, yaw 100 deg; lower is better |
+| bend to the floor (hip flexion held) | 0.000 | 120.000 | deg | 0.00 | FAIL |  |  | TBD | balance.py proxy fell at 10.0 deg (controller); static bound holds a 67.5 deg trunk lean; hip soft limit 91 deg |
+| push recovery forward (no step) | 3.459 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.206 m/s (+-0.0047); human value TBD (no source) |
+| push recovery backward (no step) | 2.516 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.150 m/s (+-0.0047); human value TBD (no source) |
+| push recovery sideways (no step) | 8.883 | TBD | N.s | TBD | info |  |  | TBD | pelvis kick 0.530 m/s (+-0.0047); human value TBD (no source) |
+| arm swing 16 deg p2p at 1.55 Hz | 16.866 | 16.000 | deg p2p | 1.05 | PASS | elbow 0.64 | hip_pitch 0.55 | TBD | peak 82 deg/s |
+| arm swing 36 deg p2p at 1.55 Hz | 35.156 | 36.000 | deg p2p | 0.98 | PASS | elbow 1.29 | elbow 1.39 | TBD | peak 144 deg/s |
+| functional reach with a lean (committed run) | 0.072 | 0.142 | m | 0.50 | FAIL |  |  | TBD | lean 37.5 deg; static bound 0.089 m (45 deg tilt) / 0.107 m (no tilt limit): geometry (support edge 71 mm ahead of the ankle) |
 
