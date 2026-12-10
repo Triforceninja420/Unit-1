@@ -94,7 +94,7 @@ module column_seg(i) {
 
 module head() {
     difference() {
-        // lead-in: the front face is chamfered so the back of the torso centres on it
+        // lead-in: the front face is chamfered so the back of the torso centers on it
         hull() {
             translate([-head_w/2, col_y - head_d, contact_z - head_h/2]) cube([head_w, 1, head_h]);
             translate([-head_w/2, col_y, contact_z - head_h/2]) cube([head_w, 1, head_h]);   // 1 mm into the column, glued

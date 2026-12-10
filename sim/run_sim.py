@@ -39,7 +39,7 @@ def report():
     w("## 1. Knee (MX-64AT): straighter stance, passive spring assist, continuous thermal duty\n")
     spring = S.knee_spring(S.drum_radius_mm("S"))
     w(f"**Passive spring assist (design element, Craig-approved t331u; `cad/knee_assist.scad`):** extension spring in series with a cord over a drum of radius "
-      f"{spring['r']:.1f} mm on the knee pin (constant moment arm; no over-centre). Sized to carry {100 * S.ASSIST_FRACTION:.0f} % of the continuous rating at the stance flexion: "
+      f"{spring['r']:.1f} mm on the knee pin (constant moment arm; no over-center). Sized to carry {100 * S.ASSIST_FRACTION:.0f} % of the continuous rating at the stance flexion: "
       f"{spring['assist']:.2f} kg·cm = {spring['f_stance']:.1f} N at the cord; assumed spring rate {spring['k']} N/mm, preload {spring['f0']:.1f} N at a straight knee; "
       f"torque {spring['t0']:.2f} kg·cm at 0°, {spring['t135']:.2f} kg·cm at 135° ({spring['f_135']:.1f} N, spring stretch {spring['stretch_135']:.1f} mm). "
       "It also loads the servo in flexed holds by that amount (flagged for review).\n")
@@ -138,7 +138,7 @@ def report():
     w("- Criterion: lost motion ≤ 10 % of the smallest finger line travel (DIP). **Elbow and the whole torso-to-palm path FAIL uncompensated**; wrist and ankle PASS.")
     w(f"- **Firmware compensation (Craig-approved t331u; `firmware/NOTES.md`):** the sheath gap is {gap:.1f} mm (1.0 mm ID over a 0.8 mm line), so each radian of sheath bend moves the line "
       f"{gap:.1f} mm relative to the sheath. The spool command adds {gap * math.pi / 180:.5f} mm per degree of elbow angle (0.524 mm at 150°); for the whole path, the same term on shoulder pitch + elbow + wrist (1.431 mm at 410°). "
-      f"Residual from the 4096-count elbow encoder resolution: {gap * math.radians(360 / 4096):.5f} mm. Not modelled: sheath friction and hysteresis (flagged).\n")
+      f"Residual from the 4096-count elbow encoder resolution: {gap * math.radians(360 / 4096):.5f} mm. Not modeled: sheath friction and hysteresis (flagged).\n")
     w("## 6. Summary (base size)\n")
     w("| Check | Result |")
     w("| :--- | :--- |")
@@ -157,7 +157,7 @@ def report():
 
 
 def variant_section(w):
-    w("## 7. Size variants S / M / L / Heavy-Duty (Phase 5, re-run with the knee fix)\n")
+    w("## 7. Size variants S / M / L / HD (Phase 5, re-run with the knee fix)\n")
     w("Same models as sections 1–3, run per variant with its link length (110 mm × s), its skin-on mass with the paired skin class "
       "(`sim/variants.py`, `SCALE.md` Size variants), leg mass scaled by s³ and the shank mass held at the base value (conservative for the knee). "
       "**Stance (Craig-approved t331u):** the knee flexion is the lower of 30° and the two-leg continuous-hold limit at the high mass (floored to 0.5°), "
@@ -201,7 +201,7 @@ def variant_section(w):
       + ", ".join(f"{r['name']} {r['hi']['knee1']['stall_margin']:.2f}×" for r in res)
       + "; without the spring " + ", ".join(f"{r['name']} {r['hi']['knee1_nospring_stall']:.2f}×" for r in res) + ".")
     w("- **MX-106T contingency (Craig t331u): " + ("TRIGGERED for " + ", ".join(need106) if need106 else "not triggered") + ".** "
-      f"The stance fix alone already clears 1.5× at M, L and Heavy-Duty. For reference the MX-106T (8.4 N·m = {S.MX106['stall']:.1f} kg·cm at 12 V, "
+      f"The stance fix alone already clears 1.5× at M, L and HD. For reference the MX-106T (8.4 N·m = {S.MX106['stall']:.1f} kg·cm at 12 V, "
       f"{S.MX106['dims'][0]} × {S.MX106['dims'][1]} × {S.MX106['dims'][2]} mm, {S.MX106['mass_g']} g, ${S.MX106['price']:.2f} vs ${S.MX106['mx64_price']:.2f}; figures supplied by Craig) "
       "would give " + ", ".join(f"{r['name']} {r['hi']['mx106_margin']:.2f}×" for r in res) + " one-leg stall margin. The MX-64AT stays in all four; no gear reduction or second MX-64.")
     w("- **Knee continuous stand: PASS in all four** (two-leg hold vs continuous, high–low mass: " + ", ".join(f"{r['name']} {r['hi']['knee2']['cont_margin']:.2f}–{r['lo']['knee2']['cont_margin']:.2f}×" for r in res)

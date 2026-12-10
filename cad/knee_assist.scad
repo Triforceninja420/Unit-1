@@ -2,7 +2,7 @@
 // An extension spring in series with a cord wraps a drum concentric with the knee pin. The drum is fixed to
 // the tibia tongue (tibia not drawn yet, attachment screws TBD); the cord runs up the front of the femur to the
 // spring, which sits in a printed anchor on the femur's front face. Constant moment arm = drum radius, so the
-// assist torque is r x (F0 + k r theta): no over-centre. Spring part TBD (rate assumed 0.2 N/mm).
+// assist torque is r x (F0 + k r theta): no over-center. Spring part TBD (rate assumed 0.2 N/mm).
 //
 // openscad -D 'variant="M"' -D 'part="drum"' -o drum_M.stl knee_assist.scad
 // part: "drum", "anchor", "assembly" (render check)

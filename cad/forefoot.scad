@@ -57,7 +57,7 @@ assert(abs(forefoot_w - (big_toe_w + 4*lesser_toe_w + 6*forefoot_arm + 10*part_c
 assert(toe_d*tendon_row - tendon_dia/2 - (pin_od + pin_fit_fix)/2 >= part_clearance, "pin bore too close to line channel");
 assert(rows_in[0] - sheath_seat_dia/2 >= part_clearance && toe_d - rows_in[1] - sheath_seat_dia/2 >= part_clearance, "sheath seat too close to a face");
 assert(toe_d/2 - rows_in[0] - sheath_seat_dia/2 - wire_tunnel_dia/2 >= part_clearance, "sheath seat too close to wire tunnel");
-assert(toe_ws[1] + 2*part_clearance + forefoot_arm - sheath_seat_dia >= part_clearance, "sheath seats of neighbouring toes too close");
+assert(toe_ws[1] + 2*part_clearance + forefoot_arm - sheath_seat_dia >= part_clearance, "sheath seats of neighboring toes too close");
 assert(wire_tunnel_dia >= 1.35 && pin_id >= 1.35 && pin_xhole_dia >= 1.35, "wire bundle (4 x 0.559 mm) does not fit");
 
 module seg_body(w, d, y0, y1, r) {

@@ -8,7 +8,7 @@ Assumptions: CoM held within 10 mm of the ankle and hip axes by the PD trim; hip
 
 ## 1. Knee (MX-64AT): straighter stance, passive spring assist, continuous thermal duty
 
-**Passive spring assist (design element, Craig-approved t331u; `cad/knee_assist.scad`):** extension spring in series with a cord over a drum of radius 8.8 mm on the knee pin (constant moment arm; no over-centre). Sized to carry 25 % of the continuous rating at the stance flexion: 3.06 kg·cm = 34.1 N at the cord; assumed spring rate 0.2 N/mm, preload 33.2 N at a straight knee; torque 2.98 kg·cm at 0°, 3.35 kg·cm at 135° (37.3 N, spring stretch 20.7 mm). It also loads the servo in flexed holds by that amount (flagged for review).
+**Passive spring assist (design element, Craig-approved t331u; `cad/knee_assist.scad`):** extension spring in series with a cord over a drum of radius 8.8 mm on the knee pin (constant moment arm; no over-center). Sized to carry 25 % of the continuous rating at the stance flexion: 3.06 kg·cm = 34.1 N at the cord; assumed spring rate 0.2 N/mm, preload 33.2 N at a straight knee; torque 2.98 kg·cm at 0°, 3.35 kg·cm at 135° (37.3 N, spring stretch 20.7 mm). It also loads the servo in flexed holds by that amount (flagged for review).
 
 | Total mass | Stance | Flexion | Free-body torque (kg·cm) | Spring assist | Servo torque (kg·cm) | Margin vs stall 61.2 | vs continuous 12.2 | Allowed hold duty | Hold current | XL430 vs stall (no spring) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -132,7 +132,7 @@ Take-up spring check: carrier stroke 16 mm, assumed spring rate 0.1 N/mm, preloa
 | Torso to palm, total bend (shoulder pitch 180, elbow 150, wrist 80) | 410 | 1.431 | — | 0.377 | FAIL |
 
 - Criterion: lost motion ≤ 10 % of the smallest finger line travel (DIP). **Elbow and the whole torso-to-palm path FAIL uncompensated**; wrist and ankle PASS.
-- **Firmware compensation (Craig-approved t331u; `firmware/NOTES.md`):** the sheath gap is 0.2 mm (1.0 mm ID over a 0.8 mm line), so each radian of sheath bend moves the line 0.2 mm relative to the sheath. The spool command adds 0.00349 mm per degree of elbow angle (0.524 mm at 150°); for the whole path, the same term on shoulder pitch + elbow + wrist (1.431 mm at 410°). Residual from the 4096-count elbow encoder resolution: 0.00031 mm. Not modelled: sheath friction and hysteresis (flagged).
+- **Firmware compensation (Craig-approved t331u; `firmware/NOTES.md`):** the sheath gap is 0.2 mm (1.0 mm ID over a 0.8 mm line), so each radian of sheath bend moves the line 0.2 mm relative to the sheath. The spool command adds 0.00349 mm per degree of elbow angle (0.524 mm at 150°); for the whole path, the same term on shoulder pitch + elbow + wrist (1.431 mm at 410°). Residual from the 4096-count elbow encoder resolution: 0.00031 mm. Not modeled: sheath friction and hysteresis (flagged).
 
 ## 6. Summary (base size)
 
@@ -148,7 +148,7 @@ Take-up spring check: carrier stroke 16 mm, assumed spring rate 0.1 N/mm, preloa
 | Tendon closed loops as drawn | FAIL (8 of 8); PASS with the take-up spring (8 of 8) |
 | Elbow sheath lost motion | FAIL uncompensated; firmware compensation specified, residual from encoder resolution only |
 
-## 7. Size variants S / M / L / Heavy-Duty (Phase 5, re-run with the knee fix)
+## 7. Size variants S / M / L / HD (Phase 5, re-run with the knee fix)
 
 Same models as sections 1–3, run per variant with its link length (110 mm × s), its skin-on mass with the paired skin class (`sim/variants.py`, `SCALE.md` Size variants), leg mass scaled by s³ and the shank mass held at the base value (conservative for the knee). **Stance (Craig-approved t331u):** the knee flexion is the lower of 30° and the two-leg continuous-hold limit at the high mass (floored to 0.5°), with a passive spring assist of 25 % of the continuous rating at that flexion (drum radius 0.4 × bar depth). Knee pin: 3 × body weight (high mass) on one pin, span = clevis slot + one arm, stress at the 2.4 mm cross-hole against 234 MPa yield.
 
@@ -180,7 +180,7 @@ Same models as sections 1–3, run per variant with its link length (110 mm × s
 Criteria as in sections 1–2: stall margin ≥ 1.5×, continuous ≥ 1× for an unlimited hold, PCM ≥ 30 min, pin margin > 1 at the 3 × load.
 
 - **Knee, one leg, within stall (≥ 1.5×): PASS in all four** at the high mass with the stance fix and spring: S 2.92×, M 2.85×, L 2.86×, HD 2.85×; without the spring S 2.54×, M 2.50×, L 2.51×, HD 2.50×.
-- **MX-106T contingency (Craig t331u): not triggered.** The stance fix alone already clears 1.5× at M, L and Heavy-Duty. For reference the MX-106T (8.4 N·m = 85.7 kg·cm at 12 V, 40.2 × 65.1 × 46.0 mm, 153 g, $589.90 vs $369.90; figures supplied by Craig) would give S 4.08×, M 3.99×, L 4.01×, HD 3.99× one-leg stall margin. The MX-64AT stays in all four; no gear reduction or second MX-64.
+- **MX-106T contingency (Craig t331u): not triggered.** The stance fix alone already clears 1.5× at M, L and HD. For reference the MX-106T (8.4 N·m = 85.7 kg·cm at 12 V, 40.2 × 65.1 × 46.0 mm, 153 g, $589.90 vs $369.90; figures supplied by Craig) would give S 4.08×, M 3.99×, L 4.01×, HD 3.99× one-leg stall margin. The MX-64AT stays in all four; no gear reduction or second MX-64.
 - **Knee continuous stand: PASS in all four** (two-leg hold vs continuous, high–low mass: S 1.40–1.80×, M 1.36–1.75×, L 1.37–1.76×, HD 1.36–1.75×). The flexion that would be needed without the spring: S 31.1°, M 24.3°, L 19.3°, HD 17.2°.
 - **Hip roll, one leg:** within stall but under 1.5× for M 1.42×, L 1.23×, HD 1.06× at the high mass — flagged; short-duty single-leg holds (Craig-approved).
 - **Ankle C018, one leg:** below its continuous rating at the high mass for L 0.96×, HD 0.86× — flagged (Craig-approved short-duty holds).

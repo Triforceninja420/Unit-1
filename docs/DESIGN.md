@@ -7,10 +7,10 @@ Date: 2026-09-15 (updated 2026-12-09: extremities, toe drive, rails, aesthetic w
 ## 1. Core architecture
 
 - Heterogeneous modules: Frame / Plates / Voice (optional)
-- Servo rails: two (Craig-decided, t319u): 12 V class (DYNAMIXEL MX-64 and XL430 on hips, shoulders and knees; ST-3215-C018 ankles, worst case ≤ 12.0 V) and regulated 6.0 V (STS3032 extremities and head, STS3215 elbows), from a 4S or larger LiPo. Each fused, all cut by the hardware E-stop. Logic 5 V / 3.3 V. Never mains in the pelvis
+- Servo rails: two (Craig-decided, t319u): 12 V class (Dynamixel MX-64 and XL430 on hips, shoulders and knees; ST-3215-C018 ankles, worst case ≤ 12.0 V) and regulated 6.0 V (STS3032 extremities and head, STS3215 elbows), from a 4S or larger LiPo. Each fused, all cut by the hardware E-stop. Logic 5 V / 3.3 V. Never mains in the pelvis
 - 4-state machine: Idle → Stand → Shuffle → Halt (+ Fault)
 - Safe-reserve: if pack voltage sags, gait freezes in a squat/lock, voice can stay
-- E-stop cuts servo enable. Hardware, not an app button
+- E-stop is a hardware kill switch on the battery main feed: it cuts all power, including servo enable. Not an app button (`SYSTEMS_SPEC.md` section 8)
 - Bare exposed-frame endoskeleton look. Original geometry. Style reference only: no film-accurate replica, no official marks, not a licensed costume
 - Articulated toes and fingers required on the bare frame for full range and rubber-doll / Terminator-style skinning
 - Extremity lock (2026-12-09): 5 toes per foot (big toe + 4), one pivot and one actuator each; thumb + 4 fingers per hand, fingers MCP/PIP/DIP, thumb CMC/MCP/IP, one actuator per joint. Frame DoF 12 → 52. Toes tendon-driven from the shin; extremity servo STS3032. Budget in `SCALE.md`

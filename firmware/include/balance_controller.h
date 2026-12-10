@@ -1,3 +1,4 @@
+// Balance controller interface: IMU init, orientation update, PD trim offsets.
 #pragma once
 #include <stdint.h>
 

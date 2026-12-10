@@ -1,4 +1,4 @@
-// Unit-1: ROBOTIS DYNAMIXEL servo envelopes and pocket helpers (library, no top-level geometry).
+// Unit-1: ROBOTIS Dynamixel servo envelopes and pocket helpers (library, no top-level geometry).
 // Units: mm. Used by hip_block.scad and shoulder_block.scad. femur_knee.scad repeats the
 // MX-64 numbers (the CI check needs its parameters in that file); test/test_cad_consistency.py
 // keeps the copies equal.
@@ -10,7 +10,7 @@
 //  MX-64AT/AR (TTL / RS-485)  emanual.robotis.com/docs/en/dxl/mx/mx-64/
 //    40.2 x 61.1 x 41 mm, 135 g (MX-64T/R 126 g), stall torque 6.0 N.m at 12 V / 4.1 A
 //    (5.5 N.m at 11.1 V / 3.9 A; 7.3 N.m at 14.8 V / 5.2 A), input 10.0-14.8 V (recommended 12.0 V),
-//    Molex 50-37-5033 (TTL) connector, standby 100 mA, aluminium front housing on the AT/AR.
+//    Molex 50-37-5033 (TTL) connector, standby 100 mA, aluminum front housing on the AT/AR.
 // The e-Manual stall torque is a momentary maximum, not a continuous rating; ROBOTIS says real
 // performance is closer to the performance graph than to the stall figure.
 //
@@ -31,7 +31,7 @@ xl430_mass_g = 57.2;
 mx64_w  = 40.2;
 mx64_h  = 61.1;
 mx64_d  = 41.0;
-mx64_mass_g = 135;   // MX-64AT (aluminium front housing); MX-64T is 126 g
+mx64_mass_g = 135;   // MX-64AT (aluminum front housing); MX-64T is 126 g
 
 xl430_bottom_pattern = [16, 12];     // M2.5, <= 4.0 mm deep
 xl430_side_pair      = 12;           // M2.5 pair spacing on each side face

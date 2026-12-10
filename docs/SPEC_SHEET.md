@@ -2,16 +2,19 @@
 
 Design values and estimates from the repo; nothing measured yet. Status tags: **Craig-decided**, **Craig-approved** (t327u or t331u), **TBD** (part or value not selected). Weak spots: `POLISH_NOTES.md`.
 
+**Related documents:** `README.md` (overview and quick links) · `BUILDERS_GUIDE.md` (order of work and bring-up gates) · `FAB_GUIDE.md` (print and assembly) · `BOM.md` (parts and prices) · `SYSTEMS_SPEC.md` (power, battery, brain, thermals, skin, dock) · `SCALE.md` (sizes and servos) · `SIM_RESULTS.md` · `pinout.md` (pins and servo IDs) · `DECISIONS.md` and `LOCKS.md` (what is decided).
+
+
 | Item | Value | Status / source |
 | :--- | :--- | :--- |
 | Class | 450–600 mm articulated biped endoskeleton, skin-on operating condition | Craig-decided (t319u) |
-| Variants | S 449 mm / M 516 mm / L 584 mm / Heavy-Duty 584 mm (scale 1.00 / 1.15 / 1.30 / 1.30, walls × 1.5) | Craig-approved (t331u); `SCALE.md` |
+| Variants | S 449 mm / M 516 mm / L 584 mm / HD (Heavy-Duty) 584 mm (scale 1.00 / 1.15 / 1.30 / 1.30, walls × 1.5) | Craig-approved (t331u); `SCALE.md` |
 | Mass limit | ≤ 15 kg | Craig-decided (t320u) |
 | Skin-on mass (est.) | base budget 7.25–8.95 kg; S 7.25–8.60, M 7.97–9.48, L 8.81–10.51, HD 9.84–11.75 kg | `SYSTEMS_SPEC.md` 12, `SCALE.md` |
 | Frame DoF | 66 (67 with V1.1 head yaw) + 4 face servos | locked |
 | Servos | 71: 10 MX-64AT + 4 XL430 (12 V), 4 ST-3215-C018 ankles (12 V), 3 STS3215 (6 V), 50 STS3032 (6 V) | tiers Craig-approved (t327u); neck tilt and face servos Craig-approved (t331u) |
 | Dynamixel cost | $3,794.60 (ROBOTIS web shop snapshot) | Craig-approved (t327u) |
-| Bill of materials (floor estimate, 2026-12-09; excludes shipping, tax, tools, molds, printers) | S $8,215.96 / M $8,304.54 / L $8,404.92 / HD $8,506.79 (pro-rata subtotal); stand-ins and TBD rows labelled | `BOM.md` (generated), `BUILDERS_GUIDE.md` |
+| Bill of materials (floor estimate, 2026-12-09; excludes shipping, tax, tools, molds, printers) | S $8,198.96 / M $8,287.54 / L $8,387.92 / HD $8,489.79 (pro-rata subtotal); stand-ins and TBD rows labeled | `BOM.md` (generated), `BUILDERS_GUIDE.md` |
 | Power | 4S1P 5.0 Ah LiPo, 72 Wh; 12 V servo rail at 11.5 V (4 branches, worst case 11.96 V ≤ 12.0 V), 6 V rail (5 branches), 12.0 V SBC branch (Jetson dev-kit jack 9–20 V, 4.2 A max); one converter per branch, none paralleled; every fuse a standard rating ≤ 20 A, stall-sum bounds 57.4 A (12 V), 67.5 A (6 V) | rail split Craig-approved (t327u); branch converters, fuses and SBC supply Craig-approved (voice call 2026-12-09); parts STAND-IN, not selected |
 | E-stop | physical kill switch on the battery main feed, independent of firmware and all three data lines | Craig's spec item 8; implementation Craig-approved (t331u) |
 | Controllers | ESP32-S3 motion controller, 100 Hz, three UARTs (Feetech bus, Dynamixel MX(2.0), third line); Jetson-class SBC for inference, LOCAL / TRAVEL profiles (LOCAL at power-up) | UARTs Craig-approved; SBC part TBD |

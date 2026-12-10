@@ -1,11 +1,11 @@
 """Unit-1 mass budget (base size), the single source for the sim. Mirrors docs/SYSTEMS_SPEC.md section 12.
 
-All values in grams, (low, high). Estimates, not measurements; guess lines are labelled in the doc.
+All values in grams, (low, high). Estimates, not measurements; guess lines are labeled in the doc.
 """
 import math
 
 RESIN = 1.20          # g/cm3, Formlabs Tough 2000 (docs/SCALE.md)
-AL = 2.70             # g/cm3, aluminium, handbook value
+AL = 2.70             # g/cm3, aluminum, handbook value
 STEEL = 7.85          # g/cm3, handbook value
 
 # (name, count, mass g, stall current A, rail V, stall torque kg*cm, continuous torque kg*cm)
@@ -45,7 +45,7 @@ def lines():
         ("Undrawn structure (guess)", 123, 318), ("Torso servo pack (guess)", 100, 200), ("Bowden sheaths", 103, 103),
         ("Tendon lines, pins, fasteners (guess)", 60, 110), ("ESP32-S3, IMU, signal wiring (guess)", 120, 220),
         ("Harness copper (+ insulation, high)", HARNESS_CU_G, HARNESS_CU_G * 1.34),
-        ("Converters, fuses, kill switch, BMS (guess)", 300, 600), ("Aluminium heat spreaders", SPREADERS_G, SPREADERS_G),
+        ("Converters, fuses, kill switch, BMS (guess)", 300, 600), ("Aluminum heat spreaders", SPREADERS_G, SPREADERS_G),
         ("SBC module", 28, 28), ("PCM brick (429 g, Craig-approved; sim: >= 376 g for 30 min)", 429, 429), ("Battery cells", 327, 480), ("Skin", SKIN_G[0], SKIN_G[1]),
         ("Skin snap magnets and discs", SNAP_G, SNAP_G), ("Knee assist springs, cords, drums x2 (guess)", 15, 40),
         ("Tendon take-up carriers and springs x40 (guess)", 40, 90), ("Speakers, eye parts, IR, fan, dock contacts (guess)", 50, 150),

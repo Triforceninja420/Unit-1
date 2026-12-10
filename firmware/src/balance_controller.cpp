@@ -1,3 +1,5 @@
+// IMU read-out and PD stabilization trim. The IMU is an MPU-6050-class part at I2C
+// address 0x68 (registers 0x6B power management, 0x1B gyro config, 0x1C accel config).
 #include "balance_controller.h"
 #include "config.h"
 #include <Arduino.h>

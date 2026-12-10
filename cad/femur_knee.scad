@@ -1,5 +1,8 @@
 // Unit-1 Bipedal Endoskeleton: Femur & Knee Clevis Segment
-// Units: mm
+// Units: mm. The bone bar holds the MX-64AT knee servo pocket and ends in the knee clevis.
+// Size variants (S / M / L / HD) are set from unit1_master.scad, which includes this file.
+// The six parameters below that CI checks are bone_length, bone_width, bone_depth,
+// outer_radius, servo_pocket_w and pivot_pin_dia: keep their names and one-per-line form.
 
 $fn = 48;
 
@@ -9,10 +12,10 @@ bone_width      = 48.0;  // was 31.0 for the STS3215 pocket; the MX-64 pocket is
 bone_depth      = 22.0;
 outer_radius    = 6.0;   // Radiused corners prevent cutting or pinching skin
 
-// Servo pocket sized to the ROBOTIS DYNAMIXEL MX-64AT, 40.2 x 61.1 x 41 mm (W x H x D), 135 g
+// Servo pocket sized to the ROBOTIS Dynamixel MX-64AT, 40.2 x 61.1 x 41 mm (W x H x D), 135 g
 // (ROBOTIS e-Manual, emanual.robotis.com/docs/en/dxl/mx/mx-64/, fetched 2026-12-09), plus
 // servo_clearance per side (0.5 mm = Formlabs minimum clearance between parts). The knee servo
-// is a DYNAMIXEL by Craig's decision (t322u); the sim (Phase 3) still verifies its torque.
+// is a Dynamixel by Craig's decision (t322u); the sim (Phase 3) still verifies its torque.
 // Replaces the Feetech STS3215 pocket (45.2 x 24.7 x 35 mm). Body W goes across the bone (X),
 // body H along the bone (Y); the servo stands proud of the bone (pocket 18 mm deep, body 41 mm),
 // as the STS3215 did. The output axis and linkage to the knee are not drawn.
@@ -89,7 +92,7 @@ module femur_segment() {
             rotate([0, 90, 0])
             cylinder(r=pin_bore_fix/2, h=clevis_w + 2);
 
-        // Recess for the serial servo (DYNAMIXEL MX-64)
+        // Recess for the serial servo (Dynamixel MX-64)
         translate([(bone_width - servo_pocket_w)/2, 15, bone_depth - servo_pocket_d])
             cube([servo_pocket_w, servo_pocket_l, servo_pocket_d + 1]);
     }

@@ -1,49 +1,70 @@
 # pinout.md — Unit-1 hardware pin mapping and power specs
 
-Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**.
-Classic ESP32 DevKit pin numbers are the alt column only.
-
 ## Power
 
-- **Two servo rails (Craig-decided, t319u), both downstream of the hardware kill switch on the battery main feed (cuts all power, independent of firmware and all three controller lines; `docs/SYSTEMS_SPEC.md` section 8), common ground:** V_SERVO6 +6.0 V regulated (STS3032 extremities and head; STS3215 elbows, spec 6–7.4 V) and V_SERVO12 12 V class, worst case ≤ 12.0 V (DYNAMIXEL MX-64 and XL430 on hips, shoulders, knees; ST-3215-C018 ankles). Each rail has an inline fuse + TVS; sizes are in `docs/SYSTEMS_SPEC.md`. The Dynamixel TTL data line is a third controller line (data only). See `docs/SCALE.md`.
-- **V_LOGIC (+3.3 V DC):** MCU, IMU, transceiver logic. Separate buck, >= 1 A.
+- **Two servo rails (Craig-decided, t319u), both downstream of the hardware kill switch on the battery main feed (cuts all power, independent of firmware and all three controller lines; `docs/SYSTEMS_SPEC.md` section 8), common ground:** V_SERVO6 +6.0 V regulated (STS3032 extremities and head; STS3215 elbows, spec 6–7.4 V) and V_SERVO12 11.5 V nominal, worst case ≤ 12.0 V (Dynamixel MX-64 and XL430 on hips, shoulders, knees; ST-3215-C018 ankles). Each rail is split into converter branches, each with an input fuse and an output fuse, and the 12 V branches have an overvoltage cut-off; branch table in `docs/SYSTEMS_SPEC.md` section 11. The Dynamixel TTL data line is a third controller line (data only).
+- **Logic:** a 5 V converter (`docs/SYSTEMS_SPEC.md` section 11) feeds the ESP32-S3 DevKitC-1 5 V pin; the board's own regulator provides the 3.3 V for the IMU and the bus buffers.
 - **Common ground.** Star at the pack negative.
-- **SERVO_ENABLE:** firmware-driven enable. Boot default is **disabled**.
+- **SERVO_ENABLE:** firmware-driven secondary enable (the E-stop is the battery-feed switch, not this pin). Boot default is **disabled**.
 
 ## MCU pins (S3 DevKitC-1 lock)
 
+Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**. The first block is what `firmware/include/config.h` defines today. The second block is the assignment for the other two controller lines; it is documentation only: neither `config.h` nor the firmware uses it yet.
+
 | Function | S3 GPIO | Classic ESP32 alt | Dir | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| SERVO_BUS_TX | 17 | 17 | Out | 1 Mbps UART |
-| SERVO_BUS_RX | 16 | 16 | In | Wired for later ack. V0.8 does not read |
-| SERVO_BUS_DIR | 18 | 4 | Out | Optional half-duplex DIR. HIGH = TX |
+| SERVO_BUS_TX (STS A) | 17 | 17 | Out | 1 Mbps UART (`Serial1`) |
+| SERVO_BUS_RX (STS A) | 16 | 16 | In | Wired for later ack. V0.8 does not read |
+| SERVO_BUS_DIR (STS A) | 18 | 4 | Out | Optional half-duplex DIR. HIGH = TX |
 | I2C_SDA | 8 | 21 | I/O | IMU. 4.7 k to 3.3 V |
 | I2C_SCL | 9 | 22 | Out | IMU. 4.7 k to 3.3 V |
 | SERVO_ENABLE | 5 | 5 | Out | Default LOW (rail off) |
 | STATUS_LED | 2 | 2 | Out | Heartbeat when loop is alive |
+| STS_B_TX | 4 | n/a | Out | Second STS branch (`Serial2`), 1 Mbps. Assigned, not yet in firmware |
+| STS_B_RX | 6 | n/a | In | As above |
+| STS_B_DIR | 7 | n/a | Out | As above. HIGH = TX |
+| DXL_TX | 10 | n/a | Out | Dynamixel TTL line (UART0 remapped from GPIO 43/44; the console is on USB). Baud rate is set at bring-up (`docs/BUILDERS_GUIDE.md` gate 4). Assigned, not yet in firmware |
+| DXL_RX | 11 | n/a | In | As above |
+| DXL_DIR | 12 | n/a | Out | Half-duplex buffer direction, HIGH = TX. The buffer part is not selected |
 
-V0.8 firmware is TX-only on the servo bus. DIR is driven TX before each packet.
+Pins deliberately not used (Espressif ESP32-S3-DevKitC-1 user guide, header block, [v1.1](https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)): GPIO 0, 3, 45, 46 (strapping), 19, 20 (USB), 43, 44 (UART0 default pins), 35, 36, 37 (internal flash/PSRAM link on octal-PSRAM modules such as the N8R8 stand-in), and 38 / 48 (the on-board RGB LED, depending on board revision). Free for the still-undecided SBC link or a camera: GPIO 1, 13, 14, 15, 21, 39, 40, 41, 42, 47. The **classic ESP32 alt** column is blank for the new rows because no classic-ESP32 build is planned.
 
-## Bus servo IDs (V0.8 coupon firmware)
+V0.8 firmware is TX-only on the servo bus. DIR is driven TX before each packet. It also sends all twelve leg IDs on the one STS bus (`Serial1`); with Dynamixel hips and knees that routing must be rewritten, which this documentation pass did not do (firmware lock).
 
-This table is the V0.8 firmware map, which is locked (`docs/LOCKS.md`). The hip, knee and ankle classes in the current spec (MX-64AT knees and hip pitch/roll, XL430 hip yaw, ST-3215-C018 ankles; `docs/SYSTEMS_SPEC.md` section 10) are not on this STS-style map; their ID assignment is TBD (flagged in `docs/POLISH_NOTES.md`).
+## Servo IDs and lines (all 71 servos)
 
-| ID | Axis |
-| :--- | :--- |
-| 1 | Left hip yaw |
-| 2 | Left hip roll |
-| 3 | Left hip pitch |
-| 4 | Left knee |
-| 5 | Left ankle pitch |
-| 6 | Left ankle roll |
-| 7 | Right hip yaw |
-| 8 | Right hip roll |
-| 9 | Right hip pitch |
-| 10 | Right knee |
-| 11 | Right ankle pitch |
-| 12 | Right ankle roll |
+IDs are unique across all 71 servos, so a mislabeled servo cannot alias another one on either bus. The leg numbering 1–12 is the locked V0.8 map (`LEFT_LEG` / `RIGHT_LEG` in `firmware/include/config.h`) and the ranges 13–67 are the allocation in `docs/DIMENSION_SHEET.md` section 4a (toes 13–22, hands 23–52, head yaw 53, arms 54–67); the face IDs 68–71 are from `docs/SYSTEMS_SPEC.md` sections 4 and 7. What this table adds is which servo and which line each ID is, including the Dynamixel shoulder IDs, which the sheet left TBD: they are the first three IDs of each arm range (pitch, roll, yaw, in the sheet's joint order). **Assigned 2026-12-09 as Jade's call (t315u rule), for review (`docs/DECISIONS.md`); no hardware has checked it.**
 
-Protocol lock: Feetech / Waveshare STS-style write to goal position register 0x2A, 4096 counts / rev, center 2048.
+| ID | Joint | Servo | Line |
+| :--- | :--- | :--- | :--- |
+| 1 | Left hip yaw | XL430-W250-T | Dynamixel |
+| 2, 3 | Left hip roll, hip pitch | MX-64AT | Dynamixel |
+| 4 | Left knee | MX-64AT | Dynamixel |
+| 5, 6 | Left ankle pitch, ankle roll | ST-3215-C018 | STS A |
+| 7 | Right hip yaw | XL430-W250-T | Dynamixel |
+| 8, 9 | Right hip roll, hip pitch | MX-64AT | Dynamixel |
+| 10 | Right knee | MX-64AT | Dynamixel |
+| 11, 12 | Right ankle pitch, ankle roll | ST-3215-C018 | STS B |
+| 13–17 | Left toes: big toe, then the four lesser toes medial to lateral | STS3032 | STS A |
+| 18–22 | Right toes, same order | STS3032 | STS B |
+| 23–37 | Left hand: index, middle, ring, little finger (MCP, PIP, DIP each; 23–34), then thumb CMC, MCP, IP (35–37) | STS3032 | STS A |
+| 38–52 | Right hand, same order | STS3032 | STS B |
+| 53 | Head yaw (the 67th DoF, V1.1) | STS3032 | STS A |
+| 54, 55 | Left shoulder pitch, shoulder roll | MX-64AT | Dynamixel |
+| 56 | Left shoulder yaw | XL430-W250-T | Dynamixel |
+| 57 | Left elbow | STS3215 | STS A |
+| 58, 59, 60 | Left forearm roll, wrist flexion, wrist deviation | STS3032 | STS A |
+| 61, 62 | Right shoulder pitch, shoulder roll | MX-64AT | Dynamixel |
+| 63 | Right shoulder yaw | XL430-W250-T | Dynamixel |
+| 64 | Right elbow | STS3215 | STS B |
+| 65, 66, 67 | Right forearm roll, wrist flexion, wrist deviation | STS3032 | STS B |
+| 68, 69 | Eyes (one servo per hemisphere) | STS3032 | STS A |
+| 70 | Jaw | STS3032 | STS A |
+| 71 | Neck tilt | STS3215 | STS A |
+
+Totals: Dynamixel line 14 (IDs 1–4, 7–10, 54–56, 61–63: 10 MX-64AT + 4 XL430); STS A 31 and STS B 26 (57 Feetech servos). The STS split follows the body halves so each bus stays with its 6 V branches (`docs/SYSTEMS_SPEC.md` section 11): A is the left side plus the head and face, B is the right side. The Dynamixel line carries only data; its power is the 12 V branches.
+
+Protocol locks: STS lines use Feetech / Waveshare STS-style writes to goal position register 0x2A, 4096 counts / rev, center 2048. Dynamixel line: Protocol 2.0 for every servo (the MX-64AT is flashed to MX(2.0) firmware, Craig-approved; the XL430 is Protocol 2.0 natively). The Dynamixel baud rate is not yet chosen: set at gate 4 (`docs/BUILDERS_GUIDE.md`).
 
 ## Head eyes
 

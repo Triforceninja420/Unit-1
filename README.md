@@ -1,6 +1,40 @@
 # Unit-1: Articulated Bipedal Doll Endoskeleton
 
-Modular high-torque humanoid endoskeleton meant to sit inside a flexible elastomer / TPE skin (rubber doll / Terminator-style) without pinching or stalling actuators.
+[![CI](https://github.com/Triforceninja420/Unit-1/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Triforceninja420/Unit-1/actions/workflows/ci.yml)
+
+Unit-1 is an open design for a 450–600 mm, 71-servo articulated humanoid endoskeleton (legs, five-toe feet, tendon-driven hands, seven-joint arms, eyes and jaw) that sits inside a removable elastomer / TPE skin without pinching or stalling its actuators. The repository holds the OpenSCAD CAD, the mass, torque and thermal simulations, the bill of materials, the ESP32-S3 stand firmware, and a builder's guide that orders the work from a first power-up to a skin-on unit.
+
+**Status (2026-12-09):** design and simulation stage. No physical unit has been built or measured; every number is from CAD, simulation or a datasheet unless it is labeled as measured, and the open items are listed in `docs/POLISH_NOTES.md`. Firmware is V0.8: open-loop stand with IMU PD trim, not a walk. Skin-on mass estimate 7.25–11.75 kg across the four size variants against a 15 kg cap; bill of materials $8,198.96 (S) to $8,489.79 (HD) at pro-rata pack cost.
+
+**Contents:** [Quick links](#quick-links) · [Gallery](#gallery-craigs-renders) · [Scope and locks](#scope-and-locks) · [System Overview](#system-overview) · [Bench bar](#bench-bar-v08) · [Size variants](#size-variants) · [Repository layout](#repository-layout) · [Check it locally](#check-it-locally)
+
+
+## Quick links
+
+| To do this | Read |
+| :--- | :--- |
+| See the whole design on one page | `docs/SPEC_SHEET.md` |
+| Build it | `docs/BUILDERS_GUIDE.md` (order of work, gates, what to buy), then `docs/FAB_GUIDE.md` (printing and assembly) |
+| Buy the parts | `docs/BOM.md` (`docs/BOM.csv`) |
+| Check the engineering | `docs/SYSTEMS_SPEC.md` (power, battery, brain, thermals, skin, dock), `docs/SCALE.md` (sizes, masses, servos), `docs/SIM_RESULTS.md` |
+| See what is decided and what is open | `docs/DECISIONS.md`, `docs/LOCKS.md`, `docs/POLISH_NOTES.md` |
+| Wire it | `docs/pinout.md` (pins, servo IDs, power) |
+
+## Gallery (Craig's renders)
+
+Craig's concept renders, stored in the repo root. They show the look: a bare T-800-style frame (style reference only). The renders show carbon-fiber and machined-metal panels; the frame as drawn in `cad/` is printed SLA resin (carbon fiber is an approved HD option, not drawn), and the CAD is original geometry and the source of truth for dimensions. Captions below describe what each image shows; each will be joined by a render of the matching CAD part when one exists.
+
+| Frame | Upper torso | Knees |
+| :---: | :---: | :---: |
+| ![Unit-1 frame render](Unit-1_Frame_Render.jpg) | ![Unit-1 upper torso render](Unit-1_Upper_Torso_Render.jpg) | ![Unit-1 knee render](Unit-1_Knee_Render.jpg) |
+| `Unit-1_Frame_Render.jpg` — full standing frame, head to feet. CAD so far: legs, feet, hands, servo blocks; no full assembly | `Unit-1_Upper_Torso_Render.jpg` — head, neck, chest, shoulders and upper arms. CAD: `cad/shoulder_block.scad`; torso and head not drawn | `Unit-1_Knee_Render.jpg` — pelvis and both legs, hips to shins, with the knee joints. CAD: `cad/femur_knee.scad`, `cad/hip_block.scad`, `cad/knee_assist.scad` |
+
+| Ankle and foot | Hand |
+| :---: | :---: |
+| ![Unit-1 ankle render](Unit-1_Ankle_Render.jpg) | ![Unit-1 hand render](Unit-1_Hand_Render.jpg) |
+| `Unit-1_Ankle_Render.jpg` — ankle and foot with five articulated toes. CAD: `cad/forefoot.scad`, `cad/toe_joint.scad` | `Unit-1_Hand_Render.jpg` — wrist cylinder, palm, four fingers and a thumb. CAD: `cad/palm.scad`, `cad/finger_joint.scad` |
+
+## Scope and locks
 
 **Skin-on is the fully operational condition** (Craig-decided 2026-12-09, t319u). The removable elastomer skin is part of the operating robot from first power-up. Exposed-frame endoskeleton look (T-800-style brief; style reference only, original geometry, no film-accurate replica). The frame still has to pass full range of motion bare, before any skin goes on. Systems detail (power, battery, brain board, thermals, harness, skin, dock): `docs/SYSTEMS_SPEC.md`.
 
@@ -8,25 +42,19 @@ Modular high-torque humanoid endoskeleton meant to sit inside a flexible elastom
 **Firmware lock:** open-loop stand + IMU PD trim. Not a walk.  
 **Not DittoBot.** Voxel latch numbers stay in the other repo.
 
-**One-page spec sheet:** `docs/SPEC_SHEET.md`. **Build guide and printable dock:** `docs/FAB_GUIDE.md`. **Sim results:** `docs/SIM_RESULTS.md`. **Decisions and approvals:** `docs/DECISIONS.md`. **Weak spots flagged for review:** `docs/POLISH_NOTES.md`. **Bill of materials:** `docs/BOM.md` (`docs/BOM.csv`). **Builder's guide (start here to build):** `docs/BUILDERS_GUIDE.md`.
-
-**Contents:** [System Overview](#system-overview) · [Bench bar](#bench-bar-v08) · [Gallery](#gallery-craigs-renders) · [Size variants](#size-variants) · [Repository layout](#repository-layout) · [Check it locally](#check-it-locally)
-
----
-
 ## System Overview
 
 | Parameter | Specification | Notes |
 | :--- | :--- | :--- |
-| Height | 450–600 mm | 1/3 to 1/4 scale. Four size variants S / M / L / Heavy-Duty (H ≈ 449 / 516 / 584 / 584 mm); CAD and firmware default to S, 110 mm links |
-| Mass limit | **≤ 15 kg (about 33.1 lb)** (Craig, 2026-12-09, t320u) | A cap, not an estimate. Frame and servos alone are estimated at 4.48–4.93 kg and the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, magnets, harness, converters, skin) at 7.25–8.95 kg (`docs/SCALE.md`, `docs/SYSTEMS_SPEC.md`); per variant 7.25–8.60 (S) to 9.84–11.75 kg (Heavy-Duty); all of those count toward the limit |
+| Height | 450–600 mm | 1/3 to 1/4 scale. Four size variants S / M / L / HD (Heavy-Duty; H ≈ 449 / 516 / 584 / 584 mm); CAD and firmware default to S, 110 mm links |
+| Mass limit | **≤ 15 kg (about 33.1 lb)** (Craig, 2026-12-09, t320u) | A cap, not an estimate. Frame and servos alone are estimated at 4.48–4.93 kg and the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, magnets, harness, converters, skin) at 7.25–8.95 kg (`docs/SCALE.md`, `docs/SYSTEMS_SPEC.md`); per variant 7.25–8.60 (S) to 9.84–11.75 kg (HD); all of those count toward the limit |
 | Lower body | 22 DoF = 12 legs (6 × 2) + 10 toes (5 × 2) | Leg IDs 1–12. 5 toes per foot (big toe + 4), one pivot each, tendon drive from shin-mounted servos |
 | Hands | 30 DoF = 2 × (4 fingers × 3 + thumb × 3) | Fingers MCP/PIP/DIP, thumb CMC/MCP/IP. One actuator per joint. Servos in a torso pack, tendons in Bowden sheaths |
-| Arms | 14 DoF = 2 × (3 shoulder + 1 elbow + 1 forearm roll + 2 wrist) | Locked 2026-12-09. Shoulders DYNAMIXEL (pitch and roll MX-64, yaw XL430, 12 V; Craig-decided tier, split Craig-approved t327u), elbow STS3215, forearm roll and wrist STS3032 |
+| Arms | 14 DoF = 2 × (3 shoulder + 1 elbow + 1 forearm roll + 2 wrist) | Locked 2026-12-09. Shoulders Dynamixel (pitch and roll MX-64, yaw XL430, 12 V; Craig-decided tier, split Craig-approved t327u), elbow STS3215, forearm roll and wrist STS3032 |
 | Frame DoF | **66** (67 with V1.1 head yaw) = 12 legs + 10 toes + 30 fingers + 14 arms | Was 12 counted. Arithmetic, servo, wiring and power budget in `docs/SCALE.md` |
-| Joints | Tiered: DYNAMIXEL on hips, shoulders, knees; Feetech serial bus elsewhere | Feetech STS bus, 1 Mbps, register 0x2A writes: toes/hands/wrists/head STS3032, elbows STS3215, ankles ST-3215-C018 (12 V). DYNAMIXEL MX-64 (hip pitch/roll, shoulder pitch/roll, knees) and XL430 (hip/shoulder yaw) on a third data line (Craig-decided; MX(2.0) firmware, Craig-approved). Knee: straighter stance (29.95°) plus passive spring assist, passes stall and continuous duty in the Phase 3 / 5 sim (`docs/SIM_RESULTS.md`) |
+| Joints | Tiered: Dynamixel on hips, shoulders, knees; Feetech serial bus elsewhere | Feetech STS bus, 1 Mbps, register 0x2A writes: toes/hands/wrists/head STS3032, elbows STS3215, ankles ST-3215-C018 (12 V). Dynamixel MX-64 (hip pitch/roll, shoulder pitch/roll, knees) and XL430 (hip/shoulder yaw) on a third data line (Craig-decided; MX(2.0) firmware, Craig-approved). Knee: straighter stance (29.95°) plus passive spring assist, passes stall and continuous duty in the Phase 3 / 5 sim (`docs/SIM_RESULTS.md`) |
 | Skin clearance | Fillets, enclosed pivots, radiused edges | Prevents tear / friction lock on bare frame |
-| Power | 3.3 V logic / two regulated servo rails, 12 V and 6 V (Craig-decided), from one 4S1P 5.0 Ah (72 Wh) LiPo brick (Craig-approved t327u), 12 V rail set to 11.5 V | 12 V class: DYNAMIXEL (14 servos) and C018 ankles. 6 V: STS3032 and STS3215 elbows. Each rail is split into independent converter branches (none paralleled), each fused (standard ratings ≤ 20 A), all cut by the hardware E-stop, common ground; the SBC has its own 12.0 V branch. Stall-current sizing of wire and fuses in `docs/SYSTEMS_SPEC.md` |
+| Power | 3.3 V logic / two regulated servo rails, 12 V and 6 V (Craig-decided), from one 4S1P 5.0 Ah (72 Wh) LiPo brick (Craig-approved t327u), 12 V rail set to 11.5 V | 12 V class: Dynamixel (14 servos) and C018 ankles. 6 V: STS3032 and STS3215 elbows. Each rail is split into independent converter branches (none paralleled), each fused (standard ratings ≤ 20 A), all cut by the hardware E-stop, common ground; the SBC has its own 12.0 V branch. Stall-current sizing of wire and fuses in `docs/SYSTEMS_SPEC.md` |
 | Brain | ESP32-S3, 100 Hz loop | Enable pin defaults OFF |
 
 Stand firmware solves sagittal IK, then adds pitch trim on ankle/hip and roll trim on ankle/hip roll (right side sign-flipped).
@@ -43,30 +71,16 @@ Articulated toes and fingers are required for full extremity motion and natural 
 4. Nothing is a walking robot until a measurement card is filled.
 5. Toe and finger joints must demonstrate full range of motion on the bare frame with no collisions.
 
-## Gallery (Craig's renders)
-
-Craig's concept renders, stored in the repo root. They show the look: a bare T-800-style frame (style reference only). The renders show carbon-fibre and machined-metal panels; the frame as drawn in `cad/` is printed SLA resin (carbon fibre is an approved Heavy-Duty option, not drawn), and the CAD is original geometry and the source of truth for dimensions. Captions below describe what each image shows; each will be joined by a render of the matching CAD part when one exists.
-
-| Frame | Upper torso | Knees |
-| :---: | :---: | :---: |
-| ![Unit-1 frame render](Unit-1_Frame_Render.jpg) | ![Unit-1 upper torso render](Unit-1_Upper_Torso_Render.jpg) | ![Unit-1 knee render](Unit-1_Knee_Render.jpg) |
-| `Unit-1_Frame_Render.jpg` — full standing frame, head to feet. CAD so far: legs, feet, hands, servo blocks; no full assembly | `Unit-1_Upper_Torso_Render.jpg` — head, neck, chest, shoulders and upper arms. CAD: `cad/shoulder_block.scad`; torso and head not drawn | `Unit-1_Knee_Render.jpg` — pelvis and both legs, hips to shins, with the knee joints. CAD: `cad/femur_knee.scad`, `cad/hip_block.scad`, `cad/knee_assist.scad` |
-
-| Ankle and foot | Hand |
-| :---: | :---: |
-| ![Unit-1 ankle render](Unit-1_Ankle_Render.jpg) | ![Unit-1 hand render](Unit-1_Hand_Render.jpg) |
-| `Unit-1_Ankle_Render.jpg` — ankle and foot with five articulated toes. CAD: `cad/forefoot.scad`, `cad/toe_joint.scad` | `Unit-1_Hand_Render.jpg` — wrist cylinder, palm, four fingers and a thumb. CAD: `cad/palm.scad`, `cad/finger_joint.scad` |
-
 ## Size variants
 
 One scale parameter drives the leg segment in `cad/unit1_master.scad`; servo pockets step only between real servo classes. Full table, skin weight classes, torso volume and block width: `docs/SCALE.md` (Size variants). Sim results per size: `docs/SIM_RESULTS.md` section 7.
 
 | Variant | Scale | Height | Skin-on mass (est.) | Skin class | Stance knee flexion | Knee, one leg, stall margin (high mass) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 1.00 | 449 mm | 7.25–8.60 kg | Standard | 30.0° | 2.92× |
+| S | 1.00 | 449 mm | 7.25–8.60 kg | Standard | 29.95° | 2.92× |
 | M | 1.15 | 516 mm | 7.97–9.48 kg | Standard | 24.0° | 2.85× |
 | L | 1.30 | 584 mm | 8.81–10.51 kg | Standard | 19.0° | 2.86× |
-| Heavy-Duty (HD) | 1.30, walls × 1.5 | 584 mm | 9.84–11.75 kg | Heavy | 17.0° | 2.85× |
+| HD (Heavy-Duty) | 1.30, walls × 1.5 | 584 mm | 9.84–11.75 kg | Heavy | 17.0° | 2.85× |
 
 The knee passes stall and a continuous two-leg stand at every size with a straighter stance and a passive spring assist (Craig-approved, t331u). Weak spots are listed in `docs/POLISH_NOTES.md`.
 

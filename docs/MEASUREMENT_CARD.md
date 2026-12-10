@@ -47,3 +47,25 @@ Mute stops STT:
 | Leak-down 30 min | pass/fail |
 
 One row per build. Add rows. Do not overwrite.
+
+## Full-robot bring-up card (gates in `docs/BUILDERS_GUIDE.md` section 7)
+
+Blank until measured. One row per reading; copy the card, do not overwrite the repo original. Each pass criterion is in the gate named in the first column.
+
+| Gate | Field | Value | Unit / notes |
+| :--- | :--- | :--- | :--- |
+| 1 | Kill-switch drop time (5 trials) | | ms; no figure is specified |
+| 1 | Contactor opened, bus bar 0 V, 5 of 5 | | pass/fail |
+| 2 | 12 V branch 1–4 unloaded output at 12.5 V / 16.8 V in | | V; limit ≤ 12.0 V |
+| 2 | 6 V branch 1–5 unloaded output at 12.5 V / 16.8 V in | | V; expected about 6.0 V |
+| 2 | SBC branch unloaded output at 12.5 V / 16.8 V in | | V; expected about 12.0 V |
+| 2 | OVP trip voltage, each 12 V branch | | V; must be 11.9–12.0 V |
+| 2 | Converter temperature after 10 min unloaded | | °C |
+| 3 | IMU initialises (I2C 0x68) | | pass/fail |
+| 3 | Each controller line checked with scope or analyzer (STS A, STS B, Dynamixel) | | pass/fail, pins used |
+| 4 | Servo ID, bus and ping per servo | | 71 rows; IDs from `docs/pinout.md` |
+| 5 | Stall current per servo class (MX-64, XL430, C018, STS3215, STS3032) | | A |
+| 5 | Torque limit register value used | | |
+| 5 | Knee temperature after the two-leg stand, skin off | | °C after min |
+| 6 | Dock contact check, charge current, pack and contact temperature | | |
+| 7 | Knee temperature after the stand, skin on | | °C after min |

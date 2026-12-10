@@ -35,12 +35,12 @@ These apply to the 450–600 mm frame in `SCALE.md`. They do not change the froz
 - **Mass limit: ≤ 15 kg (about 33.1 lb).** Craig-decided 2026-12-09 (t320u), a hard lock change. Replaces ≤ 3.5 kg (t310u, same day), which replaced 1.2–1.8 kg (`SCALE.md`, `README.md`, `DESIGN.md`). It is a cap, not an estimate: the frame and servos alone are estimated at 4.48–4.93 kg and the full skin-on estimate at 7.25–8.95 kg (`SCALE.md`, `SYSTEMS_SPEC.md`). The brain board, PCM brick, battery, speakers, eyes, jaw, fan and dock magnets count toward it (Craig, t319u). The skin counts too: skin-on is the fully operational condition (t319u); its mass is estimated in `SYSTEMS_SPEC.md`.
   - Observation, no change made: 15 kg is above the archived 160 cm coupon's 8–14 kg (frozen item 3, unchanged), for a 450–600 mm frame. Static leg-joint torque scales with total mass, so Phase 3 checks the legs at the estimated total, not at the cap.
 - **Arms: 7 DoF per arm** (shoulder pitch, roll, yaw; elbow; forearm roll; two wrist axes). Frame DoF 66, 67 with head yaw.
-- **Servo tiers (Craig-decided, t322u, t323u): DYNAMIXEL XL430 or MX-64 only on hips, shoulders and knees**, on a third controller line (Dynamixel data only, power from the 12 V rail). STS3032 on fingers, toes, hands, wrists, forearm roll and head; STS3215-class on the remaining leg joints (ankles, C018 at 12 V) and elbows. The STS serial bus stays (not PWM). The XL430 / MX-64 split per joint is Craig-approved (t327u).
+- **Servo tiers (Craig-decided, t322u, t323u): Dynamixel XL430 or MX-64 only on hips, shoulders and knees**, on a third controller line (Dynamixel data only, power from the 12 V rail). STS3032 on fingers, toes, hands, wrists, forearm roll and head; STS3215-class on the remaining leg joints (ankles, C018 at 12 V) and elbows. The STS serial bus stays (not PWM). The XL430 / MX-64 split per joint is Craig-approved (t327u).
 - **Hand servos live in a torso pack**, tendons in Bowden sheaths down the arm.
-- Knee servo: DYNAMIXEL by Craig's decision (MX-64 drawn). Phase 3 / 5 sim: stall and continuous duty pass with the straighter stance (y = −212 mm, 29.95°) and the passive spring assist (Craig-approved, t331u; `SIM_RESULTS.md`).
+- Knee servo: Dynamixel by Craig's decision (MX-64 drawn). Phase 3 / 5 sim: stall and continuous duty pass with the straighter stance (y = −212 mm, 29.95°) and the passive spring assist (Craig-approved, t331u; `SIM_RESULTS.md`).
 - **Emergency stop (Craig's spec, t317u item 8):** a physical kill switch on the torso cuts all power instantly, independent of firmware and of all three controller lines. Meets frozen item 5 a fortiori (`SYSTEMS_SPEC.md` section 8).
 - Two servo rails only, 6 V and 12 V (Craig-decided, t319u); no separate 6.0–7.4 V rail. Battery 4S or larger. Skin-on is the fully operational condition.
-- Gate 6 below still applies: new actuator classes now include DYNAMIXEL (XL430, MX-64) and the C018 ankle servo alongside STS3215 and STS3032, brought up one class at a time (order in `SYSTEMS_SPEC.md`). STS3250 is no longer in the design.
+- Gate 6 below still applies: new actuator classes now include Dynamixel (XL430, MX-64) and the C018 ankle servo alongside STS3215 and STS3032, brought up one class at a time (order in `SYSTEMS_SPEC.md`). STS3250 is no longer in the design.
 
 ## Gates (8)
 
@@ -62,7 +62,7 @@ These apply to the 450–600 mm frame in `SCALE.md`. They do not change the froz
 - ISO robot cert
 - Soft-shell SKU
 
-## What to do next
+## What to do next (160 cm coupon plan)
 
 1. Cut the Frame. Six or eight servos. Fill the Frame table.
 2. Optional plates under 2 kg. Re-run ten steps.

@@ -1,3 +1,7 @@
+// Unit-1 stand firmware V0.8 (ESP32-S3-DevKitC-1, PlatformIO).
+// Open-loop stand with IMU PD trim; not a walk. Servo enable stays LOW until the IMU
+// initialises. The servo bus is TX-only (no ack, current or temperature read-back).
+// Pins and constants: config.h. Servo IDs and the other two controller lines: docs/pinout.md.
 #include <Arduino.h>
 #include <math.h>
 #include "config.h"

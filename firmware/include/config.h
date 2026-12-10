@@ -1,7 +1,7 @@
 #pragma once
 #include <stdint.h>
 
-// Active scale: 450-600 mm class. See /SCALE.md.
+// Active scale: 450-600 mm class. See docs/SCALE.md.
 // Do not paste 160 cm / 8-14 kg docs/archive/FRAME.md numbers here.
 
 namespace EndoskeletonConfig {

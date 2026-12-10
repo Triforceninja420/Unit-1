@@ -9,7 +9,7 @@ Nothing here is flashed yet; the firmware in `src/` is the open-loop stand with 
 ## Elbow sheath lost-motion compensation
 - Uncompensated, the elbow sheath moves the line 0.524 mm over 150° and the torso-to-palm path 1.431 mm over 410° of bend, against a 0.377 mm limit (`SIM_RESULTS.md` section 5).
 - Compensation: for each tendon loop whose sheath crosses a joint, add to the spool command `SHEATH_GAP_MM × θ_rad` of every joint the sheath crosses, using that joint's measured angle. `SHEATH_GAP_MM = 0.2` (1.0 mm sheath ID − 0.8 mm line), which is 0.0035 mm per degree. Sign: the line moves relative to the sheath in the direction of the bend; fix the sign on the bench.
-- Residual from the 4096-count elbow encoder: 0.0003 mm. Not modelled: sheath friction and hysteresis (flagged in `docs/POLISH_NOTES.md`).
+- Residual from the 4096-count elbow encoder: 0.0003 mm. Not modeled: sheath friction and hysteresis (flagged in `docs/POLISH_NOTES.md`).
 - The same term applies to the proximal-joint coupling of the finger and thumb chains (`SIM_RESULTS.md`, coupling table): compensate the distal spool by the proximal angle.
 
 ## Tendon take-up springs

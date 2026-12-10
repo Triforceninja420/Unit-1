@@ -1,6 +1,6 @@
 # DECISIONS.md — decisions made for Craig (2026-12-09)
 
-Running list, one line per call I made while Craig was away. Easy calls are decided and recorded here. Hard calls (locked items, safety-relevant power changes, new actuator classes, money) took the most conservative option and were marked PROPOSED until Craig approved them in one batch (t331u); they now read **Craig-approved (t331u)**. Approval is not a pass: items that are still weak are listed, with numbers, in `POLISH_NOTES.md` (Flagged for review). Each phase appends to this file.
+Running list, one line per call I (Jade, the assistant doing this work) made while Craig was away. Easy calls are decided and recorded here. Hard calls (locked items, safety-relevant power changes, new actuator classes, money) took the most conservative option and were marked PROPOSED until Craig approved them in one batch (t331u); they now read **Craig-approved (t331u)**. Approval is not a pass: items that are still weak are listed, with numbers, in `POLISH_NOTES.md` (Flagged for review). Each phase appends to this file.
 
 ## Craig-decided (2026-12-09)
 
@@ -11,7 +11,7 @@ These are Craig's own decisions, not mine.
 | t310u | 7 DoF per arm; 12 V shoulder servo; hand servos in a torso pack; stronger knee servo (sim done; t331u) | commit C |
 | t317u | Craig's nine-point systems spec: charging dock, thermal, skin mount, eyeballs, battery, brain, jaw / lip-sync, emergency stop, voice (verbatim in `SYSTEMS_SPEC.md` sections 1–9) | systems spec commits |
 | t319u | Two rails only (6 V and 12 V; each leg joint placed on one by its sourced rating, conservatively); battery 4S or larger; SBC, PCM, battery, speakers, eyes, jaw, fan and dock magnets count toward the mass limit; **skin-on is the fully operational condition** ("later add-on" wording removed) | systems spec commit |
-| t322u / t323u | **Tiered servos:** DYNAMIXEL XL430 or MX-64 only on hips, shoulders and knees (knees Dynamixel by decision; sim still verifies torque); STS3032 stays on fingers, toes, hands, wrists, forearm roll, head; STS3215-class on the remaining leg joints (ankles). Approved corrections: keep STS3032 on fingers and toes; keep the STS serial bus (not PWM); hips on 12 V; the third controller line is Dynamixel data only, power from the 12 V rail | servo-tier commits |
+| t322u / t323u | **Tiered servos:** Dynamixel XL430 or MX-64 only on hips, shoulders and knees (knees Dynamixel by decision; sim still verifies torque); STS3032 stays on fingers, toes, hands, wrists, forearm roll, head; STS3215-class on the remaining leg joints (ankles). Approved corrections: keep STS3032 on fingers and toes; keep the STS serial bus (not PWM); hips on 12 V; the third controller line is Dynamixel data only, power from the 12 V rail | servo-tier commits |
 | t331u | Approved every PROPOSED item from the Phase 3–6 report at once, asked for anything that could be improved to be flagged, and set the knee path: cheapest conservative fix first (straighter stance at or below the continuous-hold flexion, passive spring assist), MX-106T only if the one-leg knee still failed stall at M, L or HD, gear reduction or a second MX-64 only if the MX-106 also failed | this commit; `SIM_RESULTS.md` |
 | voice call 2026-12-09 (8:23 PM PST) | **Electrical fixes approved:** (1) 12 V rail: no paralleled fixed-12 V bucks; adjustable converters, one per branch, set to 11.5 V with worst case ≤ 12.0 V, OVP kept, same review for 6 V; (2) every fuse a standard rating inside its fuse block's rating and not below the stall-sum draw; (3) SBC power matched to the selected board's input spec | `SYSTEMS_SPEC.md` sections 5, 6, 10, 11 |
 | t320u | **Mass limit raised from 3.5 kg to 15 kg (about 33.1 lb).** The earlier instruction to flag systems mass above 3.5 kg is superseded. The knee servo call was settled by the Phase 3 / 5 sim and the t331u fix. Phase 3 checks the leg joints at the full skin-on estimated total, not at the cap, and flags any leg servo other than the knees that falls short | README, DESIGN, SCALE, LOCKS, FRAME |
@@ -20,7 +20,7 @@ These are Craig's own decisions, not mine.
 
 | Phase | Decision | Why |
 | :--- | :--- | :--- |
-| C | Shoulders (all 3 joints per arm): STS3250, 12 V (SUPERSEDED by the Craig-decided DYNAMIXEL tier, t322u) | only stronger 12 V serial servo in the same body size at the time |
+| C | Shoulders (all 3 joints per arm): STS3250, 12 V (SUPERSEDED by the Craig-decided Dynamixel tier, t322u) | only stronger 12 V serial servo in the same body size at the time |
 | C | Hand servos live in a torso pack, 30 STS3032 | chosen by volume; the upper arm holds at most about 4 of 15 |
 | C | Tendon sheath: generic PTFE 1 mm ID × 2 mm OD | one cited listing and a precedent paper; no vendor datasheet |
 | C | Sheath bundle routed outside the bone on cable guides | keeps the bone tunnel free for sensor wiring |
@@ -36,7 +36,7 @@ These are Craig's own decisions, not mine.
 | F | Palm and forefoot repeat constants from the joint files; a test keeps them in sync | OpenSCAD cannot import variables without rendering the other file |
 | F | `tendon_col` 1.6 → 1.7 mm | 0.4 mm wall between line channels → 0.5 mm |
 | F | Palm and forefoot mass moved out of the "undrawn structure" guess | no change to the total |
-| S | Per-joint rail log: DYNAMIXEL (hips, shoulders, knees) and C018 ankles on 12 V; elbows STS3215 on 6 V (2.2× margin at 1.8 kg·cm static); all STS3032 on 6 V | sourced voltage ranges; see `SYSTEMS_SPEC.md` section 10 |
+| S | Per-joint rail log: Dynamixel (hips, shoulders, knees) and C018 ankles on 12 V; elbows STS3215 on 6 V (2.2× margin at 1.8 kg·cm static); all STS3032 on 6 V | sourced voltage ranges; see `SYSTEMS_SPEC.md` section 10 |
 | S | MX-64 pocket in the femur: bone 31 → 48 mm wide, clevis section kept 31 mm | pin span stays 27 mm |
 | S | Knee pin: 5/16 in × 0.065 in wall 304 tube (7.94 / 4.64 mm), replaces 6 RW 5.15 / 4.39 mm | 6 RW estimated about 707 MPa at the cross-hole under 259 N (3 × 8.79 kg); the new tube about 74 MPa against about 234 MPa yield (3.2×). Supersedes the E knee-pin row |
 | S | Dynamixel pockets drawn as hip and shoulder blocks (3 pockets each, 123.9 × 68.1 × 44.5 mm); axles and links not drawn | servo bodies housed, structure TBD |
@@ -45,11 +45,11 @@ These are Craig's own decisions, not mine.
 | P5 | Dock printed FDM in PETG, column split into sections on 6 mm dowels | not load-critical; too tall for the SLA build volume |
 | P5 | Dock contact head at mid-torso height (0.530 + 0.818) / 2 × H; foot recesses at 0.191 H | Drillis & Contini ratios |
 | P5 | Variant sim keeps the shank mass at the base value | lower shank mass gives a higher knee torque (conservative) |
-| P4 | Variant scale factors S 1.00 / M 1.15 / L 1.30; Heavy-Duty = L geometry with walls × 1.5, bar depth × 1.25 | all inside the locked 450–600 mm class; S = the base size |
+| P4 | Variant scale factors S 1.00 / M 1.15 / L 1.30; HD (Heavy-Duty) = L geometry with walls × 1.5, bar depth × 1.25 | all inside the locked 450–600 mm class; S = the base size |
 | P4 | Servo pockets do not scale; the MX-64AT knee pocket is used in all four variants | no larger sourced servo class in the repo |
-| P4 | Heavy-Duty knee pin 3/8 × 0.065 in 304 tube (Speedy Metals 4468, 9.525 / 6.223 mm); S/M/L keep 5/16 in | sourced stock, same alloy as the approved pin |
+| P4 | HD knee pin 3/8 × 0.065 in 304 tube (Speedy Metals 4468, 9.525 / 6.223 mm); S/M/L keep 5/16 in | sourced stock, same alloy as the approved pin |
 | P4 | Skin weight classes Light 2.0 mm / Standard 3.4 mm avg / Heavy 5.0 mm, Dragon Skin 10 | Standard = the Craig-approved spec |
-| P4 | Variant mass scaling rules as labelled in `sim/variants.py` | estimates; first weighed build replaces them |
+| P4 | Variant mass scaling rules as labeled in `sim/variants.py` | estimates; first weighed build replaces them |
 
 ## Craig-approved (t327u)
 
@@ -58,7 +58,7 @@ Items I proposed that Craig signed off on 2026-12-09 (t327u).
 | :--- | :--- |
 | XL430 / MX-64 split | 10 × MX-64AT (hip pitch/roll, shoulder pitch/roll, knees) + 4 × XL430 (hip yaw, shoulder yaw) |
 | Dynamixel cost | $3,794.60 for the 14 servos (ROBOTIS web shop, 2026-12-09) |
-| New actuator class | DYNAMIXEL accepted under gate 6; bring-up order in `SYSTEMS_SPEC.md` section 10 |
+| New actuator class | Dynamixel accepted under gate 6; bring-up order in `SYSTEMS_SPEC.md` section 10 |
 | Third line | Dynamixel chain uses the third of the three ESP32-S3 UARTs; every MX-64 on MX(2.0) firmware |
 | 12 V rail setpoint | 11.5 V nominal (XL430 maximum 12.0 V) |
 | Battery | 4S1P, 5.0 Ah (72 Wh) |
@@ -75,14 +75,14 @@ Everything I had marked PROPOSED in the Phase 3–6 report, approved at once on 
 
 | Phase | Item | Status after t331u |
 | :--- | :--- | :--- |
-| S | MX-64 knee continuous thermal duty: two-leg hold was 0.63–0.78× of the 20 %-of-stall continuous figure at the old 48.5° stance | **Fixed:** stance target (−15, −212) mm = 29.95° at S (30.0° / 24.0° / 19.0° / 17.0° for S / M / L / Heavy-Duty) and a passive spring assist (`cad/knee_assist.scad`, 3.06 kg·cm at the stance). Two-leg hold now 1.33–1.80× of continuous, one-leg stall 2.79–3.58× (base size). MX-106T not needed: one-leg stall at the high mass is S 2.92×, M 2.85×, L 2.86×, Heavy-Duty 2.85× with the MX-64AT; no gear reduction or second MX-64 |
+| S | MX-64 knee continuous thermal duty: two-leg hold was 0.63–0.78× of the 20 %-of-stall continuous figure at the old 48.5° stance | **Fixed:** stance target (−15, −212) mm = 29.95° at S (30.0° / 24.0° / 19.0° / 17.0° for S / M / L / HD) and a passive spring assist (`cad/knee_assist.scad`, 3.06 kg·cm at the stance). Two-leg hold now 1.33–1.80× of continuous, one-leg stall 2.79–3.58× (base size). MX-106T not needed: one-leg stall at the high mass is S 2.92×, M 2.85×, L 2.86×, HD 2.85× with the MX-64AT; no gear reduction or second MX-64 |
 | S | Hip and shoulder block width | **Implemented:** stacked layout in `cad/hip_block.scad` / `shoulder_block.scad`, 47.2 × 65.1 × 129.5 mm; hips still 8.6 mm over at S (flagged) |
 | S | Face servos: 2 eyes and jaw on STS3032, neck tilt on STS3215 (6 V, IDs 68–71) | approved |
-| S | Aluminium heat spreaders, 1.5 mm, under the 20 large servos (148 g) | approved |
+| S | Aluminum heat spreaders, 1.5 mm, under the 20 large servos (148 g) | approved |
 | S | 40 skin snap points (D42-class magnet + 10 × 1 mm steel disc, 55 g) | approved; bench pull test before final count |
 | S | E-stop breaks the battery main feed (switch or switch-held contactor), no firmware or bus in the path | approved |
 | S | MX-64 pocket drawn from the envelope; hole pattern unverified | approved; flagged (pattern unverified, screws TBD) |
-| S2 | Conflict d: frame stays printed resin; carbon fibre only as a Heavy-Duty option | approved; no carbon CAD drawn |
+| S2 | Conflict d: frame stays printed resin; carbon fiber only as an HD option | approved; no carbon CAD drawn |
 | S2 | Conflict e: skin opening over the spine contacts; snap-point keep-out around the dock magnets; alternating-polarity dock magnets | approved; keep-out distance TBD by bench test |
 | S2 | Conflict f: overvoltage protection on the 12 V rail below 12.0 V | approved; part TBD |
 | S2 | Conflict g: Unit-1 E-stop text stands alone, cites the DittoBot convention by name only | approved; DittoBot untouched |
@@ -95,12 +95,12 @@ Everything I had marked PROPOSED in the Phase 3–6 report, approved at once on 
 | P3 | Tendon closed loops: loop-length error 2.1–14.1 mm vs 0.5 mm (8 of 8 FAIL as drawn) | **Implemented:** take-up spring per loop (`cad/tendon_takeup.scad`, 40 loops, 16 mm stroke); 8 of 8 pass with the spring; flagged |
 | P3 | Elbow and torso-to-palm sheath lost motion above the 0.377 mm limit | **Implemented as a firmware requirement:** `firmware/NOTES.md`, `SHEATH_GAP_MM` in `config.h` |
 | P3 | Knee and elbow child setback 31.5 / 52.0 mm and tongue depth ≤ 21 mm | approved; tibia / forearm CAD not drawn yet |
-| P4 | Variant scale factors S 1.00 / M 1.15 / L 1.30; Heavy-Duty = L geometry with walls × 1.5, bar depth × 1.25 | approved; `cad/unit1_master.scad` |
+| P4 | Variant scale factors S 1.00 / M 1.15 / L 1.30; HD = L geometry with walls × 1.5, bar depth × 1.25 | approved; `cad/unit1_master.scad` |
 | P4 | Servo pockets do not scale; MX-64AT knee pocket in all four variants | approved |
-| P4 | Heavy-Duty knee pin 3/8 × 0.065 in 304 tube (Speedy Metals 4468); S/M/L keep 5/16 in | approved |
-| P4 | Skin weight classes Light 2.0 mm / Standard 3.4 mm avg / Heavy 5.0 mm; pairing S, M, L Standard, Heavy-Duty Heavy | approved |
-| P4 | Variant mass scaling rules as labelled in `sim/variants.py` | approved; estimates |
-| P5 | Knee one-leg stall under 1.5× at M, L, Heavy-Duty (1.28×, 1.02×, 0.91× at the old stance) | **Resolved by the stance fix and spring** (2.85–2.92× at the high mass); the second MX-64 / gear reduction option was not used |
+| P4 | HD knee pin 3/8 × 0.065 in 304 tube (Speedy Metals 4468); S/M/L keep 5/16 in | approved |
+| P4 | Skin weight classes Light 2.0 mm / Standard 3.4 mm avg / Heavy 5.0 mm; pairing S, M, L Standard, HD Heavy | approved |
+| P4 | Variant mass scaling rules as labeled in `sim/variants.py` | approved; estimates |
+| P5 | Knee one-leg stall under 1.5× at M, L, HD (1.28×, 1.02×, 0.91× at the old stance) | **Resolved by the stance fix and spring** (2.85–2.92× at the high mass); the second MX-64 / gear reduction option was not used |
 | P5 | Hip roll one-leg under 1.5× (M 1.42×, L 1.23×, HD 1.06×); ankle C018 under continuous on one leg (L 0.96×, HD 0.86×) | approved: short-duty single-leg holds; flagged |
 | P5 | Dock contact head carries flat target pads; spring contacts stay on the robot's spine; PETG print; head at mid-torso height | approved; `cad/dock.scad` |
 | P5 | Variant sim keeps the shank mass at the base value | approved (conservative for the knee) |
@@ -126,15 +126,26 @@ Found while pricing the BOM; approved by Craig as design corrections. Weak spots
 | SBC power | 5 V rail into a dev kit whose DC jack takes 9–20 V (4.2 A max) | **SBC branch: own converter at 12.0 V**, 5 A output fuse; a 5 V converter remains only for ESP32-S3 logic |
 | Harness copper 818 g | one conductor, trunk-based run lengths | unchanged figure, flagged: run lengths of the branch layout not re-derived; return conductors not counted |
 
+## Jade's call (t315u rule), review (polish passes, 2026-12-09)
+
+Easy calls made under Craig's instruction (t341u) to polish the repo. None changes a lock or an approved design value. Each is documentation only and is open for Craig's review.
+
+| Item | Call | Where |
+| :--- | :--- | :--- |
+| Servo ID map | All 71 IDs assigned: the locked leg map 1–12 and the DIMENSION_SHEET ranges kept; Dynamixel shoulders are the first three IDs of each arm range (54–56, 61–63); STS servos split between two buses by body half (A: left side plus head and face, 31 servos; B: right side, 26) | `docs/pinout.md` |
+| Controller pins | STS bus B on GPIO 4 / 6 / 7 and the Dynamixel line on GPIO 10 / 11 / 12, chosen from the ESP32-S3-DevKitC-1 header table to avoid strapping pins (0, 3, 45, 46), USB (19, 20), UART0 defaults (43, 44), octal-PSRAM pins (35–37) and the existing assignments. **Unverified on hardware; `config.h` and the firmware are unchanged** | `docs/pinout.md`, `docs/POLISH_NOTES.md` item 22 |
+| IMU stand-in | BOM IMU changed from the Adafruit BNO055 (4646, $29.95) to the Adafruit MPU-6050 (3886, $12.95), because the firmware writes MPU-6050 registers at I2C address 0x68 and the BNO055 would fail the firmware's IMU init. BOM totals fall by $17.00 per variant (S 8,198.96 / M 8,287.54 / L 8,387.92 / HD 8,489.79 pro-rata) | `bom/build_bom.py`, `docs/BOM.md` |
+| Spelling and terms | US spelling; "Dynamixel"; "HD" defined as Heavy-Duty at first use per document; "E-stop" | whole repo |
+
 ## Documentation scope (Craig, relayed 2026-12-09)
 
 | Item | Decision |
 | :--- | :--- |
 | Goal | Craig is **not building now**. The goal is documentation completeness: a competent stranger should be able to build Unit-1 from the documents alone. |
 | Bill of materials | `docs/BOM.md` and `docs/BOM.csv`, generated by `bom/build_bom.py`; floor estimate as of 2026-12-09, excluding shipping, tax, tools, molds and printers; ROBOTIS prices are a snapshot taken during the shop migration. |
-| Stand-ins | every part the repo does not select is labelled **STAND-IN, not selected** with the requirement a substitute must meet; every unpriced item has a sourced price or `TBD — guidance:` |
+| Stand-ins | every part the repo does not select is labeled **STAND-IN, not selected** with the requirement a substitute must meet; every unpriced item has a sourced price or `TBD — guidance:` |
 | Builder's guide | `docs/BUILDERS_GUIDE.md`: what to order first, print and machine, harness, safe power-up sequence, open decisions |
 
 ## Conflicts with locked specs
 
-The full list, (a)–(g) from the brief and (h)–(o) found in the work, is in `SYSTEMS_SPEC.md` section 14. Resolved by Craig: (a) rails, (b) mass, (c) skin-on. Craig-approved (t327u): knee pin, gate 6 order, ESP32-S3 UARTs. Craig-approved (t331u): (d) carbon-fibre wording, (e) spine contacts and magnets, (f) OVP for the 4S / 12 V buck, (g) DittoBot kill-switch duplication, (h) hand-placed docking, (i) torso volume, (k) block width, (l) knee continuous torque.
+The full list, (a)–(g) from the brief and (h)–(o) found in the work, is in `SYSTEMS_SPEC.md` section 14. Resolved by Craig: (a) rails, (b) mass, (c) skin-on. Craig-approved (t327u): knee pin, gate 6 order, ESP32-S3 UARTs. Craig-approved (t331u): (d) carbon-fiber wording, (e) spine contacts and magnets, (f) OVP for the 4S / 12 V buck, (g) DittoBot kill-switch duplication, (h) hand-placed docking, (i) torso volume, (k) block width, (l) knee continuous torque.

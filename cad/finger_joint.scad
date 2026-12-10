@@ -1,7 +1,8 @@
 // Unit-1 Bipedal Endoskeleton: Finger Joint Stack (MCP / PIP / DIP)
 // Units: mm. Active scale (450-600 mm frame, 110 mm leg links).
 //
-// Tendon-driven. Servos live in the forearm (one servo per joint, docs/SCALE.md).
+// Tendon-driven. Servos live in the torso pack, one servo per joint, with the tendons
+// in Bowden sheaths (docs/SCALE.md, docs/DIMENSION_SHEET.md section 4a).
 // Each joint is a closed tendon loop: a palmar (flexor) line and a dorsal
 // (extensor) line on the same servo spool. Lines for distal joints pass through
 // the proximal segments in their own channels and anchor in the segment they move.
@@ -156,7 +157,7 @@ module phalanx(len, d, d_parent, d_next, rom_prox, pass_cols, own_col, tip=false
 }
 
 module finger_stack() {
-    // proximal: moves on MCP (own loop at centre), passes PIP (-col) and DIP (+col)
+    // proximal: moves on MCP (own loop at center), passes PIP (-col) and DIP (+col)
     phalanx(finger_len[0], finger_d[0], palm_d, finger_d[1], finger_mcp_flex, [-tendon_col, tendon_col], 0);
     // middle: moves on PIP (own loop arrives at -col), passes DIP (+col)
     translate([finger_w + 4, 0, 0])
@@ -172,7 +173,7 @@ module finger_stack() {
 }
 
 module thumb_stack() {
-    // metacarpal: moves on CMC (own loop centre), passes MCP (-col) and IP (+col)
+    // metacarpal: moves on CMC (own loop center), passes MCP (-col) and IP (+col)
     phalanx(thumb_len[0], thumb_d[0], thumb_base_d, thumb_d[1], max(thumb_cmc_flex, thumb_cmc_ext),
             [-tendon_col, tendon_col], 0, w=thumb_w);
     translate([thumb_w + 4, 0, 0])

@@ -1,4 +1,4 @@
-"""Unit-1 size variants S / M / L / Heavy-Duty (Phase 4): per-variant geometry, mass budget,
+"""Unit-1 size variants S / M / L / HD (Phase 4): per-variant geometry, mass budget,
 skin weight classes, torso volume and hip / shoulder block width.
 
 One scale parameter s per variant (cad/unit1_master.scad holds the same table). Servo pockets do not
@@ -62,7 +62,7 @@ def lines(name, skin=None):
         ("Torso servo pack (guess)", 100, 200), ("Bowden sheaths (x s)", 103 * s, 103 * s),
         ("Tendon lines, pins, fasteners (guess, x s)", 60 * s, 110 * s), ("ESP32-S3, IMU, signal wiring (guess)", 120, 220),
         ("Harness copper (x s; + insulation, high)", B.HARNESS_CU_G * s, B.HARNESS_CU_G * 1.34 * s),
-        ("Converters, fuses, kill switch, BMS (guess)", 300, 600), ("Aluminium heat spreaders", B.SPREADERS_G, B.SPREADERS_G),
+        ("Converters, fuses, kill switch, BMS (guess)", 300, 600), ("Aluminum heat spreaders", B.SPREADERS_G, B.SPREADERS_G),
         ("SBC module", 28, 28), ("PCM brick", 429, 429), ("Battery cells", 327, 480), ("Skin", sk, sk),
         ("Skin snap magnets and discs", B.SNAP_G, B.SNAP_G),
         ("Knee assist springs, cords, drums x2 (guess)", 15, 40), ("Tendon take-up carriers and springs x40 (guess, x s)", 40 * s, 90 * s), ("Speakers, eye parts, IR, fan, dock contacts (guess)", 50, 150),
@@ -123,7 +123,7 @@ def report():
     for n, v in VARIANTS.items():
         w(f"| {n} | {skin_g(v['H'], 'Light'):.0f} | {skin_g(v['H'], 'Standard'):.0f} | {skin_g(v['H'], 'Heavy'):.0f} | {v['skin']} |")
     w("")
-    w("Skin-on total mass per variant with its paired skin (kg, low–high; budget lines as in `SYSTEMS_SPEC.md` section 12, scaled as labelled in `sim/variants.py`):")
+    w("Skin-on total mass per variant with its paired skin (kg, low–high; budget lines as in `SYSTEMS_SPEC.md` section 12, scaled as labeled in `sim/variants.py`):")
     w("")
     w("| Variant | Total (kg) | Headroom to 15 kg (kg) | Printed frame (g) |")
     w("| :--- | :--- | :--- | :--- |")

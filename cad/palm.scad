@@ -88,7 +88,7 @@ module line_ch(x0, z0, y0, x1, z1, y1, dia) {
     }
 }
 
-// Routing for one digit centred at x = xc: 3 columns x 2 rows of sheath seats at the
+// Routing for one digit centered at x = xc: 3 columns x 2 rows of sheath seats at the
 // wrist face, converging to the finger's channel columns (xc + {-col, 0, +col}) and rows
 // (0.2 d, 0.8 d), plus the neutral-axis wire tunnel.
 module digit_routing(xc, d, rows_in, y_wrist, y_floor) {

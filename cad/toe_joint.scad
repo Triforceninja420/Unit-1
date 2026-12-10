@@ -48,7 +48,7 @@ big_toe_len     = 14.0;  // pivot to tip
 lesser_toe_w    = 6.0;
 lesser_toe_d    = 9.0;   // was 7.0; 9.0 keeps all toe axes collinear and clears the 2.4 mm pin bore
 lesser_toe_len  = 10.0;
-edge_radius     = 1.0;   // long-edge radius (inner faces toward neighbouring toes)
+edge_radius     = 1.0;   // long-edge radius (inner faces toward neighboring toes)
 
 // --- Hollow pivot pin (stock tube, one size for all toe and finger joints) ---
 // 304 stainless hypodermic tube, gauge 13 regular wall: OD 2.41 mm, ID 1.80 mm,

@@ -380,7 +380,7 @@ SPRING_RATE_N_MM = 0.20    # ASSUMPTION: extension spring rate, N/mm, part TBD
 def knee_spring(drum_r_mm, flex=STANCE_FLEX, cont=None):
     """Passive knee assist: an extension spring in series with a cord that wraps a drum of radius r concentric
     with the knee pin (anchored on the femur, wrapped over the drum, tied to the tibia). Constant moment arm r, so
-    stretch = r * theta and torque = r * (F0 + k r theta); no over-centre. Sized so the assist at the stance
+    stretch = r * theta and torque = r * (F0 + k r theta); no over-center. Sized so the assist at the stance
     flexion is ASSIST_FRACTION of the continuous rating. Returns a dict (torques in kg*cm, forces in N)."""
     cont = SRV["MX-64AT"]["cont"] if cont is None else cont
     t_assist = ASSIST_FRACTION * cont

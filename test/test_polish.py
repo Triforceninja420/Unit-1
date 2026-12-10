@@ -10,7 +10,7 @@ def read(rel):
 
 
 def test_gallery_images_exist():
-    imgs = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", read("README.md"))
+    imgs = [p for p in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", read("README.md")) if not p.startswith("http")]
     assert len(imgs) == 5
     for p in imgs:
         assert os.path.exists(os.path.join(ROOT, p)), p
@@ -90,3 +90,51 @@ def test_worst_case_12v_output_matches_datasheet_formula():
     assert worst <= 12.0 and abs(worst - 11.956) < 0.002
     assert abs(vo(1820) - 11.985) < 0.001                        # datasheet table: 12 V -> 1.82 kohm
     assert vo(5900) * 1.04 < 7.4
+
+
+def _id_rows():
+    """Rows of the servo ID table in docs/pinout.md: (ids, servo, line)."""
+    sec = read("docs/pinout.md").split("## Servo IDs and lines")[1].split("Totals:")[0]
+    rows = []
+    for m in re.finditer(r"^\| ([\d, –]+) \| .*? \| (.*?) \| (Dynamixel|STS [AB]) \|$", sec, re.M):
+        ids = []
+        for part in m.group(1).split(","):
+            part = part.strip()
+            if "–" in part:
+                a, b = part.split("–")
+                ids += list(range(int(a), int(b) + 1))
+            else:
+                ids.append(int(part))
+        rows.append((ids, m.group(2), m.group(3)))
+    return rows
+
+
+def test_servo_id_map_complete_and_unique():
+    rows = _id_rows()
+    all_ids = [i for ids, _, _ in rows for i in ids]
+    assert sorted(all_ids) == list(range(1, 72))
+    count = {}
+    for ids, servo, line in rows:
+        count[line] = count.get(line, 0) + len(ids)
+        if line == "Dynamixel":
+            assert servo in ("MX-64AT", "XL430-W250-T")
+        else:
+            assert servo in ("ST-3215-C018", "STS3215", "STS3032")
+    assert count == {"Dynamixel": 14, "STS A": 31, "STS B": 26}
+    mx = sum(len(i) for i, s, _ in rows if s == "MX-64AT")
+    xl = sum(len(i) for i, s, _ in rows if s == "XL430-W250-T")
+    assert (mx, xl) == (10, 4)
+
+
+def test_assigned_pins_are_distinct_and_avoid_reserved():
+    s = read("docs/pinout.md").split("## MCU pins")[1].split("Pins deliberately")[0]
+    pins = [int(m) for m in re.findall(r"^\| [A-Z_0-9 ()]+ \| (\d+) \|", s, re.M)]
+    assert len(pins) == 13 and len(set(pins)) == 13
+    assert not set(pins) & {0, 3, 19, 20, 26, 27, 28, 29, 30, 31, 32, 35, 36, 37, 43, 44, 45, 46}
+
+
+def test_readme_ci_badge_points_at_the_workflow():
+    r = read("README.md")
+    assert "Triforceninja420/Unit-1/actions/workflows/ci.yml/badge.svg" in r
+    assert os.path.exists(os.path.join(ROOT, ".github/workflows/ci.yml"))
+    assert read(".github/workflows/ci.yml").splitlines()[0].strip() == "name: CI"
