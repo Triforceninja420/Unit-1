@@ -1,6 +1,8 @@
-# BMS_FIT_OPTIONS.md — BMS fit options (proposal; needs Craig's OK; no BOM change)
+# BMS_FIT_OPTIONS.md — BMS fit options (Craig chose option A at 11:11 PM PT; this page is the record of the proposal)
 
-**Status: research only, no pick.** Jade, 2026-12-09, for Craig's 11:00 PM PT request. The selected DALY Smart Active Balance 200 A BMS (R24TM-200A family, 176.7 × 66 × 21 mm, 375 g, $123.40 in `docs/BOM.md`) fits no torso or pelvis at any size in any orthogonal orientation (`docs/SYSTEMS_SPEC.md` section 14 item i, `bom/pelvis_packaging.py`). This page lists the options found. **Each one needs Craig's OK.** The BOM is not changed, and procurement details are in the "For the fabricator" list in `docs/DECISIONS.md`.
+> **Decision (2026-12-09, 11:11 PM PT): Craig chose option A** (Enepaq TinyBMS s516 + the existing GV200 contactor as the disconnect + a Hall current sensor). Applied in the BOM (+$365.17 per robot ex-VAT), the mass budget, the packaging check, `cad/pelvis_bay.scad`, `docs/SYSTEMS_SPEC.md` sections 5, 8, 11, 12 and 14, and bench B24 and B31; logged in `docs/DECISIONS.md` (needs-OK 1b closed). The text below is the original proposal and still says "DALY stays" and "needs Craig's OK" where it was written before the pick.
+
+**Status at writing: research only, no pick (Craig later chose A, see the note above).** Jade, 2026-12-09, for Craig's 11:00 PM PT request. The selected DALY Smart Active Balance 200 A BMS (R24TM-200A family, 176.7 × 66 × 21 mm, 375 g, $123.40 in `docs/BOM.md`) fits no torso or pelvis at any size in any orthogonal orientation (`docs/SYSTEMS_SPEC.md` section 14 item i, `bom/pelvis_packaging.py`). This page lists the options found. **Each one needs Craig's OK.** The BOM is not changed, and procurement details are in the "For the fabricator" list in `docs/DECISIONS.md`.
 
 Prices are the seller's listed prices on 2026-12-09. EUR is converted at the ECB rate the BOM uses (1.088), shown **without the 19 % German VAT** the seller includes, to match the BOM's "VAT extra" basis. Dimensions and masses are the maker's unless marked. Anything unsourced is **TBD**.
 
@@ -74,4 +76,4 @@ Pick A, B, C or none.
 - C: accept a back pod.
 - B: only together with a torso fix.
 
-Until then the DALY stays in the BOM, flagged.
+Until then the DALY stays in the BOM, flagged. **Superseded: Craig picked A at 11:11 PM PT and the DALY is out of the BOM.**
