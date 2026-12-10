@@ -19,7 +19,7 @@ MAIN_BUS +B ──┬── K2 (EV100 non-leg) ───────────
               ├── Q1 ideal diode ──┐
               │                    ├── +L ── K3 (EV100 leg) ── LEG_IN_FUSE_BUS (leg input fuses, both knees, logic)
               │   Q2 ideal diode   │
-BANK+ ────────┴──────────┬─────────┴── F_BANK (30 A) ──┘   (F_BANK is downstream of Q2)
+BANK+ ────────┴──────────┬─────────┴── F_BANK (15 A) ──┘   (F_BANK is downstream of Q2)
    C1 10S 350 F          │
               U4 charge limiter (2 A) ── D_CHG ── from +B (charge only)
 ```
@@ -29,25 +29,26 @@ BANK+ ────────┴──────────┬────�
 - **F_BANK** is the **bank feed fuse downstream of the isolating diode Q2** (requirement added as the parent's call for Craig's review, conservative safety): a short on the load side cannot be fed unprotected by the bank. Sized in section 3.
 - K3 is held closed by the safety board from +L, so it stays closed after K1 opens and +B is lost; it opens at the end of the lowering, at 15 s by the watchdog, or on the service disconnect.
 
-## 3. Bank feed fuse F_BANK (requirement: parent's call for Craig's review)
+## 3. Bank feed fuse F_BANK (requirement settled as Jade's call, pending Craig's review)
 
-**Rating: 30 A, DC voltage rating ≥ 32 V, interrupt rating ≥ 1,000 A DC at ≥ 32 V.**
+**Stated rating: 15 A, the wiring job's bank fuse (`docs/ELECTRONICS.md` section 2), treated as approved pending Craig's review (parent relay, 1:07 AM PT).** DC voltage rating ≥ 32 V. Interrupt rating: must exceed the bank's prospective short-circuit current (below). The requirement itself, a fuse or current limit in the bank feed downstream of the isolating diode Q2, is settled as Jade's call.
 
 | Check | Value | Source / basis |
 | :--- | :--- | :--- |
 | Lowering current at 15.0 V, all sizes | 10.9–11.9 A | `docs/POWER_6S.md` section 7 |
 | Largest bus current in the lifted window (both knees, hips, ankles, logic) at 15.0 V | **18.5 A** (M) | `docs/DECISIONS.md`, 12:23 AM PT entry; the lifted window now applies to every lowering but the operator's (Craig, 12:42 AM PT) |
 | Fuse rule used elsewhere (fuse ≥ 1.25 × bound) | 1.25 × 18.5 = 23.1 A | `docs/ELECTRONICS.md` section 3 |
-| Chosen rating | **30 A** (1.62 × 18.5 A) | next standard MINI/ATO step above 25 A, margin for the knee current peaks in the lifted window |
+| Stated rating (Jade's call, pending Craig's review) | **15 A** (1.26 × 11.9 A) | wiring job, sized above the 10.9–11.9 A lowering current |
+| Sizing note | 15 A is below the 18.5 A lifted-window current (15 ÷ 18.5 = 0.81) | a 30 A fuse would be 1.62 × 18.5 A; noted only, the stated rating is not changed here |
 | Prospective short-circuit current of the bank | 25.2 V ÷ (10 × 3.2 mΩ) = **788 A**; 844 A if the string is at its 27 V rating | Maxwell BCAP0350 datasheet (3002974-EN.3): ESRDC max 3.2 mΩ initial, typical 2.8 mΩ; its "short-circuit current, typical" for one cell is 840 A |
 | End of life | ESR up to 2 × max = 64 mΩ per string, so the short-circuit current falls to about 394 A | same datasheet, EOL = 200 % of max ESR |
 | Cell continuous current | 25 A RMS at ΔT 15 °C, 40 A at ΔT 40 °C | same datasheet; 18.5 A is inside |
 
-So 30 A sits above the largest lowering draw with margin, and far below the bank's short-circuit current, so a bolted load-side short opens it. The interrupt rating is the critical check: the Littelfuse 297 MINI interrupts 1 kA at 32 V DC (datasheet), which covers 788–844 A, but with little margin at the 27 V end. The fabricator must confirm the chosen fuse's DC interrupt rating against the measured string ESR plus wiring (the string could be lower in ESR than the datasheet maximum, which raises the fault current).
+The 15 A rating is above the 10.9–11.9 A lowering current of `docs/POWER_6S.md` section 7 and far below the bank's short-circuit current (788–844 A), so a bolted load-side short opens it. **Sizing note (not a change):** the largest bus current in the lifted window is 18.5 A at 15.0 V (M), and the lifted window now applies to every lowering but the operator's (Craig, 12:42 AM PT), so a 15 A fuse may open during such a lowering. Whether the lifted-window current is sustained long enough to open a 15 A MINI fuse depends on its time-current curve (TBD, bench). Recorded for Craig's review of the 15 A value.
 
-**Difference from the wiring job.** `docs/ELECTRONICS.md` section 2 lists a **15 A** bank fuse, sized above the 10.9–11.9 A lowering current. That is below the 18.5 A lifted-window current, so it could open during a lowering. **30 A is proposed instead**; the wiring job's owner decides whether to update its table. Not edited here.
+The interrupt rating is the critical check: the Littelfuse 297 MINI interrupts 1 kA at 32 V DC (datasheet), which covers 788–844 A. The fabricator must confirm the chosen fuse's DC interrupt rating against the measured string ESR plus wiring.
 
-Conductor of the bank feed: ampacity ≥ 30 A (gauge for the fabricator; the wiring table has 10 AWG at 15 A for this circuit).
+Conductor of the bank feed: ampacity ≥ the fuse rating, so ≥ 15 A (the wiring table has 10 AWG at 15 A for this circuit).
 
 ## 4. Sense and 15 s watchdog
 
@@ -81,14 +82,14 @@ Each of the 10 cells sees at most 2.52 V at 25.2 V (27 V rating ÷ 10 = 2.7 V). 
 
 ## 8. Jade's calls for Craig's review, and the parent's call
 
-1. **Parent's call for Craig's review (conservative safety):** the reserve bank feed downstream of the isolating diode has a stated fuse, **F_BANK 30 A** (≥ 32 V DC, interrupt ≥ 1 kA DC), sized in section 3.
+1. **Bank feed fuse, settled as Jade's call, pending Craig's review:** the reserve bank feed downstream of the isolating diode has a stated fuse, **F_BANK 15 A** (the wiring job's value, `docs/ELECTRONICS.md` section 2). Sizing note on the 18.5 A lifted-window current in section 3.
 2. Ideal-diode OR-ing with a separate current-limited charge path (2 A), matching the wiring job's structure.
 3. K_BL bleeder relay normally closed, opened while +B is present.
 
 ## For the fabricator (not Craig's items)
 
-- **F_BANK part:** 30 A, ≥ 32 V DC, DC interrupt rating ≥ 1 kA at ≥ 32 V; check against the measured string ESR plus wiring.
-- Bank feed conductor ampacity ≥ 30 A.
+- **F_BANK part:** 15 A, ≥ 32 V DC, DC interrupt rating above the bank's prospective short-circuit current (788–844 A); check against the measured string ESR plus wiring.
+- Bank feed conductor ampacity ≥ 15 A.
 - Ideal-diode controllers and MOSFETs for Q1 and Q2: ≥ 40 V, ≥ 50 A continuous, low reverse leakage; Q1 in the main path carries the leg group (45.5 A bound).
 - Charge limiter U4 (2 A, stops at ≤ 25.2 V) and D_CHG.
 - Comparators U5, U8 (input common-mode to ground, open collector), references, dividers (1 % resistors).

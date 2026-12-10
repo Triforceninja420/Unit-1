@@ -1214,3 +1214,13 @@ The 3 N/mm spec is kept. No design number changes: ankle RMS before/after, mass 
 **Needs Craig's OK (updated item 1):** where the spring goes, now between (ii) a shorter 6 N/mm spring (does not fit S or HD-S, slack early), (iii) the heel base (ankle job redraws it), and (iv) the thigh. The ankle job's foot widening (Craig 12:48 AM PT) must keep the sole-channel line on the roll-axis centreline and the forefoot anchor clear; requirements are listed in `docs/TOE_TENDON_REDESIGN.md` section 5.
 
 **For the fabricator:** nothing new. No price is added for the tendon line (its BOM price stays TBD).
+
+## 2026-12-10, about 1:10 AM PT — Fuse position count reconciled (37) and bank feed fuse rating (fuse PCB and reserve-bank job)
+
+Follows the entry "about 1:05 AM PT" above (fuse PCB and reserve-bank electronics).
+
+| # | Item | Status |
+| :--- | :--- | :--- |
+| 1 | **Final fuse position count: 37** = **32 on the two custom fuse boards** (15 input + 17 output, `hardware/fuse_pcb/`) + **5 elsewhere** (4 on the safety board: bank feed fuse and three contactor coil circuits; 1 charge fuse at the spine contacts), as the wiring job counts (`docs/ELECTRONICS.md` sections 3 and 11). The BOM's 30 Keystone 3568 holders are 7 short of 37. `docs/FUSE_PCB.md` section 2 updated. | Reconciled; holder count for the fabricator |
+| 2 | **Bank feed fuse F_BANK downstream of the isolating diode: stated rating 15 A** (the wiring job's value, `docs/ELECTRONICS.md` section 2). The requirement is settled as Jade's call, pending Craig's review (parent relay, 1:07 AM PT); this replaces the 30 A stated in the 1:05 AM PT entry. Sizing note, not a change: 15 A is below the 18.5 A largest bus current in the lifted window (M, 15.0 V), so it may open during such a lowering; a 30 A fuse would be 1.62 × 18.5 A. Interrupt rating must exceed the bank's prospective short-circuit current, 788–844 A. `docs/RESERVE_BANK_ELECTRONICS.md` section 3 and the schematic updated. | Jade's call, pending Craig's review |
+| 3 | Main feed wire gauge (G-1, `docs/ELECTRONICS.md` section 3): left as **HOLD**; Craig is deciding it. Not touched here. | HOLD, Craig deciding |
