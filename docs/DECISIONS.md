@@ -40,6 +40,11 @@ These are Craig's own decisions, not mine and not PROPOSED.
 | S | Dynamixel pockets drawn as hip and shoulder blocks (3 pockets each, 123.9 × 68.1 × 44.5 mm); axles and links not drawn | servo bodies housed, structure TBD |
 | S | Battery 4S1P 5.0 Ah proposed capacity; wire and fuse sizes from stall-current sums (main 2 AWG / 100 A) | sourced ampacity tables, conservative bundled column |
 | S | Skin 3 mm body / 5 mm load patches (average 3.4 mm), Dragon Skin 10 | sourced Smooth-On data; no earlier thickness existed |
+| P4 | Variant scale factors S 1.00 / M 1.15 / L 1.30; Heavy-Duty = L geometry with walls × 1.5, bar depth × 1.25 | all inside the locked 450–600 mm class; S = the base size |
+| P4 | Servo pockets do not scale; the MX-64AT knee pocket is used in all four variants | no larger sourced servo class in the repo |
+| P4 | Heavy-Duty knee pin 3/8 × 0.065 in 304 tube (Speedy Metals 4468, 9.525 / 6.223 mm); S/M/L keep 5/16 in | sourced stock, same alloy as the approved pin |
+| P4 | Skin weight classes Light 2.0 mm / Standard 3.4 mm avg / Heavy 5.0 mm, Dragon Skin 10 | Standard = the Craig-approved spec |
+| P4 | Variant mass scaling rules as labelled in `sim/variants.py` | estimates; first weighed build replaces them |
 
 ## Craig-approved (t327u)
 
@@ -88,7 +93,11 @@ Still open. The first three cannot be signed off until the work produces them.
 | P3 | Hip roll (MX-64AT) single-support hold below continuous (0.33–0.42×) | short-duty single-leg holds; shift CoM over the stance foot |
 | P3 | Tendon closed loops: loop-length error 2.1–14.1 mm vs 0.5 mm (8 of 8 FAIL) | spring take-up in each loop, or split spools |
 | P3 | Elbow and torso-to-palm sheath lost motion above the 0.377 mm limit | firmware elbow-angle compensation, tighter sheath clearance |
-| P3 | Knee and elbow child setback 31.5 / 52.0 mm and tongue depth ≤ 21 mm | tibia / forearm CAD (Phase 4) follows these |
+| P3 | Knee and elbow child setback 31.5 / 52.0 mm and tongue depth ≤ 21 mm | tibia / forearm CAD follows these (not drawn yet; TBD) |
+| P4 | Hip and shoulder blocks: stacked layout, 47.2 × 65.1 × 129.5 mm (hips still 8.6 mm over at S) | committed blocks stay side-by-side until sign-off |
+| P4 | Torso volume: S overfull 135–154 %; battery and converters to the pelvis at S | L and Heavy-Duty fit (62–70 %) |
+| P4 | Variant-to-skin pairing: S/M/L Standard, Heavy-Duty Heavy | Heavy adds 352 g at L size |
+| P4 | Carbon-fibre spar inserts as a Heavy-Duty option only | Heavy-Duty as drawn is resin |
 
 ## Conflicts with locked specs
 

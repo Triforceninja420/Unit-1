@@ -12,8 +12,34 @@ module rblock(w, l, d, r) {
     hull() for (x = [r, w - r]) for (y = [r, l - r]) translate([x, y, 0]) cylinder(r=r, h=d);
 }
 
-// servos: list of [kind, label] with kind "xl" or "mx"
-module servo_cluster(kinds) {
+// servos: list of kinds, "xl" or "mx".
+// layout "side" (default): pockets side by side in X, open upward (the commit G geometry).
+// layout "stack": pockets stacked in Z, each open at the +Y end (servo slides in along Y, a cover
+// plate closes the end, not drawn). Narrower in X for the hip and shoulder width (docs/SCALE.md,
+// "Hip and shoulder block width"); taller in Z.
+module servo_cluster(kinds, layout = "side") {
+    if (layout == "stack") servo_stack(kinds); else servo_side(kinds);
+}
+
+module servo_stack(kinds) {
+    dims = [for (k = kinds) k == "xl" ? [xl430_w, xl430_h, xl430_d] : [mx64_w, mx64_h, mx64_d]];
+    maxw = max([for (d = dims) pocket_w(d[0])]);
+    maxh = max([for (d = dims) pocket_h(d[1])]);
+    dz = [for (d = dims) d[2] + 0.5];
+    zs = [for (i = [0 : len(kinds) - 1]) dxl_wall + (i == 0 ? 0 : sum_to(dz, i - 1) + i*dxl_wall)];
+    W = maxw + 2*dxl_wall;
+    L = maxh + dxl_wall;
+    D = sum_to(dz, len(kinds) - 1) + (len(kinds) + 1)*dxl_wall;
+    echo(str("stack W=", W, " L=", L, " D=", D, " kinds=", kinds));
+    difference() {
+        rblock(W, L, D, cluster_r);
+        for (i = [0 : len(kinds) - 1])
+            translate([(W - pocket_w(dims[i][0]))/2, dxl_wall, zs[i]])
+                cube([pocket_w(dims[i][0]), maxh + 1, dz[i]]);
+    }
+}
+
+module servo_side(kinds) {
     dims = [for (k = kinds) k == "xl" ? [xl430_w, xl430_h, xl430_d] : [mx64_w, mx64_h, mx64_d]];
     pw = [for (s = dims) pocket_w(s[0])];
     ph = [for (s = dims) pocket_h(s[1])];
