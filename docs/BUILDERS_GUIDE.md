@@ -88,7 +88,7 @@ Each gate has a pass criterion. Stop at the first failure; do not continue to th
 
 ### Gate 0 — pre-power inspection (battery and bench supply off)
 
-- Servos, ESP32-S3, SBC and IMU **unplugged**. Converters, fuses, bus bar, contactor, kill switch and OVPs fitted. Fuses **out** of the 10 converter inputs.
+- Servos, ESP32-S3, SBC and IMU **unplugged**. Converters, fuses, bus bar, contactor, kill switch and OVPs fitted. Fuses **out** of the 10 branch-converter inputs (4 + 5 + 1); the 5 V logic converter's 3 A input fuse stays out until gate 3.
 - Checks: polarity of the main feed; continuity of the kill switch coil loop; no short between battery positive and negative at the bus bar (ohm out, then 0 Ω = fail); wire gauge matches the branch table.
 
 ### Gate 1 — E-stop test first
