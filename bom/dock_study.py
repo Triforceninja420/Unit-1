@@ -45,6 +45,7 @@ PAD_GAP = 4.0
 HEAD_W, HEAD_H = 90.0, 50.0
 PIN_SPAN, PIN_D, PIN_CAPTURE = 80.0, 5.0, 7.0   # guide pins: +-40 mm, 5 mm, tapered; socket funnel captures +-7 mm (ESTIMATE)
 TIP = 2.0                                         # pogo tip diameter bound (ESTIMATE; part datasheet not read)
+ANKLE_AFT = 15.0       # mm per unit s, ankle axis behind the hip axis in the sim stance (target (-15 s, ...) from the hip)
 POD_FACE_FRAC = (0.530 + 0.818) / 2 - 0.530      # contact height above the hip axis as a fraction of H: 0.144
 
 
@@ -79,11 +80,12 @@ def charge_rows():
 def geometry(n):
     g = J.layout(n)
     bank = D.bank_range(n)[1]
-    pod = D.grown_pod(n, bank)
+    pod = D.grown_pod(n, bank, D.SECOND_CONTACTOR_CM3)             # with the second series contactor (docs/CONTACTOR_FIT.md)
     H, s = g["H"], g["s"]
     foot_l, heel = g["foot_l"], g["heel"]
     ankle_y = RECESS_Y0 + FOOT_CLR + foot_l - heel                 # toes at the front of the recess, heel at the back
-    pod_x = g["bay_x"] + pod["depth"]                              # ankle (= hip axis in stance) to the pod rear face
+    ankle_aft = ANKLE_AFT * s                                      # the sim stance puts the ankle axis 15 s behind the hip axis (sim/mujoco/mass_com.json)
+    pod_x = g["bay_x"] + pod["depth"] - ankle_aft                  # ankle axis to the pod rear face: pelvis-bay back wall + pod depth, measured from the hip axis, less the ankle setback
     face_y = ankle_y + pod_x
     col_y = face_y + HEAD_D
     plate_d = col_y + COL_D + PLATE_END

@@ -6,7 +6,7 @@
 // face: one 16 x 12 mm pad per power polarity (three contacts at 2.54 mm pitch land on it), two 10 x 12 mm sense
 // pads, two alignment magnets of opposite polarity and two tapered guide pins that enter sockets in the pod face.
 // An IR beacon (parts TBD) sits at the top of the column. The head face is pod_x behind the ankle axis, where
-// pod_x = pelvis bay back wall + grown-pod depth (bom/dock_study.py; the S and M, HD-S pods use the 536 cm3 bank cap).
+// pod_x = pelvis bay back wall + grown-pod depth with the second contactor - the ankle setback (bom/dock_study.py; S, HD-S and M use the 536 cm3 bank cap).
 // The base is two sections (front with the foot recesses, rear with the column) because the pod pushes the column
 // back past the 220 mm print bed.
 // Printed FDM in PETG (not load-critical; the part is too tall for the Form-class SLA volume):
@@ -23,8 +23,9 @@ $fn = 40;
 // [name, height mm] as in unit1_master.scad / sim/variants.py
 DOCK_VARIANTS = [["S", 449], ["M", 516], ["L", 584], ["HD", 584], ["HD-S", 483], ["HD-M", 550]];
 H = DOCK_VARIANTS[search([variant], DOCK_VARIANTS)[0]][1];
-// ankle axis to the pod's rear face, mm (bom/dock_study.py geometry(); ESTIMATE: the pod has no CAD yet; checked by test/test_dock.py)
-POD_X = [["S", 137.0], ["M", 122.7], ["L", 107.2], ["HD", 108.2], ["HD-S", 114.8], ["HD-M", 105.4]];
+// ankle axis to the pod's rear face, mm = pelvis-bay back wall + pod depth WITH the second series contactor - the ankle's 15 s setback behind the hip axis
+// (bom/dock_study.py geometry(), docs/CONTACTOR_FIT.md; ESTIMATE: the pod has no CAD yet; checked by test/test_dock.py)
+POD_X = [["S", 138.0], ["M", 118.3], ["L", 97.8], ["HD", 98.8], ["HD-S", 112.0], ["HD-M", 97.1]];
 pod_x = POD_X[search([variant], POD_X)[0]][1];
 
 // Body ratios (Drillis & Contini 1966 via Winter, Fig. 4.1): foot length 0.152 H, foot width

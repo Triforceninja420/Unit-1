@@ -9,14 +9,16 @@
 2. **Charge limit stays 5 A**: 1.0C on the 6S1P packs (S, HD-S, M), 0.5C on the 6S2P packs (HD-M, L, HD). Section 3 table A shows the limit as the smallest of the five constraints. A faster charge of the 6S2P (up to 1.0C, 10 A, 250 W) would need a different charger and 4 + 4 power contacts; it is **an option, not applied**.
 3. **Contact layout is the 3 + 3 power + 2 sense Craig approved (t327u)**, now drawn as two 16 × 12 mm power pads (three 2.54 mm pitch contacts land on each) and two 10 × 12 mm sense pads, 4 mm gaps, a 64 mm row; head 90 mm wide; magnets at +-37.5 mm (opposite polarity).
 4. **Two tapered Ø5 mm guide pins** on the dock head at +-40 mm and 16 mm above the pad row, entering 9 mm sockets in the pod face, because the foot recesses alone do not hold the pads (section 3 table D: yaw allowance gives +-7 to +-12 mm at the pod face against +-4 mm for a 10 mm sense pad).
-5. **The dock base splits into two dowelled sections** (front with the foot recesses, rear with the column; three Ø6 dowels, seam at 130 mm) because the pod pushes the head 195–215 mm behind the front edge and the base is 255–275 mm deep against the 219 mm bed.
+5. **The dock base splits into two dowelled sections** (front with the foot recesses, rear with the column; three Ø6 dowels, seam at 130 mm) because the pod pushes the head 187–216 mm behind the front edge and the base is 247–276 mm deep against the 219 mm bed.
 6. **A 7th PN Labs Protect OVP module on the charge path**, trip **26.2 V**. The TinyBMS in contactor mode does not open the contactor on an over-voltage fault (it only switches its own charger output), so a charger fault would otherwise put the dock supply voltage on the pack. 26.2 V is 1.0 V above the full-charge 25.2 V; with the module's 3 % accuracy the real trip is 25.4–27.0 V (above full charge, below the AK48 driver's 28 V). Cost $24.99, 28 g (inside the pod's controlled-stop-electronics guess; not added to the mass ladder). The six existing modules stay where they are; this one is not in series with a knee.
 7. **Dock-side 7.5 A fuse** in the dock cable, and the robot-side 7.5 A fuse stays. The dock supply or charger cable can then be shorted without relying on the robot.
 8. **Charger: the SkyRC B6neo in LiPo "Charge" mode** (4.20 V per cell, no balance lead; its Li-ion program stops at 4.1 V). Set 5 A, 6 cells.
 
 **Needs Craig:** nothing blocks this. For his review: the contact move (call 1), the 4 + 4 option (call 2), the guide pins and split base (calls 4–5), the 7th module (call 6).
 
-**Craig's decision recorded.** The S pod stays 100.0 mm deep against the 70 mm torso with the 536 cm³ bank (Craig 1:23 AM PT). **Craig decided at 1:40 AM PT to deepen the S torso shell by about 30 mm so the pod sits flush**; that deepening, not the bank cap, gives the flush fit. The dock contacts stay reachable on the pod's rear face with the deeper torso: the pod's rear face is the rearmost surface at every size, the torso grows around the pod's sides to meet it, and the skin opening is cut over the contacts. `cad/dock.scad` `POD_X` for S (137.0 mm behind the ankle axis) assumes the pod does not move; if the torso job moves the pod, change that one value (`test/test_dock.py` pins it to this study) and re-render.
+**Craig's decision recorded.** The S pod stays 100.0 mm deep against the 70 mm torso with the 536 cm³ bank (Craig 1:23 AM PT). **Craig decided at 1:40 AM PT to deepen the S torso shell by about 30 mm so the pod sits flush**; that deepening, not the bank cap, gives the flush fit. The dock contacts stay reachable on the pod's rear face with the deeper torso: the pod's rear face is the rearmost surface at every size, the torso grows around the pod's sides to meet it, and the skin opening is cut over the contacts. `cad/dock.scad` `POD_X` for S assumes the pod does not move with the torso.
+
+**Updated 2:40 AM PT (Jade's call for Craig's review; `docs/CONTACTOR_FIT.md`).** One source of truth for the pod's position: **the pod's front face is the pelvis-bay back wall** (`bay_x`, from the hip axis), and the torso grows forward of that plane (`docs/TORSO_SHELL.md`), so the torso job no longer moves the pod. Two corrections to the numbers: (1) the pod now carries the second series contactor (`docs/SAFETY.md` 9.3), 327 cm³, which deepens it to **116.0 mm at S, 87.5 HD-S, 93.3 M, 69.6 HD-M, 69.8 L and HD** (the earlier 100.0 / 74.2 / 80.4 / 59.5 / 59.7 are the pod without it); (2) the table below counts from the **ankle axis**, but the old values counted from the hip axis. In the sim stance the ankle axis stands 15 s behind the hip axis (`sim/mujoco/mass_com.json`, 15.0 mm at S), so the pod rear face is `bay_x + pod depth − 15 s` behind the ankle: **S 138.0 mm** (it was 137.0, the two corrections nearly cancel at S), HD-S 112.0 (was 114.8), M 118.3 (122.7), HD-M 97.1 (105.4), L 97.8 (107.2), HD 98.8 (108.2). `POD_X` in `cad/dock.scad` and `test/test_dock.py` carry the same numbers. The hip-extension clearance below is unchanged, because the pod grows backward, not downward. The dock's head still needs the sim stance (ankle 15 s behind the hip) to hold when standing in the recesses: bench check B43.
 
 ## 2. Charge path and fuse
 
@@ -57,8 +59,8 @@ Dock supply -> dock-side 7.5 A fuse -> cable -> pads -> pod-face contacts -> rob
 | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Pod rear face W × H (mm) | 116 × 235 | 125 × 262 | 134 × 255 | 142 × 303 | 151 × 285 | 151 × 285 |
-| Pod depth behind the torso back, grown pod (mm) | 100.0 | 74.2 | 80.4 | 59.5 | 59.7 | 59.7 |
-| Pod rear face behind the ankle axis (mm) | 137.0 | 114.8 | 122.7 | 105.4 | 107.2 | 108.2 |
+| Pod depth behind the torso back, grown pod (mm) | 116.0 | 87.5 | 93.3 | 69.6 | 69.8 | 69.8 |
+| Pod rear face behind the ankle axis (mm) | 138.0 | 112.0 | 118.3 | 97.1 | 97.8 | 98.8 |
 | Contact row 64 mm wide, head 90 mm wide: margin to the pod face width, each side (mm) | 13.1 | 17.5 | 21.8 | 26.2 | 30.6 | 30.6 |
 | Contact height above the hip axis, 0.144 H (mm) | 64.7 | 69.6 | 74.3 | 79.2 | 84.1 | 84.1 |
 | Pod bottom / top above the hip axis (mm) | 23.6 / 259 | 23.6 / 286 | 23.6 / 278 | 23.6 / 327 | 23.6 / 308 | 23.6 / 308 |
@@ -70,11 +72,11 @@ Dock supply -> dock-side 7.5 A fuse -> cable -> pads -> pod-face contacts -> rob
 
 | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Head face behind the front edge of the base | 214.6 | 196.5 | 208.4 | 195.3 | 201.2 | 202.2 |
-| Base depth (head face + head + column + 5 mm) | 274.6 | 256.5 | 268.4 | 255.3 | 261.2 | 262.2 |
+| Head face behind the front edge of the base | 215.6 | 193.7 | 204.0 | 187.0 | 191.8 | 192.8 |
+| Base depth (head face + head + column + 5 mm) | 275.6 | 253.7 | 264.0 | 247.0 | 251.8 | 252.8 |
 | Fits the 219 mm print bed as one piece | **no: split, two dowelled sections** | **no: split, two dowelled sections** | **no: split, two dowelled sections** | **no: split, two dowelled sections** | **no: split, two dowelled sections** | **no: split, two dowelled sections** |
 | Foot recess yaw allowance, ±° (2 × 3 mm clearance ÷ foot length) | 5.0 | 4.7 | 4.4 | 4.1 | 3.9 | 3.9 |
-| Contact offset from that yaw at the pod face, ± mm (recess alone) | 12 | 9 | 9 | 8 | 7 | 7 |
+| Contact offset from that yaw at the pod face, ± mm (recess alone) | 12 | 9 | 9 | 7 | 7 | 7 |
 | Sense-pad tolerance, ± mm (10 mm pad, 2 mm tip) | 4 | 4 | 4 | 4 | 4 | 4 |
 | Recess alone meets the pad tolerance | **no: guide pins needed** | **no: guide pins needed** | **no: guide pins needed** | **no: guide pins needed** | **no: guide pins needed** | **no: guide pins needed** |
 

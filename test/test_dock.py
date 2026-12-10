@@ -36,11 +36,14 @@ def test_supply_covers_the_charger_input():
     assert DS.PSU["w"] >= p_in and DS.PSU["a"] * DS.PSU["v"] >= p_in
 
 
-def test_s_pod_depth_with_the_bank_cap():
+def test_s_pod_depth_with_the_bank_cap_and_the_second_contactor():
     import dock_study as DS
+    import power_dist_study as PDS
     g = DS.geometry("S")
-    assert abs(g["depth"] - 100.0) < 0.1                       # 536 cm3 bank at S: still 30 mm behind the 70 mm torso
+    assert abs(g["depth"] - 116.0) < 0.1                       # 536 cm3 bank plus the 327 cm3 second series contactor (docs/CONTACTOR_FIT.md)
+    assert abs(PDS.grown_pod("S", 536.0)["depth"] - 100.0) < 0.1   # the bank alone
     assert abs(g["td"] - 70.0) < 0.5
+    assert abs(g["pod_x"] - (37.0 + g["depth"] - 15.0)) < 1e-6   # one source of truth: bay back wall + depth - the ankle setback
     import power_dist_study as PD
     for n in ("S", "HD-S", "M"):
         assert PD.bank_range(n) == (536.0, 536.0), n
