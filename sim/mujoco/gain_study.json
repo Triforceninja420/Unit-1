@@ -1,0 +1,210 @@
+[
+ {
+  "size": "M",
+  "knee": "XM540-W270-T",
+  "kp_rad": 0.05,
+  "ankle_kp_nm_rad": 98.06649999999999,
+  "stood": true,
+  "drift_max_pct": 0.5636810343924267,
+  "tilt_end_deg": 0.09181989637440766,
+  "knee_pct_stall": 16.470516263456947,
+  "ankle_pct_stall": 59.73864416084482
+ },
+ {
+  "size": "M",
+  "knee": "XM540-W270-T",
+  "kp_rad": 0.075,
+  "ankle_kp_nm_rad": 65.37766666666667,
+  "stood": true,
+  "drift_max_pct": 0.5794570734780682,
+  "tilt_end_deg": 0.8657432997278509,
+  "knee_pct_stall": 19.398230731705464,
+  "ankle_pct_stall": 48.94353595953282
+ },
+ {
+  "size": "M",
+  "knee": "XM540-W270-T",
+  "kp_rad": 0.1,
+  "ankle_kp_nm_rad": 49.033249999999995,
+  "stood": true,
+  "drift_max_pct": 1.9788827903646935,
+  "tilt_end_deg": 3.6960211499409934,
+  "knee_pct_stall": 21.831402156120735,
+  "ankle_pct_stall": 81.20181688988629
+ },
+ {
+  "size": "M",
+  "knee": "XM540-W270-T",
+  "kp_rad": 0.125,
+  "ankle_kp_nm_rad": 39.2266,
+  "stood": false,
+  "drift_max_pct": 89.54154766273695,
+  "tilt_end_deg": 89.93262981285687,
+  "knee_pct_stall": 22.18644191047158,
+  "ankle_pct_stall": 100.0
+ },
+ {
+  "size": "M",
+  "knee": "XM540-W270-T",
+  "kp_rad": 0.15,
+  "ankle_kp_nm_rad": 32.688833333333335,
+  "stood": false,
+  "drift_max_pct": 89.39294434534969,
+  "tilt_end_deg": 89.93263824133125,
+  "knee_pct_stall": 22.284009037217064,
+  "ankle_pct_stall": 100.0
+ },
+ {
+  "size": "M",
+  "knee": "XM540-W270-T",
+  "kp_rad": 0.2,
+  "ankle_kp_nm_rad": 24.516624999999998,
+  "stood": false,
+  "drift_max_pct": 89.22830533577911,
+  "tilt_end_deg": 89.93280265074912,
+  "knee_pct_stall": 23.15811694304135,
+  "ankle_pct_stall": 68.47913527601379
+ },
+ {
+  "size": "M",
+  "knee": "XM540-W270-T",
+  "kp_rad": 0.25,
+  "ankle_kp_nm_rad": 19.6133,
+  "stood": false,
+  "drift_max_pct": 89.38816985461358,
+  "tilt_end_deg": 89.93272603968897,
+  "knee_pct_stall": 25.08315118687094,
+  "ankle_pct_stall": 81.40893411585728
+ },
+ {
+  "size": "M",
+  "knee": "XM540-W270-T",
+  "kp_rad": 0.1,
+  "knee_kp_scale": 0.5,
+  "stood": false,
+  "drift_max_pct": 89.3844336318768,
+  "tilt_end_deg": 89.93277052581249
+ },
+ {
+  "size": "M",
+  "knee": "XM540-W270-T",
+  "kp_rad": 0.1,
+  "knee_kp_scale": 1.0,
+  "stood": true,
+  "drift_max_pct": 1.9788827903646935,
+  "tilt_end_deg": 3.6960211499409934
+ },
+ {
+  "size": "M",
+  "knee": "XM540-W270-T",
+  "kp_rad": 0.1,
+  "knee_kp_scale": 2.0,
+  "stood": true,
+  "drift_max_pct": 2.0381766448265424,
+  "tilt_end_deg": 0.23366353653024097
+ },
+ {
+  "size": "M",
+  "knee": "XH540-W150-T",
+  "kp_rad": 0.05,
+  "ankle_kp_nm_rad": 98.06649999999999,
+  "stood": true,
+  "drift_max_pct": 0.5807071346383247,
+  "tilt_end_deg": 1.1946291858589053,
+  "knee_pct_stall": 21.87214978794868,
+  "ankle_pct_stall": 58.08562325667772
+ },
+ {
+  "size": "M",
+  "knee": "XH540-W150-T",
+  "kp_rad": 0.075,
+  "ankle_kp_nm_rad": 65.37766666666667,
+  "stood": true,
+  "drift_max_pct": 0.6023800265383981,
+  "tilt_end_deg": 2.3746086754494398,
+  "knee_pct_stall": 32.30621060929062,
+  "ankle_pct_stall": 82.11013212564798
+ },
+ {
+  "size": "M",
+  "knee": "XH540-W150-T",
+  "kp_rad": 0.1,
+  "ankle_kp_nm_rad": 49.033249999999995,
+  "stood": false,
+  "drift_max_pct": 89.36349604795065,
+  "tilt_end_deg": 89.93280465804365,
+  "knee_pct_stall": 28.29031144031302,
+  "ankle_pct_stall": 100.0
+ },
+ {
+  "size": "M",
+  "knee": "XH540-W150-T",
+  "kp_rad": 0.125,
+  "ankle_kp_nm_rad": 39.2266,
+  "stood": false,
+  "drift_max_pct": 89.5626098243539,
+  "tilt_end_deg": 89.93286658093317,
+  "knee_pct_stall": 28.44962931785217,
+  "ankle_pct_stall": 100.0
+ },
+ {
+  "size": "M",
+  "knee": "XH540-W150-T",
+  "kp_rad": 0.15,
+  "ankle_kp_nm_rad": 32.688833333333335,
+  "stood": false,
+  "drift_max_pct": 89.26631034519127,
+  "tilt_end_deg": 89.93293921295175,
+  "knee_pct_stall": 28.31419193808203,
+  "ankle_pct_stall": 96.38730330132775
+ },
+ {
+  "size": "M",
+  "knee": "XH540-W150-T",
+  "kp_rad": 0.2,
+  "ankle_kp_nm_rad": 24.516624999999998,
+  "stood": false,
+  "drift_max_pct": 89.51201195084813,
+  "tilt_end_deg": 89.93268413325352,
+  "knee_pct_stall": 30.39513098912396,
+  "ankle_pct_stall": 69.18199959274692
+ },
+ {
+  "size": "M",
+  "knee": "XH540-W150-T",
+  "kp_rad": 0.25,
+  "ankle_kp_nm_rad": 19.6133,
+  "stood": false,
+  "drift_max_pct": 89.15164044813756,
+  "tilt_end_deg": 89.93334084719625,
+  "knee_pct_stall": 52.62095633539815,
+  "ankle_pct_stall": 79.07677587032397
+ },
+ {
+  "size": "M",
+  "knee": "XH540-W150-T",
+  "kp_rad": 0.075,
+  "knee_kp_scale": 0.5,
+  "stood": true,
+  "drift_max_pct": 0.6244902423626284,
+  "tilt_end_deg": 1.7288758705631508
+ },
+ {
+  "size": "M",
+  "knee": "XH540-W150-T",
+  "kp_rad": 0.075,
+  "knee_kp_scale": 1.0,
+  "stood": true,
+  "drift_max_pct": 0.6023800265383981,
+  "tilt_end_deg": 2.3746086754494398
+ },
+ {
+  "size": "M",
+  "knee": "XH540-W150-T",
+  "kp_rad": 0.075,
+  "knee_kp_scale": 2.0,
+  "stood": true,
+  "drift_max_pct": 0.567833682273543,
+  "tilt_end_deg": 0.43451503385581636
+ }
+]
