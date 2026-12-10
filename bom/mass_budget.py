@@ -103,7 +103,7 @@ def _key(d, start):
     return d[ks[0]]
 
 
-def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_factor=1.0, thumb=False, bms_new=True, pod=True, six=False):
+def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_factor=1.0, thumb=False, bms_new=True, pod=True, six=True):
     """Total (low, high) in kg after the chosen corrections, built on the sim/variants.py lines."""
     ls, d = _lines(name, skin)
     s = V.VARIANTS[name]["s"]
@@ -169,16 +169,17 @@ def ladder(name):
         ("1. copper scaled by s (the publication subtracted an unscaled 818 g)", stage(name, hip=False, elec=False, battery=False, devkit=False, thumb=False, pod=False)),
         ("2. + hip blocks at 140.58 cm3 (+48.03 g)", stage(name, hip=True, elec=False, battery=False, devkit=False, thumb=False, pod=False)),
         ("3. bottom-up electrical hardware replaces the 300-600 g guess", stage(name, hip=True, elec=True, battery=False, devkit=False, thumb=False, bms_new=False, pod=False)),
-        ("4. selected pack (S, M Rapid 490 g; L, HD, HD-M Nexus 900 g; HD-S 6S1P 450 g, estimate)", stage(name, devkit=False, thumb=False, bms_new=False, pod=False)),
-        ("5. Orin dev kit 175 g instead of the 28 g module (all but S)", stage(name, thumb=False, bms_new=False, pod=False)),
-        ("6. + thumb opposition, 2 x STS3032 at 20 g (+40 g)", stage(name, thumb=True, bms_new=False, pod=False)),
-        ("7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g ", stage(name, thumb=True, pod=False)),
-        ("8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates = final", stage(name, thumb=True)),
+        ("4. selected pack (S, M Rapid 490 g; L, HD, HD-M Nexus 900 g; HD-S 6S1P 450 g, estimate)", stage(name, devkit=False, thumb=False, bms_new=False, pod=False, six=False)),
+        ("5. Orin dev kit 175 g instead of the 28 g module (all but S)", stage(name, thumb=False, bms_new=False, pod=False, six=False)),
+        ("6. + thumb opposition, 2 x STS3032 at 20 g (+40 g)", stage(name, thumb=True, bms_new=False, pod=False, six=False)),
+        ("7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g ", stage(name, thumb=True, pod=False, six=False)),
+        ("8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates", stage(name, thumb=True, six=False)),
+        ("9. 6S power system (AK45-10 knees; docs/POWER_6S.md): packs S and HD-S 6S1P 450 g, M 6S2P build 900 g, L, HD and HD-M Nexus 6S2P 900 g; knee feeds 10 AWG and two 15 A fuses = final (knee actuator mass not included: knee job)", stage(name, thumb=True)),
     ]
 
 
 def final(name):
-    return stage(name, thumb=True, six=False)
+    return stage(name, thumb=True, six=True)
 
 
 def options(name="HD"):
@@ -194,7 +195,7 @@ def options(name="HD"):
     out["Branch wire one standard step down (8 to 12, 10 to 14, 12 to 16 AWG)"] = (sav, sav * CU_INSUL_HIGH)
     out["Eaton 15600-06-20 fuse panels x5 (50 g each, 16-12 AWG quick-connect, no cover) instead of Blue Sea 5028"] = (700, 700)
     if name == "HD":
-        out["Panther 4S 6000 (624 g) instead of Nexus 4S3P P50B"] = (BATTERY_4S[name][0] - PANTHER_G,) * 2
+        out["Panther 4S 6000 (624 g) instead of Nexus 4S3P P50B (4S record; a 4S pack cannot feed the AK45-10 knees)"] = (BATTERY_4S[name][0] - PANTHER_G,) * 2
     pf = sum(l[1] for l in V.lines(name) if l[0].startswith("Printed frame")) + HIP_BLOCK_DELTA_G
     out["Hollow or lattice printed frame, 25 % of printed mass (strength unverified)"] = (0.25 * pf,) * 2
     return out

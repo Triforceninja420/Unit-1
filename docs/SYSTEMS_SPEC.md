@@ -300,10 +300,10 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 
 | Size | Low | High | Headroom to 27.2 kg (60 lb) at the high end | Published before this change |
 | :--- | :--- | :--- | :--- | :--- |
-| S | 10.82 | 12.79 | +14.41 | 8.55 to 10.21 |
-| M | 11.82 | 14.00 | +13.20 | 9.53 to 11.44 |
-| L | 13.21 | 15.61 | +11.59 | 10.75 to 12.94 |
-| HD | 14.24 | 16.86 | +10.34 | 11.78 to 14.19 |
+| S | 10.91 | 12.94 | +14.26 | 8.55 to 10.21 |
+| M | 12.38 | 14.62 | +12.58 | 9.53 to 11.44 |
+| L | 13.37 | 15.85 | +11.35 | 10.75 to 12.94 |
+| HD | 14.40 | 17.09 | +10.11 | 11.78 to 14.19 |
 
 **From the published figure to the final one (low to high, kg)**
 
@@ -317,7 +317,8 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | 5. Orin dev kit 175 g instead of the 28 g module (all but S) | 10.72 to 12.26 | 11.73 to 13.47 | 13.11 to 15.09 | 14.14 to 16.33 |
 | 6. + thumb opposition, 2 x STS3032 at 20 g (+40 g) | 10.76 to 12.30 | 11.77 to 13.51 | 13.15 to 15.13 | 14.18 to 16.37 |
 | 7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g  | 10.61 to 12.23 | 11.61 to 13.43 | 12.99 to 15.05 | 14.03 to 16.30 |
-| 8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates = final | 10.82 to 12.79 | 11.82 to 14.00 | 13.21 to 15.61 | 14.24 to 16.86 |
+| 8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates | 10.82 to 12.79 | 11.82 to 14.00 | 13.21 to 15.61 | 14.24 to 16.86 |
+| 9. 6S power system (AK45-10 knees; docs/POWER_6S.md): packs S and HD-S 6S1P 450 g, M 6S2P build 900 g, L, HD and HD-M Nexus 6S2P 900 g; knee feeds 10 AWG and two 15 A fuses = final (knee actuator mass not included: knee job) | 10.91 to 12.94 | 12.38 to 14.62 | 13.37 to 15.85 | 14.40 to 17.09 |
 
 **Electrical hardware, bottom-up (g, same at every size): 2200 to 2610**
 
@@ -353,7 +354,7 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | Skin Heavy 5.0 mm to Standard 3.4 mm | 352 to 352 |
 | Branch wire one standard step down (8 to 12, 10 to 14, 12 to 16 AWG) | 1214 to 1627 |
 | Eaton 15600-06-20 fuse panels x5 (50 g each, 16-12 AWG quick-connect, no cover) instead of Blue Sea 5028 | 700 to 700 |
-| Panther 4S 6000 (624 g) instead of Nexus 4S3P P50B | 276 to 276 |
+| Panther 4S 6000 (624 g) instead of Nexus 4S3P P50B (4S record; a 4S pack cannot feed the AK45-10 knees) | 276 to 276 |
 | Hollow or lattice printed frame, 25 % of printed mass (strength unverified) | 630 to 630 |
 
 <!-- MASS:END -->
@@ -448,12 +449,12 @@ Torso fill (gross box 0.288 H × 0.259 H × 70 s). "Model" is `sim/variants.py` 
 
 If the M bay is instead carved out of the 0.288 H trunk (no extra height), the core-set bay (98.6 × 80.5 × 142 mm = 1,127 cm³) leaves 472 cm³ of torso for 1,158–1,208 cm³ of model contents: 245–256 % full. Either way the selected contactor and fuse blocks do not fit the body (needs-OK 1a, closed by Craig 11:56 PM PT: the contactor, fuse distribution and backup bank go to the rear electronics pod, `docs/POWER_DIST_FIT_OPTIONS.md`; the TinyBMS fits the slot).
 
-CoM at M (ESTIMATE of position; numbers for the sim job, `sim/mujoco/` not edited). `sim/mujoco/build_model.py` lumps the pack and the electrical hardware at 0.5 × torso height = 74.3 mm above the hip plane. Moving a mass m to a bay centroid at half the bay height lowers the whole-robot CoM by m × Δz ÷ total mass (M total 11.82–14.00 kg):
+CoM at M (ESTIMATE of position; numbers for the sim job, `sim/mujoco/` not edited). `sim/mujoco/build_model.py` lumps the pack and the electrical hardware at 0.5 × torso height = 74.3 mm above the hip plane. Moving a mass m to a bay centroid at half the bay height lowers the whole-robot CoM by m × Δz ÷ total mass (M total 12.38–14.62 kg):
 
 | Case | Mass moved (g) | Bay height (mm) | Centroid above hip plane (mm) | Δz of the moved mass (mm) | Whole-robot CoM drop (mm, low / high total) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Core set in the bay (what fits) | 1,239 | 142 | 71.0 | 3.3 | 0.3 / 0.3 |
-| Whole electrical set, if it fitted a 72 mm bay (it does not) | 3,100 | 72 | 36.0 | 38.3 | 10.0 / 8.5 |
+| Whole electrical set, if it fitted a 72 mm bay (it does not) | 3,100 | 72 | 36.0 | 38.3 | 9.6 / 8.1 |
 
 <!-- pelvis_packaging.py END -->
 
