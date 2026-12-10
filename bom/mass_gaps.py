@@ -39,8 +39,8 @@ A_2AWG, A_1_0AWG, A_6AWG = 33.6, 53.5, 13.3              # mm2 (the budget uses 
 G_PER_M_1_0 = 0.462 * 453.592 / 0.3048                   # 687.5 g per m insulated, BatteryCablesUSA S1/0BK vendor table (0.462 lb per foot)
 GV200_G, GV200_CM3 = 380.0, 327.0                        # POWER_DIST_FIT_OPTIONS.md (80.5 x 56 x 72.6 mm)
 GV210_G = 190.0                                          # reseller figure for the smaller GV210 class (drawing not read); only if it meets the 125 A DC break (open)
-TORSO_D = {"S": 100.1}                                  # S torso depth after Craig's 1:40 AM PT decision (bom/torso_shell.py, docs/TORSO_SHELL.md); the others stay 70 x s
-TORSO_S_G = (44.1, 81.9)                                 # S shell +27 g and skin +36 g = +63 g, ESTIMATE +-30 % (docs/TORSO_SHELL.md); S PROVISIONAL
+TORSO_D = {"S": 116.0}                                  # S torso depth 116.0 mm: the accepted S torso with the second series contactor (Craig 3:27 AM PT; docs/TORSO_SHELL.md, docs/CONTACTOR_FIT.md); was 100.1 (Craig 1:40 AM PT); the others stay 70 x s
+TORSO_S_G = (67.9, 126.1)                                # S shell +41 g and skin +55 g = +97 g at the accepted 116.0 mm S torso, ESTIMATE +-30 % (docs/TORSO_SHELL.md); was (44.1, 81.9) = +63 g at 100.1 mm; S PROVISIONAL
 EXT_M = {"S": (0.4, 0.8), "M": (0.4, 0.8)}               # main-feed extension at S and M, pack in the pod: 0.2 to 0.4 m per conductor x 2 (docs/POWER_6S.md section 10)
 
 
@@ -82,7 +82,7 @@ def lines(n):
             ("Two skin temperature sensors and leads (torso back panel, pod back face)", *GUESS["temp"], "pod", "GUESS (SAFETY.md 6.6)"),
             ("Toe-tendon parts, thigh mount: springs, eyelet posts, thigh anchors, idlers, fairleads, line", *toe_g(n), "ankle", "sim/toe_thigh_mount.py mass_com (ESTIMATE); thigh-mount spring (Craig 2:01 AM PT)"),
             ("Ankle bumper pads, adhesive and inserts", *GUESS["ankle_misc"], "ankle", "GUESS"),
-            ("S torso shell 30.1 mm deeper, shell and skin (S only)", *(TORSO_S_G if n == "S" else (0.0, 0.0)), "torso", "docs/TORSO_SHELL.md ESTIMATE +-30 %, PROVISIONAL")]
+            ("S torso shell 46.0 mm deeper (70 to 116.0 mm), shell and skin (S only)", *(TORSO_S_G if n == "S" else (0.0, 0.0)), "torso", "docs/TORSO_SHELL.md ESTIMATE +-30 %, PROVISIONAL")]
 
 
 def gaps_g(n):
@@ -169,7 +169,7 @@ def render():
     C = {n: com(n) for n in SIZES}
     L += ["", "**C. Rear pod envelope and the second contactor (mm)**", "",
           "| Quantity | " + " | ".join(SIZES) + " |", "| :--- |" + " ---: |" * len(SIZES),
-          "| Torso depth (70 x s; S 100.1 after the 1:40 AM PT decision) | " + " | ".join(f1(C[n]["env"]["td"]) for n in SIZES) + " |",
+          "| Torso depth (70 x s; S 116.0, the accepted S torso with the second contactor, Craig 3:27 AM PT; it was 100.1 after the 1:40 AM PT decision) | " + " | ".join(f1(C[n]["env"]["td"]) for n in SIZES) + " |",
           "| Pod depth the sim places (375 cm3 bank envelope) | " + " | ".join(f1(C[n]["env"]["old"]["depth"]) for n in SIZES) + " |",
           "| Grown pod depth (6S reserve bank; pack in the pod at S and M) | " + " | ".join(f1(C[n]["env"]["grown"]["depth"]) for n in SIZES) + " |",
           "| Grown pod depth with the second contactor (+327 cm3 at 75 % packing) | " + " | ".join(f1(C[n]["env"]["gv"]["depth"]) for n in SIZES) + " |",
@@ -201,8 +201,8 @@ TAIL = """
 
 ## Reading the tables
 
-- **Section C is a finding.** The grown pod (`bom/power_dist_study.py` `grown_pod()`, 75 % packing) is what the BOM and POWER_6S size the pod from, but `sim/sim_mass.py` `pod_geometry()` still places the pod from the 375 cm3 envelope, so the modelled pod is too far forward by half the depth difference. The second series contactor (GV200 class, 327 cm3) adds about 10 to 16 mm more depth. At S the pod is 116 mm deep: the 100.1 mm torso that makes the 100 mm pod flush leaves it 15.9 mm over (46 mm over the old 70 mm torso). At HD-S and M the pod exceeds the torso depth by 12 to 13 mm (it was within 1 mm). Needs Craig's OK (see `docs/DECISIONS.md`, 2026-12-10).
-- **S is PROVISIONAL.** The S torso shell is deepened to 100.1 mm (Craig, 1:40 AM PT, so the 100 mm pod sits flush; `docs/TORSO_SHELL.md`: +63 g, shell +27 g and skin +36 g, ESTIMATE +-30 %, in the gaps table). The main CoM rows follow the torso job's convention (growth symmetric about the spine, the pod centroid 15.05 mm further aft). The dock job assumes the pod does not move (`cad/dock.scad` `POD_X` for S, 137.0 mm behind the ankle axis): the row marked "does NOT move" shows that case. The two assumptions disagree and need one answer from Craig or the torso and dock jobs. With the second contactor the S pod is 116 mm deep, 15.9 mm more than the 100.1 mm torso.
+- **Section C is a finding.** The grown pod (`bom/power_dist_study.py` `grown_pod()`, 75 % packing) is what the BOM and POWER_6S size the pod from, but `sim/sim_mass.py` `pod_geometry()` still places the pod from the 375 cm3 envelope, so the modelled pod is too far forward by half the depth difference. The second series contactor (GV200 class, 327 cm3) adds about 10 to 16 mm more depth. At S the pod is 116 mm deep and the accepted S torso is 116.0 mm (Craig 3:27 AM PT; it was 100.1 mm after the 1:40 AM PT decision, which made the 100 mm pod flush), so the pod is flush with the torso (46 mm over the old 70 mm torso). At HD-S and M the pod exceeds the torso depth by 12 to 13 mm (it was within 1 mm). Needs Craig's OK (see `docs/DECISIONS.md`, 2026-12-10).
+- **S torso is the accepted 116.0 mm** (Craig, 3:27 AM PT, with the second series contactor; it was 100.1 mm after the 1:40 AM PT decision, which made the 100 mm pod flush; `docs/TORSO_SHELL.md`: +97 g against the 70 mm torso, shell +41 g and skin +55 g, ESTIMATE +-30 %, in the gaps table; it was +63 g at 100.1 mm). The main CoM rows follow the torso job's convention (growth symmetric about the spine, the pod centroid 15.05 mm further aft). The dock job assumes the pod does not move (`cad/dock.scad` `POD_X` for S, 137.0 mm behind the ankle axis): the row marked "does NOT move" shows that case. The two assumptions disagree and need one answer from Craig or the torso and dock jobs. With the second contactor the S pod is 116 mm deep, flush with the accepted 116.0 mm torso. Craig 3:27 AM PT also moved the S pod contents centroid 7.5 mm forward by layout (`POD_FWD_MM`).
 - **Toe-spring location is the thigh mount** (Craig 2026-12-10 2:01 AM PT, `docs/TOE_TENDON_REDESIGN.md` section 12); the mass is `sim/toe_thigh_mount.py` `mass_com` (42.5-52.0 g per robot; the S eyelet post is 2.75 mm, doc 12.8). Spring and hip-block clearances are unverified (the hip block is not drawn).
 - The 1/0 AWG lug fit on the XT150 solder cups is unverified (for the fabricator).
 - Positions are the pod-study convention (centroid half a pod depth behind the torso back face; z from the bay bottom to the shoulder line); the pod CAD is not drawn.
