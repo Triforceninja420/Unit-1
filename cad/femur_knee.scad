@@ -1,4 +1,10 @@
-// Unit-1 Bipedal Endoskeleton: Femur & Knee Clevis Segment
+// Unit-1 Bipedal Endoskeleton: Femur & Knee Segment
+// AK45 KNEE APPLIED (Craig-approved 2026-12-09 11:37 PM PT): the femur rendered by this file is now the CubeMars AK45-10
+// knee block femur (cad/ak45_knee_lib.scad, knee_block = "ak45", the default; all parts and six sizes: cad/ak45_knee.scad,
+// docs/AK45_KNEE_BLOCK.md). The XH540-era clevis femur below stays renderable with -D 'knee_block="xh540"' and in git
+// (last commit with it as the default: 30d85d4). The parameters below are the XH540-era ones: they stay because
+// the sim (sim/unit1_sim.py, sim/mujoco/build_model.py) and the CI sanity check still read them, until the sim and mass
+// jobs switch to the AK45 numbers. bone_length, bone_depth and the 110 mm link are unchanged by the AK45 knee.
 // Units: mm. The bone bar holds the knee servo pocket and ends in the knee clevis.
 // KNEE SERVO CHANGE OPEN: the knee servo is now the Dynamixel XH540-W150-T (Craig-approved, 2026-12-09
 // 10:17 PM PT; was the XM540-W270-T the same evening). Body 33.5 x 58.5 x 44 mm, 165 g: the same envelope
@@ -12,6 +18,9 @@
 // outer_radius, servo_pocket_w and pivot_pin_dia: keep their names and one-per-line form.
 
 $fn = 48;
+variant    = "S";
+knee_block = "ak45";   // "ak45" (applied) or "xh540" (the old clevis femur)
+include <ak45_knee_lib.scad>
 
 // --- Parameters ---
 bone_length     = 110.0;
@@ -105,4 +114,4 @@ module femur_segment() {
     }
 }
 
-femur_segment();
+if (knee_block == "ak45") ak_femur_bar_frame(); else femur_segment();

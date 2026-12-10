@@ -1,3 +1,8 @@
+// SUPERSEDED STUDY SKETCH (Jade's call for Craig's review, 2026-12-10): the applied AK45-10 knee CAD is cad/ak45_knee.scad with
+// cad/ak45_knee_lib.scad (all six sizes; femur, floor plate, yoke, tube, drums; the femur also renders from cad/femur_knee.scad
+// and cad/unit1_master.scad). Same block depths as this sketch (S 60.3, HD-S 64.47, M 61.32, HD-M 66.0, L 62.34, HD 66.76 mm),
+// same 0.5 x bar-depth drums and 19 mm stage-2 stack; it differs in layout (motor MEDIAL, drums lateral, a two-cheek yoke) and
+// has the hard stops. This file is kept only because bom/ak45_study.py and docs/AK45_DEEP_KNEE_PROPOSAL.md report its renders.
 // Unit-1: knee block for the CubeMars AK45-10 V3.0 KV75 knee actuator (DESIGN STUDY / adoption candidate).
 // docs/AK45_DEEP_KNEE_PROPOSAL.md. Craig approved the AK45-10 for the knees at all six sizes on 2026-12-09 11:37 PM PT,
 // pending the fit, mass and thermal checks of that document. THIS FILE DOES NOT CHANGE THE ADOPTED DESIGN: the VARIANTS table in

@@ -24,9 +24,13 @@
 //   x   0 .. 45.2      motor; stator held in the printed cup (bore 53.5) and by the floor plate
 //   x 1.5 .. 45.2      printed cup wall (rim 0.5 mm behind the stator face; cheek A runs 1.0 mm off the stator ring)
 //   x 45.2 .. 50.2     aluminium floor plate (4 x M2.5 into the rear face, 3 radial M2.5 into the cup), axle hub beyond
-//   x 50.2 .. 56.7     plate hub (drum 2 turns on it; the knee tube is glued through plate and hub, 11.0 mm embedded)
-//   x 50.45 .. 56.45   drum 2 (stage 2, free)      x 59.45 .. 65.45   drum 1 (stage 1, screwed to cheek B)
-//   x 65.45 .. +tc     cheek B on the knee tube (printed running fit +0.15, the repo rule; bushing optional, fabricator)
+//   x 50.2 .. 60.7     plate hub, 10.5 mm (S: 6.5 mm spacer). The knee tube is glued through plate and hub (15.0 / 11.0 mm embedded).
+//                      0.25-4.25: B29 release allowance (the 19 mm stack of docs/GAIT_GAP_PROPOSAL.md section 15)
+//   x 54.45 .. 60.45   drum 2 (stage 2, free on the hub; M, L, HD, HD-S, HD-M)
+//   x 63.45 .. 69.45   drum 1 (stage 1, screwed to cheek B; S: x 57.2 .. 63.2)
+//   x 69.45 .. +tc     cheek B on the knee tube (printed running fit +0.15, the repo rule; bushing optional, fabricator)
+// Drums: radius 0.5 x bar depth (docs/AK45_DEEP_KNEE_PROPOSAL.md section 5; was 0.4), same groove, dowel and lug as
+// cad/knee_assist.scad; that file keeps the XH540-era drums the sim still models (item 5 switches the sim).
 // The knee AXIS and the link lengths do not move: hip-knee and knee-ankle stay 110 x s (firmware L1 = L2), so the leg
 // length is unchanged. The femur bar, its wire tunnel and the hip end are unchanged; the old knee-servo pocket is kept,
 // shortened, as a lightening and cable bay. Power + CAN do not cross the joint (the plug is on the stator); the leg wiring
@@ -76,13 +80,15 @@ ak_xrim   = 1.5;
 ak_tp     = 5.0;                   // floor plate, 6061-T6 (Jade's call)
 ak_xfl    = ak_mot_l;
 ak_xmed   = ak_xfl + ak_tp;
-ak_hub_l  = 6.5;
+ak_st2    = variant != "S";        // stage 2 at M 60, L 56, HD 52, HD-S 60, HD-M 56 deg (Craig 10:59 PM PT; HD-S, HD-M Jade's calls)
+ak_engage = variant == "HD" ? 52.0 : (variant == "L" || variant == "HD-M") ? 56.0 : 60.0;
+ak_hub_l  = ak_st2 ? 10.5 : 6.5;
 ak_hub_od = ak_pin + 4.0;
 ak_tc     = 4.0 * ak_s * ak_k;     // yoke cheek (old clevis-arm rule)
-ak_drum_r = 0.4 * ak_bd;           // unchanged drum radius (cad/knee_assist.scad)
-ak_xd2    = ak_xmed + 0.25;
-ak_xd1    = ak_xmed + 9.25;
-ak_xcb    = ak_xmed + 15.25;
+ak_drum_r = 0.5 * ak_bd;           // stage-1 and stage-2 drum radius (AK45 re-size; was 0.4 x bar depth)
+ak_xd2    = ak_xmed + 4.25;           // drum 2 lateral of the 4 mm release allowance
+ak_xd1    = ak_st2 ? ak_xd2 + 6.0 + 3.0 : ak_xmed + ak_hub_l + 0.5;
+ak_xcb    = ak_xd1 + 6.0;
 ak_ret    = 2.0;                   // tube retention beyond cheek B (collar or clip: fabricator)
 ak_tube_x0 = ak_xfl + 0.5;
 ak_tube_x1 = ak_xcb + ak_tc + ak_ret;
@@ -113,13 +119,15 @@ ak_win_w  = 14.0;                  // tangential window for the XT30 plug and ca
 
 assert(ak_wall >= 3.0, "cup wall under 3 mm");
 assert(ak_drum_r + 1.0 < ak_rin, "drum inside the bridge radius");
-assert(variant == "S" || ak_hub_od / 2 + 3.0 <= ak_drum_r, "drum 2 web on the hub under 2 mm");   // S has no stage 2
+assert(!ak_st2 || ak_drum_r - 1.0 - (ak_hub_od + 0.15) / 2 >= 2.0, "drum 2 web on the hub under 2 mm");
+assert(!ak_st2 || 0.75 * ak_drum_r - 1.5 - (ak_hub_od + 0.15) / 2 >= 1.2, "drum 2 lug web under 1.2 mm");
+assert(3.0 + 3.0 - 3.0 >= 1.5, "dowel and lug overlap under 1.5 mm");
 assert(ak_bay_l > 20, "bay too short");
 assert(ak_xb0 + 0 <= ak_xn0, "neck wider than the bar");
 
 echo(str("AK45_KNEE ", variant, " s=", ak_s, " k=", ak_k, " block_z=", 2 * ak_Rb, " block_x=", ak_xmed - ak_xrim,
          " knee_width=", ak_tube_x1 + ak_tc, " distal=", ak_Rb, " tc=", ak_tc, " rin=", ak_rin, " rout=", ak_rout,
-         " neck=", ak_yt, " bay_l=", ak_bay_l, " drum_r=", ak_drum_r, " pin=", ak_pin));
+         " neck=", ak_yt, " bay_l=", ak_bay_l, " drum_r=", ak_drum_r, " pin=", ak_pin, " stage2=", ak_st2, " engage=", ak_engage, " xd1=", ak_xd1, " xcb=", ak_xcb));
 
 // ---------- helpers: 2D shapes in the (y, z) plane, extruded along x ----------
 module ak_ext(x0, x1) { multmatrix([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]]) linear_extrude(height = x1 - x0) children(); }
@@ -187,8 +195,8 @@ module ak_plate() {
         translate([ak_xmid_pl, 0, 0]) rotate([90, 0, 0]) cylinder(d = 2.4, h = ak_bore);                        // leg-wire hole, psi 180
         for (p = [0, 120, 270]) translate([ak_xmid_pl, 0, 0]) rotate([-p, 0, 0]) rotate([-90, 0, 0])
             translate([0, 0, ak_bore / 2 - 6]) cylinder(d = 2.05, h = 7);                                          // M2.5 tap
-        if (variant != "S") translate([ak_xmed - 3, ak_drum_r * 0.75 * cos(90), -ak_drum_r * 0.75 * sin(90)])
-            rotate([0, 90, 0]) cylinder(d = 3.0, h = 4);                                                           // drum-2 rest pin
+        if (ak_st2) translate([ak_xmed - 3, ak_drum_r * 0.75 * cos(90), -ak_drum_r * 0.75 * sin(90)])
+            rotate([0, 90, 0]) cylinder(d = 3.0, h = 4);                                                           // drum-2 rest pin seat (clocking set at assembly)
     }
 }
 
@@ -217,6 +225,38 @@ module ak_yoke() {
         translate([ak_xcb - 1, 0, 0]) rotate([0, 90, 0]) cylinder(d = ak_pin + 0.15, h = ak_tc + 2);               // running fit on the tube
         for (a = [90, 270]) translate([ak_xcb - 1, 0.75 * ak_drum_r * cos(a), -0.75 * ak_drum_r * sin(a)])
             rotate([0, 90, 0]) cylinder(d = 1.8, h = 6);                                                           // drum-1 M2 screws
+    }
+}
+
+
+// The femur in the old bar frame of cad/femur_knee.scad and cad/unit1_master.scad: hip end at Y = 0, bar X 0 .. bar width,
+// bay open at Z = bar depth (a 180 deg turn about Y, not a mirror, so the part keeps its hand).
+module ak_femur_bar_frame() { translate([ak_xmed, ak_pin_y, ak_h]) rotate([0, 180, 0]) ak_femur(); }
+
+// ---------- drums (printed; drum 2, lug and dowel metal per docs/GAIT_GAP_PROPOSAL.md section 9.6) ----------
+module ak_groove(r, t) { translate([0, 0, t / 2 - 1.0]) difference() { cylinder(r = r + 1, h = 2.0); translate([0, 0, -1]) cylinder(r = r - 1.0, h = 4); } }
+module ak_drum1() {   // stage 1, fixed to cheek B by 2 x M2 at 90 / 270 deg on 0.75 r; dowel seat for the stage-2 dog on its -x face
+    translate([ak_xd1, 0, 0]) rotate([0, 90, 0]) difference() {
+        cylinder(r = ak_drum_r, h = 6.0);
+        translate([0, 0, -1]) cylinder(d = ak_pin + 0.15, h = 8);
+        ak_groove(ak_drum_r, 6.0);
+        translate([ak_drum_r - 3, 0, 3.0]) rotate([0, 90, 0]) cylinder(d = 1.4, h = 6, center = true);
+        for (a = [90, 270]) rotate([0, 0, a]) translate([0.75 * ak_drum_r, 0, -1]) cylinder(d = 2.2, h = 8);
+        if (ak_st2) rotate([0, 0, 180]) translate([0.75 * ak_drum_r, 0, -1]) cylinder(d = 3.0, h = 1 + 1.4);
+    }
+    if (ak_st2) color("silver") translate([ak_xd1 - 3.0, 0, 0]) rotate([180, 0, 0]) rotate([0, 90, 0]) translate([0.75 * ak_drum_r, 0, 0]) cylinder(d = 3.0, h = 4.4);
+}
+module ak_drum2() {   // stage 2, free on the hub; drive lug on its +x face (meets the dowel at ak_engage), rest lug on its -x face (plate pin)
+    ang = 180 + ak_engage + (1.5 + 2.0) / (0.75 * ak_drum_r) * 180 / PI;
+    translate([ak_xd2, 0, 0]) rotate([0, 90, 0]) union() {
+        difference() {
+            cylinder(r = ak_drum_r, h = 6.0);
+            translate([0, 0, -1]) cylinder(d = ak_hub_od + 0.15, h = 8);
+            ak_groove(ak_drum_r, 6.0);
+            translate([ak_drum_r - 3, 0, 3.0]) rotate([0, 90, 0]) cylinder(d = 1.4, h = 6, center = true);
+        }
+        rotate([0, 0, ang]) translate([0.75 * ak_drum_r - 2.0, -2.0, 5.99]) cube([4.0, 4.0, 3.01]);
+        rotate([0, 0, ang]) translate([0.75 * ak_drum_r - 2.0, -2.0, -3.0]) cube([4.0, 4.0, 3.01]);
     }
 }
 

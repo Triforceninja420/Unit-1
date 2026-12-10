@@ -3,7 +3,10 @@
 // they step only between real servo classes (dxl_servos.scad). Units: mm.
 //
 // Render one variant:  openscad -D 'variant="M"' -D 'part="femur"' -o femur_M.stl unit1_master.scad
-// part: "femur" (default), "hip_block", "shoulder_block".
+// part: "femur" (default; the AK45-10 knee femur), "femur_xh540" (the old clevis femur), "hip_block", "shoulder_block".
+// AK45 KNEE APPLIED (Craig-approved 2026-12-09 11:37 PM PT): part "femur" is the AK45 knee block femur from
+// cad/ak45_knee_lib.scad (all knee parts and all six sizes: cad/ak45_knee.scad; docs/AK45_KNEE_BLOCK.md). The pocket and
+// clevis numbers below are the XH540-era femur, kept for "femur_xh540", the sim and the variant table until those switch.
 //
 // Variant table (docs/SCALE.md, "Size variants"):
 //   S  = base size, s = 1.00, 110 mm links, H ~449 mm (bottom of the locked 450-600 mm class)
@@ -24,6 +27,7 @@ include <servo_cluster.scad>
 
 variant = "S";
 part    = "femur";
+include <ak45_knee_lib.scad>   // after `variant` (the library reads it)
 $fn = 48;
 
 // [name, s, wall_k, pin_od, pin_id, height_mm]
@@ -105,6 +109,7 @@ module master_femur() {
     }
 }
 
-if (part == "femur") master_femur();
+if (part == "femur") ak_femur_bar_frame();
+else if (part == "femur_xh540") master_femur();
 else if (part == "hip_block") servo_cluster(["xm430", "xm540", "mx"]);
 else if (part == "shoulder_block") servo_cluster(["mx", "mx", "xm430"]);
