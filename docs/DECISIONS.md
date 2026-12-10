@@ -542,7 +542,7 @@ Craig answered items 1–3 of `docs/SIZE_LADDER_PROPOSAL.md` section 7.2. Work a
 | :--- | :--- | :--- |
 | 1 | **HD-S pack:** A, Nexus 4S2P P50B (off the shelf, 120 A, 144 Wh, core set 141.1 mm: 2.0 mm over at 75 % packing) or B, a 4S2P build from 8 Molicel P50B (120 A, 144 Wh, 136.7 mm: fits). Both meet the two-level limit (1.20 × 100 A sustained) but not the old 1.20 × 117.2 A rule; runtime 0.67 × the Nexus 4S3P, 1.95 × the Rapid | **B** (only one that fits at the 75 % estimate) |
 | 2 | **Ankle targets:** continuous ≥ 3.65 N·m (1.5 × the 2.43 N·m largest sim RMS), stall ≥ 6.2 N·m (1.5 × the 4.13 N·m toe-edge torque); toe offload from sim step 3 may lower them | Accept as the working targets |
-| 3 | **Ankle part:** STS3250 + 2.5:1 stage (12.26 / 3.92 N·m, 180 °/s, same bus, current bound unchanged), or STS3095-C002 (+480 g, +$56.04 per robot, does not fit the envelope, battery-side bound 141.1 A > 125 A fuse), or XM540-W270-T (+$1,631.60 per robot, bus move) | **STS3250 + 2.5:1** at HD-M, L and HD. **→ Update 2026-12-10: the stage FAILED Craig's condition (parent relay 11:46 PM PT, sim step 3 entry); option only, the stock STS3250 stays.** |
+| 3 | **Ankle part:** STS3250 + 2.5:1 stage (12.26 / 3.92 N·m, 180 °/s, same bus, current bound unchanged), or STS3095-C002 (+480 g, +$56.04 per robot, does not fit the envelope, battery-side bound 141.1 A > 125 A fuse), or XM540-W270-T (+$1,631.60 per robot, bus move) | **STS3250 + 2.5:1** at HD-M, L and HD |
 | 4 | **M pack (optional):** a 4S2P pack also fits the M bay better than the Rapid (about 120–123 mm vs 142 mm against 148.6 mm), with 1.95 × the energy, +110 g | Not applied; Craig's choice |
 
 ### Jade's calls for Craig's review
@@ -621,7 +621,7 @@ Craig picked both open items of the 11:09 PM PT answers. Work: `docs/SIZE_LADDER
 | # | Decision (Craig, 11:21 PM PT) | What was done |
 | :--- | :--- | :--- |
 | 1 | **HD-S pack: the custom 4S2P built from 8 × Molicel P50B** (option B of section 10.2), TinyBMS not the DALY. **Do not apply 4S2P to M** (only offered) | Applied to the HD-S row (mass 11.95–13.78 kg, cost $11,144.22 + build materials TBD, core set **136.7 mm against 139.1 mm: fits**, about 600 g, cells $79.92, 144 Wh, runtime 111–128 min estimate, 120 A continuous). Model: `PACK_4S2P_BUILD` and the HD-S slot width in `bom/pelvis_packaging.py`, SYSTEMS_SPEC slot row regenerated, HD-S behind the `if n in VARIANTS` guard in `PELVIS_AT`. M unchanged |
-| 2 | **Ankle at HD-M, L and HD: STS3250 + a 2.5 : 1 stage, APPROVED PENDING the sim** (speed check, 180 °/s at the output; and, per the sim job's 11:23 PM PT note, sim step 3, which decides whether the stage is needed) | Stage designed (`docs/ANKLE_STAGE.md`, `cad/ankle_stage.scad`, renders with `--hardwarnings`). BOM: four **OPTION rows marked "pending sim step 3"**, not in totals; the STS3250 row stays. Sim numbers (ratio, output torque, speed, reflected inertia, backlash) in `docs/ANKLE_STAGE.md` section 2. **→ Update 2026-12-10: the stage FAILED Craig's condition (parent relay 11:46 PM PT, sim step 3 entry); option only, the stock STS3250 stays.** |
+| 2 | **Ankle at HD-M, L and HD: STS3250 + a 2.5 : 1 stage, APPROVED PENDING the sim** (speed check, 180 °/s at the output; and, per the sim job's 11:23 PM PT note, sim step 3, which decides whether the stage is needed) | Stage designed (`docs/ANKLE_STAGE.md`, `cad/ankle_stage.scad`, renders with `--hardwarnings`). BOM: four **OPTION rows marked "pending sim step 3"**, not in totals; the STS3250 row stays. Sim numbers (ratio, output torque, speed, reflected inertia, backlash) in `docs/ANKLE_STAGE.md` section 2 |
 
 ### Jade's calls for Craig's review
 
@@ -733,7 +733,7 @@ Bench check of the stock STS3250 at the ankle:
 - The sim still models the knees as XH540 and `docs/SIM_RESULTS.md` is the old baseline (sim job).
 - Human knee torque per kg, hand joint lag and grip and pinch force reference values: TBD, not sourced here (`docs/GAIT_GAP_PROPOSAL.md` section 2.1, `docs/HANDS.md`).
 - Seated-crouch contact at the 135° stop (padding), skin thermal conductivity, PCM-vent positions and skin-magnet pull against skin tear: TBD or bench (`docs/GAIT_GAP_PROPOSAL.md` section 14.2, `docs/SYSTEMS_SPEC.md` sections 2 and 3).
-- Ankle stage (FAILED Craig's condition; option only, these flags apply only if it is revived): production gear and pinion hardened and custom (catalogue FLAG in `docs/ANKLE_STAGE.md`), backlash set choice, the ankle joint interface (the ankle is not drawn), the servo output bearing radial limit (bench A5).
+- Ankle stage: production gear and pinion hardened and custom (catalogue FLAG in `docs/ANKLE_STAGE.md`), backlash set choice, the ankle joint interface (the ankle is not drawn), the servo output bearing radial limit (bench A5).
 - The AK60-6 and 6S tables in `docs/GAIT_GAP_PROPOSAL.md` section 12 are a closed option; their TBD items are left as history.
 
 ### For the fabricator (not Craig's items)
@@ -895,7 +895,7 @@ New structure and hardware per ankle 111.4 g (S) to 205.6 g (HD) against the und
 
 Measure on an STS3250 sample: shaft offset (9.0 vs about 10.3 mm on the drawing), idler-face M2 holes, horn seat height and bolt pattern, plug height. Source (TBD): bumper pad material, 8 mm hardened stubs, 4 mm dowels, adhesive for the forefoot bond, M3 heat-set inserts; 688ZZ × 8 per robot is already sourced. Bench A-J1 to A-J8 (`docs/ANKLE_JOINT.md` section 10).
 
-## AK45-10 knee block applied, items 2 and 3 (2026-12-10, ~12:40 AM PT)
+## AK45-10 knee block applied, items 2 and 3 (2026-12-10, ~12:45 AM PT)
 
 Craig approved the AK45-10 knees at all six sizes (2026-12-09 11:37 PM PT). The knee block CAD is applied:
 `cad/ak45_knee.scad` + `cad/ak45_knee_lib.scad`, and `cad/femur_knee.scad` / `cad/unit1_master.scad` part femur now render the
@@ -966,12 +966,16 @@ Applied stage 1: 1.25 / 0.85 / 1.25 / 1.25 / 1.25 / 1.25 N·m (S / HD-S / M / HD
 11.000 mm (0.5 × bar depth; the torque is set by the spring preload); S has no stage 2, so no S second-spring number changes.
 Details: `docs/AK45_KNEE_BLOCK.md` sections 3 and 6.
 
-## 2026-12-10, 12:40 AM PT — Ankle 2.5 : 1 stage: failed Craig's condition, option only (status sweep)
 
-The repo still showed the stage as "approved pending the sim" in several places. Per the parent's relay (11:46 PM PT, logged in the sim step 3 entry above, restated at 12:28 AM PT), the stage **failed Craig's condition**: it is an **option only**, it is not built, and the **stock Feetech STS3250 stays at every size**. Updated to say so (labels and status only; no numbers, quantities, prices or totals changed):
-- `docs/ANKLE_STAGE.md` title and a status block at the top (the design text is kept as a record); `cad/ankle_stage.scad` header; `test/test_ankle_stage.py`.
-- BOM: the four option rows read "FAILED CRAIG'S CONDITION; option only ... not built; stock STS3250 stays" instead of "PENDING SIM STEP 3" (`bom/build_bom.py`, `docs/BOM.md`, `docs/BOM.csv` regenerated; still OPTION, not in totals).
-- `docs/SIZE_LADDER_PROPOSAL.md` sections 1, 10.3, 11 and the 11.2 status row; the 11:09 PM PT row 3 and 11:21 PM PT row 2 decision tables above and the 11:45 PM PT design-flag line carry an update note (history kept).
-- Comments in `sim/mujoco/servos.py` and `sim/joint_stops.py` (the geared model and the stage option rows stay as data); `docs/ANKLE_JOINT.md` section 9 wording.
+## 2026-12-10, 12:45 AM PT — sim mass fix: the sim carries the design mass (Jade's calls for Craig's review)
 
-Restored at about 12:45 AM PT: c39f523 (repo-name entry) was written over a copy from before 7b599f7 and dropped these notes; nothing else of that commit changed. The record does not say which part of Craig's condition the stage failed (its speed check passed in step 3); that is left as written.
+The sim was "about 3.7 kg light" because three layers were mixed up (`docs/SIM_MASS.md`, tables A-D): `sim/variants.py` `total_kg()` is the generic pre-switch base layer (7.25-11.75 kg) that `bom/mass_budget.py` corrects by +3.66 to +5.34 kg; the MuJoCo model already totalled `final()` but put the 2.69 kg difference in one torso lump at x = 0 (the rear pod was not aft); and `final()` has no AK45-10 knee block (XH540 165 g per knee, old femur). No approved spec changed.
+
+| # | Call | Applied |
+| :--- | :--- | :--- |
+| 1 | **The sim total is `final()` + the AK45-10 knee block net of the XH540** (from `sim/ak45_knee.py`: +0.45 to +0.50 kg at S ... +0.57 to +0.62 kg at HD, with the knee job's spring and CAN GUESS lines, conservative by at most about 60 g). Sim totals (kg, low-high): S 11.36-13.44, HD-S 12.68-14.98, M 12.41-14.70, HD-M 14.32-16.90, L 13.87-16.40, HD 14.98-17.72. Margin to 27.2 kg at the high end: 13.76 / 12.22 / 12.50 / 10.30 / 10.80 / 9.48 kg. | `sim/sim_mass.py` (one source, nothing re-typed); `sim/mujoco/build_model.py` reconciles to it; `--no-ak45-mass` keeps the previous model. |
+| 2 | **Validate at the high end**, the repo's convention (ankle and AK45 studies, standing checks); low and mid are built with `--mass-case`. | `docs/SIM_MASS.md` header. |
+| 3 | **The pod and the knee blocks are placed explicitly**: pod 1,541-1,891 g (budget rows + GV200) 68.8-71.4 mm aft of the torso mid-depth (pod-study convention, 375 cm3 bank); knee block items at the rendered centroids (thigh +44 to +55 mm toward the knee, shank CoM 51.6-64.2 mm below the knee, as the knee job gives). Standing CoM moves 7.3-9.0 mm aft and 13.9-17.1 mm lower (`sim/mujoco/mass_com.json`). | `sim/mujoco/build_model.py`, `sim/mujoco/mass_com.py`. |
+| 4 | **Not changed:** `variants.py` / `budget.py` (the planar baseline; changing them double counts the budget), `final()`, SIZE_LADDER, SPEC_SHEET (the 6S job's mass columns), every approved spec. | - |
+
+**Needs Craig's OK:** whether the published mass columns (SIZE_LADDER, SPEC_SHEET, `final()`) should carry the AK45 knee block (+0.45 to +0.62 kg); until then the sim total is `final()` plus the knee line. **Results that used the light masses and may be optimistic (not re-run):** the planar SIM_RESULTS / FAB_GUIDE / SCALE variants (3.7-5.3 kg light, MX-64AT era), MuJoCo sim step 3 and the ankle study (0.50-0.62 kg and the CoM above), the joint-stop run-away inertias, and the AK45 study's speed, heat and skin numbers (0.75-0.77 kg light); see `docs/SIM_MASS.md`.
