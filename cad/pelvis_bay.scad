@@ -7,10 +7,16 @@
 // beside the pack (95 x 65 x 9 mm; replaces the DALY BMS). The Gigavac contactor and the five Blue Sea 5028 blocks do
 // NOT fit and have no place yet (docs/DECISIONS.md needs-OK 1a, still open). Bay height = bom/pelvis_packaging.py
 // core-set height at 75 % packing plus a 6 mm floor (ESTIMATE; the board stands in the slot, so it adds no height):
-// S 150, M 142, L / HD 117 mm. OVP, MEGA holder and bus-bar boxes are GUESSES. The TinyBMS cooling plate (12.4 mm) is not modelled.
+// 6S: S 106.0, M 106.0, L / HD 145.0 mm (4S before 3:27 AM PT: S 150, M 142, L / HD 117 mm). OVP, MEGA holder and bus-bar boxes are GUESSES. The TinyBMS cooling plate (12.4 mm) is not modelled.
 // Mounts: four M3 heat-set bosses in the floor for the pack strap plate and four M4 bosses on the top flange for
 // the torso shell; the hip-yaw interface and the bolt pattern to the hip blocks are TBD (hip interface not drawn).
 //
+// 6S UPDATE (Craig 12:36 AM PT: the S and M 6S1P pack sits in the rear pod; Craig 3:27 AM PT: apply the height data fix): the bay heights are now
+// the 6S core sets of bom/pelvis_packaging.py core6() (S 106.0, M 106.0, L and HD 145.0 mm; the HD-S 123.1 and HD-M 145.0 mm rows live in
+// sim/joint_stops.py EXTRA_SIZES). At S and M the pack is NOT in the bay (it was the 4S Rapid on end, 136 mm); the pack's old
+// footprint is left empty so the converter decks and the TinyBMS do not move (the rule "contents are not moved"); the S and M bay is now set
+// by the TinyBMS (95 mm + 5 mm) plus the 6 mm floor. L and HD still DRAW the 4S Nexus flat (93 x 71 x 72), only the bay height follows the 6S2P
+// Nexus standing on end (139 mm): the 6S pack box at L and HD is not drawn (open, bom/pelvis_packaging.py PACKS_6S).
 // Hip relief (Craig 2026-12-10 12:15 AM PT, docs/DECISIONS.md joint-stop decisions): the front-bottom edge is cut back over
 // each thigh's strip for hip flexion (sim/joint_stops.py HIP_RELIEF, sized so the shell keeps its wall + 0.5 mm over every
 // content box; contents are not moved). The +Y end is the front (Jade's call). The two front floor bosses move back behind
@@ -22,7 +28,7 @@ part    = "assembly";
 $fn = 32;
 
 // [name, s, H, wall_k, core-set bay height (bom/pelvis_packaging.py)]
-VARIANTS = [["S", 1.00, 449, 1.0, 150], ["M", 1.15, 516, 1.0, 142], ["L", 1.30, 584, 1.0, 117], ["HD", 1.30, 584, 1.5, 117]];
+VARIANTS = [["S", 1.00, 449, 1.0, 106.0], ["M", 1.15, 516, 1.0, 106.0], ["L", 1.30, 584, 1.0, 145.0], ["HD", 1.30, 584, 1.5, 145.0]];
 V = VARIANTS[search([variant], VARIANTS)[0]];
 s = V[1]; H = V[2];
 W = 0.191 * H;            // inner width (hip width)
@@ -43,15 +49,16 @@ slot_x0 = use_rapid ? 1 + pk[0] + 2 + 2 * tdk[0] + 2 : 1 + pk[0];   // from the 
 slot_w  = W - slot_x0 - 1;
 
 assert(pk[0] <= W && pk[1] <= D, "pack does not fit the pelvis footprint");
-assert(pk[2] + 5 <= bay_h, "pack taller than the bay");
+pack_in_bay = !use_rapid;   // S, M: the 6S1P pack is in the rear pod; the Rapid footprint below only keeps the decks and the TinyBMS where they were
+assert(!pack_in_bay || pk[2] + 5 <= bay_h, "pack taller than the bay");
 // converter decks must stay inside the bay
 assert(2 + 2 * tdk[1] + gap <= D, "converter rows exceed the bay depth");
 assert(use_rapid ? (1 + pk[0] + 2 + 2 * tdk[0] + 2 <= W && 5 + 3 * (tdk[2] + 2) <= bay_h)
-                 : (2 + 6 * (tdk[0] + 2) <= W && 5 + pk[2] + 2 + tdk[2] <= bay_h), "converter decks do not fit");
+                 : (2 + 6 * (tdk[0] + 2) <= W && 5 + pk[2] + 2 + tdk[2] <= bay_h), "converter decks do not fit");   // S, M: decks stay where the 4S layout put them
 assert(slot_w >= tiny[0], "TinyBMS does not fit the slot");
 assert(tiny[2] + 5 <= bay_h && tiny[1] + 2 <= D, "TinyBMS does not fit the bay height or depth");
 echo(str("PELVIS_BAY ", variant, " TinyBMS slot ", slot_w, " mm, spare ", slot_w - tiny[0], " mm"));
-echo(str("PELVIS_BAY ", variant, " inner ", W, " x ", D, " x ", bay_h, " mm; pack ", use_rapid ? "Rapid on end" : "Nexus flat",
+echo(str("PELVIS_BAY ", variant, " inner ", W, " x ", D, " x ", bay_h, " mm; pack ", use_rapid ? "in the rear pod (6S1P)" : "Nexus flat (4S, drawn)",
          "; torso height ", torso_h, (bay_h > torso_h ? " (bay taller than the torso: flagged)" : "")));
 
 // [name, relief along the floor cx, up the front face cz, strip width from the side wall's outer face] (outer shell, mm;
@@ -66,7 +73,7 @@ rA = [D / 2 + wall - rcx, -wall];
 rn = rcx > 0 ? [-rcz / rlen, rcx / rlen] : [0, 1];
 function relief_keep(y, z) = rcx > 0 ? rn[0] * (y - rA[0]) + rn[1] * (z - rA[1]) - wall : 1e9;
 // content front-bottom corners in a strip (the 5 mm mounting zone under them counts as content), +Y front
-assert(relief_keep(pk[1] / 2, 0) >= 0.5, "hip relief cuts into the pack");
+assert(!pack_in_bay || relief_keep(pk[1] / 2, 0) >= 0.5, "hip relief cuts into the pack");
 assert(relief_keep(tiny[1] / 2, 0) >= 0.5, "hip relief cuts into the TinyBMS");
 assert(!use_rapid || relief_keep(-D / 2 + 2 + 2 * tdk[1] + gap, 0) >= 0.5, "hip relief cuts into the converter decks");
 // front floor bosses (r 4, 5 high) behind the relief's inner face + 0.5 mm
@@ -104,8 +111,8 @@ module bay() {
 }
 
 module contents() {
-    // pack against the -X wall
-    color("orange") translate([-W / 2 + 1, -pk[1] / 2, 5]) cube(pk);
+    // pack against the -X wall (L, HD only; at S and M the pack is in the rear pod and its old footprint stays empty)
+    if (pack_in_bay) color("orange") translate([-W / 2 + 1, -pk[1] / 2, 5]) cube(pk);
     // TinyBMS on edge in the slot, against the +X wall
     color("red") translate([W / 2 - 1 - tiny[0], -tiny[1] / 2, 5]) cube(tiny);
     // converter decks: two vertical decks of 6 converters on edge beside the Rapid (S, M) or on top of the Nexus (L, HD)

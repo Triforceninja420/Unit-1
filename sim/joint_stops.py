@@ -185,9 +185,9 @@ def clevis_setback(h_prox, p_ext, child_box_fn, angles, need, e_max=120.0):
 # ------------------------------------------------------------------ size layout
 # HD-S / HD-M (Craig adopted them 2026-12-09 11:58 PM PT; in sim/variants.py since c3cab91) are not yet rows of
 # cad/pelvis_bay.scad, so their core-set bay height is carried here (HD-S 123.1 mm with the 6S1P pack, docs/POWER_6S.md and
-# SIZE_LADDER_PROPOSAL.md section 11.3; HD-M 131.5 mm, section 10; bom/pelvis_packaging.py core() gives 123.14 / 131.50).
+# SIZE_LADDER_PROPOSAL.md section 11.3; HD-M 145.0 mm = the 6S2P Nexus on end, core6(); was 131.5 mm with the 4S pack).
 EXTRA_SIZES = {"HD-S": dict(s=1.075, wall_k=1.5, H=483, bay_h=123.1, skin="Heavy"),
-               "HD-M": dict(s=1.225, wall_k=1.5, H=550, bay_h=131.5, skin="Heavy")}
+               "HD-M": dict(s=1.225, wall_k=1.5, H=550, bay_h=145.0, skin="Heavy")}   # 6S core sets (bom/pelvis_packaging.py core6, Craig 3:27 AM PT): HD-S 123.1, HD-M 145.0 (was 131.5, 4S)
 SIZES = ["S", "HD-S", "M", "HD-M", "L", "HD"]
 # skin per class: Standard = the Craig-approved 3 mm body skin; Heavy = 5.0 mm (sim/variants.py SKIN_CLASSES)
 SKIN_BY_CLASS = {"Standard": 3.0, "Heavy": V.SKIN_CLASSES["Heavy"]}
@@ -198,19 +198,20 @@ SKIN_BY_CLASS = {"Standard": 3.0, "Heavy": V.SKIN_CLASSES["Heavy"]}
 # wall + RELIEF_KEEP to every content box of cad/pelvis_bay.scad, at the face angle that gives the most hip flexion.
 HIP_RELIEF = {"S": (30.0, 1.0, 0.58), "HD-S": (10.0, 4.32, 0.76), "M": (20.0, 7.31, 2.66), "HD-M": (10.0, 7.2, 1.27),
               "L": (35.0, 10.46, 7.32), "HD": (0.0, 0.0, 0.0)}        # HD: no relief that fits the contents gains anything
-# What 120 deg of hip flexion would need (smallest cut area; --design), for the design question to Craig.
+# What 120 deg of hip flexion would need (smallest cut area; --design), for the design question to Craig. 3:27 AM PT: at S and M the pack is in the rear pod,
+# so it is no longer a conflict (S 8.99 mm, M 7.85 mm before); the relief cuts are unchanged.
 HIP_RELIEF_120 = {
-    "S": dict(relief=[55.0, 24.57, 35.09], conflicts=[["pack", 8.99], ["TinyBMS", 17.79], ["converter decks", 19.02]]),
+    "S": dict(relief=[55.0, 24.57, 35.09], conflicts=[["TinyBMS", 17.79], ["converter decks", 19.02]]),
     "HD-S": dict(relief=[45.0, 39.36, 39.36], conflicts=[["TinyBMS", 23.47], ["converter decks", 22.67]]),
-    "M": dict(relief=[35.0, 32.68, 22.88], conflicts=[["pack", 7.85], ["TinyBMS", 14.01], ["converter decks", 11.86]]),
+    "M": dict(relief=[35.0, 32.68, 22.88], conflicts=[["TinyBMS", 14.01], ["converter decks", 11.86]]),
     "HD-M": dict(relief=[30.0, 50.89, 29.38], conflicts=[["pack", 21.16], ["TinyBMS", 19.66]]),
     "L": dict(relief=[35.0, 41.19, 28.84], conflicts=[["pack", 17.6], ["TinyBMS", 15.88]]),
     "HD": dict(relief=[30.0, 56.46, 32.6], conflicts=[["pack", 22.63], ["TinyBMS", 21.13]])}
 # Craig 2026-12-10 decision 3: the neck-tilt axis is raised above its old place (25 mm over the shoulder line) by the smallest
 # rise (0.5 mm steps) that gives the 45 deg AAOS flexion and extension against the higher of the shoulder line and the bay
 # top (design_neck, computed in layout() so it follows the bay height in cad/pelvis_bay.scad). The head keeps its size, so the
-# standing height grows by the same amount. With the 4S bay heights of 2026-12-10 1:15 AM PT: S 42.0, HD-S 9.5, M 17.0,
-# HD-M 1.5, L 1.0, HD 3.0 mm.
+# standing height grows by the same amount. With the 6S core-set bay heights (3:27 AM PT, bom/pelvis_packaging.py core6): S 0.0,
+# HD-S 9.5, M 0.0, HD-M 14.5, L 3.5, HD 6.5 mm (4S bay heights of 1:15 AM PT: S 42.0, HD-S 9.5, M 17.0, HD-M 1.5, L 1.0, HD 3.0 mm).
 
 
 def size_row(size):
@@ -346,6 +347,7 @@ def bay_contents(g):
     drawn = size in pelvis_bay_rows()
     rapid = size in ("S", "M", "HD-S")
     pk = PB["rapid"] if size in ("S", "M") else (PB["nexus"] if size in ("L", "HD", "HD-M") else None)
+    pack_in_bay = size not in ("S", "M")           # 6S1P pack in the rear pod at S and M (Craig 12:36 AM PT); pk then only keeps the decks where they were
     tdk, tiny = PB["tdk"], PB["tiny"]
     strip = g["bone_w"] / 2 + g["skin"]              # strip inner edge, from the side wall's inner face
     def in_strip(x0, x1):                            # x in pelvis_bay.scad frame (-W/2 .. W/2)
@@ -356,7 +358,7 @@ def bay_contents(g):
         # bosses, not drawn), so a content that starts at 5 mm is taken down to the inner floor
         if in_strip(x0, x1):
             out.append((name, g["bay_x"] - wall - (D / 2 - y1), g["hip_drop"] + wall + (0.0 if z0 <= 5.0 else z0)))
-    if pk is not None:
+    if pk is not None and pack_in_bay:
         add("pack", -W / 2 + 1, -W / 2 + 1 + pk[0], pk[1] / 2, 5.0)
     add("TinyBMS", W / 2 - 1 - tiny[0], W / 2 - 1, tiny[1] / 2, 5.0)
     y1 = -D / 2 + 2 + 2 * tdk[1] + PB["gap"]
