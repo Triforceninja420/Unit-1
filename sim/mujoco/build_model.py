@@ -545,6 +545,10 @@ def build(size, mass_case):
         # drawn ankle joint (bom/ankle_joint.py): replaces the feet's 40 % share of the undrawn-structure guess and puts the ankle mass where
         # it is drawn (29.5-35.6 mm higher than the sim's lumping). Joint axes are NOT moved (pitch axis height pending Craig): masses only.
         a_items, a_servo_z = SM.ankle_items(size)
+        # D9 (Craig 7:53 AM PT, docs/ANKLE_JOINT.md 15.1): P's shaft sits SG_CD (35 mm) ahead of the pitch axis, turned end for end, so its body
+        # centre moves SG_CD - (SV_L - 2 x SHAFT_FROM_END) = 7.78 mm forward; read from bom/ankle_joint.py, not hardcoded
+        AJ = SM.AJ
+        P_FWD_MM = AJ.SG_CD - (AJ.SV_L - 2.0 * AJ.SHAFT_FROM_END)
         for side, sg in (("L", 1), ("R", -1)):
             bd = {"shank": next(b for b in bodies if b.name == f"{side}_shank"), "ankle": next(b for b in bodies if b.name == f"{side}_ankle"),
                   "foot": next(b for b in bodies if b.name == f"{side}_foot")}
@@ -552,10 +556,11 @@ def build(size, mass_case):
             for which, lab, g_, x_, y_, z_ in a_items:
                 zz = z_ - L if which == "shank" else z_
                 bd[which].items.append((f"{lab} ({side} ankle)", g_, (x_, sg * y_, zz), None))
-            bd["shank"].items = [(i[0], i[1], (i[2][0], i[2][1], -L + a_servo_z["pitch"]), i[3]) if i[0].endswith(f"({side}_ankle_pitch)") else i for i in bd["shank"].items]
+            bd["shank"].items = [(i[0], i[1], (i[2][0] + P_FWD_MM, i[2][1], -L + a_servo_z["pitch"]), i[3]) if i[0].endswith(f"({side}_ankle_pitch)") else i for i in bd["shank"].items]
             bd["ankle"].items = [(i[0], i[1], (i[2][0], i[2][1], a_servo_z["roll"]), i[3]) if i[0].endswith(f"({side}_ankle_roll)") else i for i in bd["ankle"].items]
         est("alloc.ankle", "drawn ankle (bom/ankle_joint.py rendered centroids): fork on the shank, cradle + hardware on the pitch-to-roll body, heel base on the foot, "
-            "both STS3250 moved to their drawn heights (pitch servo on the shank side, roll servo on the pitch-to-roll body); replaces the feet's 40 % share of the undrawn-structure guess; "
+            "both STS3250 moved to their drawn heights (pitch servo on the shank side, roll servo on the pitch-to-roll body), the pitch servo also "
+            f"{P_FWD_MM:.2f} mm forward (D9, turned end for end beside the stage); replaces the feet's 40 % share of the undrawn-structure guess; "
             "the joint axes stay where they were (pitch axis height pending Craig): ESTIMATE of allocation")
         pod_lo, pod_hi = SM.pod_g(size)
         pg = SM.pod_geometry(size)

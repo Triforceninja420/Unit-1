@@ -61,6 +61,7 @@ EST = dict(
     skin_class=None,              # None = the size's paired class from sim/variants.py (S/M/L Standard 3.4 mm, HD-* Heavy 5 mm)
     sleeve="pleated",             # Craig 7:21 AM PT: pleated or slack joint sleeves at hips, knees and ankles ("tight" = plain tube)
     pleat_k_frac=0.1,             # residual stretch stiffness of a pleated / slack sleeve inside its range, share of the tight tube (ESTIMATE)
+    ankle_sleeve_k_frac=0.0,      # ankle sleeve after the D9 redraw (36.67 mm wider, lateral): re-patterned slack / pleated, no tight-tube stiffness (Craig's pick)
     skin_fill_share=0.5,          # share of the fill depth that stretches with the sleeve at a joint (ESTIMATE)
     # ball of the foot (Craig 6:12 AM PT)
     ball=True,                    # Craig 7:21 AM PT: ball-of-foot pad + oblique toe hinge adopted (walk-mode default foot)
@@ -345,7 +346,8 @@ def body_skin(root, meta, mode, added_kg):
             k_tight = k
             pleated = EST.get("sleeve", "tight") == "pleated" and jj in PLEATED_JOINTS
             if pleated:
-                k, c = k * EST["pleat_k_frac"], c * EST["pleat_k_frac"]
+                fr = EST["ankle_sleeve_k_frac"] if jj.startswith("ankle_") else EST["pleat_k_frac"]
+                k, c = k * fr, c * fr
             info["joints"][jj] = dict(k_nm_rad=round(k, 4), c_nms_rad=round(c, 5), t_mm=round(t_ * 1000, 2), r_mm=round(r_ * 1000, 1),
                                       tight_k_nm_rad=round(k_tight, 4), sleeve="pleated" if pleated else "tight")
             for side in ("L_", "R_", ""):
