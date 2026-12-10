@@ -1,6 +1,6 @@
 # WALKING_CONTROLLER.md — DCM walking and balance controller (sim), Basic tier at all six sizes
 
-Written 2026-12-10 about 4:24 AM PT by Jade. Code: `sim/mujoco/dcm_walk.py` (controller), `sim/mujoco/dcm_basic.py` (Basic tier with it, collect and ankle pick), `sim/mujoco/reach_bound.py` (static reach bound), `sim/mujoco/dcm_walk_params.json` (tuned settings per size), results `sim/mujoco/walking_controller_results.json` and `sim/mujoco/reach_bound.json`, test `test/test_walking_controller.py` (runs without MuJoCo). **Every number here is a sim ESTIMATE** (MuJoCo, no hardware data). Hardware as on main at the time of the run: stock STS3250 ankle (or the 2.5:1 stage where noted), 20° dorsiflexion stop, AK45-10 knee with the 135° limit, joint stops and masses from `sim/mujoco/build_model.py` on main (longer forearms included; the forearm mass is not yet in `bom/mass_budget.py` final(), so it is not in these models either), the thigh-mounted toe spring at every size (2.5 N/mm at S, 3.0 at the others, `sim/toe_tendon_params.json`). Realistic sensing (`sim/mujoco/sensors.py`: 100 Hz loop, delayed and quantised encoders, BNO085 gyro, 6 ms command delay), mid mass, seed 0. No spec, stop or mass was changed.
+Written 2026-12-10 about 4:47 AM PT by Jade. Code: `sim/mujoco/dcm_walk.py` (controller), `sim/mujoco/dcm_basic.py` (Basic tier with it, collect and ankle pick), `sim/mujoco/reach_bound.py` (static reach bound), `sim/mujoco/dcm_walk_params.json` (tuned settings per size), results `sim/mujoco/walking_controller_results.json` and `sim/mujoco/reach_bound.json`, test `test/test_walking_controller.py` (runs without MuJoCo). **Every number here is a sim ESTIMATE** (MuJoCo, no hardware data). Hardware as on main at the time of the run: stock STS3250 ankle (or the 2.5:1 stage where noted), 20° dorsiflexion stop, AK45-10 knee with the 135° limit, joint stops and masses from `sim/mujoco/build_model.py` on main (longer forearms included; the forearm mass is not yet in `bom/mass_budget.py` final(), so it is not in these models either), the thigh-mounted toe spring at every size (2.5 N/mm at S, 3.0 at the others, `sim/toe_tendon_params.json`). Realistic sensing (`sim/mujoco/sensors.py`: 100 Hz loop, delayed and quantised encoders, BNO085 gyro, 6 ms command delay), mid mass, seed 0. No spec, stop or mass was changed.
 
 ## 1. Result per size
 
@@ -8,17 +8,17 @@ Bars are `sim/mujoco/basic_report.py`'s size-scaled human bars (k = H / 1740 mm:
 
 | Size | Ankle | Quiet standing | Slow walk | Turn 90° | Forward reach | Arm swing | Basic |
 |---|---|---|---|---|---|---|---|
-| S | stock | **PASS** 0.20 / ≤ 4.23 mm/s | FAIL 0.210 / ≥ 0.483 m/s | **PASS** 0.774 / ≤ 0.777 s | FAIL 0.075 / ≥ 0.109 m | **PASS** 32.7° / ≥ 16°, 135 / ≥ 112 °/s | FAIL (3 of 5) |
-| HD-S | stock | **PASS** 1.75 / ≤ 4.39 mm/s | FAIL 0.216 / ≥ 0.501 m/s | **PASS** 0.802 / ≤ 0.806 s | FAIL 0.068 / ≥ 0.118 m | **PASS** 33.3° / ≥ 16°, 139 / ≥ 108 °/s | FAIL (3 of 5) |
-| M | stock | **PASS** 0.36 / ≤ 4.54 mm/s | FAIL 0.238 / ≥ 0.517 m/s | **PASS** 0.830 / ≤ 0.833 s | FAIL 0.079 / ≥ 0.126 m | **PASS** 34.3° / ≥ 16°, 139 / ≥ 105 °/s | FAIL (3 of 5) |
-| HD-M | stock | **PASS** 0.47 / ≤ 4.69 mm/s | FAIL 0.210 / ≥ 0.534 m/s | **PASS** 0.856 / ≤ 0.860 s | FAIL 0.078 / ≥ 0.134 m | **PASS** 34.6° / ≥ 16°, 143 / ≥ 101 °/s | FAIL (3 of 5) |
-| L | stock | **PASS** 0.57 / ≤ 4.83 mm/s | FAIL 0.222 / ≥ 0.550 m/s | **PASS** 0.882 / ≤ 0.886 s | FAIL 0.090 / ≥ 0.142 m | **PASS** 35.6° / ≥ 16°, 143 / ≥ 98 °/s | FAIL (3 of 5) |
-| HD | geared | **PASS** 0.55 / ≤ 4.83 mm/s | FAIL 0.131 / ≥ 0.550 m/s | **PASS** 0.882 / ≤ 0.886 s | FAIL 0.071 / ≥ 0.142 m | **PASS** 35.2° / ≥ 16°, 143 / ≥ 98 °/s | FAIL (3 of 5) |
+| S | stock | **PASS** 0.20 / ≤ 4.23 mm/s | FAIL 0.210 / ≥ 0.483 m/s | **PASS** 0.619 / ≤ 0.777 s | FAIL 0.075 / ≥ 0.109 m | **PASS** 32.7° / ≥ 16°, 135 / ≥ 112 °/s | FAIL (3 of 5) |
+| HD-S | stock | **PASS** 1.75 / ≤ 4.39 mm/s | FAIL 0.216 / ≥ 0.501 m/s | **PASS** 0.750 / ≤ 0.806 s | FAIL 0.068 / ≥ 0.118 m | **PASS** 33.3° / ≥ 16°, 139 / ≥ 108 °/s | FAIL (3 of 5) |
+| M | stock | **PASS** 0.36 / ≤ 4.54 mm/s | FAIL 0.238 / ≥ 0.517 m/s | **PASS** 0.747 / ≤ 0.833 s | FAIL 0.079 / ≥ 0.126 m | **PASS** 34.3° / ≥ 16°, 139 / ≥ 105 °/s | FAIL (3 of 5) |
+| HD-M | stock | **PASS** 0.47 / ≤ 4.69 mm/s | FAIL 0.206 / ≥ 0.534 m/s | **PASS** 0.768 / ≤ 0.860 s | FAIL 0.077 / ≥ 0.134 m | **PASS** 34.6° / ≥ 16°, 143 / ≥ 101 °/s | FAIL (3 of 5) |
+| L | stock | **PASS** 0.57 / ≤ 4.83 mm/s | FAIL 0.222 / ≥ 0.550 m/s | **PASS** 0.750 / ≤ 0.886 s | FAIL 0.090 / ≥ 0.142 m | **PASS** 35.6° / ≥ 16°, 143 / ≥ 98 °/s | FAIL (3 of 5) |
+| HD | geared | **PASS** 0.55 / ≤ 4.83 mm/s | FAIL 0.131 / ≥ 0.550 m/s | **PASS** 0.750 / ≤ 0.886 s | FAIL 0.071 / ≥ 0.142 m | **PASS** 35.2° / ≥ 16°, 143 / ≥ 98 °/s | FAIL (3 of 5) |
 
 **Basic does not pass at any size.** Quiet standing and arm swing pass at every size. 
-The 90° turn in two steps passes at S, HD-S, M, HD-M, L, HD. The slow walk falls short of the bar at every size: S 0.210 m/s (44% of the bar), HD-S 0.216 m/s (43% of the bar), M 0.238 m/s (46% of the bar), HD-M 0.210 m/s (39% of the bar), L 0.222 m/s (40% of the bar), HD 0.131 m/s (24% of the bar) (ten steps with start and stop, no fall, feet carrying the weight). **The forward reach cannot pass at any size on the current geometry** (section 5: a static upper bound, generous to the robot, is under the bar at every size), so by the brief's rule the Basic tier stops there for every size; the other movements are still reported. Intermediate and Challenging are **NOT RUN** (gated on Basic).
+The 90° turn in two steps passes at S, HD-S, M, HD-M, L, HD. The slow walk falls short of the bar at every size: S 0.210 m/s (44% of the bar), HD-S 0.216 m/s (43% of the bar), M 0.238 m/s (46% of the bar), HD-M 0.206 m/s (39% of the bar), L 0.222 m/s (40% of the bar), HD 0.131 m/s (24% of the bar) (ten steps with start and stop, no fall, feet carrying the weight). **The forward reach cannot pass at any size on the current geometry** (section 5: a static upper bound, generous to the robot, is under the bar at every size), so by the brief's rule the Basic tier stops there for every size; the other movements are still reported. Intermediate and Challenging are **NOT RUN** (gated on Basic).
 
-**Torque limits are not met even where the motion bar is.** With the picked ankle the worst load / limit over the slow walk and the turn is S 1.48, HD-S 2.60, M 1.66, HD-M 1.84, L 2.00, HD 1.28 (1.00 = at the limit; section 4 has each term). The stock ankle's RMS is over the 1.05 N·m bar in the turn at every size, and peaks pass the 4.90 N·m stall through the implicit D term (the sim's servo damping sits outside the torque clip, so the delivered torque can exceed stall in braking; a real STS3250 cannot). So the turn PASS above is a motion pass, not a thermal or torque pass; the turn needs a gentler profile or the D term moved inside the clip before it counts on hardware. ESTIMATE.
+**Torque limits are not met even where the motion bar is.** With the picked ankle the worst load / limit over the slow walk and the turn is S 1.48, HD-S 1.45, M 1.66, HD-M 2.11, L 2.04, HD 1.28 (1.00 = at the limit; section 4 has each term). The stock ankle's RMS is over the 1.05 N·m bar in the turn at every size, and peaks pass the 4.90 N·m stall through the implicit D term (the sim's servo damping sits outside the torque clip, so the delivered torque can exceed stall in braking; a real STS3250 cannot). So the turn PASS above is a motion pass, not a thermal or torque pass; the turn needs a gentler profile or the D term moved inside the clip before it counts on hardware. ESTIMATE.
 
 ## 2. The controller (`sim/mujoco/dcm_walk.py`)
 
@@ -47,12 +47,12 @@ Scripted, model-based, no learning; every tick (100 Hz) on measured signals:
 
 | Size | Stock | Geared η 1.0 | Geared η 0.95 | Stage envelopes at the stance width (medial overhang both feet) | Pick | Rule |
 |---|---|---|---|---|---|---|
-| S | 3 of 5 (walk 0.210, turn 0.774 s; worst load 1.48) | 3 of 5 (walk 0.000, turn 0.774 s; worst load 1.21) | 3 of 5 (walk 0.000, turn 0.774 s; worst load 1.23) | overlap 21.4 mm | **stock** | stage envelopes overlap at the stance width (-21.4 mm) |
-| HD-S | 3 of 5 (walk 0.216, turn 0.802 s; worst load 2.60) | 3 of 5 (walk 0.000, turn 0.802 s; worst load 1.31) | 3 of 5 (walk 0.000, turn 0.802 s; worst load 1.37) | overlap 13.2 mm | **stock** | stage envelopes overlap at the stance width (-13.2 mm) |
-| M | 3 of 5 (walk 0.238, turn 0.830 s; worst load 1.66) | 3 of 5 (walk 0.225, turn 0.830 s; worst load 1.29) | 3 of 5 (walk 0.000, turn 0.830 s; worst load 1.60) | overlap 5.0 mm | **stock** | stage envelopes overlap at the stance width (-5.0 mm) |
-| HD-M | 3 of 5 (walk 0.210, turn 0.856 s; worst load 1.84) | 3 of 5 (walk 0.000, turn 0.856 s; worst load 1.48) | 3 of 5 (walk 0.000, turn 0.856 s; worst load 1.56) | clear by 3.2 mm | **stock** | margins (slow-walk speed) |
-| L | 3 of 5 (walk 0.222, turn 0.882 s; worst load 2.00) | 3 of 5 (walk 0.187, turn 0.882 s; worst load 1.58) | 3 of 5 (walk 0.000, turn 0.882 s; worst load 1.73) | clear by 11.6 mm | **stock** | margins (slow-walk speed) |
-| HD | 3 of 5 (walk 0.049, turn 0.882 s; worst load 2.15) | 3 of 5 (walk 0.131, turn 0.882 s; worst load 1.28) | 3 of 5 (walk 0.000, turn 0.882 s; worst load 1.82) | clear by 11.6 mm | **geared** | margins (slow-walk speed) |
+| S | 3 of 5 (walk 0.210, turn 0.619 s; worst load 1.48) | 3 of 5 (walk 0.000, turn 0.774 s; worst load 1.21) | 3 of 5 (walk 0.000, turn 0.774 s; worst load 1.23) | overlap 21.4 mm | **stock** | stage envelopes overlap at the stance width (-21.4 mm) |
+| HD-S | 3 of 5 (walk 0.216, turn 0.750 s; worst load 1.45) | 3 of 5 (walk 0.000, turn 0.802 s; worst load 1.31) | 3 of 5 (walk 0.000, turn 0.802 s; worst load 1.37) | overlap 13.2 mm | **stock** | stage envelopes overlap at the stance width (-13.2 mm) |
+| M | 3 of 5 (walk 0.238, turn 0.747 s; worst load 1.66) | 3 of 5 (walk 0.225, turn 0.830 s; worst load 1.29) | 3 of 5 (walk 0.000, turn 0.830 s; worst load 1.60) | overlap 5.0 mm | **stock** | stage envelopes overlap at the stance width (-5.0 mm) |
+| HD-M | 3 of 5 (walk 0.206, turn 0.768 s; worst load 2.11) | 3 of 5 (walk 0.000, turn 0.856 s; worst load 1.20) | 3 of 5 (walk 0.000, turn 0.856 s; worst load 1.33) | clear by 3.2 mm | **stock** | margins (slow-walk speed) |
+| L | 3 of 5 (walk 0.222, turn 0.750 s; worst load 2.04) | 3 of 5 (walk 0.187, turn 0.882 s; worst load 1.58) | 3 of 5 (walk 0.000, turn 0.882 s; worst load 1.73) | clear by 11.6 mm | **stock** | margins (slow-walk speed) |
+| HD | 3 of 5 (walk 0.049, turn 0.882 s; worst load 2.15) | 3 of 5 (walk 0.131, turn 0.750 s; worst load 1.28) | 3 of 5 (walk 0.000, turn 0.750 s; worst load 1.82) | clear by 11.6 mm | **geared** | margins (slow-walk speed) |
 
 The geared runs use the stage model of `build_model.py --ankle geared` (stall 12.26 N·m at η 1.0, 3.14 rad/s no-load, backlash) **with the CAD costs added**: +374 g per ankle placed at the ankle axes as the CAD has it (the model had it at 0.85 of the shank), which raises the shank-and-foot inertia about the knee ×1.59–2.06 over stock (the CAD's ×2.15–2.50 is the ankle assembly's own ratio). The envelope's 1.4–4.1 mm dip below the sole is a CAD fix (notch or higher mount, `docs/ANKLE_JOINT.md` 13.2) and is not modelled as ground contact. The envelope gap column uses the model's foot centres and the 13.2 medial overhang.
 
@@ -62,12 +62,12 @@ Peak and RMS of the delivered joint torque (`harness` tau_net: the servo output 
 
 | Size | Ankle | Slow walk: ankle peak / RMS | knee peak / RMS | Turn: ankle peak / RMS | knee peak / RMS |
 |---|---|---|---|---|---|
-| S | stock | 6.14 / 1.55 | 7.32 / 1.54 | 5.37 / 1.32 | 3.81 / 1.10 |
-| HD-S | stock | 6.73 / 1.52 | 7.59 / 1.56 | 6.34 / 2.73 | 5.33 / 2.30 |
-| M | stock | 5.46 / 1.54 | 11.63 / 1.96 | 4.18 / 1.45 | 5.90 / 1.36 |
-| HD-M | stock | 7.13 / 1.57 | 9.71 / 1.97 | 5.08 / 1.93 | 6.21 / 1.71 |
-| L | stock | 8.19 / 2.11 | 11.54 / 2.24 | 6.02 / 2.00 | 6.71 / 1.37 |
-| HD | geared | 14.54 / 3.31 | 8.94 / 2.29 | 12.15 / 2.26 | 7.10 / 1.76 |
+| S | stock | 6.14 / 1.55 | 7.32 / 1.54 | 5.70 / 1.18 | 4.80 / 1.15 |
+| HD-S | stock | 6.73 / 1.52 | 7.59 / 1.56 | 4.21 / 1.27 | 5.30 / 1.14 |
+| M | stock | 5.46 / 1.54 | 11.63 / 1.96 | 3.96 / 1.29 | 5.04 / 1.34 |
+| HD-M | stock | 6.95 / 1.71 | 8.50 / 1.79 | 5.05 / 2.21 | 6.98 / 1.92 |
+| L | stock | 8.19 / 2.11 | 11.54 / 2.24 | 6.34 / 2.15 | 7.25 / 1.96 |
+| HD | geared | 14.54 / 3.31 | 8.94 / 2.29 | 13.38 / 2.68 | 8.20 / 1.98 |
 
 Reading it: peaks above the stall are short landing-impact spikes through the D term (the harness reports the delivered torque, and in braking the clip allows the full stall plus damping); the RMS columns are the thermal-relevant ones. Knee RMS stays under the 2.5 N·m rating where shown under it; the turn is a two-step, sub-second movement, far from the 10-minute duty window of KNEE_THERMAL (no thermal limit is reached by these short runs; a continuous-walking duty number needs a walking gait that passes first). Ankle RMS against the 1.05 N·m bar is in the table; where it is over, it is over.
 
@@ -80,7 +80,7 @@ Reading it: peaks above the stall are short landing-impact spikes through the D 
 | S | 0.1094 | 0.0875 (42.5°) | 0.1040 (77.5°) | 0.0754 |
 | HD-S | 0.1177 | 0.0871 (42.5°) | 0.1041 (75.0°) | 0.0681 |
 | M | 0.1257 | 0.0943 (42.5°) | 0.1132 (75.0°) | 0.0792 |
-| HD-M | 0.1340 | 0.0882 (42.5°) | 0.1072 (70.0°) | 0.0776 |
+| HD-M | 0.1340 | 0.0882 (42.5°) | 0.1072 (70.0°) | 0.0774 |
 | L | 0.1423 | 0.0937 (42.5°) | 0.1148 (75.0°) | 0.0895 |
 | HD | 0.1423 | 0.0887 (42.5°) | 0.1072 (67.5°) | 0.0710 |
 
@@ -91,10 +91,10 @@ Even with no tilt limit and the CoM at the toe tip the bound is under the bar at
 Rule: more Basic moves passed, then better margins against the limits, then the lighter ankle. Result in section 3. Where the stage envelopes of the two feet overlap at the robot's own stance width (S, HD-S, M), the stage cannot be fitted without a wider stance or a narrower stage: Jade counted that as excluding the stage there (conservative, needs Craig's OK).
 
 - **S: stock** (stage envelopes overlap at the stance width (-21.4 mm); Basic moves passed stock 3, geared 3; worst load / limit stock 1.48, geared 1.21).
-- **HD-S: stock** (stage envelopes overlap at the stance width (-13.2 mm); Basic moves passed stock 3, geared 3; worst load / limit stock 2.60, geared 1.31).
+- **HD-S: stock** (stage envelopes overlap at the stance width (-13.2 mm); Basic moves passed stock 3, geared 3; worst load / limit stock 1.45, geared 1.31).
 - **M: stock** (stage envelopes overlap at the stance width (-5.0 mm); Basic moves passed stock 3, geared 3; worst load / limit stock 1.66, geared 1.29).
-- **HD-M: stock** (margins (slow-walk speed); Basic moves passed stock 3, geared 3; worst load / limit stock 1.84, geared 1.48).
-- **L: stock** (margins (slow-walk speed); Basic moves passed stock 3, geared 3; worst load / limit stock 2.00, geared 1.58).
+- **HD-M: stock** (margins (slow-walk speed); Basic moves passed stock 3, geared 3; worst load / limit stock 2.11, geared 1.20).
+- **L: stock** (margins (slow-walk speed); Basic moves passed stock 3, geared 3; worst load / limit stock 2.04, geared 1.58).
 - **HD: geared** (margins (slow-walk speed); Basic moves passed stock 3, geared 3; worst load / limit stock 2.15, geared 1.28).
 
 Dorsiflexion: the stop stays at 20°. Nothing here shows a higher stop is needed to pass Basic: the reach bound's best poses sit inside the stop, and the walking failures are not at the stop (the stance ankle is at the stop 0.4–6 % of the walking time). A trial with the stop opened to 30° at S with the 20°-tuned settings did not walk better (it fell earlier), so no needed angle is reported.
@@ -108,7 +108,7 @@ Not proven to be a hardware limit; it is where this controller is today. The fas
 | S | 0.210 / 0.232 | 4.27 / 6.31 | 3.6 % of ticks | 0.1 % | 8.0 % | yes, 4 |
 | HD-S | 0.216 / 0.240 | 4.76 / 6.31 | 4.7 % of ticks | 2.2 % | 6.6 % | yes, 5 |
 | M | 0.238 / 0.248 | 4.64 / 6.31 | 5.2 % of ticks | 3.5 % | 5.6 % | yes, 3 |
-| HD-M | 0.210 / 0.256 | 4.39 / 6.31 | 6.5 % of ticks | 8.9 % | 9.6 % | yes, 5 |
+| HD-M | 0.206 / 0.245 | 4.45 / 6.31 | 7.4 % of ticks | 7.4 % | 9.5 % | yes, 6 |
 | L | 0.222 / 0.264 | 4.45 / 6.31 | 7.1 % of ticks | 7.1 % | 11.0 % | yes, 7 |
 | HD | 0.131 / 0.264 | 4.08 / 6.31 | 10.2 % of ticks | 8.1 % | 6.2 % | yes, 6 |
 
@@ -139,6 +139,42 @@ Stacked speed levers (Craig 3:49 AM PT): longer step, faster cadence, the best k
 | 0.060 → 0.075 at step 3 m | **holds** | 0.189 | 0.223 |
 
 **The long end does not hold.** The longest step that holds over 10 steps is **7.5 cm (0.197 m/s against the 0.483 m/s bar)**; 8 cm and longer fall within 3–4 steps from a standstill. The mid-walk change 6 → 13 cm (rate-limited: 6, 6, 6, 8, 10, 12, 13, 13, 13 cm) lands 9 of the 10 steps and then falls, so momentum carries a few long steps but they do not hold. The 6 → 7.5 cm change holds. What limits it, from the last 0.5 s before each fall at 9–13 cm (search logs): the trailing ankle sits on the 20° dorsiflexion stop 8–26 % of the ticks (vs 5–6 % in the walks that hold), hip pitch is on its torque-speed line 6–12 %, hip roll 7–26 % at 12 cm, and the DCM error grows to 170–315 mm before the 45° tilt. Geometry agrees: with flat feet in double support, a 13 cm step at S (110 mm links) needs 19.5° of trailing-ankle dorsiflexion with the trailing knee almost straight (3°) and the pelvis lowered to 0.210 m (stance knee about 34°), so the 20° stop leaves no margin; any knee bend at the trailing leg puts it past the stop. The controller keeps both feet flat (no heel rise). **The next controller step is a heel rise / toe-off on the trailing foot**, which removes that dorsiflexion need; it is not proven that the hardware cannot reach 13 cm. ESTIMATE: sim only.
+
+## Tightening pass (Craig, 4:16 AM PT): timings and high-mass margins
+
+Controller-side levers only (timings, gains, CoM height, swing): no hardware change, no torque-limit raise, no stage at S, HD-S or M. Picked ankle per size, mid mass unless marked. **All numbers are sim ESTIMATES.** Data: `sim/mujoco/tightening_results.json`; margins measured by `sim/mujoco/walk_margins.py`.
+
+**Timings.** Walk: the step times scaled 1.0 → 0.7 in 5 % steps at the tuned step length, same gains; turn: the same scaling, then a turn search at 0.75 s where the scaling did not hold (HD-S, HD-M, L, HD). A setting counts only when the full Basic run (`sim/mujoco/dcm_basic.py`) holds with it.
+
+| Size | Walk speed, m/s (bar) | Walk t_ss / t_ds, s | Turn 90°, s (bar) | Turn t_ss / t_ds, s |
+|---|---|---|---|---|
+| S | 0.210 → **0.210** (0.483) | 0.245 / 0.029 → 0.245 / 0.029 | 0.774 → **0.619** (0.777) | 0.285 / 0.102 → 0.228 / 0.082 |
+| HD-S | 0.216 → **0.216** (0.501) | 0.242 / 0.038 → 0.242 / 0.038 | 0.802 → **0.750** (0.806) | 0.341 / 0.060 → 0.319 / 0.056 |
+| M | 0.238 → **0.238** (0.517) | 0.299 / 0.042 → 0.299 / 0.042 | 0.830 → **0.747** (0.833) | 0.353 / 0.062 → 0.318 / 0.056 |
+| HD-M | 0.210 → **0.206** (0.534) | 0.293 / 0.041 → 0.306 / 0.043 | 0.856 → **0.768** (0.860) | 0.364 / 0.064 → 0.327 / 0.057 |
+| L | 0.222 → **0.222** (0.550) | 0.229 / 0.046 → 0.229 / 0.046 | 0.882 → **0.750** (0.886) | 0.375 / 0.066 → 0.319 / 0.056 |
+| HD | 0.131 → **0.131** (0.550) | 0.175 / 0.073 → 0.175 / 0.073 | 0.882 → **0.750** (0.886) | 0.375 / 0.066 → 0.315 / 0.060 |
+
+Turn spread across sizes: 0.774–0.882 s before, 0.619–0.768 s after. The walk cadence did not tighten (5 % shorter step times fell at S, HD-S, M and L; at HD-M the 5 % shorter set held in the screening run but fell in the full Basic run, so it was not kept; at HD 10 % shorter held but walked slower (0.072 m/s)), so the walk is at the edge of this controller's balance at its tuned step. The faster turns cost ZMP margin in the turn at mid mass (L 5.6 → 2.0 mm, HD 9.7 → 4.0 mm); the turn bar does not need them that fast, so a size can be set back toward its bar if a hardware test asks for more margin.
+
+**High-mass margins** (HD-M, L, HD; high = the `build_model.py --mass-case high` model). Peak torque / limit is the worst joint over the run (ankle pitch 4.90 N·m stall, × 2.5 geared; knee 7 N·m; hip pitch 5.72 N·m; hip roll 10.27 N·m) on the delivered torque, which includes the sim's implicit D term outside the clip, so values over 1.00 mean the sim asked for more than the servo has. ZMP margin: the measured CoP's distance inside the convex hull of the foot collision boxes in contact, 5th percentile over the run (the minimum is 0 at every heel strike). Fall recovery: the largest forward / backward pelvis velocity kick (standing, no step) survived, m/s.
+
+| Size | Mass | Case | Walk: holds, m/s | Turn: holds, s | Peak torque / limit (walk; turn) | ZMP margin p5, mm (walk; turn) | Push survived fwd / back, m/s |
+|---|---|---|---|---|---|---|---|
+| HD-M | mid | before | holds 0.210 | holds 0.856 | 1.46 ankle pitch; 1.27 hip pitch | 0.5; 0.7 | 0.202 / 0.145 |
+| HD-M | mid | after | holds 0.206 | holds 0.768 | 1.42 ankle pitch; 1.24 hip pitch | 0.4; 1.5 | 0.202 / 0.145 |
+| HD-M | high | before | fell | holds 0.856 | 1.80 knee; 1.37 hip pitch | 0.5; 0.7 | 0.197 / 0.141 |
+| HD-M | high | after | holds 0.208 | holds 0.768 | 1.45 ankle pitch; 1.32 hip pitch | 0.5; 1.5 | 0.197 / 0.141 |
+| L | mid | before | holds 0.222 | holds 0.882 | 1.67 ankle pitch; 1.23 ankle pitch | 0.6; 5.6 | 0.202 / 0.145 |
+| L | mid | after | holds 0.222 | holds 0.750 | 1.67 ankle pitch; 1.29 ankle pitch | 0.6; 2.0 | 0.202 / 0.145 |
+| L | high | before | fell | holds 0.882 | 1.52 ankle pitch; 1.28 ankle pitch | 0.7; 4.8 | 0.192 / 0.141 |
+| L | high | after | fell | holds 0.750 | 1.52 ankle pitch; 1.27 ankle pitch | 0.7; 4.7 | 0.192 / 0.141 |
+| HD | mid | before | holds 0.131 | holds 0.882 | 1.34 hip pitch; 1.38 hip roll | 0.4; 9.7 | 0.216 / 0.164 |
+| HD | mid | after | holds 0.131 | holds 0.750 | 1.34 hip pitch; 1.39 hip pitch | 0.4; 4.0 | 0.216 / 0.164 |
+| HD | high | before | fell | short (73°) | 1.52 knee; 1.34 hip pitch | 0.3; 7.0 | 0.206 / 0.159 |
+| HD | high | after | fell | fell | 1.52 knee; 1.37 hip pitch | 0.3; 1.5 | 0.206 / 0.159 |
+
+**What changed and what did not.** HD-M: the high-mass slow walk now holds (it fell before), from a search over the walking gains, nominal knee bend, swing lift and landing phase and the step times at mid and high mass; its turn went from 0.856 to 0.768 s. L and HD: no setting found in the same search (4 generations × 20 per size) holds the slow walk at high mass, and the HD turn does not complete 90° at high mass before or after (73° short before, falls at the tightened 0.75 s); both stay open. Peak torque over 1.0 of the limit is unchanged by the levers (1.2–1.8 of the limit; the largest are the ankle and knee through the implicit D term in braking), and the ZMP 5th-percentile margin during the walk stays under 1 mm at every size (the stabiliser works the CoP to the edge of the foot), so these are thin margins, not comfortable ones. Standing push recovery is unchanged (the stand mode was not touched): 0.19–0.22 m/s forward, 0.14–0.16 m/s backward, about the same at high mass. ESTIMATES.
 
 ## 9. For the fabricator
 

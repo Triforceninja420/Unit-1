@@ -150,3 +150,22 @@ def test_step_length_dial():
     for k in ("0.060", "0.075"):
         assert not r[k]["fell"], k
     assert r["0.130"]["fell"]                                               # the long end does not hold yet
+
+
+def test_tightening_results_match_the_basic_run():
+    """Tightening pass (Craig 4:16 AM PT): the 'after' timings are the ones in the Basic results, every turn is under
+    its bar, and the high-mass table covers HD-M, L and HD at both masses."""
+    t = json.load(open(os.path.join(SIM, "tightening_results.json")))
+    r = _res()
+    for s in SIZES:
+        a = t["timing"][s]["after"]
+        v = r["results"][s][r["pick"][s]["key"]]["verdicts"]
+        assert abs(a["turn_s"] - v["turn_in_place_90"]["value"]) < 1e-9 and a["turn_s"] <= a["turn_bar"], s
+        assert abs(a["walk_speed"] - v["slow_walk"]["value"]) < 1e-9, s
+        assert a["turn_s"] <= t["timing"][s]["before"]["turn_s"] + 1e-9, s
+    for case in ("before", "after"):
+        for s in ("HD-M", "L", "HD"):
+            for mass in ("mid", "high"):
+                d = t["margins"][case][s][mass]
+                assert set(d) == {"walk", "turn", "push_fwd", "push_back"}
+                assert d["walk"]["fell"] or d["walk"]["speed"] > 0

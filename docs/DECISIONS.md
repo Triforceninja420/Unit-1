@@ -1976,3 +1976,18 @@ Controller in `sim/mujoco/dcm_walk.py`, Basic tier and ankle pick in `sim/mujoco
 **Mass:** delta 0 g (no part added or removed).
 
 **For the fabricator (never Craig):** the converter mounting orientation in the HD-S flat stack and the HD-M on-end column, the TinyBMS thickness tolerance in the 10.0 mm L / HD slot, and a fit check with real parts.
+
+
+## 2026-12-10, 4:55 AM PT — Walking controller tightening pass (Craig's ask, 4:16 AM PT): timings and high-mass margins (Jade)
+
+Controller-side levers only; no hardware change, no torque-limit raise, no stage at S, HD-S or M. Data in `sim/mujoco/tightening_results.json`, write-up in `docs/WALKING_CONTROLLER.md` ("Tightening pass"). Sim ESTIMATES.
+
+- **90° turn, before → after (s):** S 0.774 → 0.619, HD-S 0.802 → 0.750, M 0.830 → 0.747, HD-M 0.856 → 0.768, L 0.882 → 0.750, HD 0.882 → 0.750 (spread 0.774–0.882 → 0.619–0.768; every size under its bar).
+- **Slow walk:** cadence did not tighten at any size (5 % shorter step times fell); HD-M 0.210 → 0.206 m/s with settings that also hold at high mass.
+- **High mass (HD-M, L, HD):** HD-M slow walk now holds at high mass (fell before). L and HD slow walk still fall at high mass, and the HD turn does not complete at high mass (before or after). Peak delivered torque stays 1.2–1.8 of the limit (implicit D term in braking), walk ZMP margin (5th percentile) under 1 mm, standing push recovery 0.19–0.22 m/s forward and 0.14–0.16 m/s backward (unchanged).
+
+**Jade's calls for Craig's review:** turns set as fast as the full Basic run held (S at 0.619 s rather than near its 0.777 s bar), accepting less ZMP margin in the turn; HD-M walk retuned for high mass at a 0.004 m/s cost at mid mass.
+
+**Needs Craig's OK:** nothing new (the L and HD high-mass walk and the HD high-mass turn stay open as controller work).
+
+**For the fabricator (never Craig):** nothing.
