@@ -1303,3 +1303,22 @@ All three of Craig's 12:48 AM PT answers are done and on main (commits `e015960`
 **Needs Craig's OK:** nothing.
 
 **For the fabricator (not Craig's items):** nothing new for the drawn ankle beyond `docs/ANKLE_JOINT.md` section 9. If the linkage is ever built: rod ends and rods are unsourced (`docs/ANKLE_LINKAGE_STUDY.md` section 11).
+
+## 2026-12-10, about 1:30 AM PT — Safety follow-up: the needs-Craig list resolved by the parent relay (1:21 AM PT) and stale text fixed (Jade's call for Craig's review, conservative option)
+
+The parent relay resolved my needs-Craig list. Applied in `docs/SAFETY.md` (sections 6.3, 6.6, 9.3, 10, 12, 13), `docs/SYSTEMS_SPEC.md` (new section 17), `docs/BENCH_PROCEDURES.md` (new B40, B30 pass figures) and here.
+
+| # | Item | Resolution | Where |
+| :--- | :--- | :--- | :--- |
+| 1 | Bank short-circuit protection | **Resolved.** The bank-feed fuse F_BANK is 30 A on 6 AWG (fuse board job), so it cannot open during a lowering. Referenced, not changed. | SAFETY 12, SYSTEMS_SPEC 17.1; DECISIONS about 1:15 AM PT |
+| 2 | Second series contactor against a welded GV200 | **Added.** A second normally-open DC contactor of the same rating class in series with the GV200 on the battery main feed, pack side of the reserve-bank tap; both coils in the same kill-switch loop; both auxiliary contacts read. Part for the fabricator. | SAFETY 9.3 and 12, SYSTEMS_SPEC 17.2, B40 (c) |
+| 3 | Torso and pod heat | **30 min session limit plus a temperature cut-off.** Sensors: inner face of the torso skin (back panel centre) and inner face of the skin on the pod's back face (centre). Warn at 38 °C; trip at 39 °C or 30 min, whichever first (2 °C under the 41 °C cap; 30 min uses at most 78 % of the shortest 38 min PCM hold). Firmware requirements FR-1 and FR-2, for the firmware job. | SAFETY 6.6, SYSTEMS_SPEC 17.3, B40 (a), (b) |
+| 4 | One-knee CAN loss | **Craig's decided behaviour kept** (only the silent knee lowers, 12:23 AM PT). | SAFETY 13, SYSTEMS_SPEC 17.4 |
+| 5 | Tiers | **Fix Basic first.** The Intermediate tier stays unrun until Basic passes; the walking sim job is on that. | this entry |
+| 6 | Torque bars | **The median human knee moment is the target** for the torque bars (`docs/GAIT_GAP_PROPOSAL.md` section 2.1.3). | this entry |
+| 7 | 135° squat | **A known gap, not a bug:** flagged FAIL against the human 154–157° deep squat; Craig chose 135°. | this entry |
+| 8 | Cord rating | **The spec requires 2× the 135° latched tension:** S 182, HD-S 151, M 222, HD-M 551, L 719, HD 708 N; not 2× the 100° release. Parts for the fabricator. `docs/AK45_KNEE_BLOCK.md` (knee job) still states the 100° basis. | SAFETY 6.3 and 12, SYSTEMS_SPEC 17.5 |
+
+**Stale text fixed.** `docs/BUILDERS_GUIDE.md` section 7 gate 1 step 1 (14.8 V and 12 V lamp → 21.6 V, 6S nominal, meter or lamp rated 25 V or more) and step 3 (now points to E1–E7, 25 ms and 50 ms), and gate 6 step 3 (charger 4S → 6S). B30's two 0.1 s figures → 50 ms (E2 and E6). `sim/mujoco/README.md`: the model's knee is still an XH540-W150-T stand-in, the AK45-10 swap is pending, and the running check uses the 6.82 N·m stall.
+
+**Firmware requirements (firmware job owns the code).** FR-1 torso and pod temperature cut-off; FR-2 session timer from power-up; FR-3 auxiliary-contact weld detection on both main contactors; FR-4 one-knee CAN loss unchanged.

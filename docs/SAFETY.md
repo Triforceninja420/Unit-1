@@ -81,7 +81,7 @@ Ratings are severity (S), likelihood (L) and risk (R = S × L), inherent and the
 | H14 | Remote or network command causes motion (TRAVEL profile, companion app, voice); the cloud failover design is open | 3 × 2 = 6 (medium) | The network is down by default (`docs/PHASE0.md`); no remote command may enable torque, clear a fault, raise a torque or speed limit or override the kill switch; remote commands go through the same limit table | 3 × 1 = 3 (low) | firmware review, B36 |
 | H15 | Materials: resin printing, Dragon Skin casting, PCM (PureTemp 37), solder and fumes | 2 × 2 = 4 (medium) | Read each maker's safety data sheet before use (not read for this file: TBD); ventilation and gloves per the sheet | 2 × 1 = 2 (low) | fabricator |
 | H16 | Infrared beacon on the dock: emitter power and class are TBD | 2 × 1 = 2 (low) | Choose a low-power emitter; no direct viewing at close range | 2 × 1 = 2 (low) | fabricator |
-| H17 | **Torso overheating after the PCM brick is saturated**: 38–48 min of standing, then a steady skin temperature of 65–101 °C without a fan or vents (`docs/SKIN_SURFACE_MODEL.md`) | 3 × 3 = 9 (high) | Limit every powered session to 30 min (the sized scene; below the 38 min minimum) until the thermal job sizes a fan and vents against the torso's 30–40 W; a torso temperature sensor that sheds load and starts the lowering (TBD, none exists: Jade's call, firmware and fabricator); PCM brick fitted before any skin | 3 × 2 = 6 (medium) with the sensor and the 30 min limit; 9 until then | B37 (e, f), B9 |
+| H17 | **Torso overheating after the PCM brick is saturated**: 38–48 min of standing, then a steady skin temperature of 65–101 °C without a fan or vents (`docs/SKIN_SURFACE_MODEL.md`) | 3 × 3 = 9 (high) | Limit every powered session to 30 min (below the 38 min shortest PCM hold) and add a torso and pod temperature cut-off: warn at 38 °C, trip at 39 °C or 30 min (section 6.6; Jade's call for Craig's review, parent relay 1:21 AM PT); firmware requirements FR-1 and FR-2; PCM brick fitted before any skin | 3 × 2 = 6 (medium) with the sensor and the 30 min limit; 9 until then | B37 (e, f), B9 |
 
 ## 6. Stored energy, thermal, battery handling
 
@@ -104,7 +104,7 @@ The firmware always lowers to 135° and then cuts power (`docs/SYSTEMS_SPEC.md` 
 
 Figures are from `docs/AK45_KNEE_BLOCK.md` table C after Craig's 12:47 AM PT springs (a291e8b): stage 1 at 0.95 / 0.95 / 1.15 N·m, stage 2 re-solved.
 
-The cord rating basis in `docs/AK45_KNEE_BLOCK.md` table C is 2 × the highest tension at stage 1 at 140° plus stage 2 at the **100°** release point (S 182, HD-S 151, M 213, HD-M 378, L 482, HD 474 N). But every lowering ends at 135° with the keeper latched. The cord tension there is `[derived]` (stage-1 load at 135° plus the stage-2 load 5 N + rate × travel): S 91, HD-S 75, M 111, **HD-M 275, L 360, HD 354 N**, so the table's 2× rating is only **2.00×, 2.01× and 1.92× at S, HD-S and M but 1.37×, 1.34× and 1.34× the 135° latched tension** at HD-M, L and HD. Jade's call: the fabricator rates the cord, ferrule and crimp for at least 2× the 135° latched tension: **S 182, HD-S 151, M 222, HD-M 551, L 719, HD 708 N**. Logged for the knee job as a note (it owns `docs/AK45_KNEE_BLOCK.md`); I changed no spring number.
+The cord rating basis in `docs/AK45_KNEE_BLOCK.md` table C is 2 × the highest tension at stage 1 at 140° plus stage 2 at the **100°** release point (S 182, HD-S 151, M 213, HD-M 378, L 482, HD 474 N). But every lowering ends at 135° with the keeper latched. The cord tension there is `[derived]` (stage-1 load at 135° plus the stage-2 load 5 N + rate × travel): S 91, HD-S 75, M 111, **HD-M 275, L 360, HD 354 N**, so the table's 2× rating is only **2.00×, 2.01× and 1.92× at S, HD-S and M but 1.37×, 1.34× and 1.34× the 135° latched tension** at HD-M, L and HD. **Requirement (Jade's call for Craig's review; resolved by the parent relay of 1:21 AM PT):** the specification requires the cord, ferrule and crimp to be rated for at least **2× the 135° latched tension**: **S 182, HD-S 151, M 222, HD-M 551, L 719, HD 708 N**, not 2× the 100° release point. The same requirement is written in `docs/SYSTEMS_SPEC.md`; `docs/AK45_KNEE_BLOCK.md` table C and its line "rate it for 2× the highest tension" still use the 100° basis and are the knee job's to bring in line. I changed no spring number. The parts are in section 12.
 
 ### 6.4 Battery handling, charging and storage (H4, H5, H7)
 
@@ -127,6 +127,26 @@ The cord rating basis in `docs/AK45_KNEE_BLOCK.md` table C is 2 × the highest t
 | Torso | the PCM brick (429 g PureTemp 37, melts at 36.5 °C) holds the skin near 33.5 °C for **38–48 min** (39.6 or 43.9 W of heat); **after it is fully melted, with no fan or vents, the steady outside skin temperature is 65–101 °C** (S hottest) | the skin over the torso | `docs/SKIN_SURFACE_MODEL.md` section 3.3 `[derived]`, estimates |
 
 **Why the fault threshold had to come down from 95 °C.** A lowering that started at an NTC of 95 °C ended 4.5–10.7 °C higher (99.5–105.7 °C): at every size but S that is past the driver's 100 °C maximum, and a lowering always runs to 135° (Craig: no free drop). Craig's 12:42 AM PT decision lowers the trigger to **83 °C**; the worst end NTC is then **95.2 °C** (M, skin factor 2.0) and **96.2 °C** in the all-slow upper bound, 4.8 and 3.8 °C under 100 °C (`docs/DECISIONS.md`, 12:42 AM PT entry; model `bom/knee_lowering_window.py`; estimates). **Requirement kept in this file:** `TH_FAULT_C` plus the lowering's NTC rise must stay at least 3 °C under `DRIVER_T_MAX_C` (100 °C); B32 steps (q) and (r) verify it on the real driver, and a rest hand-off slower than the 3 °C gap between the 80 °C rest threshold and the trigger (about 21–32 s in a no-spring one-leg hold) ends in a fault lowering (flagged there).
+
+### 6.6 Torso and pod temperature: 30 min session limit and temperature cut-off (H17; Jade's call for Craig's review, conservative option, parent relay 1:21 AM PT)
+
+**Facts** (`docs/SKIN_SURFACE_MODEL.md` section 3.3, estimates): while the PCM brick melts the torso skin outside sits near **33.5 °C**; the brick lasts **38–48 min** (39.6 / 43.9 W); after it is fully melted the steady outside skin is **65–101 °C**. The pod back face is 32–34 °C at 2.7 W of coils and **45–51 °C at 7.7 W**. Craig's cap is **41 °C** on the skin outside surface.
+
+**Sensor locations.**
+- **Torso:** one temperature sensor bonded to the **inner face of the torso skin** (the side facing the electronics and the PCM brick), at the centre of the back panel, away from a snap seam. The inner face is at or above the outside-surface temperature (the heat flows outward), so a limit on the inner reading is conservative for the outside.
+- **Pod:** one temperature sensor bonded to the **inner face of the skin on the pod's back face**, at its centre (the face that can shed only 4.7–6.2 W at 41 °C).
+- The sensor type and its accuracy are TBD (fabricator); take the accuracy into account by keeping the trip 2 °C under the cap.
+
+**Thresholds.**
+| Level | Reading on either sensor | Action |
+| :--- | :--- | :--- |
+| Warn | **38 °C** | log and indicate; block the start of a new session |
+| Trip | **39 °C**, or **30 min** of powered session, whichever comes first | shed the non-essential heat loads and start the controlled lowering to 135° (the over-temperature lowering, lifted window included); no restart until both sensors are below 36 °C |
+| Sensor fault | open or short | treat as a trip |
+
+**Why these figures (estimate).** 39 °C is 2 °C under the 41 °C cap, and the inner face reads at least as warm as the outside, so the trip comes before the outside reaches the cap. The 30 min limit sits below the shortest PCM hold (38 min): at constant heat a 30 min session uses at most 30 ÷ 38.5 = **78 %** of the brick's latent heat, so the brick is still melting and the skin is near 33.5 °C. The pod is different: at 7.7 W its back face is 45–51 °C and does not wait for the PCM, so the **pod sensor, not the timer, is what protects the pod**; a coil economiser or PWM drive is the fix for the pod (thermal and fabricator jobs). The session timer counts from power-up.
+
+**Firmware.** FR-1 and FR-2 in section 13; the code belongs to the firmware job.
 
 ## 7. Falls, tip-over, lifting and gantry or harness use (H9, H10, H11)
 
@@ -200,7 +220,7 @@ Time zero is the moment the kill switch contact starts to open (or, for the serv
 
 ### 9.3 Failure modes of the kill switch itself (H13 neighbours)
 
-- **Single contactor.** The GV200 is the only main contactor; if its contacts weld the switch does nothing to the pack side. The GV200MAB-1 has an auxiliary contact (SPST-NO) `[doc]`: Jade's call, use it as a contact-state feedback to the firmware and the BMS (no new part), so a welded main contactor is detected at the next open; the fuse and the service disconnect are the independent means. **Needs Craig's OK if a second series contactor is wanted** (cost, volume and the pod envelope).
+- **Two series main contactors (second series contactor added; Jade's call for Craig's review, conservative option, resolved by the parent relay of 1:21 AM PT).** The GV200 alone can weld, and then the switch does nothing to the pack side. A **second normally-open DC contactor of the same rating class** (continuous and DC break at least 125 A, as `docs/SYSTEMS_SPEC.md` section 8 asks of the GV200) is added **in series with the GV200 on the battery main feed, on the pack side of the reserve-bank tap**, so opening either one disconnects the pack while the reserve bank still feeds the legs for the lowering. Both coils are held through the same kill-switch loop, the full-cut chain and the service disconnect, so no firmware is in the path, and each contactor's auxiliary contact reports its state to the firmware and the BMS. The part, its volume in the pod and its DC break rating are for the fabricator (section 12). Until the second contactor is fitted, the auxiliary-contact detection of a weld plus the fuse and the service disconnect are the only means (the earlier position).
 - **Switch rating.** The kill switch carries the coil current (3.6 A pick-up at 25.2 V for the GV200 coil `[doc]` `docs/POWER_6S.md` section 5); its DC rating is TBD (B24 checks it).
 - **Reachability.** Fit it where an operator at the clear-zone edge can reach it without reaching over the robot; a second, tethered switch for the gantry sessions is the fabricator's choice.
 - **Reset.** One-way until manually reset; the firmware cannot re-enable it (`docs/SYSTEMS_SPEC.md` section 8).
@@ -213,11 +233,12 @@ Time zero is the moment the kill switch contact starts to open (or, for the serv
 | H2 | B2 (spring rate and preload), B7 (knee pin), B29 (release and re-arm) |
 | H3 | B19, B20, B21, B23 |
 | H4, H5, H6, H7 | B24 (BMS, contactor, pack, E-stop switch), B31 (BMS trip), B27 (current limit), B30 (bank discharge) |
-| H8, H17 | B37 (skin surface), B32 (knee thermal), B9 |
+| H8, H17 | B37 (skin surface), B32 (knee thermal), B9, **B40** (torso and pod cut-off) |
 | H9, H11, F1–F6 | B28 (lowering), B30 (kill switch), B32 (CAN and thermal), **B39** (full-robot E-stop), G1 (harness check) |
 | H10 | B9 (weigh-in), G1 |
 | H12 | B32, B28, B36, B27, B39 |
 | E1–E7 | **B39** |
+| Second series contactor (9.3) | **B40** (c) |
 
 ## 11. Safe first power-up
 
@@ -247,25 +268,33 @@ Follow the gates of `docs/BUILDERS_GUIDE.md` section 7 in order (gate 0 inspecti
 
 - The gantry or harness rig rated for at least 2 kN with 25 mm of slack, and the torso and pelvis hard points it hangs from.
 - A second tethered kill switch for gantry sessions, and the switch's DC rating at 25.2 V.
-- The reserve bank's bank-side fuse (rated above the 11–13 A lowering current and below a load-side short; value TBD), the discharge resistors, the bleeder switch and the indicator (`docs/GAIT_GAP_PROPOSAL.md` 14.4).
-- A cord, ferrule and crimp rated for at least 2× the 135° latched tension (section 6.3): S 236, HD-S 156, M 218, HD-M 534, L 702, HD 694 N.
+- The reserve bank's bank-feed fuse **F_BANK, 30 A on 6 AWG** (Littelfuse 297 MINI 30 A: 26 / 24 / 22 / 20 A allowed at 20 / 40 / 60 / 80 °C, against the 18.5 A worst lifted-window current; `docs/DECISIONS.md`, about 1:15 AM PT entry; the fuse PCB and reserve-bank job resized it so it cannot open during a lowering). This is the bank short-circuit protection; the discharge resistors, the bleeder switch and the indicator stay (`docs/GAIT_GAP_PROPOSAL.md` 14.4).
+- A **second main contactor in series with the GV200** (section 9.3): same rating class, continuous and DC break at least 125 A, its DC break rating at 17–25 V, its mass and its volume in the rear pod to be found.
+- A cord, ferrule and crimp rated for at least 2× the 135° latched tension (section 6.3): **S 182, HD-S 151, M 222, HD-M 551, L 719, HD 708 N**.
 - A cord and drum cover at the knee; covers for the pod bus bars and the contactor terminals.
 - The prospective short-circuit current of the packs and the GV200's DC break rating at about 17–25 V and 125 A (questions already on the fabricator list in `docs/POWER_DIST_FIT_OPTIONS.md`).
 - Cell storage and charge data from the P50B datasheet; carrier rules for the 108 and 216 Wh packs; a charging container.
 - Safety data sheets for the resin, Dragon Skin, PureTemp 37 and any adhesive.
 - The scope, switch and rail probes for B39.
+- Two temperature sensors for the torso and pod cut-off (section 6.6): one on the inner face of the torso skin, one on the pod back face.
 
 ## 13. Open items and Craig's list
 
 **Jade's calls for Craig's review (made, easy):** the severity × likelihood scale and the acceptance rule (section 3); the CoM height of 0.6 H for fall energy (section 7); the 1 m clear zone and the 15 kg one-person limit; the harness rating of 2 kN and 25 mm slack; the E-stop requirement E1–E7 with 25 ms, 50 ms, 10 ms, 50 ms and the per-size profile + 0.55 s (section 9), replacing the two 0.1 s figures of B30; using the GV200 auxiliary contact to detect a welded contact; the cord rating for the 135° latched load; "run CAN-loss tests on the gantry only"; the fault-threshold rule of section 6.5 (3 °C under the driver limit, kept); the "do not lift an unpowered robot out of the seated crouch" rule.
 
-**Needs Craig's OK (hard calls, conservative option taken, design only):**
-1. **Bank short-circuit protection.** A short downstream of the reserve diode is fed by the bank (Jade review row 23). Conservative option taken: keep the bank connected and rely on a bank-side fuse (TBD). Craig's call: approve the fuse requirement, or accept a different protection.
-2. **Second series contactor.** The GV200 alone can weld. Conservative option taken: detect it with the auxiliary contact and rely on the fuse and service disconnect. Craig's call: add a second contactor (volume, mass and cost in the pod) or accept.
-3. **Torso and pod temperature against the 41 °C cap.** The torso passes the cap after the PCM brick is saturated (65–101 °C steady, 38–48 min), and the pod's back face is 45–51 °C with 7.7 W of coils. Conservative option taken: 30 min session limit and a torso temperature cut-off (H17). `docs/SKIN_SURFACE_MODEL.md` already asks Craig whether the cap covers the whole skin; the pod item follows.
-3a. **Pod back-face temperature (detail).** `docs/SKIN_SURFACE_MODEL.md` puts the pod's back face at 45–51 °C with 7.7 W of coils against Craig's 41 °C cap. Conservative option taken: treat it as failing the cap until a lower-power coil or economiser is shown to give the 2.7 W case. Craig's call: a pod redesign, or an exception for the back face.
-4. **One-knee CAN loss.** Craig decided that only the faulted knee reacts. The risk (robot lists 61–172 mm to the lowered side) stays unless the caller freezes the healthy knee. Conservative option taken: a gantry for every such test; the firmware change belongs to the firmware job. Craig's call: keep as decided, or freeze the healthy knee at its present angle.
+**Resolved by the parent relay of 1:21 AM PT (all logged as Jade's call for Craig's review, conservative option):**
+1. **Bank short-circuit protection: resolved.** The fuse board job resized the bank-feed fuse F_BANK to 30 A on 6 AWG so it cannot open during a lowering (`docs/DECISIONS.md`, about 1:15 AM PT entry). Section 12.
+2. **Second series contactor: added.** Section 9.3; the part is in section 12.
+3. **Torso and pod temperature: the 30 min session limit plus a torso temperature cut-off.** Section 6.6 gives the sensor locations and the thresholds against the 41 °C cap, as a requirement for the firmware job.
+3a. **Pod back face at 7.7 W (45–51 °C):** covered by the pod sensor of section 6.6; a coil economiser or PWM stays a fabricator and thermal-job item.
+4. **One-knee CAN loss: Craig's decided behaviour kept** (only the silent knee lowers, 12:23 AM PT). The healthy knee is not frozen. Tests on a gantry only (F4).
 
-**Stale or conflicting text for the file owners (not changed here):** `docs/BUILDERS_GUIDE.md` section 7 gate 1 step 3 says no figure exists (see section 9.2) and its 14.8 V, 12 V lamp and 4S wording is out of date for 6S; B30's two 0.1 s figures; `docs/KNEE_THERMAL.md` still says the firmware's 95 °C fault (the thermal job, per the 12:42 AM PT entry); the JOINT_STOPS run-away range in the hand-off message ("0.9–1.9 kN") covers S and M only.
+**Firmware requirements (for the firmware job, which owns the code; not implemented here):**
+- **FR-1 Torso and pod temperature cut-off.** Read the torso skin sensor and the pod back-face sensor. At **38 °C** on either: warn (log and indicate) and block the start of a new session. At **39 °C** on either, or at **30 min** of powered session, whichever comes first: shed the non-essential heat loads and start the controlled lowering to 135° (the same lowering as the over-temperature fault, lifted window included); do not restart until both sensors read below 36 °C. Sensor fault (open or short): treat as over the threshold. Values in section 6.6.
+- **FR-2 Session timer.** Count powered time from the pack or the bench supply coming up; reset only when both skin sensors read below 36 °C after a cool-down.
+- **FR-3 Second contactor state.** Read the auxiliary contacts of both main contactors and report a welded contact (commanded open, contact closed) to the log; no firmware action opens a contactor in the kill path.
+- **FR-4 One-knee CAN loss.** Unchanged: only the silent knee lowers; keep the caller from commanding a gait while either knee lowers.
+
+**Stale text fixed by this file's 1:21 AM PT follow-up (parent relay):** `docs/BUILDERS_GUIDE.md` section 7 gate 1 steps 1 and 3 and its 4S wording (now 6S), and B30's two 0.1 s figures (now 50 ms, matching E2 and E6). **Still stale for its owner:** `docs/KNEE_THERMAL.md` still says the firmware's 95 °C fault (the thermal job, per the 12:42 AM PT entry); the JOINT_STOPS run-away range in the hand-off message ("0.9–1.9 kN") covers S and M only.
 
 **Open (TBD):** the CoM height; the cell and BMS temperature limits; the packs' short-circuit current; the GV200's DC break rating at pack voltage; the reserve bank's chemistry and part; the joint soft-limit table in firmware; the knee run-away loads and the HD-S and HD-M run-away loads; all bench results (every row of B39 is blank).
