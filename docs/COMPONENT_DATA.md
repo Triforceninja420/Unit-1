@@ -66,7 +66,7 @@ Derived (arithmetic on the rows above; ESTIMATES of a sum, not measurements):
 - **C018 x 4:** idle 0.120 A, all moving no load 0.720 A at 12 V.
 - **STS3250 x 4 (the actual ankles):** idle 0.096 A, all moving no load 1.120 A at 12 V. The stall of 4.2 A each is unchanged in `docs/SYSTEMS_SPEC.md`.
 - **12 V class servo standby, current design:** 6 x 100 + 2 x 40 + 4 x 40 mA (Dynamixel) + 4 x 24 mA (STS3250) = **0.936 A**. The Dynamixel no-load running current stays TBD, so the all-moving no-load row for the 12 V rail cannot be closed.
-- The `docs/SCALE.md` cells "C018 idle TBD" and "C018 TBD" in the idle / all-moving rows are now answered here; that file is not edited by this job (not owned), so the owner of the rail table should link this section.
+- The `docs/SCALE.md` cells "C018 idle TBD" and "C018 TBD" in the idle / all-moving rows are now answered here; those two cells were updated on 2026-12-10 (about 1:47 AM PT) to 0.120 A and 0.720 A with a pointer to this section.
 
 ## 4. Skin material data (item 133; `docs/SYSTEMS_SPEC.md` section 13)
 
@@ -159,7 +159,7 @@ Jaw = resin plate (at S: lever 34.6 mm, width 30.9 mm, thickness 4.0 mm; thickne
 | L | 17.1 | 44.9 | 0.0383 | 0.0190 | 0.837 / 2.512 | 1.142 | 2.57 kg.cm = 171 % | 57 % |
 | HD | 22.7 | 44.9 | 0.0510 | 0.0252 | 0.837 / 2.512 | 1.142 | 2.59 kg.cm = 173 % | 58 % |
 
-The jaw's own mass is negligible (about 0.025 kg.cm of gravity and 0.011 kg.cm of inertia at M). **The skin across the mouth is what loads the servo**: a 30 % stretch of a full-width Dragon Skin 10 strip is 1.97 kg.cm at M, 131 % of the 1.5 kg.cm rated torque, and an Ecoflex 00-30 lip patch roughly halves it. The mouth skin pattern (a relief slit, a softer lip patch, or a free span) is a design choice for the skin job, not fixed here.
+The jaw's own mass is negligible (about 0.025 kg.cm of gravity and 0.011 kg.cm of inertia at M). **The skin across the mouth is what loads the servo**: a 30 % stretch of a full-width Dragon Skin 10 strip is 1.97 kg.cm at M, 131 % of the 1.5 kg.cm rated torque, and an Ecoflex 00-30 lip patch roughly halves it. Craig decided on 2026-12-10 at 1:43 AM PT that the skin crosses the mouth with a softer Ecoflex 00-30 lip patch; the re-sized jaw load, with the strain tied to the jaw travel, is in the lip-patch subsection below.
 
 #### Neck-tilt load (STS3215, 6 V; ESTIMATES)
 
@@ -188,7 +188,86 @@ The eye diameter is TBD (SYSTEMS_SPEC section 4). Hollow resin hemisphere, 1.2 m
 
 The eye load is friction- and backlash-limited, not inertia-limited: the gravity and inertia terms are more than a thousand times below the rated torque. The real eye load (cable drag, horn and linkage friction, skin eyelid, if any) is TBD (bench).
 
+#### Ecoflex 00-30 lip patch (Craig's decision, 2026-12-10 1:43 AM PT): extent, jaw load and speed (ESTIMATES)
+
+Model: the patch is a band of Ecoflex 00-30 across the mouth, of width W (the jaw width, 80 % of the head width) and thickness 3 mm (the body skin, flush). Its **free span** H_p is the vertical length of patch between the two bonded edges (upper lip line to lower lip line). When the jaw opens by the travel d, the patch stretches by d, so its strain is d / H_p. H_p is set so that the strain is **20 %** at the largest normal speech gape (18 mm human, scaled by H / 1750 mm) (Jade's call; the skin fatigue life is TBD, so a low design strain is the conservative side). The bonded scarf overlaps (10 mm at the top and the bottom, Jade's call) are added to give the overall vertical extent. The jaw's own lever, mass and inertia are as in the jaw table above.
+
+| Size | Jaw travel at 18 mm human gape (mm) | at 10.8 mm mean (mm) | Free span H_p (mm) | Overall extent with scarves (mm) | Overall / head height | Patch width W (mm) | Thickness (mm) | Strain at the mean gape |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S | 4.62 | 2.77 | **23.1** | 43.1 | 76 % | 30.9 | 3 | 12 % |
+| HD-S | 4.97 | 2.98 | **24.8** | 44.8 | 71 % | 33.2 | 3 | 12 % |
+| M | 5.31 | 3.18 | **26.5** | 46.5 | 68 % | 35.5 | 3 | 12 % |
+| HD-M | 5.66 | 3.39 | **28.3** | 48.3 | 64 % | 37.8 | 3 | 12 % |
+| L | 6.01 | 3.60 | **30.0** | 50.0 | 62 % | 40.2 | 3 | 12 % |
+| HD | 6.01 | 3.60 | **30.0** | 50.0 | 62 % | 40.2 | 3 | 12 % |
+
+Jaw load and speed with the patch, at the largest speech gape (7.7 deg pp) and 7.84 syl/s. **Before** = the earlier bound, a full-width Dragon Skin 10 strip at 30 % strain. The loaded speed is an ESTIMATE from a straight line between the no-load speed (667 deg/s) and stall (torque = stall torque, speed 0); no torque-speed curve is published, so the real loaded speed is TBD (bench).
+
+| Size | Skin torque, patch (kg.cm) | Jaw total, patch (kg.cm) | vs rated 1.5 kg.cm | vs stall 4.5 kg.cm | Before: total, DS10 strip (kg.cm) | Before vs rated | Loaded speed, patch (deg/s) | Needed at 7.84 syl/s, 7.7 deg pp (deg/s) | Needed / loaded |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S | 0.450 | **0.471** | 31 % | 10 % | 1.507 | 100 % | 597 | 189 | 32 % |
+| HD-S | 0.521 | **0.548** | 37 % | 12 % | 1.745 | 116 % | 586 | 189 | 32 % |
+| M | 0.596 | **0.631** | 42 % | 14 % | 2.001 | 133 % | 573 | 189 | 33 % |
+| HD-M | 0.676 | **0.721** | 48 % | 16 % | 2.276 | 152 % | 560 | 189 | 34 % |
+| L | 0.761 | **0.819** | 55 % | 18 % | 2.570 | 171 % | 545 | 189 | 35 % |
+| HD | 0.761 | **0.838** | 56 % | 19 % | 2.589 | 173 % | 543 | 189 | 35 % |
+
+Bond and transition load (the force in the patch at the design strain, carried by the scarf overlaps; 180 deg peel energy release rate G = 2 F / W, an ESTIMATE of the peel demand, not a measured bond strength):
+
+| Size | Patch stress at 20 % (MPa) | Force in the patch (N) | Scarf shear stress (MPa) | 180 deg peel demand (N/mm) |
+| :--- | ---: | ---: | ---: | ---: |
+| S | 0.0138 | 1.28 | 0.0041 | 0.083 |
+| HD-S | 0.0138 | 1.37 | 0.0041 | 0.083 |
+| M | 0.0138 | 1.47 | 0.0041 | 0.083 |
+| HD-M | 0.0138 | 1.57 | 0.0041 | 0.083 |
+| L | 0.0138 | 1.66 | 0.0041 | 0.083 |
+| HD | 0.0138 | 1.66 | 0.0041 | 0.083 |
+
 <!-- component_data.py END -->
+
+## 8. Ecoflex 00-30 lip patch: Craig's decision of 2026-12-10, 1:43 AM PT
+
+**Decision (Craig's):** the skin crosses the mouth with a softer Ecoflex 00-30 lip patch. Applied here and in `docs/SYSTEMS_SPEC.md` section 13. All sizes below are **ESTIMATES** from the scaled head box and the jaw model of section 5; there is no head CAD. The generated tables are at the end of the generated block in section 5.
+
+### 8.1 Patch extent and thickness (tied to the jaw travel)
+
+- **Jaw travel** is the scaled human speech gape: 18 mm human at the largest normal speech opening and 10.8 mm at the mean (de Carvalho 2016, P2), scaled by H / 1,750 mm. That gives **4.62 mm (S) to 6.01 mm (L, HD)** at 18 mm, and 2.77 to 3.60 mm at the mean. The jaw angle is 7.7 deg peak-to-peak at the 18 mm gape (4.6 deg at the mean).
+- **Free span H_p** (the patch length between its two bonded edges, upper lip line to lower lip line) is set so the patch strain d / H_p is **20 %** at the 18 mm gape: **H_p = 23.1 mm (S), 24.8 (HD-S), 26.5 (M), 28.3 (HD-M), 30.0 (L and HD)**. At the mean gape the strain is 12 %. 20 % is a Jade's call for Craig's review: the skin fatigue life is TBD (section 4.2), so a low design strain is the conservative side; a shorter patch raises the strain and the jaw torque in proportion (at 30 % strain the span would be two thirds as long and the torque 1.5 times as large).
+- **Thickness 3 mm**, the body-skin thickness of `docs/SYSTEMS_SPEC.md` section 13, so the patch is flush with the face and has no step (Jade's call for Craig's review). A 2 mm patch would cut the jaw torque by a third but leaves a 1 mm step at the seam.
+- **Width** = the jaw width, 0.8 x head width: 30.9 mm (S) to 40.2 mm (L, HD). The side edges get the same scarf as the top and bottom edges.
+- **Overall vertical extent** including a 10 mm scarf at the top and the bottom: **43.1 mm (S) to 50.0 mm (L, HD)**, 62-76 % of the head box height. This is a large patch on a small face and may reach the nose or the chin; the fit is a head-CAD check (TBD).
+
+### 8.2 Bond and transition to the Dragon Skin 10 face
+
+- **Joint:** a **scarf** (a tapered overlap) through the 3 mm thickness over 10 mm, at the top, bottom and both sides, so the interface is a long overlap loaded mostly in shear and the thin tip of the scarf is the peel start. A butt joint is not used (Jade's call for Craig's review).
+- **Bond method, from Smooth-On's support article (S4):** "Fresh platinum silicone bonds to freshly cured platinum silicone if the surface is clean"; "Bonding cured silicone to silicone ... use Sil-Poxy, a silicone adhesive. Ordinary glues and epoxies will not reliably hold cured silicone." Both Ecoflex and Dragon Skin are platinum-cure silicones (S1, S2). Preferred: cast the patch against the freshly cured Dragon Skin 10 face (or cast the face against the cured patch). If both are already cured, bond with Sil-Poxy. No bond-strength number is given by Smooth-On for either route: **TBD, bench B41**.
+- **Load on the bond (ESTIMATE):** at the 20 % design strain the patch stress is 0.0138 MPa and the force in the patch is **1.28 N (S) to 1.66 N (L, HD)**. Spread over a 10 mm scarf the shear stress is 0.0041 MPa (0.6 psi); the 180 deg peel demand G = 2 F / W is 0.083 N/mm. These are small next to the 34 psi (unprimed) lap shear of a different silicone on steel (P6), but that is a different joint, so it is not a bond rating.
+
+### 8.3 Re-sized jaw load and speed with the patch
+
+At the largest speech gape (7.7 deg pp) and 7.84 syl/s (the generated table in section 5):
+
+| Size | Jaw total with the patch (kg.cm) | vs rated 1.5 kg.cm | Before (full-width Dragon Skin 10 strip, 30 % strain) vs rated |
+| :--- | ---: | ---: | ---: |
+| S | 0.471 | 31 % | 100 % |
+| HD-S | 0.548 | 37 % | 116 % |
+| M | 0.631 | 42 % | 133 % |
+| HD-M | 0.721 | 48 % | 152 % |
+| L | 0.819 | 55 % | 171 % |
+| HD | 0.838 | 56 % | 173 % |
+
+- The patch brings the jaw **under the 1.5 kg.cm rated torque at every size** (31-56 %), where the earlier Dragon Skin 10 bound was 100-173 % of rated. It is 10-19 % of the 4.5 kg.cm stall.
+- **Speed:** the required peak speed is unchanged (the jaw angle and the syllable rate do not change): 189 deg/s at 7.84 syl/s and 7.7 deg pp, 113 deg/s at the mean gape. With a straight-line torque-speed ESTIMATE (no-load speed to stall) the loaded speed is **597 deg/s (S) to 543 deg/s (HD)**, so the need is 32-35 % of the loaded speed (it was 43-67 % with the Dragon Skin 10 strip). No torque-speed curve is published; the real loaded speed is TBD (bench). **Speed is not the limit.**
+- The patch is softer, so the jaw's closing is helped less by any skin spring-back; the model has no skin spring-back term in either direction, so this is not counted.
+
+### 8.4 Bench test for patch cycling and bond peel
+
+Procedure **B41** in `docs/BENCH_PROCEDURES.md` (appended). In short: (a) cycle a cast patch coupon, and a coupon with the scarf joint, between 0 and the design strain (20 %) at 7.84 Hz for a set number of cycles, and look for cracks, whitening, softening and bond-edge lifting; (b) 180 deg peel of the scarf joint, Dragon Skin 10 to Ecoflex 00-30, for the two bond routes (fresh-on-fresh and Sil-Poxy). Pass values are proposals until a fatigue or peel figure is published.
+
+### 8.5 For the fabricator
+
+- Ecoflex 00-30 for the patch: about 2-4 g per robot (the patch is 3 mm thick over the extent above), inside the skin kit's waste allowance; no separate purchase is needed unless the skin kit runs short. Sil-Poxy, if the cured-to-cured route is used: TBD part quantity and price (not priced).
+- Make the coupons for B41 from the same batches and cure schedule as the skin; record the bond route.
 
 ## 6. Open items that stay TBD
 
@@ -203,7 +282,7 @@ The eye load is friction- and backlash-limited, not inertia-limited: the gravity
 | Head mass, CoM, jaw and eye geometry | the head is not drawn | head CAD |
 | Eye diameter, LED, lens | unchanged (SYSTEMS_SPEC section 4) | head CAD |
 | Jaw update rate and SBC-to-jaw latency | no spec | firmware and bench |
-| Mouth skin pattern (relief slit, Ecoflex 00-30 lip patch or free span) | a design choice; the skin stretch drives the jaw load (section 5) | skin job |
+| Mouth skin pattern | **decided by Craig, 2026-12-10 1:43 AM PT: a softer Ecoflex 00-30 lip patch** (section 5, lip-patch subsection). Patch cycle life and bond peel strength stay TBD | bench B41 |
 
 ## 7. Jade's calls for Craig's review, needs Craig, for the fabricator
 
@@ -212,6 +291,6 @@ The eye load is friction- and backlash-limited, not inertia-limited: the gravity
 2. Skin discs are primed, keyed and embedded, not surface-bonded (section 4.3).
 3. Model the jaw load with the skin stretch included, since the skin, not the jaw's mass, loads the servo (section 5).
 
-**Needs Craig (a design choice):** how the skin should cross the mouth. Options: a relief slit at the lips, a softer Ecoflex 00-30 lip patch (the interlayer option already in `docs/SYSTEMS_SPEC.md` section 13), or a long free span. Conservative option taken until he answers: size the jaw with a full-width stretched strip (section 5) and change nothing in the skin spec.
+**Needs Craig:** nothing on the mouth skin. The choice (relief slit, softer Ecoflex 00-30 lip patch, or free span) was **decided by Craig on 2026-12-10 at 1:43 AM PT: the skin crosses the mouth with a softer Ecoflex 00-30 lip patch** (section 5, lip-patch subsection, and section 8).
 
 **For the fabricator:** bench the STS3032 loaded speed on a jaw dummy; read the servo temperature and fault registers; run the skin cycle test and the disc pull test of section 6; ask the skin material supplier for a Dragon Skin 10 thermal conductivity if a datasheet exists (not contacted by this job).

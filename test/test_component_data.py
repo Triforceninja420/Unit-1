@@ -68,3 +68,38 @@ def test_neck_and_eye_margins():
 def test_pointer_in_systems_spec_and_readme_row():
     assert "docs/COMPONENT_DATA.md" in read("docs/SYSTEMS_SPEC.md")
     assert "docs/COMPONENT_DATA.md" in read("README.md")
+
+
+def test_lip_patch_extent_is_tied_to_the_jaw_travel():
+    for n in C.ORDER:
+        p = C.patch(n)
+        assert abs(p["g18"] / p["hp"] - 0.20) < 1e-9, n                          # design strain 20 % at the 18 mm gape
+        assert abs(p["eps_mean"] - 0.12) < 1e-9, n
+        assert abs(p["g18"] - C.GAPE_HI_MM * C.H_MM[n] / 1750.0) < 1e-9
+        assert abs(p["overall"] - (p["hp"] + 20.0)) < 1e-9
+    assert abs(C.patch("S")["hp"] - 23.1) < 0.05 and abs(C.patch("HD")["hp"] - 30.0) < 0.05
+
+
+def test_lip_patch_jaw_load_is_under_rated_and_speed_is_not_the_limit():
+    for n in C.ORDER:
+        q = C.patch_jaw(n)
+        assert C.kgcm(q["total"]) < C.STS3032["rated_kgcm_6v"], n                # 31-56 % of rated
+        ds = C.jaw_torques(n, C.jaw_angle_pp_deg(C.GAPE_HI_MM), 7.84, 0.3, "Dragon Skin 10")
+        assert q["total"] < 0.35 * ds["total"], n                                # well below the earlier Dragon Skin 10 bound
+        need = math.pi * 7.84 * C.jaw_angle_pp_deg(C.GAPE_HI_MM)
+        assert need / C.droop_speed(q["total"]) < 0.40, n
+        assert q["bond_shear"] < 0.01 and 1.0 < q["force"] < 2.0
+
+
+def test_craig_lip_patch_decision_is_recorded():
+    for rel in ("docs/COMPONENT_DATA.md", "docs/SYSTEMS_SPEC.md", "docs/DECISIONS.md"):
+        t = read(rel)
+        assert "Ecoflex 00-30 lip patch" in t and "Craig" in t, rel
+    assert "Craig's decision" in read("docs/DECISIONS.md")
+    assert "### B41." in read("docs/BENCH_PROCEDURES.md")
+
+
+def test_scale_c018_cells_are_filled():
+    t = read("docs/SCALE.md")
+    assert "C018 idle TBD" not in t and "C018 TBD" not in t
+    assert "C018 idle 0.120 A" in t and "C018 0.720 A" in t

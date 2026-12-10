@@ -99,6 +99,46 @@ def jaw_torques(n, a_pp_deg, f_hz, eps=0.3, mat="Dragon Skin 10"):
     return dict(grav=grav, dyn=dyn, skin=skin, total=grav + dyn + skin, F=force)
 
 
+# ---- Ecoflex 00-30 lip patch (Craig's decision, 2026-12-10 1:43 AM PT): ESTIMATE model ----------------------------
+PATCH_T_MM = 3.0             # patch thickness = the 3 mm body skin (SYSTEMS_SPEC section 13): flush, no step (Jade's call)
+PATCH_EPS_DESIGN = 0.20      # design strain of the patch at the largest normal speech gape, 18 mm human (Jade's call; fatigue TBD)
+PATCH_SCARF_MM = 10.0        # scarf overlap of the patch into the Dragon Skin 10 face, top and bottom (Jade's call)
+PATCH_W_K = 1.0              # patch width = the jaw width W (0.8 x head width)
+
+
+def patch(n):
+    """Patch geometry: free span H_p = scaled largest speech gape / design strain; overall vertical extent adds a scarf top and bottom."""
+    j = jaw(n)
+    hs = H_MM[n] / HUMAN_H_MM
+    g18 = GAPE_HI_MM * hs
+    gm = GAPE_MEAN_MM * hs
+    hp = g18 / PATCH_EPS_DESIGN
+    wp = PATCH_W_K * j["W"]
+    head_h = HEAD[n]["box"][2]
+    return dict(L=j["L"], W=wp, g18=g18, gm=gm, hp=hp, scarf=PATCH_SCARF_MM, overall=hp + 2 * PATCH_SCARF_MM, head_h=head_h,
+                eps_mean=gm / hp, t=PATCH_T_MM)
+
+
+def patch_jaw(n, gape_human_mm=GAPE_HI_MM, f_hz=7.84):
+    """Jaw torque with the Ecoflex 00-30 patch across the mouth: the patch strain is the jaw travel / free span."""
+    p = patch(n)
+    eps = gape_human_mm * H_MM[n] / HUMAN_H_MM / p["hp"]
+    a_pp = jaw_angle_pp_deg(gape_human_mm)
+    t = jaw_torques(n, a_pp, f_hz, eps, "Ecoflex 00-30")
+    skin = t["skin"] * PATCH_T_MM / SKIN_T_MM
+    total = skin + t["grav"] + t["dyn"]
+    sig = MOD100_MPA["Ecoflex 00-30"] * eps                      # MPa, secant stress = 100 % modulus x strain (as in the jaw table)
+    force = sig * p["W"] * PATCH_T_MM                             # N
+    return dict(eps=eps, skin=skin, grav=t["grav"], dyn=t["dyn"], total=total, sig=sig, force=force,
+                bond_shear=force / (p["W"] * PATCH_SCARF_MM), peel_180=2 * force / p["W"])
+
+
+def droop_speed(torque_nm):
+    """ESTIMATE: linear torque-speed line from no-load speed (0 torque) to stall (0 speed). No curve is published."""
+    w_nl = 60.0 / STS3032["t60_s_6v"]
+    return w_nl * max(0.0, 1.0 - kgcm(torque_nm) / STS3032["stall_kgcm_6v"])
+
+
 def head_loads(n, case=1):
     d, w, h = HEAD[n]["box"]
     m = HEAD[n]["m"][case] / 1000.0
@@ -199,7 +239,7 @@ def block():
              kgcm(b["total"]), 100 * kgcm(b["total"]) / STS3032["rated_kgcm_6v"], 100 * kgcm(b["total"]) / STS3032["stall_kgcm_6v"]))
     w("")
     w("The jaw's own mass is negligible (about %.3f kg.cm of gravity and %.3f kg.cm of inertia at M). **The skin across the mouth is what loads the servo**: a 30 %% stretch of a "
-      "full-width Dragon Skin 10 strip is %.2f kg.cm at M, %.0f %% of the 1.5 kg.cm rated torque, and an Ecoflex 00-30 lip patch roughly halves it. The mouth skin pattern (a relief slit, a softer lip patch, or a free span) is a design choice for the skin job, not fixed here.\n"
+      "full-width Dragon Skin 10 strip is %.2f kg.cm at M, %.0f %% of the 1.5 kg.cm rated torque, and an Ecoflex 00-30 lip patch roughly halves it. Craig decided on 2026-12-10 at 1:43 AM PT that the skin crosses the mouth with a softer Ecoflex 00-30 lip patch; the re-sized jaw load, with the strain tied to the jaw travel, is in the lip-patch subsection below.\n"
       % (kgcm(jaw_torques("M", amps[1], 7.84)["grav"]), kgcm(jaw_torques("M", amps[1], 7.84)["dyn"]),
          kgcm(jaw_torques("M", amps[1], 7.84, 0.3)["skin"]), 100 * kgcm(jaw_torques("M", amps[1], 7.84, 0.3)["skin"]) / STS3032["rated_kgcm_6v"]))
 
@@ -229,6 +269,40 @@ def block():
         w("| %.0f | %.2f | %.2f | %.5f | %.4f %% |" % (dm, e["m_g"], e["I"] * 1e9, kgcm(e["tau"]), 100 * kgcm(e["tau"]) / STS3032["rated_kgcm_6v"]))
     w("")
     w("The eye load is friction- and backlash-limited, not inertia-limited: the gravity and inertia terms are more than a thousand times below the rated torque. The real eye load (cable drag, horn and linkage friction, skin eyelid, if any) is TBD (bench).\n")
+    w("#### Ecoflex 00-30 lip patch (Craig's decision, 2026-12-10 1:43 AM PT): extent, jaw load and speed (ESTIMATES)\n")
+    w("Model: the patch is a band of Ecoflex 00-30 across the mouth, of width W (the jaw width, %.0f %% of the head width) and thickness %.0f mm (the body skin, flush). Its **free span** H_p is the "
+      "vertical length of patch between the two bonded edges (upper lip line to lower lip line). When the jaw opens by the travel d, the patch stretches by d, so its strain is d / H_p. H_p is set so that the "
+      "strain is **%.0f %%** at the largest normal speech gape (18 mm human, scaled by H / %.0f mm) (Jade's call; the skin fatigue life is TBD, so a low design strain is the conservative side). The bonded scarf overlaps "
+      "(%0.f mm at the top and the bottom, Jade's call) are added to give the overall vertical extent. The jaw's own lever, mass and inertia are as in the jaw table above.\n"
+      % (100 * JAW_W_K, PATCH_T_MM, 100 * PATCH_EPS_DESIGN, HUMAN_H_MM, PATCH_SCARF_MM))
+    w("| Size | Jaw travel at 18 mm human gape (mm) | at 10.8 mm mean (mm) | Free span H_p (mm) | Overall extent with scarves (mm) | Overall / head height | Patch width W (mm) | Thickness (mm) | Strain at the mean gape |")
+    w("| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for n in ORDER:
+        p = patch(n)
+        w("| %s | %.2f | %.2f | **%.1f** | %.1f | %.0f %% | %.1f | %.0f | %.0f %% |" % (n, p["g18"], p["gm"], p["hp"], p["overall"], 100 * p["overall"] / p["head_h"], p["W"], p["t"], 100 * p["eps_mean"]))
+    w("")
+    w_nl = 60.0 / STS3032["t60_s_6v"]
+    need18 = math.pi * 7.84 * jaw_angle_pp_deg(GAPE_HI_MM)
+    need_m = math.pi * 7.84 * jaw_angle_pp_deg(GAPE_MEAN_MM)
+    w("Jaw load and speed with the patch, at the largest speech gape (7.7 deg pp) and 7.84 syl/s. **Before** = the earlier bound, a full-width Dragon Skin 10 strip at 30 %% strain. The loaded speed is an "
+      "ESTIMATE from a straight line between the no-load speed (%.0f deg/s) and stall (torque = stall torque, speed 0); no torque-speed curve is published, so the real loaded speed is TBD (bench).\n" % w_nl)
+    w("| Size | Skin torque, patch (kg.cm) | Jaw total, patch (kg.cm) | vs rated 1.5 kg.cm | vs stall 4.5 kg.cm | Before: total, DS10 strip (kg.cm) | Before vs rated | Loaded speed, patch (deg/s) | Needed at 7.84 syl/s, 7.7 deg pp (deg/s) | Needed / loaded |")
+    w("| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for n in ORDER:
+        q = patch_jaw(n)
+        ds = jaw_torques(n, jaw_angle_pp_deg(GAPE_HI_MM), 7.84, 0.3, "Dragon Skin 10")
+        wl = droop_speed(q["total"])
+        w("| %s | %.3f | **%.3f** | %.0f %% | %.0f %% | %.3f | %.0f %% | %.0f | %.0f | %.0f %% |" % (
+            n, kgcm(q["skin"]), kgcm(q["total"]), 100 * kgcm(q["total"]) / STS3032["rated_kgcm_6v"], 100 * kgcm(q["total"]) / STS3032["stall_kgcm_6v"],
+            kgcm(ds["total"]), 100 * kgcm(ds["total"]) / STS3032["rated_kgcm_6v"], wl, need18, 100 * need18 / wl))
+    w("")
+    w("Bond and transition load (the force in the patch at the design strain, carried by the scarf overlaps; 180 deg peel energy release rate G = 2 F / W, an ESTIMATE of the peel demand, not a measured bond strength):\n")
+    w("| Size | Patch stress at 20 % (MPa) | Force in the patch (N) | Scarf shear stress (MPa) | 180 deg peel demand (N/mm) |")
+    w("| :--- | ---: | ---: | ---: | ---: |")
+    for n in ORDER:
+        q = patch_jaw(n)
+        w("| %s | %.4f | %.2f | %.4f | %.3f |" % (n, q["sig"], q["force"], q["bond_shear"], q["peel_180"]))
+    w("")
     w(END)
     return "\n".join(L) + "\n"
 
