@@ -174,7 +174,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 - Both rails are fused and downstream of the **hardware kill switch on the battery main feed**, which cuts all power independent of firmware and all three controller lines (Craig's spec item 8; meets `LOCKS.md` frozen item 5). Common ground. Fuse and wire sizes, from the sourced stall currents, are in `SYSTEMS_SPEC.md` section 11.
 - 12 V source: a buck converter from a 4S (or larger) pack; a 3S pack (12.6 V maximum) cannot hold 12 V (`SYSTEMS_SPEC.md` section 5).
 - The firmware sets no voltage (`config.h` has none). Earlier wrong figures, fixed: `README.md` / `pinout.md` 7.4–12 V and `DESIGN.md` 6–8.4 V.
-- **Flag:** `FRAME.md` (archived 160 cm coupon) has a locked "Bus | 6–8.4 V servo rail and/or 12 V" row. Not changed; coupon text.
+- **Flag:** `archive/FRAME.md` (archived 160 cm coupon) has a locked "Bus | 6–8.4 V servo rail and/or 12 V" row. Not changed; coupon text.
 
 ### Power impact (estimates from datasheet currents; upper-bound sums, not a duty cycle)
 
@@ -391,7 +391,7 @@ Phase 5 sim on all four variants: `SIM_RESULTS.md` section 7. Build steps, metal
 
 ## Archived envelope (docs only)
 
-`FRAME.md` still describes a 160–168 cm, 8–14 kg protocol-droid coupon.
+`archive/FRAME.md` still describes a 160–168 cm, 8–14 kg protocol-droid coupon.
 That is **not** what `firmware/` compiles.
 Do not mix those mass/height numbers into `config.h`.
 

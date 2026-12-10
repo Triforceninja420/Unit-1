@@ -9,9 +9,9 @@ This file stamps process. It does **not** change DittoBot geometry. It does **no
 | Stack | What it is | Where |
 | :--- | :--- | :--- |
 | DittoBot Phase 0 / 25 mm | Voxel latch coupons | `DittoBot/` |
-| Unit-1 Frame | Public exposed-frame endoskeleton biped. Hobby servos. Open-loop gait | `FRAME.md`, `BUILD.md` |
-| Unit-1 Voice | Optional local TTS | `CONSTITUTION.md`, `PHASE0.md` |
-| Optional shell | Later cover / adult hang. Does not walk | `OPTIONAL_SHELL.md` |
+| Unit-1 Frame | Public exposed-frame endoskeleton biped. Hobby servos. Open-loop gait | `archive/FRAME.md`, `archive/BUILD.md` |
+| Unit-1 Voice | Optional local TTS | `archive/CONSTITUTION.md`, `PHASE0.md` |
+| Optional shell | Later cover / adult hang. Does not walk | `archive/OPTIONAL_SHELL.md` |
 
 Do not paste DittoBot coil / EPM / 28.8 N / 40 N into a hip.
 Do not paste 32 kg soft-shell mass into the Frame torque box.
@@ -45,7 +45,7 @@ These apply to the 450–600 mm frame in `SCALE.md`. They do not change the froz
 ## Gates (8)
 
 1. No walk claim on a blank Frame table.
-2. No companion claim on this kit. That language lives only in `OPTIONAL_SHELL.md`.
+2. No companion claim on this kit. That language lives only in `archive/OPTIONAL_SHELL.md`.
 3. Childlike sculpt/voice is not a variant of either stack.
 4. Gait loop must not wait on a cloud API.
 5. Skills / voice packs cannot override E-stop.
