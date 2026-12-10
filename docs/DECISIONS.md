@@ -1902,3 +1902,27 @@ Craig approved closing the six leftovers at 3:45 AM PT with the conservative opt
 **Jade's calls for Craig's review:** the 48 mm-deep orientation of the L and HD pack (against rotating it 90 degrees and cutting the hip relief); keeping the TinyBMS slot at 9.3 mm; the 100 × 60 mm skin window; the module order in the assembly outline.
 
 **Needs Craig's OK:** nothing. **For the fabricator (never Craig):** the real pack and TinyBMS outlines, wire outside diameters, tie slots, the printed bay fit check.
+
+
+## 2026-12-10, 4:30 AM PT — Walking and balance controller (sim): Craig's per-size ankle decision applied, Basic results (Jade)
+
+Controller in `sim/mujoco/dcm_walk.py`, Basic tier and ankle pick in `sim/mujoco/dcm_basic.py`, write-up `docs/WALKING_CONTROLLER.md`. All numbers are sim ESTIMATES on the models built from main (longer forearms included). No spec, stop, mass or firmware was changed.
+
+**Craig's decision (2:36 AM PT): best ankle per size**, stock vs the 2.5:1 stage (η 1.0 primary, 0.95 sensitivity, the 2:39 AM CAD costs in the model: +374 g per ankle at the ankle axis, swing inertia ×1.59–2.06 about the knee); rule: more Basic moves passed, then better margins, then the lighter. Result:
+
+| Size | Stock | Geared η 1.0 | Stage envelope clearance at the stance width, mm | Pick | Rule |
+|---|---|---|---|---|---|
+| S | 3 of 5, walk 0.210 m/s | 3 of 5, walk 0.000 m/s | -21.4 | **stock** | stage envelopes overlap at the stance width (-21.4 mm) |
+| HD-S | 3 of 5, walk 0.216 m/s | 3 of 5, walk 0.000 m/s | -13.2 | **stock** | stage envelopes overlap at the stance width (-13.2 mm) |
+| M | 3 of 5, walk 0.238 m/s | 3 of 5, walk 0.225 m/s | -5.0 | **stock** | stage envelopes overlap at the stance width (-5.0 mm) |
+| HD-M | 3 of 5, walk 0.210 m/s | 3 of 5, walk 0.000 m/s | +3.2 | **stock** | margins (slow-walk speed) |
+| L | 3 of 5, walk 0.222 m/s | 3 of 5, walk 0.187 m/s | +11.6 | **stock** | margins (slow-walk speed) |
+| HD | 3 of 5, walk 0.049 m/s | 3 of 5, walk 0.131 m/s | +11.6 | **geared** | margins (slow-walk speed) |
+
+**Basic passes at no size**: 3 of 5 everywhere (quiet standing, 90° turn, arm swing pass; slow walk 0.13–0.24 m/s against 0.48–0.55; forward reach fails and is shown unreachable on the current geometry by a static bound, `sim/mujoco/reach_bound.json`). The 20° dorsiflexion stop is kept (no evidence a higher stop is needed). Intermediate and Challenging not run (gated on Basic).
+
+**Jade's calls for Craig's review:** the admittance-style stabiliser; per-size leg servo D gains; the two-step turn at the hip-yaw limit; arms horizontal in the reach; the tie-break "better margins" read first as slow-walk speed against the bar when both ankles fail the walk, then worst load / limit; a walk counts as fallen when the feet carry under 30 % of the weight for 0.1 s; the step-length dial (`StepLengthDial`, 2 cm per step rate limit) in place of two fixed modes, per Craig's 3:50 AM PT ask.
+
+**Needs Craig's OK (conservative option taken):** (1) the stage is excluded at S, HD-S and M because its envelopes overlap at the stance width (−21.4 / −13.2 / −5.0 mm); (2) the forward-reach bar against the geometry (accept the shortfall, redefine the test, or change the geometry); (3) the S knee assist at 1.5 N·m instead of 0.95 (the step-length dial held only with 1.5; not applied); (4) the turn passes on motion but the ankle RMS and peak are over the limits (section 1 of the doc), so it does not count on hardware yet.
+
+**For the fabricator (never Craig):** nothing new.
