@@ -308,21 +308,23 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | M | 11.93 | 14.17 | +13.03 | 9.53 to 11.44 |
 | L | 13.37 | 15.85 | +11.35 | 10.75 to 12.94 |
 | HD | 14.40 | 17.09 | +10.11 | 11.78 to 14.19 |
+| HD-S | 12.15 | 14.40 | +12.80 | new size, never published |
+| HD-M | 13.76 | 16.29 | +10.91 | new size, never published |
 
 **From the published figure to the final one (low to high, kg)**
 
-| Step | S | M | L | HD |
-| :--- | :--- | :--- | :--- | :--- |
-| Published section 12 (reproduced from its own stated deltas) | 8.54 to 10.20 | 9.52 to 11.43 | 10.75 to 12.93 | 11.78 to 14.18 |
-| 1. copper scaled by s (the publication subtracted an unscaled 818 g) | 8.54 to 10.20 | 9.40 to 11.27 | 10.67 to 12.62 | 11.70 to 13.86 |
-| 2. + hip blocks at 140.58 cm3 (+48.03 g) | 8.59 to 10.25 | 9.45 to 11.31 | 10.72 to 12.66 | 11.75 to 13.91 |
-| 3. bottom-up electrical hardware replaces the 300-600 g guess | 10.56 to 12.25 | 11.42 to 13.31 | 12.69 to 14.66 | 13.72 to 15.91 |
-| 4. selected pack (S, M Rapid 490 g; L, HD, HD-M Nexus 900 g; HD-S 6S1P 450 g, estimate) | 10.72 to 12.26 | 11.58 to 13.32 | 12.96 to 14.94 | 13.99 to 16.19 |
-| 5. Orin dev kit 175 g instead of the 28 g module (all but S) | 10.72 to 12.26 | 11.73 to 13.47 | 13.11 to 15.09 | 14.14 to 16.33 |
-| 6. + thumb opposition, 2 x STS3032 at 20 g (+40 g) | 10.76 to 12.30 | 11.77 to 13.51 | 13.15 to 15.13 | 14.18 to 16.37 |
-| 7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g  | 10.61 to 12.23 | 11.61 to 13.43 | 12.99 to 15.05 | 14.03 to 16.30 |
-| 8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates | 10.82 to 12.79 | 11.82 to 14.00 | 13.21 to 15.61 | 14.24 to 16.86 |
-| 9. 6S power system (AK45-10 knees; docs/POWER_6S.md): packs S and HD-S 6S1P 450 g, M 6S1P 450 g (needs Craig's OK), L, HD and HD-M Nexus 6S2P 900 g; knee feeds 10 AWG and two 15 A fuses = final (knee actuator mass not included: knee job) | 10.91 to 12.94 | 11.93 to 14.17 | 13.37 to 15.85 | 14.40 to 17.09 |
+| Step | S | M | L | HD | HD-S | HD-M |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Published section 12 (reproduced from its own stated deltas) | 8.54 to 10.20 | 9.52 to 11.43 | 10.75 to 12.93 | 11.78 to 14.18 | 9.68 to 11.58 | 10.95 to 13.17 |
+| 1. copper scaled by s (the publication subtracted an unscaled 818 g) | 8.54 to 10.20 | 9.40 to 11.27 | 10.67 to 12.62 | 11.70 to 13.86 | 9.92 to 11.65 | 11.07 to 13.07 |
+| 2. + hip blocks at 140.58 cm3 (+48.03 g) | 8.59 to 10.25 | 9.45 to 11.31 | 10.72 to 12.66 | 11.75 to 13.91 | 9.97 to 11.69 | 11.11 to 13.12 |
+| 3. bottom-up electrical hardware replaces the 300-600 g guess | 10.56 to 12.25 | 11.42 to 13.31 | 12.69 to 14.66 | 13.72 to 15.91 | 11.94 to 13.69 | 13.08 to 15.12 |
+| 4. selected pack (S, M Rapid 490 g; L, HD, HD-M Nexus 900 g; HD-S 6S1P 450 g, estimate) | 10.72 to 12.26 | 11.58 to 13.32 | 12.96 to 14.94 | 13.99 to 16.19 | 11.91 to 13.67 | 13.36 to 15.39 |
+| 5. Orin dev kit 175 g instead of the 28 g module (all but S) | 10.72 to 12.26 | 11.73 to 13.47 | 13.11 to 15.09 | 14.14 to 16.33 | 12.06 to 13.82 | 13.51 to 15.54 |
+| 6. + thumb opposition, 2 x STS3032 at 20 g (+40 g) | 10.76 to 12.30 | 11.77 to 13.51 | 13.15 to 15.13 | 14.18 to 16.37 | 12.10 to 13.86 | 13.55 to 15.58 |
+| 7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g  | 10.61 to 12.23 | 11.61 to 13.43 | 12.99 to 15.05 | 14.03 to 16.30 | 11.95 to 13.78 | 13.39 to 15.51 |
+| 8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates | 10.82 to 12.79 | 11.82 to 14.00 | 13.21 to 15.61 | 14.24 to 16.86 | 12.16 to 14.34 | 13.60 to 16.07 |
+| 9. 6S power system (AK45-10 knees; docs/POWER_6S.md): packs S and HD-S 6S1P 450 g, M 6S1P 450 g (needs Craig's OK), L, HD and HD-M Nexus 6S2P 900 g; knee feeds 10 AWG and two 15 A fuses = final (knee actuator mass not included: knee job) | 10.91 to 12.94 | 11.93 to 14.17 | 13.37 to 15.85 | 14.40 to 17.09 | 12.15 to 14.40 | 13.76 to 16.29 |
 
 **Electrical hardware, bottom-up (g, same at every size): 2200 to 2610**
 
@@ -430,6 +432,8 @@ Pelvis footprint = hip width 0.191 H × depth 70 s (as `sim/variants.py`); heigh
 | M | 98.6 × 80.5 | on end, 136 mm high | on edge, 15.4 spare | flat, 56 mm high | on end, 84 mm high | 2,564 / 431 mm | 673 / 142 mm | 148.6 |
 | L | 111.5 × 91.0 | flat, 71 mm high | on edge, 7.5 spare | flat, 56 mm high | flat, 39 mm high | 2,779 / 365 mm | 888 / 117 mm | 168.2 |
 | HD | 111.5 × 91.0 | flat, 71 mm high | on edge, 7.5 spare | flat, 56 mm high | flat, 39 mm high | 2,779 / 365 mm | 888 / 117 mm | 168.2 |
+| HD-S | 92.3 × 75.2 | flat, 46 mm high | on edge, 13.6 spare | flat, 56 mm high | on end, 93 mm high | 2,532 / 486 mm | 641 / 123 mm | 139.1 |
+| HD-M | 105.0 × 85.8 | flat, 71 mm high | on edge, 1.0 spare | flat, 56 mm high | flat, 39 mm high | 2,779 / 411 mm | 888 / 131 mm | 158.4 |
 
 TinyBMS standing on edge in the free slot beside the pack (layout of `cad/pelvis_bay.scad`; board 95 mm tall × 65 mm deep × 9 mm thick, cooling plate not included: with it the board is 12.4 mm thick and does not fit the S or HD-M slot, TBD). HD-S and HD-M are the unapproved size-ladder proposal (`docs/SIZE_LADDER_PROPOSAL.md`), checked here only for the slot:
 
@@ -439,8 +443,8 @@ TinyBMS standing on edge in the free slot beside the pack (layout of `cad/pelvis
 | M | 142 | 24.36 | 15.36 | 100 mm | yes |
 | L | 117 | 16.54 | 7.54 | 100 mm | yes |
 | HD | 117 | 16.54 | 7.54 | 100 mm | yes |
-| HD-S | 117 (as L, proposal) | 22.60 | 13.60 | 100 mm | yes |
-| HD-M | 117 (as L, proposal) | 10.05 | 1.05 | 100 mm | yes |
+| HD-S | 123 | 22.60 | 13.60 | 100 mm | yes |
+| HD-M | 131 | 10.05 | 1.05 | 100 mm | yes |
 
 Torso fill (gross box 0.288 H × 0.259 H × 70 s). "Model" is `sim/variants.py` with its original volume guesses; "selected hardware" adds the real boxes of every electrical part that stays in the torso (at S and M the contactor and five fuse blocks; at L and HD all of it):
 
@@ -450,6 +454,8 @@ Torso fill (gross box 0.288 H × 0.259 H × 70 s). "Model" is `sim/variants.py` 
 | M | core set | 1,158–1,208 | 72–76 % | 2,993–3,043 | 187–190 % | 1,599 |
 | L | nothing | 1,424–1,616 | 62–70 % | 3,937–3,987 | 170–172 % | 2,315 |
 | HD | nothing | 1,424–1,616 | 62–70 % | 3,937–3,987 | 170–172 % | 2,315 |
+| HD-S | core set | 1,158–1,208 | 88–92 % | 2,993–3,043 | 229–232 % | 1,309 |
+| HD-M | core set | 1,158–1,208 | 60–62 % | 2,993–3,043 | 155–157 % | 1,935 |
 
 If the M bay is instead carved out of the 0.288 H trunk (no extra height), the core-set bay (98.6 × 80.5 × 142 mm = 1,127 cm³) leaves 472 cm³ of torso for 1,158–1,208 cm³ of model contents: 245–256 % full. Either way the selected contactor and fuse blocks do not fit the body (needs-OK 1a, closed by Craig 11:56 PM PT: the contactor, fuse distribution and backup bank go to the rear electronics pod, `docs/POWER_DIST_FIT_OPTIONS.md`; the TinyBMS fits the slot).
 

@@ -347,6 +347,8 @@ All values were fetched 2026-12-09. AAOS = American Academy of Orthopaedic Surge
 | M | 1.15 | 126.5 | 516 | 3.91 | 49.02 × 25.30 | 8.05 | 35.65 | 41.2 × 62.1 × 18 (MX-64AT, all) | 5/16 × 0.065 in (Speedy Metals 4464) | 81.26 |
 | L | 1.30 | 143.0 | 584 | 4.42 | 50.04 × 28.60 | 9.10 | 40.30 | 41.2 × 62.1 × 18 (MX-64AT, all) | 3/8 × 0.065 in (Speedy Metals 4468) | 120.68 |
 | HD | 1.30 | 143.0 | 584 | 6.63 | 54.46 × 35.75 | 9.10 | 45.50 | 41.2 × 62.1 × 18 (MX-64AT, all) | 3/8 × 0.065 in (Speedy Metals 4468) | 184.56 |
+| HD-S | 1.075 | 118.25 | 483 | 5.48 | 52.17 × 29.56 | 7.53 | 37.63 | 41.2 × 62.1 × 18 (MX-64AT, all) | 3/8 × 0.065 in (Speedy Metals 4468) | 104.36 |
+| HD-M | 1.225 | 134.75 | 550 | 6.25 | 53.70 × 33.69 | 8.58 | 42.88 | 41.2 × 62.1 × 18 (MX-64AT, all) | 3/8 × 0.065 in (Speedy Metals 4468) | 155.59 |
 
 Skin weight classes (Dragon Skin 10, 1.07 g/cm³; area 0.122 m² at H 450 mm, scaled by H²), grams:
 
@@ -356,6 +358,8 @@ Skin weight classes (Dragon Skin 10, 1.07 g/cm³; area 0.122 m² at H 450 mm, sc
 | M | 343 | 583 | 858 | Standard |
 | L | 440 | 747 | 1099 | Standard |
 | HD | 440 | 747 | 1099 | Heavy |
+| HD-S | 301 | 511 | 752 | Heavy |
+| HD-M | 390 | 663 | 975 | Heavy |
 
 Skin-on total mass per variant with its paired skin (kg, low–high; budget lines as in `SYSTEMS_SPEC.md` section 12, scaled as labeled in `sim/variants.py`):
 
@@ -365,6 +369,8 @@ Skin-on total mass per variant with its paired skin (kg, low–high; budget line
 | M | 7.97–9.48 | 17.72–19.23 | 1493 |
 | L | 8.81–10.51 | 16.69–18.39 | 1928 |
 | HD | 9.84–11.75 | 15.45–17.36 | 2472 |
+| HD-S | 8.26–9.81 | 17.39–18.94 | 1650 |
+| HD-M | 9.27–11.05 | 16.15–17.93 | 2173 |
 
 Torso volume (gross box 0.288 H × 0.259 H × 70 s mm; torso contents after the S and M move of battery and converters to the pelvis, list below) and hip / shoulder block width (two stacked blocks 94.4 mm; stack height 129.5 mm):
 
@@ -374,10 +380,16 @@ Torso volume (gross box 0.288 H × 0.259 H × 70 s mm; torso contents after the 
 | M | 1599 | 72–76 % | PASS | 98.6 | PASS | 133.6 | PASS | 148.6 vs 129.5 PASS |
 | L | 2315 | 62–70 % | PASS | 111.5 | PASS | 151.3 | PASS | 168.2 vs 129.5 PASS |
 | HD | 2315 | 62–70 % | PASS | 111.5 | PASS | 151.3 | PASS | 168.2 vs 129.5 PASS |
+| HD-S | 1309 | 88–92 % | PASS | 92.3 | FAIL (+2.1 mm) | 125.1 | PASS | 139.1 vs 129.5 PASS |
+| HD-M | 1935 | 60–62 % | PASS | 105.0 | PASS | 142.5 | PASS | 158.4 vs 129.5 PASS |
 
 S pelvis (battery and converters, 266–408 cm³ as guessed): footprint 0.191 H × 70 s = 6003 mm² (85.8 × 70.0 mm) needs 44–68 mm of pelvis height; the pelvis height is not drawn (TBD). Torso contents without them: 1158–1208 cm³ against 1053 cm³ gross.
 
 M pelvis (battery and converters, 266–408 cm³ as guessed): footprint 0.191 H × 70 s = 7934 mm² (98.6 × 80.5 mm) needs 34–51 mm of pelvis height; the pelvis height is not drawn (TBD). Torso contents without them: 1158–1208 cm³ against 1599 cm³ gross.
+
+HD-S pelvis (battery and converters, 266–408 cm³ as guessed): footprint 0.191 H × 70 s = 6942 mm² (92.3 × 75.2 mm) needs 38–59 mm of pelvis height; the pelvis height is not drawn (TBD). Torso contents without them: 1158–1208 cm³ against 1309 cm³ gross.
+
+HD-M pelvis (battery and converters, 266–408 cm³ as guessed): footprint 0.191 H × 70 s = 9008 mm² (105.0 × 85.8 mm) needs 30–45 mm of pelvis height; the pelvis height is not drawn (TBD). Torso contents without them: 1158–1208 cm³ against 1935 cm³ gross.
 
 With the selected parts instead of these guesses the battery and electrical set is 2,564 cm³ at S and M (2,754 with the DALY BMS, replaced by the 56 cm³ TinyBMS at 11:11 PM PT) and does not fit (contactor and fuse blocks; the TinyBMS stands in the pelvis slot; `bom/pelvis_packaging.py`, `docs/SYSTEMS_SPEC.md` section 14 item i).
 

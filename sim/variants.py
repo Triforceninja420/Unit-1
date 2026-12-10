@@ -1,4 +1,4 @@
-"""Unit-1 size variants S / M / L / HD (Phase 4): per-variant geometry, mass budget,
+"""Unit-1 size variants S / M / L / HD / HD-S / HD-M (Phase 4; HD-S and HD-M adopted by Craig 11:58 PM PT 2026-12-09): per-variant geometry, mass budget,
 skin weight classes, torso volume and hip / shoulder block width.
 
 One scale parameter s per variant (cad/unit1_master.scad holds the same table). Servo pockets do not
@@ -23,6 +23,11 @@ VARIANTS = {
     "M": dict(s=1.15, wall_k=1.0, H=516, pin=(7.9375, 4.6355), femur_cm3=81.26, skin="Standard"),
     "L": dict(s=1.30, wall_k=1.0, H=584, pin=(9.525, 6.223), femur_cm3=120.68, skin="Standard"),
     "HD": dict(s=1.30, wall_k=1.5, H=584, pin=(9.525, 6.223), femur_cm3=184.56, skin="Heavy"),
+    # Adopted by Craig 2026-12-09 11:58 PM PT (docs/SIZE_LADDER_PROPOSAL.md, now status adopted): HD-class parameters (wall_k 1.5, 3/8 in pin, Heavy skin)
+    # at the midpoint scales s = 1.075 (between S and M) and s = 1.225 (between M and L); H = 449 mm x s rounded to the nearest mm; femur volumes rendered
+    # from cad/unit1_master.scad with openscad --hardwarnings (the table order is the order of that file; the ladder by scale is S, HD-S, M, HD-M, L, HD).
+    "HD-S": dict(s=1.075, wall_k=1.5, H=483, pin=(9.525, 6.223), femur_cm3=104.36, skin="Heavy"),
+    "HD-M": dict(s=1.225, wall_k=1.5, H=550, pin=(9.525, 6.223), femur_cm3=155.59, skin="Heavy"),
 }
 BASE_FEMUR = 47.68
 BLOCK_STACK_CM3 = 120.57      # hip_block.scad / shoulder_block.scad, layout "stack"
@@ -80,7 +85,7 @@ def total_kg(name, skin=None):
 # Craig-approved (t331u): at size S the battery and converters live in the pelvis, not the torso.
 # Craig-approved 2026-12-09 10:40 PM PT: M does the same. The volumes here are the original guesses; the check with the
 # selected hardware (part boxes, orientation fit, CoM) is bom/pelvis_packaging.py.
-PELVIS_AT = {n: ("Battery 4S1P 5.0 Ah, 72 Wh", "Converters, fuses, kill switch, BMS") for n in ("S", "M", "HD-S", "HD-M") if n in VARIANTS}  # HD-M: Craig 2026-12-09 11:09 PM PT; HD-S: its core set in the pelvis (11:21 PM PT pack pick)
+PELVIS_AT = {n: ("Battery 4S1P 5.0 Ah, 72 Wh", "Converters, fuses, kill switch, BMS") for n in ("S", "M", "HD-S", "HD-M")}  # HD-M: Craig 2026-12-09 11:09 PM PT; HD-S: its core set in the pelvis (11:21 PM PT pack pick); both sizes adopted 11:58 PM PT (guard removed)
 
 
 def torso(name):
@@ -108,6 +113,16 @@ def widths(name):
     return dict(hip=0.191 * H, shoulder=0.259 * H, torso_h=0.288 * H, blocks=2 * BLOCK_W)
 
 
+def _dp(x, lo, hi):
+    """x with lo decimals, or hi decimals when lo would round it (1.075 and 118.25 print exactly)."""
+    return f"{x:.{lo}f}" if abs(round(x, lo) - x) < 1e-9 else f"{x:.{hi}f}"
+
+
+def _h(x):
+    """Two decimals, exact ties rounded up (7 x 1.075 = 7.525 prints 7.53, not the float artifact 7.52)."""
+    return f"{x + 1e-9:.2f}"
+
+
 def report():
     """The variant block that is spliced into docs/SCALE.md."""
     L = []
@@ -120,8 +135,8 @@ def report():
         s, k = v["s"], v["wall_k"]
         wall = 3.4 * s * k
         pin = "5/16 × 0.065 in (Speedy Metals 4464)" if v["pin"][0] < 9 else "3/8 × 0.065 in (Speedy Metals 4468)"
-        w(f"| {n} | {s:.2f} | {110 * s:.1f} | {v['H']} | {wall:.2f} | {41.2 + 2 * wall:.2f} × {22 * s * (1 + (k - 1) / 2):.2f} | "
-          f"{7 * s:.2f} | {23 * s + 8 * s * k:.2f} | 41.2 × 62.1 × 18 (MX-64AT, all) | {pin} | {v['femur_cm3']:.2f} |")
+        w(f"| {n} | {_dp(s, 2, 3)} | {_dp(110 * s, 1, 2)} | {v['H']} | {_h(wall)} | {_h(41.2 + 2 * wall)} × {_h(22 * s * (1 + (k - 1) / 2))} | "
+          f"{_h(7 * s)} | {_h(23 * s + 8 * s * k)} | 41.2 × 62.1 × 18 (MX-64AT, all) | {pin} | {v['femur_cm3']:.2f} |")
     w("")
     w("Skin weight classes (Dragon Skin 10, 1.07 g/cm³; area 0.122 m² at H 450 mm, scaled by H²), grams:")
     w("")
