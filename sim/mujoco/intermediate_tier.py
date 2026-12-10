@@ -96,8 +96,9 @@ def _pelvis_drop_plan(r, T, drop_fn):
 def squat_depth(r, smoke=False):
     """Lower the pelvis in 3 s, hold 2 s, rise in 3 s; raise the drop until a fall or the knee hits its limit.
     Reports the largest knee flexion held 2 s without falling, and the knee torque per kg at that depth."""
-    best = dict(knee_flex_deg=0.0, drop_m=0.0)
     hi = float(r.hi[r.idx["L_knee"]])
+    # knee_limit_deg set up front so the report shows the model limit even when the first drop falls (it printed "nan")
+    best = dict(knee_flex_deg=0.0, drop_m=0.0, knee_limit_deg=math.degrees(hi))
     for drop in (np.arange(0.04, 0.30, 0.04) if not smoke else (0.04,)):
         B.settle(r)
         T = 8.0 if not smoke else 2.0

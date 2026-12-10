@@ -241,7 +241,151 @@ Upper-body ROM: 18 of 19 rows meet AAOS (shoulder flexion/extension/abduction/ad
 
 ## Part 2: lower body
 
-Running.
+Hip, knee and ankle ROM and torque, single-leg stance, squat depth, step-up and sit-to-stand. Squat depth: `sim/audit/lower_body_sim.py` (the DCM controller's stand mode as-is, only its existing `knee_nom` stance setting raised in 10 deg steps, 4 s hold after a 2 s lowering). Single-leg stance: `sim/mujoco/intermediate_tier.py` as-is (balance.py controller; the DCM controller has no single-leg mode). Results `sim/audit/lower_body_results.json`.
+
+### Part 2, size S
+
+| Movement | Unit-1 | Human (scaled) | Unit | Ratio | Result | Limiter |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| ROM hip pitch flexion | 103.00 | 120.00 | deg | 0.86 | FAIL | femur bar front face vs pelvis bay front-bottom edge (relieved 1.0 x 0.6 mm) |
+| ROM hip pitch extension | 30.00 | 30.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip roll abduction | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip roll adduction | 30.00 | 30.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip yaw external rotation | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip yaw internal rotation | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM knee flexion | 135.00 | 135.00 | deg | 1.00 | PASS | AK45 block 135 deg design limit (= AAOS) |
+| ROM ankle dorsiflexion | 20.00 | 20.00 | deg | 1.00 | PASS | 20 deg stop (approved) |
+| ROM ankle plantarflexion | 50.00 | 50.00 | deg | 1.00 | PASS | model range |
+| ROM ankle inversion | 35.00 | 35.00 | deg | 1.00 | PASS | single roll axis |
+| ROM ankle eversion | 15.00 | 15.00 | deg | 1.00 | PASS | single roll axis |
+| knee torque for sit-to-stand (analytic, per knee) | 7.00 | 3.72 | N.m | 1.88 | PASS (peak) | AK45-10 7 N.m peak; 1.49 x the 2.5 N.m rated |
+| knee torque for stair ascent (analytic, per knee) | 7.00 | 3.01 | N.m | 2.33 | PASS (peak) | 1.20 x rated |
+| squat depth held 4 s (knee flexion) | 29.10 | 153.70 | deg | 0.19 | FAIL | next step (40 deg) fell: 20 deg dorsiflexion stop reached (foot flat, trunk upright) |
+| squat hold: worst joint load | 0.16 | TBD | x stall | TBD | info | ankle_pitch; ZMP margin p5 18.5 mm |
+| single-leg stance hold | 27.00 | 22.00 | s | 1.23 | PASS (window) | 27 s sim window, no fall |
+| single-leg stance: thermal (RMS / continuous) | 2.72 | 1.00 | x cont | TBD | FAIL | L_hip_roll; peak R_toe2 0.86 x stall |
+| step-up | not simulated | 0.04 | m step | TBD | NOT SIMULATED | no step geometry in the MJCF and the DCM planner assumes flat ground; knee torque row above is the analytic check |
+| sit-to-stand | not simulated | 1.02 | s | TBD | NOT SIMULATED | no chair in the model; balance.py proxy fell at the first 4 cm pelvis drop; a chair-height sit needs about 90 deg knee flexion, beyond the squat depth held |
+
+### Part 2, size HD-S
+
+| Movement | Unit-1 | Human (scaled) | Unit | Ratio | Result | Limiter |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| ROM hip pitch flexion | 96.00 | 120.00 | deg | 0.80 | FAIL | femur bar front face vs pelvis bay front-bottom edge (relieved 4.3 x 0.8 mm) |
+| ROM hip pitch extension | 30.00 | 30.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip roll abduction | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip roll adduction | 30.00 | 30.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip yaw external rotation | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip yaw internal rotation | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM knee flexion | 135.00 | 135.00 | deg | 1.00 | PASS | AK45 block 135 deg design limit (= AAOS) |
+| ROM ankle dorsiflexion | 20.00 | 20.00 | deg | 1.00 | PASS | 20 deg stop (approved) |
+| ROM ankle plantarflexion | 50.00 | 50.00 | deg | 1.00 | PASS | model range |
+| ROM ankle inversion | 35.00 | 35.00 | deg | 1.00 | PASS | single roll axis |
+| ROM ankle eversion | 15.00 | 15.00 | deg | 1.00 | PASS | single roll axis |
+| knee torque for sit-to-stand (analytic, per knee) | 7.00 | 4.47 | N.m | 1.57 | PASS (peak) | AK45-10 7 N.m peak; 1.79 x the 2.5 N.m rated |
+| knee torque for stair ascent (analytic, per knee) | 7.00 | 3.61 | N.m | 1.94 | PASS (peak) | 1.45 x rated |
+| squat depth held 4 s (knee flexion) | 29.17 | 153.70 | deg | 0.19 | FAIL | next step (40 deg) fell: 20 deg dorsiflexion stop reached (foot flat, trunk upright) |
+| squat hold: worst joint load | 0.14 | TBD | x stall | TBD | info | knee; ZMP margin p5 19.8 mm |
+| single-leg stance hold | 27.00 | 22.81 | s | 1.18 | PASS (window) | 27 s sim window, no fall |
+| single-leg stance: thermal (RMS / continuous) | 3.30 | 1.00 | x cont | TBD | FAIL | L_hip_roll; peak L_hip_roll 0.96 x stall |
+| step-up | not simulated | 0.05 | m step | TBD | NOT SIMULATED | no step geometry in the MJCF and the DCM planner assumes flat ground; knee torque row above is the analytic check |
+| sit-to-stand | not simulated | 1.05 | s | TBD | NOT SIMULATED | no chair in the model; balance.py proxy fell at the first 4 cm pelvis drop; a chair-height sit needs about 90 deg knee flexion, beyond the squat depth held |
+
+### Part 2, size M
+
+| Movement | Unit-1 | Human (scaled) | Unit | Ratio | Result | Limiter |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| ROM hip pitch flexion | 101.00 | 120.00 | deg | 0.84 | FAIL | femur bar front face vs pelvis bay front-bottom edge (relieved 7.3 x 2.7 mm) |
+| ROM hip pitch extension | 30.00 | 30.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip roll abduction | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip roll adduction | 30.00 | 30.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip yaw external rotation | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip yaw internal rotation | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM knee flexion | 135.00 | 135.00 | deg | 1.00 | PASS | AK45 block 135 deg design limit (= AAOS) |
+| ROM ankle dorsiflexion | 20.00 | 20.00 | deg | 1.00 | PASS | 20 deg stop (approved) |
+| ROM ankle plantarflexion | 50.00 | 50.00 | deg | 1.00 | PASS | model range |
+| ROM ankle inversion | 35.00 | 35.00 | deg | 1.00 | PASS | single roll axis |
+| ROM ankle eversion | 15.00 | 15.00 | deg | 1.00 | PASS | single roll axis |
+| knee torque for sit-to-stand (analytic, per knee) | 7.00 | 4.66 | N.m | 1.50 | PASS (peak) | AK45-10 7 N.m peak; 1.86 x the 2.5 N.m rated |
+| knee torque for stair ascent (analytic, per knee) | 7.00 | 3.77 | N.m | 1.86 | PASS (peak) | 1.51 x rated |
+| squat depth held 4 s (knee flexion) | 29.15 | 153.70 | deg | 0.19 | FAIL | next step (40 deg) fell: 20 deg dorsiflexion stop reached (foot flat, trunk upright) |
+| squat hold: worst joint load | 0.12 | TBD | x stall | TBD | info | knee; ZMP margin p5 21.8 mm |
+| single-leg stance hold | 27.00 | 23.58 | s | 1.15 | PASS (window) | 27 s sim window, no fall |
+| single-leg stance: thermal (RMS / continuous) | 3.39 | 1.00 | x cont | TBD | FAIL | L_hip_roll; peak L_hip_roll 0.99 x stall |
+| step-up | not simulated | 0.05 | m step | TBD | NOT SIMULATED | no step geometry in the MJCF and the DCM planner assumes flat ground; knee torque row above is the analytic check |
+| sit-to-stand | not simulated | 1.09 | s | TBD | NOT SIMULATED | no chair in the model; balance.py proxy fell at the first 4 cm pelvis drop; a chair-height sit needs about 90 deg knee flexion, beyond the squat depth held |
+
+### Part 2, size HD-M
+
+| Movement | Unit-1 | Human (scaled) | Unit | Ratio | Result | Limiter |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| ROM hip pitch flexion | 92.50 | 120.00 | deg | 0.77 | FAIL | femur bar front face vs pelvis bay front-bottom edge (relieved 7.2 x 1.3 mm) |
+| ROM hip pitch extension | 30.00 | 30.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip roll abduction | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip roll adduction | 30.00 | 30.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip yaw external rotation | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip yaw internal rotation | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM knee flexion | 135.00 | 135.00 | deg | 1.00 | PASS | AK45 block 135 deg design limit (= AAOS) |
+| ROM ankle dorsiflexion | 20.00 | 20.00 | deg | 1.00 | PASS | 20 deg stop (approved) |
+| ROM ankle plantarflexion | 50.00 | 50.00 | deg | 1.00 | PASS | model range |
+| ROM ankle inversion | 35.00 | 35.00 | deg | 1.00 | PASS | single roll axis |
+| ROM ankle eversion | 15.00 | 15.00 | deg | 1.00 | PASS | single roll axis |
+| knee torque for sit-to-stand (analytic, per knee) | 7.00 | 5.72 | N.m | 1.22 | PASS (peak) | AK45-10 7 N.m peak; 2.29 x the 2.5 N.m rated |
+| knee torque for stair ascent (analytic, per knee) | 7.00 | 4.62 | N.m | 1.52 | PASS (peak) | 1.85 x rated |
+| squat depth held 4 s (knee flexion) | 29.21 | 153.70 | deg | 0.19 | FAIL | next step (40 deg) fell: 20 deg dorsiflexion stop reached (foot flat, trunk upright) |
+| squat hold: worst joint load | 0.17 | TBD | x stall | TBD | info | knee; ZMP margin p5 24.5 mm |
+| single-leg stance hold | 27.00 | 24.34 | s | 1.11 | PASS (window) | 27 s sim window, no fall |
+| single-leg stance: thermal (RMS / continuous) | 4.20 | 1.00 | x cont | TBD | FAIL | L_hip_roll; peak L_hip_roll 1.07 x stall |
+| step-up | not simulated | 0.05 | m step | TBD | NOT SIMULATED | no step geometry in the MJCF and the DCM planner assumes flat ground; knee torque row above is the analytic check |
+| sit-to-stand | not simulated | 1.12 | s | TBD | NOT SIMULATED | no chair in the model; balance.py proxy fell at the first 4 cm pelvis drop; a chair-height sit needs about 90 deg knee flexion, beyond the squat depth held |
+
+### Part 2, size L
+
+| Movement | Unit-1 | Human (scaled) | Unit | Ratio | Result | Limiter |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| ROM hip pitch flexion | 98.00 | 120.00 | deg | 0.82 | FAIL | femur bar front face vs pelvis bay front-bottom edge (relieved 10.5 x 7.3 mm) |
+| ROM hip pitch extension | 30.00 | 30.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip roll abduction | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip roll adduction | 30.00 | 30.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip yaw external rotation | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip yaw internal rotation | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM knee flexion | 135.00 | 135.00 | deg | 1.00 | PASS | AK45 block 135 deg design limit (= AAOS) |
+| ROM ankle dorsiflexion | 20.00 | 20.00 | deg | 1.00 | PASS | 20 deg stop (approved) |
+| ROM ankle plantarflexion | 50.00 | 50.00 | deg | 1.00 | PASS | model range |
+| ROM ankle inversion | 35.00 | 35.00 | deg | 1.00 | PASS | single roll axis |
+| ROM ankle eversion | 15.00 | 15.00 | deg | 1.00 | PASS | single roll axis |
+| knee torque for sit-to-stand (analytic, per knee) | 7.00 | 5.86 | N.m | 1.20 | PASS (peak) | AK45-10 7 N.m peak; 2.34 x the 2.5 N.m rated |
+| knee torque for stair ascent (analytic, per knee) | 7.00 | 4.73 | N.m | 1.48 | PASS (peak) | 1.89 x rated |
+| squat depth held 4 s (knee flexion) | 29.20 | 153.70 | deg | 0.19 | FAIL | next step (40 deg) fell: 20 deg dorsiflexion stop reached (foot flat, trunk upright) |
+| squat hold: worst joint load | 0.18 | TBD | x stall | TBD | info | knee; ZMP margin p5 25.8 mm |
+| single-leg stance hold | 27.00 | 25.09 | s | 1.08 | PASS (window) | 27 s sim window, no fall |
+| single-leg stance: thermal (RMS / continuous) | 4.30 | 1.00 | x cont | TBD | FAIL | L_hip_roll; peak L_hip_roll 1.08 x stall |
+| step-up | not simulated | 0.06 | m step | TBD | NOT SIMULATED | no step geometry in the MJCF and the DCM planner assumes flat ground; knee torque row above is the analytic check |
+| sit-to-stand | not simulated | 1.16 | s | TBD | NOT SIMULATED | no chair in the model; balance.py proxy fell at the first 4 cm pelvis drop; a chair-height sit needs about 90 deg knee flexion, beyond the squat depth held |
+
+### Part 2, size HD
+
+| Movement | Unit-1 | Human (scaled) | Unit | Ratio | Result | Limiter |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| ROM hip pitch flexion | 91.00 | 120.00 | deg | 0.76 | FAIL | femur bar front face vs pelvis bay front-bottom edge |
+| ROM hip pitch extension | 30.00 | 30.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip roll abduction | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip roll adduction | 30.00 | 30.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip yaw external rotation | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM hip yaw internal rotation | 45.00 | 45.00 | deg | 1.00 | PASS | meets AAOS |
+| ROM knee flexion | 135.00 | 135.00 | deg | 1.00 | PASS | AK45 block 135 deg design limit (= AAOS) |
+| ROM ankle dorsiflexion | 20.00 | 20.00 | deg | 1.00 | PASS | 20 deg stop (approved) |
+| ROM ankle plantarflexion | 50.00 | 50.00 | deg | 1.00 | PASS | model range |
+| ROM ankle inversion | 35.00 | 35.00 | deg | 1.00 | PASS | single roll axis |
+| ROM ankle eversion | 15.00 | 15.00 | deg | 1.00 | PASS | single roll axis |
+| knee torque for sit-to-stand (analytic, per knee) | 7.00 | 6.34 | N.m | 1.10 | PASS (peak) | AK45-10 7 N.m peak; 2.54 x the 2.5 N.m rated |
+| knee torque for stair ascent (analytic, per knee) | 7.00 | 5.12 | N.m | 1.37 | PASS (peak) | 2.05 x rated |
+| squat depth held 4 s (knee flexion) | 29.23 | 153.70 | deg | 0.19 | FAIL | next step (40 deg) fell: 20 deg dorsiflexion stop reached (foot flat, trunk upright) |
+| squat hold: worst joint load | 0.20 | TBD | x stall | TBD | info | knee; ZMP margin p5 26.4 mm |
+| single-leg stance hold | 27.00 | 25.09 | s | 1.08 | PASS (window) | 27 s sim window, no fall |
+| single-leg stance: thermal (RMS / continuous) | 4.64 | 1.00 | x cont | TBD | FAIL | L_hip_roll; peak L_hip_roll 1.12 x stall |
+| step-up | not simulated | 0.06 | m step | TBD | NOT SIMULATED | no step geometry in the MJCF and the DCM planner assumes flat ground; knee torque row above is the analytic check |
+| sit-to-stand | not simulated | 1.16 | s | TBD | NOT SIMULATED | no chair in the model; balance.py proxy fell at the first 4 cm pelvis drop; a chair-height sit needs about 90 deg knee flexion, beyond the squat depth held |
 
 ## Part 3: full body
 
