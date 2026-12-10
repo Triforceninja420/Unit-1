@@ -68,13 +68,13 @@ def test_mirroring_and_coupled_ranges(lib):
     LEFT, RIGHT = 0, 1
     assert rng(lib, 0, "SHOULDER_ROLL", LEFT, 0) == (-40.0, 180.0)
     assert rng(lib, 0, "SHOULDER_ROLL", RIGHT, 0) == (-180.0, 40.0)              # roll mirrors
-    assert rng(lib, 0, "SHOULDER_ROLL", LEFT, 1) == (23.5, 180.0)                # min abduction, skin column
-    assert rng(lib, 0, "SHOULDER_ROLL", RIGHT, 1) == (-180.0, -23.5)
-    assert rng(lib, 0, "HIP_ROLL", LEFT, 1) == (-17.5, 45.0)
-    assert rng(lib, 0, "HIP_ROLL", RIGHT, 1) == (-45.0, 17.5)
+    assert rng(lib, 0, "SHOULDER_ROLL", LEFT, 1) == (0.0, 180.0)                 # min abduction, skin column (0 since the shoulder pivots moved out)
+    assert rng(lib, 0, "SHOULDER_ROLL", RIGHT, 1) == (-180.0, -0.0)
+    assert rng(lib, 0, "HIP_ROLL", LEFT, 1) == (-9.0, 45.0)                      # AK45 knee blocks: other-leg limit 9.0 skin-on at S
+    assert rng(lib, 0, "HIP_ROLL", RIGHT, 1) == (-45.0, 9.0)
     assert rng(lib, 2, "SHOULDER_PITCH", RIGHT, 1) == rng(lib, 2, "SHOULDER_PITCH", LEFT, 1) == (-180.0, 60.0)   # pitch does not mirror
     assert rng(lib, 0, "WRIST_DEV", RIGHT, 0) == (-20.0, 30.0)                   # deviation mirrors
-    assert rng(lib, 5, "NECK_TILT", LEFT, 1) == (-38.5, 38.5)                    # HD is the tightest neck
+    assert rng(lib, 5, "NECK_TILT", LEFT, 1) == (-45.0, 45.0)                    # HD neck 45 since the neck rise
     assert rng(lib, 0, "COUNT", LEFT, 1) == (0.0, 0.0)                           # out-of-range joint index: empty range, never a read past the table
     o = (C.c_float * 2)()
     lib.l_range(9, LJ["LJ_ELBOW"], LEFT, 1, o)
@@ -95,7 +95,7 @@ def test_clamp_and_approach_zone(lib):
     assert lib.l_clamp(0, ELBOW, 0, -90.0, 1, C.byref(c)) == -90.0 and c.value == 0
     assert lib.l_clamp(0, ELBOW, 0, 12.0, 1, C.byref(c)) == 0.0 and c.value == 1
     v = lib.l_clamp(0, LJ["LJ_SHOULDER_ROLL"], 0, float("nan"), 1, C.byref(c))
-    assert 23.5 <= v <= 180.0                                                    # NaN never lands outside the range
+    assert 0.0 <= v <= 180.0                                                     # NaN never lands outside the range
     assert lib.l_approach(0, ELBOW, 0, -145.0, -160.0, 1) == pytest.approx(0.30)  # heading for the -150 limit, 5 deg away
     assert lib.l_approach(0, ELBOW, 0, -140.0, -160.0, 1) == pytest.approx(0.30)  # exactly 10 deg away is in the zone
     assert lib.l_approach(0, ELBOW, 0, -139.0, -160.0, 1) == 1.0

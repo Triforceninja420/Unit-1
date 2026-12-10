@@ -67,10 +67,10 @@ def test_arm_head_planner(lib, lib_ids):
     assert (r, g, sp, cl) == (OK, -90.0, 1.0, 0) and counts == round(2048 - 90 * 4096 / 360)
     r, counts, g, sp, cl = plan(lib, 0, elbow_l, -200.0, -149.0)                    # past the -150 soft limit, 1 deg from it
     assert (r, g, cl) == (OK, -150.0, 1) and sp == pytest.approx(0.30) and counts == round(2048 - 150 * 4096 / 360)
-    r, counts, g, sp, cl = plan(lib, 0, sh_roll_l, 0.0, 30.0)                       # arm cannot hang at roll 0: coupled min abduction 23.5
-    assert (r, g, cl) == (OK, 23.5, 1)
+    r, counts, g, sp, cl = plan(lib, 0, sh_roll_l, 0.0, 30.0)                       # arm hangs at roll 0: coupled min abduction 0 since the shoulder pivots moved out
+    assert (r, g, cl) == (OK, 0.0, 0)                                          # not clamped: coupled min abduction 0 since the shoulder pivots moved out
     r, counts, g, sp, cl = plan(lib, 0, sh_roll_r, 0.0, -30.0)                      # right side: mirrored sign for goal, limit and counts
-    assert (r, g, cl) == (OK, -23.5, 1) and counts == round(2048 + 23.5 * 4096 / 360)
+    assert (r, g, cl) == (OK, -0.0, 0) and counts == round(2048 + 0.0 * 4096 / 360)
     assert plan(lib, 5, head, 90.0)[2] == 60.0 and plan(lib, 5, head, -90.0)[2] == -60.0
     lib.z_capture(elbow_l, 100)                                                     # horn zero too close to the end: -90 deg needs -1024 counts
     assert plan(lib, 0, elbow_l, -90.0)[0] == RANGE

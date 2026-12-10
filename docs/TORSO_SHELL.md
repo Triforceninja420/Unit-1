@@ -65,12 +65,12 @@ Fill of the gross box (the repo's rule, `docs/SCALE.md`: PASS at or under 100 %)
 
 | Size | Half-width that lets the arm hang, bare / skin-on (mm) | Shell width at the skin-on value (mm) | Depth for the contents at 100 % of the gross box, skin-on width (mm) | Depth at 75 % of the inner volume (mm) | Pod depth (mm) |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| S | 42.1 / 36.6 | 73.3 | 127.5 | 184.6 | 116.0 |
-| HD-S | 45.4 / 35.9 | 71.8 | 136.9 | 206.5 | 87.5 |
-| M | 48.5 / 43.0 | 86.0 | 106.9 | 153.6 | 93.3 |
-| HD-M | 51.7 / 42.2 | 84.5 | 102.1 | 152.4 | 69.6 |
-| L | 55.0 / 49.5 | 99.0 | 106.6 | 151.9 | 69.8 |
-| HD | 55.0 / 45.5 | 91.0 | 116.0 | 171.6 | 69.8 |
+| S | 51.4 / 45.9 | 91.8 | 101.8 | 146.2 | 116.0 |
+| HD-S | 59.6 / 50.1 | 100.3 | 98.0 | 145.0 | 87.5 |
+| M | 57.8 / 52.3 | 104.6 | 87.9 | 125.6 | 93.3 |
+| HD-M | 66.0 / 56.5 | 113.1 | 76.3 | 112.5 | 69.6 |
+| L | 64.3 / 58.8 | 117.5 | 89.8 | 127.4 | 69.8 |
+| HD | 69.3 / 59.8 | 119.5 | 88.3 | 129.1 | 69.8 |
 
 <!-- torso_shell.py END -->
 

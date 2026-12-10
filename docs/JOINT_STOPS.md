@@ -1,6 +1,6 @@
 # JOINT_STOPS.md — real hard and soft stops for the joints that used human stand-in ranges
 
-Written 2026-12-09 (Craig-approved follow-up, 11:28 PM PT; scope widened to every size at 11:46 PM PT). **Status: design and estimate only. Nothing here is measured.** Generator: `sim/joint_stops.py` (numbers, per-size JSON `docs/joint_stops_S.json` … `docs/joint_stops_HD.json`, the generated block in section 3); CAD: `cad/joint_stops.scad` with its generated table `cad/joint_stops_data.scad`; renders generated from `cad/joint_stops.scad` (section 4); bench tests B33–B36 in `docs/BENCH_PROCEDURES.md`; design choices in `docs/DECISIONS.md` (2026-12-09, joint stops).
+Written 2026-12-09 (Craig-approved follow-up, 11:28 PM PT; scope widened to every size at 11:46 PM PT). **Updated 2026-12-10 for Craig's joint-stop decisions of 12:15 AM PT (section 2a) and the applied AK45-10 knee block (`cad/ak45_knee_lib.scad`, on main since 3de78cb).** **Status: design and estimate only. Nothing here is measured.** Generator: `sim/joint_stops.py` (numbers, per-size JSON `docs/joint_stops_S.json` … `docs/joint_stops_HD.json`, the generated block in section 3); CAD: `cad/joint_stops.scad` with its generated table `cad/joint_stops_data.scad`; renders generated from `cad/joint_stops.scad` (section 4); bench tests B33–B36 in `docs/BENCH_PROCEDURES.md`; design choices in `docs/DECISIONS.md` (2026-12-09, joint stops).
 
 ## 1. Scope
 
@@ -11,8 +11,8 @@ Written 2026-12-09 (Craig-approved follow-up, 11:28 PM PT; scope widened to ever
 | Elbow, forearm | elbow, forearm roll | yes |
 | Wrist | flex, deviation | yes |
 | Neck | neck tilt, head yaw | yes |
-| Ankle | pitch, roll | **no**: drawn by the separate ankle CAD job (stops at 20° up / 50° down, stock and 2.5 : 1). Referenced only; the ankle rows in `sim/mujoco/build_model.py` stay as they are until that job lands |
-| Knee | flexion 0–135° (`cad/femur_knee.scad`) | **no**: it changes with the AK45-10 knee block of another job; the knee numbers used here (spring-assisted cap 100°, release to 135°, second spring 60 / 56 / 52°) are unchanged |
+| Ankle | pitch, roll | **no**: owned by the ankle CAD job, which has landed its drawing (`docs/ANKLE_JOINT.md` section 3, all six sizes). Referenced only, not set here: bumper contact at **20° up / 50° down** (pitch) and **35° inversion / 15° eversion** (roll); rigid stops 24.34 / 54.34° and 39.47 / 17.77°; firmware soft limits 18 / 48° and 33 / 13° (Jade's call there). The 2.5 : 1 stage failed Craig's condition and is an option only (stock STS3250 stays). |
+| Knee | flexion 0–135° firmware, −5° / 140° hard (`cad/ak45_knee.scad`, `docs/AK45_KNEE_BLOCK.md`) | **no**: owned by the AK45-10 knee job. The knee **block** is used here as an obstacle (hip pitch, hip roll vs the other leg, hip yaw) |
 | Toes, fingers, thumb | MTP, MCP / PIP / DIP, CMC / MCP / IP, opposition | no: already stopped in `cad/toe_joint.scad`, `cad/finger_joint.scad`, `firmware/include/hand_config.h` |
 
 Sizes: S (s 1.00), HD-S (1.075), M (1.15, the reference size), HD-M (1.225), L (1.30), HD (1.30, wall_k 1.5). HD-S and HD-M are not yet in `sim/variants.py` or `cad/pelvis_bay.scad`, so `sim/joint_stops.py` carries their s, H, wall_k and pelvis core-set height (HD-S 123.1 mm with the 6S1P pack, `docs/POWER_6S.md`; HD-M 131.5 mm, `docs/SIZE_LADDER_PROPOSAL.md` section 10).
@@ -30,17 +30,38 @@ Sizes: S (s 1.00), HD-S (1.075), M (1.15, the reference size), HD-M (1.225), L (
 
 **What sets a hard stop and what does not.** A hard stop covers the joint's own range and any clash with its parent that happens whatever the other joints do. Clashes that depend on another joint's angle (leg against leg, arm against torso when the shoulder pitch changes) are **firmware coupled limits** (section 3.2), not hard stops: a hard stop at the coupled value would forbid useful poses (for example crossing the arm in front of the chest).
 
-**Layout (what is drawn and what is assumed).** Drawn and used: the femur bar and its pocket (`cad/unit1_master.scad`), the knee servo case (X540, `cad/dxl_servos.scad`), the knee-assist anchor (`cad/knee_assist.scad`), the pelvis bay shell (`cad/pelvis_bay.scad`), the palm and forefoot sizes. Not drawn, taken from the sim layout (`sim/mujoco/build_model.py`: `cad/dock.scad` body ratios) and labelled ESTIMATE in each JSON (`layout_notes`):
+**Layout (what is drawn and what is assumed).** Drawn and used: the femur bar (`cad/unit1_master.scad`, same section in `cad/ak45_knee_lib.scad`), the AK45-10 knee block (cup, yoke, tube; `cad/ak45_knee_lib.scad` formulas), the knee-assist anchor (`cad/knee_assist.scad`), the pelvis bay shell (`cad/pelvis_bay.scad`), the palm and forefoot sizes. Not drawn, taken from the sim layout (`sim/mujoco/build_model.py`: `cad/dock.scad` body ratios) and labelled ESTIMATE in each JSON (`layout_notes`):
 - hip pitch axis 23.6 mm below the pelvis bay's outer floor (MX-64 half width 20.1 + 3 mm pocket wall + 0.5 mm): the least that clears the hip pitch servo case; **Jade's call**. The hip-to-pelvis interface is not drawn, and the committed stacked hip blocks and the pelvis bay claim the same space above the hip plane; the bay is used as the obstacle because it is the larger envelope;
-- the knee servo stands 26 mm proud of the femur's **posterior** face (the knee-assist anchor is on the front face); the knee-assist anchor (11 mm proud, 44 mm long) ends 14 mm above the knee;
+- the AK45-10 knee block replaces the XH540 that stood 26 mm proud of the femur's back face: in the hip-pitch plane the cup is a circle of radius 26.75 + 3.4 s k mm (block depth 60.30 / 64.47 / 61.32 / 66.00 / 62.34 / 66.76 mm at S / HD-S / M / HD-M / L / HD) on the knee axis, the yoke's stop bridge is taken as a full circle of its outer radius (conservative), plus the extension lug; in plan the block runs from the medial cheek to the tube end, 73.20 / 84.35 / 80.65 / 86.15 / 81.85 / 87.05 mm, with the hip-yaw axis on the femur bar centre (ESTIMATE). The knee-assist anchor (11 mm proud, 44 mm long, ends 14 mm above the knee) is kept on the front face as an envelope (position ESTIMATE);
 - tibia, upper arm and forearm are the 31 s × 22 s bar of the sim, pivot 10 s from the bar end as at the knee; the elbow STS3215 is proud on the upper arm's posterior face (**Jade's call**, so elbow flexion keeps its range);
-- shoulder joint at y = 0.259 H / 2, z = 0.288 H; upper-arm bar from 10 s below the roll axis; head box 0.11 H × 0.086 H from the neck-tilt axis 25 mm above the shoulder line (all sim ESTIMATES).
+- shoulder joint at z = 0.288 H, y = 0.259 H / 2 **plus the outward move of section 2a**; upper-arm bar from 10 s below the roll axis; head box 0.11 H × 0.086 H from the neck-tilt axis 25 mm above the shoulder line **plus the neck rise of section 2a** (all sim ESTIMATES).
 
-**Headline findings (design questions for Craig, section 5).**
-1. **Shoulder.** At every size the hanging upper arm overlaps the torso / pelvis-bay side by 2.2–3.3 mm at shoulder roll 0 (bare). The arms cannot hang straight down until the torso shell is narrowed or the shoulder pivot moves out (section 3.2).
-2. **Hip flexion** is set by the thigh's front face meeting the pelvis bay's front-bottom edge: soft 91–102.5° against the 120° target (M 98.5°). Sitting (90° hip, 90° knee) works at every size; a deep squat with forward lean past about 100° is only reached at S (soft 102.5°). The knee angle does not change it (same contact at knee 90° and 135°): the thigh is the binding part.
-3. **Pelvis bay height vs the neck.** With the hip servo under it, the bay's top rises above the shoulder line at S (+46.3 mm, already flagged in `cad/pelvis_bay.scad`), HD-S (+10.6) and M (+19.0). If the bay stays that tall, the head meets it at 0–21° of neck flexion. The neck stops below assume the bay is kept below the shoulder line.
-4. **Elbow 150°** needs the forearm's full section to start 56.75–76.5 mm (skin-on) from the elbow pivot, the first part being a narrow tongue in the upper-arm clevis. With a knee-style 31.5 s setback the elbow would stop at about 133–137° skin-on.
+**Findings of the first pass (2026-12-09), now answered by Craig (section 2a).** (1) The hanging upper arm overlapped the bay side by 2.2–3.3 mm. (2) Hip flexion stopped at 91–102.5° (thigh front face against the **pelvis bay**'s front-bottom edge, `cad/pelvis_bay.scad`). (3) The same **pelvis bay** (the electronics core set, standing on the hip plane) rises above the shoulder line at S (+46.3 mm), HD-S (+10.6) and M (+19.0), so the head met it at 0 / 20.75 / 6.25° of neck flexion; at HD-M, L and HD the head met the shoulder line at 41.5 / 43 / 38.5°. All three limits come from the pelvis bay; there is no other bay in the torso model. (4) Elbow 150° needs the long forearm tongue (56.75–76.5 mm setback skin-on).
+
+## 2a. Craig's decisions of 2026-12-10, 12:15 AM PT, as applied
+
+1. **Shoulder pivot moved out** until the hanging upper arm clears the bay side with both skins on and 1.0 mm of air between them (bare gap = 2 × skin + 1.0 mm: 7.0 mm with the 3 mm skin, 11.0 mm with the 5 mm Heavy skin; the 1.0 mm is **Jade's call for Craig's review**). The torso shell keeps its 0.259 H width; the shoulder blocks sit further out on their mounts.
+2. **Hip relief** on the pelvis bay's front-bottom edge over each thigh's strip (side wall to the thigh's inner face plus one skin), drawn in `cad/pelvis_bay.scad` (`HIP_RELIEF`; the shell follows the cut one wall thick). Following Craig's rule the bay contents are **not moved**: each relief is the deepest cut whose inner face keeps the wall plus 0.5 mm to every content box, at the face angle that gives the most flexion (`python sim/joint_stops.py --design`). The contents sit 1.0–13 mm behind the front wall, so the gain is small: +0 to +3.0°. Reaching 120° would need the larger cuts in the table, which pass through the pack, TinyBMS or converter decks by 7.8–23.5 mm: **needs Craig's OK** (section 5). Jade's calls for Craig's review: the bay's +Y end is the front (the file gave no front; +Y has the larger gaps); the 5 mm under the contents is their mounting zone (strap plate and bosses, not drawn), so the relief does not enter it; the two front floor bosses move back behind the relief (S 0.0, HD-S and HD-M not drawn in the file, M 6.1, L 9.0 mm; HD unchanged).
+3. **Neck raised** by the smallest rise (0.5 mm steps) that gives the 45° AAOS flexion and extension against the higher of the shoulder line and the bay top. The head keeps its size, so the standing height grows by the rise. At S the rise is 42.0 mm because the bay (the 136 mm Rapid pack on end) stands 46.3 mm above the shoulder line. The rise is computed from the bay height in `cad/pelvis_bay.scad` (`neck_rise()`), so it follows the bay when that file changes. Preview: Craig's 12:36 AM PT decision puts the S and M 6S1P packs in the rear pod. With the 6S core-set heights of `bom/pelvis_packaging.py` `core6()` (S 106.0, HD-S 123.1, M 106.0, HD-M / L / HD 145.0 mm), the rises would be **S 0.0, HD-S 9.5, M 0.0, HD-M 14.5, L 3.5, HD 6.5 mm** (standing heights 449.0 / 492.5 / 516.0 / 564.5 / 587.5 / 590.5 mm). `cad/pelvis_bay.scad` still has the 4S heights, and the tables here follow that file.
+4. **Elbow 150°** with the long forearm tongue (confirmed; soft 150° in the tables, setback in section 3.2).
+5. **Skin rule** confirmed: skins may compress to half their thickness at a soft limit (the skin-on contact column).
+
+| Per size | S | HD-S | M | HD-M | L | HD |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shoulder pivots apart, mm (was 0.259 H) | 116.29 → **134.76** | 125.10 → **153.58** | 133.64 → **152.21** | 142.45 → **171.03** | 151.26 → **169.84** | 151.26 → **179.84** |
+| Pivot moved out per side, mm | +9.23 | +14.24 | +9.28 | +14.29 | +9.29 | +14.29 |
+| Hanging-arm gap to the bay side, bare, mm (was) | 7.00 (-2.23) | 11.00 (-3.24) | 7.00 (-2.28) | 11.00 (-3.29) | 7.00 (-2.29) | 11.00 (-3.29) |
+| Hip relief, mm along the floor × up the front (face angle) | 1.00 × 0.58 (30°) | 4.32 × 0.76 (10°) | 7.31 × 2.66 (20°) | 7.20 × 1.27 (10°) | 10.46 × 7.32 (35°) | none |
+| Hip flexion soft limit, deg (was) | **103** (102.5) | **96** (95.5) | **101** (98.5) | **92.5** (92) | **98** (95) | **91** (91) |
+| Relief for 120°, mm (cuts into) | 24.6 × 35.1 (pack 9.0, TinyBMS 17.8, converter decks 19.0) | 39.4 × 39.4 (TinyBMS 23.5, converter decks 22.7) | 32.7 × 22.9 (pack 7.8, TinyBMS 14.0, converter decks 11.9) | 50.9 × 29.4 (pack 21.2, TinyBMS 19.7) | 41.2 × 28.8 (pack 17.6, TinyBMS 15.9) | 56.5 × 32.6 (pack 22.6, TinyBMS 21.1) |
+| Neck rise, mm | **42.0** | **9.5** | **17.0** | **1.5** | **1.0** | **3.0** |
+| Neck flexion / extension soft, deg (was) | **45 / 45** (45 / 45; bay contact at 0.0) | **45 / 45** (45 / 45; bay contact at 20.75) | **45 / 45** (45 / 45; bay contact at 6.25) | **45 / 45** (41.5 / 41.5; bay contact at none) | **45 / 45** (43 / 43; bay contact at none) | **45 / 45** (38.5 / 38.5; bay contact at none) |
+| Standing height, mm (was H) | **491.0** (449) | **492.5** (483) | **533.0** (516) | **551.5** (550) | **585.0** (584) | **587.0** (584) |
+| Other-leg hip adduction limit, skin-on, deg (AK45 knee blocks; XH540 era in brackets) | 9 (17.5) | 9.75 (16.5) | 12.5 (20.5) | 13 (19) | 15.5 (23) | 14.5 (20.25) |
+| Knee gap at hip roll 0 / both legs at the worst hip yaw, bare, mm | 25.4 / 7.8 | 31.1 / 13.8 | 38.0 / 20.5 | 43.6 / 26.4 | 50.8 / 33.3 | 50.0 / 32.8 |
+| Hip extension contact with the bay, bare, deg (XH540 era) | none to 80 (66.5) | none to 80 (64.5) | none to 80 (65.5) | none to 80 (63.0) | none to 80 (65.5) | none to 80 (62.5) |
+
+Notes. Hip flexion is still set by the femur bar's front face; the AK45-10 knee block does not bind in hip pitch (with or without the knee bent to 90° or 135°). With the XH540 gone, nothing on the thigh meets the bay in hip extension up to 80°. The wider AK45 knee blocks make the "other leg" coupled limit on hip adduction tighter: 9–15.5° skin-on (was 16.5–23°). The knees keep 7.8–33.3 mm of bare gap with both legs at the worst hip yaw (±50° hard stops) at every size, so hip yaw needs no coupled limit for the knees (the skin rule, both skins at half thickness, needs 3.0 / 5.0 mm). Mass and CoM (ESTIMATE): the neck rise lifts the head (0.205–0.247 kg in the MuJoCo model) by the rise, so the whole-robot CoM rises by 0.69 mm at S, 0.15 HD-S, 0.27 M, 0.02 HD-M, 0.02 L, 0.05 HD, plus the neck spacer's own mass (TBD, the neck is not drawn); the shoulder move is symmetric (no lateral CoM shift) and adds the longer shoulder mounts' mass (TBD, the shoulder-to-torso interface is not drawn). Arm reach grows by the move (9.23–14.29 mm per side, sideways only). The upper-torso skin must cover the wider shoulders (pivot spacing in the table) and the taller neck.
 
 ## 3. Results
 
@@ -53,12 +74,12 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 
 | Joint | Direction | Target | Soft | Bumper | Hard | Bare contact | Skin contact | Binding | Limiting factor |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- | :--- |
-| Hip pitch | flexion | 120 | **102.5** | 104.5 | **107.5** | 107.5 | 104.0 | bare-frame contact - 5 deg | thigh front face vs pelvis bay front-bottom edge |
-| Hip pitch | extension | 30 | **30** | 32 | **35** | 66.5 | 63.0 | target (AAOS human range) | knee servo (posterior) vs pelvis bay rear-bottom edge |
+| Hip pitch | flexion | 120 | **103** | 105 | **108** | 108.0 | 104.5 | bare-frame contact - 5 deg | femur bar front face vs pelvis bay front-bottom edge (relieved 1.0 x 0.6 mm) |
+| Hip pitch | extension | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | target; no thigh part meets the bay to 80 deg (the XH540 that stood proud of the femur's back face is gone with the AK45 block) |
 | Hip roll | abduction | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none in the chain (thigh top passes below the bay) |
-| Hip roll | adduction | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | none in the chain; the other leg is a firmware coupled limit |
-| Hip yaw | external rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop |
-| Hip yaw | internal rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop |
+| Hip roll | adduction | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | none in the chain; the other leg (AK45 knee blocks) is a firmware coupled limit |
+| Hip yaw | external rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop |
+| Hip yaw | internal rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop |
 | Shoulder roll | abduction | 180 | **180** | 182 | **185** | none | none | target (AAOS human range) | head box (ESTIMATE) at full abduction |
 | Shoulder roll | adduction | 40 | **40** | 42 | **45** | none | none | target (AAOS human range) | torso / pelvis-bay side: coupled limit (arm must be abducted or pitched clear first) |
 | Shoulder pitch | flexion | 180 | **180** | 182 | **185** | none | none | target (AAOS human range) | target; nothing in its plane once the arm is clear of the torso (coupled limit) |
@@ -73,8 +94,8 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 | Wrist flex | extension | 70 | **70** | 72 | **75** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
 | Wrist deviation | radial | 20 | **20** | 22 | **25** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
 | Wrist deviation | ulnar | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
-| Neck tilt | flexion | 45 | **45** | 47 | **50** | 83.0 | 63.0 | target (AAOS human range) | head chin edge vs torso top (shoulder line) |
-| Neck tilt | extension | 45 | **45** | 47 | **50** | 83.0 | 63.0 | target (AAOS human range) | head back edge vs torso top (shoulder line) |
+| Neck tilt | flexion | 45 | **45** | 47 | **50** | 55.0 | 46.0 | target (AAOS human range) | head chin edge vs bay top (neck raised 42.0 mm) |
+| Neck tilt | extension | 45 | **45** | 47 | **50** | 55.0 | 46.0 | target (AAOS human range) | head back edge vs bay top (neck raised 42.0 mm) |
 | Head yaw | left | 60 | **60** | 62 | **65** | none | none | target (AAOS human range) | target; head turns above the neck, nothing in its plane; eye / camera cable loop |
 | Head yaw | right | 60 | **60** | 62 | **65** | none | none | target (AAOS human range) | target; head turns above the neck, nothing in its plane; eye / camera cable loop |
 
@@ -82,12 +103,12 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 
 | Joint | Direction | Target | Soft | Bumper | Hard | Bare contact | Skin contact | Binding | Limiting factor |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- | :--- |
-| Hip pitch | flexion | 120 | **95.5** | 97.5 | **100.5** | 101.2 | 95.5 | skin-on contact | thigh front face vs pelvis bay front-bottom edge |
-| Hip pitch | extension | 30 | **30** | 32 | **35** | 64.5 | 58.0 | target (AAOS human range) | knee servo (posterior) vs pelvis bay rear-bottom edge |
+| Hip pitch | flexion | 120 | **96** | 98 | **101** | 102.2 | 96.0 | skin-on contact | femur bar front face vs pelvis bay front-bottom edge (relieved 4.3 x 0.8 mm) |
+| Hip pitch | extension | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | target; no thigh part meets the bay to 80 deg (the XH540 that stood proud of the femur's back face is gone with the AK45 block) |
 | Hip roll | abduction | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none in the chain (thigh top passes below the bay) |
-| Hip roll | adduction | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | none in the chain; the other leg is a firmware coupled limit |
-| Hip yaw | external rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop |
-| Hip yaw | internal rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop |
+| Hip roll | adduction | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | none in the chain; the other leg (AK45 knee blocks) is a firmware coupled limit |
+| Hip yaw | external rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop |
+| Hip yaw | internal rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop |
 | Shoulder roll | abduction | 180 | **180** | 182 | **185** | none | none | target (AAOS human range) | head box (ESTIMATE) at full abduction |
 | Shoulder roll | adduction | 40 | **40** | 42 | **45** | none | none | target (AAOS human range) | torso / pelvis-bay side: coupled limit (arm must be abducted or pitched clear first) |
 | Shoulder pitch | flexion | 180 | **180** | 182 | **185** | none | none | target (AAOS human range) | target; nothing in its plane once the arm is clear of the torso (coupled limit) |
@@ -102,8 +123,8 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 | Wrist flex | extension | 70 | **70** | 72 | **75** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
 | Wrist deviation | radial | 20 | **20** | 22 | **25** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
 | Wrist deviation | ulnar | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
-| Neck tilt | flexion | 45 | **45** | 47 | **50** | 67.5 | 49.0 | target (AAOS human range) | head chin edge vs torso top (shoulder line) |
-| Neck tilt | extension | 45 | **45** | 47 | **50** | 67.5 | 49.0 | target (AAOS human range) | head back edge vs torso top (shoulder line) |
+| Neck tilt | flexion | 45 | **45** | 47 | **50** | 62.0 | 45.5 | target (AAOS human range) | head chin edge vs bay top (neck raised 9.5 mm) |
+| Neck tilt | extension | 45 | **45** | 47 | **50** | 62.0 | 45.5 | target (AAOS human range) | head back edge vs bay top (neck raised 9.5 mm) |
 | Head yaw | left | 60 | **60** | 62 | **65** | none | none | target (AAOS human range) | target; head turns above the neck, nothing in its plane; eye / camera cable loop |
 | Head yaw | right | 60 | **60** | 62 | **65** | none | none | target (AAOS human range) | target; head turns above the neck, nothing in its plane; eye / camera cable loop |
 
@@ -111,12 +132,12 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 
 | Joint | Direction | Target | Soft | Bumper | Hard | Bare contact | Skin contact | Binding | Limiting factor |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- | :--- |
-| Hip pitch | flexion | 120 | **98.5** | 100.5 | **103.5** | 103.5 | 100.5 | bare-frame contact - 5 deg | thigh front face vs pelvis bay front-bottom edge |
-| Hip pitch | extension | 30 | **30** | 32 | **35** | 65.5 | 62.5 | target (AAOS human range) | knee servo (posterior) vs pelvis bay rear-bottom edge |
+| Hip pitch | flexion | 120 | **101** | 103 | **106** | 106.0 | 102.5 | bare-frame contact - 5 deg | femur bar front face vs pelvis bay front-bottom edge (relieved 7.3 x 2.7 mm) |
+| Hip pitch | extension | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | target; no thigh part meets the bay to 80 deg (the XH540 that stood proud of the femur's back face is gone with the AK45 block) |
 | Hip roll | abduction | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none in the chain (thigh top passes below the bay) |
-| Hip roll | adduction | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | none in the chain; the other leg is a firmware coupled limit |
-| Hip yaw | external rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop |
-| Hip yaw | internal rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop |
+| Hip roll | adduction | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | none in the chain; the other leg (AK45 knee blocks) is a firmware coupled limit |
+| Hip yaw | external rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop |
+| Hip yaw | internal rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop |
 | Shoulder roll | abduction | 180 | **180** | 182 | **185** | none | none | target (AAOS human range) | head box (ESTIMATE) at full abduction |
 | Shoulder roll | adduction | 40 | **40** | 42 | **45** | none | none | target (AAOS human range) | torso / pelvis-bay side: coupled limit (arm must be abducted or pitched clear first) |
 | Shoulder pitch | flexion | 180 | **180** | 182 | **185** | none | none | target (AAOS human range) | target; nothing in its plane once the arm is clear of the torso (coupled limit) |
@@ -131,8 +152,8 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 | Wrist flex | extension | 70 | **70** | 72 | **75** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
 | Wrist deviation | radial | 20 | **20** | 22 | **25** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
 | Wrist deviation | ulnar | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
-| Neck tilt | flexion | 45 | **45** | 47 | **50** | 59.8 | 51.0 | target (AAOS human range) | head chin edge vs torso top (shoulder line) |
-| Neck tilt | extension | 45 | **45** | 47 | **50** | 59.8 | 51.0 | target (AAOS human range) | head back edge vs torso top (shoulder line) |
+| Neck tilt | flexion | 45 | **45** | 47 | **50** | 52.5 | 45.0 | target (AAOS human range) | head chin edge vs bay top (neck raised 17.0 mm) |
+| Neck tilt | extension | 45 | **45** | 47 | **50** | 52.5 | 45.0 | target (AAOS human range) | head back edge vs bay top (neck raised 17.0 mm) |
 | Head yaw | left | 60 | **60** | 62 | **65** | none | none | target (AAOS human range) | target; head turns above the neck, nothing in its plane; eye / camera cable loop |
 | Head yaw | right | 60 | **60** | 62 | **65** | none | none | target (AAOS human range) | target; head turns above the neck, nothing in its plane; eye / camera cable loop |
 
@@ -140,12 +161,12 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 
 | Joint | Direction | Target | Soft | Bumper | Hard | Bare contact | Skin contact | Binding | Limiting factor |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- | :--- |
-| Hip pitch | flexion | 120 | **92** | 94 | **97** | 97.8 | 92.2 | skin-on contact | thigh front face vs pelvis bay front-bottom edge |
-| Hip pitch | extension | 30 | **30** | 32 | **35** | 63.0 | 57.5 | target (AAOS human range) | knee servo (posterior) vs pelvis bay rear-bottom edge |
+| Hip pitch | flexion | 120 | **92.5** | 94.5 | **97.5** | 99.0 | 92.8 | skin-on contact | femur bar front face vs pelvis bay front-bottom edge (relieved 7.2 x 1.3 mm) |
+| Hip pitch | extension | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | target; no thigh part meets the bay to 80 deg (the XH540 that stood proud of the femur's back face is gone with the AK45 block) |
 | Hip roll | abduction | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none in the chain (thigh top passes below the bay) |
-| Hip roll | adduction | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | none in the chain; the other leg is a firmware coupled limit |
-| Hip yaw | external rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop |
-| Hip yaw | internal rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop |
+| Hip roll | adduction | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | none in the chain; the other leg (AK45 knee blocks) is a firmware coupled limit |
+| Hip yaw | external rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop |
+| Hip yaw | internal rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop |
 | Shoulder roll | abduction | 180 | **180** | 182 | **185** | none | none | target (AAOS human range) | head box (ESTIMATE) at full abduction |
 | Shoulder roll | adduction | 40 | **40** | 42 | **45** | none | none | target (AAOS human range) | torso / pelvis-bay side: coupled limit (arm must be abducted or pitched clear first) |
 | Shoulder pitch | flexion | 180 | **180** | 182 | **185** | none | none | target (AAOS human range) | target; nothing in its plane once the arm is clear of the torso (coupled limit) |
@@ -160,8 +181,8 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 | Wrist flex | extension | 70 | **70** | 72 | **75** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
 | Wrist deviation | radial | 20 | **20** | 22 | **25** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
 | Wrist deviation | ulnar | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
-| Neck tilt | flexion | 45 | **41.5** | 43.5 | **46.5** | 54.2 | 41.5 | skin-on contact | head chin edge vs torso top (shoulder line) |
-| Neck tilt | extension | 45 | **41.5** | 43.5 | **46.5** | 54.2 | 41.5 | skin-on contact | head back edge vs torso top (shoulder line) |
+| Neck tilt | flexion | 45 | **45** | 47 | **50** | 59.5 | 45.5 | target (AAOS human range) | head chin edge vs torso top (shoulder line) (neck raised 1.5 mm) |
+| Neck tilt | extension | 45 | **45** | 47 | **50** | 59.5 | 45.5 | target (AAOS human range) | head back edge vs torso top (shoulder line) (neck raised 1.5 mm) |
 | Head yaw | left | 60 | **60** | 62 | **65** | none | none | target (AAOS human range) | target; head turns above the neck, nothing in its plane; eye / camera cable loop |
 | Head yaw | right | 60 | **60** | 62 | **65** | none | none | target (AAOS human range) | target; head turns above the neck, nothing in its plane; eye / camera cable loop |
 
@@ -169,12 +190,12 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 
 | Joint | Direction | Target | Soft | Bumper | Hard | Bare contact | Skin contact | Binding | Limiting factor |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- | :--- |
-| Hip pitch | flexion | 120 | **95** | 97 | **100** | 100.2 | 97.5 | bare-frame contact - 5 deg | thigh front face vs pelvis bay front-bottom edge |
-| Hip pitch | extension | 30 | **30** | 32 | **35** | 65.5 | 62.5 | target (AAOS human range) | knee servo (posterior) vs pelvis bay rear-bottom edge |
+| Hip pitch | flexion | 120 | **98** | 100 | **103** | 103.0 | 99.5 | bare-frame contact - 5 deg | femur bar front face vs pelvis bay front-bottom edge (relieved 10.5 x 7.3 mm) |
+| Hip pitch | extension | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | target; no thigh part meets the bay to 80 deg (the XH540 that stood proud of the femur's back face is gone with the AK45 block) |
 | Hip roll | abduction | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none in the chain (thigh top passes below the bay) |
-| Hip roll | adduction | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | none in the chain; the other leg is a firmware coupled limit |
-| Hip yaw | external rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop |
-| Hip yaw | internal rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop |
+| Hip roll | adduction | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | none in the chain; the other leg (AK45 knee blocks) is a firmware coupled limit |
+| Hip yaw | external rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop |
+| Hip yaw | internal rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop |
 | Shoulder roll | abduction | 180 | **180** | 182 | **185** | none | none | target (AAOS human range) | head box (ESTIMATE) at full abduction |
 | Shoulder roll | adduction | 40 | **40** | 42 | **45** | none | none | target (AAOS human range) | torso / pelvis-bay side: coupled limit (arm must be abducted or pitched clear first) |
 | Shoulder pitch | flexion | 180 | **180** | 182 | **185** | none | none | target (AAOS human range) | target; nothing in its plane once the arm is clear of the torso (coupled limit) |
@@ -189,8 +210,8 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 | Wrist flex | extension | 70 | **70** | 72 | **75** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
 | Wrist deviation | radial | 20 | **20** | 22 | **25** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
 | Wrist deviation | ulnar | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
-| Neck tilt | flexion | 45 | **43** | 45 | **48** | 49.8 | 43.2 | skin-on contact | head chin edge vs torso top (shoulder line) |
-| Neck tilt | extension | 45 | **43** | 45 | **48** | 49.8 | 43.2 | skin-on contact | head back edge vs torso top (shoulder line) |
+| Neck tilt | flexion | 45 | **45** | 47 | **50** | 52.8 | 45.8 | target (AAOS human range) | head chin edge vs torso top (shoulder line) (neck raised 1.0 mm) |
+| Neck tilt | extension | 45 | **45** | 47 | **50** | 52.8 | 45.8 | target (AAOS human range) | head back edge vs torso top (shoulder line) (neck raised 1.0 mm) |
 | Head yaw | left | 60 | **60** | 62 | **65** | none | none | target (AAOS human range) | target; head turns above the neck, nothing in its plane; eye / camera cable loop |
 | Head yaw | right | 60 | **60** | 62 | **65** | none | none | target (AAOS human range) | target; head turns above the neck, nothing in its plane; eye / camera cable loop |
 
@@ -198,12 +219,12 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 
 | Joint | Direction | Target | Soft | Bumper | Hard | Bare contact | Skin contact | Binding | Limiting factor |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- | :--- |
-| Hip pitch | flexion | 120 | **91** | 93 | **96** | 96.2 | 91.0 | skin-on contact | thigh front face vs pelvis bay front-bottom edge |
-| Hip pitch | extension | 30 | **30** | 32 | **35** | 62.5 | 57.2 | target (AAOS human range) | knee servo (posterior) vs pelvis bay rear-bottom edge |
+| Hip pitch | flexion | 120 | **91** | 93 | **96** | 96.2 | 91.0 | skin-on contact | femur bar front face vs pelvis bay front-bottom edge |
+| Hip pitch | extension | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | target; no thigh part meets the bay to 80 deg (the XH540 that stood proud of the femur's back face is gone with the AK45 block) |
 | Hip roll | abduction | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none in the chain (thigh top passes below the bay) |
-| Hip roll | adduction | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | none in the chain; the other leg is a firmware coupled limit |
-| Hip yaw | external rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop |
-| Hip yaw | internal rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop |
+| Hip roll | adduction | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | none in the chain; the other leg (AK45 knee blocks) is a firmware coupled limit |
+| Hip yaw | external rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop |
+| Hip yaw | internal rotation | 45 | **45** | 47 | **50** | none | none | target (AAOS human range) | none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop |
 | Shoulder roll | abduction | 180 | **180** | 182 | **185** | none | none | target (AAOS human range) | head box (ESTIMATE) at full abduction |
 | Shoulder roll | adduction | 40 | **40** | 42 | **45** | none | none | target (AAOS human range) | torso / pelvis-bay side: coupled limit (arm must be abducted or pitched clear first) |
 | Shoulder pitch | flexion | 180 | **180** | 182 | **185** | none | none | target (AAOS human range) | target; nothing in its plane once the arm is clear of the torso (coupled limit) |
@@ -218,8 +239,8 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 | Wrist flex | extension | 70 | **70** | 72 | **75** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
 | Wrist deviation | radial | 20 | **20** | 22 | **25** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
 | Wrist deviation | ulnar | 30 | **30** | 32 | **35** | none | none | target (AAOS human range) | target; palm wrist-face setback (undrawn wrist bracket); 30-sheath bend |
-| Neck tilt | flexion | 45 | **38.5** | 40.5 | **43.5** | 49.8 | 38.8 | skin-on contact | head chin edge vs torso top (shoulder line) |
-| Neck tilt | extension | 45 | **38.5** | 40.5 | **43.5** | 49.8 | 38.8 | skin-on contact | head back edge vs torso top (shoulder line) |
+| Neck tilt | flexion | 45 | **45** | 47 | **50** | 59.0 | 45.8 | target (AAOS human range) | head chin edge vs torso top (shoulder line) (neck raised 3.0 mm) |
+| Neck tilt | extension | 45 | **45** | 47 | **50** | 59.0 | 45.8 | target (AAOS human range) | head back edge vs torso top (shoulder line) (neck raised 3.0 mm) |
 | Head yaw | left | 60 | **60** | 62 | **65** | none | none | target (AAOS human range) | target; head turns above the neck, nothing in its plane; eye / camera cable loop |
 | Head yaw | right | 60 | **60** | 62 | **65** | none | none | target (AAOS human range) | target; head turns above the neck, nothing in its plane; eye / camera cable loop |
 
@@ -229,29 +250,39 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Hip axis below the pelvis bay floor (mm) | 23.6 | 23.6 | 23.6 | 23.6 | 23.6 | 23.6 |
 | Bay top above the hip axis vs shoulder line (mm) | 175.6 / 129.3 | 149.7 / 139.1 | 167.6 / 148.6 | 158.1 / 158.4 | 142.6 / 168.2 | 143.6 / 168.2 |
-| Hip flexion skin contact, knee 90° / 135° (deg) | 104.0 / 104.0 | 95.5 / 95.5 | 100.5 / 100.5 | 92.2 / 92.2 | 97.5 / 97.5 | 91.0 / 91.0 |
-| Hip adduction vs the other (straight) leg, bare / skin (deg): firmware coupled limit | 18.8 / 17.5 | 18.8 / 16.5 | 21.8 / 20.5 | 21.0 / 19.0 | 24.0 / 23.0 | 22.2 / 20.2 |
-| Hip yaw: gap between the two swept thighs (mm, bare) | 4.1 | 3.7 | 13.9 | 12.7 | 23.9 | 17.3 |
-| Shoulder: upper-arm gap to the torso / bay side at roll 0 (mm, bare; negative = overlap) | -2.23 | -3.24 | -2.28 | -3.29 | -2.29 | -3.29 |
-| Shoulder: minimum abduction to clear it, bare / skin (deg): firmware coupled limit | 13.50 / 23.50 | 16.75 / 32.25 | 12.25 / 21.00 | 15.00 / 29.00 | 11.00 / 19.00 | 14.25 / 27.75 |
-| Shoulder: torso half-width that lets the arm hang at roll 0, bare / skin (mm) | 42.1 / 36.6 | 45.4 / 35.9 | 48.5 / 43.0 | 51.7 / 42.2 | 55.0 / 49.5 | 55.0 / 45.5 |
+| Hip relief on the bay's front-bottom edge, along the floor x up the front face (mm; face angle) | 1.0 x 0.6 (30°) | 4.3 x 0.8 (10°) | 7.3 x 2.7 (20°) | 7.2 x 1.3 (10°) | 10.5 x 7.3 (35°) | 0.0 x 0.0 (0°) |
+| Hip relief: least wall-less distance to a content corner (mm; ≥ 0.5 required) | 0.73 | 0.61 | 0.71 | 0.51 | 0.52 | none |
+| Hip flexion soft limit without / with the relief (deg) | 102.5 / 103 | 95.5 / 96 | 98.5 / 101 | 92 / 92.5 | 95 / 98 | 91 / 91 |
+| Relief that would give 120° (mm; face angle) | 24.6 x 35.1 (55°) | 39.4 x 39.4 (45°) | 32.7 x 22.9 (35°) | 50.9 x 29.4 (30°) | 41.2 x 28.8 (35°) | 56.5 x 32.6 (30°) |
+| Contents that 120° relief would cut into (mm short of wall + 0.5) | pack 9.0, TinyBMS 17.8, converter decks 19.0 | TinyBMS 23.5, converter decks 22.7 | pack 7.8, TinyBMS 14.0, converter decks 11.9 | pack 21.2, TinyBMS 19.7 | pack 17.6, TinyBMS 15.9 | pack 22.6, TinyBMS 21.1 |
+| Hip flexion skin contact, knee 90° / 135° (deg) | 104.5 / 104.5 | 96.0 / 96.0 | 102.5 / 102.5 | 92.8 / 92.8 | 99.5 / 99.5 | 91.0 / 91.0 |
+| Hip adduction vs the other (straight) leg, bare / skin (deg): firmware coupled limit | 10.0 / 9.0 | 11.5 / 9.8 | 13.5 / 12.5 | 14.8 / 13.0 | 16.5 / 15.5 | 16.0 / 14.5 |
+| AK45 knee blocks: gap between the knees at hip roll 0, yaw 0 (mm, bare) | 25.4 | 31.1 | 38.0 | 43.6 | 50.8 | 50.0 |
+| Hip yaw: AK45 knee swept radius about the yaw axis (mm); gap between full swept circles (mm) | 45.0; -4.2 | 55.0; -17.7 | 51.8; -5.0 | 56.7; -8.3 | 52.8; 5.9 | 57.8; -4.1 |
+| Hip yaw: knee medial reach over ±50° (mm); knee gap with both legs at the worst yaw (mm, bare; negative = clash: coupled limit) | 39.0; 7.8 | 39.2; 13.8 | 39.0; 20.5 | 39.3; 26.4 | 39.1; 33.3 | 39.4; 32.8 |
+| Shoulder pivots apart, old 0.259 H -> moved out (mm); per side | 116.29 -> 134.76; +9.23 | 125.10 -> 153.58; +14.24 | 133.64 -> 152.21; +9.28 | 142.45 -> 171.03; +14.29 | 151.26 -> 169.84; +9.29 | 151.26 -> 179.84; +14.29 |
+| Shoulder: upper-arm gap to the torso / bay side at roll 0 (mm, bare; negative = overlap) | 7.00 | 11.00 | 7.00 | 11.00 | 7.00 | 11.00 |
+| Shoulder: minimum abduction to clear it, bare / skin (deg): firmware coupled limit | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 |
+| Shoulder: torso half-width that lets the arm hang at roll 0, bare / skin (mm) | 51.4 / 45.9 | 59.6 / 50.1 | 57.8 / 52.3 | 66.0 / 56.5 | 64.3 / 58.8 | 69.3 / 59.8 |
 | Elbow: forearm near-face setback for 150° soft, bare / skin (mm) | 51.00 / 56.75 | 54.75 / 65.25 | 58.25 / 64.25 | 62.00 / 72.75 | 65.75 / 71.75 | 65.75 / 76.50 |
 | Elbow: contact with the knee-style setback 31.5 s, bare / skin (deg) | 140.8 / 136.0 | 140.8 / 133.0 | 140.8 / 136.8 | 141.0 / 134.0 | 141.0 / 137.2 | 141.0 / 134.5 |
 | Wrist flex: palm wrist-face setback, bare / skin (mm) | 15.50 / 18.00 | 16.50 / 21.00 | 17.75 / 20.25 | 18.75 / 23.25 | 20.00 / 22.50 | 20.00 / 24.50 |
 | Wrist deviation: palm wrist-face setback, bare / skin (mm) | 17.75 / 20.25 | 19.00 / 23.50 | 20.25 / 22.75 | 21.50 / 26.00 | 22.75 / 25.25 | 22.75 / 27.25 |
-| Neck flexion skin contact if the bay rises above the shoulder line (deg) | 0.0 | 20.8 | 6.2 | none | none | none |
+| Neck: bay top above the shoulder line (mm) | +46.3 | +10.6 | +19.0 | -0.3 | -25.6 | -24.6 |
+| Neck flexion skin contact before the rise, bay included (deg) | 0.0 | 20.8 | 6.2 | 41.5 | 43.2 | 38.8 |
+| Neck rise (mm); standing height H -> H + rise (mm) | 42.0; 449 -> 491.0 | 9.5; 483 -> 492.5 | 17.0; 516 -> 533.0 | 1.5; 550 -> 551.5 | 1.0; 584 -> 585.0 | 3.0; 584 -> 587.0 |
 
 ### 3.3 Stop loads (ESTIMATE)
 
-Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py`) pushing the dowel at the lug radius. Run-away = the joint arriving at no-load speed with the subtree inertia about its axis (MuJoCo model, mid mass case, zero pose); the pad absorbs it over the 3° bumper arc (linear pad: peak = stall force + 2 KE / travel). Capped = the same with the firmware approach cap (30 % of no-load speed in the last 10° before a soft limit). HD-S and HD-M: no MuJoCo model row yet, run-away TBD.
+Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py`) pushing the dowel at the lug radius. Run-away = the joint arriving at no-load speed with the subtree inertia about its axis (MuJoCo model built by `sim/mujoco/build_model.py` with its default mass model, mid mass case, zero pose: that model places the AK45-10 knee block, the drawn ankles and the rear pod from `sim/sim_mass.py` and reconciles the total to `sim/sim_mass.py` `total_kg`, so the leg inertias carry the knee block and ankle mass that `docs/SIM_MASS.md` found missing); the pad absorbs it over the 3° bumper arc (linear pad: peak = stall force + 2 KE / travel). Capped = the same with the firmware approach cap (30 % of no-load speed in the last 10° before a soft limit). All six sizes have a MuJoCo model row (HD-S and HD-M since they joined `sim/variants.py`).
 
 #### S
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | 0.0237 | 470.5 | 1316 | 42.3 | 408 |
-| Hip roll | XM540-W270-T | 18 | 570 | 0.0238 | 109.0 | 802 | 9.8 | 591 |
-| Hip yaw | XM430-W350-T | 16 | 246 | 0.0004 | 4.4 | 256 | 0.4 | 247 |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0288 | 573.4 | 1535 | 51.6 | 427 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0291 | 133.0 | 853 | 12.0 | 596 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0005 | 5.0 | 258 | 0.4 | 247 |
 | Shoulder roll | MX-64AT | 18 | 318 | 0.0153 | 303.6 | 962 | 27.3 | 376 |
 | Shoulder pitch | MX-64AT | 18 | 318 | 0.0154 | 306.1 | 968 | 27.6 | 376 |
 | Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0001 | 0.8 | 248 | 0.1 | 246 |
@@ -266,26 +297,26 @@ Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | none | none | none | none | none |
-| Hip roll | XM540-W270-T | 18 | 570 | none | none | none | none | none |
-| Hip yaw | XM430-W350-T | 16 | 246 | none | none | none | none | none |
-| Shoulder roll | MX-64AT | 18 | 318 | none | none | none | none | none |
-| Shoulder pitch | MX-64AT | 18 | 318 | none | none | none | none | none |
-| Shoulder yaw | XM430-W350-T | 16 | 246 | none | none | none | none | none |
-| Elbow | STS3215 | 14 | 116 | none | none | none | none | none |
-| Forearm roll | STS3032 | 10 | 44 | none | none | none | none | none |
-| Wrist flex | STS3032 | 10 | 44 | none | none | none | none | none |
-| Wrist deviation | STS3032 | 10 | 44 | none | none | none | none | none |
-| Neck tilt | STS3215 | 14 | 116 | none | none | none | none | none |
-| Head yaw | STS3032 | 10 | 44 | none | none | none | none | none |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0421 | 837.0 | 2094 | 75.3 | 478 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0423 | 193.7 | 981 | 17.4 | 607 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0006 | 6.6 | 262 | 0.6 | 247 |
+| Shoulder roll | MX-64AT | 18 | 318 | 0.0240 | 476.4 | 1329 | 42.9 | 409 |
+| Shoulder pitch | MX-64AT | 18 | 318 | 0.0241 | 478.5 | 1333 | 43.1 | 409 |
+| Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0001 | 1.3 | 249 | 0.1 | 246 |
+| Elbow | STS3215 | 14 | 116 | 0.0058 | 55.9 | 268 | 5.0 | 129 |
+| Forearm roll | STS3032 | 10 | 44 | 0.0000 | 2.7 | 54 | 0.2 | 45 |
+| Wrist flex | STS3032 | 10 | 44 | 0.0004 | 25.9 | 143 | 2.3 | 53 |
+| Wrist deviation | STS3032 | 10 | 44 | 0.0004 | 27.8 | 150 | 2.5 | 54 |
+| Neck tilt | STS3215 | 14 | 116 | 0.0003 | 2.9 | 124 | 0.3 | 116 |
+| Head yaw | STS3032 | 10 | 44 | 0.0001 | 4.9 | 63 | 0.4 | 46 |
 
 #### M
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | 0.0377 | 750.2 | 1910 | 67.5 | 461 |
-| Hip roll | XM540-W270-T | 18 | 570 | 0.0379 | 173.3 | 938 | 15.6 | 603 |
-| Hip yaw | XM430-W350-T | 16 | 246 | 0.0005 | 5.8 | 260 | 0.5 | 247 |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0451 | 897.5 | 2222 | 80.8 | 489 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0453 | 207.5 | 1011 | 18.7 | 610 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0006 | 6.3 | 261 | 0.6 | 247 |
 | Shoulder roll | MX-64AT | 18 | 318 | 0.0274 | 543.9 | 1472 | 49.0 | 422 |
 | Shoulder pitch | MX-64AT | 18 | 318 | 0.0275 | 546.0 | 1477 | 49.1 | 422 |
 | Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0001 | 1.4 | 249 | 0.1 | 246 |
@@ -300,26 +331,26 @@ Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | none | none | none | none | none |
-| Hip roll | XM540-W270-T | 18 | 570 | none | none | none | none | none |
-| Hip yaw | XM430-W350-T | 16 | 246 | none | none | none | none | none |
-| Shoulder roll | MX-64AT | 18 | 318 | none | none | none | none | none |
-| Shoulder pitch | MX-64AT | 18 | 318 | none | none | none | none | none |
-| Shoulder yaw | XM430-W350-T | 16 | 246 | none | none | none | none | none |
-| Elbow | STS3215 | 14 | 116 | none | none | none | none | none |
-| Forearm roll | STS3032 | 10 | 44 | none | none | none | none | none |
-| Wrist flex | STS3032 | 10 | 44 | none | none | none | none | none |
-| Wrist deviation | STS3032 | 10 | 44 | none | none | none | none | none |
-| Neck tilt | STS3215 | 14 | 116 | none | none | none | none | none |
-| Head yaw | STS3032 | 10 | 44 | none | none | none | none | none |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0653 | 1297.7 | 3072 | 116.8 | 566 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0655 | 299.5 | 1206 | 27.0 | 628 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0008 | 8.7 | 267 | 0.8 | 248 |
+| Shoulder roll | MX-64AT | 18 | 318 | 0.0415 | 824.7 | 2068 | 74.2 | 475 |
+| Shoulder pitch | MX-64AT | 18 | 318 | 0.0415 | 826.0 | 2071 | 74.3 | 476 |
+| Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0002 | 2.2 | 251 | 0.2 | 246 |
+| Elbow | STS3215 | 14 | 116 | 0.0102 | 98.2 | 384 | 8.8 | 140 |
+| Forearm roll | STS3032 | 10 | 44 | 0.0001 | 4.7 | 62 | 0.4 | 46 |
+| Wrist flex | STS3032 | 10 | 44 | 0.0007 | 48.4 | 229 | 4.4 | 61 |
+| Wrist deviation | STS3032 | 10 | 44 | 0.0008 | 52.2 | 244 | 4.7 | 62 |
+| Neck tilt | STS3215 | 14 | 116 | 0.0005 | 4.5 | 128 | 0.4 | 117 |
+| Head yaw | STS3032 | 10 | 44 | 0.0001 | 7.0 | 71 | 0.6 | 47 |
 
 #### L
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | 0.0581 | 1154.8 | 2768 | 103.9 | 538 |
-| Hip roll | XM540-W270-T | 18 | 570 | 0.0582 | 266.2 | 1135 | 24.0 | 621 |
-| Hip yaw | XM430-W350-T | 16 | 246 | 0.0007 | 7.8 | 264 | 0.7 | 248 |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0678 | 1347.5 | 3177 | 121.3 | 575 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0679 | 310.9 | 1230 | 28.0 | 630 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0008 | 8.2 | 265 | 0.7 | 248 |
 | Shoulder roll | MX-64AT | 18 | 318 | 0.0461 | 916.4 | 2262 | 82.5 | 493 |
 | Shoulder pitch | MX-64AT | 18 | 318 | 0.0461 | 917.5 | 2265 | 82.6 | 493 |
 | Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0002 | 2.3 | 251 | 0.2 | 246 |
@@ -334,9 +365,9 @@ Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | 0.0707 | 1406.2 | 3302 | 126.6 | 586 |
-| Hip roll | XM540-W270-T | 18 | 570 | 0.0708 | 323.9 | 1258 | 29.2 | 632 |
-| Hip yaw | XM430-W350-T | 16 | 246 | 0.0009 | 9.7 | 269 | 0.9 | 248 |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0800 | 1591.1 | 3694 | 143.2 | 622 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0802 | 366.9 | 1349 | 33.0 | 640 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0009 | 10.1 | 270 | 0.9 | 248 |
 | Shoulder roll | MX-64AT | 18 | 318 | 0.0532 | 1058.8 | 2565 | 95.3 | 520 |
 | Shoulder pitch | MX-64AT | 18 | 318 | 0.0533 | 1059.5 | 2566 | 95.4 | 520 |
 | Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0003 | 2.8 | 252 | 0.2 | 246 |
@@ -354,7 +385,7 @@ Degrees, sim sign convention for the LEFT side (`sim/mujoco/build_model.py` head
 ```cpp
 // Unit-1 joint soft limits (docs/JOINT_STOPS.md section 3.4; generated). Hard stops are 5 deg beyond each value.
 // index: 0 S, 1 HD-S, 2 M, 3 HD-M, 4 L, 5 HD
-constexpr float SOFT_HIP_PITCH_DEG[6][2] = {{-102.5f, 30.0f}, {-95.5f, 30.0f}, {-98.5f, 30.0f}, {-92.0f, 30.0f}, {-95.0f, 30.0f}, {-91.0f, 30.0f}};
+constexpr float SOFT_HIP_PITCH_DEG[6][2] = {{-103.0f, 30.0f}, {-96.0f, 30.0f}, {-101.0f, 30.0f}, {-92.5f, 30.0f}, {-98.0f, 30.0f}, {-91.0f, 30.0f}};
 constexpr float SOFT_HIP_ROLL_DEG[6][2] = {{-30.0f, 45.0f}, {-30.0f, 45.0f}, {-30.0f, 45.0f}, {-30.0f, 45.0f}, {-30.0f, 45.0f}, {-30.0f, 45.0f}};
 constexpr float SOFT_HIP_YAW_DEG[6][2] = {{-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}};
 constexpr float SOFT_SHOULDER_ROLL_DEG[6][2] = {{-40.0f, 180.0f}, {-40.0f, 180.0f}, {-40.0f, 180.0f}, {-40.0f, 180.0f}, {-40.0f, 180.0f}, {-40.0f, 180.0f}};
@@ -364,16 +395,18 @@ constexpr float SOFT_ELBOW_DEG[6][2] = {{-150.0f, 0.0f}, {-150.0f, 0.0f}, {-150.
 constexpr float SOFT_FOREARM_ROLL_DEG[6][2] = {{-80.0f, 80.0f}, {-80.0f, 80.0f}, {-80.0f, 80.0f}, {-80.0f, 80.0f}, {-80.0f, 80.0f}, {-80.0f, 80.0f}};
 constexpr float SOFT_WRIST_FLEX_DEG[6][2] = {{-80.0f, 70.0f}, {-80.0f, 70.0f}, {-80.0f, 70.0f}, {-80.0f, 70.0f}, {-80.0f, 70.0f}, {-80.0f, 70.0f}};
 constexpr float SOFT_WRIST_DEV_DEG[6][2] = {{-30.0f, 20.0f}, {-30.0f, 20.0f}, {-30.0f, 20.0f}, {-30.0f, 20.0f}, {-30.0f, 20.0f}, {-30.0f, 20.0f}};
-constexpr float SOFT_NECK_TILT_DEG[6][2] = {{-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-41.5f, 41.5f}, {-43.0f, 43.0f}, {-38.5f, 38.5f}};
+constexpr float SOFT_NECK_TILT_DEG[6][2] = {{-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}, {-45.0f, 45.0f}};
 constexpr float SOFT_HEAD_YAW_DEG[6][2] = {{-60.0f, 60.0f}, {-60.0f, 60.0f}, {-60.0f, 60.0f}, {-60.0f, 60.0f}, {-60.0f, 60.0f}, {-60.0f, 60.0f}};
 constexpr float SOFT_APPROACH_ZONE_DEG = 10.0f;    // speed cap zone before each soft limit
 constexpr float SOFT_APPROACH_SPEED_FRAC = 0.30f;  // of the servo's no-load speed
+// coupled limit: hip adduction with the other leg straight (AK45 knee blocks meet; skin-on, rounded down to 0.5 deg)
+constexpr float COUPLED_HIP_ADD_OTHER_LEG_DEG[6] = {9.0f, 9.5f, 12.5f, 13.0f, 15.5f, 14.5f};
 ```
 <!-- JOINT_STOPS:END -->
 
 ## 4. Stop hardware (`cad/joint_stops.scad`)
 
-The same three-part set at every joint. Renders (one overview per size, `overview_<size>.png`; each M joint, `M_<joint>.png`; the hip and shoulder layout context per size, `hip_context_<size>.png` and `shoulder_context_<size>.png`) are generated, not committed (the repo's commit path takes text files only). Regenerate them from `cad/` with, for example:
+The same three-part set at every joint. Renders are committed in `docs/img/joint_stops/` by the manual "Render CAD images" workflow (`.github/workflows/render-images.yml`, run by hand; the repo's commit path takes text files only): one overview per size (`overview_<size>.png`), each M joint (`M_<joint>.png`), and the hip and shoulder layout context per size (`hip_context_<size>.png`, `shoulder_context_<size>.png`). **Status:** the committed set was rendered before Craig's 2026-12-10 decisions reached `cad/` (moved-out shoulder pivot, hip relief, raised neck), so the hip and shoulder context images show the old layout until the workflow is run again. The workflow does not render `neck_context_<size>.png`; that image has to be added to its loop (workflow owner). Regenerate by hand from `cad/` with, for example:
 
 ```
 xvfb-run -a openscad --hardwarnings --colorscheme=Tomorrow --imgsize=1200,900 --viewall --autocenter -D 'size="M"' -D 'part="overview"' -D explode=14 joint_stops.scad -o overview_M.png
@@ -381,7 +414,7 @@ xvfb-run -a openscad --hardwarnings --colorscheme=Tomorrow --imgsize=900,900 --v
 xvfb-run -a openscad --hardwarnings --colorscheme=Tomorrow --imgsize=1000,1000 --camera=0,0,0,0,0,0,500 --viewall --autocenter --projection=o -D 'size="M"' -D 'part="hip_context"' joint_stops.scad -o hip_context_M.png
 ```
 
-Context colours: grey pelvis bay (or torso side), pink skin line, blue limb at 0°, green at the soft limit, red at the hard stop.
+Context colours: grey pelvis bay (with the hip relief) or torso side, pink skin line, blue limb at 0°, green at the soft limit, red at the hard stop; the ghost in the shoulder context is the old 0.259 H / 2 pivot.
 
 | Part | Side | What it is | Numbers |
 | :--- | :--- | :--- | :--- |
@@ -389,17 +422,17 @@ Context colours: grey pelvis bay (or torso side), pink skin line, blue limb at 0
 | Plate with fence | fixed (servo case or parent bracket) | Annulus with a raised fence over the forbidden arc; the fence end faces are the rigid stops at the hard angle | Fence 6 / 6 / 5 / 4 mm tall; plate 3 × s × wall_k; three case screws (pattern TBD) |
 | Pad | in a pocket in each fence end | Elastomer bumper, proud of the rigid face by the 3° bumper arc, 50 % maximum compression | Proud 0.52–0.94 mm, at least 2.0 mm thick |
 
-All parts render with `openscad --hardwarnings` at every size, every joint (228 renders: ring, plate and pad for 12 joints × 6 sizes, plus two context parts per size). The asserts fail the render if the fence arc is too short for the pad pockets or the travel plus the dowel exceeds one turn (the largest travel, shoulder pitch and roll, is 230–250° plus the dowel).
+All parts render with `openscad --hardwarnings` at every size, every joint (ring, plate and pad for 12 joints × 6 sizes, three context parts and the overview per size, and `cad/pelvis_bay.scad` bay and assembly at S, M, L, HD). The asserts fail the render if the fence arc is too short for the pad pockets or the travel plus the dowel exceeds one turn (the largest travel, shoulder pitch and roll, is 230–250° plus the dowel).
 
 **Horn and case screw patterns** are not in the repo (ROBOTIS and Feetech drawings not read, `cad/dxl_servos.scad`), so the screw circles in the stop parts are placeholders, TBD.
 
 ## 5. Open design questions for Craig
 
-1. **Shoulder vs torso width.** Options: (a) narrow the upper torso shell to the half-width in section 3.2 (M: 48.5 mm bare, 43.0 mm skin-on; the bay is 51.3 mm), which needs the bay narrowed too; (b) move the shoulder pivot out by the overlap (M: 2.3 mm bare, 8.0 mm skin-on), widening the shoulders past 0.259 H; (c) accept a rest pose with the arms out by the minimum abduction (M: 12.25° bare, 21.0° skin-on). Until decided the firmware coupled limit blocks shoulder roll below that abduction while the arm is beside the torso.
-2. **Hip flexion.** Keep 91–102.5° (sitting works; deep squats limited), or relieve the bay's front-bottom edge (a chamfer at the groin) or narrow the bay so less of the thigh passes under it, to get closer to 120°.
-3. **Bay height vs the neck at S, HD-S and M.** Lower the bay (repack), raise the neck axis, or accept the neck limit with the bay as tall as it is.
-4. **Elbow.** 150° with the long forearm tongue (Jade's call, soft 150° in the tables), or a knee-style setback and about 133–137°.
-5. **Skin rule.** 50 % skin compression at the soft limit (Jade's call) or no skin contact.
+The first five questions were answered on 2026-12-10, 12:15 AM PT (section 2a). New questions from applying them:
+
+1. **Hip flexion to 120°.** The relief that fits the contents gives 91–103°. 120° needs the bigger relief of section 2a, which needs room behind the front wall over each thigh strip: move the pack, TinyBMS and converter decks back or up by the amounts in the table (7.8–23.5 mm), or accept 91–103°. Conservative option applied: contents stay, 91–103°.
+2. **S standing height.** With the bay heights now in `cad/pelvis_bay.scad` (4S), raising the neck clear of the S bay makes S 491.0 mm tall (from 449), close to HD-S at 492.5 mm. When that file takes the 6S core sets (S and M packs in the rear pod, Craig 12:36 AM PT), the rule gives S 0.0 mm and M 0.0 mm, but HD-M 14.5, L 3.5 and HD 6.5 mm, because the 6S2P core set is 145 mm tall (section 2a preview). Nothing to decide unless Craig wants a cap on the rise; this is listed so the height change is not a surprise. Applied: the rule as Craig decided, recomputed from the bay file.
+3. **Height labels.** The size table keeps H (449 / 483 / 516 / 550 / 584 / 584 mm) as the scaling base for every body ratio; the standing heights in section 2a are H + rise. Rename the sizes by standing height, or keep H as the nominal label? Conservative option applied: H unchanged everywhere, the standing height reported here.
 
 ## 6. For the fabricator
 
@@ -408,9 +441,10 @@ All parts render with `openscad --hardwarnings` at every size, every joint (228 
 - Horn screw circle and case screw pattern per servo (read from the ROBOTIS and Feetech drawings), then set them in `cad/joint_stops.scad`.
 - Print material for rings and plates (the frame resin, `docs/FAB_GUIDE.md`); the run-away peaks of 0.9–1.9 kN at the hip and shoulder (section 3.3) are for B34 to confirm or for the fabricator to answer with a metal plate.
 
-## 7. Not done here, and why
+## 7. Follow-ups (exact list) and why they are not done here
 
-- **`sim/mujoco/build_model.py` ROM is not changed.** The sim step-3 job is editing the sim now, and one shared ROM dict cannot carry per-size limits; the change (read the soft limits from `docs/joint_stops_<size>.json`, cite this file instead of the AAOS placeholder in `est("joint_limits")`) is a small follow-up once that job lands, with pytest and the standing check re-run.
-- **`firmware/include/config.h` is not changed.** Section 3.4 is the spec; the firmware has no joint-limit table yet, so adding one is not a trivial edit.
-- HD-S and HD-M run-away loads: no MuJoCo model row for those sizes yet (TBD).
-- Sign check for the sim job: this document takes shoulder yaw + as external rotation (90°) and − as internal (70°), from `ROM` `sh_er` / `sh_ir`; the sim's left shoulder-yaw range should be checked against that convention when the ROM follow-up is done (it looked mirrored on the left side).
+- **`firmware/include/joint_limits.h`** is the driver-layer header (Drivers 5/8, `b759d9a`). `python sim/joint_stops.py --firmware` updates its number tables in place from the six JSON files and leaves its code as it is; `test/test_joint_limits.py` checks it against section 3.4 and the section 3.2 skin column. Its tables now carry the new limits: hip-pitch flexion −103 / −96 / −101 / −92.5 / −98 / −91°, neck tilt ±45° at every size, hip-adduction coupled limit 9.0 / 9.8 / 12.5 / 13.0 / 15.5 / 14.5°, shoulder minimum abduction 0° (the pivots moved out). Wiring into the servo loop: `firmware/include/config.h` and the servo loop are being edited by the AK45-10 firmware job. To wire it in: `#include "joint_limits.h"` in `config.h`, a compile-time size index (0 S, 1 HD-S, 2 M, 3 HD-M, 4 L, 5 HD), clamp every joint target to `SOFT_<JOINT>_DEG[size]` (left side; mirror roll, yaw and deviation on the right), the approach speed cap, and the hip-adduction coupled limit.
+- **`sim/mujoco/build_model.py` ROM: done by sim step 5 (`5d5dcba`)**, which reads the per-size soft limits from `docs/joint_stops_<size>.json`. Still open for the sim job: `sh_w` becomes the moved-out pivot spacing (134.76 / 153.58 / 152.21 / 171.03 / 169.84 / 179.84 mm, `layout.sh_y` × 2 in the JSON) instead of 0.259 H; `neck_z` = torso_h + 25 + rise (42.0 / 9.5 / 17.0 / 1.5 / 1.0 / 3.0 mm) with the head keeping its height (`head_top` + rise); then pytest and the standing check re-run.
+- **Shoulder yaw sign (sim): fixed by sim step 5 (`5d5dcba`).** The left `shoulder_yaw` range is now `-(ROM["sh_ir"]), (ROM["sh_er"])` before the JSON soft limits are applied.
+- `cad/pelvis_bay.scad` has no HD-S or HD-M row yet; its `HIP_RELIEF` table already carries them (HD-S and HD-M contents not drawn: every content box taken to span the thigh strip; the HD-S 6S1P pack box is TBD).
+- Run-away loads for all six sizes come from the MuJoCo model built by `sim/mujoco/build_model.py` (default mass model). That model now places the AK45-10 knee block, the drawn ankles and the rear pod from `sim/sim_mass.py` (`docs/SIM_MASS.md`), which answers that file's note that the leg subtree inertias were low. Re-running `--write` on 2026-12-10 at about 1:30 AM PT changed the stored inertias by −1.9 % to +1.0 % (hip pitch: S 0.0285 → 0.0288, M 0.0448 → 0.0451, HD 0.0815 → 0.0800 kg·m²), so the stored tables already carried that mass. Each JSON records its `inertia_source` (model total, mid case).
