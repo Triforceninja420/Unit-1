@@ -1184,3 +1184,18 @@ The parent noted that `bom/knee_lowering_window.py` still carried the earlier 1.
 ## 2026-12-10, about 1:03 AM PT — Deep-knee proposal: 1.25 N·m stage-1 spring marked superseded (parent relay)
 
 `docs/AK45_DEEP_KNEE_PROPOSAL.md` now marks its 1.25 N·m stage-1 spring recommendation as **superseded by Craig's 12:47 AM PT springs: S 0.95, HD-S 0.95, M 1.15, HD-M 1.15, L 1.15, HD 1.15 N·m** (`docs/AK45_KNEE_BLOCK.md` section 3). Marked in a note at the top of the document, the section 5 torque bullet, the recommendation item 1, the item-4 call list and the option table row (1). The study's text and numbers are kept as a record; no spring value changed. Earlier in cb6993a the same file was fixed for review row 21 (HD-S keeps stage 2 and the B29 release) and row 33 (10 A knee fuses and 17.0 V trigger superseded by 15 A and 18.3 V).
+
+## 2026-12-10, about 1:05 AM PT — Fuse and distribution PCB (32 positions) and reserve-bank electronics (`docs/FUSE_PCB.md`, `docs/RESERVE_BANK_ELECTRONICS.md`)
+
+**Delivered.** `hardware/fuse_pcb/`: input fuse board (15 mini-blade holders, two separate bus-bar sections, leg and non-leg), output fuse board (17 holders), schematics, project, generators and `hardware/fuse_pcb/calc_fuse_pcb.py`; design note `docs/FUSE_PCB.md`. `hardware/reserve_bank/`: functional schematic of the reserve-bank electronics (ideal-diode OR-ing, bank-feed fuse, 18.3 V comparator, 15 s watchdog, cut latch and K3 coil loop, switched bleeder, service discharge, indicator, 3-pole service disconnect) and generator; design note `docs/RESERVE_BANK_ELECTRONICS.md`. PCB DRC: 0 unconnected items on both boards.
+
+**Changes and calls.**
+
+| # | Item | Status |
+| :--- | :--- | :--- |
+| 1 | **Fuse positions 30 → 32** (15 input + 17 output): each AK45-10 knee has its own 15 A fuse on 10 AWG. Boards: input 232.1 × 46.1 mm (106.7 cm²), output 250.1 × 46.1 mm (115.0 cm²), total 221.7 cm² (earlier 30-position estimate about 206 cm²). Both fit along the pod face height at every size. | Logged change (Jade's call for Craig's review) |
+| 2 | **Reserve bank: one 10S string of 350 F supercaps in the rear pod**, which Craig decided to grow for it (12:37 AM PT). The bank circuit is designed for it as final. Pod depth estimates with the grown bank: S 75–89 mm, above the 70 mm torso depth; HD-S up to 78.5 mm against 75 mm. Recorded, not reopened. | Craig decided (pod grows) |
+| 3 | **Bank feed fuse F_BANK downstream of the isolating diode Q2: 30 A, ≥ 32 V DC, interrupt rating ≥ 1 kA DC at ≥ 32 V.** Basis: largest bus current in the lifted window 18.5 A at 15.0 V (M), 1.25 × 18.5 = 23.1 A; 30 A is 1.62 × 18.5 A. Bank prospective short-circuit current 25.2 V ÷ (10 × 3.2 mΩ) = 788 A (Maxwell BCAP0350 datasheet, ESRDC max 3.2 mΩ). Differs from the 15 A bank fuse in `docs/ELECTRONICS.md` section 2, which is below 18.5 A. | **Requirement: parent's call for Craig's review (conservative safety).** Part for the fabricator. |
+| 4 | Input-board bar feed studs at the end nearest the pack, GV200 and MEGA on S and M, where the 6S pack is in the rear pod. | Jade's call for Craig's review |
+
+**For the fabricator (not Craig's items):** F_BANK part and its DC interrupt rating against the measured string ESR; heavy-copper (4 oz) PCB quote for the two boards; Keystone 3568 DC rating; 3 × 10 mm bus-bar stock; ideal-diode controllers and MOSFETs, charge limiter, comparators, 15 s timer, discharge resistors, bleeder relay, 3-pole service disconnect, cell balancing for the 10S string.
