@@ -2,7 +2,7 @@
 Project: Unit-1 / Protocol Frame
 Inventor: Craig Edward Ralls
 Status: Public Frame kit locked (articulated extremities added)
-Date: 2026-09-15 (updated 2026-12-09: extremities, toe drive, rails, aesthetic wording, arms, 15 kg limit)
+Date: 2026-09-15 (updated 2026-12-09: extremities, toe drive, rails, aesthetic wording, arms, mass limit now 27.2 kg)
 
 ## 1. Core architecture
 
