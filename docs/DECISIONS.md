@@ -1649,3 +1649,72 @@ Craig was away (back about 3:30 AM PT) and asked for a flag list with every flag
 **Noted for the parent, not a repo file:** `/workspace/unit1_common_rules.md` still lists the stage-1 springs as 1.25 / 0.85 / 1.25 / 1.25 / 1.25 / 1.25 N·m; the repo's current values are S 0.95, HD-S 0.95, M / HD-M / L / HD 1.15 N·m (Craig 12:47 AM PT).
 
 **For the fabricator:** nothing new; OPEN_FLAGS table C collects the existing fabricator items.
+
+## 2026-12-10, 12:15 AM PT — Craig's joint-stop decisions (answers to the five design questions of the 2026-12-09 11:28 PM PT joint-stops entry)
+
+Applied in `sim/joint_stops.py`, `cad/pelvis_bay.scad`, `cad/joint_stops.scad`, `docs/joint_stops_<size>.json`, `docs/JOINT_STOPS.md` section 2a (per-size table) and new `firmware/include/joint_limits.h`. The same pass redid the hip-pitch, hip-roll and hip-yaw clearances against the applied AK45-10 knee block (`cad/ak45_knee_lib.scad`). These replace "needs Craig's OK" rows 1–5 of the 2026-12-09 entry.
+
+### Craig's decisions (2026-12-10)
+
+| # | Question | Craig's decision | As applied (S / HD-S / M / HD-M / L / HD) |
+| :--- | :--- | :--- | :--- |
+| 1 | Hanging arm overlaps the bay side by 2.2–3.3 mm | Move the shoulder pivot outward | Pivots 116.29 / 125.10 / 133.64 / 142.45 / 151.26 / 151.26 mm apart → **134.76 / 153.58 / 152.21 / 171.03 / 169.84 / 179.84 mm** (+9.23 / +14.24 / +9.28 / +14.29 / +9.29 / +14.29 mm per side); hanging-arm bare gap 7.0 mm (3 mm skin) or 11.0 mm (5 mm skin) |
+| 2 | Hip flexion 91–102.5° against 120° | Chamfer or relieve the pelvis bay's front-bottom edge | Relief that fits the contents: hip flexion soft **103 / 96 / 101 / 92.5 / 98 / 91°** (was 102.5 / 95.5 / 98.5 / 92 / 95 / 91). 120° needs a bigger relief through the contents (open item below) |
+| 3 | Head meets the bay at S, HD-S, M (0–21° of nodding) | Raise the neck | Neck rise **42.0 / 9.5 / 17.0 / 1.5 / 1.0 / 3.0 mm** with the 4S bay heights now in `cad/pelvis_bay.scad` (recomputed from that file; 6S preview S 0.0 / HD-S 9.5 / M 0.0 / HD-M 14.5 / L 3.5 / HD 6.5 mm); neck flexion and extension 45 / 45° at every size (HD-M, L, HD were 41.5 / 43 / 38.5°); standing height **491.0 / 492.5 / 533.0 / 551.5 / 585.0 / 587.0 mm** (H 449 / 483 / 516 / 550 / 584 / 584) |
+| 4 | Elbow: 150° with a long forearm tongue, or about 133–137° with a setback | Keep 150° with the long forearm tongue | Confirmed; soft 150°, setbacks in `docs/JOINT_STOPS.md` section 3.2 |
+| 5 | May the skin compress up to half its thickness at a soft limit? | Yes, up to half | Confirmed; the skin-on rule of the tables |
+
+The bay in questions 2 and 3 is the same part: the pelvis electronics bay (`cad/pelvis_bay.scad`), which stands on the hip plane and at S, HD-S and M rises above the shoulder line. The 12:15 AM question called both the "pelvis bay"; that label was right.
+
+### Jade's calls for Craig's review
+
+- Shoulder: 1.0 mm of air between the two skins with the arm hanging straight down (bare gap = 2 × skin + 1.0 mm). The torso shell keeps its 0.259 H width; only the shoulder pivots move.
+- Hip relief: the bay's +Y end is its front (the file gave none; +Y has the larger content gaps). The 5 mm under the contents (strap plate and floor bosses, not drawn) counts as content. The relief's inner face keeps the wall plus 0.5 mm to every content box. Per size, the face angle with the most flexion: S 1.00 × 0.58 mm (30°), HD-S 4.32 × 0.76 (10°), M 7.31 × 2.66 (20°), HD-M 7.20 × 1.27 (10°), L 10.46 × 7.32 (35°), HD none (no relief that fits gains anything). The two front floor bosses move back behind the relief: M 6.1 mm, L 9.0 mm; S and HD are unchanged, and HD-S and HD-M are not drawn in `cad/pelvis_bay.scad` yet.
+- Neck: the smallest rise in 0.5 mm steps that reaches the 45° flexion and extension targets. The head keeps its size, so the standing height grows by the rise.
+- AK45-10 knee block as a hip obstacle: the yoke bridge is taken as a full circle (conservative), the knee-assist anchor envelope is kept, and the hip-yaw axis is on the femur bar centre (ESTIMATE). Results:
+  - The block does not bind in hip pitch.
+  - Hip extension now meets nothing up to 80°, since the XH540 is gone.
+  - Hip adduction against the other straight leg is tighter, at 9 / 9.75 / 12.5 / 13 / 15.5 / 14.5° skin-on (was 16.5–23°). It is a firmware coupled limit (`COUPLED_HIP_ADD_OTHER_LEG_DEG`).
+  - The knees keep 7.8 / 13.8 / 20.5 / 26.4 / 33.3 / 32.8 mm with both hips at the worst yaw hard stop.
+- `firmware/include/joint_limits.h` is a new generated header that is not included anywhere yet. `config.h` belongs to the firmware job, which is editing it now.
+
+### Needs Craig's OK (design only; the conservative option is applied)
+
+1. **Hip flexion to 120°.** The reliefs that reach 120° would cut into the bay contents:
+   - S 24.6 × 35.1 mm: pack by 9.0 mm, TinyBMS 17.8, converter decks 19.0.
+   - HD-S 39.4 × 39.4: TinyBMS 23.5, decks 22.7.
+   - M 32.7 × 22.9: pack 7.8, TinyBMS 14.0, decks 11.9.
+   - HD-M 50.9 × 29.4: pack 21.2, TinyBMS 19.7.
+   - L 41.2 × 28.8: pack 17.6, TinyBMS 15.9.
+   - HD 56.5 × 32.6: pack 22.6, TinyBMS 21.1.
+
+   The choice is to move those contents back or up, or to accept 91–103°. Applied: the contents stay where they are.
+2. **S standing height 491.0 mm with the current 4S bay.** The S bay (the Rapid pack on end) stands 46.3 mm above the shoulder line, so S needs a 42.0 mm neck rise and ends up taller than HD-S's 483 mm nominal. The rise is computed from `cad/pelvis_bay.scad`. Once that file takes the 6S core sets (S and M packs in the rear pod, Craig 12:36 AM PT), the preview is S 0.0 / HD-S 9.5 / M 0.0 / HD-M 14.5 / L 3.5 / HD 6.5 mm. HD-M, L and HD then grow, because their 6S2P core set is 145 mm tall. Applied: the rule as decided.
+3. **Height labels.** H stays the scaling base everywhere, and the standing height is H + rise. The options are to rename the sizes by standing height or keep H as the label. Applied: H unchanged.
+
+### Follow-ups for other jobs (not edited here because they are in flight)
+
+- **`sim/mujoco/build_model.py`:**
+  - ROM per size from `docs/joint_stops_<size>.json`: done by sim step 5 (`5d5dcba`).
+  - `sh_w` set to the moved-out spacing.
+  - `neck_z` raised by the rise, with the head unchanged.
+  - The left `shoulder_yaw` range was mirrored ([−90, +70] instead of [−70, +90]). Sim step 5 (`5d5dcba`) fixed it.
+- **`firmware/include/config.h`:** `firmware/include/joint_limits.h` (driver layer, `b759d9a`) now carries the new number tables, updated in place by `sim/joint_stops.py --firmware`. Still open: include it where the servo loop runs, then enforce the soft limits, the approach cap and the hip-adduction coupled limit.
+- **`cad/pelvis_bay.scad`:** HD-S and HD-M rows (the `HIP_RELIEF` table already has them), and the 6S core-set heights and contents (rear-pod packs at S and M). After that, run `python sim/joint_stops.py --design` (relief), then `--write` for each size, then `--doc --scad --firmware`.
+
+### For the fabricator (not Craig's items)
+
+- Move the pack strap-plate holes to match the moved front floor bosses (M, L). The strap plate is not drawn.
+- The neck spacer and the longer shoulder mounts: mass and parts are TBD (the neck and the shoulder-to-torso interface are not drawn).
+
+**Update (about 1:30 AM PT, joint stops follow-up).**
+- **Stop-load inertias.** `docs/SIM_MASS.md` noted that the run-away inertia table was low by the AK45-10 knee block and the drawn ankles. `sim/joint_stops.py` builds the MuJoCo model with `sim/mujoco/build_model.py`'s default mass model, which places both from `sim/sim_mass.py`. Each JSON now records this in `inertia_source`. Re-running `--write --doc` moved the stored inertias by −1.9 % to +1.0 %, so the stored tables already carried that mass. Against the old XH540-era mass model (`--no-ak45-mass`), the hip-pitch subtree inertia is 13–22 % higher. The mid mass case is kept, as before.
+- **Ankle stops.** They belong to the ankle CAD job and are only referenced: `docs/ANKLE_JOINT.md` section 3 gives bumper contact at 20° up / 50° down and 35° inversion / 15° eversion, and firmware soft limits of 18 / 48° and 33 / 13°.
+- **Knee springs** (Craig 12:47 AM PT: S and HD-S 0.95, others 1.15 N·m). These are assist torques and do not change the stop geometry or clearances here. The knee stops stay with the AK45-10 knee job.
+
+## 2026-12-10, 1:55 AM PT — Craig's decision: knee flexion limit stays at 135°, no partial extension toward 142–147°
+
+Craig decided at 1:55 AM PT, based on `docs/KNEE_ROM_155_STUDY.md` (verdict: no to 155°; the calf and foot meet the back of the thigh at 142.25–147.75° with skin), to **keep the knee flexion limit at 135°**. There is no partial extension toward 142–147°. This answers the study's needs-Craig item "say whether a partial extension toward 142° is worth a stop-face change": it is not.
+
+- **Unchanged:** the knee firmware soft limit stays **135°** and the knee hard stop stays **140°** (the AK45-10 knee block as drawn, `cad/ak45_knee.scad`). No stop-face change.
+- **Joint stops:** the joint-stops study does not set knee stops (they belong to the AK45-10 knee job) and does not use them as a limit, so no joint-stops number changes. The AK45-10 knee block stays an obstacle in the hip-pitch, hip-roll (other leg) and hip-yaw checks as before.

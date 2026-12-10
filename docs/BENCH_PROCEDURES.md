@@ -322,10 +322,10 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 
 ### B35. Clearance sweep with skin, including the squat and the coupled poses (`docs/JOINT_STOPS.md` sections 2 and 3.2)
 
-- **Measure:** the angle of first bare contact and first skin contact for hip flexion (straight leg, knee 90°, knee 135°), hip adduction against the other leg, shoulder adduction against the torso at shoulder pitch 0, elbow flexion, wrist flexion and deviation, neck flexion; the gap at roll 0 of the hanging upper arm.
+- **Measure:** the angle of first bare contact and first skin contact for hip flexion (straight leg, knee 90°, knee 135°; thigh against the relieved front-bottom edge of the pelvis bay), hip adduction against the other leg (AK45-10 knee blocks), shoulder adduction against the torso at shoulder pitch 0, elbow flexion, wrist flexion and deviation, neck flexion and extension (head against the bay top and the shoulder line with the raised neck); the gap at roll 0 of the hanging upper arm (moved-out shoulder pivot); the gap between the two knee blocks at hip roll 0 and with both hips yawed to their hard stops; the hip relief size and the clearance between its inner face and the bay contents.
 - **Equipment:** assembled robot with skin, feeler gauges, protractor or encoders, camera.
 - **Conditions:** servo torque off, joints moved by hand; at the size built.
-- **Pass:** `[none]`: each contact angle within ±3° of the section 3.1 or 3.2 estimate; any larger difference reopens the layout ESTIMATES in section 2.
+- **Pass:** `[none]`: each contact angle within ±3° of the section 3.1 or 3.2 estimate; any larger difference reopens the layout ESTIMATES in section 2. Hanging-arm gap at roll 0 at least 2 × skin + 1.0 mm bare (7.0 / 11.0 mm, Craig's 2026-12-10 decision with Jade's 1.0 mm); hip relief inner face at least 0.5 mm from every content box; neck flexion and extension reach 45° without the skins passing half compression (Craig's 2026-12-10 decisions, `docs/JOINT_STOPS.md` section 2a).
 - **Record:** section 3 row B35; then `docs/joint_stops_<size>.json` and the design questions in `docs/JOINT_STOPS.md` section 5.
 
 ### B36. Firmware soft limits, approach cap and coupled limits (`docs/JOINT_STOPS.md` section 3.4)
@@ -334,7 +334,7 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Equipment:** the robot on its stand, the firmware with the section 3.4 table, encoder logging at 100 Hz or more.
 - **Conditions:** each joint commanded to its soft limit plus 10° at full speed; other joints at zero, then in the coupled poses.
 - **Pass:** `[none]`: stops within 0.5° of the soft limit and never touches the pad; speed at most 30 % of no-load in the approach zone; no coupled-limit pose makes contact.
-- **Record:** section 3 row B36; then `firmware/include/config.h` once the table is added.
+- **Record:** section 3 row B36; then `firmware/include/joint_limits.h` (regenerate with `python3 sim/joint_stops.py --firmware` after updating the JSON) once the firmware includes and enforces it.
 
 ### B37. K1: knee skin surface against Craig's 41 °C cap (Craig 2026-12-10 12:10 AM PT; `docs/KNEE_THERMAL.md` section 7, `docs/SKIN_SURFACE_MODEL.md`)
 
