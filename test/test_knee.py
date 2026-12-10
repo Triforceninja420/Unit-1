@@ -24,12 +24,17 @@ def test_power_bounds_rederive_from_stall_currents():
         assert needle in spec, needle
 
 
-def test_bom_has_two_xh540_knees_and_two_xm540_hip_rolls():
+def test_bom_has_two_ak45_knees_and_two_xm540_hip_rolls():
+    """The AK45-10 V3.0 (Craig 11:37 PM PT 2026-12-09) is the knee in the totals; the XH540-W150-T is an option row outside them."""
     rows = list(csv.DictReader(io.StringIO(read("docs/BOM.csv"))))
-    by = {r["part/model"]: r for r in rows if "540" in r["part/model"]}
-    xh = [r for k, r in by.items() if "XH540-W150-T" in k][0]
-    xm = [r for k, r in by.items() if "XM540-W270-T" in k][0]
-    assert xh["qty_S"] == xh["qty_HD"] == "2" and float(xh["unit_price_usd"]) == 620.89
+    ak = [r for r in rows if "AK45-10 V3.0" in r["part/model"] and r["category"] == "servos"]
+    assert len(ak) == 1
+    ak = ak[0]
+    assert ak["status"] == "selected" and float(ak["unit_price_usd"]) == 155.90
+    assert all(ak["qty_" + s] == "2" for s in ("S", "M", "L", "HD", "HD-S", "HD-M"))
+    xh = [r for r in rows if "XH540-W150-T" in r["part/model"]][0]
+    assert xh["status"] == "OPTION (not in totals)" and xh["line_total_S"] == "" and float(xh["unit_price_usd"]) == 620.89
+    xm = [r for r in rows if "XM540-W270-T" in r["part/model"]][0]
     assert xm["qty_S"] == xm["qty_HD"] == "2" and float(xm["unit_price_usd"]) == 482.89
 
 
