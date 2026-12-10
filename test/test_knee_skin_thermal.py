@@ -37,7 +37,7 @@ def test_option_ordering():
 
 
 def test_craigs_springs_against_the_cap():
-    """Table D: with S 1.25, HD-S 0.85 and 1.25 elsewhere, every size meets the cap in the two-leg hold as drawn; the earlier S 0.45 did not."""
+    """Table D: with S 0.95, HD-S 0.95 and 1.15 elsewhere, every size meets the cap in the two-leg hold as drawn; the earlier S 0.45 did not."""
     for n in K.SIZES:
         tau = K.A.duty_rows(n, K.DECIDED_TA[n])["stand"]
         assert K.surface_c(K.heat(tau)) < 41.0, n
