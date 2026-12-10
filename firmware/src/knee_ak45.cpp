@@ -28,7 +28,8 @@ KneeAk45::KneeAk45(KneeCanPort &port)
       rest_(C::TH_REST_ENTER_C, C::TH_REST_EXIT_C, C::REST_MIN_MS),
       lower_t0_(0), last_update_ms_(0), have_update_(false), tx_fail_(0), recoveries_(0),
       single_{false, false}, single_start_{0.0f, 0.0f}, single_t0_{0, 0},
-      lift_active_{false, false}, lift_started_{false, false}, lift_t0_{0, 0} {
+      lift_active_{false, false}, lift_started_{false, false}, lift_t0_{0, 0},
+      stage2_(STAGE2_ARMED), release_refused_(false) {
     cal_.valid = false;
     for (int i = 0; i < 2; i++) {
         cal_.zero_out_deg[i] = 0.0f;
@@ -234,6 +235,8 @@ void KneeAk45::update(uint32_t now_ms, const KneeInputs &in) {
     bool driving = (state_ == KNEE_RUN || state_ == KNEE_REST || state_ == KNEE_LOWERING);
     if (driving) checkFaults(now_ms);
 
+    updateStage2(in);
+
     // Craig 2026-12-10 12:23 AM PT: a CAN loss of one knee lowers only that knee. Both knees silent, or any
     // other fault, still lowers both.
     const uint16_t can_bits = KF_CAN_LOSS_L | KF_CAN_LOSS_R;
@@ -285,6 +288,7 @@ void KneeAk45::update(uint32_t now_ms, const KneeInputs &in) {
                 target = romClamp(in.cmd_deg[i]);
                 rate = returning_[i] ? C::REST_HANDOFF_DPS : C::CMD_SLEW_DPS;
             }
+            if (target > flexionLimitDeg()) target = flexionLimitDeg();   // stage-2 gate armed: 100 deg
             sp_[i] = slew(sp_[i], target, rate * dt);
             if (returning_[i] && fabsf(sp_[i] - target) < 0.5f) returning_[i] = false;
             float th_cap = KneeThermal::thermalCapNm(t_[i].winding_c, kDerate);
@@ -322,6 +326,32 @@ void KneeAk45::update(uint32_t now_ms, const KneeInputs &in) {
     if (state_ == KNEE_CUT) {
         for (int i = 0; i < 2; i++)
             if (!t_[i].disable_ack && t_[i].disable_sent < C::DISABLE_RETRIES) sendDisable(i);
+    }
+}
+
+float KneeAk45::flexionLimitDeg() const {
+    return stage2_ == STAGE2_RELEASED ? C::KNEE_ROM_MAX_DEG : C::STAGE2_ARMED_LIMIT_DEG;
+}
+
+// Stage-2 spring release (GAIT_GAP_PROPOSAL 15.4). Craig: allowed only in supported postures. Fail-engaged:
+// the release needs a supported posture now, a request from the sit / kneel behaviour, no lowering, no
+// latched fault, and the knee at the 98 deg release point. Losing the supported posture re-arms the gate.
+void KneeAk45::updateStage2(const KneeInputs &in) {
+    release_refused_ = false;
+    bool lowering = (state_ == KNEE_LOWERING || state_ == KNEE_CUT || single_[0] || single_[1]);
+    if (stage2_ == STAGE2_ARMED) {
+        if (in.stage2_release_request) {
+            bool at_release = true;
+            for (int i = 0; i < 2; i++)
+                if (!t_[i].seen || t_[i].flex_deg < C::STAGE2_RELEASE_DEG - 1.0f) at_release = false;
+            if (in.supported_posture && !lowering && faults_ == 0 && at_release) stage2_ = STAGE2_RELEASING;
+            else release_refused_ = true;
+        }
+    } else if (stage2_ == STAGE2_RELEASING) {
+        if (!in.supported_posture || lowering) stage2_ = STAGE2_ARMED;
+        else if (in.stage2_gate_open) stage2_ = STAGE2_RELEASED;
+    } else {   // RELEASED: re-arm when the ferrule is seated again, or when support is lost
+        if (in.stage2_seat_confirmed || !in.supported_posture) stage2_ = STAGE2_ARMED;
     }
 }
 

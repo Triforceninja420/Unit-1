@@ -122,6 +122,10 @@ namespace KneeAk45Config {
                                                // 100 C maximum [doc] DRV 1.1); the drivers' own error codes
                                                // 1 (motor over-temperature) and 6 (MOSFET) also fault
 
+    // ---- Stage-2 spring release gate (GAIT_GAP_PROPOSAL section 15; B29). Craig: allowed only in supported postures. ----
+    constexpr float STAGE2_ARMED_LIMIT_DEG = 100.0f;  // [doc] section 15.4: ARMED limits flexion to 100 deg
+    constexpr float STAGE2_RELEASE_DEG     = 98.0f;   // [doc] section 15.4 sequence: reach 98 deg, hold, pulse
+
     // ---- Kill-switch and power-loss sense inputs (Jade's call for Craig's review; free pins in
     //      docs/pinout.md). Fail-safe: HIGH = healthy, LOW = trip, internal pull-down, so a broken or
     //      unplugged sense wire reads as a trip. The 3.3 V level shifting (optocoupler or divider) is for the

@@ -43,6 +43,10 @@ enum LowerCause : uint8_t {
     LOWER_NONE = 0, LOWER_KILL = 1, LOWER_BMS = 2, LOWER_POWER = 3, LOWER_FAULT = 4, LOWER_OPERATOR = 5
 };
 
+// Stage-2 spring release (GAIT_GAP_PROPOSAL section 15.4; B29). Craig: the release is allowed only in
+// supported postures. The gate is fail-engaged: no drive = latched, flexion limited to 100 deg.
+enum Stage2State : uint8_t { STAGE2_ARMED = 0, STAGE2_RELEASING = 1, STAGE2_RELEASED = 2 };
+
 struct KneeInputs {
     float   cmd_deg[2];        // knee flexion targets, left / right
     float   tff_nm[2];         // feed-forward torque (gravity, spring compensation), knee frame
@@ -51,6 +55,10 @@ struct KneeInputs {
     bool    power_loss;        // bus-loss trigger from the power monitor (threshold: power job)
     uint8_t shed_level;        // battery current-limit shed level 0-3
     float   rest_stance_deg;   // stage-1 spring stance flexion for this size (rest hand-off target)
+    bool    stage2_release_request;  // from the sit / kneel behaviour only (caller)
+    bool    supported_posture;       // the weight is carried by the ground or the seat (seat / contact sensing, TBD)
+    bool    stage2_gate_open;        // gate-open confirmation (sensor TBD)
+    bool    stage2_seat_confirmed;   // ferrule seated on return (seat sensor TBD)
 };
 
 struct KneeTelemetry {
@@ -84,7 +92,10 @@ public:
     bool cutRequested() const { return state_ == KNEE_CUT; }   // drive the leg-branch cut output
     // Craig 2026-12-10 12:23 AM PT: a CAN loss of one knee lowers only that knee; the other keeps running.
     bool singleKneeLowering(int i) const { return single_[i]; }
-    bool liftActive(int i) const { return lift_active_[i]; }   // power-loss lowering, lifted window (16.7)
+    bool liftActive(int i) const { return lift_active_[i]; }
+    Stage2State stage2State() const { return stage2_; }
+    bool stage2ReleaseRefused() const { return release_refused_; }   // a request arrived outside a supported posture
+    float flexionLimitDeg() const;                                   // 100 armed / releasing, 135 released   // power-loss lowering, lifted window (16.7)
     bool restActive() const { return state_ == KNEE_REST; }
     uint32_t restCount() const { return rest_.count(); }
     const KneeTelemetry &knee(int i) const { return t_[i]; }
@@ -100,6 +111,7 @@ private:
     void startLowering(uint32_t now_ms, LowerCause c);
     void sendMit(int i, float sp_deg, float v_dps, float kp, float kd, float tff, float cap, uint32_t now_ms);
     void sendDisable(int i);
+    void updateStage2(const KneeInputs &in);
     float loweringCap(int i, uint8_t shed_level, bool lift_allowed, uint32_t now_ms);
     bool fresh(int i, uint32_t now_ms) const;
     float knee2out(int i, float flex_deg) const;
@@ -131,4 +143,6 @@ private:
     bool  lift_active_[2];
     bool  lift_started_[2];
     uint32_t lift_t0_[2];
+    Stage2State stage2_;
+    bool  release_refused_;
 };

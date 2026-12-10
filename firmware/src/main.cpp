@@ -174,6 +174,13 @@ void loop() {
     kin.power_loss = readPowerLoss();
     kin.shed_level = 0;                           // two-level current limit not implemented yet
     kin.rest_stance_deg = knee_cmd_deg;           // this stand pose is the stage-1 spring stance
+    // Stage-2 release (B29): allowed only in supported postures. No sit / kneel request and no supported-
+    // posture or gate / seat sensor inputs exist yet (TBD), so the gate stays ARMED (flexion limited to 100 deg
+    // outside the lowering).
+    kin.stage2_release_request = false;
+    kin.supported_posture = false;
+    kin.stage2_gate_open = false;
+    kin.stage2_seat_confirmed = false;
     if (servos_enabled && knees.state() == KNEE_OFF && knees.faults() == 0) {
         if (!knees.enable(now) && !knee_enable_logged) {
             Serial.println("[WARN] Knees not enabled: calibration missing or no CAN feedback.");
