@@ -25,6 +25,7 @@ Run the safety gates of `docs/BUILDERS_GUIDE.md` section 7 first (gate 1, the E-
 | 19 logic converter | B15 5 V rail; B14 stock check | B15, B14 |
 | 20 tendon line against SHEATH_GAP_MM | B4 (gap check step) | B4 |
 | 22 ID plan and controller lines | B16 STS bus timing; B17 Dynamixel line timing, buffer and baud; B18 pins on a real board | B16, B17, B18 |
+| Hands pass (`docs/HANDS.md`; the deferred backlog line in POLISH_NOTES, not a numbered item) | B19 spool calibration; B20 free-motion load, lag, current; B21 torque cap and contact force; B22 motion timing against human data; B23 grip checks | B19, B20, B21, B22, B23 |
 
 Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 (requirement), 20 (BOM line), 21 (BMS stand-in). Item 10 (TBD parts) is a list of parts nobody has selected; it is closed by purchasing decisions, not measurements (`docs/BOM.md` section 4 has the requirement for each).
 
@@ -174,6 +175,46 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Pass:** the board boots and starts the firmware with all 13 pin rows wired; GPIO 5 (SERVO_ENABLE) at most 0.3 V `[none]` from reset until the firmware raises it; GPIO 7, 12 and 18 (direction pins) low until the first packet. The datasheet lists no pull-up or pull-down on these pins at reset (`ESP32-S3 Series Datasheet v2.2`, Table 2-1 Pin Overview, "At Reset" column), so the external pull-downs are what hold them low `[doc]`. After the console move to native USB (`docs/SYSTEMS_SPEC.md` section 14 item o, a firmware change not yet made) the console is on GPIO 19 and 20 and GPIO 43 and 44 are not used for it.
 - **Record:** section 3 row B18; then `docs/pinout.md` verification section and `docs/POLISH_NOTES.md` item 22.
 
+### B19. Hand spool calibration: zero, direction, spool ratio, coupling and sheath signs (hands, `docs/HANDS.md`)
+
+- **Measure:** for each of the 15 finger servos of one hand, the servo count at joint 0° (`zero_count`), the count direction of flexion (`dir`), the spool degrees per joint degree (`k`), the sign of the distal-joint coupling and the sign of the sheath compensation.
+- **Equipment:** one printed hand (`cad/finger_joint.scad`, `cad/palm.scad`) with its tendon loops and stepped spools fitted, the 15 STS3032 on a 6.0 V bench supply with a current limit, a serial adapter or the module's own feedback read for present position, a goniometer or a photographed protractor (1° resolution), a ruler for the sheath bend.
+- **Conditions:** 6.0 V; torque off for the zero and direction readings; each joint moved by hand to 0°, then to three angles inside its ROM; for coupling, one distal servo held at a fixed count while the proximal joint moves through its ROM; for the sheath sign, the B4 setup with the sheath bent through the elbow and wrist angles.
+- **Pass:** every joint repeats its zero within 8 counts (0.7°) `[none]` over five trials; three-point linearity of count against joint angle within 2° `[none]`; `k` within 15 % of the design ratio `[derived]` (finger MCP 0.7856, PIP 0.7517, DIP 0.6519, thumb CMC 1.0008, MCP 0.7471, IP 0.7978, from `docs/SIM_RESULTS.md` section 5 on a 5 mm spool; a result outside 15 % means the stepped-spool ratio differs and the measured value is used); the measured distal drag matches the magnitude in `docs/HANDS.md` section 3 within 30 % `[none]` and gives a sign for `coupling_sign`. The sheath sign is the one that reduces the B4 lost motion `[doc]` (`firmware/NOTES.md`).
+- **Record:** section 3 row B19; then the values into a `HandCalibration` with `valid = true`, `docs/HANDS.md` and `docs/POLISH_NOTES.md` item 27 (stepped spool ratios).
+
+### B20. Hand free-motion load, lag and current availability (hands, `docs/HANDS.md`)
+
+- **Measure:** during unloaded closing and opening at the planned speeds, each joint's present load (0x3C), lag between commanded and present position, and whether present current (0x45) reads a plausible value; then the same with a joint blocked by a fixed stop.
+- **Equipment:** the calibrated hand of B19, the firmware logging `HandJointFeedback` at 10 ms, a fixed stop (a rigid peg) that blocks one joint at a known angle.
+- **Conditions:** 6.0 V; `POWER` and `OPEN` grips at the default 0.5 s and at 1.0 s; ten repeats; torque limit 333; then the same grip against the stop; current read with `setUseCurrent(true)` for one servo.
+- **Pass:** a contact threshold exists: `CONTACT_LOAD_PERMILLE` and `CONTACT_ERROR_COUNTS` can be set at least 1.5× above the largest free-motion load and lag measured and at least 2 samples below the blocked-joint values `[none]`; zero false contacts in the ten free repeats; present current, if used, reads within 25 % of the bench supply's current for the same servo `[none]` (else it stays off, `CURRENT_FEEDBACK_VERIFIED` stays false). The spec sheet gives 150 mA no-load running and 1.2 A stall at 6 V `[doc]` (STS3032-C001) as plausibility bounds. Also record whether the load saturates at the torque limit.
+- **Record:** section 3 row B20; then `firmware/include/hand_config.h` contact constants and `docs/HANDS.md` section 6.
+
+### B21. Hand torque cap, stop-on-contact force and hold temperature (hands, `docs/HANDS.md`)
+
+- **Measure:** the fingertip force each digit produces at torque limits 100, 200, 333 and 500 (0.1 % units), the distance a finger travels into an object after first touch, and the servo temperature after 30 minutes of holding at the hold torque.
+- **Equipment:** a force gauge or small load cell (0.05 N resolution, at least 20 N) on a fixture against the fingertip, a ruler or video for travel, K-type thermocouple taped to a servo case.
+- **Conditions:** 6.0 V; fingertip force with the finger stalled against the cell; stop-on-contact with a 20 mm rigid cylinder at the `POWER` grip, ten repeats; 30 minutes holding at 250, room temperature recorded.
+- **Pass:** force rises monotonically with the torque limit and at limit 333 stays at or below the force implied by the rated torque: 1.5 kg·cm through the joint's tendon offset `[derived]` (`docs/SCALE.md`: 0.4 to 0.8 kg·cm at the joint after sheath loss); the finger stops within 3 samples (30 ms) of first touch and the extra travel is at most 10° at the joint `[none]`; temperature after 30 minutes at 250 at most 60 °C (the derate point `[none]`, the spec limit is 70 °C `[doc]`).
+- **Record:** section 3 row B21; then `docs/HANDS.md` section 6 and the torque constants in `firmware/include/hand_config.h`. A higher cap is Craig's decision (`docs/DECISIONS.md`).
+
+### B22. Hand motion timing against the human data (hands, `docs/HANDS.md`)
+
+- **Measure:** the joint-angle traces of a free closing and opening (feedback at 10 ms), the start order of the joints and fingers, the peak joint speed and the closing time.
+- **Equipment:** the calibrated hand; the firmware log of present position; Li et al., "Finger Kinematics during Human Hand Grip and Release", Biomimetics 2023, 8(2):244, its supplementary Tables S5 to S12 (joint and finger sequences) and S3 to S4 (peak velocities).
+- **Conditions:** `POWER` and `OPEN` at the default duration and at the fastest the speed limit allows; ten repeats.
+- **Pass:** the order of motion matches the paper: closing PIP before DIP and MCP, thumb first and little finger last, opening DIP and MCP before PIP `[doc]`; the delay sizes of `HandMath::defaultSynergy()` are then tuned to the paper's table values (TBD until the tables are read; the current sizes are `[none]`); closing time in the human range 0.48 to 0.65 s `[doc]` (PMC2093960); the peak joint speeds are recorded against the human fast-grip values (long fingers 1110, 1394, 1260 deg/s for DIP, PIP, MCP) `[doc]`. The hand is expected to be 2 to 3 times slower than those (`docs/HANDS.md` section 8); that is a finding for the human-baseline test, not a reason to raise the servo speed limit.
+- **Record:** section 3 row B22; then `docs/HANDS.md` section 5 and `firmware/include/hand_math.h`.
+
+### B23. Hand grip checks: power, hook, pinch and hold (hands, `docs/HANDS.md`)
+
+- **Measure:** for each grip, whether the grasp is reported (`HOLDING`), whether the object is held for 60 s, and the lightest and heaviest test object held.
+- **Equipment:** rigid cylinders of 15, 25 and 40 mm diameter, a 30 mm cube, a rigid hook handle, a thin card, a set of weights on a bag handle for the hook grip, a stopwatch.
+- **Conditions:** 6.0 V; calibrated hand, B20 thresholds set; ten attempts per grip and object; hold 60 s each.
+- **Pass:** `POWER` reports `HOLDING` and holds a 25 mm cylinder for 60 s in at least 9 of 10 attempts, `CLOSED_EMPTY` in free air in 10 of 10 `[none]`; `HOOK` holds a handle load of at least the weight the B21 force allows; `PINCH` is recorded as passed or failed on a 10 mm object between thumb and index, and the expected result is a failure because the thumb cannot oppose (`cad/palm.scad`, `docs/HANDS.md` section 8); the failure is a known limit, not a defect. No object-weight pass value is invented: the held weights are recorded.
+- **Record:** section 3 row B23; then `docs/HANDS.md` section 8.
+
 ## 3. Results (blank until measured)
 
 | Procedure | Date | Who | Measured | Pass or fail | Notes |
@@ -196,3 +237,8 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B16 | | | | | |
 | B17 | | | | | |
 | B18 | | | | | |
+| B19 | | | | | |
+| B20 | | | | | |
+| B21 | | | | | |
+| B22 | | | | | |
+| B23 | | | | | |

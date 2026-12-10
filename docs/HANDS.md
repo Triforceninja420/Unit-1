@@ -1,0 +1,121 @@
+# HANDS.md — basic grips and human-like finger motion (firmware module, no hardware change)
+
+Written 2026-12-09 (Jade, for Craig). **Status: the firmware module and its host tests exist; nothing has run on a servo.** Every number is tagged like `docs/BENCH_PROCEDURES.md`: `[doc]` quoted from a document or datasheet named on the line, `[derived]` computed from numbers in this repository (the computation is shown), `[none]` no source exists, so the value is a design proposal that a bench procedure (B19 to B23) replaces. A `[none]` value is not a claim.
+
+**Scope (Craig's rule for this pass):** the existing 30 Feetech STS3032 finger servos (15 per hand, thumbs included), the tendons and the stepped spools stay as designed. No gripper, sensor or servo is added or swapped. The module only commands what exists: goal position, speed, acceleration and torque limit of each STS3032, and reads back what the servo already reports.
+
+## 1. What the hand is (as designed)
+
+- **Joints and servos.** Per hand: index, middle, ring, little (MCP, PIP, DIP each) and thumb (CMC, MCP, IP), one STS3032 per joint, 15 per hand, in the torso pack, tendons in Bowden sheaths (`docs/DIMENSION_SHEET.md` section 4a, `docs/SCALE.md`). IDs 23 to 37 (left) and 38 to 52 (right), STS bus B on GPIO 4 (TX), 6 (RX), 7 (DIR), 1 Mbps (`docs/pinout.md`).
+- **Ranges.** Flexion 0 to 90 / 100 / 90 deg (finger MCP / PIP / DIP), thumb CMC 0 to 15, MCP 0 to 50, IP 0 to 80 deg; extension stops at 0 (`cad/finger_joint.scad`, AAOS normative flexion). The thumb CMC has one axis, parallel to the finger axes (`cad/palm.scad`).
+- **Drive.** Each joint is a closed tendon loop (flexor and extensor line on one spool). `docs/SCALE.md` assumes a 5 mm spool. Lock 4 replaces the take-up springs with stepped printed spools; their CAD is not drawn and the thumb does not fit one ratio (`docs/DECISIONS.md`).
+- **STS3032 limits** (STS3032-C001 spec sheet, feetech.cn, 6 V) `[doc]`: peak stall torque 4.5 kg·cm, stall current 1.2 A, no-load speed 0.09 s per 60 deg, operating temperature -15 to 70 deg C, 4096 counts per turn, feedback listed: position, temperature, speed, voltage, load. `docs/SCALE.md` rates 1.5 kg·cm continuous. Register map: FEETECH wiki, STS Memory Table (ftservo.github.io/ftservo-wiki/en/reference/parameter/memory-sts/) and Bus Protocol pages, fetched 2026-12-09. Present current (0x45) is in the memory table but **not** in the spec sheet's feedback list, and the table's phase BIT5 describes a variant with "no current feedback", so whether this servo reports current is unverified (B20). The module decides contact from load and position error and reads current only when `setUseCurrent(true)`.
+
+## 2. Files
+
+| File | What it holds |
+| :--- | :--- |
+| `firmware/include/hand_config.h` | IDs, pins, STS registers, joint ranges, design spool ratios, torque and contact constants, each with its source tag |
+| `firmware/include/hand_math.h` | min-jerk quintic trajectory, speed-limited duration, synergy timing, rest posture |
+| `firmware/include/hand_grip.h` | grip targets (open, rest, power, pinch, hook), grasp rule, contact detector |
+| `firmware/include/hand_sts.h` | STS frame building and parsing, load and current decoding |
+| `firmware/include/hand.h`, `firmware/src/hand.cpp` | `HandController`: calibration, planner, feedback polling, stop on contact, torque caps, faults |
+| `firmware/include/hand_bus_sts.h`, `firmware/src/hand_bus_sts.cpp` | `HandBus` on a `HardwareSerial` (STS bus B) |
+| `test/test_hand.py`, `test/hand_harness.cpp`, `test/arduino_stub/Arduino.h` | host tests (section 9) |
+
+`firmware/src/main.cpp` is not changed: the hand is not wired into the stand loop. To use it (one hand shown):
+
+```cpp
+HandBusSts busB(Serial2, HandConfig::PIN_STS_B_DIR);
+HandController leftHand(busB, HandConfig::LEFT_FIRST_ID);
+// setup(): busB.begin(HandConfig::STS_B_BAUD, HandConfig::PIN_STS_B_RX, HandConfig::PIN_STS_B_TX);
+//          leftHand.setCalibration(measuredCalibration);   // valid = true only after B19
+//          leftHand.enable(millis());
+// loop() every HandConfig::LOOP_PERIOD_MS: leftHand.update(millis());
+//          leftHand.commandGrip(HandGrip::GripType::POWER, millis());
+```
+
+The module never writes servo EEPROM (no ID, limit, mode or protection-current change), so no persistent servo setting is touched.
+
+## 3. Joint model and calibration
+
+Joint angle (deg, flexion positive) to servo count: `spool_deg = k_j × (θ − coupling) + sheath`, `count = zero_j + dir_j × spool_deg / 0.0879`. `k_j` is the spool-degrees per joint-degree of that joint's stepped spool.
+
+- **Design defaults** `[derived]`: `k = degrees(flexor ΔL / 5 mm) / ROM`, with the flexor line-length change over the ROM from `docs/SIM_RESULTS.md` section 5: MCP 6.17 mm / 90 deg gives 0.7856, PIP 6.56 / 100 gives 0.7517, DIP 5.12 / 90 gives 0.6519, thumb MCP 3.26 / 50 gives 0.7471, thumb IP 5.57 / 80 gives 0.7978. The thumb CMC flexor shows -0.05 mm, so the extensor's 1.31 mm / 15 deg is used: 1.0008. These are linear estimates for a plain 5 mm spool. The stepped spools change them, so `HandCalibration::designDefaults()` returns `valid = false` and **`enable()` refuses to run until B19 fills the real values in**.
+- **Distal coupling** `[derived]`: `docs/SIM_RESULTS.md` section 5 gives the distal motion if a proximal joint is not compensated (PIP through MCP 15.3 deg, DIP through MCP 17.2, DIP through PIP 11.1; thumb MCP through CMC 13.1, IP through CMC 14.5, IP through MCP 10.8). The module can subtract `coefficient × proximal angle` (coefficient = that motion / the proximal ROM, a linear approximation). The sign is not known (`firmware/NOTES.md` says to fix it on the bench), so `coupling_sign = 0` (off) until B19.
+- **Sheath lost motion** `[doc]` `firmware/NOTES.md`: add `SHEATH_GAP_MM × bend (rad)` (0.2 mm per rad) to the spool command; at the 410 deg torso-to-palm path that is 1.431 mm, 16.4 spool degrees on a 5 mm spool. `setSheathBendDeg()` takes the arm's total bend; `sheath_sign = 0` (off) until B4 fixes the sign.
+
+**Calibration steps** (B19 has the equipment and pass values; run the safety gates of `docs/BUILDERS_GUIDE.md` section 7 first, bench supply at 6.0 V with a current limit):
+
+1. Ping each of the 15 IDs of a hand on bus B and read the ID register (0x05); fix any mismatch with `docs/pinout.md`.
+2. With torque off and the finger hand-extended against its stop, read the present position: that is `zero_count` (joint 0 deg).
+3. Flex the joint by hand to three measured angles (goniometer or a photographed protractor); read the counts. The sign of the change is `dir`, the slope is `k = Δspool deg / Δjoint deg`; the three points check linearity.
+4. Coupling sign: hold a distal servo at a fixed count, move the proximal joint through its ROM, read the distal joint angle change; compare with the table above; set `coupling_sign` to the sign that cancels it.
+5. Sheath sign: B4 (gap check), then set `sheath_sign`.
+6. Load the values into a `HandCalibration`, set `valid = true`, run B20 to B23.
+
+## 4. Grips
+
+All targets are joint angles inside the ranges above. A closing grip stops each joint on its own contact (section 6), so fingers wrap an object joint by joint.
+
+| Grip | Target | Counts as a grasp when | Basis |
+| :--- | :--- | :--- | :--- |
+| `OPEN` | all joints 0 deg | n/a | extension stops |
+| `REST` | published resting posture (section 5), clamped to the ranges | n/a | Lee and Jung 2014 |
+| `POWER` | all 15 joints to the range limit, stop on contact | at least 2 digits in contact | `[none]` the count of 2 |
+| `PINCH` | thumb and index to the range limit, other digits at rest curl, stop on contact | thumb **and** index in contact | `[none]`; see known limits: pad opposition is not possible as drawn |
+| `HOOK` | finger MCP 0, PIP and DIP to the range limit, thumb open, stop on contact | at least 2 fingers in contact | `[none]` |
+
+The state machine: `DISABLED`, `IDLE`, `CLOSING`, `HOLDING` (required digits in contact), `CLOSED_EMPTY` (the closing finished and the required contacts are missing: closed on nothing), `OPENING`, `FAULT`. A new command releases every contact and re-plans from the present state, with no jump in position, speed or acceleration (the quintic starts from the present position, speed and acceleration).
+
+**Lateral (key) grip is not implemented.** It squeezes the thumb pad against the side of the index finger, which needs thumb adduction or opposition and finger-to-finger force across the palm; every joint here is a flexion joint in the same plane, so no joint can produce that force (`cad/palm.scad`: "this hand cannot oppose").
+
+## 5. Synergies and human-like motion
+
+- **Trajectory.** Each joint moves on a minimum-jerk profile (Flash and Hogan 1985, J. Neurosci. 5(7):1688 to 1703): peak speed 1.875 × distance / T, peak acceleration 5.7735 × distance / T², peak jerk 60 × distance / T³ (closed-form properties of the profile, checked numerically in the tests).
+- **Speed limits.** The servo-side speed register is written with 50 % of the spec-sheet no-load speed (333 deg/s at the spool, `[none]` for the 50 %, 667 deg/s `[derived]` from 0.09 s per 60 deg) and the planner lengthens a move until its peak speed is under that limit. Through the design ratios that is 424 / 443 / 511 deg/s at the finger MCP / PIP / DIP `[derived]`.
+- **Closing duration.** 0.5 s by default: human aperture closure took 480 to 654 ms from peak aperture to end of grasp (Table 1, "Role of vision in aperture closure control during reach-to-grasp movements", PMC2093960, 10 subjects) `[doc]`.
+- **Proximal-to-distal timing.** Li et al., "Finger Kinematics during Human Hand Grip and Release", Biomimetics 2023, 8(2):244 (22 healthy adults, sensory glove) `[doc]` report: in flexion the PIP joint moves before the DIP and MCP in most cases (the DIP-MCP order varies); in extension the DIP and MCP move before the PIP; the thumb moves first at the start of a grip and the little finger last, with the four long fingers highly synchronized; thumb MCP before IP is the most frequent flexion order. The module follows that order. **The sizes of the delays** (12 % of the plan between PIP and MCP / DIP, 6 % between the thumb and the long fingers, 12 % for the little finger) **are `[none]`**: the paper's lags are in its supplementary tables, which this repository does not hold. They are tuned in B22. DIP-follows-PIP is carried by this timing; the exact PIP-DIP angle ratio is not in a source this repository holds, so no ratio is coded.
+- **Natural rest curl** `[doc]`: Lee and Jung 2014, Int. J. Occup. Saf. Ergon. 20(1):91 to 101, doi 10.1080/10803548.2014.11077038 (40 adults, Vicon; means over forearm and shoulder postures, Tables 3 to 7), flexion in degrees MCP / PIP / DIP: index 28 / 30 / 11, middle 33 / 32 / 12, ring 25 / 36 / 10, little 31 / 39 / 13; thumb CMC / MCP / IP 47 / 39 / 11. The thumb CMC value is in that study's marker convention and above the 15 deg CMC range, so the rest pose clamps it to 15.
+
+Human data used or still TBD for the later human-baseline test (Craig's hard criterion: meet or exceed human numbers):
+
+| Quantity | Human value | Source | This hand |
+| :--- | :--- | :--- | :--- |
+| Finger ROM, flexion MCP / PIP / DIP | 90 / 100 / 90 deg (AAOS) | `cad/finger_joint.scad` | design equals it `[derived]`; not measured |
+| Thumb MCP / IP flexion | 50 / 80 deg (AAOS); 60 / 88 (Barakat et al. 2013) | `cad/finger_joint.scad` | 50 / 80 by design |
+| Thumb CMC | flexion 15, extension 20, abduction 70 (AAOS) | `cad/finger_joint.scad` | 0 to 15 only; no abduction, no opposition |
+| Functional flexion in daily tasks MCP / PIP / DIP | 61 / 60 / 39 deg | Hume et al., J Hand Surg 1990;15A:240 | inside the ROM |
+| Peak joint speed in a fast grip, flexion | long fingers DIP 1110, PIP 1394, MCP 1260 deg/s; thumb IP 738, MCP 375 | Li et al. 2023, Table 3 | below it (section 8) |
+| Closing time | 480 to 654 ms | PMC2093960 | 0.5 s default, speed-limited |
+| Joint lag sizes, dynamic ROM in rapid grip | TBD | Li et al. 2023 supplementary tables, not held here | TBD |
+| Grip force, pinch force | TBD | no source held | TBD; no force sensor exists |
+
+## 6. Force limits
+
+- **Torque cap per servo.** Register 0x30 (torque limit, 0.1 % of maximum torque) is written for every servo. Default cap 333 (33.3 %) `[derived]` = rated 1.5 kg·cm / stall 4.5 kg·cm: a stalled finger cannot exceed the servo's rated torque. Hold torque after contact 250 `[none]`. The setter clamps any per-joint cap to 500 `[none]` (half of stall).
+- **Stop on contact.** A joint is in contact when its present load (0x3C, duty in 0.1 %) is at least 266 (80 % of the cap) **and** it lags its commanded position by at least 40 counts (3.5 deg at the spool) for 3 consecutive samples, after a 120 ms blanking time at the start of each move. All four numbers are `[none]` and are replaced by B20 (free-motion load and lag). On contact the command freezes 30 counts past the contact position (the squeeze that holds the object), the torque drops to the hold torque, the trajectory stops, and the other joints of the finger keep closing.
+- **Feedback rate.** 5 servos are read per 10 ms tick, so each joint is sampled every 30 ms `[none]`; at the speed limit a joint moves up to 10 deg in that time. The torque cap, not the detection, bounds the force during that delay. Bus time per tick `[derived]`: one SYNC WRITE of 15 servos is 128 bytes (1.28 ms at 1 Mbps, 10 bits per byte), each READ is 8 + 17 bytes (0.25 ms) plus the servo's reply delay, which B16 measures. The hand writes 7 data bytes per servo (acceleration, position, time, speed), one more than the 6 that B16's 309-byte bus B estimate assumes: 43 servos in one SYNC WRITE would be 352 bytes, 3.52 ms against B16's 3.7 ms limit `[derived]`, so B16 must be re-run with the real frame.
+- **Faults.** Temperature 60 deg C derates to the hold torque, 65 deg C (the spec limit is 70) cuts that servo's torque; supply outside 4.8 to 7.4 V (the product-page minimum and the spec-sheet maximum, `docs/SCALE.md` flags the conflict; design is 6.0 V); any servo status error bit; 5 failed reads in a row. A fault cuts torque on that joint only, puts the hand in `FAULT` and refuses new grips until `clearFaults()` finds the joint normal.
+- **Not limited:** battery-side current. The module caps torque, not current; summing the hand into the firmware current budget (`firmware/NOTES.md`) is still open.
+
+## 7. Bench procedures
+
+`docs/BENCH_PROCEDURES.md` B19 spool calibration, B20 free-motion load, lag and current availability, B21 torque cap and stop-on-contact force, B22 motion timing against the human data, B23 grip checks. Nobody has run them.
+
+## 8. Known limits: what this tendon hand cannot do against a human hand
+
+1. **No opposition.** The thumb CMC axis is parallel to the finger axes and there is no abduction (`cad/palm.scad`, `docs/SCALE.md` "Thumb CMC flag"). Pad-to-pad pinch and lateral (key) grip are not achievable as drawn. `PINCH` is a pose that closes thumb and index in the same plane; it can only succeed when an object sits where both digits reach it, and whether it ever does is a B23 finding. A second thumb axis is a hardware change and is outside this pass.
+2. **No finger spread.** Every finger joint flexes; none abducts, so a hand cannot spread to span a large object or hold two objects between fingers.
+3. **Force is small and not measured.** `docs/SCALE.md`: about 3 kgf at the spool, 1.5 to 2.1 kgf at the finger after an assumed (unsourced) sheath friction, 0.4 to 0.8 kg·cm at the joint, "Grip force and toe push-off are not V1 claims". The hand holds light objects at best. Sheath friction and hysteresis are not modeled (`firmware/NOTES.md`).
+4. **Speed.** Human peak flexion speeds in a fast grip are 1110 to 1394 deg/s for long-finger joints (Li et al. 2023). With the 50 % servo derating the finger joints reach 424 to 511 deg/s, 2.2 to 3.1 times slower `[derived]` (thumb IP 418 against 738, 1.8 times; thumb MCP 446 against 375 is not limited). Even at the full no-load servo speed the joints reach 849 to 1023 deg/s (before sheath and spool losses). Rapid grip-and-release (10 cycles in 5 s) will fail the human-baseline speed criterion.
+5. **No touch.** There are no fingertip force, pressure or slip sensors (none may be added). Contact is inferred from motor duty and position lag. Load is duty cycle, not newtons (`[doc]` memory table), so object weight, grip force and slip are not measurable; the module cannot tell a finger on an object from a snag in a sheath. Object size is known only from where the joints stop.
+6. **Latency.** 30 ms between samples of each joint means the finger presses on (up to the torque cap) for a few samples before it stops.
+7. **Each joint is independent.** There is no mechanically adaptive underactuation: wrapping an object depends on the per-joint stop, and the stepped spools' residual loop error (Lock 4) is not re-simulated (`docs/POLISH_NOTES.md` item 27).
+8. **Ranges.** Extension stops are 0 (no hyperextension), against a human finger that extends past neutral; thumb CMC has 15 deg of flexion and no abduction (AAOS 70).
+9. **Unverified servo facts.** Present-current feedback (B20), the load behavior at the torque limit (does the duty saturate at the cap?), the STS bus reply delay and the thermal limit of holding at 250 (B21).
+10. **Build status.** `firmware/src/main.cpp` line `BalanceOffsets trim = {0.0f, 0.0f);` has a mismatched bracket, so the firmware project does not compile today regardless of this module; it is not a hand file and is not changed here. The hand sources compile on their own with `-std=c++11 -Wall -Wextra -Werror` (the host tests).
+
+## 9. Tests
+
+`pytest test/test_hand.py` compiles `firmware/src/hand.cpp` and `firmware/src/hand_bus_sts.cpp` (the real firmware sources) with `test/hand_harness.cpp` and a stand-in `test/arduino_stub/Arduino.h`, then drives them through ctypes. A C++ compiler is required (`g++`, `clang++` or `c++`, or the command in `HAND_CXX`); CI has `g++`. The tests cover the quintic and speed-limit math, the synergy order, the STS frames against the existing `main.cpp` packet, the contact detector, every grip and the grasp rule, and the controller on a simulated servo bus (stop on contact, torque cap never exceeded, staggered closing, smoothness, retargeting, faults, calibration signs). The simulated servo is a first-order follower with a load proportional to position error, so the tests check the module's logic, not how a real STS3032 behaves; B20 to B23 do that.
