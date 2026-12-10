@@ -31,7 +31,7 @@ Order in this sequence. Lead times are the vendor figures read on 2026-12-09 and
 
 | Order | Item | Why first | Source figure |
 | :--- | :--- | :--- | :--- |
-| 1 | Dynamixel MX-64AT × 6, XM540-W270-T × 4, XM430-W350-T × 4 (Craig-decided 2026-12-09) | Highest cost ($5,392.52 for these 14, `docs/BOM.md` section 1) and stock risk: all three are listed sold out at robotis.us and en.robotis.com is offline until 2026-12-14 (`docs/POLISH_NOTES.md` item 24) | ROBOTIS America lists MX-64AT $425.39 and XL430 $27.50 as **Sold out**; the ROBOTIS web shop (MX-64AT $369.90 and XL430 $23.90, snapshot) was in migration and returned HTTP 503, XL430 lead time 20–40 days shown earlier, MX-64AT out of stock; RobotShop listed the MX-64AT at $425.39 in stock (`docs/SCALE.md`) |
+| 1 | Dynamixel MX-64AT × 6, XM540-W270-T × 2 (hip roll), XH540-W150-T × 2 (knees, Craig-approved 2026-12-09 10:17 PM PT), XM430-W350-T × 4 | Highest cost ($5,668.52 for these 14, `docs/BOM.md` section 1) and stock risk: all four are listed sold out at robotis.us and en.robotis.com is offline until 2026-12-14 (`docs/POLISH_NOTES.md` item 24) | ROBOTIS America lists MX-64AT $425.39 and XL430 $27.50 as **Sold out**; the ROBOTIS web shop (MX-64AT $369.90 and XL430 $23.90, snapshot) was in migration and returned HTTP 503, XL430 lead time 20–40 days shown earlier, MX-64AT out of stock; RobotShop listed the MX-64AT at $425.39 in stock (`docs/SCALE.md`) |
 | 2 | TDK-Lambda converters × 10 (stand-in) | Longest quoted lead time | 22 weeks (Newark) to 30 weeks (OnlineComponents, stock 0), `docs/POLISH_NOTES.md` item 12. Because each branch needs one, there is no parallel fallback: if you cannot get this part, choose a part that meets the requirement in `docs/BOM.md` section 3 before ordering anything else electrical |
 | 3 | Pololu D36V28F5 (logic converter stand-in) | Check stock when ordering (the earlier D24V50F5 backorder note was wrong) | `docs/BOM.md` section 7, `docs/POLISH_NOTES.md` item 19 |
 | 4 | Battery pack, BMS | Safety item; BMS is the DALY 200 A active-balance part (EUR price converted), HD pack the Nexus 4S3P P50B; configure Li-ion 4S, 4.20 V charge cut, about 3.0 V discharge cut | `docs/BOM.md` section 7 |
@@ -112,7 +112,7 @@ Still on the bench supply with a current limit of 2 A. Install **one** converter
 
 At each branch, repeat the reading with the supply at 12.5 V and at 16.8 V (the pack cutoff and full charge). **Stop if any 12 V branch reads above 12.0 V at any supply voltage**: the XL430 is rated 12.0 V maximum. Then set each 12 V branch's overvoltage cut-off by measurement to trip between 11.9 V and 12.0 V (the band is tight, `docs/POLISH_NOTES.md` item 13), by feeding the cut-off from the bench supply and raising the voltage slowly. Check the 5 V logic converter output (5 V) and the 3.3 V rail.
 
-The headroom of the 12 V branches at 12.5 V in and full branch load (15.2 A hip/knee, the largest 12 V bound since the 2026-12-09 switch) is **unverified** (`docs/POLISH_NOTES.md` item 12). If you have an electronic load, test one hip/knee branch at 12.5 V in, 15.2 A out, with a fuse and a thermal probe on the converter; otherwise leave this as an open item and record that it was not tested.
+The headroom of the 12 V branches at 12.5 V in and full branch load (15.7 A hip/knee with the XH540 knees, the largest 12 V bound) is **unverified** (`docs/POLISH_NOTES.md` item 12). If you have an electronic load, test one hip/knee branch at 12.5 V in, 15.7 A out, with a fuse and a thermal probe on the converter; otherwise leave this as an open item and record that it was not tested.
 
 Pass: every branch reads within its limit across 12.5–16.8 V in, the OVPs trip at 11.9–12.0 V, no converter above 60 °C after 10 minutes unloaded (the 60 °C figure is a builder's precaution, not a repo number).
 
@@ -128,7 +128,7 @@ Pass: every branch reads within its limit across 12.5–16.8 V in, the OVPs trip
 Power a single servo from the bench supply at the voltage for its class (never above 11.5 V for the 12 V class, 12.0 V being the XL430 limit; 6.0 V for the STS3032/3215). Connect only that servo to its adapter.
 
 - **Dynamixel MX-64AT (6):** flash each to **MX(2.0) firmware** with Dynamixel Wizard 2.0 so one Protocol 2.0 driver covers the chain (`docs/SYSTEMS_SPEC.md` section 10); then set ID and baud rate (1,000,000 bps, `docs/pinout.md`). Do **not** put two unflashed servos on the bus.
-- **Dynamixel XM540-W270-T (4) and XM430-W350-T (4):** Protocol 2.0 natively; set ID and baud rate (1,000,000 bps, value 3 in its Baud Rate table).
+- **Dynamixel XM540-W270-T (2, hip roll), XH540-W150-T (2, knees) and XM430-W350-T (4):** Protocol 2.0 natively; set ID and baud rate (1,000,000 bps, value 3 in its Baud Rate table).
 - **Feetech STS3032 / STS3215 / STS3250:** new servos share one factory ID (check the servo datasheet), so connect one at a time and set its ID.
 - **ID plan:** all 71 IDs are assigned in `docs/pinout.md` (unique across both buses; 14 on the Dynamixel line, 14 on STS A, 43 on STS B). The assignment is a documentation-only proposal that no hardware has checked, and the V0.8 firmware does not use it yet (it sends the twelve leg IDs on one STS bus). Set each servo to the ID in that table and label it; if you change an ID, change the table.
 - Label each servo with its ID and bus.
@@ -141,7 +141,7 @@ Order (from `docs/SYSTEMS_SPEC.md` section 10): the Feetech STS3215 / C018 leg s
 - Power each branch from the bench supply with current limit **at or just below that branch's fuse rating**, one branch at a time, fuse installed.
 - Limit torque in the servo registers before the first command (Dynamixel PWM Limit and Current Limit in the control table; Feetech torque-limit register). The repo specifies no limit value: start low (a builder's suggestion is about 20 % of rated) and record what you use.
 - Move one joint a few degrees; check direction, zero position and bare-frame range (`docs/FAB_GUIDE.md` section 5, step 8; zero clearance for toes and fingers). Fix cable routing before proceeding; tendons must not pinch.
-- Log stall current for each servo class against the budget in `docs/SYSTEMS_SPEC.md` section 5 (MX-64 4.1 A, XM540 4.4 A, XM430 2.3 A, STS3250 4.2 A, STS3215 2.5 A, STS3032 1.2 A).
+- Log stall current for each servo class against the budget in `docs/SYSTEMS_SPEC.md` section 5 (MX-64 4.1 A, XM540 4.4 A, XH540 4.9 A, XM430 2.3 A, STS3250 4.2 A, STS3215 2.5 A, STS3032 1.2 A).
 - Do not walk. The firmware lock is open-loop stand plus IMU PD trim; a walk is not built (`README.md`). Stand on a gantry or support harness first, then on the floor only at the stance target (−15, −212 mm at S).
 - Log the knee temperature standing on two legs before any skin goes on (`docs/FAB_GUIDE.md` section 5, step 8).
 
@@ -174,9 +174,9 @@ Only after the bare frame passes gates 1–6 and the knee temperature log: cast 
 
 ## 9. Open decisions
 
-### Knee: XM540-W270-T (2026-12-09); earlier MX-64AT versus MX-106T
+### Knee: XH540-W150-T (2026-12-09); earlier XM540-W270-T, MX-64AT versus MX-106T
 
-Since the 2026-12-09 switch (Craig-decided) the knee is the XM540-W270-T. Its CAD pocket is not fitted yet (`docs/POLISH_NOTES.md` item 23) and the sim has not been re-run with it. The rest of this subsection records the earlier MX-64AT decision.
+Since 10:17 PM PT on 2026-12-09 (Craig-approved, `docs/GAIT_GAP_PROPOSAL.md`) the knee is the XH540-W150-T (7.1 N·m, 70 rpm, same body and 165 g as the XM540-W270-T it replaced, which was the knee from the 9:37 PM switch to then), with a re-sized spring assist (0.355 N·m; spring part TBD). Its CAD pocket is not fitted yet (`docs/POLISH_NOTES.md` item 23) and the sim has not been re-run with it. The rest of this subsection records the earlier MX-64AT decision.
 
 Decided (Craig-approved, t331u): **MX-64AT at every size**, with a straighter stance and a passive spring assist. The re-run (`docs/SIM_RESULTS.md` sections 1 and 7) showed:
 
@@ -210,7 +210,7 @@ All items are in `docs/POLISH_NOTES.md` (1–22). The ones that change what you 
 | 8 | MX-64 hole pattern unverified (B8; the ROBOTIS drawing download returned HTTP 500) |
 | 12, 13 | The converter is a stand-in with a 22–30 week lead time; the 12 V OVP band (11.9–12.0 V) is tight |
 | 17 | Harness copper mass is counted for one conductor |
-| 18 | The battery-side current bound (about 114.7 A at 90 % since the 2026-12-09 switch; 102.7 A before) is an estimate against the 125 A main fuse; firmware current budget ≤ 100 A is a requirement, not implemented |
+| 18 | The battery-side current bound (about 115.9 A at 90 % since the 2026-12-09 XH540 knee change, 114.7 A before it; 102.7 A before) is an estimate against the 125 A main fuse; firmware current budget ≤ 100 A is a requirement, not implemented |
 | 19 | Resolved on paper: the logic converter stand-in is now the Pololu D36V28F5; check its stock when ordering |
 | 20 | Resolved: the BOM tendon line is now 0.80 mm, matching the firmware constant; its USD price is unverified |
 | 21 | Resolved by selection: the DALY Smart Active Balance 200 A (245 cm³); bench check B24 open (voltage drop at 100 A) |
