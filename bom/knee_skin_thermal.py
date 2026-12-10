@@ -41,8 +41,12 @@ GRID = dict(h=(6.0, 9.0, 12.0), t_sk=(0.002, 0.003, 0.005), k_sk=(0.15, 0.2, 0.3
             k_cup=(0.15, 0.2, 0.3), R_int=(1.0, 2.0, 3.0), T_amb=(25.0, 30.0))
 VENT_W = 1.0                      # two 3 cm2 mesh vents, natural draft, Cd 0.4, 5 cm stack, cavity air at the cap: about 1.0 W (formula in the doc)
 HOLDS = [("two-leg hold, no spring (Craig 1.65-1.71)", 1.68), ("two-leg hold, 0.355 N.m assist (Craig 1.3-1.4)", 1.35)]
+DECIDED_TA = {"S": 1.25, "HD-S": 0.85, "M": 1.25, "HD-M": 1.25, "L": 1.25, "HD": 1.25}   # Craig, 2026-12-10 12:31 AM PT: S 1.25 (accepts 0.938 of the swing bar), HD-S 0.85, the rest 1.25
+PROPOSED_TA = {"S": 0.45, "HD-S": 0.85, "M": 1.25, "HD-M": 1.25, "L": 1.25, "HD": 1.25}   # the knee-block job's earlier pick (S 0.45), kept for the record
 TA_SET = [0.355, 0.75, 1.00, 1.25, 1.50]       # stage-1 torque at the stance flexion (bom/ak45_study.py TA_SET)
 SIZES = A.ORDER
+MOTOR_G = A.AK45["mass"]                       # 262 g
+C_SPEC = (0.45, 0.6, 0.9)                      # J/(g K): ESTIMATE range for the motor + housing lump (steel 0.45, copper 0.39, aluminium 0.90, blend 0.6)
 
 
 def heat(tau, a=A_CENTRAL):
@@ -128,12 +132,7 @@ def ntc_at(p_w, p=CENTRAL, n="S"):
 
 
 def speed_ratios(ta, V):
-    out = []
-    for n in SIZES:
-        L = A.link_m(n)
-        load = A.SHANK * A.G * L / 2 + A.SHANK * L * L / 3 * (math.radians(B.bar(n)) / 0.1) + A.t1(n, 68.0, ta)
-        out.append(A.ak45_rpm(load, V) * 6.0 / B.bar(n))
-    return out
+    return [B.ratio(n, V, ta) for n in SIZES]
 
 
 def corners(key="B0", n="S"):
@@ -154,6 +153,36 @@ def f1(x):
 
 def f2(x):
     return f"{x:.2f}"
+
+
+def one_leg(n, ta):
+    st = A.SIZES[n]["stance"]
+    return A.knee_static(A.mass_new(n)[1], st, 1, n) - A.t1(n, st, ta)
+
+
+def minutes_to_cap(p_w, nets, cspec):
+    """Lumped motor + housing at the housing's own lumped capacity: minutes from ambient until the NTC reaches the cap-limit reading.
+    R = theta_cap / P_cap of the as-drawn network; ESTIMATE (the capacity is a mass x specific-heat guess, not measured)."""
+    th = nets["B0"]["ntc"] - CENTRAL["T_amb"]
+    r = th / nets["B0"]["P"]
+    c = MOTOR_G * cspec
+    if p_w * r <= th:
+        return float("inf")
+    return -r * c * math.log(1.0 - th / (p_w * r)) / 60.0
+
+
+def fm(x):
+    return "never (steady state under the cap)" if x == float("inf") else f"{x:.1f}"
+
+
+def verdict_cap(p_w, nets):
+    if p_w <= nets["B0"]["P"]:
+        return "meets (as drawn)"
+    if p_w <= nets["O2"]["P"]:
+        return "needs O2"
+    if p_w <= nets["O23"]["P"]:
+        return "needs O2 + O3"
+    return "**exceeds even with O2 + O3**"
 
 
 def render():
@@ -208,6 +237,30 @@ def render():
     tau0 = 1.68
     ps0 = [heat(tau0, x) for x in (A_LOW, A_CENTRAL, A_HIGH)]
     a(f"| none (no spring) | {f2(tau0)} | {f2(ps0[0])} / {f2(ps0[1])} / {f2(ps0[2])} | {f1(surface_c(ps0[1]))} / {f1(surface_c(ps0[2]))} | {f1(ntc_at(ps0[1]))} | | |")
+    a("")
+    a("**D. Craig's stage-1 springs (S 1.25, HD-S 0.85, the rest 1.25 N.m; 12:31 AM PT) against the cap** (central network, ambient 25 C; hold A = the knee-block job's two-leg stance net from `bom/ak45_study.py`; hold B = Craig's design hold 1.35 N.m shifted by the same assist, the heavier reading)")
+    a("")
+    a("| Quantity | " + " | ".join(SIZES) + " |")
+    a("| :--- | " + " | ".join(["---:"] * len(SIZES)) + " |")
+    a("| Stage-1 assist (N.m) | " + " | ".join(f"{DECIDED_TA[n]:.2f}" for n in SIZES) + " |")
+    holdA = {n: A.duty_rows(n, DECIDED_TA[n])["stand"] for n in SIZES}
+    holdB = {n: 1.35 - (DECIDED_TA[n] - 0.355) for n in SIZES}
+    for lab, hd in (("A", holdA), ("B", holdB)):
+        a(f"| Hold {lab} (N.m) | " + " | ".join(f2(hd[n]) for n in SIZES) + " |")
+        a(f"| Hold {lab}: heat low / central / high (W) | " + " | ".join(" / ".join(f2(heat(hd[n], x)) for x in (A_LOW, A_CENTRAL, A_HIGH)) for n in SIZES) + " |")
+        a(f"| Hold {lab}: skin surface as drawn (B0), central / high (C) | " + " | ".join(f"{f1(surface_c(heat(hd[n])))} / {f1(surface_c(heat(hd[n], A_HIGH)))}" for n in SIZES) + " |")
+        a(f"| Hold {lab}: **verdict at the central heat** | " + " | ".join(verdict_cap(heat(hd[n]), net[n]) for n in SIZES) + " |")
+    a("")
+    a("**E. Sustained one-leg stance and walking against the cap** (central network, as drawn, ambient 25 C; torques from `bom/ak45_study.py` `duty_rows` and the one-leg static hold, at Craig's springs and at 1.25 N.m everywhere (the HD-S comparison); time = minutes from a cold start until the NTC reaches the cap-limit reading, lumped 262 g motor + housing at 0.45 / 0.60 / 0.90 J/(g K): **an estimate, bench item**)")
+    a("")
+    a("| Quantity | " + " | ".join(SIZES) + " |")
+    a("| :--- | " + " | ".join(["---:"] * len(SIZES)) + " |")
+    for lab, tas in (("Craig's springs", DECIDED_TA), ("1.25 N.m everywhere", {n: 1.25 for n in SIZES})):
+        dr = {n: A.duty_rows(n, tas[n]) for n in SIZES}
+        a(f"| **{lab}**: one-leg hold / walking RMS (N.m) | " + " | ".join(f"{f2(one_leg(n, tas[n]))} / {f2(dr[n]['walk'])}" for n in SIZES) + " |")
+        a(f"| {lab}: heat one-leg / walking (W; the as-drawn ceiling is 1.95 W) | " + " | ".join(f"{f1(heat(one_leg(n, tas[n])))} / {f1(heat(dr[n]['walk']))}" for n in SIZES) + " |")
+        a(f"| {lab}: minutes to the cap, one-leg hold (0.45 / 0.60 / 0.90 J/(g K)) | " + " | ".join(" / ".join(f1(minutes_to_cap(heat(one_leg(n, tas[n])), net[n], c)) for c in C_SPEC) for n in SIZES) + " |")
+        a(f"| {lab}: minutes to the cap, walking | " + " | ".join(" / ".join(f1(minutes_to_cap(heat(dr[n]['walk']), net[n], c)) for c in C_SPEC) for n in SIZES) + " |")
     a("")
     a(END)
     return "\n".join(L) + "\n"
