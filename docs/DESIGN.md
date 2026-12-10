@@ -1,4 +1,4 @@
-# DESIGN.md
+# DESIGN.md — Unit-1 design baseline
 Project: Unit-1 / Protocol Frame
 Inventor: Craig Edward Ralls
 Status: Public Frame kit locked (articulated extremities added)

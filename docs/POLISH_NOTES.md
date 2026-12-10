@@ -52,3 +52,12 @@ Craig approved every item in one batch (t331u) and asked that anything that coul
 - **Kept in `docs/` (deviation from the Phase 6 list, flagged):** `PHASE0.md`, `MEASUREMENT_CARD.md` (the gate card that `SYSTEMS_SPEC.md` and the firmware lock point at) and `DIMENSION_SHEET.md` (read by `test/test_docs.py`) are still live references, so moving them would have changed what the specs point at.
 - The repo title ("Articulated Bipedal Doll Endoskeleton") is unchanged; renaming is Craig's call.
 - `LOCKS.md` and `DESIGN.md` keep the t319u wording "4S or larger"; the approved 4S1P 5.0 Ah pack sits inside that lock.
+
+## Final clean sweep (2026-12-09, last commit of the t331u/t334u work)
+
+- Added `.gitignore` (Python caches, STL exports, virtualenvs); no `__pycache__` or `.pyc` is tracked (checked with `git ls-files`; `test/test_sweep.py`).
+- Document headers normalised to `# NAME.md — description` for every file in `docs/` outside `docs/archive/` (`BOM.md`, `DECISIONS.md`, `DESIGN.md`, `DIMENSION_SHEET.md`, `SPEC_SHEET.md`, `pinout.md` changed; the archive was moved unchanged and keeps its old headers).
+- README: layout table now lists `bom/`, `.github/`, `.gitignore`, `docs/BUILDERS_GUIDE.md`, `docs/BOM.md`, `docs/BOM.csv`; the contents anchors are tested.
+- Tests added: archived names absent from `docs/`, header pattern, README anchors and layout, key numbers present in each document that should carry them (11.5 V, 15 kg, 71 servos, $3,794.60, 7.25–8.95 kg, 2.92×, 12.0 V, 100 A, 2 AWG), no retired-architecture values in the current-state documents, fuse count 26 (`test/test_sweep.py`).
+- No file was removed in the sweep. `cad/dxl_servos.scad` and `cad/servo_cluster.scad` are library files that render empty by design and are excluded from the render check; the other 42 render calls pass with `--hardwarnings`.
+- Not changed: any approved design value.

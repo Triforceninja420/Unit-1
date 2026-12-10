@@ -1,0 +1,15 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# virtual environments
+venv/
+.venv/
+
+# generated CAD exports (regenerate with openscad; see README)
+*.stl
+
+# editor and OS files
+.DS_Store
+*.swp

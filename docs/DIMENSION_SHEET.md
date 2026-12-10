@@ -1,4 +1,4 @@
-Unit‑1 Companion Module Dimension Sheet
+# DIMENSION_SHEET.md — Unit‑1 companion module dimension sheet
 Created: 2026‑09‑20 08:42:50 UTC
 Last Revised: 2026‑12‑10 UTC (extremity articulation lock, section 4a; toe drive, extremity servo class, arms locked, 12 V shoulder, torso servo pack)
 Owner: Craig Ralls

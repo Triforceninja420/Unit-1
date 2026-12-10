@@ -1,4 +1,4 @@
-# Unit-1 Hardware Pin Mapping & Power Specs
+# pinout.md — Unit-1 hardware pin mapping and power specs
 
 Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**.
 Classic ESP32 DevKit pin numbers are the alt column only.

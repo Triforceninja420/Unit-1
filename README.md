@@ -81,7 +81,8 @@ The knee passes stall and a continuous two-leg stand at every size with a straig
 | `test/` | pytest: CAD consistency, docs, sim, variants, fab guide, links |
 | `docs/` | Current: `docs/SYSTEMS_SPEC.md`, `docs/SCALE.md`, `docs/DECISIONS.md`, `docs/SIM_RESULTS.md`, `docs/FAB_GUIDE.md`, `docs/BUILDERS_GUIDE.md`, `docs/BOM.md`, `docs/BOM.csv`, `docs/SPEC_SHEET.md`, `docs/POLISH_NOTES.md`, `docs/LOCKS.md`, `docs/DESIGN.md`, `docs/pinout.md`, `docs/DIMENSION_SHEET.md`, `docs/PHASE0.md`, `docs/MEASUREMENT_CARD.md` |
 | `docs/archive/` | Older design notes, moved here (only their file links were repointed; superseded numbers possible): `BUILD`, `FRAME`, `MASTER_DESIGN`, `OPTIMUS_MAP`, `UBHP-1`, `INDUSTRIAL`, `PIPELINE`, `TORQUE`, `MIN_PARTS`, `OPTIONAL_SHELL`, `VISION`, `CONSTITUTION`, `FAILURES` |
-| repo root | `Unit-1_*_Render.jpg` (Craig's renders), `.gitignore` |
+| `.github/` | `.github/workflows/ci.yml` (pytest and the SCAD parameter check) and issue templates |
+| repo root | `Unit-1_*_Render.jpg` (Craig's renders), `.gitignore` (Python caches, STL exports, virtualenvs) |
 
 ## Check it locally
 

@@ -1,4 +1,4 @@
-# Unit-1 — spec sheet (one page, 2026-12-09)
+# SPEC_SHEET.md — Unit-1 one-page spec sheet (2026-12-09)
 
 Design values and estimates from the repo; nothing measured yet. Status tags: **Craig-decided**, **Craig-approved** (t327u or t331u), **TBD** (part or value not selected). Weak spots: `POLISH_NOTES.md`.
 

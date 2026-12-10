@@ -1,4 +1,4 @@
-# Decisions made for Craig (2026-12-09)
+# DECISIONS.md — decisions made for Craig (2026-12-09)
 
 Running list, one line per call I made while Craig was away. Easy calls are decided and recorded here. Hard calls (locked items, safety-relevant power changes, new actuator classes, money) took the most conservative option and were marked PROPOSED until Craig approved them in one batch (t331u); they now read **Craig-approved (t331u)**. Approval is not a pass: items that are still weak are listed, with numbers, in `POLISH_NOTES.md` (Flagged for review). Each phase appends to this file.
 

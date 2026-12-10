@@ -1,4 +1,4 @@
-# Unit-1 bill of materials
+# BOM.md — Unit-1 bill of materials
 
 > **Floor estimate as of 2026-12-09.** Excludes shipping, tax, tools, molds and printers. The ROBOTIS prices are a snapshot taken while the ROBOTIS shop was in migration (web shop returned HTTP 503 on 2026-12-09; the repo/parent snapshot prices were kept and could not be re-fetched). Pack-sold consumables are priced pro-rata in the subtotal (a lower bound for a single robot); the whole-pack row rounds up every pack-sold item to whole packs and is the closer figure for building one robot. Wire is priced per length, and rows marked TBD are in neither figure.
 
