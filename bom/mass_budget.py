@@ -21,7 +21,7 @@ SIZES = ("S", "M", "L", "HD")
 CAP_KG = 15.0
 
 # ---- inputs, each with its source -------------------------------------------------------------------------------
-SERVO_DELTA_G = 4 * 30 + 4 * 19.5 + 4 * 24.8             # XM540 4 x 30, STS3250 4 x 19.5, XM430 4 x 24.8 (SYSTEMS_SPEC s9)
+SERVO_DELTA_G = 4 * 30 + 4 * 19.5 + 4 * 24.8             # XM540 or XH540 (both 165 g, so the 10:17 PM knee swap changes no mass) 4 x 30, STS3250 4 x 19.5, XM430 4 x 24.8 (SYSTEMS_SPEC s9)
 HIP_BLOCK_CM3, SHOULDER_BLOCK_CM3 = 140.58, V.BLOCK_STACK_CM3   # cad/hip_block.scad, cad/shoulder_block.scad rendered
 HIP_BLOCK_DELTA_G = 2 * (HIP_BLOCK_CM3 - SHOULDER_BLOCK_CM3) * V.B.RESIN   # two hip blocks, 48.03 g
 CU_S_G = 1726.0                                          # SYSTEMS_SPEC s11, copper at S; scales with s
