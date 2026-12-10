@@ -2171,3 +2171,20 @@ Craig's repairability principle (6:37 AM PT, "It can always be repaired if anyth
 **Jade's calls for Craig's review:** the stage mass split between the shank (output gear and shaft) and the pitch-to-roll body (plates, pinion, adapter, bearings) at the drawn positions; the drawn fork and cradle growth now added to `final()`; solid 6061 for the horn adapter; tie posts below the axis; a 2 mm gap between R's end and the inner plate.
 
 **For the fabricator:** the drawn 6061 plates and tie posts, the output shaft that also carries the fork arm (clamp or key TBD), the 20.67 mm horn adapter, M3 bolts from the inner plate into the cradle crossbar (count TBD), fork, cradle and P-plate reprints (`docs/OPEN_FLAGS.md` C5, `docs/ANKLE_JOINT.md` section 15.6).
+
+
+## 2026-12-10, about 10:50 AM PT — Walk mode pass 2 summary (Jade, for Craig's review; all numbers are MuJoCo sim ESTIMATES)
+
+Pass 2 (commits 9868718 through the 15/n push; `docs/WALK_MODE_PASS2.md`, `sim/mujoco/walk_mode_pass2_results.json`) reran the whole walk on the adopted, drawn ankle (2.5:1 pitch stage, 30° hard stop, 28° soft limit, D9 stage beside the ankle, pitch servo +7.78 mm, slack ankle sleeve, big toe on the inside) with Craig's 7:21 AM PT foot picks as the defaults (logged in d9ca6b3, not repeated here). Every walk is scored on three sensor-noise seeds and rerun under 8 perturbations.
+
+**Outcome.** No size reaches the Basic slow-walk bar. The default walk is 0.276–0.311 m/s, 52–57 % of the bar (S 0.276 of 0.483, HD-S 0.290 of 0.501, M 0.277 of 0.517, HD-M 0.297 of 0.534, L 0.311 of 0.550, HD 0.287 of 0.550). A longer-step search (step length up to 1.4×) raised the best to 0.277–0.320 m/s, 52–60 % of the bar, with S +0.013, HD-M +0.023 and L +0.006 m/s and no change at HD-S, M and HD; S and L got less robust. Robustness of the defaults is 6/8 to 8/8 (HD-S 8/8 and L 8/8; S, M, HD-M and HD 6/8), so most walks are fragile: they fall under a ±1 % knee spring change, 30 % less floor friction or +3 % body mass. The Basic 90° turn passes at all six sizes (3/3 seeds, under the bar, 34.7 mm or more of stage clearance in the ranked turn; L fastest 0.748 s at 28.9 mm or more).
+
+**Findings.** The ball pad and oblique hinge did not add speed against a flat forefoot and square hinge (0 to +0.026 m/s, within noise except at S, no more robust); their gain was contact quality in pass 1, so Craig's pick stands. Bare against current skin is within ±0.025 m/s. The full silicone body costs 17–24 % of speed at HD-M, L and HD (+3.8 to +4.5 kg). The stock pitch actuator without the stage is slower at every size and the least robust (HD-S 3/8, M 4/8), which supports the 2.5:1 stage. The stage keeps 61–97 mm from the other leg in the walk and 34.7 mm or more in the ranked turns.
+
+**Jade's calls for Craig's review:** the walk-mode defaults stay the pass-2 defaults; the long-step gaits are recorded as results only and are not adopted (S and L are less robust, HD-M's is the one candidate worth another look); the Basic bar is not lowered to fit the sim; the committed turn settings in `sim/mujoco/dcm_walk_params.json` are unchanged and the searched turn settings live in the results JSON only.
+
+**Open (design picks, bracketed in `docs/WALK_MODE_PASS2.md` section 6):** next lever on the speed gap [controller first, a walker that plans steps against the actuator torque limits, then a torque-headroom study on knee, hip pitch and hip roll]; slow-walk bar [keep, report the gap]; L turn clearance [keep the stage, require 20 mm clearance in every turn and step search].
+
+**Not regenerated, on purpose:** `sim/mujoco/mass_com.json` was not regenerated after the pitch servo moved 7.78 mm (CoM +0.06–0.08 mm), because doing so would stale the ankle job's `docs/ANKLE_REDESIGN_STUDY.md` check. A regenerated copy is in the walk job's work files only. For the repo-cleanup job: leave it as is unless the ankle study is rerun with it.
+
+**For the fabricator:** nothing new from the sim. Bench testing of the walk on hardware is still a gap: every number here is a sim estimate.

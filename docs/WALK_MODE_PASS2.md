@@ -49,6 +49,21 @@ Case keys: def = the walk-mode default (current skin, 1× foot skin, ball pad + 
 
 **Reading the comparisons (search speeds, 3-seed minimum).** None of the walks reaches the Basic slow-walk bar: the default foot is at 52–57 % of it (0.276–0.311 m/s). Flat forefoot and square hinge is as fast or slightly faster from S to L (0 to +0.026 m/s, within search noise except at S) and 0.003 m/s slower at HD and is no more robust, so it does not argue against Craig's ball/oblique pick; the ball/oblique foot's gain was in contact quality (pass 1), not speed. Bare against current skin: within ±0.025 m/s. The full silicone body costs 17–24 % of speed at HD-M, L and HD (+3.8 to +4.5 kg) and little at S to M. The stock pitch actuator (no stage) is slower at every size and the least robust (HD-S 3/8, M 4/8), which supports the 2.5:1 stage.
 
+## 1b. Longer-step speed search (default foot, drawn ankle)
+
+Each size was searched again with the step length allowed up to 1.4× its planned value (3 generations of 40, seeded from the default best, same 3-seed minimum scoring), then the best was rerun under the same 8 perturbations. Bar: Basic slow walk. All values are sim ESTIMATES.
+
+| Size | Bar m/s | Default search m/s | % of bar | Default robust | Long-step search m/s | % of bar | Step length m (default → long) | Long-step robust | Failing perturbations (long) | Gain m/s | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| S | 0.483 | 0.276 | 57 | 6/8 (seeds 4/4) | 0.289 | 60 | 0.0750 → 0.0769 | 5/8 (seeds 4/4) | knee_x0.99, knee_x1.01, mass_+3pct | +0.013 | faster, less robust than default |
+| HD-S | 0.501 | 0.290 | 58 | 8/8 (seeds 4/4) | 0.290 | 58 | 0.0672 → 0.0672 | 8/8 (seeds 4/4) | none | +0.000 | same gait as the default (the search found nothing better) |
+| M | 0.517 | 0.277 | 54 | 6/8 (seeds 4/4) | 0.277 | 54 | 0.0846 → 0.0846 | 6/8 (seeds 4/4) | friction_x0.7, mass_+3pct | +0.000 | same gait as the default (the search found nothing better) |
+| HD-M | 0.534 | 0.297 | 56 | 6/8 (seeds 3/4) | 0.320 | 60 | 0.0855 → 0.0855 | 6/8 (seeds 4/4) | knee_x0.99, mass_+3pct | +0.023 | faster, as robust |
+| L | 0.55 | 0.311 | 57 | 8/8 (seeds 4/4) | 0.317 | 58 | 0.0726 → 0.0782 | 6/8 (seeds 3/4) | seed4, friction_x0.7 | +0.006 | faster, less robust than default |
+| HD | 0.55 | 0.287 | 52 | 6/8 (seeds 4/4) | 0.287 | 52 | 0.0655 → 0.0655 | 6/8 (seeds 4/4) | knee_x1.01, friction_x0.7 | +0.000 | same gait as the default (the search found nothing better) |
+
+**Reading.** Longer steps do not close the gap. The best long-step speeds are 0.277–0.320 m/s, 52–60 % of the bar, against 52–57 % for the default. Only three sizes changed at all: S +0.013 m/s (step 0.0750 → 0.0769 m, 5/8 held against 6/8, so more fragile), HD-M +0.023 m/s (same planned step length, a retuned gait, 6/8 held, the same as the default 6/8) and L +0.006 m/s (step 0.0726 → 0.0782 m, 6/8 against the default's 8/8, so less robust). HD-S, M and HD returned the default gait unchanged: the best candidate the search found was the default itself. So the best a longer step gains is about +0.02 m/s, and it comes with the same fragility the default already has (a ±1 % knee spring change, 30 % less floor friction or +3 % mass still drops most sizes). The default stays the walk of record at every size. HD-M's long-step gait is the only one worth a later look (+0.023 m/s, no less robust than the default); all long-step gaits are in the results JSON as `long_steps`.
+
 ## 2. Robustness of each best (8 perturbed reruns)
 
 | Size | Case | Held | Seeds held (of 4) | Failing perturbations |
@@ -99,7 +114,7 @@ A walk counts as robust here only at 8/8. Anything less is fragile: it holds on 
 
 HD-S needed a longer search: the first two (4 and 8 generations) never reached 85° on all seeds (62–80°); the clearance-aware search from those starting points (8 generations, 32 per generation) found 0.510 s, 3/3, 49 mm clearance. A commanded-yaw overshoot gene was tried and not used by the winner (90°).
 
-L uses a second, clearance-aware turn search (score penalised when the stage envelope comes within 20 mm of the other leg; new genes: turn stance width factor and commanded yaw): 0.748 s, 3/3, at least 28.9 mm. The first L turn (0.824 s) came within 8.2–12.0 mm. Widening the turn stance alone (×1.15–1.45 on the first turn) lost the yaw and did not open the gap reliably.
+L uses a second, clearance-aware turn search (score penalised when the stage envelope comes within 20 mm of the other leg; new genes: turn stance width factor and commanded yaw): the fastest passing candidate was 0.748 s, 3/3, at least 28.9 mm (yaw 87.8–96.2°); the table row is the candidate the results script ranks first (0.824 s, 3/3, at least 34.7 mm, yaw 119–129°, an overshoot rather than a tighter turn), also a pass. The first L turn (0.824 s) came within 8.2–12.0 mm. Widening the turn stance alone (×1.15–1.45 on the first turn) lost the yaw and did not open the gap reliably.
 
 Pass rule: all three seeds hold with at least 85° of yaw (the `sim/mujoco/dcm_basic.py` rule) and the time n × (t_ss + t_ds) is under the size bar. The committed turn settings in `sim/mujoco/dcm_walk_params.json` fall on these models at every size (the eval column in section 1); the searched settings above are not committed to that file yet (they live in the results JSON).
 
@@ -134,6 +149,13 @@ The model mass is the mid case of `sim/sim_mass.py` `total_kg()` (drawn stage in
 ## 6. Picks for Craig (design only; bracketed = what I would do)
 
 1. **Turn clearance at L:** the first L turn passed the stage within 8–12 mm; the clearance-aware turn keeps 29 mm or more. [Keep the stage where it is and require 20 mm of stage clearance in every turn and step search (controller rule, no hardware change)].
+2. **Next lever on the speed gap:** [controller first (a walker that plans steps against the actuator torque limits, so it can use longer steps and a faster cadence without falling), then a torque-headroom study on knee, hip pitch and hip roll once that controller is in; do not change hardware on the strength of this search alone].
+3. **Slow-walk bar for now:** [keep the Basic bar as is and report walk speed as a gap per size, not lower the bar to fit the sim].
+
+**What would close the remaining gap (my reading of the sim; the levers are untested).** The default walks are at 52–57 % of the bar and the best long-step walks at 52–60 %; the bar needs 0.48–0.55 m/s.
+1. *Controller (largest, no hardware change).* The longer-step search is the cheap test of "just step further" and it moved at most +0.023 m/s while making S and L less robust, so the present DCM + admittance walker with a hand-parameterised step is near its ceiling. A planner that treats the actuator limits as constraints (swing and stance timing, step length and width chosen together, push-off timed to the ankle stage) is the next controller step. It also has to be judged on the 8 perturbations, not only on speed.
+2. *Torque headroom at the hip and knee (hardware, needs a design choice).* In the default eval the peak servo output against stall is 1.13–1.48 for hip pitch, 1.23–1.61 for the knee and 1.15–1.36 for hip roll (the ankle pitch with the 2.5:1 stage is 0.90–1.25), so those joints are torque-limited in the sim while walking this slowly. A faster walk asks for more. The ankle stage was the model for this; the same idea on the knee or hip pitch would be a design study, not a part choice.
+3. *Robustness before speed.* Most bests fail one or more of: ±1 % knee spring, 30 % less floor friction, +3 % body mass. A walk that is only fast on the search seeds is not usable, so closing the speed gap is secondary to getting 8/8 at a lower speed first. The controller levers in 1 are also the fix for this.
 
 ## 7. For the fabricator (not Craig)
 

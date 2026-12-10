@@ -1139,7 +1139,45 @@
      "t_ds": 0.07,
      "kneeT": 1.5
     },
-    "robust": null,
+    "robust": {
+     "held": 5,
+     "of": 8,
+     "seeds_held": 4,
+     "runs": {
+      "seed1": {
+       "fell": false,
+       "speed": 0.29
+      },
+      "seed2": {
+       "fell": false,
+       "speed": 0.289
+      },
+      "seed3": {
+       "fell": false,
+       "speed": 0.29
+      },
+      "seed4": {
+       "fell": false,
+       "speed": 0.288
+      },
+      "knee_x0.99": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "knee_x1.01": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "friction_x0.7": {
+       "fell": false,
+       "speed": 0.281
+      },
+      "mass_+3pct": {
+       "fell": true,
+       "speed": 0.0
+      }
+     }
+    },
     "step_range_m": null
    },
    "turn_search": {
@@ -2407,7 +2445,45 @@
      "t_ds": 0.015,
      "kneeT": 0.95
     },
-    "robust": null,
+    "robust": {
+     "held": 8,
+     "of": 8,
+     "seeds_held": 4,
+     "runs": {
+      "seed1": {
+       "fell": false,
+       "speed": 0.29
+      },
+      "seed2": {
+       "fell": false,
+       "speed": 0.29
+      },
+      "seed3": {
+       "fell": false,
+       "speed": 0.3
+      },
+      "seed4": {
+       "fell": false,
+       "speed": 0.294
+      },
+      "knee_x0.99": {
+       "fell": false,
+       "speed": 0.303
+      },
+      "knee_x1.01": {
+       "fell": false,
+       "speed": 0.302
+      },
+      "friction_x0.7": {
+       "fell": false,
+       "speed": 0.307
+      },
+      "mass_+3pct": {
+       "fell": false,
+       "speed": 0.284
+      }
+     }
+    },
     "step_range_m": null
    },
    "turn_search": {
@@ -3668,8 +3744,58 @@
     }
    },
    "long_steps": {
-    "search": null,
-    "robust": null,
+    "search": {
+     "speed_m_s": 0.277,
+     "holds_3_seeds": true,
+     "seeds_speed": [
+      0.278,
+      0.277,
+      0.277
+     ],
+     "L": 0.0846,
+     "t_ss": 0.137,
+     "t_ds": 0.023,
+     "kneeT": 0.95
+    },
+    "robust": {
+     "held": 6,
+     "of": 8,
+     "seeds_held": 4,
+     "runs": {
+      "seed1": {
+       "fell": false,
+       "speed": 0.277
+      },
+      "seed2": {
+       "fell": false,
+       "speed": 0.277
+      },
+      "seed3": {
+       "fell": false,
+       "speed": 0.274
+      },
+      "seed4": {
+       "fell": false,
+       "speed": 0.28
+      },
+      "knee_x0.99": {
+       "fell": false,
+       "speed": 0.28
+      },
+      "knee_x1.01": {
+       "fell": false,
+       "speed": 0.272
+      },
+      "friction_x0.7": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "mass_+3pct": {
+       "fell": true,
+       "speed": 0.0
+      }
+     }
+    },
     "step_range_m": null
    },
    "turn_search": {
@@ -4924,8 +5050,58 @@
     }
    },
    "long_steps": {
-    "search": null,
-    "robust": null,
+    "search": {
+     "speed_m_s": 0.32,
+     "holds_3_seeds": true,
+     "seeds_speed": [
+      0.323,
+      0.32,
+      0.32
+     ],
+     "L": 0.0855,
+     "t_ss": 0.276,
+     "t_ds": 0.037,
+     "kneeT": 0.95
+    },
+    "robust": {
+     "held": 6,
+     "of": 8,
+     "seeds_held": 4,
+     "runs": {
+      "seed1": {
+       "fell": false,
+       "speed": 0.32
+      },
+      "seed2": {
+       "fell": false,
+       "speed": 0.32
+      },
+      "seed3": {
+       "fell": false,
+       "speed": 0.312
+      },
+      "seed4": {
+       "fell": false,
+       "speed": 0.321
+      },
+      "knee_x0.99": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "knee_x1.01": {
+       "fell": false,
+       "speed": 0.319
+      },
+      "friction_x0.7": {
+       "fell": false,
+       "speed": 0.3
+      },
+      "mass_+3pct": {
+       "fell": true,
+       "speed": 0.0
+      }
+     }
+    },
     "step_range_m": null
    },
    "turn_search": {
@@ -6180,8 +6356,58 @@
     }
    },
    "long_steps": {
-    "search": null,
-    "robust": null,
+    "search": {
+     "speed_m_s": 0.317,
+     "holds_3_seeds": true,
+     "seeds_speed": [
+      0.321,
+      0.317,
+      0.317
+     ],
+     "L": 0.0782,
+     "t_ss": 0.21567447756751107,
+     "t_ds": 0.015,
+     "kneeT": 0.95
+    },
+    "robust": {
+     "held": 6,
+     "of": 8,
+     "seeds_held": 3,
+     "runs": {
+      "seed1": {
+       "fell": false,
+       "speed": 0.317
+      },
+      "seed2": {
+       "fell": false,
+       "speed": 0.317
+      },
+      "seed3": {
+       "fell": false,
+       "speed": 0.323
+      },
+      "seed4": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "knee_x0.99": {
+       "fell": false,
+       "speed": 0.32
+      },
+      "knee_x1.01": {
+       "fell": false,
+       "speed": 0.323
+      },
+      "friction_x0.7": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "mass_+3pct": {
+       "fell": false,
+       "speed": 0.285
+      }
+     }
+    },
     "step_range_m": null
    },
    "turn_search": {
@@ -7441,8 +7667,58 @@
     }
    },
    "long_steps": {
-    "search": null,
-    "robust": null,
+    "search": {
+     "speed_m_s": 0.287,
+     "holds_3_seeds": true,
+     "seeds_speed": [
+      0.293,
+      0.295,
+      0.287
+     ],
+     "L": 0.0655,
+     "t_ss": 0.135,
+     "t_ds": 0.015,
+     "kneeT": 0.95
+    },
+    "robust": {
+     "held": 6,
+     "of": 8,
+     "seeds_held": 4,
+     "runs": {
+      "seed1": {
+       "fell": false,
+       "speed": 0.295
+      },
+      "seed2": {
+       "fell": false,
+       "speed": 0.287
+      },
+      "seed3": {
+       "fell": false,
+       "speed": 0.291
+      },
+      "seed4": {
+       "fell": false,
+       "speed": 0.29
+      },
+      "knee_x0.99": {
+       "fell": false,
+       "speed": 0.29
+      },
+      "knee_x1.01": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "friction_x0.7": {
+       "fell": true,
+       "speed": 0.0
+      },
+      "mass_+3pct": {
+       "fell": false,
+       "speed": 0.289
+      }
+     }
+    },
     "step_range_m": null
    },
    "turn_search": {
