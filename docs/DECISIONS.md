@@ -1215,6 +1215,27 @@ The 3 N/mm spec is kept. No design number changes: ankle RMS before/after, mass 
 
 **For the fabricator:** nothing new. No price is added for the tendon line (its BOM price stays TBD).
 
+## 2026-12-10, 12:36 AM PT — Craig's decisions: S and M packs, both in the rear pod
+
+| # | Craig's decision | Applied |
+| :--- | :--- | :--- |
+| 1 | **S: 6S1P (6 × Molicel P50B) with the 50 A sustained / 60 A ceiling limit, the pack itself in the rear pod (option d)** | `bom/pelvis_packaging.py` `PACK_IN_POD`; `docs/POWER_6S.md` sections 2 and 10 |
+| 2 | **M: 6S1P with the 50/60 A limit (was conservative pending), the pack itself in the rear pod** | same files; `bom/mass_budget.py` M pack 450 g unchanged |
+
+S pelvis core set with the pack out: **106.0 mm against the 129.3 mm torso, +23.3 mm** (was 13.1 mm over). M: **106.0 mm against 148.6 mm, +42.6 mm**. **Correction:** Craig said "same as HD-S", but the HD-S 6S1P is in the pelvis bay (123.1 against 139.1 mm, +16.0 mm); HD-S is unchanged. S and M use the same pack and limit but differ in placement.
+
+## 2026-12-10, 12:37 AM PT — Craig's decision: grow the rear pod for the full 6S reserve bank
+
+The rear pod grows to fit one 10S string of 350 F supercaps, 536–640 cm³ mounted, +0.18 kg (was a 375 cm³ envelope). Combined with 12:36 AM PT: S and M pods hold the bank plus the 6S1P pack; HD-S, HD-M, L and HD hold the bank only. Envelope (`bom/power_dist_study.py` `grown_pod`, `docs/POWER_6S.md` section 10; pod CAD not drawn, pending): S 116 × 235 × 100–105 mm (2,737–2,876 cm³, **30–35 mm deeper than the 70 mm torso depth**), M 134 × 255 × 80–85 mm (+0 / −4 mm), HD-S 125 × 262 × 74–78 mm (+1 / −3 mm), HD-M, L, HD +26 to +35 mm spare. Mass added: bank +180 g plus shell growth (GUESS) = **+185 to +217 g per size** (not the 0.8–1.86 kg Craig heard). Mass totals with it (`final()`, AK45-10 knee mass not included): S 11.10–13.15, HD-S 12.33–14.60, M 12.13–14.39, HD-M 13.95–16.49, L 13.56–16.04, HD 14.59–17.29 kg.
+
+**Flagged, needing Craig's OK (applied in the specs):** the grown S pod is deeper than the torso depth; M and HD-S at the 640 cm³ bank by 3–4 mm; the unfused 2 AWG run from the pod pack to the 125 A fuse (put the MEGA in the pod); the spine-dock conflict on the back. Hip extension at the 35° hard stop keeps 14.6 mm or more skin-on clearance to the grown pod at every size.
+
+**For the fabricator:** pod shell and mounting for the grown envelope, routing of the pack leads and the main fuse in the pod, dock clearance at the spine.
+
+## 2026-12-10, 12:59 AM PT — Published mass columns carry the AK45-10 knee block and the drawn ankles (Jade's call for Craig's review)
+The parent relayed this as Jade's call for Craig's review. `bom/mass_budget.py` `final()` is now the published mass: `budget_final()` (through ladder step 10, the grown rear pod) + `sim/sim_mass.py` `knee_net_g` (AK45-10 knee block net of the XH540, +0.45 to +0.62 kg per robot) + `ankle_net_g` (drawn ankles net of the replaced feet share, −0.01 to +0.25 kg). Nothing is hardcoded; the knee and ankle numbers come from `sim/sim_mass.py`. `sim/sim_mass.py` `budget_kg` and `total_kg` now read `budget_final()`, so the sim total is unchanged (it equals the published `final()`). Ladder steps 11 and 12 show the two additions. Published: S 11.72–13.74, HD-S 13.09–15.26, M 12.80–14.99, HD-M 14.75–17.12, L 14.26–16.62, HD 15.41–17.91 kg; every size is under the 27.2 kg cap (HD high end 9.29 kg under).
+
+
 ## 2026-12-10, about 1:10 AM PT — Fuse position count reconciled (37) and bank feed fuse rating (fuse PCB and reserve-bank job)
 
 Follows the entry "about 1:05 AM PT" above (fuse PCB and reserve-bank electronics).
@@ -1230,16 +1251,3 @@ Follows the entry "about 1:05 AM PT" above (fuse PCB and reserve-bank electronic
 - **`PIN_LEG_CUT` = GPIO 1** in `firmware/include/knee_ak45_config.h`; `main.cpp` sets the level LOW, then makes the pin an output, and drives it HIGH while `cutRequested()` (the latched KNEE_CUT state). Active HIGH with an external 10 kΩ pull-down, so a reset or a dead MCU does not drop the legs of a standing robot; the safety board qualifies HIGH for 20 ms or more. Conservative because the hardware 15 s watchdog still cuts K3 if the firmware never does.
 - **BMS-trip wording corrected** (`docs/SYSTEMS_SPEC.md` 16.7, `firmware/NOTES.md`): a TinyBMS trip opens the main contactor K1, so +B collapses and the kill sense (KILL_SENSE on +B, GPIO 15) sees it, not POWER_SENSE (pack side, GPIO 21). The firmware result is unchanged (both inputs start the same lowering); `readBmsTrip()` stays false because there is no separate wire.
 - **Not edited here (other owners):** `docs/pinout.md` still says "a BMS cut shows here" on the POWER_SENSE row and "not in firmware yet" on the LEG_CUT row; both are now stale.
-
-## 2026-12-10, 1:20 AM PT — Intermediate and Challenging tier scripts and the missing human reference numbers (checklist items 123 and 124; Jade's calls for Craig's review)
-
-**State found.** The git log from the last 2 hours had only the Basic tier (25a37a9, 0a5356d) and the stride, stance and deep-squat commit (eddcb06); no partial Intermediate, Challenging or reference-number work existed, so nothing was redone.
-
-**Human reference numbers (item 123: knee moment per kg; item 124: grip and pinch force, hand joint lag).** Knee moment per kg: `docs/GAIT_GAP_PROPOSAL.md` section 2.1.3 and `bom/human_reference_values.py` (medians of study means from Zhang et al. 2020, an open-access review: level walking first peak 0.545 N·m/kg, stair ascent 0.910, stair descent 1.059, sit-to-stand 1.126, running at 2.0–3.5 m/s 1.798), scaled to each size by the Froude rule. **Finding: running needs 7.5–10.7 N·m per knee at HD-S, M, HD-M, L and HD (6.2 at S) against the 7 N·m peak, and HD sit-to-stand needs 6.7 N·m (96 % of the peak)**: a Challenging-tier figure, no knee change made. Grip and pinch force (`docs/HANDS.md` section 5): Mathiowetz 1985, adults 20–29, right hand, grip 538 ± 97 N men and 322 ± 64 N women; tip pinch 81 ± 17 / 51 ± 9 N, key pinch 117 ± 19 / 79 ± 9 N, palmar pinch 117 ± 21 / 78 ± 12 N (values as compiled by the University of Michigan ergonomics pages; the original paper's tables were read through that compilation). **Hand joint lag stays TBD:** Li et al. 2023 give the lags only in a figure and supplementary Tables S5–S12; the article and PDF were read and the supplement could not be fetched. Tried and not used: the Bournemouth treadmill dataset (tables are images) and the Moissenet stairs dataset (figshare refused this box with a 403; not retried).
-
-**Tier scripts.** `sim/mujoco/intermediate_tier.py` (comfortable walk, 90° walking turn, squat depth, rise from a squat as the sit-to-stand proxy since the model has no chair, bend to the floor, single-leg stance; stairs reported NOT RUN: no stair geometry) and `sim/mujoco/challenging_tier.py` (running as an analytic knee-torque and swing-flexion check, because the ZMP planner has no flight phase; vertical jump; jumping jack), with `INTERMEDIATE` and `CHALLENGING` baselines in `sim/mujoco/baselines.py` (each value cited; unsourced ones TBD: jump height, jumping-jack cadence, hand height to the floor). Bars are size-scaled as in `sim/mujoco/basic_report.py`; the movement lists are Jade's calls. **Craig's gate is built in:** `sim/mujoco/challenging_tier.py` reads `sim/mujoco/basic_verdicts.json` (4 Basic failures) and exits without running unless `--override-gate`. **No tier results were produced:** only short `--smoke` runs (nothing written) proved the scripts execute; Basic fails 4 of 6, so Craig's stop-and-report rule applies before any tier is run for results. Tests: `test/test_tiers.py`, `test/test_human_reference_values.py`.
-
-**Needs Craig's OK.** (1) Run the Intermediate tier for results now, or fix Basic first (Basic: 4 of 6 failing; Challenging stays parked either way). (2) Accept the median human knee moment as the target for the torque bars, or choose another percentile. (3) The 135° knee range against the 154–157° human deep squat (already listed) makes the squat bar a flagged FAIL by design.
-
-**Stale text for owners.** `sim/mujoco/README.md` still says the knee is the XH540-W150-T while main carries the AK45-10; the running check therefore compares against the model's 6.82 N·m servo stall, not the AK45-10's 7 N·m (the sim job should update `sim/mujoco/servos.py`).
-

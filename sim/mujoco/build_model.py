@@ -510,7 +510,7 @@ def build(size, mass_case):
     mb = _mass_budget()
     budget = None
     if mb is not None:
-        b_lo, b_hi = mb.final(size)
+        b_lo, b_hi = mb.budget_final(size)
         lo, hi = SM.total_kg(size) if AK45_MASS else (b_lo, b_hi)
         target_g = 1000 * {"low": lo, "high": hi, "mid": 0.5 * (lo + hi)}[mass_case]
         have_g = sum(b.struct_g + sum(i[1] for i in b.items) for b in bodies)
