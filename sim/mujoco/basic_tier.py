@@ -26,9 +26,15 @@ WALK = dict(t_ss=0.6, t_ds=0.3, lift=0.02, zmp_fwd=0.01, half_width=0.03, ank=(6
 
 
 def settle(r, n=300):
+    """Drop onto the floor and hold the stance with the static gravity feed-forward (50 / 50) and the toe sheath
+    compensation, as the firmware would before the balance controller starts (avoids a start-up torque step)."""
     r.reset_stand()
-    for _ in range(n):
-        r.step(r.q_stand)
+    q = r.q_stand + r.toe_compensation(r.q_stand)
+    ff = None
+    for k in range(n):
+        if k % 10 == 0:
+            ff = r.gravity_ff({"L": 0.5, "R": 0.5})
+        r.step(q, None, ff)
 
 
 def leg_length(r):

@@ -7,8 +7,12 @@ IMU, BNO085 game rotation vector (Craig-decided IMU, docs/SYSTEMS_SPEC.md switch
     (https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf); max game-RV rate 400 Hz (Figure 6-16)
   * a new sample every 5 ms (zero-order hold), so the age at the tick is 3.7 to 8.7 ms
   * gyro (calibrated gyroscope report) on the same timing: ESTIMATE (the datasheet table lists rotation vectors only)
-  * noise: 0.05 deg RMS white on roll / pitch, 0.02 rad/s RMS on the gyro, plus a fixed tilt bias (default 0.5 deg
-    pitch and roll): ESTIMATE (the datasheet's dynamic-accuracy figures are worst-case including heading; not used)
+  * orientation: 0.05 deg RMS white per sample on roll / pitch plus a fixed tilt bias of 1.5 deg (the datasheet's game
+    rotation vector static non-heading error, Figure 6-14; the per-sample noise is an ESTIMATE, not published)
+  * gyro: 0.005 rad/s (0.29 deg/s) RMS white per sample plus a 0.01 rad/s constant bias after the BNO08X's own ZRO
+    calibration: ESTIMATE (the datasheet gives only a 3.1 deg/s "dynamic accuracy" and no noise density; typical MEMS
+    gyros are 0.1-0.3 deg/s RMS at this bandwidth). Sensitivity at 0.02 rad/s is reported in the step-2 results.
+  * the step-2 controller uses the IMU only for its gyro; tilt comes from leg kinematics + gyro (TiltEstimator)
 
 Joint encoders, 4096 counts / rev on every servo (docs/pinout.md protocol locks for STS; ROBOTIS e-Manual X-series and
 MX(2.0) Present Position resolution), read once per tick by SYNC READ at 1 Mbps (docs/pinout.md), 10 bits per byte:
@@ -39,8 +43,9 @@ ENC_AGE_S = {"dxl": 0.0014, "sts_a": 0.0008, "sts_b": 0.002}
 CMD_DELAY_S = 0.006
 COUNTS = 4096
 IMU_NOISE_DEG = 0.05
-GYRO_NOISE = 0.02
-IMU_BIAS_DEG = (0.5, 0.5)       # (roll, pitch) ESTIMATE
+GYRO_NOISE = 0.005
+GYRO_BIAS = 0.01                # rad/s, both tilt axes, ESTIMATE
+IMU_BIAS_DEG = (1.5, 1.5)       # (roll, pitch): datasheet static non-heading error, worst case on both axes
 
 
 def bus_of(servo, joint):
@@ -98,7 +103,7 @@ class Sensors:
             _, _, R, w = self._at(lag)
             e = self.rng.normal(0, math.radians(IMU_NOISE_DEG), 2) + self.bias
             Rn = R @ _rx(e[0]) @ _ry(e[1])
-            wn = w + self.rng.normal(0, GYRO_NOISE, 3)
+            wn = w + self.rng.normal(0, GYRO_NOISE, 3) + np.array([GYRO_BIAS, GYRO_BIAS, 0.0])
             self.imu_val = (Rn, wn)
             self.imu_next += IMU_PERIOD_S
         if self.imu_val is None:
@@ -139,3 +144,45 @@ def _quat(R):
     q = np.zeros(4)
     mujoco.mju_mat2Quat(q, np.asarray(R, float).reshape(9))
     return q
+
+
+class TiltEstimator:
+    """Pelvis roll / pitch from leg kinematics + gyro (complementary filter), used instead of the BNO085 tilt.
+
+    Low frequency: with the loaded foot flat on the floor, the pelvis orientation follows from the encoders alone
+    (foot assumed level at its planned yaw). High frequency: integrated gyro rate. Time constant TAU_C.
+    Why: the BNO085 game rotation vector has a 1.5 deg static / 2.5 deg dynamic non-heading error (CEVA datasheet
+    Figure 6-14), and per-sample orientation noise drove the ankle torque (step 2 finding); the encoders do not drift
+    and the gyro is clean at high frequency. When the foot itself tips (heel or toe off the floor), the kinematic tilt is
+    wrong by the foot's tilt; the gyro carries the estimate over that (it is short)."""
+    TAU_C = 0.3
+
+    def __init__(self, robot, tau_c=None):
+        self.r = robot
+        self.tau_c = tau_c or self.TAU_C
+        self.ang = None          # (roll, pitch)
+
+    def kin_tilt(self, q_meas, stance, foot_yaw):
+        k = self.r.k
+        k.qpos[:3] = 0.0
+        k.qpos[3:7] = (1, 0, 0, 0)
+        k.qpos[self.r.qadr] = q_meas
+        mujoco.mj_kinematics(self.r.m, k)
+        Rf = k.xmat[self.r.body(f"{stance}_foot")].reshape(3, 3)
+        c, s = math.cos(foot_yaw), math.sin(foot_yaw)
+        Rz = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
+        Rp = Rz @ Rf.T
+        roll = math.atan2(Rp[2, 1], Rp[2, 2])
+        pitch = math.atan2(-Rp[2, 0], math.hypot(Rp[2, 1], Rp[2, 2]))
+        return np.array([roll, pitch])
+
+    def update(self, q_meas, gyro, stance, foot_yaw, yaw, dt):
+        a_k = self.kin_tilt(q_meas, stance, foot_yaw)
+        if self.ang is None:
+            self.ang = a_k.copy()
+        self.ang = self.ang + np.array([gyro[0], gyro[1]]) * dt
+        self.ang += (dt / (self.tau_c + dt)) * (a_k - self.ang)
+        roll, pitch = self.ang
+        c, s = math.cos(yaw), math.sin(yaw)
+        Rz = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
+        return Rz @ _ry(pitch) @ _rx(roll)

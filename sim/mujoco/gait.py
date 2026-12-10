@@ -85,7 +85,7 @@ def plan(robot, steps, t_ss, t_ds, t_start=1.0, t_end=1.5, lift=0.02, zmp_fwd=0.
                 events=events, pelvis_minus_com=(pel0[:2] - com0[:2]), pel_z=pel0[2], R0=R0, arm=arm, feet0=feet0)
 
 
-def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), ank_roll=None, gff=1.0, z0=None, log_every=10, sens=None):
+def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), ank_roll=None, gff=1.0, z0=None, log_every=10, sens=None, bal=None):
     """Track a plan. extra(i, q) may modify the reference.
     feedback: CoM error gain on the pelvis target (m/m).  posture: pelvis-tilt gain on the hips (rad/rad).
     ank = (kp rad/m, kd rad s/m): ankle-strategy stabilizer, adds kp*e + kd*e_dot of the measured-vs-planned CoM
@@ -120,10 +120,14 @@ def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), an
         if sens is None:
             com_meas = robot.com()[:2]
             R_meas = d.xmat[1].reshape(3, 3)
+            _gyro = d.qvel[3:6].copy()
             kin_feet = None
         else:
             q_meas = sens.joints()
             R_meas, _gyro = sens.imu()
+            if bal is not None and getattr(bal, "tilt", None) is not None:
+                st = "L" if wl >= 0.5 else "R"
+                R_meas = bal.tilt.update(q_meas, _gyro, st, pl["foot_yaw"][st][i], yaw, dt_c)
             sup = {s_: pl["foot"][s_][i] + foff[s_] for s_ in ("L", "R")}
             c3, kin_feet = SN.estimate_com(robot, q_meas, R_meas, sup, wl)
             com_meas = c3[:2]
@@ -176,6 +180,11 @@ def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), an
             frac = {"L": wl, "R": 1 - wl}
             # from the measured state when sensing is modelled (robot.k was posed by estimate_com)
             tff = gff * robot.gravity_ff(frac, data=None if sens is None else robot.k)
+        if bal is not None:
+            v_ref = (pl["com"][i] - pl["com"][i - 1]) / dt_c if i > 0 else np.zeros(2)
+            tb = bal.torques(com_meas, com_ref, v_ref, R_meas, _gyro, yaw, wl, dt_c,
+                             {s_: (pl["foot"][s_][i] + foff[s_])[:2] for s_ in ("L", "R")})
+            tff = tb if tff is None else tff + tb
         qd = (qc - prev) / dt_c
         for k in range(n_sub):
             a = (k + 1) / n_sub
