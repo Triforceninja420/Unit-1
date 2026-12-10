@@ -79,7 +79,7 @@ def test_power_architecture_consistent():
             v12 += bound
         elif l.startswith("| 6 V "):
             v6 += bound
-    assert abs(v12 - 69.2) < 0.05 and abs(v6 - 67.5) < 0.05
+    assert abs(v12 - 69.2) < 0.05 and abs(v6 - 69.9) < 0.05   # 67.5 before the two thumb opposition servos (+2 x 1.2 A)
     assert "11.96 V" in sec and "nothing is paralleled" in sec
 
 
