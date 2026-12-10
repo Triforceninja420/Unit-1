@@ -97,7 +97,7 @@ Craig decided on 2026-12-09 (t310u): 7 joints per arm, stronger 12 V shoulder se
 - Forearm roll is included: without it the wrist cannot turn the palm over.
 - Servo count per arm: 2 MX-64 + 1 XL430 + 1 STS3215 + 3 STS3032 = 7. The 30 hand servos (15 per hand) are separate and sit in the torso pack.
 
-#### Hip, shoulder and knee servos: DYNAMIXEL (tiered, Craig-decided t322u; XL430 / MX-64 split PROPOSED)
+#### Hip, shoulder and knee servos: DYNAMIXEL (tiered, Craig-decided t322u; XL430 / MX-64 split Craig-approved t327u)
 
 The Feetech STS3250 proposed earlier for shoulders and knees is **dropped** (no STS3250 remains in the design). Hips, shoulders and knees use ROBOTIS DYNAMIXEL servos; all other joints keep Feetech (STS3032 extremities and head, STS3215 elbows, ST-3215-C018 ankles). Specs are from the ROBOTIS e-Manual pages fetched 2026-12-09.
 
@@ -219,9 +219,9 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 - **Fit against 15 kg:** the full skin-on estimate of 7.17–8.79 kg leaves 6.21–7.83 kg of headroom (`SYSTEMS_SPEC.md` section 12). The guessed lines still set the spread; the first measured build will settle it.
 - Battery, SBC, PCM, speakers, eyes, jaw, fan, magnets, harness copper, converters and skin are in `SYSTEMS_SPEC.md`, not this table.
 
-### Knee torque and knee servo (estimate; PENDING Phase 3 sim confirmation)
+### Knee torque and knee servo (estimate; Phase 3 sim: within stall, continuous stand FAIL — `SIM_RESULTS.md`)
 
-- **Knee servo: DYNAMIXEL MX-64AT, 12 V (Craig-decided class, t322u).** The Phase 3 sim still verifies the torque. Specs in the hip/shoulder/knee section above.
+- **Knee servo: DYNAMIXEL MX-64AT, 12 V (Craig-decided class, t322u).** Phase 3 sim (`SIM_RESULTS.md`): within stall at the base size; a continuous stand at the stance target FAILS (PROPOSED fixes listed there). Specs in the hip/shoulder/knee section above.
 - Geometry: at the stance target (x = −15, y = −200 mm) the hip–ankle distance is 200.56 mm and the knee sits 45.2 mm off the hip–ankle line (knee flexion 48.5°). Below each knee: tibia 49 g + 2 ankle C018 (110 g) + 5 toe STS3032 (100 g) + foot 60 g (guess) = 319 g.
 - **Corrected model (free body of the thigh and shank).** Torque on one knee = L · sin(θ/2) · (F − m_shank/2), with L = 11 cm (so L · sin(θ/2) = 4.52 cm at the stance flexion), F = total mass (one leg) or half of it (two legs), m_shank = 0.319 kg. The model used in commit C, (m − 2 × 0.319) × 4.52 cm, left out the shank's own moment about the knee and understated the torque (5.9 vs 6.6 kg·cm at 3.24 kg on two legs, 11.8 vs 13.9 on one). The table below uses the corrected model.
 - The full skin-on estimate (7.17–8.79 kg, `SYSTEMS_SPEC.md` section 12) is used for the check, as Craig directed (t320u); the 15 kg row is a stress case.
