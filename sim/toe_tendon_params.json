@@ -1,20 +1,22 @@
 {
- "_doc": "docs/TOE_TENDON_REDESIGN.md section 6. Ankle plantar spring line (option c, forefoot insertion). Apply in sim/mujoco/harness.py as a passive force each physics step: T = ks_N_per_mm*1000*max(0, x0_mm/1000 - ra_m*(q_ankle_pitch - q0_ankle_pitch)); qfrc_applied[ankle_pitch dof] += T*ra_m (plantarflexion +); the firmware feed-forward on ankle pitch subtracts the same T*ra_m. q0 = the settled stance ankle angle (set once after settle). Toe insertion (toes: true) adds T*rm_m/5 to each toe joint and -rm_m*(mean toe - q0_toe) to the stretch. All values are ESTIMATES.",
+ "_doc": "docs/TOE_TENDON_REDESIGN.md section 6. Ankle plantar spring line (option c, forefoot insertion). Apply in sim/mujoco/harness.py as a passive force each physics step: T = ks_N_per_mm*1000*max(0, x0_mm/1000 - ra_m*(q_ankle_pitch - q0_ankle_pitch)); qfrc_applied[ankle_pitch dof] += T*ra_m (plantarflexion +); the firmware feed-forward on ankle pitch subtracts the same T*ra_m. q0 = the settled stance ankle angle (set once after settle). Toe insertion (toes: true) adds T*rm_m/5 to each toe joint and -rm_m*(mean toe - q0_toe) to the stretch. ks is per size (sizes.<size>.ks_N_per_mm; 2.5 at S, 3 elsewhere). Knee crossing (thigh mount, section 12): add rk_m*(q_knee - q0_knee) to the stretch and qfrc_applied[knee dof] -= T*rk_m, rk = the line's effective offset from the knee axis (0 nominal, +-0.002 m bound; + = in front of the axis). All values are ESTIMATES.",
  "insertion": "forefoot",
  "toes": false,
  "ra_m": 0.012,
- "ks_N_per_mm": 3.0,
+ "ks_N_per_mm_cap": 3.0,
  "preload_moment_per_kg_Nm": 0.04,
  "sizes": {
   "S": {
    "rm_m": 0.0027,
+   "ks_N_per_mm": 2.5,
    "M0_Nm": 0.489,
    "T0_N": 40.753,
-   "x0_mm": 13.584,
+   "x0_mm": 16.301,
    "q0_ankle_pitch_deg_sim": -16.4566
   },
   "HD-S": {
    "rm_m": 0.002902,
+   "ks_N_per_mm": 3.0,
    "M0_Nm": 0.5513,
    "T0_N": 45.94,
    "x0_mm": 15.313,
@@ -22,6 +24,7 @@
   },
   "M": {
    "rm_m": 0.003105,
+   "ks_N_per_mm": 3.0,
    "M0_Nm": 0.5374,
    "T0_N": 44.783,
    "x0_mm": 14.928,
@@ -29,6 +32,7 @@
   },
   "HD-M": {
    "rm_m": 0.003308,
+   "ks_N_per_mm": 3.0,
    "M0_Nm": 0.6202,
    "T0_N": 51.683,
    "x0_mm": 17.228,
@@ -36,6 +40,7 @@
   },
   "L": {
    "rm_m": 0.00351,
+   "ks_N_per_mm": 3.0,
    "M0_Nm": 0.602,
    "T0_N": 50.17,
    "x0_mm": 16.723,
@@ -43,10 +48,162 @@
   },
   "HD": {
    "rm_m": 0.00351,
+   "ks_N_per_mm": 3.0,
    "M0_Nm": 0.6518,
    "T0_N": 54.32,
    "x0_mm": 18.107,
    "q0_ankle_pitch_deg_sim": -11.2587
+  }
+ },
+ "thigh_mount": {
+  "_doc": "docs/TOE_TENDON_REDESIGN.md section 12. Thigh mount: spring on the medial face of the thigh, line through an eyelet on the knee axis (medial of cheek A), free span down the medial side of the shank to the ankle idler. Spring numbers are a GENERIC spec (ESTIMATES); the part pick is the fabricator's.",
+  "rule_rate": "largest rate in 0.1 N/mm steps, cap 3.0 N/mm, leaving 4.6 N at the 50 deg plantar stop",
+  "layout_mm": {
+   "eyelet_post_from_yoke_face": 4.0,
+   "clearance_hip_end": 5.0,
+   "anchor": 4.0,
+   "clearance_knee_end": 4.0,
+   "spring_margin": 2.0,
+   "adjuster_envelope": [
+    4.0,
+    30.0
+   ],
+   "trim_mm": 5.0
+  },
+  "rk_mm": {
+   "bound_for_sizing_and_sim": 2.0,
+   "expected_range": [
+    -0.5,
+    1.5
+   ]
+  },
+  "sizes": {
+   "S": {
+    "ks_N_per_mm": 2.5,
+    "T0_N": 40.753,
+    "spring": {
+     "d": 1.4,
+     "D": 11.0,
+     "N": 11.444,
+     "od": 12.4,
+     "l0": 39.422,
+     "l_max": 66.352,
+     "spare": 2.148,
+     "tau_frac": 0.388,
+     "mass_g": 5.614,
+     "fits": true,
+     "f_max": 67.325
+    },
+    "stack_available_mm": 68.5,
+    "eyelet_x_mm": -8.0,
+    "slack_above_deg": 61.38,
+    "T_plantar_stop_N": 5.96
+   },
+   "HD-S": {
+    "ks_N_per_mm": 3.0,
+    "T0_N": 45.94,
+    "spring": {
+     "d": 1.4,
+     "D": 8.5,
+     "N": 20.669,
+     "od": 9.9,
+     "l0": 47.336,
+     "l_max": 73.785,
+     "spare": 2.215,
+     "tau_frac": 0.371,
+     "mass_g": 7.315,
+     "fits": true,
+     "f_max": 79.347
+    },
+    "stack_available_mm": 76.0,
+    "eyelet_x_mm": -10.45,
+    "slack_above_deg": 59.08,
+    "T_plantar_stop_N": 5.7
+   },
+   "M": {
+    "ks_N_per_mm": 3.0,
+    "T0_N": 44.783,
+    "spring": {
+     "d": 1.4,
+     "D": 7.75,
+     "N": 27.269,
+     "od": 9.15,
+     "l0": 55.077,
+     "l_max": 81.166,
+     "spare": 2.334,
+     "tau_frac": 0.341,
+     "mass_g": 8.611,
+     "fits": true,
+     "f_max": 78.267
+    },
+    "stack_available_mm": 83.5,
+    "eyelet_x_mm": -8.6,
+    "slack_above_deg": 57.36,
+    "T_plantar_stop_N": 4.62
+   },
+   "HD-M": {
+    "ks_N_per_mm": 3.0,
+    "T0_N": 51.683,
+    "spring": {
+     "d": 1.4,
+     "D": 7.5,
+     "N": 30.088,
+     "od": 8.9,
+     "l0": 58.523,
+     "l_max": 87.31,
+     "spare": 3.35,
+     "tau_frac": 0.367,
+     "mass_g": 9.136,
+     "fits": true,
+     "f_max": 86.361
+    },
+    "stack_available_mm": 90.66,
+    "eyelet_x_mm": -11.35,
+    "slack_above_deg": 70.24,
+    "T_plantar_stop_N": 12.72
+   },
+   "L": {
+    "ks_N_per_mm": 3.0,
+    "T0_N": 50.17,
+    "spring": {
+     "d": 1.4,
+     "D": 7.0,
+     "N": 37.007,
+     "od": 8.4,
+     "l0": 67.209,
+     "l_max": 95.554,
+     "spare": 2.946,
+     "tau_frac": 0.344,
+     "mass_g": 10.366,
+     "fits": true,
+     "f_max": 85.034
+    },
+    "stack_available_mm": 98.5,
+    "eyelet_x_mm": -9.2,
+    "slack_above_deg": 68.13,
+    "T_plantar_stop_N": 11.39
+   },
+   "HD": {
+    "ks_N_per_mm": 3.0,
+    "T0_N": 54.32,
+    "spring": {
+     "d": 1.4,
+     "D": 7.25,
+     "N": 33.309,
+     "od": 8.65,
+     "l0": 62.532,
+     "l_max": 92.357,
+     "spare": 4.763,
+     "tau_frac": 0.371,
+     "mass_g": 9.718,
+     "fits": true,
+     "f_max": 89.473
+    },
+    "stack_available_mm": 97.12,
+    "eyelet_x_mm": -11.8,
+    "slack_above_deg": 75.19,
+    "T_plantar_stop_N": 15.83
+   }
   }
  },
  "option_a_for_reference": {

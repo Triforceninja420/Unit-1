@@ -29,6 +29,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 ROOT = os.path.dirname(HERE)
 RESULTS = os.path.join(HERE, "toe_tendon_results.json")
 PARAMS = os.path.join(HERE, "toe_tendon_params.json")
@@ -50,9 +51,10 @@ LINE_BREAK_N = 110 * 4.4482216                         # Leadertec PRO RIGGER 0.
 # ---- chosen design (Jade's call for Craig's review) ----
 RA_MM = 12.0          # idler line-centre radius = ankle moment arm (688ZZ inside: 8 mm bore radius + 3.6 mm wall + 0.4 line)
 MKG = 0.040           # preload moment per kg of robot (high mass case), N.m/kg
-KS = 3.0              # N/mm spring rate (1.5 and 6 sim-checked; 3 kept the HD-S sway lowest)
+KS = 3.0              # N/mm spring rate cap (1.5 and 6 sim-checked; 3 kept the HD-S sway lowest); S takes less, see rate_for()
+T_PLANT_MIN = 4.6     # N that must remain at the 50 deg plantar stop (the lowest of the other sizes: M, 4.62 N at 3 N/mm)
 INSERT = "forefoot"   # forefoot plate at the MTP line; "toes" (whiffletree) simulated as an alternative
-CHOSEN = "CHOSEN_forefoot_ra12_M040_ks3"
+CHOSEN = "CHOSEN_forefoot_ra12_M040_ks3"        # the shank-mount study's rows (k = 3 at every size); physically the same as THIGH_ks3_rk+0
 SUSTAINED = ("stand", "oneleg_hold", "wshift")
 
 # per-size model data (models built at 4920ccc; sim/mujoco/build_model.py meta): toe channel r_m (0.30 x toe depth x s),
@@ -68,7 +70,8 @@ MODEL = {
 # docs/ANKLE_JOINT.md section 2 (drawn ankle): pitch-axis height and shank left between the fork plate and the knee axis
 ANKLE_CAD = {"S": (64.50, 32.22), "HD-S": (68.24, 34.58), "M": (66.60, 48.23), "HD-M": (70.71, 49.76),
              "L": (68.70, 64.77), "HD": (71.95, 57.62)}
-# added parts per leg: printed volumes from cad/toe_tendon_spring.scad (cm3, Tough 2000 1.20 g/cm3) and ESTIMATES
+# SHANK-MOUNT LAYOUT (superseded by the thigh mount, docs/TOE_TENDON_REDESIGN.md section 12; kept because bom/mass_gaps.py and tools/print_manifest.py
+# still read these until their jobs re-point them): added parts per leg: printed volumes from cad/toe_tendon_spring.scad (cm3, Tough 2000 1.20 g/cm3) and ESTIMATES
 PRINTED_CM3 = dict(idler=2.2248, tensioner=3.512, slider=0.29, anchor=0.2017, fairlead=2 * 0.1704)
 RESIN = 1.20
 HW_G = {"688ZZ (ESTIMATE, docs/ANKLE_JOINT.md)": 3.5, "M3 screw and nut (ESTIMATE)": 1.5,
@@ -76,7 +79,29 @@ HW_G = {"688ZZ (ESTIMATE, docs/ANKLE_JOINT.md)": 3.5, "M3 screw and nut (ESTIMAT
 SPRING_ENV = dict(od_mm=9.8, len_full_dorsi_mm=81.0)   # ESTIMATE for the 3 N/mm example spring
 
 
-def spring(size, ra=RA_MM, mkg=MKG, ks=KS):
+def rate_for(size, ra=RA_MM, mkg=MKG):
+    """Spring rate (N/mm): the largest in 0.1 N/mm steps, capped at KS, that leaves T_PLANT_MIN at the 50 deg plantar stop.
+    It scales with the size's preload (mass) and geometry (arm, settled stance angle): 2.5 at S, 3.0 elsewhere."""
+    m = MODEL[size]
+    t0 = mkg * m["mass"] / (ra / 1000)
+    k = (t0 - T_PLANT_MIN) / (ra * math.radians(50.0 - m["stance_deg"]))
+    return min(KS, math.floor(k * 10 + 1e-9) / 10)
+
+
+def chosen_variant(size):
+    """Results-file variant for the chosen layout at rk = 0 (the line through the knee axis). At the 3 N/mm sizes the shank-mount rows
+    (CHOSEN) are physically the same model and carry the push cases; S has its own rows at 2.5 N/mm (THIGH_ks2.5_rk+0). The THIGH_ks3_rk+0
+    rows reproduce CHOSEN (test_thigh_rows_reproduce_chosen)."""
+    return CHOSEN if rate_for(size) == KS else thigh_variant(size, 0.0)
+
+
+def thigh_variant(size, rk=0.0):
+    """Thigh-mount rows: rk = the line's effective offset from the knee axis in mm (+ = in front, extends the knee)."""
+    return f"THIGH_ks{rate_for(size):g}_rk{rk:+g}"
+
+
+def spring(size, ra=RA_MM, mkg=MKG, ks=None):
+    ks = rate_for(size, ra, mkg) if ks is None else ks
     m = MODEL[size]
     M0 = mkg * m["mass"]
     T0 = M0 / (ra / 1000)
@@ -123,6 +148,7 @@ def sustained(R, size, var):
 
 
 def mass_com(size):
+    """SHANK-MOUNT estimate (superseded; bom/mass_gaps.py still reads it). The chosen thigh layout is mass_com_thigh()."""
     m = MODEL[size]
     printed = {k: v * RESIN for k, v in PRINTED_CM3.items()}
     per_leg = sum(printed.values()) + sum(HW_G.values())
@@ -141,12 +167,23 @@ def mass_com(size):
                 dI_servo_move_pct=100 * dI_servo / m["I_knee"])
 
 
+def mass_com_thigh(size):
+    """Thigh-mount parts (sim/toe_thigh_mount.py), plus the toe-servo move that is not part of this design."""
+    import toe_thigh_mount as TM
+    m, mc = MODEL[size], TM.mass_com(size)
+    L = 110.0 * S_OF[size]
+    dI_servo = 5 * STS3032["mass_g"] / 1000 * ((L / 2) ** 2 - (L / 4) ** 2) / 1e6
+    return dict(per_leg_g=mc["per_leg_g"], per_robot_g=mc["per_robot_g"], printed_g=0.0, dcom_z_mm=mc["dcom_z_mm"],
+                dI_knee_add=mc["dI_knee_add"], dI_knee_add_pct=mc["dI_knee_add_pct"], dI_servo_move=dI_servo,
+                dI_servo_move_pct=100 * dI_servo / m["I_knee"])
+
+
 def spec():
     R, _ = load_results()
     out = {}
     for s in SIZES:
-        b, c = sustained(R, s, "base"), sustained(R, s, CHOSEN)
-        out[s] = dict(spring=spring(s), option_b=option_b(s), option_a=option_a(s), base=b, chosen=c, mass=mass_com(s),
+        b, c = sustained(R, s, "base"), sustained(R, s, chosen_variant(s))
+        out[s] = dict(spring=spring(s), option_b=option_b(s), option_a=option_a(s), base=b, chosen=c, mass=mass_com_thigh(s),
                       need_nm=max(0.0, b["cont"] - BAR), ankle_cad=dict(zip(("pitch_axis_mm", "shank_left_mm"), ANKLE_CAD[s])))
     return out
 
@@ -158,11 +195,14 @@ def params():
                 "sim/mujoco/harness.py as a passive force each physics step: T = ks_N_per_mm*1000*max(0, x0_mm/1000 - ra_m*(q_ankle_pitch - q0_ankle_pitch)); "
                 "qfrc_applied[ankle_pitch dof] += T*ra_m (plantarflexion +); the firmware feed-forward on ankle pitch subtracts the same T*ra_m. "
                 "q0 = the settled stance ankle angle (set once after settle). Toe insertion (toes: true) adds T*rm_m/5 to each toe joint and "
-                "-rm_m*(mean toe - q0_toe) to the stretch. All values are ESTIMATES.",
-        "insertion": INSERT, "toes": False, "ra_m": RA_MM / 1000, "ks_N_per_mm": KS, "preload_moment_per_kg_Nm": MKG,
-        "sizes": {s: {"rm_m": round(MODEL[s]["rm"] / 1000, 6), "M0_Nm": round(sp[s]["spring"]["M0_nm"], 4),
+                "-rm_m*(mean toe - q0_toe) to the stretch. ks is per size (sizes.<size>.ks_N_per_mm; 2.5 at S, 3 elsewhere). Knee crossing (thigh mount, section 12): "
+                "add rk_m*(q_knee - q0_knee) to the stretch and qfrc_applied[knee dof] -= T*rk_m, rk = the line's effective offset from the knee axis "
+                "(0 nominal, +-0.002 m bound; + = in front of the axis). All values are ESTIMATES.",
+        "insertion": INSERT, "toes": False, "ra_m": RA_MM / 1000, "ks_N_per_mm_cap": KS, "preload_moment_per_kg_Nm": MKG,
+        "sizes": {s: {"rm_m": round(MODEL[s]["rm"] / 1000, 6), "ks_N_per_mm": rate_for(s), "M0_Nm": round(sp[s]["spring"]["M0_nm"], 4),
                       "T0_N": round(sp[s]["spring"]["T0_n"], 3), "x0_mm": round(sp[s]["spring"]["x0_mm"], 3),
                       "q0_ankle_pitch_deg_sim": MODEL[s]["stance_deg"]} for s in SIZES},
+        "thigh_mount": __import__("toe_thigh_mount").params_block(),
         "option_a_for_reference": {"k": 3.0, "ra_m": {s: round(3.0 * MODEL[s]["rm"] / 1000, 6) for s in SIZES},
                                    "toe_compensation": "spool command + k x ankle-pitch REFERENCE (measured gave 9-14 mm/s sway)"},
     }
@@ -183,6 +223,7 @@ def compare_table():
          "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |"]
     for s in ("S", "M", "HD"):
         for v, label in COMPARE:
+            v = chosen_variant(s) if v == CHOSEN else v
             st, ol, ws = R[(s, v, "stand")], R[(s, v, "oneleg")], R[(s, v, "wshift")]
             toe = max(st["toe_servo_rms_nm"], ol["toe_servo_rms_nm"], ws["toe_servo_rms_nm"])
             fell = any(x["fell"] for x in (st, ol, ws))
@@ -209,11 +250,11 @@ def doc_tables():
                  f"{' / '.join(f2(x) for x in b['push'])} → {' / '.join(f2(x) for x in c['push'])} | {f2(b['push_peak'])} → {f2(c['push_peak'])} | "
                  f"{f2(b['roll_wshift'])} → {f2(c['roll_wshift'])} | {f2(b['swing_hold'])} / {f2(b['swing_peak'])} → {f2(c['swing_hold'])} / {f2(c['swing_peak'])} |")
     w.append("")
-    w.append("| Size | Robot kg (high) | M0 = 0.040 × kg (N·m) | T0 at stance (N) | x0 at 3 N/mm (mm) | T at 20° dorsi stop (N) / moment (N·m) | T at 50° plantar stop (N) | Line slack above (° plantar) | Stroke over 70° (mm) | Passive stiffness (N·m/rad) | Line safety factor (489 N) |")
+    w.append("| Size | Robot kg (high) | M0 = 0.040 × kg (N·m) | T0 at stance (N) | Rate (N/mm) / x0 at that rate (mm) | T at 20° dorsi stop (N) / moment (N·m) | T at 50° plantar stop (N) | Line slack above (° plantar) | Stroke over 70° (mm) | Passive stiffness (N·m/rad) | Line safety factor (489 N) |")
     w.append("| :--- | ---: | ---: | ---: | ---: | :--- | ---: | ---: | ---: | ---: | ---: |")
     for s in SIZES:
         p = sp[s]["spring"]
-        w.append(f"| {s} | {MODEL[s]['mass']:.2f} | {p['M0_nm']:.3f} | {p['T0_n']:.2f} | {p['x0_mm']:.2f} | {p['T_dorsi_stop_n']:.2f} / {p['M_dorsi_stop_nm']:.3f} | "
+        w.append(f"| {s} | {MODEL[s]['mass']:.2f} | {p['M0_nm']:.3f} | {p['T0_n']:.2f} | {rate_for(s):.1f} / {p['x0_mm']:.2f} | {p['T_dorsi_stop_n']:.2f} / {p['M_dorsi_stop_nm']:.3f} | "
                  f"{p['T_plantar_stop_n']:.2f} | {p['slack_above_deg']:.1f} | {p['stroke_mm']:.2f} | {p['stiffness_nm_rad']:.3f} | {p['line_sf']:.1f} |")
     w.append("")
     w.append("| Size | Toe servo RMS, N·m (before → after; rated 0.147, 0.67 × = 0.098) | Toe servo peak, N·m (before → after; stall 0.441) | Added per leg (g) | Added per robot (g) | CoM height change (mm) | Knee swing inertia added (%) | If the 5 toe servos moved from L/2 to L/4 below the knee: knee inertia (%) |")
@@ -234,11 +275,13 @@ def doc_tables():
 
 
 def write_doc():
+    import toe_thigh_mount as TM
     txt = open(DOC).read()
-    a, b = "<!-- generated: toe_tendon_study.py -->", "<!-- end generated -->"
-    i, j = txt.index(a), txt.index(b)
-    new = txt[:i + len(a)] + "\n" + doc_tables() + "\n" + txt[j:]
-    open(DOC, "w").write(new)
+    for a, b, body in (("<!-- generated: toe_tendon_study.py -->", "<!-- end generated -->", doc_tables()),
+                       ("<!-- generated: toe_thigh_mount.py -->", "<!-- end generated thigh -->", TM.tables())):
+        i, j = txt.index(a), txt.index(b)
+        txt = txt[:i + len(a)] + "\n" + body + "\n" + txt[j:]
+    open(DOC, "w").write(txt)
 
 
 def dump_params():
@@ -271,6 +314,7 @@ def _runner(repo, models):
                 self.var = var
                 self.side_toes = {s: np.array([self.idx[f"{s}_toe{k}"] for k in range(1, 6)]) for s in "LR"}
                 self.ap = {s: self.idx[f"{s}_ankle_pitch"] for s in "LR"}
+                self.kn = {s: self.idx[f"{s}_knee"] for s in "LR"}
                 if var["mode"] in ("A", "C"):
                     self.toe_c = 0.0          # no sheath bend across the ankle any more
                 self.k_a = var.get("k", 0.0) if var["mode"] == "A" else 0.0
@@ -338,14 +382,17 @@ def _runner(repo, models):
                 q = d.qpos[self.qadr]
                 if v["mode"] == "C":
                     ra, rm = v["ra_mm"] / 1000, v["rm_mm"] / 1000
+                    rk = v.get("rk_mm", 0.0) / 1000       # knee crossing: effective offset of the line from the knee axis (+ = in front)
                     if self.spring is None:
-                        self.spring = {s: (q[self.ap[s]], q[self.side_toes[s]].mean()) for s in "LR"}
+                        self.spring = {s: (q[self.ap[s]], q[self.side_toes[s]].mean(), q[self.kn[s]]) for s in "LR"}
                     for s in "LR":
-                        a0, t0 = self.spring[s]
+                        a0, t0, k0 = self.spring[s]
                         ti = v.get("toe_ins", True)
-                        x = v["x0_mm"] / 1000 - ra * (q[self.ap[s]] - a0) - (rm * (q[self.side_toes[s]].mean() - t0) if ti else 0.0)
+                        x = (v["x0_mm"] / 1000 - ra * (q[self.ap[s]] - a0) - (rm * (q[self.side_toes[s]].mean() - t0) if ti else 0.0)
+                             + rk * (q[self.kn[s]] - k0))
                         T = max(0.0, v["ks"] * 1000 * x)
                         qfa[self.vadr[self.ap[s]]] += T * ra
+                        qfa[self.vadr[self.kn[s]]] -= T * rk   # a line in front of the axis extends the knee (flexion is +)
                         if ti:
                             qfa[self.vadr[self.side_toes[s]]] += T * rm / 5
                         self.spring_m[s] = T * ra
@@ -383,6 +430,9 @@ def _runner(repo, models):
         tt = tau[sel][:, it] * conv
         o["toe_servo_rms_nm"] = float(np.sqrt((tt ** 2).mean(0)).max())
         o["toe_servo_peak_nm"] = float(np.abs(tt).max())
+        ik = [r.idx[f"{s}_knee"] for s in sides]
+        o["knee_rms_nm"] = float(np.sqrt((tau[sel][:, ik] ** 2).mean(0)).max())
+        o["knee_peak_nm"] = float(np.abs(tau[sel][:, ik]).max())
         if o["scen"] == "oneleg":
             ir = r.idx["R_ankle_pitch"]
             hs = (t >= 5.0) & (t < 14.0)
