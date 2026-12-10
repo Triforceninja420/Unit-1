@@ -71,3 +71,15 @@ def test_gallery_captions_say_what_matches():
         cap = m.group(1)
         assert ("No matching CAD" in cap) or ("Partial match" in cap), img
     assert "guess" not in sec.lower()
+
+
+def test_pending_optimized_variant_decision_is_logged_and_changes_nothing():
+    d = read("docs/DECISIONS.md")
+    sec = d[d.index("## Pending, conditional: optimized variant switch"):]
+    sec = sec[: sec.index("\n## ", 5)]
+    assert "PENDING" in sec and "$10,000" in sec and "$10,500" in sec
+    assert "all four sizes" in sec and "Jade's call (t315u rule), review" in sec
+    bom = read("docs/BOM.md")
+    for total in ("8182.73", "8271.31", "8371.69", "8473.56"):
+        assert total in bom
+        assert f"{float(total):,.2f}" in sec

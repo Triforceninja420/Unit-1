@@ -154,6 +154,17 @@ Easy calls made under Craig's instruction (t341u) to polish the repo. None chang
 | Stand-ins | every part the repo does not select is labeled **STAND-IN, not selected** with the requirement a substitute must meet; every unpriced item has a sourced price or `TBD — guidance:` |
 | Builder's guide | `docs/BUILDERS_GUIDE.md`: what to order first, print and machine, harness, safe power-up sequence, open decisions |
 
+## Pending, conditional: optimized variant switch (Craig-decided, voice, 2026-12-09 9:24 PM PT)
+
+**Status: PENDING the price result. Nothing in the BOM or the design changes now.**
+
+| Item | Decision |
+| :--- | :--- |
+| Craig's decision | A performance-optimized BOM variant is being priced as a separate proposal. If its per-size totals come in at around $10,000 or below, the main design switches to the optimized variant. If they come in significantly above, the current BOM stays and the optimized variant is documented as an optional upgrade path. |
+| Interpretation (Jade's call (t315u rule), review) | The switch applies only if all four sizes (S, M, L, HD) are at or below $10,000, floor estimate, excluding shipping and tax. Mixed results, or any total between $10,000 and about $10,500, go back to Craig. |
+| Current BOM for comparison | Pro-rata floor totals today: S $8,182.73, M $8,271.31, L $8,371.69, HD $8,473.56 (`docs/BOM.md` section 1). |
+| Effect today | None. No BOM row, design value or lock is changed by this entry. |
+
 ## Conflicts with locked specs
 
 The full list, (a)–(g) from the brief and (h)–(o) found in the work, is in `SYSTEMS_SPEC.md` section 14. Resolved by Craig: (a) rails, (b) mass, (c) skin-on. Craig-approved (t327u): knee pin, gate 6 order, ESP32-S3 UARTs. Craig-approved (t331u): (d) carbon-fiber wording, (e) spine contacts and magnets, (f) OVP for the 4S / 12 V buck, (g) DittoBot kill-switch duplication, (h) hand-placed docking, (i) torso volume, (k) block width, (l) knee continuous torque.
