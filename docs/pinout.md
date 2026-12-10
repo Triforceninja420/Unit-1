@@ -29,8 +29,8 @@ Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**. The first seven rows 
 | CAN_TX (knees) | 13 | n/a | Out | TWAI TX to the CAN transceiver's TXD: the two AK45-10 knee actuators, 1 Mbps (Craig-approved AK45-10 knees, 2026-12-09 11:37 PM PT; pins are Jade's call for Craig's review; `firmware/include/knee_ak45_config.h`, `docs/SYSTEMS_SPEC.md` section 16) |
 | CAN_RX (knees) | 14 | n/a | In | TWAI RX from the transceiver's RXD. Transceiver part TBD (fabricator) |
 | KILL_SENSE (knees) | 15 | n/a | In | Main feed downstream of the hardware kill switch, level-shifted to 3.3 V (part for the fabricator). HIGH = healthy; LOW or a broken wire (internal pull-down) = trip, 30 ms debounce; starts the knee lowering (`docs/SYSTEMS_SPEC.md` 16.7). Jade's call for Craig's review |
-| POWER_SENSE (knees) | 21 | n/a | In | Battery bus present (pack side), level-shifted to 3.3 V (part for the fabricator). Same fail-safe sense as KILL_SENSE; a BMS cut shows here. Jade's call for Craig's review |
-| LEG_CUT (proposed) | 1 | n/a | Out | Proposed 2026-12-10 (`docs/ELECTRONICS.md` section 6; Jade's call for Craig's review; not in firmware yet): HIGH for 20 ms or more latches the leg-group contactor (K3) open at the end of the controlled lowering (`cutRequested()`, `docs/SYSTEMS_SPEC.md` 16.7). External 10 kΩ pull-down so a reset never cuts. J3 pin 4. Free before this row |
+| POWER_SENSE (knees) | 21 | n/a | In | Battery bus present (pack side), level-shifted to 3.3 V (part for the fabricator). Same fail-safe sense as KILL_SENSE. **A BMS trip does not show here:** in contactor mode it opens the main contactor K1 and the pack stays connected on its own side, so +B collapses and the **KILL_SENSE** row sees it (`docs/ELECTRONICS.md` section 6; `docs/SYSTEMS_SPEC.md` 16.7). Jade's call for Craig's review |
+| LEG_CUT (proposed) | 1 | n/a | Out | In firmware since 2026-12-10: `PIN_LEG_CUT = 1` in `firmware/include/knee_ak45_config.h`, driven HIGH by `main.cpp` while `cutRequested()` (Jade's call for Craig's review; `docs/ELECTRONICS.md` section 6): HIGH for 20 ms or more latches the leg-group contactor (K3) open at the end of the controlled lowering (`cutRequested()`, `docs/SYSTEMS_SPEC.md` 16.7). External 10 kΩ pull-down so a reset never cuts. J3 pin 4. Free before this row |
 | IR_RX_L (proposed) | 39 | n/a | In | Proposed 2026-12-10 (`docs/ELECTRONICS.md` section 7): left dock IR receiver output, 3.3 V. J3 pin 9 (MTCK; pad JTAG given up, USB JTAG kept). Free before this row |
 | EYE_LED_PWM (proposed) | 40 | n/a | Out | Proposed 2026-12-10 (`docs/ELECTRONICS.md` section 7): LEDC PWM, ≥ 1 kHz, to the eye LED MOSFET; pupils pulse on the beat. J3 pin 8 (MTDO). Free before this row |
 | FAN_PWM (proposed) | 41 | n/a | Out | Proposed 2026-12-10 (`docs/ELECTRONICS.md` section 7): torso fan MOSFET. J3 pin 7 (MTDI). Free before this row |
@@ -69,21 +69,21 @@ Jade's call for Craig's review (`docs/DECISIONS.md`): one TI SN74LVC2G241DCUR (d
 
 V0.8 firmware is TX-only on the servo bus. DIR is driven TX before each packet. It also sends all twelve leg IDs on the one STS bus (`Serial1`); with Dynamixel hips and knees that routing must be rewritten, which has not been done (the firmware is unchanged).
 
-## Servo IDs and lines (all 71 servos)
+## Servo IDs and lines (all 73 servo IDs)
 
-IDs are unique across all 71 servos, so a mislabeled servo cannot alias another one on either bus. The leg numbering 1–12 is the locked V0.8 map (`LEFT_LEG` / `RIGHT_LEG` in `firmware/include/config.h`) and the ranges 13–67 are the allocation in `docs/DIMENSION_SHEET.md` section 4a (toes 13–22, hands 23–52, head yaw 53, arms 54–67); the face IDs 68–71 are from `docs/SYSTEMS_SPEC.md` sections 4 and 7. What this table adds is which servo and which line each ID is, including the Dynamixel shoulder IDs, which the sheet left TBD: they are the first three IDs of each arm range (pitch, roll, yaw, in the sheet's joint order). **Assigned 2026-12-09 as Jade's call (t315u rule), for review (`docs/DECISIONS.md`); no hardware has checked it.**
+IDs are unique across all 73 servo IDs (71 servos on the two serial lines plus the 2 AK45-10 knees on CAN), so a mislabeled servo cannot alias another one on either bus. The leg numbering 1–12 is the locked V0.8 map (`LEFT_LEG` / `RIGHT_LEG` in `firmware/include/config.h`) and the ranges 13–67 are the allocation in `docs/DIMENSION_SHEET.md` section 4a (toes 13–22, hands 23–52, head yaw 53, arms 54–67); the face IDs 68–71 are from `docs/SYSTEMS_SPEC.md` sections 4 and 7. What this table adds is which servo and which line each ID is, including the Dynamixel shoulder IDs, which the sheet left TBD: they are the first three IDs of each arm range (pitch, roll, yaw, in the sheet's joint order). **Assigned 2026-12-09 as Jade's call (t315u rule), for review (`docs/DECISIONS.md`); no hardware has checked it.**
 
 | ID | Joint | Servo | Line |
 | :--- | :--- | :--- | :--- |
 | 1 | Left hip yaw | XM430-W350-T | Dynamixel |
 | 2 | Left hip roll | XM540-W270-T | Dynamixel |
 | 3 | Left hip pitch | MX-64AT | Dynamixel |
-| 4 | Left knee | XH540-W150-T | Dynamixel |
+| 4 | Left knee | CubeMars AK45-10 (CAN, not a Dynamixel) | CAN |
 | 5, 6 | Left ankle pitch, ankle roll | STS3250 | STS A |
 | 7 | Right hip yaw | XM430-W350-T | Dynamixel |
 | 8 | Right hip roll | XM540-W270-T | Dynamixel |
 | 9 | Right hip pitch | MX-64AT | Dynamixel |
-| 10 | Right knee | XH540-W150-T | Dynamixel |
+| 10 | Right knee | CubeMars AK45-10 (CAN, not a Dynamixel) | CAN |
 | 11, 12 | Right ankle pitch, ankle roll | STS3250 | STS A |
 | 13–17 | Left toes: big toe, then the four lesser toes medial to lateral | STS3032 | STS A |
 | 18–22 | Right toes, same order | STS3032 | STS A |
@@ -104,7 +104,7 @@ IDs are unique across all 71 servos, so a mislabeled servo cannot alias another 
 | 72 | Left thumb opposition (second thumb axis, Craig-decided 2026-12-09) | STS3032 | STS B |
 | 73 | Right thumb opposition (second thumb axis, Craig-decided 2026-12-09) | STS3032 | STS B |
 
-Totals: Dynamixel line 14 (IDs 1–4, 7–10, 54–56, 61–63: 6 MX-64AT + 2 XM540-W270-T (hip roll) + 2 XH540-W150-T (knees) + 4 XM430-W350-T, servo choice Craig-decided 2026-12-09; the IDs did not change); STS A 14 and STS B 45 (59 Feetech servos; STS B was 43 before the two thumb opposition servos, IDs 72 and 73, Craig-decided 2026-12-09). The STS split is the one recommended in `docs/SCALE.md` (channel and wiring budget): A is legs and toes (4 ankles + 10 toes, 106 bytes = 1.1 ms per SYNC WRITE at 1 Mbps), B is arms, hands, head and face (45 servos, 323 bytes = 3.23 ms for the 6-data-byte SYNC WRITE, 368 bytes = 3.68 ms for the 7-data-byte hand-module frame; estimates, `docs/HANDS.md` section 10). A uses the pins `config.h` already defines, so the V0.8 bus stays as the leg bus. The Dynamixel line carries only data; its power is the 12 V branches.
+Totals: Dynamixel line 12 (IDs 1–3, 7–9, 54–56, 61–63: 6 MX-64AT + 2 XM540-W270-T (hip roll) + 4 XM430-W350-T) and CAN 2 (IDs 4 and 10: the CubeMars AK45-10 knees, Craig-approved 2026-12-09 11:37 PM PT, which replaced the XH540-W150-T knees of the earlier plan; the IDs did not change); STS A 14 and STS B 45 (59 Feetech servos; STS B was 43 before the two thumb opposition servos, IDs 72 and 73, Craig-decided 2026-12-09). The STS split is the one recommended in `docs/SCALE.md` (channel and wiring budget): A is legs and toes (4 ankles + 10 toes, 106 bytes = 1.1 ms per SYNC WRITE at 1 Mbps), B is arms, hands, head and face (45 servos, 323 bytes = 3.23 ms for the 6-data-byte SYNC WRITE, 368 bytes = 3.68 ms for the 7-data-byte hand-module frame; estimates, `docs/HANDS.md` section 10). A uses the pins `config.h` already defines, so the V0.8 bus stays as the leg bus. The Dynamixel line carries only data; its power is the 12 V branches.
 
 Protocol locks: STS lines use Feetech / Waveshare STS-style writes to goal position register 0x2A, 4096 counts / rev, center 2048. Dynamixel line: Protocol 2.0 for every servo (the MX-64AT is flashed to MX(2.0) firmware, Craig-approved; the XM540-W270-T and XM430-W350-T are Protocol 2.0 natively). Topology: a star from one passive TTL hub (ROBOTIS 3P Extension PCB), one spur per limb plus the controller; DATA and GND only through the hub, no VDD between spurs (Craig-approved 2026-12-09; `docs/SYSTEMS_SPEC.md` section 10). Baud rate on the Dynamixel line: **1,000,000 bps** (Jade's call, `docs/DECISIONS.md`, for review), the same rate as the STS buses; it is value 3 in the X-series Baud Rate (8) table (ROBOTIS e-Manual), and the same index must be confirmed for the MX(2.0) firmware at gate 4. The Dynamixel data line is 5 V logic (ROBOTIS e-Manual X-series specification: "TTL Multidrop Bus (5V Logic)").
 

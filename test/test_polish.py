@@ -96,7 +96,7 @@ def _id_rows():
     """Rows of the servo ID table in docs/pinout.md: (ids, servo, line)."""
     sec = read("docs/pinout.md").split("## Servo IDs and lines")[1].split("Totals:")[0]
     rows = []
-    for m in re.finditer(r"^\| ([\d, –]+) \| .*? \| (.*?) \| (Dynamixel|STS [AB]) \|$", sec, re.M):
+    for m in re.finditer(r"^\| ([\d, –]+) \| .*? \| (.*?) \| (Dynamixel|STS [AB]|CAN) \|$", sec, re.M):
         ids = []
         for part in m.group(1).split(","):
             part = part.strip()
@@ -116,15 +116,17 @@ def test_servo_id_map_complete_and_unique():
     count = {}
     for ids, servo, line in rows:
         count[line] = count.get(line, 0) + len(ids)
-        if line == "Dynamixel":
-            assert servo in ("MX-64AT", "XM540-W270-T", "XH540-W150-T", "XM430-W350-T")
+        if line == "CAN":
+            assert servo.startswith("CubeMars AK45-10")
+        elif line == "Dynamixel":
+            assert servo in ("MX-64AT", "XM540-W270-T", "XM430-W350-T")
         else:
             assert servo in ("STS3250", "STS3215", "STS3032")
-    assert count == {"Dynamixel": 14, "STS A": 14, "STS B": 45}
+    assert count == {"Dynamixel": 12, "CAN": 2, "STS A": 14, "STS B": 45}
     mx = sum(len(i) for i, s, _ in rows if s == "MX-64AT")
     x5 = sum(len(i) for i, s, _ in rows if s == "XM540-W270-T")
     x4 = sum(len(i) for i, s, _ in rows if s == "XM430-W350-T")
-    xh = sum(len(i) for i, s, _ in rows if s == "XH540-W150-T")
+    xh = sum(len(i) for i, s, _ in rows if s.startswith("CubeMars AK45-10"))
     assert (mx, x5, xh, x4) == (6, 2, 2, 4)
 
 

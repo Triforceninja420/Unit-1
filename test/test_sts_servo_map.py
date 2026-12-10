@@ -53,7 +53,7 @@ def test_sts_sync_goals_and_ping_answer(lib):
 def pinout_rows():
     rows = {}
     for line in read("docs/pinout.md").splitlines():
-        m = re.match(r"\|\s*([\d,\u2013 ]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*(Dynamixel|STS A|STS B)\s*\|", line)
+        m = re.match(r"\|\s*([\d,\u2013 ]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*(Dynamixel|STS A|STS B|CAN)\s*\|", line)
         if m:
             ids = []
             for part in m.group(1).split(","):
@@ -71,16 +71,13 @@ def test_servo_map_counts_unique_and_pinout(lib):
     assert [lib.m_count(lines[k]) for k in ("LINE_DXL", "LINE_STS_A", "LINE_STS_B", "LINE_CAN")] == [12, 14, 45, 2]
     rows = pinout_rows()
     assert sorted(rows) == list(range(1, 74))
-    want_line = {"Dynamixel": "LINE_DXL", "STS A": "LINE_STS_A", "STS B": "LINE_STS_B"}
-    want_model = {"MX-64AT": "MODEL_MX64", "XM540-W270-T": "MODEL_XM540", "XM430-W350-T": "MODEL_XM430", "STS3250": "MODEL_STS3250",
+    want_line = {"Dynamixel": "LINE_DXL", "STS A": "LINE_STS_A", "STS B": "LINE_STS_B", "CAN": "LINE_CAN"}
+    want_model = {"CubeMars AK45-10 (CAN, not a Dynamixel)": "MODEL_AK45", "MX-64AT": "MODEL_MX64", "XM540-W270-T": "MODEL_XM540", "XM430-W350-T": "MODEL_XM430", "STS3250": "MODEL_STS3250",
                   "STS3215": "MODEL_STS3215", "STS3032": "MODEL_STS3032"}
     out = (C.c_int * 5)()
     for i in range(1, 74):
         assert lib.m_info(i, out) == 1
         name, model, line = rows[i]
-        if i in (4, 10):                                   # knees: AK45-10 on CAN since 2026-12-09 11:37 PM PT; pinout.md still lists XH540
-            assert (out[0], out[1]) == (lines["LINE_CAN"], models["MODEL_AK45"]), i
-            continue
         assert out[0] == lines[want_line[line]], (i, name)
         assert out[1] == models[want_model[model]], (i, name, model)
     assert lib.m_info(0, out) == 0 and lib.m_info(74, out) == 0

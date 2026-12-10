@@ -3,7 +3,7 @@
 // in test/test_sts_servo_map.py, which compares this table with the pinout.md table row by row.
 //
 // The two knees (IDs 4 and 10) are on the CAN line: since Craig's 2026-12-09 11:37 PM PT decision they are CubeMars
-// AK45-10 actuators driven by KneeAk45 (knee_ak45.h), not the XH540 / Dynamixel that the pinout.md table still lists.
+// AK45-10 actuators driven by KneeAk45 (knee_ak45.h), not the XH540 / Dynamixel that the pinout.md table listed before its 1:28 AM PT correction.
 // No bus driver in this layer sends anything to a LINE_CAN ID.
 #pragma once
 #include <stddef.h>
