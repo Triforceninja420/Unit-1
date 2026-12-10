@@ -527,3 +527,17 @@ Craig answered items 1–3 of `docs/SIZE_LADDER_PROPOSAL.md` section 7.2. Work a
 ### For the fabricator (not Craig's items)
 
 Cell sourcing and the 4S2P P50B pack build (spot-welded nickel, wrap, balance leads to the TinyBMS, XT150 lead; materials and cost TBD), or the Nexus 4S2P order if Craig picks A; the bay layout and the bus-bar position if A is picked; the ankle gear or linkage stage parts and drawing (mass, cost, envelope TBD) once Craig approves; bench check of the stage efficiency and the ankle speed.
+
+## Gait gap: Craig's decisions of 2026-12-09, 10:57 to 10:59 PM PT (fit check, power loss, steps 3 to 5)
+
+Applied in `docs/GAIT_GAP_PROPOSAL.md` sections 13 to 16, `cad/knee_assist.scad`, `bom/build_bom.py` and the L pin files. Craig designs and specifies; stock, ordering, and part picks are for the fabricator (section 11 of the proposal).
+
+| Item | Decision (Craig) | Result and what changed |
+| :--- | :--- | :--- |
+| Knee swap to the AK60-6 V1.1 KV140 plus a 6S pack (10:57 PM PT) | **Conditional on a fit check at every size together** | **Does not fit at any size** (Ø79 × 39.5 mm against a 22.0–35.8 mm bar; shortfall 21.6–28.5 mm per side in z, 26.5–29.5 mm distal in y). **Not approved; BOM, parts list and power documents not changed for it.** Options with numbers: resized knee block (+0.53 to +0.68 kg per robot), a smaller sourced motor (AK45-10 V3.0, 60–66 mm deep block), or carry the XH540 gap (recommended; needs Craig's OK). Section 13 |
+| Power-loss behaviour (10:58 PM PT) | **Controlled lowering to a safe crouch; no brake**, all sizes, either motor | Section 14: reserve bank on the knee branch, trigger below 12.8 V or contactor open, 30°/s descent to 90°, 2.17–2.52 s, 264–348 J (16.7–22.0 F on the 12.8 → 11.5 V window), 2 s hold, then limp; B28. Kill switch kept instant and total unless Craig says otherwise. Hip and ankle holds not yet in the reserve |
+| Second-spring engagement (10:59 PM PT, step 3) | **L 56°, HD 52°, M 60°.** Craig said "keep 60° on S and M"; **S has no second spring** (it passes 90° at 1.70× without one) | HD-S 60° and HD-M 56° are **Jade's calls for Craig's review** (interpolated in scale; HD-S is below M's scale and stays at 60°). Spring rows added to the BOM as TBD, for the fabricator. Sections 9.6 and 16 |
+| Spring release (10:59 PM PT, step 4) | **Design a release so the knee can kneel and sit beyond the 100° spring-assisted cap** | Commanded stage-2 cord keeper, fail-engaged: `cad/knee_assist.scad` parts `keeper`, `gate`, `assembly_release`; about 4.4 g per knee without the actuator; firmware behaviour is a spec only; B29. Compatible with the lowering (crouch 90°). Section 15 |
+| L knee pin (10:59 PM PT, step 5) | **5/16 in to 3/8 in (9.525 / 6.223 mm), as HD** | CAD (`unit1_master.scad`, `knee_assist.scad`), `sim/variants.py`, BOM (Speedy Metals 4468; L −$0.34 to $11,040.34 pro-rata), SCALE and SIM_RESULTS tables regenerated, FAB_GUIDE, B7, test added. +5.2 g per robot at L. Margin 2.61× at 3 × 15.09 kg (was 1.42×), 1.67× with the stage-2 cord load (was 0.91×) |
+
+**Jade's calls for Craig's review:** HD-S 60° and HD-M 56° engagement; the descent rate (30°/s), crouch (90°), 2 s hold and 2 W controller load in section 14 (all choices, not sourced); the release gate friction (an assumed μ of 0.2). **Open for Craig:** carry the XH540 gap or take a deeper knee block; whether a kill-switch press also triggers the lowering; whether the hip and ankle holds go in the reserve; what happens after the 90° hold (a 71–93 mm drop to the flexion stop).

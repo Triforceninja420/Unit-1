@@ -1,4 +1,4 @@
-# GAIT_GAP_PROPOSAL.md — closing the human-gait gap at the knee (PROPOSAL, no BOM change)
+# GAIT_GAP_PROPOSAL.md — closing the human-gait gap at the knee (PROPOSAL; BOM change limited to the L knee pin and TBD rows)
 
 **Approved by Craig 2026-12-09 10:17 PM PT: option I (XH540-W150-T knees plus the re-sized spring assist).**
 
@@ -8,6 +8,14 @@
 2. Deep two-leg knee bends stay at **90° on every size** (S, M, L, HD), with a **second assist spring that engages past 60°** at M and slightly earlier at L (56°) and HD (52°), where the margin at 60° is already below 1.5× (section 9.6). The physical spring is TBD, for the fabricator to source to that spec.
 3. The **stance strategy is open**: the configured stance and the straighter stance are both kept as candidates (section 9.5) while the sim job compares them.
 4. Craig is **not building Unit-1**; he decides design and specs. Stock, ordering, drawing downloads and choosing particular spring parts are on the fabricator's list (section 11), not questions for him. The weight cap is **60 lb (27.2 kg)**.
+
+**Craig's decisions, 2026-12-09 10:57–10:59 PM PT (applied in this revision):**
+
+1. **Conditional knee swap (AK60-6 V1.1 KV140 plus a 6S pack) after a fit check: the AK60-6 does NOT fit** the 110 mm leg link at any of the six sizes (shortfall 21.6–28.5 mm per side in front-to-back depth; section 13). The swap is not approved and the BOM is untouched. Options with numbers and a recommendation (carry the XH540 gap, needs Craig's OK) are in section 13.
+2. **Power loss: the knees do a controlled lowering to a safe crouch, no brake**, at all six sizes and for whichever motor is in the spec (section 14).
+3. **Second spring:** engages at **56° at L and 52° at HD**; M stays at 60°; S has none; HD-S 60° and HD-M 56° are Jade's calls for Craig's review (sections 9.6 and 16).
+4. **Spring release** for kneeling and sitting beyond 100°: designed, with CAD (section 15).
+5. **L knee pin 5/16 in to 3/8 in** (9.525 mm, as HD): applied in CAD, BOM, simulation tables and tests (section 16).
 
 Written 2026-12-09 against main at commit ebd3993, where a separate change has already applied the XH540-W150-T knee swap (BOM, spec pages, tests); the first version of this document was written against 2cbcdf1, before that swap. The torque numbers use the **current** high-end masses, S 12.26, M 13.47, L 15.09 and HD 16.33 kg (`docs/SYSTEMS_SPEC.md` section 12; L is 15.09 kg since the Nexus 4S3P pack at L was approved at 10:33 PM PT, up from 14.81 kg when this document was first written, so every L figure below was re-run), all under the 27.2 kg cap; the 15 kg figures still printed in other pages are a separate update, not made here. The only file changed beside this document and `docs/DECISIONS.md` is `cad/knee_assist.scad`, which gains the second-stage parts of section 9.6 (the existing parts render as before). Nothing in `bom/`, `docs/BOM.md`, `sim/`, `firmware/` or the power files is changed.
 
@@ -19,6 +27,7 @@ Everything below is an estimate from datasheets, published gait papers and the r
 - **The hard target is the size-scaled bar: 576 / 537 / 505 / 505°/s (S / M / L / HD)** (Craig, 10:26 PM PT). **The XH540-W150-T does not meet it.** Loaded in swing it reaches 372 / 369 / 366 / 365°/s, which is **0.65 / 0.69 / 0.72 / 0.72** of the bar (no-load, 407°/s: 0.71 / 0.76 / 0.81 / 0.81). It does clear the *absolute* human mean, by 1.25–1.27×, but that is no longer the pass/fail line. It is kept as the best available part and the 28–35 % shortfall is logged as a known gap. No X-series Dynamixel at 11.5 V reaches the bar. **Section 12 designs the fix** (CubeMars AK60-6 V1.1 KV140 knees on a 6S pack) as a recommendation for Craig's OK; it changes the BOM and the power architecture, so nothing in `bom/` is edited.
 - **The straighter stance is not what limits knee bend while walking.** The stance flexion (17–30°, `firmware/include/config.h`) is a static ready pose. Walking uses the full 135° ROM. The stance matters for the continuous-hold rating only (section 4.3). Which stance to use is **open** (section 9.5).
 - **Deep bends to 90° at every size need a second spring.** With the XH540-W150-T and the first assist, the two-leg 90° bend margin is 1.70 / 1.32 / 1.02 / 0.94× (S / M / L / HD). A second spring stage that engages only past 60° (M), 56° (L) or 52° (HD) restores 1.5× to 90° at M, L and HD (S already passes) and adds nothing to the swing below the engagement angle (section 9.6). The physical spring is TBD, for the fabricator.
+- **Fit check (10:57 PM PT): the AK60-6 does not fit at any size** (section 13); the XH540-W150-T stays. Power-loss behaviour, the stage-2 release and the L 3/8 in pin are in sections 14, 15 and 16.
 - **Option I is approved and unchanged:** XH540-W150-T on both knees (+$276.00 per robot, same envelope and mass, +0.5 A per knee), the knee spring assist re-sized for it, now with the second spring stage. The BOM is not changed here.
 
 ## 2. What is being compared
@@ -173,14 +182,18 @@ Notes.
 ### Needs Craig's OK (design decisions only)
 
 1. **DESIGN: the knee speed fix (section 12 recommends one option; section 10 lists the classes).** Three sourced classes reach 505–576°/s at the needed torque (ROBOTIS Dynamixel Y-series YM070-210-R051-RH; CubeMars AK60-6 V1.1 KV140; CubeMars AK70-10 KV100), but all need 24 V (or 24/48 V), a new femur pocket and, for the CubeMars parts, a CAN bus. Whether to take that departure from the 12 V Dynamixel architecture, and when, is Craig's call. Prices not read are TBD.
-2. **DESIGN: L and HD second-spring engagement angles (56° and 52°, earlier than the 60° Craig named).** HD's two-leg margin is 1.36× at 60°, so a spring that engages at 60° cannot keep 1.5× from 54°. L has the same problem to a smaller degree (1.48× at 60° with the first assist only). The spec uses **60° at M, 56° at L and 52° at HD**, so the margin stays at or above 1.5× from engagement to 90°. Alternatives for HD: engage HD at 60° and accept 1.36× between 54° and 60°, or enlarge the first assist at HD. Which?
-3. **DESIGN: flexion beyond 100° with the second spring.** Without a stop, the second spring still pulls at 135° (unloaded hold 1.96 / 5.45 / 6.49 N·m at M / L / HD including the first assist, which is 1.30× stall at L and 1.09× at HD). The spec limits spring-assisted flexion to 100° (a stop or a firmware limit). Does the test plan need loaded or held flexion beyond 100° (full kneel, sit)? If so, a release for the second stage is a new design item.
-4. **DESIGN: L knee pin.** The 5/16 in pin has 1.42× yield margin at the current L mass (15.09 kg) and the 3 × weight rule; adding the second-spring cord load arithmetically takes it to 0.91× (M 1.48×, HD 1.49×, S unchanged). A deep bend is not a 3 × weight landing, so the real combination is TBD, but the L pin needs a decision (3/8 in as at HD, or a sim check at the combined load).
+2. **DECIDED (Craig, 10:59 PM PT): second-spring engagement 60° (M), 56° (L), 52° (HD); S has none.** Craig also said "keep 60° on S and M"; S has no second stage because it needs none. HD-S 60° and HD-M 56° are Jade's calls for review (section 16).
+3. **DECIDED (Craig, 10:59 PM PT): a release for the second stage beyond 100°** is designed (section 15); the 100° cap applies only while it is latched.
+4. **DECIDED (Craig, 10:59 PM PT): L knee pin 3/8 in** (section 16).
 5. **DESIGN: stance candidate** (section 9.5): configured or straighter; the sim job is comparing them.
+6. **DESIGN: the speed gap** (section 13.6): carry the XH540 gap (recommended), or accept a 60–66 mm deep knee block for an AK45-10 V3.0.
+7. **DESIGN: kill switch and the controlled lowering** (section 14.4): keep the kill instant and total, or let a kill-switch press also trigger the lowering.
+8. **DESIGN: hip and ankle hold during the lowering** (section 14.3 does not include them) and **what happens after the 2 s hold at 90°** (a 71–93 mm drop to the flexion stop; a bumper is TBD).
+9. **DESIGN: HD-S and HD-M engagement** (Jade's calls 60° and 56°).
 
 ### For the fabricator (not Craig's items)
 
-See section 11: XH540-W150-T stock and ordering, the hole-drawing download, both springs (including the **second spring, TBD, for the fabricator to source to the section 9.6 spec**), the dowel and drum 2 material, and the bench measurements.
+See section 11: XH540-W150-T stock and ordering, the hole-drawing download, both springs (including the **second spring, TBD, for the fabricator to source to the section 9.6 spec**), the dowel and drum 2 material, the controlled-lowering reserve and release-keeper parts (section 11, items 8–12), and the bench measurements.
 
 ## 7. Before purchase and in the sim
 
@@ -271,7 +284,7 @@ Trade-off, as estimates: candidate A has the continuous rating only 1.05–1.09�
 | Stage-1 torque at 90° | 0.371 | 0.379 | 0.387 | 0.407 |
 | **Stage-2 torque needed at 90°** | **none** (1.70× without) | **0.66 N·m** | **2.20 N·m** | **2.81 N·m** |
 | Drum radius (as stage 1) | 8.8 mm | 10.1 mm | 11.4 mm | 14.3 mm |
-| **Engagement angle** | n/a | **60°** | **56°** (60° leaves 1.48× at 59–60°) | **52°** (60° leaves 1.36× at 54–60°; section 6, item 2) |
+| **Engagement angle** | n/a | **60°** | **56°** (60° leaves 1.48× at 59–60°) | **52°** (60° leaves 1.36× at 54–60°; Craig-approved 10:59 PM PT) |
 | **Spring rate at the cord** | n/a | **11.3 N/mm** | **27.6 N/mm** | **20.2 N/mm** |
 | **Preload at engagement** (cord just taut; estimate, a choice) | n/a | 5 N | 5 N | 5 N |
 | **Travel**, engagement to 90° / to the 100° stop | n/a | 5.3 / 7.1 mm | 6.8 / 8.8 mm | 9.5 / 12.0 mm |
@@ -291,9 +304,9 @@ The rate and the 5 N preload are the rule "torque = radius × (preload + rate ×
 **Checks left open (TBD, estimates not verified):**
 
 - **Dog loads.** At the dowel (0.75 × drum radius) the tangential force at the 100° stop is about 113 N (M), 330 N (L) and 329 N (HD). A 3 mm steel dowel in a 1.4 mm seat reaches about 186–187 N/mm² in bending at L and HD (lever 1.5 mm, estimate), and a printed 4 × 3 mm lug sees about 27–28 N/mm² bearing. Drum 2 and its lug should be metal and the dowel seat deepened; the material and heat treatment are the fabricator's.
-- **Knee pin.** The cord pulls on the pin at up to the stop load. Added arithmetically to the 3 × weight pin load, the 5/16 in L pin falls from 1.42× to 0.91× yield margin (M 1.80× to 1.48×, HD 2.25× to 1.49×, S 2.28× unchanged; these use the 100° stop loads). A deep bend is not a landing, so this is conservative, but L needs a decision (section 6, item 4).
+- **Knee pin.** The cord pulls on the pin at up to the stop load. Added arithmetically to the 3 × weight pin load, the 5/16 in L pin fell from 1.42× to 0.91× yield margin (M 1.80× to 1.48×, HD 2.25× to 1.49×, S 2.28× unchanged; these use the 100° stop loads). **Decided (Craig, 10:59 PM PT): L moves to the 3/8 in pin, 2.61× alone and 1.67× with the stage-2 cord load added** (section 16).
 - **Drum screws and cord.** The two M2 screws on the tibia tongue and the cord are loaded by stage 1 only; stage 2 loads the dowel, drum 2 and its cord. Cord rating TBD.
-- **Hold at depth.** With no stop, the spring torque at 135° on an unloaded leg is 1.57 / 5.04 / 6.05 N·m (M / L / HD) plus 0.40–0.44 N·m from stage 1, against a stall of 7.1 N·m (stall margin 3.6× / 1.30× / 1.09×). The spec therefore limits spring-assisted flexion to 100° (a stop on drum 2 or a firmware limit); that is open item 3 in section 6.
+- **Hold at depth.** With no stop, the spring torque at 135° on an unloaded leg is 1.57 / 5.04 / 6.05 N·m (M / L / HD) plus 0.40–0.44 N·m from stage 1, against a stall of 7.1 N·m (stall margin 3.6× / 1.30× / 1.09×). The spec therefore limits spring-assisted flexion to 100° while the stage-2 cord keeper is latched; the **commanded release of section 15** lets the knee kneel and sit beyond it.
 
 ## 10. Actuator classes that could reach the scaled speed target (design item for Craig)
 
@@ -322,12 +335,17 @@ What the three classes that qualify change, as arithmetic from the table (not a 
 5. **Drum 2, lug and dowel material and the seat depth:** metal drum 2 and lug, hardened dowel, deeper seat (section 9.6, dog loads). Cord for both stages.
 6. **Bench measurements** (belong in `docs/BENCH_PROCEDURES.md`, procedure TBD): knee speed against load at 11.5 V on one XH540-W150-T (the figures here are interpolated datasheet values); stage-2 torque against angle; the spring-2 engagement angle.
 7. **Prices still unread:** the YM070-210-R051-RH and any other section 10 class if Craig takes that path.
+8. **Controlled lowering, reserve:** the capacitor (supercapacitor) bank, 8–22 F usable at the section 14.3 windows (voltage rating above 16.8 V, ESR, charge circuit, diode or ideal diode), the bus-voltage comparator and the contactor auxiliary contact (all part picks, TBD); the bank's isolation by a second pole on the kill switch.
+9. **Release keeper hardware:** the push actuator (solenoid or micro servo, 10 × 12 × 16 mm envelope), the steel gate shim, the ferrule crimp and cord rating, the take-up tether, the seat sensor (all TBD).
+10. **Second spring (stage 2) at M, L and HD** (and at HD-S and HD-M when they are BOM columns): to the section 9.6 and 16 specs; drum 2, lug and dowel.
+11. **Bumper or stop at the 135° flexion limit** (section 14.2 item 6): TBD.
+12. **Bench:** B28 (controlled lowering) and B29 (release), `docs/BENCH_PROCEDURES.md`.
 
 ## 12. Closing the speed gap: recommended knee actuator change (recommendation for Craig's OK)
 
-Craig's 10:37 PM PT scope: fix the knee speed gap against the scaled target at every size, including the two new sizes HD-S (s ≈ 1.075) and HD-M (s ≈ 1.225), meeting 505–576°/s **loaded** while keeping the torque margins (stance hold, 90° bend with the second spring) and the power-branch bounds. This section is a recommendation: it changes the BOM and the power architecture, so **nothing in `bom/` or `docs/BOM.md` is edited**, and option I (section 6) stays the standing design until Craig decides.
+Craig's 10:37 PM PT scope: fix the knee speed gap against the scaled target at every size, including the two new sizes HD-S (s ≈ 1.075) and HD-M (s ≈ 1.225), meeting 505–576°/s **loaded** while keeping the torque margins (stance hold, 90° bend with the second spring) and the power-branch bounds. **Superseded by section 13 (the fit check): the AK60-6 does not fit at any size, so the recommendation below is withdrawn and kept only as the reference for the 24 V / 6S electrical numbers.** This section was a recommendation: it changes the BOM and the power architecture, so **nothing in `bom/` or `docs/BOM.md` is edited**, and option I (section 6) stays the standing design until Craig decides.
 
-**Placeholder warning.** The size-ladder proposal that defines HD-S and HD-M was not in main when this was written. For those two sizes only the scale factor (s) is Craig's; their masses, link lengths and stance flexion below are **placeholders**: link 110 mm × s, high-end mass interpolated between the S, M and L high ends at that s plus the L-to-HD premium of 1.24 kg (HD-S 14.10 kg, HD-M 15.52 kg), assist drum 0.4 × 1.25 × 22 mm × s, stance flexion interpolated from the configured stances. Rows marked * must be recomputed from the ladder's own numbers. The method is the same as everywhere above (repo static knee model, first-order speed model).
+**Size-ladder inputs.** `docs/SIZE_LADDER_PROPOSAL.md` landed (0de5f81): HD-S is s = 1.075, H = 483 mm, 12.40–14.16 kg; HD-M is s = 1.225, H = 550 mm, 13.55–15.58 kg. The HD-S and HD-M columns use those high-end masses, replacing the earlier interpolated 14.10 / 15.52 kg placeholders (the speed rows move by under 0.1 %; the second-spring rows are re-solved in section 16).
 
 ### 12.1 Options considered
 
@@ -347,9 +365,9 @@ Craig's 10:37 PM PT scope: fix the knee speed gap against the scaled target at e
 
 **Why this one.** It is the only sourced class that reaches the bar at every size with the torque margin kept, at a lower cost than the XH540-W150-T, and in the smallest body of the qualifying classes (the AK70-10 is larger and heavier, the YM070 costs $2,748.39 each). It also removes the knee from the 12 V Dynamixel branches and the 12 V converter limit that fixed the speed.
 
-**Per-size specification** (two-leg 90° bend, one-leg stance and the swing load as in sections 4.1 and 4.3; * = placeholder inputs, section 12 preface):
+**Per-size specification** (two-leg 90° bend, one-leg stance and the swing load as in sections 4.1 and 4.3; HD-S and HD-M from the size ladder):
 
-| Item | S | M | L | HD | HD-S* | HD-M* |
+| Item | S | M | L | HD | HD-S | HD-M |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Robot height (449 mm × s) | 449 mm | 516 mm | 584 mm | 584 mm | 483 mm | 550 mm |
 | **Scaled target** | **576°/s** | **537°/s** | **505°/s** | **505°/s** | **556°/s** | **521°/s** |
@@ -358,15 +376,15 @@ Craig's 10:37 PM PT scope: fix the knee speed gap against the scaled target at e
 | **AK60-6 loaded, linear model at 24 V** (560 rpm no-load, 420 rpm at 3 N·m) | 3,191°/s | 3,176 | 3,161 | 3,157 | 3,182 | 3,165 |
 | **AK60-6 loaded at the 6S cutoff, 18.75 V** (speed scales with voltage) | 2,493°/s = **4.3×** | 2,482 = **4.6×** | 2,469 = **4.9×** | 2,466 = **4.9×** | 2,486 = **4.5×** | 2,473 = **4.8×** |
 | Ratio if the driver's speed field is capped at 30 rad/s (1,719°/s, the range in the manual's example code) | 3.0× | 3.2× | 3.4× | 3.4× | 3.1× | 3.3× |
-| 90° bend, two legs: load torque (N·m) | 4.55 | 5.77 | 7.32 | 7.94 | 5.65* | 7.10* |
+| 90° bend, two legs: load torque (N·m) | 4.55 | 5.77 | 7.32 | 7.94 | 5.67 | 7.13 |
 | Driver torque limit | about 7.1 N·m (phase-current limit about 18 A, estimate: 9 N·m ÷ 22.7 A = 0.396 N·m/A) | same | same | same | same | same |
-| Second spring (section 9.6) needed at 90° for 1.5× | none (1.70×) | 0.66 N·m, 60° | 2.20 N·m, 56° | 2.81 N·m, 52° | 0.53 N·m, 60° | 1.97 N·m, 60° |
-| Second spring rate / preload / travel to 90° / load at 90° | n/a | 11.3 N/mm, 5 N, 5.3 mm, 65 N | 27.6 N/mm, 5 N, 6.8 mm, 193 N | 20.2 N/mm, 5 N, 9.5 mm, 196 N | 6.5 N/mm, 5 N, 6.2 mm, 45 N | 20.1 N/mm, 5 N, 7.1 mm, 146 N |
+| Second spring (section 9.6) needed at 90° for 1.5× | none (1.70×) | 0.66 N·m, 60° | 2.20 N·m, 56° | 2.81 N·m, 52° | 0.53 N·m, 60° (Jade's call) | 1.97 N·m, 56° (Jade's call) |
+| Second spring rate / preload / travel to 90° / load at 90° | n/a | 11.3 N/mm, 5 N, 5.3 mm, 65 N | 27.6 N/mm, 5 N, 6.8 mm, 193 N | 20.2 N/mm, 5 N, 9.5 mm, 196 N | 6.5 N/mm, 5 N, 6.2 mm, 45 N | 17.6 N/mm, 5 N, 8.0 mm, 146 N |
 | Continuous rating (3.0 N·m rated) ÷ two-leg hold at the configured stance, with the first assist | 2.29× | 2.24× | 2.21× | 2.30× | 2.18× | 2.23× |
 | Same ratio for the XH540-W150-T (for comparison) | 1.08× | 1.06× | 1.05× | 1.09× | 1.03× | 1.06× |
 | Loading response and one-leg stance | stall-margin figures of section 4.3 carry over (at least 2.0×) at the 7.1 N·m limit | | | | | |
 
-Results: the speed gap closes at every size with at least 3× in hand even on the most conservative speed assumption; the 90° bend keeps 1.5× at the 7.1 N·m limit exactly as in section 9.6 (the second spring is still needed at M, L, HD, HD-S and HD-M, with HD-S and HD-M specs re-solved at their placeholder inputs); and the **stance question resolves**: with the rated 3 N·m the configured stance already holds 2.2–2.3× the hold torque, so the straighter-stance candidate (section 9.5) is no longer needed. If the driver limit is raised toward the 9 N·m peak the bend margin rises by up to 1.27× (limited by the power numbers below). The 0.2 N·m back-drive torque and 6:1 ratio mean the knee has **no holding torque with power off**: an emergency stop collapses the knee (the XH540's 152:1 gearbox resists back-driving). That needs a decision (a brake, or a controlled-lowering stop) and is open item 3 below.
+Results: the speed gap closes at every size with at least 3× in hand even on the most conservative speed assumption; the 90° bend keeps 1.5× at the 7.1 N·m limit exactly as in section 9.6 (the second spring is still needed at M, L, HD, HD-S and HD-M, with HD-S and HD-M specs re-solved at the size-ladder inputs); and the **stance question resolves**: with the rated 3 N·m the configured stance already holds 2.2–2.3× the hold torque, so the straighter-stance candidate (section 9.5) is no longer needed. If the driver limit is raised toward the 9 N·m peak the bend margin rises by up to 1.27× (limited by the power numbers below). The 0.2 N·m back-drive torque and 6:1 ratio mean the knee has **no holding torque with power off**: an emergency stop collapses the knee (the XH540's 152:1 gearbox resists back-driving). That needs a decision (a brake, or a controlled-lowering stop) and is open item 3 below.
 
 **Electrical (estimates; repo bound method).** The AK60-6 needs a 24 V class supply, so the recommendation moves the whole robot to a **6S pack** (25.2 V full, 18.75 V at the 3.125 V/cell cutoff the repo uses for 4S). The existing 12 V and 6 V converters (TDK-Lambda i6A4W020A033V-001-R, 9–53 V input, `docs/BOM.md`) and the DALY 4S–8S BMS (`docs/SYSTEMS_SPEC.md`) accept 6S; the pack, charger and dock do not and are new. The knees run directly from the pack on their own fused branch, off the 12 V converters.
 
@@ -389,7 +407,7 @@ Results: the speed gap closes at every size with at least 3× in hand even on th
 | High-end mass, to the 27.2 kg (60 lb) cap | 12.67 kg | 13.88 kg | 15.50 kg | 16.74 kg |
 | **TBD, not priced:** 6S packs for each size, 6S charger and dock input, knee branch fuse and wire, CAN transceivers and cable, any brake | TBD | TBD | TBD | TBD |
 
-HD-S and HD-M costs and totals depend on the size ladder and are TBD; the knee delta is the same −$643.98.
+HD-S and HD-M costs and totals are in `docs/SIZE_LADDER_PROPOSAL.md` (not BOM columns); the knee delta is the same −$643.98.
 
 ### 12.3 What changes outside the knee, and what does not
 
@@ -409,6 +427,233 @@ HD-S and HD-M costs and totals depend on the size ladder and are TBD; the knee d
 
 ### 12.5 Decision for Craig, and what moves to the fabricator
 
-**Recommend: AK60-6 V1.1 KV140 knees and a 6S pack** (Craig's OK is required because it changes the BOM and the power architecture). The alternative that keeps the current architecture is to stay with the XH540-W150-T and carry the known gap (0.65–0.72 of the bar). Questions for Craig: (1) approve the 6S/AK60-6 change; (2) the power-off knee behaviour (a brake or a controlled stop); (3) the HD-S and HD-M numbers once the size ladder lands.
+**Withdrawn (section 13: does not fit).** The recommendation here was AK60-6 V1.1 KV140 knees and a 6S pack (Craig's OK was required because it changes the BOM and the power architecture). The alternative that keeps the current architecture is to stay with the XH540-W150-T and carry the known gap (0.65–0.72 of the bar). Questions for Craig: (1) approve the 6S/AK60-6 change; (2) the power-off knee behaviour: **decided, controlled lowering, no brake (section 14)**; (3) the HD-S and HD-M numbers: **the size ladder landed (see above)**.
 
-**For the fabricator, if approved:** buy two AK60-6 V1.1 KV140 (stock TBD) and hold the XH540-W150-T order until Craig decides; source the 6S pack, charger and CAN transceiver; measure the items in 12.4; redraw the knee pocket.
+**For the fabricator (withdrawn with the recommendation; do not buy the AK60-6):** the original list was: buy two AK60-6 V1.1 KV140 (stock TBD) and hold the XH540-W150-T order until Craig decides; source the 6S pack, charger and CAN transceiver; measure the items in 12.4; redraw the knee pocket.
+
+## 13. Fit check: does the AK60-6 V1.1 KV140 fit the 110 mm leg link at the knee? (Craig's conditional decision, 2026-12-09 10:57 PM PT)
+
+**Result: it does NOT fit, at any of the six sizes, in any orientation. The swap is not approved, and nothing in `bom/`, `docs/BOM.md`, the parts list or the power documents was changed for it.** Option I (XH540-W150-T, section 9) stays the standing design. Craig's approval was for all sizes together and was conditional on a fit; it does not take effect.
+
+### 13.1 Sources
+
+- **Actuator:** CubeMars AK60-6 V1.1 KV140 product page https://www.cubemars.com/product/ak60-6-v1-1-kv140-robotic-actuator.html (2D dimensional drawing and 3D STEP model downloaded from that page's download list on 2026-12-09; the drawing governs). From the drawing: body **Ø79 mm × 39.5 mm** overall (29 mm main body; the 10.5 mm remainder is the rear cap with the driver board and encoder, so the 39.5 mm already includes the driver and encoder), a 0.5 + 1.5 mm stepped flange on the output face, output pilots Ø49 and Ø25 mm, six M3 × 6 mm holes on a Ø68 mm circle and six on a Ø20 mm circle, two Ø3 mm dowel holes, a Ø9 (+0.02/0) mm output bore. **Connector position and cable-exit clearance are not dimensioned in the views read: TBD** (the STEP model shows an unexplained on-axis feature at 41.5 mm against the 39.5 mm drawing length; the drawing is used and the 2 mm is flagged TBD).
+- **Repo CAD (main at 8a4448e):** `cad/femur_knee.scad` (pocket 41.2 × 62.1 × 18 mm, S base), `cad/unit1_master.scad` (VARIANTS table; spar wall 3.4 s k, clevis slot 23 s, clevis arm 4 s k, bone depth 22 s (1 + (k − 1)/2), pin at 10 s from the bone end), `cad/knee_assist.scad` (drum stack 15 mm), `docs/SIZE_LADDER_PROPOSAL.md` (HD-S s = 1.075, H 483 mm, 12.40–14.16 kg; HD-M s = 1.225, H 550 mm, 13.55–15.58 kg).
+- **Inner clear dimensions after walls.** Bar width W = 41.2 + 2 × wall; bar depth D = 22 s (1 + (k − 1)/2); the actuator-sized pocket is 41.2 × 62.1 × 18 mm at every size (the MX-64AT-sized pocket, still open, section 9).
+
+| Item | S | M | L | HD | HD-S | HD-M |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Scale s / spar wall factor k | 1.000 / 1 | 1.15 / 1 | 1.30 / 1 | 1.30 / 1.5 | 1.075 / 1.5 | 1.225 / 1.5 |
+| Spar wall | 3.40 mm | 3.91 | 4.42 | 6.63 | 5.48 | 6.25 |
+| Bar width W (x, across the leg) | 48.00 mm | 49.02 | 50.04 | 54.46 | 52.17 | 53.70 |
+| Bar depth D (z, front to back) | 22.00 mm | 25.30 | 28.60 | 35.75 | 29.56 | 33.69 |
+| Clevis slot (inner, x) | 23.00 mm | 26.45 | 29.90 | 29.90 | 24.72 | 28.18 |
+| Bone end beyond the knee axis (y, distal) | 10.00 mm | 11.50 | 13.00 | 13.00 | 10.75 | 12.25 |
+| Knee pin (tube OD) | 7.9375 | 7.9375 | **9.525** (3/8 in, Craig 10:59 PM PT) | 9.525 | 9.525 | 9.525 |
+
+### 13.2 Clearance, per side, per axis (negative = shortfall, mm)
+
+**Orientation A, the only one with the 6:1 output on the knee axis (motor axis along x, the knee pin axis).** The Ø79 disc then lies in the y–z plane of the leg, centred on the knee axis, 39.5 mm along x.
+
+| Axis, per side | S | M | L | HD | HD-S | HD-M |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **z, front and back: (D − 79) / 2** | **−28.50** | **−26.85** | **−25.20** | **−21.62** | **−24.72** | **−22.66** |
+| **y, distal (bone end 10 s beyond the axis, minus 39.5)** | **−29.50** | **−28.00** | **−26.50** | **−26.50** | **−28.75** | **−27.25** |
+| y, proximal | the bar continues (no limit of its own), but the disc is still the 79 mm in z above | | | | | |
+| x, along the axis, against the 41.2 mm pocket: (41.2 − 39.5) / 2 | +0.85 | +0.85 | +0.85 | +0.85 | +0.85 | +0.85 |
+| x, against the clevis slot with the 39.5 mm body alone: (slot − 39.5) / 2 | −8.25 | −6.53 | −4.80 | −4.80 | −7.39 | −5.66 |
+| x, slot left for the two drums and the tibia tongue after the 39.5 mm body | −16.50 total | −13.05 | −9.60 | −9.60 | −14.78 | −11.32 |
+
+**Orientation B: motor axis along the bone (y).** The disc lies in the x–z plane: x per side (W − 79) / 2 = **−15.50 / −14.99 / −14.48 / −12.27 / −13.42 / −12.65** (S / M / L / HD / HD-S / HD-M); z per side as the first row of the table above. It has no output on the knee axis and would need a right-angle drive (not sourced).
+
+**Orientation C: motor axis through the bar depth (z), sunk into the pocket like the servo it replaces.** x per side against the pocket (41.2 − 79) / 2 = **−18.90** (all sizes); against the whole bar width, (W − 79) / 2 as in B; y per side against the 62.1 mm pocket (62.1 − 79) / 2 = **−8.45**; z: the 39.5 mm body against the 18 mm pocket is 21.5 mm proud, against the bar depth (D − 39.5) / 2 = −8.75 / −7.10 / −5.45 / −1.88 / −4.97 / −2.91 per side. It also has its output axis perpendicular to the knee axis, so it too needs a right-angle drive.
+
+### 13.3 The other items asked for
+
+| Item | Result |
+| :--- | :--- |
+| Knee pin and bearing (L: 3/8 in, 9.525 mm) | With the actuator on the axis there is no pin through the leg at the knee. The existing pin and its bearing/bushing keep their own room: bar wall above and below the bore (D / 2 − (OD + 0.05) / 2) is 7.01 / 8.66 / **9.51 (L)** / 13.09 / 9.99 / 12.06 mm for S / M / L / HD / HD-S / HD-M (the repo rule is at least 3 mm). **The AK60-6's Ø9 (+0.02) mm output bore is smaller than the 9.525 mm L and HD pin by 0.525 mm**, so the pin could not thread through the actuator at L, HD, HD-S or HD-M (it would at S and M, 7.9375 mm with 1.06 mm to spare). A separate bushing is not in the repo CAD (the printed bore is the pin plus 0.15 mm): TBD. |
+| Drums (stage 1, stage 2 and the dog) | The stack is 15 mm (6 + 3 + 6), or 19 mm with the commanded-release gate hardware beside it (section 15). Against the slot it leaves 8.0 / 11.45 / 14.9 / 14.9 / 9.72 / 13.18 mm (S / M / L / HD / HD-S / HD-M) for the tongue, with no actuator. With the 39.5 mm body the slot is short at every size by 9.6–16.5 mm (last row above). The drums do not fit beside the actuator. |
+| Driver and encoder | Inside the 39.5 mm (the rear cap). Their connector position and cable-exit clearance are **TBD** (not dimensioned in the views read). |
+| Mounting flange | Six M3 on Ø68 and six M3 on Ø20, Ø49 and Ø25 pilots: no flange hole pattern exists in the printed femur; the femur block would have to be redrawn around a 79 mm disc. |
+
+### 13.4 Outcome and shortfall
+
+The **limiting axis is z (front to back)**: the 79 mm disc against a 22.0–35.8 mm bar leaves **−21.6 to −28.5 mm per side**, and the distal side of the knee has only 10 s mm of bone beyond the axis against the 39.5 mm radius, **−26.5 to −29.5 mm**. No size gets within 21 mm of fitting.
+
+### 13.5 Next options (numbers; all estimates)
+
+**Option R: resize the knee block for the AK60-6.** A knee block deep enough to hold the Ø79 disc and a spar wall on each side: z = 79 + 2 × wall, and the bone must extend 39.5 + wall past the knee axis. x stays within the existing bar width (needs 39.5 + 1.0 + 2 wall, 0.7 mm under W at every size).
+
+| Size | z needed (now) | Distal extension needed (now) | Printed frame change per femur (estimate) | Actuators, two knees |
+| :--- | :--- | :--- | :--- | :--- |
+| S | 85.8 mm (22.0), +63.8 | 42.9 mm (10.0), +32.9 | +60 g, +$9.31 | +406 g, −$643.98 (2 × $298.90 against 2 × $620.89) |
+| M | 86.8 (25.3), +61.5 | 43.4 (11.5), +31.9 | +71 g, +$11.02 | +406 g, −$643.98 |
+| L | 87.8 (28.6), +59.2 | 43.9 (13.0), +30.9 | +82 g, +$12.73 | +406 g, −$643.98 |
+| HD | 92.3 (35.8), +56.5 | 46.1 (13.0), +33.1 | +135 g, +$20.95 | +406 g, −$643.98 |
+| HD-S | 90.0 (29.6), +60.4 | 45.0 (10.8), +34.2 | +106 g, +$16.45 | +406 g, −$643.98 |
+| HD-M | 91.5 (33.7), +57.8 | 45.7 (12.2), +33.5 | +125 g, +$19.40 | +406 g, −$643.98 |
+
+The printed change replaces two cheek plates of one wall thickness over the block (z needed × twice the distal extension needed) for the existing bar section at the printed fill of the femur (47.68 cm³ over its 48 × 22 × 110 mm envelope), at 1.20 g/cm³ and $0.155 per printed gram (Tough 2000 at $149 per litre with the +25 % allowance of `bom/build_bom.py`); it is a rough estimate, not a re-render. The block would be 0.61–0.78 of the 110 s mm link long in z, a knee roughly four times as thick as the thigh, plus a 6S power change (section 12.2) with the pack, charger, dock and CAN items TBD. Per robot, add about **+0.53 to +0.68 kg** (actuators + two femurs). **Not recommended.**
+
+**Option M: a different motor (sourced candidates only; every figure from the vendor page).** None is small enough for the existing 22–36 mm bar; all are 24 V class (6S).
+
+| Candidate | Size (Ø × length) | Mass | Torque (rated / peak) | Speed (no-load) | Price | Driver | Source |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| AK60-6 V1.1 KV140 (checked above) | Ø79 × 39.5 mm | 368 g | 3 / 9 N·m | 560 rpm = 3,360°/s | $298.90 | integrated V2.2, CAN | https://www.cubemars.com/product/ak60-6-v1-1-kv140-robotic-actuator.html |
+| AKE60-8 KV80 | Ø69 × 25 mm | 260 g | 5 / 12.5 N·m | 240 rpm = 1,440°/s | $218.90 | **none (driver board "No"): separate driver TBD** | https://www.cubemars.com/product/ake60-8-kv80-quasi-direct-drive-actuator.html |
+| AK45-10 V3.0 KV75 | Ø53 × 45.2 mm | 262 g | 2.5 / 7 N·m | 150 rpm = 900°/s | $155.90 | integrated, dual encoder, CAN FD | https://www.cubemars.com/product/ak45-10-v3-0-kv75-robotic-actuator.html |
+
+Fit of the two smaller candidates, orientation A, per side (z: (D − Ø) / 2; y distal: 10 s − Ø / 2), and the knee block each would need:
+
+| Size | AKE60-8 z / y (per side) | AKE60-8 block z needed, distal needed | AK45-10 z / y (per side) | AK45-10 block z needed, distal needed |
+| :--- | :--- | :--- | :--- | :--- |
+| S | −23.50 / −24.50 | 75.8 mm, 37.9 mm | −15.50 / −16.50 | 59.8 mm, 29.9 mm |
+| M | −21.85 / −23.00 | 76.8, 38.4 | −13.85 / −15.00 | 60.8, 30.4 |
+| L | −20.20 / −21.50 | 77.8, 38.9 | −12.20 / −13.50 | 61.8, 30.9 |
+| HD | −16.62 / −21.50 | 82.3, 41.1 | −8.62 / −13.50 | 66.3, 33.1 |
+| HD-S | −19.72 / −23.75 | 80.0, 40.0 | −11.72 / −15.75 | 64.0, 32.0 |
+| HD-M | −17.66 / −22.25 | 81.5, 40.7 | −9.66 / −14.25 | 65.5, 32.7 |
+
+The AK45-10 V3.0 is the smallest of the three in diameter and the nearest to the existing bar (still 8.6–15.5 mm short per side in z and a 59.8–66.3 mm deep block). Its 7 N·m peak is about the XH540's 7.1 N·m stall, its 2.5 N·m rated torque is above the XH540's 1.42 N·m continuous, and its estimated loaded speed (linear between 150 rpm no-load and 120 rpm at 2.5 N·m, at the swing load of section 12) is about **1.49 / 1.59 / 1.68 / 1.68 / 1.54 / 1.63 of the scaled bar** (estimate; vendor speed graph not read). Printed block change +29 / 35 / 41 / 70 / 54 / 64 g per femur (S / M / L / HD / HD-S / HD-M) by the same method, actuator mass +97 g per knee, cost 2 × $155.90 against 2 × $620.89 = −$929.98 per robot, before the 6S pack, charger, dock and CAN items (TBD). The AKE60-8 is 25 mm long (its length fits the slot nearly), cheaper and lighter than the AK60-6 with 12.5 N·m peak, but it has no driver board, so a separate 24 V CAN driver is a new, unsourced part (TBD). Smaller CubeMars parts (for example the AKE series below 60 mm) were not priced or fully read here: TBD.
+
+**Option G: carry the XH540 gap.** Keep Option I as approved: 0.65 / 0.69 / 0.72 / 0.72 / 0.67 / 0.71 of the scaled bar at S / M / L / HD / HD-S / HD-M (sections 4.1 and 12), no BOM, power or CAD change.
+
+### 13.6 Recommendation (needs Craig's OK)
+
+**Carry the XH540-W150-T speed gap for now (Option G).** Nothing sourced fits the present 22–36 mm leg bar: the best case (AK45-10 V3.0) still needs a 60–66 mm deep knee block, a 6S power change and about 30–70 g of extra frame per femur, so closing the gap is a redesign of the knee block, not a part swap. If Craig wants the gap closed, the nearest path is **Option M with the AK45-10 V3.0** (smallest, cheapest, integrated driver and CAN), starting with a knee block redraw and a bench speed check, and **only after Craig accepts a roughly 60–66 mm deep knee block**. The AK60-6 is not recommended at the current link dimensions. Craig's OK is needed for either choice (Option G is the default if he does not answer).
+
+## 14. Power loss: controlled lowering of the knees to a crouch (Craig's decision, 2026-12-09 10:57 PM PT; spec, estimates)
+
+**Decision (Craig):** on power loss the knees do a **controlled lowering to a safe crouch. No brake.** It applies at all six sizes (S, M, L, HD, HD-S, HD-M) and holds for whichever knee motor is in the spec. The standing motor is the XH540-W150-T (section 13: the AK60-6 does not fit), so the numbers below are for it; the AK60-6 note is at the end. Everything is an estimate; unsourced items are TBD and part picks are on the fabricator list (section 11).
+
+### 14.1 Why it needs stored energy
+
+Without power the springs cannot hold the legs: at 90° the knee still has to carry **4.18 N·m (S) to 4.73 N·m (M, L, HD, HD-S, HD-M) per knee** after both springs (that is the 1.5× design limit of section 9.6, 4.73 = 7.1 / 1.5), and at the stance a hold close to the XH540's 1.42 N·m continuous rating (section 9.5). The stage-1 and stage-2 springs reduce the load; they do not replace the servo. How much the 152.3:1 gearbox resists back-driving with the torque off is **not sourced (TBD, bench B28)**, so it is not relied on. With no brake, the lowering therefore has to be *driven*: the servos stay powered long enough to walk the knees down at a limited rate, and the spring assist stays engaged (it is mechanical and always on below the release angle).
+
+### 14.2 Mechanism: hold-up reserve on the knee branch, scripted descent
+
+1. **Reserve.** A capacitor (supercapacitor) bank at the input of the 11.5 V knee-branch converter, behind an ideal-diode or blocking diode from the main bus, so that when the bus collapses the bank, not the bus, feeds the knees, the knee servos' data link and the ESP32-S3 controller. The SBC and the other branches are **not** on the reserve.
+2. **Trigger.** (a) Knee-converter input voltage on the bus side of the diode below **12.8 V** for more than a debounce time (TBD, bench; 12.8 V is 0.3 V above the repo's 12.5 V converter working cutoff, `docs/SYSTEMS_SPEC.md`, the "Converter cutoff" row), sensed by an ESP32-S3 ADC channel and, as the hardware path, a comparator (part TBD); or (b) the main contactor's auxiliary contact opening (part TBD). A bus collapse faster than the firmware loop triggers on (b) or the comparator.
+3. **Action.** The firmware freezes the gait, keeps the Dynamixel torque on, and ramps the two knee goal positions from the present angle to **90°** at the descent-rate limit, by setting the Profile Velocity register to the equivalent of 30°/s (about 5 rpm; the register unit is given in the e-Manual, https://emanual.robotis.com/docs/en/dxl/x/xh540-w150/, and is to be confirmed on the bench), then **holds 2 s** at 90° (a choice) and sets torque off.
+4. **Descent-rate limit: 30°/s per knee** (a choice, not sourced). It is 5–6 % of the scaled speed bar (505–576°/s) and sets the time and the energy below; a faster descent needs a smaller reserve but lands harder.
+5. **Crouch angle: 90°** on every size. It is inside the 100° spring-assisted cap, it is the bend every torque table in this document supports at 1.5× margin, and it never reaches the stage-2 release angle (section 15), so the release hardware cannot interfere.
+6. **After the hold** the knees go limp. From 90° to the 135° flexion stop the centre of mass drops 71 / 82 / 93 / 93 / 77 / 87 mm (S / M / L / HD / HD-S / HD-M; 2 × 110 s × (cos 45° − cos 67.5°)), losing 8.6 / 10.9 / 13.7 / 14.9 / 10.7 / 13.4 J (estimate, at the high-end masses). A bumper or stop at the 135° limit and the thigh/calf contact are **TBD (fabricator)** and are a design question for Craig (section 6).
+
+### 14.3 Time to crouch and reserve energy (per size)
+
+Method: net knee torque (two legs, per knee) is the static load torque of section 4.3 less the stage-1 assist and, above its engagement angle, the stage-2 spring (section 9.6). Current = torque ÷ 1.449 N·m/A (7.1 N·m ÷ 4.9 A, from the XH540 datasheet) plus 40 mA standby (e-Manual); electrical power = 11.5 V × current per knee, integrated over the descent at 30°/s; hold power at 90° from the same law; 2 W for the ESP32-S3 and its logic (a placeholder, TBD); 0.9 converter efficiency (the repo's bound). Back-driving energy returned to the bus is ignored (conservative). Start angles are the straighter stances that are the default since Craig's 10:40 PM PT decision (S 25.0°, M 20.0°, L 15.5°, HD 14.5°; HD-S 20.0°, HD-M 16.0° from the size ladder); the configured stances would shorten the descent by 0.1–0.2 s and the reserve by about 1 %.
+
+| Item | S | M | L | HD | HD-S | HD-M |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Descent, start to 90° | 65.0° | 70.0° | 74.5° | 75.5° | 70.0° | 74.0° |
+| **Time to crouch at 30°/s** | **2.17 s** | **2.33 s** | **2.48 s** | **2.52 s** | **2.33 s** | **2.47 s** |
+| Peak net knee torque in the descent | 4.18 N·m | 4.73 | 4.73 | 4.73 | 4.73 | 4.73 |
+| Knee current at 90° | 2.93 A | 3.31 | 3.31 | 3.30 | 3.31 | 3.31 |
+| Descent energy, per knee | 47.3 J | 60.2 | 72.8 | 76.1 | 59.4 | 71.0 |
+| 2 s hold at 90°, both knees | 135 J | 152 | 152 | 152 | 152 | 152 |
+| Controller and logic, 2 W | 8.3 J | 8.7 | 9.0 | 9.0 | 8.7 | 8.9 |
+| **Reserve energy at the bank (÷ 0.9)** | **264 J** | **312 J** | **341 J** | **348 J** | **311 J** | **337 J** |
+| Bank capacitance, usable window 12.8 V → 11.5 V (the i6A4W needs Vin > Vo) | 16.7 F | 19.8 F | 21.6 F | 22.0 F | 19.7 F | 21.3 F |
+| Bank capacitance if the converter and XH540 are proven to 10.0 V (their stated minimum) | 8.3 F | 9.8 F | 10.7 F | 10.9 F | 9.7 F | 10.6 F |
+
+Capacitance = 2 E / (V_high² − V_low²). The bank's working voltage rating, ESR, the charge circuit and the part picks are TBD (fabricator); the bank must be rated above the 16.8 V pack maximum.
+
+**Not covered here (TBD, open):** the hip and ankle servos must also hold their joints during the 2–2.5 s descent; their hold currents and the ankles' reserve are not in these numbers, so the real reserve is larger. This is a question for Craig (section 6).
+
+### 14.4 Kill switch against power loss (conflict to settle)
+
+`docs/SYSTEMS_SPEC.md` section 8 requires the physical kill switch to cut **all** power, instantly, independent of firmware. A reserve that keeps the knees powered after the switch opens contradicts that, if "power loss" includes the kill switch. The spec therefore separates two cases: **(1) unplanned power loss** (pack or BMS cut-off, a blown fuse, a connector failure): the reserve runs the controlled lowering; **(2) kill switch opened by a person:** a second pole on the switch (or on the contactor coil loop) isolates the reserve, so the kill remains instant and total, the knees go limp, and nothing is lowered. Whether a kill-switch press should *also* trigger the lowering is Craig's call (section 6).
+
+### 14.5 Bench test entry
+
+**B28** in `docs/BENCH_PROCEDURES.md`: lowering time and angle against the table, reserve voltage at the end, hold at 90°, gear back-driving with torque off, and the kill-switch isolation.
+
+### 14.6 If the AK60-6 is ever adopted
+
+The same reserve concept applies on the 24 V knee supply (6S: sag to 18.75 V, driver minimum from section 12). Passive damping by shorted motor phases is the one extra option the actuator would give (a phase-short circuit that the V2.2 driver does not document: TBD); it cannot hold the stance, which still needs current, so the reserve stays.
+
+## 15. Stage-2 spring release: kneeling and sitting beyond the 100° spring-assisted cap (Craig's decision, 2026-12-09 10:59 PM PT; design, estimates)
+
+**Decision (Craig, step 4):** design a release so the knee can fully kneel and sit beyond the 100° cap, a mechanism that disengages the assist springs past about 100° or on command. Delivered here: the mechanism, its CAD (`cad/knee_assist.scad`, parts `keeper`, `gate`, `assembly_release`), parts, mass and cost, the controller behaviour as a spec only (no firmware change), and a bench test (B29). It stays compatible with the controlled lowering of section 14 (the crouch is 90°, below the release angle, and the keeper is fail-engaged).
+
+### 15.1 What has to be released, and what does not
+
+Stage 1 (0.355 N·m class) needs no release: its torque at 135° is 0.40–0.43 N·m (section 9.4; HD-S and HD-M 0.411 / 0.430), 16–17× below the servo stall, so it can stay engaged to the 135° stop. **Only stage 2 is released.** It is the stage that reaches 5.5–7.0 N·m at 135° (section 9.6) if driven there.
+
+### 15.2 Mechanism: commanded cord keeper (fail-engaged)
+
+- The stage-2 dog and drum 2 are **unchanged**: the dowel keeps pushing the lug through the whole 0–135° range and the lug never passes the dowel, so drum 2 stays coupled to the knee and no part has to be re-timed.
+- What is switched is the **cord tension**. The stage-2 cord ends in a crimped ferrule seated in a **keeper** on the second spring's slider (CAD: `keeper`). A sliding **gate** plate with a keyhole retains it: the narrow slot (1.5 mm, against the 3.4 mm ferrule) is latched and carries the cord tension; the round hole (3.9 mm) lets the ferrule pass (released). A return spring holds the gate latched; a small push actuator (solenoid or micro servo, **part TBD**, envelope 10 × 12 × 16 mm in the CAD) moves it 4.0 mm to release. **Unpowered means latched**, so a power loss never releases the spring.
+- When released the spring slider returns to its stop and drum 2 turns freely, dragged by the dowel; the free cord winds onto drum 2 and carries the ferrule toward the drum. A light **take-up tether** (an elastic of about 2 N, at least 10 mm of stretch; **TBD, not drawn**) draws the ferrule back to its seat as the knee comes back, and the lug follows the dowel back down.
+- **Re-arm.** When the knee is back below the release angle and a seat sensor (microswitch or Hall switch, **part TBD**) shows the ferrule seated, the actuator is de-energised and the gate latches behind it. Until then the knee is limited to 100° of flexion.
+- **Rejected alternatives (numbers).** (a) *Passive trip pawl* (the lug on a spring-loaded sliding pawl that retracts at the cap): it must hold the dowel force at the 100° stop, 113 N (M), 330 N (L), 329 N (HD), 77 N (HD-S) and 251 N (HD-M); with a lead face tilted 20° from the axis (tan 20° = 0.36, steeper than the friction angle for an assumed μ of 0.2) the plunger preload is at least 41 / 120 / 120 / 28 / 91 N, which cannot be packaged in a 17–29 mm drum. (b) *Cam-driven dowel* acting through the gap between the drums: the 3 mm gap is swept by the dowel and the lug, so no fixed cam surface can sit in it. (c) *Axially shifting drum 2*: the fork needs at least μ × load (66 N at L, assumed μ of 0.2) under the full cord load and loses the lug re-engagement timing. The cord keeper acts on a 1 mm cord, away from the drums.
+
+### 15.3 Loads at the release point (estimates; stage-2 rule of section 9.6, engagement 60° M, 56° L, 52° HD)
+
+| Item | M | L | HD | HD-S (60°) | HD-M (56°) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Cord tension at the 100° release point | 85 N | 248 N | 247 N | 58 N | 188 N |
+| Stage-2 torque there | 0.86 N·m | 2.83 | 3.53 | 0.69 | 2.53 |
+| Gate friction to slide it (0.2 × tension, assumed μ) | 17 N | 50 N | 49 N | 12 N | 38 N |
+| Force needed at the push actuator through a 4:1 lever (estimate) | 4 N | 12 N | 12 N | 3 N | 9 N |
+| Cord and ferrule rating needed (at least 2×) | 170 N | 496 N | 494 N | 116 N | 376 N |
+
+S has no second spring and no release. The cord rating and the crimp rating are **TBD** (not sourced). When released, the servo no longer has the spring: the unloaded hold at 135° is only the stage-1 torque (0.40–0.43 N·m).
+
+### 15.4 Controller and firmware behaviour (spec only; `firmware/` is not changed)
+
+1. **States:** ARMED (latched, flexion limited to 100°) and RELEASED (flexion allowed to 135°).
+2. **Release request:** only from the sit or kneel behaviour (never from walking, never from the controlled lowering), and only with the leg unloaded: the weight load is carried by the ground or the seat. At the moment of release the net load torque the knee must absorb steps up by the stage-2 torque (table above), so the servo torque limit is raised to its allowed ceiling for the step and the descent through 98–102° is slowed to at most 10°/s (estimates, to be set on the bench).
+3. **Sequence:** reach 98° → hold → pulse the actuator → wait for the gate-open confirmation (sensor TBD) → continue to the goal (up to 135°).
+4. **Return:** extend to 98°, wait for the seat sensor, de-energise the actuator, confirm latched, then allow normal walking range again.
+5. **Faults:** if the gate does not confirm open, stay at 100°; if the seat is not confirmed on return, keep the flexion limited to 100° and the walking gait disabled, and report it.
+6. **Power loss or controlled lowering (section 14):** the keeper stays latched; the lowering goes to 90° only.
+
+### 15.5 Parts, mass and cost (per knee, M, L, HD, HD-S, HD-M; S none)
+
+| Part | Mass | Cost |
+| :--- | :--- | :--- |
+| Keeper, printed in the frame resin (CAD `keeper`, 1.895 cm³) | 2.3 g | $0.35 (resin at $0.155 per printed gram) |
+| Gate plate, steel shim 1.6 mm (CAD `gate`, about 0.17 cm³ at 7.85 g/cm³; material TBD) | 1.3 g | TBD |
+| Ferrule on the stage-2 cord, return spring for the gate, take-up tether, seat sensor | about 0.8 g | TBD |
+| Push actuator (solenoid or micro servo, envelope 10 × 12 × 16 mm) | TBD | TBD |
+| **Per knee, without the actuator** | **about 4.4 g** | **$0.35 priced; the rest TBD** |
+| **Per robot (two knees), without the actuators** | **about 8.8 g** | **$0.70 priced; the rest TBD** |
+
+These are rows in the BOM as unpriced TBD items (for the fabricator to source), together with the second spring itself and drum 2, lug and dowel. The 8.8 g is not added to the mass budget (the budget's fasteners line is a guess and already carries about 78 g at L); the actuators are unpriced and unweighed until a part is picked.
+
+### 15.6 Bench test
+
+**B29** in `docs/BENCH_PROCEDURES.md`: release and re-arm under the stage-2 tension at each size, the actuator force against the gate friction, 1,000 release cycles, the seat sensor, and the unpowered hold (the gate stays latched with the actuator disconnected).
+
+## 16. Craig's 10:59 PM PT decisions, steps 3 to 5: what changed (applied to the XH540-W150-T design)
+
+The AK60-6 failed the fit check (section 13), so steps 3 to 5 are applied to the standing XH540-W150-T design.
+
+**Step 3: second-spring engagement angles (Craig).** **L 56° and HD 52°; M stays at 60°.** **S has no second spring** (the spec of section 9.6 needs none: 1.70× at 90° without it). Craig also said "keep 60° on S and M"; S is left without a second stage because it does not need one, and that is noted for him. **HD-S and HD-M are Jade's calls, for Craig's review** (the size ladder, `docs/SIZE_LADDER_PROPOSAL.md`, landed at 0de5f81 and assumed 60° at both): interpolating the engagement in scale between M (60° at s = 1.15) and HD (52° at s = 1.30) gives **HD-M (s = 1.225) 56°**; **HD-S (s = 1.075) is below M's scale, so it is held at 60°** (its stage 1 alone is 1.99× at 60°, no earlier engagement is needed). The CAD `engage_deg` has rows for M, L and HD; HD-S and HD-M have no CAD row yet (`variant` table), as the size ladder notes.
+
+| Item | M | L | HD | HD-S | HD-M |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Engagement | 60° | 56° | 52° | 60° (Jade's call) | 56° (Jade's call, interpolated) |
+| Rate at the cord / preload | 11.3 N/mm / 5 N | 27.6 / 5 | 20.2 / 5 | 6.5 / 5 | 17.6 / 5 |
+| Stage-2 torque at 90° / at 100° | 0.66 / 0.86 N·m | 2.20 / 2.83 | 2.81 / 3.53 | 0.53 / 0.69 | 1.97 / 2.53 |
+| Working load at 90° / 100° | 65 / 85 N | 193 / 248 | 196 / 247 | 45 / 58 | 146 / 188 |
+| Travel, engagement to 90° / 100° | 5.3 / 7.1 mm | 6.8 / 8.8 | 9.5 / 12.0 | 6.2 / 8.3 | 8.0 / 10.3 |
+| Stage-1 margin just below engagement | 1.95× | 1.61× | 1.59× | 1.99× | 1.67× |
+| Minimum two-leg margin, engagement to 90° | 1.50× | 1.50× | 1.50× | 1.50× | 1.50× |
+
+HD-S and HD-M use the size-ladder masses, 14.16 and 15.58 kg high end (replacing the 14.10 and 15.52 kg placeholders of an earlier draft), and the same solver as the M, L and HD columns. The size ladder's own figures at 60° (HD-S 6.8 N/mm, 0.55 N·m, 47 N; HD-M 20.4 N/mm, 2.01 N·m, 149 N) are about 2–4 % higher because it solved on a slightly higher load basis (its M column is 5.79 N·m at 90°, mine 5.77); the two bases need one common mass table, an open item. **The physical second spring remains TBD for the fabricator**, now as a row in the BOM (all sizes M, L, HD; HD-S and HD-M are not BOM columns yet).
+
+**Step 4: spring release.** Section 15 (CAD in `cad/knee_assist.scad`, parts `keeper`, `gate`, `assembly_release`; about 4.4 g per knee and $0.35 priced, the rest TBD).
+
+**Step 5: L knee pin 5/16 in to 3/8 in (9.525 / 6.223 mm, as HD).** Changed in `cad/unit1_master.scad`, `cad/knee_assist.scad`, `sim/variants.py`, `bom/build_bom.py`, the generated SCALE variant table, `docs/SIM_RESULTS.md`, `docs/FAB_GUIDE.md`, `docs/SCALE.md` pin table, `docs/BENCH_PROCEDURES.md` B7 and a new test `test_l_knee_pin_is_three_eighths_inch`. **Mass:** the tube is 40.8 mm² against 32.6 mm², +2.6 g per pin, **+5.2 g per robot at L** (absorbed in the budget's fasteners line, 78 g at L). **Cost:** L's pin row moves to Speedy Metals 4468 at $0.73 per inch (from $0.83 for 4464): **−$0.34 at L** ($11,040.68 → $11,040.34 pro-rata; $11,304.11 → $11,303.77 whole packs). **Pin margin at L:** 62.3 MPa at the simulation's load (3.76×, was 2.04×), and at 3 × the 15.09 kg weight 89.5 MPa (**2.61×, was 1.42×**); with the stage-2 cord load at the 100° stop added arithmetically, **1.67× (was 0.91×)**. The bar wall above and below the 9.575 mm bore at L is 9.51 mm (the repo rule is 3 mm). Note the simulation table's L pin load (309 N, 3 × about 10.5 kg) uses a lighter basis than the 3 × 15.09 kg figures above: an existing difference, not changed here.
+
+### Remaining questions for Craig (design only)
+
+1. **Speed gap:** carry the XH540 gap (recommended, section 13.6), or accept a 60–66 mm deep knee block for an AK45-10 V3.0?
+2. **Kill switch and the lowering:** the kill switch stays instant and total (the reserve isolated), or should a kill-switch press also trigger the lowering (section 14.4)?
+3. **Hip and ankle hold during the lowering:** include them in the reserve (a larger bank, the numbers are not yet in section 14.3)?
+4. **After the hold at 90°:** accept a 71–93 mm drop to the flexion stop, or add a bumper or a second crouch stage (section 14.2 item 6)?
+5. **Engagement for HD-S and HD-M:** 60° and 56° (Jade's calls), or something else?
+6. **Stance candidate** (section 9.5): configured or straighter?

@@ -26,6 +26,7 @@ Run the safety gates of `docs/BUILDERS_GUIDE.md` section 7 first (gate 1, the E-
 | 20 tendon line against SHEATH_GAP_MM | B4 (gap check step) | B4 |
 | 21 BMS, 29 margins (BMS, contactor, pack, E-stop) | B24 BMS, contactor, pack and E-stop switch checks | B24 |
 | 22 ID plan and controller lines | B16 STS bus timing; B17 Dynamixel line timing, buffer and baud; B18 pins on a real board | B16, B17, B18 |
+| Gait gap: power-loss lowering and the stage-2 release (`docs/GAIT_GAP_PROPOSAL.md` sections 14 and 15; not a numbered POLISH_NOTES item) | B28 controlled lowering; B29 spring release; B7 (the knee pin, 3/8 in at L and HD) | B28, B29 |
 | Hands pass (`docs/HANDS.md`; the deferred backlog line in POLISH_NOTES, not a numbered item) | B19 spool calibration; B20 free-motion load, lag, current; B21 torque cap and contact force; B22 motion timing against human data; B23 grip checks; B26 thumb opposition axis | B19, B20, B21, B22, B23, B26 |
 
 Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 (requirement), 20 (BOM line), 21 (BMS stand-in; its bench check is B19). Item 10 (TBD parts) is a list of parts nobody has selected; it is closed by purchasing decisions, not measurements (`docs/BOM.md` section 4 has the requirement for each).
@@ -82,7 +83,7 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 
 ### B7. Knee pin proof load (item 7)
 
-- **Measure:** permanent deflection of the 5/16 in × 0.065 in 304 tube knee pin under the design load.
+- **Measure:** permanent deflection of the 5/16 in × 0.065 in 304 tube knee pin (S, M; at L and HD the 3/8 in × 0.065 in pin, same fixture, load scaled to the size) under the design load.
 - **Equipment:** a pin from the BOM, a three-point bend fixture on the 27 mm span (`docs/SCALE.md`), a dial indicator (0.01 mm), a load cell or calibrated weights.
 - **Conditions:** load 263 N (3 × 8.95 kg) applied and released ten times.
 - **Pass:** no permanent deflection above 0.05 mm `[none]`; the predicted stress is 75 MPa against 234 MPa yield `[doc]` (`docs/SYSTEMS_SPEC.md` section 14 item m). Then increase the load until permanent set appears and record that load; for the S pin it should be at least 3.1× 263 N `[derived]` (234 MPa yield ÷ 75 MPa; the least factor among the sizes is 2.04×, L, `docs/POLISH_NOTES.md` item 7).
@@ -249,6 +250,22 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Pass:** `[none]` (Craig's numbers, no datasheet basis): (a) sensor within ±2 % of the shunt from 10 to 120 A; (b) 90 A total for 60 s: no shedding; (c) 110 A for 1.5 s, then 40 A: no shedding; (d) 110 A held: level 1 at 2.0 ± 0.1 s, level 2 at 2.5 ± 0.1 s, level 3 at 3.0 ± 0.1 s if still over, limits read back at 50 / 30 / 70 / 85 % as specified, legs never below 85 %; (e) 102 A steady: shedding starts when the 10 s average reaches 100 A (about 9.7 s after the step from the 37 A standing draw), not before; (f) two 1.9 s peaks at 110 A separated by 0.5 s: the second triggers shedding (allowance not re-armed); (g) recovery: levels drop one per 2 s, legs first, after the average falls below 90 A and the bin below 95 A for 2 s; (h) a 125 A step for 150 ms: level 3 at once and the fault latched until the operator clears it (the 125 A fuse must not open: under 100 % of rating).
 - **Record:** section 3 row B27; then `docs/SYSTEMS_SPEC.md` section 11 and `firmware/NOTES.md`.
 
+### B28. Knee controlled lowering on power loss (Craig 2026-12-09 10:57 PM PT; `docs/GAIT_GAP_PROPOSAL.md` section 14)
+
+- **Measure:** time from the trigger to 90°, the knee angle against time (descent rate), the reserve bank voltage at the trigger, at 90° and at the end of the 2 s hold, the knee current at 90°, whether the XH540-W150-T gearbox holds with torque off (back-driving torque), and that a kill-switch press does not feed the reserve.
+- **Equipment:** one robot or a two-knee test rig with the real knee branch and the reserve bank (parts TBD), a bench supply with a switch to cut the bus, the angle read-back over the Dynamixel line, a logging oscilloscope on the bank, a spring scale or torque wrench for the torque-off back-drive test.
+- **Conditions:** pack replaced by the bench supply at 12.8 to 16.8 V; legs loaded with the size's mass on a stand; bus cut by the switch (unplanned loss) and, separately, by the kill switch; stop at any servo temperature over 60 °C.
+- **Pass:** descent at 30 ± 5°/s `[none]` (a design choice, section 14.2); 90° reached in the section 14.3 time per size (S 2.17, M 2.33, L 2.48, HD 2.52, HD-S 2.33, HD-M 2.47 s, ± 0.3 s) `[derived]`; the bank still above 11.5 V (or 10.0 V if the converter and servo are proven to it) at the end of the 2 s hold `[derived]`; knee current at 90° at most 3.4 A `[derived]` (4.73 N·m ÷ 1.449 N·m/A plus 40 mA); the kill-switch press leaves the knees limp with the bank isolated `[doc]` (`docs/SYSTEMS_SPEC.md` section 8). The torque-off back-drive torque is only recorded.
+- **Record:** section 3 row B28; then `docs/GAIT_GAP_PROPOSAL.md` section 14.3 (bank size) and the descent-rate limit.
+
+### B29. Stage-2 spring release and re-arm (Craig 2026-12-09 10:59 PM PT; `docs/GAIT_GAP_PROPOSAL.md` section 15, `cad/knee_assist.scad`)
+
+- **Measure:** the actuator force to open the gate under the stage-2 cord tension at the 100° release point, the release and re-arm angles, the knee torque before and after the release (the step), the seat-sensor reading, and the unpowered hold of the latched gate.
+- **Equipment:** the printed keeper and gate, a cord with the real ferrule on the stage-2 spring, a spring scale or load cell on the gate (0.5 N resolution), the push actuator (part TBD), an angle read-out, a servo-side torque read-out.
+- **Conditions:** M, L and HD in turn (HD-S and HD-M when built), the leg unloaded; release at 98° at no more than 10°/s; 1,000 release and re-arm cycles; the actuator disconnected for the unpowered hold.
+- **Pass:** gate force at most the section 15.3 value for the size (M 17 N, L 50 N, HD 49 N, HD-S 12 N, HD-M 38 N, at an assumed μ of 0.2) `[derived]`; the latched gate carries the stage-2 tension with the actuator disconnected `[derived]`; release and re-arm both complete in all 1,000 cycles `[none]`; the unloaded hold at 135° is at most the stage-1 torque, 0.43 N·m `[doc]` (`docs/GAIT_GAP_PROPOSAL.md` section 9.4 and the size-ladder table).
+- **Record:** section 3 row B29; then `docs/GAIT_GAP_PROPOSAL.md` section 15.
+
 ## 3. Results (blank until measured)
 
 | Procedure | Date | Who | Measured | Pass or fail | Notes |
@@ -280,3 +297,5 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B25 | | | | | |
 | B26 | | | | | |
 | B27 | | | | | |
+| B28 | | | | | |
+| B29 | | | | | |
