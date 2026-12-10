@@ -53,6 +53,59 @@ HD-S and HD-M use the cases of the heavier neighbouring size (M and L), which is
 | Cost, pro-rata (cells only; build materials TBD) | $11,144.22 | **$11,124.24** | -19.98 |
 | CoM (bay centroid vs the torso lump centre, ESTIMATE) | 0.28 mm lower | bay centroid 61.6 mm, 8.0 mm below the lump centre: 0.81 / 0.70 mm lower | |
 
+**Packs per size on 6S** (bound with logic 91.6 A; worst real 51.6 A; sustained limit 66.7 A at 18.0 V, 50 A at S and HD-S)
+
+| Size | 4S pack (before) | 6S pack | Energy | Mass | Continuous rating | vs bound / worst real / sustained | Fit (bay height vs torso, slot spare; L, HD: torso fill) | Standing runtime | Pack price delta | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| S | Turnigy Rapid 4S 5000, 74 Wh, 490 g | 6S1P build, 6 x P50B | 108 Wh | 450 g (-40) | 60 A (cell datasheet) | **0.65 ×** / **1.16 ×** / 1.20 × | 142.4 vs 129.3 mm: **over by 13.1**; slot 7.1 spare | 83–96 min | +23.18 + build TBD | needs Craig's OK |
+| HD-S | 4S2P build, 8 x P50B, 144 Wh, 600 g | 6S1P build, 6 x P50B | 108 Wh | 450 g (-150) | 60 A (cell datasheet) | **0.65 ×** / **1.16 ×** / 1.20 × | 123.1 vs 139.1 mm: fits, 16.0 spare; slot 13.6 spare | 83–96 min | -19.98 + build TBD | Craig 11:43 PM PT |
+| M | Turnigy Rapid 4S 5000, 74 Wh, 490 g | 6S2P build, 12 x P50B | 216 Wh | 900 g (+410) | 120 A (cell datasheet x 2) | 1.31 × / 2.33 × / 1.80 × | 143.6 vs 148.6 mm: fits, 5.0 spare; slot 14.4 spare | 166–193 min | +83.12 + build TBD | needs Craig's OK |
+| HD-M | Nexus 4S3P P50B, 216 Wh, 900 g | Nexus 6S2P P50B | 216 Wh | 900 g (+0) | 120 A (maker) | 1.31 × / 2.33 × / 1.80 × | 145.0 vs 158.4 mm: fits, 13.4 spare; slot 22.0 spare | 166–193 min | +0.00 | Jade's call for Craig's review |
+| L | Nexus 4S3P P50B, 216 Wh, 900 g | Nexus 6S2P P50B | 216 Wh | 900 g (+0) | 120 A (maker) | 1.31 × / 2.33 × / 1.80 × | torso 170–172 % full (4S: 170–172 %; needs-OK 1a pod) | 166–193 min | +0.00 | Jade's call for Craig's review |
+| HD | Nexus 4S3P P50B, 216 Wh, 900 g | Nexus 6S2P P50B | 216 Wh | 900 g (+0) | 120 A (maker) | 1.31 × / 2.33 × / 1.80 × | torso 170–172 % full (4S: 170–172 %; needs-OK 1a pod) | 166–193 min | +0.00 | Jade's call for Craig's review |
+
+**Mass against the 27.2 kg cap (power-system changes only; the AK45-10 knee mass is added by the knee job)**
+
+| Size | Before 6S (kg) | With the 6S packs, knee feeds and fuses (kg) | Headroom at the high end |
+| :--- | :--- | :--- | :--- |
+| S | 10.82–12.79 | **10.91–12.94** | 14.26 kg |
+| HD-S | 12.16–14.34 | **12.15–14.39** | 12.81 kg |
+| M | 11.82–14.00 | **12.38–14.62** | 12.58 kg |
+| HD-M | 13.60–16.06 | **13.76–16.29** | 10.91 kg |
+| L | 13.21–15.61 | **13.37–15.85** | 11.35 kg |
+| HD | 14.24–16.86 | **14.40–17.09** | 10.11 kg |
+
+**Converter branches on 6S** (same 12 TDK i6A4W stand-ins; input 18.0–25.2 V inside their 10–53 V; efficiency as section 11 assumes)
+
+| Branch | Loads | Bound out (A) | Out (V) | Input at 18.0 / 25.2 V (A) | Heat at the bound (W) | Input / output fuse (A, unchanged) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 12 V left hip (was hip/knee) | hip yaw XM430 2.3 + roll XM540 4.4 + pitch MX-64 4.1 | 10.8 | 11.5 | 7.1 / 5.1 | 3.8 | 20 / 20 |
+| 12 V left ankle | 2 x STS3250 4.2 | 8.4 | 11.5 | 5.5 / 4.0 | 3.0 | 10 / 10 |
+| 12 V right hip (was hip/knee) | same as left | 10.8 | 11.5 | 7.1 / 5.1 | 3.8 | 20 / 20 |
+| 12 V right ankle | same | 8.4 | 11.5 | 5.5 / 4.0 | 3.0 | 10 / 10 |
+| 12 V left arm | shoulder XM430 2.3 + 2 x MX-64 4.1 | 10.5 | 11.5 | 6.9 / 4.9 | 3.7 | 15 / 15 |
+| 12 V right arm | same | 10.5 | 11.5 | 6.9 / 4.9 | 3.7 | 15 / 15 |
+| 6 V left hand pack | 16 x STS3032 1.2 | 19.2 | 6.0 | 7.1 / 5.1 | 12.8 | 15 / 20 |
+| 6 V right hand pack | same | 19.2 | 6.0 | 7.1 / 5.1 | 12.8 | 15 / 20 |
+| 6 V left toes + arm | toes 6.0 + elbow and forearm 6.1 | 12.1 | 6.0 | 4.5 / 3.2 | 8.1 | 7.5 / 15 |
+| 6 V right toes + arm | same | 12.1 | 6.0 | 4.5 / 3.2 | 8.1 | 7.5 / 15 |
+| 6 V head and face | head yaw, eyes, jaw, neck tilt | 7.3 | 6.0 | 2.7 / 1.9 | 4.9 | 5 / 10 |
+| SBC 12.0 V | Orin Nano class, jack maximum | 4.2 | 12.0 | 3.1 / 2.2 | 5.6 | 7.5 / 5 |
+| Knee feeds ×2 (new) | one AK45-10 each, straight from the bus bar | 10 (driver maximum) | pack | 10 / 10 | in the driver | 15 A per knee, 10 AWG |
+
+**Reserve bank on 6S** (window 18.3 → 15.0 V; 4S window 12.8 → 11.5 V)
+
+| Item | S | HD-S | M | HD-M | L | HD |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Full lowering, bank energy: 6S (4S) | 1,363 J (1,133 J) | 1,538 J (1,282 J) | 1,501 J (1,246 J) | 1,550 J (1,303 J) | 1,518 J (1,273 J) | 1,564 J (1,320 J) |
+| Capacitance, full lowering: 6S (4S window A) | **24.8 F** (71.7 F) | **28.0 F** (81.2 F) | **27.3 F** (78.9 F) | **28.2 F** (82.5 F) | **27.6 F** (80.6 F) | **28.5 F** (83.6 F) |
+| No 2 s hold: energy / C | 1,049 J / 19.1 F | 1,184 J / 21.5 F | 1,154 J / 21.0 F | 1,187 J / 21.6 F | 1,161 J / 21.1 F | 1,197 J / 21.8 F |
+| Powered to 90° only: energy / C | 263 J / 4.8 F | 326 J / 5.9 F | 319 J / 5.8 F | 380 J / 6.9 F | 379 J / 6.9 F | 404 J / 7.3 F |
+| Peak knee DC current per knee / lowering current at 15.0 V | 3.58 A / 10.9 A | 3.84 A / 11.9 A | 3.80 A / 11.5 A | 3.43 A / 11.3 A | 3.43 A / 11.1 A | 3.43 A / 11.5 A |
+| One 10S string of 350 F cells (35 F, 27 V, 0.60 kg, 536 cm³) | covers, 1.41 × | covers, 1.25 × | covers, 1.28 × | covers, 1.24 × | covers, 1.27 × | covers, 1.23 × |
+| Two 16 V 58 F modules in series (29 F, 32 V, 1.26 kg, 1,704 cm³) | covers, 1.17 × | covers, 1.04 × | covers, 1.06 × | covers, 1.03 × | covers, 1.05 × | covers, 1.02 × |
+| Stored at 25.2 V, 10S string | 11.1 kJ | 11.1 kJ | 11.1 kJ | 11.1 kJ | 11.1 kJ | 11.1 kJ |
+
 <!-- power_6s.py END -->
 
 Method (`bom/power_6s.py`): the cases and load fractions of `bom/current_study.py` are reused. The knees leave the 12 V hip/knee converters and run straight from the pack. A knee's DC current is the actuator current for the same joint torque (torque ÷ 1.4 N·m/A, from 7 N·m at 5 A), capped at the 5 A peak, plus 0.05 A standby. A drive's DC input current is at most its phase current, so this is an upper estimate, as the 4S study assumes for the Dynamixels. The pack floor is 18.0 V (6S at the 3.0 V/cell BMS cut, the repo's bound convention), and the converters are taken at 90 %.
@@ -69,7 +122,7 @@ Method (`bom/power_6s.py`): the cases and load fractions of `bom/current_study.p
 2. **Craig's sustained limit carried over in watts** (1,200 W = 66.7 A at 18.0 V) is **6.7 A over** the cell's continuous rating.
 3. **The all-stall bound** (91.6 A with the logic load, allowed for up to 2 s by the two-level limit) is **31.6 A over** the continuous rating, and the datasheet publishes no pulse rating to check it against.
 
-**Proposal for HD-S only (needs Craig's OK; conservative).** It keeps Craig's structure: an average limit, 2 s peaks, the shedding order and a latching fault. Only the numbers change:
+**HD-S-only limit: Craig approved it at 11:55 PM PT** (it was Jade's conservative proposal). It keeps Craig's structure: an average limit, 2 s peaks, the shedding order and a latching fault. Only the numbers change:
 
 | HD-S limit on 6S | Value | Basis |
 | :--- | :--- | :--- |
@@ -79,10 +132,96 @@ Method (`bom/power_6s.py`): the cases and load fractions of `bom/current_study.p
 | Still over 60 A 0.5 s after step 3 | **latch the fault and stop motion** | the shedding alone cannot bring the all-stall case under the cell rating |
 | TinyBMS discharge overcurrent trip | above the 60 A shed level, with a delay (value TBD, set in B31) | so the firmware sheds first; a BMS trip opens the contactor and the reserve runs the lowering |
 
-The other option is a 6S2P pack at HD-S (12 cells, 120 A), which does not fit (about 164 mm of core set against 139.1 mm). The Nexus 6S1P (off the shelf, $126.00) does not fit either: its 139 mm length cannot lie in the 92.3 × 75.2 mm footprint, and on end it needs 145 mm. So the limits above are the way to make the approved pack safe.
+The other option is a 6S2P pack at HD-S (12 cells, 120 A), which does not fit (about 164 mm of core set against 139.1 mm). The Nexus 6S1P (off the shelf, $126.00) does not fit either: its 139 mm length cannot lie in the 92.3 × 75.2 mm footprint, and on end it needs 145 mm. So the limits above are what make the approved pack safe.
 
 **For the fabricator (HD-S pack build):** a cell holder for 6 cells in a 3 × 2 grid, upright, about 67.65 × 46.1 × 73.15 mm, rigid in the bay; nickel strip or busbar for 60 A continuous (cross-section and welds TBD); spot welding or bolted busbar; 6S balance leads to the TinyBMS (6 taps plus the pack negative) and the XT150 main lead; insulation, wrap and strap plate; cell matching and a capacity check before assembly; the two TinyBMS temperature sensors on the cells; the three-point mount; weigh the pack (450 g estimate). Cells: 6 × Molicel P50B ($9.99 each as sourced at 11:21 PM PT, $59.94; not re-fetched: the store's page got a 403 at 11:41 PM PT).
 
-## 2. Other sizes, converters, BMS, protection, current limit, reserve and bench tests
+## 2. Packs per size on 6S
 
-In progress in the next commits of this job.
+The table in the generated block above gives every size. The rule applied is the repo's: the pack's continuous rating is at least 1.20 × the sustained limit and covers the real peaks; the all-stall bound is checked as well.
+
+- **L and HD: Nexus 6S2P P50B** (Jade's call for Craig's review). Same 216 Wh, same 900 g and same $252.00 as the 4S3P it replaces, 120 A maker rating (1.31 × the 91.6 A bound, 1.80 × the 66.7 A sustained limit). It is 139 × 48 × 72 mm (480 cm³ against 475), so the L and HD torso fill barely moves (170–172 %; the contactor and fuse blocks are the 1a pod's problem, not the pack's). The 6S3P (324 Wh, 1,350 g, 180 A, $378.00) is the option if Craig wants more runtime; not applied.
+- **HD-M: Nexus 6S2P P50B** (Jade's call for Craig's review). It stands on end in the pelvis (139 mm tall): core set 145.0 mm against the 158.4 mm torso, 13.4 mm spare; slot 22.0 mm spare. Same energy, mass and price as the 4S3P.
+- **M: 6S2P build of 12 × P50B** (needs Craig's OK; conservative). 4 × 3 cells lying down, about 73.15 × 67.65 × 89.2 mm, 900 g, 216 Wh, 120 A from the cell rating. Core set 143.6 mm against the 148.6 mm torso, 5.0 mm spare. It is the only 6S pack found that meets the current rule and fits the M bay: the Nexus 6S2P needs about 150 mm (its 139 mm length cannot lie in the 98.6 × 80.5 mm footprint), and a 6S1P would fail the current checks as at HD-S. Cost: +410 g against the Rapid, for 2.92 × the energy (216 against 74 Wh).
+- **S: 6S1P build of 6 × P50B**, as Craig chose for HD-S (needs Craig's OK). **S still does not fit:** the core set needs 142.4 mm against the 129.3 mm torso, 13.1 mm over. That is 7.1 mm better than the 4S Rapid (149.5 mm, the known open S problem), not a fix. It carries the same cell-current shortfall as HD-S, so if Craig approves it, S takes the HD-S limit (below). No 6S pack that fits the S bay was found: a 6S2P needs about 190 mm and the Nexus 6S1P about 145 mm.
+- **HD-S: 6S1P of 6 × P50B** (Craig, 11:43 PM PT), section 1.
+
+**For the fabricator:** the M 12-cell build (holder for 4 × 3 cells lying down, busbar for 120 A, 6S balance leads, cell matching, capacity check, temperature sensors, mount, weigh: about 900 g); the S 6-cell build as for HD-S; the Nexus 6S2P order for L, HD and HD-M with the lead re-terminated in the XT150 as before; stock, lead time and shipping for all of them.
+
+## 3. Converters (the ~11.5 V and 6 V rails)
+
+The **same 12 TDK-Lambda i6A4W020A033V stand-ins stay**, one per branch, none paralleled. Their operating input is 10–53 V (55 V absolute), so the 18.0–25.2 V bus is inside it with margin, and the setpoints, trim resistors (1.95 kΩ for 11.5 V, 5.90 kΩ for 6.0 V, 1.82 kΩ for the SBC) and the 11.96 V worst case of `docs/SYSTEMS_SPEC.md` section 11 do not change: the ±4 % tolerance is stated over the full rated input range. The **4S converter headroom question goes away**: at 4S the input could sag to 12.5 V against an 11.5 V output (no numeric dropout in the datasheet, a bench item); at 6S the floor is 18.0 V, 6.5 V above the output. TDK gives 97 % (12 V out) and 93 % (5 V out) at 24 V in and full load; the tables keep the repo's 97 % / 90 % for the input currents and heat, which is conservative for the 6 V branches.
+
+- **Branch change:** the two 12 V hip/knee branches become **hip** branches (10.8 A bound, was 15.7 A; 54 % of the 20 A converter). The knees leave the converters entirely.
+- **Input currents fall** by about a third (table in the block); heat per converter at its bound is 3–13 W, the same output power as before, slightly lower at the 12 V branches since the knees are off them.
+- **Fuses (Jade's call for Craig's review): every existing input and output fuse value is kept.** Each still sits at or above its branch bound and at or below its wire, which is the fuse rule; the input fuses are now oversized for the lower input currents (for example the hip input fuse 20 A for 7.1 A), which is safe for the wire but slower to clear a converter-input fault. Downsizing them is an option, not applied.
+- **Mass and volume:** unchanged (12 × 15 g, 12 × 33 × 22.9 × 12.1 mm).
+- **Logic converter:** the Pololu D36V28F5 takes 5.3–50 V ([Pololu](https://www.pololu.com/product/3782)), so it stays.
+- **OVP modules (PN Labs Protect, 5–30 V):** they sit on the 11.5 V branch outputs, so they are unaffected; now four of them guard hip and ankle branches plus two on the arms, as before (six).
+- **Not needed any more:** the bench check of converter headroom at 12.5 V in (POLISH_NOTES item 12) becomes a check at 18.0 V in, where the margin is large.
+
+## 4. AK45-10 knees on the 6S bus
+
+- **Direct from the bus bar**, one feed per knee: a **15 A** ATO blade fuse on **10 AWG** (15 A bundled), out and return, about 0.6 m per leg (ESTIMATE). The fuse is at or above the driver's 10 A maximum output and at or below the wire, so it meets the fuse rule. That adds **two fuse positions**: 32 instead of 30, two more than the rear pod PCB's 30 Keystone 3568 holders (Craig 11:56 PM PT). For now they are two inline holders (part TBD, counted in `bom/mass_budget.py`); the pod board needs two more positions.
+- **Voltage window:** 25.2 V full to the 18.0 V BMS cut is inside the AK48-2405-2D-A2's 15–28 V allowable range (2.8 V margin at full charge, 3.0 V at the cut). The P50B's own 2.5 V/cell floor (15.0 V) is exactly the driver minimum, so the BMS cut must stay at 3.0 V/cell or higher.
+- **Regeneration (open, bench):** a decelerating knee pumps current back into the bus. At full charge the margin to the driver's 28 V is 2.8 V; the pack absorbs it in normal running, but with the contactor open and only the reserve bank on the bus the bank's capacitance sets the rise. Check in B32; a clamp or brake resistor is TBD.
+- **Mass:** the feeds and fuses add about 0.13–0.20 kg at S (scaled by s; insulation guess +34 %), in `bom/mass_budget.py` step 8.
+
+## 5. BMS, contactor, fuses and wiring at 6S
+
+- **TinyBMS s516:** 4–16 cells (Enepaq datasheet Rev C), so 6S is supported with the same board and current sensor. **Settings (requirements):** 6 cells, Li-ion; charge cut 4.20 V per cell (25.2 V); discharge cut 3.0 V per cell (18.0 V); discharge overcurrent trip above the 95 A fault bin with a delay at M, HD-M, L and HD, and above the 60 A shed level with a delay at HD-S (and S if Craig approves its pack), values set in B31; two temperature inputs on the pack. Balance leads: 6 taps plus the pack negative. Balancing per cell is unchanged (100–150 mA passive), so a drifted 10 Ah pack still needs hours (section 5 of `docs/SYSTEMS_SPEC.md`).
+- **GV200MAB-1 contactor:** rated 12–800 V DC, 500 A or more; the 'M' coil is 12/24 V PWM with a 36 V maximum, so 25.2 V is fine. The coil driver requirement (SYSTEMS_SPEC section 5, item 6) changes from "coil supply from the 4S pack, 12.0–16.8 V" to **18.0–25.2 V**, and its switch must carry the 3.6 A pick-up at 25.2 V; the hold is PWM-reduced to 0.13 A at the 12 V-equivalent. The E-stop switch in the coil loop must carry the 3.6 A pick-up at 25.2 V DC (its DC rating is TBD, as before). The 1a pick's EV100 group contactors (coil 9–36 V) also take 25.2 V.
+- **Main fuse: the 125 A MEGA stays** (Jade's call for Craig's review). The bound falls to 91.6 A, so it is now 73 % of the fuse, and the fuse still sits under the 130 A 2 AWG feed. The MEGA's 32 V rating covers 25.2 V. A 100 A MEGA would protect more tightly (92 % of rating at the bound) and is the option; not applied.
+- **Blade fuses and blocks:** ATO fuses and the Blue Sea 5028 are 32 V DC parts; 25.2 V is inside. 
+- **Main feed 2 AWG, XT150:** unchanged (130 A and 150 A against a 91.6 A bound). Copper could step down; not applied.
+- **Main-feed current sensor:** the ±150 A requirement still covers the 91.6 A bound.
+- **Charger:** the SkyRC B6neo charges 1–6 cells, DC input 10–28 V, 200 W ([SkyRC manual V1.1](https://www.skyrc.com/download/100198%20B6neo%20Instruction%20Manual%20V1.1_240318.pdf)), so it stays; 5 A × 25.2 V = 126 W. Its Li-ion program stops at 4.1 V per cell in the manual's table, so charging the P50B to 4.20 V needs its LiPo program (4.20 V per cell); the fabricator should confirm with SkyRC. The Mean Well LRS-150-24 (24 V, 156 W) is inside the B6neo's 10–28 V input. Charge time at 5 A: about 1 h plus the CV tail for the 5 Ah packs (1C, the P50B's standard charge), about 2 h plus the tail for the 10 Ah packs.
+
+## 6. Battery current limit on 6S (keeps Craig's structure)
+
+Craig's two-level limit (11:00 PM PT) carries over with the same structure. The new numbers are **Jade's call for Craig's review** for M, HD-M, L and HD; **Craig approved the HD-S limit at 11:55 PM PT**; S takes the HD-S limit only if Craig approves the S pack.
+
+| Element | 4S (Craig, 11:00 PM PT) | **6S, M, HD-M, L, HD** (Jade's call for Craig's review) | **6S, HD-S** (Craig approved 11:55 PM PT; S if its pack is approved) |
+| :--- | :--- | :--- | :--- |
+| Sustained limit (10 s average, 100 ms bins) | 100 A (1,200 W at 12.0 V) | **1,200 W**, computed from bus voltage × current: 66.7 A at 18.0 V, 47.6 A at 25.2 V | **50 A** (900 W at 18.0 V) |
+| Peak allowance | ≤ 2 s, up to the 117.2 A bound | ≤ 2 s, up to the **91.6 A** bound | ≤ 2 s, **never above 60 A** |
+| Peak timer and re-arm | starts above 100 A, runs above 95 A; re-arms below 95 A for 1 s and average below 90 A | the same at 100 % / 95 % / 90 % of 1,200 W | the same at 50 / 47.5 / 45 A |
+| Shedding order and steps | 6 V servos 50 % → 30 % and arms 70 % → legs 85 %, one step every 0.5 s | unchanged (the knees are in the leg step) | unchanged, but **above 60 A all three steps at once** |
+| Recovery | average < 90 A and bin < 95 A for 2 s | the same at 90 % / 95 % of 1,200 W | the same at 45 / 47.5 A |
+| Latching fault | 100 ms bin above 120 A | **100 ms bin above 95 A** (above the 91.6 A bound, so a wiring fault): step 3 at once and latch | **still above 60 A 0.5 s after step 3: latch and stop motion** |
+| Fuse | 125 A MEGA | 125 A MEGA (the fault bin is 76 % of it) | 125 A MEGA |
+
+Why watts for the larger packs: the pack voltage now swings 18.0–25.2 V, and a fixed amp limit would be 40 % looser in power at full charge. At HD-S and S the limit protects the cell, whose rating is in amps, so it stays in amps. The worst real case (51.6 A) is under every limit; no real case sheds. The shedding steps take about 27 A off the all-stall case at 18 V (section 11's 41 A at 12 V scaled by 12 ÷ 18, ESTIMATE). Firmware is not changed; `firmware/NOTES.md` carries the requirement.
+
+## 7. Reserve bank and controlled lowering on 6S (redo of `docs/GAIT_GAP_PROPOSAL.md` section 14.8)
+
+**What changes.** The bank sits on the load side of the GV200 (section 14.7, unchanged) and now feeds a **6S bus**: the hip and ankle converters as before, plus the two AK45-10 knees directly. **Window: 18.3 V trigger → 15.0 V** (0.3 V above the 18.0 V pack cut, as 12.8 V was over 12.5 V on 4S; the floor is the AK48 driver's 15 V minimum, which binds before the converters' 10 V). **Energy:** the lowering profile, the 2 s hold, the 10°/s phase to 135°, the hip and ankle holds and the logic are those of section 14.3; the knee torque per phase is recovered from the 4S energies, and the AK45-10 draws torque ÷ 1.4 N·m/A + 0.05 A from the bank at the mid-window voltage (an upper estimate: the real draw is closer to the copper loss). Result: **1,363–1,564 J (4S: 1,133–1,320 J) and 24.8–28.5 F (4S: 71.7–83.6 F)**: about 20 % more energy, about a third of the capacitance, because the window is at a higher voltage. Lowering current at 15.0 V: 10.9–11.9 A (4S: 11–13 A).
+
+**Options for Craig (same set as 14.8; not applied; each needs Craig's OK; 4S numbers in brackets):**
+
+1. **Drop the 2 s hold at 90°:** 1,049–1,197 J, 19.1–21.8 F (872–1,012 J). At 6S it no longer shrinks the hardware: one 10S string covers the full lowering already.
+2. **Powered descent only to 90°:** 263–404 J, 4.8–7.3 F (225–344 J). A free drop from 90°, which Craig's Q4 answer ruled out.
+3. **A wider voltage window: not available at 6S.** On 4S the option was 12.8 → 10.0 V if the converters and servos were proven to 10 V. At 6S the floor is the AK45-10 driver's 15 V allowable minimum, a datasheet limit, not a bench margin, so there is no wider window to prove. (Its 4S result was one 58 F module or one 7S string, 375 cm³.)
+4. **Small lithium hold-up pack on the load side:** at 6S it must be a **7S LiFePO4** (22.4 V nominal, about 25.5 V full at 3.65 V per cell, under the driver's 28 V; an 8S LiFePO4 at 29.2 V full is over it, and the 12 V Bioenno packs of 14.8 cannot hold a 6S bus). No sourced 7S hold-up pack was found in this pass: **part, mass and volume TBD** (the 4S class was 0.5–0.8 kg, 308–391 cm³). It must supply about 12 A for 9 s.
+5. **Supercapacitors, sized for 6S (the hardware classes of 14.8):** **one 10S string of Maxwell BCAP0350 (35 F, 27 V, 0.60 kg, 536 cm³ before mounting and balancing, which add about 10–20 %, a guess)** covers the full lowering at every size with 1.23–1.41 ×; 27 V is 1.8 V over the 25.2 V pack maximum. Two 16 V 58 F modules in series (29 F, 32 V, 1.26 kg, 1,704 cm³) cover it with only 1.02–1.17 ×. On 4S the full lowering needed two modules or two 7S strings (750 cm³); the 7S string (18.9 V) is **not voltage-safe on 6S**.
+
+**Recommendation format, as 14.8 (Jade's call, needs Craig's OK; not picked here, Craig decides):** the 14.8 recommendation was the LiFePO4 hold-up pack. At 6S its part is not sourced (7S), while the 10S supercap string is sourced, covers every size with margin and is smaller than the 4S two-string answer (536 against 750 cm³). Both are listed; Craig picks. **Conflict with the rear pod (Craig 11:56 PM PT):** the pod carries a 375 cm³ bank envelope with a placeholder of one 7S string of BCAP0350 (0.42 kg), and the 1a study said S and HD-S fit only with a 375 cm³ bank. On 6S a 7S string (18.9 V) is not voltage-safe, and the smallest sourced 6S bank is the 10S string, 536 cm³ before mounting (about 590–640 cm³ with it) and 0.60 kg (+0.18 kg). So either the pod envelope grows or another part is found (a smaller-cell 10S string or a 7S LiFePO4, both TBD). Reported for Craig; the pod lines in `bom/mass_budget.py` are not changed here.
+
+**Discharge at 25.2 V (spec of 14.4 restated):** the 10S string stores 0.5 × 35 × 25.2² = 11.1 kJ (the 4S banks 10.1–11.8 kJ). Bleed to below 5 V in 10 min: about 10.6 Ω, 60 W at 25.2 V, so it stays a **switched** bleeder; service discharge to below 5 V in 60 s: about 1.06 Ω, about 600 W peak. Resistor ratings, switch and indicator are TBD (fabricator).
+
+**Bench:** B28 retargets the window (trigger 18.3 V, the bank at the end of the lowering must stay above 15.0 V, and the knee DC current is logged per phase to replace the upper estimate); B30 discharges from 25.2 V.
+
+## 8. Bench tests changed
+
+- **B24:** pack checks on the 6S packs (voltage drop at the worst real 51.6 A and at the 91.6 A bound for 2 s; at HD-S and S at 60 A); the GV200 coil at 25.2 V; the E-stop switch DC rating at 25.2 V.
+- **B27:** the limit in watts (M, HD-M, L, HD) and in amps at HD-S and S, with the numbers of section 6; check the power computation at 18.0, 21.6 and 25.2 V.
+- **B28 / B30:** the 6S window and the 25.2 V discharge (section 7).
+- **B31:** TinyBMS at 6 cells, cuts 25.2 / 18.0 V, overcurrent trip above the fault bin (above 60 A at HD-S and S).
+- **B32 (new):** the 6S power system: converters at 18.0 V and 25.2 V in, knee feed fuses, AK45-10 input voltage at full charge during deceleration (regeneration), the charger's LiPo program on the P50B packs.
+
+## 9. Open items
+
+- **Needs Craig's OK:** the S pack (6S1P, and it still overflows the S torso by 13.1 mm) and its HD-S-style limit; the M pack (6S2P build, +410 g); the bank pick (section 7).
+- **Jade's calls for Craig's review:** the L, HD and HD-M Nexus 6S2P; the 6S limit numbers for M, HD-M, L and HD (section 6); keeping every fuse value and the 125 A MEGA; the 18.3 V trigger; the knee feed fuses at 15 A on 10 AWG.
+- **Not solved here:** needs-OK 1a (the contactor and fuse-block home; the 1a pod job's 75 A bound and 750 cm³ bank assumptions are superseded by section 1–7's 91.6 A and 536 cm³); the two extra fuse positions for the knee feeds; regeneration at full charge; the AK45-10 knee mass and cost (knee job); the BOM rollup (other job).
+- **For the fabricator:** pack builds and orders (section 2), the knee-feed fuse holders, the coil driver and E-stop switch at 25.2 V, the charger program check with SkyRC, the bleeder and discharge resistors, and the 7S LiFePO4 search if Craig wants option 4.

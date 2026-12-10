@@ -28,3 +28,29 @@ def test_bound_and_hds_cell_checks():
     assert h["rms"] < P6.P50B_CONT_A and h["peak"] < P6.P50B_CONT_A
     assert 1.2 * h["peak"] > P6.P50B_CONT_A            # the stated shortfall against the 1.20 x rule
     assert h["sus"] > P6.P50B_CONT_A and h["bound"] > P6.P50B_CONT_A
+
+
+def test_packs_meet_the_rule_or_carry_the_low_limit():
+    import power_6s as P6
+    for r in P6.pack_rows():
+        if r["n"] in P6.LOW_LIMIT:                       # S, HD-S: 1P, the 50 A / 60 A limit
+            assert r["cont"] == 60.0 and 1.2 * 50.0 <= r["cont"]
+        else:
+            assert r["ratio_bound"] >= 1.2 and r["ratio_sus"] >= 1.2, r["n"]
+    assert abs(P6.bound_logic() - 91.64) < 0.05
+
+
+def test_reserve_and_branches():
+    import power_6s as P6
+    for n in P6.SIZES6:
+        e = P6.reserve(n)[0]
+        assert P6.BANK_10S[0] >= P6.cap_f(e) and P6.BANK_10S[1] > P6.V_FULL     # one 10S string covers and is voltage-safe
+        assert P6.cap_f(P6.reserve(n, hold=False, to135=False)[0]) < P6.cap_f(e)
+    assert 18.9 < P6.V_FULL                               # a 7S string (18.9 V) is not voltage-safe on 6S
+    for row in P6.branch_rows():
+        assert row[-1], row[0]                            # every branch inside the converter rating (250 W, 20 A)
+
+
+def test_hds_limit_is_logged_as_approved():
+    t = open(os.path.join(ROOT, "docs", "POWER_6S.md"), encoding="utf-8").read()
+    assert "Craig approved it at 11:55 PM PT" in t and "never above 60 A" in t

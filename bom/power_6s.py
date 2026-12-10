@@ -92,6 +92,9 @@ def sustained_a(vb=V_FLOOR):
 
 # ---- HD-S pack: 6S1P of 6 x Molicel P50B (Craig, 2026-12-09 11:43 PM PT) ----------------------------------------
 HDS_4S2P = dict(wh=144.0, runtime=(111, 128), mass=(11.95, 13.78), cost=11144.22, cells=8)   # docs/SIZE_LADDER_PROPOSAL.md s11
+LADDER_4S = {"HD-S": (12.16, 14.34), "HD-M": (13.60, 16.06)}   # docs/SIZE_LADDER_PROPOSAL.md rows with the rear pod (0615da5): HD-M 4S; HD-S 12.01-14.19 with the 6S1P, + 0.15 kg = its 4S2P
+# (used only while HD-S and HD-M are outside bom/mass_budget.py SIZES)
+SCALE = {"S": 1.00, "HD-S": 1.075, "M": 1.15, "HD-M": 1.225, "L": 1.30, "HD": 1.30}
 CELL_USD = 9.99                # Molicel P50B, 18650batterystore (as sourced at 11:21 PM PT; not re-fetched)
 CAP_KG = 27.2
 
@@ -116,6 +119,121 @@ def hds():
                 bound=bound6()[2] + (CS.P_LOGIC + CS.P_PROT) / CS.ETA / V_FLOOR, sus=sustained_a(),
                 slot=P.slot("HD-S")[0], spare=spare, ok_slot=ok_slot, cost=HDS_4S2P["cost"] + (CELLS - HDS_4S2P["cells"]) * CELL_USD,
                 dz=lump - 0.5 * new["h"], cm=new["mass"])
+
+
+# ---- packs per size on 6S (docs/POWER_6S.md section 2) ------------------------------------------------------------
+# (pack, cells, Wh, mass g, continuous A, rating source, price $ or None (TBD build materials on top of cells), status)
+PACKS = {
+    "S": ("6S1P build, 6 x P50B", 6, 108.0, 450, 60.0, "cell datasheet", 6 * 9.99, "needs Craig's OK"),
+    "HD-S": ("6S1P build, 6 x P50B", 6, 108.0, 450, 60.0, "cell datasheet", 6 * 9.99, "Craig 11:43 PM PT"),
+    "M": ("6S2P build, 12 x P50B", 12, 216.0, 900, 120.0, "cell datasheet x 2", 12 * 9.99, "needs Craig's OK"),
+    "HD-M": ("Nexus 6S2P P50B", 12, 216.0, 900, 120.0, "maker", 252.00, "Jade's call for Craig's review"),
+    "L": ("Nexus 6S2P P50B", 12, 216.0, 900, 120.0, "maker", 252.00, "Jade's call for Craig's review"),
+    "HD": ("Nexus 6S2P P50B", 12, 216.0, 900, 120.0, "maker", 252.00, "Jade's call for Craig's review"),
+}
+PACKS_4S = {"S": ("Turnigy Rapid 4S 5000", 74.0, 490, 36.76), "HD-S": ("4S2P build, 8 x P50B", 144.0, 600, 79.92),
+            "M": ("Turnigy Rapid 4S 5000", 74.0, 490, 36.76), "HD-M": ("Nexus 4S3P P50B", 216.0, 900, 252.00),
+            "L": ("Nexus 4S3P P50B", 216.0, 900, 252.00), "HD": ("Nexus 4S3P P50B", 216.0, 900, 252.00)}
+RUNTIME_PER_WH = (57 / 74.0, 66 / 74.0)       # SYSTEMS_SPEC s5: linear in energy (74 Wh -> 57-66 min); same load, ESTIMATE
+LOW_LIMIT = ("S", "HD-S")                      # 1P packs: the HD-S limit (Craig approved 11:55 PM PT for HD-S; S needs Craig's OK)
+KNEE_FEED_A = 15.0                             # ATO fuse per knee feed, 10 AWG (15 A bundled): >= the 10 A driver maximum
+
+
+def pack_rows():
+    sys.path.insert(0, os.path.join(HERE, "..", "sim"))
+    import pelvis_packaging as P
+    import mass_budget as MB
+    out = []
+    for n in SIZES6:
+        nm, cells, wh, g, cont, src, usd, st = PACKS[n]
+        o = PACKS_4S[n]
+        if n in P.PELVIS_6S:
+            c = P.core6(n)
+            fit = (c["h"], c["th"], P.slot6(n)[1])
+        else:
+            t = P.torso6(n)
+            fit = (None, t[3], t[4])
+        lim = 50.0 if n in LOW_LIMIT else sustained_a()
+        if n in MB.SIZES:
+            lo, hi = MB.stage(n, thumb=True, six=True)      # the 6S final (same as MB.final once it is 6S)
+        else:
+            lo = hi = None
+        out.append(dict(n=n, nm=nm, cells=cells, wh=wh, g=g, cont=cont, src=src, usd=usd, st=st, old=o, fit=fit,
+                        ratio_bound=cont / bound_logic(), ratio_real=cont / worst_real(), ratio_sus=cont / lim, lim=lim,
+                        rt=(wh * RUNTIME_PER_WH[0], wh * RUNTIME_PER_WH[1]), mass=(lo, hi)))
+    return out
+
+
+def bound_logic():
+    return bound6()[2] + (CS.P_LOGIC + CS.P_PROT) / CS.ETA / V_FLOOR
+
+
+# ---- converter branches on 6S (SYSTEMS_SPEC s11 branch table; same TDK i6A4W set, knees moved to their own feeds) ---------
+BRANCHES = [  # (branch, loads, stall-sum bound A out, Vout, efficiency used for the input current, input fuse A, output fuse A)
+    ("12 V left hip (was hip/knee)", "hip yaw XM430 2.3 + roll XM540 4.4 + pitch MX-64 4.1", 10.8, 11.5, 0.97, 20, 20),
+    ("12 V left ankle", "2 x STS3250 4.2", 8.4, 11.5, 0.97, 10, 10),
+    ("12 V right hip (was hip/knee)", "same as left", 10.8, 11.5, 0.97, 20, 20),
+    ("12 V right ankle", "same", 8.4, 11.5, 0.97, 10, 10),
+    ("12 V left arm", "shoulder XM430 2.3 + 2 x MX-64 4.1", 10.5, 11.5, 0.97, 15, 15),
+    ("12 V right arm", "same", 10.5, 11.5, 0.97, 15, 15),
+    ("6 V left hand pack", "16 x STS3032 1.2", 19.2, 6.0, 0.90, 15, 20),
+    ("6 V right hand pack", "same", 19.2, 6.0, 0.90, 15, 20),
+    ("6 V left toes + arm", "toes 6.0 + elbow and forearm 6.1", 12.1, 6.0, 0.90, 7.5, 15),
+    ("6 V right toes + arm", "same", 12.1, 6.0, 0.90, 7.5, 15),
+    ("6 V head and face", "head yaw, eyes, jaw, neck tilt", 7.3, 6.0, 0.90, 5, 10),
+    ("SBC 12.0 V", "Orin Nano class, jack maximum", 4.2, 12.0, 0.90, 7.5, 5),
+]
+
+
+def branch_rows():
+    out = []
+    for b, loads, i_out, vo, eta, fi, fo in BRANCHES:
+        p_out = i_out * vo
+        i_in = (p_out / eta / V_FLOOR, p_out / eta / V_FULL)
+        heat = p_out * (1 / eta - 1)
+        out.append((b, loads, i_out, vo, i_in, heat, fi, fo, p_out <= 250.0 and i_out <= 20.0))
+    return out
+
+
+# ---- reserve bank on 6S (GAIT_GAP_PROPOSAL s14.3 / 14.8 redone; Jade 2026-12-09) ----------------------------------------
+# 4S inputs from GAIT_GAP_PROPOSAL s14.3 (XH540 knees at 11.5 V through the converters; hips, ankles and logic).
+RES_T1 = {"S": 2.17, "HD-S": 2.33, "M": 2.33, "HD-M": 2.47, "L": 2.48, "HD": 2.52}
+RES_KNEE_J = {"S": (95, 135, 357), "HD-S": (119, 152, 383), "M": (120, 152, 379), "HD-M": (142, 152, 336), "L": (146, 152, 328), "HD": (152, 152, 320)}
+RES_HIPANKLE_J = {"S": 416, "HD-S": 482, "M": 453, "HD-M": 525, "L": 502, "HD": 546}
+RES_HIPANKLE_A = {"S": 4.17, "HD-S": 4.75, "M": 4.46, "HD-M": 5.09, "L": 4.85, "HD": 5.26}   # at 11.5 V (s14.3)
+RES_LOGIC_J = {"S": 17, "HD-S": 18, "M": 18, "HD-M": 18, "L": 18, "HD": 18}
+RES_4S_C = {"S": 71.7, "HD-S": 81.2, "M": 78.9, "HD-M": 82.5, "L": 80.6, "HD": 83.6}         # F, 12.8 -> 11.5 V
+RES_4S_E = {"S": 1133, "HD-S": 1282, "M": 1246, "HD-M": 1303, "L": 1273, "HD": 1320}
+RES_V1, RES_V2 = V_FLOOR + 0.3, AK_VIN[0]      # 18.3 V trigger (0.3 V above the 18.0 V pack cut, as 12.8 over 12.5 on 4S) to the AK48's 15.0 V
+XH_KT, XH_IDLE = 7.1 / 4.9, 0.04
+
+
+def reserve(n, hold=True, to135=True):
+    """(bank energy J, peak knee DC A per knee, lowering current at the bank A at 15.0 V) on 6S. The knees run from the bank
+    directly: per-phase average torque recovered exactly from the 4S energies (XH540 current is linear in torque), AK45-10
+    DC current = torque / 1.4 + 0.05 A (upper estimate), energy = mid-window voltage x current x time."""
+    ts = (RES_T1[n], 2.0 if hold else 0.0, 4.5 if to135 else 0.0)
+    vm = 0.5 * (RES_V1 + RES_V2)
+    ek, ik_max = 0.0, 0.0
+    for e, t, t4 in zip(RES_KNEE_J[n], ts, (RES_T1[n], 2.0, 4.5)):
+        ix = e / (2 * 11.5 * t4)
+        ik = (ix - XH_IDLE) * XH_KT / AK_KT + AK_IDLE_A
+        ek += 2 * vm * ik * t
+        if t > 0:
+            ik_max = max(ik_max, ik)
+    tt = sum(ts)
+    t_full = RES_T1[n] + 6.5
+    e_conv = (RES_HIPANKLE_J[n] + RES_LOGIC_J[n]) * tt / t_full / CS.ETA
+    i_at_floor = RES_HIPANKLE_A[n] * 11.5 / CS.ETA / RES_V2 + 2 / CS.ETA / RES_V2 + 2 * ik_max
+    return ek + e_conv, ik_max, i_at_floor
+
+
+def cap_f(e, v1=RES_V1, v2=RES_V2):
+    return 2 * e / (v1 ** 2 - v2 ** 2)
+
+
+BANK_10S = (35.0, 27.0, 0.60, 536.0)     # 10 x Maxwell BCAP0350 (2.7 V 350 F, 60 g, 53.6 cm3): F, V, kg, cm3 (mounting and balancing not included)
+BANK_2MOD = (29.0, 32.0, 1.26, 1704.0)   # 2 x Maxwell BMOD0058 E016 (16 V 58 F, 0.63 kg, 852 cm3) in series
 
 
 def render():
@@ -156,6 +274,63 @@ def render():
     w(f"| Cell current at the all-stall bound (≤ 2 s peaks) | 117.9 A on 2 cells (59 A per cell) | {h['bound']:.1f} A | **FAILS: {h['bound'] - P50B_CONT_A:.1f} A over 60 A; the datasheet publishes no pulse rating** |")
     w(f"| Cost, pro-rata (cells only; build materials TBD) | $11,144.22 | **${h['cost']:,.2f}** | {(CELLS - HDS_4S2P['cells']) * CELL_USD:+.2f} |")
     w(f"| CoM (bay centroid vs the torso lump centre, ESTIMATE) | 0.28 mm lower | bay centroid {0.5 * n['h']:.1f} mm, {h['dz']:.1f} mm below the lump centre: {h['cm'] * h['dz'] / h['mass'][0] / 1000:.2f} / {h['cm'] * h['dz'] / h['mass'][1] / 1000:.2f} mm lower | |")
+    w("")
+    w("**Packs per size on 6S** (bound with logic %.1f A; worst real %.1f A; sustained limit %.1f A at 18.0 V, 50 A at S and HD-S)" % (bound_logic(), worst_real(), sustained_a()))
+    w("")
+    w("| Size | 4S pack (before) | 6S pack | Energy | Mass | Continuous rating | vs bound / worst real / sustained | Fit (bay height vs torso, slot spare; L, HD: torso fill) | Standing runtime | Pack price delta | Status |")
+    w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+    for r in pack_rows():
+        o = r["old"]
+        if r["fit"][0] is not None:
+            h, th, sp = r["fit"]
+            fit = f"{h:.1f} vs {th:.1f} mm: " + (f"fits, {th - h:.1f} spare" if h <= th else f"**over by {h - th:.1f}**") + f"; slot {sp:.1f} spare"
+        else:
+            fit = f"torso {r['fit'][1]:.0f}–{r['fit'][2]:.0f} % full (4S: 170–172 %; needs-OK 1a pod)"
+        ok = lambda x: f"{x:.2f} ×" if x >= 1.2 else f"**{x:.2f} ×**"
+        w(f"| {r['n']} | {o[0]}, {o[1]:.0f} Wh, {o[2]} g | {r['nm']} | {r['wh']:.0f} Wh | {r['g']} g ({r['g'] - o[2]:+d}) | {r['cont']:.0f} A ({r['src']}) | "
+          f"{ok(r['ratio_bound'])} / {ok(r['ratio_real'])} / {ok(r['ratio_sus'])} | {fit} | {r['rt'][0]:.0f}–{r['rt'][1]:.0f} min | "
+          f"{r['usd'] - o[3]:+.2f}{' + build TBD' if 'build' in r['nm'] else ''} | {r['st']} |")
+    w("")
+    w("**Mass against the 27.2 kg cap (power-system changes only; the AK45-10 knee mass is added by the knee job)**")
+    w("")
+    w("| Size | Before 6S (kg) | With the 6S packs, knee feeds and fuses (kg) | Headroom at the high end |")
+    w("| :--- | :--- | :--- | :--- |")
+    import mass_budget as MB
+    for n in SIZES6:
+        if n in MB.SIZES:
+            a = MB.stage(n, thumb=True, six=False)
+            b = MB.stage(n, thumb=True, six=True)
+        else:
+            a = LADDER_4S[n]
+            sc = SCALE[n]
+            dcu = (MB.KNEE_FEED_CU_S_G * sc + MB.KNEE_FUSE_G[0], MB.KNEE_FEED_CU_S_G * MB.CU_INSUL_HIGH * sc + MB.KNEE_FUSE_G[1])
+            dp = (PACKS[n][3] - PACKS_4S[n][2]) / 1000.0
+            b = (a[0] + dp + dcu[0] / 1000, a[1] + dp + dcu[1] / 1000)
+        w(f"| {n} | {a[0]:.2f}–{a[1]:.2f} | **{b[0]:.2f}–{b[1]:.2f}** | {CAP_KG - b[1]:.2f} kg |")
+    w("")
+    w("**Converter branches on 6S** (same 12 TDK i6A4W stand-ins; input 18.0–25.2 V inside their 10–53 V; efficiency as section 11 assumes)")
+    w("")
+    w("| Branch | Loads | Bound out (A) | Out (V) | Input at 18.0 / 25.2 V (A) | Heat at the bound (W) | Input / output fuse (A, unchanged) |")
+    w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+    for b, loads, io, vo, iin, heat, fi, fo, ok in branch_rows():
+        w(f"| {b} | {loads} | {io:.1f} | {vo:.1f} | {iin[0]:.1f} / {iin[1]:.1f} | {heat:.1f} | {fi:g} / {fo:g} |")
+    w(f"| Knee feeds ×2 (new) | one AK45-10 each, straight from the bus bar | 10 (driver maximum) | pack | 10 / 10 | in the driver | {KNEE_FEED_A:g} A per knee, 10 AWG |")
+    w("")
+    w("**Reserve bank on 6S** (window %.1f → %.1f V; 4S window 12.8 → 11.5 V)" % (RES_V1, RES_V2))
+    w("")
+    w("| Item | " + " | ".join(SIZES6) + " |")
+    w("| :--- |" + " :--- |" * len(SIZES6))
+    rows = {n: reserve(n) for n in SIZES6}
+    w("| Full lowering, bank energy: 6S (4S) | " + " | ".join(f"{rows[n][0]:,.0f} J ({RES_4S_E[n]:,} J)" for n in SIZES6) + " |")
+    w("| Capacitance, full lowering: 6S (4S window A) | " + " | ".join(f"**{cap_f(rows[n][0]):.1f} F** ({RES_4S_C[n]} F)" for n in SIZES6) + " |")
+    w("| No 2 s hold: energy / C | " + " | ".join(f"{reserve(n, hold=False)[0]:,.0f} J / {cap_f(reserve(n, hold=False)[0]):.1f} F" for n in SIZES6) + " |")
+    w("| Powered to 90° only: energy / C | " + " | ".join(f"{reserve(n, hold=False, to135=False)[0]:,.0f} J / {cap_f(reserve(n, hold=False, to135=False)[0]):.1f} F" for n in SIZES6) + " |")
+    w("| Peak knee DC current per knee / lowering current at 15.0 V | " + " | ".join(f"{rows[n][1]:.2f} A / {rows[n][2]:.1f} A" for n in SIZES6) + " |")
+    need = max(cap_f(rows[n][0]) for n in SIZES6)
+    w(f"| One 10S string of 350 F cells ({BANK_10S[0]:.0f} F, {BANK_10S[1]:.0f} V, {BANK_10S[2]:.2f} kg, {BANK_10S[3]:.0f} cm³) | " + " | ".join(("covers" if BANK_10S[0] >= cap_f(rows[n][0]) else "short") + f", {BANK_10S[0] / cap_f(rows[n][0]):.2f} ×" for n in SIZES6) + " |")
+    w(f"| Two 16 V 58 F modules in series ({BANK_2MOD[0]:.0f} F, {BANK_2MOD[1]:.0f} V, {BANK_2MOD[2]:.2f} kg, {BANK_2MOD[3]:,.0f} cm³) | " + " | ".join(("covers" if BANK_2MOD[0] >= cap_f(rows[n][0]) else "short") + f", {BANK_2MOD[0] / cap_f(rows[n][0]):.2f} ×" for n in SIZES6) + " |")
+    e10 = 0.5 * BANK_10S[0] * V_FULL ** 2
+    w(f"| Stored at 25.2 V, 10S string | " + " | ".join(f"{e10 / 1000:.1f} kJ" for n in SIZES6) + " |")
     w("")
     w(END)
     return "\n".join(L)
