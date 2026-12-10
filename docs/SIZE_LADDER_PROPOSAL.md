@@ -10,12 +10,12 @@ Written 2026-12-09, about 11:04 PM PT, against main at commit 935b810 (the sim a
 
 | Size | Scale s | Height H | Skin-on mass, kg (low–high) | Headroom to 27.2 kg (high – low end) | Parts cost, pro-rata |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 1.00 | 449 mm | 11.80–13.80 | 13.40–15.40 kg | $10,535.40 |
-| **HD-S** (with Craig's 6S1P pack, 11:43 PM PT; section 11.3) | 1.075 | 483 mm | 13.23–15.38 | 11.82–13.97 kg | $10,597.35 (regenerated BOM, after the pod swap) + pack build materials (TBD) |
-| M | 1.15 | 516 mm | 12.87–15.04 | 12.16–14.33 kg | $10,578.80 |
-| **HD-M** | 1.225 | 550 mm | 14.87–17.25 | 9.95–12.33 kg | $10,924.19 |
-| L | 1.30 | 584 mm | 14.32–16.68 | 10.52–12.88 kg | $10,872.60 |
-| HD | 1.30 | 584 mm | 15.52–18.02 | 9.18–11.68 kg | $10,999.15 |
+| S | 1.00 | 449 mm | 12.18–14.17 | 13.03–15.02 kg | $10,668.79 |
+| **HD-S** (with Craig's 6S1P pack, 11:43 PM PT; section 11.3) | 1.075 | 483 mm | 13.60–15.76 | 11.44–13.60 kg | $10,730.74 (regenerated BOM, after the pod swap) + pack build materials (TBD) |
+| M | 1.15 | 516 mm | 13.24–15.41 | 11.79–13.96 kg | $10,712.19 |
+| **HD-M** | 1.225 | 550 mm | 15.24–17.62 | 9.58–11.96 kg | $11,057.58 |
+| L | 1.30 | 584 mm | 14.69–17.06 | 10.14–12.51 kg | $11,005.99 |
+| HD | 1.30 | 584 mm | 15.90–18.39 | 8.81–11.30 kg | $11,132.54 |
 
 Masses are `bom/mass_budget.py` final() with the 6S power system and the rear pod (`docs/POWER_6S.md`: S, HD-S and M 6S1P 450 g, HD-M, L and HD Nexus 6S2P 900 g, knee feeds and fuses); the AK45-10 knee actuator mass is added by the knee job and is not in these figures.
 

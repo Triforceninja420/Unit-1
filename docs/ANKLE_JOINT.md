@@ -4,7 +4,9 @@ Written 2026-12-10, about 12:20 AM PT, against main at 30d85d4. Craig approved a
 
 **Status: finalized, 2026-12-10, about 1:10 AM PT.** Craig answered the three needs-OK items at 12:48 AM PT (section 8): (1) keep the leg height and the raised ankle axis as drawn; (2) widen the foot so it covers R's lateral overhang at all six sizes (done: a lateral wing on the heel base, section 2); (3) study a parallel-linkage ankle as an alternative, not a replacement (ANKLE_LINKAGE_STUDY, a separate document). The numbers the sim and firmware need for the offset pitch and roll axes are in section 11; their files are not edited here.
 
-**Not in scope:** the 2.5:1 ankle stage (`docs/ANKLE_STAGE.md`, `cad/ankle_stage.scad`) stays an option only. This joint is the stock Feetech STS3250 in direct drive. Space for the stage is not reserved (it needs a 73 × 55 mm footprint per servo; see section 9).
+**Update, 2026-12-10, about 7:30 AM PT (Craig's ankle picks, 6:31 AM PT; section 14).** A1: the 2.5:1 stage goes on the **pitch** servo at **all six sizes** (roll stays direct; this reverses his 5:06 AM PT call that kept S, HD-S and M stock). A2: HD's 1.17× heel-rise margin against the 1.20 target is accepted, with the stage's real efficiency bench-tested first (`docs/BENCH_PROCEDURES.md` B44). A3: the dorsiflexion stop moves to **30°** with a **28°** firmware soft limit at all sizes. This drawing now carries the 30° stop (sections 2 and 3). The stage is **not drawn into the joint**: its keep-out (`stage_mode="pitch"`) overlaps the fork, the cradle, the roll servo and the heel base at every size (section 14.2), so the fork, cradle and heel base need a redraw before it can be built.
+
+**Formerly not in scope (superseded by A1 above):** the 2.5:1 ankle stage (`docs/ANKLE_STAGE.md`, `cad/ankle_stage.scad`) was an option only and this joint was the stock Feetech STS3250 in direct drive.
 
 ## 1. What is drawn
 
@@ -30,32 +32,34 @@ Formulas: `bom/ankle_joint.py` `layout()`, the same as the SCAD. The foot is the
 
 | Size | s / wall_k / H | Roll axis h_r | Pitch axis h_p | Sim ankle height | Shank interface plane | Knee axis (straight leg) | Shank left, interface to knee | Ankle width (fork, Y) | Foot width, before → now | Lateral foot edge past R's end | Fork medial arm past the medial foot edge | Heel overhang (above ground) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S | 1 / 1 / 449 mm | 23.36 mm | 64.50 mm | 17.97 mm | 95.75 mm | 127.97 mm | 32.22 mm | 58.10 mm | 48.00 → **61.22 mm** | 1.00 mm | 5.05 mm | 9.35 mm |
-| HD-S (PROPOSAL) | 1.075 / 1.5 / 483 mm | 24.03 mm | 68.24 mm | 19.49 mm | 103.16 mm | 137.74 mm | 34.58 mm | 65.45 mm | 51.60 → **63.02 mm** | 1.00 mm | 6.93 mm | 12.96 mm |
-| M | 1.15 / 1 / 516 mm | 24.71 mm | 66.60 mm | 20.48 mm | 98.75 mm | 146.98 mm | 48.23 mm | 59.90 mm | 55.20 → **64.82 mm** | 1.00 mm | 2.35 mm | 3.82 mm |
-| HD-M (PROPOSAL) | 1.225 / 1.5 / 550 mm | 25.38 mm | 70.71 mm | 22.00 mm | 106.99 mm | 156.75 mm | 49.76 mm | 68.15 mm | 58.80 → **66.62 mm** | 1.00 mm | 4.68 mm | 8.33 mm |
-| L | 1.3 / 1 / 584 mm | 26.06 mm | 68.70 mm | 23.52 mm | 101.75 mm | 166.52 mm | 64.77 mm | 61.70 mm | 62.40 → **68.42 mm** | 1.00 mm | 0.00 mm | 0.00 mm |
-| HD | 1.3 / 1.5 / 584 mm | 26.06 mm | 71.95 mm | 23.52 mm | 108.90 mm | 166.52 mm | 57.62 mm | 69.50 mm | 62.40 → **68.42 mm** | 1.00 mm | 3.55 mm | 5.93 mm |
+| S | 1 / 1 / 449 mm | 23.36 mm | 64.50 mm | 17.97 mm | 100.31 mm | 127.97 mm | 27.66 mm | 58.10 mm | 48.00 → **61.22 mm** | 1.00 mm | 5.05 mm | 9.35 mm |
+| HD-S (PROPOSAL) | 1.075 / 1.5 / 483 mm | 24.03 mm | 68.24 mm | 19.49 mm | 107.73 mm | 137.74 mm | 30.01 mm | 65.45 mm | 51.60 → **63.02 mm** | 1.00 mm | 6.93 mm | 12.96 mm |
+| M | 1.15 / 1 / 516 mm | 24.71 mm | 66.60 mm | 20.48 mm | 103.31 mm | 146.98 mm | 43.67 mm | 59.90 mm | 55.20 → **64.82 mm** | 1.00 mm | 2.35 mm | 3.82 mm |
+| HD-M (PROPOSAL) | 1.225 / 1.5 / 550 mm | 25.38 mm | 70.71 mm | 22.00 mm | 111.55 mm | 156.75 mm | 45.20 mm | 68.15 mm | 58.80 → **66.62 mm** | 1.00 mm | 4.68 mm | 8.33 mm |
+| L | 1.3 / 1 / 584 mm | 26.06 mm | 68.70 mm | 23.52 mm | 106.31 mm | 166.52 mm | 60.21 mm | 61.70 mm | 62.40 → **68.42 mm** | 1.00 mm | 0.00 mm | 0.00 mm |
+| HD | 1.3 / 1.5 / 584 mm | 26.06 mm | 71.95 mm | 23.52 mm | 113.46 mm | 166.52 mm | 53.06 mm | 69.50 mm | 62.40 → **68.42 mm** | 1.00 mm | 3.55 mm | 5.93 mm |
 
 Notes on the table:
 - **Roll axis** = forefoot top (9 s) + 2 mm deck + 12.36 mm (half of R's 24.72 mm side). It is 2.54 mm (L, HD) to 5.39 mm (S) above the sim's ankle height.
 - **Pitch axis** = crossbar underside (roll axis + 22.28 mm eversion corner height + 1.5 mm bumper) + crossbar (5 s × wall_k) + 12.36 mm.
-- **Shank interface plane** = pitch axis + 25.25 mm (P's front corner reaches 24.00 mm at full dorsiflexion and the P mount plate's stop disc reaches 24.25 mm at full plantarflexion; 1 mm clearance) + the fork plate (6 s × wall_k).
-- **Shank left** is what remains between that plane and the knee axis if H and the knee height stay as they are. At S it is 32.22 mm.
+- **Shank interface plane** = pitch axis + 29.81 mm (P's front corner reaches 28.81 mm at the 30° dorsiflexion stop, Craig 6:31 AM PT A3, and the P mount plate's stop disc reaches 24.25 mm at full plantarflexion; 1 mm clearance) + the fork plate (6 s × wall_k). At the first drawing's 20° stop it was + 25.25 mm (corner 24.00 mm), so the plane is **4.56 mm higher** at every size and the shank above it is 4.56 mm shorter (section 14.1).
+- **Shank left** is what remains between that plane and the knee axis if H and the knee height stay as they are. At S it is 27.66 mm (32.22 mm with the 20° stop).
 - **Foot width (Craig, 12:48 AM PT).** Before, R's long side reached 5.02–12.22 mm past the lateral edge of the 48.00–62.40 mm foot (the forefoot block, 48 mm × s). Now the heel base carries a lateral wing from the heel line to the deck's front end (X_F − t_a − 1 mm), as high as the sole block (the deck's top, 9 s + 2 mm), and R rests on it. The lateral foot edge is **37.22 mm from the centreline at every size** (R's lateral end, 36.22 mm, plus 1.0 mm, which is also where the crossbar ends); the medial edge is unchanged (−24 s mm). New foot width 61.22 mm (S: 61.22) to 68.42 mm (L, HD), 6.02 to 13.22 mm wider. Forward of the deck the foot is the 48 s mm forefoot block with the toes, unchanged (`cad/forefoot.scad` and `cad/toe_joint.scad` are not touched). The fork is 58.10–69.50 mm across; its medial arm still reaches 0.00–6.93 mm past the medial foot edge, above the ground (the table's last-but-one column); Craig asked only for the roll servo's overhang, so that is not changed.
 - **Heel overhang**: the cradle's rear roll arm sits up to 12.96 mm behind the heel line (HD-S), 13.86 mm or more above the ground. The sole length does not change.
 - **Pitch axis fore-aft**: 0.20 × foot length from the heel (13.65 mm at S), the sim's value.
 
 ## 3. Hard stops
 
-| Joint | Travel (bumper contact) | Rigid stop if the bumper crushed to zero | Firmware soft limit (Jade's call) | Stop parts |
+| Joint | Travel (bumper contact) | Rigid stop if the bumper crushed to zero | Firmware soft limit (Jade's call; dorsiflexion Craig's A3) | Stop parts |
 |---|---|---|---|---|
-| Pitch, dorsiflexion | **20.0°** | 24.34° | 18° | 4 mm steel dowel in the fork's medial arm, 20 mm from the axis, runs in an annular pocket 6 mm deep in the cradle's P mount plate; 1.5 mm bumper pad on each pocket end |
+| Pitch, dorsiflexion | **30.0°** (Craig 6:31 AM PT, A3; was 20.0°) | 34.34° | 28° (Craig, A3) | 4 mm steel dowel in the fork's medial arm, 20 mm from the axis, runs in an annular pocket 6 mm deep in the cradle's P mount plate; 1.5 mm bumper pad on each pocket end |
 | Pitch, plantarflexion | **50.0°** | 54.34° | 48° | same pocket, other end |
 | Roll, inversion | **35.0°** | 39.47° | 33° | the heel base's medial stop ear (radial contact face, corner 19.24 mm from the axis) meets a 1.5 mm pad on the cradle's lug |
 | Roll, eversion | **15.0°** | 17.77° | 13° | the R mount plate's lateral top corner (1 mm proud of R) meets a 1.5 mm pad on the crossbar underside, 31.5 mm from the axis |
 
 The angles are the same at every size: the stop geometry is set by the servo, the pin radius and the bumper, which do not scale. The bumper material is **TBD** (not sourced); its stiffness sets where between the contact angle and the rigid angle an impact ends.
+
+**Re-checked for the 30° stop (2026-12-10, after A3):** at all six sizes `check_dorsi` and `check_pitch` at −30° and at the rigid −34.34°, each at roll −35 / 0 / 15°, `check_pitch` at 0° and 50°, and `check_roll` at −35° and 15° (at pitch 0 and −30) are all clear; `check_pitch` at −36° collides at every size as intended (dowel against the pocket end, 0.006–0.013 cm³). Firmware: `ANKLE_PITCH_SOFT_DEG` = {−28, 48} and `ANKLE_ROLL_SOFT_DEG` = {−33, 13} in `firmware/include/joint_limits.h`. The first-drawing check below is kept as written.
 
 **Checked in CAD** (OpenSCAD intersection of the moving and fixed groups, `part="check_pitch"` and `part="check_roll"`; empty = clear): at all six sizes, pitch −20 / 0 / 25 / 50° each at roll −35 / 0 / 15°, and roll −35 / −30 / −20 / 0 / 15° — all clear (the stop pads are not counted as obstacles). Beyond the pads the rigid parts collide as intended: pitch −26° and 56° (dowel against the pocket end), roll −41° (ear against the lug) and roll 18° (plate corner against the crossbar), checked at S and, for roll, at HD. The checks include a 12 mm keep-out off each servo's plug face (ESTIMATE).
 
@@ -63,7 +67,7 @@ The angles are the same at every size: the stop geometry is set by the servo, th
 
 **Against the other joints' stop rule** (`docs/JOINT_STOPS.md`, Craig-approved 11:28 PM PT; that job left the ankle to this drawing): there, soft limit = target, bumper at soft + 2°, rigid at soft + 5°, with a firmware approach cap of 30 % of no-load speed in the last 10° before each soft limit. Here the soft limits are 2° inside the travel and the bumpers touch at the travel limits, so the bumper is at soft + 2° as there; the rigid stop lands at soft + 6.34° (pitch), + 6.47° (inversion) and + 4.77° (eversion) instead of + 5°, because the pad is 1.5 mm at a 20 mm pin radius (that file uses 14 mm for STS3215-class lugs; the STS3250 has 4.903 N·m stall, so this pin sits further out). The same approach cap should apply to the ankle in firmware (not changed here).
 
-**ROM check.** Craig's 20° / 50° equals the sim joint limits (`sim/mujoco/build_model.py` ROM: ankle_dorsi 20, ankle_plantar 50) and the sheath table in `sim/unit1_sim.py` (50.0 and 20.0). **No mismatch.** Roll 35° inversion / 15° eversion are the sim's values, taken from the AAOS chart at goniometer.io: **human-textbook stand-ins**, not a Unit-1 requirement.
+**ROM check.** Craig's 30° / 50° (A3) equals the sim joint limits (`sim/mujoco/build_model.py` ROM: ankle_plantar 50; its ankle_dorsi default is still the old 20, which the walking job owns and has not yet changed: its walk-mode proposed-ankle case already uses 30° with the 28° soft limit; the committed `sim/mujoco/unit1_*.xml` models are rebuilt by the sim job). **No mismatch** for plantarflexion, inversion and eversion; the dorsiflexion default lags the drawn stop until that job sets ROM ankle_dorsi to 30 (flagged in `docs/DECISIONS.md`, 6:31 AM PT entry). The toe-tendon sheath table in `sim/unit1_sim.py` still lists dorsiflexion 20.0: its worst case is the 50.0° plantarflexion row, so 30° does not change that check's result; it is not edited here (first drawing: 20° / 50°, matching both). Roll 35° inversion / 15° eversion are the sim's values, taken from the AAOS chart at goniometer.io: **human-textbook stand-ins**, not a Unit-1 requirement.
 
 ## 4. Interfaces
 
@@ -122,7 +126,7 @@ The sim hangs both ankle servos at its ankle point (17.97–23.52 mm high) and t
 
 - Measure on an STS3250 sample: shaft offset (9.0 vs about 10.3 mm), idler-face M2 hole positions, horn seat height and diameter and its bolt pattern, idler boss height (1.5 mm drawn), plug height (12 mm keep-out drawn).
 - Parts to source (TBD, no prices): bumper pad material and pads (1.5 mm, 4 per ankle); 8 mm hardened stubs, 6 mm press socket plus the arm thickness plus retention (2 per ankle); 4 mm steel dowels, 9 mm (1 per ankle); M2 and M3 screws (the repo kits in the BOM may cover them); M3 heat-set inserts in the shank; adhesive for the forefoot bond. 688ZZ: 2 per ankle, 8 per robot, sourced in `docs/ANKLE_STAGE.md` section 5.
-- Ankle stage space: not reserved. If the stage option (it failed Craig's condition; option only) is ever revived, the ankle must be redrawn (the stage's 52 mm gear does not fit beside P or R here).
+- Ankle stage (Craig 6:31 AM PT, A1: pitch only, all six sizes): the stage parts (pinion, lightened and hardened 50 T output gear, three 688ZZ, plates, shaft, horn adapter, eccentric cups) are for the fabricator, `bom/build_bom.py` and `docs/ANKLE_STAGE.md` section 9. The fork, cradle and heel base must be redrawn around it first (section 14.2).
 - No BOM rows are added in this commit (the parts above are unsourced); the BOM job can add them as TBD rows.
 
 ## 10. Bench tests
@@ -194,7 +198,7 @@ For the sim job (`sim/mujoco/build_model.py`, `sim/sim_mass.py`) and the firmwar
 | HD | 45.89 | 26.32 mm / 8.30 mm | 11.88 mm / 1.56 mm |
 
   A controller that holds the foot flat (roll 0) needs none of this. One that rolls the foot (slope, side step, push recovery) must add it to the frontal-plane IK (hip roll and pelvis): the shank base is not over the roll axis.
-- **Soft limits and approach cap** as section 3 (pitch 18° up / 48° down, roll 33° inversion / 13° eversion, 30 % of no-load speed in the last 10° before each soft limit); servo ids as `docs/pinout.md`; no new pins. Pitch zero is the neutral pose of the CAD (fork upright over the cradle); roll zero is the cradle level on the foot.
+- **Soft limits and approach cap** as section 3 (pitch 28° up / 48° down since Craig's A3, 6:31 AM PT, was 18°; roll 33° inversion / 13° eversion, 30 % of no-load speed in the last 10° before each soft limit); servo ids as `docs/pinout.md`; no new pins. Pitch zero is the neutral pose of the CAD (fork upright over the cradle); roll zero is the cradle level on the foot.
 - **Open for the knee and toe jobs:** the knee block of `cad/ak45_knee_lib.scad` still keeps knee-to-ankle at 110 × s; the drawn shank interface plane is the knee axis minus the shank left (section 2: 32.22–64.77 mm), and the sim's 5 toe servos on the shin (`sim/mujoco/build_model.py`) have that much shank, not 110 × s, to sit in. The toe tendon redesign (`docs/TOE_TENDON_REDESIGN.md`) puts a passive spring line on the shank; whether it fits is theirs to check against this table.
 
 ## 12. Reproduce
@@ -259,3 +263,61 @@ Reading it: **the mechanical maximum with nothing else moved is 29.5–33.0° (S
 - **It fits nowhere as drawn, and fits the small sizes worst.** The envelope is 99 mm wide at every size against a 61.2–68.4 mm foot (the stage hangs 14.8 mm past the lateral foot edge at every size and 23.0 / 21.2 / 19.4 / 17.6 / 15.8 / 15.8 mm past the medial edge at S / HD-S / M / HD-M / L / HD, unless the foot grows). It dips **4.1 mm (S), 3.5 (HD-S), 2.8 (M), 2.1 (HD-M), 1.4 (L, HD)** below the sole plane at the box corners: the sole needs a notch or the stage mount must sit higher. It tops out 2.2–2.3 mm above the underside of the fork crossbar, so the crossbar and shank interface rise about that much at every size. It overlaps the forefoot block and toe sweep by 28–51 cm³ (the least at S, only because that foot is smallest). The heel base is clear at every size (0–0.1 cm³).
 - **Mass (ESTIMATE).** 187 g per stage (`docs/ANKLE_STAGE.md` section 2), two per ankle, the same at every size, so the small sizes carry the most relative mass: the ankle mass goes up ×2.40 at S against ×2.04 at HD, and the swing inertia ×2.50 against ×2.15. Inertia is a point-mass estimate at the pitch and roll axes against the drawn ankle with the wing (`mass` and `com` of `bom/ankle_joint.py`).
 - **Not done.** No stage parts and no redrawn fork, cradle or heel base. The stage's output interface (joint shaft) is still an open item of `docs/ANKLE_STAGE.md`.
+
+## 14. Craig's ankle picks applied: 30° stop drawn, pitch stage reserved (Craig 2026-12-10, 6:31 AM PT)
+
+Written 2026-12-10, about 7:30 AM PT. Craig's calls (parent relay, 6:31 AM PT): **A1** the 2.5:1 stage on the pitch servo at all six sizes (roll direct; `docs/ANKLE_REDESIGN_STUDY.md` option B), reversing his 5:06 AM PT call that kept S, HD-S and M stock; **A2** HD at 1.17× against the 1.20 heel-rise target accepted, stage efficiency bench-tested first (`docs/BENCH_PROCEDURES.md` B44); **A3** a 30° dorsiflexion hard stop (bumper contact) with a 28° firmware soft limit, at all sizes. Checks: OpenSCAD 2021.01 with `--hardwarnings`, 228 renders, intersection volumes from the STL; nothing built.
+
+### 14.1 The 30° stop (drawn)
+
+- `cad/ankle_joint.scad` `dorsi_deg = 30.0` and `bom/ankle_joint.py` `DORSI = 30.0`. Rigid stop **34.34°** (contact + 4.34°), soft limit **28°**; plantarflexion, inversion and eversion are unchanged (50 / 35 / 15°, rigid 54.34 / 39.47 / 17.77°, soft 48 / 33 / 13°).
+- **Crossbar and shank plane +4.56 mm at every size.** P's front corner reaches 28.81 mm above the pitch axis at 30° (24.00 mm at 20°); the crossbar rule `max(corner, 24.25) + 1` lifts the fork crossbar and the shank interface plane by 4.56 mm, so the shank above it is 4.56 mm shorter (section 2 table). A smaller lift was tried: 3.0 mm collides at every size and 4.0 mm clears only S and HD-S (fork medial arm against P at −34.34°), so the full 4.56 mm is kept.
+- **P mount plate top +3.25 mm.** The pocket end moves to 30° + the bumper offset, so the plate is no longer clipped at the servo half-width: `plate_top` keeps the same 0.96 mm end wall over the pocket end that the 20° drawing had (+3.245 mm at 30°).
+- **Clearance:** all clear at all six sizes (section 3, re-check paragraph); the rigid parts meet at −36° as intended.
+- **Mass:** the fork and cradle grow by 1.18–2.72 cm³ and 1.22–1.23 cm³ (rendered volume against the frozen `RENDERED` figures), about **+6 to +10 g per robot** at 1.20 g/cm³ (ESTIMATE). Not added to `final()` (the frozen-volume precedent of this file); listed so it is not lost.
+- **Knee-yoke overlap gets worse (needs Craig, see 14.4).** The undrawn tibia's knee yoke (`docs/AK45_KNEE_BLOCK.md` item 4) already reached past the shank interface plane at four sizes; with the plane 4.56 mm higher: S 14.93 → **19.49 mm** past, HD-S 15.85 → **20.41**, M 1.83 → **6.39**, HD-M 3.84 → **8.40**, L 11.8 clear → **7.24 clear**, HD 2.4 clear → **2.16 mm past**.
+
+### 14.2 The pitch stage (A1): reserved, not drawn
+
+`stage_mode="pitch"` reserves the 73 × 55 × 66.6 mm keep-out of `docs/ANKLE_STAGE.md` section 4 for the **pitch servo only** (section 13.2 reserved both). With roll direct, the box no longer dips below the sole or overlaps the forefoot: the checks against the ground plane and the foot are **clear at every size**. It still overlaps the drawn joint (intersection volume, cm³, at pitch 0 and roll 0 unless stated):
+
+| Size | Fork (0° / −30° / −34.34° / 50°) | Cradle | Roll servo R (roll 15°) | Heel base (roll 0 / 15°) | Ground, foot |
+|---|---|---|---|---|---|
+| S | 5.23 / 7.69 / 7.83 / 11.77 | 13.75 | 3.72 | 0.13 / 1.14 | clear |
+| HD-S | 8.85 / 11.59 / 11.82 / 20.00 | 23.59 | 1.34 | 0.01 / 0.44 | clear |
+| M | 6.37 / 8.88 / 9.09 / 14.49 | 14.68 | 2.89 | 0.10 / 0.94 | clear |
+| HD-M | 10.62 / 13.38 / 13.60 / 24.36 | 25.43 | 0.77 | 0.00 / 0.28 | clear |
+| L | 7.60 / 10.13 / 10.33 / 17.49 | 15.27 | 1.95 | 0.07 / 0.76 | clear |
+| HD | 11.57 / 14.31 / 14.51 / 26.68 | 26.19 | 0.50 | 0.00 / 0.22 | clear |
+
+The fork overlap sits in its lateral arm (Y +23 to +35 mm, Z from 53–61 mm up to the crossbar) and, through the pitch range, the medial region (Y −14.55 mm); the cradle overlap is the P mount plate and the cradle's lateral side (Y −14.55 to +37.22 mm). The stage moves P 35 mm off the joint axis, so the fork arm, the P plate and the cradle must be redrawn around the gear pair, and the stage's output shaft becomes the pitch axis. **This was not forced into the drawing**: the redraw is CAD work for a later pass, and its layout choices are Craig's (14.4).
+
+**Mass and CoM (ESTIMATE).** 187 g per stage (`docs/ANKLE_STAGE.md` section 2), one per ankle: **+374 g per robot** at every size, added to `final()` through `sim/sim_mass.py` `PITCH_STAGE_G` (placed at the pitch axis on the shank; Jade's call for Craig's review). Whole-robot CoM (`sim/mujoco/mass_com.json`): 4.5–5.4 mm lower and within ±0.15 mm fore-aft.
+
+**Heel-rise margin with the stage (option B):** stall over heel-rise need S 1.869, HD-S 1.639, M 1.516, HD-M 1.291, L 1.252, **HD 1.165** (A2 accepts it). The break-even stage efficiency at HD is about 0.815; the bench pass (η ≥ 0.92) gives about 1.13×.
+
+### 14.3 Final masses (sim total, `final()`, high end, kg; margin to the 27.2 kg cap)
+
+| Size | final() low–high | Margin | With the undrawn items (`docs/MASS_GAPS.md`) | Margin |
+|---|---|---|---|---|
+| S | 12.18–14.17 | 13.03 | 15.61 | 11.59 |
+| HD-S | 13.60–15.76 | 11.44 | 16.53 | 10.67 |
+| M | 13.24–15.41 | 11.79 | 16.75 | 10.45 |
+| HD-M | 15.24–17.62 | 9.58 | 18.42 | 8.78 |
+| L | 14.69–17.06 | 10.14 | 17.87 | 9.33 |
+| HD | 15.90–18.39 | 8.81 | 19.21 | 7.99 |
+
+### 14.4 Needs Craig's OK (open picks)
+
+1. **How the stage is packaged.** Redraw the fork, cradle and heel base around a stage beside P on the lateral side (the keep-out is wider than the foot; section 13.2), or stand it above the pitch axis (raises the shank plane further), or move the stage to the shank and drive the pitch through a link. Not chosen here.
+2. **The knee-yoke overlap** (14.1): shorten or reshape the yoke, or raise the knee, at S, HD-S, M, HD-M and HD. Shared with the knee job.
+
+### 14.5 Jade's calls for Craig's review
+
+- The stage mass sits at the pitch axis height on the shank in the mass model (no drawing yet).
+- The firmware ankle soft limits are hand-added constants in `firmware/include/joint_limits.h` beside the generated tables (the generator does not rewrite them).
+- The fork and cradle growth from the higher crossbar (+6 to +10 g per robot) is listed but not added to `final()`.
+
+### 14.6 For the fabricator
+
+The stage parts at all six sizes, one stage per ankle (2 per robot): pinion, output gear, 3 × 688ZZ per stage, plates, shaft, horn adapter, eccentric cups and fasteners (`bom/build_bom.py`, `docs/ANKLE_STAGE.md` section 9). Bench test B44 (stage efficiency and HD heel-lift margin) comes before building the stage into a robot.

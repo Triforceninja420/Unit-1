@@ -203,7 +203,7 @@ Rails: **12 V class** (four branches, 11.5 V), **6 V** (five branches), a 12.0 V
 | Hip roll | 2 | Dynamixel XM540-W270-T | 12 V | 10.0–14.8 V, stall 10.6 N·m / 4.4 A at 12 V, 165 g, 33.5 × 58.5 × 44 mm ([ROBOTIS XM540-W270](https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/)) | Craig-decided (conditional switch met, 2026-12-09); unchanged by the knee change |
 | Hip yaw | 2 | Dynamixel XM430-W350-T | 12 V | 10.0–14.8 V, stall 4.1 N·m / 2.3 A at 12 V, 82 g, 28.5 × 46.5 × 34 mm ([ROBOTIS XM430-W350](https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/)) | Craig-decided (best parts, 2026-12-09) |
 | Knee | 2 | Dynamixel **XH540-W150-T** | 12 V | 10.0–14.8 V, stall **7.1 N·m / 4.9 A** at 12 V (6.6 N·m at 11.1 V, 8.5 N·m at 14.8 V), **70 rpm** no load, 165 g, 33.5 × 58.5 × 44 mm (the robotis.us page says 45 mm), estimated continuous 1.42 N·m ([ROBOTIS XH540-W150](https://emanual.robotis.com/docs/en/dxl/x/xh540-w150/), [robotis.us, $620.89](https://robotis.us/products/dynamixel-xh540-w150-t)); against the XM540-W270-T: 0.67 × the stall torque, 2.3 × the speed, +0.5 A. Straighter stance and the passive spring assist kept, resized in the gait-gap proposal (`cad/knee_assist.scad`, see the DECISIONS entry) | **Craig-approved 2026-12-09 (10:17 PM PT)**; replaces the XM540-W270-T of the 9:37 PM switch |
-| Ankle pitch, ankle roll | 4 | Feetech STS3250 | 12 V | rated 6–12 V, stall 50 kg·cm / 4.2 A, 74.5 g, same envelope as the C018 (BABSCO page) | Craig-decided (conditional switch met, 2026-12-09) |
+| Ankle pitch, ankle roll | 4 | Feetech STS3250 | 12 V | rated 6–12 V, stall 50 kg·cm / 4.2 A, 74.5 g, same envelope as the C018 (BABSCO page). The two pitch servos drive through the 2.5:1 spur stage at all six sizes (Craig 2026-12-10 6:31 AM PT, A1; roll direct; 187 g per stage, ESTIMATE; reserved, not yet drawn into the joint, `docs/ANKLE_JOINT.md` section 14); dorsiflexion stop 30° with a 28° firmware soft limit (A3) | Craig-decided (conditional switch met, 2026-12-09); stage and 30° stop Craig-decided 2026-12-10 6:31 AM PT |
 | Shoulder pitch, roll | 4 | Dynamixel MX-64AT | 12 V | as hip | Craig-approved (t327u) |
 | Shoulder yaw | 2 | Dynamixel XM430-W350-T | 12 V | as hip yaw; needs two arm branches (10.5 A per arm) | Craig-decided (9:39–9:40 PM, 2026-12-09) |
 | Elbow | 2 | Feetech STS3215 | 6 V | rated 4 kg·cm at 6 V vs 1.8 kg·cm (2.2×) | Craig-approved (t327u) |
@@ -306,12 +306,12 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 
 | Size | Low | High | Headroom to 27.2 kg (60 lb) at the high end | Published before this change |
 | :--- | :--- | :--- | :--- | :--- |
-| S | 11.80 | 13.80 | +13.40 | 8.55 to 10.21 |
-| M | 12.87 | 15.04 | +12.16 | 9.53 to 11.44 |
-| L | 14.32 | 16.68 | +10.52 | 10.75 to 12.94 |
-| HD | 15.52 | 18.02 | +9.18 | 11.78 to 14.19 |
-| HD-S | 13.23 | 15.38 | +11.82 | new size, never published |
-| HD-M | 14.87 | 17.25 | +9.95 | new size, never published |
+| S | 12.18 | 14.17 | +13.03 | 8.55 to 10.21 |
+| M | 13.24 | 15.41 | +11.79 | 9.53 to 11.44 |
+| L | 14.69 | 17.06 | +10.14 | 10.75 to 12.94 |
+| HD | 15.90 | 18.39 | +8.81 | 11.78 to 14.19 |
+| HD-S | 13.60 | 15.76 | +11.44 | new size, never published |
+| HD-M | 15.24 | 17.62 | +9.58 | new size, never published |
 
 **From the published figure to the final one (low to high, kg)**
 
@@ -330,7 +330,7 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | 10. Grown rear pod (Craig 12:36 AM PT S and M packs in the pod, 12:37 AM PT full 6S reserve bank): bank +180 g (0.60 kg 10S string vs 0.42 kg 7S placeholder); pod shell growth by surface area (GUESS) S +9-28, HD-S +6-21, M +14-37, HD-M/L/HD +5-17 g | 11.10 to 13.13 | 12.13 to 14.36 | 13.56 to 16.04 | 14.59 to 17.29 | 12.33 to 14.58 | 13.95 to 16.49 |
 | 10a. Lengthened forearms, both arms (Craig 2:53 AM PT 2026-12-10, docs/ARM_WRIST.md): forearm link S +36.25, HD-S +36.50, M +27.25, HD-M +27.50, L +18.25, HD +23.00 mm; printed bar, skin and sheaths over the added length, from bom/arm_wrist.py mass_extra_g (ESTIMATE) | 11.18 to 13.21 | 12.20 to 14.44 | 13.62 to 16.10 | 14.70 to 17.40 | 12.47 to 14.72 | 14.07 to 16.61 |
 | 11. AK45-10 knee block net of the XH540 it replaces, springs and CAN (GUESS), from sim/sim_mass.py knee_net_g (Jade's call for Craig's review, 12:59 AM PT) | 11.63 to 13.70 | 12.68 to 14.97 | 14.11 to 16.65 | 15.27 to 18.03 | 13.00 to 15.30 | 14.63 to 17.22 |
-| 12. Drawn ankle joints net of the replaced feet share of the undrawn-structure guess, from sim/sim_mass.py ankle_net_g (Jade's call for Craig's review, 12:59 AM PT) = final | 11.80 to 13.80 | 12.87 to 15.04 | 14.32 to 16.68 | 15.52 to 18.02 | 13.23 to 15.38 | 14.87 to 17.25 |
+| 12. Drawn ankle joints net of the replaced feet share of the undrawn-structure guess (Jade's call for Craig's review, 12:59 AM PT) plus the 2.5:1 stage on both ankle pitch servos, 2 x 187 g (Craig 6:31 AM PT 2026-12-10, ankle pick A1; ESTIMATE), from sim/sim_mass.py ankle_net_g = final | 12.18 to 14.17 | 13.24 to 15.41 | 14.69 to 17.06 | 15.90 to 18.39 | 13.60 to 15.76 | 15.24 to 17.62 |
 
 **Electrical hardware, bottom-up (g, same at every size): 2200 to 2610**
 
