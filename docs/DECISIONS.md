@@ -711,3 +711,31 @@ Bench check of the stock STS3250 at the ankle:
 ### Open items
 - **HD-S pack:** this study used the 600 g 4S2P estimate. Craig's 11:43 PM PT 6S1P (about 450 g at 75 g per cell) would make HD-S about 150 g lighter, roughly 1 %. That is too small to change any verdict, so it was not rerun.
 - **Knees:** the knees are still modelled as XH540, as briefed. The AK45-10 knees are not in the sim yet.
+
+## 2026-12-09, 11:45 PM PT — Craig approved fixing the remaining open flags: log of the four items
+
+### Jade's calls for Craig's review
+- **Harness copper (item 1).** The premise (budget counts one conductor, 818 g) was already fixed earlier tonight: `bom/mass_budget.py` counts 1,726 / 1,985 / 2,244 g bare copper (S / M / L and HD; 1,726 g × s) and 2,313 / 2,660 / 3,007 g with the 1.34 insulation guess. The stale 818 g statements in `docs/BENCH_PROCEDURES.md` (B9), `docs/BUILDERS_GUIDE.md` and `docs/POLISH_NOTES.md` item 17 were corrected, and four tests were added (`test/test_mass.py`). No totals changed; the 27.2 kg cap headroom is unchanged. Wire gauges were not resized.
+- **Knee thermal (item 2).** `docs/KNEE_THERMAL.md` and `bom/knee_thermal.py` (a fit of CubeMars's own Temperature Rise Curves; skin factor k 1.0–2.0 and in-skin air 30/40/50 °C are labeled assumptions; the 80 °C throttle is a placeholder, CubeMars publishes no limit). Shared with the firmware job by documenting only.
+- **Human reference (item 3).** `docs/GAIT_GAP_PROPOSAL.md` section 2.1.1: stride 1.096 ± 0.096 s and stance 0.696 ± 0.068 s (63.4 ± 1.7 %) at 1.0–1.5 m/s from the public Rehazenter dataset; deep-squat flexion 157 ± 6° heels up and 153.7 ± 10.4° heels down (Hemmerich 2006); swing-end knee extension speed −372 ± 53 °/s computed, about −391 °/s calibrated (derived estimate, not a published number). `bom/human_gait_reference.py` reproduces it.
+
+### Needs Craig's OK (conservative option kept; nothing changed)
+| # | Question | Conservative option kept |
+| :--- | :--- | :--- |
+| 1 | Does the 41 °C skin cap apply over the knees? The knee housing under the skin is estimated at 74–79 °C steady in a two-leg hold; skin conductivity is unsourced, so the outside temperature cannot be estimated and the cap is not shown to be met (`docs/KNEE_THERMAL.md` section 5) | Cap listed as unverified; skin-surface thermocouple added to bench K1 |
+| 2 | Knee ROM stop is 135°, the published deep squat is 154–157° (19–22° more) | Keep 135°; flagged (`docs/GAIT_GAP_PROPOSAL.md` sections 2.1.1 and 4.2) |
+| 3 | Raise the swing-end knee speed bar from the toe-off floor (292.7 °/s human) to the calibrated peak extension speed (about 391 °/s human; 770 / 742 / 718 / 695 / 675 / 675 °/s at S / HD-S / M / HD-M / L / HD)? The AK45-10 at 21 V is about 94–105 % of that bar (parent's estimate) | Bar not changed |
+
+### Remaining design flags found by the scan (not procurement; owner in brackets)
+- AK45-10 position range, Kp and Kd, the 0x29 temperature source and mode, position units and 1:1 coupling, the torque constant (SW 1.1286 against PP 0.127), the kill-switch, BMS-trip and power-loss GPIOs: `docs/SYSTEMS_SPEC.md` section 16 (firmware and power jobs).
+- The firmware rest-window threshold (85 °C winding) is reached by the no-spring two-leg hold even at skin factor 1.0 (`docs/KNEE_THERMAL.md` section 4) (firmware thermal job, JAD-51).
+- 6S for the AK45-10 knees lowers branch currents, but the wire gauges were not resized (power job, JAD-49).
+- The sim still models the knees as XH540 and `docs/SIM_RESULTS.md` is the old baseline (sim job).
+- Human knee torque per kg, hand joint lag and grip and pinch force reference values: TBD, not sourced here (`docs/GAIT_GAP_PROPOSAL.md` section 2.1, `docs/HANDS.md`).
+- Seated-crouch contact at the 135° stop (padding), skin thermal conductivity, PCM-vent positions and skin-magnet pull against skin tear: TBD or bench (`docs/GAIT_GAP_PROPOSAL.md` section 14.2, `docs/SYSTEMS_SPEC.md` sections 2 and 3).
+- Ankle stage: production gear and pinion hardened and custom (catalogue FLAG in `docs/ANKLE_STAGE.md`), backlash set choice, the ankle joint interface (the ankle is not drawn), the servo output bearing radial limit (bench A5).
+- The AK60-6 and 6S tables in `docs/GAIT_GAP_PROPOSAL.md` section 12 are a closed option; their TBD items are left as history.
+
+### For the fabricator (not Craig's items)
+- Bench test K1 for the AK45-10 knee in a real skin sample (housing, in-skin air and outside skin thermocouples), driver over-temperature thresholds read with the CubeMars upper computer, NTC location in the motor.
+- No part, order or drawing is involved in the human reference or the mass fixes.
