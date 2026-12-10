@@ -106,7 +106,7 @@
      7.2,
      1.27
     ],
-    "relief_keep_mm": 0.505912672292514,
+    "relief_keep_mm": 1.0270345902448774,
     "bare_no_relief": 97.75,
     "skin_no_relief": 92.25,
     "relief_for_120": {
@@ -118,11 +118,15 @@
      "conflicts": [
       [
        "pack",
-       21.16
+       15.41
       ],
       [
        "TinyBMS",
        19.66
+      ],
+      [
+       "converter decks",
+       18.32
       ]
      ]
     }

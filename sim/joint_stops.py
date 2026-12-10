@@ -200,13 +200,16 @@ HIP_RELIEF = {"S": (30.0, 1.0, 0.58), "HD-S": (10.0, 4.32, 0.76), "M": (20.0, 7.
               "L": (35.0, 10.46, 7.32), "HD": (0.0, 0.0, 0.0)}        # HD: no relief that fits the contents gains anything
 # What 120 deg of hip flexion would need (smallest cut area; --design), for the design question to Craig. 3:27 AM PT: at S and M the pack is in the rear pod,
 # so it is no longer a conflict (S 8.99 mm, M 7.85 mm before); the relief cuts are unchanged.
+# Conflict lists re-derived with bay_contents() synced to cad/pelvis_bay.scad at 87ce509 (HD-S 6S1P pack and its flat stack on the pack,
+# HD-M on-end column, L / HD decks beside the pack); the 120 deg relief cuts themselves are unchanged. Part of the change predates the sync:
+# the unmodified code already gave pack 15.41 / 11.01 / 16.88 at HD-M / L / HD (--design), from the 6S2P Nexus on end (48 deep) drawn in cd12899.
 HIP_RELIEF_120 = {
     "S": dict(relief=[55.0, 24.57, 35.09], conflicts=[["TinyBMS", 17.79], ["converter decks", 19.02]]),
-    "HD-S": dict(relief=[45.0, 39.36, 39.36], conflicts=[["TinyBMS", 23.47], ["converter decks", 22.67]]),
+    "HD-S": dict(relief=[45.0, 39.36, 39.36], conflicts=[["pack", 16.78], ["TinyBMS", 23.47]]),
     "M": dict(relief=[35.0, 32.68, 22.88], conflicts=[["TinyBMS", 14.01], ["converter decks", 11.86]]),
-    "HD-M": dict(relief=[30.0, 50.89, 29.38], conflicts=[["pack", 21.16], ["TinyBMS", 19.66]]),
-    "L": dict(relief=[35.0, 41.19, 28.84], conflicts=[["pack", 17.6], ["TinyBMS", 15.88]]),
-    "HD": dict(relief=[30.0, 56.46, 32.6], conflicts=[["pack", 22.63], ["TinyBMS", 21.13]])}
+    "HD-M": dict(relief=[30.0, 50.89, 29.38], conflicts=[["pack", 15.41], ["TinyBMS", 19.66], ["converter decks", 18.32]]),
+    "L": dict(relief=[35.0, 41.19, 28.84], conflicts=[["pack", 11.01], ["TinyBMS", 15.88], ["converter decks", 10.72]]),
+    "HD": dict(relief=[30.0, 56.46, 32.6], conflicts=[["pack", 16.88], ["TinyBMS", 21.13], ["converter decks", 16.63]])}
 # Craig 2026-12-10 decision 3: the neck-tilt axis is raised above its old place (25 mm over the shoulder line) by the smallest
 # rise (0.5 mm steps) that gives the 45 deg AAOS flexion and extension against the higher of the shoulder line and the bay
 # top (design_neck, computed in layout() so it follows the bay height in cad/pelvis_bay.scad). The head keeps its size, so the
@@ -339,15 +342,19 @@ def yoke_pts(g):
 def bay_contents(g):
     """Content boxes of cad/pelvis_bay.scad that sit in a thigh's strip, projected on the hip-pitch plane as
     (name, x_front_face, z_bottom) in hip-plane coordinates. Jade's call: the bay's +Y end faces forward (the file gives no
-    front; +Y is the end with the larger converter gap). HD-S and HD-M are not drawn there: every content box is taken
-    to span the strip (conservative), and the HD-S 6S1P pack box is TBD (not drawn)."""
+    front; +Y is the end with the larger converter gap). Synced to the CAD on main at 87ce509 (Craig's 4:19 AM PT calls): all six
+    sizes are drawn there. Packs: S and M none (6S1P in the rear pod; the Rapid footprint only keeps the decks where they were),
+    HD-S the 6S1P build (hds_pack, 67.65 x 46.1 x 73.15), HD-M, L and HD the Nexus 6S2P on end (72 x 48 x 139). Converter decks:
+    S, M, L and HD two decks side by side beside the pack on the floor (deck_gap_x 2; 1.344 at L and HD, the TinyBMS slot widening);
+    HD-M all 12 converters in one 12.1 mm column, 3 along Y (22.9 each) x 4 levels, 2 mm off the rear wall, on the floor;
+    HD-S a 2 x 2 x 3 stack (33 across x 22.9 deep each) on top of the pack, centred on it."""
     size, s, wall = g["size"], g["s"], g["bay_wall"]
     W, D = g["hip_w"], 70.0 * s
     PB = scad_params("pelvis_bay.scad")
     drawn = size in pelvis_bay_rows()
-    rapid = size in ("S", "M", "HD-S")
-    pk = PB["rapid"] if size in ("S", "M") else (PB["nexus"] if size in ("L", "HD", "HD-M") else None)
-    pack_in_bay = size not in ("S", "M")           # 6S1P pack in the rear pod at S and M (Craig 12:36 AM PT); pk then only keeps the decks where they were
+    pack = {"HD-S": PB["hds_pack"]}.get(size, PB["nexus"] if size in ("L", "HD", "HD-M") else None)
+    ref = pack if pack is not None else PB["rapid"]   # what the decks sit beside (S, M: the empty Rapid footprint)
+    deck_gap_x = 1.344 if size in ("L", "HD") else 2.0   # cad/pelvis_bay.scad deck_gap_x (ternary, not read by scad_params)
     tdk, tiny = PB["tdk"], PB["tiny"]
     strip = g["bone_w"] / 2 + g["skin"]              # strip inner edge, from the side wall's inner face
     def in_strip(x0, x1):                            # x in pelvis_bay.scad frame (-W/2 .. W/2)
@@ -358,15 +365,18 @@ def bay_contents(g):
         # bosses, not drawn), so a content that starts at 5 mm is taken down to the inner floor
         if in_strip(x0, x1):
             out.append((name, g["bay_x"] - wall - (D / 2 - y1), g["hip_drop"] + wall + (0.0 if z0 <= 5.0 else z0)))
-    if pk is not None and pack_in_bay:
-        add("pack", -W / 2 + 1, -W / 2 + 1 + pk[0], pk[1] / 2, 5.0)
+    if pack is not None:
+        add("pack", -W / 2 + 1, -W / 2 + 1 + pack[0], pack[1] / 2, 5.0)
     add("TinyBMS", W / 2 - 1 - tiny[0], W / 2 - 1, tiny[1] / 2, 5.0)
-    y1 = -D / 2 + 2 + 2 * tdk[1] + PB["gap"]
-    if rapid:
-        x0 = -W / 2 + 1 + (pk[0] if pk is not None else 0.0) + 2
-        add("converter decks", x0, x0 + 2 * tdk[0] + 2, y1, 5.0)
+    if size == "HD-M":
+        x0 = -W / 2 + 1 + ref[0] + 2
+        add("converter decks", x0, x0 + 12.1, -D / 2 + 2 + 3 * 22.9 + 2 * PB["gap"], 5.0)
+    elif size == "HD-S":
+        sx0 = -W / 2 + 1 + (pack[0] - (2 * 33.0 + PB["gap"])) / 2
+        add("converter decks", sx0, sx0 + 2 * 33.0 + PB["gap"], (2 * 22.9 + PB["gap"]) / 2, 5.0 + pack[2] + 2)
     else:
-        add("converter decks", -W / 2 + 2, -W / 2 + 2 + 6 * (tdk[0] + 2), y1, 5.0 + pk[2] + 2)
+        x0 = -W / 2 + 1 + ref[0] + 2
+        add("converter decks", x0, x0 + 2 * tdk[0] + deck_gap_x, -D / 2 + 2 + 2 * tdk[1] + PB["gap"], 5.0)
     return out
 
 
