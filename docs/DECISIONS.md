@@ -952,3 +952,16 @@ Logged under Craig's name. `docs/SIZE_LADDER_PROPOSAL.md` is now status **adopte
 ## 2026-12-10 — Stage-2 spring release (B29) gated on a supported posture (AK45-10 knee firmware)
 
 Craig: the B29 second-spring release is allowed only in supported postures. Applied in firmware: `KneeAk45::updateStage2()` releases the stage-2 gate only on a request from the sit / kneel behaviour with `supported_posture` true, the knees not lowering, no latched fault and both knees at 98°; losing support re-arms it. While ARMED, commanded flexion is limited to 100° outside the lowering; the lowering still ends at 135° with the keeper latched. `main.cpp` has no supported-posture input yet (all false), so the gate stays ARMED. Details and TBDs: `docs/SYSTEMS_SPEC.md` 16.7a; bench: B29 supported-posture gate steps (m)–(q).
+
+## AK45-10 knee springs: Craig's answers on the three needs-OK items (2026-12-10, about 12:30 AM PT)
+
+Closes the three "Needs Craig's OK" items of the entry "AK45-10 knee block applied, items 2 and 3":
+
+1. **S stage 1 = 1.25 N·m** (the full study value; was Jade's 0.45 N·m). Craig accepts 0.938 of the raised swing bar at 22.2 V;
+   the one-leg stance margin is 1.49× the 2.5 N·m rating (was 1.01×).
+2. **HD-S stage 1 = 0.85 N·m**, kept; it meets the bar (1.001 at 22.2 V).
+3. **The B29 second-spring release is allowed only in supported postures.**
+
+Applied stage 1: 1.25 / 0.85 / 1.25 / 1.25 / 1.25 / 1.25 N·m (S / HD-S / M / HD-M / L / HD). S drum radius unchanged at
+11.000 mm (0.5 × bar depth; the torque is set by the spring preload); S has no stage 2, so no S second-spring number changes.
+Details: `docs/AK45_KNEE_BLOCK.md` sections 3 and 6.
