@@ -948,3 +948,7 @@ Logged under Craig's name. `docs/SIZE_LADDER_PROPOSAL.md` is now status **adopte
 | # | Decision | Where |
 |---|---|---|
 | 1 | **Repo name and title stay "Unit-1"; no rename.** Settled; closes the open repo-title item. | This entry; no other files changed |
+
+## 2026-12-10 — Stage-2 spring release (B29) gated on a supported posture (AK45-10 knee firmware)
+
+Craig: the B29 second-spring release is allowed only in supported postures. Applied in firmware: `KneeAk45::updateStage2()` releases the stage-2 gate only on a request from the sit / kneel behaviour with `supported_posture` true, the knees not lowering, no latched fault and both knees at 98°; losing support re-arms it. While ARMED, commanded flexion is limited to 100° outside the lowering; the lowering still ends at 135° with the keeper latched. `main.cpp` has no supported-posture input yet (all false), so the gate stays ARMED. Details and TBDs: `docs/SYSTEMS_SPEC.md` 16.7a; bench: B29 supported-posture gate steps (m)–(q).
