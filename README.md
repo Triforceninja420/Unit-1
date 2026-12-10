@@ -2,6 +2,8 @@
 
 Modular high-torque humanoid endoskeleton meant to sit inside a flexible elastomer / TPE skin (rubber doll / Terminator-style) without pinching or stalling actuators.
 
+**V1 is the bare frame.** Exposed-frame endoskeleton look (T-800-style brief; style reference only, original geometry, no film-accurate replica). The removable elastomer skin is a later add-on, not V1.
+
 **Scale lock:** 450–600 mm class. See `SCALE.md`.  
 **Firmware lock:** open-loop stand + IMU PD trim. Not a walk.  
 **Not DittoBot.** Voxel latch numbers stay in the other repo.
@@ -14,16 +16,19 @@ Modular high-torque humanoid endoskeleton meant to sit inside a flexible elastom
 | :--- | :--- | :--- |
 | Height | 450–600 mm | 1/3 to 1/4 scale. CAD / firmware use 110 mm links |
 | Bare skeleton mass | ~1.2–1.8 kg | No elastomer skin |
-| Lower body | 12+ DoF (6 per leg + articulated toes) | Base IDs 1–12; toes add additional micro-servos |
-| Hands | Articulated fingers (thumb + 4 fingers per hand) | Individual joint pivots, not solid mitts |
+| Lower body | 22 DoF = 12 legs (6 × 2) + 10 toes (5 × 2) | Leg IDs 1–12. 5 toes per foot (big toe + 4), one pivot each |
+| Hands | 30 DoF = 2 × (4 fingers × 3 + thumb × 3) | Fingers MCP/PIP/DIP, thumb CMC/MCP/IP. One actuator per joint, tendon drive from forearm |
+| Frame DoF | **52** (53 with V1.1 head yaw) | Was 12 counted. Arithmetic, servo, wiring and power budget in `docs/SCALE.md` |
 | Joints | Serial bus digital servos | STS/SCS-style 1 Mbps, register 0x2A writes |
 | Skin clearance | Fillets, enclosed pivots, radiused edges | Prevents tear / friction lock on bare frame |
-| Power | 3.3 V logic / 7.4–12 V servo | Fused servo rail, common ground |
+| Power | 3.3 V logic / 7.4–12 V servo | Fused servo rail, common ground. Micro extremity servos need a separate 6.0 V rail (see `docs/SCALE.md`) |
 | Brain | ESP32-S3, 100 Hz loop | Enable pin defaults OFF |
 
 Stand firmware solves sagittal IK, then adds pitch trim on ankle/hip and roll trim on ankle/hip roll (right side sign-flipped).
 
 Articulated toes and fingers are required for full extremity motion and natural skinning. All joints must clear full range bare (no skin) without binding.
+
+**Bare-frame clearance (locked):** every joint reaches its full range on the bare frame with zero skin: no binding, no segment clash, no tendon or wire pinch, and at least 0.5 mm between adjacent parts through the sweep. Details in `docs/SCALE.md`.
 
 ## Bench bar (V0.8+)
 

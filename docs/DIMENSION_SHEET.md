@@ -1,6 +1,6 @@
 Unit‑1 Companion Module Dimension Sheet
 Created: 2026‑09‑20 08:42:50 UTC
-Last Revised: 2026‑09‑20 09:05:00 UTC
+Last Revised: 2026‑12‑10 UTC (extremity articulation lock, section 4a)
 Owner: Craig Ralls
 Purpose: Engineering dimension, coordinate alignment, and mechanical interface specification sheet for Unit‑1 chassis + companion module fit-check.
 1. Coordinate Reference Frame & Assembly Envelope
@@ -40,6 +40,18 @@ All physical coordinates conform to standard ISO 8855 / robotics conventions:
 | Chassis | Ankle Pitch/Roll (2×) | Brushless QDD | 10 N·m | 30 N·m | 0x016, 0x017 |
 | Companion | Shoulder Pitch | Brushless QDD | 15 N·m | 40 N·m | 0x018 |
 | Companion | Shoulder Roll / Artic. | Harmonic Drive | 12 N·m | 35 N·m | 0x019 |
+4a. Extremity Articulation (locked 2026-12-09)
+Applies to the frame layout in both envelopes. Actuator sizing below is for the active 450–600 mm frame (`SCALE.md`); for this 160–168 cm sheet the extremity actuator class is TBD.
+| Subsystem | Joints | Count | DoF | Actuation | Bus / ID (proposed) |
+|---|---|---|---|---|---|
+| Foot (each) | Toe pivot, big toe + 4 | 5 | 5 | Option A direct micro servo per toe, or option B shin-mounted servo + tendon (Craig to pick) | Serial bus IDs 13–17 (L), 18–22 (R) |
+| Hand (each), fingers 2–5 | MCP, PIP, DIP | 4 × 3 | 12 | One servo per joint, tendon drive from forearm | Serial bus IDs 23–37 (L, incl. thumb), 38–52 (R, incl. thumb) |
+| Hand (each), thumb | CMC, MCP, IP | 1 × 3 | 3 | One servo per joint, tendon drive from forearm | (in hand ranges above) |
+| Total extremities | | | 40 | 2 × 5 + 2 × (12 + 3) | |
+ * Frame DoF at active scale: 12 legs + 40 extremities = 52 (53 with head yaw). The section 4 CAN allocations above are unchanged and do not cover extremities.
+ * Extremity servo class (active scale, estimate): micro serial-bus servo, e.g. Feetech SCS0009 (23.2 × 12.1 × 25.25 mm, 1.0 A stall @ 6 V) or Feetech STS3032 (23.2 × 12.1 × 28.5 mm body, 1.2 A stall @ 6 V); datasheet links and the full budget are in `SCALE.md`. Separate fused 6.0 V rail.
+ * Bare-frame clearance: every joint reaches full range with zero skin, no binding, no segment clash, ≥ 0.5 mm gap between adjacent parts through the sweep (Formlabs minimum-clearance recommendation, cited in `SCALE.md`).
+ * Skin: removable elastomer, later add-on, not V1. No skin mass is included anywhere on this sheet.
 5. Balance & Dynamic Equilibrium Reference
  * Planar ZMP Coordinates (LIPM Approximation): TBD — populate from the LIPM constants in UBHP-1 section 10 once the mass model is locked.
  * Multi-Body Projection: TBD — run the multi-body sim in Step-3 before quoting overturning moments.

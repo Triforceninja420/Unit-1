@@ -13,13 +13,15 @@ Date: 2026-09-15 (updated 2026-12-09)
 - E-stop cuts servo enable. Hardware, not an app button
 - Protocol-droid *style*. Your plates. Not a licensed costume
 - Articulated toes and fingers required on the bare frame for full range and rubber-doll / Terminator-style skinning
+- Extremity lock (2026-12-09): 5 toes per foot (big toe + 4), one pivot and one actuator each; thumb + 4 fingers per hand, fingers MCP/PIP/DIP, thumb CMC/MCP/IP, one actuator per joint. Frame DoF 12 → 52. Budget in `SCALE.md`
+- V1 aesthetic: bare exposed-frame endoskeleton (T-800-style brief). Style reference only, original geometry. Removable elastomer skin is a later add-on, not V1
 
 This is the project anyone builds if they want a C-3PO-like droid in the shop that can also take a flexible skin.
 
 ## 2. Version ladder
 
 **V0.8 Frame — the robot (now)**
-Rigid biped. Hobby servos. Open-loop gait. Articulated toes and fingers locked. See `FRAME.md`.
+Rigid biped. Hobby servos. Open-loop gait. Articulated toes and fingers locked (52 frame DoF). See `FRAME.md` and `SCALE.md`.
 
 **V0.9 Voice (optional)**
 Pico or small SBC + speaker + local TTS. Polite translator prompt in `CONSTITUTION.md`.
@@ -29,7 +31,7 @@ No heaters required. No cloud required.
 PETG / foam / vac-form covers, gold or whatever. Budget < 2 kg. Still the same gait.
 
 **V1.1 Hands + head yaw + full extremities**
-Articulated fingers (not solid mitts) and toes. One head servo. Still open-loop. All joints must move smoothly bare.
+Articulated fingers (not solid mitts) and toes. One head servo (53 DoF). Still open-loop. All joints must move smoothly bare.
 
 **V2.0**
 Not this repo. Not closed-loop parkour. Not DittoBot programmable matter.
@@ -41,13 +43,16 @@ Not this repo. Not closed-loop parkour. Not DittoBot programmable matter.
 | Height | 160–168 cm (coupon) / 450–600 mm (active) |
 | Bare mass | 8–14 kg (coupon); ~1.2–1.8 kg (active scale) |
 | Walk | Open-loop hobby-servo gait on Frame / light plates only |
-| Extremities | Articulated toes (per foot) + articulated fingers (per hand) required |
+| Extremities | 5 toes per foot + thumb and 4 fingers per hand (MCP/PIP/DIP; thumb CMC/MCP/IP), one actuator per joint |
+| Frame DoF (active scale) | 52 = 12 legs + 10 toes + 30 fingers; 53 with head yaw. Arithmetic in `SCALE.md` |
+| Bare-frame clearance | Every joint clears full range with zero skin: no binding, no segment clash, ≥ 0.5 mm gap through the sweep |
 | Heavy soft shell walk | Forbidden |
 | Human interrupt | 35 N on clamp/pinch; E-stop on enable |
 | Bus | Fused servo rail + GFCI on wall chargers |
 | Brain default | Local MCU. Cloud optional and off |
 | Likeness | Style homage only. No official marks |
-| Skin target | Flexible elastomer / TPE (rubber doll / Terminator-style) over bare frame |
+| Skin target | Flexible elastomer / TPE (rubber doll / Terminator-style) over bare frame. Removable, later add-on, not V1 |
+| V1 aesthetic | Bare exposed-frame endoskeleton (T-800-style brief); style reference only |
 
 ## 4. Optional stacks (not the kit)
 

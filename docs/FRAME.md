@@ -9,6 +9,8 @@ Keep this file as the adult-height coupon spec. Do not copy 8–14 kg or 160 cm 
 Rigid biped. Hobby servos. Open-loop gait. Wobbly C-3PO demo.
 The shell hangs on later. The shell is not this coupon.
 Articulated toes and fingers are required for full extremity motion and rubber-doll / Terminator-style skinning.
+Extremity layout is the same as the active scale (`SCALE.md`): 5 toes per foot, thumb + 4 fingers per hand with MCP/PIP/DIP (thumb CMC/MCP/IP), one actuator per joint. That adds 40 DoF on this coupon too. Actuator class at 160 cm is **TBD**: the micro servos cited in `SCALE.md` are sized for the 450–600 mm frame, not this envelope.
+Aesthetic: bare exposed-frame endoskeleton (T-800-style brief; style reference only). The removable elastomer skin is later and is not this coupon.
 
 ## Locked envelope (coupon, not firmware)
 
@@ -17,7 +19,8 @@ Articulated toes and fingers are required for full extremity motion and rubber-d
 | Form | Rigid biped, adult proportions, 160–168 cm |
 | Structure | Aluminum tube / plate, or printed joint blocks on metal spars |
 | Actuation | Hobby digital servos. Position control. Open-loop gait |
-| Extremities | Articulated toes and fingers required (bare frame must clear full range) |
+| Extremities | 5 toes per foot; thumb + 4 fingers per hand (MCP/PIP/DIP, thumb CMC/MCP/IP). Bare frame must clear full range |
+| Bare-frame clearance | Every joint clears full range with zero skin. No binding, no segment clash, ≥ 0.5 mm gap through the sweep |
 | Quality bar | Ten consecutive steps on a flat floor. Wobble allowed |
 | Balance | No force-torque ankles. No ZMP stack on this coupon |
 | Bare mass | 8–14 kg including servos + pack. Flag if >16 kg |
