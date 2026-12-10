@@ -124,6 +124,35 @@ gives 12-13 mm/s at M high and HD. Push recovery (0.1 s push at the pelvis, mid 
 S / M (the grip shifts the CoP forward), none at L / HD; sideways no change except S (4.1 -> 3.8 N·s). Push numbers
 are a 7-step bisection (about 3 N resolution): ESTIMATE.
 
+### Ankle study (step 3, `ankle_study.py`; 2026-12-09 ~11:50 PM PT)
+
+`python sim/mujoco/ankle_study.py` → `ankle_study.json` / `.md`. It covers all six sizes, including the size-ladder rows
+HD-S and HD-M (`size_ladder.py`: in-memory rows, sim only, until the proposal is adopted). Two ankle models are compared:
+- **stock STS3250** (`build_model.py --ankle stock`);
+- **STS3250 + the 2.5:1 stage of `docs/ANKLE_STAGE.md`** (`--ankle geared`).
+
+Both include the STS3250 rotor inertia reflected through its 1/345 gearbox (ESTIMATE, 0.0119 kg·m²) and its 0.5°
+backlash. The geared model adds the stage: efficiency 0.95, 3.6e-5 kg·m², 0.30° gear play that the servo encoder
+does not see, and 2 × 187 g per leg on the shin. Both have the same output stiffness and damping.
+
+The cases are:
+- 30 s stand;
+- one-leg stance with a 10 s hold;
+- a slow weight shift;
+- forward, backward and side push limits by bisection;
+- toes on and off;
+- a sensitivity run (η 0.92, 0.41°);
+- a low-D push check.
+
+Results are in `ankle_study.md`. With the stock STS3250 there are no falls in any case at any size. Standing and the
+one-leg hold stay under its rated torque. Side pushes reach stall from M up, and forward pushes from HD-M up. Weight-shift roll RMS is
+1.2–1.5 × rated at HD-S, HD-M, L and HD. Toe offload is +5–10 % on continuous pitch: with Bowden toes reacting on the
+foot, the toes extend support rather than unload the ankle.
+
+The 2.5:1 stage is out of scope (parent, 11:46 PM PT), so the robot keeps the stock STS3250; the geared rows are kept
+as data. One-leg plans lower the pelvis as the CoM moves sideways (`gait.py` accepts a `pel_z` array) so that the
+unloaded knee is not driven straight.
+
 ## Firmware finding to bench-check (not changed here)
 
 `firmware/src/main.cpp` `solveLegIK` sets `ankle = -(hip + knee)`. In its own frame hip is forward-positive and knee

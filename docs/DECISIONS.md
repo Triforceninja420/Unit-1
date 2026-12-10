@@ -663,3 +663,51 @@ Craig approved the CubeMars AK45-10 knees, which need a 6S battery, pending a st
 **Jade's calls for Craig's review:** cells upright in a 3 × 2 grid (67.65 mm across the bay), using the 4S2P's +3 mm build allowances and 75 g per cell with materials; HD-S and HD-M take the load cases of the heavier neighbouring size.
 
 **For the fabricator:** the 6-cell holder, the nickel strip or busbar for 60 A, the 6S balance leads to the TinyBMS, the XT150 lead, cell matching and a capacity check, the temperature sensors, the mount, weighing the pack; the cells (6 × Molicel P50B, $59.94 at the 11:21 PM PT price; the store's page got a 403 at 11:41 PM PT, so stock and price need rechecking).
+
+## Sim gap fixes, step 3: ankle sizing at every size (2026-12-09, ~11:30 PM–midnight PT; no BOM or firmware change)
+
+`sim/mujoco/ankle_study.py` produces `sim/mujoco/ankle_study.md`, and `sim/mujoco/standing_check.md` now includes HD-S and HD-M. All numbers are sim ESTIMATES.
+
+**Verdict:** keep the **stock STS3250 at every size**. The 2.5 : 1 stage is out of scope (parent's relay, 11:46 PM PT: it failed Craig's condition).
+- **Falls:** none with stock in any case or size.
+- **Quiet stand:** pitch RMS is 0.49–0.75 × rated.
+- **One-leg hold:** pitch RMS is ≤ 0.6 × rated.
+- **Pushes:** side pushes reach stall from M up, and forward pushes from HD-M up, but the robot survives. The stage would add 0.1–0.4 N·s of forward push (within about 2 × the bisection noise).
+- **Weight-shift roll:** RMS is 1.23 × rated (HD-S) and 1.44–1.48 × (HD-M, L, HD). This is a duty-cycle thermal risk, so it is a step 5 item. The one-leg hold roll is only 0.7–0.8 N·m, which points to a double-support position fight rather than a real need.
+- **Craig's 1.5 × margin rule** (RMS ≤ 1.05 N·m) is **not met with stock**:
+  - standing pitch at HD-M, L and HD is 1.13–1.25 N·m;
+  - weight-shift roll is above it at every size (1.12 N·m at S).
+- **Speed check of the stage, for the record:** it passed. The stage gives 3.14 rad/s against a peak demand of ≤ 1.22 rad/s (≤ 1.33 rad/s with low D), and at that speed it has 7.1–8.6 N·m available against a peak demand of ≤ 8.2 N·m.
+
+### Jade's calls for Craig's review
+- **Ankle model realism.** I added two things to the stock model:
+  - The STS3250 rotor inertia through its 1/345 gearbox. J_rotor 1e-7 kg·m² is an ESTIMATE (unpublished), giving 0.0119 kg·m² at the output.
+  - Its 0.5° backlash, modelled as a dead band on the position error.
+
+  The geared model used the stage numbers from docs/ANKLE_STAGE.md. Its 0.30° gear play is invisible to the servo encoder. Both models have the same output stiffness and damping, so the comparison is about the actuator only.
+- **Toe threshold:** absolute at 1.04 N·m, no longer relative to the ankle cap. As a relative value it would have delayed the toes 2.5 × with a stronger ankle. Toes relax on a foot carrying < 5 % of the weight.
+- **One-leg plan:** the pelvis lowers as the CoM moves sideways (k = 1.5). Without this the unloaded leg is driven straight, the IK goes singular, and the ankle reference steps at lift-off.
+- **HD-S and HD-M:**
+  - standing D gains, roll / ankle pitch: (7, 2) and (8, 2). HD-S is marginal: no single set keeps every mass case and seed under the 4.54 mm/s bar (sweep in scratch/hds_tune*.txt; (7, 1) gave 5.7–6.3 at high mass, (7, 2) gives 4.0–5.0);
+  - the HD-M torso electronics lump is lowered so the CoM drops 1.4 mm (electronics in the pelvis);
+  - the HD-S 4S2P pack is taken as 600 g (ESTIMATE, per the size-ladder doc).
+- **Toe statics:** the Bowden toes react on the foot, so for a given CoP they cannot lower the ankle torque. They only move the support edge forward past the MTP line. The measured offload of +5–10 % continuous pitch comes from better CoP control, not from load sharing.
+
+### For step 5 (gait)
+- **Swing-foot touch-down transients:** 0.8–2.3 N·m on the swing ankle, plus stance roll peaks of 2.5–3.7 N·m at touch-down. Needs force-aware landing.
+- **Weight-shift roll RMS:** reduce it in double support by blending the CoM-to-foot load distribution instead of position-fighting through both ankles.
+
+### Needs Craig's OK
+| # | Question | Recommendation |
+| :--- | :--- | :--- |
+| 1 | The 1.5 × ankle margin rule is not met with the stock STS3250 (standing pitch at HD-M, L and HD; weight-shift roll at HD-S and up). Accept stock against its rated torque (1.0 ×) rather than 0.67 ×, revisiting it after the step 5 weight-shift fix? | Yes. Nothing falls, and the worst sustained case looks like a controller artefact |
+| 2 | Real toe offload would need the toe tendons to react on the shank, not the foot (a design change) | Not now. Keep the Bowden-on-foot toes. Revisit only if the bench shows the ankle running hot |
+
+### For the fabricator (not Craig's items)
+Bench check of the stock STS3250 at the ankle:
+- temperature rise over 13 s weight-shift cycles at about 2.3 N·m RMS (HD-size load);
+- backlash measured at the output against the 0.5° datasheet value.
+
+### Open items
+- **HD-S pack:** this study used the 600 g 4S2P estimate. Craig's 11:43 PM PT 6S1P (about 450 g at 75 g per cell) would make HD-S about 150 g lighter, roughly 1 %. That is too small to change any verdict, so it was not rerun.
+- **Knees:** the knees are still modelled as XH540, as briefed. The AK45-10 knees are not in the sim yet.
