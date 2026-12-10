@@ -50,6 +50,26 @@ def make(size, mass_case="mid", xml_dir=None, kv=None, spring=True):
     return r
 
 
+def dial_check(size, p, mass_case="mid", xml_dir=None, lengths=(0.06, 0.075, 0.08, 0.10, 0.12, 0.13),
+               switches=((0.06, 0.13, 3), (0.06, 0.075, 3)), n=10):
+    """Step-length dial (dcm_walk.StepLengthDial) at fixed lengths and one mid-walk change each: (L0, L1, at step)."""
+    sd = p["step_dial"]
+    dial = DW.StepLengthDial(sd["points"], rate=sd["rate_m_per_step"])
+    out = {}
+    for L0, L1, k0 in [(L, L, 0) for L in lengths] + list(switches):
+        r = make(size, mass_case, xml_dir, dial.fixed().get("kv"))
+        DW.set_knee_spring(r, sd["knee_spring_nm"])
+        cmd = (lambda a, b, k: (lambda i: a if i < k else b))(L0, L1, k0)
+        ts = dial.fixed().get("tstart", 0.6)
+        W, log, fell = DW.walk_dial(r, dial, n, cmd, t_start=ts, seed=SEED, damping=False)
+        w = walk_metrics(W, log, fell, ts)
+        st, _ = dial.steps(r, n, cmd)
+        w["planned_speed_m_s"] = float(np.mean([s["dxy"][0] / (s["t_ss"] + s["t_ds"]) for s in st[1:-1]]))
+        w["step_lengths_m"] = [s["dxy"][0] for s in st]
+        out[f"{L0:.3f}" if k0 == 0 else f"{L0:.3f}->{L1:.3f}@step{k0}"] = w
+    return out
+
+
 def load_params(size, path=PARAMS_JSON):
     allp = json.load(open(path))
     return allp["sizes"][size]
@@ -69,7 +89,7 @@ def _load(r, log):
     return out
 
 
-# stand mode (quiet standing, arm swing, forward reach): no admittance offset, stock servo D, no hip-rate damping,
+# stand mode (quiet standing, arm swing; the reach uses the walking set): no admittance offset, stock servo D, no hip-rate damping,
 # no posture feedback; tuned at S on the 30 s CoP velocity (work grid, 48 settings; Jade's call)
 STAND_CTRL = dict(k_adm=0.0, kv={}, hip_d=0.0, posture=[0.0, 0.0])
 
@@ -78,7 +98,7 @@ def ctrl_for(p, move):
     """Controller settings for a movement: the size's walking set, then the stand-mode set for the standing
     movements, then the movement's own (tuned) set."""
     c = dict(p["walk"]["ctrl"])
-    if move in ("stand", "reach"):
+    if move == "stand":
         c.update(STAND_CTRL)
     c.update(p.get(move, {}).get("ctrl", {}))
     for k in ("Ls", "every", "t0", "t1", "n"):
@@ -113,7 +133,21 @@ def turn_steps(r, n, total_deg, t_ss, t_ds):
     return st
 
 
+def lost_support(r, log, frac=0.3, ticks=10):
+    """True when the feet carry under frac of the weight for ticks control ticks in a row (0.1 s): the body is resting
+    on its knees, shins or pod, which harness.fallen() (height and tilt only) does not catch."""
+    ff = np.asarray(log["ff"]).sum(axis=1)
+    low = ff < frac * float(r.m.body_subtreemass[1]) * 9.81
+    run = 0
+    for x in low:
+        run = run + 1 if x else 0
+        if run >= ticks:
+            return True
+    return False
+
+
 def walk_metrics(W, log, fell, t_start):
+    fell = bool(fell) or lost_support(W.r, log)
     t = np.asarray(log["t"]) - log["t"][0]
     com = np.asarray(log["com"])
     lands = [e[0] for e in W.events if e[2] == "land"]
@@ -160,14 +194,25 @@ def turn_in_place(size, p, mass_case="mid", xml_dir=None):
 def forward_reach(size, p, mass_case="mid", xml_dir=None, leans=np.arange(0.0, 45.0, 2.5)):
     """Leans below 45 deg only: harness.Robot.fallen counts a pelvis tilt over 45 deg as a fall (same test as
     basic_tier.py). Arms: 90 deg flexion, then + the lean so they stay horizontal (functional-reach posture).
-    The CoM is moved forward by com_off (x size scale) toward the toes while the trunk leans."""
+    The CoM is moved forward by com_off (x size scale; 0, 0.01 and 0.02 m tried, the best kept) toward the toes while
+    the trunk leans."""
     best = dict(reach_m=0.0, lean_deg=0.0)
     rp = p.get("reach", {})
+    cos = rp.get("com_off", [0.0, 0.01, 0.02])
+    for co_m in (cos if isinstance(cos, list) else [cos]):
+        b = _reach_one(size, p, mass_case, xml_dir, leans, rp, co_m)
+        if b["reach_m"] > best["reach_m"]:
+            best = b
+    return best
+
+
+def _reach_one(size, p, mass_case, xml_dir, leans, rp, co_m):
+    best = dict(reach_m=0.0, lean_deg=0.0)
     for lean in leans:
         c = ctrl_for(p, "reach")
         r = make(size, mass_case, xml_dir, c.get("kv"))
         c["trunk_pitch"] = (lambda t, L=math.radians(lean): L * DW.min_jerk((t - 1.0) / 1.0))
-        co = rp.get("com_off", 0.0) * r.meta["s"]
+        co = co_m * r.meta["s"]
         c["com_off"] = (lambda t, co=co: co * DW.min_jerk((t - 1.0) / 1.0))
         W = DW.Walker(r, c, seed=SEED)
         W.settle()
@@ -273,6 +318,25 @@ ANKLES = dict(stock=("stock", 1.0), geared_eta100=("geared", 1.0), geared_eta95=
 ANKLE_ADDED_KG = dict(stock=0.0, geared=0.748)     # +374 g per ankle, two ankles (docs/ANKLE_JOINT.md section 13)
 
 
+# 2.5:1 stage envelope (docs/ANKLE_JOINT.md 13.2): medial overhang past the foot edge and the foot width, mm
+STAGE_MEDIAL_MM = {"S": 23.0, "HD-S": 21.2, "M": 19.4, "HD-M": 17.6, "L": 15.8, "HD": 15.8}
+FOOT_WIDTH_MM = {"S": 61.2, "HD-S": 63.0, "M": 64.8, "HD-M": 66.6, "L": 68.4, "HD": 68.4}
+# foot-centre half spacing of the standing model, mm (stage_gap(size, compute=True) re-measures it with MuJoCo)
+FOOT_HALF_SPACING_MM = {"S": 42.9, "HD-S": 46.1, "M": 49.3, "HD-M": 52.5, "L": 55.8, "HD": 55.8}
+
+
+def stage_gap(size, compute=False, xml=None):
+    """Clearance between the two feet's stage envelopes at the standing stance, mm (negative = overlap)."""
+    half = FOOT_HALF_SPACING_MM[size]
+    if compute:
+        from harness import Robot
+        r = Robot(size, "mid", xml=xml) if xml else Robot(size, "mid")
+        r.reset_stand()
+        _, _, feet, _ = r.stand_kinematics()
+        half = 500.0 * (feet["L"][0][1] - feet["R"][0][1])
+    return 2.0 * (half - FOOT_WIDTH_MM[size] / 2.0) - 2.0 * STAGE_MEDIAL_MM[size]
+
+
 def utilisation(raw, ankle_key):
     """Worst load / limit over slow walk and turn (lower is better): ankle peak / stall, ankle RMS / RMS bar,
     knee peak / 7 N.m, knee RMS / 2.5 N.m."""
@@ -287,6 +351,12 @@ def utilisation(raw, ankle_key):
                       knee_rms=ld["rms_nm"]["knee"] / LIMITS["knee_rated_nm"])
     worst = max(v for d in out.values() for v in d.values())
     return out, worst
+
+
+def _walk_margin(rec):
+    """Slow-walk speed / bar when the slow walk fails (None when it passes)."""
+    v = rec["verdicts"]["slow_walk"]
+    return None if v["pass"] else v["value"] / v["bar"]
 
 
 def collect(run_dir, out_path):
@@ -310,13 +380,20 @@ def collect(run_dir, out_path):
         r = res["results"][size]
         if "stock" in r and "geared_eta100" in r:
             st, g = r["stock"], r["geared_eta100"]
-            if st["n_pass"] != g["n_pass"]:
+            gap = stage_gap(size)
+            if gap < 0.0:
+                a, rule = "stock", "stage envelopes overlap at the stance width (%.1f mm)" % gap
+            elif st["n_pass"] != g["n_pass"]:
                 a, rule = ("stock" if st["n_pass"] > g["n_pass"] else "geared"), "more Basic moves"
+            elif _walk_margin(st) is not None and abs(_walk_margin(st) - _walk_margin(g)) > 0.05:
+                # both fail the slow walk: the margin that matters is how close each gets to the speed bar (a walk that
+                # falls has no meaningful load margin)
+                a, rule = ("stock" if _walk_margin(st) > _walk_margin(g) else "geared"), "margins (slow-walk speed)"
             elif abs(st["worst_utilisation"] - g["worst_utilisation"]) > 0.05:
                 a, rule = ("stock" if st["worst_utilisation"] < g["worst_utilisation"] else "geared"), "margins"
             else:
                 a, rule = "stock", "lighter"
-            res["pick"][size] = dict(ankle=a, rule=rule, key="stock" if a == "stock" else "geared_eta100",
+            res["pick"][size] = dict(ankle=a, rule=rule, key="stock" if a == "stock" else "geared_eta100", stage_gap_mm=gap,
                                      n_pass=dict(stock=st["n_pass"], geared=g["n_pass"]),
                                      worst_utilisation=dict(stock=st["worst_utilisation"], geared=g["worst_utilisation"]))
     json.dump(res, open(out_path, "w"), indent=1, default=float)
@@ -337,11 +414,21 @@ def main():
     ap.add_argument("--only", default=None)
     ap.add_argument("--out", default=None)
     ap.add_argument("--collect", default=None, help="directory of per-run JSONs -> walking_controller_results.json")
+    ap.add_argument("--dial", action="store_true", help="step-length dial check (sizes with a step_dial entry)")
     a = ap.parse_args()
     if a.collect:
         collect(a.collect, a.out or os.path.join(HERE, "walking_controller_results.json"))
         return
     p = json.load(open(a.params))["sizes"][a.size]
+    if a.ankle.startswith("geared") and "geared" in p:      # settings re-tuned on the geared model, where found
+        p = dict(p, **p["geared"])
+    if a.dial:
+        res = dict(size=a.size, ankle="stock", knee_spring_nm=p["step_dial"]["knee_spring_nm"],
+                   rate_m_per_step=p["step_dial"]["rate_m_per_step"], results=dial_check(a.size, p, a.mass_case, a.xml_dir))
+        for k, v in res["results"].items():
+            print(k, "fell" if v["fell"] else "holds", round(v["mean_speed_m_s"], 3), flush=True)
+        json.dump(res, open(a.out or os.path.join(HERE, f"step_dial_{a.size}.json"), "w"), indent=1, default=float)
+        return
     res = dict(size=a.size, mass_case=a.mass_case, ankle=a.ankle, xml_dir=a.xml_dir, params=p)
     for name, fn in MOVES:
         if a.only and name not in a.only.split(","):

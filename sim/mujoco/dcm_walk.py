@@ -630,3 +630,89 @@ class Walker:
                 spring = m.jnt_stiffness[jid] * (q2[i] - m.qpos_spring[m.jnt_qposadr[jid]])
             tff[i] = (1 - w_) * tff[i] + w_ * (res[r.vadr[i]] + spring)
         return tff
+
+
+# ---------------------------------------------------------------------------- step-length dial
+def set_knee_spring(r, t_stance_nm, t_model_nm=None):
+    """Scale the knee assist spring (a joint stiffness about springref) so it gives t_stance_nm at the model's
+    standing knee angle. t_model_nm: the model's stance torque (measured here when None)."""
+    m = r.m
+    for s in "LR":
+        j = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, f"{s}_knee")
+        if m.jnt_stiffness[j] <= 0:
+            continue
+        if t_model_nm is None:
+            a = m.jnt_qposadr[j]
+            t_model = m.jnt_stiffness[j] * (r.q_stand[r.idx[f"{s}_knee"]] - m.qpos_spring[a])
+        else:
+            t_model = t_model_nm
+        m.jnt_stiffness[j] *= t_stance_nm / t_model
+
+
+# gains that may change from step to step (read every tick from Walker.P); everything else is fixed per walk
+DIAL_KEYS = ("k_adm", "adm_tau", "adm_lim", "step_gain", "freeze", "lift", "land_ph", "posture", "roll",
+             "hip_d", "k_xi", "swing_world", "press", "e_max")
+
+
+class StepLengthDial:
+    """Continuous step length L (m) between tuned points: points = [dict(L, t_ss, t_ds, ctrl), ...] sorted by L.
+    at(L) gives the timing and the DIAL_KEYS gains linearly interpolated between the two neighbouring points
+    (clamped at the ends); the fixed settings (kv, knee_nom, knee_min, fb, step_fb, swing_id, z_ramp) come from
+    the first point. rate: largest change in L per step (m/step)."""
+
+    def __init__(self, points, rate=0.02):
+        self.pts = sorted(points, key=lambda p: p["L"])
+        self.rate = rate
+        self.L_min, self.L_max = self.pts[0]["L"], self.pts[-1]["L"]
+
+    def fixed(self):
+        return {k: v for k, v in self.pts[0]["ctrl"].items() if k not in DIAL_KEYS}
+
+    def at(self, L):
+        L = min(max(L, self.L_min), self.L_max)
+        for a, b in zip(self.pts, self.pts[1:] + self.pts[-1:]):
+            if L <= b["L"]:
+                break
+        u = 0.0 if b["L"] == a["L"] else (L - a["L"]) / (b["L"] - a["L"])
+
+        def mix(x, y):
+            if isinstance(x, (list, tuple)):
+                return [mix(i, j) for i, j in zip(x, y)]
+            if isinstance(x, (int, float)) and isinstance(y, (int, float)) and not isinstance(x, bool):
+                return (1 - u) * x + u * y
+            return x if u < 0.5 else y
+        g = {k: mix(a["ctrl"].get(k, DEFAULT[k]), b["ctrl"].get(k, DEFAULT[k])) for k in DIAL_KEYS}
+        return dict(L=L, t_ss=mix(a["t_ss"], b["t_ss"]), t_ds=mix(a["t_ds"], b["t_ds"]), gains=g)
+
+    def steps(self, r, n, L_cmd, hw=None):
+        """Footsteps for n steps; L_cmd(k) is the operator's dial at step k (sampled when the step is planned).
+        The dial is rate-limited to self.rate per step. Returns (steps, per-step gains)."""
+        _, _, feet, _ = r.stand_kinematics()
+        hw = hw or abs(feet["L"][0][1] - feet["R"][0][1])
+        st, gains, side, L = [], [], "L", None
+        for k in range(n):
+            want = min(max(L_cmd(k), self.L_min), self.L_max)
+            L = want if L is None else L + max(-self.rate, min(self.rate, want - L))
+            s = self.at(L)
+            dx = 0.0 if k == n - 1 else s["L"]
+            st.append(dict(side=side, dxy=(dx, hw if side == "L" else -hw), yaw=0.0, t_ss=s["t_ss"], t_ds=s["t_ds"]))
+            gains.append(s["gains"])
+            side = "R" if side == "L" else "L"
+        return st, gains
+
+
+def walk_dial(r, dial, n, L_cmd, t_start=0.4, seed=0, damping=True):
+    """Walk n steps with the step-length dial; the gains switch at each step boundary. Returns (walker, log, fell).
+    damping=False when r already has the dial's leg damping (set_leg_damping must be applied once per robot)."""
+    W = Walker(r, dict(dial.fixed(), **dial.at(L_cmd(0))["gains"]), seed=seed)
+    if damping:
+        set_leg_damping(r, W.P.get("kv", {}))
+    W.settle()
+    st, gains = dial.steps(r, n, L_cmd)
+    ends = np.cumsum([s["t_ss"] + s["t_ds"] for s in st]) + t_start
+
+    def tick(t):
+        k = min(int(np.searchsorted(ends, t)), len(st) - 1)
+        W.P.update(gains[k])
+    log, fell = W.run(st, t_start=t_start, on_tick=tick)
+    return W, log, fell
