@@ -1583,3 +1583,32 @@ On main in `b663099`. **No stop was moved; the direct drive is still the default
 **Needs Craig's OK:** nothing new.
 
 **For the fabricator (not Craig's items):** nothing new.
+
+## 2026-12-10, about 2:40 AM PT — Toe tendon spring on the thigh, S included; heel base ruled out (Jade; Craig's decisions 1:46 AM and 2:01 AM PT)
+
+Study: `docs/TOE_TENDON_REDESIGN.md` section 12 (thigh mount) and section 9 item 1; numbers `sim/toe_thigh_mount.py`; MuJoCo rows `sim/toe_tendon_results.json` (`THIGH_*`); parts `cad/toe_tendon_spring.scad`. All numbers are ESTIMATES; CAD numbers are measured from the rendered CAD at d336a20.
+
+**Craig's decisions:**
+- 1:46 AM PT: if the 81 mm spring does not fit the heel base at every size, move the spring home to the thigh; the line crosses the knee on the knee axis. This **replaces the 1:27 AM PT heel-base pick** (option (iii)).
+- 1:55 AM PT: the knee flexion limit stays 135° (hard stop 140°); the line does not restrict it.
+- 2:01 AM PT: **S gets a toe spring on the thigh too**, sized for S, with a rate that scales with S's mass and geometry. Generic spring specs only (rate, free length, OD, wire); the part pick is the fabricator's.
+
+**Heel base ruled out (Jade's call, needs Craig's OK):** the pocket needs 111.0 mm × Ø10.8 (81 mm spring plus the 30 mm tensioner), against a heel-base fore-aft of 44.60 / 44.60 / 48.18 / 47.80 / 54.77 / 50.87 mm at S / HD-S / M / HD-M / L / HD, short by 66.40 / 66.40 / 62.82 / 63.20 / 56.23 / 60.13 mm. A line routed inside the heel base reacts on the foot with a **moment arm of 0.0 mm**, so the ankle RMS stays at the base 0.90 / 1.06 / 1.08 / 1.32 / 1.38 / 1.49 N·m (above the 1.05 bar from HD-S to HD). The heel-base edits were discarded, never pushed.
+
+**Layout (Jade's calls for Craig's review):**
+- Spring on the **medial** face of the thigh, axis on the medial plane 4.0 mm outboard of the knee yoke's medial face; line straight down that plane to an **eyelet post on the knee axis** on cheek A's medial face; then in free space down the medial side of the shank to the medial ankle idler (unchanged; r_a 12.0 mm). Outside the knee: no hollow tube, no change to the knee tube or its wiring. The lateral alternative would cross 77–96 mm sideways below the knee.
+- **Rate per size:** the largest in 0.1 N/mm steps, capped at 3, that leaves 4.6 N at the 50° plantar stop: **2.5 N/mm at S** (3 N/mm slackened the S line at 48.4°, inside the stop; 2.5 gives 61.4° and 5.96 N left), 3.0 at the others.
+- **Springs that fit the stack** (hip end to cheek A's swept circle, less 5 mm at the hip, 4 mm anchor, 4 mm at the knee): stack 68.5 / 76.0 / 83.5 / 90.7 / 98.5 / 97.1 mm; Ø1.4 mm wire, mean coil Ø 11.0 / 8.5 / 7.75 / 7.5 / 7.0 / 7.25 mm, 11.4 / 20.7 / 27.3 / 30.1 / 37.0 / 33.3 active coils, OD 12.4 / 9.9 / 9.15 / 8.9 / 8.4 / 8.65 mm, longest 66.4 / 73.8 / 81.2 / 87.3 / 95.6 / 92.4 mm (spare 2.1–4.8 mm), 34–39 % of UTS at 67–90 N. The 81 mm shank example does not fit at HD-S, M or HD-M.
+- **Preload adjuster** moved into the free span of the line: a Ø4 × 30 mm turnbuckle or line clamp (TBD), 1.15 mm from the yoke face at S and 2.0 mm from the fork arm; the 30 mm tensioner block no longer exists (superseded in the CAD file). The drawn shank has no room: the yoke already runs 14.9 / 15.9 / 1.8 / 3.8 mm past the ankle's interface plane at S / HD-S / M / HD-M.
+- **Ankle pitch continuous RMS** (MuJoCo, same models): before 0.90 / 1.06 / 1.08 / 1.32 / 1.38 / 1.49 → **0.53 / 0.66 / 0.69 / 0.86 / 0.90 / 0.98 N·m**, all under 1.05; still under it at ±2 mm of eyelet offset (HD 1.00 at +2 mm). Nothing falls. Slack points 61.4 / 59.1 / 57.4 / 70.2 / 68.1 / 75.2°.
+- **Knee effect:** the line through the axis gives no knee torque and no length change; with an eyelet offset r_k (expected −0.5…+1.5 mm, bound ±2 mm) the knee torque is T × r_k = 0.041–0.054 N·m per mm (±2 mm: 0.08–0.11 N·m, extending when in front), the line lengthens r_k × knee angle (+4.9 mm and +12–15 N at +2 mm, 140°; it never goes slack), AK45 sustained RMS changes by 4–5 % (lower in front, higher behind), the firmware thermal model's one-leg winding rise (about 41.7 K) by 2.3–3.2 K. The shank line stays at least 4.7 mm from the thigh spring over 0–140° and first touches it at 155–165°.
+- Mass +21–26 g per leg (+43–52 g per robot), CoM −0.5 to −0.6 mm, +1.1–2.1 % shank-plus-foot inertia about the knee. Bench tests TT8 (eyelet friction) and TT9 (knee sweep) added.
+
+**Needs Craig's OK (conservative option taken: built as drawn, flagged):**
+1. **S legs 4.0 mm apart at the thigh spring** at the S hip width (85.8 mm; the knee blocks alone leave 25.4 mm, the ankle idlers 12.7 mm); the other sizes keep 12.3 / 19.9 / 25.7 / 33.3 / 32.3 mm. The S thighs have no abduction room. The alternative (a lateral spring at S with a 77 mm sideways crossing below the knee) is not drawn.
+2. **Preload adjuster as a bought turnbuckle or line clamp** instead of the 30 mm printed tensioner block.
+3. **Eyelet friction is not in the sim.** At μ 0.2 (ESTIMATE) the line loses or gains about 10.6–11.7 % of its tension at the stance knee; the margin before the 1.05 bar is 106 / 72 / 68 / 30 / 25 / 10 % of the spring moment, so HD has the least. Bench TT8 first; if friction is over 8 %, a pulley at the HD eyelet (3 mm radius, 0.16 N·m extending knee torque).
+
+**For other jobs:** knee job: a boss and M3 stud on cheek A's medial face on the axis, a femur medial-face anchor face for 2 × M3, and the hip-end clearance (the hip block's end is not drawn; 5 mm assumed). Pelvis job: the S thigh-spring gap. Mass job: `bom/mass_gaps.py` still reads the shank-layout mass (49.0 g per robot) and `tools/print_manifest.py` still lists the tensioner and slider. BOM row text still names the tensioner; the tendon line price stays TBD.
+
+**For the fabricator (not Craig's items):** the generic spring specs (rate, free length, OD, wire) and the hook stress and fatigue check; the adjuster part; the line's minimum bend radius over a 1.0 mm bell mouth; the 2.0 mm bore in the rear roll stub (ankle job); crimp sleeves.
