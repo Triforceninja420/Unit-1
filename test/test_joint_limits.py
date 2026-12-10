@@ -75,8 +75,14 @@ def test_mirroring_and_coupled_ranges(lib):
     assert rng(lib, 2, "SHOULDER_PITCH", RIGHT, 1) == rng(lib, 2, "SHOULDER_PITCH", LEFT, 1) == (-180.0, 60.0)   # pitch does not mirror
     assert rng(lib, 0, "WRIST_DEV", RIGHT, 0) == (-20.0, 30.0)                   # deviation mirrors
     assert rng(lib, 5, "NECK_TILT", LEFT, 1) == (-38.5, 38.5)                    # HD is the tightest neck
+    assert rng(lib, 0, "COUNT", LEFT, 1) == (0.0, 0.0)                           # out-of-range joint index: empty range, never a read past the table
+    o = (C.c_float * 2)()
+    lib.l_range(9, LJ["LJ_ELBOW"], LEFT, 1, o)
+    assert (o[0], o[1]) == (0.0, 0.0)                                            # out-of-range size index
     for s in range(6):                                                           # coupled never widens a range
         for name in LJ:
+            if name == "LJ_COUNT":                                                   # the enum's size sentinel, not a joint
+                continue
             n = name[3:]
             a, b = rng(lib, s, n, LEFT, 0), rng(lib, s, n, LEFT, 1)
             assert b[0] >= a[0] and b[1] <= a[1]

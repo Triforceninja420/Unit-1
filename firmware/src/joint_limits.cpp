@@ -4,6 +4,7 @@
 namespace JointLimits {
 
 Range softRange(SizeIdx size, LimJoint j, ServoMap::Side side, bool coupled) {
+    if ((unsigned)j >= LJ_COUNT || (unsigned)size >= SIZE_COUNT) { const Range none = {0.0f, 0.0f}; return none; }   // bad index: no motion allowed
     Range r = {SOFT_DEG[j][size][0], SOFT_DEG[j][size][1]};
     if (coupled) {
         // Left-side convention first: hip roll adduction is negative, shoulder roll abduction is positive.
