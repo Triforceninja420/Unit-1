@@ -305,12 +305,12 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 
 | Size | Low | High | Headroom to 27.2 kg (60 lb) at the high end | Published before this change |
 | :--- | :--- | :--- | :--- | :--- |
-| S | 11.72 | 13.72 | +13.48 | 8.55 to 10.21 |
-| M | 12.80 | 14.96 | +12.24 | 9.53 to 11.44 |
-| L | 14.26 | 16.62 | +10.58 | 10.75 to 12.94 |
-| HD | 15.41 | 17.91 | +9.29 | 11.78 to 14.19 |
-| HD-S | 13.09 | 15.25 | +11.95 | new size, never published |
-| HD-M | 14.75 | 17.12 | +10.08 | new size, never published |
+| S | 11.80 | 13.80 | +13.40 | 8.55 to 10.21 |
+| M | 12.87 | 15.04 | +12.16 | 9.53 to 11.44 |
+| L | 14.32 | 16.68 | +10.52 | 10.75 to 12.94 |
+| HD | 15.52 | 18.02 | +9.18 | 11.78 to 14.19 |
+| HD-S | 13.23 | 15.38 | +11.82 | new size, never published |
+| HD-M | 14.87 | 17.25 | +9.95 | new size, never published |
 
 **From the published figure to the final one (low to high, kg)**
 
@@ -327,8 +327,9 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | 8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates | 10.82 to 12.79 | 11.82 to 14.00 | 13.21 to 15.61 | 14.24 to 16.86 | 12.16 to 14.34 | 13.60 to 16.07 |
 | 9. 6S power system (AK45-10 knees; docs/POWER_6S.md): packs S and HD-S 6S1P 450 g, M 6S1P 450 g (needs Craig's OK), L, HD and HD-M Nexus 6S2P 900 g; knee feeds 10 AWG and two 15 A fuses (knee actuator mass not included: knee job) | 10.91 to 12.94 | 11.93 to 14.17 | 13.37 to 15.85 | 14.40 to 17.09 | 12.15 to 14.40 | 13.76 to 16.29 |
 | 10. Grown rear pod (Craig 12:36 AM PT S and M packs in the pod, 12:37 AM PT full 6S reserve bank): bank +180 g (0.60 kg 10S string vs 0.42 kg 7S placeholder); pod shell growth by surface area (GUESS) S +9-28, HD-S +6-21, M +14-37, HD-M/L/HD +5-17 g | 11.10 to 13.13 | 12.13 to 14.36 | 13.56 to 16.04 | 14.59 to 17.29 | 12.33 to 14.58 | 13.95 to 16.49 |
-| 11. AK45-10 knee block net of the XH540 it replaces, springs and CAN (GUESS), from sim/sim_mass.py knee_net_g (Jade's call for Craig's review, 12:59 AM PT) | 11.55 to 13.63 | 12.61 to 14.89 | 14.06 to 16.59 | 15.16 to 17.91 | 12.87 to 15.16 | 14.50 to 17.10 |
-| 12. Drawn ankle joints net of the replaced feet share of the undrawn-structure guess, from sim/sim_mass.py ankle_net_g (Jade's call for Craig's review, 12:59 AM PT) = final | 11.72 to 13.72 | 12.80 to 14.96 | 14.26 to 16.62 | 15.41 to 17.91 | 13.09 to 15.25 | 14.75 to 17.12 |
+| 10a. Lengthened forearms, both arms (Craig 2:53 AM PT 2026-12-10, docs/ARM_WRIST.md): forearm link S +36.25, HD-S +36.50, M +27.25, HD-M +27.50, L +18.25, HD +23.00 mm; printed bar, skin and sheaths over the added length, from bom/arm_wrist.py mass_extra_g (ESTIMATE) | 11.18 to 13.21 | 12.20 to 14.44 | 13.62 to 16.10 | 14.70 to 17.40 | 12.47 to 14.72 | 14.07 to 16.61 |
+| 11. AK45-10 knee block net of the XH540 it replaces, springs and CAN (GUESS), from sim/sim_mass.py knee_net_g (Jade's call for Craig's review, 12:59 AM PT) | 11.63 to 13.70 | 12.68 to 14.97 | 14.11 to 16.65 | 15.27 to 18.03 | 13.00 to 15.30 | 14.63 to 17.22 |
+| 12. Drawn ankle joints net of the replaced feet share of the undrawn-structure guess, from sim/sim_mass.py ankle_net_g (Jade's call for Craig's review, 12:59 AM PT) = final | 11.80 to 13.80 | 12.87 to 15.04 | 14.32 to 16.68 | 15.52 to 18.02 | 13.23 to 15.38 | 14.87 to 17.25 |
 
 **Electrical hardware, bottom-up (g, same at every size): 2200 to 2610**
 
@@ -445,7 +446,7 @@ Pelvis footprint = hip width 0.191 H × depth 70 s (as `sim/variants.py`); heigh
 | HD-S | 92.3 × 75.2 | flat, 46 mm high | on edge, 13.6 spare | flat, 56 mm high | on end, 93 mm high | 2,532 / 486 mm | 641 / 123 mm | 139.1 |
 | HD-M | 105.0 × 85.8 | flat, 71 mm high | on edge, 1.0 spare | flat, 56 mm high | flat, 39 mm high | 2,779 / 411 mm | 888 / 131 mm | 158.4 |
 
-TinyBMS standing on edge in the free slot beside the pack (layout of `cad/pelvis_bay.scad`; board 95 mm tall × 65 mm deep × 9 mm thick, cooling plate not included: with it the board is 12.4 mm thick and does not fit the S or HD-M slot, TBD). HD-S and HD-M are the unapproved size-ladder proposal (`docs/SIZE_LADDER_PROPOSAL.md`), checked here only for the slot:
+TinyBMS standing on edge in the free slot beside the pack (layout of `cad/pelvis_bay.scad`; board 95 mm tall × 65 mm deep × 9 mm thick, cooling plate not included: with it the board is 12.4 mm thick and does not fit the S or HD-M slot, TBD). HD-S and HD-M are the size-ladder sizes HD-S and HD-M (adopted by Craig 2026-12-09 11:58 PM PT, `docs/SIZE_LADDER_PROPOSAL.md`), checked here only for the slot (4S record; the 6S slot is below):
 
 | Size | Bay height (mm) | Free slot width (mm) | Spare after the 9 mm board (mm) | Board height + 5 mm floor | Fits |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -469,12 +470,12 @@ Torso fill (gross box 0.288 H × 0.259 H × 70 s). "Model" is `sim/variants.py` 
 
 If the M bay is instead carved out of the 0.288 H trunk (no extra height), the core-set bay (98.6 × 80.5 × 142 mm = 1,127 cm³) leaves 472 cm³ of torso for 1,158–1,208 cm³ of model contents: 245–256 % full. Either way the selected contactor and fuse blocks do not fit the body (needs-OK 1a, closed by Craig 11:56 PM PT: the contactor, fuse distribution and backup bank go to the rear electronics pod, `docs/POWER_DIST_FIT_OPTIONS.md`; the TinyBMS fits the slot).
 
-CoM at M (ESTIMATE of position; numbers for the sim job, `sim/mujoco/` not edited). `sim/mujoco/build_model.py` lumps the pack and the electrical hardware at 0.5 × torso height = 74.3 mm above the hip plane. Moving a mass m to a bay centroid at half the bay height lowers the whole-robot CoM by m × Δz ÷ total mass (M total 12.13–14.36 kg):
+CoM at M (ESTIMATE of position; numbers for the sim job, `sim/mujoco/` not edited). `sim/mujoco/build_model.py` lumps the pack and the electrical hardware at 0.5 × torso height = 74.3 mm above the hip plane. Moving a mass m to a bay centroid at half the bay height lowers the whole-robot CoM by m × Δz ÷ total mass (M total 12.20–14.44 kg):
 
 | Case | Mass moved (g) | Bay height (mm) | Centroid above hip plane (mm) | Δz of the moved mass (mm) | Whole-robot CoM drop (mm, low / high total) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Core set in the bay (what fits) | 1,239 | 142 | 71.0 | 3.3 | 0.3 / 0.3 |
-| Whole electrical set, if it fitted a 72 mm bay (it does not) | 3,100 | 72 | 36.0 | 38.3 | 9.8 / 8.3 |
+| Whole electrical set, if it fitted a 72 mm bay (it does not) | 3,100 | 72 | 36.0 | 38.3 | 9.7 / 8.2 |
 
 <!-- pelvis_packaging.py END -->
 

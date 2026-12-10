@@ -41,12 +41,12 @@
 
 | Case | x (mm) |
 | :--- | ---: |
-| Torso grown symmetric about the spine, the pod follows the torso back face 15.05 mm aft (the first torso-job convention; before the layout move) | -3.9 |
-| Pod envelope at the pelvis-bay back wall (the dock's convention); the torso deepens forward; contactor in the pod (the 2:50 AM PT pick, before the layout move) | -1.2 |
-| **Same, with the S pod's contents centroid 7.5 mm forward of the envelope centre by layout (Craig 3:27 AM PT; the sim, mass_gaps and the docs read `bom/power_dist_study.py` `POD_FWD_MM`)** | **+0.0** |
-| (d) contactor in the torso at the spine axis, pod 100.03 mm deep, torso depth 102.1 mm (before the layout move) | +2.2 |
-| Forward move of the pod's mass needed to reach 0 (mm); the CoM moves 0.158 mm per mm of the pod and its gaps | 7.5 |
-| Torso volume a rigid move of the whole envelope would take, nested into the torso rear (cm³ of the 297–347 free); not done, section E | 112 |
+| Torso grown symmetric about the spine, the pod follows the torso back face 15.05 mm aft (the first torso-job convention; before the layout move) | -5.2 |
+| Pod envelope at the pelvis-bay back wall (the dock's convention); the torso deepens forward; contactor in the pod (the 2:50 AM PT pick, before the layout move) | -1.0 |
+| **Same, with the S pod's contents centroid 7.5 mm forward of the envelope centre by layout (Craig 3:27 AM PT; the sim, mass_gaps and the docs read `bom/power_dist_study.py` `POD_FWD_MM`)** | **+0.1** |
+| (d) contactor in the torso at the spine axis, pod 100.03 mm deep, torso depth 102.1 mm (before the layout move) | +2.3 |
+| Forward move of the pod's mass needed to reach 0 (mm); the CoM moves 0.157 mm per mm of the pod and its gaps | 6.7 |
+| Torso volume a rigid move of the whole envelope would take, nested into the torso rear (cm³ of the 297–347 free); not done, section E | 101 |
 
 **C2. Why the move is a layout, not a rigid shift of the S pod (mm, S; ESTIMATES; no pod CAD)**
 
@@ -86,9 +86,9 @@
 Two conventions disagreed. The torso job (`docs/TORSO_SHELL.md` of 1:50 AM PT) grew the S torso symmetrically about the spine axis, so the pod's front face followed the torso back face 15.05 mm aft and the S CoM went to **−3.9 mm** behind the ankle axis (`docs/MASS_GAPS.md` section D). The dock (`cad/dock.scad`) assumed the pod did not move. **Jade's call (replaces the symmetric growth):** the pod mounts on the **pelvis-bay back wall** (`bay_x`, 37.0 mm behind the hip axis at S) at every size, which is the plane the dock already used, and **the torso grows forward from a fixed back face**. The torso job's CAD, doc and tests now say so. The result:
 
 - The pod does not move because of the torso. The added shell and skin move the S CoM 0.16 mm forward.
-- **The S CoM with the contactor in the pod was −1.2 mm from the ankle axis** (high mass 15.07 kg, ESTIMATE; −3.9 under the old convention) with the pod contents centred in the envelope. **Craig 3:27 AM PT approved the S balance move: it is now +0.0 mm** (section C, the bold row; +0.007 mm computed).
-- **S balance (Craig 3:27 AM PT): applied as a layout requirement, not as a rigid move.** Moving the pod's mass 7.5 mm forward reaches 0 (the CoM moves 0.158 mm per mm of the pod and its gaps, the forward move needed was 7.45 mm). A rigid 7.5 mm move of the whole pod envelope **does not fit** (section C2): the pod's front face is the pelvis-bay back wall, the converter decks sit 2 mm behind it, so the pod front would go 3.5 mm into the decks past the 2.0 mm wall; the pod face is 116.3 mm wide against a 112.3 mm torso shell interior, so a nose cannot enter the shell without 5.0 mm off its width; and the hip-extension stop clearance to the pod would fall from 16.9 to about 9.4 mm skin-on (bound, not re-derived). So **the pod envelope, the dock `POD_X` (138.0 mm) and the dock contacts do not move**, and the pod's insides are laid out so that their centroid sits 7.5 mm forward of the envelope centre (50.5 mm from the pod's front face instead of 58.0 mm of its 116.0 mm depth): the pack, the bank and the contactor in the front half, the lighter board and sensors behind. `bom/power_dist_study.py` `POD_FWD_MM` carries the 7.5 mm for the sim (`sim/sim_mass.py` `pod_geometry()`, `sim/mujoco/mass_com.json`) and `bom/mass_gaps.py`. **Needs Craig's OK** (Jade's call, the conservative reading of an infeasible rigid move; section 5). No pod CAD exists, so this is a requirement on it, to be checked when the pod is drawn.
-- Contactor in the torso (option d) gives **+2.1 mm** (before the layout move) at S with the pod 100.03 mm deep and the torso 102.1 mm.
+- **The S CoM with the contactor in the pod is −1.2 mm from the ankle axis** (high mass 15.08 kg, ESTIMATE; −3.9 under the old convention). That is 12.4 mm in front of the heel (13.6 mm behind the axis), so the stance is not at risk, but it is behind the axis, not ahead as preferred.
+- Moving the pod forward 7.5 mm would reach 0 (0.158 mm of CoM per mm of the whole pod and its gaps). That means nesting the pod's front 7.5 mm into the torso rear, 112 cm³ of the 297–347 cm³ free at S. With no pod CAD it cannot be drawn or checked, so it is **not applied**.
+- Contactor in the torso (option d) gives **+2.1 mm** at S with the pod 100.03 mm deep and the torso 102.1 mm.
 - **Dock:** `POD_X` is the pelvis-bay back wall plus the pod depth with the contactor, less the ankle's setback behind the hip axis. The old table counted from the hip axis and called it the ankle axis; in the sim stance the ankle stands 15 s behind the hip (`sim/mujoco/mass_com.json`: 15.0 mm at S). New values (ankle axis to the pod rear face, mm): **S 138.0, HD-S 112.0, M 118.3, HD-M 97.1, L 97.8, HD 98.8** (were 137.0 / 114.8 / 122.7 / 105.4 / 107.2 / 108.2). `cad/dock.scad`, `bom/dock_study.py`, `test/test_dock.py` and `docs/CHARGING_DOCK.md` carry them. The hip-extension stop clearance (skin-on S 16.9, HD-S 14.6, M 19.0, HD-M 18.0, L 21.1, HD 15.1 mm) does not change: the pod grows backward, not downward (`docs/POWER_6S.md` section 10), so the dock's clearance of 16 mm or more holds everywhere it held before (HD-S stays at 14.6 mm, the existing minimum).
 
 ## 5. Decisions
@@ -101,7 +101,7 @@ Two conventions disagreed. The torso job (`docs/TORSO_SHELL.md` of 1:50 AM PT) g
 
 **Needs Craig's OK (conservative option first):**
 1. **The torso depth.** Conservative: the torso follows the pod (S 116.0 / HD-S 87.5 / M 93.3 mm, 46 mm at S where he said about 30). If he keeps 100.1 mm at S, the pod stands 15.9 mm deeper than the torso. A third answer is the contactor in the torso (S torso 102.1 mm, CoM +2.1 mm, 69–138 g of cable, the safety device away from the pack).
-2. **The S CoM (Craig 3:27 AM PT: move the pod 7.5 mm forward).** Applied as a 7.5 mm forward shift of the pod's contents centroid by layout (S CoM +0.0 mm from the ankle axis, was −1.2), because the rigid shift collides (section 4 and C2). The conservative alternative is to leave the contents centred (−1.2 mm, 12.4 mm in front of the heel). **Needs Craig's OK** on the layout reading; the dock `POD_X` and contacts are unchanged.
+2. **The S CoM at −1.2 mm.** Conservative: accept it (12.4 mm in front of the heel). Ahead of the axis needs option (d) or a pod CAD that nests the pod 7.5 mm into the torso.
 3. HD-S SBC and fit, and the shoulder width, stay open as in `docs/TORSO_SHELL.md`.
 
 ## 6. For the fabricator
