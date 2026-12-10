@@ -352,7 +352,7 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | :--- | :--- | :--- |
 | Rear pod: custom fuse/distribution PCB, two boards, with 30 Keystone 3568 holders and studs (estimate 231 g; replaces the five Blue Sea 5028 blocks, 950 g) | 231 | 231 |
 | Rear pod: TE EV100AAANA group contactors x2 (130 g each, TE datasheet; controlled stop) | 260 | 260 |
-| Rear pod: backup bank, ~~375 cm3 envelope, one 7S string of Maxwell BCAP0350 cells 0.42 kg (GAIT_GAP_PROPOSAL 14.8); chemistry TBD~~ placeholder row kept at 0.42 kg; **the bank is one 10S string of Maxwell BCAP0350 (35 F, 27 V, 0.60 kg, 536 cm³ before mounting and balancing; `docs/POWER_6S.md` section 7, `docs/RESERVE_BANK_ELECTRONICS.md`); the +180 g to 0.60 kg is in row 10 above (grown rear pod)** (estimate) | 420 | 420 |
+| Rear pod: backup bank, 375 cm3 envelope, one 7S string of Maxwell BCAP0350 cells 0.42 kg (GAIT_GAP_PROPOSAL 14.8); chemistry TBD, must fit 375 cm3 or less (estimate) | 420 | 420 |
 | Rear pod: pod shell (estimate 150-300 g, resin/skin class; part not designed) | 150 | 300 |
 | Rear pod: controlled-stop electronics (comparator, watchdog, ideal diode, bank fuse, discharge resistors, indicator; GUESS) | 100 | 300 |
 
