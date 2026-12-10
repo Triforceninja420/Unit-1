@@ -221,7 +221,7 @@ Counts: 14 Dynamixel (6 MX-64AT, 2 XM540-W270-T hip roll, 2 XH540-W150-T knee, 4
 
 Ampacity source: the AWG tables at [rftools.io](https://rftools.io/reference/values/awg-wire-gauge/) and [Telewire Technologies](https://www.telewiretech.com/blogs/technical-resources/a-guide-to-awg-american-wire-gauge-for-custom-cable-wire-harness-assemblies), using the conservative **bundled power-transmission column** (2 AWG 130 A, 4 AWG 60 A, 6 AWG 37 A, 8 AWG 24 A, 10 AWG 15 A, 12 AWG 9.3 A).
 
-**Architecture.** Battery → hardware kill switch / contactor (section 8) → 125 A main fuse (100 A in the previous baseline) → bus bar; the battery, contactor, main fuse and bus bar are co-located so the 2 AWG main feed is about 0.3 m (Craig-approved, 2026-12-09) → one **input fuse** → one **converter** → (12 V servo branches only: overvoltage cut-off) → one **output fuse** → the loads of that branch. Each converter feeds exactly one branch, so nothing is paralleled. Fuse blocks: five Blue Sea 5028 with cover, no negative bus (30 A per circuit, 100 A per block, 32 V DC, 0.19 kg, [manufacturer page](https://www.bluesea.com/products/5028); Jade's call, 2026-12-09, replaces the 0.25 kg 5025; the returns land on the main negative bus bar); every blade fuse is a standard Littelfuse ATO rating and ≤ 20 A, so none exceeds a circuit rating. The 12 V trunk (60 A) and the 36 A / 35 A 6 V fuses of the earlier draft are gone.
+**Architecture.** Battery → hardware kill switch / contactor (section 8) → 125 A main fuse (100 A in the previous baseline) → bus bar; the battery, contactor, main fuse and bus bar are co-located so the 2 AWG main feed is about 0.3 m (Craig-approved, 2026-12-09) → one **input fuse** → one **converter** → (12 V servo branches only: overvoltage cut-off) → one **output fuse** → the loads of that branch. Each converter feeds exactly one branch, so nothing is paralleled. Fuse distribution: **since Craig's 11:56 PM PT confirmation (needs-OK 1a), the custom two-board mini-blade PCB in the rear electronics pod** (30 Littelfuse 297 MINI fuses in Keystone 3568 holders, 4 oz copper; `docs/POWER_DIST_FIT_OPTIONS.md`), which replaces the five Blue Sea 5028 blocks (with cover, no negative bus, 30 A per circuit, 100 A per block, 32 V DC, 0.19 kg, [manufacturer page](https://www.bluesea.com/products/5028); Jade's call, 2026-12-09, replaced the 0.25 kg 5025; the returns land on the main negative bus bar); every blade fuse is a standard rating and ≤ 20 A, so none exceeds a circuit rating. The 12 V trunk (60 A) and the 36 A / 35 A 6 V fuses of the earlier draft are gone.
 
 | Branch | Loads | Stall-sum bound | Converter (set) | Input fuse / wire | Output fuse / wire |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -300,10 +300,10 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 
 | Size | Low | High | Headroom to 27.2 kg (60 lb) at the high end | Published before this change |
 | :--- | :--- | :--- | :--- | :--- |
-| S | 10.61 | 12.23 | +14.97 | 8.55 to 10.21 |
-| M | 11.61 | 13.43 | +13.77 | 9.53 to 11.44 |
-| L | 12.99 | 15.05 | +12.15 | 10.75 to 12.94 |
-| HD | 14.03 | 16.30 | +10.90 | 11.78 to 14.19 |
+| S | 10.82 | 12.79 | +14.41 | 8.55 to 10.21 |
+| M | 11.82 | 14.00 | +13.20 | 9.53 to 11.44 |
+| L | 13.21 | 15.61 | +11.59 | 10.75 to 12.94 |
+| HD | 14.24 | 16.86 | +10.34 | 11.78 to 14.19 |
 
 **From the published figure to the final one (low to high, kg)**
 
@@ -316,7 +316,8 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | 4. selected pack (S, M Rapid 490 g; L, HD Nexus 900 g) | 10.72 to 12.26 | 11.58 to 13.32 | 12.96 to 14.94 | 13.99 to 16.19 |
 | 5. Orin dev kit 175 g instead of the 28 g module (M, L, HD) | 10.72 to 12.26 | 11.73 to 13.47 | 13.11 to 15.09 | 14.14 to 16.33 |
 | 6. + thumb opposition, 2 x STS3032 at 20 g (+40 g) | 10.76 to 12.30 | 11.77 to 13.51 | 13.15 to 15.13 | 14.18 to 16.37 |
-| 7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g = final | 10.61 to 12.23 | 11.61 to 13.43 | 12.99 to 15.05 | 14.03 to 16.30 |
+| 7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g  | 10.61 to 12.23 | 11.61 to 13.43 | 12.99 to 15.05 | 14.03 to 16.30 |
+| 8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates = final | 10.82 to 12.79 | 11.82 to 14.00 | 13.21 to 15.61 | 14.24 to 16.86 |
 
 **Electrical hardware, bottom-up (g, same at every size): 2200 to 2610**
 
@@ -326,7 +327,7 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | Pololu D36V28F5 logic converter (3.3 g) | 3.3 | 3.3 |
 | PN Labs Protect OVP modules x6 (28 g, vendor page) | 168 | 168 |
 | Gigavac GV200MAB-1 contactor (380 g, Sensata datasheet) | 380 | 380 |
-| Blue Sea 5028 blade fuse blocks x5 (0.19 kg each, vendor spec) | 950 | 950 |
+| Blue Sea 5028 blade fuse blocks x5 (0.19 kg each, vendor spec; removed from the robot by the rear pod, Craig 11:56 PM PT: see POD) | 950 | 950 |
 | Enepaq TinyBMS s516 150 A (97 g, Enepaq datasheet; replaces the 375 g DALY, Craig 11:11 PM PT) | 97 | 97 |
 | TinyBMS current sensor LEM DHAB S/133 (82 g, LEM datasheet) | 82 | 82 |
 | Main-feed current sensor, contactor coil driver and BMS cable kit (guess, parts TBD) | 40 | 120 |
@@ -334,6 +335,16 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | 125 A MEGA fuse and holder (guess) | 100 | 150 |
 | Bus bars (guess) | 100 | 250 |
 | Ring terminals, lugs, heat shrink (guess) | 60 | 150 |
+
+**Rear electronics pod, estimate (g, same at every size; Craig 11:56 PM PT, needs-OK 1a): 1161 to 1511, less the five Blue Sea 5028 blocks it replaces (950 g) = net +211 to +561 g**
+
+| Item | Low | High |
+| :--- | :--- | :--- |
+| Rear pod: custom fuse/distribution PCB, two boards, with 30 Keystone 3568 holders and studs (estimate 231 g; replaces the five Blue Sea 5028 blocks, 950 g) | 231 | 231 |
+| Rear pod: TE EV100AAANA group contactors x2 (130 g each, TE datasheet; controlled stop) | 260 | 260 |
+| Rear pod: backup bank, 375 cm3 envelope, one 7S string of Maxwell BCAP0350 cells 0.42 kg (GAIT_GAP_PROPOSAL 14.8); chemistry TBD, must fit 375 cm3 or less (estimate) | 420 | 420 |
+| Rear pod: pod shell (estimate 150-300 g, resin/skin class; part not designed) | 150 | 300 |
+| Rear pod: controlled-stop electronics (comparator, watchdog, ideal diode, bank fuse, discharge resistors, indicator; GUESS) | 100 | 300 |
 
 **Mass-trim options not applied, saving at HD (g, low to high; not needed under the 27.2 kg cap)**
 
@@ -435,14 +446,14 @@ Torso fill (gross box 0.288 H × 0.259 H × 70 s). "Model" is `sim/variants.py` 
 | L | nothing | 1,424–1,616 | 62–70 % | 3,937–3,987 | 170–172 % | 2,315 |
 | HD | nothing | 1,424–1,616 | 62–70 % | 3,937–3,987 | 170–172 % | 2,315 |
 
-If the M bay is instead carved out of the 0.288 H trunk (no extra height), the core-set bay (98.6 × 80.5 × 142 mm = 1,127 cm³) leaves 472 cm³ of torso for 1,158–1,208 cm³ of model contents: 245–256 % full. Either way the selected contactor and fuse blocks do not fit the body (needs-OK 1a in `docs/DECISIONS.md` stays open; the TinyBMS now fits the slot).
+If the M bay is instead carved out of the 0.288 H trunk (no extra height), the core-set bay (98.6 × 80.5 × 142 mm = 1,127 cm³) leaves 472 cm³ of torso for 1,158–1,208 cm³ of model contents: 245–256 % full. Either way the selected contactor and fuse blocks do not fit the body (needs-OK 1a, closed by Craig 11:56 PM PT: the contactor, fuse distribution and backup bank go to the rear electronics pod, `docs/POWER_DIST_FIT_OPTIONS.md`; the TinyBMS fits the slot).
 
-CoM at M (ESTIMATE of position; numbers for the sim job, `sim/mujoco/` not edited). `sim/mujoco/build_model.py` lumps the pack and the electrical hardware at 0.5 × torso height = 74.3 mm above the hip plane. Moving a mass m to a bay centroid at half the bay height lowers the whole-robot CoM by m × Δz ÷ total mass (M total 11.61–13.43 kg):
+CoM at M (ESTIMATE of position; numbers for the sim job, `sim/mujoco/` not edited). `sim/mujoco/build_model.py` lumps the pack and the electrical hardware at 0.5 × torso height = 74.3 mm above the hip plane. Moving a mass m to a bay centroid at half the bay height lowers the whole-robot CoM by m × Δz ÷ total mass (M total 11.82–14.00 kg):
 
 | Case | Mass moved (g) | Bay height (mm) | Centroid above hip plane (mm) | Δz of the moved mass (mm) | Whole-robot CoM drop (mm, low / high total) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Core set in the bay (what fits) | 1,239 | 142 | 71.0 | 3.3 | 0.4 / 0.3 |
-| Whole electrical set, if it fitted a 72 mm bay (it does not) | 3,100 | 72 | 36.0 | 38.3 | 10.2 / 8.8 |
+| Core set in the bay (what fits) | 1,239 | 142 | 71.0 | 3.3 | 0.3 / 0.3 |
+| Whole electrical set, if it fitted a 72 mm bay (it does not) | 3,100 | 72 | 36.0 | 38.3 | 10.0 / 8.5 |
 
 <!-- pelvis_packaging.py END -->
 

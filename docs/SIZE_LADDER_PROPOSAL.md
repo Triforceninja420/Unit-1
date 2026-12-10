@@ -8,12 +8,14 @@ Written 2026-12-09, about 11:04 PM PT, against main at commit 935b810 (the sim a
 
 | Size | Scale s | Height H | Skin-on mass, kg (low–high) | Headroom to 27.2 kg (high – low end) | Parts cost, pro-rata |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 1.00 | 449 mm | 10.61–12.23 | 14.97–16.59 kg | $11,039.01 |
-| **HD-S** (with Craig's 6S1P pack, 11:43 PM PT; section 11.3) | 1.075 | 483 mm | 11.80–13.63 | 13.57–15.40 kg | $11,124.24 + pack build materials (TBD) |
-| M | 1.15 | 516 mm | 11.61–13.43 | 13.77–15.59 kg | $11,083.91 |
-| **HD-M** | 1.225 | 550 mm | 13.39–15.50 | 11.70–13.81 kg | $11,439.67 |
-| L | 1.30 | 584 mm | 12.99–15.05 | 12.15–14.21 kg | $11,405.51 |
-| HD | 1.30 | 584 mm | 14.03–16.30 | 10.90–13.17 kg | $11,507.72 |
+| S | 1.00 | 449 mm | 10.82–12.79 | 14.41–16.38 kg | $11,325.05 |
+| **HD-S** (with Craig's 6S1P pack, 11:43 PM PT; section 11.3) | 1.075 | 483 mm | 12.01–14.19 | 13.01–15.19 kg | $11,410.28 + pack build materials (TBD) |
+| M | 1.15 | 516 mm | 11.82–14.00 | 13.20–15.38 kg | $11,369.95 |
+| **HD-M** | 1.225 | 550 mm | 13.60–16.06 | 11.14–13.60 kg | $11,725.71 |
+| L | 1.30 | 584 mm | 13.21–15.61 | 11.59–13.99 kg | $11,691.55 |
+| HD | 1.30 | 584 mm | 14.24–16.86 | 10.34–12.96 kg | $11,793.76 |
+
+*Update, Craig 2026-12-09 11:56 PM PT (rear electronics pod, option A, with the 375 cm³ backup-bank envelope; needs-OK 1a closed): every mass above includes the pod estimate (+0.21 to +0.56 kg: two EV100 contactors 260 g + mini-blade PCB 231 g − five Blue Sea 5028 blocks 950 g + bank 420 g + pod shell 150–300 g + stop electronics 100–300 g), and every cost includes the BOM swap (+$286.04 per robot: −$164.95 for the five 5028 blocks, +$425.40 for two EV100s, +$25.59 for 30 Keystone holders; boards and pod shell TBD).*
 
 - **Craig's decisions, 11:09 PM PT (section 10):** HD-M's core set moves to the pelvis (applied; bay 131.5 mm vs 158.4 mm, model torso fill 60–62 %, CoM 1.3–1.5 mm lower); HD-S gets a smaller 4S pack (recommended: a 4S2P Molicel P50B build, 136.7 mm core set, fits; needs Craig's pick); a stronger ankle at HD-M, L and HD (recommended: STS3250 with a 2.5:1 stage; needs Craig's OK).
 - **Craig's picks, 11:21 PM PT (section 11):** the HD-S pack is the **custom 4S2P built from 8 × Molicel P50B** (option B of 10.2; core set 136.7 mm against the 139.1 mm torso, fits; about 600 g; cells $79.92, build materials TBD; applied to the HD-S row above and to the model's HD-S slot data); the ankle at HD-M, L and HD is the **STS3250 with a 2.5 : 1 stage, approved pending the sim** (design in `docs/ANKLE_STAGE.md`; BOM option rows, not in totals). Numbers in sections 2–6 and 10 below that name the Nexus pack at HD-S (cost, mass, the 171 mm bay, the 148–156 % torso fill) are the **before** state; section 11 gives HD-S with the picked pack.
