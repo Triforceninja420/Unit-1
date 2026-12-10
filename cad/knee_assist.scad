@@ -3,6 +3,11 @@
 // the tibia tongue (tibia not drawn yet, attachment screws TBD); the cord runs up the front of the femur to the
 // spring, which sits in a printed anchor on the femur's front face. Constant moment arm = drum radius, so the
 // assist torque is r x (F0 + k r theta): no over-center. Spring part TBD (rate assumed 0.2 N/mm).
+// 2026-12-09 10:17 PM PT (Craig-approved knee change, docs/GAIT_GAP_PROPOSAL.md section 9.4): the knee is now the
+// XH540-W150-T, so the assist is re-sized to 25 % of its 20 %-of-stall continuous rating, 0.25 x 0.2 x 7.1 =
+// 0.355 N.m (3.62 kg.cm; was 3.06 kg.cm for the MX-64AT). The drum radius (0.4 x bone depth) is unchanged, so no
+// printed part changes shape; the spring requirement does (cord tension at stance 40.3 / 35.1 / 31.0 / 24.8 N,
+// straight-knee preload 39.4 / 34.2 / 30.3 / 24.0 N, travel at least 20.7 / 23.8 / 27.0 / 33.7 mm for S / M / L / HD).
 //
 // openscad -D 'variant="M"' -D 'part="drum"' -o drum_M.stl knee_assist.scad
 // part: "drum", "anchor", "assembly" (render check)
@@ -24,6 +29,8 @@ groove_d   = 1.0;
 cord_hole  = 1.4;
 screw_dia  = 2.2;                  // two M2 screws into the tibia tongue (TBD), 2 x on a 0.75 r circle
 
+assist_nm   = 0.355;               // stance assist torque, 25 % of 0.2 x 7.1 N.m (XH540-W150-T stall)
+spring_rate = 0.2;                 // N/mm, assumed (spring part TBD)
 spring_od  = 6.0;                  // extension spring OD (assumed)
 spring_len = 30.0;                 // body length at preload (assumed)
 anchor_w   = 14.0;
