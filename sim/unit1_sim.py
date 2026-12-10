@@ -315,7 +315,7 @@ def sheath_rows():
         ("Elbow flexion", 150.0, 14.0),
         ("Wrist flexion / extension", 80.0, 8.0),
         ("Ankle plantarflexion", 50.0, 8.0),
-        ("Ankle dorsiflexion", 20.0, 8.0),
+        ("Ankle dorsiflexion", 30.0, 8.0),       # the robot stop (Craig 6:31 AM PT pick A3; AAOS human 20)
     ]
     rows = []
     for name, rom, r_off in joints:

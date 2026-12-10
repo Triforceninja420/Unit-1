@@ -128,7 +128,7 @@ Take-up spring check: carrier stroke 16 mm, assumed spring rate 0.1 N/mm, preloa
 | Elbow flexion | 150 | 0.524 | 36.65 | 0.377 | FAIL |
 | Wrist flexion / extension | 80 | 0.279 | 11.17 | 0.377 | PASS |
 | Ankle plantarflexion | 50 | 0.175 | 6.98 | 0.377 | PASS |
-| Ankle dorsiflexion | 20 | 0.070 | 2.79 | 0.377 | PASS |
+| Ankle dorsiflexion | 30 | 0.105 | 4.19 | 0.377 | PASS |
 | Torso to palm, total bend (shoulder pitch 180, elbow 150, wrist 80) | 410 | 1.431 | — | 0.377 | FAIL |
 
 - Criterion: lost motion ≤ 10 % of the smallest finger line travel (DIP). **Elbow and the whole torso-to-palm path FAIL uncompensated**; wrist and ankle PASS.
