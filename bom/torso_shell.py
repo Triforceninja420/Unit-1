@@ -45,9 +45,16 @@ def geo(n):
     return dict(s=s, H=H, k=k, skin=skin, W=0.259 * H, Ht=0.288 * H, hip_w=0.191 * H)
 
 
-def pod_depth(n):
+def pod_depth_base(n):
+    """Pod depth, bank only (the published pod, without the second series contactor)."""
     b = PD.bank_range(n)[1]
     return PD.grown_pod(n, b)["depth"]
+
+
+def pod_depth(n):
+    """Pod depth with the second series contactor (docs/CONTACTOR_FIT.md): the depth the torso must reach to stay flush."""
+    b = PD.bank_range(n)[1]
+    return PD.grown_pod(n, b, PD.SECOND_CONTACTOR_CM3)["depth"]
 
 
 def td_rule(n):
@@ -117,10 +124,12 @@ def delta_s():
     area = 2 * g["Ht"] * dd + g["W"] * dd                    # mm2 of side and top shell added
     shell_g = area * WALL_MM * g["k"] / 1000.0 * RESIN
     skin_g = area * g["skin"] / 1000.0 * SKIN_G_CM3
-    d_pod = 0.5 * dd                                         # symmetric growth about the spine axis: the pod's back-face moves aft by dd/2
+    d_pod = 0.5 * dd                                         # the superseded symmetric convention: the pod's back face moves aft by dd/2
     lo, hi = SM.pod_g("S")
     tl, th = SM.total_kg("S")
-    return dict(dd=dd, area=area, shell=shell_g, skin=skin_g, tot=shell_g + skin_g, pod_aft=d_pod,
+    tot = shell_g + skin_g
+    fwd = tot * (dd / 2.0) / (th * 1000.0)                    # the added shell and skin sit about dd/2 ahead of the old centre (back face fixed)
+    return dict(fwd=fwd, dd=dd, area=area, shell=shell_g, skin=skin_g, tot=shell_g + skin_g, pod_aft=d_pod,
                 com_sym_lo=lo * d_pod / (tl * 1000.0), com_sym_hi=hi * d_pod / (th * 1000.0),
                 pod_g=(lo, hi), total=(tl, th), com_one_sided=(lo * dd / (tl * 1000.0), hi * dd / (th * 1000.0)))
 
@@ -129,9 +138,9 @@ def report():
     L = [BEGIN, ""]
     w = L.append
     R = shell_rows()
-    w("Shell envelope per size (mm, bare; the skin goes on top). Width = shoulder span 0.259 H and height = shoulder-to-hip 0.288 H, as in `sim/variants.py`; depth = 70 s, except S.")
+    w("Shell envelope per size (mm, bare; the skin goes on top). Width = shoulder span 0.259 H and height = shoulder-to-hip 0.288 H, as in `sim/variants.py`; depth = 70 s, or the pod depth with the second series contactor (`docs/CONTACTOR_FIT.md`) where the pod is deeper: S, HD-S and M.")
     w("")
-    w("| Size | s | H | Outer W × H × D | Wall (mm) | Pod depth (536 cm³ bank at S, HD-S, M; 640 at L, HD, HD-M) | Depth margin to pod | Skin (mm) | Skin-on D |")
+    w("| Size | s | H | Outer W × H × D | Wall (mm) | Pod depth with the second contactor (536 cm³ bank at S, HD-S, M; 640 at L, HD, HD-M) | Depth margin to pod | Skin (mm) | Skin-on D |")
     w("| :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | ---: |")
     for r in R:
         g = r["g"]
@@ -152,7 +161,7 @@ def report():
     s0 = geo("S")
     g0 = s0["Ht"] * s0["W"] * OLD_TD_S / 1000.0
     lo, hi = contents("S")
-    w(f"**S before and after.** Depth {OLD_TD_S:.1f} → {td_rule('S'):.1f} mm (+{d['dd']:.1f} mm). Gross box {g0:.0f} → {R[0]['gross']:.0f} cm³; fill of gross {100 * lo / g0:.0f}–{100 * hi / g0:.0f} % (FAIL, flagged in `docs/SCALE.md`) → {100 * lo / R[0]['gross']:.0f}–{100 * hi / R[0]['gross']:.0f} % (PASS). The pod depth is {R[0]['pd']:.2f} mm, so the margin is {R[0]['margin']:+.2f} mm.")
+    w(f"**S before and after.** Depth {OLD_TD_S:.1f} → {td_rule('S'):.1f} mm (+{d['dd']:.1f} mm). Gross box {g0:.0f} → {R[0]['gross']:.0f} cm³; fill of gross {100 * lo / g0:.0f}–{100 * hi / g0:.0f} % (FAIL, flagged in `docs/SCALE.md`) → {100 * lo / R[0]['gross']:.0f}–{100 * hi / R[0]['gross']:.0f} % (PASS). The pod depth with the second contactor is {R[0]['pd']:.2f} mm, so the margin is {R[0]['margin']:+.2f} mm. (Craig's 1:40 AM PT depth of about 30 mm was set against the pod without the contactor, 100.03 mm; `docs/CONTACTOR_FIT.md`.)")
     w("")
     w("**Mass and CoM delta for the S depth change (ESTIMATES, for the BOM / CoM job).**")
     w("")
@@ -164,8 +173,8 @@ def report():
     w(f"| **Mass delta, S** | **+{d['tot']:.0f} g (about ±30 %)** | shell + skin; bosses, ribs and fasteners not counted; the contents do not change |")
     w(f"| Pod mass (sim) | {d['pod_g'][0]:.0f}–{d['pod_g'][1]:.0f} g | `sim/sim_mass.py pod_g('S')` |")
     w(f"| Whole-robot mass (sim, S) | {d['total'][0]:.3f}–{d['total'][1]:.3f} kg | `sim/sim_mass.py total_kg('S')` |")
-    w(f"| **CoM shift aft, growth symmetric about the spine axis (recommended)** | **{d['com_sym_lo']:.2f}–{d['com_sym_hi']:.2f} mm** | the torso box centre stays at the spine axis; only the pod's back-face distance grows, by {d['pod_aft']:.2f} mm (= {d['dd']:.1f} / 2); pod mass × {d['pod_aft']:.2f} mm ÷ whole-robot mass (low / high case) |")
-    w(f"| CoM shift aft if all the growth goes aft (front face fixed) | {d['com_one_sided'][0]:.2f}–{d['com_one_sided'][1]:.2f} mm for the pod, plus the torso contents and shell moving aft {d['dd'] / 2:.2f} mm (torso lump mass from `sim/mujoco/build_model.py`, not computed here) | bound |")
+    w(f"| **CoM shift, back face fixed and the torso grows forward (adopted; Jade's call)** | **{d['fwd']:.2f} mm forward** | the pod stays on the pelvis-bay back wall (`cad/dock.scad` and `bom/dock_study.py` use the same plane); only the added shell and skin ({d['tot']:.0f} g) move, about {d['dd'] / 2:.1f} mm ahead of the old centre, against the high-case whole-robot mass |")
+    w(f"| Withdrawn: growth symmetric about the spine axis | {d['com_sym_lo']:.2f}–{d['com_sym_hi']:.2f} mm aft | the pod would follow the back face {d['pod_aft']:.2f} mm aft; it disagrees with the dock's pod position, so it is not used (`docs/CONTACTOR_FIT.md` section C) |")
     w(f"| Existing S pod aft CoM shift (before this change) | {SM.pod_com_aft_mm('S', 'high'):.2f} mm (high case) | `sim/sim_mass.py pod_com_aft_mm('S')` |")
     w("")
     w("**Shoulder-width dependency (open, owned by the joint-stop job).** The shell width above is the shoulder span 0.259 H, so the shoulder pivots sit at the shell's outer face. The hanging upper arm needs the torso side no wider than the half-width below (`docs/JOINT_STOPS.md` section 3.2, open question 1). If Craig narrows the shell (option a) the volume the contents need moves into depth:")

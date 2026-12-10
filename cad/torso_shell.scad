@@ -1,7 +1,9 @@
 // Unit-1: torso shell (checklist item 37). Units: mm. Envelope and interfaces, not a stress-checked part.
-// Box: shoulder span 0.259 H wide x shoulder-to-hip 0.288 H high x depth TD. TD = 70 s at every size except S, where Craig (1:40 AM PT
-// 2026-12-10) made the shell deeper so the rear pod (docs/POWER_DIST_FIT_OPTIONS.md, bank 536 cm3) sits flush: TD >= pod depth at all
-// six sizes (bom/torso_shell.py states the numbers; the asserts below enforce the rule). Growth is symmetric about the spine axis (x = 0).
+// Box: shoulder span 0.259 H wide x shoulder-to-hip 0.288 H high x depth TD. TD = 70 s except where the rear pod is deeper: Craig (1:40 AM PT
+// 2026-12-10) made the S shell deeper so the pod sits flush, and the second series contactor (docs/CONTACTOR_FIT.md, Jade's call, needs Craig's
+// OK) deepens the pod at S, HD-S and M, so TD >= pod depth with the contactor at all six sizes (bom/torso_shell.py states the numbers; the
+// asserts below enforce the rule). The BACK FACE IS FIXED at the pelvis-bay back wall (x = -35 s, the pod plane the dock uses) and the
+// shell grows FORWARD by TD - 70 s; the spine axis, the pelvis bolt pattern and the neck bore stay at x = 0.
 // Shell: front, two sides and top are printed, wall 2.0 x wall_k (the cad/pelvis_bay.scad wall, ESTIMATE). The back is open to the pod,
 // which closes it (pod CAD not drawn: its fixing pattern is TBD, the rim below only reserves the land). The floor is a plate that
 // bolts to the four M4 heat-set bosses of the pelvis bay top flange (cad/pelvis_bay.scad: x = +-(hip width / 2 - 4), y = +-(70 s / 2 - 4)).
@@ -19,10 +21,10 @@ w_mode  = "span";            // "span" = 0.259 H (default, conservative: matches
 $fn = 32;
 
 // [name, s, H, wall_k, skin mm, pod depth mm (bank cap), arm-hang half-width skin-on mm (docs/joint_stops_<size>.json), TD mm]
-// TD: S = pod depth 100.03 rounded up to 0.1; the others 70 s (pod depth is under it, margins in docs/TORSO_SHELL.md).
-VARIANTS = [["S", 1.000, 449, 1.0, 3, 100.03, 36.6, 100.1], ["HD-S", 1.075, 483, 1.5, 5, 74.17, 35.9, 75.25],
-            ["M", 1.150, 516, 1.0, 3, 80.45, 43.0, 80.5], ["HD-M", 1.225, 550, 1.5, 5, 59.51, 42.2, 85.75],
-            ["L", 1.300, 584, 1.0, 3, 59.68, 49.5, 91.0], ["HD", 1.300, 584, 1.5, 5, 59.68, 45.5, 91.0]];
+// pod depth = with the 327 cm3 second series contactor. TD = that depth rounded up to 0.1 at S, HD-S, M; 70 s at the others.
+VARIANTS = [["S", 1.000, 449, 1.0, 3, 115.98, 36.6, 116.0], ["HD-S", 1.075, 483, 1.5, 5, 87.47, 35.9, 87.5],
+            ["M", 1.150, 516, 1.0, 3, 93.27, 43.0, 93.3], ["HD-M", 1.225, 550, 1.5, 5, 69.60, 42.2, 85.75],
+            ["L", 1.300, 584, 1.0, 3, 69.81, 49.5, 91.0], ["HD", 1.300, 584, 1.5, 5, 69.81, 45.5, 91.0]];
 V = VARIANTS[search([variant], VARIANTS)[0]];
 s = V[1]; H = V[2]; wall = 2.0 * V[3]; skin = V[4]; pod_d = V[5]; TD = V[7];
 W  = (w_mode == "arm") ? 2 * V[6] : 0.259 * H;
@@ -30,6 +32,7 @@ Ht = 0.288 * H;
 hip_w = 0.191 * H;                    // pelvis inner width (cad/pelvis_bay.scad)
 bay_d = 70 * s;                       // pelvis inner depth
 rim = 6;                              // pod land around the open back (ESTIMATE)
+sh = (TD - bay_d) / 2;                // the shell grows forward: its centre is sh ahead of the spine axis (back face fixed at -bay_d/2)
 floor_t = 3;                          // floor plate
 
 assert(TD >= pod_d, "torso depth is under the pod depth: the pod does not sit flush");
@@ -41,25 +44,27 @@ echo(str("TORSO_SHELL ", variant, " outer ", W, " x ", Ht, " x ", TD, " mm, skin
 echo(str("TORSO_SHELL ", variant, " inner volume ", (W - 2 * wall) * (Ht - wall) * (TD - wall) / 1000, " cm3"));
 
 module shell() {
+  translate([sh, 0, 0]) {
     difference() {
         translate([-TD / 2, -W / 2, 0]) cube([TD, W, Ht]);                     // x = depth (+ front), y = width, z = up from the floor underside
         translate([-TD / 2 - 1, -W / 2 + wall, floor_t]) cube([TD - wall + 1, W - 2 * wall, Ht - floor_t - wall]);   // cavity, open to the back
         // neck bore D30 in the top (DIMENSION_SHEET section 3), centred on the spine axis
-        translate([0, 0, Ht - wall - 1]) cylinder(d = 30, h = wall + 2);
+        translate([-sh, 0, Ht - wall - 1]) cylinder(d = 30, h = wall + 2);
         // speaker grilles: two patterns of five 30 x 2.5 mm slots (pitch 5 mm) on the front wall, centred 0.25 W either side, at 0.62 of the height
         for (y = [-1, 1]) for (j = [-2 : 2])
             translate([TD / 2 - wall / 2, y * W * 0.25, Ht * 0.62 + j * 5]) cube([wall + 2, 30, 2.5], center = true);
         // side cable slots toward the shoulder blocks (position TBD until the shoulder bracket is drawn)
-        for (y = [-1, 1]) translate([0, y * (W / 2 - wall / 2), Ht * 0.8]) cube([16, wall + 2, 12], center = true);
+        for (y = [-1, 1]) translate([-sh, y * (W / 2 - wall / 2), Ht * 0.8]) cube([16, wall + 2, 12], center = true);
         // floor opening for the harness up from the pelvis, and the four M4 holes on the pelvis flange pattern
-        translate([0, 0, -1]) cube([min(40, hip_w - 20), min(30, bay_d - 20), floor_t + 2], center = true);
-        for (x = [-1, 1], y = [-1, 1]) translate([y * (bay_d / 2 - 4), x * (hip_w / 2 - 4), -1]) cylinder(d = 4.5, h = floor_t + 2);
+        translate([-sh, 0, -1]) cube([min(40, hip_w - 20), min(30, bay_d - 20), floor_t + 2], center = true);
+        for (x = [-1, 1], y = [-1, 1]) translate([-sh + y * (bay_d / 2 - 4), x * (hip_w / 2 - 4), -1]) cylinder(d = 4.5, h = floor_t + 2);
     }
     // pod land: the rim around the open back (flat, flush with the shell's aft edge)
     difference() {
         translate([-TD / 2, -W / 2, 0]) cube([wall, W, Ht]);
         translate([-TD / 2 - 1, -W / 2 + rim, floor_t + rim - floor_t]) cube([wall + 2, W - 2 * rim, Ht - 2 * rim]);
     }
+  }
 }
 
 // contents as volume slabs (cm3 from sim/variants.py TORSO_CONTENTS; SBC at the dev-kit volume except S): front to back PCM, hand packs, SBC; check only
@@ -69,11 +74,13 @@ pcm = 466; hands = 480; sbc = (variant == "S") ? 166 : 324.4; misc = 96;       /
 slab_total = thick(pcm) + thick(hands) + thick(sbc) + thick(misc);
 
 module contents() {
+  translate([sh, 0, 0]) {
     x = TD / 2 - wall;
     slab(x - thick(pcm), pcm, "white");
     slab(x - thick(pcm) - thick(hands), hands, "orange");
     slab(x - thick(pcm) - thick(hands) - thick(misc), misc, "gray");
     slab(x - thick(pcm) - thick(hands) - thick(misc) - thick(sbc), sbc, "green");
+  }
 }
 
 echo(str("TORSO_SHELL ", variant, " slabs ", slab_total, " mm of ", TD - wall, " mm inner depth (", (variant == "HD-S" ? "HD-S with the dev kit does not fit: see docs/TORSO_SHELL.md" : "fits"), ")"));

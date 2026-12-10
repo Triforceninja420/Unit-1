@@ -87,12 +87,19 @@ def bank_range(name):
     return (BANK_CAP_CM3, BANK_CAP_CM3) if name in BANK_CAPPED else BANK6_CM3
 
 
-def grown_pod(name, bank_cm3):
-    """Grown rear pod envelope: pod() demand with the 375 cm3 bank placeholder replaced by bank_cm3, plus the 6S1P pack at S and M; face height from the 6S core set at pelvis sizes."""
+# Second series main contactor (docs/SAFETY.md 9.3): GV200-class box 80.5 x 56 x 72.6 mm = 327 cm3 (part TBD, for the fabricator). It is NOT in
+# grown_pod() by default (the published pod numbers of the BOM and POWER_6S do not carry it); pass extra_cm3=SECOND_CONTACTOR_CM3 for the
+# pod that holds it (docs/CONTACTOR_FIT.md, cad/dock.scad POD_X).
+SECOND_CONTACTOR_CM3 = GV200[0][0] * GV200[0][1] * GV200[0][2] / 1000.0   # 327.2
+
+
+def grown_pod(name, bank_cm3, extra_cm3=0.0):
+    """Grown rear pod envelope: pod() demand with the 375 cm3 bank placeholder replaced by bank_cm3, plus the 6S1P pack at S and M; face height from the 6S core set at pelvis sizes.
+    extra_cm3 adds more demand (the second series contactor, SECOND_CONTACTOR_CM3), at the same 75 % packing."""
     d = pod(name)
     pack = name in PACK_POD
     pk_cm3 = P.vol(P.PACK_6S1P_BUILD) if pack else 0.0
-    dem = d['dem'] - BANK_CM3 + bank_cm3 + pk_cm3
+    dem = d['dem'] - BANK_CM3 + bank_cm3 + pk_cm3 + extra_cm3
     if name in P.PELVIS_6S:
         bh = P.core6(name)['h']
     else:
