@@ -9,7 +9,7 @@
 
 ## MCU pins (S3 DevKitC-1 lock)
 
-Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**. The first seven rows (GPIO 17, 16, 18, 8, 9, 5, 2) are what `firmware/include/config.h` defines today. The last six rows (GPIO 4, 6, 7, 10, 11, 12) are the assignment for the other two controller lines; they are documentation only: neither `config.h` nor the firmware uses them yet.
+Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**. The first seven rows (GPIO 17, 16, 18, 8, 9, 5, 2) are what `firmware/include/config.h` defines today. The next six rows (GPIO 4, 6, 7, 10, 11, 12) are the assignment for the other two controller lines; they are documentation only: neither `config.h` nor the firmware uses them yet. The last two rows (GPIO 13, 14) are the AK45-10 knee CAN bus, used by `firmware/include/knee_ak45_config.h` and `firmware/src/knee_can_twai.cpp`.
 
 | Function | S3 GPIO | Classic ESP32 alt | Dir | Notes |
 | :--- | :--- | :--- | :--- | :--- |
@@ -26,8 +26,10 @@ Board default in `platformio.ini`: **ESP32-S3-DevKitC-1**. The first seven rows 
 | DXL_TX | 10 | n/a | Out | Dynamixel TTL line (UART0 remapped from GPIO 43/44: `docs/SYSTEMS_SPEC.md` section 14 item o moves the console to native USB, which needs a firmware build change; today `Serial` is UART0). Baud rate 1,000,000 (see Protocol locks). Assigned, not yet in firmware |
 | DXL_RX | 11 | n/a | In | As above |
 | DXL_DIR | 12 | n/a | Out | Half-duplex buffer direction, HIGH = TX. Buffer: TI SN74LVC2G241 at 3.3 V (see Dynamixel line buffer below) |
+| CAN_TX (knees) | 13 | n/a | Out | TWAI TX to the CAN transceiver's TXD: the two AK45-10 knee actuators, 1 Mbps (Craig-approved AK45-10 knees, 2026-12-09 11:37 PM PT; pins are Jade's call for Craig's review; `firmware/include/knee_ak45_config.h`, `docs/SYSTEMS_SPEC.md` section 16) |
+| CAN_RX (knees) | 14 | n/a | In | TWAI RX from the transceiver's RXD. Transceiver part TBD (fabricator) |
 
-Pins deliberately not used (Espressif ESP32-S3-DevKitC-1 user guide, header block, [v1.1](https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)): GPIO 0, 3, 45, 46 (strapping), 19, 20 (USB), 43, 44 (UART0 default pins), 35, 36, 37 (internal flash/PSRAM link on octal-PSRAM modules such as the N8R8 stand-in), and 38 / 48 (the on-board RGB LED, depending on board revision). Free for the still-undecided SBC link or a camera: GPIO 1, 13, 14, 15, 21, 39, 40, 41, 42, 47. The **classic ESP32 alt** column reads n/a for the new rows because no classic-ESP32 build is planned.
+Pins deliberately not used (Espressif ESP32-S3-DevKitC-1 user guide, header block, [v1.1](https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)): GPIO 0, 3, 45, 46 (strapping), 19, 20 (USB), 43, 44 (UART0 default pins), 35, 36, 37 (internal flash/PSRAM link on octal-PSRAM modules such as the N8R8 stand-in), and 38 / 48 (the on-board RGB LED, depending on board revision). Free for the still-undecided SBC link or a camera: GPIO 1, 15, 21, 39, 40, 41, 42, 47 (GPIO 13 and 14 went to the knee CAN bus on 2026-12-09; on the DevKitC-1 v1.1 header they are J1 pins 19 and 20, FSPIQ and FSPIWP, not strapping, USB, JTAG, UART0, flash or PSRAM pins; the on-board check is `docs/BENCH_PROCEDURES.md` B18 and B32). The **classic ESP32 alt** column reads n/a for the new rows because no classic-ESP32 build is planned.
 
 ## Pin verification (2026-12-09)
 
