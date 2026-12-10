@@ -119,7 +119,7 @@ def com_shift(name, h_bay, extra_g=0.0):
     t = trunk(name)
     e_lo, e_hi = MB.elec_total()
     m_lo, m_hi = e_lo + MB.BATTERY_4S[name][0] + extra_g, e_hi + MB.BATTERY_4S[name][1] + extra_g
-    tot_lo, tot_hi = MB.final(name)
+    tot_lo, tot_hi = MB.budget_final(name)
     dz = 0.5 * t["torso_h"] - 0.5 * min(h_bay, t["torso_h"])
     return dict(m=(m_lo, m_hi), dz=dz, drop=(m_lo * dz / (tot_lo * 1000), m_hi * dz / (tot_hi * 1000)))
 
@@ -189,11 +189,14 @@ def dims6(name):
     return W, D, trunk(name)["torso_h"]
 
 
+PACK_IN_POD = ("S", "M")   # Craig 12:36 AM PT: the S and M 6S1P packs sit in the rear pod, not the pelvis bay (HD-S stays in the bay)
+
+
 def core6(name):
-    """6S core set in the pelvis bay: the 6S pack plus the same small parts as core()."""
+    """6S core set in the pelvis bay: the 6S pack plus the same small parts as core(); S and M without the pack (in the rear pod)."""
     W, D, th = dims6(name)
     pk = PACKS_6S[name][0]
-    its = [pk] + [i for i in COMMON if i[0].startswith(CORE) and not i[0].startswith("Enepaq")]
+    its = ([] if name in PACK_IN_POD else [pk]) + [i for i in COMMON if i[0].startswith(CORE) and not i[0].startswith("Enepaq")]
     v_tot = sum(vol(i) for i in its)
     tallest = max(fit_height(i[1], W, D) for i in its)
     h = max(v_tot * 1000.0 / (W * D * PACK_EFF), tallest + FLOOR_MM)
@@ -319,11 +322,11 @@ def render():
     w(f"CoM at M (ESTIMATE of position; numbers for the sim job, `sim/mujoco/` not edited). `sim/mujoco/build_model.py` "
       f"lumps the pack and the electrical hardware at 0.5 × torso height = {0.5 * th:.1f} mm above the hip plane. "
       "Moving a mass m to a bay centroid at half the bay height lowers the whole-robot CoM by m × Δz ÷ total mass "
-      f"(M total {MB.final('M')[0]:.2f}–{MB.final('M')[1]:.2f} kg):")
+      f"(M total {MB.budget_final('M')[0]:.2f}–{MB.budget_final('M')[1]:.2f} kg):")
     w("")
     w("| Case | Mass moved (g) | Bay height (mm) | Centroid above hip plane (mm) | Δz of the moved mass (mm) | Whole-robot CoM drop (mm, low / high total) |")
     w("| :--- | :--- | :--- | :--- | :--- | :--- |")
-    tot = MB.final("M")
+    tot = MB.budget_final("M")
     for label, m, h in (("Core set in the bay (what fits)", c["mass"], c["h"]),
                         ("Whole electrical set, if it fitted a 72 mm bay (it does not)", com_shift("M", 72)["m"][1], 72.0)):
         dz = 0.5 * th - 0.5 * min(h, th)

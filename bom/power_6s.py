@@ -144,9 +144,9 @@ def hds():
 # ---- packs per size on 6S (docs/POWER_6S.md section 2) ------------------------------------------------------------
 # (pack, cells, Wh, mass g, continuous A, rating source, price $ or None (TBD build materials on top of cells), status)
 PACKS = {
-    "S": ("6S1P build, 6 x P50B", 6, 108.0, 450, 60.0, "cell datasheet", 6 * 9.99, "needs Craig's OK"),
+    "S": ("6S1P build, 6 x P50B", 6, 108.0, 450, 60.0, "cell datasheet", 6 * 9.99, "Craig 12:36 AM PT (pack in the rear pod)"),
     "HD-S": ("6S1P build, 6 x P50B", 6, 108.0, 450, 60.0, "cell datasheet", 6 * 9.99, "Craig 11:43 PM PT"),
-    "M": ("6S1P build, 6 x P50B", 6, 108.0, 450, 60.0, "cell datasheet", 6 * 9.99, "needs Craig's OK (conservative; 6S2P options below)"),
+    "M": ("6S1P build, 6 x P50B", 6, 108.0, 450, 60.0, "cell datasheet", 6 * 9.99, "Craig 12:36 AM PT (pack in the rear pod; 6S2P options below)"),
     "HD-M": ("Nexus 6S2P P50B", 12, 216.0, 900, 120.0, "maker", 252.00, "Jade's call for Craig's review"),
     "L": ("Nexus 6S2P P50B", 12, 216.0, 900, 120.0, "maker", 252.00, "Jade's call for Craig's review"),
     "HD": ("Nexus 6S2P P50B", 12, 216.0, 900, 120.0, "maker", 252.00, "Jade's call for Craig's review"),
@@ -155,7 +155,7 @@ PACKS_4S = {"S": ("Turnigy Rapid 4S 5000", 74.0, 490, 36.76), "HD-S": ("4S2P bui
             "M": ("Turnigy Rapid 4S 5000", 74.0, 490, 36.76), "HD-M": ("Nexus 4S3P P50B", 216.0, 900, 252.00),
             "L": ("Nexus 4S3P P50B", 216.0, 900, 252.00), "HD": ("Nexus 4S3P P50B", 216.0, 900, 252.00)}
 RUNTIME_PER_WH = (57 / 74.0, 66 / 74.0)       # SYSTEMS_SPEC s5: linear in energy (74 Wh -> 57-66 min); same load, ESTIMATE
-LOW_LIMIT = ("S", "HD-S", "M")                 # 1P packs: the HD-S limit (Craig approved 11:55 PM PT for HD-S; S and M need Craig's OK)
+LOW_LIMIT = ("S", "HD-S", "M")                 # 1P packs: the HD-S limit (Craig approved 11:55 PM PT for HD-S; S and M approved 12:36 AM PT)
 # M 6S2P alternatives (not applied): (name, pelvis_packaging item name, mass g, Wh, A, price USD or None for build TBD)
 M_ALT = [("6S2P build, 12 x P50B (4 x 3 lying, about 73.15 x 67.65 x 89.2 mm, ESTIMATE)", "PACK_6S2P_BUILD", 900, 216.0, 120.0, 12 * 9.99),
          ("Nexus 6S2P P50B (139 x 48 x 72 mm, maker)", "NEXUS_6S2P", 900, 216.0, 120.0, 252.00)]

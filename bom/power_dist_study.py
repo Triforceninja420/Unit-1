@@ -69,6 +69,29 @@ def pod(name, bank=BANK_CM3):
     return dict(W=W, Hf=Hf, depth=depth, td=td, dem=dem, vol=dem / 0.75, mass=mass, bh=bh)
 
 
+
+# Craig 12:37 AM PT: the rear pod grows for the full 6S reserve bank (one 10S string of 350 F supercaps, 536-640 cm3 mounted, +0.18 kg);
+# Craig 12:36 AM PT: the S and M 6S1P packs sit in the rear pod. No pod CAD exists; envelope only.
+BANK6_CM3 = (536.0, 640.0)
+BANK6_DG = 180.0
+PACK_POD = ("S", "M")
+
+
+def grown_pod(name, bank_cm3):
+    """Grown rear pod envelope: pod() demand with the 375 cm3 bank placeholder replaced by bank_cm3, plus the 6S1P pack at S and M; face height from the 6S core set at pelvis sizes."""
+    d = pod(name)
+    pack = name in PACK_POD
+    pk_cm3 = P.vol(P.PACK_6S1P_BUILD) if pack else 0.0
+    dem = d['dem'] - BANK_CM3 + bank_cm3 + pk_cm3
+    if name in P.PELVIS_6S:
+        bh = P.core6(name)['h']
+    else:
+        bh = d['bh']
+    Hf = d['Hf'] - d['bh'] + bh
+    depth = dem / 0.75 * 1000.0 / (d['W'] * Hf)
+    return dict(W=d['W'], Hf=Hf, depth=depth, td=d['td'], vol=dem / 0.75, bh=bh, base=d)
+
+
 def com_aft(name, d):
     tl = MB_LO(name)
     return d["mass"] / 1000.0 * (0.5 * d["td"] + 0.5 * d["depth"]) / tl
@@ -76,7 +99,7 @@ def com_aft(name, d):
 
 def MB_LO(name):
     import mass_budget as MB
-    return MB.final(name)[0] if name in V.VARIANTS else TOTAL_KG_LO[name]
+    return MB.budget_final(name)[0] if name in V.VARIANTS else TOTAL_KG_LO[name]
 
 
 def box(p):

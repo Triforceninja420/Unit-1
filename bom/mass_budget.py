@@ -103,7 +103,10 @@ def _key(d, start):
     return d[ks[0]]
 
 
-def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_factor=1.0, thumb=False, bms_new=True, pod=True, six=True):
+POD_GROWTH_G = {"S": (189, 208), "M": (194, 217), "L": (185, 196), "HD": (185, 196), "HD-S": (186, 201), "HD-M": (185, 197)}   # Craig 12:37 AM PT grown rear pod: 10S bank +180 g plus shell growth by surface area (GUESS)
+
+
+def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_factor=1.0, thumb=False, bms_new=True, pod=True, six=True, pod_grown=True):
     """Total (low, high) in kg after the chosen corrections, built on the sim/variants.py lines."""
     ls, d = _lines(name, skin)
     s = V.VARIANTS[name]["s"]
@@ -127,6 +130,10 @@ def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_fa
             pl, ph = pod_total()
             el[1] += pl - BLOCKS_5028_G
             el[2] += ph - BLOCKS_5028_G
+        if pod_grown and pod:
+            gl, gh = POD_GROWTH_G[name]
+            el[1] += gl
+            el[2] += gh
     else:                                # the published method: guess line plus 2 converters (30 g) and 2 cut-offs (56 g)
         el[1], el[2] = 300 + 86, 600 + 86
     bt = _key(d, "Battery cells")
@@ -162,24 +169,52 @@ def published_method(name):
     return lo / 1000, hi / 1000
 
 
+def _add_g(name, which):
+    """Ladder total through step 10 plus the knee net (which 0) or plus knee and ankle net (which 1), kg."""
+    lo, hi = budget_final(name)
+    (kl, kh), (al, ah) = knee_ankle_net_g(name)
+    if which == 0:
+        return lo + kl / 1000.0, hi + kh / 1000.0
+    return lo + (kl + al) / 1000.0, hi + (kh + ah) / 1000.0
+
+
 def ladder(name):
     """Steps from the published figure to the final one: (label, (low kg, high kg))."""
     return [
         ("Published section 12 (reproduced from its own stated deltas)", published_method(name)),
-        ("1. copper scaled by s (the publication subtracted an unscaled 818 g)", stage(name, hip=False, elec=False, battery=False, devkit=False, thumb=False, pod=False)),
-        ("2. + hip blocks at 140.58 cm3 (+48.03 g)", stage(name, hip=True, elec=False, battery=False, devkit=False, thumb=False, pod=False)),
-        ("3. bottom-up electrical hardware replaces the 300-600 g guess", stage(name, hip=True, elec=True, battery=False, devkit=False, thumb=False, bms_new=False, pod=False)),
-        ("4. selected pack (S, M Rapid 490 g; L, HD, HD-M Nexus 900 g; HD-S 6S1P 450 g, estimate)", stage(name, devkit=False, thumb=False, bms_new=False, pod=False, six=False)),
-        ("5. Orin dev kit 175 g instead of the 28 g module (all but S)", stage(name, thumb=False, bms_new=False, pod=False, six=False)),
-        ("6. + thumb opposition, 2 x STS3032 at 20 g (+40 g)", stage(name, thumb=True, bms_new=False, pod=False, six=False)),
-        ("7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g ", stage(name, thumb=True, pod=False, six=False)),
-        ("8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates", stage(name, thumb=True, six=False)),
-        ("9. 6S power system (AK45-10 knees; docs/POWER_6S.md): packs S and HD-S 6S1P 450 g, M 6S1P 450 g (needs Craig's OK), L, HD and HD-M Nexus 6S2P 900 g; knee feeds 10 AWG and two 15 A fuses = final (knee actuator mass not included: knee job)", stage(name, thumb=True)),
+        ("1. copper scaled by s (the publication subtracted an unscaled 818 g)", stage(name, hip=False, elec=False, battery=False, devkit=False, thumb=False, pod=False, pod_grown=False)),
+        ("2. + hip blocks at 140.58 cm3 (+48.03 g)", stage(name, hip=True, elec=False, battery=False, devkit=False, thumb=False, pod=False, pod_grown=False)),
+        ("3. bottom-up electrical hardware replaces the 300-600 g guess", stage(name, hip=True, elec=True, battery=False, devkit=False, thumb=False, bms_new=False, pod=False, pod_grown=False)),
+        ("4. selected pack (S, M Rapid 490 g; L, HD, HD-M Nexus 900 g; HD-S 6S1P 450 g, estimate)", stage(name, devkit=False, thumb=False, bms_new=False, pod=False, six=False, pod_grown=False)),
+        ("5. Orin dev kit 175 g instead of the 28 g module (all but S)", stage(name, thumb=False, bms_new=False, pod=False, six=False, pod_grown=False)),
+        ("6. + thumb opposition, 2 x STS3032 at 20 g (+40 g)", stage(name, thumb=True, bms_new=False, pod=False, six=False, pod_grown=False)),
+        ("7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g ", stage(name, thumb=True, pod=False, six=False, pod_grown=False)),
+        ("8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates", stage(name, thumb=True, six=False, pod_grown=False)),
+        ("9. 6S power system (AK45-10 knees; docs/POWER_6S.md): packs S and HD-S 6S1P 450 g, M 6S1P 450 g (needs Craig's OK), L, HD and HD-M Nexus 6S2P 900 g; knee feeds 10 AWG and two 15 A fuses (knee actuator mass not included: knee job)", stage(name, thumb=True, pod_grown=False)),
+        ("10. Grown rear pod (Craig 12:36 AM PT S and M packs in the pod, 12:37 AM PT full 6S reserve bank): bank +180 g (0.60 kg 10S string vs 0.42 kg 7S placeholder); pod shell growth by surface area (GUESS) S +9-28, HD-S +6-21, M +14-37, HD-M/L/HD +5-17 g", stage(name, thumb=True)),
+        ("11. AK45-10 knee block net of the XH540 it replaces, springs and CAN (GUESS), from sim/sim_mass.py knee_net_g (Jade's call for Craig's review, 12:59 AM PT)", _add_g(name, 0)),
+        ("12. Drawn ankle joints net of the replaced feet share of the undrawn-structure guess, from sim/sim_mass.py ankle_net_g (Jade's call for Craig's review, 12:59 AM PT) = final", _add_g(name, 1)),
     ]
 
 
-def final(name):
+def budget_final(name):
+    """Design budget through ladder step 10 (6S power system and the grown rear pod), kg (low, high), without the AK45-10 knee block
+    and the drawn ankles. The sim job's sim/sim_mass.py builds on this."""
     return stage(name, thumb=True, six=True)
+
+
+def knee_ankle_net_g(name):
+    """(knee net (low, high) g, ankle net (low, high) g) from sim/sim_mass.py (the one source; nothing hardcoded here)."""
+    import sim_mass as SM  # noqa: E402  (imports this module; safe because it is fully loaded by call time)
+    return SM.knee_net_g(name), SM.ankle_net_g(name)
+
+
+def final(name):
+    """Published mass, kg (low, high): budget_final() + the AK45-10 knee block net of the XH540 + the drawn ankles net of the replaced
+    undrawn share (Jade's call for Craig's review, 12:59 AM PT; numbers from sim/sim_mass.py)."""
+    lo, hi = budget_final(name)
+    (kl, kh), (al, ah) = knee_ankle_net_g(name)
+    return lo + (kl + al) / 1000.0, hi + (kh + ah) / 1000.0
 
 
 def options(name="HD"):
