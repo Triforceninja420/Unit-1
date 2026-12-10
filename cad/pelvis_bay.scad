@@ -1,0 +1,73 @@
+// Unit-1: pelvis electronics bay (Craig-approved t331u at S; 2026-12-09 10:40 PM PT at M). Units: mm.
+// Envelope study, not a finished part: the bay sits on the hip plane between the hip-yaw mounts, footprint
+// hip width 0.191 H x depth 70 s (same footprint as sim/variants.py pelvis() and bom/pelvis_packaging.py).
+// It holds the "core set" that fits: the pack (Turnigy Rapid on end at S and M, Nexus 4S3P flat at L and HD),
+// 12 TDK i6A4W converters on two vertical decks, 6 OVP modules, the MEGA fuse and holder, two bus bars and the
+// logic converter. The DALY BMS (176.7 mm), the Gigavac contactor and the five Blue Sea 5028 blocks do NOT fit
+// and have no place yet (docs/DECISIONS.md, needs Craig's OK). Bay height = bom/pelvis_packaging.py core-set
+// height at 75 % packing plus a 6 mm floor (ESTIMATE): S 150, M 142, L / HD 117 mm. OVP, MEGA holder and bus-bar boxes are GUESSES.
+// Mounts: four M3 heat-set bosses in the floor for the pack strap plate and four M4 bosses on the top flange for
+// the torso shell; the hip-yaw interface and the bolt pattern to the hip blocks are TBD (hip interface not drawn).
+//
+// openscad -D 'variant="M"' -D 'part="bay"' -o pelvis_bay_M.stl pelvis_bay.scad
+// part: "bay" (printed shell with bosses), "assembly" (shell + part envelopes, render check)
+variant = "M";
+part    = "assembly";
+$fn = 32;
+
+// [name, s, H, wall_k, core-set bay height (bom/pelvis_packaging.py)]
+VARIANTS = [["S", 1.00, 449, 1.0, 150], ["M", 1.15, 516, 1.0, 142], ["L", 1.30, 584, 1.0, 117], ["HD", 1.30, 584, 1.5, 117]];
+V = VARIANTS[search([variant], VARIANTS)[0]];
+s = V[1]; H = V[2];
+W = 0.191 * H;            // inner width (hip width)
+D = 70 * s;               // inner depth
+bay_h = V[4];
+wall = 2.0 * V[3];        // printed shell wall, resin (ESTIMATE; not stress-checked)
+torso_h = 0.288 * H;
+
+rapid = [44, 43.5, 136];  // on end (SYSTEMS_SPEC s5: 136 x 44 x 43.5)
+nexus = [93, 71, 72];     // flat (93 x 71 x 72)
+use_rapid = (variant == "S" || variant == "M");
+pk = use_rapid ? rapid : nexus;
+tdk = [12.1, 33, 22.9];   // converter on edge (TDK 33 x 22.9 x 12.1)
+gap = 1;                  // between converter rows
+
+assert(pk[0] <= W && pk[1] <= D, "pack does not fit the pelvis footprint");
+assert(pk[2] + 5 <= bay_h, "pack taller than the bay");
+// converter decks must stay inside the bay
+assert(2 + 2 * tdk[1] + gap <= D, "converter rows exceed the bay depth");
+assert(use_rapid ? (1 + pk[0] + 2 + 2 * tdk[0] + 2 <= W && 5 + 3 * (tdk[2] + 2) <= bay_h)
+                 : (2 + 6 * (tdk[0] + 2) <= W && 5 + pk[2] + 2 + tdk[2] <= bay_h), "converter decks do not fit");
+echo(str("PELVIS_BAY ", variant, " inner ", W, " x ", D, " x ", bay_h, " mm; pack ", use_rapid ? "Rapid on end" : "Nexus flat",
+         "; torso height ", torso_h, (bay_h > torso_h ? " (bay taller than the torso: flagged)" : "")));
+
+module boss(d, h, hole) { difference() { cylinder(d = d, h = h); translate([0, 0, -0.1]) cylinder(d = hole, h = h + 0.2); } }
+
+module bay() {
+    difference() {
+        translate([-W / 2 - wall, -D / 2 - wall, -wall]) cube([W + 2 * wall, D + 2 * wall, bay_h + wall]);
+        translate([-W / 2, -D / 2, 0]) cube([W, D, bay_h + 1]);
+        // cable pass-throughs to the hip branches (left, right) and up to the torso
+        for (x = [-1, 1]) translate([x * (W / 2 + wall / 2), 0, bay_h * 0.25]) cube([wall + 2, 16, 12], center = true);
+    }
+    // floor bosses (M3 heat-set, 4.0 mm hole) for the pack strap plate
+    for (x = [-1, 1], y = [-1, 1]) translate([x * (W / 2 - 5), y * (D / 2 - 5), 0]) boss(8, 5, 4.0);
+    // top flange bosses (M4 heat-set, 5.6 mm hole) for the torso shell
+    for (x = [-1, 1], y = [-1, 1]) translate([x * (W / 2 - 4), y * (D / 2 - 4), bay_h - 8]) boss(9, 8, 5.6);
+}
+
+module contents() {
+    // pack against the -X wall
+    color("orange") translate([-W / 2 + 1, -pk[1] / 2, 5]) cube(pk);
+    // converter decks: two vertical decks of 6 converters on edge beside the Rapid (S, M) or on top of the Nexus (L, HD)
+    if (use_rapid) {
+        for (k = [0, 1], j = [0 : 2], i = [0, 1])
+            color("green") translate([-W / 2 + 1 + pk[0] + 2 + k * (tdk[0] + 2), -D / 2 + 2 + i * (tdk[1] + gap), 5 + j * (tdk[2] + 2)]) cube(tdk);
+    } else {
+        for (j = [0 : 5], i = [0, 1])
+            color("green") translate([-W / 2 + 2 + j * (tdk[0] + 2), -D / 2 + 2 + i * (tdk[1] + gap), 5 + pk[2] + 2]) cube(tdk);
+    }
+}
+
+if (part == "bay") bay();
+else { bay(); %contents(); }

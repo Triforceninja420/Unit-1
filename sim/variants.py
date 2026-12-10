@@ -78,7 +78,9 @@ def total_kg(name, skin=None):
 
 
 # Craig-approved (t331u): at size S the battery and converters live in the pelvis, not the torso.
-PELVIS_AT = {"S": ("Battery 4S1P 5.0 Ah, 72 Wh", "Converters, fuses, kill switch, BMS")}
+# Craig-approved 2026-12-09 10:40 PM PT: M does the same. The volumes here are the original guesses; the check with the
+# selected hardware (part boxes, orientation fit, CoM) is bom/pelvis_packaging.py.
+PELVIS_AT = {n: ("Battery 4S1P 5.0 Ah, 72 Wh", "Converters, fuses, kill switch, BMS") for n in ("S", "M")}
 
 
 def torso(name):
@@ -137,7 +139,7 @@ def report():
         pr = lines(n)[2][1]
         w(f"| {n} | {lo:.2f}–{hi:.2f} | {27.2 - hi:.2f}–{27.2 - lo:.2f} | {pr:.0f} |")
     w("")
-    w("Torso volume (gross box 0.288 H × 0.259 H × 70 s mm; torso contents after the S move of battery and converters to the pelvis, list below) and hip / shoulder block width "
+    w("Torso volume (gross box 0.288 H × 0.259 H × 70 s mm; torso contents after the S and M move of battery and converters to the pelvis, list below) and hip / shoulder block width "
       f"(two stacked blocks {2 * BLOCK_W:.1f} mm; stack height {BLOCK_STACK_H} mm):")
     w("")
     w("| Variant | Torso gross (cm³) | Fill | Torso | Hip width 0.191 H (mm) | Hip blocks | Shoulder width 0.259 H (mm) | Shoulder blocks | Torso height 0.288 H vs stack |")
@@ -150,10 +152,14 @@ def report():
           f"{wd['shoulder']:.1f} | {'PASS' if wd['blocks'] <= wd['shoulder'] else 'FAIL'} | "
           f"{wd['torso_h']:.1f} vs {BLOCK_STACK_H} {'PASS' if BLOCK_STACK_H < wd['torso_h'] else 'FAIL'} |")
     w("")
-    pl, ph, pf, hl, hh = pelvis("S")
-    w(f"S pelvis (battery and converters, {pl:.0f}–{ph:.0f} cm³): footprint 0.191 H × 70 s = {pf * 100:.0f} mm² ({0.191 * VARIANTS['S']['H']:.1f} × 70 mm) needs "
-      f"{hl:.0f}–{hh:.0f} mm of pelvis height; the pelvis height is not drawn (TBD). Torso contents without them: "
-      f"{torso('S')[1]}–{torso('S')[2]} cm³ against {torso('S')[0]:.0f} cm³ gross.")
+    for pn in PELVIS_AT:
+        pl, ph, pf, hl, hh = pelvis(pn)
+        w(f"{pn} pelvis (battery and converters, {pl:.0f}–{ph:.0f} cm³ as guessed): footprint 0.191 H × 70 s = {pf * 100:.0f} mm² "
+          f"({0.191 * VARIANTS[pn]['H']:.1f} × {70 * VARIANTS[pn]['s']:.1f} mm) needs {hl:.0f}–{hh:.0f} mm of pelvis height; the pelvis height is not drawn (TBD). "
+          f"Torso contents without them: {torso(pn)[1]}–{torso(pn)[2]} cm³ against {torso(pn)[0]:.0f} cm³ gross.")
+        w("")
+    w("With the selected parts instead of these guesses the battery and electrical set is 2,754 cm³ at S and M and does not fit "
+      "(BMS, contactor and fuse blocks; `bom/pelvis_packaging.py`, `docs/SYSTEMS_SPEC.md` section 14 item i).")
     w("")
     w("Torso contents (cm³, low–high): " + "; ".join(f"{c[0]} {c[1]}–{c[2]} ({c[3]})" for c in TORSO_CONTENTS) + ".")
     w("")
