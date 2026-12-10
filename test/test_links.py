@@ -14,6 +14,7 @@ TOKEN = re.compile(r"^[A-Za-z0-9_./\-]+\." + EXT + r"$")
 IGNORE = {
     "x.stl",
     "BOM_priced.csv",  # priced-BOM working file, kept outside the repo (POLISH_NOTES item 12)
+    "/workspace/unit1_common_rules.md",  # the parent's rules file on the box (DECISIONS.md open-flag sweep 6 names it); not a repo file
 }
 
 
