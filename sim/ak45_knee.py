@@ -203,6 +203,111 @@ def free_range(n):
     return min(ok), max(ok)
 
 
+# ---------------------------------------------------------------- follow-ups (Craig, by voice, 2026-12-10 ~12:32 AM PT)
+# (A) deep squat / B29 release; (B) in-between stage-1 springs. Study only: the applied picks are unchanged.
+import knee_skin_thermal as T  # noqa: E402  read-only: heat P = 1 W + a tau^2, skin ceiling (docs/KNEE_THERMAL.md section 7)
+
+RELEASE_REQ_DEG = 98.0     # firmware B29: both knees at 98 deg before the release (SYSTEMS_SPEC 16.7a)
+RELEASE_CAP_DEG = 100.0    # ARMED limits commanded flexion to 100 deg outside supported postures
+CROUCH_DEG = 90.0
+DEEP_DEG = 135.0
+# rendered intersection drum 1 (with its dowel, turns with the shank) x drum 2 (free on the hub until the dowel meets its lug),
+# cad/ak45_knee_lib.scad, openscad 2021.01: facet count of the exported intersection. 96 = the empty-shell artefact only.
+DOG_SWEEP_ANGLES = [0, 30, 50, 52, 56, 60, 75, 90, 100, 120, 135, 140]
+DOG_SWEEP_FACETS = {
+    "HD-S": [140, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96],
+    "M":    [164, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96],
+    "HD-M": [96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96],
+    "L":    [122, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96],
+    "HD":   [96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96],
+}
+SWEEP_TA = [0.85, 0.95, 1.05, 1.15, 1.25]
+
+
+def stage2_torque(n, flex, ta):
+    e = ENGAGE[n]
+    k2, _ = stage2(n, ta)
+    if e is None or flex <= e or not k2:
+        return 0.0
+    r = CAD[n]["r"]
+    return r * (5.0 + k2 * r * math.radians(flex - e)) / 1000.0
+
+
+def squat(n, flex, legs, released):
+    """Net knee torque the motor holds, N.m (static, repo model). released = B29 gate open: stage 2 out, stage 1 stays."""
+    ta = pick_ta(n)
+    m = holds(n, ta)["m"]
+    t = A.knee_static(m, flex, legs, n) - A.t1(n, flex, ta)
+    if not released:
+        t -= stage2_torque(n, flex, ta)
+    return t
+
+
+def skin_ceiling():
+    return T.network("S", T.CENTRAL)["B0"]["P"]
+
+
+def heat_margin(tau):
+    pc = skin_ceiling()
+    return (pc - T.heat(abs(tau))) / pc
+
+
+def compromise(n):
+    """Study pick (not applied): among SWEEP_TA with a two-leg heat margin of 20-40 %, the one closest to 100 % of the raised bar."""
+    ok = [ta for ta in SWEEP_TA if 0.20 <= heat_margin(holds(n, ta)["two"]) <= 0.40]
+    if not ok:
+        return None
+    return min(ok, key=lambda ta: abs(speed_ratio(n, ta, VPICK) - 1.0))
+
+
+def followups():
+    out = []
+    a = out.append
+    hdr = "| Quantity | " + " | ".join(ORDER) + " |"
+    sep = "| :--- | " + " | ".join(["---:"] * len(ORDER)) + " |"
+    picks = {n: pick_ta(n) for n in ORDER}
+    a("**E. Deep squat and the B29 second-spring release (follow-up A; ESTIMATE, static repo model)**")
+    a("")
+    a(hdr); a(sep)
+    a(row("Stage-2 engagement (dog picks up drum 2), deg", ["none (no stage 2)" if ENGAGE[n] is None else f(ENGAGE[n], 0) for n in ORDER]))
+    a(row("Stage-2 rate re-solved at the applied stage 1, N/mm", ["-" if ENGAGE[n] is None else ("preload only" if (stage2(n, picks[n])[0] or 0) < 0.05 else f(stage2(n, picks[n])[0], 1)) for n in ORDER]))
+    for fl, lab in ((CROUCH_DEG, "90 (crouch)"), (RELEASE_REQ_DEG, "98 (release request)"), (100.0, "100 (ARMED cap)"), (DEEP_DEG, "135 (deep crouch)")):
+        a(row(f"Stage-2 torque at {lab}, N.m", ["-" if ENGAGE[n] is None else f(stage2_torque(n, fl, picks[n])) for n in ORDER]))
+    for legs, lname in ((2, "two-leg"), (1, "one-leg, full weight")):
+        for rel in (False, True):
+            rname = "released" if rel else "engaged"
+            for fl in (CROUCH_DEG, DEEP_DEG):
+                a(row(f"{lname}, stage 2 {rname}, {fl:g} deg: motor net N.m = 7 N.m peak / net",
+                      [f"{f(squat(n, fl, legs, rel))} = {f(A.AK45['peak'] / squat(n, fl, legs, rel)) if squat(n, fl, legs, rel) > 0 else 'inf'}x" for n in ORDER]))
+    a(row("Extra motor torque when stage 2 is released, 100 / 135 deg, N.m (= stage-2 torque)",
+          ["-" if ENGAGE[n] is None else f"{f(stage2_torque(n, 100.0, picks[n]))} / {f(stage2_torque(n, DEEP_DEG, picks[n]))}" for n in ORDER]))
+    a(row("Drum 1 x drum 2 rendered intersection, 0-140 deg: solid overlap (cm3)",
+          ["-" if ENGAGE[n] is None else "0 at every angle" for n in ORDER]))
+    a("")
+    a("**F. In-between stage-1 springs, study only (follow-up B; the applied picks are unchanged)**")
+    a("")
+    a("Stance margin = 2.5 N.m rating / one-leg walking-stance net. Heat: `docs/KNEE_THERMAL.md` section 7 method "
+      "(P = 1 W + 2.05 tau^2, central; ceiling = skin as drawn, B0, 41 C at 25 C ambient = " + f"{skin_ceiling():.2f} W). "
+      "Heat margin = (ceiling - P) / ceiling, steady state.")
+    a("")
+    a("| Size | Stage 1 (N.m) | Swing / raised bar at 22.2 V | One-leg stance net (N.m) = stance margin | Two-leg stance net (N.m): heat (W) = heat margin | One-leg hold heat (W) = heat margin | Status |")
+    a("| :--- | ---: | ---: | ---: | ---: | ---: | :--- |")
+    for n in ORDER:
+        comp = compromise(n)
+        for ta in SWEEP_TA:
+            h = holds(n, ta)
+            P2 = T.heat(abs(h["two"])); P1 = T.heat(h["one"])
+            st = []
+            if abs(ta - picks[n]) < 1e-9:
+                st.append("**applied**")
+            if comp is not None and abs(ta - comp) < 1e-9:
+                st.append("study compromise")
+            a(f"| {n} | {ta:.2f} | {speed_ratio(n, ta, VPICK) * 100:.1f} % | {h['one']:.2f} = {h['one_x']:.2f}x | "
+              f"{abs(h['two']):.2f}: {P2:.2f} = {heat_margin(h['two']) * 100:.0f} % | {P1:.2f} = {heat_margin(h['one']) * 100:.0f} % | {', '.join(st)} |")
+    a("")
+    return "\n".join(out) + "\n"
+
+
 def f(x, d=2):
     return f"{x:,.{d}f}"
 
@@ -297,6 +402,8 @@ def render():
     a("")
     a(f"- Screw loads at the 7 N.m peak (all sizes): rotor 3 x M2.5 on the 27 PCD {sl['rotor']:.1f} N each in shear; "
       f"rear 4 x M2.5 on the 47 PCD {sl['rear']:.1f} N each; cup radial 3 x M2.5 at r 26.75 {sl['cup']:.1f} N each.")
+    a("")
+    out.append(followups().rstrip("\n"))
     a("")
     a(END)
     return "\n".join(out) + "\n"

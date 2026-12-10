@@ -76,3 +76,14 @@ def test_stage2_kept_with_unchanged_angles_and_stops_clear():
         assert K.free_range(n) == (-4.5, 139.5), n
         assert K.STOP_SWEEP[n][0] > 0 and K.STOP_SWEEP[n][-1] > 0, n
         assert 60.0 <= K.CAD[n]["depth"] <= 67.0, n
+
+
+def test_followup_squat_and_study_do_not_change_the_picks():
+    K = _mod()
+    assert {n: K.pick_ta(n) for n in K.ORDER} == {"S": 1.25, "HD-S": 0.85, "M": 1.25, "HD-M": 1.25, "L": 1.25, "HD": 1.25}
+    # unsupported two-leg deep squat with stage 2 engaged stays within the 7 N.m peak; released, HD-M / L / HD do not
+    for n in K.ORDER:
+        assert K.squat(n, 135.0, 2, False) <= 7.0, n
+    for n in ("HD-M", "L", "HD"):
+        assert K.squat(n, 135.0, 2, True) > 7.0, n
+    assert K.compromise("S") == 0.95 and K.compromise("HD-S") == 0.95

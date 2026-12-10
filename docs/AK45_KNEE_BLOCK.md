@@ -154,6 +154,64 @@ two-leg bend.
 
 - Screw loads at the 7 N.m peak (all sizes): rotor 3 x M2.5 on the 27 PCD 172.8 N each in shear; rear 4 x M2.5 on the 47 PCD 74.5 N each; cup radial 3 x M2.5 at r 26.75 87.2 N each.
 
+**E. Deep squat and the B29 second-spring release (follow-up A; ESTIMATE, static repo model)**
+
+| Quantity | S | HD-S | M | HD-M | L | HD |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stage-2 engagement (dog picks up drum 2), deg | none (no stage 2) | 60 | 60 | 56 | 56 | 52 |
+| Stage-2 rate re-solved at the applied stage 1, N/mm | - | 0.5 | preload only | 7.8 | 12.8 | 10.2 |
+| Stage-2 torque at 90 (crouch), N.m | - | 0.13 | 0.06 | 1.40 | 1.62 | 2.25 |
+| Stage-2 torque at 98 (release request), N.m | - | 0.14 | 0.06 | 1.71 | 1.98 | 2.70 |
+| Stage-2 torque at 100 (ARMED cap), N.m | - | 0.14 | 0.06 | 1.78 | 2.07 | 2.82 |
+| Stage-2 torque at 135 (deep crouch), N.m | - | 0.21 | 0.06 | 3.14 | 3.67 | 4.81 |
+| two-leg, stage 2 engaged, 90 deg: motor net N.m = 7 N.m peak / net | 3.44 = 2.04x | 4.67 = 1.50x | 4.62 = 1.52x | 4.67 = 1.50x | 4.67 = 1.50x | 4.67 = 1.50x |
+| two-leg, stage 2 engaged, 135 deg: motor net N.m = 7 N.m peak / net | 4.86 = 1.44x | 6.30 = 1.11x | 6.42 = 1.09x | 5.15 = 1.36x | 4.91 = 1.42x | 4.59 = 1.53x |
+| two-leg, stage 2 released, 90 deg: motor net N.m = 7 N.m peak / net | 3.44 = 2.04x | 4.79 = 1.46x | 4.68 = 1.50x | 6.07 = 1.15x | 6.29 = 1.11x | 6.92 = 1.01x |
+| two-leg, stage 2 released, 135 deg: motor net N.m = 7 N.m peak / net | 4.86 = 1.44x | 6.51 = 1.08x | 6.49 = 1.08x | 8.29 = 0.84x | 8.58 = 0.82x | 9.39 = 0.75x |
+| one-leg, full weight, stage 2 engaged, 90 deg: motor net N.m = 7 N.m peak / net | 8.28 = 0.85x | 10.49 = 0.67x | 10.73 = 0.65x | 12.20 = 0.57x | 12.41 = 0.56x | 13.07 = 0.54x |
+| one-leg, full weight, stage 2 engaged, 135 deg: motor net N.m = 7 N.m peak / net | 11.19 = 0.63x | 13.91 = 0.50x | 14.41 = 0.49x | 15.00 = 0.47x | 15.03 = 0.47x | 15.57 = 0.45x |
+| one-leg, full weight, stage 2 released, 90 deg: motor net N.m = 7 N.m peak / net | 8.28 = 0.85x | 10.62 = 0.66x | 10.79 = 0.65x | 13.60 = 0.51x | 14.03 = 0.50x | 15.32 = 0.46x |
+| one-leg, full weight, stage 2 released, 135 deg: motor net N.m = 7 N.m peak / net | 11.19 = 0.63x | 14.12 = 0.50x | 14.47 = 0.48x | 18.13 = 0.39x | 18.70 = 0.37x | 20.38 = 0.34x |
+| Extra motor torque when stage 2 is released, 100 / 135 deg, N.m (= stage-2 torque) | - | 0.14 / 0.21 | 0.06 / 0.06 | 1.78 / 3.14 | 2.07 / 3.67 | 2.82 / 4.81 |
+| Drum 1 x drum 2 rendered intersection, 0-140 deg: solid overlap (cm3) | - | 0 at every angle | 0 at every angle | 0 at every angle | 0 at every angle | 0 at every angle |
+
+**F. In-between stage-1 springs, study only (follow-up B; the applied picks are unchanged)**
+
+Stance margin = 2.5 N.m rating / one-leg walking-stance net. Heat: `docs/KNEE_THERMAL.md` section 7 method (P = 1 W + 2.05 tau^2, central; ceiling = skin as drawn, B0, 41 C at 25 C ambient = 1.95 W). Heat margin = (ceiling - P) / ceiling, steady state.
+
+| Size | Stage 1 (N.m) | Swing / raised bar at 22.2 V | One-leg stance net (N.m) = stance margin | Two-leg stance net (N.m): heat (W) = heat margin | One-leg hold heat (W) = heat margin | Status |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| S | 0.85 | 97.0 % | 2.07 = 1.21x | 0.59: 1.72 = 12 % | 9.82 = -404 % |  |
+| S | 0.95 | 96.2 % | 1.97 = 1.27x | 0.49: 1.50 = 23 % | 8.99 = -361 % | study compromise |
+| S | 1.05 | 95.4 % | 1.87 = 1.33x | 0.39: 1.32 = 32 % | 8.20 = -321 % |  |
+| S | 1.15 | 94.6 % | 1.77 = 1.41x | 0.29: 1.18 = 40 % | 7.45 = -282 % |  |
+| S | 1.25 | 93.8 % | 1.67 = 1.49x | 0.19: 1.08 = 45 % | 6.75 = -246 % | **applied** |
+| HD-S | 0.85 | 100.1 % | 1.98 = 1.26x | 0.55: 1.62 = 17 % | 9.04 = -364 % | **applied** |
+| HD-S | 0.95 | 99.3 % | 1.88 = 1.33x | 0.45: 1.41 = 27 % | 8.25 = -323 % | study compromise |
+| HD-S | 1.05 | 98.5 % | 1.78 = 1.40x | 0.35: 1.25 = 36 % | 7.50 = -285 % |  |
+| HD-S | 1.15 | 97.7 % | 1.68 = 1.49x | 0.25: 1.13 = 42 % | 6.79 = -248 % |  |
+| HD-S | 1.25 | 96.9 % | 1.58 = 1.58x | 0.15: 1.05 = 46 % | 6.12 = -214 % |  |
+| M | 0.85 | 103.4 % | 2.12 = 1.18x | 0.62: 1.78 = 9 % | 10.18 = -422 % |  |
+| M | 0.95 | 102.5 % | 2.02 = 1.24x | 0.52: 1.55 = 21 % | 9.34 = -379 % |  |
+| M | 1.05 | 101.7 % | 1.92 = 1.30x | 0.42: 1.35 = 30 % | 8.53 = -338 % |  |
+| M | 1.15 | 100.9 % | 1.82 = 1.38x | 0.32: 1.20 = 38 % | 7.76 = -298 % | study compromise |
+| M | 1.25 | 100.0 % | 1.72 = 1.46x | 0.22: 1.10 = 44 % | 7.04 = -261 % | **applied** |
+| HD-M | 0.85 | 106.2 % | 2.09 = 1.20x | 0.60: 1.75 = 10 % | 9.93 = -410 % |  |
+| HD-M | 0.95 | 105.3 % | 1.99 = 1.26x | 0.50: 1.52 = 22 % | 9.10 = -367 % |  |
+| HD-M | 1.05 | 104.4 % | 1.89 = 1.32x | 0.40: 1.33 = 32 % | 8.30 = -326 % |  |
+| HD-M | 1.15 | 103.6 % | 1.79 = 1.40x | 0.30: 1.19 = 39 % | 7.55 = -287 % | study compromise |
+| HD-M | 1.25 | 102.7 % | 1.69 = 1.48x | 0.20: 1.09 = 44 % | 6.84 = -251 % | **applied** |
+| L | 0.85 | 109.3 % | 2.07 = 1.20x | 0.60: 1.73 = 11 % | 9.83 = -404 % |  |
+| L | 0.95 | 108.4 % | 1.97 = 1.27x | 0.50: 1.51 = 23 % | 8.99 = -361 % |  |
+| L | 1.05 | 107.5 % | 1.87 = 1.33x | 0.40: 1.32 = 32 % | 8.21 = -321 % |  |
+| L | 1.15 | 106.6 % | 1.77 = 1.41x | 0.30: 1.18 = 39 % | 7.46 = -283 % | study compromise |
+| L | 1.25 | 105.8 % | 1.67 = 1.49x | 0.20: 1.08 = 45 % | 6.75 = -246 % | **applied** |
+| HD | 0.85 | 109.0 % | 2.12 = 1.18x | 0.62: 1.79 = 8 % | 10.24 = -425 % |  |
+| HD | 0.95 | 108.1 % | 2.02 = 1.24x | 0.52: 1.56 = 20 % | 9.39 = -382 % |  |
+| HD | 1.05 | 107.2 % | 1.92 = 1.30x | 0.42: 1.37 = 30 % | 8.58 = -340 % |  |
+| HD | 1.15 | 106.4 % | 1.82 = 1.37x | 0.32: 1.21 = 38 % | 7.81 = -301 % | study compromise |
+| HD | 1.25 | 105.3 % | 1.72 = 1.45x | 0.22: 1.10 = 44 % | 7.08 = -263 % | **applied** |
+
 <!-- ak45_knee.py END -->
 
 Notes: the thigh is the femur plus the knee actuator (hip parts excluded); the shank row assumes the repo's 0.319 kg shank
@@ -191,3 +249,49 @@ sit on a seat), never a free deep squat (section 6).
 - Joint stops (`sim/joint_stops.py`): the XH540 knee body that stood proud of the femur's back face is gone; the knee block's
   medial extent and the knee width (table A) are the new inputs for the hip-pitch and hip-yaw checks.
 - Motor STEP details (section 1) and a bench check of the swing speed and droop (the vendor speed graph was not read).
+
+## 8. Deep squat and the B29 second-spring release (follow-up A, Craig by voice, 2026-12-10 ~12:32 AM PT)
+
+Checked against `cad/ak45_knee_lib.scad` (drums, dowel, lugs), `cad/knee_assist.scad` (keeper and gate) and `sim/ak45_knee.py`
+(table E). Estimates from the static repo model.
+
+- **Where stage 2 engages:** the dowel on drum 1 (turns with the shank) meets the drive lug on drum 2 (free on the hub) at
+  **60° HD-S and M, 56° L and HD-M, 52° HD**. S has no stage 2 and no release. Below that angle stage 2 adds nothing.
+- **How it is released:** not by a knee angle. The B29 keeper is a commanded cord keeper at the spring end
+  (`docs/GAIT_GAP_PROPOSAL.md` section 15): the gate lets the stage-2 cord ferrule pass, the spring returns to its stop and
+  drum 2 turns free, dragged by the dowel. The firmware (SYSTEMS_SPEC 16.7a) asks for the release at both knees at 98°, and
+  ARMED limits commanded flexion to 100° outside supported postures. Craig (about 12:30 AM PT): **supported postures only**.
+- **Supported deep squat with the release open:** stage 2 is out from 98° on, so it neither resists nor helps past 98°. Only
+  stage 1 stays (about 1.3 N·m at 135°). The crouch at 90° is below the release request, so stage 2 is still engaged there and
+  helps. A supported posture carries part of the weight on the shin or seat, so the free two-leg numbers in table E are an
+  upper bound on the knee load.
+- **Does it bind:** no. The rendered intersection of drum 1 (with its dowel) and drum 2 has no solid overlap at any angle from
+  0 to 140° at HD-S, M, HD-M, L and HD (facet count of the exported intersection is the empty-shell artefact). The dowel keeps
+  pushing the lug and the lug never passes it, so drum 2 stays coupled and nothing needs re-timing; the rest lug and its plate
+  pin are on the other face of drum 2. **No change to the release geometry or the engagement angles.**
+- **Unsupported, stage 2 stays engaged:** two-leg, the motor holds 3.44–4.67 N·m at 90° and 4.59–6.42 N·m at 135°, within the
+  7 N·m peak (1.09–2.04×). Releasing stage 2 costs the motor the stage-2 torque: 0.06–2.82 N·m at 100° and 0.06–4.81 N·m at
+  135°. With stage 2 released, a free two-leg squat at 135° needs 8.29 / 8.58 / 9.39 N·m at HD-M / L / HD, over the peak, which
+  is why the release is for supported postures only. A one-leg deep squat with the full weight is over the peak at every size
+  (8.3–15.6 N·m at 90–135°), engaged or not.
+
+## 9. In-between stage-1 springs (follow-up B, study only; the applied springs are unchanged)
+
+Table F sweeps the stage-1 torque at the stance over 0.85 / 0.95 / 1.05 / 1.15 / 1.25 N·m at all six sizes.
+
+- **Speed:** swing speed over Craig's raised bar at 22.2 V, with the reflected rotor, yoke and drum 1 (`swing_load`).
+- **Stance margin:** 2.5 N·m rating / one-leg walking-stance net.
+- **Heat:** the `docs/KNEE_THERMAL.md` section 7 method, P = 1 W + 2.05 τ² (central), ceiling 1.95 W (skin as drawn, 41 °C at
+  25 °C ambient). Heat margin = (ceiling − P) / ceiling.
+  - **Two-leg** standing hold: the margin is 8–46 % across the sweep.
+  - **One-leg** hold: 6.1–10.2 W, so the steady-state margin is **−214 % to −425 %** at every size and every spring.
+    `docs/KNEE_THERMAL.md` table E turns this into a time limit (minutes to the cap), not a steady margin. No spring in the
+    sweep gives a positive one-leg steady heat margin.
+- **Study compromise** (closest to 100 % of the bar among the springs with a two-leg heat margin of 20–40 %): S 0.95 N·m
+  (96.2 %, 23 %), HD-S 0.95 (99.3 %, 27 %), M 1.15 (100.9 %, 38 %), HD-M 1.15 (103.6 %, 39 %), L 1.15 (106.6 %, 39 %), HD 1.15
+  (106.4 %, 38 %). The applied springs stay S 1.25, HD-S 0.85, others 1.25 (Craig).
+- **Spring class:** every point in the sweep is the same geometry class, a low-rate extension spring (0.2 N/mm) with a high
+  preload. S at 0.85–1.25 N·m needs about 76–113 N of cord preload on the 11.0 mm drum and 26.9 mm of travel; HD-S needs
+  57–84 N and 36.1 mm. That combination (preload well above the rate × travel) is usually a **custom** extension spring or a
+  catalog spring used with a long initial stretch; no catalog was checked. **For the fabricator:** source to table C (rate,
+  preload, travel, cord rating); no vendor part is picked here.
