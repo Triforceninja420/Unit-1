@@ -120,7 +120,24 @@ ak_win_x0 = ak_mot_l - ak_plug_x1 - 2.0;
 ak_win_x1 = ak_mot_l - ak_plug_x0 + 2.0;
 ak_win_w  = 14.0;                  // tangential window for the XT30 plug and cable (plug size TBD)
 
+// Toe-spring mounts (docs/TOE_TENDON_REDESIGN.md section 12, request to this job; docs/AK45_KNEE_BLOCK.md section 10).
+// Cheek A cap: a Ø12 x 1.0 mm cap washer sits in a flush pocket on cheek A's medial face, on the knee axis, over the rotor-centre clearance hole.
+// An M3 stud through the cap stands ak_stud_proud proud of the face; the eyelet post (cad/toe_tendon_spring.scad, M3 tap hole 2.0 mm deep) screws on.
+// The pocket is flush so the post length is measured from the cheek face exactly as the toe job's table assumes. Cap and stud are bought or
+// machined parts (fabricator). Femur anchor face: 2 x M3 pilot holes (Ø2.5) in the bar's medial wall at 20 mm from the hip end (5 mm below it, plus 15 mm along the
+// thigh anchor plate), z = +-4.5 mm; the wall is 3.4 x s x k thick (3.4 mm at S): the holes run through the wall (into the cable bay at S, HD-S, M, where the bay
+// starts at 15 x s mm; blind in solid at HD-M, L, HD where it starts at 18.4-19.5 mm), so self-tapping or nut-trap fit (fabricator).
+ak_cap_d       = 12.0;
+ak_cap_t       = 1.0;
+ak_stud_d      = 3.0;
+ak_stud_proud  = 2.5;
+ak_anc_y       = 20.0;      // from the femur's hip end, along the bar
+ak_anc_z       = 4.5;
+ak_anc_d       = 2.5;       // M3 tap / self-tapping pilot through the medial wall
+
 assert(ak_wall >= 3.0, "cup wall under 3 mm");
+assert(ak_tc - ak_cap_t >= 2.5, "cheek A under 2.5 mm behind the cap pocket");
+assert(ak_wall >= 3.0, "anchor holes: medial wall under 3 mm");
 assert(ak_drum_r + 1.0 < ak_rin, "drum inside the bridge radius");
 assert(!ak_st2 || ak_drum_r - 1.0 - (ak_hub_od + 0.15) / 2 >= 2.0, "drum 2 web on the hub under 2 mm");
 assert(!ak_st2 || 0.75 * ak_drum_r - 1.5 - (ak_hub_od + 0.15) / 2 >= 1.2, "drum 2 lug web under 1.2 mm");
@@ -178,6 +195,8 @@ module ak_femur() {
             cylinder(d = 2.9, h = ak_Rb + 1);
             translate([0, 0, ak_Rb - 1.5]) cylinder(d1 = 2.9, d2 = 5.9, h = 1.51);
         }
+        // toe-spring thigh anchor face: 2 x M3 through the bar's medial wall (docs/AK45_KNEE_BLOCK.md section 10)
+        for (z = [-ak_anc_z, ak_anc_z]) translate([ak_xb0 - 1, -ak_pin_y + ak_anc_y, z]) rotate([0, 90, 0]) cylinder(d = ak_anc_d, h = ak_wall + 2);
         // lightening and cable bay (the old knee-servo pocket, shortened), open at the back face
         translate([xc - ak_bay_w / 2, -ak_pin_y + ak_bay_y0, -ak_h - 1]) cube([ak_bay_w, ak_bay_l, ak_bay_d + 1]);
     }
@@ -203,6 +222,12 @@ module ak_plate() {
     }
 }
 
+// ---------- stud cap on cheek A (bought / machined; fabricator) and its M3 stud ----------
+module ak_cap() {
+    translate([-ak_tc, 0, 0]) rotate([0, 90, 0]) cylinder(d = ak_cap_d - 0.2, h = ak_cap_t);
+    translate([-ak_tc - ak_stud_proud, 0, 0]) rotate([0, 90, 0]) cylinder(d = ak_stud_d, h = ak_stud_proud + ak_cap_t);
+}
+
 // ---------- knee tube (304, existing stock) ----------
 module ak_tube() {
     difference() {
@@ -225,6 +250,7 @@ module ak_yoke() {
             translate([-ak_tc - 1, 0, 0]) rotate([0, 90, 0]) cylinder(d = 5.0, h = 1 + 2.6);                      // head counterbore
         }
         translate([-ak_tc - 1, 0, 0]) rotate([0, 90, 0]) cylinder(d = 8.0, h = ak_tc + 2);                         // rotor centre clearance (bore TBD)
+        translate([-ak_tc - 1, 0, 0]) rotate([0, 90, 0]) cylinder(d = ak_cap_d, h = 1 + ak_cap_t);               // flush pocket for the stud cap (toe spring eyelet post)
         translate([ak_xcb - 1, 0, 0]) rotate([0, 90, 0]) cylinder(d = ak_pin + 0.15, h = ak_tc + 2);               // running fit on the tube
         for (a = [90, 270]) translate([ak_xcb - 1, 0.75 * ak_drum_r * cos(a), -0.75 * ak_drum_r * sin(a)])
             rotate([0, 90, 0]) cylinder(d = 1.8, h = 6);                                                           // drum-1 M2 screws

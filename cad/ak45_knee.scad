@@ -4,7 +4,7 @@
 // openscad --hardwarnings -D 'variant="HD-M"' -D 'part="femur"' -o femur_HD-M.stl cad/ak45_knee.scad
 // part: "femur" (printed femur: bar, neck, motor cup, extension stop lug), "plate" (6061 floor plate with the drum-2 hub),
 //       "yoke" (printed shank yoke: cheek A on the rotor, cheek B on the tube, bridge = stop face), "tube" (304 knee tube),
-//       "motor" (AK45-10 envelope from the drawing), "drum1", "drum2" (stage 1 / stage 2 drums), "assembly" (all, at knee angle `knee`), "section" (assembly cut at z = 0)
+//       "motor" (AK45-10 envelope from the drawing), "drum1", "drum2" (stage 1 / stage 2 drums), "cap" (stud cap + M3 stud on cheek A for the toe-spring eyelet post), "assembly" (all, at knee angle `knee`), "section" (assembly cut at z = 0)
 // variant: "S", "HD-S", "M", "HD-M", "L", "HD".
 variant = "S";
 part    = "assembly";
@@ -19,6 +19,7 @@ module ak_assembly() {
     color("dimgray") ak_motor();
     rotate([-knee, 0, 0]) {
         color("steelblue") ak_yoke();
+        color("silver") ak_cap();
         color("orange") ak_drum1();
     }
     if (ak_st2) color("tan") ak_drum2();
@@ -28,6 +29,7 @@ if (part == "femur") ak_femur();
 else if (part == "plate") ak_plate();
 else if (part == "yoke") ak_yoke();
 else if (part == "tube") ak_tube();
+else if (part == "cap") ak_cap();
 else if (part == "motor") ak_motor();
 else if (part == "drum1") ak_drum1();
 else if (part == "drum2") ak_drum2();
