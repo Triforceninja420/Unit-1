@@ -650,3 +650,16 @@ The ankle CAD must provide the 73 × 55 × 66.6 mm stage space (the ankle is not
 
 Craig approved the CubeMars AK45-10 knees, which need a 6S battery, pending a study. The HD-S 4S2P pick above stays as briefed, but its voltage is provisional: a 6S option from the P50B cells (6S2P, 12 cells, about 449 cm³ and a core set near 166 mm by scaling, ESTIMATE) is TBD and probably does not fit the 139.1 mm HD-S torso. No further 4S-specific optimization (`docs/SIZE_LADDER_PROPOSAL.md` section 11.1).
 
+## 2026-12-09, 11:43 PM PT — Craig's decision: the HD-S pack on 6S is a 6S1P of 6 × Molicel P50B
+
+| # | Craig's decision | Applied |
+| :--- | :--- | :--- |
+| 1 | **HD-S pack: a single six-cell string, 6S1P of 6 × Molicel P50B** (for the AK45-10 knees' 6S bus, approved 11:37 PM PT). It replaces the 4S2P of 11:21 PM PT | `bom/pelvis_packaging.py` `PACK_6S1P_BUILD` and `EXTRA["HD-S"]["pack_w"]` = 67.65; `docs/POWER_6S.md` section 1; `docs/SIZE_LADDER_PROPOSAL.md` HD-S row and section 11.3. Core set **123.1 mm against the 139.1 mm torso (16.0 mm spare)**; 450 g; 108 Wh; skin-on 11.80–13.63 kg; $11,124.24 + build materials TBD; runtime 83–96 min (estimates) |
+
+**Checks that fail (stated plainly):** the worst real peak, 51.6 A at 18.0 V, is 1.16 × the P50B's 60 A continuous rating (1.9 A short of the 1.20 × rule); the 1,200 W sustained limit carried over from 4S is 66.7 A (6.7 A over); the 91.6 A all-stall bound is 31.6 A over, and Molicel publishes no pulse rating.
+
+**Needs Craig's OK:** an HD-S-only current limit (50 A sustained, never above 60 A, shedding at once above 60 A, latched stop if still over after step 3; `docs/POWER_6S.md` section 1). Conservative option; until Craig answers, it is the specified value for HD-S.
+
+**Jade's calls for Craig's review:** cells upright in a 3 × 2 grid (67.65 mm across the bay), using the 4S2P's +3 mm build allowances and 75 g per cell with materials; HD-S and HD-M take the load cases of the heavier neighbouring size.
+
+**For the fabricator:** the 6-cell holder, the nickel strip or busbar for 60 A, the 6S balance leads to the TinyBMS, the XT150 lead, cell matching and a capacity check, the temperature sensors, the mount, weighing the pack; the cells (6 × Molicel P50B, $59.94 at the 11:21 PM PT price; the store's page got a 403 at 11:41 PM PT, so stock and price need rechecking).

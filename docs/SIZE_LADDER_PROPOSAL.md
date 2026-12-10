@@ -436,7 +436,7 @@ Written about 11:50 PM PT against main at 554884c (the TinyBMS is on main). Logg
 
 ### 11.3 HD-S pack on 6S: 6S1P of 6 × Molicel P50B (Craig's decision, 2026-12-09 11:43 PM PT; applied)
 
-The AK45-10 knees need a 6S bus, and the 6S2P from the same cells would need about 164 mm of core set against the 139.1 mm torso. Craig picked a single six-cell string. The full check, the current-limit proposal and the fabricator list go in **docs/POWER_6S.md section 1** with the 6S current model bom/power_6s.py (next commit of this job; the numbers below come from it). Summary (estimates):
+The AK45-10 knees need a 6S bus, and the 6S2P from the same cells would need about 164 mm of core set against the 139.1 mm torso. Craig picked a single six-cell string. The full check, the current-limit proposal and the fabricator list are in **`docs/POWER_6S.md` section 1**; the numbers below come from `bom/power_6s.py`. Summary (estimates):
 
 | HD-S | 4S2P (11:21 PM PT) | **6S1P (11:43 PM PT)** |
 | :--- | :--- | :--- |
@@ -450,7 +450,7 @@ The AK45-10 knees need a 6S bus, and the 6S2P from the same cells would need abo
 | Cell current (1P: cell = pack) at 18.0 V | — | standing 26.2 A, worst 10 s RMS 35.8 A, worst real peak 51.6 A (1.16 × on the 60 A rating, **1.9 A short of 1.20 ×**); the 1,200 W sustained limit, 66.7 A, is **6.7 A over**; the 91.6 A all-stall bound is **31.6 A over** (no pulse rating published) |
 | CoM | 0.28 mm lower | 0.70–0.81 mm lower |
 
-**Needs Craig's OK:** an HD-S-only current limit of 50 A sustained, peaks capped at 60 A, shedding at once above 60 A and a latched stop if still over (docs/POWER_6S.md section 1). The mass and cost here are the pack change only; the AK45-10 knees and the 6S electrical changes are added by their jobs.
+**Needs Craig's OK:** an HD-S-only current limit of 50 A sustained, peaks capped at 60 A, shedding at once above 60 A and a latched stop if still over (`docs/POWER_6S.md` section 1). The mass and cost here are the pack change only; the AK45-10 knees and the 6S electrical changes are added by their jobs.
 
 **Logged as Craig's decision** (`docs/DECISIONS.md`, 11:43 PM PT entry, next commit). **For the fabricator:** the 6-cell holder (3 × 2, upright, about 67.65 × 46.1 × 73.15 mm), nickel strip or busbar for 60 A, the 6S balance leads to the TinyBMS, the XT150 lead, cell matching and a capacity check, the temperature sensors, the mount, weighing the pack, and rechecking the cell price and stock (6 × $9.99 as sourced at 11:21 PM PT; the store page got a 403 at 11:41 PM PT).
 
