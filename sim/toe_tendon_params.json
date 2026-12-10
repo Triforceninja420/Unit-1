@@ -60,6 +60,9 @@
   "rule_rate": "largest rate in 0.1 N/mm steps, cap 3.0 N/mm, leaving 4.6 N at the 50 deg plantar stop",
   "layout_mm": {
    "eyelet_post_from_yoke_face": 4.0,
+   "eyelet_post_from_yoke_face_by_size": {
+    "S": 2.75
+   },
    "clearance_hip_end": 5.0,
    "anchor": 4.0,
    "clearance_knee_end": 4.0,
@@ -95,7 +98,7 @@
      "f_max": 67.325
     },
     "stack_available_mm": 68.5,
-    "eyelet_x_mm": -8.0,
+    "eyelet_x_mm": -6.75,
     "slack_above_deg": 61.38,
     "T_plantar_stop_N": 5.96
    },
