@@ -30,6 +30,7 @@ Run the safety gates of `docs/BUILDERS_GUIDE.md` section 7 first (gate 1, the E-
 | Hands pass (`docs/HANDS.md`; the deferred backlog line in POLISH_NOTES, not a numbered item) | B19 spool calibration; B20 free-motion load, lag, current; B21 torque cap and contact force; B22 motion timing against human data; B23 grip checks; B26 thumb opposition axis | B19, B20, B21, B22, B23, B26 |
 | AK45-10 knee firmware (`docs/SYSTEMS_SPEC.md` section 16; Craig-approved knees, 2026-12-09 11:37 PM PT; not a numbered POLISH_NOTES item) | B32 CAN bring-up, protocol checks, calibration, faults and the thermal fit | B32 |
 | Joint stops (`docs/JOINT_STOPS.md`; Craig-approved 2026-12-09 11:28 PM PT, not a numbered POLISH_NOTES item) | B33 stop angles; B34 stop impact and pads; B35 clearance sweep; B36 firmware soft and coupled limits | B33, B34, B35, B36 |
+| Ankle pitch 2.5:1 stage (Craig 2026-12-10 6:31 AM PT, ankle picks A1 and A2; `docs/ANKLE_JOINT.md` section 14; not a numbered POLISH_NOTES item) | B44 stage efficiency and HD heel-lift margin |
 
 Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 (requirement), 20 (BOM line), 21 (BMS stand-in; its bench check is B19). Item 10 (TBD parts) is a list of parts nobody has selected; it is closed by purchasing decisions, not measurements (`docs/BOM.md` section 4 has the requirement for each).
 
@@ -415,6 +416,7 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B41 | | | | | |
 | B42 | | | | | |
 | B43 | | | | | |
+| B44 | | | | | |
 
 ## 4. Added procedures (appended)
 
@@ -448,3 +450,14 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Parts:** use the fitted parts, XM540-W270-T for the hip roll and the stock STS3250 for the ankle, not the MX-64AT and ST-3215-C018 named in B5 above.
 - **If it fails:** the result is a firmware one-leg stand time limit with a rest rule, reported to Craig; no hardware change.
 - **Record:** section 3 row B5, with the time to 70 °C.
+
+### B44. Ankle pitch stage: real efficiency and the HD heel-lift margin (Craig 2026-12-10 6:31 AM PT, ankle pick A2; `docs/ANKLE_JOINT.md` section 14)
+
+Craig accepted HD at 1.17 × the heel-rise torque against the 1.20 target **on condition that the stage's real efficiency is bench-tested first** (A2). This runs before the stage is built into a robot. It is `docs/ANKLE_STAGE.md` bench A1 with the HD heel-lift check added.
+
+- **Measure:** (a) stage efficiency η = output torque ÷ (2.5 × servo torque) at 25, 50 and 100 % of the rated output, servo torque from the STS3250 load register and current against a calibrated torque arm on the servo alone; (b) the output stall torque of the STS3250 with the stage at 11.5 V; (c) an HD heel lift: one stage-driven ankle lifting a dummy load of the HD complete high mass over the toe line (single support), or the equivalent torque on a lever.
+- **Equipment:** one STS3250 with a built pitch stage (stock or production gears, record which), a torque arm or lever with a calibrated spring scale or load cell, the 12 V bench supply at 11.5 V, a current meter, an HD-size foot and ankle mock-up or a lever rig at HD's MTP-to-ankle offset (`docs/ANKLE_REDESIGN_STUDY.md` section 1).
+- **Conditions:** 25 °C room; gears greased as built; servo case below 50 °C at the start; three runs per load point.
+- **Pass:** η ≥ 0.92 at every load point `[doc]` (`docs/ANKLE_STAGE.md` section 9, A1; design 0.95, ESTIMATE); output stall ≥ 9.99 N·m, the HD heel-rise need at the high mass with the foot skin and the stage `[derived]` (`docs/ANKLE_REDESIGN_STUDY.md`, option B); η ≥ 0.92 gives about 1.13 × at HD and the break-even is η ≈ 0.815 `[derived]`; the HD heel lift holds for 5 s without the servo's overload protection tripping `[none]` (Jade's call).
+- **If it fails:** report to Craig with the measured η and margin; the options in the study (a higher ratio at HD, a different actuator class) are his.
+- **Record:** section 3 row B44; then `docs/ANKLE_JOINT.md` section 14 and `docs/OPEN_FLAGS.md`.
