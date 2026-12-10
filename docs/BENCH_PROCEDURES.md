@@ -413,6 +413,8 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B39 | | | | | |
 | B40 | | | | | |
 | B41 | | | | | |
+| B42 | | | | | |
+| B43 | | | | | |
 
 ## 4. Added procedures (appended)
 
@@ -423,3 +425,19 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Conditions:** room 23 +/- 2 C; strain from 0 to 20 % (the design strain at the largest speech gape) at 7.84 Hz (the fastest published mean syllable rate) and also at 3 Hz; 3 coupons per case and bond route; the coupon is unstretched at the closed-mouth position.
 - **Pass:** (proposed, Jade's call for Craig's review; no fatigue or peel figure is published for these materials) (a) no visible crack, whitening or bond-edge lifting after 10^6 cycles, the peak force at 20 % strain falls by no more than 30 % from the first cycle, and the permanent set is at most 5 % of the free span; (b) the peel force per unit width is at least 0.083 N/mm, the estimated peel demand at the design strain (`docs/COMPONENT_DATA.md` section 8.2), with a margin to be set once the spread is known; a joint that fails in the Ecoflex rather than in the bond is acceptable. All pass values are proposals `[none]`; the 0.083 N/mm peel demand is `[derived]` (`docs/COMPONENT_DATA.md` section 8.2).
 - **Record:** section 3 row B41; then `docs/COMPONENT_DATA.md` section 8 and `docs/SYSTEMS_SPEC.md` section 13.
+
+### B42. Knee and servo-hub regeneration, bus rise and the brake clamp (`docs/REGEN_BRAKING.md`; Jade's call for Craig's review, 2026-12-10)
+
+- **Measure:** (a) the +LEG bus voltage against time at the AK48 input while one knee, then both, decelerate a known load (gantry or rig only) from the no-load speed region down to zero: peak voltage, time above 26.0 V, clamp turn-on and turn-off voltages, clamp resistor current; (b) the same with the legs idle (hip and ankle servos powered, no motion) and with the legs holding a standing pose; (c) the bus capacitance on +LEG (LCR meter, contactor open, bank disconnected); (d) the voltage at each hip, arm and ankle servo hub while a servo is back-driven by hand to its no-load speed and released; (e) that D1 blocks: a bench supply on +L at 26 V with +B at 25.2 V, current into +B.
+- **Equipment:** bench supply at 25.2 V with a current limit, an oscilloscope at 1 MS/s or better on +LEG and a hub, a current probe on the clamp resistor, LCR meter, a rig that can drive a knee as a generator.
+- **Conditions:** pack replaced by the bench supply (cannot sink) so any regeneration shows on the bus; 25.2 V full-charge setting; clamp fitted.
+- **Pass:** peak +LEG bus voltage at or below 26.8 V `[doc]` (clamp 26.3 V on, 28 V driver limit); the clamp turns on at 26.3 ± 0.3 V and off at 26.0 ± 0.3 V `[none]`; D1 passes under 10 mA reverse `[none]`; each hub stays inside its servo limit (hip, arm 14.8 V; ankle STS3250 12.0 V) `[doc]`. A failure at an ankle hub goes to the firmware braking limit, a bulk capacitor or TVS (finding, not a spec change).
+- **Record:** section 3 row B42; then `docs/REGEN_BRAKING.md` sections 2 and 3.
+
+### B43. Charging dock: contacts, guide pins, charger program and the charge-path OVP (`docs/CHARGING_DOCK.md`; Jade's call for Craig's review, 2026-12-10)
+
+- **Measure:** (a) contact temperature rise at the 3 + 3 power contacts at 5 A for 1 h (thermocouple on the pod-face plate and the dock head); (b) the lateral and yaw capture of the guide pins into the pod sockets and whether the sense pads (10 mm) are touched at the worst foot placement in the recesses; (c) the trip voltage of the 7th Protect module with a bench supply (set 26.2 V); (d) the B6neo in LiPo Charge mode, 6 cells, 5 A: pack voltage at the end of charge, the cell voltages, the time to 4.20 V and the current at the end; (e) the fuse: the dock-side 7.5 A fuse opens with a short at the dock cable; (f) the magnet pull and whether the skin's steel discs are attracted.
+- **Equipment:** the printed dock (all sections dowelled), a pod rear-face mock-up with the contacts, thermocouples, bench supply, calibrated meter, a pack or a set of cells, the B6neo and its 24 V supply.
+- **Conditions:** pod-face mock-up at the six pod_x values of `cad/dock.scad`; 25 °C room.
+- **Pass:** contact rise at or below 30 K at 5 A `[none]` (Jade's call); the pins capture a ±4 mm offset and ±3° yaw and the sense pads make contact `[none]`; the 7th module trips at 26.2 V -3 % / +3 % `[doc]`; the charge ends at 25.2 ± 0.1 V with every cell at or below 4.20 V `[doc]`; the fuse opens `[doc]`.
+- **Record:** section 3 row B43; then `docs/CHARGING_DOCK.md` sections 2 and 5.
