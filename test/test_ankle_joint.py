@@ -61,7 +61,7 @@ def test_geometry_holds():
 def test_document_carries_the_numbers():
     doc = read("docs/ANKLE_JOINT.md")
     for n in A["ORDER"]:
-        L, m, c = A["layout"](n), A["mass"](n), A["com"](n)
+        L, m, c = A["layout"](n), A["mass"](n, True), A["com"](n, True)
         for v in ("%.2f mm" % L["h_r"], "%.2f mm" % L["h_p"], "%.2f mm" % L["z_if"], "%.2f mm" % L["shank_left"],
                   "%.1f mm" % c["z"], "| %.1f |" % m["new"], "%+.1f to %+.1f" % m["delta"]):
             assert v in doc, (n, v)
@@ -70,3 +70,41 @@ def test_document_carries_the_numbers():
         assert v in doc, v
     assert "PROPOSAL" in doc and "No mismatch" in doc and "human-textbook stand-ins" in doc
     assert "Needs Craig's OK" in doc and "Jade's calls for Craig's review" in doc and "For the fabricator" in doc
+
+
+def test_foot_covers_the_roll_servo_overhang():
+    """Craig 12:48 AM PT: the foot is widened (lateral wing on the heel base) so R's lateral end is over the foot, at all six sizes."""
+    src = read("cad/ankle_joint.scad")
+    assert "foot_lat = sv_long + 1.0;" in src and "cube([X_F - t_a - 1.0, foot_lat - ff_w / 2 + 0.01, z_deck]);" in src
+    doc = read("docs/ANKLE_JOINT.md")
+    for n in A["ORDER"]:
+        L, W = A["layout"](n), A["foot_widening"](n)
+        assert W["lat"] == A["SV_LONG"] + 1.0 and W["lat"] > A["SV_LONG"], n           # covered, 1.0 mm margin
+        assert abs(W["w_new"] - (W["lat"] + L["ff_w"] / 2)) < 1e-9 and W["w_new"] > W["w_old"], n
+        assert "%.2f → **%.2f mm**" % (W["w_old"], W["w_new"]) in doc, n
+        assert abs(W["dmass"] - W["dvol"] * A["RESIN"]) < 1e-9 and W["dmass"] > 0, n
+    assert max(A["foot_widening"](n)["dmass"] for n in A["ORDER"]) < 10.0      # a few grams per ankle
+
+
+def test_sim_and_firmware_axis_numbers_are_in_the_doc():
+    doc = read("docs/ANKLE_JOINT.md")
+    assert "## 11. Sim and firmware: the offset pitch and roll axes" in doc
+    for n in A["ORDER"]:
+        a = A["sim_axes"](n)
+        assert abs(a["L1"] + a["L2"] + a["d"] + a["h_r"] - 0.530 * A["VARIANTS"][n][2]) < 1e-6, n   # H, hip and knee heights unchanged
+        assert abs(a["h_p"] - a["h_r"] - a["d"]) < 1e-9 and a["L2"] < a["L2_old"], n
+        for v in ("%.2f → **%.2f**" % (a["L2_old"], a["L2"]), "**%.1f**" % a["stance_y_new"], "%.2f mm / %.2f mm" % (a["p_shift_inv"], a["p_drop_inv"])):
+            assert v in doc, (n, v)
+        assert abs(a["stance_flex_old"] - A["STANCE"][n][1]) < 1e-9
+        assert a["hip_h_new"] - a["hip_h_stance"] < 1.5, n                 # the stance barely moves when the knee flexion is kept
+    cfg = read("firmware/include/config.h")
+    assert "-214.3f" in cfg          # the old S stance target the table starts from
+
+
+def test_pre_wing_figures_are_kept_for_the_sim_mass_job():
+    """sim/sim_mass.py and its tests read mass(n) / com(n) / RENDERED; they stay the pre-wing numbers until that job opts in."""
+    want = {"S": 111.4, "HD-S": 159.2, "M": 131.1, "HD-M": 188.9, "L": 154.9, "HD": 205.6}
+    for n, w in want.items():
+        assert abs(A["mass"](n)["new"] - w) < 0.06, n
+        assert abs(A["mass"](n, True)["new"] - A["mass"](n)["new"] - A["foot_widening"](n)["dmass"]) < 1e-9, n
+        assert A["RENDERED_WING"][n][0] > A["RENDERED"][n]["heel_base"][0], n

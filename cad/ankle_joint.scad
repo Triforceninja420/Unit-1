@@ -78,6 +78,10 @@ x_ff    = rear - ff_len;                 // forefoot heel face
 x_slot  = rear - 5.0 * s;                // toe slot zone starts (toe_d/2 + clearance)
 toe_sweep_h = 19.2 * s;                  // big toe at 70 deg extension (toe_joint.scad geometry)
 lap_t   = 2.0;                           // heel-base deck bonded on the forefoot top
+// Craig 2026-12-10 12:48 AM PT: widen the foot so it covers R's lateral overhang (R's long side is lateral). The heel base grows a
+// lateral wing: foot edge 1 mm past R's lateral end (= the crossbar's lateral end), medial edge unchanged (-ff_w / 2).
+foot_lat = sv_long + 1.0;                // lateral foot edge from the centreline, 37.22 mm at every size
+foot_w_new = foot_lat + ff_w / 2;        // new foot width at the heel base
 
 // --- section sizes ---
 t_a  = max(6.0, 6.0 * s * wall_k);       // arms (fork arms, cradle roll arms)
@@ -138,7 +142,7 @@ assert(t_a >= brg_w + 1, "arm too thin for the 688ZZ seat");
 
 echo(str("ANKLE ", variant, " s=", s, " wall_k=", wall_k, " H=", H, " foot_l=", foot_l, " x_ff=", x_ff, " x_slot=", x_slot,
          " h_r=", h_r, " h_p=", h_p, " z_cb=", z_cb, " z_fk=", z_fk, " z_if=", z_if, " x_p=", x_p,
-         " x_ra0=", x_ra0, " X_F=", X_F, " heel_overhang=", heel_overhang, " width=", y_fh1 - y_fi0,
+         " x_ra0=", x_ra0, " X_F=", X_F, " heel_overhang=", heel_overhang, " width=", y_fh1 - y_fi0, " foot_w_new=", foot_w_new, " foot_lat=", foot_lat,
          " y_fi0=", y_fi0, " y_fh1=", y_fh1, " ankle_h_sim=", ankle_h_sim,
          " ev_face=", ev_face, " inv_face_a=", inv_face_a, " t_a=", t_a, " t_cb=", t_cb, " t_fk=", t_fk));
 
@@ -162,6 +166,8 @@ module heel_base() {
         union() {
             translate([0, -ff_w / 2, 0]) cube([x_ff, ff_w, z_deck]);                                   // sole block
             translate([x_ff - 0.01, -ff_w / 2, ff_h]) cube([X_F - t_a - 1.0 - x_ff, ff_w, lap_t]);    // deck on the forefoot top
+            // lateral wing: R rests on it where it is wider than the forefoot; flush with the sole block, same height as the deck top
+            translate([0, ff_w / 2 - 0.01, 0]) cube([X_F - t_a - 1.0, foot_lat - ff_w / 2 + 0.01, z_deck]);
             // R mount plate (YZ outline = R section, 1 mm proud at the top, plus the medial stop ear)
             translate([x_mp0, 0, 0]) rotate([90, 0, 90]) linear_extrude(t_mp) union() {
                 translate([-shaft_from_end, z_deck - 4]) square([sv_L, h_r + mp_top - (z_deck - 4)]);

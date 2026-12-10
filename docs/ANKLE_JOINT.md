@@ -2,6 +2,8 @@
 
 Written 2026-12-10, about 12:20 AM PT, against main at 30d85d4. Craig approved at 11:45 PM PT on 2026-12-09 drawing the ankle mechanically for the first time, with real hard stops, at 20° up (dorsiflexion) and 50° down (plantarflexion). CAD: `cad/ankle_joint.scad` (all six sizes, every part renders with `openscad --hardwarnings`). Numbers: `python3 bom/ankle_joint.py`; `test/test_ankle_joint.py` keeps this file, the script and the CAD equal. Masses and centres of mass are **ESTIMATES** (rendered volume × 1.20 g/cm³ Tough 2000; steel parts from their volume); nothing was built or weighed. HD-S and HD-M are **PROPOSALS** (`docs/SIZE_LADDER_PROPOSAL.md`), drawn because the CAD is parametric; they are not in the size table.
 
+**Status: finalized, 2026-12-10, about 1:10 AM PT.** Craig answered the three needs-OK items at 12:48 AM PT (section 8): (1) keep the leg height and the raised ankle axis as drawn; (2) widen the foot so it covers R's lateral overhang at all six sizes (done: a lateral wing on the heel base, section 2); (3) study a parallel-linkage ankle as an alternative, not a replacement (ANKLE_LINKAGE_STUDY, a separate document). The numbers the sim and firmware need for the offset pitch and roll axes are in section 11; their files are not edited here.
+
 **Not in scope:** the 2.5:1 ankle stage (`docs/ANKLE_STAGE.md`, `cad/ankle_stage.scad`) stays an option only. This joint is the stock Feetech STS3250 in direct drive. Space for the stage is not reserved (it needs a 73 × 55 mm footprint per servo; see section 9).
 
 ## 1. What is drawn
@@ -14,7 +16,7 @@ shank → **fork** → pitch axis → **P** (pitch servo, body bolted to the cra
 |---|---|---|
 | Fork (`part="fork"`) | Tough 2000, printed | Shank interface plate on top (4 × M3, section 4); lateral arm bolted to P's horn; medial arm carries a 688ZZ on the cradle's 8 mm stub and the 4 mm pitch stop dowel |
 | Cradle (`part="cradle"`) | Tough 2000, printed | Crossbar P lies on; medial P mount plate (P's idler face, 4 × M2, stub socket, plug window, pitch stop pocket); front roll arm bolted to R's horn; rear roll arm with a 688ZZ on the heel base's stub; inversion stop lug |
-| Heel base (`part="heel_base"`) | Tough 2000, printed | Sole block from the heel to the forefoot heel face; 2 mm deck bonded on the forefoot top; R mount plate (R's idler face, 4 × M2, stub socket, plug window, eversion stop corner and inversion stop ear); 10 sheath tunnels on the forefoot seat pattern |
+| Heel base (`part="heel_base"`) | Tough 2000, printed | Sole block from the heel to the forefoot heel face, with a lateral wing that widens the foot under R (section 2); 2 mm deck bonded on the forefoot top; R mount plate (R's idler face, 4 × M2, stub socket, plug window, eversion stop corner and inversion stop ear); 10 sheath tunnels on the forefoot seat pattern |
 | P, R | Feetech STS3250 (existing BOM row) | Servos, drawn as envelopes |
 | 688ZZ × 2, 8 mm stub × 2, 4 mm dowel × 1, bumper pads × 4 | stock / TBD | Section 7 |
 
@@ -26,21 +28,21 @@ Frame: left foot, X forward from the back of the heel, Y lateral, Z up from the 
 
 Formulas: `bom/ankle_joint.py` `layout()`, the same as the SCAD. The foot is the repo's anthropometric foot (`cad/dock.scad`: length 0.152 H) with the forefoot scaled by s (as the sim does); the knee height is the sim's straight-leg geometry (0.530 H − 110 s).
 
-| Size | s / wall_k / H | Roll axis h_r | Pitch axis h_p | Sim ankle height | Shank interface plane | Knee axis (straight leg) | Shank left, interface to knee | Ankle width (fork, Y) | Foot width | R past the foot edge (lateral) | Heel overhang (above ground) |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| S | 1.0 / 1.0 / 449 mm | 23.36 mm | 64.50 mm | 17.97 mm | 95.75 mm | 127.97 mm | 32.22 mm | 58.10 mm | 48.00 mm | 12.22 mm | 9.35 mm |
-| HD-S (PROPOSAL) | 1.075 / 1.5 / 483 mm | 24.03 mm | 68.24 mm | 19.49 mm | 103.16 mm | 137.74 mm | 34.58 mm | 65.45 mm | 51.60 mm | 10.42 mm | 12.96 mm |
-| M | 1.15 / 1.0 / 516 mm | 24.71 mm | 66.60 mm | 20.48 mm | 98.75 mm | 146.98 mm | 48.23 mm | 59.90 mm | 55.20 mm | 8.62 mm | 3.82 mm |
-| HD-M (PROPOSAL) | 1.225 / 1.5 / 550 mm | 25.38 mm | 70.71 mm | 22.00 mm | 106.99 mm | 156.75 mm | 49.76 mm | 68.15 mm | 58.80 mm | 6.82 mm | 8.33 mm |
-| L | 1.3 / 1.0 / 584 mm | 26.06 mm | 68.70 mm | 23.52 mm | 101.75 mm | 166.52 mm | 64.77 mm | 61.70 mm | 62.40 mm | 5.02 mm | 0.00 mm |
-| HD | 1.3 / 1.5 / 584 mm | 26.06 mm | 71.95 mm | 23.52 mm | 108.90 mm | 166.52 mm | 57.62 mm | 69.50 mm | 62.40 mm | 5.02 mm | 5.93 mm |
+| Size | s / wall_k / H | Roll axis h_r | Pitch axis h_p | Sim ankle height | Shank interface plane | Knee axis (straight leg) | Shank left, interface to knee | Ankle width (fork, Y) | Foot width, before → now | Lateral foot edge past R's end | Fork medial arm past the medial foot edge | Heel overhang (above ground) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S | 1 / 1 / 449 mm | 23.36 mm | 64.50 mm | 17.97 mm | 95.75 mm | 127.97 mm | 32.22 mm | 58.10 mm | 48.00 → **61.22 mm** | 1.00 mm | 5.05 mm | 9.35 mm |
+| HD-S (PROPOSAL) | 1.075 / 1.5 / 483 mm | 24.03 mm | 68.24 mm | 19.49 mm | 103.16 mm | 137.74 mm | 34.58 mm | 65.45 mm | 51.60 → **63.02 mm** | 1.00 mm | 6.93 mm | 12.96 mm |
+| M | 1.15 / 1 / 516 mm | 24.71 mm | 66.60 mm | 20.48 mm | 98.75 mm | 146.98 mm | 48.23 mm | 59.90 mm | 55.20 → **64.82 mm** | 1.00 mm | 2.35 mm | 3.82 mm |
+| HD-M (PROPOSAL) | 1.225 / 1.5 / 550 mm | 25.38 mm | 70.71 mm | 22.00 mm | 106.99 mm | 156.75 mm | 49.76 mm | 68.15 mm | 58.80 → **66.62 mm** | 1.00 mm | 4.68 mm | 8.33 mm |
+| L | 1.3 / 1 / 584 mm | 26.06 mm | 68.70 mm | 23.52 mm | 101.75 mm | 166.52 mm | 64.77 mm | 61.70 mm | 62.40 → **68.42 mm** | 1.00 mm | 0.00 mm | 0.00 mm |
+| HD | 1.3 / 1.5 / 584 mm | 26.06 mm | 71.95 mm | 23.52 mm | 108.90 mm | 166.52 mm | 57.62 mm | 69.50 mm | 62.40 → **68.42 mm** | 1.00 mm | 3.55 mm | 5.93 mm |
 
 Notes on the table:
 - **Roll axis** = forefoot top (9 s) + 2 mm deck + 12.36 mm (half of R's 24.72 mm side). It is 2.54 mm (L, HD) to 5.39 mm (S) above the sim's ankle height.
 - **Pitch axis** = crossbar underside (roll axis + 22.28 mm eversion corner height + 1.5 mm bumper) + crossbar (5 s × wall_k) + 12.36 mm.
 - **Shank interface plane** = pitch axis + 25.25 mm (P's front corner reaches 24.00 mm at full dorsiflexion and the P mount plate's stop disc reaches 24.25 mm at full plantarflexion; 1 mm clearance) + the fork plate (6 s × wall_k).
 - **Shank left** is what remains between that plane and the knee axis if H and the knee height stay as they are. At S it is 32.22 mm.
-- **Width**: the fork is 58.10–69.50 mm across, against a 48.00–62.40 mm foot. R's long side reaches 5.02–12.22 mm past the lateral foot edge. Both are above the ground (R's underside is at 11.00 mm or more).
+- **Foot width (Craig, 12:48 AM PT).** Before, R's long side reached 5.02–12.22 mm past the lateral edge of the 48.00–62.40 mm foot (the forefoot block, 48 mm × s). Now the heel base carries a lateral wing from the heel line to the deck's front end (X_F − t_a − 1 mm), as high as the sole block (the deck's top, 9 s + 2 mm), and R rests on it. The lateral foot edge is **37.22 mm from the centreline at every size** (R's lateral end, 36.22 mm, plus 1.0 mm, which is also where the crossbar ends); the medial edge is unchanged (−24 s mm). New foot width 61.22 mm (S: 61.22) to 68.42 mm (L, HD), 6.02 to 13.22 mm wider. Forward of the deck the foot is the 48 s mm forefoot block with the toes, unchanged (`cad/forefoot.scad` and `cad/toe_joint.scad` are not touched). The fork is 58.10–69.50 mm across; its medial arm still reaches 0.00–6.93 mm past the medial foot edge, above the ground (the table's last-but-one column); Craig asked only for the roll servo's overhang, so that is not changed.
 - **Heel overhang**: the cradle's rear roll arm sits up to 12.96 mm behind the heel line (HD-S), 13.86 mm or more above the ground. The sole length does not change.
 - **Pitch axis fore-aft**: 0.20 × foot length from the heel (13.65 mm at S), the sim's value.
 
@@ -76,31 +78,34 @@ Per ankle (one leg). The two servos (2 × 74.5 g) are already in the budget and 
 
 | Size | Fork / cradle / heel base (cm³) | Printed (g) | Hardware (g) | New per ankle (g) | Budget share per ankle (g) | Delta per ankle (g) | Delta per robot (g) | Ankle CoM height | Sim lumping CoM height | Mass on the pitch side of the roll joint (g) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S | 20.01 / 32.57 / 22.13 | 89.7 | 21.8 | 111.4 | 24.6–63.6 | +47.8 to +86.8 | +95.6 to +173.6 | 45.5 mm | 15.9 mm | 137.6 |
-| HD-S (PROPOSAL) | 36.27 / 50.99 / 24.89 | 134.6 | 24.7 | 159.2 | 45.8–118.5 | +40.7 to +113.4 | +81.4 to +226.8 | 50.0 mm | 16.0 mm | 179.2 |
-| M | 25.26 / 37.04 / 28.26 | 108.7 | 22.5 | 131.1 | 37.4–96.7 | +34.4 to +93.7 | +68.8 to +187.4 | 47.1 mm | 17.3 mm | 149.3 |
-| HD-M (PROPOSAL) | 45.57 / 58.64 / 31.79 | 163.2 | 25.7 | 188.9 | 67.8–175.4 | +13.5 to +121.1 | +27.1 to +242.2 | 52.2 mm | 17.1 mm | 199.6 |
-| L | 31.20 / 41.90 / 36.68 | 131.7 | 23.2 | 154.9 | 54.0–139.7 | +15.2 to +100.9 | +30.4 to +201.7 | 48.4 mm | 18.9 mm | 162.2 |
-| HD | 50.69 / 62.61 / 36.19 | 179.4 | 26.3 | 205.6 | 81.1–209.6 | -4.0 to +124.6 | -7.9 to +249.1 | 53.3 mm | 17.7 mm | 210.5 |
+| S | 20.01 / 32.57 / 22.13 | 96.6 | 21.8 | 118.4 | 24.6–63.6 | +54.8 to +93.8 | +109.6 to +187.6 | 44.4 mm | 15.9 mm | 137.6 |
+| HD-S (PROPOSAL) | 36.27 / 50.99 / 24.89 | 141.0 | 24.7 | 165.7 | 45.8–118.5 | +47.1 to +119.8 | +94.3 to +239.6 | 49.1 mm | 16.0 mm | 179.2 |
+| M | 25.26 / 37.04 / 28.26 | 115.2 | 22.5 | 137.7 | 37.4–96.7 | +40.9 to +100.3 | +81.9 to +200.5 | 46.2 mm | 17.3 mm | 149.3 |
+| HD-M (PROPOSAL) | 45.57 / 58.64 / 31.79 | 168.8 | 25.7 | 194.5 | 67.8–175.4 | +19.1 to +126.7 | +38.3 to +253.4 | 51.5 mm | 17.1 mm | 199.6 |
+| L | 31.20 / 41.90 / 36.68 | 137.0 | 23.2 | 160.1 | 54.0–139.7 | +20.4 to +106.1 | +40.8 to +212.2 | 47.7 mm | 18.9 mm | 162.2 |
+| HD | 50.69 / 62.61 / 36.19 | 184.2 | 26.3 | 210.5 | 81.1–209.6 | +0.9 to +129.4 | +1.8 to +258.8 | 52.6 mm | 17.7 mm | 210.5 |
 
-Per ankle the drawn structure is −4.0 g (HD, against the high guess) to +124.6 g (HD, against the low guess) off the budget share; at S it is +47.8 to +86.8 g. Per robot: −7.9 g to +249.1 g. Against the 27.2 kg cap this is small (the HD estimate is 14.14–16.33 kg, `docs/SYSTEMS_SPEC.md` section 12). The mass budget and the sim are **not** changed by this commit.
+Per ankle the drawn structure is +0.9 g (against the high guess) to +129.4 g (against the low guess) off the budget share; at S it is +54.8 to +93.8 g. Per robot: +1.8 g to +258.8 g. **These include the foot widening** (Craig, 12:48 AM PT): the lateral wing adds 4.04–5.82 cm³ of heel base per ankle, **+4.8 g (L, HD: 5.2 and 4.8) to +7.0 g (S) per ankle, +9.7 to +14.0 g per robot** (ESTIMATE: rendered volume × 1.20 g/cm³; sole material and infill as the rest of the frame). Against the 27.2 kg cap this is small (the HD estimate is 14.14–16.33 kg, `docs/SYSTEMS_SPEC.md` section 12). The mass budget and the sim are **not** changed by this commit; the sim's mass job reads `bom/ankle_joint.py`, so its generated numbers move with this one.
 
 ## 6. Centre of mass effect
 
-The sim hangs both ankle servos at its ankle point (17.97–23.52 mm high) and the heel lump at half that height, so the sim's ankle mass centre sits at 15.9–18.9 mm. The drawn ankle's mass centre (structure, both servos, hardware) is at 45.5–53.3 mm: **29.5–35.6 mm higher** (table above). At S, 137.6 g of the drawn ankle's 260.4 g (fork, cradle and P: 52.8 %) rides on the pitch side of the roll joint; the sim puts one servo (74.5 g) there. Effects for the sim job: the foot is lighter and the "ankle" body heavier than modelled; the pitch axis is 41.14–45.89 mm above the roll axis instead of on it; swing inertia about the knee falls slightly (mass moves up the leg). **Sim and firmware are not changed here** (section 8).
+The sim hangs both ankle servos at its ankle point (17.97–23.52 mm high) and the heel lump at half that height, so the sim's ankle mass centre sits at 15.9–18.9 mm. The drawn ankle's mass centre (structure, both servos, hardware) is at 44.4–52.6 mm: **28.5–34.9 mm higher** (table above). At S, 137.6 g of the drawn ankle's 267.4 g (fork, cradle and P: 51.5 %) rides on the pitch side of the roll joint; the sim puts one servo (74.5 g) there. Effects for the sim job: the foot is lighter and the "ankle" body heavier than modelled; the pitch axis is 41.14–45.89 mm above the roll axis instead of on it; swing inertia about the knee falls slightly (mass moves up the leg). **Sim and firmware are not changed here**; section 11 gives the numbers they need.
 
 ## 7. Fit check
 
 - **Against the forefoot:** R rests on the 2 mm deck, so it clears the forefoot top by 2 mm; the front roll arm's boss is 3.36 mm above the forefoot top and its front face is 0.5 mm behind the toe-slot zone (MTP axis − 5 s), outside the big toe's sweep at 70° extension (up to 19.2 × s mm high in front of that line). Checked in CAD at every pose of section 3 with the forefoot block and the toe sweep box as obstacles.
+- **Foot wing:** checked in CAD with the same pose sweep as section 3 (pitch −20 / 0 / 25 / 50° each at roll −35 / 0 / 15°, and roll −35 / −30 / −20 / 0 / 15°, all six sizes, 102 poses, empty = clear): the wing is below everything that moves (the lowest moving part over it, the crossbar's lateral end at full eversion, is 25.7 mm above the wing top at every size) and R rests on it, so nothing touches. The toe sweep box (forward of X_F) is unchanged.
 - **Servo envelopes:** from the Feetech ST-3250-C001 drawing (ftservo wiki): body 45.22 × 24.72, case 31.6 mm plus the 3.4 mm spline boss. The shaft offset is 9.0 mm from the body end (repo value, `docs/ANKLE_STAGE.md`); the drawing's bottom view reads about 10.3 mm. The idler-face M2 holes are drawn at 8.2 and 32.5 mm from the shaft, ±10.25 mm across, read off the drawing's pixels. The horn seat face is **assumed** 6.0 mm off the case, with a Ø20 mm horn. All four go to the fabricator to measure on a sample before printing.
 - **Load path:** one-leg static at the HD high estimate is 160 N; with the femur's ×3 factor (`cad/femur_knee.scad`), 481 N, shared by each joint's horn side and its 688ZZ (C0r 710 N, `docs/ANKLE_STAGE.md` section 5). Feetech publishes no radial-load limit for the horn side: bench A-J3.
 
 ## 8. Decisions
 
-**Needs Craig's OK (hard calls; the conservative option is drawn):**
-1. **Pitch axis height.** The pitch axis is 64.50–71.95 mm above the ground; the sim and firmware assume both ankle axes at 17.97–23.52 mm. Drawn: H, the hip and the knee height unchanged, so 32.22 mm (S) to 64.77 mm (L) of shank is left above the ankle. Options: (a) accept, and the sim and firmware get offset axes and a shorter knee-to-pitch link; (b) lengthen the leg by 45.18–48.75 mm so the knee-to-pitch link stays 110 × s (H grows; the size table changes). The 5 toe servos, which the sim puts on the shin, may not fit in the shank that remains at S in either case without (b).
-2. **Ankle width and lateral overhang.** The fork is wider than the foot (58.10 vs 48.00 mm at S), and R reaches past the lateral foot edge by 5.02–12.22 mm. Narrowing needs a smaller servo or a linkage.
-3. **Parallel-linkage alternative.** Both servos on the shank driving the foot through two rods and a universal joint would put both axes at the sim's ankle point and move mass up the leg, but needs rod ends (not sourced) and coupled firmware. Not drawn; listed as the alternative if item 1 is not acceptable.
+**Needs Craig's OK:** nothing from this drawing is open; the three items of the first version are closed below (his answers of 12:48 AM PT).
+
+**Craig's decisions, 12:48 AM PT, 2026-12-10 (`docs/DECISIONS.md`)** on the three items that were needs-OK in the first version of this document:
+1. **Pitch axis height: kept as drawn; the leg height is unchanged.** The pitch axis stays 64.50–71.95 mm above the ground (41.14–45.89 mm above the roll axis), H, the hip and the knee height unchanged, so the knee-to-pitch link is 63.47–97.82 mm instead of 110 × s. Not the longer leg (option b). Closed. The sim and firmware need offset axes: section 11 (their files are not edited here).
+2. **Foot widened over R's overhang at all six sizes.** Done (section 2): lateral wing on the heel base, foot width 61.22–68.42 mm, +4.8 to +7.0 g per ankle. Closed.
+3. **Parallel-linkage alternative: study it, do not replace the drawn design.** The comparison per size, with a recommendation, is ANKLE_LINKAGE_STUDY (a separate document). The drawn direct-drive ankle stays the design of record.
 
 **Jade's calls for Craig's review:**
 - Pitch on the shank side, roll on the foot side (the sim's and firmware's joint order); the roll servo's body on the foot, the pitch servo's body on the cradle.
@@ -110,6 +115,8 @@ The sim hangs both ankle servos at its ankle point (17.97–23.52 mm high) and t
 - Roll axis on the foot centreline, R's long side lateral (keeps it away from the other foot).
 - Forefoot joined by a bonded butt joint plus a 2 mm bonded deck lap (the forefoot's heel face has no fastener features).
 - Pitch axis fore-aft at 0.20 × foot length (the sim's value).
+- Foot widening (item 2): lateral side only, so the roll axis and the toe block stay on the foot centreline and the medial gap between the feet is unchanged; the edge sits 1.0 mm past R's lateral end at every size (a fixed servo dimension, so one lateral edge for all sizes). The alternative, symmetric widening to ±37.22 mm, would make the foot 74.44 mm wide at every size, 6.02–13.22 mm more than now; not drawn.
+- The wing is part of the printed heel base (one part, as high as the sole block), not a separate plate.
 
 ## 9. For the fabricator (not Craig's items)
 
@@ -131,7 +138,67 @@ The sim hangs both ankle servos at its ankle point (17.97–23.52 mm high) and t
 | A-J7 | Forefoot bond: peel and shear of the deck lap at 3 × one-leg load on the toe edge | no debond |
 | A-J8 | Mass: weigh fork, cradle, heel base and hardware per size | compare with section 5 |
 
-## 11. Reproduce
+## 11. Sim and firmware: the offset pitch and roll axes (Craig's item 1)
+
+For the sim job (`sim/mujoco/build_model.py`, `sim/sim_mass.py`) and the firmware job (`firmware/include/config.h`, `solveLegIK`). **Neither is edited here.** All numbers are from `bom/ankle_joint.py` `sim_axes()`; the heights are above the sole of the foot standing flat, in mm.
+
+**What changes.** The two ankle axes are no longer one point at the sim's ankle height (0.530 H − 220 s). The pitch axis is the *ankle point* for the leg's two-link chain (hip, knee, pitch axis); the roll axis is d below it, in the pitch-to-roll body, and the foot hangs from the roll axis. H, the hip height and the knee height are unchanged: hip height 0.530 H = L1 + L2 + d + h_r, with L1 = 110 s as before and L2 = knee height − h_p.
+
+| Size | L1 (knee link above, unchanged) | L2 before → now (knee to pitch axis) | d (pitch to roll axis) | h_p (pitch axis above the sole) | h_r (roll axis above the sole) | Pitch axis fore-aft from the heel | Foot box height now (was the sim ankle height) |
+|---|---|---|---|---|---|---|---|
+| S | 110.00 | 110.00 → **63.47** | 41.14 | 64.50 | 23.36 | 13.65 | 23.36 (was 17.97) |
+| HD-S (PROPOSAL) | 118.25 | 118.25 → **69.50** | 44.20 | 68.24 | 24.03 | 14.68 | 24.03 (was 19.49) |
+| M | 126.50 | 126.50 → **80.38** | 41.89 | 66.60 | 24.71 | 15.69 | 24.71 (was 20.48) |
+| HD-M (PROPOSAL) | 134.75 | 134.75 → **86.04** | 45.33 | 70.71 | 25.38 | 16.72 | 25.38 (was 22.00) |
+| L | 143.00 | 143.00 → **97.82** | 42.64 | 68.70 | 26.06 | 17.75 | 26.06 (was 23.52) |
+| HD | 143.00 | 143.00 → **94.57** | 45.89 | 71.95 | 26.06 | 17.75 | 26.06 (was 23.52) |
+
+**Sim (`sim/mujoco/build_model.py`), per leg, in its own conventions:**
+- The `*_ankle` body (pitch joint) sits at (0, 0, −L2) below the shank body instead of (0, 0, −L). The `*_foot` body (roll joint, axis X) sits at (0, 0, −d) below the ankle body instead of (0, 0, 0). Joint axes, ranges and ids are unchanged (pitch Y, −20 / +50°; roll X, −35 / +15° for the left foot, mirrored for the right).
+- The foot is lower than the old ankle height: its frame origin is the roll axis, the sole is at z = −h_r (table), and the toe MTP axis is at z = −h_r + big_toe_d × s / 2 (was −ankle_h + …). The foot collision box is (half sizes) rear / 2 × foot_width_now / 2 × h_r / 2, centred at x = rear / 2 − x_p, z = −h_r / 2 and **y = ±(lateral edge − medial edge) / 2 = ±(37.22 − 24 s) / 2** (+ lateral; the left foot's wing is on +y, the right foot's on −y), not centred. `rear` and the foot width are in the next table.
+- `ankle_h = hip_h − 2 L` is no longer the height of both axes. The old ground-to-ankle height is replaced by h_p for the leg chain and h_r for the foot.
+- Masses by body (ESTIMATES, `sim_axes()`): the shank body gets the fork; the pitch-to-roll body gets the cradle, **the pitch servo's body** and the hardware; the foot gets the heel base and **the roll servo's body** (the servo bodies sit on the child side of their joints; the horns are on the parent side). `sim/sim_mass.py` currently puts the servo mass on the parent body; that is the sim job's convention and moves each by 74.5 g. **The sim job's mass numbers are still the pre-wing ones**: `bom/ankle_joint.py` keeps `mass(n)`, `com(n)` and `RENDERED` as they were (its tests pin them) and adds `RENDERED_WING`, `mass(n, wing=True)` and `com(n, wing=True)`; adopting the wing there is +4.8 to +7.0 g per ankle and moves `docs/SIM_MASS.md`, `sim/mujoco/mass_com.json` and the hard-coded 111.4 / 159.2 / 131.1 / 188.9 / 154.9 / 205.6 g in `test/test_sim_mass.py`, which this change does not touch. Heights are above each body's own joint axis (shank: P axis; pitch-to-roll body: P axis; foot: roll axis).
+
+| Size | Shank body: fork (g), CoM above the P axis | Pitch-to-roll body: cradle + P + hardware (g), CoM vs the P axis | Foot body: heel base + R (g), CoM vs the roll axis | Rear (heel to the MTP axis) | Foot width now | Foot box centre y (left foot) |
+|---|---|---|---|---|---|---|
+| S | 24.0 g, +19.9 mm | 135.3 g, -7.3 mm | 108.0 g, -3.8 mm | 54.25 mm | 61.22 mm | +6.61 mm |
+| HD-S (PROPOSAL) | 43.5 g, +21.7 mm | 160.3 g, -9.9 mm | 110.8 g, -4.2 mm | 58.37 mm | 63.02 mm | +5.71 mm |
+| M | 30.3 g, +20.7 mm | 141.4 g, -7.9 mm | 115.0 g, -4.8 mm | 62.33 mm | 64.82 mm | +4.81 mm |
+| HD-M (PROPOSAL) | 54.7 g, +22.6 mm | 170.6 g, -10.8 mm | 118.2 g, -5.3 mm | 66.45 mm | 66.62 mm | +3.91 mm |
+| L | 37.4 g, +21.4 mm | 148.0 g, -8.6 mm | 123.7 g, -6.0 mm | 70.57 mm | 68.42 mm | +3.01 mm |
+| HD | 60.8 g, +23.1 mm | 175.9 g, -11.3 mm | 122.8 g, -5.9 mm | 70.57 mm | 68.42 mm | +3.01 mm |
+
+**Firmware (`firmware/include/config.h`, `solveLegIK` in `firmware/src/main.cpp`):**
+- `L2` per size is the table's "now" value (L1 stays 110 × s). `solveLegIK` itself is unchanged: its target is the **pitch axis** (hip to pitch axis, mm) and `ankle = hip − knee` still gives a level sole, because the foot is flat when the shank is at (hip − knee) from vertical, whatever the link lengths. It needs `|L1 − L2| < r < L1 + L2`: the shortest reach is 46.53 mm (S), clear of every stance below.
+- The stance target moves. The approved stances are defined by the knee flexion (`config.h`), so the flexion is kept and y is recomputed for the new links (x = −15 s as before):
+
+| Size | Stance x | y before (110 s links, target = old ankle point) | y now (target = pitch axis) | Knee flexion (kept) | Hip height of the stance, before → now |
+|---|---|---|---|---|---|
+| S | -15.0 | -214.3 | **-169.0** | 25.0° | 232.3 → 233.5 mm |
+| HD-S (PROPOSAL) | -16.1 | -232.3 | **-184.4** | 20.0° | 251.8 → 252.6 mm |
+| M | -17.2 | -248.6 | **-203.2** | 20.0° | 269.1 → 269.8 mm |
+| HD-M (PROPOSAL) | -18.4 | -266.2 | **-218.0** | 16.0° | 288.2 → 288.7 mm |
+| L | -19.5 | -282.7 | **-237.9** | 15.5° | 306.2 → 306.6 mm |
+| HD | -19.5 | -283.0 | **-234.9** | 14.5° | 306.5 → 306.9 mm |
+
+  (Jade's call: keep Craig's approved knee flexion, so the hip is 0.4–1.2 mm higher than the old stance; the alternative, keeping the hip height, raises the knee flexion by 1.3–3.7°. Either is one constant per size; the walking and stance jobs choose.)
+- **Roll moves the pitch axis.** The roll axis is below it, so a roll angle φ (CAD sign: left foot, + eversion) moves the pitch axis, relative to the foot, by P_y = +d sin φ (lateral for eversion) and P_z = h_r + d cos φ. At the limits:
+
+| Size | d | Inversion 35°: P moves (medial) / drops | Eversion 15°: P moves (lateral) / drops |
+|---|---|---|---|
+| S | 41.14 | 23.60 mm / 7.44 mm | 10.65 mm / 1.40 mm |
+| HD-S (PROPOSAL) | 44.20 | 25.35 mm / 7.99 mm | 11.44 mm / 1.51 mm |
+| M | 41.89 | 24.03 mm / 7.58 mm | 10.84 mm / 1.43 mm |
+| HD-M (PROPOSAL) | 45.33 | 26.00 mm / 8.20 mm | 11.73 mm / 1.54 mm |
+| L | 42.64 | 24.46 mm / 7.71 mm | 11.04 mm / 1.45 mm |
+| HD | 45.89 | 26.32 mm / 8.30 mm | 11.88 mm / 1.56 mm |
+
+  A controller that holds the foot flat (roll 0) needs none of this. One that rolls the foot (slope, side step, push recovery) must add it to the frontal-plane IK (hip roll and pelvis): the shank base is not over the roll axis.
+- **Soft limits and approach cap** as section 3 (pitch 18° up / 48° down, roll 33° inversion / 13° eversion, 30 % of no-load speed in the last 10° before each soft limit); servo ids as `docs/pinout.md`; no new pins. Pitch zero is the neutral pose of the CAD (fork upright over the cradle); roll zero is the cradle level on the foot.
+- **Open for the knee and toe jobs:** the knee block of `cad/ak45_knee_lib.scad` still keeps knee-to-ankle at 110 × s; the drawn shank interface plane is the knee axis minus the shank left (section 2: 32.22–64.77 mm), and the sim's 5 toe servos on the shin (`sim/mujoco/build_model.py`) have that much shank, not 110 × s, to sit in. The toe tendon redesign (`docs/TOE_TENDON_REDESIGN.md`) puts a passive spring line on the shank; whether it fits is theirs to check against this table.
+
+## 12. Reproduce
+
 
 ```
 python3 bom/ankle_joint.py
