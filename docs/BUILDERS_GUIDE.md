@@ -34,7 +34,7 @@ Order in this sequence. Lead times are the vendor figures read on 2026-12-09 and
 | 1 | Dynamixel MX-64AT × 6, XM540-W270-T × 4, XM430-W350-T × 4 (Craig-decided 2026-12-09) | Highest cost ($5,392.52 for these 14, `docs/BOM.md` section 1) and stock risk: all three are listed sold out at robotis.us and en.robotis.com is offline until 2026-12-14 (`docs/POLISH_NOTES.md` item 24) | ROBOTIS America lists MX-64AT $425.39 and XL430 $27.50 as **Sold out**; the ROBOTIS web shop (MX-64AT $369.90 and XL430 $23.90, snapshot) was in migration and returned HTTP 503, XL430 lead time 20–40 days shown earlier, MX-64AT out of stock; RobotShop listed the MX-64AT at $425.39 in stock (`docs/SCALE.md`) |
 | 2 | TDK-Lambda converters × 10 (stand-in) | Longest quoted lead time | 22 weeks (Newark) to 30 weeks (OnlineComponents, stock 0), `docs/POLISH_NOTES.md` item 12. Because each branch needs one, there is no parallel fallback: if you cannot get this part, choose a part that meets the requirement in `docs/BOM.md` section 3 before ordering anything else electrical |
 | 3 | Pololu D36V28F5 (logic converter stand-in) | Check stock when ordering (the earlier D24V50F5 backorder note was wrong) | `docs/BOM.md` section 7, `docs/POLISH_NOTES.md` item 19 |
-| 4 | Battery pack, BMS | Safety item; the BMS stand-in is now a 120 A part whose $72 price is unverified | `docs/BOM.md` section 7 |
+| 4 | Battery pack, BMS | Safety item; BMS is the DALY 200 A active-balance part (EUR price converted), HD pack the Nexus 4S3P P50B; configure Li-ion 4S, 4.20 V charge cut, about 3.0 V discharge cut | `docs/BOM.md` section 7 |
 | 5 | Feetech servos × 57 and cables × 57 | In stock at the vendor when read | `docs/BOM.md` |
 | 6 | Resin, PETG, Dragon Skin 10, magnets | Needed at print and skin steps | `docs/BOM.md` |
 | 7 | Fuses, wire, lugs, connectors, fasteners, inserts | Cheap, short lead | `docs/BOM.md` |
@@ -152,7 +152,7 @@ Auto walk-in docking is not built (`docs/POLISH_NOTES.md` item 6): the dock is a
 1. With the charger **off and disconnected from the pack**, place the robot in the dock; the magnets must seat it and the 3 + 3 power pogo contacts and 2 sense contacts must touch their pads. Check each contact with a meter.
 2. Check polarity from the dock supply to the robot's charge input with the multimeter before connecting.
 3. Set the charger to 4S, with a current limit at or below 0.5C (2.5 A; two contacts per polarity suffice at 2.5 A, three at 5 A, `docs/SYSTEMS_SPEC.md` section 1). The pack's own charge limit is **TBD** (cell datasheet).
-4. Watch the first charge: pack temperature, balance, contact temperature, supply current. Stop at the first anomaly. The BMS is the last-resort protection, not the working cutoff.
+4. Watch the first charge (dock charge limit at most 5 A; Li-ion 4.2 V per cell mode; charge through the BMS common port P−, never at B−): pack temperature, balance, contact temperature, supply current. Stop at the first anomaly. The BMS is the last-resort protection, not the working cutoff.
 5. The IR beacon and receivers (carrier frequency and parts TBD in the repo) are tested only after the power contacts pass.
 
 ### Gate 7 — skin last
@@ -213,7 +213,7 @@ All items are in `docs/POLISH_NOTES.md` (1–22). The ones that change what you 
 | 18 | The battery-side current bound (about 114.7 A at 90 % since the 2026-12-09 switch; 102.7 A before) is an estimate against the 125 A main fuse; firmware current budget ≤ 100 A is a requirement, not implemented |
 | 19 | Resolved on paper: the logic converter stand-in is now the Pololu D36V28F5; check its stock when ordering |
 | 20 | Resolved: the BOM tendon line is now 0.80 mm, matching the firmware constant; its USD price is unverified |
-| 21 | Resolved: the BMS stand-in requirement is at least 120 A (about 121 cm³ for the stand-in); its price is unverified |
+| 21 | Resolved by selection: the DALY Smart Active Balance 200 A (245 cm³); bench check B24 open (voltage drop at 100 A) |
 | 22 | Servo IDs and pins are assigned on paper and the pins were checked against the Espressif documents (`docs/pinout.md`); bus timing, the Dynamixel buffer and a real-board check are open (B16–B18); the firmware does not use the pins yet |
 
 ## 10. If you change the BOM
