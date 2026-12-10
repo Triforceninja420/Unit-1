@@ -194,7 +194,7 @@ def render():
     w("| Size | Worst real case (A) | vs 100 A | vs bound | vs 125 A fuse | vs TinyBMS 150 A (10 s; not in the load path) | vs pack |")
     w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
     for n, wr, wb in checks():
-        pack = f"{wr / PACK_NEXUS * 100:.0f} % of the Nexus 180 A" if MB.BATTERY[n][0] > 700 else "Rapid: vendor 100C claim only (unverified)"
+        pack = f"{wr / PACK_NEXUS * 100:.0f} % of the Nexus 180 A" if MB.BATTERY_4S[n][0] > 700 else "Rapid: vendor 100C claim only (unverified)"
         w(f"| {n} | {wr:.1f} | {wr / 100 * 100:.0f} % | {wr / b * 100:.0f} % | {wr / FUSE * 100:.0f} % (no opening below 100 %) | {wr / BMS_CONT * 100:.0f} % | {pack} |")
     w("")
     b_, rows = option_rows()

@@ -59,7 +59,7 @@ EATON = ("Eaton Bussmann 15600-06-20 fuse panel (no cover)", (85.6, 62.7, 21.1),
 
 
 def pack(name):
-    return RAPID if MB.BATTERY[name][0] < 700 else NEXUS
+    return RAPID if MB.BATTERY_4S[name][0] < 700 else NEXUS     # the 4S layout (this block is the 4S record; 6S layer below)
 
 
 def items(name, fuse=None):
@@ -116,7 +116,7 @@ def com_shift(name, h_bay, extra_g=0.0):
     above the hip plane. The electrical mass is the bottom-up ELEC range plus the pack (bom/mass_budget.py)."""
     t = trunk(name)
     e_lo, e_hi = MB.elec_total()
-    m_lo, m_hi = e_lo + MB.BATTERY[name][0] + extra_g, e_hi + MB.BATTERY[name][1] + extra_g
+    m_lo, m_hi = e_lo + MB.BATTERY_4S[name][0] + extra_g, e_hi + MB.BATTERY_4S[name][1] + extra_g
     tot_lo, tot_hi = MB.final(name)
     dz = 0.5 * t["torso_h"] - 0.5 * min(h_bay, t["torso_h"])
     return dict(m=(m_lo, m_hi), dz=dz, drop=(m_lo * dz / (tot_lo * 1000), m_hi * dz / (tot_hi * 1000)))
@@ -166,6 +166,50 @@ def extra_core(name, pack_item):
     tallest = max(fit_height(i[1], W, D) for i in its)
     h = max(v_tot * 1000.0 / (W * D * PACK_EFF), tallest + FLOOR_MM)
     return dict(W=W, D=D, vol=v_tot, h=h, torso_h=0.288 * e["H"], mass=sum(i[2] * i[3] for i in its) + TINY[3])
+
+
+# ---- 6S layer (AK45-10 knees; docs/POWER_6S.md section 2). The functions above stay the 4S record. -----------------------
+# (pack item, the pack's width across the bay in mm). Builds use the +3 mm allowances and 75 g per cell of the HD-S estimate.
+PACK_6S2P_BUILD = ("6S2P build, 12 x Molicel P50B (M pack)", (73.15, 67.65, 89.2), 1, 900,
+                   "ESTIMATE: 4 x 3 cells lying down (89.2 x 67.65 mm grid, 73.15 mm cell length), 12 x 75 g")
+NEXUS_6S2P = ("Nexus 6S2P P50B 10 Ah (L, HD, HD-M pack)", (139.0, 48.0, 72.0), 1, 900, "maker page (nexusbatterysystems.com/products/6s2p-p50b)")
+PACKS_6S = {"S": (PACK_6S1P_BUILD, 67.65), "HD-S": (PACK_6S1P_BUILD, 67.65), "M": (PACK_6S2P_BUILD, 73.15),
+            "HD-M": (NEXUS_6S2P, 72.0), "L": (NEXUS_6S2P, None), "HD": (NEXUS_6S2P, None)}   # L, HD: in the torso, no pelvis bay
+SIZES6 = ("S", "HD-S", "M", "HD-M", "L", "HD")
+PELVIS_6S = ("S", "HD-S", "M", "HD-M")
+
+
+def dims6(name):
+    if name in EXTRA:
+        e = EXTRA[name]
+        return 0.191 * e["H"], 70.0 * e["s"], 0.288 * e["H"]
+    W, D = footprint(name)
+    return W, D, trunk(name)["torso_h"]
+
+
+def core6(name):
+    """6S core set in the pelvis bay: the 6S pack plus the same small parts as core()."""
+    W, D, th = dims6(name)
+    pk = PACKS_6S[name][0]
+    its = [pk] + [i for i in COMMON if i[0].startswith(CORE) and not i[0].startswith("Enepaq")]
+    v_tot = sum(vol(i) for i in its)
+    tallest = max(fit_height(i[1], W, D) for i in its)
+    h = max(v_tot * 1000.0 / (W * D * PACK_EFF), tallest + FLOOR_MM)
+    return dict(W=W, D=D, th=th, vol=v_tot, h=h, pack_h=fit_height(pk[1], W, D), mass=sum(i[2] * i[3] for i in its) + TINY[3])
+
+
+def slot6(name):
+    """Free slot beside the 6S pack (converters on top of the pack at every size) and the spare after the 9 mm TinyBMS."""
+    W, D, _ = dims6(name)
+    w = W - 1 - PACKS_6S[name][1] - 1
+    return w, w - TINY[1][2]
+
+
+def torso6(name):
+    """L, HD: torso fill with the 6S pack instead of the Nexus 4S3P (selected hardware, high end)."""
+    g, lo, hi, _, _ = real_torso(name)
+    d = vol(PACKS_6S[name][0]) - vol(NEXUS)
+    return g, lo + d, hi + d, 100.0 * (lo + d) / g, 100.0 * (hi + d) / g
 
 
 def core(name, sensors=False):
@@ -256,7 +300,7 @@ def render():
     w("")
     w(f"If the M bay is instead carved out of the 0.288 H trunk (no extra height), the core-set bay ({W:.1f} × {D:.1f} × "
       f"{c['h']:.0f} mm = {carve:,.0f} cm³) leaves {g - carve:,.0f} cm³ of torso for {lo:,}–{hi:,} cm³ of model contents: "
-      f"{100 * lo / (g - carve):.0f}–{100 * hi / (g - carve):.0f} % full. Either way the selected contactor and fuse blocks do not fit the body (needs-OK 1a, closed by Craig 11:56 PM PT: the contactor, fuse distribution and backup bank go to the rear electronics pod, `docs/POWER_DIST_FIT_OPTIONS.md`; the TinyBMS fits the slot).")
+      f"{100 * lo / (g - carve):.0f}–{100 * hi / (g - carve):.0f} % full. Either way the selected contactor and fuse blocks do not fit the body (needs-OK 1a in `docs/DECISIONS.md` stays open; the TinyBMS now fits the slot).")
     w("")
     th = trunk("M")["torso_h"]
     w(f"CoM at M (ESTIMATE of position; numbers for the sim job, `sim/mujoco/` not edited). `sim/mujoco/build_model.py` "
