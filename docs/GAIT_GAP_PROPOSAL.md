@@ -588,6 +588,22 @@ Capacitance = 2 E / (V_high² − V_low²): the denominator is 31.59 V² for 12.
 
 **Discharging the bank.** The bank stores 0.5 × C × V² at the 16.8 V pack maximum: **10.1 / 11.1 / 11.4 / 11.8 / 11.5 / 11.6 kJ** at S / M / L / HD / HD-S / HD-M (C = 71.7–83.6 F), so it must be discharged before anyone works on it. Spec: (a) a **permanent bleed resistor** across the bank that brings it from 16.8 V to below 5 V in at most 10 min after the battery is disconnected (about 5.9–6.9 Ω, dissipating about 41–48 W continuously at 16.8 V while the robot runs, which is a large standing loss, so it should be a **switched** bleeder, closed only when the battery is disconnected or the service disconnect is used: TBD, fabricator); (b) a **discharge resistor switched in by the service disconnect** that brings the bank below 5 V in **60 s** (R ≈ 0.6–0.7 Ω, peak power 410–480 W, 9–11 kJ in total, average about 150–180 W over the minute); (c) an indicator (LED or meter across the bank) that shows the bank is below 5 V. The resistor power ratings, the switching contact and the indicator are TBD, for the fabricator. A 10 s discharge would need about 2.5 kW peak, so 60 s is used.
 
+### 14.7 Where the reserve bank sits: load side of the contactor (Jade's call for Craig's review; from the TinyBMS job, 554884c)
+
+**Placement.** The TinyBMS job found that a BMS trip opens the GV200 contactor instantly, which would bypass the controlled lowering. The reserve bank is therefore specified **on the load side of the GV200 contactor**, charged from the bus through its blocking or ideal diode. Then a BMS trip, a kill-switch press, a main-fuse opening or a pack connector failure all remove the pack from the bus but leave the bank feeding the leg branches, and the lowering runs. The bank must not be on the battery side of the contactor, and it must not be able to back-feed the pack through the diode. Where the bank physically sits depends on the layout that needs-OK 1a leaves open (section 14.8).
+
+**Cases where keeping the bank connected is not safe, and how to tell them apart.** The bank is a second energy source on the load side. If the fault is on the load side, feeding it from the bank keeps the fault alive.
+
+| Case | Lowering from the bank? | How it is told apart (spec level) |
+| :--- | :--- | :--- |
+| Pack or BMS cut-off for a cell fault that is not a short (cell undervoltage, overtemperature), connector failure, main fuse open | **Yes**: the load side is intact | Bus voltage collapses while the load-side current is normal |
+| BMS trip for pack overcurrent or a short on the load side (a shorted branch, a shorted converter input) | **No**: the bank would feed the short | Load-side current above the trip level, or the bus voltage collapses and stays at zero while the bank feeds it; a bank-side fuse or the bank's own current limit must open |
+| BMS trip for a cell overvoltage or charge fault | Yes, harmless (no load-side fault) | No overcurrent |
+| Kill-switch press (controlled stop) | **Yes**, by Craig's decision | The kill-switch contact is a deliberate signal |
+| Service disconnect (maintenance, fire) | **No**: it isolates the bank too | Manual |
+
+**Spec.** A bank-side fuse or current limit (part TBD, fabricator) between the bank and the leg branches, rated above the lowering current (about 11–13 A at 11.5 V, section 14.8) and below the level that would sustain a load-side short; the value is TBD until the short-circuit behaviour of the branches is known. A load-side fault detector (current sensor on the load side, the Hall sensor of the TinyBMS set is on the pack side) is TBD. Until that is settled, the safe default is that the bank stays connected for the lowering and the bank-side fuse is the only protection.
+
 ### 14.5 Bench test entry
 
 **B28** in `docs/BENCH_PROCEDURES.md`: lowering time and angle against the table through both phases (to 90°, hold, to 135°), reserve voltage at the end, hip and ankle hold current, gear back-driving with torque off. **B30** (new): the kill switch as a controlled stop, the watchdog full cut at 15 s, the service disconnect, and the bank discharge.
@@ -595,6 +611,43 @@ Capacitance = 2 E / (V_high² − V_low²): the denominator is 31.59 V² for 12.
 ### 14.6 If the AK60-6 is ever adopted
 
 The same reserve concept applies on the 24 V knee supply (6S: sag to 18.75 V, driver minimum from section 12). Passive damping by shorted motor phases is the one extra option the actuator would give (a phase-short circuit that the V2.2 driver does not document: TBD); it cannot hold the stance, which still needs current, so the reserve stays.
+
+### 14.8 Mass and volume reality check of the reserve (estimate, design level, no part pick)
+
+**Basis.** Required capacitance C = 2 E / (V_high² − V_low²) from the 12.8 V bus start, for window A (to 11.5 V) and window B (to 10.0 V, only if the converters and servos are proven to 10 V). Three energy cases: the full lowering (1,133–1,320 J, section 14.3), without the 2 s hold (872–1,012 J), and powered descent only to 90° (225–344 J, computed with the same model: phase 1 knees plus hip and ankle hold plus logic over phase 1, ÷ 0.9). Published hardware classes used for the estimate:
+
+- **Maxwell BMOD0058 E016 module, 16 V 58 F:** 0.63 kg, 226.5 × 49.5 × 76 mm = 852 cm³ ([Maxwell datasheet](https://maxwell.com/wp-content/uploads/2021/08/3003212.2_Datasheet_BMOD0058-E016-C02.pdf); [TME listing](https://www.tme.com/us/en-us/details/bmod0058e016b02/supercapacitors/maxwell-technologies/bmod0058-e016-b02/)). Rated 16 V; the absolute maximum is 17 V and the surge 16.8 V in one datasheet revision, so charging it from a 16.8 V pack leaves no margin: a charge limiter is TBD.
+- **Maxwell BCAP0350 cell, 2.7 V 350 F:** 60 g, Ø33.3 × 61.5 mm = 53.6 cm³ ([Maxwell product matrix](https://maxwell.com/wp-content/uploads/2021/08/ProductMatrix.pdf); [datasheet](https://maxwell.com/wp-content/uploads/2021/08/2.7V-350F_ds_3002974-EN.3_20200908.pdf)). 6S is 58.3 F and 16.2 V, **below the 16.8 V pack maximum, so 6S is not voltage-safe** unless the charge is limited. 7S is 50 F and 18.9 V, safe. Balancing and mounting hardware are not included (add about 10–20 %, a guess).
+- **Small LiFePO4 hold-up pack class, Bioenno 12 V 4.5 Ah** (BLF-12045W, 76 × 57 × 71 mm = 308 cm³, 0.5 kg, 9 A continuous) and **12 V 6 Ah** (BLF-1206, about 108 × 67 × 54 mm = 391 cm³, 0.79 kg, 12 A continuous) ([Bioenno energy storage table](https://www.bioennopower.com/pages/energy-storage); [BLF-12045W page](https://www.bioennopower.com/products/12v-4-5ah-lfp-battery-pvc-pack)).
+
+**Current during the lowering** (at 11.5 V, both knees at the 135° deepest load, plus hip and ankle holds and logic): about **12.1 / 12.4 / 10.8 / 10.9 / 12.9 / 11.3 A** at S / M / L / HD / HD-S / HD-M, about 138–165 W on the battery side. A hold-up pack must supply that current for up to 9 s, not just the energy (1,320 J is only 0.37 Wh).
+
+| Reserve option (estimate) | S | M | L | HD | HD-S | HD-M |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Full lowering, window A (12.8 → 11.5 V), C | 71.7 F | 78.9 F | 80.6 F | 83.6 F | 81.2 F | 82.5 F |
+| &nbsp;&nbsp;16 V 58 F modules | 2: **1.26 kg, 1,704 cm³** | 2: 1.26 kg, 1,704 cm³ | 2 | 2 | 2 | 2 |
+| &nbsp;&nbsp;350 F cells, 7S strings (18.9 V) | 2 strings, 14 cells: **0.84 kg, 750 cm³** | 2 strings: 0.84 kg, 750 cm³ | 2 | 2 | 2 | 2 |
+| &nbsp;&nbsp;350 F cells, 6S strings (16.2 V, not voltage-safe) | 2 strings, 12 cells: 0.72 kg, 643 cm³ | same | same | same | same | same |
+| Full lowering, window B (12.8 → 10.0 V), C | 35.5 F | 39.0 F | 39.9 F | 41.3 F | 40.2 F | 40.8 F |
+| &nbsp;&nbsp;16 V 58 F modules | 1: **0.63 kg, 852 cm³** | 1 | 1 | 1 | 1 | 1 |
+| &nbsp;&nbsp;350 F cells, 7S | 1 string, 7 cells: **0.42 kg, 375 cm³** | 1 | 1 | 1 | 1 | 1 |
+| No 2 s hold, window A, C | 55.2 F | 60.7 F | 61.7 F | 64.1 F | 62.5 F | 63.3 F |
+| &nbsp;&nbsp;16 V 58 F modules | 1: 0.63 kg, 852 cm³ | 2: 1.26 kg, 1,704 cm³ | 2 | 2 | 2 | 2 |
+| &nbsp;&nbsp;350 F cells, 7S | 2 strings: 0.84 kg, 750 cm³ | 2 | 2 | 2 | 2 | 2 |
+| Powered to 90° only, window A, C | 14.2 F | 17.2 F | 20.3 F | 21.8 F | 17.7 F | 20.5 F |
+| &nbsp;&nbsp;16 V 58 F module / 7S cells | 1 module 0.63 kg, 852 cm³ / 1 string 0.42 kg, 375 cm³ | same | same | same | same | same |
+| **Small LiFePO4 hold-up pack** (any energy case) | **0.5–0.8 kg, 308–391 cm³** | same | same | same | same | same |
+
+**Does it fit, and what does it do to the mass cap?** Mass is not the problem: the headroom to the 27.2 kg cap at the high end is 14.97 / 13.77 / 12.15 / 10.90 / 13.12 / 11.70 kg at S / M / L / HD / HD-S / HD-M, so even the heaviest option (two modules, 1.26 kg) leaves 9.6 kg or more. **Volume is the problem:** the contactor and the five Blue Sea 5028 fuse blocks (1,508 cm³ together, the contactor 327 cm³) already have no home (needs-OK 1a), and every torso is 170–289 % full with the real parts. Two modules add 1,704 cm³, more than that homeless set; two 7S cell strings add 750 cm³; the smallest LiFePO4 pack adds 308 cm³. None of these has a home, and the reserve would make needs-OK 1a harder. The diode, fuse, charge limiter and discharge parts of sections 14.4 and 14.7 are extra and not counted.
+
+**Options for Craig (not applied; each needs Craig's OK):**
+
+1. **Drop the 2 s hold at 90°** (872–1,012 J): does not shrink the hardware at window A except at S (two modules become one, 1.26 → 0.63 kg), the phase 2 descent to 135° stays powered, so it keeps the parent's no-free-drop answer (Q4).
+2. **Powered descent only to 90°, then let the springs and damping finish** (225–344 J): one module or one 7S string at window A, but it is a free drop from 90°, which Craig's Q4 answer ruled out.
+3. **Use the 12.8 → 10.0 V window** (35.5–41.4 F): halves the supercap hardware (one module 0.63 kg / 852 cm³, or one 7S string 0.42 kg / 375 cm³), **if** the i6A4W-type converter and the servos are proven down to 10 V on the bench. The knee torque margin at 10 V is not checked here.
+4. **Small LiFePO4 (or Li-ion) hold-up pack on the load side of the contactor** (section 14.7): 0.5–0.8 kg, 308–391 cm³, far more energy than needed; it must supply 11–13 A for 9 s (the 4.5 Ah class is rated 9 A continuous, the 6 Ah class 12 A, so the current rating decides, not the capacity), and it adds a second lithium source with its own protection.
+
+**Recommendation (Jade's call, needs Craig's OK):** option 4, the small LiFePO4 hold-up pack on the load side, because it is the smallest and lightest of the options that keep Craig's Q4 decision (no free drop, continue to 135°) and it does not depend on proving a 10 V floor. Option 3 is the fallback if Craig prefers no second lithium source. Nothing is applied.
 
 ## 15. Stage-2 spring release: kneeling and sitting beyond the 100° spring-assisted cap (Craig's decision, 2026-12-09 10:59 PM PT; design, estimates)
 

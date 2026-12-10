@@ -603,3 +603,11 @@ Applied in `docs/GAIT_GAP_PROPOSAL.md` (sections 6, 13.6, 14, 16), `docs/SYSTEMS
 | L pin load basis | The simulation table uses 3 × 10.51 kg = 309 N at L; the gait-gap figures use 3 × 15.09 kg = 444 N. Same rule, two mass tables. Not a quick fix (it would move the whole simulation pin table); listed as a gap for the sim job | gap |
 
 **Open for Craig:** none from Q1–Q6. **For the fabricator:** reserve bank, non-leg and leg contactors, watchdog timer, service disconnect, discharge resistors and indicator, seated-crouch contact.
+
+## Gait gap: reserve bank placement and mass/volume check (2026-12-09, ~11:40 PM PT)
+
+| Item | Entry | Status |
+| :--- | :--- | :--- |
+| Reserve bank placement | The reserve bank is on the **load side of the GV200 contactor** (fed through its diode), so a BMS trip, a kill-switch press or a main fuse opening still gets the controlled lowering (`docs/GAIT_GAP_PROPOSAL.md` section 14.7). Not safe when the fault is on the load side (BMS trip for load overcurrent or a short): the bank would feed the short; a bank-side fuse or current limit and a load-side fault detector are TBD, fabricator | Jade's call for Craig's review |
+| Reserve mass/volume | Estimate in `docs/GAIT_GAP_PROPOSAL.md` section 14.8: full lowering window A needs two 16 V 58 F modules (1.26 kg, 1,704 cm³) or two 7S strings of 350 F cells (0.84 kg, 750 cm³); window B halves it; a small LiFePO4 hold-up pack is 0.5–0.8 kg, 308–391 cm³. Mass is fine against 27.2 kg; volume adds to the homeless set of needs-OK 1a. Recommendation: small Li hold-up pack; not applied | needs Craig's OK |
+| LOCKS.md | Kill-switch entry updated to the controlled stop with the separate instant service disconnect; the gap note in `SYSTEMS_SPEC.md` is closed | done |
