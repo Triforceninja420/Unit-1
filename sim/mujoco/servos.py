@@ -81,7 +81,8 @@ SERVOS["TOE1"] = dict(name="TOE1 (1 x STS3032 via tendon)", mass_g=0.0, dims_mm=
                       url=_STS["url"])
 
 
-# Geared ankle (Craig 2026-12-09 11:21 PM PT: approved for HD-M, L and HD pending sim step 3): STS3250 + 2.5:1 spur
+# Geared ankle (Craig 2026-12-09 11:21 PM PT: approved for HD-M, L and HD pending the sim; it FAILED his condition, so it is an
+# OPTION ONLY and the robot keeps the stock STS3250, docs/ANKLE_STAGE.md status; kept as sim data): STS3250 + 2.5:1 spur
 # stage, numbers from docs/ANKLE_STAGE.md section 2 (stage design job, all ESTIMATES there): ratio 2.5 (50 / 20 teeth),
 # efficiency 0.95 -> 11.65 N.m stall, 3.73 N.m rated, 180 deg/s no-load; stage inertia 3.6e-5 kg.m^2 at the joint;
 # backlash 0.38-0.61 deg at the joint (nominal 0.5 = gear 0.30 + servo 0.5 / 2.5); 187 g per stage on the shin side.

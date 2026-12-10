@@ -1,6 +1,6 @@
 // Unit-1: ankle 2.5:1 spur stage on the Feetech STS3250 (docs/ANKLE_STAGE.md). Units: mm.
-// CONCEPT envelope study, not a finished part. Status: APPROVED PENDING SIM STEP 3 (Craig 2026-12-09 11:21 PM PT):
-// the stage is built only if the sim says the stock STS3250 is not enough at HD-M, L and HD. No BOM total changes.
+// CONCEPT envelope study, not a finished part. Status: FAILED CRAIG'S CONDITION, OPTION ONLY (approved pending the sim at 2026-12-09 11:21 PM PT;
+// failed per the parent's 11:46 PM PT relay, docs/DECISIONS.md sim step 3 entry). The stock STS3250 stays; not built. No BOM total changes.
 //
 // One stage per ankle servo (4 per robot): pinion (KHK SS1-20, module 1, 20 T) on the servo's 25T horn, output gear
 // (50 T, module 1, lightened) on a 8 mm output shaft 35 mm from the servo axis. Ratio 2.5, centre distance 35 mm.

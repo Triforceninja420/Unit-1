@@ -1,8 +1,10 @@
-# ANKLE_STAGE.md — 2.5:1 spur stage on the STS3250 ankle for HD-M, L and HD (CONCEPT; APPROVED PENDING SIM STEP 3)
+# ANKLE_STAGE.md — 2.5:1 spur stage on the STS3250 ankle for HD-M, L and HD (CONCEPT; FAILED CRAIG'S CONDITION — OPTION ONLY, stock STS3250 stays)
+
+**Status, updated 2026-12-10 12:30 AM PT: the stage FAILED CRAIG'S CONDITION and is an OPTION ONLY. The stock Feetech STS3250 stays at every size.** Source: the parent's relay at 11:46 PM PT, logged in the sim step 3 entry of `docs/DECISIONS.md` ("The 2.5 : 1 stage is out of scope ... it failed Craig's condition"), restated by the parent at 12:28 AM PT. Step 3 verdict: no falls with the stock servo at any size; the stage's speed check itself passed (3.14 rad/s against ≤ 1.22 rad/s peak demand); the record says only that the stage failed Craig's condition, without naming which part. Nothing below is built or ordered; the BOM rows are OPTION rows, not in totals. The design is kept as a record in case the ankle is revisited. The text below is the design as written before that result.
 
 Written 2026-12-09, about 11:40 PM PT, against main at 4e8f991 (sim step 2) plus the work after it. Craig approved at 11:21 PM PT the **STS3250 + 2.5:1 stage** for the ankle at HD-M, L and HD, **pending the sim**: the sim speed check (180 °/s at the output) and, per the sim job's note of 11:23 PM PT, **sim step 3**, which decides whether the stage is needed at all (step 2 now shows the stock STS3250 under its rating in quiet standing at L and HD). This document designs the stage so it is ready if step 3 says yes. **No BOM total, mass budget, CAD master table or test changes**: the BOM rows (section 6) are OPTION rows marked "pending sim step 3", the STS3250 stays, and nothing is built or ordered. All masses, inertias, efficiencies and stresses are **estimates** (labeled) from vendor figures and the formulas in `bom/ankle_stage.py`; nothing was measured. Sources are in section 5.
 
-## 1. Requirement, pending sim step 3
+## 1. Requirement (as written before sim step 3; the stage later failed Craig's condition)
 
 **Why a stage was asked for** (`docs/SIZE_LADDER_PROPOSAL.md` section 6 and 10.3): the ankle is the weakest joint at the heavy sizes. Numbers below: old = the earlier Basic-tier standing check (before the balance controller); step 2 = `sim/mujoco/standing_check.md` at 4e8f991 (balance controller `sim/mujoco/balance.py`, 30 s, realistic sensing, seeds 0–2, active toes). STS3250 rating: continuous (rated) 1.569 N·m, stall 4.903 N·m.
 
@@ -31,7 +33,7 @@ Written 2026-12-09, about 11:40 PM PT, against main at 4e8f991 (sim step 2) plus
 | :--- | :--- | :--- | :--- | :--- |
 | 1 : 1 (stock STS3250) | 1.57 N·m | 4.90 N·m | 450 °/s | — |
 | 2.0 : 1 | 2.98 N·m | 9.32 N·m | 225 °/s | 25 : 50 |
-| **2.5 : 1 (approved)** | **3.73 N·m** | **11.65 N·m** | **180 °/s** | **20 : 50** |
+| **2.5 : 1 (was approved pending the sim; failed, option only)** | **3.73 N·m** | **11.65 N·m** | **180 °/s** | **20 : 50** |
 
 **Decision rule for sim step 3 (proposal):** build the stage at a size if, for that size, **any** step-3 case (one-leg, walking, push recovery, toes on) has ankle RMS above **0.67 × the STS3250 continuous rating (1.05 N·m)**, or a peak above **67 % of stall (3.3 N·m)** held for more than about 2 s; otherwise keep the stock STS3250 and leave the BOM as it is. The old rows and step 2 L / HD (RMS 1.36–1.40 N·m) are both above the RMS line, so on the numbers in hand the stage is justified at L and HD by the 1.5 × rule and the question for step 3 is whether Craig keeps that rule.
 

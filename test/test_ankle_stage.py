@@ -26,7 +26,8 @@ def test_stage_numbers_in_the_document():
 
 def test_stage_failed_is_option_only_and_keeps_the_sts3250():
     doc = read("docs/ANKLE_STAGE.md")
-    assert "APPROVED PENDING SIM STEP 3" in doc
+    assert "FAILED CRAIG'S CONDITION — OPTION ONLY" in doc.splitlines()[0]
+    assert "APPROVED PENDING SIM STEP 3" not in doc
     src = read("bom/build_bom.py")
     assert "failed craig's condition; option only" in src.lower()
     assert "pending sim step 3" not in src.lower()
