@@ -9,13 +9,14 @@ Written 2026-12-09, about 11:04 PM PT, against main at commit 935b810 (the sim a
 | Size | Scale s | Height H | Skin-on mass, kg (low–high) | Headroom to 27.2 kg (high – low end) | Parts cost, pro-rata |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | S | 1.00 | 449 mm | 10.61–12.23 | 14.97–16.59 kg | $11,039.01 |
-| **HD-S** | 1.075 | 483 mm | 12.24–14.08 | 13.12–14.96 kg | $11,316.30 |
+| **HD-S** (with Craig's 4S2P pack, 11:21 PM PT; section 11) | 1.075 | 483 mm | 11.95–13.78 | 13.42–15.25 kg | $11,144.22 + pack build materials (TBD) |
 | M | 1.15 | 516 mm | 11.61–13.43 | 13.77–15.59 kg | $11,083.91 |
 | **HD-M** | 1.225 | 550 mm | 13.39–15.50 | 11.70–13.81 kg | $11,439.67 |
 | L | 1.30 | 584 mm | 12.99–15.05 | 12.15–14.21 kg | $11,405.51 |
 | HD | 1.30 | 584 mm | 14.03–16.30 | 10.90–13.17 kg | $11,507.72 |
 
 - **Craig's decisions, 11:09 PM PT (section 10):** HD-M's core set moves to the pelvis (applied; bay 131.5 mm vs 158.4 mm, model torso fill 60–62 %, CoM 1.3–1.5 mm lower); HD-S gets a smaller 4S pack (recommended: a 4S2P Molicel P50B build, 136.7 mm core set, fits; needs Craig's pick); a stronger ankle at HD-M, L and HD (recommended: STS3250 with a 2.5:1 stage; needs Craig's OK).
+- **Craig's picks, 11:21 PM PT (section 11):** the HD-S pack is the **custom 4S2P built from 8 × Molicel P50B** (option B of 10.2; core set 136.7 mm against the 139.1 mm torso, fits; about 600 g; cells $79.92, build materials TBD; applied to the HD-S row above and to the model's HD-S slot data); the ankle at HD-M, L and HD is the **STS3250 with a 2.5 : 1 stage, approved pending the sim** (design in `docs/ANKLE_STAGE.md`; BOM option rows, not in totals). Numbers in sections 2–6 and 10 below that name the Nexus pack at HD-S (cost, mass, the 171 mm bay, the 148–156 % torso fill) are the **before** state; section 11 gives HD-S with the picked pack.
 - **Mass:** both new sizes are under the 27.2 kg (60 lb) cap: high ends 14.08 kg (HD-S) and 15.50 kg (HD-M), 13.1 and 11.7 kg of headroom at the high end (after the 11:11 PM PT BMS change, −76 to −156 g; were 14.16 and 15.58 kg).
 - **Cost** (floor estimates, pro-rata, same method as the existing totals, **including the two thumb-opposition servos that are now on main**, +$78.96 per robot at every size): HD-S $11,316.30, HD-M $11,439.67 (with Craig's 11:11 PM PT BMS change, +$365.17 ex-VAT at every size: TinyBMS set and sensor replace the DALY; they were $10,951.13 and $11,074.50 with the DALY), which is $3,683.70 and $3,560.33 under the $15,000 sanity check.
 - **Packaging is the hard problem, and HD-S is where it fails** (section 6.6). The Nexus pack (475 cm³) does not fit the HD-S torso (148–156 % full) and only just fits the HD-S pelvis footprint (the pelvis core set would need 171 mm of bay height against a 139.1 mm torso); the HD-S hip blocks are already 2.1 mm wider than the hip. HD-M's torso is 100–106 % full with the pack in it (marginal fail) and, like M, takes the pack in the pelvis. With the selected parts every size fails on main's new check, HD-S and HD-M included (section 6.6).
@@ -249,7 +250,7 @@ Servos, converters and the main feed are the same as at every size, so the stall
 | Size | Torso gross (cm³) | Model fill, battery and electronics in the torso | Model fill, core set moved to the pelvis | Selected hardware, all in the torso | Selected hardware, core set moved (BMS, contactor, fuse blocks stay) | Pelvis bay for the core set vs torso height | Bay for the whole selected set |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | S | 1,053 | 135–154 % | 110–115 % | 372–376 % | 308–312 % | 150 mm vs 129.3 mm (**taller than the torso**) | 612 mm |
-| **HD-S** | 1,309 | 109–123 % | 88–92 % | 315–319 % | 247–251 % | 171 mm vs 139.1 mm (**taller than the torso**) | 570 mm |
+| **HD-S** | 1,309 | 109–123 % | 88–92 % | 315–319 % | 247–251 % | 171 mm vs 139.1 mm (**taller than the torso**) with the Nexus; **136.7 mm (fits) with Craig's 4S2P build** (section 11) | 570 mm |
 | M | 1,599 | 89–101 % | 72–76 % | 245–248 % | 203–206 % | 142 mm vs 148.6 mm (fits) | 463 mm |
 | **HD-M** | 1,935 | 74–84 % | 60–62 % | 213–216 % | 167–170 % | 131 mm vs 158.4 mm (fits) | 439 mm |
 | L | 2,315 | 62–70 % | 50–52 % | 178–180 % | 140–142 % | 117 mm vs 168.2 mm (fits) | 390 mm |
@@ -294,7 +295,7 @@ Cross-impact with the knee proposal: section 12 of `docs/GAIT_GAP_PROPOSAL.md` r
 | Scales | HD-S s = 1.075, HD-M s = 1.225 (midpoints) | The request named no scale; midpoints keep the ladder even (about 0.075 apart); H 483 and 550 mm are inside the 450–600 mm class |
 | Names | `HD-S` and `HD-M` | Follows S / M / L / HD; cheap to change |
 | HD-class parameters | wall_k 1.5, 3/8 in pin, Heavy skin, Nexus pack, dev kit, undrawn × `wall_k` | Every HD-specific choice found in the repo; the pin fits the scaled bar (section 2) |
-| Pack at HD-S | Kept as the Nexus pack in all numbers, flagged FAIL | The request says HD-class components; the fix is a design choice (section 6.6) |
+| Pack at HD-S | Kept as the Nexus pack in sections 2–6 (the before state), flagged FAIL; **Craig picked the custom 4S2P P50B build at 11:21 PM PT, applied in sections 1 and 11** | The request said HD-class components; the fix was a design choice (section 6.6) |
 | Stance used for the new sizes | Straighter candidate: HD-S 20.0°, HD-M 16.0° (XH540 rule) | The configured candidate has no definition for new sizes; Craig left the stance question open |
 | Stage-2 engagement | 60° at both (stage 1 alone holds 1.5× at 60°) | Craig's 60°; HD-M has only 1.52× there, flagged |
 | Dock volume | Interpolated linearly in s between the S, M and L dock volumes | The dock is sized in `docs/FAB_GUIDE.md` for S, M, L only; against using L's volume the effect is $3.45 (HD-S) and $1.15 (HD-M) |
@@ -304,7 +305,7 @@ Cross-impact with the knee proposal: section 12 of `docs/GAIT_GAP_PROPOSAL.md` r
 
 **Craig decided items 1–3 at 11:09 PM PT (section 10):** HD-S gets a smaller 4S pack (options in 10.2, needs his pick); HD-M puts battery and electronics in the pelvis as M does (applied, 10.1); HD-M, L and HD get a stronger ankle (proposal in 10.3, needs his OK). The text of the three items below is kept as it was asked.
 
-1. **HD-S packaging (section 6.6).** The Nexus pack does not fit HD-S: the pelvis core set needs 171 mm of bay height against a 139.1 mm torso, the model torso is 109–123 % full with the pack in it, and the hip blocks are 2.1 mm too wide. Which option: drop HD-S; HD-S with the S/M Rapid pack in the pelvis (still 142 mm of bay); a larger small-HD scale (s ≥ 1.10); or a smaller 4S pack to be found. Until then HD-S is carried as FAIL.
+1. **HD-S packaging (section 6.6) — decided at 11:21 PM PT: the 4S2P P50B build (section 11); the hip-block width and the torso-fill items below stay open.** The Nexus pack does not fit HD-S: the pelvis core set needs 171 mm of bay height against a 139.1 mm torso, the model torso is 109–123 % full with the pack in it, and the hip blocks are 2.1 mm too wide. Which option: drop HD-S; HD-S with the S/M Rapid pack in the pelvis (still 142 mm of bay); a larger small-HD scale (s ≥ 1.10); or a smaller 4S pack to be found. Until then HD-S is carried as FAIL.
 2. **HD-M layout (section 6.6).** Do as M (Craig-approved at 10:40 PM PT): the pack and the core set go to the pelvis, which needs 131 mm of bay against a 158.4 mm torso (M: 142 mm against 148.6), or keep everything in the torso and accept the marginal fail of my stricter check (100–106 %). The BMS, contactor and fuse blocks do not fit at any size (item 1a on main).
 3. **HD-M ankle.** At HD-M the STS3250 is at 97 % of its 1.57 N·m rating in static one-leg stance, 1.0–1.5× it in the Basic-tier standing check and at 100 % of stall (HD-S: 88 % of the rating, 0.43–1.08× in the check). Accept the STS3250 at HD-S and HD-M with a thermal watch, or ask for a stronger ankle at HD-M, L and HD together (the same limit applies there). Gain tuning does not fix it.
 4. **HD-M's thin 60° margin (1.52×).** Engage stage 2 at 60° as specified, or earlier (the proposal's choice at L and HD) to leave margin for mass growth.
@@ -356,7 +357,7 @@ Applied as M was at cfc87a0: `sim/variants.py` `PELVIS_AT` now lists HD-M behind
 
 CoM method as at M (`com_shift()`): the 1,552 g core set moves from the torso lump centre (0.5 × 158.4 = 79.2 mm) to the bay centroid (0.5 × 131.5 = 65.7 mm), Δz 13.4 mm; drop = 1,552 g × 13.4 mm ÷ 13.55 / 15.58 kg. (At M the drop was about 0.3 mm on 1,142 g and 3.3 mm.) What remains in the torso at HD-M is the M list: hand pack, PCM, SBC, fan, speakers, contactor and fuse blocks, so HD-M inherits M's open item that the selected contactor and fuse blocks do not fit (section 6.6, `docs/SYSTEMS_SPEC.md` section 14 item i).
 
-### 10.2 HD-S: smaller 4S pack options (PROPOSAL, needs Craig's pick)
+### 10.2 HD-S: smaller 4S pack options (Craig picked B at 11:21 PM PT; applied in section 11)
 
 **Requirement.** Pelvis core set (pack + 12 TDK converters + OVP ×6 + MEGA fuse + 2 bus bars + logic converter) ≤ 139.1 mm bay height in the 92.3 × 75.2 mm HD-S footprint. The non-pack items take 413 cm³, so the pack must be at most about 311 cm³ and at most 133 mm tall in its fitting orientation. Current: the repo rule is continuous ≥ 1.20 × the 117.2 A all-stall bound (140.6 A); under Craig's approved two-level limit (100 A sustained over 10 s, peaks ≤ 2 s) the pack needs ≥ 1.20 × 100 = 120 A continuous and must carry the 117.2 A peak for 2 s. The BMS is the TinyBMS s516 (option A), which stands in the bay slot and is not in the core set, so it does not change these heights; the GV200 contactor is the disconnect.
 
@@ -375,11 +376,13 @@ Runtime is scaled linearly with energy from `docs/SYSTEMS_SPEC.md` section 11 (s
 
 **Recommendation (needs Craig's pick):** **B, the 4S2P P50B build**, because it is the only candidate that fits with the repo's 75 % packing estimate; A is the off-the-shelf fallback if Craig accepts a 2 mm-over estimate or moving one bus bar out of the bay. Both depend on Craig accepting the two-level current limit as the pack criterion at HD-S.
 
-**Combinations with `docs/BMS_FIT_OPTIONS.md`:** the TinyBMS (option A, picked) is 95 × 65 × 9 mm on edge; with pack A or B standing on its 72 × 48 (or 73 × 46) mm end the HD-S footprint leaves about 20 × 75 mm (48 mm across: 44 mm) beside the pack, enough for a 9 mm board on edge 95 mm tall (under 139.1 mm). Estimate; the bay layout is not drawn. Options B and C of that document do not change this result (none of them was the blocker at HD-S; the pack height was).
+**Combinations with `docs/BMS_FIT_OPTIONS.md` (corrected at 11:21 PM PT):** the TinyBMS (option A, picked) is 95 × 65 × 9 mm and stands on edge in the free slot beside the pack. The earlier text here assumed the pack on a 72 × 48 mm end; the pack B build goes on its **46 × 73 mm end (89 mm tall)** across the 92.3 × 75.2 mm footprint, which leaves a **17.3 mm slot, 8.3 mm spare after the 9 mm board** (`bom/pelvis_packaging.py` `slot_check()`, estimate; the bay layout is not drawn). Pack A (93 × 48 × 72 mm) would leave 42.3 mm. Options B and C of the BMS document do not change the HD-S result (the pack height was the blocker).
 
 **Also for S and M:** a 4S2P pack fits the **M** bay better than the Rapid (123.4 mm for A, 119.6 mm for B, vs 142.0 mm, against 148.6 mm) with 1.95 × the energy, for +110 g; that is a separate design choice for Craig, not applied. It does **not** rescue **S**: 163.1 mm (A) and 158.1 mm (B) vs the 129.3 mm torso (the Rapid already fails S at 149.5 mm).
 
-### 10.3 Stronger ankle for HD-M, L and HD (PROPOSAL, needs Craig's OK)
+### 10.3 Stronger ankle for HD-M, L and HD (Craig approved the STS3250 + 2.5 : 1 stage at 11:21 PM PT, pending the sim; design in `docs/ANKLE_STAGE.md`)
+
+**Update, 11:23 PM PT: sim step 2 (4e8f991) changes the picture.** With the balance controller the stock STS3250 stands at L and HD with ankle RMS 0.87–0.89 × its continuous rating and peaks of 31–34 % of stall (1.5–1.7 N·m) in quiet standing, against the old Basic-tier 0.68–1.55 × and 100 % of stall quoted below. Sim step 3 decides whether the stage is needed at all, so the stage's BOM rows are options marked "pending sim step 3", and the requirement section of `docs/ANKLE_STAGE.md` carries both sets of numbers. The static one-leg need (1.52 / 1.48 / 1.60 N·m) is unchanged by the sim.
 
 **Requirement (estimates from the repo's models and the sim).**
 
@@ -401,3 +404,45 @@ Runtime is scaled linearly with energy from `docs/SYSTEMS_SPEC.md` section 11 (s
 | 3. Dynamixel XM540-W270-T | 10.27 / 2.05 N·m at 11.5 V (repo 20 % continuous rule) — stall OK, continuous 0.56 × target | 30 rpm | **move to the Dynamixel bus** (TTL, protocol 2.0) | 33.5 × 58.5 × 44 mm: does not fit | 165 g | $482.89 ([robotis.us](https://robotis.us/products/dynamixel-xm540-w270-t), BOM) | +362 g, +$1,631.60 | 4.4 A: +0.8 A rail, +0.9 A battery side (118.1 A) |
 
 **Recommendation (needs Craig's OK; BOM unchanged until then):** **candidate 1, keep the STS3250 and add a 2.5:1 ratio** (gear or linkage) at HD-M, L and HD. It is the only candidate that meets both targets, it keeps bus A and the current bound unchanged, and it needs no new servo. Its costs are the extra stage (mass, cost and envelope TBD, to be designed with the ankle CAD) and a 2.5 × slower ankle (180 °/s), which needs the speed check that the sim has not yet made. If sim step 3 shows that the toe offload brings the largest ankle RMS to 1.47 N·m or less (2.21 N·m ÷ 1.5), candidate 2 becomes a simpler option, but it still breaks the 125 A fuse rule and the envelope. Candidate 3 is not recommended (cost, bus move, continuous rating).
+
+## 11. Craig's picks of 11:21 PM PT (2026-12-09)
+
+Written about 11:50 PM PT against main at 554884c (the TinyBMS is on main). Logged in `docs/DECISIONS.md`. Two picks: (1) the HD-S pack is option B of 10.2, the **custom 4S2P from 8 × Molicel P50B**; (2) the HD-M / L / HD ankle is the **STS3250 + 2.5 : 1 stage, approved pending the sim** (design: `docs/ANKLE_STAGE.md`). 4S2P is **not** applied to M (it was only offered).
+
+### 11.1 HD-S with the 4S2P P50B build (applied)
+
+| HD-S | With the Nexus 4S3P (before) | With the 4S2P build (Craig, 11:21 PM PT) |
+| :--- | :--- | :--- |
+| Pack | 12 × P50B, 93 × 71 × 72 mm (475 cm³), 900 g, 216 Wh | **8 × Molicel P50B** (Ø21.55 × 70.15 mm, 5.0 Ah, 60 A continuous with an 80 °C cut-off, 70–71 g), 4S2P, about 89 × 46 × 73 mm built (299 cm³, ESTIMATE), **about 600 g**, 10 Ah, **144 Wh** |
+| Continuous current | 180 A (vendor, BOM) | **2 × 60 A = 120 A** (cell figure; no pulse rating is published): 1.20 × the 100 A sustained limit; the 117.2 A peak is within it (the two-level limit, Craig 11:00 PM PT); 1.02 × the 117.2 A bound, **below the old 1.20 × rule** |
+| Pelvis core-set height (75 % packing, 6 mm floor, ESTIMATE) | 170.6 mm against the 139.1 mm torso (fails) | **136.7 mm (fits, 2.4 mm spare)** |
+| Core-set mass | 1,649 g (with the TinyBMS 97 g) | **1,349 g** |
+| TinyBMS slot (pack on its 46 × 73 mm end, 89 mm tall) | 18.3 mm, 9.3 mm spare (Nexus on end) | **17.3 mm, 8.3 mm spare** (`slot_check()` true) |
+| Skin-on mass, kg (low–high) | 12.24–14.08 | **11.95–13.78** (−0.300), headroom to 27.2 kg 13.42–15.25 |
+| Cost, pro-rata | $11,316.30 | **$11,144.22 + build materials (TBD)** (cells 8 × $9.99 = **$79.92**, [18650batterystore](https://www.18650batterystore.com/products/molicel-21700-p50b-5000mah-50a-battery); the Nexus pack was $252.00): −$172.08 before build materials; $3,855.78 under the $15,000 check |
+| Runtime, standing (ESTIMATE, linear in energy from `docs/SYSTEMS_SPEC.md` section 11) | 165–192 min | **111–128 min** (0.67 × the Nexus, 1.95 × the Rapid's 57–66 min); the PCM hold, about 44–47 min, is still the shorter limit |
+| CoM | core set above the bay (no move possible) | the bay centroid (68.4 mm) is 1.2 mm below the torso lump centre (69.6 mm): **0.28 mm lower robot CoM** (ESTIMATE) |
+| Model torso fill with the core set in the pelvis | 88–92 % | 88–92 % (the pack leaves the torso either way) |
+| Selected-hardware torso fill (contactor and fuse blocks stay) | 229–232 % (TinyBMS counted) | 229–232 % (unchanged: open item 1a) |
+
+**What stays open at HD-S** (unchanged by the pack): the hip blocks are 2.1 mm wider than the hip (94.4 vs 92.3 mm); the selected contactor and fuse blocks do not fit the torso (`docs/DECISIONS.md` item 1a, as at S and M); the pelvis height is not drawn; on its 46 × 73 mm end the pack leaves 19.3 mm of the 92.3 mm width and 29.2 mm of the 75.2 mm depth (the Nexus on end left 3.3 mm of depth).
+
+**Pack build requirements (for the fabricator list; none of this goes to Craig):** a cell holder or bracket for 8 cells in two rows of four (4S2P) that holds the 89 × 46 × 73 mm block rigid in the bay; nickel strip or busbar sized for 120 A continuous and the 117.2 A peak (cross-section and weld spots TBD); spot welding of the cells, or a bolted busbar and welded tabs; balance leads to the TinyBMS (4 taps plus the pack negative) and the XT150 main lead; insulation between cells and the bay, wrap and strap plate (`cad/pelvis_bay.scad`); a cell-matching and capacity-check procedure before assembly; thermal sensor placement for the TinyBMS's two temperature inputs; fuse or PCM: the 125 A main fuse and the GV200 contactor stay as designed, no separate pack PCM is specified (the TinyBMS supplies the cell protection, and its disconnect is the contactor); the three-point mount in the bay; the pack's own mass check (about 600 g, estimate).
+
+**How it is applied to the model.** HD-S is not in `VARIANTS` or `bom/mass_budget.py` `BATTERY`, so the repo has no HD-S pack row to change. Done: `bom/pelvis_packaging.py` carries the pack as `PACK_4S2P_BUILD` and `EXTRA["HD-S"]["pack_w"]` = 73.0 (the 46 × 73 mm end; was the Nexus 72.0), the generated slot row in `docs/SYSTEMS_SPEC.md` is regenerated (HD-S slot 17.25 mm, 8.25 mm spare), and `sim/variants.py` `PELVIS_AT` now lists HD-S behind the same `if n in VARIANTS` guard as HD-M (no effect until HD-S is added). **For the integration job when it adds HD-S** (not done here: `bom/mass_budget.py`, the variant table and the CAD master table are not mine): `BATTERY["HD-S"] = (600, 600)`; **`pack()` in `bom/pelvis_packaging.py` maps a battery under 700 g to the Rapid**, so it needs a branch that returns `PACK_4S2P_BUILD` for HD-S (add `"4S2P"` to `CORE`); a BOM pack row for HD-S (cells $79.92 plus the TBD materials); the battery volume in `sim/variants.py` for HD-S at 299 cm³ (was 475). With those the pelvis check gives the 136.7 mm above.
+
+### 11.2 Ankle: STS3250 + 2.5 : 1 stage (approved pending the sim)
+
+Full design, numbers for the sim job, BOM option rows, bench tests and the fabricator list are in **`docs/ANKLE_STAGE.md`** with the concept CAD `cad/ankle_stage.scad`. Summary:
+
+| | HD-M | L | HD |
+| :--- | :--- | :--- | :--- |
+| Stage (4 per robot) | single spur stage, 20 : 50 teeth, module 1, centre distance 35 mm, 2.5 : 1 | same | same |
+| Output stall / continuous / speed (η 0.95, ESTIMATE) | 11.65 N·m / 3.73 N·m / 180 °/s | same | same |
+| Stage mass, per robot | 187 g × 4 = **+0.746 kg** (ESTIMATE) | +0.746 kg | +0.746 kg |
+| Sourced parts per robot (stock gears and bearings; custom parts TBD) | **+$266.78** | +$266.78 | +$266.78 |
+| Cost with the stage (pro-rata, + TBD) | $11,706.45 | $11,672.29 | $11,774.50 |
+| Battery-side current bound | unchanged | unchanged | unchanged |
+| Status | BOM option rows, **pending sim step 3**, not in totals; the STS3250 row stays | | |
+
+Stage envelope 73 × 55 × 66.6 mm with the servo; it cannot fit the 45.22 × 24.72 × 35 mm servo pocket and the ankle is not drawn, so the fit is open (`docs/ANKLE_STAGE.md` section 4). Distal mass rises 0.37 kg per leg: the knee swing model needs a re-run.

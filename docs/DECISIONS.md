@@ -611,3 +611,37 @@ Applied in `docs/GAIT_GAP_PROPOSAL.md` (sections 6, 13.6, 14, 16), `docs/SYSTEMS
 | Reserve bank placement | The reserve bank is on the **load side of the GV200 contactor** (fed through its diode), so a BMS trip, a kill-switch press or a main fuse opening still gets the controlled lowering (`docs/GAIT_GAP_PROPOSAL.md` section 14.7). Not safe when the fault is on the load side (BMS trip for load overcurrent or a short): the bank would feed the short; a bank-side fuse or current limit and a load-side fault detector are TBD, fabricator | Jade's call for Craig's review |
 | Reserve mass/volume | Estimate in `docs/GAIT_GAP_PROPOSAL.md` section 14.8: full lowering window A needs two 16 V 58 F modules (1.26 kg, 1,704 cm³) or two 7S strings of 350 F cells (0.84 kg, 750 cm³); window B halves it; a small LiFePO4 hold-up pack is 0.5–0.8 kg, 308–391 cm³. Mass is fine against 27.2 kg; volume adds to the homeless set of needs-OK 1a. Recommendation: small Li hold-up pack; not applied | needs Craig's OK |
 | LOCKS.md | Kill-switch entry updated to the controlled stop with the separate instant service disconnect; the gap note in `SYSTEMS_SPEC.md` is closed | done |
+
+## 2026-12-09, 11:21 PM PT — Craig's picks: the HD-S pack and the ankle stage
+
+Craig picked both open items of the 11:09 PM PT answers. Work: `docs/SIZE_LADDER_PROPOSAL.md` sections 1 and 11, new `docs/ANKLE_STAGE.md`, `cad/ankle_stage.scad`, `bom/ankle_stage.py`. Sim step 2 (4e8f991, 11:23 PM PT note) is cited next to the old numbers.
+
+### Craig's decisions
+
+| # | Decision (Craig, 11:21 PM PT) | What was done |
+| :--- | :--- | :--- |
+| 1 | **HD-S pack: the custom 4S2P built from 8 × Molicel P50B** (option B of section 10.2), TinyBMS not the DALY. **Do not apply 4S2P to M** (only offered) | Applied to the HD-S row (mass 11.95–13.78 kg, cost $11,144.22 + build materials TBD, core set **136.7 mm against 139.1 mm: fits**, about 600 g, cells $79.92, 144 Wh, runtime 111–128 min estimate, 120 A continuous). Model: `PACK_4S2P_BUILD` and the HD-S slot width in `bom/pelvis_packaging.py`, SYSTEMS_SPEC slot row regenerated, HD-S behind the `if n in VARIANTS` guard in `PELVIS_AT`. M unchanged |
+| 2 | **Ankle at HD-M, L and HD: STS3250 + a 2.5 : 1 stage, APPROVED PENDING the sim** (speed check, 180 °/s at the output; and, per the sim job's 11:23 PM PT note, sim step 3, which decides whether the stage is needed) | Stage designed (`docs/ANKLE_STAGE.md`, `cad/ankle_stage.scad`, renders with `--hardwarnings`). BOM: four **OPTION rows marked "pending sim step 3"**, not in totals; the STS3250 row stays. Sim numbers (ratio, output torque, speed, reflected inertia, backlash) in `docs/ANKLE_STAGE.md` section 2 |
+
+### Jade's calls for Craig's review
+
+- **Mechanism: a single-stage spur gear pair** (20 : 50 teeth, module 1, centre distance 35 mm) over a toothed belt, a linkage or a tendon capstan: constant ratio, 0.38–0.61° lost motion at the joint, stock parts exist; the belt is the fallback if bench A2 fails (`docs/ANKLE_STAGE.md` section 3).
+- Stock KHK gears are a **prototype only** (catalogue surface durability 0.33 N·m against 1.57 N·m continuous): production pinion and gear hardened, custom.
+- **Sim step 3 decision rule (proposal):** build the stage at a size if any step-3 case has ankle RMS above 0.67 × the STS3250 continuous rating (1.05 N·m); on the step-2 numbers (RMS 1.36–1.40 N·m at L and HD) it is above that line, while the stock servo is under its rating (0.87–0.89 ×).
+- **Ratio:** 2.5 : 1 is sized to the old Basic-tier numbers; if step 3 resembles step 2, about 1.6 : 1 to 2 : 1 is enough (2 : 1 is 25 : 50 teeth, 225 °/s).
+- BOM rows are OPTION rows with quantities at L and HD (HD-M has no column yet: stated in the row text), so no total, SPEC_SHEET line or test count changes.
+- HD-S added to the guarded `PELVIS_AT` tuple, since the pack and core set go in its pelvis (Craig's decision 1 was about the pelvis core set).
+
+### Needs Craig's OK
+
+| # | Question | Recommendation |
+| :--- | :--- | :--- |
+| 1 | **Keep the 1.5 × margin rule for the ankle** (RMS ≤ 0.67 × continuous)? It decides 2.5 : 1 against about 2 : 1 and whether the stage is built at all if step 3 matches step 2 | Keep it for the heavy sizes |
+
+### For the fabricator (not Craig's items)
+
+HD-S pack build: cell holder or bracket for 8 cells (2 rows of 4, about 89 × 46 × 73 mm), nickel strip or busbar and welding for 120 A, balance leads to the TinyBMS, XT150 lead, insulation and wrap, cell matching, temperature sensors, mounting in the bay (`docs/SIZE_LADDER_PROPOSAL.md` section 11.1). Ankle stage, if sim step 3 says build: hardened pinion and lightened gear, plates, tie rods, shaft, horn adapter and eccentric cups; the Feetech horn bolt pattern and M2 ear hole positions on a sample; stock-part orders as in `docs/ANKLE_STAGE.md` section 5; bench tests A1–A6; weigh a built stage.
+
+### Open items
+
+The ankle CAD must provide the 73 × 55 × 66.6 mm stage space (the ankle is not drawn); sim step 3 (one-leg, walking, push, toe offload) with the stage numbers; the knee swing re-run for +0.37 kg per leg; HD-M's step-2 run (HD-M is not in `VARIANTS`); the integration changes listed in `docs/SIZE_LADDER_PROPOSAL.md` section 11.1 when HD-S is added.
