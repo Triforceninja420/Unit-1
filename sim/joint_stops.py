@@ -10,8 +10,8 @@ deviation, neck tilt, head yaw. The knee (cad/femur_knee.scad, 0-135 deg), toes 
 
 Method (planar, the same point-sampled signed-distance sweep as sim/unit1_sim.py): each joint is swept in its plane of
 motion with the neighbouring joints at zero; the moving link and the parent obstacles are rectangles taken from the
-committed CAD where it is drawn (femur bar and knee servo, knee-assist anchor, pelvis bay, forefoot, palm, servo
-envelopes) and from the sim layout (cad/dock.scad body ratios via sim/mujoco/build_model.py) where it is not.
+committed CAD where it is drawn (femur bar and the AK45-10 knee block of cad/ak45_knee_lib.scad, knee-assist anchor,
+pelvis bay with its hip relief, forefoot, palm, servo envelopes) and from the sim layout (cad/dock.scad body ratios via sim/mujoco/build_model.py) where it is not.
 Two clearances are checked at every angle: bare frame >= 0.5 mm (docs/DIMENSION_SHEET.md section 4a, Formlabs) and
 skin-on: both skins (3 mm Standard, Craig-approved; 5 mm Heavy at HD, HD-S, HD-M) may touch and compress to half their
 thickness (Dragon Skin 10, Shore 10A; Jade's call), i.e. bare-geometry clearance >= one skin thickness.
@@ -23,6 +23,12 @@ Stop rule (Jade's call for Craig's review, docs/DECISIONS.md):
 Undrawn clevis joints (elbow, wrist, ankle) report the setback the undrawn bracket must have so the hard stop is
 reachable (same requirement form as the knee's 31.5 mm in docs/SIM_RESULTS.md section 4).
 Pose-dependent clashes (leg vs leg, arm vs torso when another joint moves) are firmware coupled limits, not hard stops.
+
+Craig's decisions 2026-12-10, 12:15 AM PT (docs/DECISIONS.md): shoulder pivot moved out so the hanging arm clears the bay side
+(SH_REST_AIR), front-bottom bay edge relieved for hip flexion (HIP_RELIEF, sized by --design to the bay contents), neck raised
+so the head clears the bay and the shoulder line (neck_rise(), computed from the bay height), elbow 150 deg with the long forearm tongue,
+skins may compress to half their thickness at a soft limit.
+    python sim/joint_stops.py --design            re-derive HIP_RELIEF and HIP_RELIEF_120 (slow) and print them
 Every layout number that is not in the CAD is labelled ESTIMATE in LAYOUT_NOTES.
 """
 import argparse
@@ -55,6 +61,12 @@ SKIN = 3.0              # mm, body skin (docs/SCALE.md, Craig-approved 3 mm body
 BUFFER = ANGLE_BUFFER_DEG   # 5 deg, soft -> hard
 BUMPER_FIRST = 2.0      # deg past soft where the elastomer is first touched
 STEP = 0.25             # deg sweep step
+# Craig 2026-12-10 12:15 AM PT, decision 1 (move the shoulder pivot out): with the arm hanging straight down the two skins keep
+# this much air between them, i.e. bare gap = 2 x skin + SH_REST_AIR (Jade's call for Craig's review)
+SH_REST_AIR = 1.0
+# decision 2 (relieve the bay's front-bottom edge): the relief's inner face keeps the bay wall (2 k mm) plus this clearance to
+# every content box (Formlabs 0.5 mm, docs/DIMENSION_SHEET.md 4a); contents are not moved (Craig's rule)
+RELIEF_KEEP = 0.5
 SOLE_MIN = 6.0          # mm x s, thinnest foot floor under the ankle knuckle (ESTIMATE, Jade's call)
 
 # AAOS stand-in targets (sim/mujoco/build_model.py ROM, docs/SCALE.md cites goniometer.io)
@@ -99,10 +111,36 @@ def sdf_box(p, box):
     return out + np.minimum(np.maximum(d[:, 0], d[:, 1]), 0)
 
 
+def sdf_poly(p, poly):
+    """Signed distance from points p to a convex polygon (vertices counter-clockwise); positive outside."""
+    P = np.asarray(poly, float)
+    d = np.full(len(p), np.inf)
+    inside = np.ones(len(p), bool)
+    for i in range(len(P)):
+        a, b = P[i], P[(i + 1) % len(P)]
+        e, w = b - a, p - a
+        if e @ e < 1e-18:
+            continue
+        t = np.clip((w @ e) / (e @ e), 0.0, 1.0)
+        d = np.minimum(d, np.hypot(w[:, 0] - t * e[0], w[:, 1] - t * e[1]))
+        inside &= (e[0] * w[:, 1] - e[1] * w[:, 0]) >= 0
+    return np.where(inside, -d, d)
+
+
+def sdf_any(p, o):
+    return sdf_poly(p, o["poly"]) if isinstance(o, dict) else sdf_box(p, o)
+
+
 def clearance(child, obstacles):
     if not obstacles:
         return math.inf
-    return float(min(np.min(sdf_box(child, o)) for o in obstacles))
+    return float(min(np.min(sdf_any(child, o)) for o in obstacles))
+
+
+def arc_pts(r, a0, a1, c=(0.0, 0.0), step=1.0):
+    """Points on a circle arc of radius r from angle a0 to a1 (deg, from +a toward +b), centre c."""
+    t = np.radians(np.arange(a0, a1 + 1e-9, step))
+    return np.c_[c[0] + r * np.cos(t), c[1] + r * np.sin(t)]
 
 
 def sweep(child, obstacles, sign, max_deg, need, centre=(0.0, 0.0)):
@@ -145,22 +183,67 @@ def clevis_setback(h_prox, p_ext, child_box_fn, angles, need, e_max=120.0):
 
 
 # ------------------------------------------------------------------ size layout
-# HD-S / HD-M (docs/SIZE_LADDER_PROPOSAL.md, Craig-approved sizes): not in sim/variants.py or cad/pelvis_bay.scad yet, so
-# their s, H, wall_k and core-set bay height are copied here (bay: HD-S 123.1 mm with the 6S1P pack, docs/POWER_6S.md and
-# SIZE_LADDER_PROPOSAL.md section 11.3; HD-M 131.5 mm, section 10).
+# HD-S / HD-M (Craig adopted them 2026-12-09 11:58 PM PT; in sim/variants.py since c3cab91) are not yet rows of
+# cad/pelvis_bay.scad, so their core-set bay height is carried here (HD-S 123.1 mm with the 6S1P pack, docs/POWER_6S.md and
+# SIZE_LADDER_PROPOSAL.md section 11.3; HD-M 131.5 mm, section 10; bom/pelvis_packaging.py core() gives 123.14 / 131.50).
 EXTRA_SIZES = {"HD-S": dict(s=1.075, wall_k=1.5, H=483, bay_h=123.1, skin="Heavy"),
                "HD-M": dict(s=1.225, wall_k=1.5, H=550, bay_h=131.5, skin="Heavy")}
 SIZES = ["S", "HD-S", "M", "HD-M", "L", "HD"]
 # skin per class: Standard = the Craig-approved 3 mm body skin; Heavy = 5.0 mm (sim/variants.py SKIN_CLASSES)
 SKIN_BY_CLASS = {"Standard": 3.0, "Heavy": V.SKIN_CLASSES["Heavy"]}
 
+# Craig 2026-12-10 decision 2: hip relief on the bay's front-bottom edge, over each thigh's strip (from the bay's side wall
+# inward to the thigh's inner face + one skin). [face angle from horizontal (deg), depth along the floor cx, height up the
+# front face cz] (mm, on the OUTER shell). Sized by `--design` (design_relief): the deepest cut whose inner face keeps the bay
+# wall + RELIEF_KEEP to every content box of cad/pelvis_bay.scad, at the face angle that gives the most hip flexion.
+HIP_RELIEF = {"S": (30.0, 1.0, 0.58), "HD-S": (10.0, 4.32, 0.76), "M": (20.0, 7.31, 2.66), "HD-M": (10.0, 7.2, 1.27),
+              "L": (35.0, 10.46, 7.32), "HD": (0.0, 0.0, 0.0)}        # HD: no relief that fits the contents gains anything
+# What 120 deg of hip flexion would need (smallest cut area; --design), for the design question to Craig.
+HIP_RELIEF_120 = {
+    "S": dict(relief=[55.0, 24.57, 35.09], conflicts=[["pack", 8.99], ["TinyBMS", 17.79], ["converter decks", 19.02]]),
+    "HD-S": dict(relief=[45.0, 39.36, 39.36], conflicts=[["TinyBMS", 23.47], ["converter decks", 22.67]]),
+    "M": dict(relief=[35.0, 32.68, 22.88], conflicts=[["pack", 7.85], ["TinyBMS", 14.01], ["converter decks", 11.86]]),
+    "HD-M": dict(relief=[30.0, 50.89, 29.38], conflicts=[["pack", 21.16], ["TinyBMS", 19.66]]),
+    "L": dict(relief=[35.0, 41.19, 28.84], conflicts=[["pack", 17.6], ["TinyBMS", 15.88]]),
+    "HD": dict(relief=[30.0, 56.46, 32.6], conflicts=[["pack", 22.63], ["TinyBMS", 21.13]])}
+# Craig 2026-12-10 decision 3: the neck-tilt axis is raised above its old place (25 mm over the shoulder line) by the smallest
+# rise (0.5 mm steps) that gives the 45 deg AAOS flexion and extension against the higher of the shoulder line and the bay
+# top (design_neck, computed in layout() so it follows the bay height in cad/pelvis_bay.scad). The head keeps its size, so the
+# standing height grows by the same amount. With the 4S bay heights of 2026-12-10 1:15 AM PT: S 42.0, HD-S 9.5, M 17.0,
+# HD-M 1.5, L 1.0, HD 3.0 mm.
+
 
 def size_row(size):
-    if size in V.VARIANTS:
-        v = dict(V.VARIANTS[size])
-        v["bay_h"] = pelvis_bay_rows()[size]["bay_h"]
-        return v
-    return dict(EXTRA_SIZES[size])
+    v = dict(V.VARIANTS[size]) if size in V.VARIANTS else dict(EXTRA_SIZES[size])
+    bays = pelvis_bay_rows()
+    v["bay_h"] = bays[size]["bay_h"] if size in bays else EXTRA_SIZES[size]["bay_h"]
+    return v
+
+
+def ak45_knee(s, k, size):
+    """AK45-10 knee block envelope (cad/ak45_knee_lib.scad formulas; femur frame: x along the knee axis, motor medial at
+    small x; z front-back). Returns the sagittal radii and the plan-view boxes as (x0, x1, half depth)."""
+    wall = 3.4 * s * k                      # ak_wall
+    Rb = 53.5 / 2 + wall                    # ak_Rb: cup radius (block depth 2 Rb)
+    rin = Rb + 1.0
+    rout = rin + 6.0 * s                    # yoke stop bridge outer radius
+    bd = 22.0 * s * (1 + (k - 1) / 2)       # ak_bd
+    xmed = 45.2 + 5.0                       # motor length + floor plate
+    bw = 41.2 + 2 * wall                    # ak_bw
+    st2 = size != "S"
+    hub_l = 10.5 if st2 else 6.5
+    xd2 = xmed + 4.25
+    xd1 = xd2 + 9.0 if st2 else xmed + hub_l + 0.5
+    xcb = xd1 + 6.0
+    tc = 4.0 * s * k
+    tube_x1 = xcb + tc + 2.0
+    pin = 7.938 if size in ("S", "M") else 9.525
+    rhub = max(27.0 / 2 + 5.0, 0.5 * bd + 2.0)
+    yjoin = rout + 10.0 * s
+    xc = xmed - bw / 2                      # bar centre line
+    plan = [(1.5, xmed, Rb), (xmed - bw, xmed, bd / 2), (-tc, xcb + tc, rhub), (45.7, tube_x1, pin / 2)]
+    return dict(Rb=Rb, rin=rin, rout=rout, rhub=rhub, yjoin=yjoin, xc=xc, width=tube_x1 + tc, bd=bd,
+                plan=[(x0 - xc, x1 - xc, hz) for x0, x1, hz in plan])
 
 
 def layout(size):
@@ -171,7 +254,6 @@ def layout(size):
     g["L"] = 110.0 * s
     g["hip_w"] = 0.191 * H
     g["hip_y"] = g["hip_w"] / 2
-    g["sh_y"] = 0.259 * H / 2
     g["torso_h"] = 0.288 * H
     g["torso_d"] = 70.0 * s
     g["hip_h"] = 0.530 * H
@@ -180,12 +262,14 @@ def layout(size):
     g["heel"] = 0.20 * g["foot_l"]
     g["toe_len"] = TJ["big_toe_len"] * s
     g["foot_w"] = (FF["big_toe_w"] + 4 * FF["lesser_toe_w"] + 6 * FF["forefoot_arm"] + 10 * FF["part_clearance"]) * s   # forefoot.scad width budget
-    # femur (cad/unit1_master.scad)
+    # femur (cad/ak45_knee_lib.scad ak_femur: the AK45-10 knee block is the applied knee since 3de78cb; same bar section as
+    # cad/unit1_master.scad)
     g["bone_w"] = (DX["mx64_w"] + 2 * DX["dxl_clearance"]) + 2 * 3.4 * s * k
     g["bone_d"] = 22.0 * s * (1 + (k - 1) / 2)
+    g["knee"] = ak45_knee(s, k, size)
     # tibia / upper arm / forearm bar: old-femur section 31 x 22 x s (build_model.py)
     g["bar_w"], g["bar_d"] = 31.0 * s, 22.0 * s
-    g["p_ext"] = 10.0 * s                       # pivot 10 s from the bar end (femur_knee.scad / unit1_master.scad)
+    g["p_ext"] = 10.0 * s                       # hip axis 10 s beyond the femur's hip end (110 s link, knee axis 100 s from it)
     # pelvis bay (cad/pelvis_bay.scad): outer shell
     wall = 2.0 * k
     g["bay_wall"] = wall
@@ -195,20 +279,194 @@ def layout(size):
     # hip pitch axis below the bay's outer floor: MX-64 half width + pocket wall + clearance (ESTIMATE, Jade's call)
     g["hip_drop"] = DX["mx64_w"] / 2 + DX["dxl_wall"] + DX["dxl_clearance"]
     g["bay_top"] = g["hip_drop"] + wall + g["bay_h"]
-    # knee servo (XH540, X540 case) proud of the femur's posterior face
-    g["knee_srv_proud"] = DX["xm540_d"] - FK["servo_pocket_d"]
-    g["knee_srv_u"] = (g["p_ext"] + 15.0 * s, g["p_ext"] + 15.0 * s + (FK["servo_body_l"] + 2 * FK["servo_clearance"]))
-    # knee-assist anchor on the femur's front face (cad/knee_assist.scad anchor_l x anchor_h)
+    g["relief"] = HIP_RELIEF.get(size, (55.0, 0.0, 0.0))
+    # knee-assist anchor on the femur's front face (cad/knee_assist.scad anchor_l x anchor_h; kept with the AK45 block, whose
+    # stage-1 spring runs up the femur: position ESTIMATE)
     g["anchor_h"] = KA["anchor_h"]
     g["anchor_u"] = (g["L"] - (KA["spring_len"] + 14.0) - 14.0, g["L"] - 14.0)
-    # head (build_model.py ESTIMATE): neck axis 25 mm above the shoulder line, box 0.11 H deep x 0.086 H wide
-    g["neck_z"] = g["torso_h"] + 25.0
+    # shoulder (Craig 2026-12-10 decision 1): the old joint was at 0.259 H / 2 (cad/dock.scad ratio via build_model.py);
+    # the pivot moves out until the hanging upper arm clears the bay side by 2 x skin + SH_REST_AIR
+    g["sh_y0"] = 0.259 * H / 2
+    g["sh_y"] = max(g["sh_y0"], g["bay_y"] + g["bar_w"] / 2 + 2 * g["skin"] + SH_REST_AIR)
+    g["sh_out"] = g["sh_y"] - g["sh_y0"]
+    # head (build_model.py ESTIMATE): neck axis 25 mm above the shoulder line, box 0.11 H deep x 0.086 H wide; Craig
+    # 2026-12-10 decision 3 raises the neck axis by neck_rise() with the head unchanged, so standing height = H + rise
+    g["neck_z0"] = g["torso_h"] + 25.0
     g["head_d"], g["head_w"] = 0.11 * H, 0.086 * H
-    g["head_h"] = (H - g["hip_h"]) - g["neck_z"]
+    g["head_h"] = (H - g["hip_h"]) - g["neck_z0"]
+    g["neck_rise"] = neck_rise(g)
+    g["neck_z"] = g["neck_z0"] + g["neck_rise"]
+    g["H_standing"] = H + g["neck_rise"]
     g["palm_d"] = PA["palm_d"] * s
     g["palm_w"] = (PA["n_fingers"] * PA["finger_w"] + (PA["n_fingers"] - 1) * PA["finger_gap"]) * s
     g["palm_len"] = PA["palm_len"] * s
     return g
+
+
+def bay_poly(g, relief=None):
+    """Hip-pitch plane (x forward, z up, hip pitch axis at 0) outline of the bay's outer shell, with the front-bottom relief."""
+    X, z0, z1 = g["bay_x"], g["hip_drop"], g["bay_top"]
+    _, cx, cz = g["relief"] if relief is None else relief
+    if cx <= 0 or cz <= 0:
+        return (-X, X, z0, z1)
+    return {"poly": [(-X, z0), (X - cx, z0), (X, z0 + cz), (X, z1), (-X, z1)]}
+
+
+def thigh_parts(g):
+    """Thigh in the hip-pitch plane (x forward, z up, hanging along -z): femur bar, AK45 cup, extension lug, assist anchor."""
+    kn = g["knee"]
+    hd, u0, L = g["bone_d"] / 2, g["p_ext"], g["L"]
+    step = math.degrees(0.25 / kn["Rb"])
+    parts = dict(bar=rect_pts(-hd, hd, -L, -u0),
+                 cup=arc_pts(kn["Rb"], 0.0, 360.0, (0.0, -L), step),
+                 # extension lug on the cup (ak_extlug2d: radius Rb - 1 .. rout - 0.5, front-distal, 25-40 deg off the shank axis)
+                 lug=np.vstack([arc_pts(kn["rout"] - 0.5, -90.0 + 25.0, -90.0 + 40.0, (0.0, -L), 0.5),
+                                arc_pts(kn["Rb"] - 1.0, -90.0 + 25.0, -90.0 + 40.0, (0.0, -L), 0.5)]),
+                 anchor=rect_pts(hd, hd + g["anchor_h"], -g["anchor_u"][1], -g["anchor_u"][0]))
+    return parts
+
+
+def yoke_pts(g):
+    """AK45 yoke (shank side) in the shank frame at knee 0: cheek hub disc, strip to the tibia joint, stop bridge ring
+    (taken as the full rout circle: conservative envelope)."""
+    kn = g["knee"]
+    h = kn["bd"] / 2
+    step = math.degrees(0.25 / kn["rout"])
+    return np.vstack([arc_pts(kn["rout"], 0.0, 360.0, (0.0, 0.0), step), rect_pts(-h, h, -kn["yjoin"], 0.0)])
+
+
+def bay_contents(g):
+    """Content boxes of cad/pelvis_bay.scad that sit in a thigh's strip, projected on the hip-pitch plane as
+    (name, x_front_face, z_bottom) in hip-plane coordinates. Jade's call: the bay's +Y end faces forward (the file gives no
+    front; +Y is the end with the larger converter gap). HD-S and HD-M are not drawn there: every content box is taken
+    to span the strip (conservative), and the HD-S 6S1P pack box is TBD (not drawn)."""
+    size, s, wall = g["size"], g["s"], g["bay_wall"]
+    W, D = g["hip_w"], 70.0 * s
+    PB = scad_params("pelvis_bay.scad")
+    drawn = size in pelvis_bay_rows()
+    rapid = size in ("S", "M", "HD-S")
+    pk = PB["rapid"] if size in ("S", "M") else (PB["nexus"] if size in ("L", "HD", "HD-M") else None)
+    tdk, tiny = PB["tdk"], PB["tiny"]
+    strip = g["bone_w"] / 2 + g["skin"]              # strip inner edge, from the side wall's inner face
+    def in_strip(x0, x1):                            # x in pelvis_bay.scad frame (-W/2 .. W/2)
+        return (not drawn) or x0 < -W / 2 + strip or x1 > W / 2 - strip
+    out = []
+    def add(name, x0, x1, y1, z0):
+        # Jade's call: the 5 mm under the contents that stand on the floor is their mounting zone (pack strap plate and floor
+        # bosses, not drawn), so a content that starts at 5 mm is taken down to the inner floor
+        if in_strip(x0, x1):
+            out.append((name, g["bay_x"] - wall - (D / 2 - y1), g["hip_drop"] + wall + (0.0 if z0 <= 5.0 else z0)))
+    if pk is not None:
+        add("pack", -W / 2 + 1, -W / 2 + 1 + pk[0], pk[1] / 2, 5.0)
+    add("TinyBMS", W / 2 - 1 - tiny[0], W / 2 - 1, tiny[1] / 2, 5.0)
+    y1 = -D / 2 + 2 + 2 * tdk[1] + PB["gap"]
+    if rapid:
+        x0 = -W / 2 + 1 + (pk[0] if pk is not None else 0.0) + 2
+        add("converter decks", x0, x0 + 2 * tdk[0] + 2, y1, 5.0)
+    else:
+        add("converter decks", -W / 2 + 2, -W / 2 + 2 + 6 * (tdk[0] + 2), y1, 5.0 + pk[2] + 2)
+    return out
+
+
+def relief_keep(g, relief):
+    """Smallest wall-less distance (mm) from the relief's outer face to a content box's front-bottom corner: >= RELIEF_KEEP means
+    the shell keeps its wall plus RELIEF_KEEP over every content box. inf if no relief."""
+    if relief[1] <= 0:
+        return math.inf
+    return min([relief_keep_one(g, relief, xf, zb) for _, xf, zb in bay_contents(g)] or [math.inf])
+
+
+def neck_contacts(g, head):
+    """Neck tilt contacts (flexion bare, skin, extension bare, skin) of the head box against the higher of the shoulder line and
+    the bay top (Craig 2026-12-10: the head must clear the bay too)."""
+    top = max(g["torso_h"], g["bay_top"]) - g["neck_z"]
+    ob = [(-g["bay_x"], g["bay_x"], -1000.0, top)]
+    sk = SKIN_COMPRESS * 2 * g["skin"]
+    return (sweep(head, ob, -1, 90, BARE_GAP), sweep(head, ob, -1, 90, sk), sweep(head, ob, +1, 90, BARE_GAP), sweep(head, ob, +1, 90, sk))
+
+
+def head_box(g):
+    return rect_pts(-g["head_d"] / 2, g["head_d"] / 2, 0.0, g["head_h"])
+
+
+def design_neck(size):
+    return layout(size)["neck_rise"]
+
+
+def neck_rise(g):
+    """Smallest neck rise (0.5 mm steps) for which flexion and extension both reach the 45 deg target (skin-on contact >= 45,
+    bare contact >= 50)."""
+    head = head_box(g)
+    def ok(rise):
+        c = neck_contacts(dict(g, neck_z=g["neck_z0"] + rise), head)
+        tgt = (AAOS["neck_flex"], AAOS["neck_flex"], AAOS["neck_ext"], AAOS["neck_ext"])
+        need = (tgt[0] + BUFFER, tgt[1], tgt[2] + BUFFER, tgt[3])
+        return all(x is None or x >= n for x, n in zip(c, need))
+    lo, hi = 0.0, 200.0
+    if ok(0.0):
+        return 0.0
+    while hi - lo > 0.5:
+        mid = math.floor((lo + hi) / 2 * 2) / 2
+        if mid <= lo:
+            mid = lo + 0.5
+        (hi, lo) = (mid, lo) if ok(mid) else (hi, mid)
+    return hi
+
+
+def hip_flex_soft(g, relief):
+    thigh = np.vstack(list(thigh_parts(g).values()) + [yoke_pts(g) + (0.0, -g["L"])])
+    ob = [bay_poly(g, relief)]
+    return limits(AAOS["hip_flex"], sweep(thigh, ob, +1, 150, BARE_GAP), sweep(thigh, ob, +1, 150, SKIN_COMPRESS * 2 * g["skin"]))["soft"]
+
+
+def design_relief(size, angles=range(10, 80, 5)):
+    """(applied, for_120): applied = at each face angle the deepest relief (0.25 mm steps of depth normal to the face) that keeps
+    relief_keep >= RELIEF_KEEP and stays inside the bay's outer floor and front face, then the angle with the most hip flexion
+    (ties: the smaller cut). for_120 = the smallest-area relief that reaches 120 deg, with the content it would cut into."""
+    g = layout(size)
+    X, z0, z1 = g["bay_x"], g["hip_drop"], g["bay_top"]
+    best, b120 = None, None
+    for ang in angles:
+        t = math.radians(ang)
+        legs = lambda d: (round(d / math.sin(t), 2), round(d / math.cos(t), 2))   # noqa: E731
+        d = 0.0
+        while True:
+            cx, cz = legs(d + 0.25)
+            if cx > 2 * X or cz > z1 - z0 or relief_keep(g, (ang, cx, cz)) < RELIEF_KEEP:
+                break
+            d += 0.25
+        rel = (float(ang), *legs(d)) if d > 0 else (float(ang), 0.0, 0.0)
+        soft = hip_flex_soft(g, rel)
+        if best is None or soft > best[0] or (soft == best[0] and rel[1] * rel[2] < best[1][1] * best[1][2]):
+            best = (soft, rel)
+        lo, hi = 0.0, min(2 * X * math.sin(t), (z1 - z0) * math.cos(t))
+        if hip_flex_soft(g, (ang, *legs(hi))) < AAOS["hip_flex"]:
+            continue
+        while hi - lo > 0.25:
+            mid = (lo + hi) / 2
+            lo, hi = (lo, mid) if hip_flex_soft(g, (ang, *legs(mid))) >= AAOS["hip_flex"] else (mid, hi)
+        rel = (float(ang), *legs(hi))
+        if b120 is None or rel[1] * rel[2] < b120[1] * b120[2]:
+            b120 = rel
+    if best[0] <= hip_flex_soft(g, (0.0, 0.0, 0.0)):
+        best = (best[0], (0.0, 0.0, 0.0))       # nothing that fits the contents gains any flexion: no relief
+    out120 = None
+    if b120 is not None:
+        conflicts = []
+        for n, xf, zb in bay_contents(g):
+            k = relief_keep_one(g, b120, xf, zb)
+            if k < RELIEF_KEEP:      # mm short of wall + RELIEF_KEEP over that content's front-bottom corner
+                conflicts.append([n, round(RELIEF_KEEP - k, 2)])
+        out120 = dict(relief=list(b120), conflicts=conflicts)
+    return best[1], out120
+
+
+def relief_keep_one(g, relief, xf, zb):
+    ang, cx, cz = relief
+    X, z0 = g["bay_x"], g["hip_drop"]
+    a, b = np.array([X - cx, z0]), np.array([X, z0 + cz])
+    n = np.array([-(b - a)[1], (b - a)[0]]) / np.hypot(*(b - a))
+    return float(n @ (np.array([xf, zb]) - a)) - g["bay_wall"]
 
 
 def run(size):
@@ -223,8 +481,18 @@ def run(size):
          f"({g['bay_top'] - g['torso_h']:+.1f} mm)")
     note("thigh_y", f"thigh {g['bone_w']:.2f} mm wide centred on the hip joint (y {g['hip_y']:.2f}); its inner "
          f"{g['bay_y'] - (g['hip_y'] - g['bone_w'] / 2):.1f} mm lies under the bay (the bay is the obstacle for hip pitch)")
-    note("knee_servo", f"knee XH540 stands {g['knee_srv_proud']:.1f} mm proud of the femur's POSTERIOR face (ESTIMATE: the "
-         "knee-assist anchor is on the front face, cad/knee_assist.scad)")
+    kn = g["knee"]
+    note("knee_block", f"AK45-10 knee block (cad/ak45_knee_lib.scad, applied knee): cup radius {kn['Rb']:.2f} mm (block depth "
+         f"{2 * kn['Rb']:.2f}), yoke bridge radius {kn['rout']:.2f} (taken as a full circle), knee width {kn['width']:.2f} mm, "
+         f"{-kn['plan'][2][0]:.2f} mm medial / {kn['plan'][3][1]:.2f} mm lateral of the bar centre; the XH540 that stood proud of the "
+         "femur's back face is gone")
+    rl = g["relief"]
+    note("hip_relief", f"bay front-bottom relief over each thigh strip: {rl[1]:.1f} mm along the floor x {rl[2]:.1f} mm up the "
+         f"front face ({rl[0]:g} deg face; Craig 2026-12-10 decision 2; sized to the bay contents by --design)")
+    note("neck_rise", f"neck axis raised {g['neck_rise']:.1f} mm (Craig 2026-12-10 decision 3); head unchanged, standing height "
+         f"{g['H']:.0f} -> {g['H_standing']:.1f} mm")
+    note("shoulder_out", f"shoulder pivot moved out {g['sh_out']:.2f} mm per side (Craig 2026-12-10 decision 1): pivots "
+         f"{2 * g['sh_y0']:.2f} -> {2 * g['sh_y']:.2f} mm apart; hanging-arm bare gap to the bay side {2 * g['skin'] + SH_REST_AIR:.1f} mm")
     note("anchor", f"knee-assist anchor {KA["anchor_h"]:.0f} mm proud on the front face, u {g['anchor_u'][0]:.1f}-{g['anchor_u'][1]:.1f} mm "
          "from the hip axis (position ESTIMATE)")
     note("bars", f"tibia, upper arm and forearm: {g['bar_w']:.2f} x {g['bar_d']:.2f} mm bar (build_model.py, old-femur section x s); "
@@ -232,33 +500,51 @@ def run(size):
     note("elbow_servo", "elbow STS3215 proud on the upper arm's posterior (extensor) face: ESTIMATE / Jade's call")
     note("head", f"head box {g['head_d']:.1f} deep x {g['head_w']:.1f} wide from the neck-tilt axis {g['neck_z']:.1f} mm above "
          "the hip axis (build_model.py ESTIMATE; head not drawn)")
-    note("shoulder", f"shoulder joint at y {g['sh_y']:.2f} mm (0.259 H / 2), z {g['torso_h']:.1f} mm (0.288 H); upper-arm bar "
+    note("shoulder", f"shoulder joint at y {g['sh_y']:.2f} mm (0.259 H / 2 + {g['sh_out']:.2f}), z {g['torso_h']:.1f} mm (0.288 H); upper-arm bar "
          f"setback {g['p_ext']:.2f} mm from the roll axis (ESTIMATE, as the femur)")
     rows = []
     bare, skin = BARE_GAP, SKIN_COMPRESS * 2 * SKIN   # bare-geometry clearance needed: 0.5 mm bare; skin-on = both skins at 50 % compression
     # ---------------- hip pitch: (x fwd, z up), thigh hangs along -z, flexion = +rotation
-    hb_bay = [(-g["bay_x"], g["bay_x"], g["hip_drop"], g["bay_top"])]
-    hd, u0, u1 = g["bone_d"] / 2, g["p_ext"], g["p_ext"] + g["L"]
-    thigh = np.vstack([rect_pts(-hd, hd, -u1, -u0),
-                       rect_pts(-hd - g["knee_srv_proud"], -hd, -g["knee_srv_u"][1], -g["knee_srv_u"][0]),
-                       rect_pts(hd, hd + g["anchor_h"], -g["anchor_u"][1], -g["anchor_u"][0])])
+    hb_bay = [bay_poly(g)]
+    hd, u0, u1 = g["bone_d"] / 2, g["p_ext"], g["L"]
+    tp = thigh_parts(g)
+    yk = yoke_pts(g)
+    thigh = np.vstack(list(tp.values()) + [yk + (0.0, -g["L"])])
     fl_b, fl_s = sweep(thigh, hb_bay, +1, 150, bare), sweep(thigh, hb_bay, +1, 150, skin)
     ex_b, ex_s = sweep(thigh, hb_bay, -1, 80, bare), sweep(thigh, hb_bay, -1, 80, skin)
-    # squat / kneel: knee at 90 and 135 deg (shank folds back; tibia bar from 31.5 mm to L, + foot block)
+    def binding_part(sign, first, mx):
+        if first is None:
+            return "none"
+        parts = dict(tp, yoke=yk + (0.0, -g["L"]))
+        hits = {n: sweep(p_, hb_bay, sign, mx, bare) for n, p_ in parts.items()}
+        hits = {n: a for n, a in hits.items() if a is not None}
+        return min(hits, key=hits.get) if hits else "none"
+    names = dict(bar="femur bar front face", cup="AK45 knee cup", lug="knee extension lug", anchor="knee-assist anchor", yoke="knee yoke")
+    # squat / kneel: knee at 90 and 135 deg (shank folds back; yoke + tibia bar from 31.5 mm to L, + foot block)
     def leg(knee):
         sd = g["bar_d"] / 2
         sh = rect_pts(-sd, sd, -g["L"], -31.5 * g["s"])
         foot = rect_pts(-g["heel"], g["foot_l"] - g["heel"], -g["L"] - g["ankle_h"], -g["L"])
-        lower = rotate(np.vstack([sh, foot]), -knee)          # knee flexion folds the shank backward
-        return np.vstack([thigh, lower + (0.0, -g["L"])])
+        lower = rotate(np.vstack([sh, foot, yk]), -knee)          # knee flexion folds the shank backward
+        return np.vstack(list(tp.values()) + [lower + (0.0, -g["L"])])
     sq90 = sweep(leg(90.0), hb_bay, +1, 150, skin)
     sq135 = sweep(leg(135.0), hb_bay, +1, 150, skin)
+    no_rel = [bay_poly(g, (0.0, 0.0, 0.0))]
     r = limits(AAOS["hip_flex"], fl_b, fl_s)
-    r.update(joint="hip_pitch", dir="flexion", sign=-1, servo="MX-64AT", limiter="thigh front face vs pelvis bay front-bottom edge",
-             extra=dict(skin_contact_knee90=sq90, skin_contact_knee135=sq135))
+    bp = binding_part(+1, fl_b, 150)
+    r.update(joint="hip_pitch", dir="flexion", sign=-1, servo="MX-64AT",
+             limiter=f"{names.get(bp, bp)} vs pelvis bay front-bottom edge (relieved {rl[1]:.1f} x {rl[2]:.1f} mm)" if rl[1] > 0 else
+             f"{names.get(bp, bp)} vs pelvis bay front-bottom edge",
+             extra=dict(skin_contact_knee90=sq90, skin_contact_knee135=sq135, relief=list(rl),
+                        relief_keep_mm=(None if math.isinf(relief_keep(g, rl)) else relief_keep(g, rl)), bare_no_relief=sweep(thigh, no_rel, +1, 150, bare),
+                        skin_no_relief=sweep(thigh, no_rel, +1, 150, skin),
+                        relief_for_120=HIP_RELIEF_120.get(size)))
     rows.append(r)
     r = limits(AAOS["hip_ext"], ex_b, ex_s)
-    r.update(joint="hip_pitch", dir="extension", sign=+1, servo="MX-64AT", limiter="knee servo (posterior) vs pelvis bay rear-bottom edge")
+    bp = binding_part(-1, ex_b, 80)
+    r.update(joint="hip_pitch", dir="extension", sign=+1, servo="MX-64AT",
+             limiter=(f"{dict(names, bar='femur bar back face').get(bp, bp)} vs pelvis bay rear-bottom edge" if bp != "none" else
+                      "target; no thigh part meets the bay to 80 deg (the XH540 that stood proud of the femur's back face is gone with the AK45 block)"))
     rows.append(r)
     # ---------------- hip roll: (y lateral, z up) about the hip joint, left leg; abduction = +rotation
     hw = g["bone_w"] / 2
@@ -266,28 +552,42 @@ def run(size):
     bay_c = [(-g["bay_y"] - g["hip_y"], g["bay_y"] - g["hip_y"], g["hip_drop"], g["bay_top"])]
     ab_b, ab_s = sweep(thigh_c, bay_c, +1, 90, bare), sweep(thigh_c, bay_c, +1, 90, skin)
     ad_b, ad_s = sweep(thigh_c, bay_c, -1, 60, bare), sweep(thigh_c, bay_c, -1, 60, skin)
-    other = [(-g["hip_y"] * 2 - hw, -g["hip_y"] * 2 + hw, -u1, -u0)]
-    ad_leg_b, ad_leg_s = sweep(thigh_c, other, -1, 60, bare), sweep(thigh_c, other, -1, 60, skin)
+    # the other leg, with both AK45 knee blocks (medial reach of the cup / yoke at the knee, coronal plane, left leg +y)
+    med = -min(b[0] for b in kn["plan"])
+    lat = max(b[1] for b in kn["plan"])
+    def coronal(sgn):          # sgn +1 = left leg seen from the front, lateral = +y; medial edge at -med
+        return np.vstack([rect_pts(-hw, hw, -u1, -u0),
+                          rect_pts(-med if sgn > 0 else -lat, lat if sgn > 0 else med, -g["L"] - kn["rout"], -g["L"] + kn["Rb"])])
+    # the other leg as its two parts (bar, knee block) so the gap above the knee is not filled
+    ob = [(-2 * g["hip_y"] - hw, -2 * g["hip_y"] + hw, -u1, -u0),
+          (-2 * g["hip_y"] - lat, -2 * g["hip_y"] + med, -g["L"] - kn["rout"], -g["L"] + kn["Rb"])]
+    ad_leg_b, ad_leg_s = sweep(coronal(+1), ob, -1, 60, bare), sweep(coronal(+1), ob, -1, 60, skin)
+    knee_gap0 = 2 * g["hip_y"] - 2 * med
     r = limits(AAOS["hip_abd"], ab_b, ab_s)
     r.update(joint="hip_roll", dir="abduction", sign=+1, servo="XM540-W270-T", limiter="none in the chain (thigh top passes below the bay)")
     rows.append(r)
     r = limits(AAOS["hip_add"], ad_b, ad_s)
-    r.update(joint="hip_roll", dir="adduction", sign=-1, servo="XM540-W270-T", limiter="none in the chain; the other leg is a firmware coupled limit",
-             extra=dict(other_leg_bare=ad_leg_b, other_leg_skin=ad_leg_s))
+    r.update(joint="hip_roll", dir="adduction", sign=-1, servo="XM540-W270-T", limiter="none in the chain; the other leg (AK45 knee blocks) is a firmware coupled limit",
+             extra=dict(other_leg_bare=ad_leg_b, other_leg_skin=ad_leg_s, knee_gap_at_zero_mm=knee_gap0))
     rows.append(r)
-    # ---------------- hip yaw: plan view; thigh section + knee servo vs the other thigh (coupled only)
-    sec = np.vstack([rect_pts(-hd, hd, -hw, hw), rect_pts(-hd - g["knee_srv_proud"], -hd, -17.25, 17.25)])
+    # ---------------- hip yaw: plan view at the knee (AK45 cup, yoke cheeks, tube) vs the other leg (coupled only).
+    # Plan frame: a = lateral (+ = away from the midline), b = forward; yaw axis through the femur bar centre (ESTIMATE).
+    sec = np.vstack([rect_pts(x0, x1, -hz, hz) for x0, x1, hz in kn["plan"]])
     rad = float(np.max(np.hypot(sec[:, 0], sec[:, 1])))
     yaw_gap = 2 * g["hip_y"] - 2 * rad
+    reach = max(float(np.max(-rotate(sec, th)[:, 0])) for th in np.arange(-AAOS["hip_rot"] - BUFFER, AAOS["hip_rot"] + BUFFER + 1e-9, STEP))
+    yaw_knee_gap = 2 * g["hip_y"] - 2 * reach
     for d_ in ("external", "internal"):
         r = limits(AAOS["hip_rot"], None, None)
         r.update(joint="hip_yaw", dir=d_ + " rotation", sign=+1 if d_ == "external" else -1, servo="XM430-W350-T",
-                 limiter="none (thigh top is below the bay); Dynamixel cable service loop sized to the hard stop",
-                 extra=dict(swept_radius_mm=rad, gap_between_swept_thighs_mm=yaw_gap))
+                 limiter="none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop",
+                 extra=dict(swept_radius_mm=rad, gap_between_swept_thighs_mm=yaw_gap, knee_medial_reach_mm=reach,
+                            knee_gap_both_at_hard_stop_mm=yaw_knee_gap))
         rows.append(r)
     # ---------------- ankle: NOT set here. Per the parent's 11:46 PM PT steer, the ankle stops (20 deg up / 50 deg down,
-    # stock and 2.5:1) are drawn by the separate ankle CAD job; this study only references them (docs/JOINT_STOPS.md).
-    note("ankle", "ankle pitch / roll stops are owned by the separate ankle CAD job (20 deg up / 50 deg down); not set here")
+    # stock and 2.5:1) are drawn by the separate ankle CAD job; this study only references them (docs/ANKLE_JOINT.md section 3).
+    note("ankle", "ankle pitch / roll stops are owned by the ankle CAD job (docs/ANKLE_JOINT.md section 3: bumper contact 20 deg up / "
+         "50 deg down, roll 35 deg inversion / 15 deg eversion; firmware soft limits 18 / 48 and 33 / 13 deg); not set here")
     # ---------------- shoulder roll: (y lateral, z up) about (sh_y, torso_h); abduction = +rotation
     bw = g["bar_w"] / 2
     arm_c = rect_pts(-bw, bw, -(g["p_ext"] + g["L"]), -g["p_ext"])
@@ -370,18 +670,17 @@ def run(size):
                  extra=ex)
         rows.append(r)
     # ---------------- neck tilt: (x, z) about the neck axis; flexion = face down = -rotation
-    head = rect_pts(-g["head_d"] / 2, g["head_d"] / 2, 0.0, g["head_h"])
-    tor = [(-g["bay_x"], g["bay_x"], -1000.0, g["torso_h"] - g["neck_z"])]
-    bayt = [(-g["bay_x"], g["bay_x"], -1000.0, g["bay_top"] - g["neck_z"])]
-    nf_b, nf_s = sweep(head, tor, -1, 90, bare), sweep(head, tor, -1, 90, skin)
-    ne_b, ne_s = sweep(head, tor, +1, 90, bare), sweep(head, tor, +1, 90, skin)
-    nfbay_s = sweep(head, bayt, -1, 90, skin) if g["bay_top"] > g["torso_h"] else None
+    head = head_box(g)
+    nf_b, nf_s, ne_b, ne_s = neck_contacts(g, head)
+    top = "bay top" if g["bay_top"] > g["torso_h"] else "torso top (shoulder line)"
+    n0 = dict(g, neck_z=g["neck_z0"])
+    nf0_s = neck_contacts(n0, head)[1]
     r = limits(AAOS["neck_flex"], nf_b, nf_s)
-    r.update(joint="neck_tilt", dir="flexion", sign=+1, servo="STS3215", limiter="head chin edge vs torso top (shoulder line)",
-             extra=dict(skin_contact_if_bay_overruns=nfbay_s))
+    r.update(joint="neck_tilt", dir="flexion", sign=+1, servo="STS3215", limiter=f"head chin edge vs {top} (neck raised {g['neck_rise']:.1f} mm)",
+             extra=dict(neck_rise_mm=g["neck_rise"], skin_contact_before_rise=nf0_s, H_standing_mm=g["H_standing"]))
     rows.append(r)
     r = limits(AAOS["neck_ext"], ne_b, ne_s)
-    r.update(joint="neck_tilt", dir="extension", sign=-1, servo="STS3215", limiter="head back edge vs torso top (shoulder line)")
+    r.update(joint="neck_tilt", dir="extension", sign=-1, servo="STS3215", limiter=f"head back edge vs {top} (neck raised {g['neck_rise']:.1f} mm)")
     rows.append(r)
     for d_, sg in (("left", +1), ("right", -1)):
         r = limits(AAOS["neck_rot"], None, None)
@@ -405,20 +704,29 @@ MJ_JOINT = {"hip_pitch": "L_hip_pitch", "hip_roll": "L_hip_roll", "hip_yaw": "L_
 
 
 def joint_inertia(size):
-    """Subtree inertia (kg m2) about each joint axis at the zero pose of the MuJoCo model (mid mass case), or None."""
+    """Subtree inertia (kg m2) about each joint axis at the zero pose of the MuJoCo model (mid mass case), or None, and the
+    mass source read from the model's meta file. build_model.py runs with its default mass model, which places the AK45-10
+    knee block, the drawn ankles and the rear pod from sim/sim_mass.py and reconciles the total to sim/sim_mass.py
+    total_kg (never --no-ak45-mass, the old XH540-era knee mass that docs/SIM_MASS.md says made the leg inertias low)."""
     try:
+        import json
         import mujoco
         import subprocess
         import tempfile
     except ImportError:
-        return None
+        return None, None
     if size not in V.VARIANTS:
-        return None      # build_model.py has no HD-S / HD-M row yet
+        return None, None      # build_model.py has no HD-S / HD-M row yet
     d = tempfile.mkdtemp(prefix="jstops_")
     subprocess.run([sys.executable, os.path.join(HERE, "mujoco", "build_model.py"), "--size", size, "--out", d], check=True, capture_output=True)
     m = mujoco.MjModel.from_xml_path(os.path.join(d, f"unit1_{size}.xml"))
     dd = mujoco.MjData(m)
     mujoco.mj_forward(m, dd)
+    meta = json.load(open(os.path.join(d, f"unit1_{size}.meta.json")))
+    budget = meta.get("mass_budget") or {}
+    src = dict(model="sim/mujoco/build_model.py, default mass model (AK45-10 knee block, drawn ankles and rear pod from sim/sim_mass.py)",
+               mass_case=meta.get("mass_case", "mid"), total_mass_kg=round(float(meta["total_mass_kg_input"]), 3),
+               sim_mass_total_kg=budget.get("final_kg"), knee_net_g=budget.get("knee_net_g"))
     out = {}
     for key, jn in MJ_JOINT.items():
         j = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, jn)
@@ -438,7 +746,7 @@ def joint_inertia(size):
             rp = r - (r @ a) * a
             tot += float(m.body_mass[i] * (rp @ rp))
         out[key] = tot
-    return out
+    return out, src
 
 
 def impacts(res, inertia):
@@ -472,8 +780,9 @@ def scad_data(results):
     L_ = ["// GENERATED by sim/joint_stops.py --scad from docs/joint_stops_<size>.json (do not edit by hand). Units: deg, mm.",
           "// JS_TABLE row: [size, s, wall_k, rows, ctx]",
           "//   rows: [joint, hi name, hi soft, hi bumper, hi hard, lo name, lo soft, lo bumper, lo hard, lug radius, dowel dia, fence height]",
-          "//   ctx:  [bay_x, bay_y, hip_drop, bay_top, hip_y, bone_w, bone_d, L, p_ext, knee servo proud, u0, u1, anchor h, u0, u1,",
-          "//          sh_y, torso_h, bar_w, bar_d, skin, shoulder minimum abduction (bare)]",
+          "//   ctx:  [bay_x, bay_y, hip_drop, bay_top, hip_y, bone_w, bone_d, L, p_ext, AK45 cup radius, yoke bridge radius,",
+          "//          hip relief cx, anchor h, u0, u1, sh_y, torso_h, bar_w, bar_d, skin, shoulder minimum abduction (bare),",
+          "//          hip relief cz, old sh_y (0.259 H / 2), neck_z, head_d, head_h]",
           "JS_TABLE = ["]
     for res in results:
         g = res["layout"]
@@ -488,8 +797,9 @@ def scad_data(results):
                       f'{lo["hard"]:g}, {rl:g}, {LUG_D[rl]:g}, {FENCE_H[rl]:g}],')
         abd = [r for r in res["rows"] if r["joint"] == "shoulder_roll" and r["dir"] == "adduction"][0]["extra"]["min_abduction_bare"]
         ctx = [g["bay_x"], g["bay_y"], g["hip_drop"], g["bay_top"], g["hip_y"], g["bone_w"], g["bone_d"], g["L"], g["p_ext"],
-               g["knee_srv_proud"], g["knee_srv_u"][0], g["knee_srv_u"][1], g["anchor_h"], g["anchor_u"][0], g["anchor_u"][1],
-               g["sh_y"], g["torso_h"], g["bar_w"], g["bar_d"], g["skin"], abd]
+               g["knee"]["Rb"], g["knee"]["rout"], g["relief"][1], g["anchor_h"], g["anchor_u"][0], g["anchor_u"][1],
+               g["sh_y"], g["torso_h"], g["bar_w"], g["bar_d"], g["skin"], abd or 0.0,
+               g["relief"][2], g["sh_y0"], g["neck_z"], g["head_d"], g["head_h"]]
         L_.append("   ], [" + ", ".join(f"{x:.3f}" for x in ctx) + "]],")
     L_.append("];")
     return "\n".join(L_) + "\n"
@@ -537,9 +847,17 @@ def doc_block(results):
         return [r for r in res["rows"] if r["joint"] == j and r["dir"] == d][0]
     row("Hip axis below the pelvis bay floor (mm)", lambda res: f"{res['layout']['hip_drop']:.1f}")
     row("Bay top above the hip axis vs shoulder line (mm)", lambda res: f"{res['layout']['bay_top']:.1f} / {res['layout']['torso_h']:.1f}")
+    row("Hip relief on the bay's front-bottom edge, along the floor x up the front face (mm; face angle)", lambda res: f"{res['layout']['relief'][1]:.1f} x {res['layout']['relief'][2]:.1f} ({res['layout']['relief'][0]:g}°)")
+    row("Hip relief: least wall-less distance to a content corner (mm; ≥ 0.5 required)", lambda res: fmt(ex(find(res, 'hip_pitch', 'flexion'), 'relief_keep_mm'), 2))
+    row("Hip flexion soft limit without / with the relief (deg)", lambda res: f"{limits(120, ex(find(res, 'hip_pitch', 'flexion'), 'bare_no_relief'), ex(find(res, 'hip_pitch', 'flexion'), 'skin_no_relief'))['soft']:g} / {find(res, 'hip_pitch', 'flexion')['soft']:g}")
+    row("Relief that would give 120° (mm; face angle)", lambda res: (lambda r: "none found" if not r else f"{r['relief'][1]:.1f} x {r['relief'][2]:.1f} ({r['relief'][0]:g}°)")(ex(find(res, 'hip_pitch', 'flexion'), 'relief_for_120')))
+    row("Contents that 120° relief would cut into (mm short of wall + 0.5)", lambda res: (lambda r: "TBD" if not r else (", ".join(f"{n} {d:.1f}" for n, d in r['conflicts']) or "none"))(ex(find(res, 'hip_pitch', 'flexion'), 'relief_for_120')))
     row("Hip flexion skin contact, knee 90° / 135° (deg)", lambda res: f"{fmt(ex(find(res, 'hip_pitch', 'flexion'), 'skin_contact_knee90'))} / {fmt(ex(find(res, 'hip_pitch', 'flexion'), 'skin_contact_knee135'))}")
     row("Hip adduction vs the other (straight) leg, bare / skin (deg): firmware coupled limit", lambda res: f"{fmt(ex(find(res, 'hip_roll', 'adduction'), 'other_leg_bare'))} / {fmt(ex(find(res, 'hip_roll', 'adduction'), 'other_leg_skin'))}")
-    row("Hip yaw: gap between the two swept thighs (mm, bare)", lambda res: f"{ex(find(res, 'hip_yaw', 'external rotation'), 'gap_between_swept_thighs_mm'):.1f}")
+    row("AK45 knee blocks: gap between the knees at hip roll 0, yaw 0 (mm, bare)", lambda res: f"{ex(find(res, 'hip_roll', 'adduction'), 'knee_gap_at_zero_mm'):.1f}")
+    row("Hip yaw: AK45 knee swept radius about the yaw axis (mm); gap between full swept circles (mm)", lambda res: f"{ex(find(res, 'hip_yaw', 'external rotation'), 'swept_radius_mm'):.1f}; {ex(find(res, 'hip_yaw', 'external rotation'), 'gap_between_swept_thighs_mm'):.1f}")
+    row("Hip yaw: knee medial reach over ±50° (mm); knee gap with both legs at the worst yaw (mm, bare; negative = clash: coupled limit)", lambda res: f"{ex(find(res, 'hip_yaw', 'external rotation'), 'knee_medial_reach_mm'):.1f}; {ex(find(res, 'hip_yaw', 'external rotation'), 'knee_gap_both_at_hard_stop_mm'):.1f}")
+    row("Shoulder pivots apart, old 0.259 H -> moved out (mm); per side", lambda res: f"{2 * res['layout']['sh_y0']:.2f} -> {2 * res['layout']['sh_y']:.2f}; +{res['layout']['sh_out']:.2f}")
     row("Shoulder: upper-arm gap to the torso / bay side at roll 0 (mm, bare; negative = overlap)", lambda res: f"{ex(find(res, 'shoulder_roll', 'adduction'), 'gap_at_roll0_bare_mm'):.2f}")
     row("Shoulder: minimum abduction to clear it, bare / skin (deg): firmware coupled limit", lambda res: f"{fmt(ex(find(res, 'shoulder_roll', 'adduction'), 'min_abduction_bare'), 2)} / {fmt(ex(find(res, 'shoulder_roll', 'adduction'), 'min_abduction_skin'), 2)}")
     row("Shoulder: torso half-width that lets the arm hang at roll 0, bare / skin (mm)", lambda res: f"{ex(find(res, 'shoulder_roll', 'adduction'), 'torso_half_width_for_roll0_bare'):.1f} / {ex(find(res, 'shoulder_roll', 'adduction'), 'torso_half_width_for_roll0_skin'):.1f}")
@@ -547,14 +865,20 @@ def doc_block(results):
     row("Elbow: contact with the knee-style setback 31.5 s, bare / skin (deg)", lambda res: f"{fmt(ex(find(res, 'elbow', 'flexion'), 'contact_bare_at_knee_setback'))} / {fmt(ex(find(res, 'elbow', 'flexion'), 'contact_skin_at_knee_setback'))}")
     row("Wrist flex: palm wrist-face setback, bare / skin (mm)", lambda res: f"{fmt(ex(find(res, 'wrist_flex', 'flexion'), 'setback_bare'), 2)} / {fmt(ex(find(res, 'wrist_flex', 'flexion'), 'setback_skin'), 2)}")
     row("Wrist deviation: palm wrist-face setback, bare / skin (mm)", lambda res: f"{fmt(ex(find(res, 'wrist_dev', 'radial'), 'setback_bare'), 2)} / {fmt(ex(find(res, 'wrist_dev', 'radial'), 'setback_skin'), 2)}")
-    row("Neck flexion skin contact if the bay rises above the shoulder line (deg)", lambda res: fmt(ex(find(res, 'neck_tilt', 'flexion'), 'skin_contact_if_bay_overruns')))
+    row("Neck: bay top above the shoulder line (mm)", lambda res: f"{res['layout']['bay_top'] - res['layout']['torso_h']:+.1f}")
+    row("Neck flexion skin contact before the rise, bay included (deg)", lambda res: fmt(ex(find(res, 'neck_tilt', 'flexion'), 'skin_contact_before_rise')))
+    row("Neck rise (mm); standing height H -> H + rise (mm)", lambda res: f"{res['layout']['neck_rise']:.1f}; {res['layout']['H']:.0f} -> {res['layout']['H_standing']:.1f}")
     o("")
     o("### 3.3 Stop loads (ESTIMATE)")
     o("")
     o("Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py`) pushing the dowel at the lug radius. "
-      "Run-away = the joint arriving at no-load speed with the subtree inertia about its axis (MuJoCo model, mid mass case, zero pose); "
+      "Run-away = the joint arriving at no-load speed with the subtree inertia about its axis (MuJoCo model built by "
+      "`sim/mujoco/build_model.py` with its default mass model, mid mass case, zero pose: that model places the AK45-10 knee block, "
+      "the drawn ankles and the rear pod from `sim/sim_mass.py` and reconciles the total to `sim/sim_mass.py` `total_kg`, so the "
+      "leg inertias carry the knee block and ankle mass that `docs/SIM_MASS.md` found missing); "
       "the pad absorbs it over the 3° bumper arc (linear pad: peak = stall force + 2 KE / travel). Capped = the same with the firmware "
-      "approach cap (30 % of no-load speed in the last 10° before a soft limit). HD-S and HD-M: no MuJoCo model row yet, run-away TBD.")
+      "approach cap (30 % of no-load speed in the last 10° before a soft limit). All six sizes have a MuJoCo model row (HD-S and HD-M "
+      "since they joined `sim/variants.py`).")
     for res in results:
         o("")
         o(f"#### {res['size']}")
@@ -577,8 +901,14 @@ def doc_block(results):
       "deviation. `{min, max}` per joint, in the order S, HD-S, M, HD-M, L, HD.")
     o("")
     o("```cpp")
-    o("// Unit-1 joint soft limits (docs/JOINT_STOPS.md section 3.4; generated). Hard stops are 5 deg beyond each value.")
-    o("// index: 0 S, 1 HD-S, 2 M, 3 HD-M, 4 L, 5 HD")
+    w.extend(fw_lines(results))
+    o("```")
+    return "\n".join(w)
+
+
+def fw_lines(results):
+    w = ["// Unit-1 joint soft limits (docs/JOINT_STOPS.md section 3.4; generated). Hard stops are 5 deg beyond each value.",
+         "// index: 0 S, 1 HD-S, 2 M, 3 HD-M, 4 L, 5 HD"]
     joints = []
     for r in results[0]["rows"]:
         if r["joint"] not in joints:
@@ -590,11 +920,54 @@ def doc_block(results):
             mx = [r["soft"] for r in rows if r["sign"] > 0][0]
             mn = [r["soft"] for r in rows if r["sign"] < 0][0]
             vals.append(f"{{{-mn:.1f}f, {mx:.1f}f}}")
-        o(f"constexpr float SOFT_{FW[j]}_DEG[6][2] = {{" + ", ".join(vals) + "};")
-    o("constexpr float SOFT_APPROACH_ZONE_DEG = 10.0f;    // speed cap zone before each soft limit")
-    o("constexpr float SOFT_APPROACH_SPEED_FRAC = 0.30f;  // of the servo's no-load speed")
-    o("```")
-    return "\n".join(w)
+        w.append(f"constexpr float SOFT_{FW[j]}_DEG[6][2] = {{" + ", ".join(vals) + "};")
+    w.append("constexpr float SOFT_APPROACH_ZONE_DEG = 10.0f;    // speed cap zone before each soft limit")
+    w.append("constexpr float SOFT_APPROACH_SPEED_FRAC = 0.30f;  // of the servo's no-load speed")
+    add = [[r for r in res["rows"] if r["joint"] == "hip_roll" and r["dir"] == "adduction"][0]["extra"] for res in results]
+    w.append("// coupled limit: hip adduction with the other leg straight (AK45 knee blocks meet; skin-on, rounded down to 0.5 deg)")
+    w.append("constexpr float COUPLED_HIP_ADD_OTHER_LEG_DEG[6] = {" +
+             ", ".join(f"{math.floor(a['other_leg_skin'] * 2) / 2:.1f}f" for a in add) + "};")
+    return w
+
+
+FW_HEADER = os.path.join(REPO, "firmware", "include", "joint_limits.h")
+
+
+def _fw_num(x):
+    t = f"{x:.2f}".rstrip("0")
+    return (t + "0" if t.endswith(".") else t) + "f"
+
+
+def fw_header(results, current):
+    """Update the number tables of the driver-layer header firmware/include/joint_limits.h (Drivers 5/8, b759d9a) in place:
+    SOFT_DEG rows (one per joint, {min, max} per size), COUPLED_HIP_ADDUCTION_DEG and COUPLED_SHOULDER_MIN_ABDUCTION_DEG
+    (skin column of section 3.2). The rest of that header (namespace, clamp, mirroring, approach cap) is left as it is.
+    test/test_joint_limits.py checks the header against the docs/JOINT_STOPS.md section 3.4 block and the section 3.2 rows."""
+    if "namespace JointLimits" not in current or "SOFT_DEG[LJ_COUNT][SIZE_COUNT][2]" not in current:
+        raise SystemExit("firmware/include/joint_limits.h is not the driver-layer header; not rewritten")
+    joints = []
+    for r in results[0]["rows"]:
+        if r["joint"] not in joints:
+            joints.append(r["joint"])
+    out = current
+    for j in joints:
+        vals = []
+        for res in results:
+            rows = [r for r in res["rows"] if r["joint"] == j]
+            mx = [r["soft"] for r in rows if r["sign"] > 0][0]
+            mn = [r["soft"] for r in rows if r["sign"] < 0][0]
+            vals.append("{" + _fw_num(-mn) + ", " + _fw_num(mx) + "}")
+        pat = re.compile(r"^(\s*\{.*\},\s*// " + FW[j] + r")\s*$", re.M)
+        if not pat.search(out):
+            raise SystemExit(f"row {FW[j]} not found in firmware/include/joint_limits.h")
+        out = pat.sub(lambda m: "    {" + ", ".join(vals) + "},  // " + FW[j], out, count=1)
+    add = [[r for r in res["rows"] if r["joint"] == "hip_roll" and r["dir"] == "adduction"][0]["extra"] for res in results]
+    hip = ", ".join(_fw_num(float(f"{a['other_leg_skin']:.1f}")) for a in add)
+    out = re.sub(r"(COUPLED_HIP_ADDUCTION_DEG\[SIZE_COUNT\] = \{)[^}]*(\};)", lambda m: m.group(1) + hip + m.group(2), out)
+    sh = [[r for r in res["rows"] if r["joint"] == "shoulder_roll" and r["dir"] == "adduction"][0]["extra"] for res in results]
+    shv = ", ".join(_fw_num(a["min_abduction_skin"]) for a in sh)
+    out = re.sub(r"(COUPLED_SHOULDER_MIN_ABDUCTION_DEG\[SIZE_COUNT\] = \{)[^}]*(\};)", lambda m: m.group(1) + shv + m.group(2), out)
+    return out
 
 
 def splice(doc, block):
@@ -622,7 +995,14 @@ if __name__ == "__main__":
     ap.add_argument("--doc", action="store_true", help="rewrite the generated block in docs/JOINT_STOPS.md from the JSON files")
     ap.add_argument("--check", action="store_true", help="exit 1 if the generated block in docs/JOINT_STOPS.md is stale")
     ap.add_argument("--scad", action="store_true", help="regenerate cad/joint_stops_data.scad from the six JSON files")
+    ap.add_argument("--firmware", action="store_true", help="regenerate firmware/include/joint_limits.h from the six JSON files")
+    ap.add_argument("--design", action="store_true", help="re-derive HIP_RELIEF and HIP_RELIEF_120 for every size (slow)")
     a = ap.parse_args()
+    if a.design:
+        for z in SIZES:
+            rel, r120 = design_relief(z)
+            print(f'    "{z}": neck {design_neck(z)} (computed in layout), relief {rel}, for 120: {r120}', flush=True)
+        sys.exit(0)
     if a.doc or a.check:
         res_all = [json.load(open(os.path.join(REPO, "docs", f"joint_stops_{z}.json"))) for z in SIZES]
         cur = open(DOC, encoding="utf-8").read()
@@ -632,13 +1012,27 @@ if __name__ == "__main__":
         open(DOC, "w", encoding="utf-8").write(new)
         print("wrote", DOC)
         sys.exit(0)
+    if a.firmware:
+        res_all = [json.load(open(os.path.join(REPO, "docs", f"joint_stops_{z}.json"))) for z in SIZES]
+        cur = open(FW_HEADER).read()
+        new_ = fw_header(res_all, cur)
+        if new_ != cur:
+            open(FW_HEADER, "w").write(new_)
+            print("updated firmware/include/joint_limits.h")
+        else:
+            print("firmware/include/joint_limits.h already current")
+        pass
+        sys.exit(0)
     if a.scad:
         res_all = [json.load(open(os.path.join(REPO, "docs", f"joint_stops_{z}.json"))) for z in SIZES]
         open(os.path.join(REPO, "cad", "joint_stops_data.scad"), "w").write(scad_data(res_all))
         print("wrote cad/joint_stops_data.scad")
         sys.exit(0)
     res = run(a.size)
-    impacts(res, joint_inertia(a.size))
+    inertia, isrc = joint_inertia(a.size)
+    impacts(res, inertia)
+    if isrc is not None:
+        res["inertia_source"] = isrc
     print(table(res))
     for r in res["rows"]:
         for i in r["impact"]:

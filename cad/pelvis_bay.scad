@@ -11,6 +11,10 @@
 // Mounts: four M3 heat-set bosses in the floor for the pack strap plate and four M4 bosses on the top flange for
 // the torso shell; the hip-yaw interface and the bolt pattern to the hip blocks are TBD (hip interface not drawn).
 //
+// Hip relief (Craig 2026-12-10 12:15 AM PT, docs/DECISIONS.md joint-stop decisions): the front-bottom edge is cut back over
+// each thigh's strip for hip flexion (sim/joint_stops.py HIP_RELIEF, sized so the shell keeps its wall + 0.5 mm over every
+// content box; contents are not moved). The +Y end is the front (Jade's call). The two front floor bosses move back behind
+// the relief where it reaches them (Jade's call; the strap plate is not drawn).
 // openscad -D 'variant="M"' -D 'part="bay"' -o pelvis_bay_M.stl pelvis_bay.scad
 // part: "bay" (printed shell with bosses), "assembly" (shell + part envelopes, render check)
 variant = "M";
@@ -50,17 +54,51 @@ echo(str("PELVIS_BAY ", variant, " TinyBMS slot ", slot_w, " mm, spare ", slot_w
 echo(str("PELVIS_BAY ", variant, " inner ", W, " x ", D, " x ", bay_h, " mm; pack ", use_rapid ? "Rapid on end" : "Nexus flat",
          "; torso height ", torso_h, (bay_h > torso_h ? " (bay taller than the torso: flagged)" : "")));
 
+// [name, relief along the floor cx, up the front face cz, strip width from the side wall's outer face] (outer shell, mm;
+// sim/joint_stops.py HIP_RELIEF; strip = wall + thigh half width + skin). HD: no relief that fits the contents gains flexion.
+HIP_RELIEF = [["S", 1.0, 0.58, 29.0], ["HD-S", 4.32, 0.76, 34.08], ["M", 7.31, 2.66, 29.51], ["HD-M", 7.2, 1.27, 34.85],
+              ["L", 10.46, 7.32, 30.02], ["HD", 0, 0, 35.23]];
+RL = HIP_RELIEF[search([variant], HIP_RELIEF)[0]];
+rcx = RL[1]; rcz = RL[2]; rstrip = RL[3];
+rlen = sqrt(rcx * rcx + rcz * rcz);
+// outer relief face from A (on the outer floor) to B (on the outer front face), (Y, Z); inward normal n
+rA = [D / 2 + wall - rcx, -wall];
+rn = rcx > 0 ? [-rcz / rlen, rcx / rlen] : [0, 1];
+function relief_keep(y, z) = rcx > 0 ? rn[0] * (y - rA[0]) + rn[1] * (z - rA[1]) - wall : 1e9;
+// content front-bottom corners in a strip (the 5 mm mounting zone under them counts as content), +Y front
+assert(relief_keep(pk[1] / 2, 0) >= 0.5, "hip relief cuts into the pack");
+assert(relief_keep(tiny[1] / 2, 0) >= 0.5, "hip relief cuts into the TinyBMS");
+assert(!use_rapid || relief_keep(-D / 2 + 2 + 2 * tdk[1] + gap, 0) >= 0.5, "hip relief cuts into the converter decks");
+// front floor bosses (r 4, 5 high) behind the relief's inner face + 0.5 mm
+boss_yf = rcx > 0 ? min(D / 2 - 5, rA[0] + ((wall + 0.5) - rn[1] * (0 - rA[1])) / rn[0] - 4) : D / 2 - 5;
+echo(str("PELVIS_BAY ", variant, " hip relief ", rcx, " x ", rcz, " mm over ", rstrip, " mm strips; front bosses at y ", boss_yf));
+
+module relief2d() { polygon([[D / 2 + wall - rcx, -wall], [D / 2 + wall + 0.01, -wall - 0.01], [D / 2 + wall, -wall + rcz]]); }
+module yz_extrude(x0, x1) { translate([x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(height = x1 - x0) children(); }
+
 module boss(d, h, hole) { difference() { cylinder(d = d, h = h); translate([0, 0, -0.1]) cylinder(d = hole, h = h + 0.2); } }
 
 module bay() {
     difference() {
-        translate([-W / 2 - wall, -D / 2 - wall, -wall]) cube([W + 2 * wall, D + 2 * wall, bay_h + wall]);
-        translate([-W / 2, -D / 2, 0]) cube([W, D, bay_h + 1]);
-        // cable pass-throughs to the hip branches (left, right) and up to the torso
-        for (x = [-1, 1]) translate([x * (W / 2 + wall / 2), 0, bay_h * 0.25]) cube([wall + 2, 16, 12], center = true);
+        union() {
+            difference() {
+                translate([-W / 2 - wall, -D / 2 - wall, -wall]) cube([W + 2 * wall, D + 2 * wall, bay_h + wall]);
+                translate([-W / 2, -D / 2, 0]) cube([W, D, bay_h + 1]);
+                // cable pass-throughs to the hip branches (left, right) and up to the torso
+                for (x = [-1, 1]) translate([x * (W / 2 + wall / 2), 0, bay_h * 0.25]) cube([wall + 2, 16, 12], center = true);
+            }
+            // relief wall: the shell follows the relief face inward (one wall thick), closed at the strip's inner end
+            if (rcx > 0) for (x = [-1, 1]) intersection() {
+                yz_extrude(x > 0 ? W / 2 + wall - rstrip - wall : -W / 2 - wall, x > 0 ? W / 2 + wall : -W / 2 - wall + rstrip + wall)
+                    offset(delta = wall) relief2d();
+                translate([-W / 2 - wall, -D / 2 - wall, -wall]) cube([W + 2 * wall, D + 2 * wall, bay_h + wall]);
+            }
+        }
+        if (rcx > 0) for (x = [-1, 1])
+            yz_extrude(x > 0 ? W / 2 + wall - rstrip : -W / 2 - wall - 0.1, x > 0 ? W / 2 + wall + 0.1 : -W / 2 - wall + rstrip) relief2d();
     }
-    // floor bosses (M3 heat-set, 4.0 mm hole) for the pack strap plate
-    for (x = [-1, 1], y = [-1, 1]) translate([x * (W / 2 - 5), y * (D / 2 - 5), 0]) boss(8, 5, 4.0);
+    // floor bosses (M3 heat-set, 4.0 mm hole) for the pack strap plate; the front pair sits behind the hip relief
+    for (x = [-1, 1], y = [-1, 1]) translate([x * (W / 2 - 5), y > 0 ? boss_yf : -(D / 2 - 5), 0]) boss(8, 5, 4.0);
     // top flange bosses (M4 heat-set, 5.6 mm hole) for the torso shell
     for (x = [-1, 1], y = [-1, 1]) translate([x * (W / 2 - 4), y * (D / 2 - 4), bay_h - 8]) boss(9, 8, 5.6);
 }

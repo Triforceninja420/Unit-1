@@ -19,8 +19,10 @@
 //
 // openscad --hardwarnings -D 'size="M"' -D 'part="set"' -D 'joint="hip_pitch"' -o hip_pitch_M.stl joint_stops.scad
 // part: "ring", "plate", "pad", "set" (all three, ring at 0 deg), "overview" (every joint of the size),
-//       "hip_context" (thigh vs pelvis bay at the hip-flexion soft / hard stop), "shoulder_context" (upper arm vs torso
-//       side at roll 0 and at the minimum abduction). size: S, HD-S, M, HD-M, L, HD.
+//       "hip_context" (thigh with the AK45-10 knee cup vs the pelvis bay with its front-bottom hip relief, at 0, the
+//       hip-flexion soft and hard stop), "shoulder_context" (upper arm vs the bay side at roll 0 with the moved-out pivot;
+//       ghost: the old 0.259 H / 2 pivot), "neck_context" (raised neck, head at the flexion soft limit). size: S, HD-S, M,
+//       HD-M, L, HD. Craig's 2026-12-10 joint-stop decisions: docs/DECISIONS.md.
 size  = "M";
 part  = "overview";
 joint = "hip_pitch";
@@ -35,8 +37,9 @@ wall_k = SZ[2];
 JS     = SZ[3];
 C      = SZ[4];
 JS_BAY_X = C[0]; JS_BAY_Y = C[1]; JS_HIP_DROP = C[2]; JS_BAY_TOP = C[3]; JS_HIP_Y = C[4]; JS_BONE_W = C[5]; JS_BONE_D = C[6];
-JS_L = C[7]; JS_P_EXT = C[8]; JS_KNEE_SRV = [C[9], C[10], C[11]]; JS_ANCHOR = [C[12], C[13], C[14]]; JS_SH_Y = C[15];
-JS_TORSO_H = C[16]; JS_BAR_W = C[17]; JS_BAR_D = C[18]; JS_SKIN = C[19]; JS_SH_ABD = C[20];
+JS_L = C[7]; JS_P_EXT = C[8]; JS_KNEE_RB = C[9]; JS_KNEE_ROUT = C[10]; JS_RELIEF = [C[11], C[21]]; JS_ANCHOR = [C[12], C[13], C[14]];
+JS_SH_Y = C[15]; JS_TORSO_H = C[16]; JS_BAR_W = C[17]; JS_BAR_D = C[18]; JS_SKIN = C[19]; JS_SH_ABD = C[20];
+JS_SH_Y0 = C[22]; JS_NECK_Z = C[23]; JS_HEAD_D = C[24]; JS_HEAD_H = C[25];
 clear  = 0.5;                 // Formlabs minimum clearance between parts (docs/DIMENSION_SHEET.md 4a)
 plate_t = 3.0 * s * wall_k;   // fixed annulus thickness (ESTIMATE, not stress-checked)
 ring_t  = 3.0 * s * wall_k;   // moving annulus thickness (ESTIMATE)
@@ -124,27 +127,46 @@ module stop_set(R, at = 0) {
 module label(t) { color("black") linear_extrude(0.4) text(t, size = 3.2, halign = "center"); }
 
 // ---------------------------------------------------------------- context renders (M layout of sim/joint_stops.py)
+module bay_section(t) {
+    // pelvis bay outer shell in the hip-pitch plane with the front-bottom relief (Craig 2026-12-10 decision 2)
+    rotate([90, 0, 0]) linear_extrude(height = t, center = true)
+        polygon(JS_RELIEF[0] > 0
+            ? [[-JS_BAY_X, JS_HIP_DROP], [JS_BAY_X - JS_RELIEF[0], JS_HIP_DROP], [JS_BAY_X, JS_HIP_DROP + JS_RELIEF[1]], [JS_BAY_X, JS_BAY_TOP], [-JS_BAY_X, JS_BAY_TOP]]
+            : [[-JS_BAY_X, JS_HIP_DROP], [JS_BAY_X, JS_HIP_DROP], [JS_BAY_X, JS_BAY_TOP], [-JS_BAY_X, JS_BAY_TOP]]);
+}
 module hip_context() {
     // sagittal section at the hip joint: x forward, z up, hip pitch axis at the origin; thigh shown at 0, soft and hard flexion
     R = row("hip_pitch");
-    color([0.6, 0.6, 0.6, 0.7]) translate([-JS_BAY_X, -2, JS_HIP_DROP]) cube([2 * JS_BAY_X, 4, JS_BAY_TOP - JS_HIP_DROP]);
-    color([0.9, 0.5, 0.5, 0.25]) translate([-JS_BAY_X - JS_SKIN, -1.5, JS_HIP_DROP - JS_SKIN]) cube([2 * (JS_BAY_X + JS_SKIN), 3, JS_SKIN]);
+    color([0.6, 0.6, 0.6, 0.7]) bay_section(4);
     for (k = [[0, [0.3, 0.5, 0.9]], [R[6], [0.2, 0.7, 0.3]], [R[8], [0.9, 0.3, 0.2]]])
         rotate([0, -k[0], 0]) color(k[1]) {
-            translate([-JS_BONE_D / 2, -2, -JS_P_EXT - JS_L]) cube([JS_BONE_D, 4, JS_L]);
-            translate([-JS_BONE_D / 2 - JS_KNEE_SRV[0], -2, -JS_KNEE_SRV[2]]) cube([JS_KNEE_SRV[0], 4, JS_KNEE_SRV[2] - JS_KNEE_SRV[1]]);
+            translate([-JS_BONE_D / 2, -2, -JS_L]) cube([JS_BONE_D, 4, JS_L - JS_P_EXT]);
+            translate([0, 0, -JS_L]) rotate([90, 0, 0]) cylinder(r = JS_KNEE_RB, h = 4, center = true);            // AK45 cup
+            %translate([0, 0, -JS_L]) rotate([90, 0, 0]) cylinder(r = JS_KNEE_ROUT, h = 3, center = true);           // yoke bridge envelope
             translate([JS_BONE_D / 2, -2, -JS_ANCHOR[2]]) cube([JS_ANCHOR[0], 4, JS_ANCHOR[2] - JS_ANCHOR[1]]);
         }
     color("black") rotate([90, 0, 0]) cylinder(r = 2, h = 6, center = true);
 }
 
 module shoulder_context() {
-    // coronal section at the left shoulder: y lateral, z up, shoulder roll axis at the origin; arm at roll 0 (overlaps the
-    // torso / bay side) and at the minimum bare-frame abduction (JS_SH_ABD; docs/JOINT_STOPS.md)
+    // coronal section at the left shoulder: y lateral, z up, shoulder roll axis (moved out, Craig 2026-12-10 decision 1) at
+    // the origin; arm at roll 0 clears the bay side by 2 x skin + 1 mm; ghost: the old pivot at 0.259 H / 2
     color([0.6, 0.6, 0.6, 0.7]) translate([-JS_SH_Y - JS_BAY_Y, -2, JS_HIP_DROP - JS_TORSO_H]) cube([2 * JS_BAY_Y, 4, JS_BAY_TOP - JS_HIP_DROP]);
-    for (k = [[0, [0.9, 0.3, 0.2]], [JS_SH_ABD, [0.2, 0.7, 0.3]]])
-        rotate([0, -k[0], 0]) color(k[1]) translate([-JS_BAR_W / 2, -2, -JS_P_EXT - JS_L]) cube([JS_BAR_W, 4, JS_L]);
+    color([0.9, 0.5, 0.5, 0.35]) translate([-JS_SH_Y + JS_BAY_Y, -1.5, JS_HIP_DROP - JS_TORSO_H]) cube([JS_SKIN, 3, JS_BAY_TOP - JS_HIP_DROP]);
+    color([0.2, 0.7, 0.3]) translate([-JS_BAR_W / 2, -2, -JS_P_EXT - JS_L]) cube([JS_BAR_W, 4, JS_L]);
+    color([0.9, 0.5, 0.5, 0.35]) translate([-JS_BAR_W / 2 - JS_SKIN, -1.5, -JS_P_EXT - JS_L]) cube([JS_SKIN, 3, JS_L]);
+    %translate([-(JS_SH_Y - JS_SH_Y0) - JS_BAR_W / 2, -2, -JS_P_EXT - JS_L]) cube([JS_BAR_W, 4, JS_L]);
     color("black") rotate([90, 0, 0]) cylinder(r = 2, h = 6, center = true);
+}
+
+module neck_context() {
+    // sagittal section at the neck: x forward, z up, hip pitch axis at the origin; bay + shoulder line, raised neck axis,
+    // head box at 0 and at the flexion soft limit
+    R = row("neck_tilt");
+    color([0.6, 0.6, 0.6, 0.7]) translate([-JS_BAY_X, -2, JS_HIP_DROP]) cube([2 * JS_BAY_X, 4, max(JS_BAY_TOP, JS_TORSO_H) - JS_HIP_DROP]);
+    for (k = [[0, [0.3, 0.5, 0.9, 0.6]], [R[2], [0.2, 0.7, 0.3]]])
+        translate([0, 0, JS_NECK_Z]) rotate([0, k[0], 0]) color(k[1]) translate([-JS_HEAD_D / 2, -2, 0]) cube([JS_HEAD_D, 4, JS_HEAD_H]);
+    color("black") translate([0, 0, JS_NECK_Z]) rotate([90, 0, 0]) cylinder(r = 2, h = 6, center = true);
 }
 
 // ---------------------------------------------------------------- dispatch
@@ -154,6 +176,7 @@ else if (part == "pad") pads(row(joint));
 else if (part == "set") stop_set(row(joint));
 else if (part == "hip_context") rotate([-90, 0, 0]) hip_context();
 else if (part == "shoulder_context") rotate([-90, 0, 0]) shoulder_context();
+else if (part == "neck_context") rotate([-90, 0, 0]) neck_context();
 else if (part == "overview") {
     for (i = [0 : len(JS) - 1]) {
         R = JS[i];
