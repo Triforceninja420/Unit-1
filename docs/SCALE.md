@@ -365,16 +365,20 @@ Skin-on total mass per variant with its paired skin (kg, low–high; budget line
 | L | 8.81–10.51 | 16.69–18.39 | 1928 |
 | HD | 9.84–11.75 | 15.45–17.36 | 2472 |
 
-Torso volume (gross box 0.288 H × 0.259 H × 70 s mm; torso contents after the S move of battery and converters to the pelvis, list below) and hip / shoulder block width (two stacked blocks 94.4 mm; stack height 129.5 mm):
+Torso volume (gross box 0.288 H × 0.259 H × 70 s mm; torso contents after the S and M move of battery and converters to the pelvis, list below) and hip / shoulder block width (two stacked blocks 94.4 mm; stack height 129.5 mm):
 
 | Variant | Torso gross (cm³) | Fill | Torso | Hip width 0.191 H (mm) | Hip blocks | Shoulder width 0.259 H (mm) | Shoulder blocks | Torso height 0.288 H vs stack |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | S | 1053 | 110–115 % | FAIL | 85.8 | FAIL (+8.6 mm) | 116.3 | PASS | 129.3 vs 129.5 FAIL |
-| M | 1599 | 89–101 % | MARGINAL | 98.6 | PASS | 133.6 | PASS | 148.6 vs 129.5 PASS |
+| M | 1599 | 72–76 % | PASS | 98.6 | PASS | 133.6 | PASS | 148.6 vs 129.5 PASS |
 | L | 2315 | 62–70 % | PASS | 111.5 | PASS | 151.3 | PASS | 168.2 vs 129.5 PASS |
 | HD | 2315 | 62–70 % | PASS | 111.5 | PASS | 151.3 | PASS | 168.2 vs 129.5 PASS |
 
-S pelvis (battery and converters, 266–408 cm³): footprint 0.191 H × 70 s = 6003 mm² (85.8 × 70 mm) needs 44–68 mm of pelvis height; the pelvis height is not drawn (TBD). Torso contents without them: 1158–1208 cm³ against 1053 cm³ gross.
+S pelvis (battery and converters, 266–408 cm³ as guessed): footprint 0.191 H × 70 s = 6003 mm² (85.8 × 70.0 mm) needs 44–68 mm of pelvis height; the pelvis height is not drawn (TBD). Torso contents without them: 1158–1208 cm³ against 1053 cm³ gross.
+
+M pelvis (battery and converters, 266–408 cm³ as guessed): footprint 0.191 H × 70 s = 7934 mm² (98.6 × 80.5 mm) needs 34–51 mm of pelvis height; the pelvis height is not drawn (TBD). Torso contents without them: 1158–1208 cm³ against 1599 cm³ gross.
+
+With the selected parts instead of these guesses the battery and electrical set is 2,754 cm³ at S and M and does not fit (BMS, contactor and fuse blocks; `bom/pelvis_packaging.py`, `docs/SYSTEMS_SPEC.md` section 14 item i).
 
 Torso contents (cm³, low–high): Hand servo pack (30 STS3032) 480–480 (SCALE.md, Arms); PCM brick 429 g 466–466 (429 g / 0.92 g/cm3); Battery 4S1P 5.0 Ah, 72 Wh 206–288 (estimate: 250-350 Wh/L, pack not selected); SBC (Jetson-class dev kit) 166–166 (SYSTEMS_SPEC section 6); Converters, fuses, kill switch, BMS 60–120 (guess, parts not selected); Chest speakers 30–80 (guess, parts not selected); Torso fan 40 x 40 x 10 mm 16–16 (assumed size).
 
@@ -389,8 +393,9 @@ Phase 5 sim on all four variants: `SIM_RESULTS.md` section 7. Build steps, metal
 
 #### Torso volume (conflict i)
 
-- Torso contents are 1,424–1,616 cm³ (list below; battery, converters and speakers are estimates). **Craig-approved (t331u): at S the battery and converters (266–408 cm³) move to the pelvis.** That leaves 1,158–1,208 cm³ in the S torso against 1,053 cm³ gross: **still 110–115 % full (flagged)**. M is 89–101 %; L and HD 62–70 %.
-- The S pelvis needs 44–68 mm of height for the moved items in an 85.8 × 70 mm footprint; the pelvis height is not drawn (TBD).
+- Torso contents are 1,424–1,616 cm³ (list below; battery, converters and speakers are estimates). **Craig-approved (t331u): at S the battery and converters (266–408 cm³) move to the pelvis.** That leaves 1,158–1,208 cm³ in the S torso against 1,053 cm³ gross: **still 110–115 % full (flagged)**. **Craig-approved 2026-12-09 10:40 PM PT: M does the same**, which brings the M torso from 89–101 % to 72–76 % (1,158–1,208 of 1,599 cm³). L and HD stay at 62–70 %.
+- With these guesses the S pelvis needs 44–68 mm of height (85.8 × 70 mm footprint) and the M pelvis 34–51 mm (98.6 × 80.5 mm); the pelvis height is not drawn (TBD).
+- **Flag (2026-12-09): the guesses are far too small for the selected parts.** The selected battery and electrical set is 2,754 cm³ at S and M and 2,969 cm³ at L and HD (BMS 245, contactor 327, five Blue Sea 5028 blocks 1,508 cm³). The BMS (176.7 mm long) fits no torso or pelvis in any orientation, and with the real parts every torso is 178–312 % full. The packaging check with part boxes is `bom/pelvis_packaging.py` (block in `docs/SYSTEMS_SPEC.md` section 14 item i); the fix is a design trade-off for Craig (`docs/DECISIONS.md`).
 
 ## Archived envelope (docs only)
 
