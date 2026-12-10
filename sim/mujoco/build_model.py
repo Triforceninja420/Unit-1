@@ -1,0 +1,574 @@
+"""Generate the Unit-1 MuJoCo model (milestone 1: dynamic standing sim) from the repo's values.
+
+    python sim/mujoco/build_model.py [--size M] [--mass-case low|mid|high] [--out DIR]
+
+writes  unit1_<size>.xml   (MJCF)   and   unit1_<size>.meta.json  (mass accounting, servo table, ESTIMATE / TBD list).
+
+Sources read from the repo at run time (nothing re-typed unless marked ESTIMATE / TBD):
+  sim/variants.py            size table (s, H, femur volume), mass lines (budget), skin mass
+  sim/budget.py              resin density, per-line masses
+  cad/femur_knee.scad, cad/forefoot.scad, cad/toe_joint.scad, cad/palm.scad, cad/finger_joint.scad
+                             bar section, servo pocket, foot / hand dimensions
+  cad/dock.scad              body ratios (hip width 0.191 H, shoulder width 0.259 H, foot length 0.152 H,
+                             hip height 0.530 H, shoulder height 0.818 H; Drillis & Contini via Winter, as cited there)
+  firmware/include/config.h  stance target per size (x = -15 mm x s, y per size)
+  docs/SYSTEMS_SPEC.md       post-switch harness copper range per size
+  cad/hip_block.scad, cad/shoulder_block.scad
+                             rendered with openscad when available (block volumes); otherwise the repo's numbers
+Servo limits: sim/mujoco/servos.py (manufacturer URLs). Joint ranges: AAOS human ROM, the table docs/SCALE.md cites
+(https://goniometer.io/rom-chart.pdf). Those are PLACEHOLDERS, not the robot's mechanical limits (not in the repo): TBD.
+
+Conventions: MJCF in metres / kg / radians. +x forward, +y robot-left, +z up (docs/DIMENSION_SHEET.md).
+Joint sign (right-hand rule about the axis): hip / shoulder / elbow / knee / ankle / neck pitch axes are +y, so a
+positive angle swings a hanging limb BACKWARD; flexion is therefore negative for hip, shoulder, elbow, neck and wrist
+and positive for the knee (shank folds back) and ankle plantarflexion.
+"""
+import argparse
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "sim"))
+sys.path.insert(0, HERE)
+import budget as B  # noqa: E402
+import variants as V  # noqa: E402
+from servos import SERVOS  # noqa: E402
+
+G = 9.80665
+MM = 1e-3
+ESTIMATES = []   # (id, text) every non-repo, non-manufacturer number
+
+
+def est(tag, text):
+    ESTIMATES.append((tag, text))
+
+
+# --------------------------------------------------------------------------- repo readers
+def scad_params(fname):
+    out = {}
+    for line in open(os.path.join(REPO, "cad", fname), encoding="utf-8"):
+        code = line.split("//")[0]
+        if not re.match(r"^[A-Za-z_]", code):
+            continue
+        for m in re.finditer(r"([A-Za-z_]\w*)\s*=\s*(-?[\d.]+|\[[\d.,\s-]*\])\s*;", code):
+            v = m.group(2)
+            out[m.group(1)] = float(v) if not v.startswith("[") else [float(x) for x in v[1:-1].split(",")]
+    return out
+
+
+def block_volume_cm3(part):
+    """Volume of cad/unit1_master.scad part=hip_block|shoulder_block by rendering with openscad (cm3), or None."""
+    try:
+        stl = f"/tmp/unit1_{part}.stl"
+        subprocess.run(["openscad", "--hardwarnings", "-D", f'part="{part}"', "-o", stl,
+                        os.path.join(REPO, "cad", "unit1_master.scad")], check=True, capture_output=True, timeout=300)
+        t = open(stl).read()
+        v = [tuple(map(float, m)) for m in re.findall(r"vertex\s+(\S+)\s+(\S+)\s+(\S+)", t)]
+        s = 0.0
+        for i in range(0, len(v), 3):
+            a, b, c = v[i:i + 3]
+            s += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6
+        return abs(s) / 1000.0
+    except Exception:   # openscad missing or failed: caller falls back to the repo's pre-switch number
+        return None
+
+
+# Straighter stance trim of option I: docs/GAIT_GAP_PROPOSAL.md section 9.5 table (flexion 25.0 / 20.0 / 16.0 / 14.5 deg)
+STANCE_TRIM_Y = {"S": -214.3, "M": -248.6, "L": -282.5, "HD": -283.0}
+STANCE_MODE = "config"
+
+
+def stance_target(size, s):
+    """(x, y) mm of the ankle relative to the hip from firmware/include/config.h (S) and its per-size comment, or the
+    option-I trim (--stance trim)."""
+    if STANCE_MODE == "trim":
+        txt = open(os.path.join(REPO, "firmware", "include", "config.h"), encoding="utf-8").read()
+        x = float(re.search(r"STANCE_X_MM\s*=\s*(-?[\d.]+)f", txt).group(1)) * s
+        return x, STANCE_TRIM_Y[size]
+    txt = open(os.path.join(REPO, "firmware", "include", "config.h"), encoding="utf-8").read()
+    if size == "S":
+        y = float(re.search(r"STANCE_Y_MM\s*=\s*(-?[\d.]+)f", txt).group(1))
+    else:
+        label = "HD" if size == "HD" else size
+        m = re.search(rf"{label}\s+s=[\d.]+:\s+y\s*=\s*(-?[\d.]+)\s*mm", txt)
+        y = float(m.group(1))
+    x = float(re.search(r"STANCE_X_MM\s*=\s*(-?[\d.]+)f", txt).group(1)) * s
+    return x, y
+
+
+def _mass_budget():
+    """bom/mass_budget.py on main (bottom-up post-switch budget), or None on an older checkout."""
+    path = os.path.join(REPO, "bom", "mass_budget.py")
+    if not os.path.exists(path):
+        return None
+    import importlib.util
+    sys.path.insert(0, os.path.join(REPO, "sim"))
+    spec = importlib.util.spec_from_file_location("mass_budget", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def switch_harness_g(size):
+    """Post-switch harness copper (low, high) grams from docs/SYSTEMS_SPEC.md section 12."""
+    txt = open(os.path.join(REPO, "docs", "SYSTEMS_SPEC.md"), encoding="utf-8").read()
+    m = re.search(r"about ([\d,]+)–([\d,]+) g at S, ([\d,]+)–([\d,]+) g at M and ([\d,]+)–([\d,]+) g at L and HD", txt)
+    if m is None:   # main after 2598a0d: copper re-derived in bom/mass_budget.py (CU_S_G x s, insulation x 1.34 high)
+        mb = _mass_budget()
+        s = V.VARIANTS[size]["s"]
+        return [mb.CU_S_G * s, mb.CU_S_G * mb.CU_INSUL_HIGH * s]
+    g = [int(x.replace(",", "")) for x in m.groups()]
+    return {"S": g[0:2], "M": g[2:4], "L": g[4:6], "HD": g[4:6]}[size]
+
+
+# --------------------------------------------------------------------------- AAOS ROM placeholders (deg)
+# https://goniometer.io/rom-chart.pdf (the table docs/SCALE.md cites). PLACEHOLDER limits, see module docstring.
+ROM = dict(hip_flex=120, hip_ext=30, hip_abd=45, hip_add=30, hip_rot=45, knee_flex=135, ankle_dorsi=20, ankle_plantar=50,
+           ankle_inv=35, ankle_ev=15, sh_flex=180, sh_ext=60, sh_abd=180, sh_add=40, sh_er=90, sh_ir=70, elbow_flex=150,
+           pron=80, sup=80, wrist_flex=80, wrist_ext=70, radial=20, ulnar=30, neck_flex=45, neck_ext=45, neck_rot=60)
+
+
+# --------------------------------------------------------------------------- model description
+class Body:
+    def __init__(self, name, pos_mm, parent=None, joint=None):
+        self.name, self.pos, self.parent, self.joint = name, pos_mm, parent, joint
+        self.struct_g = 0.0         # printed structure, grams
+        self.items = []             # (label, grams, centre_mm (x,y,z), box dims_mm or None) non-colliding mass items
+        self.col = []               # collision geoms: dict(type, size_mm, pos_mm, rgba)
+        self.env = None             # envelope (dx, dy, dz) mm for the lumped / skin mass boxes
+        self.env_c = (0, 0, 0)
+        self.skin = True
+        self.children = []
+        if parent:
+            parent.children.append(self)
+
+
+KNEE_SERVO = "XH540-W150-T"   # Craig's 2026-12-09 knee swap (XM540-W270-T before); --knee-servo overrides
+
+
+def build(size, mass_case):
+    v = V.VARIANTS[size]
+    s, H = v["s"], v["H"]
+    FK0 = scad_params("femur_knee.scad")
+    L = FK0["bone_length"] * s                           # leg / arm link, mm (cad/unit1_master.scad base_link x s)
+    pick = {"low": 0, "mid": 1, "high": 2}[mass_case]
+
+    def rng(lo, hi):
+        return lo if pick == 0 else hi if pick == 2 else 0.5 * (lo + hi)
+
+    FK = scad_params("femur_knee.scad")
+    FF = scad_params("forefoot.scad")
+    TJ = scad_params("toe_joint.scad")
+    PL = scad_params("palm.scad")
+    FJ = scad_params("finger_joint.scad")
+
+    # ---- anthropometric ratios (cad/dock.scad, Drillis & Contini via Winter, as cited in the repo)
+    dock = open(os.path.join(REPO, "cad", "dock.scad"), encoding="utf-8").read()
+    ratio = lambda k: float(re.search(rf"{k}\s*=\s*([\d.]+)\s*\*\s*H", dock).group(1))  # noqa: E731
+    hip_w = ratio("hip_w") * H if re.search(r"hip_w\s*=", dock) else 0.191 * H
+    foot_l = ratio("foot_l") * H
+    hip_h = 0.530 * H          # dock.scad comment: hip height 0.530 H
+    sh_h = 0.818 * H           # dock.scad comment: shoulder height 0.818 H
+    sh_w = 0.259 * H           # docs/SCALE.md: shoulder width 0.259 H
+    torso_h = sh_h - hip_h     # = 0.288 H, docs/SCALE.md
+    torso_d = 70.0 * s         # docs/SCALE.md: "assumed 70 mm depth" x s (variants.torso)
+    ankle_h = hip_h - 2 * L    # ground to ankle axis with straight legs; = 0.039 H (Winter) to within 0.5 mm
+
+    # ---- bar sections from the CAD
+    spar_wall = 3.4 * s * v["wall_k"]                   # unit1_master.scad base_wall x s x wall_k
+    bone_w = (FK["servo_body_w"] + 2 * FK["servo_clearance"]) + 2 * spar_wall
+    bone_d = FK["bone_depth"] * s * (1 + (v["wall_k"] - 1) / 2)
+    bar_w = 31.0 * s                                     # old-femur section 31 x 22 (femur_knee.scad comment; budget.py: tibia, arms = old femur)
+    bar_d = 22.0 * s
+    knee_pocket_y0 = 15.0 * s                            # unit1_master.scad pocket_y0 (from the hip end of the femur)
+    knee_pocket_l = FK["servo_body_l"] + 2 * FK["servo_clearance"]   # 62.1 mm, femur_knee.scad
+
+    # ---- foot / hand
+    foot_w = (TJ["big_toe_w"] + 4 * TJ["lesser_toe_w"] + 6 * FF["forefoot_arm"] + 10 * FF["part_clearance"]) * s  # forefoot_w x s
+    ankle_x_from_heel = 0.20 * foot_l
+    est("foot.ankle_pos", f"ankle axis placed {ankle_x_from_heel:.1f} mm (0.20 x foot length) from the heel: ESTIMATE; heel / ankle interface not drawn in CAD")
+    hand_w = (PL["n_fingers"] * PL["finger_w"] + (PL["n_fingers"] - 1) * PL["finger_gap"]) * s   # palm_w = 51 mm x s, palm.scad
+    hand_l = (PL["palm_len"] + sum(FJ["finger_len"])) * s
+    hand_t = max(PL["palm_d"], FJ["finger_d"][0]) * s
+
+    # ---- stance (firmware/include/config.h)
+    sx, sy = stance_target(size, s)
+    r = math.hypot(sx, sy)
+    flex = 2 * math.acos(r / (2 * L))
+    # knee in front: thigh angle from vertical (forward positive) and shank angle (backward positive)
+    mid = (sx / 2, sy / 2)
+    h = math.sqrt(L * L - (r / 2) ** 2)
+    perp = (-sy / r, sx / r)           # unit normal to hip->ankle, chosen with +x component (knee in front)
+    if perp[0] < 0:
+        perp = (-perp[0], -perp[1])
+    knee = (mid[0] + h * perp[0], mid[1] + h * perp[1])
+    thigh_fwd = math.atan2(knee[0], -knee[1])            # thigh swung forward of vertical
+    shank_back = math.atan2(knee[0] - sx, knee[1] - sy)   # ankle behind the knee -> positive
+    q_hip = -thigh_fwd                                   # +y axis: positive swings the limb backward
+    q_knee = thigh_fwd + shank_back
+    q_ank = -(q_hip + q_knee)                            # foot flat on the floor
+    stance = dict(x_mm=sx, y_mm=sy, knee_flex_deg=math.degrees(flex), hip_pitch_deg=math.degrees(q_hip),
+                  knee_deg=math.degrees(q_knee), ankle_pitch_deg=math.degrees(q_ank), q_hip=q_hip, q_knee=q_knee, q_ankle=q_ank)
+
+    # ================================================================= bodies
+    pelvis = Body("pelvis", (0, 0, 0))
+    bodies = [pelvis]
+
+    def add(name, pos, parent, joint=None):
+        b = Body(name, pos, parent, joint)
+        bodies.append(b)
+        return b
+
+    def J(name, axis, lo, hi, servo, group, pos_in_parent=None):
+        return dict(name=name, axis=axis, lo=lo, hi=hi, servo=servo, group=group, pos=pos_in_parent)
+
+    yh = hip_w / 2
+    ys = sh_w / 2
+    for side, sg in (("L", 1), ("R", -1)):
+        # --- leg
+        hy = add(f"{side}_hip_yaw", (0, sg * yh, 0), pelvis, J(f"{side}_hip_yaw", (0, 0, 1), -ROM["hip_rot"], ROM["hip_rot"], "XM430-W350-T", "hip_yaw"))
+        hr = add(f"{side}_hip_roll", (0, 0, 0), hy, J(f"{side}_hip_roll", (1, 0, 0), -(ROM["hip_add"] if sg > 0 else ROM["hip_abd"]),
+                 (ROM["hip_abd"] if sg > 0 else ROM["hip_add"]), "XM540-W270-T", "hip_roll"))
+        th = add(f"{side}_thigh", (0, 0, 0), hr, J(f"{side}_hip_pitch", (0, 1, 0), -ROM["hip_flex"], ROM["hip_ext"], "MX-64AT", "hip_pitch"))
+        sk = add(f"{side}_shank", (0, 0, -L), th, J(f"{side}_knee", (0, 1, 0), 0, ROM["knee_flex"], KNEE_SERVO, "knee",
+                 pos_in_parent=(0, 0, -(knee_pocket_y0 + knee_pocket_l / 2))))
+        an = add(f"{side}_ankle", (0, 0, -L), sk, J(f"{side}_ankle_pitch", (0, 1, 0), -ROM["ankle_dorsi"], ROM["ankle_plantar"], "STS3250", "ankle_pitch"))
+        ft = add(f"{side}_foot", (0, 0, 0), an, J(f"{side}_ankle_roll", (1, 0, 0), -(ROM["ankle_inv"] if sg > 0 else ROM["ankle_ev"]),
+                 (ROM["ankle_ev"] if sg > 0 else ROM["ankle_inv"]), "STS3250", "ankle_roll"))
+        toe_len = TJ["big_toe_len"] * s
+        mtp_x = foot_l - ankle_x_from_heel - toe_len           # MTP axis, forward of the ankle
+        mtp_z = -ankle_h + TJ["big_toe_d"] * s / 2
+        toe = add(f"{side}_toes", (mtp_x, 0, mtp_z), ft, J(f"{side}_toe", (0, 1, 0), -min(TJ["big_toe_mtp_ext"], TJ["lesser_toe_mtp_ext"]),
+                  min(TJ["big_toe_mtp_flex"], TJ["lesser_toe_mtp_flex"]), "TOE5", "toe"))
+        toe.col = [dict(type="box", size=(toe_len / 2, foot_w / 2, TJ["big_toe_d"] * s / 2), pos=(toe_len / 2, 0, 0))]
+        toe.env, toe.env_c = (toe_len, foot_w, TJ["big_toe_d"] * s), (toe_len / 2, 0, 0)
+        toe.struct_g = 3.75 * s ** 3 * B.RESIN
+        # --- arm
+        sp = add(f"{side}_shoulder_pitch", (0, sg * ys, torso_h), pelvis, J(f"{side}_shoulder_pitch", (0, 1, 0), -ROM["sh_flex"], ROM["sh_ext"], "MX-64AT", "shoulder_pitch"))
+        sr = add(f"{side}_shoulder_roll", (0, 0, 0), sp, J(f"{side}_shoulder_roll", (1, 0, 0), -(ROM["sh_add"] if sg > 0 else ROM["sh_abd"]),
+                 (ROM["sh_abd"] if sg > 0 else ROM["sh_add"]), "MX-64AT", "shoulder_roll"))
+        ua = add(f"{side}_upper_arm", (0, 0, 0), sr, J(f"{side}_shoulder_yaw", (0, 0, 1), -ROM["sh_er"], ROM["sh_ir"], "XM430-W350-T", "shoulder_yaw"))
+        fa = add(f"{side}_forearm", (0, 0, -L), ua, J(f"{side}_elbow", (0, 1, 0), -ROM["elbow_flex"], 0, "STS3215", "elbow"))
+        wa = add(f"{side}_wrist_a", (0, 0, -L), fa, J(f"{side}_forearm_roll", (0, 0, 1), -ROM["pron"], ROM["sup"], "STS3032", "forearm_roll"))
+        wb = add(f"{side}_wrist_b", (0, 0, 0), wa, J(f"{side}_wrist_flex", (0, 1, 0), -ROM["wrist_flex"], ROM["wrist_ext"], "STS3032", "wrist_flex"))
+        hd = add(f"{side}_hand", (0, 0, 0), wb, J(f"{side}_wrist_dev", (1, 0, 0), -ROM["radial"] if sg < 0 else -ROM["ulnar"],
+                 ROM["ulnar"] if sg < 0 else ROM["radial"], "STS3032", "wrist_dev"))
+        # ---- geometry (collision envelopes, mm)
+        th.col = [dict(type="box", size=(bone_d / 2, bone_w / 2, L / 2), pos=(0, 0, -L / 2))]
+        th.env, th.env_c = (bone_d, bone_w, L), (0, 0, -L / 2)
+        sk.col = [dict(type="box", size=(bar_d / 2, bar_w / 2, L / 2), pos=(0, 0, -L / 2))]
+        sk.env, sk.env_c = (bar_d, bar_w, L), (0, 0, -L / 2)
+        rear = foot_l - TJ["big_toe_len"] * s                  # heel to MTP axis
+        ft.col = [dict(type="box", size=(rear / 2, foot_w / 2, ankle_h / 2),
+                       pos=(rear / 2 - ankle_x_from_heel, 0, -ankle_h / 2))]
+        ft.env, ft.env_c = (rear, foot_w, ankle_h), (rear / 2 - ankle_x_from_heel, 0, -ankle_h / 2)
+        ua.col = [dict(type="box", size=(bar_d / 2, bar_w / 2, L / 2), pos=(0, 0, -L / 2))]
+        ua.env, ua.env_c = (bar_d, bar_w, L), (0, 0, -L / 2)
+        fa.col = [dict(type="box", size=(bar_d / 2, bar_w / 2, L / 2), pos=(0, 0, -L / 2))]
+        fa.env, fa.env_c = (bar_d, bar_w, L), (0, 0, -L / 2)
+        hd.col = [dict(type="box", size=(hand_t / 2, hand_w / 2, hand_l / 2), pos=(0, 0, -hand_l / 2))]
+        hd.env, hd.env_c = (hand_t, hand_w, hand_l), (0, 0, -hand_l / 2)
+        # printed structure
+        fr = v["femur_cm3"] / V.BASE_FEMUR
+        th.struct_g = v["femur_cm3"] * B.RESIN
+        sk.struct_g = 40.53 * fr * B.RESIN
+        ua.struct_g = 40.53 * fr * B.RESIN
+        fa.struct_g = 40.53 * fr * B.RESIN
+        ft.struct_g = 10.78 * s ** 3 * B.RESIN                       # forefoot (toes are their own body, one lumped MTP joint per foot)
+        hd.struct_g = (19.13 + 27.26) * s ** 3 * B.RESIN              # palm + fingers (lumped)
+        for b in (hy, hr, sp, sr):
+            b.skin = False
+
+    # ---- pelvis / torso
+    torso_w = hip_w
+    pelvis.col = [dict(type="box", size=(torso_d / 2, torso_w / 2, torso_h / 2), pos=(0, 0, torso_h / 2))]
+    pelvis.env, pelvis.env_c = (torso_d, torso_w, torso_h), (0, 0, torso_h / 2)
+    est("torso.box", f"torso collision / mass box {torso_d:.1f} x {torso_w:.1f} x {torso_h:.1f} mm: depth 70 x s (docs/SCALE.md 'assumed'), width = hip width 0.191 H "
+        "(shoulder width 0.259 H is wider; arms hang outside the box), pelvis height not drawn (TBD): ESTIMATE")
+    # head: neck tilt (servo in torso) -> neck (head-yaw servo) -> head
+    neck_z = torso_h + 25.0
+    est("head.neck_z", "neck-tilt axis 25 mm above the shoulder line: ESTIMATE (head not drawn)")
+    nk = add("neck", (0, 0, neck_z), pelvis, J("neck_tilt", (0, 1, 0), -ROM["neck_ext"], ROM["neck_flex"], "STS3215", "neck_tilt"))
+    hdb = add("head", (0, 0, 0), nk, J("head_yaw", (0, 0, 1), -ROM["neck_rot"], ROM["neck_rot"], "STS3032", "head_yaw"))
+    head_top = H - hip_h                                   # top of head at H above ground
+    head_h = head_top - neck_z
+    head_d, head_w = 0.11 * H, 0.086 * H
+    est("head.box", f"head box {head_d:.0f} x {head_w:.0f} x {head_h:.0f} mm (depth 0.11 H, width 0.086 H are my ESTIMATE; height to the top of H)")
+    hdb.col = [dict(type="box", size=(head_d / 2, head_w / 2, head_h / 2), pos=(0, 0, head_h / 2))]
+    hdb.env, hdb.env_c = (head_d, head_w, head_h), (0, 0, head_h / 2)
+    nk.env, nk.env_c, nk.skin = (30.0, 30.0, 25.0), (0, 0, 12.5), False
+    est("neck.box", "neck link carries only the head-yaw servo; 30 x 30 x 25 mm mass box ESTIMATE")
+
+    # ---- small bodies still need a collision-free mass envelope
+    for b in bodies:
+        if b.env is None:
+            if b.name.endswith(("hip_yaw", "hip_roll")):
+                b.env, b.env_c = (mxw(), mxw(), 60.0), (0, 0, -20.0)
+            elif b.name.endswith(("shoulder_pitch", "shoulder_roll")):
+                b.env, b.env_c = (mxw(), mxw(), 60.0), (0, 0, -20.0)
+            elif b.name.endswith("ankle"):
+                b.env, b.env_c = (45.0, 25.0, 35.0), (0, 0, 0)
+            elif b.name.endswith(("wrist_a", "wrist_b")):
+                b.env, b.env_c = (23.2, 12.1, 28.5), (0, 0, 0)
+
+    # ================================================================= servo assignment (servo goes on the joint's PARENT body)
+    servo_tab = {}
+    for b in bodies:
+        if b.joint is None:
+            continue
+        if b.joint["servo"] == "TOE5":
+            continue
+        sv = SERVOS[b.joint["servo"]]   # (TOE5 skipped above: toe servos sit on the shin, mass added below)
+        servo_tab.setdefault(b.joint["servo"], []).append(b.joint["name"])
+        pos = b.joint["pos"] or (0, 0, 0)
+        # servo origin: at the joint (bar-pocket for the knee); the parent frame has the joint at b.pos
+        centre = tuple(b.pos[i] + pos[i] for i in range(3)) if b.joint["pos"] is None else pos
+        w, hh, dd = sv["dims_mm"]
+        b.parent.items.append((f"servo {sv['name']} ({b.joint['name']})", sv["mass_g"], centre, (dd, w, hh)))
+    # extra servos that are not joints in this model
+    toe_g = 5 * SERVOS["STS3032"]["mass_g"]
+    for side in ("L", "R"):
+        nm = f"{side}_shank"
+        sh = next(b for b in bodies if b.name == nm)
+        sh.items.append(("5 toe servos STS3032 (shin-mounted; toe joints lumped into foot)", toe_g, (0, 0, -L / 2), (12.1, 23.2, 28.5 * 5)))
+    pelvis.items.append(("30 finger servos STS3032 (torso pack; fingers lumped into hands)", 30 * SERVOS["STS3032"]["mass_g"], (0, 0, torso_h * 0.6), None))
+    hdb.items.append(("3 face servos STS3032 (2 eyes + jaw)", 3 * SERVOS["STS3032"]["mass_g"], (0, 0, head_h / 2), None))
+
+    # printed hip / shoulder blocks: share of block mass over the 3 bodies of each cluster
+    hipv = block_volume_cm3("hip_block")
+    shv = block_volume_cm3("shoulder_block")
+    if hipv is None or shv is None:
+        hipv, shv = V.BLOCK_STACK_CM3, V.BLOCK_STACK_CM3
+        est("blocks.fallback", "openscad not available: block volumes fall back to the repo's pre-switch 120.57 cm3")
+    for side in ("L", "R"):
+        for names, vol in (((f"{side}_hip_yaw", f"{side}_hip_roll", f"{side}_thigh"), hipv),
+                           ((f"{side}_shoulder_pitch", f"{side}_shoulder_roll", f"{side}_upper_arm"), shv)):
+            for n in names:
+                b = next(x for x in bodies if x.name == n)
+                b.struct_g += vol * B.RESIN / 3
+    est("blocks.split", "each stacked servo block's printed mass is split equally over the three bodies it spans (the block is one part; "
+        "its real mass centre is not drawn): ESTIMATE of allocation only; total mass is the repo's (volume x 1.20 g/cm3)")
+    est("blocks.hip", f"hip block volume {hipv:.2f} cm3 rendered from the committed cad/hip_block.scad (132.5 mm stack after the switch); "
+        f"shoulder block {shv:.2f} cm3. The repo's mass table still counts 4 x 120.57 cm3")
+
+    # ================================================================= lumped mass lines (repo budget, post-switch)
+    ls = {n: (lo, hi) for n, lo, hi in V.lines(size)}
+    lump = {}
+    lump["undrawn structure (pelvis, torso, heels, ankles)"] = rng(*ls["Undrawn structure (guess, x s^3 x wall factor)"])
+    lump["torso servo pack mounts, drivers (guess)"] = rng(*ls["Torso servo pack (guess)"])
+    lump["ESP32-S3, IMU, signal wiring"] = rng(*ls["ESP32-S3, IMU, signal wiring (guess)"])
+    lump["converters, fuses, kill switch, BMS (pre-switch line)"] = rng(*ls["Converters, fuses, kill switch, BMS (guess)"])
+    lump["switch: +2 converters 30 g, +2 cut-offs 56 g (SYSTEMS_SPEC s12)"] = 86.0
+    lump["SBC module"] = ls["SBC module"][0]
+    lump["PCM brick"] = ls["PCM brick"][0]
+    lump["battery cells" + (" (+134 g Panther, L/HD)" if size in ("L", "HD") else "")] = rng(*ls["Battery cells"]) + (134.0 if size in ("L", "HD") else 0.0)
+    lump["speakers etc. (torso half)"] = rng(*ls["Speakers, eye parts, IR, fan, dock contacts (guess)"]) * 0.5
+    est("alloc.speakers", "half of the 'speakers, eye parts, IR, fan, dock contacts' line is put in the head, half in the torso: ESTIMATE")
+    head_lump = rng(*ls["Speakers, eye parts, IR, fan, dock contacts (guess)"]) * 0.5
+    harness = switch_harness_g(size)
+    distributed = {
+        "Bowden sheaths": ls["Bowden sheaths (x s)"][0],
+        "tendon lines, pins, fasteners": rng(*ls["Tendon lines, pins, fasteners (guess, x s)"]),
+        "harness copper (post-switch, SYSTEMS_SPEC s12)": rng(*harness),
+        "aluminum heat spreaders": ls["Aluminum heat spreaders"][0],
+        "skin snap magnets": ls["Skin snap magnets and discs"][0],
+        "knee assist springs, cords, drums": rng(*ls["Knee assist springs, cords, drums x2 (guess)"]),
+        "tendon take-up (stepped spools replace these after the switch: not re-estimated)": rng(*ls["Tendon take-up carriers and springs x40 (guess, x s)"]),
+    }
+    skin_g = ls["Skin"][0]
+    est("alloc.distributed", "distributed lines (sheaths, tendon lines, harness, spreaders, snap magnets, knee spring, take-up) are spread over all bodies "
+        "in proportion to servo + printed mass of each; skin in proportion to envelope surface area: ESTIMATE of allocation")
+    est("alloc.undrawn", "undrawn structure line split 60 % torso / 40 % feet (heels, ankles): ESTIMATE")
+    est("alloc.torso_items", "battery, PCM, SBC, converters, ESP32-S3, 30-servo finger pack are lumped at the torso box centre (0.5 x torso height; finger pack at 0.6): ESTIMATE of position")
+
+    def area(b):
+        dx, dy, dz = b.env
+        return 2 * (dx * dy + dy * dz + dx * dz) / 1e6
+
+    # torso items
+    pelvis.lump = []
+    torso_lump_g = sum(v_ for k, v_ in lump.items() if not k.startswith("undrawn")) + 0.6 * lump["undrawn structure (pelvis, torso, heels, ankles)"]
+    pelvis.items.append(("torso electronics, battery, PCM, SBC (lumped, see meta)", torso_lump_g, (0, 0, torso_h * 0.5), None))
+    feet = [b for b in bodies if b.name.endswith("_foot")]
+    for f_ in feet:
+        f_.items.append(("heel / ankle undrawn structure (40 % split)", 0.4 * lump["undrawn structure (pelvis, torso, heels, ankles)"] / 2, f_.env_c, None))
+    hdb.items.append(("speakers etc. (head half)", head_lump, (0, 0, head_h / 2), None))
+
+    # distributed + skin
+    base_mass = {b.name: b.struct_g + sum(i[1] for i in b.items) for b in bodies}
+    tot_base = sum(base_mass.values())
+    tot_dist = sum(distributed.values())
+    skin_bodies = [b for b in bodies if b.skin]
+    tot_area = sum(area(b) for b in skin_bodies)
+    for b in bodies:
+        g = tot_dist * base_mass[b.name] / tot_base
+        if g > 0:
+            b.items.append(("distributed lines (sheaths, harness, spreaders, ...)", g, b.env_c, b.env))
+        if b.skin:
+            b.items.append(("skin (Dragon Skin 10, area-weighted)", skin_g * area(b) / tot_area, b.env_c, b.env))
+
+    # reconcile the total with bom/mass_budget.py final() (bottom-up electrical hardware, selected pack, dev kit) when
+    # it exists: the difference is a torso lump (that hardware lives in the torso)
+    mb = _mass_budget()
+    budget = None
+    if mb is not None:
+        lo, hi = mb.final(size)
+        target_g = 1000 * {"low": lo, "high": hi, "mid": 0.5 * (lo + hi)}[mass_case]
+        have_g = sum(b.struct_g + sum(i[1] for i in b.items) for b in bodies)
+        pelvis.items.append(("budget reconciliation to bom/mass_budget.py final() (torso electrical hardware, pack, dev kit)",
+                             target_g - have_g, (0, 0, torso_h * 0.5), None))
+        budget = dict(final_kg=[lo, hi], target_g=target_g, before_g=have_g, delta_g=target_g - have_g)
+        est("alloc.budget", f"total reconciled to bom/mass_budget.py final({size}) = {lo:.2f}-{hi:.2f} kg ({mass_case}); "
+            f"the {target_g - have_g:+.0f} g difference is placed as a torso lump at mid torso height: ESTIMATE placement")
+    meta = dict(size=size, s=s, H_mm=H, mass_case=mass_case, link_mm=L, mass_budget=budget, hip_width_mm=hip_w, shoulder_width_mm=sh_w,
+                torso_height_mm=torso_h, ankle_height_mm=ankle_h, foot_length_mm=foot_l, foot_width_mm=foot_w,
+                stance=stance, harness_g_range=harness, hip_block_cm3=hipv, shoulder_block_cm3=shv,
+                lump_lines_g=lump, distributed_lines_g=distributed, skin_g=skin_g)
+    return bodies, meta
+
+
+def mxw():
+    return SERVOS["MX-64AT"]["dims_mm"][0]
+
+
+# --------------------------------------------------------------------------- MJCF writer
+def fmt(v):
+    return " ".join(f"{x:.6g}" for x in v)
+
+
+def mm3(v):
+    return tuple(x * MM for x in v)
+
+
+# Knee spring assist re-sized for the XH540-W150-T: docs/GAIT_GAP_PROPOSAL.md section 9.4 (option I, approved by Craig
+# 2026-12-09 22:17 PT; read from the gait-gap working copy, not yet on main when this was written). Constant-radius
+# cord drum, torque = r (F0 + k r theta) opposing flexion; k = 0.2 N/mm is the repo's ASSUMED rate (spring part TBD).
+KNEE_ASSIST = {  # size: (drum radius mm, preload at a straight knee N)
+    "S": (8.8, 39.4), "M": (10.1, 34.2), "L": (11.4, 30.3), "HD": (14.3, 24.0)}
+KNEE_ASSIST_RATE_N_MM = 0.2
+KNEE_ASSIST_ON = True
+
+
+def knee_spring_attr(meta, jname):
+    """MuJoCo joint spring: tau = -stiffness (q - springref). With q = knee flexion (rad, +), r (F0 + k r q) gives
+    stiffness = k r^2 and springref = -F0 / (k r)."""
+    if not (KNEE_ASSIST_ON and jname.endswith("_knee")):
+        return ""
+    r_mm, f0 = KNEE_ASSIST[meta["size"]]
+    r = r_mm / 1000.0
+    k = KNEE_ASSIST_RATE_N_MM * 1000.0
+    return f' stiffness="{k * r * r:.6g}" springref="{-f0 / (k * r):.6g}"'
+
+
+def write_mjcf(bodies, meta, path, kp_rad=0.10, kv_ratio=0.06, armature=0.0):
+    out = []
+    w = out.append
+    w(f'<mujoco model="unit1_{meta["size"]}">')
+    w("  <!-- GENERATED by sim/mujoco/build_model.py: do not edit. Metres, kg, radians. See unit1_*.meta.json for sources / ESTIMATEs. -->")
+    w('  <compiler angle="radian" autolimits="true" inertiafromgeom="auto"/>')
+    w('  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" gravity="0 0 -9.80665"/>')
+    w("  <default>")
+    w('    <geom contype="2" conaffinity="1" friction="1 0.005 0.0001" rgba="0.55 0.57 0.6 1"/>')
+    w('    <joint damping="0.0"/>')
+    w("  </default>")
+    w("  <visual><global offwidth=\"1280\" offheight=\"960\"/><headlight ambient=\"0.4 0.4 0.4\"/></visual>")
+    w("  <worldbody>")
+    w('    <geom name="floor" type="plane" size="2 2 0.05" contype="1" conaffinity="2" rgba="0.82 0.82 0.80 1"/>')
+    w('    <light pos="0.5 -1 2" dir="-0.2 0.4 -1" diffuse="0.8 0.8 0.8"/>')
+    acts = []
+
+    def emit(b, ind):
+        pad = "  " * ind
+        pos = mm3(b.pos)
+        w(f'{pad}<body name="{b.name}" pos="{fmt(pos)}">')
+        if b.name == "pelvis":
+            w(f'{pad}  <freejoint name="root"/>')
+        if b.joint:
+            j = b.joint
+            sv = SERVOS[j["servo"]]
+            armature_ = armature
+            stall = sv["stall_nm"]
+            kp = stall / kp_rad
+            # the servo's velocity feedback (kv) is written as implicit joint damping for numerical stability on the
+            # light distal links; harness.py adds kv * qd_ref as feed-forward so tracking is unaffected
+            w(f'{pad}  <joint name="{j["name"]}" type="hinge" axis="{fmt(j["axis"])}" range="{math.radians(j["lo"]):.6g} {math.radians(j["hi"]):.6g}" '
+              f'armature="{armature_}" damping="{kp * kv_ratio:.6g}"{knee_spring_attr(meta, j["name"])}/>')
+            acts.append((j["name"], j["servo"], j["group"], stall, kp, kp * kv_ratio, sv["noload_rpm"] * 2 * math.pi / 60))
+        for k, g in enumerate(b.col):
+            sz = mm3(g["size"])
+            w(f'{pad}  <geom name="{b.name}_col{k}" type="box" size="{fmt(sz)}" pos="{fmt(mm3(g["pos"]))}" mass="1e-6"/>')
+        # mass items (non-colliding)
+        if b.struct_g > 0 and b.env:
+            dx, dy, dz = b.env
+            w(f'{pad}  <geom name="{b.name}_struct" type="box" size="{fmt(mm3((dx/2, dy/2, dz/2)))}" pos="{fmt(mm3(b.env_c))}" '
+              f'mass="{b.struct_g/1000:.6g}" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3"/>')
+        for n, (label, g, c, dims) in enumerate(b.items):
+            d = dims if dims else (b.env or (20, 20, 20))
+            d = tuple(min(max(x, 1.0), 400.0) for x in d)
+            w(f'{pad}  <geom name="{b.name}_m{n}" type="box" size="{fmt(mm3((d[0]/2, d[1]/2, d[2]/2)))}" pos="{fmt(mm3(c))}" '
+              f'mass="{g/1000:.6g}" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25"/>')
+        for ch in b.children:
+            emit(ch, ind + 1)
+        w(f"{pad}</body>")
+
+    pelvis = bodies[0]
+    emit(pelvis, 2)
+    w("  </worldbody>")
+    w("  <actuator>")
+    for name, sv, grp, stall, kp, kv, w0 in acts:
+        # torque motor; the PD law and the torque-speed limit are applied in harness.py (servo model)
+        w(f'    <motor name="{name}_act" joint="{name}" gear="1" ctrlrange="{-stall:.6g} {stall:.6g}"/>')
+    w("  </actuator>")
+    w("</mujoco>")
+    open(path, "w").write("\n".join(out) + "\n")
+    return acts
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--size", default="M", choices=list(V.VARIANTS))
+    ap.add_argument("--mass-case", default="mid", choices=["low", "mid", "high"])
+    ap.add_argument("--out", default=HERE)
+    ap.add_argument("--kp-rad", type=float, default=0.05, help="position error (rad) at which an actuator reaches stall torque: ESTIMATE gain")
+    ap.add_argument("--kv-ratio", type=float, default=0.015, help="kv = kp x this (s): ESTIMATE damping; it is implicit joint damping outside the torque clip, so a large value caps joint speed at about stall/kv (0.12 capped every joint near 0.8 rad/s and made walking fail)")
+    ap.add_argument("--armature", type=float, default=0.0)
+    ap.add_argument("--no-knee-assist", action="store_true")
+    ap.add_argument("--stance", default="config", choices=["config", "trim"], help="config.h stance or the option-I trim (GAIT_GAP_PROPOSAL s9.5)")
+    ap.add_argument("--tag", default="", help="suffix for the output file names (studies)")
+    ap.add_argument("--knee-servo", default=KNEE_SERVO, choices=["XH540-W150-T", "XM540-W270-T"])
+    a = ap.parse_args()
+    globals()["KNEE_SERVO"] = a.knee_servo
+    globals()["KNEE_ASSIST_ON"] = not a.no_knee_assist
+    globals()["STANCE_MODE"] = a.stance
+    bodies, meta = build(a.size, a.mass_case)
+    suffix = "" if a.mass_case == "mid" else f"_{a.mass_case}"
+    xml = os.path.join(a.out, f"unit1_{a.size}{suffix}{a.tag}.xml")
+    acts = write_mjcf(bodies, meta, xml, a.kp_rad, a.kv_ratio, a.armature)
+    est("gains", f"actuator kp = stall torque / {a.kp_rad} rad, kv = kp x {a.kv_ratio} s: ESTIMATE tuning, not servo firmware gains; torque-speed limit: linear DC-motor line from stall to no-load speed (harness.py), braking torque capped at stall: ESTIMATE of the curve shape")
+    est("armature", f"joint armature (rotor inertia) {a.armature}: TBD, ROBOTIS publishes moment-of-inertia PDFs, not read")
+    est("friction", "foot-floor friction coefficient 1.0 (MuJoCo default): ESTIMATE; sole material not selected")
+    est("joint_limits", "joint ranges are the AAOS human normal ROM the repo cites (goniometer.io); the robot's real mechanical stops are not in the repo: TBD")
+    est("fingers_toes", "fingers lumped into the hand body (no finger joints); the 5 toes of each foot are one rigid toe body on one lumped MTP joint (range = the smaller of the big- and lesser-toe CAD ranges, 40 ext / 40 flex); finger and toe servo mass sits in the torso pack and shanks as in the repo")
+    if KNEE_ASSIST_ON:
+        est("knee_spring", "knee spring assist modelled per docs/GAIT_GAP_PROPOSAL.md section 9.4 (XH540 re-size): r (F0 + k r theta) with k = 0.2 N/mm ASSUMED (spring part TBD); 0.346 N.m at a straight knee, 0.371 N.m at 68 deg (M)")
+    else:
+        est("no_spring", "knee passive spring assist not modelled (--no-knee-assist): servo carries the whole load")
+    est("self_collision", "no self-collision (robot geoms collide only with the floor)")
+    est("servo_boxes", "servo mass boxes use datasheet W x H x D at the joint origin (knee: femur pocket position from CAD); orientation / offset from the true axis not drawn: ESTIMATE")
+    est("neck", "neck tilt (STS3215, SYSTEMS_SPEC s10) and head yaw (STS3032) both modelled; head yaw is placed above neck tilt: ESTIMATE of order")
+    meta.update(actuators=[dict(joint=n, servo=s_, group=g, stall_nm=st, kp=kp, kv=kv, noload_rad_s=w0) for n, s_, g, st, kp, kv, w0 in acts],
+                servos=SERVOS, estimates=ESTIMATES, gains=dict(kp_rad=a.kp_rad, kv_ratio=a.kv_ratio, armature=a.armature))
+    body_mass = {b.name: (b.struct_g + sum(i[1] for i in b.items)) / 1000 for b in bodies}
+    meta["body_mass_kg"] = body_mass
+    meta["total_mass_kg_input"] = sum(body_mass.values())
+    json.dump(meta, open(xml.replace(".xml", ".meta.json"), "w"), indent=1, default=str)
+    print(f"wrote {xml}\n  input mass total {meta['total_mass_kg_input']:.3f} kg ({a.mass_case}); {len(acts)} actuators")
+
+
+if __name__ == "__main__":
+    main()

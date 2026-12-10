@@ -1,0 +1,196 @@
+"""Scripted walking / turning: footstep plan -> ZMP reference -> preview-control CoM -> leg IK -> servo targets."""
+import math
+
+import numpy as np
+
+from harness import Preview, rotz
+
+ROLL_SIGN = -1.0   # sign of ankle-roll correction per +y CoM error (checked in sim)
+
+
+def plan(robot, steps, t_ss, t_ds, t_start=1.0, t_end=1.5, lift=0.02, zmp_fwd=0.02, arm_amp=0.0, dt=0.01):
+    """steps: list of (side, x, y, yaw) absolute ankle targets for each swing foot, in order.
+    Returns dict of time series at dt: t, com xy ref, pelvis yaw, foot targets {side: (pos (T,3), yaw (T,))}, support phase."""
+    pel0, R0, feet0, com0 = robot.stand_kinematics()
+    foot = {s: [feet0[s][0].copy(), 0.0] for s in ("L", "R")}
+    seg = []          # (duration, kind, data)
+    zmp_pts = []      # list of (t, zx, zy) knots
+
+    def zpos(s):
+        p, yaw = foot[s]
+        return p[:2] + rotz(yaw)[:2, :2] @ np.array([zmp_fwd, 0.0])
+
+    t = 0.0
+    zmp_pts.append((0.0, com0[0], com0[1]))
+    events = []
+    # initial shift onto the first support foot
+    sup = "R" if steps[0][0] == "L" else "L"
+    t += t_start
+    zmp_pts.append((t, *zpos(sup)))
+    swing_tracks = []
+    for side, x, y, yaw in steps:
+        sup = "R" if side == "L" else "L"
+        start = foot[side][0].copy(), foot[side][1]
+        end = np.array([x, y, start[0][2]]), yaw
+        zmp_pts.append((t + t_ss, *zpos(sup)))
+        swing_tracks.append((side, t, t + t_ss, start, end))
+        events.append((t, side, "lift"))
+        t += t_ss
+        foot[side] = [end[0], end[1]]
+        events.append((t, side, "land"))
+        # double support: move ZMP to the new support (the foot that just landed)
+        t += t_ds
+        zmp_pts.append((t, *zpos(side)))
+    # final: ZMP to the middle of both feet
+    mid = 0.5 * (zpos("L") + zpos("R"))
+    t += t_ds
+    zmp_pts.append((t, *mid))
+    t += t_end
+    zmp_pts.append((t, *mid))
+    T = int(t / dt) + 1
+    ts = np.arange(T) * dt
+    kt = np.array([p[0] for p in zmp_pts])
+    zx = np.interp(ts, kt, [p[1] for p in zmp_pts])
+    zy = np.interp(ts, kt, [p[2] for p in zmp_pts])
+    pv = Preview(com0[2], dt=dt)
+    cx = pv.run(zx, com0[0])[:, 0]
+    cy = pv.run(zy, com0[1])[:, 0]
+    # foot tracks
+    fp = {s: np.repeat(feet0[s][0][None], T, 0) for s in ("L", "R")}
+    fy = {s: np.zeros(T) for s in ("L", "R")}
+    last = {s: (feet0[s][0], 0.0, 0.0) for s in ("L", "R")}
+    for side, t0, t1, (p0, y0), (p1, y1) in swing_tracks:
+        i0, i1 = int(round(t0 / dt)), int(round(t1 / dt))
+        for i in range(i0, T):
+            if i <= i1:
+                ph = (i - i0) / max(1, i1 - i0)
+                sm = 0.5 - 0.5 * math.cos(math.pi * ph)
+                fp[side][i] = p0 + (p1 - p0) * sm + np.array([0, 0, lift * math.sin(math.pi * ph)])
+                fy[side][i] = y0 + (y1 - y0) * sm
+            else:
+                fp[side][i] = p1
+                fy[side][i] = y1
+    pel_yaw = 0.5 * (fy["L"] + fy["R"])
+    # arm swing: opposite to the same-side leg (shoulder pitch, + = backward)
+    arm = {s: np.zeros(T) for s in ("L", "R")}
+    if arm_amp:
+        for s in ("L", "R"):
+            # foot x relative to the pelvis, normalized
+            rel = fp[s][:, 0] - cx
+            arm[s] = arm_amp * np.clip(rel / (np.abs(rel).max() + 1e-9), -1, 1)
+    return dict(t=ts, com=np.stack([cx, cy], 1), zmp=np.stack([zx, zy], 1), yaw=pel_yaw, foot=fp, foot_yaw=fy,
+                events=events, pelvis_minus_com=(pel0[:2] - com0[:2]), pel_z=pel0[2], R0=R0, arm=arm, feet0=feet0)
+
+
+def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), ank_roll=None, gff=1.0, z0=None, log_every=10):
+    """Track a plan. extra(i, q) may modify the reference.
+    feedback: CoM error gain on the pelvis target (m/m).  posture: pelvis-tilt gain on the hips (rad/rad).
+    ank = (kp rad/m, kd rad s/m): ankle-strategy stabilizer, adds kp*e + kd*e_dot of the measured-vs-planned CoM
+    (expressed in the pelvis-yaw frame) to both ankle pitch references (x error) and ankle roll references (y error).
+    All gains are ESTIMATE (tuned in sim, no hardware data)."""
+    m, d = robot.m, robot.d
+    dt_c = pl["t"][1] - pl["t"][0]
+    n_sub = int(round(dt_c / m.opt.timestep))
+    q = robot.q_stand.copy()
+    z0 = z0 or d.qpos[2]
+    log = dict(t=[], com=[], pel=[], ff=[], cop=[], q=[], tilt=[], yaw=[], qref=[], tau=[], qd=[])
+    prev = q.copy()
+    fell = False
+    ank_roll = ank if ank_roll is None else ank_roll
+    foff = {s: np.zeros(3) for s in ("L", "R")}
+    anchored = {s: True for s in ("L", "R")}
+    e_prev = None
+    for i in range(len(pl["t"])):
+        yaw = pl["yaw"][i]
+        Rp = rotz(yaw) @ pl["R0"]
+        com_ref = pl["com"][i]
+        com_meas = robot.com()[:2]
+        off = rotz(yaw)[:2, :2] @ pl["pelvis_minus_com"]
+        pxy = com_ref + off - feedback * (com_meas - com_ref)
+        ppos = np.array([pxy[0], pxy[1], pl["pel_z"]])
+        tg = []
+        for s in ("L", "R"):
+            # stance-foot re-anchoring: while the plan holds a foot still, target where it actually is (xy), so the
+            # closed chain does not fight itself after small slips; the offset bleeds off during the next swing
+            moving = i > 0 and np.linalg.norm(pl["foot"][s][i] - pl["foot"][s][i - 1]) > 1e-9
+            if not moving:
+                if not anchored[s]:
+                    meas = d.xpos[robot.body(f"{s}_foot")]
+                    foff[s] = np.array([meas[0] - pl["foot"][s][i][0], meas[1] - pl["foot"][s][i][1], 0.0])
+                    anchored[s] = True
+            else:
+                anchored[s] = False
+                foff[s] = foff[s] * 0.97
+            tg.append((f"{s}_foot", robot.leg_joints(s), pl["foot"][s][i] + foff[s], rotz(pl["foot_yaw"][s][i]) @ pl["feet0"][s][1], np.zeros(3)))
+        q = robot.ik(ppos, Rp, q, tg, iters=8)
+        for s in ("L", "R"):
+            q[robot.idx[f"{s}_shoulder_pitch"]] = pl["arm"][s][i]
+        # posture feedback (IMU-style): rotate both hips against the measured pelvis pitch / roll (gain ESTIMATE)
+        R = d.xmat[1].reshape(3, 3)
+        Rrel = (rotz(yaw)).T @ R
+        pitch = math.atan2(Rrel[0, 2], Rrel[2, 2])
+        roll = math.atan2(-Rrel[1, 2], Rrel[2, 2])
+        if posture:
+            for s in ("L", "R"):
+                q[robot.idx[f"{s}_hip_pitch"]] += posture * pitch
+                q[robot.idx[f"{s}_hip_roll"]] += posture * roll
+        if ank and (ank[0] or ank[1]):
+            e = rotz(yaw)[:2, :2].T @ (com_meas - com_ref)
+            ed = np.zeros(2) if e_prev is None else (e - e_prev) / dt_c
+            e_prev = e
+            for s in ("L", "R"):
+                q[robot.idx[f"{s}_ankle_pitch"]] += ank[0] * e[0] + ank[1] * ed[0]
+                q[robot.idx[f"{s}_ankle_roll"]] += ROLL_SIGN * (ank_roll[0] * e[1] + ank_roll[1] * ed[1])
+        if extra:
+            q = extra(i, q)
+        tff = None
+        if gff:
+            # planned load share from the ZMP reference between the two planned feet (a measured share was tried
+            # and gave positive feedback: unloading a foot raised the other leg's roll torque and threw the body out)
+            pLf, pRf = pl["foot"]["L"][i], pl["foot"]["R"][i]
+            if pLf[2] > pl["feet0"]["L"][0][2] + 1e-4:
+                wl = 0.0
+            elif pRf[2] > pl["feet0"]["R"][0][2] + 1e-4:
+                wl = 1.0
+            else:
+                dv = pLf[:2] - pRf[:2]
+                wl = float(np.clip(np.dot(pl["zmp"][i] - pRf[:2], dv) / max(np.dot(dv, dv), 1e-9), 0, 1))
+            frac = {"L": wl, "R": 1 - wl}
+            tff = gff * robot.gravity_ff(frac)
+        qd = (q - prev) / dt_c
+        for k in range(n_sub):
+            a = (k + 1) / n_sub
+            robot.step(prev + a * (q - prev), qd, tff)
+        prev = q.copy()
+        if i % (log_every // 10 or 1) == 0:
+            ff, cop, _ = robot.foot_forces()
+            log["t"].append(d.time)
+            log["com"].append(robot.com())
+            log["pel"].append(d.qpos[:3].copy())
+            log["ff"].append([ff["L"], ff["R"]])
+            log["cop"].append(cop if cop is not None else np.full(2, np.nan))
+            log["q"].append(d.qpos[robot.qadr].copy())
+            log["qref"].append(q.copy())
+            log["tau"].append(d.ctrl.copy())
+            log["qd"].append(d.qvel[robot.vadr].copy())
+            log["tilt"].append(robot.tilt_deg())
+            R = d.xmat[1].reshape(3, 3)
+            log["yaw"].append(math.atan2(R[1, 0], R[0, 0]))
+        if robot.fallen(z0):
+            fell = True
+            break
+    return {k: np.array(v) for k, v in log.items()}, fell
+
+
+def hold_plan(robot, T, com_fn=None, arm_fn=None, dt=0.01):
+    """A no-stepping plan for the pose tests: feet stay at the stance pose; com_fn(t) -> CoM xy target (default: the
+    stance CoM); arm_fn(t) -> {side: shoulder pitch} (default 0). The ZMP reference is set equal to the CoM target
+    (quasi-static) and is only used for the feed-forward load share."""
+    pel0, R0, feet0, com0 = robot.stand_kinematics()
+    ts = np.arange(int(T / dt) + 1) * dt
+    com = np.array([com_fn(t) if com_fn else com0[:2] for t in ts])
+    arm = {s: np.array([arm_fn(t)[s] if arm_fn else 0.0 for t in ts]) for s in ("L", "R")}
+    foot = {s: np.repeat(feet0[s][0][None], len(ts), 0) for s in ("L", "R")}
+    return dict(t=ts, com=com, zmp=com.copy(), yaw=np.zeros(len(ts)), foot=foot,
+                foot_yaw={s: np.zeros(len(ts)) for s in ("L", "R")}, events=[],
+                pelvis_minus_com=(pel0[:2] - com0[:2]), pel_z=pel0[2], R0=R0, arm=arm, feet0=feet0)
