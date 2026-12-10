@@ -205,3 +205,50 @@ python3 bom/ankle_joint.py
 openscad --hardwarnings -D 'variant="M"' -D 'part="assembly"' -o ankle_M.stl cad/ankle_joint.scad
 openscad -D 'variant="S"' -D 'part="check_pitch"' -D 'pitch=50' -D 'roll=-35' -o x.stl cad/ankle_joint.scad   # empty = clear
 ```
+
+## 13. Dorsiflexion beyond 20° and the 2.5:1 stage keep-out (Craig 2026-12-10, 1:39 and 1:46 AM PT)
+
+Written 2026-12-10, about 2 AM PT. **Nothing here moves a stop**: `dorsi_deg` stays 20.0, the direct drive stays the default, and the tier job's sim result sets the real angle and decides whether the stage is used. Numbers: `python3 bom/ankle_dorsi_stage.py` (checked by `test/test_ankle_dorsi_stage.py`).
+
+### 13.1 How much more dorsiflexion the mechanism allows
+
+**Method (CAD, measured).** The fork turns to −d about the pitch axis, with the stop pocket extended to d and the fork crossbar left at its 20° height, against the cradle, P's servo body and its 12 mm plug keep-out, the heel base, the forefoot block and R's servo and plug. Bisection in 0.5° steps; the answer is the same at roll 0, −35° and +15°. `cad/ankle_joint.scad` carries the result as `dorsi_clear` and `part="check_dorsi"`.
+
+**What limits it.** At every size the first contact is the fork's **medial arm hull against P's plug keep-out**. P's servo body alone is still clear at that angle, and the plug keep-out is an **ESTIMATE** (a 12 mm region under the servo), so the numbers below are an estimate of the real limit until the plug is drawn. The crossbar does not touch P's corner in this range even at its 20° height: it only has to rise to keep the drawn 1.0 mm margin (section 2).
+
+**Two ways to read "safe".** The bumper-contact stop is not the farthest the fork can turn: if the 1.5 mm bumper crushed to zero the dowel would reach the rigid stop **4.34°** further (section 3). The **safe stop** below is the largest contact stop whose rigid stop is still clear of the keep-out. The bolder reading (contact stop 1.0° under the last clear angle, rigid stop inside the keep-out) is given as its own column.
+
+| Size | Last clear (mechanical maximum) | First contact | **Safe stop (rigid stop still clear)** | Extra over 20° | Bold stop (clear − 1.0°) | Extra | Pocket arc at the safe stop, mm | Plate top must rise (safe / bold), mm | Crossbar rise for the 1.0 mm margin (safe / bold), mm | Toe line, mm | Spring force added, N | Force at the stop (≤ 72 N design) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S | 27.5° | 28.0° | **23.1°** | +3.1° | 26.5° | +6.5° | 1.08 | 1.05 / 2.16 | 1.33 / 2.97 | 0.65 | +1.9 | ≤ 61.8 N |
+| HD-S | 25.0° | 25.5° | **20.6°** | +0.6° | 24.0° | +4.0° | 0.21 | 0.21 / 1.35 | 0.06 / 1.77 | 0.13 | +0.4 | ≤ 60.2 N |
+| M | 27.0° | 27.5° | **22.6°** | +2.6° | 26.0° | +6.0° | 0.91 | 0.88 / 2.00 | 1.08 / 2.74 | 0.54 | +1.6 | ≤ 61.4 N |
+| HD-M | 24.5° | 25.0° | **20.1°** | +0.1° | 23.5° | +3.5° | 0.03 | 0.03 / 1.18 | 0.00 / 1.53 | 0.02 | +0.1 | ≤ 59.9 N |
+| L | 26.5° | 27.0° | **22.1°** | +2.1° | 25.5° | +5.5° | 0.73 | 0.71 / 1.83 | 0.83 / 2.50 | 0.44 | +1.3 | ≤ 61.1 N |
+| HD | 24.0° | 24.5° | **20.0°** | +0.0° | 23.0° | +3.0° | 0.00 | 0.00 / 1.01 | 0.00 / 1.28 | 0.00 | +0.0 | ≤ 59.8 N |
+
+**Finding: the drawn rigid stop is already at the limit at HD and HD-M.** With the stop at 20° the rigid stop is at 24.34°; the last clear angle is 24.0° at HD (first contact 24.5°) and 24.5° at HD-M. So at HD the crushed-bumper case already reaches the (estimated) plug keep-out by 0.34°, and HD-S, HD-M and HD have almost no room beyond 20° with the rigid stop clear. S, M and L have 3.1°, 2.6° and 2.1°. The tier job reports how much the sim needs (the stance ankle sits at about −14° against the −20° stop and squat and bend-to-floor fail at every size), and that sets the spec; **at the HD sizes the 20° stop cannot grow by itself; the fork medial arm or the plug keep-out has to be relieved first** (the bold column shows what a relief-free 1.0° margin would give: +6.5° at S, +3.0° at HD).
+
+**Costs, in order of what has to change.**
+
+1. **The stop.** The pocket end moves 0.349 mm per degree at the 20 mm pin radius. The P plate's top is clipped at the servo half-width (12.36 mm above the pitch axis), which leaves a **0.96 mm** end wall at 20° (outer radius 22.75 mm, pocket end at stop + 10.08°). The wall is gone at about 22.8°: a stop beyond about 22° needs the plate top raised ("Plate top must rise", to keep a 1.0 mm wall at most). The 245 N dowel load, the 1.5 mm bumper and the +4.34° rigid offset are unchanged.
+2. **The fork pocket and crossbar.** The medial arm is what meets the keep-out, so it is the arm hull that is relieved (or the plug zone once the real plug is drawn). The crossbar needs no change for clearance; keeping the drawn 1.0 mm margin over P's corner raises it 0.52 mm per degree beyond about 20.5°, which lifts the shank interface and shortens the knee link by the same amount.
+3. **The toe line.** Dorsiflexion stretches the spring: 0.209 mm of line per degree (r_a 12 mm), +0.628 N per degree, +7.5 mN·m of plantar moment per degree. The line gets tighter, not slacker, so there is **no added slack**. The force at the stop stays under the 72 N design force even at the bold angles (worst case HD, 59.81 N at 20°, plus at most 0.628 N per degree). The guided sheath adds 0.140 mm of lost motion per degree, well inside the tensioner's ±5 mm.
+
+**What was built.** The CAD keeps `dorsi_deg` = 20 and now carries the per-size limit (`dorsi_clear`) and the check part. To use the range, set `dorsi_deg` to the angle: the pocket follows, the fork crossbar follows through `p_corner_deg` (set it to 20 to keep the drawn height), and `part="check_dorsi"` with `pitch=-angle` says whether it clears. The plate-top and arm relief are not drawn: they follow the stop decision.
+
+### 13.2 The stage keep-out (HD-M, L, HD)
+
+`cad/ankle_joint.scad` reserves the 73 × 55 × 66.6 mm box of `docs/ANKLE_STAGE.md` section 4 for **both** servos at HD-M, L and HD (`stage_mode="keepout"`, part `stage_env`; default `"off"`). The output gear is 35 mm from the servo shaft, so with the joint axis kept where it is drawn the servo moves 35 mm to the other side; the box is drawn there. `stage_p_flip` and `stage_r_flip` choose the gear side: the default (P forward, R lateral) has the least overlap between the two boxes (the other three combinations overlap by up to 44 cm³).
+
+| Size | Mass added per ankle (robot) | With stock KHK gears | Swing inertia about the knee | Envelope width vs the foot | Below the sole | Crossbar must rise | Boxes P∩R, cm³ (roll 0 / −35 / +15) | Boxes in the forefoot block, cm³ | Boxes in the heel base |
+|---|---|---|---|---|---|---|---|---|---|
+| HD-M | +374 g (+748 g) | +674 g (+1348 g) | ×2.21 (stock gears ×3.18) | 99.0 vs 66.6 mm | 2.1 mm | 2.2 mm | 12.4 / 15.1 / 12.4 | 41.5 | 0.0 cm³ |
+| L | +374 g (+748 g) | +674 g (+1348 g) | ×2.26 (stock gears ×3.26) | 99.0 vs 68.4 mm | 1.4 mm | 2.3 mm | 12.8 / 15.0 / 12.6 | 51.3 | 0.1 cm³ |
+| HD | +374 g (+748 g) | +674 g (+1348 g) | ×2.15 (stock gears ×3.07) | 99.0 vs 68.4 mm | 1.4 mm | 2.2 mm | 10.9 / 13.6 / 11.0 | 45.7 | 0.0 cm³ |
+
+The boxes are bounding boxes (the real stage is smaller), so each overlap is **space to give back**, not a collision of parts.
+
+- **Mass (ESTIMATE).** 187 g per stage (`docs/ANKLE_STAGE.md` section 2), two per ankle, the same at every size. Inertia is a point-mass estimate at the pitch and roll axes against the drawn ankle with the wing (`mass` and `com` of `bom/ankle_joint.py`). It more than doubles, which is the "+0.37 kg per leg" flag already raised in the stage doc.
+- **Clearance.** (a) The envelope is **99 mm wide** at every size against a 66.6–68.4 mm foot, so the stage hangs 13–19 mm past each foot edge unless the foot grows. (b) It dips 1.4–2.1 mm below the sole plane at the box corners, so the sole or the stage mounting needs a notch there. (c) The P box tops out 2.2–2.3 mm above the underside of the fork crossbar, so the crossbar and shank interface rise about that much and the knee link shortens by the same. (d) The boxes overlap the forefoot block and toe-sweep volume by 41–51 cm³, the biggest conflict: the forefoot block would be notched or the stage shaped around it. (e) The heel base is clear (0.0–0.1 cm³ at the default gear sides).
+- **Not done.** No stage parts and no redrawn fork, cradle or heel base. The stage's output interface (joint shaft) is still an open item of `docs/ANKLE_STAGE.md`.

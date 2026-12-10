@@ -27,6 +27,9 @@
 
 variant = "S";
 part    = "assembly";
+stage_mode = "off";   // "off" (stock direct drive, the default) or "keepout": reserve the 2.5:1 ankle stage space (HD-M, L, HD only)
+stage_p_flip = false; // gear side of P's stage: false = forward (+X, long side forward), true = rearward
+stage_r_flip = false; // gear side of R's stage: false = lateral (+Y), true = medial
 pitch   = 0;      // deg, + plantarflexion; travel -20 .. +50
 roll    = 0;      // deg, + eversion (left foot); travel -35 .. +15
 $fn = 40;
@@ -47,6 +50,7 @@ H      = V[3];
 
 // --- travel (Craig 2026-12-09 11:45 PM PT: 20 up / 50 down; roll from the sim's AAOS stand-in) ---
 dorsi_deg   = 20.0;
+p_corner_deg = -1;   // study only: angle used for the fork crossbar height (-1 = the stop angle dorsi_deg; the drawn geometry)
 plantar_deg = 50.0;
 inv_deg     = 35.0;     // human-textbook stand-in (goniometer.io AAOS chart, sim ROM)
 ev_deg      = 15.0;     // human-textbook stand-in
@@ -125,7 +129,7 @@ r_sp  = 20.0;                            // pitch stop pin radius (pin points ba
 d_pin_a = asin((pin_d / 2) / r_sp);      // pin edge offset
 d_end_a = asin((pin_d / 2 + bump_t) / r_sp);
 r_pl  = r_sp + pin_d / 2 + clr + 1.75;   // P mount plate rear radius (24.25)
-p_corner = sv_long * sin(dorsi_deg) + sv_half * cos(dorsi_deg);   // P front-top corner at full dorsiflexion
+p_corner = sv_long * sin(p_corner_deg < 0 ? dorsi_deg : p_corner_deg) + sv_half * cos(p_corner_deg < 0 ? dorsi_deg : p_corner_deg);   // P front-top corner at full dorsiflexion
 z_fk  = h_p + max(p_corner, r_pl) + 1.0; // fork crossbar underside
 z_if  = z_fk + t_fk;                     // shank interface plane
 xf    = max(16.0, 11.0 * s + 5.0);       // fork crossbar half length (X)
@@ -314,3 +318,38 @@ else if (part == "check_roll") intersection() {
     at_roll() { cradle(); to_P() { servo_body(); plug_zone(); } }
     union() { heel_base(); foot_env(); to_R() { servo_body(); plug_zone(); } }
 }
+
+// ================================================================ dorsiflexion headroom beyond the stop (Craig 2026-12-10 1:46 AM PT)
+// Last clear dorsiflexion per size from the CAD bisection (bom/ankle_dorsi_stage.py, docs/ANKLE_JOINT.md section 13): the fork's medial arm
+// then meets P's 12 mm plug keep-out (an ESTIMATE). The stop is NOT moved: dorsi_deg stays 20. To check a size at its limit:
+//   openscad -D part=check_pitch -D pitch=-DORSI_CLEAR -D dorsi_deg=DORSI_CLEAR -D p_corner_deg=20 ... (empty = clear)
+dorsi_clear = variant == "S" ? 27.5 : variant == "HD-S" ? 25.0 : variant == "M" ? 27.0 : variant == "HD-M" ? 24.5 : variant == "L" ? 26.5 : 24.0;
+if (part == "check_dorsi") intersection() {   // the fork at the last clear angle against everything below it, stop pocket and crossbar as for dorsi_clear
+    at_pitch() fork();
+    union() { at_roll() { cradle(); to_P() { servo_body(); plug_zone(); } } heel_base(); foot_env(); to_R() { servo_body(); plug_zone(); } }
+}
+
+// ================================================================ 2.5:1 ankle stage keep-out (Craig 2026-12-10 1:46 AM PT)
+// Reserves the bounding box of docs/ANKLE_STAGE.md section 4 (73 x 55 x 66.6 mm per servo: servo + 2.5:1 spur stage, cad/ankle_stage.scad)
+// at HD-M, L and HD, for both servos, so the stage can drop in if the geared walking test confirms it. Default off: stock direct drive.
+// The stage's output shaft is 35 mm from the servo shaft, so for the joint axis to stay where it is drawn (the sim's) the servo moves 35 mm to
+// the gear's other side; the box is drawn in that position. Local frame as servo_body(): long side +X, horn +Z; the stage box is
+// x -12..61, y +-27.5, z -31.6..35 about the servo shaft, the output gear at x = +35. This is a keep-out only: no stage parts, no
+// redrawn fork, cradle or heel base. The drawn structure that sits inside it is what the stage would replace (part "stage_report").
+stage_ok = (variant == "HD-M" || variant == "L" || variant == "HD");
+st_x = 73; st_y = 55; st_z = 66.6; st_cd = 35;
+module stage_box(flip) {   // joint (output) axis at the local origin, servo moved st_cd to the other side
+    translate([flip ? -61 + st_cd : -12 - st_cd, -st_y / 2, -31.6]) cube([st_x, st_y, st_z]);
+}
+module stage_P() { at_roll() to_P() stage_box(stage_p_flip); }
+module stage_R() { to_R() stage_box(stage_r_flip); }
+module stage_keepout() { if (stage_ok) { color("red", 0.25) stage_P(); color("orange", 0.25) stage_R(); } }
+module ground_slab() { translate([-300, -300, -100]) cube([700, 600, 100]); }
+if (stage_mode == "keepout") { assembly_placeholder(); }
+module assembly_placeholder() { if (part == "assembly") stage_keepout(); }
+if (part == "stage_env") stage_keepout();
+if (part == "stage_ground") intersection() { stage_keepout(); ground_slab(); }
+if (part == "stage_foot") intersection() { stage_keepout(); foot_env(); }
+if (part == "stage_PR") intersection() { stage_P(); stage_R(); }
+if (part == "stage_P_heel") intersection() { stage_P(); heel_base(); }
+if (part == "stage_R_cradle") intersection() { stage_R(); at_roll() cradle(); }
