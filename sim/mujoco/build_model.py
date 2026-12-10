@@ -64,10 +64,13 @@ def scad_params(fname):
 def block_volume_cm3(part):
     """Volume of cad/unit1_master.scad part=hip_block|shoulder_block by rendering with openscad (cm3), or None."""
     try:
-        stl = f"/tmp/unit1_{part}.stl"
+        import tempfile
+        fd, stl = tempfile.mkstemp(suffix=f"_unit1_{part}.stl")   # unique per process (parallel builds raced on one path)
+        os.close(fd)
         subprocess.run(["openscad", "--hardwarnings", "-D", f'part="{part}"', "-o", stl,
                         os.path.join(REPO, "cad", "unit1_master.scad")], check=True, capture_output=True, timeout=300)
         t = open(stl).read()
+        os.remove(stl)
         v = [tuple(map(float, m)) for m in re.findall(r"vertex\s+(\S+)\s+(\S+)\s+(\S+)", t)]
         s = 0.0
         for i in range(0, len(v), 3):
@@ -78,9 +81,10 @@ def block_volume_cm3(part):
         return None
 
 
-# Straighter stance trim of option I: docs/GAIT_GAP_PROPOSAL.md section 9.5 table (flexion 25.0 / 20.0 / 16.0 / 14.5 deg)
-STANCE_TRIM_Y = {"S": -214.3, "M": -248.6, "L": -282.5, "HD": -283.0}
-STANCE_MODE = "config"
+# Straighter stance (candidate B): docs/GAIT_GAP_PROPOSAL.md section 9.5 table on main after a82dfc9
+# (flexion 25.0 / 20.0 / 15.5 / 14.5 deg; L moved from 16.0 deg / -282.5 mm to 15.5 deg / -282.7 mm when the L mass rose)
+STANCE_TRIM_Y = {"S": -214.3, "M": -248.6, "L": -282.7, "HD": -283.0}
+STANCE_MODE = "trim"   # Craig 2026-12-09 10:40 PM PT: the straighter option-I stance is the default
 
 
 def stance_target(size, s):
@@ -212,6 +216,7 @@ def build(size, mass_case):
     q_hip = -thigh_fwd                                   # +y axis: positive swings the limb backward
     q_knee = thigh_fwd + shank_back
     q_ank = -(q_hip + q_knee)                            # foot flat on the floor
+    meta_toe = None
     stance = dict(x_mm=sx, y_mm=sy, knee_flex_deg=math.degrees(flex), hip_pitch_deg=math.degrees(q_hip),
                   knee_deg=math.degrees(q_knee), ankle_pitch_deg=math.degrees(q_ank), q_hip=q_hip, q_knee=q_knee, q_ankle=q_ank)
 
@@ -241,13 +246,45 @@ def build(size, mass_case):
         ft = add(f"{side}_foot", (0, 0, 0), an, J(f"{side}_ankle_roll", (1, 0, 0), -(ROM["ankle_inv"] if sg > 0 else ROM["ankle_ev"]),
                  (ROM["ankle_ev"] if sg > 0 else ROM["ankle_inv"]), "STS3250", "ankle_roll"))
         toe_len = TJ["big_toe_len"] * s
-        mtp_x = foot_l - ankle_x_from_heel - toe_len           # MTP axis, forward of the ankle
+        mtp_x = foot_l - ankle_x_from_heel - toe_len           # MTP axis, forward of the ankle (all 5 toe axes collinear, toe_joint.scad)
         mtp_z = -ankle_h + TJ["big_toe_d"] * s / 2
-        toe = add(f"{side}_toes", (mtp_x, 0, mtp_z), ft, J(f"{side}_toe", (0, 1, 0), -min(TJ["big_toe_mtp_ext"], TJ["lesser_toe_mtp_ext"]),
-                  min(TJ["big_toe_mtp_flex"], TJ["lesser_toe_mtp_flex"]), "TOE5", "toe"))
-        toe.col = [dict(type="box", size=(toe_len / 2, foot_w / 2, TJ["big_toe_d"] * s / 2), pos=(toe_len / 2, 0, 0))]
-        toe.env, toe.env_c = (toe_len, foot_w, TJ["big_toe_d"] * s), (toe_len / 2, 0, 0)
-        toe.struct_g = 3.75 * s ** 3 * B.RESIN
+        # 5 toes per foot (10 per robot), each on its own MTP joint driven by one STS3032 through a tendon loop
+        # (cad/forefoot.scad slot layout; big toe medial). ROM per toe from cad/toe_joint.scad (big 70 ext / 45 flex,
+        # lesser 40 / 40). Positive angle = toe tip down (plantarflexion, +y axis), so ext is the negative bound.
+        widths = [TJ["big_toe_w"]] + [TJ["lesser_toe_w"]] * 4
+        lens = [TJ["big_toe_len"]] + [TJ["lesser_toe_len"]] * 4
+        exts = [TJ["big_toe_mtp_ext"]] + [TJ["lesser_toe_mtp_ext"]] * 4
+        flexs = [TJ["big_toe_mtp_flex"]] + [TJ["lesser_toe_mtp_flex"]] * 4
+        xc, x0 = [], FF["forefoot_arm"]
+        for w_ in widths:
+            xc.append(x0 + w_ / 2 + FF["part_clearance"])
+            x0 += w_ + 2 * FF["part_clearance"] + FF["forefoot_arm"]
+        fw0 = x0                                               # = forefoot_w (unscaled)
+        if side == "L":
+            # tendon drive per toe (docs/SCALE.md toe drive option B, tendon force check; firmware/NOTES.md sheath gap)
+            sts = SERVOS["STS3032"]
+            spool_r = 5.0                                       # mm, plain-spool design value (stepped spool radii not drawn: ESTIMATE)
+            chan = TJ["tendon_row"] * TJ["big_toe_d"] * s       # mm, channel offset from the MTP axis (0.30 x toe depth, toe_joint.scad)
+            mu, bend = 0.075, math.pi / 2                       # sheath friction: SCALE.md assumed mu 0.05-0.1 (midpoint), bend shin->forefoot 90 deg ESTIMATE
+            eff = math.exp(-mu * bend)
+            gap = 0.2                                           # mm line-vs-sheath lost motion per rad of sheath bend (firmware/NOTES.md SHEATH_GAP_MM)
+            SERVOS["TOE1"] = dict(name="TOE1 (1 x STS3032 via tendon)", mass_g=0.0, dims_mm=(0, 0, 0),
+                                  stall_nm=sts["stall_nm"] * chan / spool_r * eff, noload_rpm=sts["noload_rpm"] * spool_r / chan,
+                                  cont_nm=sts["cont_nm"] * chan / spool_r * eff, rail_v=6.0, url=sts["url"],
+                                  basis=f"STS3032 datasheet (4.5 kg.cm stall, 111 rpm, 1.5 kg.cm rated at 6 V) x channel {chan:.2f} mm / spool {spool_r} mm "
+                                        f"x sheath efficiency exp(-{mu} x {bend:.2f} rad) = {eff:.3f}")
+            meta_toe = dict(spool_r_mm=spool_r, channel_mm=chan, sheath_mu=mu, sheath_bend_rad=bend, efficiency=eff,
+                            sheath_gap_mm=gap, coupling_rad_per_rad=gap / chan,
+                            note="ankle pitch / roll bend the toe sheaths; each radian of bend shifts the line by the sheath gap, "
+                                 "moving the toe by gap / channel rad per rad (toward extension: sign ESTIMATE, set by bench B4) "
+                                 "unless the spool command is compensated with the measured ankle angles (as firmware/NOTES.md does for the hand)")
+        for i in range(5):
+            yi = -sg * (xc[i] - fw0 / 2) * s                    # big toe (i = 0) on the medial side
+            tl = lens[i] * s
+            toe = add(f"{side}_toe{i + 1}", (mtp_x, yi, mtp_z), ft, J(f"{side}_toe{i + 1}", (0, 1, 0), -exts[i], flexs[i], "TOE1", "toe"))
+            toe.col = [dict(type="box", size=(tl / 2, widths[i] * s / 2, TJ["big_toe_d"] * s / 2), pos=(tl / 2, 0, 0))]
+            toe.env, toe.env_c = (tl, widths[i] * s, TJ["big_toe_d"] * s), (tl / 2, 0, 0)
+            toe.struct_g = 3.75 * s ** 3 * B.RESIN * widths[i] * lens[i] / (widths[0] * lens[0] + 4 * widths[1] * lens[1])
         # --- arm
         sp = add(f"{side}_shoulder_pitch", (0, sg * ys, torso_h), pelvis, J(f"{side}_shoulder_pitch", (0, 1, 0), -ROM["sh_flex"], ROM["sh_ext"], "MX-64AT", "shoulder_pitch"))
         sr = add(f"{side}_shoulder_roll", (0, 0, 0), sp, J(f"{side}_shoulder_roll", (1, 0, 0), -(ROM["sh_add"] if sg > 0 else ROM["sh_abd"]),
@@ -321,9 +358,9 @@ def build(size, mass_case):
     for b in bodies:
         if b.joint is None:
             continue
-        if b.joint["servo"] == "TOE5":
+        if b.joint["servo"] == "TOE1":
             continue
-        sv = SERVOS[b.joint["servo"]]   # (TOE5 skipped above: toe servos sit on the shin, mass added below)
+        sv = SERVOS[b.joint["servo"]]   # (TOE1 skipped above: toe servos sit on the shin, mass added below)
         servo_tab.setdefault(b.joint["servo"], []).append(b.joint["name"])
         pos = b.joint["pos"] or (0, 0, 0)
         # servo origin: at the joint (bar-pocket for the knee); the parent frame has the joint at b.pos
@@ -335,7 +372,7 @@ def build(size, mass_case):
     for side in ("L", "R"):
         nm = f"{side}_shank"
         sh = next(b for b in bodies if b.name == nm)
-        sh.items.append(("5 toe servos STS3032 (shin-mounted; toe joints lumped into foot)", toe_g, (0, 0, -L / 2), (12.1, 23.2, 28.5 * 5)))
+        sh.items.append(("5 toe servos STS3032 (shin-mounted, tendon-driven toes)", toe_g, (0, 0, -L / 2), (12.1, 23.2, 28.5 * 5)))
     pelvis.items.append(("30 finger servos STS3032 (torso pack; fingers lumped into hands)", 30 * SERVOS["STS3032"]["mass_g"], (0, 0, torso_h * 0.6), None))
     hdb.items.append(("3 face servos STS3032 (2 eyes + jaw)", 3 * SERVOS["STS3032"]["mass_g"], (0, 0, head_h / 2), None))
 
@@ -427,7 +464,7 @@ def build(size, mass_case):
             f"the {target_g - have_g:+.0f} g difference is placed as a torso lump at mid torso height: ESTIMATE placement")
     meta = dict(size=size, s=s, H_mm=H, mass_case=mass_case, link_mm=L, mass_budget=budget, hip_width_mm=hip_w, shoulder_width_mm=sh_w,
                 torso_height_mm=torso_h, ankle_height_mm=ankle_h, foot_length_mm=foot_l, foot_width_mm=foot_w,
-                stance=stance, harness_g_range=harness, hip_block_cm3=hipv, shoulder_block_cm3=shv,
+                stance=stance, toe_drive=meta_toe, harness_g_range=harness, hip_block_cm3=hipv, shoulder_block_cm3=shv,
                 lump_lines_g=lump, distributed_lines_g=distributed, skin_g=skin_g)
     return bodies, meta
 
@@ -538,7 +575,7 @@ def main():
     ap.add_argument("--kv-ratio", type=float, default=0.015, help="kv = kp x this (s): ESTIMATE damping; it is implicit joint damping outside the torque clip, so a large value caps joint speed at about stall/kv (0.12 capped every joint near 0.8 rad/s and made walking fail)")
     ap.add_argument("--armature", type=float, default=0.0)
     ap.add_argument("--no-knee-assist", action="store_true")
-    ap.add_argument("--stance", default="config", choices=["config", "trim"], help="config.h stance or the option-I trim (GAIT_GAP_PROPOSAL s9.5)")
+    ap.add_argument("--stance", default="trim", choices=["config", "trim"], help="config.h stance or the option-I trim (GAIT_GAP_PROPOSAL s9.5)")
     ap.add_argument("--tag", default="", help="suffix for the output file names (studies)")
     ap.add_argument("--knee-servo", default=KNEE_SERVO, choices=["XH540-W150-T", "XM540-W270-T"])
     a = ap.parse_args()
@@ -553,7 +590,7 @@ def main():
     est("armature", f"joint armature (rotor inertia) {a.armature}: TBD, ROBOTIS publishes moment-of-inertia PDFs, not read")
     est("friction", "foot-floor friction coefficient 1.0 (MuJoCo default): ESTIMATE; sole material not selected")
     est("joint_limits", "joint ranges are the AAOS human normal ROM the repo cites (goniometer.io); the robot's real mechanical stops are not in the repo: TBD")
-    est("fingers_toes", "fingers lumped into the hand body (no finger joints); the 5 toes of each foot are one rigid toe body on one lumped MTP joint (range = the smaller of the big- and lesser-toe CAD ranges, 40 ext / 40 flex); finger and toe servo mass sits in the torso pack and shanks as in the repo")
+    est("fingers_toes", "fingers lumped into the hand body (no finger joints); 10 toes modelled (5 per foot, own MTP joint each, CAD ROM and widths / lengths from cad/toe_joint.scad and cad/forefoot.scad), driven by one STS3032 each through a tendon (TOE1 in servos.py: joint torque and speed through the 5 mm spool / 2.7 mm channel ratio, sheath friction ignored = optimistic); toe PIP / DIP not modelled (not used in V1 per the CAD); finger and toe servo mass sits in the torso pack and shanks as in the repo")
     if KNEE_ASSIST_ON:
         est("knee_spring", "knee spring assist modelled per docs/GAIT_GAP_PROPOSAL.md section 9.4 (XH540 re-size): r (F0 + k r theta) with k = 0.2 N/mm ASSUMED (spring part TBD); 0.346 N.m at a straight knee, 0.371 N.m at 68 deg (M)")
     else:

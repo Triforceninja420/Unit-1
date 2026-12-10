@@ -84,7 +84,7 @@ def stand_pose(mujoco, m, meta):
 
 
 def foot_geoms(mujoco, m):
-    return [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, f"{s}_{p}_col0") for s in ("L", "R") for p in ("foot", "toes")]
+    return [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, f"{s}_{p}_col0") for s in ("L", "R") for p in ["foot"] + [f"toe{i}" for i in range(1, 6)]]
 
 
 def support_polygon(mujoco, m, d):

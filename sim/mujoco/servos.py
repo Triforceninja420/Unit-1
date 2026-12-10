@@ -59,6 +59,7 @@ SERVOS = {
 }
 
 
+# Per-toe actuator: one STS3032 per toe through its tendon (TOE1). TOE5 below is the old lumped 5-toe joint (kept for reference).
 # Lumped toe actuator (one MTP joint per foot = 5 STS3032 toes in parallel, tendon-driven from the shin).
 # docs/SCALE.md tendon check: 5 mm radius spool, toe channel offset 2.7 mm. Joint torque per toe =
 # servo torque x 2.7 / 5; joint speed = servo speed x 5 / 2.7. Sheath friction ignored (optimistic).
@@ -70,5 +71,11 @@ SERVOS["TOE5"] = dict(name="TOE5 (5 x STS3032 via tendons)", mass_g=0.0, dims_mm
                       stall_nm=5 * _STS["stall_nm"] * _R, noload_rpm=_STS["noload_rpm"] / _R, rail_v=6.0,
                       cont_nm=5 * _STS["cont_nm"] * _R,
                       basis="5 x STS3032 (4.5 kg.cm stall, 111 rpm at 6 V) through a 5 mm spool and 2.7 mm toe channel offset "
+                            "(docs/SCALE.md); friction ignored; spool radius after the switch TBD",
+                      url=_STS["url"])
+SERVOS["TOE1"] = dict(name="TOE1 (1 x STS3032 via tendon)", mass_g=0.0, dims_mm=(0, 0, 0),
+                      stall_nm=_STS["stall_nm"] * _R, noload_rpm=_STS["noload_rpm"] / _R, rail_v=6.0,
+                      cont_nm=_STS["cont_nm"] * _R,
+                      basis="1 x STS3032 (4.5 kg.cm stall, 111 rpm at 6 V) through a 5 mm spool and 2.7 mm toe channel offset "
                             "(docs/SCALE.md); friction ignored; spool radius after the switch TBD",
                       url=_STS["url"])
