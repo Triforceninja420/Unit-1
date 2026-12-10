@@ -116,7 +116,8 @@ LADDER_4S = {"HD-S": (12.16, 14.34), "HD-M": (13.60, 16.06)}   # docs/overview/S
 # (used only while HD-S and HD-M are outside bom/mass_budget.py SIZES)
 SCALE = {"S": 1.00, "HD-S": 1.075, "M": 1.15, "HD-M": 1.225, "L": 1.30, "HD": 1.30}
 CELL_USD = 9.99                # Molicel P50B, 18650batterystore (as sourced at 11:21 PM PT; not re-fetched)
-CAP_KG = 27.2
+import mass_budget as _MB   # noqa: E402
+CAP_KG = _MB.CAP_KG          # the cap lives in bom/mass_budget.py (40.82 kg, 90 lb, Craig 2026-12-10 3:02 PM PT)
 
 
 def hds():
@@ -366,7 +367,7 @@ def render():
         c = P.core6_with("S", **kw)
         w(f"| {nm} | {c['h']:.1f} vs {c['th']:.1f} mm | **{c['th'] - c['h']:+.1f} mm** |")
     w("")
-    w("**Mass against the 27.2 kg cap (power-system changes only; the AK45-10 knee mass is added by the knee job)**")
+    w(f"**Mass against the {CAP_KG} kg cap (power-system changes only; the AK45-10 knee mass is added by the knee job)**")
     w("")
     w("| Size | Before 6S (kg) | With the 6S packs, knee feeds and fuses (kg) | Headroom at the high end |")
     w("| :--- | :--- | :--- | :--- |")

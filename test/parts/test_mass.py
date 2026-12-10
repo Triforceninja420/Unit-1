@@ -1,5 +1,5 @@
-"""Post-switch mass budget (bom/mass_budget.py): the generated block in SYSTEMS_SPEC section 12 is current, the 27.2 kg
-(60 lb) limit is checked per size against the numbers the documents quote, and the two 2026-12-09 reconciliation findings hold."""
+"""Post-switch mass budget (bom/mass_budget.py): the generated block in SYSTEMS_SPEC section 12 is current, the 40.82 kg
+(90 lb) limit is checked per size against the numbers the documents quote, and the two 2026-12-09 reconciliation findings hold."""
 import os
 import subprocess
 import sys
@@ -41,12 +41,13 @@ def test_documents_quote_the_final_masses_and_the_cap_status():
     for n in M.SIZES:
         lo, hi = M.final(n)
         assert "| %s | %.2f | %.2f |" % (n, lo, hi) in spec
-    assert M.CAP_KG == 27.2                                   # 60 lb, Craig, 2026-12-09 10:22 PM PT (was 15 kg)
+    assert M.CAP_KG == 40.82                                  # 90 lb, Craig, 2026-12-10 3:02 PM PT (was 27.2 kg from 2026-12-09 10:22 PM PT, 15 kg before)
     for n in M.SIZES:
         assert M.final(n)[1] < M.CAP_KG, n                    # every size is under the limit at the high end
     hd = "%.2f–%.2f" % M.final("HD")                         # 6S power system with the rear electronics pod (Craig 11:56 PM PT)
     assert hd in read("docs/overview/SPEC_SHEET.md") and hd in read("README.md"), hd
     assert "27.2 kg" in read("docs/DECISIONS.md") and "10:22 PM PT" in read("docs/DECISIONS.md")
+    assert "Mass cap raised to 40.82 kg (90 lb)" in read("docs/DECISIONS.md") and "3:02 PM PT" in read("docs/DECISIONS.md")
     assert "%.2f–%.2f" % M.final("L") in read("docs/overview/SPEC_SHEET.md")   # L carries the Nexus pack (6S2P on 6S)
     ladder = read("docs/overview/SIZE_LADDER_PROPOSAL.md")
     for n in M.SIZES:
@@ -84,7 +85,7 @@ def test_harness_copper_per_size_and_totals():
         assert abs((hi - one_hi) * 1000 - 0.5 * M.CU_S_G * M.CU_INSUL_HIGH * s) < 0.01
         # the budget's copper line is well above the legacy generic line
         assert M.CU_S_G * s > 2 * legacy[0] * s * 0.99
-        assert hi < M.CAP_KG and M.CAP_KG - hi > 9.5, n                     # 60 lb cap, at least 10 kg of headroom at every size; grown pod lowers HD headroom to 9.91 kg
+        assert hi < M.CAP_KG and M.CAP_KG - hi > 9.5, n                     # 90 lb cap (was 60 lb), at least 10 kg of headroom at every size; grown pod lowers HD headroom to 9.91 kg
 
 
 def test_budget_overrides_the_generic_harness_line():
