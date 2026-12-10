@@ -59,6 +59,8 @@ EATON = ("Eaton Bussmann 15600-06-20 fuse panel (no cover)", (85.6, 62.7, 21.1),
 
 
 def pack(name):
+    if name == "HD-S":                       # the 6S1P build of 6 x P50B (Craig 11:43 PM PT); its 450 g would otherwise map to the Rapid
+        return HDS_PACK
     return RAPID if MB.BATTERY_4S[name][0] < 700 else NEXUS     # the 4S layout (this block is the 4S record; 6S layer below)
 
 
@@ -122,7 +124,7 @@ def com_shift(name, h_bay, extra_g=0.0):
     return dict(m=(m_lo, m_hi), dz=dz, drop=(m_lo * dz / (tot_lo * 1000), m_hi * dz / (tot_hi * 1000)))
 
 
-CORE = ("Turnigy", "Nexus", "Enepaq", "TDK", "OVP", "MEGA", "Bus bars", "Logic")   # parts that fit a pelvis bay at S and M (below)
+CORE = ("Turnigy", "Nexus", "6S1P build", "Enepaq", "TDK", "OVP", "MEGA", "Bus bars", "Logic")   # parts that fit a pelvis bay at S and M (below)
 
 
 # HD-S pack (Craig's pick, 2026-12-09 11:21 PM PT; docs/SIZE_LADDER_PROPOSAL.md section 11): 8 Molicel P50B cells (Ø21.55 x 70.15 mm) as 4S2P,

@@ -313,8 +313,8 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | 1. copper scaled by s (the publication subtracted an unscaled 818 g) | 8.54 to 10.20 | 9.40 to 11.27 | 10.67 to 12.62 | 11.70 to 13.86 |
 | 2. + hip blocks at 140.58 cm3 (+48.03 g) | 8.59 to 10.25 | 9.45 to 11.31 | 10.72 to 12.66 | 11.75 to 13.91 |
 | 3. bottom-up electrical hardware replaces the 300-600 g guess | 10.56 to 12.25 | 11.42 to 13.31 | 12.69 to 14.66 | 13.72 to 15.91 |
-| 4. selected pack (S, M Rapid 490 g; L, HD Nexus 900 g) | 10.72 to 12.26 | 11.58 to 13.32 | 12.96 to 14.94 | 13.99 to 16.19 |
-| 5. Orin dev kit 175 g instead of the 28 g module (M, L, HD) | 10.72 to 12.26 | 11.73 to 13.47 | 13.11 to 15.09 | 14.14 to 16.33 |
+| 4. selected pack (S, M Rapid 490 g; L, HD, HD-M Nexus 900 g; HD-S 6S1P 450 g, estimate) | 10.72 to 12.26 | 11.58 to 13.32 | 12.96 to 14.94 | 13.99 to 16.19 |
+| 5. Orin dev kit 175 g instead of the 28 g module (all but S) | 10.72 to 12.26 | 11.73 to 13.47 | 13.11 to 15.09 | 14.14 to 16.33 |
 | 6. + thumb opposition, 2 x STS3032 at 20 g (+40 g) | 10.76 to 12.30 | 11.77 to 13.51 | 13.15 to 15.13 | 14.18 to 16.37 |
 | 7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g  | 10.61 to 12.23 | 11.61 to 13.43 | 12.99 to 15.05 | 14.03 to 16.30 |
 | 8. Rear electronics pod (Craig 11:56 PM PT, needs-OK 1a): two EV100 contactors 260 g + mini-blade PCB 231 g replace the five Blue Sea 5028 blocks 950 g; backup bank (375 cm3 envelope) 420 g, pod shell 150-300 g and stop electronics 100-300 g added, all estimates = final | 10.82 to 12.79 | 11.82 to 14.00 | 13.21 to 15.61 | 14.24 to 16.86 |
