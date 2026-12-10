@@ -1,0 +1,3892 @@
+{
+ "note": "Part 1 upper body, analytic + MuJoCo statics; ESTIMATES (no hardware)",
+ "human_mass_kg": 84.09602539800001,
+ "sources": {
+  "rom": "https://goniometer.io/range-of-motion",
+  "rom2": "https://cdn-links.lww.com/permalink/prsgo/b/prsgo_8_6_2020_04_17_hendriks_gox-d-20-00155r2_sdc1.pdf",
+  "visual_field": "https://www.ncbi.nlm.nih.gov/books/NBK220/",
+  "grip": "https://websites.umich.edu/~tja/strength/gripStrn.html",
+  "elbow": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5960876/",
+  "shoulder": "https://isokinetics.net/shoulder-flexion-extension/",
+  "mass": "https://www.cdc.gov/nchs/fastats/body-measurements.htm",
+  "segments": "Drillis & Contini 1966 segment fractions as in Winter (2009) Biomechanics and Motor Control of Human Movement, Fig. 4.1"
+ },
+ "sizes": {
+  "S": {
+   "statics": {
+    "s": 1.0,
+    "H_mm": 449,
+    "mass_kg": 12.800175547999999,
+    "shoulder_h_m": 0.361582,
+    "palm_m": 0.036,
+    "upper_arm_m": 0.10999999999999999,
+    "forearm_m": 0.14625,
+    "shoulder": {
+     "self_nm": 0.8733927603892502,
+     "lever_m": 0.29224999999999995,
+     "flex_sign": -1,
+     "payload_stall_kg": 1.6912717027571673,
+     "payload_cont_kg": 0.09454282664210921,
+     "frac_stall_self": 0.1526317445340437
+    },
+    "elbow": {
+     "self_nm": 0.38952501101325,
+     "lever_m": 0.18225,
+     "payload_stall_kg": 0.6871699402428025,
+     "payload_cont_kg": 0.001533100926799878,
+     "frac_stall_self": 0.2407302842973437
+    },
+    "wrist": {
+     "self_nm": 0.04114975733549999,
+     "lever_m": 0.036000000000000004,
+     "payload_stall_kg": 1.1330544021534148,
+     "payload_cont_kg": 0.3000056423844716,
+     "frac_stall_self": 0.09324683270025949
+    },
+    "neck": {
+     "self_nm_at_45": 0.03437856174943861
+    },
+    "stall": {
+     "R_shoulder_pitch": 5.722222222222222,
+     "R_elbow": 1.61809725,
+     "R_wrist_flex": 0.44129925000000003,
+     "neck_tilt": 1.61809725,
+     "head_yaw": 0.44129925000000003
+    },
+    "range_deg": {
+     "R_hip_yaw": [
+      -44.99999063801583,
+      44.99999063801583
+     ],
+     "R_hip_roll": [
+      -44.99999063801583,
+      30.000012857270395
+     ],
+     "R_hip_pitch": [
+      -103.00004987287296,
+      30.000012857270395
+     ],
+     "R_knee": [
+      0.0,
+      134.99974273092943
+     ],
+     "R_ankle_pitch": [
+      -20.000008571513593,
+      50.00002142878399
+     ],
+     "R_ankle_roll": [
+      -14.99997778074544,
+      34.999986352259036
+     ],
+     "R_toe1": [
+      -69.99997270451807,
+      44.99999063801583
+     ],
+     "R_toe2": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe3": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe4": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe5": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_shoulder_pitch": [
+      -179.9998479605043,
+      60.0001403060998
+     ],
+     "R_shoulder_roll": [
+      -179.9998479605043,
+      40.000017143027186
+     ],
+     "R_shoulder_yaw": [
+      -90.00021045914971,
+      69.99997270451807
+     ],
+     "R_elbow": [
+      -149.9997778074544,
+      0.0
+     ],
+     "R_forearm_roll": [
+      -79.99980510293632,
+      79.99980510293632
+     ],
+     "R_wrist_flex": [
+      -79.99980510293632,
+      69.99997270451807
+     ],
+     "R_wrist_dev": [
+      -20.000008571513593,
+      30.000012857270395
+     ],
+     "neck_tilt": [
+      -44.99999063801583,
+      44.99999063801583
+     ],
+     "head_yaw": [
+      -60.0001403060998,
+      60.0001403060998
+     ]
+    }
+   },
+   "bars": {
+    "k": 0.25804597701149423,
+    "mass_ratio": 0.15220904302457575,
+    "grip_bar_n": 65.47165898977723,
+    "grip_bar_geometric_n": 28.642246343797517,
+    "tip_pinch_bar_n": 10.054334395017493,
+    "elbow_bar_nm": 2.537289756635074,
+    "shoulder_bar_nm": 1.3550541269955116,
+    "cam_fov_hv_deg": [
+     51.52306311006632,
+     39.79475113482515
+    ],
+    "hand_eta_lo": {
+     "cap": {
+      "tendon_n": 14.4157755,
+      "grip_lo_n": 4.441126181632628,
+      "grip_hi_n": 79.09789688197003,
+      "tip_pinch_lo_n": 1.110281545408157,
+      "tip_pinch_hi_n": 3.915676892719854,
+      "hook_payload_kg": 1.4728692899221467
+     },
+     "stall": {
+      "tendon_n": 43.2473265,
+      "grip_lo_n": 13.323378544897881,
+      "grip_hi_n": 237.29369064591006,
+      "tip_pinch_lo_n": 3.3308446362244704,
+      "tip_pinch_hi_n": 11.747030678159561,
+      "hook_payload_kg": 4.41860786976644
+     }
+    },
+    "hand_eta_hi": {
+     "cap": {
+      "tendon_n": 20.593964999999997,
+      "grip_lo_n": 6.3444659737608955,
+      "grip_hi_n": 112.99699554567144,
+      "tip_pinch_lo_n": 1.5861164934402239,
+      "tip_pinch_hi_n": 5.593824132456932,
+      "hook_payload_kg": 2.1040989856030663
+     },
+     "stall": {
+      "tendon_n": 61.781895,
+      "grip_lo_n": 19.03339792128269,
+      "grip_hi_n": 338.9909866370144,
+      "tip_pinch_lo_n": 4.758349480320672,
+      "tip_pinch_hi_n": 16.781472397370802,
+      "hook_payload_kg": 6.3122969568092
+     }
+    }
+   },
+   "rows": [
+    {
+     "area": "ROM",
+     "movement": "shoulder pitch flexion",
+     "robot": 180.0,
+     "human": 180,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder pitch extension",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder roll abduction",
+     "robot": 180.0,
+     "human": 180,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder roll adduction",
+     "robot": 40.0,
+     "human": 40,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder yaw external rotation",
+     "robot": 90.0,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder yaw internal rotation",
+     "robot": 70.0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "elbow flexion",
+     "robot": 150.0,
+     "human": 150,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "elbow extension (hyperextension)",
+     "robot": 0.0,
+     "human": 0,
+     "unit": "deg",
+     "ratio": null,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "forearm roll pronation",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "forearm roll supination",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist flex flexion",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist flex extension",
+     "robot": 70.0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist dev radial",
+     "robot": 20.0,
+     "human": 20,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist dev ulnar",
+     "robot": 30.0,
+     "human": 30,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck tilt flexion",
+     "robot": 45.0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck tilt extension",
+     "robot": 45.0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "head yaw left",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "head yaw right",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck side bend",
+     "robot": 0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 0.0,
+     "verdict": "MISSING DOF",
+     "limiter": "no joint (parked later phase)"
+    },
+    {
+     "area": "Look",
+     "movement": "camera FOV horizontal (eyes still)",
+     "robot": 51.52306311006632,
+     "human": 200,
+     "unit": "deg",
+     "ratio": 0.25761531555033157,
+     "verdict": "BELOW",
+     "limiter": "fixed 62.2 deg diag lens (stand-in camera)"
+    },
+    {
+     "area": "Look",
+     "movement": "camera FOV vertical",
+     "robot": 39.79475113482515,
+     "human": 135,
+     "unit": "deg",
+     "ratio": 0.29477593433203814,
+     "verdict": "BELOW",
+     "limiter": "lens"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard horizontal (head yaw + FOV)",
+     "robot": 171.52306311006632,
+     "human": 320,
+     "unit": "deg",
+     "ratio": 0.5360095722189573,
+     "verdict": "FAIL",
+     "limiter": "head yaw +-60 (hard stop 65) + 51.5 lens; eyes do not carry the camera"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard vertical (neck tilt + FOV)",
+     "robot": 129.79475113482516,
+     "human": 225,
+     "unit": "deg",
+     "ratio": 0.5768655605992229,
+     "verdict": "FAIL",
+     "limiter": "neck tilt +-45 + 39.8 lens"
+    },
+    {
+     "area": "Hand",
+     "movement": "power grip per hand (firmware cap)",
+     "robot": "4.4-113.0",
+     "human": 65.47165898977723,
+     "unit": "N",
+     "ratio": 1.7258917413917194,
+     "verdict": "UNDETERMINED",
+     "limiter": "STS3032 1.5 kg.cm cap, 5 mm spool, sheath eta 0.49-0.70; wrap geometry not simulated"
+    },
+    {
+     "area": "Hand",
+     "movement": "power grip per hand (servo stall)",
+     "robot": "13.3-339.0",
+     "human": 65.47165898977723,
+     "unit": "N",
+     "ratio": 5.177675224175159,
+     "verdict": "info",
+     "limiter": "hardware ceiling, not a firmware setting"
+    },
+    {
+     "area": "Hand",
+     "movement": "tip pinch (firmware cap)",
+     "robot": "1.11-5.59",
+     "human": 10.054334395017493,
+     "unit": "N",
+     "ratio": 0.5563594677365213,
+     "verdict": "KNOWN LIMIT",
+     "limiter": "thumb opposition is a design only (not simulated, B26)"
+    },
+    {
+     "area": "Hand",
+     "movement": "key (lateral) pinch",
+     "robot": 0,
+     "human": 14.929163192601731,
+     "unit": "N",
+     "ratio": 0.0,
+     "verdict": "FAIL",
+     "limiter": "not implemented: no thumb adduction (cad/palm.scad)"
+    },
+    {
+     "area": "Hand",
+     "movement": "hook-grip payload, arm hanging (firmware cap)",
+     "robot": "1.47-2.10",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "PIP / DIP tendon torque; human hook payload TBD (no source)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger mcp flexion",
+     "robot": 90,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger pip flexion",
+     "robot": 100,
+     "human": 100,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger dip flexion",
+     "robot": 90,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb mcp flexion",
+     "robot": 50,
+     "human": 50,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb ip flexion",
+     "robot": 80,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb CMC abduction / opposition",
+     "robot": 0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 0.0,
+     "verdict": "FAIL",
+     "limiter": "one CMC flexion axis 0-15; opposition axis designed, not in CAD sim"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger spread (MCP abduction)",
+     "robot": 0,
+     "human": null,
+     "unit": "deg",
+     "ratio": null,
+     "verdict": "MISSING DOF",
+     "limiter": "every finger joint flexes only"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger peak flexion speed",
+     "robot": "424-511",
+     "human": "1110-1394",
+     "unit": "deg/s",
+     "ratio": 0.4603603603603604,
+     "verdict": "KNOWN LIMIT",
+     "limiter": "50 % STS3032 speed register (HANDS.md); 849-1023 at full no-load"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion, forearm horizontal: own-arm load",
+     "robot": 0.2407302842973437,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.390 N.m of 1.62 stall / 0.39 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion, forearm horizontal: payload at the grip (stall / continuous)",
+     "robot": "0.69 / 0.00",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 182 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion, arm straight forward: own-arm load",
+     "robot": 0.1526317445340437,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.873 N.m of 5.72 stall / 1.14 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion, arm straight forward: payload at the grip (stall / continuous)",
+     "robot": "1.69 / 0.09",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 292 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "wrist flexion, palm horizontal: own-arm load",
+     "robot": 0.09324683270025949,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.041 N.m of 0.44 stall / 0.15 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "wrist flexion, palm horizontal: payload at the grip (stall / continuous)",
+     "robot": "1.13 / 0.30",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 36 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion torque",
+     "robot": 1.61809725,
+     "human": 2.537289756635074,
+     "unit": "N.m",
+     "ratio": 0.6377266316425376,
+     "verdict": "FAIL",
+     "limiter": "STS3215 16.5 kg.cm stall at 6 V (spec PDF)"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion torque (vs women 20-26 y)",
+     "robot": 5.722222222222222,
+     "human": 1.3550541269955116,
+     "unit": "N.m",
+     "ratio": 4.2228735429999364,
+     "verdict": "PASS",
+     "limiter": "MX-64AT 5.72 N.m at 11.5 V; men's value TBD"
+    },
+    {
+     "area": "Arm",
+     "movement": "arm-only forward reach (shoulder to grip)",
+     "robot": 0.29224999999999995,
+     "human": 0.173314,
+     "unit": "m",
+     "ratio": 1.6862457735670515,
+     "verdict": "PASS",
+     "limiter": "upper arm + forearm + palm"
+    },
+    {
+     "area": "Arm",
+     "movement": "overhead grip height (arm vertical)",
+     "robot": 0.653832,
+     "human": 0.540596,
+     "unit": "m",
+     "ratio": 1.209465108879829,
+     "verdict": "PASS",
+     "limiter": "shoulder height + arm; shoulder flexion 180 reaches vertical"
+    },
+    {
+     "area": "Neck",
+     "movement": "neck tilt: head load at 45 deg flexion",
+     "robot": 0.021246288966524484,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.034 N.m of 1.62 (STS3215)"
+    }
+   ]
+  },
+  "HD-S": {
+   "statics": {
+    "s": 1.075,
+    "H_mm": 483,
+    "mass_kg": 14.306372532000001,
+    "shoulder_h_m": 0.390894,
+    "palm_m": 0.0387,
+    "upper_arm_m": 0.11825000000000002,
+    "forearm_m": 0.15475,
+    "shoulder": {
+     "self_nm": 1.3246209025614,
+     "lever_m": 0.31170000000000003,
+     "flex_sign": -1,
+     "payload_stall_kg": 1.438169402039724,
+     "payload_cont_kg": 0.0,
+     "frac_stall_self": 0.23148714802043882
+    },
+    "elbow": {
+     "self_nm": 0.571464326583,
+     "lever_m": 0.19345,
+     "payload_stall_kg": 0.5515141387141419,
+     "payload_cont_kg": 0.0,
+     "frac_stall_self": 0.3531705690637568
+    },
+    "wrist": {
+     "self_nm": 0.05868405524654998,
+     "lever_m": 0.03870000000000001,
+     "payload_stall_kg": 1.0078183016155795,
+     "payload_cont_kg": 0.23288922276074875,
+     "frac_stall_self": 0.1329801835071099
+    },
+    "neck": {
+     "self_nm_at_45": 0.04160723225620823
+    },
+    "stall": {
+     "R_shoulder_pitch": 5.722222222222222,
+     "R_elbow": 1.61809725,
+     "R_wrist_flex": 0.44129925000000003,
+     "neck_tilt": 1.61809725,
+     "head_yaw": 0.44129925000000003
+    },
+    "range_deg": {
+     "R_hip_yaw": [
+      -44.99999063801583,
+      44.99999063801583
+     ],
+     "R_hip_roll": [
+      -44.99999063801583,
+      30.000012857270395
+     ],
+     "R_hip_pitch": [
+      -96.00022448975969,
+      30.000012857270395
+     ],
+     "R_knee": [
+      0.0,
+      134.99974273092943
+     ],
+     "R_ankle_pitch": [
+      -20.000008571513593,
+      50.00002142878399
+     ],
+     "R_ankle_roll": [
+      -14.99997778074544,
+      34.999986352259036
+     ],
+     "R_toe1": [
+      -69.99997270451807,
+      44.99999063801583
+     ],
+     "R_toe2": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe3": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe4": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe5": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_shoulder_pitch": [
+      -179.9998479605043,
+      60.0001403060998
+     ],
+     "R_shoulder_roll": [
+      -179.9998479605043,
+      40.000017143027186
+     ],
+     "R_shoulder_yaw": [
+      -90.00021045914971,
+      69.99997270451807
+     ],
+     "R_elbow": [
+      -149.9997778074544,
+      0.0
+     ],
+     "R_forearm_roll": [
+      -79.99980510293632,
+      79.99980510293632
+     ],
+     "R_wrist_flex": [
+      -79.99980510293632,
+      69.99997270451807
+     ],
+     "R_wrist_dev": [
+      -20.000008571513593,
+      30.000012857270395
+     ],
+     "neck_tilt": [
+      -44.99999063801583,
+      44.99999063801583
+     ],
+     "head_yaw": [
+      -60.0001403060998,
+      60.0001403060998
+     ]
+    }
+   },
+   "bars": {
+    "k": 0.2775862068965517,
+    "mass_ratio": 0.17011948500886273,
+    "grip_bar_n": 73.17571077704254,
+    "grip_bar_geometric_n": 33.14428503478742,
+    "tip_pinch_bar_n": 11.237428180342103,
+    "elbow_bar_nm": 3.050594337557203,
+    "shoulder_bar_nm": 1.6291873784167723,
+    "cam_fov_hv_deg": [
+     51.52306311006632,
+     39.79475113482515
+    ],
+    "hand_eta_lo": {
+     "cap": {
+      "tendon_n": 14.4157755,
+      "grip_lo_n": 4.441126181632628,
+      "grip_hi_n": 79.09789688197003,
+      "tip_pinch_lo_n": 1.110281545408157,
+      "tip_pinch_hi_n": 3.915676892719854,
+      "hook_payload_kg": 1.4728692899221467
+     },
+     "stall": {
+      "tendon_n": 43.2473265,
+      "grip_lo_n": 13.323378544897881,
+      "grip_hi_n": 237.29369064591006,
+      "tip_pinch_lo_n": 3.3308446362244704,
+      "tip_pinch_hi_n": 11.747030678159561,
+      "hook_payload_kg": 4.41860786976644
+     }
+    },
+    "hand_eta_hi": {
+     "cap": {
+      "tendon_n": 20.593964999999997,
+      "grip_lo_n": 6.3444659737608955,
+      "grip_hi_n": 112.99699554567144,
+      "tip_pinch_lo_n": 1.5861164934402239,
+      "tip_pinch_hi_n": 5.593824132456932,
+      "hook_payload_kg": 2.1040989856030663
+     },
+     "stall": {
+      "tendon_n": 61.781895,
+      "grip_lo_n": 19.03339792128269,
+      "grip_hi_n": 338.9909866370144,
+      "tip_pinch_lo_n": 4.758349480320672,
+      "tip_pinch_hi_n": 16.781472397370802,
+      "hook_payload_kg": 6.3122969568092
+     }
+    }
+   },
+   "rows": [
+    {
+     "area": "ROM",
+     "movement": "shoulder pitch flexion",
+     "robot": 180.0,
+     "human": 180,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder pitch extension",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder roll abduction",
+     "robot": 180.0,
+     "human": 180,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder roll adduction",
+     "robot": 40.0,
+     "human": 40,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder yaw external rotation",
+     "robot": 90.0,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder yaw internal rotation",
+     "robot": 70.0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "elbow flexion",
+     "robot": 150.0,
+     "human": 150,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "elbow extension (hyperextension)",
+     "robot": 0.0,
+     "human": 0,
+     "unit": "deg",
+     "ratio": null,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "forearm roll pronation",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "forearm roll supination",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist flex flexion",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist flex extension",
+     "robot": 70.0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist dev radial",
+     "robot": 20.0,
+     "human": 20,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist dev ulnar",
+     "robot": 30.0,
+     "human": 30,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck tilt flexion",
+     "robot": 45.0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck tilt extension",
+     "robot": 45.0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "head yaw left",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "head yaw right",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck side bend",
+     "robot": 0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 0.0,
+     "verdict": "MISSING DOF",
+     "limiter": "no joint (parked later phase)"
+    },
+    {
+     "area": "Look",
+     "movement": "camera FOV horizontal (eyes still)",
+     "robot": 51.52306311006632,
+     "human": 200,
+     "unit": "deg",
+     "ratio": 0.25761531555033157,
+     "verdict": "BELOW",
+     "limiter": "fixed 62.2 deg diag lens (stand-in camera)"
+    },
+    {
+     "area": "Look",
+     "movement": "camera FOV vertical",
+     "robot": 39.79475113482515,
+     "human": 135,
+     "unit": "deg",
+     "ratio": 0.29477593433203814,
+     "verdict": "BELOW",
+     "limiter": "lens"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard horizontal (head yaw + FOV)",
+     "robot": 171.52306311006632,
+     "human": 320,
+     "unit": "deg",
+     "ratio": 0.5360095722189573,
+     "verdict": "FAIL",
+     "limiter": "head yaw +-60 (hard stop 65) + 51.5 lens; eyes do not carry the camera"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard vertical (neck tilt + FOV)",
+     "robot": 129.79475113482516,
+     "human": 225,
+     "unit": "deg",
+     "ratio": 0.5768655605992229,
+     "verdict": "FAIL",
+     "limiter": "neck tilt +-45 + 39.8 lens"
+    },
+    {
+     "area": "Hand",
+     "movement": "power grip per hand (firmware cap)",
+     "robot": "4.4-113.0",
+     "human": 73.17571077704254,
+     "unit": "N",
+     "ratio": 1.5441871947094508,
+     "verdict": "UNDETERMINED",
+     "limiter": "STS3032 1.5 kg.cm cap, 5 mm spool, sheath eta 0.49-0.70; wrap geometry not simulated"
+    },
+    {
+     "area": "Hand",
+     "movement": "power grip per hand (servo stall)",
+     "robot": "13.3-339.0",
+     "human": 73.17571077704254,
+     "unit": "N",
+     "ratio": 4.632561584128353,
+     "verdict": "info",
+     "limiter": "hardware ceiling, not a firmware setting"
+    },
+    {
+     "area": "Hand",
+     "movement": "tip pinch (firmware cap)",
+     "robot": "1.11-5.59",
+     "human": 11.237428180342103,
+     "unit": "N",
+     "ratio": 0.4977850841567415,
+     "verdict": "KNOWN LIMIT",
+     "limiter": "thumb opposition is a design only (not simulated, B26)"
+    },
+    {
+     "area": "Hand",
+     "movement": "key (lateral) pinch",
+     "robot": 0,
+     "human": 16.68587820717464,
+     "unit": "N",
+     "ratio": 0.0,
+     "verdict": "FAIL",
+     "limiter": "not implemented: no thumb adduction (cad/palm.scad)"
+    },
+    {
+     "area": "Hand",
+     "movement": "hook-grip payload, arm hanging (firmware cap)",
+     "robot": "1.47-2.10",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "PIP / DIP tendon torque; human hook payload TBD (no source)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger mcp flexion",
+     "robot": 90,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger pip flexion",
+     "robot": 100,
+     "human": 100,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger dip flexion",
+     "robot": 90,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb mcp flexion",
+     "robot": 50,
+     "human": 50,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb ip flexion",
+     "robot": 80,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb CMC abduction / opposition",
+     "robot": 0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 0.0,
+     "verdict": "FAIL",
+     "limiter": "one CMC flexion axis 0-15; opposition axis designed, not in CAD sim"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger spread (MCP abduction)",
+     "robot": 0,
+     "human": null,
+     "unit": "deg",
+     "ratio": null,
+     "verdict": "MISSING DOF",
+     "limiter": "every finger joint flexes only"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger peak flexion speed",
+     "robot": "424-511",
+     "human": "1110-1394",
+     "unit": "deg/s",
+     "ratio": 0.4603603603603604,
+     "verdict": "KNOWN LIMIT",
+     "limiter": "50 % STS3032 speed register (HANDS.md); 849-1023 at full no-load"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion, forearm horizontal: own-arm load",
+     "robot": 0.3531705690637568,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.571 N.m of 1.62 stall / 0.39 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion, forearm horizontal: payload at the grip (stall / continuous)",
+     "robot": "0.55 / 0.00",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 193 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion, arm straight forward: own-arm load",
+     "robot": 0.23148714802043882,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "1.325 N.m of 5.72 stall / 1.14 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion, arm straight forward: payload at the grip (stall / continuous)",
+     "robot": "1.44 / 0.00",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 312 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "wrist flexion, palm horizontal: own-arm load",
+     "robot": 0.1329801835071099,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.059 N.m of 0.44 stall / 0.15 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "wrist flexion, palm horizontal: payload at the grip (stall / continuous)",
+     "robot": "1.01 / 0.23",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 39 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion torque",
+     "robot": 1.61809725,
+     "human": 3.050594337557203,
+     "unit": "N.m",
+     "ratio": 0.5304203282878015,
+     "verdict": "FAIL",
+     "limiter": "STS3215 16.5 kg.cm stall at 6 V (spec PDF)"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion torque (vs women 20-26 y)",
+     "robot": 5.722222222222222,
+     "human": 1.6291873784167723,
+     "unit": "N.m",
+     "ratio": 3.5123168139094103,
+     "verdict": "PASS",
+     "limiter": "MX-64AT 5.72 N.m at 11.5 V; men's value TBD"
+    },
+    {
+     "area": "Arm",
+     "movement": "arm-only forward reach (shoulder to grip)",
+     "robot": 0.31170000000000003,
+     "human": 0.186438,
+     "unit": "m",
+     "ratio": 1.6718694686705502,
+     "verdict": "PASS",
+     "limiter": "upper arm + forearm + palm"
+    },
+    {
+     "area": "Arm",
+     "movement": "overhead grip height (arm vertical)",
+     "robot": 0.702594,
+     "human": 0.5815319999999999,
+     "unit": "m",
+     "ratio": 1.2081777099110627,
+     "verdict": "PASS",
+     "limiter": "shoulder height + arm; shoulder flexion 180 reaches vertical"
+    },
+    {
+     "area": "Neck",
+     "movement": "neck tilt: head load at 45 deg flexion",
+     "robot": 0.025713678368965914,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.042 N.m of 1.62 (STS3215)"
+    }
+   ]
+  },
+  "M": {
+   "statics": {
+    "s": 1.15,
+    "H_mm": 516,
+    "mass_kg": 13.951935278,
+    "shoulder_h_m": 0.41768800000000006,
+    "palm_m": 0.0414,
+    "upper_arm_m": 0.1265,
+    "forearm_m": 0.15375,
+    "shoulder": {
+     "self_nm": 1.2903268720153502,
+     "lever_m": 0.32165,
+     "flex_sign": -1,
+     "payload_stall_kg": 1.404549125822422,
+     "payload_cont_kg": 0.0,
+     "frac_stall_self": 0.22549401646870199
+    },
+    "elbow": {
+     "self_nm": 0.5594229464355001,
+     "lever_m": 0.19515,
+     "payload_stall_kg": 0.5529995894657994,
+     "payload_cont_kg": 0.0,
+     "frac_stall_self": 0.34572887781343187
+    },
+    "wrist": {
+     "self_nm": 0.07152415720649999,
+     "lever_m": 0.04139999999999999,
+     "payload_stall_kg": 0.9104755888290568,
+     "payload_cont_kg": 0.18608536294301886,
+     "frac_stall_self": 0.16207631716233367
+    },
+    "neck": {
+     "self_nm_at_45": 0.044825180067899775
+    },
+    "stall": {
+     "R_shoulder_pitch": 5.722222222222222,
+     "R_elbow": 1.61809725,
+     "R_wrist_flex": 0.44129925000000003,
+     "neck_tilt": 1.61809725,
+     "head_yaw": 0.44129925000000003
+    },
+    "range_deg": {
+     "R_hip_yaw": [
+      -44.99999063801583,
+      44.99999063801583
+     ],
+     "R_hip_roll": [
+      -44.99999063801583,
+      30.000012857270395
+     ],
+     "R_hip_pitch": [
+      -100.99985421007126,
+      30.000012857270395
+     ],
+     "R_knee": [
+      0.0,
+      134.99974273092943
+     ],
+     "R_ankle_pitch": [
+      -20.000008571513593,
+      50.00002142878399
+     ],
+     "R_ankle_roll": [
+      -14.99997778074544,
+      34.999986352259036
+     ],
+     "R_toe1": [
+      -69.99997270451807,
+      44.99999063801583
+     ],
+     "R_toe2": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe3": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe4": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe5": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_shoulder_pitch": [
+      -179.9998479605043,
+      60.0001403060998
+     ],
+     "R_shoulder_roll": [
+      -179.9998479605043,
+      40.000017143027186
+     ],
+     "R_shoulder_yaw": [
+      -90.00021045914971,
+      69.99997270451807
+     ],
+     "R_elbow": [
+      -149.9997778074544,
+      0.0
+     ],
+     "R_forearm_roll": [
+      -79.99980510293632,
+      79.99980510293632
+     ],
+     "R_wrist_flex": [
+      -79.99980510293632,
+      69.99997270451807
+     ],
+     "R_wrist_dev": [
+      -20.000008571513593,
+      30.000012857270395
+     ],
+     "neck_tilt": [
+      -44.99999063801583,
+      44.99999063801583
+     ],
+     "head_yaw": [
+      -60.0001403060998,
+      60.0001403060998
+     ]
+    }
+   },
+   "bars": {
+    "k": 0.296551724137931,
+    "mass_ratio": 0.16590481193338072,
+    "grip_bar_n": 71.36279852907052,
+    "grip_bar_geometric_n": 37.82803628213229,
+    "tip_pinch_bar_n": 10.959023352189213,
+    "elbow_bar_nm": 3.178278528196861,
+    "shoulder_bar_nm": 1.6973778517460019,
+    "cam_fov_hv_deg": [
+     51.52306311006632,
+     39.79475113482515
+    ],
+    "hand_eta_lo": {
+     "cap": {
+      "tendon_n": 14.4157755,
+      "grip_lo_n": 4.441126181632628,
+      "grip_hi_n": 79.09789688197003,
+      "tip_pinch_lo_n": 1.110281545408157,
+      "tip_pinch_hi_n": 3.915676892719854,
+      "hook_payload_kg": 1.4728692899221467
+     },
+     "stall": {
+      "tendon_n": 43.2473265,
+      "grip_lo_n": 13.323378544897881,
+      "grip_hi_n": 237.29369064591006,
+      "tip_pinch_lo_n": 3.3308446362244704,
+      "tip_pinch_hi_n": 11.747030678159561,
+      "hook_payload_kg": 4.41860786976644
+     }
+    },
+    "hand_eta_hi": {
+     "cap": {
+      "tendon_n": 20.593964999999997,
+      "grip_lo_n": 6.3444659737608955,
+      "grip_hi_n": 112.99699554567144,
+      "tip_pinch_lo_n": 1.5861164934402239,
+      "tip_pinch_hi_n": 5.593824132456932,
+      "hook_payload_kg": 2.1040989856030663
+     },
+     "stall": {
+      "tendon_n": 61.781895,
+      "grip_lo_n": 19.03339792128269,
+      "grip_hi_n": 338.9909866370144,
+      "tip_pinch_lo_n": 4.758349480320672,
+      "tip_pinch_hi_n": 16.781472397370802,
+      "hook_payload_kg": 6.3122969568092
+     }
+    }
+   },
+   "rows": [
+    {
+     "area": "ROM",
+     "movement": "shoulder pitch flexion",
+     "robot": 180.0,
+     "human": 180,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder pitch extension",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder roll abduction",
+     "robot": 180.0,
+     "human": 180,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder roll adduction",
+     "robot": 40.0,
+     "human": 40,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder yaw external rotation",
+     "robot": 90.0,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder yaw internal rotation",
+     "robot": 70.0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "elbow flexion",
+     "robot": 150.0,
+     "human": 150,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "elbow extension (hyperextension)",
+     "robot": 0.0,
+     "human": 0,
+     "unit": "deg",
+     "ratio": null,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "forearm roll pronation",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "forearm roll supination",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist flex flexion",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist flex extension",
+     "robot": 70.0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist dev radial",
+     "robot": 20.0,
+     "human": 20,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist dev ulnar",
+     "robot": 30.0,
+     "human": 30,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck tilt flexion",
+     "robot": 45.0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck tilt extension",
+     "robot": 45.0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "head yaw left",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "head yaw right",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck side bend",
+     "robot": 0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 0.0,
+     "verdict": "MISSING DOF",
+     "limiter": "no joint (parked later phase)"
+    },
+    {
+     "area": "Look",
+     "movement": "camera FOV horizontal (eyes still)",
+     "robot": 51.52306311006632,
+     "human": 200,
+     "unit": "deg",
+     "ratio": 0.25761531555033157,
+     "verdict": "BELOW",
+     "limiter": "fixed 62.2 deg diag lens (stand-in camera)"
+    },
+    {
+     "area": "Look",
+     "movement": "camera FOV vertical",
+     "robot": 39.79475113482515,
+     "human": 135,
+     "unit": "deg",
+     "ratio": 0.29477593433203814,
+     "verdict": "BELOW",
+     "limiter": "lens"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard horizontal (head yaw + FOV)",
+     "robot": 171.52306311006632,
+     "human": 320,
+     "unit": "deg",
+     "ratio": 0.5360095722189573,
+     "verdict": "FAIL",
+     "limiter": "head yaw +-60 (hard stop 65) + 51.5 lens; eyes do not carry the camera"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard vertical (neck tilt + FOV)",
+     "robot": 129.79475113482516,
+     "human": 225,
+     "unit": "deg",
+     "ratio": 0.5768655605992229,
+     "verdict": "FAIL",
+     "limiter": "neck tilt +-45 + 39.8 lens"
+    },
+    {
+     "area": "Hand",
+     "movement": "power grip per hand (firmware cap)",
+     "robot": "4.4-113.0",
+     "human": 71.36279852907052,
+     "unit": "N",
+     "ratio": 1.5834159796807956,
+     "verdict": "UNDETERMINED",
+     "limiter": "STS3032 1.5 kg.cm cap, 5 mm spool, sheath eta 0.49-0.70; wrap geometry not simulated"
+    },
+    {
+     "area": "Hand",
+     "movement": "power grip per hand (servo stall)",
+     "robot": "13.3-339.0",
+     "human": 71.36279852907052,
+     "unit": "N",
+     "ratio": 4.750247939042388,
+     "verdict": "info",
+     "limiter": "hardware ceiling, not a firmware setting"
+    },
+    {
+     "area": "Hand",
+     "movement": "tip pinch (firmware cap)",
+     "robot": "1.11-5.59",
+     "human": 10.959023352189213,
+     "unit": "N",
+     "ratio": 0.5104308981456355,
+     "verdict": "KNOWN LIMIT",
+     "limiter": "thumb opposition is a design only (not simulated, B26)"
+    },
+    {
+     "area": "Hand",
+     "movement": "key (lateral) pinch",
+     "robot": 0,
+     "human": 16.272489219917315,
+     "unit": "N",
+     "ratio": 0.0,
+     "verdict": "FAIL",
+     "limiter": "not implemented: no thumb adduction (cad/palm.scad)"
+    },
+    {
+     "area": "Hand",
+     "movement": "hook-grip payload, arm hanging (firmware cap)",
+     "robot": "1.47-2.10",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "PIP / DIP tendon torque; human hook payload TBD (no source)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger mcp flexion",
+     "robot": 90,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger pip flexion",
+     "robot": 100,
+     "human": 100,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger dip flexion",
+     "robot": 90,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb mcp flexion",
+     "robot": 50,
+     "human": 50,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb ip flexion",
+     "robot": 80,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb CMC abduction / opposition",
+     "robot": 0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 0.0,
+     "verdict": "FAIL",
+     "limiter": "one CMC flexion axis 0-15; opposition axis designed, not in CAD sim"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger spread (MCP abduction)",
+     "robot": 0,
+     "human": null,
+     "unit": "deg",
+     "ratio": null,
+     "verdict": "MISSING DOF",
+     "limiter": "every finger joint flexes only"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger peak flexion speed",
+     "robot": "424-511",
+     "human": "1110-1394",
+     "unit": "deg/s",
+     "ratio": 0.4603603603603604,
+     "verdict": "KNOWN LIMIT",
+     "limiter": "50 % STS3032 speed register (HANDS.md); 849-1023 at full no-load"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion, forearm horizontal: own-arm load",
+     "robot": 0.34572887781343187,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.559 N.m of 1.62 stall / 0.39 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion, forearm horizontal: payload at the grip (stall / continuous)",
+     "robot": "0.55 / 0.00",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 195 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion, arm straight forward: own-arm load",
+     "robot": 0.22549401646870199,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "1.290 N.m of 5.72 stall / 1.14 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion, arm straight forward: payload at the grip (stall / continuous)",
+     "robot": "1.40 / 0.00",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 322 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "wrist flexion, palm horizontal: own-arm load",
+     "robot": 0.16207631716233367,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.072 N.m of 0.44 stall / 0.15 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "wrist flexion, palm horizontal: payload at the grip (stall / continuous)",
+     "robot": "0.91 / 0.19",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 41 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion torque",
+     "robot": 1.61809725,
+     "human": 3.178278528196861,
+     "unit": "N.m",
+     "ratio": 0.5091112171713906,
+     "verdict": "FAIL",
+     "limiter": "STS3215 16.5 kg.cm stall at 6 V (spec PDF)"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion torque (vs women 20-26 y)",
+     "robot": 5.722222222222222,
+     "human": 1.6973778517460019,
+     "unit": "N.m",
+     "ratio": 3.3712129661265924,
+     "verdict": "PASS",
+     "limiter": "MX-64AT 5.72 N.m at 11.5 V; men's value TBD"
+    },
+    {
+     "area": "Arm",
+     "movement": "arm-only forward reach (shoulder to grip)",
+     "robot": 0.32165,
+     "human": 0.199176,
+     "unit": "m",
+     "ratio": 1.614903402016307,
+     "verdict": "PASS",
+     "limiter": "upper arm + forearm + palm"
+    },
+    {
+     "area": "Arm",
+     "movement": "overhead grip height (arm vertical)",
+     "robot": 0.739338,
+     "human": 0.621264,
+     "unit": "m",
+     "ratio": 1.1900544695974657,
+     "verdict": "PASS",
+     "limiter": "shoulder height + arm; shoulder flexion 180 reaches vertical"
+    },
+    {
+     "area": "Neck",
+     "movement": "neck tilt: head load at 45 deg flexion",
+     "robot": 0.027702401736298468,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.045 N.m of 1.62 (STS3215)"
+    }
+   ]
+  },
+  "HD-M": {
+   "statics": {
+    "s": 1.225,
+    "H_mm": 550,
+    "mass_kg": 16.058269457999998,
+    "shoulder_h_m": 0.4466,
+    "palm_m": 0.0441,
+    "upper_arm_m": 0.13475000000000004,
+    "forearm_m": 0.16225,
+    "shoulder": {
+     "self_nm": 1.9006663591434378,
+     "lever_m": 0.34110000000000007,
+     "flex_sign": -1,
+     "payload_stall_kg": 1.142061485156939,
+     "payload_cont_kg": 0.0,
+     "frac_stall_self": 0.33215528606390177
+    },
+    "elbow": {
+     "self_nm": 0.7955878222099124,
+     "lever_m": 0.20635,
+     "payload_stall_kg": 0.4063192554785595,
+     "payload_cont_kg": 0.0,
+     "frac_stall_self": 0.49168109160924195
+    },
+    "wrist": {
+     "self_nm": 0.09713313585438753,
+     "lever_m": 0.0441,
+     "payload_stall_kg": 0.7955372350061889,
+     "payload_cont_kg": 0.11549743111317405,
+     "frac_stall_self": 0.22010718544023702
+    },
+    "neck": {
+     "self_nm_at_45": 0.0541723392699925
+    },
+    "stall": {
+     "R_shoulder_pitch": 5.722222222222222,
+     "R_elbow": 1.61809725,
+     "R_wrist_flex": 0.44129925000000003,
+     "neck_tilt": 1.61809725,
+     "head_yaw": 0.44129925000000003
+    },
+    "range_deg": {
+     "R_hip_yaw": [
+      -44.99999063801583,
+      44.99999063801583
+     ],
+     "R_hip_roll": [
+      -44.99999063801583,
+      30.000012857270395
+     ],
+     "R_hip_pitch": [
+      -92.5000253193055,
+      30.000012857270395
+     ],
+     "R_knee": [
+      0.0,
+      134.99974273092943
+     ],
+     "R_ankle_pitch": [
+      -20.000008571513593,
+      50.00002142878399
+     ],
+     "R_ankle_roll": [
+      -14.99997778074544,
+      34.999986352259036
+     ],
+     "R_toe1": [
+      -69.99997270451807,
+      44.99999063801583
+     ],
+     "R_toe2": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe3": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe4": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe5": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_shoulder_pitch": [
+      -179.9998479605043,
+      60.0001403060998
+     ],
+     "R_shoulder_roll": [
+      -179.9998479605043,
+      40.000017143027186
+     ],
+     "R_shoulder_yaw": [
+      -90.00021045914971,
+      69.99997270451807
+     ],
+     "R_elbow": [
+      -149.9997778074544,
+      0.0
+     ],
+     "R_forearm_roll": [
+      -79.99980510293632,
+      79.99980510293632
+     ],
+     "R_wrist_flex": [
+      -79.99980510293632,
+      69.99997270451807
+     ],
+     "R_wrist_dev": [
+      -20.000008571513593,
+      30.000012857270395
+     ],
+     "neck_tilt": [
+      -44.99999063801583,
+      44.99999063801583
+     ],
+     "head_yaw": [
+      -60.0001403060998,
+      60.0001403060998
+     ]
+    }
+   },
+   "bars": {
+    "k": 0.3160919540229885,
+    "mass_ratio": 0.1909515863799896,
+    "grip_bar_n": 82.13649398616285,
+    "grip_bar_geometric_n": 42.97736379779242,
+    "tip_pinch_bar_n": 12.613515363955718,
+    "elbow_bar_nm": 3.899143600046569,
+    "shoulder_bar_nm": 2.0823599721610937,
+    "cam_fov_hv_deg": [
+     51.52306311006632,
+     39.79475113482515
+    ],
+    "hand_eta_lo": {
+     "cap": {
+      "tendon_n": 14.4157755,
+      "grip_lo_n": 4.441126181632628,
+      "grip_hi_n": 79.09789688197003,
+      "tip_pinch_lo_n": 1.110281545408157,
+      "tip_pinch_hi_n": 3.915676892719854,
+      "hook_payload_kg": 1.4728692899221467
+     },
+     "stall": {
+      "tendon_n": 43.2473265,
+      "grip_lo_n": 13.323378544897881,
+      "grip_hi_n": 237.29369064591006,
+      "tip_pinch_lo_n": 3.3308446362244704,
+      "tip_pinch_hi_n": 11.747030678159561,
+      "hook_payload_kg": 4.41860786976644
+     }
+    },
+    "hand_eta_hi": {
+     "cap": {
+      "tendon_n": 20.593964999999997,
+      "grip_lo_n": 6.3444659737608955,
+      "grip_hi_n": 112.99699554567144,
+      "tip_pinch_lo_n": 1.5861164934402239,
+      "tip_pinch_hi_n": 5.593824132456932,
+      "hook_payload_kg": 2.1040989856030663
+     },
+     "stall": {
+      "tendon_n": 61.781895,
+      "grip_lo_n": 19.03339792128269,
+      "grip_hi_n": 338.9909866370144,
+      "tip_pinch_lo_n": 4.758349480320672,
+      "tip_pinch_hi_n": 16.781472397370802,
+      "hook_payload_kg": 6.3122969568092
+     }
+    }
+   },
+   "rows": [
+    {
+     "area": "ROM",
+     "movement": "shoulder pitch flexion",
+     "robot": 180.0,
+     "human": 180,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder pitch extension",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder roll abduction",
+     "robot": 180.0,
+     "human": 180,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder roll adduction",
+     "robot": 40.0,
+     "human": 40,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder yaw external rotation",
+     "robot": 90.0,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder yaw internal rotation",
+     "robot": 70.0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "elbow flexion",
+     "robot": 150.0,
+     "human": 150,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "elbow extension (hyperextension)",
+     "robot": 0.0,
+     "human": 0,
+     "unit": "deg",
+     "ratio": null,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "forearm roll pronation",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "forearm roll supination",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist flex flexion",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist flex extension",
+     "robot": 70.0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist dev radial",
+     "robot": 20.0,
+     "human": 20,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist dev ulnar",
+     "robot": 30.0,
+     "human": 30,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck tilt flexion",
+     "robot": 45.0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck tilt extension",
+     "robot": 45.0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "head yaw left",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "head yaw right",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck side bend",
+     "robot": 0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 0.0,
+     "verdict": "MISSING DOF",
+     "limiter": "no joint (parked later phase)"
+    },
+    {
+     "area": "Look",
+     "movement": "camera FOV horizontal (eyes still)",
+     "robot": 51.52306311006632,
+     "human": 200,
+     "unit": "deg",
+     "ratio": 0.25761531555033157,
+     "verdict": "BELOW",
+     "limiter": "fixed 62.2 deg diag lens (stand-in camera)"
+    },
+    {
+     "area": "Look",
+     "movement": "camera FOV vertical",
+     "robot": 39.79475113482515,
+     "human": 135,
+     "unit": "deg",
+     "ratio": 0.29477593433203814,
+     "verdict": "BELOW",
+     "limiter": "lens"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard horizontal (head yaw + FOV)",
+     "robot": 171.52306311006632,
+     "human": 320,
+     "unit": "deg",
+     "ratio": 0.5360095722189573,
+     "verdict": "FAIL",
+     "limiter": "head yaw +-60 (hard stop 65) + 51.5 lens; eyes do not carry the camera"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard vertical (neck tilt + FOV)",
+     "robot": 129.79475113482516,
+     "human": 225,
+     "unit": "deg",
+     "ratio": 0.5768655605992229,
+     "verdict": "FAIL",
+     "limiter": "neck tilt +-45 + 39.8 lens"
+    },
+    {
+     "area": "Hand",
+     "movement": "power grip per hand (firmware cap)",
+     "robot": "4.4-113.0",
+     "human": 82.13649398616285,
+     "unit": "N",
+     "ratio": 1.375722167599551,
+     "verdict": "UNDETERMINED",
+     "limiter": "STS3032 1.5 kg.cm cap, 5 mm spool, sheath eta 0.49-0.70; wrap geometry not simulated"
+    },
+    {
+     "area": "Hand",
+     "movement": "power grip per hand (servo stall)",
+     "robot": "13.3-339.0",
+     "human": 82.13649398616285,
+     "unit": "N",
+     "ratio": 4.127166502798654,
+     "verdict": "info",
+     "limiter": "hardware ceiling, not a firmware setting"
+    },
+    {
+     "area": "Hand",
+     "movement": "tip pinch (firmware cap)",
+     "robot": "1.11-5.59",
+     "human": 12.613515363955718,
+     "unit": "N",
+     "ratio": 0.44347859982331334,
+     "verdict": "KNOWN LIMIT",
+     "limiter": "thumb opposition is a design only (not simulated, B26)"
+    },
+    {
+     "area": "Hand",
+     "movement": "key (lateral) pinch",
+     "robot": 0,
+     "human": 18.729159176782733,
+     "unit": "N",
+     "ratio": 0.0,
+     "verdict": "FAIL",
+     "limiter": "not implemented: no thumb adduction (cad/palm.scad)"
+    },
+    {
+     "area": "Hand",
+     "movement": "hook-grip payload, arm hanging (firmware cap)",
+     "robot": "1.47-2.10",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "PIP / DIP tendon torque; human hook payload TBD (no source)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger mcp flexion",
+     "robot": 90,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger pip flexion",
+     "robot": 100,
+     "human": 100,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger dip flexion",
+     "robot": 90,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb mcp flexion",
+     "robot": 50,
+     "human": 50,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb ip flexion",
+     "robot": 80,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb CMC abduction / opposition",
+     "robot": 0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 0.0,
+     "verdict": "FAIL",
+     "limiter": "one CMC flexion axis 0-15; opposition axis designed, not in CAD sim"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger spread (MCP abduction)",
+     "robot": 0,
+     "human": null,
+     "unit": "deg",
+     "ratio": null,
+     "verdict": "MISSING DOF",
+     "limiter": "every finger joint flexes only"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger peak flexion speed",
+     "robot": "424-511",
+     "human": "1110-1394",
+     "unit": "deg/s",
+     "ratio": 0.4603603603603604,
+     "verdict": "KNOWN LIMIT",
+     "limiter": "50 % STS3032 speed register (HANDS.md); 849-1023 at full no-load"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion, forearm horizontal: own-arm load",
+     "robot": 0.49168109160924195,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.796 N.m of 1.62 stall / 0.39 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion, forearm horizontal: payload at the grip (stall / continuous)",
+     "robot": "0.41 / 0.00",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 206 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion, arm straight forward: own-arm load",
+     "robot": 0.33215528606390177,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "1.901 N.m of 5.72 stall / 1.14 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion, arm straight forward: payload at the grip (stall / continuous)",
+     "robot": "1.14 / 0.00",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 341 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "wrist flexion, palm horizontal: own-arm load",
+     "robot": 0.22010718544023702,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.097 N.m of 0.44 stall / 0.15 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "wrist flexion, palm horizontal: payload at the grip (stall / continuous)",
+     "robot": "0.80 / 0.12",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 44 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion torque",
+     "robot": 1.61809725,
+     "human": 3.899143600046569,
+     "unit": "N.m",
+     "ratio": 0.4149878578415718,
+     "verdict": "FAIL",
+     "limiter": "STS3215 16.5 kg.cm stall at 6 V (spec PDF)"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion torque (vs women 20-26 y)",
+     "robot": 5.722222222222222,
+     "human": 2.0823599721610937,
+     "unit": "N.m",
+     "ratio": 2.7479505458816726,
+     "verdict": "PASS",
+     "limiter": "MX-64AT 5.72 N.m at 11.5 V; men's value TBD"
+    },
+    {
+     "area": "Arm",
+     "movement": "arm-only forward reach (shoulder to grip)",
+     "robot": 0.34110000000000007,
+     "human": 0.2123,
+     "unit": "m",
+     "ratio": 1.6066886481394258,
+     "verdict": "PASS",
+     "limiter": "upper arm + forearm + palm"
+    },
+    {
+     "area": "Arm",
+     "movement": "overhead grip height (arm vertical)",
+     "robot": 0.7877000000000001,
+     "human": 0.6621999999999999,
+     "unit": "m",
+     "ratio": 1.1895197825430386,
+     "verdict": "PASS",
+     "limiter": "shoulder height + arm; shoulder flexion 180 reaches vertical"
+    },
+    {
+     "area": "Neck",
+     "movement": "neck tilt: head load at 45 deg flexion",
+     "robot": 0.03347903796881955,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.054 N.m of 1.62 (STS3215)"
+    }
+   ]
+  },
+  "L": {
+   "statics": {
+    "s": 1.3,
+    "H_mm": 584,
+    "mass_kg": 15.499026826,
+    "shoulder_h_m": 0.474412,
+    "palm_m": 0.0468,
+    "upper_arm_m": 0.14300000000000002,
+    "forearm_m": 0.16125,
+    "shoulder": {
+     "self_nm": 1.82672539391745,
+     "lever_m": 0.35105000000000003,
+     "flex_sign": -1,
+     "payload_stall_kg": 1.1311621646796242,
+     "payload_cont_kg": 0.0,
+     "frac_stall_self": 0.3192335639855738
+    },
+    "elbow": {
+     "self_nm": 0.7764259556722499,
+     "lever_m": 0.20805,
+     "payload_stall_kg": 0.4123877803857282,
+     "payload_cont_kg": 0.0,
+     "frac_stall_self": 0.47983886980356094
+    },
+    "wrist": {
+     "self_nm": 0.11541854604149997,
+     "lever_m": 0.04680000000000001,
+     "payload_stall_kg": 0.7098127324257036,
+     "payload_cont_kg": 0.06900599414190131,
+     "frac_stall_self": 0.26154258372634887
+    },
+    "neck": {
+     "self_nm_at_45": 0.05661194874150582
+    },
+    "stall": {
+     "R_shoulder_pitch": 5.722222222222222,
+     "R_elbow": 1.61809725,
+     "R_wrist_flex": 0.44129925000000003,
+     "neck_tilt": 1.61809725,
+     "head_yaw": 0.44129925000000003
+    },
+    "range_deg": {
+     "R_hip_yaw": [
+      -44.99999063801583,
+      44.99999063801583
+     ],
+     "R_hip_roll": [
+      -44.99999063801583,
+      30.000012857270395
+     ],
+     "R_hip_pitch": [
+      -97.99984719476628,
+      30.000012857270395
+     ],
+     "R_knee": [
+      0.0,
+      134.99974273092943
+     ],
+     "R_ankle_pitch": [
+      -20.000008571513593,
+      50.00002142878399
+     ],
+     "R_ankle_roll": [
+      -14.99997778074544,
+      34.999986352259036
+     ],
+     "R_toe1": [
+      -69.99997270451807,
+      44.99999063801583
+     ],
+     "R_toe2": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe3": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe4": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe5": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_shoulder_pitch": [
+      -179.9998479605043,
+      60.0001403060998
+     ],
+     "R_shoulder_roll": [
+      -179.9998479605043,
+      40.000017143027186
+     ],
+     "R_shoulder_yaw": [
+      -90.00021045914971,
+      69.99997270451807
+     ],
+     "R_elbow": [
+      -149.9997778074544,
+      0.0
+     ],
+     "R_forearm_roll": [
+      -79.99980510293632,
+      79.99980510293632
+     ],
+     "R_wrist_flex": [
+      -79.99980510293632,
+      69.99997270451807
+     ],
+     "R_wrist_dev": [
+      -20.000008571513593,
+      30.000012857270395
+     ],
+     "neck_tilt": [
+      -44.99999063801583,
+      44.99999063801583
+     ],
+     "head_yaw": [
+      -60.0001403060998,
+      60.0001403060998
+     ]
+    }
+   },
+   "bars": {
+    "k": 0.335632183908046,
+    "mass_ratio": 0.18430153806494404,
+    "grip_bar_n": 79.2760220529814,
+    "grip_bar_geometric_n": 48.45516623940461,
+    "tip_pinch_bar_n": 12.17423916739166,
+    "elbow_bar_nm": 3.9959962906053472,
+    "shoulder_bar_nm": 2.134084706283042,
+    "cam_fov_hv_deg": [
+     51.52306311006632,
+     39.79475113482515
+    ],
+    "hand_eta_lo": {
+     "cap": {
+      "tendon_n": 14.4157755,
+      "grip_lo_n": 4.441126181632628,
+      "grip_hi_n": 79.09789688197003,
+      "tip_pinch_lo_n": 1.110281545408157,
+      "tip_pinch_hi_n": 3.915676892719854,
+      "hook_payload_kg": 1.4728692899221467
+     },
+     "stall": {
+      "tendon_n": 43.2473265,
+      "grip_lo_n": 13.323378544897881,
+      "grip_hi_n": 237.29369064591006,
+      "tip_pinch_lo_n": 3.3308446362244704,
+      "tip_pinch_hi_n": 11.747030678159561,
+      "hook_payload_kg": 4.41860786976644
+     }
+    },
+    "hand_eta_hi": {
+     "cap": {
+      "tendon_n": 20.593964999999997,
+      "grip_lo_n": 6.3444659737608955,
+      "grip_hi_n": 112.99699554567144,
+      "tip_pinch_lo_n": 1.5861164934402239,
+      "tip_pinch_hi_n": 5.593824132456932,
+      "hook_payload_kg": 2.1040989856030663
+     },
+     "stall": {
+      "tendon_n": 61.781895,
+      "grip_lo_n": 19.03339792128269,
+      "grip_hi_n": 338.9909866370144,
+      "tip_pinch_lo_n": 4.758349480320672,
+      "tip_pinch_hi_n": 16.781472397370802,
+      "hook_payload_kg": 6.3122969568092
+     }
+    }
+   },
+   "rows": [
+    {
+     "area": "ROM",
+     "movement": "shoulder pitch flexion",
+     "robot": 180.0,
+     "human": 180,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder pitch extension",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder roll abduction",
+     "robot": 180.0,
+     "human": 180,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder roll adduction",
+     "robot": 40.0,
+     "human": 40,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder yaw external rotation",
+     "robot": 90.0,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder yaw internal rotation",
+     "robot": 70.0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "elbow flexion",
+     "robot": 150.0,
+     "human": 150,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "elbow extension (hyperextension)",
+     "robot": 0.0,
+     "human": 0,
+     "unit": "deg",
+     "ratio": null,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "forearm roll pronation",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "forearm roll supination",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist flex flexion",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist flex extension",
+     "robot": 70.0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist dev radial",
+     "robot": 20.0,
+     "human": 20,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist dev ulnar",
+     "robot": 30.0,
+     "human": 30,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck tilt flexion",
+     "robot": 45.0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck tilt extension",
+     "robot": 45.0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "head yaw left",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "head yaw right",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck side bend",
+     "robot": 0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 0.0,
+     "verdict": "MISSING DOF",
+     "limiter": "no joint (parked later phase)"
+    },
+    {
+     "area": "Look",
+     "movement": "camera FOV horizontal (eyes still)",
+     "robot": 51.52306311006632,
+     "human": 200,
+     "unit": "deg",
+     "ratio": 0.25761531555033157,
+     "verdict": "BELOW",
+     "limiter": "fixed 62.2 deg diag lens (stand-in camera)"
+    },
+    {
+     "area": "Look",
+     "movement": "camera FOV vertical",
+     "robot": 39.79475113482515,
+     "human": 135,
+     "unit": "deg",
+     "ratio": 0.29477593433203814,
+     "verdict": "BELOW",
+     "limiter": "lens"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard horizontal (head yaw + FOV)",
+     "robot": 171.52306311006632,
+     "human": 320,
+     "unit": "deg",
+     "ratio": 0.5360095722189573,
+     "verdict": "FAIL",
+     "limiter": "head yaw +-60 (hard stop 65) + 51.5 lens; eyes do not carry the camera"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard vertical (neck tilt + FOV)",
+     "robot": 129.79475113482516,
+     "human": 225,
+     "unit": "deg",
+     "ratio": 0.5768655605992229,
+     "verdict": "FAIL",
+     "limiter": "neck tilt +-45 + 39.8 lens"
+    },
+    {
+     "area": "Hand",
+     "movement": "power grip per hand (firmware cap)",
+     "robot": "4.4-113.0",
+     "human": 79.2760220529814,
+     "unit": "N",
+     "ratio": 1.4253615736439675,
+     "verdict": "UNDETERMINED",
+     "limiter": "STS3032 1.5 kg.cm cap, 5 mm spool, sheath eta 0.49-0.70; wrap geometry not simulated"
+    },
+    {
+     "area": "Hand",
+     "movement": "power grip per hand (servo stall)",
+     "robot": "13.3-339.0",
+     "human": 79.2760220529814,
+     "unit": "N",
+     "ratio": 4.276084720931903,
+     "verdict": "info",
+     "limiter": "hardware ceiling, not a firmware setting"
+    },
+    {
+     "area": "Hand",
+     "movement": "tip pinch (firmware cap)",
+     "robot": "1.11-5.59",
+     "human": 12.17423916739166,
+     "unit": "N",
+     "ratio": 0.45948038768942745,
+     "verdict": "KNOWN LIMIT",
+     "limiter": "thumb opposition is a design only (not simulated, B26)"
+    },
+    {
+     "area": "Hand",
+     "movement": "key (lateral) pinch",
+     "robot": 0,
+     "human": 18.076900581884587,
+     "unit": "N",
+     "ratio": 0.0,
+     "verdict": "FAIL",
+     "limiter": "not implemented: no thumb adduction (cad/palm.scad)"
+    },
+    {
+     "area": "Hand",
+     "movement": "hook-grip payload, arm hanging (firmware cap)",
+     "robot": "1.47-2.10",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "PIP / DIP tendon torque; human hook payload TBD (no source)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger mcp flexion",
+     "robot": 90,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger pip flexion",
+     "robot": 100,
+     "human": 100,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger dip flexion",
+     "robot": 90,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb mcp flexion",
+     "robot": 50,
+     "human": 50,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb ip flexion",
+     "robot": 80,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb CMC abduction / opposition",
+     "robot": 0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 0.0,
+     "verdict": "FAIL",
+     "limiter": "one CMC flexion axis 0-15; opposition axis designed, not in CAD sim"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger spread (MCP abduction)",
+     "robot": 0,
+     "human": null,
+     "unit": "deg",
+     "ratio": null,
+     "verdict": "MISSING DOF",
+     "limiter": "every finger joint flexes only"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger peak flexion speed",
+     "robot": "424-511",
+     "human": "1110-1394",
+     "unit": "deg/s",
+     "ratio": 0.4603603603603604,
+     "verdict": "KNOWN LIMIT",
+     "limiter": "50 % STS3032 speed register (HANDS.md); 849-1023 at full no-load"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion, forearm horizontal: own-arm load",
+     "robot": 0.47983886980356094,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.776 N.m of 1.62 stall / 0.39 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion, forearm horizontal: payload at the grip (stall / continuous)",
+     "robot": "0.41 / 0.00",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 208 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion, arm straight forward: own-arm load",
+     "robot": 0.3192335639855738,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "1.827 N.m of 5.72 stall / 1.14 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion, arm straight forward: payload at the grip (stall / continuous)",
+     "robot": "1.13 / 0.00",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 351 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "wrist flexion, palm horizontal: own-arm load",
+     "robot": 0.26154258372634887,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.115 N.m of 0.44 stall / 0.15 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "wrist flexion, palm horizontal: payload at the grip (stall / continuous)",
+     "robot": "0.71 / 0.07",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 47 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion torque",
+     "robot": 1.61809725,
+     "human": 3.9959962906053472,
+     "unit": "N.m",
+     "ratio": 0.40492961762856816,
+     "verdict": "FAIL",
+     "limiter": "STS3215 16.5 kg.cm stall at 6 V (spec PDF)"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion torque (vs women 20-26 y)",
+     "robot": 5.722222222222222,
+     "human": 2.134084706283042,
+     "unit": "N.m",
+     "ratio": 2.6813472798784437,
+     "verdict": "PASS",
+     "limiter": "MX-64AT 5.72 N.m at 11.5 V; men's value TBD"
+    },
+    {
+     "area": "Arm",
+     "movement": "arm-only forward reach (shoulder to grip)",
+     "robot": 0.35105000000000003,
+     "human": 0.22542399999999999,
+     "unit": "m",
+     "ratio": 1.5572876002555187,
+     "verdict": "PASS",
+     "limiter": "upper arm + forearm + palm"
+    },
+    {
+     "area": "Arm",
+     "movement": "overhead grip height (arm vertical)",
+     "robot": 0.825462,
+     "human": 0.703136,
+     "unit": "m",
+     "ratio": 1.173972033859737,
+     "verdict": "PASS",
+     "limiter": "shoulder height + arm; shoulder flexion 180 reaches vertical"
+    },
+    {
+     "area": "Neck",
+     "movement": "neck tilt: head load at 45 deg flexion",
+     "robot": 0.03498674059393267,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.057 N.m of 1.62 (STS3215)"
+    }
+   ]
+  },
+  "HD": {
+   "statics": {
+    "s": 1.3,
+    "H_mm": 584,
+    "mass_kg": 16.771095333999998,
+    "shoulder_h_m": 0.474712,
+    "palm_m": 0.0468,
+    "upper_arm_m": 0.14299999999999996,
+    "forearm_m": 0.166,
+    "shoulder": {
+     "self_nm": 2.23912237769865,
+     "lever_m": 0.3558,
+     "flex_sign": -1,
+     "payload_stall_kg": 0.9979090764215347,
+     "payload_cont_kg": 0.0,
+     "frac_stall_self": 0.3913029397919971
+    },
+    "elbow": {
+     "self_nm": 0.9260031317458502,
+     "lever_m": 0.21280000000000002,
+     "payload_stall_kg": 0.33153129299459927,
+     "payload_cont_kg": 0.0,
+     "frac_stall_self": 0.5722790343694424
+    },
+    "wrist": {
+     "self_nm": 0.12165094670625005,
+     "lever_m": 0.04680000000000001,
+     "payload_stall_kg": 0.6962377115923702,
+     "payload_cont_kg": 0.05543097330856779,
+     "frac_stall_self": 0.27566542817883793
+    },
+    "neck": {
+     "self_nm_at_45": 0.06113772553108765
+    },
+    "stall": {
+     "R_shoulder_pitch": 5.722222222222222,
+     "R_elbow": 1.61809725,
+     "R_wrist_flex": 0.44129925000000003,
+     "neck_tilt": 1.61809725,
+     "head_yaw": 0.44129925000000003
+    },
+    "range_deg": {
+     "R_hip_yaw": [
+      -44.99999063801583,
+      44.99999063801583
+     ],
+     "R_hip_roll": [
+      -44.99999063801583,
+      30.000012857270395
+     ],
+     "R_hip_pitch": [
+      -91.000021811653,
+      30.000012857270395
+     ],
+     "R_knee": [
+      0.0,
+      134.99974273092943
+     ],
+     "R_ankle_pitch": [
+      -20.000008571513593,
+      50.00002142878399
+     ],
+     "R_ankle_roll": [
+      -14.99997778074544,
+      34.999986352259036
+     ],
+     "R_toe1": [
+      -69.99997270451807,
+      44.99999063801583
+     ],
+     "R_toe2": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe3": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe4": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_toe5": [
+      -40.000017143027186,
+      40.000017143027186
+     ],
+     "R_shoulder_pitch": [
+      -179.9998479605043,
+      60.0001403060998
+     ],
+     "R_shoulder_roll": [
+      -179.9998479605043,
+      40.000017143027186
+     ],
+     "R_shoulder_yaw": [
+      -90.00021045914971,
+      69.99997270451807
+     ],
+     "R_elbow": [
+      -149.9997778074544,
+      0.0
+     ],
+     "R_forearm_roll": [
+      -79.99980510293632,
+      79.99980510293632
+     ],
+     "R_wrist_flex": [
+      -79.99980510293632,
+      69.99997270451807
+     ],
+     "R_wrist_dev": [
+      -20.000008571513593,
+      30.000012857270395
+     ],
+     "neck_tilt": [
+      -44.99999063801583,
+      44.99999063801583
+     ],
+     "head_yaw": [
+      -60.0001403060998,
+      60.0001403060998
+     ]
+    }
+   },
+   "bars": {
+    "k": 0.335632183908046,
+    "mass_ratio": 0.19942791891326236,
+    "grip_bar_n": 85.7825293469711,
+    "grip_bar_geometric_n": 48.45516623940461,
+    "tip_pinch_bar_n": 13.173428757006418,
+    "elbow_bar_nm": 4.323964046028334,
+    "shoulder_bar_nm": 2.309237764519776,
+    "cam_fov_hv_deg": [
+     51.52306311006632,
+     39.79475113482515
+    ],
+    "hand_eta_lo": {
+     "cap": {
+      "tendon_n": 14.4157755,
+      "grip_lo_n": 4.441126181632628,
+      "grip_hi_n": 79.09789688197003,
+      "tip_pinch_lo_n": 1.110281545408157,
+      "tip_pinch_hi_n": 3.915676892719854,
+      "hook_payload_kg": 1.4728692899221467
+     },
+     "stall": {
+      "tendon_n": 43.2473265,
+      "grip_lo_n": 13.323378544897881,
+      "grip_hi_n": 237.29369064591006,
+      "tip_pinch_lo_n": 3.3308446362244704,
+      "tip_pinch_hi_n": 11.747030678159561,
+      "hook_payload_kg": 4.41860786976644
+     }
+    },
+    "hand_eta_hi": {
+     "cap": {
+      "tendon_n": 20.593964999999997,
+      "grip_lo_n": 6.3444659737608955,
+      "grip_hi_n": 112.99699554567144,
+      "tip_pinch_lo_n": 1.5861164934402239,
+      "tip_pinch_hi_n": 5.593824132456932,
+      "hook_payload_kg": 2.1040989856030663
+     },
+     "stall": {
+      "tendon_n": 61.781895,
+      "grip_lo_n": 19.03339792128269,
+      "grip_hi_n": 338.9909866370144,
+      "tip_pinch_lo_n": 4.758349480320672,
+      "tip_pinch_hi_n": 16.781472397370802,
+      "hook_payload_kg": 6.3122969568092
+     }
+    }
+   },
+   "rows": [
+    {
+     "area": "ROM",
+     "movement": "shoulder pitch flexion",
+     "robot": 180.0,
+     "human": 180,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder pitch extension",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder roll abduction",
+     "robot": 180.0,
+     "human": 180,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder roll adduction",
+     "robot": 40.0,
+     "human": 40,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder yaw external rotation",
+     "robot": 90.0,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "shoulder yaw internal rotation",
+     "robot": 70.0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "elbow flexion",
+     "robot": 150.0,
+     "human": 150,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "elbow extension (hyperextension)",
+     "robot": 0.0,
+     "human": 0,
+     "unit": "deg",
+     "ratio": null,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "forearm roll pronation",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "forearm roll supination",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist flex flexion",
+     "robot": 80.0,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist flex extension",
+     "robot": 70.0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist dev radial",
+     "robot": 20.0,
+     "human": 20,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "wrist dev ulnar",
+     "robot": 30.0,
+     "human": 30,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck tilt flexion",
+     "robot": 45.0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck tilt extension",
+     "robot": 45.0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "head yaw left",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "head yaw right",
+     "robot": 60.0,
+     "human": 60,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "meets AAOS"
+    },
+    {
+     "area": "ROM",
+     "movement": "neck side bend",
+     "robot": 0,
+     "human": 45,
+     "unit": "deg",
+     "ratio": 0.0,
+     "verdict": "MISSING DOF",
+     "limiter": "no joint (parked later phase)"
+    },
+    {
+     "area": "Look",
+     "movement": "camera FOV horizontal (eyes still)",
+     "robot": 51.52306311006632,
+     "human": 200,
+     "unit": "deg",
+     "ratio": 0.25761531555033157,
+     "verdict": "BELOW",
+     "limiter": "fixed 62.2 deg diag lens (stand-in camera)"
+    },
+    {
+     "area": "Look",
+     "movement": "camera FOV vertical",
+     "robot": 39.79475113482515,
+     "human": 135,
+     "unit": "deg",
+     "ratio": 0.29477593433203814,
+     "verdict": "BELOW",
+     "limiter": "lens"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard horizontal (head yaw + FOV)",
+     "robot": 171.52306311006632,
+     "human": 320,
+     "unit": "deg",
+     "ratio": 0.5360095722189573,
+     "verdict": "FAIL",
+     "limiter": "head yaw +-60 (hard stop 65) + 51.5 lens; eyes do not carry the camera"
+    },
+    {
+     "area": "Look",
+     "movement": "field of regard vertical (neck tilt + FOV)",
+     "robot": 129.79475113482516,
+     "human": 225,
+     "unit": "deg",
+     "ratio": 0.5768655605992229,
+     "verdict": "FAIL",
+     "limiter": "neck tilt +-45 + 39.8 lens"
+    },
+    {
+     "area": "Hand",
+     "movement": "power grip per hand (firmware cap)",
+     "robot": "4.4-113.0",
+     "human": 85.7825293469711,
+     "unit": "N",
+     "ratio": 1.3172495192887577,
+     "verdict": "UNDETERMINED",
+     "limiter": "STS3032 1.5 kg.cm cap, 5 mm spool, sheath eta 0.49-0.70; wrap geometry not simulated"
+    },
+    {
+     "area": "Hand",
+     "movement": "power grip per hand (servo stall)",
+     "robot": "13.3-339.0",
+     "human": 85.7825293469711,
+     "unit": "N",
+     "ratio": 3.951748557866274,
+     "verdict": "info",
+     "limiter": "hardware ceiling, not a firmware setting"
+    },
+    {
+     "area": "Hand",
+     "movement": "tip pinch (firmware cap)",
+     "robot": "1.11-5.59",
+     "human": 13.173428757006418,
+     "unit": "N",
+     "ratio": 0.4246293228315219,
+     "verdict": "KNOWN LIMIT",
+     "limiter": "thumb opposition is a design only (not simulated, B26)"
+    },
+    {
+     "area": "Hand",
+     "movement": "key (lateral) pinch",
+     "robot": 0,
+     "human": 19.56054573010044,
+     "unit": "N",
+     "ratio": 0.0,
+     "verdict": "FAIL",
+     "limiter": "not implemented: no thumb adduction (cad/palm.scad)"
+    },
+    {
+     "area": "Hand",
+     "movement": "hook-grip payload, arm hanging (firmware cap)",
+     "robot": "1.47-2.10",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "PIP / DIP tendon torque; human hook payload TBD (no source)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger mcp flexion",
+     "robot": 90,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger pip flexion",
+     "robot": 100,
+     "human": 100,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger dip flexion",
+     "robot": 90,
+     "human": 90,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb mcp flexion",
+     "robot": 50,
+     "human": 50,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb ip flexion",
+     "robot": 80,
+     "human": 80,
+     "unit": "deg",
+     "ratio": 1.0,
+     "verdict": "PASS",
+     "limiter": "cad/finger_joint.scad (design = AAOS)"
+    },
+    {
+     "area": "Hand",
+     "movement": "thumb CMC abduction / opposition",
+     "robot": 0,
+     "human": 70,
+     "unit": "deg",
+     "ratio": 0.0,
+     "verdict": "FAIL",
+     "limiter": "one CMC flexion axis 0-15; opposition axis designed, not in CAD sim"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger spread (MCP abduction)",
+     "robot": 0,
+     "human": null,
+     "unit": "deg",
+     "ratio": null,
+     "verdict": "MISSING DOF",
+     "limiter": "every finger joint flexes only"
+    },
+    {
+     "area": "Hand",
+     "movement": "finger peak flexion speed",
+     "robot": "424-511",
+     "human": "1110-1394",
+     "unit": "deg/s",
+     "ratio": 0.4603603603603604,
+     "verdict": "KNOWN LIMIT",
+     "limiter": "50 % STS3032 speed register (HANDS.md); 849-1023 at full no-load"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion, forearm horizontal: own-arm load",
+     "robot": 0.5722790343694424,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.926 N.m of 1.62 stall / 0.39 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion, forearm horizontal: payload at the grip (stall / continuous)",
+     "robot": "0.33 / 0.00",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 213 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion, arm straight forward: own-arm load",
+     "robot": 0.3913029397919971,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "2.239 N.m of 5.72 stall / 1.14 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion, arm straight forward: payload at the grip (stall / continuous)",
+     "robot": "1.00 / 0.00",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 356 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "wrist flexion, palm horizontal: own-arm load",
+     "robot": 0.27566542817883793,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.122 N.m of 0.44 stall / 0.15 continuous"
+    },
+    {
+     "area": "Arm",
+     "movement": "wrist flexion, palm horizontal: payload at the grip (stall / continuous)",
+     "robot": "0.70 / 0.06",
+     "human": null,
+     "unit": "kg",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "lever 47 mm"
+    },
+    {
+     "area": "Arm",
+     "movement": "elbow flexion torque",
+     "robot": 1.61809725,
+     "human": 4.323964046028334,
+     "unit": "N.m",
+     "ratio": 0.37421616664140894,
+     "verdict": "FAIL",
+     "limiter": "STS3215 16.5 kg.cm stall at 6 V (spec PDF)"
+    },
+    {
+     "area": "Arm",
+     "movement": "shoulder flexion torque (vs women 20-26 y)",
+     "robot": 5.722222222222222,
+     "human": 2.309237764519776,
+     "unit": "N.m",
+     "ratio": 2.4779701380867567,
+     "verdict": "PASS",
+     "limiter": "MX-64AT 5.72 N.m at 11.5 V; men's value TBD"
+    },
+    {
+     "area": "Arm",
+     "movement": "arm-only forward reach (shoulder to grip)",
+     "robot": 0.35579999999999995,
+     "human": 0.22542399999999999,
+     "unit": "m",
+     "ratio": 1.5783590034778905,
+     "verdict": "PASS",
+     "limiter": "upper arm + forearm + palm"
+    },
+    {
+     "area": "Arm",
+     "movement": "overhead grip height (arm vertical)",
+     "robot": 0.8305119999999999,
+     "human": 0.703136,
+     "unit": "m",
+     "ratio": 1.1811541437218402,
+     "verdict": "PASS",
+     "limiter": "shoulder height + arm; shoulder flexion 180 reaches vertical"
+    },
+    {
+     "area": "Neck",
+     "movement": "neck tilt: head load at 45 deg flexion",
+     "robot": 0.03778371512039073,
+     "human": null,
+     "unit": "x stall",
+     "ratio": null,
+     "verdict": "info",
+     "limiter": "0.061 N.m of 1.62 (STS3215)"
+    }
+   ]
+  }
+ }
+}
