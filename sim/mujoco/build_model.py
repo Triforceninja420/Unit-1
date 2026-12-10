@@ -483,6 +483,21 @@ def build(size, mass_case):
             f"{gs[0]:.0f}-{gs[1]:.0f} g per robot with the spring / CAN GUESS lines (spring and CAN GUESS placed 40 mm x s above the axis: ESTIMATE); "
             "the sim's knee ACTUATOR model (torque, speed, spring) is still the XH540 until the walking job switches it")
     if AK45_MASS:
+        # drawn ankle joint (bom/ankle_joint.py): replaces the feet's 40 % share of the undrawn-structure guess and puts the ankle mass where
+        # it is drawn (29.5-35.6 mm higher than the sim's lumping). Joint axes are NOT moved (pitch axis height pending Craig): masses only.
+        a_items, a_servo_z = SM.ankle_items(size)
+        for side, sg in (("L", 1), ("R", -1)):
+            bd = {"shank": next(b for b in bodies if b.name == f"{side}_shank"), "ankle": next(b for b in bodies if b.name == f"{side}_ankle"),
+                  "foot": next(b for b in bodies if b.name == f"{side}_foot")}
+            bd["foot"].items = [i for i in bd["foot"].items if not i[0].startswith("heel / ankle undrawn structure")]
+            for which, lab, g_, x_, y_, z_ in a_items:
+                zz = z_ - L if which == "shank" else z_
+                bd[which].items.append((f"{lab} ({side} ankle)", g_, (x_, sg * y_, zz), None))
+            bd["shank"].items = [(i[0], i[1], (i[2][0], i[2][1], -L + a_servo_z["pitch"]), i[3]) if i[0].endswith(f"({side}_ankle_pitch)") else i for i in bd["shank"].items]
+            bd["ankle"].items = [(i[0], i[1], (i[2][0], i[2][1], a_servo_z["roll"]), i[3]) if i[0].endswith(f"({side}_ankle_roll)") else i for i in bd["ankle"].items]
+        est("alloc.ankle", "drawn ankle (bom/ankle_joint.py rendered centroids): fork on the shank, cradle + hardware on the pitch-to-roll body, heel base on the foot, "
+            "both STS3250 moved to their drawn heights (pitch servo on the shank side, roll servo on the pitch-to-roll body); replaces the feet's 40 % share of the undrawn-structure guess; "
+            "the joint axes stay where they were (pitch axis height pending Craig): ESTIMATE of allocation")
         pod_lo, pod_hi = SM.pod_g(size)
         pg = SM.pod_geometry(size)
         pelvis.items.append(("rear electronics pod (GV200, 2 x EV100, fuse PCB, backup bank, shell, stop electronics)", rng(pod_lo, pod_hi),

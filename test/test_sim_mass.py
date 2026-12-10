@@ -25,14 +25,21 @@ def test_six_sizes_under_the_cap_with_margin():
     for n in SM.SIZES:
         lo, hi = SM.total_kg(n)
         assert lo < hi < SM.CAP_KG, n
-        assert SM.CAP_KG - hi > 9.0, n                          # the thinnest margin is HD, 9.48 kg at the time of writing
+        assert SM.CAP_KG - hi > 9.0, n                          # the thinnest margin is HD, 9.49 kg at the time of writing
 
 
-def test_total_is_budget_plus_knee_block_exactly():
+def test_total_is_budget_plus_knee_block_plus_ankle_exactly():
     for n in SM.SIZES:
-        b, k, t = M.final(n), SM.knee_net_g(n), SM.total_kg(n)
-        assert abs(t[0] - (b[0] + k[0] / 1000)) < 1e-12 and abs(t[1] - (b[1] + k[1] / 1000)) < 1e-12
+        b, k, a, t = M.final(n), SM.knee_net_g(n), SM.ankle_net_g(n), SM.total_kg(n)
+        assert abs(t[0] - (b[0] + (k[0] + a[0]) / 1000)) < 1e-12 and abs(t[1] - (b[1] + (k[1] + a[1]) / 1000)) < 1e-12
         assert 0.40 < k[0] / 1000 < k[1] / 1000 < 0.70, n       # AK45-10 block net of the XH540: 0.45-0.62 kg per robot
+        assert -0.01 < a[1] / 1000 < a[0] / 1000 < 0.26, n      # drawn ankles net of the replaced undrawn share: -8 to +249 g per robot
+
+
+def test_ankle_gross_masses_match_the_ankle_doc():
+    want = {"S": 111.4, "HD-S": 159.2, "M": 131.1, "HD-M": 188.9, "L": 154.9, "HD": 205.6}
+    for n, w in want.items():
+        assert abs(SM.ankle_per_g(n)[0] - w) < 0.06, n
 
 
 def test_lines_close_to_the_budget_exactly():
@@ -43,6 +50,13 @@ def test_lines_close_to_the_budget_exactly():
         flo, fhi = M.final(n)
         assert abs(sum(x[1] for x in ls) / 1000 - (flo - lo)) < 1e-9, n
         assert abs(sum(x[2] for x in ls) / 1000 - (fhi - hi)) < 1e-9, n
+
+
+def test_ankle_lines_close_to_ankle_net():
+    for n in SM.SIZES:
+        ls = SM.ankle_lines(n)
+        lo, hi = SM.ankle_net_g(n)
+        assert abs(sum(x[1] for x in ls) - lo) < 1e-9 and abs(sum(x[2] for x in ls) - hi) < 1e-9, n
 
 
 def test_knee_lines_close_to_knee_net():
@@ -90,6 +104,14 @@ def test_model_totals_equal_the_sim_total_and_place_the_blocks():
             assert not any(i[0].startswith("servo XH540") for i in th.items)
             assert any("AK45-10 motor" in i[0] for i in th.items)
             assert any("yoke" in i[0] for i in next(b for b in bodies if b.name == "L_shank").items)
+            # drawn ankle: parts present, the undrawn feet share gone, both servos at their drawn heights, axes where they were
+            ft = next(b for b in bodies if b.name == "R_foot")
+            assert any("heel base" in i[0] for i in ft.items) and not any(i[0].startswith("heel / ankle undrawn") for i in ft.items)
+            ank = next(b for b in bodies if b.name == "L_ankle")
+            assert any("cradle" in i[0] for i in ank.items)
+            roll = [i for i in ank.items if i[0].endswith("(L_ankle_roll)")][0]
+            assert abs(roll[2][2] - SM.ankle_items(n)[1]["roll"]) < 1e-9
+            assert ank.pos == (0, 0, -110.0 * V.VARIANTS[n]["s"])
 
 
 def test_shank_com_matches_the_knee_job():

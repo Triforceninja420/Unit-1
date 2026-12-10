@@ -8,9 +8,9 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 
 1. **`sim/variants.py` `total_kg()` is the generic pre-switch layer** (S 7.25-8.60 ... HD 9.84-11.75 kg). `bom/mass_budget.py` is built on it and corrects it line by line (table B: servo upgrades +297 g, thumb +40 g, hip blocks +48 g, harness copper with return conductors and the 6S knee feeds +1.0 to +1.8 kg, bottom-up electronics with the rear pod +2.1 to +2.6 kg, the selected 6S pack, the Orin dev kit +147 g). Those corrections are +3.66 to +5.34 kg per size. Nothing is wrong inside `variants.py`; it is the base layer, and the planar sim (`sim/unit1_sim.py`, `docs/SIM_RESULTS.md` section 7, `docs/SCALE.md`) is built on it as a frozen MX-64AT-era baseline. It cannot be edited to carry the budget: `mass_budget.py` adds its corrections on top of it, so the sum would count them twice.
 2. **The MuJoCo model already totalled `final()`** (`sim/mujoco/build_model.py` reconciled to it) but did it with one lump: the whole difference between its item-by-item bodies and `final()` (2.69 kg at S, high) sat at x = 0, mid torso height. The rear pod (1.54-1.89 kg, 7.6-9.7 mm of CoM aft) was therefore **not aft at all**, and the CoM was too high.
-3. **`final()` itself has no AK45-10 knee block.** Its frame-servo line still carries the XH540 at 165 g per knee, and the printed-frame line the XH540-era femur (`variants.py` `femur_cm3`, the same values as `OLD_FEMUR` in `sim/ak45_knee.py`). The header of `mass_budget.py` and the SPEC_SHEET say so ("AK45-10 knee mass not included: knee job"). The applied knee block (`docs/AK45_KNEE_BLOCK.md`) is 374-437 g per knee against the 165 g, thigh CoM 44-55 mm toward the knee, shank CoM 5-10 mm higher.
+3. **`final()` itself has no AK45-10 knee block and no drawn ankle.** Its frame-servo line still carries the XH540 at 165 g per knee, and the printed-frame line the XH540-era femur (`variants.py` `femur_cm3`, the same values as `OLD_FEMUR` in `sim/ak45_knee.py`). The header of `mass_budget.py` and the SPEC_SHEET say so ("AK45-10 knee mass not included: knee job"). The applied knee block (`docs/AK45_KNEE_BLOCK.md`) is 374-437 g per knee against the 165 g, thigh CoM 44-55 mm toward the knee, shank CoM 5-10 mm higher. The drawn ankle joint (`docs/ANKLE_JOINT.md`) is likewise not in the budget: 111-206 g per ankle against the 25-210 g feet share of the undrawn-structure guess it replaces, with its centre of mass 29.5-35.6 mm above the sim's lumping.
 
-**Fix.** `sim/sim_mass.py` is the one source of truth: sim total = `mass_budget.final(n)` + the AK45-10 knee block net of the XH540 (from `sim/ak45_knee.py`, nothing re-typed) + the knee job's two GUESS lines (springs 20-50 g, CAN and wire 10-30 g; they overlap the 6S knee fuses and the budget's spring/drum line by at most about 60 g, so conservative). `sim/mujoco/build_model.py` now reconciles to that total, replaces the XH540 servo item and the old femur by the AK45 block items at their rendered centroids (thigh side re-referenced to the knee axis), adds the shank-side yoke and drum 1 on the shank, and places the pod explicitly aft (the `bom/power_dist_study.py` convention: centroid half a pod depth behind the torso back face, 375 cm3 bank). `--no-ak45-mass` rebuilds the previous model. `final()`, SIZE_LADDER and SPEC_SHEET are unchanged (the 6S job owns their mass columns, and the knee block is a separate line here).
+**Fix.** `sim/sim_mass.py` is the one source of truth: sim total = `mass_budget.final(n)` + the AK45-10 knee block net of the XH540 (from `sim/ak45_knee.py`, nothing re-typed) + the knee job's two GUESS lines (springs 20-50 g, CAN and wire 10-30 g; they overlap the 6S knee fuses and the budget's spring/drum line by at most about 60 g, so conservative) + the drawn ankle joints net of the feet's 40 % share of the undrawn-structure guess they replace (`bom/ankle_joint.py`; adding the gross 111-206 g per ankle would count that share twice). `sim/mujoco/build_model.py` now reconciles to that total, replaces the XH540 servo item and the old femur by the AK45 block items at their rendered centroids (thigh side re-referenced to the knee axis), adds the shank-side yoke and drum 1 on the shank, puts the ankle fork, cradle, hardware and heel base and both STS3250 at their drawn heights (joint axes NOT moved: the pitch axis height is pending Craig), and places the pod explicitly aft (the `bom/power_dist_study.py` convention: centroid half a pod depth behind the torso back face, 375 cm3 bank). `--no-ak45-mass` rebuilds the previous model. `final()`, SIZE_LADDER and SPEC_SHEET are unchanged (the 6S job owns their mass columns, and the knee block and ankle are separate lines here).
 
 **Low / high / nominal.** Both ends are built (`--mass-case`); the default model stays `mid`, as before, and validation uses **high** (the repo's convention in the ankle and AK45 studies).
 
@@ -23,10 +23,11 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Generic sim/variants.py total (old sim mass of the planar sim) | 7.25-8.60 | 8.26-9.81 | 7.97-9.48 | 9.27-11.05 | 8.81-10.51 | 9.84-11.75 |
 | Design budget bom/mass_budget.py final() (6S, pod; XH540-era knees) | 10.91-12.94 | 12.15-14.40 | 11.93-14.17 | 13.76-16.29 | 13.37-15.85 | 14.40-17.09 |
 | Knee adoption on top, g (AK45-10 block net of the XH540, springs and CAN GUESS) | 448 to 498 | 532 to 582 | 479 to 529 | 558 to 608 | 498 to 548 | 575 to 625 |
-| **Sim total = final() + knee adoption** | **11.36-13.44** | **12.68-14.98** | **12.41-14.70** | **14.32-16.90** | **13.87-16.40** | **14.98-17.72** |
-| Sim total minus the generic total, kg | 4.11 to 4.83 | 4.42 to 5.17 | 4.44 to 5.22 | 5.05 to 5.85 | 5.06 to 5.89 | 5.14 to 5.97 |
-| Margin to the 27.2 kg cap at the high end, kg | 13.76 | 12.22 | 12.50 | 10.30 | 10.80 | 9.48 |
-| High end as a share of the cap, % | 49.4 | 55.1 | 54.0 | 62.1 | 60.3 | 65.1 |
+| Drawn ankle joints on top, g (2 x (drawn parts - the replaced 40 % feet share of the undrawn guess); low end carries the low share) | 174 to 96 | 227 to 81 | 187 to 69 | 242 to 27 | 202 to 30 | 249 to -8 |
+| **Sim total = final() + knee adoption + drawn ankles** | **11.53-13.53** | **12.91-15.06** | **12.60-14.77** | **14.56-16.93** | **14.07-16.43** | **15.23-17.71** |
+| Sim total minus the generic total, kg | 4.28 to 4.93 | 4.64 to 5.25 | 4.63 to 5.29 | 5.29 to 5.88 | 5.26 to 5.92 | 5.39 to 5.96 |
+| Margin to the 27.2 kg cap at the high end, kg | 13.67 | 12.14 | 12.43 | 10.27 | 10.77 | 9.49 |
+| High end as a share of the cap, % | 49.8 | 55.4 | 54.3 | 62.2 | 60.4 | 65.1 |
 
 **B. Why the generic total is light: the budget corrections, line by line (g, low to high, summing to final() - generic)**
 
@@ -52,6 +53,16 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | CAN transceiver, cable, wire (GUESS, bom/ak45_study.py) | 10.0 to 30.0 | 10.0 to 30.0 | 10.0 to 30.0 | 10.0 to 30.0 | 10.0 to 30.0 | 10.0 to 30.0 |
 | **Total per robot, g** | **448.1 to 498.1** | **532.2 to 582.2** | **479.4 to 529.4** | **558.0 to 608.0** | **498.2 to 548.2** | **574.6 to 624.6** |
 
+**C2. The drawn-ankle lines on top of final() (g per robot, low to high; bom/ankle_joint.py)**
+
+| Line | S | HD-S | M | HD-M | L | HD |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 x drawn ankle structure (fork, cradle, heel base; printed 1.20 g/cm3) and hardware, servos excluded (bom/ankle_joint.py) | 222.8 | 318.5 | 262.3 | 377.8 | 309.8 | 411.3 |
+| less the feet's 40 % share of the undrawn-structure guess that it replaces (x2 feet) | -49.2 to -127.2 | -91.7 to -237.0 | -74.8 to -193.5 | -135.7 to -350.7 | -108.1 to -279.5 | -162.1 to -419.2 |
+| **Net per robot, g** | **173.6 to 95.6** | **226.8 to 81.4** | **187.4 to 68.8** | **242.2 to 27.1** | **201.7 to 30.4** | **249.1 to -7.9** |
+| Gross drawn ankle per ankle, g (servos excluded) | 111.4 | 159.2 | 131.1 | 188.9 | 154.9 | 205.6 |
+| Drawn ankle CoM above the sim's lumping, mm (both servos included; axes not moved) | +29.5 | +34.0 | +29.8 | +35.2 | +29.6 | +35.6 |
+
 **D. Where the mass sits in the model (centre of mass)**
 
 | Quantity | S | HD-S | M | HD-M | L | HD |
@@ -59,7 +70,7 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Rear pod mass in the model, g (budget POD rows + the GV200) | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 |
 | Pod centroid aft of the torso mid-depth, mm (0.5 x torso depth + 0.5 x pod depth) | 69.2 | 71.4 | 68.8 | 69.7 | 71.2 | 71.2 |
 | Pod centroid height above the hip axis, mm | -10.1 | 8.0 | 3.3 | 13.5 | 25.7 | 25.7 |
-| Whole-robot CoM shift aft from the pod alone, mm (high end) | 9.7 | 9.0 | 8.9 | 7.8 | 8.2 | 7.6 |
+| Whole-robot CoM shift aft from the pod alone, mm (high end) | 9.7 | 9.0 | 8.8 | 7.8 | 8.2 | 7.6 |
 | Thigh CoM toward the knee, mm (knee job, sim/ak45_knee.py) | +45.9 | +44.3 | +51.1 | +46.8 | +54.5 | +47.5 |
 | Shank CoM below the knee, mm: before -> after | 55.0 -> 51.6 | 59.1 -> 53.5 | 63.2 -> 58.0 | 67.4 -> 59.2 | 71.5 -> 64.2 | 71.5 -> 61.7 |
 
@@ -67,13 +78,13 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 
 ## Margin to the 27.2 kg cap
 
-Every size is under the cap at the high end with the knee block (table A): the thinnest margin is HD at 9.48 kg (65.1 % of the cap). Nothing needs trimming.
+Every size is under the cap at the high end with the knee block (table A): the thinnest margin is HD at 9.49 kg (65.1 % of the cap). Nothing needs trimming.
 
 ## What the light masses touched (not re-run)
 
 - **Planar sim, `docs/SIM_RESULTS.md` (all sections), `docs/FAB_GUIDE.md` thermal and knee table, `docs/SCALE.md` variants block:** use the generic 7.25-8.95 kg (base) and `variants.py` totals (7.25-11.75 kg). They are 3.7-5.3 kg below the design and still model MX-64AT knees on 12 V; they are a historical baseline, not a design check. Torque and thermal margins there are optimistic; the sim of record is the MuJoCo model.
-- **MuJoCo sim step 3 (standing, `standing_check*`, `basic_*`, `ankle_study*`, the per-size standing gain sets):** the total was already `final()`, but without the knee block it was 0.50-0.62 kg light (3.5-4.0 %; thigh +0.20-0.22 kg, shank +0.04-0.10 kg per leg missing), and with the pod at x = 0 the standing whole-robot CoM was 7.3-9.0 mm too far forward of the ankle (+15.1...+19.1 mm before, +6.1...+11.8 mm after) and 13.9-17.1 mm too high (`sim/mujoco/mass_com.json`, high mass). Joint holds and heat scale with mass, so they were optimistic by about 4 %; anything that depends on the CoM-to-ankle offset (ankle torque at the stance, toe and heel margins, the standing gains tuned to the old offset, sway) changed in an unknown direction and needs a re-run. Sim steps 4 and 5 built after this commit carry the new masses.
-- **Joint stops (`sim/joint_stops.py`, `docs/JOINT_STOPS.md`):** the run-away inertia table uses the MuJoCo model at the zero pose, mid mass case; the leg subtree inertias were low by the knee block (+0.20-0.22 kg per thigh, +0.04-0.10 kg per shank). Stop loads from inertia are therefore a few percent low; re-run `joint_stops.py --write --doc` after the walking job lands.
+- **MuJoCo sim step 3 (standing, `standing_check*`, `basic_*`, `ankle_study*`, the per-size standing gain sets):** the total was already `final()`, but without the knee block it was 0.58-0.66 kg light (3.6-4.6 %; thigh +0.20-0.22 kg, shank +0.07-0.16 kg per leg missing, knee block and drawn ankle), and with the pod at x = 0 the standing whole-robot CoM was 7.4-8.9 mm too far forward of the ankle (+15.1...+19.1 mm before, +6.2...+11.7 mm after) and 12.3-17.5 mm too high (`sim/mujoco/mass_com.json`, high mass). The ankle's own centre of mass sits 29.5-35.6 mm higher than the sim lumped it; it is placed there now with the axes unmoved. Joint holds and heat scale with mass, so they were optimistic by about 4 %; anything that depends on the CoM-to-ankle offset (ankle torque at the stance, toe and heel margins, the standing gains tuned to the old offset, sway) changed in an unknown direction and needs a re-run. Sim steps 4 and 5 built after this commit carry the new masses.
+- **Joint stops (`sim/joint_stops.py`, `docs/JOINT_STOPS.md`):** the run-away inertia table uses the MuJoCo model at the zero pose, mid mass case; the leg subtree inertias were low by the knee block (+0.20-0.22 kg per thigh, +0.07-0.16 kg per shank including the ankle fork and pitch servo). Stop loads from inertia are therefore a few percent low; re-run `joint_stops.py --write --doc` after the walking job lands.
 - **AK45 knee study (`bom/ak45_study.py`, `docs/AK45_DEEP_KNEE_PROPOSAL.md`, `docs/AK45_KNEE_BLOCK.md`, `bom/knee_skin_thermal.py`, `bom/swing_speed_bar.py`):** `mass_new()` is the pre-pod, pre-6S-feed skin-on mass plus its own deltas, 0.75-0.77 kg below this sim total at every size (12.68 / 14.21 / 13.93 / 16.13 / 15.63 / 16.96 kg against 13.44 / 14.98 / 14.70 / 16.90 / 16.40 / 17.72 kg). The static knee holds, the walking heat (1.01-1.09 x the 2.5 N.m rating) and the skin heat scale with that mass, so they are low by up to about 5-6 % (S 0.753 kg of 12.68). The speed ratios (swing at the raised bar) depend on the shank and rotor, not the whole-robot mass, so they are unchanged.
 - **Not affected:** the 6S pack and current studies (they use `final()` directly), SIZE_LADDER and SPEC_SHEET (`final()`), the BOM.
 
@@ -81,5 +92,5 @@ Every size is under the cap at the high end with the knee block (table A): the t
 
 - The sim's knee ACTUATOR is still the XH540 (torque, speed, spring) in `sim/mujoco/servos.py` and `sim/mujoco/harness.py`; only the knee MASS is now the AK45 block. The walking job owns that switch.
 - Pod position is an ESTIMATE: x uses the pod-study convention (pod behind the torso), z assumes the pod face runs from the bottom of the pelvis core bay to the shoulder line. The pod CAD is not drawn, and its conflict with the spine dock is open. The bank is the 375 cm3 / 420 g envelope; its chemistry is TBD.
-- The power-pod CoM bound in `docs/POWER_DIST_FIT_OPTIONS.md` (9-11 mm with the 375 cm3 bank, 12-16 mm with the 750 cm3 bank) is the pod alone; the sim's net shift is 7.3-9.0 mm because the pod mass was already in the old lump, the knee blocks move the CoM forward by about 0.3-0.7 mm, and the totals differ.
-- `bom/mass_budget.py` final() still omits the AK45 knee block; adding it there would change the SIZE_LADDER and SPEC_SHEET columns, which the 6S job owns: for Craig's decision whether the published mass columns should carry the knee block (+0.45-0.62 kg).
+- The power-pod CoM bound in `docs/POWER_DIST_FIT_OPTIONS.md` (9-11 mm with the 375 cm3 bank, 12-16 mm with the 750 cm3 bank) is the pod alone; the sim's net shift is 7.4-8.9 mm because the pod mass was already in the old lump, the knee blocks move the CoM forward by about 0.3-0.7 mm, and the totals differ.
+- `bom/mass_budget.py` final() still omits the AK45 knee block and the drawn ankle; adding them there would change the SIZE_LADDER and SPEC_SHEET columns, which the 6S job owns: for Craig's decision whether the published mass columns should carry the knee block (+0.45-0.62 kg) and the drawn ankle (-0.01 to +0.25 kg per robot).
