@@ -2041,3 +2041,17 @@ Follow-up to the 3:10 AM PT entry (Craig's 2:53 AM PT pick: forearm lengthened a
 - (d) A hip-lean forward-reach check is run first; Craig then decides the reach bar. The reach test definition is not changed.
 
 Work that follows: trailing-heel rise (toe-off) in `sim/mujoco/dcm_walk.py`, the step-length dial re-run at S, and the hip-lean reach check (`docs/WALKING_CONTROLLER.md`).
+
+## 2026-12-10, about 5:10 AM PT — Joint-stop content model synced to the pelvis-bay CAD at 87ce509 (Jade)
+
+**Follow-up to the 4:19 AM PT pelvis-bay calls.** `sim/joint_stops.py` `bay_contents()` now reads the bay as `cad/pelvis_bay.scad` draws it: the HD-S 6S1P pack (`hds_pack`, 67.65 × 46.1 × 73.15) with its 2 × 2 × 3 flat converter stack on top of the pack; the HD-M 12.1 mm column of converters on end (3 along Y × 4 levels, on the floor, 2 mm off the rear wall); the L and HD decks beside the pack on the floor (deck-to-deck X gap 1.344). S and M unchanged.
+
+**Regenerated:** `docs/joint_stops_HD-S.json`, `docs/joint_stops_HD-M.json`, `docs/joint_stops_L.json`, `docs/joint_stops_HD.json`, `docs/JOINT_STOPS.md`. `cad/joint_stops_data.scad` and `firmware/include/joint_limits.h` did not change.
+
+**Soft limits:** none changed at any size. Hip flexion soft with the relief stays 103 / 96 / 101 / 92.5 / 98 / 91°.
+
+**Hip-relief keep (least wall-less distance to a content corner, ≥ 0.5):** HD-M 0.51 → 1.03, L 0.52 → 2.24; S 0.73, HD-S 0.61, M 0.71, HD none unchanged. The HD-M and L change comes from the 6S2P Nexus on end (48 deep) drawn in `cd12899`, which the unmodified joint-stops code already computed; the committed files were stale.
+
+**120° relief conflicts (parked item, cuts unchanged):** HD-S TinyBMS 23.5, decks 22.7 → pack 16.8, TinyBMS 23.5. HD-M pack 21.2, TinyBMS 19.7 → pack 15.4, TinyBMS 19.7, decks 18.3. L pack 17.6, TinyBMS 15.9 → pack 11.0, TinyBMS 15.9, decks 10.7. HD pack 22.6, TinyBMS 21.1 → pack 16.9, TinyBMS 21.1, decks 16.6. S and M unchanged. The pack-depth part of the HD-M, L and HD change also predates the sync (same `cd12899` cause).
+
+**Flag (not applied):** `--design` now gives a deeper applied relief at HD-M (10°, 10.08 × 1.78 mm; stored 10°, 7.2 × 1.27) and L (45°, 13.44 × 13.44; stored 35°, 10.46 × 7.32), also on the unmodified code. The applied `HIP_RELIEF` and the approved hip-flexion limits are left as they are.

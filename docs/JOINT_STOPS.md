@@ -251,10 +251,10 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 | Hip axis below the pelvis bay floor (mm) | 23.6 | 23.6 | 23.6 | 23.6 | 23.6 | 23.6 |
 | Bay top above the hip axis vs shoulder line (mm) | 131.6 / 129.3 | 149.7 / 139.1 | 131.6 / 148.6 | 171.6 / 158.4 | 170.6 / 168.2 | 171.6 / 168.2 |
 | Hip relief on the bay's front-bottom edge, along the floor x up the front face (mm; face angle) | 1.0 x 0.6 (30°) | 4.3 x 0.8 (10°) | 7.3 x 2.7 (20°) | 7.2 x 1.3 (10°) | 10.5 x 7.3 (35°) | 0.0 x 0.0 (0°) |
-| Hip relief: least wall-less distance to a content corner (mm; ≥ 0.5 required) | 0.73 | 0.61 | 0.71 | 0.51 | 0.52 | none |
+| Hip relief: least wall-less distance to a content corner (mm; ≥ 0.5 required) | 0.73 | 0.61 | 0.71 | 1.03 | 2.24 | none |
 | Hip flexion soft limit without / with the relief (deg) | 102.5 / 103 | 95.5 / 96 | 98.5 / 101 | 92 / 92.5 | 95 / 98 | 91 / 91 |
 | Relief that would give 120° (mm; face angle) | 24.6 x 35.1 (55°) | 39.4 x 39.4 (45°) | 32.7 x 22.9 (35°) | 50.9 x 29.4 (30°) | 41.2 x 28.8 (35°) | 56.5 x 32.6 (30°) |
-| Contents that 120° relief would cut into (mm short of wall + 0.5) | TinyBMS 17.8, converter decks 19.0 | TinyBMS 23.5, converter decks 22.7 | TinyBMS 14.0, converter decks 11.9 | pack 21.2, TinyBMS 19.7 | pack 17.6, TinyBMS 15.9 | pack 22.6, TinyBMS 21.1 |
+| Contents that 120° relief would cut into (mm short of wall + 0.5) | TinyBMS 17.8, converter decks 19.0 | pack 16.8, TinyBMS 23.5 | TinyBMS 14.0, converter decks 11.9 | pack 15.4, TinyBMS 19.7, converter decks 18.3 | pack 11.0, TinyBMS 15.9, converter decks 10.7 | pack 16.9, TinyBMS 21.1, converter decks 16.6 |
 | Hip flexion skin contact, knee 90° / 135° (deg) | 104.5 / 104.5 | 96.0 / 96.0 | 102.5 / 102.5 | 92.8 / 92.8 | 99.5 / 99.5 | 91.0 / 91.0 |
 | Hip adduction vs the other (straight) leg, bare / skin (deg): firmware coupled limit | 10.0 / 9.0 | 11.5 / 9.8 | 13.5 / 12.5 | 14.8 / 13.0 | 16.5 / 15.5 | 16.0 / 14.5 |
 | AK45 knee blocks: gap between the knees at hip roll 0, yaw 0 (mm, bare) | 25.4 | 31.1 | 38.0 | 43.6 | 50.8 | 50.0 |

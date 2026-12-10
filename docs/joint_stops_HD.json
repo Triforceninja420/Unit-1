@@ -118,11 +118,15 @@
      "conflicts": [
       [
        "pack",
-       22.63
+       16.88
       ],
       [
        "TinyBMS",
        21.13
+      ],
+      [
+       "converter decks",
+       16.63
       ]
      ]
     }
