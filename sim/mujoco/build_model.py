@@ -94,6 +94,47 @@ STANCE_PREV_Y = {"S": -212.0, "M": -246.9, "L": -281.4, "HD": -282.2}   # the t3
 STANCE_MODE = "trim"   # Craig 2026-12-09 10:40 PM PT: the straighter option-I stance is the default
 
 
+SOFT_JOINTS = ("hip_pitch", "hip_roll", "hip_yaw", "shoulder_roll", "shoulder_pitch", "shoulder_yaw", "elbow", "forearm_roll",
+               "wrist_flex", "wrist_dev", "neck_tilt", "head_yaw")
+MIRRORED = ("roll", "yaw", "dev")
+
+
+def soft_limits(size):
+    """{joint: (min_deg, max_deg)} for the LEFT side from docs/joint_stops_<size>.json (joint-stops job; read when the
+    model is built, since the values change between its commits), or {} when the file is missing."""
+    f = os.path.join(REPO, "docs", f"joint_stops_{size}.json")
+    if not os.path.exists(f):
+        return {}
+    out = {}
+    for r in json.load(open(f, encoding="utf-8")).get("rows", []):
+        j, sg, soft = r.get("joint"), r.get("sign"), r.get("soft")
+        if j not in SOFT_JOINTS or sg not in (-1, 1) or soft is None:
+            continue
+        lo, hi = out.get(j, (None, None))
+        out[j] = (-float(soft), hi) if sg < 0 else (lo, float(soft))
+    return {j: v for j, v in out.items() if None not in v}
+
+
+def apply_soft_limits(size, bodies):
+    """Joint ranges = the joint-stops soft limits where they exist (right side mirrors roll, yaw and deviation)."""
+    lim = soft_limits(size)
+    for b in bodies:
+        jt = getattr(b, "joint", None)
+        if not jt:
+            continue
+        n = jt["name"]
+        side = n[:2] if n[:2] in ("L_", "R_") else ""
+        key = n[len(side):]
+        if key not in lim:
+            continue
+        lo, hi = lim[key]
+        if side == "R_" and any(k in key for k in MIRRORED):
+            lo, hi = -hi, -lo
+        jt["lo"], jt["hi"] = lo, hi
+    if lim:
+        est("joint_stops", f"joint ranges for {', '.join(sorted(lim))} from docs/joint_stops_{size}.json soft limits (read at build time)")
+
+
 def stance_target(size, s):
     """(x, y) mm of the ankle relative to the hip from firmware/include/config.h (S) and its per-size comment, or the
     option-I trim (--stance trim)."""
@@ -161,9 +202,16 @@ class Body:
 
 STAGE_EFF = SV.STAGE_EFF                 # geared ankle stage efficiency (docs/ANKLE_STAGE.md 0.95, ESTIMATE)
 STAGE_BACKLASH_DEG = SV.STAGE_BACKLASH_DEG   # ESTIMATE until the stage doc
+# Toe tendon routing (Craig 2026-12-10 ~12:09 AM PT: redesign to react against the shin, crossing the ankle, so the toes
+# offload the ankle; design job: docs/TOE_TENDON_REDESIGN.md). anchor "foot" = the current Bowden toes (sheath reacts on
+# the foot: no ankle moment); "shin" = the sheath end is anchored on the shank r_ankle_mm behind the ankle axis, so a
+# tendon tension T flexes the toes (T x channel) and adds T x r_ankle_mm of plantarflexion at the ankle. Optional series
+# spring (N/mm, 0 = rigid) in the line. share = the fraction of the ankle's sagittal moment the controller routes through
+# the tendons (0 = toes only as in step 2). All parameters are placeholders until the redesign lands.
+TOE_TENDON = dict(anchor="foot", anchor_mm_above_ankle=None, r_ankle_mm=0.0, series_k_n_per_mm=0.0, share=0.0)
 ANKLE = "ideal"   # ideal: STS3250 without inertia / backlash (steps 1-2); stock: + rotor inertia and 0.5 deg backlash; geared: STS3250 + 2.5:1 stage
 AK45_MASS = True   # AK45-10 knee block mass and the rear pod placed explicitly, total = sim/sim_mass.py total_kg (False: the previous bom/mass_budget.py final() only)
-KNEE_SERVO = "XH540-W150-T"   # Craig's 2026-12-09 knee swap (XM540-W270-T before); --knee-servo overrides
+KNEE_SERVO = "AK45-10"   # Craig 2026-12-09 11:37 PM PT: AK45-10 V3.0 knees at all sizes (XH540-W150-T before); --knee-servo overrides
 
 
 def build(size, mass_case):
@@ -285,7 +333,7 @@ def build(size, mass_case):
                                   basis=f"STS3032 datasheet (4.5 kg.cm stall, 111 rpm, 1.5 kg.cm rated at 6 V) x channel {chan:.2f} mm / spool {spool_r} mm "
                                         f"x sheath efficiency exp(-{mu} x {bend:.2f} rad) = {eff:.3f}")
             meta_toe = dict(spool_r_mm=spool_r, channel_mm=chan, sheath_mu=mu, sheath_bend_rad=bend, efficiency=eff,
-                            sheath_gap_mm=gap, coupling_rad_per_rad=gap / chan,
+                            sheath_gap_mm=gap, coupling_rad_per_rad=gap / chan, tendon=dict(TOE_TENDON),
                             note="ankle pitch / roll bend the toe sheaths; each radian of bend shifts the line by the sheath gap, "
                                  "moving the toe by gap / channel rad per rad (toward extension: sign ESTIMATE, set by bench B4) "
                                  "unless the spool command is compensated with the measured ankle angles (as firmware/NOTES.md does for the hand)")
@@ -300,7 +348,10 @@ def build(size, mass_case):
         sp = add(f"{side}_shoulder_pitch", (0, sg * ys, torso_h), pelvis, J(f"{side}_shoulder_pitch", (0, 1, 0), -ROM["sh_flex"], ROM["sh_ext"], "MX-64AT", "shoulder_pitch"))
         sr = add(f"{side}_shoulder_roll", (0, 0, 0), sp, J(f"{side}_shoulder_roll", (1, 0, 0), -(ROM["sh_add"] if sg > 0 else ROM["sh_abd"]),
                  (ROM["sh_abd"] if sg > 0 else ROM["sh_add"]), "MX-64AT", "shoulder_roll"))
-        ua = add(f"{side}_upper_arm", (0, 0, 0), sr, J(f"{side}_shoulder_yaw", (0, 0, 1), -ROM["sh_er"], ROM["sh_ir"], "XM430-W350-T", "shoulder_yaw"))
+        ua = add(f"{side}_upper_arm", (0, 0, 0), sr, J(f"{side}_shoulder_yaw", (0, 0, 1),
+                 -(ROM["sh_ir"] if sg > 0 else ROM["sh_er"]), (ROM["sh_er"] if sg > 0 else ROM["sh_ir"]), "XM430-W350-T", "shoulder_yaw"))
+        # shoulder yaw about +z: on the left arm + turns the forearm outward (external rotation), on the right inward;
+        # the range was the same on both sides, so the left was mirrored (joint-stops job flag; fixed step 5)
         fa = add(f"{side}_forearm", (0, 0, -L), ua, J(f"{side}_elbow", (0, 1, 0), -ROM["elbow_flex"], 0, "STS3215", "elbow"))
         wa = add(f"{side}_wrist_a", (0, 0, -L), fa, J(f"{side}_forearm_roll", (0, 0, 1), -ROM["pron"], ROM["sup"], "STS3032", "forearm_roll"))
         wb = add(f"{side}_wrist_b", (0, 0, 0), wa, J(f"{side}_wrist_flex", (0, 1, 0), -ROM["wrist_flex"], ROM["wrist_ext"], "STS3032", "wrist_flex"))
@@ -343,6 +394,7 @@ def build(size, mass_case):
     est("head.neck_z", "neck-tilt axis 25 mm above the shoulder line: ESTIMATE (head not drawn)")
     nk = add("neck", (0, 0, neck_z), pelvis, J("neck_tilt", (0, 1, 0), -ROM["neck_ext"], ROM["neck_flex"], "STS3215", "neck_tilt"))
     hdb = add("head", (0, 0, 0), nk, J("head_yaw", (0, 0, 1), -ROM["neck_rot"], ROM["neck_rot"], "STS3032", "head_yaw"))
+    apply_soft_limits(size, bodies)
     head_top = H - hip_h                                   # top of head at H above ground
     head_h = head_top - neck_z
     head_d, head_w = 0.11 * H, 0.086 * H
@@ -481,7 +533,7 @@ def build(size, mass_case):
             thb.items.append((f"stage-1 spring, anchor, CAN transceiver and wire ({side} knee; GUESS, half of the pair)", spring_can / 2, (0, 0, -L + 40.0 * s), None))
         est("alloc.ak45", f"AK45-10 knee block (sim/ak45_knee.py rendered masses and centroids) replaces the XH540 servo item and the old femur: net "
             f"{gs[0]:.0f}-{gs[1]:.0f} g per robot with the spring / CAN GUESS lines (spring and CAN GUESS placed 40 mm x s above the axis: ESTIMATE); "
-            "the sim's knee ACTUATOR model (torque, speed, spring) is still the XH540 until the walking job switches it")
+            "the knee ACTUATOR model (AK45-10: torque, speed, rotor inertia, stage-1 spring) is in the sim since step 5")
     if AK45_MASS:
         # drawn ankle joint (bom/ankle_joint.py): replaces the feet's 40 % share of the undrawn-structure guess and puts the ankle mass where
         # it is drawn (29.5-35.6 mm higher than the sim's lumping). Joint axes are NOT moved (pitch axis height pending Craig): masses only.
@@ -563,11 +615,27 @@ KNEE_ASSIST_RATE_N_MM = 0.2
 KNEE_ASSIST_ON = True
 
 
+def ak45_stage1(size):
+    """(drum radius mm, stage-1 torque at the stance N.m) of the applied AK45-10 block, read from sim/ak45_knee.py when the
+    model is built (CAD drum radius, Jade's-call spring pick: 0.45 / 0.85 / 1.25 / 1.25 / 1.25 / 1.25 N.m at
+    S / HD-S / M / HD-M / L / HD on main 00da7c0)."""
+    sys.path.insert(0, os.path.join(REPO, "bom"))
+    import ak45_knee as AKK
+    return AKK.CAD[size]["r"], AKK.pick_ta(size)
+
+
 def knee_spring_attr(meta, jname):
     """MuJoCo joint spring: tau = -stiffness (q - springref). With q = knee flexion (rad, +), r (F0 + k r q) gives
-    stiffness = k r^2 and springref = -F0 / (k r)."""
+    stiffness = k r^2 and springref = -F0 / (k r). AK45-10 knee: stage 1 = ta at the stance flexion q_st, rising at
+    k r^2, so springref = q_st - ta / (k r^2). Stage 2 (past the engagement angle) is not modelled (not reached here)."""
     if not (KNEE_ASSIST_ON and jname.endswith("_knee")):
         return ""
+    if KNEE_SERVO == "AK45-10":
+        r_mm, ta = ak45_stage1(meta["size"])
+        r = r_mm / 1000.0
+        k = KNEE_ASSIST_RATE_N_MM * 1000.0
+        q_st = abs(meta["stance"]["q_knee"])
+        return f' stiffness="{k * r * r:.6g}" springref="{q_st - ta / (k * r * r):.6g}"'
     r_mm, f0 = KNEE_ASSIST[meta["size"]]
     r = r_mm / 1000.0
     k = KNEE_ASSIST_RATE_N_MM * 1000.0
@@ -600,7 +668,7 @@ def write_mjcf(bodies, meta, path, kp_rad=0.10, kv_ratio=0.06, armature=0.0):
         if b.joint:
             j = b.joint
             sv = SERVOS[j["servo"]]
-            armature_ = armature
+            armature_ = armature + (SV.AK45_ARMATURE if j["servo"] == "AK45-10" else 0.0)
             stall = sv["stall_nm"]
             kp = stall / kp_rad
             backlash, enc_backlash, enc_ratio = 0.0, 0.0, 1.0
@@ -667,13 +735,20 @@ def main():
     ap.add_argument("--no-knee-assist", action="store_true")
     ap.add_argument("--stance", default="trim", choices=["config", "trim"], help="config.h stance or the option-I trim (GAIT_GAP_PROPOSAL s9.5)")
     ap.add_argument("--tag", default="", help="suffix for the output file names (studies)")
-    ap.add_argument("--knee-servo", default=KNEE_SERVO, choices=["XH540-W150-T", "XM540-W270-T"])
+    ap.add_argument("--knee-servo", default=KNEE_SERVO, choices=["AK45-10", "XH540-W150-T", "XM540-W270-T"])
     ap.add_argument("--no-ak45-mass", action="store_true", help="previous mass model: bom/mass_budget.py final() only (XH540-era knee, whole difference in one torso lump)")
-    ap.add_argument("--ankle", default="ideal", choices=["ideal", "stock", "geared"],
+    ap.add_argument("--ankle", default="stock", choices=["ideal", "stock", "geared"],
                     help="ankle actuator: ideal STS3250 (steps 1-2), stock STS3250 with rotor inertia and backlash, or geared STS3250 + 2.5:1 (step 3)")
     ap.add_argument("--stage-eff", type=float, default=SV.STAGE_EFF, help="geared ankle: stage efficiency (sensitivity)")
     ap.add_argument("--stage-backlash-deg", type=float, default=SV.STAGE_BACKLASH_DEG, help="geared ankle: stage backlash (sensitivity)")
+    ap.add_argument("--toe-anchor", default="foot", choices=["foot", "shin"], help="toe tendon sheath anchor (shin = redesign, crosses the ankle)")
+    ap.add_argument("--toe-r-ankle-mm", type=float, default=0.0, help="shin anchor: tendon moment arm about the ankle pitch axis (mm)")
+    ap.add_argument("--toe-anchor-mm", type=float, default=None, help="shin anchor: anchor height above the ankle axis (mm; recorded)")
+    ap.add_argument("--toe-series-k", type=float, default=0.0, help="series spring in each toe line (N/mm, 0 = rigid)")
+    ap.add_argument("--toe-share", type=float, default=0.0, help="shin anchor: fraction of the ankle sagittal moment routed via the tendons")
     a = ap.parse_args()
+    globals()["TOE_TENDON"] = dict(anchor=a.toe_anchor, anchor_mm_above_ankle=a.toe_anchor_mm, r_ankle_mm=a.toe_r_ankle_mm,
+                                   series_k_n_per_mm=a.toe_series_k, share=a.toe_share)
     globals()["ANKLE"] = a.ankle
     globals()["AK45_MASS"] = not a.no_ak45_mass
     globals()["STAGE_EFF"] = a.stage_eff
@@ -690,7 +765,12 @@ def main():
     est("friction", "foot-floor friction coefficient 1.0 (MuJoCo default): ESTIMATE; sole material not selected")
     est("joint_limits", "joint ranges are the AAOS human normal ROM the repo cites (goniometer.io); the robot's real mechanical stops are not in the repo: TBD")
     est("fingers_toes", "fingers lumped into the hand body (no finger joints); 10 toes modelled (5 per foot, own MTP joint each, CAD ROM and widths / lengths from cad/toe_joint.scad and cad/forefoot.scad), driven by one STS3032 each through a tendon (TOE1 in servos.py: joint torque and speed through the 5 mm spool / 2.7 mm channel ratio, sheath friction ignored = optimistic); toe PIP / DIP not modelled (not used in V1 per the CAD); finger and toe servo mass sits in the torso pack and shanks as in the repo")
-    if KNEE_ASSIST_ON:
+    if KNEE_ASSIST_ON and KNEE_SERVO == "AK45-10":
+        r_mm, ta = ak45_stage1(a.size)
+        est("knee_spring", f"AK45-10 knee stage-1 assist (sim/ak45_knee.py, read at build time): drum r {r_mm} mm, {ta} N.m at the stance "
+            f"flexion, rate 0.2 N/mm ASSUMED (spring part TBD); stage 2 not modelled. Knee actuator AK45-10: 7 N.m peak, 2.5 N.m rated, "
+            f"{SERVOS['AK45-10']['noload_rpm']:.1f} rpm no-load at 22.2 V (linear line, ESTIMATE), reflected rotor {SV.AK45_ARMATURE:.2e} kg.m^2")
+    elif KNEE_ASSIST_ON:
         est("knee_spring", "knee spring assist modelled per docs/GAIT_GAP_PROPOSAL.md section 9.4 (XH540 re-size): r (F0 + k r theta) with k = 0.2 N/mm ASSUMED (spring part TBD); 0.346 N.m at a straight knee, 0.371 N.m at 68 deg (M)")
     else:
         est("no_spring", "knee passive spring assist not modelled (--no-knee-assist): servo carries the whole load")

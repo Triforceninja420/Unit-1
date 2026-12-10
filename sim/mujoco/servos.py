@@ -108,3 +108,15 @@ SERVOS["STS3250-G2.5"] = dict(name="STS3250 + 2.5:1 stage", mass_g=_A["mass_g"],
                                     "docs/ANKLE_STAGE.md, efficiency 0.95 (ESTIMATE): 11.65 N.m stall, 30 rpm = 180 deg/s, "
                                     "3.73 N.m rated (ideal 12.26 / 3.92)",
                               url=_A["url"])
+
+# AK45-10 V3.0 knee (Craig 2026-12-09 11:37 PM PT, all six sizes; CAD on main 00da7c0, sim/ak45_knee.py): CubeMars page /
+# bom/ak45_study.py AK45: 7 N.m peak, 2.5 N.m rated, 150 rpm no-load at 24 V (linear in voltage), 262 g, 10:1. Rail 22.2 V
+# (6S nominal, 3.7 V/cell, the voltage sim/ak45_knee.py picks the spring at) -> 138.75 rpm no-load. The harness torque-speed
+# line is linear from 7 N.m to no-load (ESTIMATE; pessimistic against the vendor droop of about 10 rpm per N.m to 2 N.m).
+# Rotor inertia 157.33 g.cm^2 x 10^2 reflected (sim/ak45_knee.py ROTOR_J). Case about 53 x 53 x 43 mm (ESTIMATE box).
+AK45_RAIL_V = 22.2
+AK45_ARMATURE = 157.33e-7 * 10.0 ** 2
+SERVOS["AK45-10"] = dict(name="CubeMars AK45-10 V3.0", mass_g=262.0, dims_mm=(53.0, 53.0, 43.0), stall_nm=7.0,
+                         noload_rpm=150.0 * AK45_RAIL_V / 24.0, rail_v=AK45_RAIL_V, cont_nm=2.5, ratio=10.0,
+                         basis="CubeMars AK45-10 V3.0 (bom/ak45_study.py): 7 N.m peak, 2.5 N.m rated, 150 rpm at 24 V scaled to 22.2 V",
+                         url="https://www.cubemars.com/")

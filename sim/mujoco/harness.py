@@ -79,18 +79,48 @@ class Robot:
         self.qd_peak = np.zeros(len(self.names))      # peak |joint speed| since reset (rad/s), per physics step
         self.integ = np.zeros(len(self.names))
         self.tau_ff = np.zeros(len(self.names))
+        self.tau_net = np.zeros(len(self.names))      # torque the servos deliver (after the clip, damping included)
         # toe tendon coupling (build_model meta toe_drive): ankle pitch / roll bend the sheaths and shift each toe
         td = self.meta.get("toe_drive") or {}
         self.toe_c = float(td.get("coupling_rad_per_rad", 0.0))
         self.toe_comp = True      # controller adds the same term from the measured ankle angles (firmware/NOTES.md method)
         self.toe_ix = np.array([i for i, n in enumerate(self.names) if "_toe" in n], int)
         self.toe_ankle = np.array([[self.idx[f"{self.names[i][0]}_ankle_pitch"], self.idx[f"{self.names[i][0]}_ankle_roll"]] for i in self.toe_ix], int).reshape(-1, 2)
+        # toe tendon routing (build_model TOE_TENDON): a shin-anchored line crossing the ankle adds T x r_ankle of
+        # plantarflexion at the ankle (applied as a joint force, not ankle-servo torque); optional series spring
+        tt = td.get("tendon") or {}
+        self.toe_shin = tt.get("anchor") == "shin" and float(tt.get("r_ankle_mm") or 0.0) > 0
+        self.toe_r_ankle = float(tt.get("r_ankle_mm") or 0.0) / 1000.0
+        self.toe_r_mtp = float(td.get("channel_mm", 2.7)) / 1000.0
+        self.toe_share = float(tt.get("share") or 0.0)
+        ks = float(tt.get("series_k_n_per_mm") or 0.0)
+        if ks > 0 and len(self.toe_ix):     # series spring: rotational stiffness k r^2 in series with the servo P gain
+            kr = ks * 1000.0 * self.toe_r_mtp ** 2
+            self.kp[self.toe_ix] = self.kp[self.toe_ix] * kr / (self.kp[self.toe_ix] + kr)
+        self.toe_side_ankle = {s: (np.array([i for i in self.toe_ix if self.names[i][0] == s], int),
+                                   self.vadr[self.idx[f"{s}_ankle_pitch"]]) for s in "LR"} if len(self.toe_ix) else {}
+        # passive plantar spring line on the shank (docs/TOE_TENDON_REDESIGN.md section 6, sim/toe_tendon_params.json): off unless
+        # UNIT1_SPRING_LINE=1 (a study switch, so ankle_margin / standing_check can run both ways). T = ks max(0, x0 - ra (q - q0)),
+        # q0 = the settled stance ankle pitch (set on the first step after reset), force T ra on the ankle pitch dof (plantarflexion +),
+        # preload x0 = 0.040 N.m/kg x this robot's mass / (ra ks); the ankle feed-forward drops by the same T ra. No toe force
+        # (forefoot insertion); the sheath lost motion term is dropped as in the redesign study's reference implementation.
+        self.spring_line = os.environ.get("UNIT1_SPRING_LINE") == "1"
+        self.sl_m = {"L": 0.0, "R": 0.0}
+        self.sl_q0 = None
+        if self.spring_line:
+            pj = json.load(open(os.path.join(HERE, "..", "toe_tendon_params.json")))
+            self.sl_ra, self.sl_ks = float(pj["ra_m"]), float(pj["ks_N_per_mm"]) * 1000.0
+            self.sl_T0 = float(pj["preload_moment_per_kg_Nm"]) * float(self.m.body_subtreemass[1]) / self.sl_ra
+            self.sl_x0 = self.sl_T0 / self.sl_ks
+            self.toe_c = 0.0
         self.leg_joint_set = {n for n in self.names if n[:2] in ("L_", "R_") and any(x in n for x in ("hip", "knee", "ankle"))}
 
     # ------------------------------------------------------------------ reset
     def reset_stand(self, q=None):
         m, d = self.m, self.d
         mujoco.mj_resetData(m, d)
+        self.sl_q0 = None
+        self.sl_m = {"L": 0.0, "R": 0.0}
         q = self.q_stand if q is None else q
         d.qpos[self.qadr] = q
         d.qpos[3] = 1.0
@@ -124,6 +154,10 @@ class Robot:
         motoring = tau * qd > 0
         lim = np.where(motoring, self.stall * np.clip(1 - np.abs(qd) / self.w0, 0, 1), self.stall)
         out = np.clip(tau, -lim, lim)
+        # delivered torque (step 5 reporting fix, Jade's call; dynamics unchanged): the D term -kv qd is applied by
+        # MuJoCo's implicit joint damping outside this clip, so the joint receives out - kv qd. Reports used `out`
+        # alone, which read kv qd too high on a moving joint (the step 3 weight-shift "roll fight").
+        self.tau_net = out - self.kv * qd
         sat = np.abs(out) >= 0.99 * self.stall
         self.sat_run = np.where(sat, self.sat_run + self.m.opt.timestep, 0)
         self.sat_time = np.maximum(self.sat_time, self.sat_run)
@@ -131,6 +165,10 @@ class Robot:
 
     def step(self, q_ref, qd_ref=None, tau_ff=None):
         if tau_ff is not None:
+            if self.spring_line:
+                tau_ff = np.array(tau_ff, float)
+                for s_ in "LR":
+                    tau_ff[self.idx[f"{s_}_ankle_pitch"]] -= self.sl_m[s_]
             self.tau_ff = tau_ff
         q_ref = np.clip(q_ref, self.lo, self.hi)
         if self.toe_c and len(self.toe_ix):
@@ -140,6 +178,19 @@ class Robot:
             q_ref[self.toe_ix] -= self.toe_c * np.abs(q[self.toe_ankle]).sum(1)
         self.q_ref_last = q_ref
         self.d.ctrl[:] = self.servo_tau(q_ref, qd_ref)
+        if self.toe_shin:
+            for s, (ti, dof) in self.toe_side_ankle.items():
+                T = np.clip(self.tau_net[ti], 0.0, None).sum() / self.toe_r_mtp     # tendon tension (pull only), N
+                self.d.qfrc_applied[dof] = T * self.toe_r_ankle
+        if self.spring_line:
+            qa = self.d.qpos[self.qadr]
+            if self.sl_q0 is None:
+                self.sl_q0 = {s_: float(qa[self.idx[f"{s_}_ankle_pitch"]]) for s_ in "LR"}
+            for s_ in "LR":
+                i = self.idx[f"{s_}_ankle_pitch"]
+                T = max(0.0, self.sl_ks * (self.sl_x0 - self.sl_ra * (qa[i] - self.sl_q0[s_])))
+                self.sl_m[s_] = T * self.sl_ra
+                self.d.qfrc_applied[self.vadr[i]] = T * self.sl_ra
         mujoco.mj_step(self.m, self.d)
         np.maximum(self.qd_peak, np.abs(self.d.qvel[self.vadr]), out=self.qd_peak)
 
