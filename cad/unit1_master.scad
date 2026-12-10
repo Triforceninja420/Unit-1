@@ -9,6 +9,7 @@
 //   S  = base size, s = 1.00, 110 mm links, H ~449 mm (bottom of the locked 450-600 mm class)
 //   M  = s 1.15, H ~516 mm;  L = s 1.30, H ~584 mm
 //   HD = Heavy-Duty: L geometry (s 1.30) with spar walls x1.5, deeper bar and the 3/8 in knee pin.
+//   HD-S = HD parameters at s = 1.075, H ~483 mm;  HD-M = HD parameters at s = 1.225, H ~550 mm (adopted 2026-12-09 11:58 PM PT).
 // What scales with s: link length, bar depth, spar wall, wire tunnel, clevis width and length.
 // What does not: servo pockets, pocket depth, servo clusters.
 // KNEE SERVO CHANGE OPEN (Craig-approved 2026-12-09 10:17 PM PT): the knee is now the XH540-W150-T, the same
@@ -34,6 +35,8 @@ VARIANTS = [
     ["M",  1.15, 1.0, 7.9375, 4.6355, 516],
     ["L",  1.30, 1.0, 9.525,  6.223,  584],
     ["HD", 1.30, 1.5, 9.525,  6.223,  584],
+    ["HD-S", 1.075, 1.5, 9.525, 6.223, 483],   // adopted 2026-12-09 11:58 PM PT: HD parameters at s = 1.075
+    ["HD-M", 1.225, 1.5, 9.525, 6.223, 550],   // adopted 2026-12-09 11:58 PM PT: HD parameters at s = 1.225
 ];
 function vrow(n) = VARIANTS[search([n], VARIANTS)[0]];
 

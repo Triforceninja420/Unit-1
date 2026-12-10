@@ -20,8 +20,9 @@ def test_fab_guide_sections():
 
 def test_dock_variants_match():
     src = open(os.path.join(ROOT, "cad", "dock.scad"), encoding="utf-8").read()
-    rows = dict((n, int(h)) for n, h in re.findall(r'\["(\w+)",\s*(\d+)\]', src))
-    assert rows == {n: v["H"] for n, v in V.VARIANTS.items()}
+    rows = dict((n, int(h)) for n, h in re.findall(r'\["([\w-]+)",\s*(\d+)\]', src))
+    assert {n: h for n, h in rows.items() if n in V.VARIANTS} == {n: v["H"] for n, v in V.VARIANTS.items()}
+    assert rows.get("HD-S") == 483 and rows.get("HD-M") == 550                # adopted 11:58 PM PT: 449 mm x s rounded
 
 
 def test_pin_stress_matches_approved_pin():

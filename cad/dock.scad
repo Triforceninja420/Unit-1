@@ -15,7 +15,7 @@ seg     = 0;
 $fn = 40;
 
 // [name, height mm] as in unit1_master.scad / sim/variants.py
-DOCK_VARIANTS = [["S", 449], ["M", 516], ["L", 584], ["HD", 584]];
+DOCK_VARIANTS = [["S", 449], ["M", 516], ["L", 584], ["HD", 584], ["HD-S", 483], ["HD-M", 550]];
 H = DOCK_VARIANTS[search([variant], DOCK_VARIANTS)[0]][1];
 
 // Body ratios (Drillis & Contini 1966 via Winter, Fig. 4.1): foot length 0.152 H, foot width
