@@ -129,11 +129,16 @@ CORE = ("Turnigy", "Nexus", "Enepaq", "TDK", "OVP", "MEGA", "Bus bars", "Logic")
 # about 89 x 46 x 73 mm built (ESTIMATE: 4 x 21.55 + 3, 2 x 21.55 + 3, 70.15 + 3), about 600 g, 10 Ah, 144 Wh. The repo model keeps HD-S out of
 # VARIANTS and MB.BATTERY, so only slot() reads it; pack() would map a 600 g battery to the Rapid, so HD-S must not be added to MB.BATTERY at
 # 600 g without a branch for this tuple (core height with it: 136.7 mm against the 139.1 mm torso).
-PACK_4S2P_BUILD = ("4S2P build, 8 x Molicel P50B (HD-S pack)", (73.0, 46.0, 89.0), 1, 600, "ESTIMATE: cells vendor data, built size and mass estimated")
+PACK_4S2P_BUILD = ("4S2P build, 8 x Molicel P50B (HD-S pack until 11:43 PM PT, history)", (73.0, 46.0, 89.0), 1, 600, "ESTIMATE: cells vendor data, built size and mass estimated")
+# HD-S pack since Craig's decision of 2026-12-09 11:43 PM PT (6S for the AK45-10 knees, docs/POWER_6S.md): 6 Molicel P50B as 6S1P in a
+# 3 x 2 grid, cells upright: 3 x 21.55 + 3 = 67.65 mm across the bay width, 2 x 21.55 + 3 = 46.1 mm deep, 70.15 + 3 = 73.15 mm tall
+# (the same +3 mm allowances as the 4S2P estimate), 6 x 75 g = 450 g (the 4S2P's 75 g per cell with materials), 6 x 18.0 Wh = 108 Wh.
+PACK_6S1P_BUILD = ("6S1P build, 6 x Molicel P50B (HD-S pack)", (67.65, 46.1, 73.15), 1, 450, "ESTIMATE: cells Molicel datasheet, built size and mass estimated")
+HDS_PACK = PACK_6S1P_BUILD
 
 
 EXTRA = {   # size-ladder proposal (docs/SIZE_LADDER_PROPOSAL.md, not approved): s, H, pack footprint across the bay width (mm)
-    "HD-S": dict(s=1.075, H=483, pack_w=73.0),     # Craig 11:21 PM PT: 4S2P build (PACK_4S2P_BUILD) on its 46 x 73 end, 89 mm high; was the Nexus on end (71 x 72 base, 93 mm high)
+    "HD-S": dict(s=1.075, H=483, pack_w=67.65),    # Craig 11:43 PM PT: 6S1P build (PACK_6S1P_BUILD), cells upright, 67.65 mm across, 73.15 mm high; was the 4S2P (73.0) and before it the Nexus (72.0)
     "HD-M": dict(s=1.225, H=550, pack_w=93.0),     # Nexus flat (93 x 71 base)
 }
 
@@ -150,6 +155,17 @@ def slot(name):
         used = 1 + 44 + 2 + 12.1 + 2 + 12.1 if name in ("S", "M") else 1 + 93
     w = W - used - 1
     return w, w - TINY[1][2]
+
+
+def extra_core(name, pack_item):
+    """Core-set height for a size-ladder size (HD-S, HD-M) with a given pack box: the same rule as core()."""
+    e = EXTRA[name]
+    W, D = 0.191 * e["H"], 70.0 * e["s"]
+    its = [pack_item] + [i for i in COMMON if i[0].startswith(CORE) and not i[0].startswith("Enepaq")]
+    v_tot = sum(vol(i) for i in its)
+    tallest = max(fit_height(i[1], W, D) for i in its)
+    h = max(v_tot * 1000.0 / (W * D * PACK_EFF), tallest + FLOOR_MM)
+    return dict(W=W, D=D, vol=v_tot, h=h, torso_h=0.288 * e["H"], mass=sum(i[2] * i[3] for i in its) + TINY[3])
 
 
 def core(name, sensors=False):
