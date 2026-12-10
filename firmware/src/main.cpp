@@ -10,6 +10,7 @@
 #include "config.h"
 #include "balance_controller.h"
 #include "knee_ak45.h"
+#include "knee_ak45_config.h"
 #include "knee_can_twai.h"
 
 uint32_t last_loop_time = 0;
@@ -21,11 +22,19 @@ static KneeAk45 knees(knee_can);
 static bool knee_enable_logged = false;
 static float knee_cmd_deg = 0.0f;
 
-// Kill switch, BMS trip and bus-loss inputs to the knee lowering. Their GPIOs are not assigned yet
-// (TBD with the power job and the fabricator; docs/SYSTEMS_SPEC.md section 16.7), so they read false.
-static bool readKillSwitch() { return false; }
+// Kill-switch and power-loss sense inputs to the knee lowering (knee_ak45_config.h; docs/pinout.md).
+// Fail-safe: HIGH = healthy; a LOW read (or a broken wire, internal pull-down) for SENSE_DEBOUNCE_LOOPS
+// consecutive loops is a trip. The BMS trip has no wire yet (BMS link optional, docs/pinout.md): a BMS
+// cut removes the pack, which the power sense sees.
+static uint8_t kill_low_loops = 0, power_low_loops = 0;
+static bool senseTrip(int pin, uint8_t &low_loops) {
+    if (digitalRead(pin) == LOW) { if (low_loops < 255) low_loops++; }
+    else low_loops = 0;
+    return low_loops >= KneeAk45Config::SENSE_DEBOUNCE_LOOPS;
+}
+static bool readKillSwitch() { return senseTrip(KneeAk45Config::PIN_KILL_SENSE, kill_low_loops); }
 static bool readBmsTrip()    { return false; }
-static bool readPowerLoss()  { return false; }
+static bool readPowerLoss()  { return senseTrip(KneeAk45Config::PIN_POWER_SENSE, power_low_loops); }
 
 static int16_t degToCounts(float deg) {
     float raw = (float)EndoskeletonConfig::SERVO_CENTER_COUNT
@@ -107,6 +116,8 @@ void setup() {
     Serial.begin(EndoskeletonConfig::SERIAL_DEBUG_BAUD);
 
     pinMode(EndoskeletonConfig::PIN_STATUS_LED, OUTPUT);
+    pinMode(KneeAk45Config::PIN_KILL_SENSE, INPUT_PULLDOWN);
+    pinMode(KneeAk45Config::PIN_POWER_SENSE, INPUT_PULLDOWN);
     pinMode(EndoskeletonConfig::PIN_SERVO_ENABLE, OUTPUT);
     pinMode(EndoskeletonConfig::PIN_BUS_DIR, OUTPUT);
     digitalWrite(EndoskeletonConfig::PIN_BUS_DIR, LOW);

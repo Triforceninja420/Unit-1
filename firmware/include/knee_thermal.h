@@ -1,6 +1,6 @@
 // AK45-10 knee thermal model, torque derate curve, rest windows and the shedding cap (host-testable).
-// Model (estimate, parameters fitted on the bench in B32):
-//   winding estimate  T_w = T_ntc + dT
+// Model (estimate; parameters from the fast part of docs/KNEE_THERMAL.md's fit, refitted on the bench in B32):
+//   winding estimate  T_w = T_ntc + dT   (the torque derate acts on it; rest and fault act on T_ntc)
 //   d(dT)/dt = (dT_rated * (I / I_rated)^2 - dT) / tau
 // i.e. a first-order copper-loss model scaled so that the rated (continuous) current gives the rise
 // dT_rated in steady state; the peak current gives (I_peak / I_rated)^2 times that. Exact discrete step.
@@ -44,7 +44,7 @@ float shedFactor(uint8_t level, const float *factors, float floor);
 // Final knee torque cap: the lower of the thermal cap and the shed share of the peak torque.
 float kneeCapNm(float thermal_cap_nm, uint8_t shed_level, const float *factors, float floor, float peak_nm);
 
-// Rest windows: enter at t_enter; leave only when the estimate is at or below t_exit AND the window
+// Rest windows: enter at t_enter; leave only when the temperature is at or below t_exit AND the window
 // has lasted at least min_ms.
 class RestScheduler {
 public:

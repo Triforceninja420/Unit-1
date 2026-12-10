@@ -821,3 +821,19 @@ Pad elastomer pick, dowel pick, horn and case screw patterns per servo, ring and
 ### For the fabricator (B25)
 - Confirm on the bench that the foot is flat at the new stance.
 - Set the per-joint sign and zero constants. The firmware has none yet, and the right leg still gets the left leg's commands unmirrored.
+
+## 2026-12-10, 12:13 AM PT — Craig's decision: the knee lowering ends at 135° with the protections on (AK45-10 firmware)
+
+**Craig-decided (12:13 AM PT):** the power-loss controlled lowering keeps going to 135° at every size, accepting the thinner knee margin there: 7.0 N·m peak against the 135° need is 1.44× at S, 1.15× at HD-S, 1.09× at M, 1.36× at HD-M and 1.42× at L (HD 1.53×), all inside the peak (`docs/AK45_DEEP_KNEE_PROPOSAL.md`). This closes the study's needs-OK on the 135° end point (its item 3; the conservative option of stopping short of 135° is not taken). The heat throttle and the torque limits stay active during the lowering.
+- Firmware: `LOWER_END_DEG` stays 135°; `KneeAk45::update()` now applies the same thermal derate and shed cap in the lowering as in running (it used the 7 N·m peak whatever the caps, an earlier Jade's call that this replaces). Test: `test_lowering_keeps_thermal_and_shed_caps`. Details: `docs/SYSTEMS_SPEC.md` section 16.7.
+- **Flagged for Craig (derived, no change made):** the 135° hold needs 7.0 ÷ margin = 4.86 (S), 6.09 (HD-S), 6.42 (M), 5.15 (HD-M), 4.93 (L) and 4.58 N·m (HD). With the caps on, the knee gets that only while its winding estimate is at or below 81.3–85.4 °C; shed level 3 (5.95 N·m) is short at HD-S and M; and a lowering started by the over-temperature fault (NTC ≥ 95 °C) runs at the 2.0 N·m floor, short at every size. In those cases the knee bends faster than the profile near the end instead of holding it. Craig decides whether the caps should be lifted for the last part of the descent.
+
+### Same commit series: knee thermal aligned with `docs/KNEE_THERMAL.md` (Jade's call for Craig's review)
+- The rest window (80 °C, the study's placeholder throttle; exit 70 °C after 60 s) and the over-temperature fault (95 °C) now act on the driver-reported NTC, the quantity the study models. The winding estimate only derates the torque (7.0 N·m to 80 °C, 2.5 N·m at 90 °C, 2.0 N·m floor from 95 °C); its constants are the study's fast part (22.8 K at the rated current, τ 70.5 s), replacing the unsourced 25 K / 60 s. With these, a two-leg hold with the stage-1 spring never reaches the fault in any case the study tabulates; a no-spring hold under the skin (k ≥ 1.5) and a one-leg hold (2.1–2.8 min) start a rest window instead (`docs/SYSTEMS_SPEC.md` section 16.5).
+- MIT ranges corrected to the SW manual's parameter table (page 31): position ±12.56 rad, Kp 0–500, Kd 0–5 apply to every model, the AK45-10 included (earlier marked TBD with ±12.5 rad).
+- The 0x29 temperature byte is read as the motor NTC (PM 4.3.1's table and example code; its prose says driver board): B32 step (d) confirms.
+- The torque-constant discrepancy no longer blocks anything: MIT torque is sent in N·m and the thermal model works in amps; Kt is used only by the bus-current fallback estimate.
+- Kill sense GPIO 15 and power sense GPIO 21, fail-safe (HIGH = healthy, a broken wire trips), 30 ms debounce (`docs/pinout.md`).
+
+### For the fabricator (not Craig's items)
+- 3.3 V level shifting (optocoupler or divider) and wiring for the kill sense and power sense inputs; B32 steps (i) and (j).
