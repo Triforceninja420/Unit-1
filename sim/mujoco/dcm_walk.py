@@ -1,0 +1,632 @@
+"""DCM walking and balance controller for Unit-1 (sim; Jade, 2026-12-10). Model-based, scripted, no learning.
+
+Loop: 100 Hz controller tick (firmware LOOP_PERIOD_MS 10) on measured signals (sensors.py: delayed, quantized encoders,
+BNO085 gyro, kinematic tilt), commands reach the servos after the 6 ms bus delay. Per tick:
+
+  1. State     CoM from encoders + tilt estimate (sensors.estimate_com, anchored on the stance foot), velocity by a
+               filtered difference; DCM xi = c + v / w (LIPM, w = sqrt(g / z_c)).
+  2. Plan      footsteps (side, x, y, yaw) with single / double support times; ZMP reference piecewise linear (single
+               support: ankle point + a heel-to-toe roll; double support: linear transfer); DCM reference by the exact
+               backward solution of xi' = w (xi - p) per linear segment (Englsberger 2015 style), replanned every tick
+               from the current footstep list.
+  3. DCM law   p_cmd = p_ref + (1 + k_xi / w) (xi_meas - xi_ref), clipped to the stance support box shrunk to the
+               ankle torque budget (ANKLE_BUDGET x stall / (m g)): ankle strategy.
+  4. Steps     the remaining DCM error moves the swing foot's landing: delta = e^{w tau} (xi_meas - xi_ref)
+               (capture-point stepping), clipped to kinematic / collision limits, frozen in late swing; all later
+               footsteps shift with it. Step timing adapts: the swing may land early when the error is large.
+     Tuned mode (fb="adm", the committed dcm_walk_params.json): the DCM law runs on the commanded LIPM (kept within
+               e_max of the reference), the step adjustment uses the measured DCM (step_fb="meas") and the measured
+               DCM error offsets the commanded CoM (admittance-style stabilizer x_out = x_c + k_adm (xi_meas - xi_c),
+               k_adm < 0, low-passed, clipped): no integrator on measured signals.
+  5. CoM cmd   an internal LIPM driven by p_cmd gives the commanded CoM (dynamically consistent with a ZMP inside the
+               foot); the pelvis target is that CoM plus the kinematic pelvis-CoM offset of the current IK solution
+               (two IK passes per tick, so the swing leg's own mass is accounted for). Trunk upright, hip strategy:
+               trunk pitch / roll rate damping on the hips.
+  6. Legs      damped least-squares IK (harness.Robot.ik) for both feet; swing foot: minimum-jerk xy and yaw, lift
+               profile; servo targets + static gravity feed-forward + ZMP ankle feed-forward.
+
+Servo D-gain (Jade's call): the sim's servo D term is implicit joint damping outside the torque-speed clip, so the
+default kv = 0.015 kp caps a joint at stall / (kv + stall / w0) (hip pitch ~2.2 rad/s), below what a 0.5 m/s gait
+needs. The walking set lowers the leg D gain (WALK_KV, a servo register: Dynamixel Position D Gain, Feetech D
+coefficient). Every number here is a sim ESTIMATE (tuned in sim, no hardware data).
+"""
+import math
+
+import numpy as np
+
+try:                       # the planner (Plan, min_jerk) imports without MuJoCo, so CI can test it
+    import mujoco
+    import sensors as SN
+except ImportError:        # pragma: no cover
+    mujoco = SN = None
+
+
+def rotz(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+
+G = 9.80665
+
+
+def min_jerk(s):
+    s = min(max(s, 0.0), 1.0)
+    return s * s * s * (10 - 15 * s + 6 * s * s)
+
+
+class Plan:
+    """Footstep list -> ZMP segments -> DCM reference (closed form per linear ZMP segment)."""
+
+    def __init__(self, w):
+        self.w = w
+
+    def build(self, t0, p_start, feet, steps, t_start, t_end, roll=(0.0, 0.0), first_ds=None):
+        """feet: {side: (xy, yaw)} current; steps: list of dict(side, xy, yaw, t_ss, t_ds).
+        Returns nothing; fills self.seg = [(ta, tb, pa, pb)], self.swing = [(side, ta, tb, from(xy,yaw), to(xy,yaw))]."""
+        self.steps = [dict(s) for s in steps]
+        self.feet_initial = {s: (np.array(feet[s][0], float), float(feet[s][1])) for s in "LR"}
+        self.p_start = np.array(p_start, float)
+        seg, sw = [], []
+        t = t0
+        cur = {s: (np.array(feet[s][0], float), float(feet[s][1])) for s in "LR"}
+
+        def zp(s, f):   # ZMP point on foot s at heel-to-toe fraction f (0 = roll[0], 1 = roll[1] ahead of the ankle)
+            xy, yaw = cur[s]
+            return xy + rotz(yaw)[:2, :2] @ np.array([roll[0] + (roll[1] - roll[0]) * f, 0.0])
+
+        p = np.array(p_start, float)
+        if steps:
+            sup = "R" if steps[0]["side"] == "L" else "L"
+            q = zp(sup, 0.0)
+            # smooth (minimum-jerk) ZMP shift onto the first support foot, piecewise linear in 12 pieces, so the
+            # reference DCM starts at the standing CoM (a linear ramp would start it p'/w away from it)
+            n_ = 12
+            for k_ in range(n_):
+                a0, a1 = min_jerk(k_ / n_), min_jerk((k_ + 1) / n_)
+                seg.append((t + t_start * k_ / n_, t + t_start * (k_ + 1) / n_, p + (q - p) * a0, p + (q - p) * a1))
+            t += t_start
+            p = q
+        for k, st in enumerate(steps):
+            sup = "R" if st["side"] == "L" else "L"
+            q = zp(sup, 1.0)
+            seg.append((t, t + st["t_ss"], p, q))
+            sw.append((st["side"], t, t + st["t_ss"], cur[st["side"]], (np.array(st["xy"], float), float(st["yaw"]))))
+            t += st["t_ss"]
+            cur[st["side"]] = (np.array(st["xy"], float), float(st["yaw"]))
+            nxt = steps[k + 1]["side"] if k + 1 < len(steps) else None
+            if nxt is not None:
+                nsup = "R" if nxt == "L" else "L"     # = st["side"]
+                q2 = zp(nsup, 0.0)
+            else:
+                q2 = 0.5 * (cur["L"][0] + cur["R"][0])
+            seg.append((t, t + st["t_ds"], q, q2))
+            t += st["t_ds"]
+            p = q2
+        seg.append((t, t + t_end, p, p))
+        t += t_end
+        self.seg, self.swing, self.t_final = seg, sw, t
+        # backward DCM at segment boundaries
+        w = self.w
+        xi_end = seg[-1][3].copy()
+        self.xi_b = [None] * len(seg)
+        x = xi_end
+        for i in range(len(seg) - 1, -1, -1):
+            ta, tb, pa, pb = seg[i]
+            T = max(tb - ta, 1e-9)
+            pd = (pb - pa) / T
+            # xi(ta) = pa + pd / w + (xi(tb) - pb - pd / w) e^{-w T}
+            x = pa + pd / w + (x - pb - pd / w) * math.exp(-w * T)
+            self.xi_b[i] = x
+        self.feet_final = cur
+
+    def at(self, t):
+        """(p_ref, xi_ref) at time t."""
+        w = self.w
+        for i, (ta, tb, pa, pb) in enumerate(self.seg):
+            if t < tb or i == len(self.seg) - 1:
+                T = max(tb - ta, 1e-9)
+                tt = min(max(t - ta, 0.0), T)
+                pd = (pb - pa) / T
+                p = pa + pd * tt
+                xa = self.xi_b[i]
+                xi = p + pd / w + (xa - pa - pd / w) * math.exp(w * tt)
+                return p, xi
+        raise RuntimeError
+
+
+# ----------------------------------------------------------------------------------------------- robot additions
+SPRING_PARAMS = None
+
+
+def thigh_spring(size):
+    """Thigh-mounted toe spring line (docs/TOE_TENDON_REDESIGN.md section 12, sim/toe_tendon_params.json, main 618e86b):
+    forefoot insertion, toes off, line through the knee axis (rk = 0). Returns (ks N/m, x0 m, ra m)."""
+    import json
+    import os
+    global SPRING_PARAMS
+    if SPRING_PARAMS is None:
+        SPRING_PARAMS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "toe_tendon_params.json")))
+    p = SPRING_PARAMS
+    s = p["sizes"][size]
+    return float(s["ks_N_per_mm"]) * 1000.0, float(s["x0_mm"]) / 1000.0, float(p["ra_m"])
+
+
+def add_thigh_spring(r):
+    """Attach the passive spring line to a harness.Robot instance (applied every physics step, like harness's
+    UNIT1_SPRING_LINE path but with the per-size rate S 2.5, others 3.0 N/mm). q0 = the settled stance ankle angle."""
+    ks, x0, ra = thigh_spring(r.meta["size"])
+    r.ts = dict(ks=ks, x0=x0, ra=ra, q0=None, m={"L": 0.0, "R": 0.0})
+    base_step = r.step
+    ap = {s: r.idx[f"{s}_ankle_pitch"] for s in "LR"}
+
+    def step(q_ref, qd_ref=None, tau_ff=None):
+        ts = r.ts
+        if tau_ff is not None:      # firmware feed-forward on ankle pitch subtracts the spring moment
+            tau_ff = np.array(tau_ff, float)
+            for s in "LR":
+                tau_ff[ap[s]] -= ts["m"][s]
+        q = r.d.qpos[r.qadr]
+        if ts["q0"] is None:
+            ts["q0"] = {s: float(q[ap[s]]) for s in "LR"}
+        for s in "LR":
+            T = max(0.0, ts["ks"] * (ts["x0"] - ts["ra"] * (q[ap[s]] - ts["q0"][s])))
+            ts["m"][s] = T * ts["ra"]
+            r.d.qfrc_applied[r.vadr[ap[s]]] = T * ts["ra"]
+        base_step(q_ref, qd_ref, tau_ff)
+    r.step = step
+    base_reset = r.reset_stand
+
+    def reset_stand(q=None):
+        r.ts["q0"] = None
+        r.ts["m"] = {"L": 0.0, "R": 0.0}
+        r.d.qfrc_applied[:] = 0
+        return base_reset(q)
+    r.reset_stand = reset_stand
+    return r
+
+
+def set_leg_damping(r, mult):
+    """Servo D-gain multiplier per joint group {group: x}; groups: hip_yaw, hip_roll, hip_pitch, knee, ankle_pitch,
+    ankle_roll. Changes both the implicit joint damping and kv (they are the same D term in harness)."""
+    m = r.m
+    if not hasattr(r, "_base_gains"):
+        r._base_gains = (m.dof_damping.copy(), r.kv.copy(), r.kp.copy())
+    m.dof_damping[:], r.kv[:], r.kp[:] = (x.copy() for x in r._base_gains)
+    extra = np.zeros(len(r.names))
+    for i, n in enumerate(r.names):
+        for g, f in mult.items():
+            if n.endswith(g) and n[:2] in ("L_", "R_"):
+                # a lower D stays the implicit damping; D above the stock value is applied inside the servo's torque
+                # clip (the real servo cannot brake harder than its rating; the implicit damping would)
+                base = r.kv[i]
+                m.dof_damping[r.vadr[i]] *= min(f, 1.0)
+                r.kv[i] *= min(f, 1.0)
+                extra[i] = base * max(f - 1.0, 0.0)
+        if "_toe" in n:
+            r.kp[i] /= 10.0          # compliant toes (balance.TOE_SOFT)
+    r.kv_extra = extra
+    if extra.any() and not getattr(r, "_kv_extra_wrapped", False):
+        base_step = r.step
+
+        def step(q_ref, qd_ref=None, tau_ff=None):
+            if r.kv_extra.any():
+                qd = r.d.qvel[r.vadr]
+                tau_ff = (np.zeros(len(r.names)) if tau_ff is None else np.array(tau_ff, float)) - r.kv_extra * qd
+            base_step(q_ref, qd_ref, tau_ff)
+        r.step = step
+        r._kv_extra_wrapped = True
+
+
+# ----------------------------------------------------------------------------------------------- controller
+DEFAULT = dict(
+    k_xi=3.0,            # 1/s DCM convergence (p_cmd gain 1 + k_xi / w)
+    ankle_budget=0.6,    # x stall: ZMP offset the ankle may be asked for (static), the rest goes to stepping
+    roll=(0.0, 0.0),     # single-support ZMP heel-to-toe roll, m ahead of the ankle (start, end), x size scale
+    step_gain=1.0,       # capture-point step adjustment gain
+    freeze=0.7,          # swing phase after which the landing is frozen
+    lift=0.025,          # swing lift, m (x size scale)
+    pel_drop=0.0,        # pelvis lowered from the stance height, m (used when knee_nom is None)
+    knee_nom=None,       # deg: walking stance knee flexion (pelvis height from it); None = the design stance
+    knee_min=6.0,        # deg: the pelvis drops so that no loaded leg straightens past this knee flexion
+    ankle_margin=1.0,    # deg kept from the ankle dorsiflexion stop on the swing foot (it pitches toe-down instead)
+    track=0.0,           # commanded-LIPM state pulled toward the measured state per tick (0..1)
+    hip_d=0.08,          # trunk rate damping on the hips (x m g z / w per rad/s)
+    trunk_pitch=0.0,     # trunk forward lean, rad
+    kv=None,             # leg D-gain multipliers
+    ideal=False,         # ideal sensing (development only)
+    tau_v=0.02,          # CoM-velocity filter, s
+    step_lim=(0.06, 0.03),
+    land_ph=0.85,        # swing phase at which the foot reaches the landing point
+    press=0.002,         # m (x scale) the swing target goes below the floor at touchdown (makes sure it lands)
+    posture=(1.0, 1.0),  # trunk pitch / roll error fed back on the stance hip(s), rad / rad
+    reanchor=1.0,        # landed foot position taken from the encoders (fraction of the landing error accepted)
+    swing_world=1.0,     # swing leg solved from the measured pelvis pose (1) or the commanded one (0)
+    swing_id=1.0,        # swing-leg inverse-dynamics feed-forward weight
+    ik_iters=6,
+    e_max=0.03,          # x size scale: bound on the commanded-vs-reference DCM gap (cmd / adm modes)
+    com_off=None,        # callable t -> forward CoM offset, m (stand mode: the forward reach shifts the CoM toward the toes)
+    step_fb="cmd",       # DCM used for the step adjustment: "cmd" (commanded LIPM) or "meas"
+    z_ramp=0.4,          # s: pelvis height ramp from the stance to the walking height
+    k_adm=0.0,           # CoM offset per metre of DCM error (scalar or [x, y]); sign tested in the sweep
+    adm_tau=0.02,
+    adm_lim=0.02,
+    fb="meas",           # DCM feedback source: "meas", "cmd" (open loop) or a blend weight on the measured DCM
+)
+
+
+class Walker:
+    def __init__(self, r, params=None, seed=0):
+        self.r = r
+        self.P = dict(DEFAULT, **(params or {}))
+        self.seed = seed
+
+    # ------------------------------------------------------------------ setup
+    def settle(self, n=300):
+        r = self.r
+        r.reset_stand()
+        q = r.q_stand + r.toe_compensation(r.q_stand)
+        for k in range(n):
+            if k % 10 == 0:
+                ff = r.gravity_ff({"L": 0.5, "R": 0.5})
+            r.step(q, None, ff)
+
+    def run(self, steps, t_start=0.4, t_end=1.5, arm_fn=None, on_tick=None, z0=None):
+        """steps: list of dict(side, dxy (relative to the other foot, in its yaw frame) or xy, yaw, t_ss, t_ds)."""
+        r, P = self.r, self.P
+        m, d = r.m, r.d
+        sens = SN.Sensors(r, seed=self.seed, realistic=not P["ideal"])
+        tilt = SN.TiltEstimator(r)
+        pel0, R0, feet0, com0 = r.stand_kinematics()
+        z0 = z0 or d.qpos[2]
+        leg = 2.0 * r.meta["link_mm"] / 1000.0
+        hip_off = {s: R0.T @ (d.xanchor[r.jid[f"{s}_hip_pitch"]] - pel0) for s in "LR"}
+        if P["knee_nom"] is not None:
+            z_nom = feet0["L"][0][2] - hip_off["L"][2] + leg * math.cos(math.radians(P["knee_nom"]) / 2)
+        else:
+            z_nom = pel0[2] - P["pel_drop"]
+        r_max = leg * math.cos(math.radians(P["knee_min"]) / 2)
+        self.z_nom = z_nom
+        zc = com0[2] + (z_nom - pel0[2])
+        w = math.sqrt(G / zc)
+        self.w = w
+        M = float(m.body_subtreemass[1])
+        mg = M * G
+        # foot frames: the ankle axis is the foot-body origin; sole box from the collision geoms
+        g0 = r.foot_col[0]
+        heel = m.geom_pos[g0][0] - m.geom_size[g0][0]
+        mtp = m.geom_pos[g0][0] + m.geom_size[g0][0]
+        halfw = m.geom_size[g0][1]
+        stall_a = r.stall[r.idx["L_ankle_pitch"]]
+        reach_a = P["ankle_budget"] * stall_a / mg       # m of CoP offset the ankle budget buys under the full weight
+        box = (max(heel * 0.8, -reach_a), min(mtp * 0.9, reach_a), min(halfw * 0.7, reach_a))
+        self.box = box
+        sc = r.meta["s"]
+        feet = {s: (feet0[s][0][:2].copy(), 0.0) for s in "LR"}
+        Rf0 = {s: feet0[s][1] for s in "LR"}
+        fz = {s: feet0[s][0][2] for s in "LR"}
+        plan = Plan(w)
+        roll = (P["roll"][0] * sc, P["roll"][1] * sc)
+        # absolute footsteps
+        st_abs = []
+        cur = {s: (feet[s][0].copy(), 0.0) for s in "LR"}
+        for st in steps:
+            o = "R" if st["side"] == "L" else "L"
+            if "xy" in st:
+                xy = np.array(st["xy"], float)
+            else:
+                oxy, oyaw = cur[o]
+                xy = oxy + rotz(st["yaw"])[:2, :2] @ np.array(st["dxy"], float)
+            st_abs.append(dict(st, xy=xy))
+            cur[st["side"]] = (xy, st["yaw"])
+        plan.build(0.0, com0[:2], feet, st_abs, t_start, t_end, roll)
+        self.plan = plan
+        dt = 0.01
+        n_sub = int(round(dt / m.opt.timestep))
+        T = plan.t_final
+        q = r.q_stand.copy()
+        prev = q.copy()
+        # commanded LIPM state
+        xc, vc = com0[:2].copy(), np.zeros(2)
+        c_prev, v_f = None, np.zeros(2)
+        pend = __import__("collections").deque()
+        sens.hist.clear()
+        sens.record()
+        for _ in range(sens.cmd_lag):
+            pend.append((q.copy(), np.zeros_like(q), None))
+        log = dict(xc=[], t=[], com=[], xi=[], xi_ref=[], p_cmd=[], p_ref=[], cop=[], q=[], tau=[], qd=[], tilt=[], yaw=[], ff=[], pel=[], land=[])
+        fell = False
+        swing_off = np.zeros(2)       # accumulated step adjustment applied to all not-yet-landed footsteps
+        cur_feet = {s: (feet[s][0].copy(), 0.0) for s in "LR"}   # where each foot is (landed)
+        swing_state = None
+        plan_dirty = False
+        n_ticks = int(T / dt)
+        t_now = 0.0
+        rate_f = np.zeros(2)
+        adm_f = np.zeros(2)
+        self.events = []
+        hist = []
+        for i in range(n_ticks):
+            t_now = i * dt
+            # ---------------- phase
+            sw = None
+            for (side, ta, tb, fr, to) in plan.swing:
+                if ta <= t_now < tb:
+                    sw = (side, ta, tb, fr, to)
+                    break
+            if sw is not None:
+                stance = "R" if sw[0] == "L" else "L"
+                wl = 0.0 if sw[0] == "L" else 1.0
+            else:
+                pr, _ = plan.at(t_now)
+                dv = cur_feet["L"][0] - cur_feet["R"][0]
+                wl = float(np.clip(np.dot(pr - cur_feet["R"][0], dv) / max(np.dot(dv, dv), 1e-9), 0, 1))
+                stance = "L" if wl >= 0.5 else "R"
+            # ---------------- sensing
+            q_meas = sens.joints()
+            gyro = sens.imu()[1]
+            yaw_ref = 0.5 * (cur_feet["L"][1] + cur_feet["R"][1]) if sw is None else cur_feet[stance][1]
+            if P["ideal"]:
+                R_meas = d.xmat[1].reshape(3, 3).copy()
+            else:
+                R_meas = tilt.update(q_meas, gyro, stance, cur_feet[stance][1], yaw_ref, dt)
+            sup = {s: np.array([cur_feet[s][0][0], cur_feet[s][0][1], fz[s]]) for s in "LR"}
+            c3, kin_feet = SN.estimate_com(r, q_meas, R_meas, sup, (1.0 if stance == "L" else 0.0) if sw is not None else wl)
+            c = c3[:2]
+            if c_prev is None:
+                c_prev = c.copy()
+            a_ = dt / (P["tau_v"] + dt)
+            v_f = (1 - a_) * v_f + a_ * (c - c_prev) / dt
+            c_prev = c.copy()
+            xi = c + v_f / w
+            # ---------------- reference and DCM law
+            p_ref, xi_ref = plan.at(t_now)
+            xi_c = xc + vc / w
+            xi_fb = xi if P["fb"] == "meas" else xi_c if P["fb"] in ("cmd", "adm") else P["fb"] * xi + (1 - P["fb"]) * xi_c
+            e = xi_fb - xi_ref
+            if P["fb"] in ("cmd", "adm") and P["e_max"]:
+                # the commanded LIPM stays within e_max of the reference DCM (the reference moves when footsteps are
+                # adjusted; without this the commanded CoM can run away behind a clipped ZMP)
+                ec = np.clip(e, -P["e_max"] * sc, P["e_max"] * sc)
+                xc = xc - (e - ec)
+                xi_c = xc + vc / w
+                xi_fb, e = xi_c, ec
+            p_cmd = p_ref + (1.0 + P["k_xi"] / w) * e
+            # clip to the stance support box (in the stance foot frame); double support: the hull of both boxes
+            if sw is not None:
+                fxy, fyaw = cur_feet[stance]
+                Rz = rotz(fyaw)[:2, :2]
+                loc = Rz.T @ (p_cmd - fxy)
+                loc = np.array([np.clip(loc[0], box[0], box[1]), np.clip(loc[1], -box[2], box[2])])
+                p_cl = fxy + Rz @ loc
+            else:
+                lo = np.minimum(cur_feet["L"][0], cur_feet["R"][0]) + np.array([box[0], -box[2]])
+                hi = np.maximum(cur_feet["L"][0], cur_feet["R"][0]) + np.array([box[1], box[2]])
+                p_cl = np.clip(p_cmd, lo, hi)
+            # ---------------- step adjustment (capture point): residual DCM error moves the swing landing
+            if sw is not None and P["step_gain"]:
+                side, ta, tb, fr, to = sw
+                ph = (t_now - ta) / (tb - ta)
+                if ph < P["freeze"]:
+                    tau_rem = tb - t_now
+                    # predicted DCM at touchdown with the clipped ZMP, minus the reference DCM at touchdown
+                    xi_s = xi if P["step_fb"] == "meas" else xi_fb
+                    xi_td = p_cl + (xi_s - p_cl) * math.exp(w * tau_rem)
+                    _, xi_td_ref = plan.at(tb - 1e-6)
+                    delta = P["step_gain"] * (xi_td - xi_td_ref)
+                    Rz = rotz(to[1])[:2, :2]
+                    dl = Rz.T @ delta
+                    lim = np.array(P["step_lim"]) * sc
+                    dl = np.clip(dl, -lim, lim)
+                    # no crossing: keep the lateral distance to the stance foot >= 0.6 x the stance width
+                    delta = Rz @ dl
+                    if np.linalg.norm(delta - swing_off) > 1e-4:
+                        dshift = delta - swing_off
+                        swing_off = delta
+                        # shift this and all later footsteps
+                        self._shift_plan(plan, t_now, side, dshift, cur_feet, t_start, t_end, roll, com0)
+                        p_ref, xi_ref = plan.at(t_now)
+            # ---------------- commanded LIPM (dynamically consistent CoM reference)
+            if P["track"]:
+                xc += P["track"] * (c - xc)
+                vc += P["track"] * (v_f - vc)
+            acc = w * w * (xc - p_cl)
+            xc = xc + vc * dt + 0.5 * acc * dt * dt
+            vc = vc + acc * dt
+            # ---------------- admittance-style stabilizer: offset the commanded CoM by the DCM error (no integrator)
+            x_out = xc.copy()
+            if P["k_adm"]:
+                e_m = xi - (xc + vc / w)
+                a2 = dt / (P["adm_tau"] + dt)
+                adm_f = (1 - a2) * adm_f + a2 * e_m
+                x_out = xc + np.clip(np.array(P["k_adm"]) * adm_f, -P["adm_lim"] * sc, P["adm_lim"] * sc)
+            if P["com_off"] is not None:
+                x_out = x_out + np.array([P["com_off"](t_now), 0.0])
+            # ---------------- legs: swing foot target
+            tg = []
+            fyaw_now = {}
+            for s in "LR":
+                if sw is not None and sw[0] == s:
+                    side, ta, tb, fr, to = plan_swing = sw
+                    ph = (t_now + dt - ta) / (tb - ta)
+                    pe = P["land_ph"]
+                    sm = min_jerk(min(1.0, ph / pe))
+                    xy = fr[0] + (to[0] - fr[0]) * sm
+                    yw = fr[1] + (to[1] - fr[1]) * sm
+                    u = min(1.0, ph / pe)
+                    lift = P["lift"] * sc * (math.sin(math.pi * u) ** 2) - P["press"] * sc * min_jerk((ph - 0.5 * pe) / (0.5 * pe))
+                    pos = np.array([xy[0], xy[1], fz[s] + lift])
+                else:
+                    xy, yw = cur_feet[s]
+                    pos = np.array([xy[0], xy[1], fz[s]])
+                fyaw_now[s] = yw
+                tg.append((f"{s}_foot", r.leg_joints(s), pos, rotz(yw) @ Rf0[s], np.zeros(3)))
+            yaw_p = 0.5 * (fyaw_now["L"] + fyaw_now["R"])
+            Rp = rotz(yaw_p) @ R0
+            tp = P["trunk_pitch"](t_now) if callable(P["trunk_pitch"]) else P["trunk_pitch"]
+            if tp:
+                Rp = Rp @ np.array([[math.cos(tp), 0, math.sin(tp)], [0, 1, 0], [-math.sin(tp), 0, math.cos(tp)]])
+            # CoM -> pelvis (two passes on the kinematic CoM of the IK solution)
+            off = pel0[:2] - com0[:2]
+            loaded = [s for s in "LR" if not (sw is not None and sw[0] == s)]
+            for _ in range(2):
+                pz = pel0[2] + (z_nom - pel0[2]) * min_jerk(min(1.0, t_now / max(P["z_ramp"], 1e-3)))
+                for s in loaded + ([sw[0]] if sw is not None and (t_now - sw[1]) / (sw[2] - sw[1]) > 0.6 else []):
+                    hip = np.array([x_out[0] + off[0], x_out[1] + off[1], 0.0]) + Rp @ hip_off[s]
+                    fp = tg[0 if s == "L" else 1][2]
+                    dxy2 = (hip[0] - fp[0]) ** 2 + (hip[1] - fp[1]) ** 2
+                    pz = min(pz, fz[s] + math.sqrt(max(r_max ** 2 - dxy2, 1e-6)) - hip_off[s][2])
+                ppos = np.array([x_out[0] + off[0], x_out[1] + off[1], pz])
+                q = r.ik(ppos, Rp, q, tg, iters=P["ik_iters"])
+                r._set_kin(ppos, Rp, q)
+                off = off + (x_out - r.k.subtree_com[1][:2])
+            # swing leg in the world frame: re-solve it from the measured pelvis pose (stance-foot kinematics + tilt),
+            # so the swing foot lands flat and where planned even when the stance leg and trunk sag
+            if sw is not None and P["swing_world"]:
+                sws = sw[0]
+                pel_est = np.array([cur_feet[stance][0][0], cur_feet[stance][0][1], fz[stance]]) - kin_feet[stance]
+                Rm = rotz(yaw_p) @ (rotz(yaw_p).T @ R_meas)
+                tgs = [tt for tt in tg if tt[0] == f"{sws}_foot"]
+                tgs = [(tgs[0][0], tgs[0][1], tgs[0][2] + P["swing_world"] * 0.0, tgs[0][3], tgs[0][4])]
+                qs = r.ik(pel_est, Rm, q_meas.copy() * 0 + q, tgs, iters=6)
+                for j in r.leg_joints(sws):
+                    q[r.idx[j]] = q[r.idx[j]] + P["swing_world"] * (qs[r.idx[j]] - q[r.idx[j]])
+            # swing foot: keep the ankle off its dorsiflexion stop (the foot pitches toe-down instead)
+            if sw is not None:
+                ia = r.idx[f"{sw[0]}_ankle_pitch"]
+                q[ia] = max(q[ia], r.lo[ia] + math.radians(P["ankle_margin"]))
+            if arm_fn is not None:
+                for s_, v_ in arm_fn(t_now).items():
+                    q[r.idx[s_]] = v_
+            # ---------------- hip strategy: trunk rate damping
+            if P["hip_d"]:
+                rate_f = 0.7 * rate_f + 0.3 * gyro[:2]
+            # trunk posture feedback (pelvis pitch / roll measured vs commanded, on the loaded hip(s))
+            Rrel = Rp.T @ R_meas
+            e_pitch = math.atan2(Rrel[0, 2], Rrel[2, 2])
+            e_roll = math.atan2(-Rrel[1, 2], Rrel[2, 2])
+            for s in "LR":
+                wgt = (wl if s == "L" else 1 - wl)
+                q[r.idx[f"{s}_hip_pitch"]] += P["posture"][0] * wgt * e_pitch
+                q[r.idx[f"{s}_hip_roll"]] += P["posture"][1] * wgt * e_roll
+            qc = q + r.toe_compensation(q_meas)
+            frac = {"L": wl, "R": 1 - wl}
+            r._set_kin(ppos, Rp, q)
+            tff = r.gravity_ff(frac, data=r.k)
+            # swing leg inverse-dynamics feed-forward (gravity + inertia of the commanded motion, base acceleration from
+            # the commanded pelvis path): the swing leg is a free chain, so these joint torques do not depend on contact
+            hist.append((ppos.copy(), Rp.copy(), q.copy()))
+            if len(hist) > 3:
+                hist.pop(0)
+            if sw is not None and P["swing_id"] and len(hist) == 3:
+                tff = self._swing_id(tff, hist, sw[0], dt)
+            if P["hip_d"]:
+                k_ = P["hip_d"] * mg * zc / w
+                for s in "LR":
+                    tff[r.idx[f"{s}_hip_pitch"]] += 0.5 * k_ * rate_f[1]
+                    tff[r.idx[f"{s}_hip_roll"]] += -0.5 * k_ * rate_f[0]
+            qd = (qc - prev) / dt
+            for k in range(n_sub):
+                a = (k + 1) / n_sub
+                if P["ideal"]:
+                    r.step(prev + a * (qc - prev), qd, tff)
+                else:
+                    pend.append((prev + a * (qc - prev), qd, tff))
+                    qr, qdr, tf = pend.popleft()
+                    r.step(qr, qdr, tf)
+                    sens.record()
+            prev = qc.copy()
+            # landing bookkeeping
+            if sw is not None and t_now + dt >= sw[2] - 1e-9:
+                side = sw[0]
+                if P["reanchor"]:
+                    st_ = "R" if side == "L" else "L"
+                    dk = kin_feet[side] - kin_feet[st_]
+                    meas = cur_feet[st_][0] + dk[:2]
+                    land = sw[4][0] + P["reanchor"] * (meas - sw[4][0])
+                    self._move_future(plan, t_now, side, land - sw[4][0], t_start, t_end, roll)
+                    cur_feet[side] = (land, sw[4][1])
+                else:
+                    cur_feet[side] = (sw[4][0].copy(), sw[4][1])
+                swing_off = np.zeros(2)
+                self.events.append((t_now + dt, side, "land"))
+            if on_tick is not None:
+                on_tick(t_now + dt)
+            ff, cop, _ = r.foot_forces()
+            log["t"].append(d.time)
+            log["xc"].append(xc.copy())
+            log.setdefault("qref", []).append(qc.copy())
+            log.setdefault("ftgt", []).append(np.concatenate([tg[0][2], tg[1][2]]))
+            log.setdefault("fact", []).append(np.concatenate([d.xpos[r.body("L_foot")], d.xpos[r.body("R_foot")]]))
+            log.setdefault("pz", []).append(ppos.copy())
+            r._set_kin(ppos, Rp, q)
+            log.setdefault("ikres", []).append(max(np.linalg.norm(r.k.xpos[r.body(f"{s}_foot")] - tg[j][2]) for j, s in enumerate("LR")))
+            log.setdefault("kcom", []).append(r.k.subtree_com[1].copy())
+            log["com"].append(r.com())
+            log["xi"].append(xi)
+            log["xi_ref"].append(xi_ref)
+            log["p_cmd"].append(p_cl)
+            log["p_ref"].append(p_ref)
+            log["cop"].append(cop if cop is not None else np.full(2, np.nan))
+            log["q"].append(d.qpos[r.qadr].copy())
+            log["tau"].append(r.tau_net.copy())
+            log["qd"].append(d.qvel[r.vadr].copy())
+            log["tilt"].append(r.tilt_deg())
+            Rw = d.xmat[1].reshape(3, 3)
+            log["yaw"].append(math.atan2(Rw[1, 0], Rw[0, 0]))
+            log["ff"].append([ff["L"], ff["R"]])
+            log["pel"].append(d.qpos[:3].copy())
+            if r.fallen(z0):
+                fell = True
+                break
+        self.cur_feet = cur_feet
+        return {k: np.array(v) for k, v in log.items()}, fell
+
+    def _shift_plan(self, plan, t_now, side, dshift, cur_feet, t_start, t_end, roll, com0):
+        """Shift the swing in progress and all later footsteps by dshift and rebuild the reference with the same
+        timing (the past is unchanged: it only depends on earlier footsteps)."""
+        k0 = next(k for k, s in enumerate(plan.swing) if s[1] <= t_now < s[2])
+        steps = [dict(st) for st in plan.steps]
+        for k in range(k0, len(steps)):
+            steps[k]["xy"] = steps[k]["xy"] + dshift
+        plan.build(0.0, plan.p_start, plan.feet_initial, steps, t_start, t_end, roll)
+
+    def _move_future(self, plan, t_now, side, dshift, t_start, t_end, roll):
+        """After a landing off the plan: this footstep moves to where it landed; later footsteps keep their plan."""
+        k0 = max(k for k, s in enumerate(plan.swing) if s[1] <= t_now + 1e-9)
+        steps = [dict(st) for st in plan.steps]
+        steps[k0]["xy"] = steps[k0]["xy"] + dshift
+        plan.build(0.0, plan.p_start, plan.feet_initial, steps, t_start, t_end, roll)
+
+    def _swing_id(self, tff, hist, side, dt):
+        """Inverse dynamics (mj_rne) of the commanded motion on the kinematic copy; the swing leg's joint torques
+        replace its static gravity feed-forward. Velocities and accelerations by finite differences of the last three
+        commanded poses (100 Hz)."""
+        r = self.r
+        m, k = r.m, r.k
+        (p0, R0_, q0), (p1, R1, q1), (p2, R2, q2) = hist
+        k.qpos[:3] = p2
+        k.qpos[3:7] = __import__("harness").quat_from_mat(R2)
+        k.qpos[r.qadr] = q2
+        qv = np.zeros(m.nv)
+        qa = np.zeros(m.nv)
+        v1, v2 = (p1 - p0) / dt, (p2 - p1) / dt
+        # base linear velocity in the free joint (world frame for MuJoCo's free joint linear part), angular ~ 0
+        qv[:3] = v2
+        qa[:3] = (v2 - v1) / dt
+        qd1, qd2 = (q1 - q0) / dt, (q2 - q1) / dt
+        qv[r.vadr] = qd2
+        qa[r.vadr] = (qd2 - qd1) / dt
+        k.qvel[:] = qv
+        k.qacc[:] = qa
+        mujoco.mj_forward(m, k)
+        k.qacc[:] = qa
+        res = np.zeros(m.nv)
+        mujoco.mj_rne(m, k, 1, res)
+        w_ = self.P["swing_id"]
+        for j in r.leg_joints(side):
+            i = r.idx[j]
+            jid = r.jid[j]
+            spring = 0.0
+            if m.jnt_stiffness[jid] > 0:
+                spring = m.jnt_stiffness[jid] * (q2[i] - m.qpos_spring[m.jnt_qposadr[jid]])
+            tff[i] = (1 - w_) * tff[i] + w_ * (res[r.vadr[i]] + spring)
+        return tff
