@@ -372,6 +372,8 @@ Torso contents (cm³, low–high): Hand servo pack (30 STS3032) 480–480 (SCALE
 
 <!-- VARIANTS:END -->
 
+Phase 5 sim on all four variants: `SIM_RESULTS.md` section 7. Build steps, metal parts and the printable dock: `FAB_GUIDE.md`.
+
 #### Hip and shoulder block width (open item k)
 
 - Side-by-side blocks (`hip_block.scad`, `shoulder_block.scad`, commit G) are 123.9 mm wide: two hips need 247.8 mm against a human hip width of 0.191 H = 86–112 mm. FAIL in every variant.

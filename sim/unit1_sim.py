@@ -430,3 +430,45 @@ def pcm_rows(mass, pcm_g=(129, 429), link=LINK):
 
 def runtime_min(mass, wh=72.0, usable=0.9, link=LINK):
     return wh * usable / standing_heat(mass, link)[2] * 60
+
+
+# ---------------- Phase 5: size variants ----------------
+YIELD_304_MPA = 234.0    # 304 tube yield, about 34,000 psi (Metals Depot listing; Online Metals lists 35 ksi)
+PIN_LOAD_FACTOR = 3.0    # ASSUMPTION carried from the approved knee pin: 3 x body weight on one knee pin
+PIN_XHOLE = 2.4          # mm, diametral wire cross-hole at mid-span
+
+
+def pin_stress(od, idd, hole, force_n, span):
+    """Bending stress (MPa) at the cross-hole of a hollow pin, simply supported, central load:
+    M = F L / 4; the section is the tube minus a diametral hole along the load direction (numeric grid)."""
+    r, ri = od / 2, idd / 2
+    g = np.linspace(-r, r, 1201)
+    d = g[1] - g[0]
+    Y, Z = np.meshgrid(g, g)
+    rho = np.hypot(Y, Z)
+    m = (rho <= r) & (rho >= ri) & ~(np.abs(Y) < hole / 2)
+    inertia = (m * Z ** 2).sum() * d * d
+    return force_n * span / 4 * r / inertia
+
+
+def variant_rows(name, mass_lo, mass_hi):
+    """Leg, pin, PCM and runtime checks for one size variant (sim/variants.py)."""
+    import variants as Vr
+    v = Vr.VARIANTS[name]
+    s, k = v["s"], v["wall_k"]
+    link = LINK * s
+    mx = SRV["MX-64AT"]
+    out = dict(name=name, link=link, lo=mass_lo, hi=mass_hi)
+    for tag, m in (("lo", mass_lo), ("hi", mass_hi)):
+        rows = {(r["stance"], r["joint"].split(" (")[0]): r for r in leg_rows(m, link)}
+        out[tag] = dict(
+            knee2=rows[(2, "Knee")], knee1=rows[(1, "Knee")], hiproll=rows[(1, "Hip roll")],
+            hippitch=rows[(1, "Hip pitch")], ankle1=rows[(1, "Ankle pitch")],
+            flex_cont=max_flex_for(m, 2, mx["cont"], link),
+            pcm=pcm_rows(m, (429,), link), runtime=runtime_min(m, link=link))
+    span = 23.0 * s + 4.0 * s * k
+    force = PIN_LOAD_FACTOR * mass_hi * G
+    out["pin_mpa"] = pin_stress(v["pin"][0], v["pin"][1], PIN_XHOLE, force, span)
+    out["pin_margin"] = YIELD_304_MPA / out["pin_mpa"]
+    out["pin_span"], out["pin_force"] = span, force
+    return out

@@ -40,6 +40,9 @@ These are Craig's own decisions, not mine and not PROPOSED.
 | S | Dynamixel pockets drawn as hip and shoulder blocks (3 pockets each, 123.9 × 68.1 × 44.5 mm); axles and links not drawn | servo bodies housed, structure TBD |
 | S | Battery 4S1P 5.0 Ah proposed capacity; wire and fuse sizes from stall-current sums (main 2 AWG / 100 A) | sourced ampacity tables, conservative bundled column |
 | S | Skin 3 mm body / 5 mm load patches (average 3.4 mm), Dragon Skin 10 | sourced Smooth-On data; no earlier thickness existed |
+| P5 | Dock printed FDM in PETG, column split into sections on 6 mm dowels | not load-critical; too tall for the SLA build volume |
+| P5 | Dock contact head at mid-torso height (0.530 + 0.818) / 2 × H; foot recesses at 0.191 H | Drillis & Contini ratios |
+| P5 | Variant sim keeps the shank mass at the base value | lower shank mass gives a higher knee torque (conservative) |
 | P4 | Variant scale factors S 1.00 / M 1.15 / L 1.30; Heavy-Duty = L geometry with walls × 1.5, bar depth × 1.25 | all inside the locked 450–600 mm class; S = the base size |
 | P4 | Servo pockets do not scale; the MX-64AT knee pocket is used in all four variants | no larger sourced servo class in the repo |
 | P4 | Heavy-Duty knee pin 3/8 × 0.065 in 304 tube (Speedy Metals 4468, 9.525 / 6.223 mm); S/M/L keep 5/16 in | sourced stock, same alloy as the approved pin |
@@ -98,6 +101,9 @@ Still open. The first three cannot be signed off until the work produces them.
 | P4 | Torso volume: S overfull 135–154 %; battery and converters to the pelvis at S | L and Heavy-Duty fit (62–70 %) |
 | P4 | Variant-to-skin pairing: S/M/L Standard, Heavy-Duty Heavy | Heavy adds 352 g at L size |
 | P4 | Carbon-fibre spar inserts as a Heavy-Duty option only | Heavy-Duty as drawn is resin |
+| P5 | Knee one-leg stall margin under 1.5× for M (1.28×), L (1.02×), Heavy-Duty (0.91×): second MX-64AT per knee or knee gear reduction for L and Heavy-Duty | S keeps one MX-64AT (1.63×) |
+| P5 | Hip roll one-leg under 1.5× (M 1.44×, L 1.25×, HD 1.07×); ankle C018 under continuous on one leg (L 0.97×, HD 0.87×) | short-duty single-leg holds |
+| P5 | Dock contact head carries flat target pads; the spring contacts stay on the robot's spine | pad part TBD |
 
 ## Conflicts with locked specs
 

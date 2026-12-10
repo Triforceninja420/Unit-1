@@ -29,7 +29,7 @@ Craig's later decisions that shape every section: rails fold into **6 V / 12 V**
   - On approach: **"Battery at X percent. Returning to dock."** (X = state of charge, integer percent, from the BMS or a voltage estimate; method **TBD**).
   - When charging finishes: **"Charging complete. Standing by."**
   - Charge-complete criterion and state-of-charge estimate: **TBD** (cell datasheet).
-- **Fab guide:** `FAB_GUIDE.md` (Phase 5) includes a **printable dock design**: base, vertical spine plate, pogo contact carrier, magnet pockets, IR beacon mount, cable relief, with a render check.
+- **Fab guide:** `FAB_GUIDE.md` section 7 (Phase 5) has the **printable dock**, `cad/dock.scad`: base with foot recesses, vertical column, contact head (target pads for the spine pogo contacts, magnet pockets, lead-in), IR beacon bores, cable channel; all four variants pass the `openscad --hardwarnings` render check.
 
 ## 2. Thermal
 
