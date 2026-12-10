@@ -207,6 +207,8 @@ void sim_operator_lower() { g_knee->operatorLower(g_now); }
 void sim_operator_disable() { g_knee->operatorDisable(); motorsRx(); }
 int sim_clear() { return g_knee->clearFaults() ? 1 : 0; }
 int sim_state() { return g_knee->state(); }
+int sim_single(int i) { return g_knee->singleKneeLowering(i) ? 1 : 0; }
+int sim_lift(int i) { return g_knee->liftActive(i) ? 1 : 0; }
 int sim_faults() { return g_knee->faults(); }
 int sim_cause() { return g_knee->lowerCause(); }
 uint32_t sim_now() { return g_now; }
