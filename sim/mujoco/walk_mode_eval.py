@@ -349,7 +349,7 @@ def margins(size, xml_dir, entry, mass_case="mid", geared=False):
         if k in entry["p"]:
             pp["turn"]["ctrl"][k] = entry["p"][k]
     out = dict(walk=WM.run(size, pp, "walk", xml_dir, mass_case, geared), turn=WM.run(size, pp, "turn", xml_dir, mass_case, geared))
-    turn_plain = dict(walk=dict(base["walk"]), turn=json.loads(json.dumps(base["turn"])))
+    turn_plain = dict(walk=dict(base.get("walk", p["walk"])), turn=json.loads(json.dumps(base["turn"])))
     out["turn_basic_controller"] = WM.run(size, turn_plain, "turn", xml_dir, mass_case, geared)
     pp["stand"] = {}
     out["push_fwd"] = WM.push_margin(size, pp, xml_dir, mass_case, 1)
@@ -370,6 +370,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     o = evaluate(a.size, a.xml_dir, json.load(open(a.entry)), a.mass_case)
     if a.margins:
-        o["margins"] = margins(a.size, a.xml_dir, json.load(open(a.entry)), a.mass_case, a.geared)
+        mt = json.load(open(os.path.join(a.xml_dir, f"unit1_{a.size}{'' if a.mass_case == 'mid' else '_' + a.mass_case}.meta.json")))
+        geared = a.geared or "proposed_ankle" in mt      # the proposed ankle is the 2.5:1 stage (geared limits and turn set)
+        o["margins"] = margins(a.size, a.xml_dir, json.load(open(a.entry)), a.mass_case, geared)
     json.dump(o, open(a.out, "w"), indent=1, default=float)
     print(json.dumps({k: o[k] for k in ("size", "fell", "speed_steady_m_s", "planned_speed_m_s", "foot_roll")}))
