@@ -65,5 +65,6 @@ def test_neck_and_eye_margins():
     assert C.kgcm(C.eye("S", 16.0)["tau"]) < 1e-3 * C.STS3032["rated_kgcm_6v"] * 10
 
 
-def test_readme_row():
+def test_pointer_in_systems_spec_and_readme_row():
+    assert "docs/COMPONENT_DATA.md" in read("docs/SYSTEMS_SPEC.md")
     assert "docs/COMPONENT_DATA.md" in read("README.md")
