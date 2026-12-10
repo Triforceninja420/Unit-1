@@ -1,0 +1,188 @@
+{
+ "size": "L",
+ "mass_case": "mid",
+ "mujoco": "4.1.0",
+ "python": "3.13.5",
+ "model_mass_kg": 13.82263699,
+ "pelvis_z0_m": 0.30512,
+ "pelvis_z_min_m": 0.03313303001634985,
+ "pelvis_z_max_m": 0.30669875120829193,
+ "pelvis_z_end_m": 0.045269732143376665,
+ "drift_max_pct": 89.14098386983814,
+ "drift_end_pct": -85.16330226029868,
+ "com_start_m": [
+  -0.00011373115429018618,
+  0.0,
+  0.32429936196869713
+ ],
+ "com_end_xy_m": [
+  -0.40534608591848864,
+  7.884788692868379e-07
+ ],
+ "support_x_m": [
+  -0.037253600000000005,
+  0.05151439999999999
+ ],
+ "support_y_m": [
+  -0.086972,
+  0.086972
+ ],
+ "com_margin_start_mm": 37.13986884570982,
+ "com_margin_end_mm": -368.09248591848865,
+ "com_offset_from_ankle_axis_x_mm": -302.2239019479153,
+ "longest_saturation_s": 0.038,
+ "saturated_actuators": [],
+ "groups": [
+  {
+   "group": "hip_yaw",
+   "servo": "XM430-W350-T",
+   "stall_nm": 3.933333333333333,
+   "max_tau_nm": 0.0004374265015555666,
+   "max_pct_stall": 0.011121012751412711,
+   "rms_over_cont": 1.2338044823812189e-11,
+   "peak_speed_pct_noload": 0.016705047066882462
+  },
+  {
+   "group": "hip_roll",
+   "servo": "XM540-W270-T",
+   "stall_nm": 10.266666666666667,
+   "max_tau_nm": 0.0009570475571748255,
+   "max_pct_stall": 0.009321891790663884,
+   "rms_over_cont": 2.920053970377324e-11,
+   "peak_speed_pct_noload": 0.006047831113614242
+  },
+  {
+   "group": "hip_pitch",
+   "servo": "MX-64AT",
+   "stall_nm": 5.722222222222222,
+   "max_tau_nm": 5.722222222222222,
+   "max_pct_stall": 100.0,
+   "rms_over_cont": 2.0560935482835827,
+   "peak_speed_pct_noload": 103.39098930334643
+  },
+  {
+   "group": "knee",
+   "servo": "XH540-W150-T",
+   "stall_nm": 6.822222222222222,
+   "max_tau_nm": 2.4937784178647457,
+   "max_pct_stall": 36.55375531072103,
+   "rms_over_cont": 0.37436696205136144,
+   "peak_speed_pct_noload": 27.613571642157954
+  },
+  {
+   "group": "ankle_pitch",
+   "servo": "STS3250",
+   "stall_nm": 4.903325,
+   "max_tau_nm": 4.903325,
+   "max_pct_stall": 100.0,
+   "rms_over_cont": 0.3953497046487113,
+   "peak_speed_pct_noload": 34.99820543632567
+  },
+  {
+   "group": "ankle_roll",
+   "servo": "STS3250",
+   "stall_nm": 4.903325,
+   "max_tau_nm": 0.0006947692981946629,
+   "max_pct_stall": 0.014169350352967892,
+   "rms_over_cont": 1.1336231608319462e-12,
+   "peak_speed_pct_noload": 0.004511277028560918
+  },
+  {
+   "group": "toe",
+   "servo": "TOE5",
+   "stall_nm": 1.1915079750000002,
+   "max_tau_nm": 1.018135710058229,
+   "max_pct_stall": 85.44934078668074,
+   "rms_over_cont": 0.0011248847715656359,
+   "peak_speed_pct_noload": 11.737731761978205
+  },
+  {
+   "group": "shoulder_pitch",
+   "servo": "MX-64AT",
+   "stall_nm": 5.722222222222222,
+   "max_tau_nm": 5.722222222222222,
+   "max_pct_stall": 100.0,
+   "rms_over_cont": 1.532868963693201,
+   "peak_speed_pct_noload": 67.86089555872277
+  },
+  {
+   "group": "shoulder_roll",
+   "servo": "MX-64AT",
+   "stall_nm": 5.722222222222222,
+   "max_tau_nm": 0.0001388584911195519,
+   "max_pct_stall": 0.0024266532428659556,
+   "rms_over_cont": 2.9098064752770794e-11,
+   "peak_speed_pct_noload": 0.0015326875791603974
+  },
+  {
+   "group": "shoulder_yaw",
+   "servo": "XM430-W350-T",
+   "stall_nm": 3.933333333333333,
+   "max_tau_nm": 5.9511610692150735e-06,
+   "max_pct_stall": 0.00015130070514953579,
+   "rms_over_cont": 4.246058654809966e-12,
+   "peak_speed_pct_noload": 0.00021262261119594033
+  },
+  {
+   "group": "elbow",
+   "servo": "STS3215",
+   "stall_nm": 1.61809725,
+   "max_tau_nm": 1.1760245234112567,
+   "max_pct_stall": 72.67947111406666,
+   "rms_over_cont": 1.755583710554468,
+   "peak_speed_pct_noload": 50.151325909988856
+  },
+  {
+   "group": "forearm_roll",
+   "servo": "STS3032",
+   "stall_nm": 0.44129925000000003,
+   "max_tau_nm": 2.4322302547518527e-06,
+   "max_pct_stall": 0.0005511521387702001,
+   "rms_over_cont": 9.048872591632267e-12,
+   "peak_speed_pct_noload": 0.00030615201926797184
+  },
+  {
+   "group": "wrist_flex",
+   "servo": "STS3032",
+   "stall_nm": 0.44129925000000003,
+   "max_tau_nm": 0.44129925000000003,
+   "max_pct_stall": 100.0,
+   "rms_over_cont": 0.7914197139489227,
+   "peak_speed_pct_noload": 19.51085073987491
+  },
+  {
+   "group": "wrist_dev",
+   "servo": "STS3032",
+   "stall_nm": 0.44129925000000003,
+   "max_tau_nm": 1.3573693408102794e-05,
+   "max_pct_stall": 0.003075847830718677,
+   "rms_over_cont": 1.8772330401901967e-11,
+   "peak_speed_pct_noload": 0.0013539762597786404
+  },
+  {
+   "group": "neck_tilt",
+   "servo": "STS3215",
+   "stall_nm": 1.61809725,
+   "max_tau_nm": 1.173424807276364,
+   "max_pct_stall": 72.51880610243693,
+   "rms_over_cont": 0.20849707760328715,
+   "peak_speed_pct_noload": 119.11212774299635
+  },
+  {
+   "group": "head_yaw",
+   "servo": "STS3032",
+   "stall_nm": 0.44129925000000003,
+   "max_tau_nm": 3.166697140639641e-06,
+   "max_pct_stall": 0.000717584981311353,
+   "rms_over_cont": 1.1672565963480701e-11,
+   "peak_speed_pct_noload": 0.00039817995590506715
+  }
+ ],
+ "floor_normal_force_n": 135.55376304036866,
+ "weight_n": 135.5537630379835,
+ "root_speed_end": 4.038090996155578e-10,
+ "seconds": 30.0,
+ "timestep": 0.001,
+ "upright_tilt_deg_end": 89.9323267502688,
+ "pass": false
+}
