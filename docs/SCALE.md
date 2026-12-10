@@ -297,7 +297,8 @@ All pivots now use stock hollow stainless pins instead of solid pins or bolts. E
 | Joint | Pin stock | OD | ID | Wall | Cross-hole | Bore in part | Source |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Toes, fingers, thumb (all) | 304 stainless hypodermic, gauge 13 regular wall | 2.41 mm | 1.80 mm | 0.305 mm | Ø1.4 mm | running 2.56 mm; fixed 2.46 mm | [New England Small Tube, metric hypodermic chart](https://nesmalltube.com/wp-content/uploads/2025/06/Metric_Chart_Web.pdf) (13 RW: OD 2.41, wall 0.305, ID 1.80) |
-| Knee (femur clevis) | 304 stainless seamless tube, 5/16 in OD × 0.065 in wall, annealed | 7.9375 mm | 4.6355 mm | 1.651 mm | Ø2.4 mm | fixed 7.99 mm | [Speedy Metals item 4464](https://speedymetals.com/p-4464-516-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx), [U.S. Plastic Corp item 32948](https://www.usplastic.com/catalog/item.aspx?itemid=171743) (ASTM A269 / A213) |
+| Knee (femur clevis), S and M | 304 stainless seamless tube, 5/16 in OD × 0.065 in wall, annealed | 7.9375 mm | 4.6355 mm | 1.651 mm | Ø2.4 mm | fixed 7.99 mm | [Speedy Metals item 4464](https://speedymetals.com/p-4464-516-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx), [U.S. Plastic Corp item 32948](https://www.usplastic.com/catalog/item.aspx?itemid=171743) (ASTM A269 / A213) |
+| Knee (femur clevis), L and HD | 304 stainless seamless tube, 3/8 in OD × 0.065 in wall, annealed | 9.525 mm | 6.223 mm | 1.651 mm | Ø2.4 mm | fixed 9.575 mm | [Speedy Metals item 4468](https://www.speedymetals.com/p-4468-38-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx) (L moved from 5/16 in to 3/8 in, Craig, 2026-12-09 10:59 PM PT) |
 
 - Same sizes appear on the Component Supply Company chart (hypodermictubes.com; page not re-opened when this was committed) and the [Connecticut Hypodermics chart](https://connhypo.com/custom-products/tubing-chart) (inch sizes). Bison lists standard hypodermic tube as T304/316 full-hard ([Bison Stainless Tube](https://bisonstainlesstube.com/standard-hypodermic-tubing/)). Supplier stock and lengths were not checked; a 1.4 mm cross-hole is drilled by the builder.
 - **Fit (assumption, tune on a test print).** Pin fixed in the clevis arms: bore = OD + 0.05 mm (glued). Part that turns on the pin: bore = OD + 0.15 mm. The 0.5 mm Formlabs clearance applies between printed parts, not to a pin bore.
@@ -344,7 +345,7 @@ All values were fetched 2026-12-09. AAOS = American Academy of Orthopaedic Surge
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | S | 1.00 | 110.0 | 449 | 3.40 | 48.00 × 22.00 | 7.00 | 31.00 | 41.2 × 62.1 × 18 (MX-64AT, all) | 5/16 × 0.065 in (Speedy Metals 4464) | 47.68 |
 | M | 1.15 | 126.5 | 516 | 3.91 | 49.02 × 25.30 | 8.05 | 35.65 | 41.2 × 62.1 × 18 (MX-64AT, all) | 5/16 × 0.065 in (Speedy Metals 4464) | 81.26 |
-| L | 1.30 | 143.0 | 584 | 4.42 | 50.04 × 28.60 | 9.10 | 40.30 | 41.2 × 62.1 × 18 (MX-64AT, all) | 5/16 × 0.065 in (Speedy Metals 4464) | 120.68 |
+| L | 1.30 | 143.0 | 584 | 4.42 | 50.04 × 28.60 | 9.10 | 40.30 | 41.2 × 62.1 × 18 (MX-64AT, all) | 3/8 × 0.065 in (Speedy Metals 4468) | 120.68 |
 | HD | 1.30 | 143.0 | 584 | 6.63 | 54.46 × 35.75 | 9.10 | 45.50 | 41.2 × 62.1 × 18 (MX-64AT, all) | 3/8 × 0.065 in (Speedy Metals 4468) | 184.56 |
 
 Skin weight classes (Dragon Skin 10, 1.07 g/cm³; area 0.122 m² at H 450 mm, scaled by H²), grams:

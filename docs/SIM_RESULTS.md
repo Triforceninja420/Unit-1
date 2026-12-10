@@ -174,7 +174,7 @@ Same models as sections 1–3 (HD = Heavy-Duty, the L size with 1.5× spar walls
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | S | 7.938 / 4.636 mm | 253 | 27.00 | 72.1 | 3.24× | 39.9–41.8 | 29.6–35.6 | 35.9–37.6 min | 342–358 g | 50.2–55.9 min |
 | M | 7.938 / 4.636 mm | 279 | 31.05 | 91.4 | 2.56× | 40.2–42.2 | 31.5–37.9 | 35.5–37.4 min | 344–362 g | 48.5–54.3 min |
-| L | 7.938 / 4.636 mm | 309 | 35.10 | 114.5 | 2.04× | 40.3–42.6 | 33.2–40.1 | 35.2–37.2 min | 346–365 g | 47.0–52.9 min |
+| L | 9.525 / 6.223 mm | 309 | 35.10 | 62.3 | 3.76× | 40.3–42.6 | 33.2–40.1 | 35.2–37.2 min | 346–365 g | 47.0–52.9 min |
 | HD | 9.525 / 6.223 mm | 346 | 37.70 | 74.8 | 3.13× | 41.5–44.0 | 35.5–42.9 | 34.1–36.2 min | 356–377 g | 44.7–50.5 min |
 
 Criteria as in sections 1–2: stall margin ≥ 1.5×, continuous ≥ 1× for an unlimited hold, PCM ≥ 30 min, pin margin > 1 at the 3 × load.
@@ -184,6 +184,6 @@ Criteria as in sections 1–2: stall margin ≥ 1.5×, continuous ≥ 1× for an
 - **Knee continuous stand: PASS in all four** (two-leg hold vs continuous, high–low mass: S 1.40–1.80×, M 1.36–1.75×, L 1.37–1.76×, HD 1.36–1.75×). The flexion that would be needed without the spring: S 31.1°, M 24.3°, L 19.3°, HD 17.2°.
 - **Hip roll, one leg:** within stall but under 1.5× for M 1.42×, L 1.23×, HD 1.06× at the high mass — flagged; short-duty single-leg holds (Craig-approved).
 - **Ankle C018, one leg:** below its continuous rating at the high mass for L 0.96×, HD 0.86× — flagged (Craig-approved short-duty holds).
-- **Knee pin: PASS in all four** (S 3.24×, M 2.56×, L 2.04×, HD 3.13×); L has the least margin with the 5/16 in pin.
+- **Knee pin: PASS in all four** (S 3.24×, M 2.56×, L 3.76×, HD 3.13×); S and M keep the 5/16 in pin; L moved to the 3/8 in pin (Craig, 2026-12-09 10:59 PM PT), which raised its margin.
 - **PCM 429 g: PASS in all four** (≥ 30 min); runtime on the 72 Wh pack is 44.7–55.9 min across the four (straighter stance lowers the knee current).
 - Limb heat goes into the skin; no skin thermal conductivity is sourced, so limb surface temperature stays **TBD** in every variant.

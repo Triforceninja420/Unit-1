@@ -213,7 +213,7 @@ def variant_section(w):
       + " at the high mass — flagged; short-duty single-leg holds (Craig-approved).")
     w("- **Ankle C018, one leg:** below its continuous rating at the high mass for " + ", ".join(f"{r['name']} {r['hi']['ankle1']['cont_margin']:.2f}×" for r in res if r["hi"]["ankle1"]["cont_margin"] < 1)
       + " — flagged (Craig-approved short-duty holds).")
-    w("- **Knee pin: PASS in all four** (" + ", ".join(f"{r['name']} {r['pin_margin']:.2f}×" for r in res) + "); L has the least margin with the 5/16 in pin.")
+    w("- **Knee pin: PASS in all four** (" + ", ".join(f"{r['name']} {r['pin_margin']:.2f}×" for r in res) + "); S and M keep the 5/16 in pin; L moved to the 3/8 in pin (Craig, 2026-12-09 10:59 PM PT), which raised its margin.")
     w("- **PCM 429 g: PASS in all four** (≥ 30 min); runtime on the 72 Wh pack is " + f"{min(r['hi']['runtime'] for r in res):.1f}–{max(r['lo']['runtime'] for r in res):.1f} min across the four (straighter stance lowers the knee current).")
     w("- Limb heat goes into the skin; no skin thermal conductivity is sourced, so limb surface temperature stays **TBD** in every variant.")
 
