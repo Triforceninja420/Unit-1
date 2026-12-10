@@ -37,7 +37,9 @@ ELEC = [
     ("PN Labs Protect OVP modules x6 (28 g, vendor page)", 168, 168),
     ("Gigavac GV200MAB-1 contactor (380 g, Sensata datasheet)", 380, 380),
     ("Blue Sea 5028 blade fuse blocks x5 (0.19 kg each, vendor spec)", 950, 950),
-    ("Daly Smart Active Balance BMS 4-8S 200 A (375 g, Daly manual)", 375, 375),
+    ("Enepaq TinyBMS s516 150 A (97 g, Enepaq datasheet; replaces the 375 g DALY, Craig 11:11 PM PT)", 97, 97),
+    ("TinyBMS current sensor LEM DHAB S/133 (82 g, LEM datasheet)", 82, 82),
+    ("Main-feed current sensor, contactor coil driver and BMS cable kit (guess, parts TBD)", 40, 120),
     ("E-stop switch (guess)", 40, 80),
     ("125 A MEGA fuse and holder (guess)", 100, 150),
     ("Bus bars (guess)", 100, 250),
@@ -51,8 +53,17 @@ PANTHER_G = 624                                          # Turnigy Graphene Pant
 PUBLISHED = {"S": (8.55, 10.21), "M": (9.53, 11.44), "L": (10.75, 12.94), "HD": (11.78, 14.19)}
 
 
-def elec_total():
-    return sum(x[1] for x in ELEC), sum(x[2] for x in ELEC)
+DALY_G = 375                                             # DALY R24TM-200A (manual), replaced at 11:11 PM PT 2026-12-09
+ELEC_BMS_ROWS = 3                                        # the three rows above that replace the DALY line
+
+
+def elec_total(bms_new=True):
+    lo, hi = sum(x[1] for x in ELEC), sum(x[2] for x in ELEC)
+    if not bms_new:                                      # the budget before the BMS change: the DALY line instead of the three rows
+        new = [x for x in ELEC if x[0].startswith(("Enepaq TinyBMS", "TinyBMS current sensor", "Main-feed current sensor"))]
+        lo += DALY_G - sum(x[1] for x in new)
+        hi += DALY_G - sum(x[2] for x in new)
+    return lo, hi
 
 
 def _lines(name, skin=None):
@@ -66,7 +77,7 @@ def _key(d, start):
     return d[ks[0]]
 
 
-def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_factor=1.0, thumb=False):
+def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_factor=1.0, thumb=False, bms_new=True):
     """Total (low, high) in kg after the chosen corrections, built on the sim/variants.py lines."""
     ls, d = _lines(name, skin)
     s = V.VARIANTS[name]["s"]
@@ -85,7 +96,7 @@ def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_fa
     cu[2] = CU_S_G * CU_INSUL_HIGH * s * cu_factor
     el = _key(d, "Converters, fuses")
     if elec:
-        el[1], el[2] = elec_total()
+        el[1], el[2] = elec_total(bms_new)
     else:                                # the published method: guess line plus 2 converters (30 g) and 2 cut-offs (56 g)
         el[1], el[2] = 300 + 86, 600 + 86
     bt = _key(d, "Battery cells")
@@ -122,10 +133,11 @@ def ladder(name):
         ("Published section 12 (reproduced from its own stated deltas)", published_method(name)),
         ("1. copper scaled by s (the publication subtracted an unscaled 818 g)", stage(name, hip=False, elec=False, battery=False, devkit=False, thumb=False)),
         ("2. + hip blocks at 140.58 cm3 (+48.03 g)", stage(name, hip=True, elec=False, battery=False, devkit=False, thumb=False)),
-        ("3. bottom-up electrical hardware replaces the 300-600 g guess", stage(name, hip=True, elec=True, battery=False, devkit=False, thumb=False)),
-        ("4. selected pack (S, M Rapid 490 g; L, HD Nexus 900 g)", stage(name, devkit=False, thumb=False)),
-        ("5. Orin dev kit 175 g instead of the 28 g module (M, L, HD)", stage(name, thumb=False)),
-        ("6. + thumb opposition, 2 x STS3032 at 20 g (+40 g) = final", stage(name, thumb=True)),
+        ("3. bottom-up electrical hardware replaces the 300-600 g guess", stage(name, hip=True, elec=True, battery=False, devkit=False, thumb=False, bms_new=False)),
+        ("4. selected pack (S, M Rapid 490 g; L, HD Nexus 900 g)", stage(name, devkit=False, thumb=False, bms_new=False)),
+        ("5. Orin dev kit 175 g instead of the 28 g module (M, L, HD)", stage(name, thumb=False, bms_new=False)),
+        ("6. + thumb opposition, 2 x STS3032 at 20 g (+40 g)", stage(name, thumb=True, bms_new=False)),
+        ("7. BMS change: TinyBMS 97 g + sensor 82 g + guessed sensor / driver / cables 40-120 g replace the DALY 375 g = final", stage(name, thumb=True)),
     ]
 
 

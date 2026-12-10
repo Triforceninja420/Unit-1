@@ -32,7 +32,8 @@ def test_m_copper_scaling_reconciliation():
 
 
 def test_electrical_hardware_total():
-    assert M.elec_total() == (2356.3, 2686.3)
+    assert M.elec_total(bms_new=False) == (2356.3, 2686.3)           # before the BMS change
+    assert M.elec_total() == (2200.3, 2610.3)                        # TinyBMS 97 g + LEM sensor 82 g + 40-120 g guess replace the DALY 375 g
 
 
 def test_documents_quote_the_final_masses_and_the_cap_status():
@@ -43,9 +44,9 @@ def test_documents_quote_the_final_masses_and_the_cap_status():
     assert M.CAP_KG == 27.2                                   # 60 lb, Craig, 2026-12-09 10:22 PM PT (was 15 kg)
     for n in M.SIZES:
         assert M.final(n)[1] < M.CAP_KG, n                    # every size is under the limit at the high end
-    assert "14.14–16.33" in read("docs/SPEC_SHEET.md") and "14.14–16.33" in read("README.md")
+    assert "14.03–16.30" in read("docs/SPEC_SHEET.md") and "14.03–16.30" in read("README.md")
     assert "27.2 kg" in read("docs/DECISIONS.md") and "10:22 PM PT" in read("docs/DECISIONS.md")
-    assert "13.11–15.09" in read("docs/SPEC_SHEET.md")        # L now carries the Nexus pack (+276 g)
+    assert "12.99–15.05" in read("docs/SPEC_SHEET.md")        # L now carries the Nexus pack (+276 g)
     assert M.BATTERY["L"] == M.BATTERY["HD"] == (900, 900)
 
 

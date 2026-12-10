@@ -35,8 +35,10 @@ PACK_EFF = 0.75               # ESTIMATE: usable fraction of a rectangular bay o
 # (name, (a, b, c) mm, count, mass g each, source)
 RAPID = ("Turnigy Rapid 4S 5000 (S, M pack)", (136.0, 44.0, 43.5), 1, 490, "SYSTEMS_SPEC s5 pack table (vendor)")
 NEXUS = ("Nexus 4S3P P50B (L, HD pack)", (93.0, 71.0, 72.0), 1, 900, "SYSTEMS_SPEC s5 pack table (maker)")
+DALY = ("DALY Smart Active Balance 200 A BMS (replaced, Craig 11:11 PM PT)", (176.7, 66.0, 21.0), 1, 375, "DALY manual")
+TINY = ("Enepaq TinyBMS s516 150 A (contactor mode)", (95.0, 65.0, 9.0), 1, 97, "Enepaq datasheet Rev C, 95 x 65 x 9 mm without the cooling plate (113 x 65 x 12.4 with it: TBD)")
 COMMON = [
-    ("DALY Smart Active Balance 200 A BMS", (176.7, 66.0, 21.0), 1, 375, "DALY manual"),
+    TINY,
     ("TDK i6A4W020A033V converter", (33.0, 22.9, 12.1), 12, 15, "TDK datasheet"),
     ("Gigavac GV200MAB-1 contactor", (80.5, 56.0, 72.6), 1, 380, "TTI / Gigavac drawing (box incl. terminals)"),
     ("Blue Sea 5028 fuse block with cover", (92.8, 84.2, 38.6), 5, 190, "Blue Sea / binnacle.com listing (3.652 x 3.315 x 1.518 in)"),
@@ -44,6 +46,12 @@ COMMON = [
     ("MEGA fuse and holder", (70.0, 40.0, 35.0), 1, 125, "GUESS (holder not selected)"),
     ("Bus bars, positive and negative", (100.0, 25.0, 20.0), 2, 88, "GUESS (not selected)"),
     ("Logic 5 V converter", (25.0, 20.0, 8.0), 1, 3, "GUESS"),
+]
+# Sensors for the two-level current limit and the BMS: body sizes are NOT sourced (LEM drawing not read), so the boxes are GUESSES
+# and kept out of the headline numbers; core(name, sensors=True) shows what they would add.
+SENSORS_GUESS = [
+    ("TinyBMS current sensor LEM DHAB S/133 (box GUESS)", (60.0, 45.0, 30.0), 1, 82, "mass LEM datasheet 82 g; box GUESS"),
+    ("Main-feed current sensor (part TBD, box GUESS)", (50.0, 30.0, 25.0), 1, 60, "GUESS"),
 ]
 # Smaller-volume alternative for the largest item (design trade-off, needs Craig's OK; not selected)
 EATON = ("Eaton Bussmann 15600-06-20 fuse panel (no cover)", (85.6, 62.7, 21.1), 5, 50,
@@ -114,18 +122,49 @@ def com_shift(name, h_bay, extra_g=0.0):
     return dict(m=(m_lo, m_hi), dz=dz, drop=(m_lo * dz / (tot_lo * 1000), m_hi * dz / (tot_hi * 1000)))
 
 
-CORE = ("Turnigy", "Nexus", "TDK", "OVP", "MEGA", "Bus bars", "Logic")   # parts that fit a pelvis bay at S and M (below)
+CORE = ("Turnigy", "Nexus", "Enepaq", "TDK", "OVP", "MEGA", "Bus bars", "Logic")   # parts that fit a pelvis bay at S and M (below)
 
 
-def core(name):
-    """The pelvis 'core set': the pack plus the small parts. The BMS, contactor and fuse blocks are left out because they
-    do not fit the S / M bay (BMS in no orientation under the torso height, blocks and contactor by volume)."""
+EXTRA = {   # size-ladder proposal (docs/SIZE_LADDER_PROPOSAL.md, not approved): s, H, pack footprint across the bay width (mm)
+    "HD-S": dict(s=1.075, H=483, pack_w=72.0),     # Nexus on end (71 x 72 base, 93 mm high)
+    "HD-M": dict(s=1.225, H=550, pack_w=93.0),     # Nexus flat (93 x 71 base)
+}
+
+
+def slot(name):
+    """(free slot width beside the pack and converter decks, spare after the 9 mm TinyBMS) in mm, the layout of cad/pelvis_bay.scad:
+    S and M: Rapid on end plus two converter decks; L, HD, HD-S, HD-M: the Nexus alone (converters sit on top of it)."""
+    if name in EXTRA:
+        e = EXTRA[name]
+        W = 0.191 * e["H"]
+        used = 1 + e["pack_w"]
+    else:
+        W = footprint(name)[0]
+        used = 1 + 44 + 2 + 12.1 + 2 + 12.1 if name in ("S", "M") else 1 + 93
+    w = W - used - 1
+    return w, w - TINY[1][2]
+
+
+def core(name, sensors=False):
+    """The pelvis 'core set': the pack plus the small parts. The contactor and fuse blocks are left out because they
+    do not fit the S / M bay (blocks and contactor by volume). The TinyBMS (Craig, 11:11 PM PT) stands on edge in the free slot
+    beside the pack, so it adds mass but no height: slot() and slot_check() test that, and its box is not stacked into the volume.
+    sensors=True adds the two current-sensor boxes (GUESS sizes) to the volume."""
     W, D = footprint(name)
-    its = [i for i in items(name) if i[0].startswith(CORE)]
-    v_tot = sum(vol(i) for i in its)
-    tallest = max(fit_height(i[1], W, D) for i in its)
+    its = [i for i in items(name) if i[0].startswith(CORE)] + (SENSORS_GUESS if sensors else [])
+    vol_its = [i for i in its if not i[0].startswith("Enepaq")]
+    v_tot = sum(vol(i) for i in vol_its)
+    tallest = max(fit_height(i[1], W, D) for i in vol_its)
     h = max(v_tot * 1000.0 / (W * D * PACK_EFF), tallest + FLOOR_MM)
     return dict(vol=v_tot, h=h, mass=sum(i[2] * i[3] for i in its), names=[i[0] for i in its])
+
+
+def slot_check(name, bay_h):
+    """TinyBMS standing on edge in the slot (cad/pelvis_bay.scad): width spare >= 0, board height + 5 mm floor <= bay, depth fits."""
+    spare = slot(name)[1]
+    D = footprint(name)[1] if name not in EXTRA else 70 * EXTRA[name]["s"]
+    ok = spare >= 0 and TINY[1][0] + 5 <= bay_h and TINY[1][1] + 2 <= D
+    return ok, spare
 
 
 def fit_txt(h, torso_h, flat_max=45.0):
@@ -154,19 +193,30 @@ def render():
       "Volumes are part boxes from vendor data except the items marked GUESS in `bom/pelvis_packaging.py`. The pelvis bay is "
       "taken as extra volume on the hip plane, as `sim/variants.py` does for S; its height is not drawn in the sim (TBD).")
     w("")
-    w("| Size | Footprint (mm) | Pack | BMS 176.7 × 66 × 21 | Contactor | One 5028 block | Whole selected set: cm³ / height needed | Core set (pack, converters, OVP, MEGA fuse, bus bars, logic): cm³ / height | Torso height (mm) |")
+    w("| Size | Footprint (mm) | Pack | TinyBMS 95 × 65 × 9 (slot spare, mm) | Contactor | One 5028 block | Whole selected set: cm³ / height needed | Core set (pack, converters, OVP, MEGA fuse, bus bars, logic): cm³ / height | Torso height (mm) |")
     w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
     for n in V.VARIANTS:
         b = bay(n)
         c = core(n)
         th = trunk(n)["torso_h"]
         r = {x[0]: x for x in b["rows"]}
-        w(f"| {n} | {b['W']:.1f} × {b['D']:.1f} | {fit_txt(r[pack(n)[0]][4], th)} | {fit_txt(r[COMMON[0][0]][4], th)} | "
+        w(f"| {n} | {b['W']:.1f} × {b['D']:.1f} | {fit_txt(r[pack(n)[0]][4], th)} | on edge, {slot(n)[1]:.1f} spare | "
           f"{fit_txt(r[COMMON[2][0]][4], th)} | {fit_txt(r[COMMON[3][0]][4], th, 40)} | {b['vol']:,.0f} / {b['h']:.0f} mm | "
           f"{c['vol']:,.0f} / {c['h']:.0f} mm | {th:.1f} |")
     w("")
+    w("TinyBMS standing on edge in the free slot beside the pack (layout of `cad/pelvis_bay.scad`; board 95 mm tall × 65 mm deep × 9 mm thick, "
+      "cooling plate not included: with it the board is 12.4 mm thick and does not fit the S or HD-M slot, TBD). HD-S and HD-M are the "
+      "unapproved size-ladder proposal (`docs/SIZE_LADDER_PROPOSAL.md`), checked here only for the slot:")
+    w("")
+    w("| Size | Bay height (mm) | Free slot width (mm) | Spare after the 9 mm board (mm) | Board height + 5 mm floor | Fits |")
+    w("| :--- | :--- | :--- | :--- | :--- | :--- |")
+    for n in ("S", "M", "L", "HD", "HD-S", "HD-M"):
+        bh = core(n)["h"] if n in V.VARIANTS else 117.0
+        ok, sp = slot_check(n, bh)
+        w(f"| {n} | {bh:.0f}{'' if n in V.VARIANTS else ' (as L, proposal)'} | {slot(n)[0]:.2f} | {sp:.2f} | {TINY[1][0] + 5:.0f} mm | {'yes' if ok else 'NO'} |")
+    w("")
     w("Torso fill (gross box 0.288 H × 0.259 H × 70 s). \"Model\" is `sim/variants.py` with its original volume guesses; "
-      "\"selected hardware\" adds the real boxes of every electrical part that stays in the torso (at S and M the BMS, "
+      "\"selected hardware\" adds the real boxes of every electrical part that stays in the torso (at S and M the "
       "contactor and five fuse blocks; at L and HD all of it):")
     w("")
     w("| Size | In pelvis | Model contents (cm³) | Model fill | Selected hardware (cm³) | Selected-hardware fill | Gross (cm³) |")
@@ -183,7 +233,7 @@ def render():
     w("")
     w(f"If the M bay is instead carved out of the 0.288 H trunk (no extra height), the core-set bay ({W:.1f} × {D:.1f} × "
       f"{c['h']:.0f} mm = {carve:,.0f} cm³) leaves {g - carve:,.0f} cm³ of torso for {lo:,}–{hi:,} cm³ of model contents: "
-      f"{100 * lo / (g - carve):.0f}–{100 * hi / (g - carve):.0f} % full. Either way the selected BMS, contactor and fuse blocks do not fit the body (needs Craig's OK, `docs/DECISIONS.md`).")
+      f"{100 * lo / (g - carve):.0f}–{100 * hi / (g - carve):.0f} % full. Either way the selected contactor and fuse blocks do not fit the body (needs-OK 1a in `docs/DECISIONS.md` stays open; the TinyBMS now fits the slot).")
     w("")
     th = trunk("M")["torso_h"]
     w(f"CoM at M (ESTIMATE of position; numbers for the sim job, `sim/mujoco/` not edited). `sim/mujoco/build_model.py` "

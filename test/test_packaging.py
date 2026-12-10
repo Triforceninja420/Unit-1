@@ -25,8 +25,8 @@ def test_m_footprint_and_fit():
     assert (round(W, 1), round(D, 1)) == (98.6, 80.5)
     assert P.fit_height(P.RAPID[1], W, D) == 136.0          # Rapid only on end
     assert P.fit_height(P.NEXUS[1], W, D) == 71.0           # Nexus lies flat
-    assert P.fit_height(P.COMMON[0][1], W, D) > P.trunk("M")["torso_h"]   # BMS taller than the torso
-    assert round(P.core("M")["h"]) == 142 and round(P.core("M")["mass"]) == 1142
+    assert P.fit_height(P.DALY[1], W, D) > P.trunk("M")["torso_h"]     # the replaced DALY was taller than the torso
+    assert round(P.core("M")["h"]) == 142 and round(P.core("M")["mass"]) == 1239   # TinyBMS (97 g) stands in the slot: no extra height
 
 
 def test_selected_set_overfills_every_torso():
@@ -41,9 +41,14 @@ def test_com_drop_m():
 
 def test_bms_fit_options_is_a_proposal():
     txt = open(os.path.join(ROOT, "docs", "BMS_FIT_OPTIONS.md"), encoding="utf-8").read()
-    assert "needs Craig's OK" in txt and "no BOM change" in txt
+    assert "Craig chose option A" in txt and "11:11 PM PT" in txt
     # option A board (95 x 65 x 9 mm) stands on edge in the free slot of every bay (cad/pelvis_bay.scad layout)
-    for n in ("S", "M", "L"):
+    for n in ("S", "M", "L", "HD"):
         W, D = P.footprint(n)
-        used = 1 + 44 + 2 + 12.1 + 2 + 12.1 if n in V.PELVIS_AT else 1 + 93
-        assert W - used - 1 > 9.0 and D >= 65 and P.core(n)["h"] - 6 >= 95
+        ok, spare = P.slot_check(n, P.core(n)["h"])
+        assert ok and spare > 2.0, n
+    assert [round(P.core(n)["h"]) for n in ("S", "M", "L", "HD")] == [150, 142, 117, 117]    # the board adds no height
+    ok, sp = P.slot_check("HD-M", 117.0)
+    assert ok and abs(sp - 1.05) < 0.02                  # HD-M: 10.05 mm slot, about 1.1 mm to spare
+    assert P.slot_check("HD-S", 117.0)[0]
+    assert P.TINY[1] == (95.0, 65.0, 9.0) and P.TINY[3] == 97
