@@ -775,3 +775,32 @@ Bench check of the stock STS3250 at the ankle:
 - **Power:** the 6S packs and the custom 6S1P at S; the charger at 6S from the 24 V dock; the OVP input rating.
 - **Electronics:** the CAN transceiver; reserve-bank parts rated above 25.2 V.
 - **Measurements:** the plug clocking from the STEP model; the knee thermal constants on the bench.
+
+## 2026-12-09, 11:28 PM PT — Joint stops for the stand-in ranges (Craig-approved; all sizes at 11:46 PM PT)
+
+Work: `docs/JOINT_STOPS.md`, `sim/joint_stops.py`, `cad/joint_stops.scad`, `cad/joint_stops_data.scad`, `docs/joint_stops_M.json` and the other five sizes, renders generated from `cad/joint_stops.scad` (`docs/JOINT_STOPS.md` section 4), bench B33–B36. Hips, shoulders, elbow, forearm, wrist and neck at S, HD-S, M, HD-M, L and HD. **Ankle left to the separate ankle CAD job (20° up / 50° down); knee left for the AK45-10 block.** `sim/mujoco/build_model.py` and `firmware/include/config.h` not changed (`docs/JOINT_STOPS.md` section 7).
+
+### Jade's calls for Craig's review
+
+- **Stop rule:** soft limit = the smallest of the target, skin-on contact and bare contact − 5°; bumper at soft + 2°, rigid stop at soft + 5° (the 5° `ANGLE_BUFFER_DEG` of `sim/unit1_sim.py`).
+- **Skin rule:** skins may touch and compress up to half their thickness at the soft limit (3 mm Standard, 5 mm Heavy at HD, HD-S, HD-M).
+- **Hip pitch axis 23.6 mm below the pelvis bay floor** (the least that clears the MX-64 case); the hip-to-pelvis bracket is not drawn.
+- **Knee servo posterior, knee-assist anchor anterior** on the femur (as the femur file draws it); **elbow servo posterior** on the upper arm, so elbow flexion keeps its range.
+- **Elbow 150°** with a long forearm tongue (forearm full section 56.75–76.5 mm skin-on from the pivot) instead of a knee-style setback (about 133–137°).
+- **Lug radius by servo class** (18 / 16 / 14 / 10 mm, MX-64 and XM540 / XM430 / STS3215 / STS3032), not scaled with s; hardened steel dowel lugs Ø5 / Ø5 / Ø4 / Ø3 mm.
+- **Firmware approach cap:** 30 % of no-load speed in the last 10° before each soft limit; it cuts the estimated run-away stop energy about elevenfold (`docs/JOINT_STOPS.md` section 3.3).
+- **Coupled limits in firmware, not hard stops:** hip adduction against the other leg and shoulder roll against the torso.
+
+### Needs Craig's OK (design only)
+
+| # | Question | Recommendation |
+| :--- | :--- | :--- |
+| 1 | The hanging upper arm overlaps the torso / bay side by 2.2–3.3 mm at shoulder roll 0 (every size): narrow the torso, move the shoulder pivot out, or accept arms-out rest (M: 12.25° bare, 21.0° skin-on) | Narrow the upper torso shell to the section 3.2 half-width, or move the pivot out by the overlap |
+| 2 | Hip flexion soft 91–102.5° (M 98.5°) against 120°: accept, or relieve the bay's front-bottom edge | Accept for now (sitting works at every size); revisit with the hip bracket drawing |
+| 3 | The pelvis bay top rises above the shoulder line at S, HD-S and M with the hip servo under it; the head meets it at 0–21° neck flexion: lower the bay, raise the neck, or accept | Keep the bay below the shoulder line (the neck stops assume it) |
+| 4 | Elbow 150° with the long tongue, or the knee-style setback and about 133–137° | 150° with the tongue |
+| 5 | Skin compression up to half at the soft limit, or no skin contact | Half |
+
+### For the fabricator (not Craig's items)
+
+Pad elastomer pick, dowel pick, horn and case screw patterns per servo, ring and plate material against the section 3.3 loads (`docs/JOINT_STOPS.md` section 6).

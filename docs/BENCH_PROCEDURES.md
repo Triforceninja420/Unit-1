@@ -29,6 +29,7 @@ Run the safety gates of `docs/BUILDERS_GUIDE.md` section 7 first (gate 1, the E-
 | Gait gap: power-loss lowering and the stage-2 release (`docs/GAIT_GAP_PROPOSAL.md` sections 14 and 15; not a numbered POLISH_NOTES item) | B28 controlled lowering; B29 spring release; B30 kill switch as a controlled stop; B7 (the knee pin, 3/8 in at L and HD) | B28, B29 |
 | Hands pass (`docs/HANDS.md`; the deferred backlog line in POLISH_NOTES, not a numbered item) | B19 spool calibration; B20 free-motion load, lag, current; B21 torque cap and contact force; B22 motion timing against human data; B23 grip checks; B26 thumb opposition axis | B19, B20, B21, B22, B23, B26 |
 | AK45-10 knee firmware (`docs/SYSTEMS_SPEC.md` section 16; Craig-approved knees, 2026-12-09 11:37 PM PT; not a numbered POLISH_NOTES item) | B32 CAN bring-up, protocol checks, calibration, faults and the thermal fit | B32 |
+| Joint stops (`docs/JOINT_STOPS.md`; Craig-approved 2026-12-09 11:28 PM PT, not a numbered POLISH_NOTES item) | B33 stop angles; B34 stop impact and pads; B35 clearance sweep; B36 firmware soft and coupled limits | B33, B34, B35, B36 |
 
 Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 (requirement), 20 (BOM line), 21 (BMS stand-in; its bench check is B19). Item 10 (TBD parts) is a list of parts nobody has selected; it is closed by purchasing decisions, not measurements (`docs/BOM.md` section 4 has the requirement for each).
 
@@ -290,6 +291,38 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 - **Pass:** (a) about 60 Ω with both terminators in place `[derived]` (two 120 Ω in parallel), within ±10 % `[none]`; (b) 0x29 frames in MIT mode at 500 ± 50 Hz `[none]` and bus load under 25 % `[derived]` (16–19 % estimate, section 16.2); (c) decoded positions within 0.5° and torques within 10 % of the command `[none]`; (d), (e) recorded, no pass value `[none]`; (f) read-back at the 0° and 135° hard stops within 1° of the calibration `[none]`; (g) the lowering starts within 60 ms of the last feedback frame `[derived]` (the 50 ms timeout plus one 10 ms period), the error codes match PM 4.3.1 `[doc]`; (h) the fitted model tracks the measured stator temperature within 3 K over the whole log `[none]`, and the rated-current steady state is reached without a driver over-temperature fault `[doc]` (PP rated 2.5 N·m continuous); (i) as B28, with the profile times of section 16.7 ± 0.3 s `[derived]` and the cut within 0.5 s of the profile end `[none]`.
 - **Record:** section 3 row B32; then `firmware/include/knee_ak45_config.h` (MIT ranges, `KT_MIT_NM_PER_A`, `TH_DT_RATED_K`, `TH_TAU_S`, gains, `OUTPUT_PER_KNEE_DEG`), the calibration, and `docs/SYSTEMS_SPEC.md` section 16.
 
+### B33. Joint stop angles: bumper and rigid contact (`docs/JOINT_STOPS.md` sections 3.1 and 4)
+
+- **Measure:** at each of the 12 joints, both directions, the joint angle at first pad contact and at rigid contact (dowel on the fence face), and the bare-frame and skin-on gap at the rigid stop.
+- **Equipment:** the assembled limb with `cad/joint_stops.scad` ring, plate and pads fitted; digital protractor or the servo's own encoder read at 0.1°; feeler gauges 0.5 mm and up; the skin fitted for the skin-on check.
+- **Conditions:** servo torque off, joint moved by hand slowly; the other joints at zero; at the size built.
+- **Pass:** `[none]` (no basis beyond this document's estimates; Craig has set none): bumper contact within ±1° of the section 3.1 bumper value and rigid contact within ±1° of the hard value; bare gap at least 0.5 mm at the rigid stop (`docs/DIMENSION_SHEET.md` section 4a); skins compressed no more than half at the soft limit.
+- **Record:** section 3 row B33; then the measured angles into `docs/joint_stops_<size>.json` (regenerate the tables with `python3 sim/joint_stops.py --doc`).
+
+### B34. Joint stop impact and pad durability (`docs/JOINT_STOPS.md` section 3.3)
+
+- **Measure:** peak dowel force into the fence (or joint torque from the servo current) when the joint is driven into its rigid stop (a) at stall torque and slow speed and (b) at the capped approach speed (30 % of no-load) from 10° before the soft limit; pad thickness and compression set after 1000 such hits; any crack or creep in the ring and plate.
+- **Equipment:** the limb on a bench fixture, a load cell or force sensor behind the fence (or current logging at 1 kHz with the servo torque constant), caliper, the firmware with the soft limits disabled for the test only.
+- **Conditions:** hip pitch, shoulder pitch and shoulder roll first (largest run-away loads in section 3.3), then the others; room temperature; a guard around the limb.
+- **Pass:** `[none]` for the force values (estimates only): no fracture, no permanent fence or dowel deformation, pad compression set at most 10 % of its thickness after 1000 hits `[none]`, stop angle moved by at most 1° after the run. Record the measured peak force against the section 3.3 estimate.
+- **Record:** section 3 row B34; then section 3.3 and the "For the fabricator" pad pick.
+
+### B35. Clearance sweep with skin, including the squat and the coupled poses (`docs/JOINT_STOPS.md` sections 2 and 3.2)
+
+- **Measure:** the angle of first bare contact and first skin contact for hip flexion (straight leg, knee 90°, knee 135°), hip adduction against the other leg, shoulder adduction against the torso at shoulder pitch 0, elbow flexion, wrist flexion and deviation, neck flexion; the gap at roll 0 of the hanging upper arm.
+- **Equipment:** assembled robot with skin, feeler gauges, protractor or encoders, camera.
+- **Conditions:** servo torque off, joints moved by hand; at the size built.
+- **Pass:** `[none]`: each contact angle within ±3° of the section 3.1 or 3.2 estimate; any larger difference reopens the layout ESTIMATES in section 2.
+- **Record:** section 3 row B35; then `docs/joint_stops_<size>.json` and the design questions in `docs/JOINT_STOPS.md` section 5.
+
+### B36. Firmware soft limits, approach cap and coupled limits (`docs/JOINT_STOPS.md` section 3.4)
+
+- **Measure:** the angle at which each joint stops when commanded past its soft limit; the joint speed in the last 10° before it; whether the coupled limits (hip adduction against the other leg, shoulder roll against the torso) hold in the poses of section 3.2.
+- **Equipment:** the robot on its stand, the firmware with the section 3.4 table, encoder logging at 100 Hz or more.
+- **Conditions:** each joint commanded to its soft limit plus 10° at full speed; other joints at zero, then in the coupled poses.
+- **Pass:** `[none]`: stops within 0.5° of the soft limit and never touches the pad; speed at most 30 % of no-load in the approach zone; no coupled-limit pose makes contact.
+- **Record:** section 3 row B36; then `firmware/include/config.h` once the table is added.
+
 ## 3. Results (blank until measured)
 
 | Procedure | Date | Who | Measured | Pass or fail | Notes |
@@ -326,3 +359,7 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B30 | | | | | |
 | B31 | | | | | |
 | B32 | | | | | |
+| B33 | | | | | |
+| B34 | | | | | |
+| B35 | | | | | |
+| B36 | | | | | |
