@@ -58,6 +58,12 @@ The MOSFETs and their heat-sink set the length. The small boards that exist leav
 2. **C** keeps the chosen BMS and costs nothing in parts, but it changes the silhouette and clashes with the back dock contacts.
 3. **B** is cheap and lighter, but it does not fit any bay. It only helps if the torso overfill (needs-OK 1a) is solved first.
 
+**HD-S (size-ladder proposal, 0de5f81): none of the three options rescues it.** The HD-S problem is the height of the pelvis core set: about 171 mm with the Nexus pack (142 mm even with the Rapid) against a 139.1 mm torso. The BMS is not part of that core set.
+- Option A adds a 9 mm board in the slot beside the pack and does not make the bay any taller.
+- Options B and C take the BMS out of the bay altogether.
+
+So A neither helps nor worsens HD-S. B still needs a torso that is overfull. C's pod is taller than the 139.1 mm HD-S torso. Rescuing HD-S needs a change to the pack or the core set, or a taller HD-S trunk (`docs/SIZE_LADDER_PROPOSAL.md` section 6.6), all outside this BMS question. **HD-M** behaves like M: its 131 mm bay fits under the 158.4 mm torso, and option A fits its slot with 1.1 mm to spare (estimate).
+
 Integrating the BMS into the pack housing (part of option 2) was looked at. No pack maker offering a built-in 4S BMS of at least 136 A in a smaller housing was found, so it is **TBD** and not an option here.
 
 ## What Craig is asked
