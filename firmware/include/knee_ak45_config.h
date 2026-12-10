@@ -121,8 +121,8 @@ namespace KneeAk45Config {
     constexpr float TH_FAULT_C        = 83.0f; // NTC: fault and controlled lowering. Craig 2026-12-10 12:42 AM PT: low
                                                // enough that a lowering which starts here ends under the driver's
                                                // 100 C maximum [doc] DRV 1.1 with the limits lifted, at every size
-                                               // and skin factor, with at least 3 C margin: worst end 95.1 C
-                                               // (96.1 C in the all-slow bound), bom/knee_lowering_window.py.
+                                               // and skin factor, with at least 3 C margin: worst end 95.2 C
+                                               // (96.2 C in the all-slow bound), bom/knee_lowering_window.py.
                                                // The drivers' own error codes 1 (motor over-temperature) and 6
                                                // (MOSFET) also fault, at their own, unpublished thresholds.
 

@@ -281,6 +281,11 @@ def test_fault_trigger_keeps_every_lowering_3c_under_the_driver_limit(lib):
     assert end <= limit and bound <= limit
     assert k(REST_IN) + 2.0 <= trig < k(T_FLOOR)                    # the rest window still comes first
     assert w.SPRING_NM == {"S": 0.95, "HD-S": 0.95, "M": 1.15, "HD-M": 1.15, "L": 1.15, "HD": 1.15}
+    assert w.SPRING_NM == w.KB.TA_CRAIG                              # read from sim/ak45_knee.py, not hardcoded
+    k2 = {n: w.size_case(n)[1] for n in w.A.ORDER}                   # the stage-2 rates re-solved for those springs
+    assert k2["S"] == 0 and k2["HD-S"] < 0.05                        # none / preload only
+    assert k2["M"] == pytest.approx(0.6, abs=0.05) and k2["HD-M"] == pytest.approx(8.4, abs=0.1)
+    assert k2["L"] == pytest.approx(13.6, abs=0.1) and k2["HD"] == pytest.approx(10.7, abs=0.1)
     spec_md = read("docs/SYSTEMS_SPEC.md")
     assert f"{end:.1f}" in spec_md and f"{bound:.1f}" in spec_md and "Craig's decision 12:42 AM PT" in spec_md
 

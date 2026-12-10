@@ -1,7 +1,8 @@
 """Lifted-window model of the AK45-10 knee lowering (docs/SYSTEMS_SPEC.md section 16.7): the NTC temperature
 at the end of a lowering that starts at the fault trigger, per size and skin factor, and the trigger chosen so the
 end stays at least 3 C under the driver board's 100 C maximum. ESTIMATES from the repo's own models:
-  - knee torque along the lowering profile: bom/ak45_study.py (net_knee, stage 2 as solved there, high-end mass),
+  - knee torque along the lowering profile: bom/ak45_study.py (net_knee, high-end mass) with the applied stage 1 and
+    the re-solved stage 2 of sim/ak45_knee.py,
   - NTC response: docs/KNEE_THERMAL.md's two-exponential fit (bom/knee_thermal.py), 40 C air inside the skin,
   - winding lead: the firmware's first-order model (22.8 K at 1.9 A, 70.5 s).
 Profile: 30 deg/s to 90 deg, 2 s hold, 10 deg/s to 135 deg (firmware lowerProfileDeg). Window = from 30 deg.
@@ -18,11 +19,15 @@ sys.path.insert(0, HERE)
 import ak45_study as A  # noqa: E402
 
 
-def _load(name):
-    s = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + ".py"))
+def _load(name, folder=HERE):
+    s = importlib.util.spec_from_file_location(name, os.path.join(folder, name + ".py"))
     m = importlib.util.module_from_spec(s)
     s.loader.exec_module(m)
     return m
+
+
+def _load_sim(name):
+    return _load(name, os.path.join(os.path.dirname(HERE), "sim"))
 
 
 KT = _load("knee_thermal")
@@ -58,18 +63,18 @@ def profile(start, t):
     return 135.0, 0.0
 
 
-# Stage-1 spring torque at the stance angle, N.m. Stage-1 springs 2026-12-10: 1.25 / 0.85 / 1.25 / 1.25 / 1.25 / 1.25
-# (S, HD-S, M, HD-M, L, HD) until Craig's 12:47 AM PT in-between values; stage-2 engagement angles unchanged.
-SPRING_OLD = {"S": 1.25, "HD-S": 0.85, "M": 1.25, "HD-M": 1.25, "L": 1.25, "HD": 1.25}
-SPRING_NM = {"S": 0.95, "HD-S": 0.95, "M": 1.15, "HD-M": 1.15, "L": 1.15, "HD": 1.15}
+# Stage-1 spring torque at the stance angle and the stage-2 rate come from sim/ak45_knee.py (the applied knee block,
+# Craig's 12:47 AM PT picks: S 0.95, HD-S 0.95, M / HD-M / L / HD 1.15 N.m; stage 2 re-solved for them with
+# ak45_study.solve_stage2: HD-S preload only, M 0.6, HD-M 8.4, L 13.6, HD 10.7 N/mm, S has no stage 2). Nothing is hardcoded here.
+KB = _load_sim("ak45_knee")
+SPRING_NM = dict(KB.TA_CRAIG)
+SPRING_PREVIOUS = dict(KB.TA_PREVIOUS)     # 12:30 AM PT picks, replaced at 12:47 AM PT (for comparison only)
 
 
-def size_case(n, ta=None, resolve_k2=False):
-    """(high-end mass, stage-2 rate, stance angle). The stage-2 rate is the one solved for the OLD stage-1 spring (the
-    hardware as sized, conservative: it gives the most torque past the engagement angle); resolve_k2 re-solves it
-    for the new spring (a stiffer stage 2, less torque)."""
+def size_case(n):
+    """(high-end mass, stage-2 rate N/mm, stance angle) at the applied stage 1 (sim/ak45_knee.py)."""
     m = A.mass_new(n)[1]
-    k2, _ = A.solve_stage2(n, m, SPRING_NM[n] if resolve_k2 else SPRING_OLD[n])
+    k2, _ = KB.stage2(n, KB.pick_ta(n))
     return m, (k2 or 0.0), A.SIZES[n]["stance"]
 
 
@@ -77,11 +82,11 @@ def torque_at(n, ang, m, k2):
     return max(0.0, A.net_knee(n, ang, m, k2, SPRING_NM[n]))
 
 
-def end_temps(n, k, trigger_c, fast_part_zero=False, resolve_k2=False):
+def end_temps(n, k, trigger_c, fast_part_zero=False):
     """NTC and winding estimate (C) at the end of the lowering that starts with the NTC at trigger_c.
     The state at the trigger: the fast and slow parts in the split of a steady hold (default), or all slow
     (fast_part_zero: the upper bound on the rise)."""
-    m, k2, st = size_case(n, resolve_k2=resolve_k2)
+    m, k2, st = size_case(n)
     scale = W1 + (1 - W1) * k
     xf = 0.0 if fast_part_zero else W1 * (trigger_c - AIR_C) / scale
     xs = (trigger_c - AIR_C) - xf
