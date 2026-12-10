@@ -2,12 +2,13 @@
 
 Written 2026-12-10, 2:40 AM PT (Jade, open-flag sweep). **Status: a snapshot.** It was built by searching the repository for "needs Craig", "Craig's OK", "TBD", "open", "provisional", "stale", "conflict", "unverified", "for review" and similar, in `docs/`, `sim/`, `firmware/`, `bom/` and `test/`, and by checking key values across documents. Nothing here changes an approved spec (sizes, mass cap 27.2 kg, AK45-10 knees, 6S packs, the rear pod, the joint-stop decisions, the stock STS3250 ankle, the 135° knee soft limit). Every number is quoted from the document named; estimates are labeled there.
 
-Four tables:
+Five tables:
 
 - **A. Fixed in this sweep** (stale text or a contradiction with a clear source of truth; each fix is a Jade's call for Craig's review, logged in `docs/DECISIONS.md`).
 - **B. Owned by a running job** (left alone here).
 - **C. For the fabricator** (ordering, stock, vendor data, part picks, bench tests; never Craig's).
-- **D. Needs Craig** (a real design choice, with options and the recommended conservative pick).
+- **D. Needs Craig** (a real design choice, with options and the recommended conservative pick): none open since 2:53 AM PT.
+- **E. Resolved by Craig** (the five D items at 2:53 AM PT and two joint-stop items at 2:55 AM PT; each applied and logged in `docs/DECISIONS.md`).
 
 ## A. Fixed in this sweep
 
@@ -19,7 +20,7 @@ Four tables:
 | A4 | `docs/FAB_GUIDE.md` servo table: XH540-W150-T knees, "Dynamixel cost for the 14" | Knee row is the AK45-10 ($155.90 each, `docs/BOM.md`); 12 Dynamixel at $4,426.74 (derived: $5,668.52 − 2 × $620.89) | 6936d32 |
 | A5 | `docs/BUILDERS_GUIDE.md`: XH540 knees in the order list and the ID section, gate 2 at 12.5 / 16.8 V (4S) | Current-design line at the top; knees AK45-10; gate 2 at 18.0 / 25.2 V (6S, `docs/POWER_6S.md`); knee section marked superseded | 6936d32 |
 | A6 | Reserve bank "chemistry TBD", 375 cm³ / 7S text in `docs/SAFETY.md` (table row and open list), `docs/POWER_DIST_FIT_OPTIONS.md` | Now one 10S string of Maxwell BCAP0350 (35 F, 27 V, 0.60 kg, 536 cm³ before mounting), as `docs/POWER_6S.md` section 7 and the DECISIONS entry of about 2:20 AM PT item 3 | 65d2f19 |
-| A7 | `docs/SYSTEMS_SPEC.md` section 6: "Cloud provider, timeouts and cancellation: TBD" | Points to the failover-timeouts entry (DECISIONS about 2:20 AM PT, item 4); the provider stays Craig's (D1) | 65d2f19 |
+| A7 | `docs/SYSTEMS_SPEC.md` section 6: "Cloud provider, timeouts and cancellation: TBD" | Points to the failover-timeouts entry (DECISIONS about 2:20 AM PT, item 4); the provider stays Craig's (D1: resolved 2:53 AM PT, local-only until he names one; section E) | 65d2f19 |
 | A8 | `docs/BENCH_PROCEDURES.md` B5 equipment: MX-64AT hip roll and ST-3215-C018 ankle | Struck through; XM540-W270-T and STS3250 (the fitted parts) | 65d2f19 |
 | A9 | `docs/POWER_DIST_FIT_OPTIONS.md` "The three options (each needs Craig's OK; none is applied)" | Marked closed: option A, Craig 2026-12-09 11:56 PM PT | 65d2f19 |
 | A10 | `docs/KNEE_ROM_155_STUDY.md` section 5 still asked Craig about 155° | Closed: Craig kept 135° (2026-12-10) | 8e18b04 |
@@ -62,12 +63,22 @@ Four tables:
 
 ## D. Needs Craig (design choices only)
 
-**N Jade's calls awaiting review:** about 75 paragraphs of `docs/DECISIONS.md` carry "Jade's call for Craig's review" items (low-stakes defaults: thresholds, layouts, test wording, estimates). None changes an approved spec, each can be reversed by one number or sentence, and they are not listed one by one here. The ones where a different answer would change the design are D1–D5. Also for his review, not blocking: the arm-swing frequency now scales with size (A12) and the tier gate wording (A13).
+**N Jade's calls awaiting review:** about 75 paragraphs of `docs/DECISIONS.md` carry "Jade's call for Craig's review" items (low-stakes defaults: thresholds, layouts, test wording, estimates). None changes an approved spec, each can be reversed by one number or sentence, and they are not listed one by one here. The ones where a different answer would change the design were D1–D5, all resolved by Craig (section E). Also for his review, not blocking: the arm-swing frequency now scales with size (A12) and the tier gate wording (A13).
 
 | # | Question | Options (numbers from the document named) | Recommended conservative pick |
 | :--- | :--- | :--- | :--- |
-| D1 | Cloud provider for TRAVEL mode (`docs/SYSTEMS_SPEC.md` section 6) | any provider; none is named or priced in the repo | LOCAL mode only until he names one; nothing is built around a provider |
-| D2 | Companion app (scope and platform) | not specified in the repo | defer; the bench uses Dynamixel Wizard, CubeMars Tool and a serial console |
-| D3 | Ankle dorsiflexion stop above 20° (`docs/GEARED_ANKLE_STUDY.md` section 6) | (a) keep 20°; (b) about 31.5–32.5° for a 90° squat (the relieved fork now allows S 33.0, HD-S 32.0, M 31.0, HD-M 30.5, L 29.5, HD 29.5°, `docs/ANKLE_JOINT.md` section 13); (c) 51.5–53° for the full squat, which also needs a hip-stop change | (a) hold at 20° until the controller work shows the squat is the binding failure |
-| D4 | Forearm and elbow (`docs/ARM_WRIST.md`): three STS3032 need 89.5 mm against 53.0–71.3 mm of straight forearm (short 18.2–36.5 mm) | (1) lengthen the forearm 13–33 %, keep the 150° elbow (closes every size); (2) knee-style elbow, about 134–137°, keeps the 110 s link (closes M and above; S still short 11.0 mm, HD-S 5.1 mm); (3) move the roll servo into the upper arm (unchecked, the upper arm is not drawn) | (1) lengthen the forearm; until he picks, the forearm stays undrawn |
-| D5 | Head face style and the S / HD-S eyes (`docs/HEAD_DESIGN.md` section 3) | skull-style bare face with eyes and jaw visible, or fully skinned; eyes 0.35 × head width (2.4 / 1.8 mm eye-to-wall at S / HD-S) or a wider S head (re-runs the neck stops) | build the drawn envelope and decide the look later; keep 0.35 w |
+| (none) | All five items of this table were resolved by Craig at 2:53 AM PT 2026-12-10 ("do all the bracket fixes"); see section E. | | |
+
+## E. Resolved by Craig (moved here from D)
+
+All applied in the commits of the last column; the DECISIONS entry is "Craig's five bracket picks (2:53 AM PT) and two joint-stop picks (2:55 AM PT)". Craig's wording at 2:53 AM PT: "do all the bracket fixes" (each pick was the recommended conservative one).
+
+| # | Was | Resolved as | Commits |
+| :--- | :--- | :--- | :--- |
+| D1 | Cloud provider for TRAVEL mode | **Local-only until Craig names a provider** (Craig, 2:53 AM PT). `docs/SYSTEMS_SPEC.md` section 6 and its open list, `docs/SAFETY.md` H14. | d3e8821 |
+| D2 | Companion app (scope and platform) | **Deferred** (Craig, 2:53 AM PT); marked deferred in `docs/SYSTEMS_SPEC.md` and `docs/SAFETY.md` H14; the bench keeps its own tools. | d3e8821 |
+| D3 | Ankle dorsiflexion stop above 20° | **Stays at 20°** until the walking controller shows the squat is the failing step (Craig, 2:53 AM PT). Logged only; no ankle file touched. | d3e8821 |
+| D4 | Forearm and elbow: three STS3032 need 89.5 mm | **Forearm lengthened, 150° elbow kept** (Craig, 2:53 AM PT): forearm link S 146.25, HD-S 154.75, M 153.75, HD-M 162.25, L 161.25, HD 166.00 mm (+18.25 to +36.50 mm, +12.8 to +33.0 %); `cad/forearm.scad`, `bom/arm_wrist.py`, `docs/ARM_WRIST.md`, sim model, tests. Mass +58.6 to +137.2 g per robot (ESTIMATE; not yet inside `final()`, see DECISIONS). | 50a6658, 0422cff |
+| D5 | Head face style and the S / HD-S eyes | **Drawn envelope stays, the look (bare skull face or fully skinned) stays open, eye size kept at 0.35 × head width** (Craig, 2:53 AM PT); S and HD-S eye walls are 2.4 and 1.8 mm. `docs/HEAD_DESIGN.md` section 3. | d3e8821 |
+| E6 | Hip flexion above the 91–103° the bay relief gives (`docs/JOINT_STOPS.md`, the 120° option) | **Stays at the current soft limits S 103, HD-S 96, M 101, HD-M 92.5, L 98, HD 91°** (Craig, 2:55 AM PT); no cut into the bay now; revisit after the walking-controller tests. Logged only. | d3e8821 |
+| E7 | S standing height 491 mm (42 mm neck rise from the Rapid pack on end) | **Accepted for now** (Craig, 2:55 AM PT); revisit if the backlog job lays the pack flat. The backlog job's finding (the S pack is already flat in the rear pod; with the 6S core set in `cad/pelvis_bay.scad` the S rise is 0.0 mm, 449.0 mm) is in the DECISIONS entry of the toe-spring job; not applied. Logged only. | d3e8821 |
