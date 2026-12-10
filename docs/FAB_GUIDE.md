@@ -32,8 +32,8 @@ Carbon fiber is not used anywhere as drawn. Carbon-fiber spar inserts for HD are
 
 | Part | Stock | Qty | Operation |
 | :--- | :--- | :--- | :--- |
-| Knee pin, S / M / L | 304 tube 5/16 × 0.065 in (OD 7.9375, ID 4.6355 mm), Speedy Metals 4464 | 2 | cut to the clevis width (31.00 / 35.65 / 40.30 mm), deburr, Ø2.4 mm diametral cross-hole at mid-length |
-| Knee pin, HD | 304 tube 3/8 × 0.065 in (OD 9.525, ID 6.223 mm), Speedy Metals 4468 | 2 | cut to 45.50 mm, Ø2.4 mm cross-hole at mid-length |
+| Knee pin, S / M | 304 tube 5/16 × 0.065 in (OD 7.9375, ID 4.6355 mm), Speedy Metals 4464 | 2 | cut to the clevis width (31.00 / 35.65 mm), deburr, Ø2.4 mm diametral cross-hole at mid-length |
+| Knee pin, L / HD | 304 tube 3/8 × 0.065 in (OD 9.525, ID 6.223 mm), Speedy Metals 4468 (L moved up from 5/16 in, Craig, 2026-12-09 10:59 PM PT) | 2 | cut to the clevis width (L 40.30 mm, HD 45.50 mm), Ø2.4 mm cross-hole at mid-length |
 | Toe, finger and thumb pins | 304 hypodermic 13 RW (OD 2.41, ID 1.80 mm) | per `SCALE.md` pin table | cut to each joint width, Ø1.4 mm cross-hole |
 | Knee spring cord and extension springs | 1 mm cord (assumed), extension spring OD 6 mm, rate 0.2 N/mm (part TBD) | 2 | cord over the printed drum, spring in the printed anchor (`cad/knee_assist.scad`) |
 | Tendon take-up springs | extension spring OD 2.4 mm, rate 0.10 N/mm (part TBD) | 40 | one in each `cad/tendon_takeup.scad` carrier |

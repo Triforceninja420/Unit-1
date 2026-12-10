@@ -29,6 +29,18 @@ def test_pin_stress_matches_approved_pin():
     assert abs(S.pin_stress(7.9375, 4.6355, 2.4, 3 * 8.95 * S.G, 27.0) - 75) < 1.0
 
 
+def test_l_knee_pin_is_three_eighths_inch():
+    # Craig 2026-12-09 10:59 PM PT: L knee pin 5/16 -> 3/8 in (9.525 / 6.223 mm), same as HD
+    assert V.VARIANTS["L"]["pin"] == V.VARIANTS["HD"]["pin"] == (9.525, 6.223)
+    assert V.VARIANTS["S"]["pin"] == V.VARIANTS["M"]["pin"] == (7.9375, 4.6355)
+    scad = open(os.path.join(ROOT, "cad", "unit1_master.scad"), encoding="utf-8").read()
+    assert re.search(r'\["L",\s*1\.30,\s*1\.0,\s*9\.525,\s*6\.223,\s*584\]', scad)
+    assist = open(os.path.join(ROOT, "cad", "knee_assist.scad"), encoding="utf-8").read()
+    assert 'variant == "L"' in assist and "9.525" in assist
+    L = V.VARIANTS["L"]
+    assert S.pin_stress(*L["pin"], 2.4, 3 * 8.95 * S.G, 27.0) < S.pin_stress(7.9375, 4.6355, 2.4, 3 * 8.95 * S.G, 27.0)
+
+
 def test_fab_thermal_table_matches_sim():
     t = open(os.path.join(ROOT, "docs", "FAB_GUIDE.md"), encoding="utf-8").read()
     for n in V.VARIANTS:
@@ -47,3 +59,19 @@ def test_knee_assist_and_takeup_scad_match_sim():
         assert abs(S.drum_radius_mm(n) - 0.4 * 22.0 * v["s"] * (1 + (v["wall_k"] - 1) / 2)) < 1e-9
     tk = open(os.path.join(ROOT, "cad", "tendon_takeup.scad"), encoding="utf-8").read()
     assert f"stroke      = {S.TAKEUP_STROKE_MM:.1f};" in tk
+
+
+def test_gait_gap_fit_lowering_and_release_are_documented():
+    doc = open(os.path.join(ROOT, "docs", "GAIT_GAP_PROPOSAL.md"), encoding="utf-8").read()
+    for h in ("## 13. Fit check", "## 14. Power loss", "## 15. Stage-2 spring release", "## 16. Craig's 10:59 PM PT decisions"):
+        assert h in doc, h
+    assert "does NOT fit" in doc and "-28.50" in doc.replace("−", "-")
+    scad = open(os.path.join(ROOT, "cad", "knee_assist.scad"), encoding="utf-8").read()
+    for name in ("module keeper()", "module gate()", "release_deg   = 100.0", 'part == "assembly_release"'):
+        assert name in scad, name
+    bom = open(os.path.join(ROOT, "bom", "build_bom.py"), encoding="utf-8").read()
+    assert "Knee second assist spring" in bom and "release keeper" in bom and "Controlled-lowering reserve" in bom
+    # the AK60-6 swap must not have touched the BOM
+    assert "AK60" not in bom
+    # engagement angles: M 60, L 56, HD 52
+    assert 'engage_deg = (variant == "HD") ? 52.0 : (variant == "L") ? 56.0 : 60.0' in scad

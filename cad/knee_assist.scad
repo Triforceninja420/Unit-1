@@ -16,8 +16,15 @@
 // (90 deg margin 1.70x without it). The spring itself is TBD, for the fabricator to source to the section 9.6 spec;
 // no second anchor is drawn (its rate and envelope are in the doc, not in a part). All second-stage numbers are estimates.
 //
+// 2026-12-09 10:59 PM PT (Craig's decisions, docs/GAIT_GAP_PROPOSAL.md sections 9.6 and 15): (3) second-stage engagement 60 / 56 / 52 deg at
+// M / L / HD (S has none; HD-S 60 and HD-M 56 are Jade's calls, no CAD row yet); (4) a commanded stage-2 RELEASE so the knee can kneel and sit
+// beyond the 100 deg spring-assisted cap: a cord keeper at the stage-2 spring that lets go of the cord terminal (parts "keeper", "gate",
+// "assembly_release", below); (5) the L knee pin is 3/8 in (9.525 mm) like HD. The keeper is fail-engaged (unpowered = latched), so a power
+// loss never releases the spring and the controlled lowering (section 14, crouch 90 deg) is unaffected.
+//
 // openscad -D 'variant="M"' -D 'part="drum"' -o drum_M.stl knee_assist.scad
-// part: "drum", "anchor", "assembly" (render check), "drum2", "assembly2" (drum with dog dowel + second drum)
+// part: "drum", "anchor", "assembly" (render check), "drum2", "assembly2" (drum with dog dowel + second drum),
+//       "keeper", "gate", "assembly_release" (stage-2 cord keeper with its gate; M, L, HD only)
 variant = "S";
 part    = "assembly";
 $fn = 64;
@@ -29,7 +36,7 @@ s = V[1];
 bone_depth = 22.0 * s * V[2];
 drum_r     = 0.4 * bone_depth;     // 8.8 mm at S
 drum_t     = 6.0;                  // axial thickness
-pin_od     = (variant == "HD") ? 9.525 : 7.9375;
+pin_od     = (variant == "HD" || variant == "L") ? 9.525 : 7.9375;   // 3/8 in tube at L and HD (Craig 2026-12-09 10:59 PM PT)
 bore       = pin_od + 0.15;        // running fit on the pin (+0.15 mm, docs/SCALE.md)
 groove_w   = 2.0;                  // cord groove width (cord 1 mm, assumed)
 groove_d   = 1.0;
@@ -115,6 +122,70 @@ module drum2() {
         }
         rotate([0, 0, ang]) translate([dog_r - lug_w/2, -lug_w/2, drum2_t - 0.01]) cube([lug_w, lug_w, lug_h + 0.01]);
     }
+}
+
+
+// ---- stage-2 release: commanded cord keeper (docs/GAIT_GAP_PROPOSAL.md section 15; estimates, parts TBD) ----
+// The stage-2 cord ends in a crimped ferrule that seats in this keeper, which is fixed to the second spring's slider.
+// A sliding gate plate has a keyhole: slot narrower than the ferrule = latched (cord tension reacts through the plate), round hole wider than the
+// ferrule = released (the ferrule passes through, the spring slider returns to its stop, drum 2 is free). A return spring holds the gate latched;
+// a small push actuator (part TBD, envelope below) opens it. Unpowered = latched.
+release_deg   = 100.0;             // the firmware asks for the release at this flexion (spring-assisted cap)
+ferrule_d     = 3.4;               // crimped copper or brass ferrule on the 1 mm cord (assumed)
+ferrule_len   = 3.0;
+keeper_w      = 14.0;              // x
+keeper_l      = 16.0;              // y, along the cord
+keeper_h      = 10.0;              // z
+gate_t        = 1.6;               // gate plate thickness
+gate_slot     = 1.5;               // latched: slot width (cord 1 mm passes, ferrule 3.4 does not)
+gate_hole     = 3.9;               // released: round hole (ferrule + 0.5 mm)
+gate_stroke   = 4.0;               // distance slot centre to hole centre along x (slot ends at the hole, gate_hole/2 + gate_slot/2 minimum)
+gate_clear    = 0.3;
+act_w = 10.0; act_l = 12.0; act_h = 16.0;    // push-actuator envelope (solenoid or micro servo: part TBD, for the fabricator)
+assert(gate_slot < ferrule_d && gate_hole > ferrule_d, "gate keyhole does not capture or release the ferrule");
+assert(gate_stroke >= (gate_hole + gate_slot)/2, "gate stroke too short to clear the hole");
+assert(keeper_w >= gate_stroke + gate_hole + 2*2.0, "keeper wall beside the gate under 2 mm");
+assert(keeper_l >= ferrule_len + gate_t + 2*2.0 + 2, "keeper too short for ferrule seat, gate and walls");
+
+module keeper() {
+    difference() {
+        translate([-keeper_w/2, 0, 0]) cube([keeper_w, keeper_l, keeper_h]);
+        // cord bore along y through the whole block
+        translate([0, -1, keeper_h/2]) rotate([-90, 0, 0]) cylinder(d=cord_hole, h=keeper_l + 2);
+        // ferrule seat on the spring side (y = keeper_l)
+        translate([0, keeper_l - ferrule_len - 0.5, keeper_h/2]) rotate([-90, 0, 0]) cylinder(d=ferrule_d + 0.3, h=ferrule_len + 1);
+        // gate slot across x, at y = 2 + gate_t
+        translate([-keeper_w/2 - 1, keeper_l - ferrule_len - 0.5 - gate_t - gate_clear - 1.0, 1.5])
+            cube([keeper_w + 2, gate_t + 2*gate_clear, keeper_h - 3]);
+        // two M2 screw holes into the femur front face
+        for (x = [-5, 5]) translate([x, 3, -1]) cylinder(d=screw_dia, h=keeper_h + 2);
+    }
+}
+
+// Gate plate in the latched position: the slot is centred on the cord bore. Slide it +x by gate_stroke to release.
+module gate() {
+    difference() {
+        translate([-gate_stroke - gate_hole/2 - 2.0, 0, 0]) cube([gate_stroke + gate_hole + 2*2.0 + keeper_w/2 - 1.0, gate_t, keeper_h - 3 - 0.4]);
+        // slot (latched), centred at x = 0
+        translate([0, -1, (keeper_h - 3 - 0.4)/2]) rotate([-90, 0, 0]) hull() {
+            translate([0, 0, 0]) cylinder(d=gate_slot, h=gate_t + 2);
+            translate([-keeper_w/2 + 1.0, 0, 0]) cylinder(d=gate_slot, h=gate_t + 2);
+        }
+        // round hole (released), centred at x = -gate_stroke
+        translate([-gate_stroke, -1, (keeper_h - 3 - 0.4)/2]) rotate([-90, 0, 0]) cylinder(d=gate_hole, h=gate_t + 2);
+    }
+}
+
+if (part == "keeper") keeper();
+else if (part == "gate") gate();
+else if (part == "assembly_release") {
+    keeper();
+    // gate latched, ferrule against its spring side, cord toward the drum (-y)
+    translate([0, keeper_l - ferrule_len - 0.5 - gate_t - gate_clear - 1.0 + gate_clear, 1.5 + 0.2]) color("gray") gate();
+    color("gold") translate([0, keeper_l - ferrule_len - 0.5 + 0.5, keeper_h/2]) rotate([-90, 0, 0]) cylinder(d=ferrule_d, h=ferrule_len);
+    color("silver") translate([0, -8, keeper_h/2]) rotate([-90, 0, 0]) cylinder(d=1.0, h=8 + keeper_l - ferrule_len - 0.5 + 1.0);
+    // actuator envelope beside the gate end
+    color("red", 0.3) translate([keeper_w/2 + 1, keeper_l - ferrule_len - 0.5 - gate_t - 1.3 - 1.0 - 2, 0]) cube([act_w, act_l, act_h]);
 }
 
 if (part == "assembly2") {
