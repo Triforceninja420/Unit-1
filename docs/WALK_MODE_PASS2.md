@@ -15,41 +15,74 @@
 | Size | Case | Search m/s (3-seed min) | Bar m/s | % of bar | Eval steady m/s | Robust (of 8) | Committed turn settings, eval (yaw °) | Push fwd / back m/s | Peak dorsiflexion ° | Ankle / knee / hip roll peak/stall | Mass in sim kg | Margin to 27.2 kg |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | S | def | 0.276 | 0.483 | 57 | 0.302 | 6/8 (seeds 4/4) | falls (95) | 0.13 / 0.08 | 27.2 | 1.25 / 1.32 / 1.17 | 13.30 | 12.90 |
-| S | flatsq | 0.302 | 0.483 | 63 | — | — | — (—) | — / — | — | — / — / — | 13.30 | 12.90 |
-| S | full | 0.283 | 0.483 | 59 | — | — | — (—) | — / — | — | — / — / — | 15.52 | 10.68 |
-| S | bare | 0.279 | 0.483 | 58 | — | — | — (—) | — / — | — | — / — / — | 12.86 | 13.34 |
-| S | def_stock | 0.264 | 0.483 | 55 | — | — | — (—) | — / — | — | — / — / — | 13.30 | 12.90 |
+| S | flatsq | 0.302 | 0.483 | 63 | 0.321 | 5/8 (seeds 4/4) | falls (93) | 0.13 / 0.09 | 27.4 | 1.27 / 1.50 / 1.25 | 13.30 | 12.90 |
+| S | full | 0.283 | 0.483 | 59 | 0.326 | 5/8 (seeds 3/4) | falls (106) | 0.13 / 0.10 | 28.7 | 1.24 / 1.49 / 1.42 | 15.52 | 10.68 |
+| S | bare | 0.279 | 0.483 | 58 | 0.310 | 6/8 (seeds 4/4) | falls (90) | 0.12 / 0.08 | 27.5 | 1.25 / 1.37 / 1.09 | 12.86 | 13.34 |
+| S | def_stock | 0.264 | 0.483 | 55 | 0.313 | 5/8 (seeds 4/4) | holds (93) | 0.13 / 0.08 | 27.5 | 1.59 / 1.36 / 1.39 | 13.30 | 12.90 |
 | HD-S | def | 0.290 | 0.501 | 58 | 0.357 | 8/8 (seeds 4/4) | falls (90) | 0.15 / 0.08 | 29.3 | 1.19 / 1.30 / 1.30 | 14.84 | 11.29 |
-| HD-S | flatsq | 0.299 | 0.501 | 60 | — | — | — (—) | — / — | — | — / — / — | 14.84 | 11.29 |
-| HD-S | full | 0.281 | 0.501 | 56 | — | — | — (—) | — / — | — | — / — / — | 17.57 | 8.55 |
-| HD-S | bare | 0.289 | 0.501 | 58 | — | — | — (—) | — / — | — | — / — / — | 14.09 | 12.04 |
-| HD-S | def_stock | 0.273 | 0.501 | 54 | — | — | — (—) | — / — | — | — / — / — | 14.84 | 11.29 |
+| HD-S | flatsq | 0.299 | 0.501 | 60 | 0.346 | 5/8 (seeds 3/4) | falls (91) | 0.15 / 0.08 | 29.3 | 1.20 / 1.29 / 1.17 | 14.84 | 11.29 |
+| HD-S | full | 0.281 | 0.501 | 56 | 0.340 | 6/8 (seeds 4/4) | holds (75) | 0.15 / 0.08 | 28.8 | 1.19 / 1.46 / 1.19 | 17.57 | 8.55 |
+| HD-S | bare | 0.289 | 0.501 | 58 | 0.354 | 7/8 (seeds 3/4) | falls (88) | 0.14 / 0.07 | 29.0 | 1.17 / 1.41 / 1.12 | 14.09 | 12.04 |
+| HD-S | def_stock | 0.273 | 0.501 | 54 | 0.322 | 3/8 (seeds 2/4) | falls (109) | 0.14 / 0.08 | 27.1 | 1.41 / 1.50 / 1.19 | 14.84 | 11.29 |
 | M | def | 0.277 | 0.517 | 54 | 0.318 | 6/8 (seeds 4/4) | falls (94) | 0.15 / 0.08 | 30.7 | 1.05 / 1.61 / 1.26 | 14.48 | 11.64 |
-| M | flatsq | 0.288 | 0.517 | 56 | — | — | — (—) | — / — | — | — / — / — | 14.47 | 11.64 |
-| M | full | 0.283 | 0.517 | 55 | — | — | — (—) | — / — | — | — / — / — | 17.64 | 8.48 |
-| M | bare | 0.279 | 0.517 | 54 | — | — | — (—) | — / — | — | — / — / — | 13.89 | 12.22 |
-| M | def_stock | 0.239 | 0.517 | 46 | — | — | — (—) | — / — | — | — / — / — | 14.48 | 11.64 |
+| M | flatsq | 0.288 | 0.517 | 56 | 0.310 | 7/8 (seeds 4/4) | falls (92) | 0.15 / 0.09 | 30.7 | 1.02 / 1.38 / 1.29 | 14.47 | 11.64 |
+| M | full | 0.283 | 0.517 | 55 | 0.292 | 7/8 (seeds 4/4) | holds (81) | 0.16 / 0.09 | 30.7 | 1.06 / 1.52 / 1.13 | 17.64 | 8.48 |
+| M | bare | 0.279 | 0.517 | 54 | 0.284 | 6/8 (seeds 4/4) | falls (86) | 0.15 / 0.08 | 30.7 | 1.05 / 1.59 / 1.17 | 13.89 | 12.22 |
+| M | def_stock | 0.239 | 0.517 | 46 | 0.238 | 4/8 (seeds 2/4) | falls (91) | 0.14 / 0.09 | 30.8 | 1.40 / 1.63 / 1.51 | 14.48 | 11.64 |
 | HD-M | def | 0.297 | 0.534 | 56 | 0.349 | 6/8 (seeds 3/4) | falls (102) | 0.15 / 0.12 | 29.8 | 1.18 / 1.34 / 1.36 | 16.61 | 9.40 |
-| HD-M | flatsq | 0.302 | 0.534 | 57 | — | — | — (—) | — / — | — | — / — / — | 16.61 | 9.40 |
-| HD-M | full | 0.246 | 0.534 | 46 | — | — | — (—) | — / — | — | — / — / — | 20.45 | 5.56 |
-| HD-M | bare | 0.321 | 0.534 | 60 | — | — | — (—) | — / — | — | — / — / — | 15.64 | 10.37 |
-| HD-M | def_stock | 0.286 | 0.534 | 54 | — | — | — (—) | — / — | — | — / — / — | 16.61 | 9.40 |
+| HD-M | flatsq | 0.302 | 0.534 | 57 | 0.353 | 7/8 (seeds 4/4) | falls (101) | 0.15 / 0.12 | 29.9 | 1.23 / 1.25 / 1.20 | 16.61 | 9.40 |
+| HD-M | full | 0.246 | 0.534 | 46 | 0.305 | 5/8 (seeds 3/4) | falls (85) | 0.17 / 0.10 | 29.8 | 1.18 / 1.63 / 1.31 | 20.45 | 5.56 |
+| HD-M | bare | 0.321 | 0.534 | 60 | 0.401 | 7/8 (seeds 4/4) | falls (104) | 0.15 / 0.12 | 29.6 | 1.21 / 1.39 / 1.26 | 15.64 | 10.37 |
+| HD-M | def_stock | 0.286 | 0.534 | 54 | 0.339 | 6/8 (seeds 3/4) | falls (103) | 0.15 / 0.12 | 30.2 | 1.37 / 1.33 / 1.29 | 16.61 | 9.40 |
 | L | def | 0.311 | 0.55 | 57 | 0.369 | 8/8 (seeds 4/4) | falls (106) | 0.15 / 0.09 | 29.8 | 0.95 / 1.23 / 1.19 | 16.05 | 9.97 |
-| L | flatsq | 0.311 | 0.55 | 57 | — | — | — (—) | — / — | — | — / — / — | 16.04 | 9.97 |
+| L | flatsq | 0.311 | 0.55 | 57 | 0.336 | 8/8 (seeds 4/4) | falls (127) | 0.16 / 0.09 | 29.8 | 0.95 / 1.11 / 1.19 | 16.04 | 9.97 |
+| L | full | 0.249 | 0.55 | 45 | 0.288 | 7/8 (seeds 4/4) | falls (112) | 0.17 / 0.09 | 29.9 | 0.95 / 1.49 / 1.29 | 20.43 | 5.59 |
+| L | bare | 0.316 | 0.55 | 57 | 0.339 | 8/8 (seeds 4/4) | falls (134) | 0.15 / 0.09 | 29.9 | 0.90 / 1.15 / 1.19 | 15.30 | 10.72 |
+| L | def_stock | 0.300 | 0.55 | 55 | 0.354 | 7/8 (seeds 3/4) | falls (119) | 0.15 / 0.11 | 28.8 | 1.35 / 1.27 / 1.24 | 16.05 | 9.97 |
 | HD | def | 0.287 | 0.55 | 52 | 0.342 | 6/8 (seeds 4/4) | falls (55) | 0.14 / 0.11 | 25.3 | 1.23 / 1.54 / 1.15 | 17.34 | 8.62 |
+| HD | flatsq | 0.284 | 0.55 | 52 | 0.332 | 8/8 (seeds 4/4) | falls (36) | 0.14 / 0.12 | 24.8 | 1.22 / 1.30 / 1.11 | 17.34 | 8.62 |
+| HD | full | 0.218 | 0.55 | 40 | 0.258 | 8/8 (seeds 4/4) | falls (87) | 0.15 / 0.11 | 28.5 | 1.21 / 1.36 / 1.22 | 21.84 | 4.11 |
+| HD | bare | 0.286 | 0.55 | 52 | 0.345 | 8/8 (seeds 4/4) | falls (67) | 0.14 / 0.11 | 25.5 | 1.21 / 1.13 / 1.15 | 16.24 | 9.71 |
+| HD | def_stock | 0.279 | 0.55 | 51 | 0.322 | 7/8 (seeds 3/4) | holds (73) | 0.14 / 0.11 | 27.0 | 1.41 / 1.26 / 1.13 | 17.34 | 8.62 |
 
 Case keys: def = the walk-mode default (current skin, 1× foot skin, ball pad + oblique hinge, 2.5:1 pitch stage); flatsq = flat forefoot and square hinge; full = full silicone body with pleated sleeves; bare = no skin; def_stock = the default foot and skin on the stock STS3250 pitch actuator (no stage, same 30° stop and mass; comparison only). Peak/stall: the eval's own figure against the actuator in that model (11.65 N·m with the stage, 4.90 N·m stock), servo output including the damping term. Mass margin: the high end of `final()` (with the stage) plus the case's added mass.
+
+**Reading the comparisons (search speeds, 3-seed minimum).** None of the walks reaches the Basic slow-walk bar: the default foot is at 52–57 % of it (0.276–0.311 m/s). Flat forefoot and square hinge is as fast or slightly faster from S to L (0 to +0.026 m/s, within search noise except at S) and 0.003 m/s slower at HD and is no more robust, so it does not argue against Craig's ball/oblique pick; the ball/oblique foot's gain was in contact quality (pass 1), not speed. Bare against current skin: within ±0.025 m/s. The full silicone body costs 17–24 % of speed at HD-M, L and HD (+3.8 to +4.5 kg) and little at S to M. The stock pitch actuator (no stage) is slower at every size and the least robust (HD-S 3/8, M 4/8), which supports the 2.5:1 stage.
 
 ## 2. Robustness of each best (8 perturbed reruns)
 
 | Size | Case | Held | Seeds held (of 4) | Failing perturbations |
 |---|---|---|---|---|
-| S | def | 6/8 | 4 | none |
+| S | def | 6/8 | 4 | friction_x0.7, mass_+3pct |
+| S | flatsq | 5/8 | 4 | knee_x1.01, friction_x0.7, mass_+3pct |
+| S | full | 5/8 | 3 | seed3, friction_x0.7, mass_+3pct |
+| S | bare | 6/8 | 4 | knee_x0.99, mass_+3pct |
+| S | def_stock | 5/8 | 4 | knee_x1.01, friction_x0.7, mass_+3pct |
 | HD-S | def | 8/8 | 4 | none |
-| M | def | 6/8 | 4 | none |
-| HD-M | def | 6/8 | 3 | none |
+| HD-S | flatsq | 5/8 | 3 | seed4, knee_x0.99, knee_x1.01 |
+| HD-S | full | 6/8 | 4 | knee_x0.99, knee_x1.01 |
+| HD-S | bare | 7/8 | 3 | seed4 |
+| HD-S | def_stock | 3/8 | 2 | seed3, seed4, knee_x0.99, knee_x1.01, mass_+3pct |
+| M | def | 6/8 | 4 | friction_x0.7, mass_+3pct |
+| M | flatsq | 7/8 | 4 | mass_+3pct |
+| M | full | 7/8 | 4 | mass_+3pct |
+| M | bare | 6/8 | 4 | friction_x0.7, mass_+3pct |
+| M | def_stock | 4/8 | 2 | seed3, seed4, knee_x1.01, mass_+3pct |
+| HD-M | def | 6/8 | 3 | seed4, mass_+3pct |
+| HD-M | flatsq | 7/8 | 4 | mass_+3pct |
+| HD-M | full | 5/8 | 3 | seed4, knee_x1.01, mass_+3pct |
+| HD-M | bare | 7/8 | 4 | mass_+3pct |
+| HD-M | def_stock | 6/8 | 3 | seed3, mass_+3pct |
 | L | def | 8/8 | 4 | none |
-| HD | def | 6/8 | 4 | none |
+| L | flatsq | 8/8 | 4 | none |
+| L | full | 7/8 | 4 | mass_+3pct |
+| L | bare | 8/8 | 4 | none |
+| L | def_stock | 7/8 | 3 | seed3 |
+| HD | def | 6/8 | 4 | knee_x1.01, friction_x0.7 |
+| HD | flatsq | 8/8 | 4 | none |
+| HD | full | 8/8 | 4 | none |
+| HD | bare | 8/8 | 4 | none |
+| HD | def_stock | 7/8 | 3 | seed4 |
 
 A walk counts as robust here only at 8/8. Anything less is fragile: it holds on the search seeds but falls under a small change (a new sensor-noise seed, ±1 % knee spring, 30 % less floor friction or +3 % mass).
 
