@@ -31,8 +31,8 @@ Bound with the current servo set (repo method): 12 V 69.2 A, 6 V 69.9 A, battery
 | Case | Duration (s) | S peak / 10 s RMS (A) | M | L | HD | HD-S, HD-M | AK60-6 + 6S knees (M, 18 V; proposal, not approved) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Quiet standing (sim, M) | 30 | 37.2 / 37.2 | 37.2 / 37.2 | 37.2 / 37.2 | 37.2 / 37.2 | pending (no size ladder in main) | 23.4 |
-| Sit-to-stand from a 90 deg two-leg bend | 1.5 | 53.8 / 40.1 | 56.2 / 40.6 | 57.7 / 40.9 | 57.7 / 40.9 | pending (no size ladder in main) | 38.2 |
-| 90 deg two-leg bend held (second knee spring engaged past 60 deg) | 10 | 41.1 / 41.1 | 42.8 / 42.8 | 43.9 / 43.9 | 44.4 / 44.4 | pending (no size ladder in main) | 27.7 |
+| Sit-to-stand from a 90 deg two-leg bend | 1.5 | 54.0 / 40.2 | 56.5 / 40.7 | 57.7 / 40.9 | 57.7 / 40.9 | pending (no size ladder in main) | 38.4 |
+| 90 deg two-leg bend held (second knee spring engaged past 60 deg) | 10 | 41.2 / 41.2 | 43.0 / 43.0 | 44.1 / 44.1 | 44.6 / 44.6 | pending (no size ladder in main) | 27.8 |
 | Fall-recovery push (arms and legs at stall) | 1 | 72.5 / 42.1 | 72.5 / 42.1 | 72.5 / 42.1 | 72.5 / 42.1 | pending (no size ladder in main) | 53.4 |
 | Jump or drop landing (all leg joints at stall) | 0.3 | 70.4 / 38.6 | 70.4 / 38.6 | 70.4 / 38.6 | 70.4 / 38.6 | pending (no size ladder in main) | 56.4 |
 | Both arms lifted at once with a payload | 3 | 74.8 / 51.4 | 74.8 / 51.4 | 74.8 / 51.4 | 74.8 / 51.4 | pending (no size ladder in main) | 48.7 |

@@ -44,16 +44,16 @@ def test_documents_quote_the_final_masses_and_the_cap_status():
     assert M.CAP_KG == 27.2                                   # 60 lb, Craig, 2026-12-09 10:22 PM PT (was 15 kg)
     for n in M.SIZES:
         assert M.final(n)[1] < M.CAP_KG, n                    # every size is under the limit at the high end
-    assert "14.03–16.30" in read("docs/SPEC_SHEET.md") and "14.03–16.30" in read("README.md")
+    assert "14.24–16.86" in read("docs/SPEC_SHEET.md") and "14.24–16.86" in read("README.md")   # with the rear electronics pod (Craig 11:56 PM PT)
     assert "27.2 kg" in read("docs/DECISIONS.md") and "10:22 PM PT" in read("docs/DECISIONS.md")
-    assert "12.99–15.05" in read("docs/SPEC_SHEET.md")        # L now carries the Nexus pack (+276 g)
+    assert "13.21–15.61" in read("docs/SPEC_SHEET.md")        # L now carries the Nexus pack (+276 g)
     assert M.BATTERY["L"] == M.BATTERY["HD"] == (900, 900)
 
 
 def test_trim_options_are_not_applied():
     """The HD trim was dropped with the 15 kg cap; the options are kept as reference only."""
     opt = M.options("HD")
-    hi = M.final("HD")[1]
+    hi = M.stage("HD", thumb=True, pod=False)[1]      # HD high end before the rear electronics pod (Craig 11:56 PM PT), the mass of the old 15 kg-cap question
     gauge = [v for k, v in opt.items() if k.startswith("Branch wire")][0]
     assert hi - gauge[1] / 1000 < 15.0                # the harness option alone would have closed the old 15 kg cap
     assert hi > 15.0                                  # but it is not applied (no longer needed)
