@@ -75,6 +75,16 @@ def pod(name, bank=BANK_CM3):
 BANK6_CM3 = (536.0, 640.0)
 BANK6_DG = 180.0
 PACK_POD = ("S", "M")
+# Reserve-bank envelope cap: Jade's call for M and HD-S (1:21 AM PT), extended to S by Craig's decision at 1:23 AM PT on 2026-12-10.
+# The pod is designed for the 536 cm3 bank (the sourced 10S string, bare) at these three sizes; the 10-20 % mounting and balancing
+# allowance (a guess) has to sit inside the pod's 25 % void (the 75 % packing), not on top of the envelope. The other sizes keep 536-640.
+BANK_CAP_CM3 = 536.0
+BANK_CAPPED = ("S", "HD-S", "M")
+
+
+def bank_range(name):
+    """(low, high) reserve-bank envelope used for the pod at this size, cm3."""
+    return (BANK_CAP_CM3, BANK_CAP_CM3) if name in BANK_CAPPED else BANK6_CM3
 
 
 def grown_pod(name, bank_cm3):

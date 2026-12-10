@@ -10,9 +10,9 @@ Written 2026-12-09, about 11:04 PM PT, against main at commit 935b810 (the sim a
 
 | Size | Scale s | Height H | Skin-on mass, kg (low–high) | Headroom to 27.2 kg (high – low end) | Parts cost, pro-rata |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 1.00 | 449 mm | 11.72–13.74 | 13.46–15.48 kg | $11,341.07 |
-| **HD-S** (with Craig's 6S1P pack, 11:43 PM PT; section 11.3) | 1.075 | 483 mm | 13.09–15.26 | 11.94–14.11 kg | $11,402.02 (regenerated BOM, after the pod swap) + pack build materials (TBD) |
-| M | 1.15 | 516 mm | 12.80–14.99 | 12.21–14.40 kg | $11,384.89 |
+| S | 1.00 | 449 mm | 11.72–13.72 | 13.48–15.48 kg | $11,341.07 |
+| **HD-S** (with Craig's 6S1P pack, 11:43 PM PT; section 11.3) | 1.075 | 483 mm | 13.09–15.25 | 11.95–14.11 kg | $11,402.02 (regenerated BOM, after the pod swap) + pack build materials (TBD) |
+| M | 1.15 | 516 mm | 12.80–14.96 | 12.24–14.40 kg | $11,384.89 |
 | **HD-M** | 1.225 | 550 mm | 14.75–17.12 | 10.08–12.45 kg | $11,716.94 |
 | L | 1.30 | 584 mm | 14.26–16.62 | 10.58–12.94 kg | $11,682.24 |
 | HD | 1.30 | 584 mm | 15.41–17.91 | 9.29–11.79 kg | $11,784.46 |

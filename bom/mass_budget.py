@@ -103,7 +103,7 @@ def _key(d, start):
     return d[ks[0]]
 
 
-POD_GROWTH_G = {"S": (189, 208), "M": (194, 217), "L": (185, 196), "HD": (185, 196), "HD-S": (186, 201), "HD-M": (185, 197)}   # Craig 12:37 AM PT grown rear pod: 10S bank +180 g plus shell growth by surface area (GUESS)
+POD_GROWTH_G = {"S": (189, 189), "M": (194, 194), "L": (185, 196), "HD": (185, 196), "HD-S": (186, 186), "HD-M": (185, 197)}   # Craig 12:37 AM PT grown rear pod: 10S bank +180 g plus shell growth by surface area (GUESS); S, M and HD-S capped at the 536 cm3 bank (Jade 1:21 AM PT, S Craig 1:23 AM PT): high end = low end
 
 
 def stage(name, hip=True, elec=True, battery=True, devkit=None, skin=None, cu_factor=1.0, thumb=False, bms_new=True, pod=True, six=True, pod_grown=True):
