@@ -1,0 +1,124 @@
+// Two CubeMars AK45-10 V3.0 knee actuators on one CAN bus (MIT mode), host-testable.
+// - Commands: MIT position + velocity + feed-forward torque per knee (PM section 4.2), every control
+//   period, with the joint limits (ROM 0-135 deg) and a torque bound: the position error the driver may
+//   see is limited so that Kp*|e| + Kd*|v error| + |t_ff| stays under the knee's torque cap.
+// - Torque cap = min(thermal derate cap, shed level x peak); the controlled lowering uses the peak.
+// - Feedback: 0x29 status frames (position, speed, current, temperature, error), optional 0x2A.
+// - Faults: feedback timeout (CAN loss), bus-off after the recovery attempt, failed sends, driver error
+//   codes, read-back outside the ROM, over-temperature. Any fault while driving starts the controlled
+//   lowering; so do the kill switch, a BMS trip and a power-loss trigger.
+// - Lowering: stance to 90 deg at 30 deg/s, 2 s hold, 90 to 135 deg at 10 deg/s, then disable (cut);
+//   the 15 s watchdog cuts regardless.
+// - Rest windows: at the rest threshold both knees move to the stage-1 spring stance at a slow rate and
+//   stay there until the winding estimate has cooled and the minimum rest time has passed.
+// Design and sources: docs/SYSTEMS_SPEC.md section 16; constants: knee_ak45_config.h.
+#pragma once
+#include <stdint.h>
+#include "ak_can.h"
+#include "knee_thermal.h"
+
+class KneeCanPort {
+public:
+    virtual ~KneeCanPort() {}
+    virtual bool send(const AkCan::Frame &f) = 0;     // false = not queued
+    virtual bool receive(AkCan::Frame &f) = 0;        // false = nothing waiting (non-blocking)
+    virtual bool busOff() = 0;
+    virtual bool recover() = 0;                       // start bus-off recovery; false = not possible
+};
+
+struct KneeCalibration {
+    bool   valid;
+    float  zero_out_deg[2];   // actuator output angle (read-back degrees) at knee flexion 0, left / right
+    int8_t dir[2];            // +1 or -1: sign from output degrees to knee flexion
+};
+
+enum KneeState : uint8_t { KNEE_OFF = 0, KNEE_RUN = 1, KNEE_REST = 2, KNEE_LOWERING = 3, KNEE_CUT = 4 };
+
+enum KneeFault : uint16_t {
+    KF_CAN_LOSS_L = 1u << 0, KF_CAN_LOSS_R = 1u << 1, KF_BUS_OFF = 1u << 2, KF_TX = 1u << 3,
+    KF_MOTOR_L = 1u << 4, KF_MOTOR_R = 1u << 5, KF_OVERTEMP = 1u << 6, KF_ROM = 1u << 7
+};
+
+enum LowerCause : uint8_t {
+    LOWER_NONE = 0, LOWER_KILL = 1, LOWER_BMS = 2, LOWER_POWER = 3, LOWER_FAULT = 4, LOWER_OPERATOR = 5
+};
+
+struct KneeInputs {
+    float   cmd_deg[2];        // knee flexion targets, left / right
+    float   tff_nm[2];         // feed-forward torque (gravity, spring compensation), knee frame
+    bool    kill_switch;       // kill switch pressed (controlled stop, GAIT_GAP section 14.4)
+    bool    bms_trip;          // TinyBMS reported a trip (the bank keeps the legs powered)
+    bool    power_loss;        // bus-loss trigger from the power monitor (threshold: power job)
+    uint8_t shed_level;        // battery current-limit shed level 0-3
+    float   rest_stance_deg;   // stage-1 spring stance flexion for this size (rest hand-off target)
+};
+
+struct KneeTelemetry {
+    bool    seen;              // any status frame since start
+    uint32_t last_fb_ms;
+    float   flex_deg;          // read-back knee flexion
+    float   speed_dps;         // knee speed
+    float   iq_a;
+    float   ntc_c;             // driver-reported temperature (0x29 Data[6])
+    float   winding_c;         // model estimate
+    float   cap_nm;            // torque cap applied this period
+    float   setpoint_deg;      // knee setpoint sent this period
+    uint8_t last_error;        // last non-zero driver error code
+    bool    disable_ack;
+    uint8_t disable_sent;
+};
+
+class KneeAk45 {
+public:
+    explicit KneeAk45(KneeCanPort &port);
+    void setCalibration(const KneeCalibration &c) { cal_ = c; }
+    bool enable(uint32_t now_ms);                  // OFF -> RUN; needs calibration, fresh feedback, no faults
+    void operatorDisable();                        // disable both drivers now (robot must be supported)
+    void operatorLower(uint32_t now_ms);           // start the controlled lowering by command
+    bool clearFaults();                            // only in OFF or CUT
+    void update(uint32_t now_ms, const KneeInputs &in);
+
+    KneeState state() const { return state_; }
+    uint16_t faults() const { return faults_; }
+    LowerCause lowerCause() const { return cause_; }
+    bool cutRequested() const { return state_ == KNEE_CUT; }   // drive the leg-branch cut output
+    bool restActive() const { return state_ == KNEE_REST; }
+    uint32_t restCount() const { return rest_.count(); }
+    const KneeTelemetry &knee(int i) const { return t_[i]; }
+    float lowerElapsedS(uint32_t now_ms) const { return (now_ms - lower_t0_) / 1000.0f; }
+    // Profile setpoint of the lowering for a start angle and elapsed time (also used by the tests).
+    static float lowerProfileDeg(float start_deg, float t_s, float *rate_dps);
+    static float lowerProfileEndS(float start_deg);
+    float busCurrentA(float bus_v) const;          // both knees, fallback estimate for the current limit
+
+private:
+    void drainRx(uint32_t now_ms);
+    void checkFaults(uint32_t now_ms);
+    void startLowering(uint32_t now_ms, LowerCause c);
+    void sendMit(int i, float sp_deg, float v_dps, float kp, float kd, float tff, float cap, uint32_t now_ms);
+    void sendDisable(int i);
+    bool fresh(int i, uint32_t now_ms) const;
+    float knee2out(int i, float flex_deg) const;
+    float out2knee(int i, float out_deg) const;
+    uint8_t idOf(int i) const;
+
+    KneeCanPort &port_;
+    KneeCalibration cal_;
+    KneeState state_;
+    uint16_t faults_;
+    LowerCause cause_;
+    KneeTelemetry t_[2];
+    KneeThermal::WindingModel model_[2];
+    KneeThermal::RestScheduler rest_;
+    float sp_[2];
+    float out_deg_[2];      // raw read-back, actuator output degrees
+    float out_rad_s_[2];    // actuator output speed
+    bool  use_pos32_[2];
+    float lower_start_[2];
+    bool returning_[2];
+    uint32_t lower_t0_;
+    uint32_t last_update_ms_;
+    bool have_update_;
+    uint8_t tx_fail_;
+    uint8_t recoveries_;
+};
