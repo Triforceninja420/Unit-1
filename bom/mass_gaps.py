@@ -168,7 +168,7 @@ def render():
           "| Quantity | " + " | ".join(SIZES) + " |", "| :--- |" + " ---: |" * len(SIZES),
           "| final() (published; AK45-10 knee block and drawn ankles included) | " + " | ".join("%.2f-%.2f" % M.final(n) for n in SIZES) + " |",
           "| **Complete design = final() + gaps** | " + " | ".join("**%.2f-%.2f**" % complete_kg(n) for n in SIZES) + " |",
-          "| Margin to the 27.2 kg cap at the high end, kg | " + " | ".join("%.2f" % (CAP_KG - complete_kg(n)[1]) for n in SIZES) + " |",
+          "| Margin to the %g kg cap at the high end, kg | " % CAP_KG + " | ".join("%.2f" % (CAP_KG - complete_kg(n)[1]) for n in SIZES) + " |",
           "| High end as a share of the cap, % | " + " | ".join("%.1f" % (100 * complete_kg(n)[1] / CAP_KG) for n in SIZES) + " |"]
     C = {n: com(n) for n in SIZES}
     L += ["", "**C. Rear pod envelope and the second contactor (mm)**", "",

@@ -121,7 +121,7 @@ def render(R):
     w("| Human-scaled elbow torque, N·m | " + " | ".join(f(r["human_bar_nm"]) for r in rows) + " |")
     w("| STS3250 stall ÷ human-scaled | " + " | ".join(f(r["human_frac"]) for r in rows) + " |")
     w("| Shoulder hold ÷ continuous, before → after | " + " | ".join(f"{f(r['shoulder_hold_over_cont_before'])} → {f(r['shoulder_hold_over_cont'])}" for r in rows) + " |")
-    w("| Complete high mass, kg (margin to 27.2) | " + " | ".join(f"{f(r['mass_high_kg'])} ({f(r['cap_margin_kg'])})" for r in rows) + " |")
+    w(f"| Complete high mass, kg (margin to {G.CAP_KG:g}) | " + " | ".join(f"{f(r['mass_high_kg'])} ({f(r['cap_margin_kg'])})" for r in rows) + " |")
     w("| CoM shift from the ankle axis, x / z mm | " + " | ".join(f"{r['com_dx_mm']:+.2f} / {r['com_dz_mm']:+.2f}" for r in rows) + " |")
     w("")
     w("**The STS3250 is the clear pick.** It is the only candidate that fits the drawn elbow pocket (the same Feetech case as the STS3215), it holds the forearm continuously with 1.69–4.03 × margin at every size (the STS3215 held it at 0.42–1.01 ×), and its stall reaches **1.13–1.93 × the human-scaled elbow torque** (was 0.37–0.64). It costs **+39.0 g per robot** (+19.5 g per elbow) and moves the CoM by a fraction of a millimetre. The XM430-W350-T is weaker and heavier; the MX-64AT and XM540 are stronger at stall but 80–110 g heavier per elbow and need a new upper-arm pocket. The shoulder's own-arm hold rises by about 0.02 N·m (+0.02 of its continuous rating at every size); the shoulder is a separate audit issue (pick 2, hold until bench-tested).")

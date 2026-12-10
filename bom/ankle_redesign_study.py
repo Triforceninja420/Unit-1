@@ -250,7 +250,7 @@ def render(R):
     for o in R["options"]:
         w(f"| {o['label']} | " + " | ".join(f(r["stall_over_human"]) for r in o["rows"]) + " |")
     w("")
-    w("**Mass and centre of mass against the 27.2 kg cap (both ankles; added mass placed at the ankle axis, ESTIMATE)**")
+    w(f"**Mass and centre of mass against the {CAP_KG:g} kg cap (both ankles; added mass placed at the ankle axis, ESTIMATE)**")
     w("")
     w("| Option | Quantity | " + " | ".join(S) + " |")
     w("| :--- | :--- | " + " | ".join("---:" for _ in S) + " |")
@@ -258,7 +258,7 @@ def render(R):
         if o["key"] in ("stock",):
             continue
         w(f"| {o['label']} | mass added, g | " + " | ".join(f(r['dm_robot_g'], 0) for r in o["rows"]) + " |")
-        w(f"|  | complete high mass, kg (margin to 27.2) | " + " | ".join(f"{f(r['mass_high_kg'])} ({f(r['cap_margin_kg'])})" for r in o["rows"]) + " |")
+        w(f"|  | complete high mass, kg (margin to {CAP_KG:g}) | " + " | ".join(f"{f(r['mass_high_kg'])} ({f(r['cap_margin_kg'])})" for r in o["rows"]) + " |")
         w(f"|  | CoM shift from the ankle axis, x / z mm | " + " | ".join(f"{r['com_dx_mm']:+.2f} / {r['com_dz_mm']:+.1f}" for r in o["rows"]) + " |")
     w("")
     w("Reading: **B (the 2.5:1 stage) meets the target at S through L** (1.25–1.87×) and misses it only at HD (1.17×), where it still clears the heel rise itself. **C (XM540 class)** lifts the heel at every size but meets the target only at S, HD-S and M (1.04–1.15× at HD-M, L, HD), and needs an ankle drawn from scratch. D never lifts the heel; E and F lift it only at S (1.11, 1.12×). The mass is not a constraint: the heaviest case (B at HD) leaves about 8 kg under the cap. Both B and C lower the CoM by a few mm (mass added at the foot), which helps standing balance but adds swing inertia (B: ×2.15–2.50 at the knee for both stages, `docs/mechanical/ANKLE_JOINT.md` 13.2; pitch-only is about half the added mass).")
