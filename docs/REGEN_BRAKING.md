@@ -32,15 +32,15 @@ The 12 V hub rails use a one-way buck and the Protect module blocks reverse curr
 
 | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Robot mass used, published high end (kg) | 14.17 | 15.76 | 15.41 | 17.62 | 17.06 | 18.39 |
-| Peak net knee torque stance to 90° (N·m; the 7.0 N·m peak is the limit) | 4.31 | 4.67 | 4.67 | 4.67 | 4.67 | 4.67 |
-| One-leg weight-acceptance torque, 15° past the stance (N·m) | 4.21 | 4.48 | 4.53 | 5.00 | 5.07 | 5.34 |
+| Robot mass used, published high end (kg) | 14.23 | 15.83 | 15.47 | 17.70 | 17.12 | 18.47 |
+| Peak net knee torque stance to 90° (N·m; the 7.0 N·m peak is the limit) | 4.33 | 4.67 | 4.67 | 4.67 | 4.67 | 4.67 |
+| One-leg weight-acceptance torque, 15° past the stance (N·m) | 4.24 | 4.50 | 4.55 | 5.03 | 5.10 | 5.37 |
 | **Controlled lowering, 30°/s, two knees (W)** | 4.5 | 4.9 | 4.9 | 4.9 | 4.9 | 4.9 |
-| **Fast crouch, 90°/s (ESTIMATE), two knees (W)** | 13.5 | 14.7 | 14.7 | 14.7 | 14.7 | 14.7 |
-| **Walking weight acceptance, 167°/s (sim peak knee speed), two knees (W)** | 24.6 | 26.1 | 26.4 | 29.2 | 29.6 | 31.1 |
+| **Fast crouch, 90°/s (ESTIMATE), two knees (W)** | 13.6 | 14.7 | 14.7 | 14.7 | 14.7 | 14.7 |
+| **Walking weight acceptance, 167°/s (sim peak knee speed), two knees (W)** | 24.7 | 26.3 | 26.5 | 29.3 | 29.7 | 31.3 |
 | Bound: 7.0 N·m at the 25.2 V no-load speed (157.5 rpm), two knees (W) | 231 | 231 | 231 | 231 | 231 | 231 |
 | Whole-robot drop, stance to 135° (mm) | 131 | 142 | 152 | 164 | 174 | 174 |
-| **Most energy the legs can brake in one drop, m g h (J)** | 18.2 | 22.0 | 23.0 | 28.3 | 29.1 | 31.4 |
+| **Most energy the legs can brake in one drop, m g h (J)** | 18.2 | 22.1 | 23.1 | 28.4 | 29.2 | 31.6 |
 
 Sinks on +LEG with no knee motion: legs idle **16.0 W**, quiet standing **276.9 W** (hip and ankle servos through the 11.5 V converters at 90 %, 5 W logic, two AK45-10 standbys). The controlled lowering and the fast crouch are below the idle sink at every size, so the other leg loads eat them and the bus does not rise. The walking weight acceptance is above the idle sink by 8–14 W but far below the quiet-standing sink (the legs are loaded when it happens), so it does not raise the bus either; the clamp covers it if the sink were only idle. The all-up bound is above both. Above 25.2 V the knee back-EMF exceeds the bus (the AK45-10 is 150 rpm at 24 V, KV 75, 10:1): the driver can no longer hold the stop and its body diodes rectify onto the bus; the lowering and the swing never reach that speed (the sim's peak knee speed is 167°/s against 945°/s).
 
@@ -54,7 +54,7 @@ Sinks on +LEG with no knee motion: legs idle **16.0 W**, quiet standing **276.9 
 | Fast crouch: excess over the idle sink (W) | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | Fast crouch: peak bus voltage without / with the clamp (V) | 25.2 / 25.2 | 25.2 / 25.2 | 25.2 / 25.2 | 25.2 / 25.2 | 25.2 / 25.2 | 25.2 / 25.2 |
 | Fast crouch: excess over the quiet-standing sink (W) | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| Walking weight acceptance: excess over the idle sink (W) | 8.6 | 10.1 | 10.4 | 13.2 | 13.6 | 15.2 |
+| Walking weight acceptance: excess over the idle sink (W) | 8.7 | 10.3 | 10.5 | 13.3 | 13.7 | 15.3 |
 | Walking weight acceptance: peak bus voltage without / with the clamp (V) | 28 (driver trips in 9 ms) / 26.32 | 28 (driver trips in 7 ms) / 26.32 | 28 (driver trips in 7 ms) / 26.32 | 28 (driver trips in 6 ms) / 26.33 | 28 (driver trips in 5 ms) / 26.33 | 28 (driver trips in 5 ms) / 26.33 |
 | Walking weight acceptance: excess over the quiet-standing sink (W) | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | Bound: excess over the idle sink (W) | 215 | 215 | 215 | 215 | 215 | 215 |
@@ -72,7 +72,7 @@ Peak bus voltage of the bound at the clamp for other bus capacitances (S; all si
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Pack | 6S1P | 6S1P | 6S1P | 6S2P | 6S2P | 6S2P |
 | Pack plus feed resistance (mΩ; 6 × 12.8 ÷ strings + 3) | 80 | 80 | 80 | 41 | 41 | 41 |
-| Walking case: current (A) / bus rise (mV) / cell voltage at 100 % SOC (V) | 1.0 / 78 / 4.212 | 1.0 / 83 / 4.213 | 1.0 / 84 / 4.213 | 1.2 / 48 / 4.207 | 1.2 / 49 / 4.208 | 1.2 / 51 / 4.208 |
+| Walking case: current (A) / bus rise (mV) / cell voltage at 100 % SOC (V) | 1.0 / 78 / 4.213 | 1.0 / 83 / 4.213 | 1.1 / 84 / 4.213 | 1.2 / 48 / 4.207 | 1.2 / 49 / 4.208 | 1.2 / 51 / 4.208 |
 | Bound: current (A) / bus rise (mV) / cell voltage at 100 % SOC (V) | 9.2 / 731 / 4.317 | 9.2 / 731 / 4.317 | 9.2 / 731 / 4.317 | 9.2 / 379 / 4.259 | 9.2 / 379 / 4.259 | 9.2 / 379 / 4.259 |
 | P50B charge limit 4.20 V per cell, 25 A | exceeded by any regeneration at 100 % SOC | | | | | |
 
