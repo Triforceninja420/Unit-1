@@ -215,6 +215,7 @@ ANKLE = "ideal"   # ideal: STS3250 without inertia / backlash (steps 1-2); stock
 AK45_MASS = True   # AK45-10 knee block mass and the rear pod placed explicitly, total = sim/sim_mass.py total_kg (False: the previous bom/mass_budget.py final() only)
 FOREARM_LONG = True   # Craig 2026-12-10 2:53 AM PT: forearm lengthened to hold the three STS3032 (bom/arm_wrist.py forearm_link(), cad/forearm.scad); False: the old 110 s forearm
 KNEE_SERVO = "AK45-10"   # Craig 2026-12-09 11:37 PM PT: AK45-10 V3.0 knees at all sizes (XH540-W150-T before); --knee-servo overrides
+ELBOW_SERVO = "STS3250"   # Craig 5:42 AM PT pick 4 "Upgrade" (docs/ELBOW_UPGRADE_STUDY.md, STS3250 class, +39 g per robot); STS3215 before
 
 
 def build(size, mass_case):
@@ -358,7 +359,7 @@ def build(size, mass_case):
         # shoulder yaw about +z: on the left arm + turns the forearm outward (external rotation), on the right inward;
         # the range was the same on both sides, so the left was mirrored (joint-stops job flag; fixed step 5)
         FL = AW.forearm_link(size) if FOREARM_LONG else L          # forearm link, elbow pivot to wrist axis, mm (the upper arm stays L)
-        fa = add(f"{side}_forearm", (0, 0, -L), ua, J(f"{side}_elbow", (0, 1, 0), -ROM["elbow_flex"], 0, "STS3215", "elbow"))
+        fa = add(f"{side}_forearm", (0, 0, -L), ua, J(f"{side}_elbow", (0, 1, 0), -ROM["elbow_flex"], 0, ELBOW_SERVO, "elbow"))
         wa = add(f"{side}_wrist_a", (0, 0, -FL), fa, J(f"{side}_forearm_roll", (0, 0, 1), -ROM["pron"], ROM["sup"], "STS3032", "forearm_roll"))
         wb = add(f"{side}_wrist_b", (0, 0, 0), wa, J(f"{side}_wrist_flex", (0, 1, 0), -ROM["wrist_flex"], ROM["wrist_ext"], "STS3032", "wrist_flex"))
         hd = add(f"{side}_hand", (0, 0, 0), wb, J(f"{side}_wrist_dev", (1, 0, 0), -ROM["radial"] if sg < 0 else -ROM["ulnar"],

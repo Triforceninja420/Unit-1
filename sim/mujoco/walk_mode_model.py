@@ -54,25 +54,29 @@ EST = dict(
     toe_gap_mm=10.0,              # silicone gage length bridging the toe hinge, at S (ESTIMATE)
     silicone_eta=0.1,             # silicone loss factor (ESTIMATE)
     toe_silicone=True,
-    prop_ankle_stop_deg=30.0,     # proposed ankle (Craig's pick pending): dorsiflexion hard stop
+    prop_ankle_stop_deg=30.0,     # proposed ankle (Craig adopted 6:31 AM PT, all sizes): dorsiflexion hard stop
     prop_ankle_soft_deg=28.0,     # and the controller's soft limit
     prop_ankle_stage_kg=0.374,    # 2.5:1 stage, per robot (ankle study)
     skin_E_mpa=0.2,               # Dragon Skin 10 in stretch (Smooth-On TDS 100 % modulus 22 psi = 0.15 MPa; ESTIMATE 0.2)
     skin_class=None,              # None = the size's paired class from sim/variants.py (S/M/L Standard 3.4 mm, HD-* Heavy 5 mm)
+    sleeve="pleated",             # Craig 7:21 AM PT: pleated or slack joint sleeves at hips, knees and ankles ("tight" = plain tube)
+    pleat_k_frac=0.1,             # residual stretch stiffness of a pleated / slack sleeve inside its range, share of the tight tube (ESTIMATE)
     skin_fill_share=0.5,          # share of the fill depth that stretches with the sleeve at a joint (ESTIMATE)
     # ball of the foot (Craig 6:12 AM PT)
-    ball=False,
+    ball=True,                    # Craig 7:21 AM PT: ball-of-foot pad + oblique toe hinge adopted (walk-mode default foot)
     ball_over_sole=1.2,           # ball fat pad / forefoot sole thickness: sub-metatarsal ~12 mm vs ~10 mm sole in adults (ESTIMATE)
     ball_radius_mm=8.0,           # convex pad radius at S (ESTIMATE)
-    oblique_deg=0.0,              # toe break angle from transverse; human metatarsal break ~62 deg to the foot axis
+    oblique_deg=28.0,             # toe break angle from transverse; human metatarsal break ~62 deg to the foot axis
                                   # (Isman & Inman 1969), i.e. ~28 deg from transverse
     pad_scale=1.0,                # thickness multiplier (the 6:06 AM PT sweep: 0, 0.5, 1, 1.5, 2)
-    silicone_g_cm3=1.1,           # platinum-cure silicone (Smooth-On Dragon Skin 10 lists specific gravity 1.07)
+    silicone_g_cm3=1.07,          # Dragon Skin 10, specific gravity 1.07 (Smooth-On TDS; b873720)
     silicone_E_mpa=0.4,           # effective compressive modulus of a Shore 10A pad (ESTIMATE; 100 % tensile modulus ~0.15 MPa,
                                   # confined pad stiffer)
     pad_zeta=1.0,                 # pad contact damping ratio (MuJoCo default, critical; silicone loss ESTIMATE TBD)
     pad_alpha=8.0,                # contact time constant x sqrt(N/m) (work/pad_calib.py; see hybrid_foot)
     ankle_oblique_deg=40.0,
+    elbow_gap_kg=0.039,           # STS3250-class elbows: bom/mass_gaps.py gap line (+39.0 g per robot), not yet in sim/sim_mass.py's total;
+                                  # added here at the elbow servos until the mass model carries it (set 0 then)
 )
 
 
@@ -272,6 +276,9 @@ def _skin_geoms(root):
     return [g for q, g in L if q == q0]
 
 
+PLEATED_JOINTS = ("hip_pitch", "hip_roll", "hip_yaw", "knee", "ankle_pitch", "ankle_roll")   # Craig 7:21 AM PT pick 4
+
+
 def body_skin(root, meta, mode, added_kg):
     """mode 'bare': the model's skin mass removed; 'current': the model's skin (final(), Dragon Skin 10, class
     thickness) plus its stretch stiffness at the joints; 'full': current skin plus a human-outline silicone fill per
@@ -335,7 +342,12 @@ def body_skin(root, meta, mode, added_kg):
             t_ = (max(t_cls, layer_t.get(stem, 0.0)) + EST["skin_fill_share"] * fill_t.get(stem, 0.0)) if mode == "full" else t_cls
             k = (E * math.pi * r_ ** 2 * t_ / 2) if kind == "bend" else (E / 3 * math.pi * r_ ** 2 * t_)
             c = EST["silicone_eta"] * k / (2 * math.pi * 1.5)
-            info["joints"][jj] = dict(k_nm_rad=round(k, 4), c_nms_rad=round(c, 5), t_mm=round(t_ * 1000, 2), r_mm=round(r_ * 1000, 1))
+            k_tight = k
+            pleated = EST.get("sleeve", "tight") == "pleated" and jj in PLEATED_JOINTS
+            if pleated:
+                k, c = k * EST["pleat_k_frac"], c * EST["pleat_k_frac"]
+            info["joints"][jj] = dict(k_nm_rad=round(k, 4), c_nms_rad=round(c, 5), t_mm=round(t_ * 1000, 2), r_mm=round(r_ * 1000, 1),
+                                      tight_k_nm_rad=round(k_tight, 4), sleeve="pleated" if pleated else "tight")
             for side in ("L_", "R_", ""):
                 nmj = side + jj
                 if nmj not in jn or (side == "" and jj != "waist_yaw"):
@@ -379,6 +391,23 @@ def proposed_ankle(root, meta, added_kg, geared_xml):
     meta["ankle_soft_lo_deg"] = -EST["prop_ankle_soft_deg"]
     meta["proposed_ankle"] = dict(stop_deg=EST["prop_ankle_stop_deg"], soft_deg=EST["prop_ankle_soft_deg"], stage_kg=EST["prop_ankle_stage_kg"],
                                   stall_nm=ga.get("L_ankle_pitch", {}).get("stall_nm"), noload_rad_s=ga.get("L_ankle_pitch", {}).get("noload_rad_s"))
+
+
+def elbow_gap(root, meta, added_kg):
+    """STS3250-class elbows (Craig 5:42 AM PT pick 4): build_model.py places the STS3250 servo on the upper arm, but the
+    sim total stays pinned to sim/sim_mass.py, which does not yet carry the +39 g gap line of bom/mass_gaps.py. Add the
+    gap at the elbow servos (half per arm) when the base model already has the STS3250 elbow actuator."""
+    if not EST.get("elbow_gap_kg"):
+        return
+    if not any(a["joint"].endswith("_elbow") and a.get("servo") == "STS3250" for a in meta["actuators"]):
+        return
+    bodies = {b.get("name"): b for b in root.iter("body")}
+    for s in "LR":
+        ua, fa = bodies.get(f"{s}_upper_arm"), bodies.get(f"{s}_forearm")
+        if ua is None or fa is None:
+            continue
+        ua.append(_box(f"{s}_elbow_gap_m0", [0.01, 0.01, 0.01], _f(fa.get("pos", "0 0 0")), EST["elbow_gap_kg"] / 2))
+    added_kg["STS3250 elbow gap line (bom/mass_gaps.py, not in sim_mass yet)"] = EST["elbow_gap_kg"]
 
 
 def build(base_xml, out_xml, skip=(), foot="flat", skin=None, ankle_xml=None):
@@ -507,6 +536,7 @@ def build(base_xml, out_xml, skip=(), foot="flat", skin=None, ankle_xml=None):
         body_skin(root, meta, skin, added_kg)
     if ankle_xml:
         proposed_ankle(root, meta, added_kg, ankle_xml)
+    elbow_gap(root, meta, added_kg)
     meta["walk_mode"] = dict(items=[i for i in ITEMS if i not in skip], foot=foot, added_kg=added_kg,
                              added_total_kg=sum(added_kg.values()), estimates=EST,
                              note="additive walk-mode model (walk_mode_model.py); stock model unchanged")

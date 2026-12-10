@@ -2114,3 +2114,12 @@ Craig's calls on the picks of `docs/BODY_AUDIT.md` (his words in quotes):
 - Jade's call for Craig's review: the full silicone body is a human-outline fill per segment (ellipse of human depth/width aspect around the segment envelope, plus a soft layer of human subcutaneous thickness × H/1740) at 1.07 g/cm³; joint sleeves are silicone tubes (E 0.2 MPa ESTIMATE) as tendons at the standing pose.
 - Needs Craig: foot-skin thickness [1× human-scaled baseline]; ball of the foot and oblique toe break [adopt both]; full silicone body [keep the current skin as the baseline, full body as an option].
 - Flag for the sim job: `sim/mujoco/build_model.py` places the big toe on the lateral side of each foot (comment says medial).
+
+**Walk-mode picks (Craig, 7:21 AM PT, Dec 10 2026; relayed by the parent).** Craig approved the four bracketed picks of `docs/WALK_MODE_FOOT_SKIN.md` section 7:
+1. Foot skin: the 1× human-scaled baseline (heel / sole / top mm: S 4.6 / 2.6 / 1.0, HD-S 5.0 / 2.8 / 1.1, M 5.3 / 3.0 / 1.2, HD-M 5.7 / 3.2 / 1.3, L 6.0 / 3.4 / 1.3, HD 6.0 / 3.4 / 1.3; Dragon Skin 10).
+2. Ball-of-foot pad and oblique toe hinge (28° from transverse, longer on the big-toe side): adopted.
+3. The current skin is the baseline; the full silicone body is an option.
+4. Joint sleeves at the hips, knees and ankles: pleated or slack (no tight-tube stretch penalty inside the range).
+- Applied sim-side (Jade): `sim/mujoco/walk_mode_model.py` defaults are now the 1× foot skin with the ball pad and the oblique hinge; the flat-forefoot / square-hinge and rigid-keel cases stay as comparisons. Pleated sleeves are modeled at 10 % of the tight-tube stiffness inside the range (ESTIMATE, `pleat_k_frac`); shoulders, elbows and the waist keep the plain sleeve. The full-body silicone density is set to the sourced 1.07 g/cm³ (was 1.1).
+- STS3250-class elbow in the sim (Jade, sim-side): `sim/mujoco/build_model.py` now puts the STS3250 on the elbow joints (12 V figures: 4.90 N·m stall, 75 rpm), the follow-up listed under Craig's 5:42 pick 4. The sim total stays pinned to `sim/sim_mass.py`, which does not carry the +39 g gap line of `bom/mass_gaps.py` yet, so the walk-mode models add it at the elbows (`sim/mujoco/walk_mode_model.py` `elbow_gap_kg`, to be set to 0 when the mass model carries it). Flag for the JAD-79 job: add the elbow line to `sim/sim_mass.py`.
+- Not changed here: CAD, firmware limits and the mass model (JAD-79 job). For the fabricator: pleated sleeve moulds and the ball pad / oblique hinge parts once drawn.
