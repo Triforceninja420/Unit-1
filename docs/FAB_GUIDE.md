@@ -48,13 +48,14 @@ Pin fits: fixed +0.05 mm, running +0.15 mm on the bore diameter (assumptions; tu
 | Class | Joints | Qty | Rail | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | ROBOTIS MX-64AT | hip pitch, shoulder pitch and roll | 6 | 12 V | Craig-decided; separate load-bearing pivots (radial limit 40 N) |
-| ROBOTIS XM540-W270-T | knees, hip roll | 4 | 12 V | Craig-decided 2026-12-09; knee pocket not fitted yet (`docs/POLISH_NOTES.md` item 23) |
+| ROBOTIS XM540-W270-T | hip roll | 2 | 12 V | Craig-decided 2026-12-09 |
+| ROBOTIS XH540-W150-T | knees | 2 | 12 V | Craig-approved 2026-12-09 10:17 PM PT; same 33.5 × 58.5 × 44 mm body as the XM540; knee pocket not fitted yet (`docs/POLISH_NOTES.md` item 23) |
 | ROBOTIS XM430-W350-T | hip yaw, shoulder yaw | 4 | 12 V | Craig-decided 2026-12-09 (best parts; two arm branches) |
 | Feetech STS3250 | ankles | 4 | 12 V | Craig-decided 2026-12-09 |
 | Feetech STS3215 | elbows ×2, neck tilt ×1 | 3 | 6 V | elbows Craig-approved; neck tilt Craig-approved (t331u) |
 | Feetech STS3032 | toes, fingers, thumbs and the remaining arm joints (47), eyes ×2, jaw ×1 | 50 | 6 V | face servos Craig-approved (t331u) |
 
-Total 71 servos (67 frame + 4 face). Dynamixel cost for the 14: $5,392.52 (MX-64AT at the $369.90 snapshot, XM540 and XM430 at robotis.us prices; previous baseline $3,794.60). The Feetech parts and every other part are priced in `docs/BOM.md` (floor estimate; stand-ins and TBD rows are labeled there). The MX-106T ($589.90) is not needed: the stance fix and spring assist clear the one-leg knee stall at every size.
+Total 71 servos (67 frame + 4 face). Dynamixel cost for the 14: $5,668.52 (MX-64AT at the $369.90 snapshot, XM540, XH540 and XM430 at robotis.us prices; $5,392.52 with XM540 knees; previous baseline $3,794.60). The Feetech parts and every other part are priced in `docs/BOM.md` (floor estimate; stand-ins and TBD rows are labeled there). The MX-106T ($589.90) is not needed: the stance fix and spring assist clear the one-leg knee stall at every size.
 
 ## 5. Assembly order
 
