@@ -46,3 +46,54 @@ BASIC = {
         url="https://www.mdpi.com/1424-8220/20/20/5963",
         note="human values are measured during walking; the robot swings while standing (walking was not stable)."),
 }
+
+
+# Intermediate and Challenging tiers (added 2026-12-10; the movement lists are Jade's calls for Craig's review). Scaling at
+# report time follows basic_report.py: lengths x k, speeds and times x sqrt(k), angles unchanged, torque per kg x k.
+INTERMEDIATE = {
+    "comfortable_walk": dict(
+        metric="walking speed, comfortable condition (higher is better)", value=1.36, unit="m/s",
+        source="Comfortable speed, men 20-29: 1.36 m/s (Bohannon & Andrews 2011, Physiotherapy 97:182, meta-analysis); "
+               "same source as the Basic slow walk (which takes 70 % of it)",
+        note="start and stop must complete without a fall (no numeric baseline: TBD)."),
+    "walking_turn_90": dict(
+        metric="90 deg turn at normal speed: duration (lower is better)", value=1.46, unit="s", extra=dict(steps=3.75),
+        source="Young adults, 90 deg turn at normal speed (turning around a rod while walking, not in place: proxy), "
+               "Frontiers in Human Neuroscience 2024, doi 10.3389/fnhum.2024.1269772",
+        note="PROXY: a walking turn; the robot turns in place with step pairs."),
+    "squat_depth": dict(
+        metric="maximum knee flexion in a deep squat (higher is better; angles are not scaled)", value=157.0, sd=6.0, unit="deg",
+        extra=dict(heels_down=153.7, heels_down_sd=10.4, knee_njt_nm_kg=(0.78, 0.17)),
+        source="Hemmerich et al. 2006 (30 adults, mean age 48.2 y; heels up 157 +- 6, heels down 153.7 +- 10.4), as in "
+               "docs/GAIT_GAP_PROPOSAL.md section 2.1; squat knee net joint torque 0.78 +- 0.17 N.m/kg (PMC8512761, read in a search summary)",
+        note="the design knee range of motion is 135 deg: the bar is a human value, the 135 deg limit is a flagged gap (needs Craig's OK)."),
+    "rise_from_squat": dict(
+        metric="sit-to-stand time (lower is better; a ceiling, not a mean)", value=2.0, unit="s",
+        source="'STS movement times of young people are generally less than 2 s' (PMC2771026, introduction); no mean or SD retrieved",
+        note="PROXY: the model has no chair, so the test rises from a held squat; peak knee moment 1.126 N.m/kg median of nine "
+             "sit-to-stand studies (docs/GAIT_GAP_PROPOSAL.md section 2.1.3)."),
+    "bend_to_floor": dict(
+        metric="hip flexion reached while bending to the floor (higher is better; angles are not scaled)", value=120.0, unit="deg",
+        source="Hip flexion range of motion 0-120 deg (AAOS joint motion ranges, the clinical standard value; not re-fetched in this run)",
+        note="hand height above the floor: no sourced human value (TBD)."),
+    "single_leg_stance": dict(
+        metric="single-leg stance hold time, eyes open (higher is better)", value=43.3, unit="s",
+        source="Springer et al. 2007, J Geriatr Phys Ther 30:8-15, adults 18-39 (best of 3 44.7 s, mean of 3 43.3 s; 549 adults all ages), "
+               "as summarised by the RehabMeasures Database (sralab.org)",
+        note="the clinical test stops at 45 s; the sim window is 30 s, so a hold to the end of the window is a pass only if the scaled bar is below it."),
+    "stairs": dict(metric="stair ascent and descent", value=None, unit="", source="TBD",
+                   note="needs stair geometry in the MJCF; knee moment references are in docs/GAIT_GAP_PROPOSAL.md section 2.1.3."),
+}
+
+CHALLENGING = {
+    "run_knee_moment": dict(
+        metric="peak knee extension moment per kg in running at 2.0-3.5 m/s (the robot must supply it)", value=1.798, unit="N.m/kg",
+        source="Median of 7 study means, Zhang et al. 2020, doi 10.1155/2020/7451683, Tables 5 (range 1.157-2.574); bom/human_reference_values.py",
+        note="scaled bar = value x k x robot mass; compared with the knee servo's stall torque. Analytic check, not a simulation."),
+    "run_knee_flexion": dict(
+        metric="peak knee flexion in swing while running, 2.0-5.0 m/s (angles unchanged)", value=85.0, unit="deg",
+        extra=dict(at_5ms=129.0), source="Zhang et al. 2020 Table 4 (Hamner and Delp 2.0 m/s: 85 deg, 5.0 m/s: 129 deg)",
+        note="compared with the knee range of motion."),
+    "vertical_jump": dict(metric="countermovement jump height", value=None, unit="m", source="TBD", note="no source retrieved"),
+    "jumping_jack": dict(metric="jumping-jack cadence and completed count", value=None, unit="", source="TBD", note="no source retrieved"),
+}
