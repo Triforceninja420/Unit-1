@@ -99,7 +99,10 @@ public:
     float      commandedDeg(int j) const { return jr_[j].cmd_deg; }
     uint16_t   commandedCounts(int j) const { return jr_[j].cmd_counts; }
     float      lastPlanSeconds() const { return plan_s_; }
-    uint8_t    id(int j) const { return (uint8_t)(first_id_ + j); }
+    // Joints 0-14 are the contiguous IDs first_id_ .. first_id_+14; joint 15 (thumb opposition) has
+    // its own ID (72 left, 73 right), which is not contiguous with them.
+    uint8_t    id(int j) const { return j >= HandConfig::NUM_BASE_JOINTS ? opp_id_ : (uint8_t)(first_id_ + j); }
+    void       setOppositionId(uint8_t id) { opp_id_ = id; }
 
 private:
     struct JointRuntime {
@@ -133,6 +136,7 @@ private:
 
     HandBus &bus_;
     uint8_t  first_id_;
+    uint8_t  opp_id_;
     HandCalibration cal_;
     HandMath::SynergyParams syn_;
     HandGrip::ContactParams contact_;

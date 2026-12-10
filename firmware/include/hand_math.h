@@ -105,6 +105,10 @@ inline SynergyParams defaultSynergy() {
 
 // Delay fraction of one joint (digit stagger + joint lag), clamped below 0.9 so the window stays open.
 inline float jointDelayFrac(const SynergyParams &s, int digit, int joint, bool closing) {
+    if (joint >= HandConfig::JOINTS_PER_DIGIT) {
+        // opposition joint (index 15): moves with the thumb, no extra lag [none]
+        return clampf(closing ? s.digit_delay_close[HandConfig::THUMB] : s.digit_delay_open[HandConfig::THUMB], 0.0f, 0.9f);
+    }
     const bool thumb = (digit == HandConfig::THUMB);
     const float *jd = thumb ? (closing ? s.thumb_delay_close : s.thumb_delay_open)
                             : (closing ? s.joint_delay_close : s.joint_delay_open);
@@ -117,7 +121,7 @@ inline float maxDelayFrac(const SynergyParams &s, uint16_t mask, bool closing) {
     float m = 0.0f;
     for (int j = 0; j < HandConfig::NUM_JOINTS; ++j) {
         if (!(mask & (1u << j))) continue;
-        const float d = jointDelayFrac(s, j / HandConfig::JOINTS_PER_DIGIT, j % HandConfig::JOINTS_PER_DIGIT, closing);
+        const float d = jointDelayFrac(s, HandConfig::digitOfJoint(j), HandConfig::subJointOfJoint(j), closing);
         if (d > m) m = d;
     }
     return m;
@@ -135,7 +139,8 @@ constexpr float REST_POSE_DEG[HandConfig::NUM_JOINTS] = {
     33.0f, 32.0f, 12.0f,
     25.0f, 36.0f, 10.0f,
     31.0f, 39.0f, 13.0f,
-    47.0f, 39.0f, 11.0f
+    47.0f, 39.0f, 11.0f,
+    0.0f     // thumb opposition: no resting value in the source; 0 = thumb beside the palm [none]
 };
 
 }  // namespace HandMath

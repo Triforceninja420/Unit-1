@@ -15,16 +15,29 @@ namespace HandConfig {
 // ---------------------------------------------------------------- topology
 constexpr int NUM_DIGITS       = 5;   // index, middle, ring, little, thumb
 constexpr int JOINTS_PER_DIGIT = 3;   // fingers MCP, PIP, DIP; thumb CMC, MCP, IP
-constexpr int NUM_JOINTS       = NUM_DIGITS * JOINTS_PER_DIGIT;   // 15 servos per hand
+constexpr int NUM_BASE_JOINTS  = NUM_DIGITS * JOINTS_PER_DIGIT;   // 15: the joints of the V1 hand
+// Second thumb axis (Craig-decided 2026-12-09): one more STS3032 per hand turns the thumb about an
+// axis normal to the palm (opposition, across the palm). It is joint index 15, appended after the
+// 15 base joints so their indices and IDs do not change.
+constexpr int OPPOSITION_JOINT = NUM_BASE_JOINTS;                  // 15
+constexpr int NUM_JOINTS       = NUM_BASE_JOINTS + 1;              // 16 servos per hand
 
 enum Digit : uint8_t { INDEX = 0, MIDDLE = 1, RING = 2, LITTLE = 3, THUMB = 4 };
 
 constexpr int jointIndex(int digit, int joint) { return digit * JOINTS_PER_DIGIT + joint; }
+// Digit and joint-within-digit of a joint index; the opposition joint belongs to the thumb and
+// is reported as sub-joint JOINTS_PER_DIGIT (3).
+constexpr int digitOfJoint(int j) { return j >= NUM_BASE_JOINTS ? (int)THUMB : j / JOINTS_PER_DIGIT; }
+constexpr int subJointOfJoint(int j) { return j >= NUM_BASE_JOINTS ? JOINTS_PER_DIGIT : j % JOINTS_PER_DIGIT; }
 
 // [doc] docs/pinout.md "Servo IDs and lines": left hand IDs 23-37 (index, middle, ring, little
 // MCP/PIP/DIP, then thumb CMC/MCP/IP), right hand IDs 38-52, all STS3032 on STS bus B.
 constexpr uint8_t LEFT_FIRST_ID  = 23;
 constexpr uint8_t RIGHT_FIRST_ID = 38;
+// [derived] docs/pinout.md: IDs 1-71 are assigned, so the two opposition servos take the next free
+// IDs: 72 left thumb opposition, 73 right thumb opposition, both on STS bus B.
+constexpr uint8_t LEFT_OPPOSITION_ID  = 72;
+constexpr uint8_t RIGHT_OPPOSITION_ID = 73;
 
 // [doc] docs/pinout.md: STS bus B is Serial2 on GPIO 4 (TX), 6 (RX), 7 (DIR, HIGH = TX), 1 Mbps.
 // These are not in config.h (the pinout marks them "assigned, not yet in firmware").
@@ -95,9 +108,14 @@ constexpr float ROM_MAX_DEG[NUM_JOINTS] = {
     90.0f, 100.0f, 90.0f,    // middle
     90.0f, 100.0f, 90.0f,    // ring
     90.0f, 100.0f, 90.0f,    // little
-    15.0f,  50.0f, 80.0f     // thumb   CMC MCP IP
+    15.0f,  50.0f, 80.0f,    // thumb   CMC MCP IP
+    70.0f                    // thumb opposition (second CMC axis): AAOS abduction 0-70 [doc] cad/finger_joint.scad thumb_cmc_abd
 };
 constexpr float ROM_MIN_DEG = 0.0f;
+// Opposition angle commanded by the PINCH grip. [none] design proposal: the full AAOS abduction
+// range (70 deg). The angle at which the thumb pad meets the index pad depends on the turret lift
+// and the finger curl and is not simulated; bench B26 sets it. The joint stops on contact.
+constexpr float PINCH_OPPOSITION_DEG = 70.0f;
 
 // ---------------------------------------------------------------- spool mapping (design estimates)
 // [doc] docs/SCALE.md: 5 mm radius tendon spool. [doc] docs/SIM_RESULTS.md section 5: flexor line
@@ -113,7 +131,8 @@ constexpr float DESIGN_SPOOL_DEG_PER_JOINT_DEG[NUM_JOINTS] = {
     0.7856f, 0.7517f, 0.6519f,
     0.7856f, 0.7517f, 0.6519f,
     0.7856f, 0.7517f, 0.6519f,
-    1.0008f, 0.7471f, 0.7978f    // thumb: 1.31/5 = 15.0 deg /15 ; 3.26/5 = 37.4 /50 ; 5.57/5 = 63.8 /80
+    1.0008f, 0.7471f, 0.7978f,   // thumb: 1.31/5 = 15.0 deg /15 ; 3.26/5 = 37.4 /50 ; 5.57/5 = 63.8 /80
+    1.2000f                     // opposition: drum radius 6 mm / spool radius 5 mm [none] drum radius is a CAD proposal
 };
 
 // [doc] docs/SIM_RESULTS.md section 5 "Distal loop passes through" table: distal motion in degrees

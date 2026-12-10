@@ -13,7 +13,8 @@ enum class GripType : uint8_t {
     OPEN = 0,    // all joints to the extension stop (0 deg)
     REST,        // natural rest curl (HandMath::REST_POSE_DEG, clamped to the joint ranges)
     POWER,       // all digits flex to the range limit; each joint stops on contact (wraps the object)
-    PINCH,       // thumb and index flex; the other digits take the rest curl. See docs/HANDS.md known limits
+    PINCH,       // true fingertip pinch: the thumb swings across the palm on the opposition axis, then thumb
+                 // and index flex toward each other; the other digits take the rest curl
     HOOK         // MCP stays open, PIP and DIP of the four fingers flex; the thumb stays open
 };
 
@@ -29,7 +30,7 @@ inline GripSpec makeGrip(GripType g) {
     using namespace HandConfig;
     GripSpec s;
     for (int j = 0; j < NUM_JOINTS; ++j) s.target_deg[j] = 0.0f;
-    s.active_mask = 0x7FFF;
+    s.active_mask = 0xFFFF;   // all 16 joints
     s.required_digits = 0;
     s.min_digits = 0;
     s.contact_stops = false;
@@ -42,6 +43,7 @@ inline GripSpec makeGrip(GripType g) {
         break;
     case GripType::POWER:
         for (int j = 0; j < NUM_JOINTS; ++j) s.target_deg[j] = ROM_MAX_DEG[j];
+        s.target_deg[OPPOSITION_JOINT] = 0.0f;   // [none] power grasp keeps the thumb beside the palm; bench B25 decides
         s.contact_stops = true;
         s.min_digits = 2;                       // [none] at least two digits touch the object
         break;
@@ -50,6 +52,7 @@ inline GripSpec makeGrip(GripType g) {
             s.target_deg[j] = HandMath::clampf(HandMath::REST_POSE_DEG[j], ROM_MIN_DEG, ROM_MAX_DEG[j]);
         for (int j = jointIndex(INDEX, 0); j <= jointIndex(INDEX, 2); ++j) s.target_deg[j] = ROM_MAX_DEG[j];
         for (int j = jointIndex(THUMB, 0); j <= jointIndex(THUMB, 2); ++j) s.target_deg[j] = ROM_MAX_DEG[j];
+        s.target_deg[OPPOSITION_JOINT] = PINCH_OPPOSITION_DEG;
         s.contact_stops = true;
         s.required_digits = (uint8_t)((1u << INDEX) | (1u << THUMB));   // thumb and index must both touch
         s.min_digits = 2;
