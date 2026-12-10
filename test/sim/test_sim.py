@@ -7,6 +7,8 @@ ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 sys.path.insert(0, os.path.join(ROOT, "sim"))
 
 import budget as B  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "bom"))
+import mass_budget as MB  # noqa: E402
 import unit1_sim as S  # noqa: E402
 
 
@@ -17,7 +19,7 @@ def test_results_doc_is_current():
 
 def test_budget_under_limit_and_matches_spec():
     lo, hi = B.total_kg()
-    assert 0 < lo < hi < 27.2
+    assert 0 < lo < hi < MB.CAP_KG
     assert round(lo * 1000) == 7254 and round(hi * 1000) == 8950
     assert B.stall_current(12) == 57.4 and round(B.stall_current(6), 1) == 67.5
 

@@ -12,7 +12,7 @@ This tree builds **one** robot. Firmware, CAD numbers, and the README table must
 | :--- | :--- |
 | Class | 1/3–1/4 scale articulated endoskeleton |
 | Height | 450–600 mm |
-| Mass limit | **≤ 27.2 kg (60 lb)**. Craig, 2026-12-09 10:22 PM PT (was ≤ 15 kg, t320u, earlier the same day; 3.5 kg, t310u, and 1.2–1.8 kg before that). A cap, not an estimate. Frame and servos alone are estimated at 4.48–4.93 kg; the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is 7.25–8.95 kg, which left 6.05–7.75 kg of headroom under the old 15 kg limit; the post-switch estimate is S 10.72–12.26 to HD 14.14–16.33 kg, under 27.2 kg at every size (see Mass and `docs/overview/SYSTEMS_SPEC.md` section 12) |
+| Mass limit | **≤ 40.82 kg (90 lb)**, all sizes. Craig, 2026-12-10 3:02 PM PT; source of truth `bom/mass_budget.py` `CAP_KG` (was ≤ 27.2 kg (60 lb) from 2026-12-09 10:22 PM PT, ≤ 15 kg, t320u, earlier the same day; 3.5 kg, t310u, and 1.2–1.8 kg before that). A cap, not an estimate. Frame and servos alone are estimated at 4.48–4.93 kg; the full skin-on estimate (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is 7.25–8.95 kg, which left 6.05–7.75 kg of headroom under the old 15 kg limit; the post-switch estimate is S 10.72–12.26 to HD 14.14–16.33 kg, under 27.2 kg at every size (see Mass and `docs/overview/SYSTEMS_SPEC.md` section 12) |
 | Leg links | L1 = L2 = 110 mm (`EndoskeletonConfig`) |
 | Stance IK target | x = −15 mm, y = −212 mm (knee flexion 29.95°; was y = −200 mm, 48.5°; Craig-approved t331u, straighter stance for the knee duty, `docs/sim/SIM_RESULTS.md`) |
 | DoF this loop | **66** frame DoF = 12 legs + 10 toes + 30 fingers + 14 arms (7 per arm, locked 2026-12-09); head yaw makes 67. Arithmetic below |
@@ -193,7 +193,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur; the table 
 
 ### Mass (ESTIMATE — not measured)
 
-**Limit: ≤ 27.2 kg (60 lb). Craig, 2026-12-09 10:22 PM PT.** It replaces ≤ 15 kg (t320u, earlier the same day), which replaced ≤ 3.5 kg (t310u), which replaced 1.2–1.8 kg. The limit is a cap. The frame-and-servo table below is the structure and actuators only; the **full skin-on budget** (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is in `docs/overview/SYSTEMS_SPEC.md` section 12 and comes to **7.25–8.95 kg**. The measurement card number replaces both. All figures are estimates.
+**Limit: ≤ 40.82 kg (90 lb), all sizes. Craig, 2026-12-10 3:02 PM PT.** It replaces ≤ 27.2 kg (60 lb) (Craig, 2026-12-09 10:22 PM PT), which replaced ≤ 15 kg (t320u, earlier the same day), which replaced ≤ 3.5 kg (t310u), which replaced 1.2–1.8 kg. The limit is a cap. The frame-and-servo table below is the structure and actuators only; the **full skin-on budget** (battery, SBC, PCM, speakers, eyes, jaw, fan, dock magnets, harness, converters, skin) is in `docs/overview/SYSTEMS_SPEC.md` section 12 and comes to **7.25–8.95 kg**. The measurement card number replaces both. All figures are estimates.
 
 | Item | Basis | Mass |
 | :--- | :--- | :--- |
@@ -218,7 +218,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur; the table 
 - Resin density 1.20 g/cm³: Formlabs Tough 2000 (V1), post-cured ([Formlabs, Density of selected SLA resins](https://formlabs.com/support/Density-of-selected-Formlabs-SLA-resins/)). The V2 TDS gives 1.09 g/mL.
 - Change from the previous frame-and-servo estimate (3.24–3.68 kg): **+1.24 kg (low), +1.25 kg (high)**. Items: Dynamixel tiers and C018 ankles +0.65 kg of servo mass (2.85 vs 2.20 kg); hip and shoulder blocks +0.58 kg; wider femurs +0.02 kg.
 - Servos alone are 2.85 kg.
-- **Fit against 27.2 kg:** the post-switch skin-on estimate (S 10.72–12.26 to HD 14.14–16.33 kg, `docs/overview/SYSTEMS_SPEC.md` section 12) leaves 10.87–14.94 kg of headroom at the high end (the earlier 7.25–8.95 kg estimate left 6.05–7.75 kg under 15 kg). The guessed lines still set the spread; the first measured build will settle it.
+- **Fit against 40.82 kg:** every size fits; margins at the complete-high mass in `docs/sim/SIM_MASS.md` (S 25.15 to HD 21.53 kg). **Earlier fit against 27.2 kg:** the post-switch skin-on estimate (S 10.72–12.26 to HD 14.14–16.33 kg, `docs/overview/SYSTEMS_SPEC.md` section 12) leaves 10.87–14.94 kg of headroom at the high end (the earlier 7.25–8.95 kg estimate left 6.05–7.75 kg under 15 kg). The guessed lines still set the spread; the first measured build will settle it.
 - Battery, SBC, PCM, speakers, eyes, jaw, fan, magnets, harness copper, converters and skin are in `docs/overview/SYSTEMS_SPEC.md`, not this table.
 
 ### Knee torque and knee servo (estimate; Phase 3 / 5 sim with the straighter stance and spring assist — `docs/sim/SIM_RESULTS.md`)

@@ -2,7 +2,7 @@
 Project: Unit-1 / Protocol Frame
 Inventor: Craig Edward Ralls
 Status: Public Frame kit locked (articulated extremities added)
-Date: 2026-09-15 (updated 2026-12-09: extremities, toe drive, rails, aesthetic wording, arms, mass limit now 27.2 kg)
+Date: 2026-09-15 (updated 2026-12-09: extremities, toe drive, rails, aesthetic wording, arms, mass limit 27.2 kg; updated 2026-12-10: mass limit now 40.82 kg)
 
 ## 1. Core architecture
 
@@ -42,7 +42,7 @@ Not this repo. Not closed-loop parkour. Not DittoBot programmable matter.
 | Item | Locked value |
 | :--- | :--- |
 | Height | 160–168 cm (coupon) / 450–600 mm (active) |
-| Mass limit | 8–14 kg (coupon); ≤ 27.2 kg (60 lb) at active scale (Craig, 2026-12-09 10:22 PM PT; was ≤ 15 kg, t320u, earlier the same day; 3.5 kg and 1.2–1.8 kg before that). A cap, not an estimate; frame and servos alone are estimated at 4.48–4.93 kg and the full skin-on estimate at 7.25–8.95 kg (`docs/overview/SCALE.md`, `docs/overview/SYSTEMS_SPEC.md`) |
+| Mass limit | 8–14 kg (coupon); ≤ 40.82 kg (90 lb) at active scale, all sizes (Craig, 2026-12-10 3:02 PM PT; source of truth `bom/mass_budget.py` `CAP_KG`; was ≤ 27.2 kg (60 lb) from 2026-12-09 10:22 PM PT, ≤ 15 kg, t320u, earlier the same day; 3.5 kg and 1.2–1.8 kg before that). A cap, not an estimate; frame and servos alone are estimated at 4.48–4.93 kg and the full skin-on estimate at 7.25–8.95 kg (`docs/overview/SCALE.md`, `docs/overview/SYSTEMS_SPEC.md`) |
 | Walk | Open-loop hobby-servo gait on Frame / light plates only |
 | Extremities | 5 toes per foot + thumb and 4 fingers per hand (MCP/PIP/DIP; thumb CMC/MCP/IP), one actuator per joint |
 | Frame DoF (active scale) | 66 = 12 legs + 10 toes + 30 fingers + 14 arms; 67 with head yaw. Arithmetic in `docs/overview/SCALE.md` |
