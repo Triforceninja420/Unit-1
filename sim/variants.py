@@ -158,8 +158,8 @@ def report():
           f"({0.191 * VARIANTS[pn]['H']:.1f} × {70 * VARIANTS[pn]['s']:.1f} mm) needs {hl:.0f}–{hh:.0f} mm of pelvis height; the pelvis height is not drawn (TBD). "
           f"Torso contents without them: {torso(pn)[1]}–{torso(pn)[2]} cm³ against {torso(pn)[0]:.0f} cm³ gross.")
         w("")
-    w("With the selected parts instead of these guesses the battery and electrical set is 2,754 cm³ at S and M and does not fit "
-      "(BMS, contactor and fuse blocks; `bom/pelvis_packaging.py`, `docs/SYSTEMS_SPEC.md` section 14 item i).")
+    w("With the selected parts instead of these guesses the battery and electrical set is 2,564 cm³ at S and M (2,754 with the DALY BMS, replaced by the 56 cm³ TinyBMS at 11:11 PM PT) and does not fit "
+      "(contactor and fuse blocks; the TinyBMS stands in the pelvis slot; `bom/pelvis_packaging.py`, `docs/SYSTEMS_SPEC.md` section 14 item i).")
     w("")
     w("Torso contents (cm³, low–high): " + "; ".join(f"{c[0]} {c[1]}–{c[2]} ({c[3]})" for c in TORSO_CONTENTS) + ".")
     w("")

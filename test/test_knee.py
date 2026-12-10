@@ -18,7 +18,7 @@ def test_power_bounds_rederive_from_stall_currents():
     batt = (v12 * 11.5 + v6 * 6.0 + 4.2 * 12.0) / 0.9 / 12.0
     assert abs(leg - 15.7) < 1e-9 and abs(v12 - 69.2) < 1e-9 and abs(batt - 115.85) < 0.01
     assert leg < 20 and batt < 125                  # 20 A converter and fuse, 125 A main fuse
-    assert 200 >= 1.17 * batt and 180 >= 1.2 * batt  # DALY 200 A (>= 136 A) and Nexus 180 A (>= 139.1 A)
+    assert 500 >= 1.17 * batt and 180 >= 1.2 * batt  # GV200 contactor 500 A carries the load since the 11:11 PM PT TinyBMS change (136 A requirement); Nexus 180 A (>= 139.1 A)
     spec = read("docs/SYSTEMS_SPEC.md")
     for needle in ("**15.7 A**", "12 V 69.2 A", "about 115.9 A", "139.1 A", "XH540-W150-T"):
         assert needle in spec, needle

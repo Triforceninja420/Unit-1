@@ -8,16 +8,16 @@ Written 2026-12-09, about 11:04 PM PT, against main at commit 935b810 (the sim a
 
 | Size | Scale s | Height H | Skin-on mass, kg (low–high) | Headroom to 27.2 kg (high – low end) | Parts cost, pro-rata |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | 1.00 | 449 mm | 10.76–12.30 | 14.90–16.44 kg | $10,673.84 |
-| **HD-S** | 1.075 | 483 mm | 12.40–14.16 | 13.04–14.80 kg | $10,951.13 |
-| M | 1.15 | 516 mm | 11.77–13.51 | 13.69–15.43 kg | $10,718.74 |
-| **HD-M** | 1.225 | 550 mm | 13.55–15.58 | 11.62–13.65 kg | $11,074.50 |
-| L | 1.30 | 584 mm | 13.15–15.13 | 12.07–14.05 kg | $11,040.68 |
-| HD | 1.30 | 584 mm | 14.18–16.37 | 10.83–13.02 kg | $11,142.55 |
+| S | 1.00 | 449 mm | 10.61–12.23 | 14.97–16.59 kg | $11,039.01 |
+| **HD-S** | 1.075 | 483 mm | 12.24–14.08 | 13.12–14.96 kg | $11,316.30 |
+| M | 1.15 | 516 mm | 11.61–13.43 | 13.77–15.59 kg | $11,083.91 |
+| **HD-M** | 1.225 | 550 mm | 13.39–15.50 | 11.70–13.81 kg | $11,439.67 |
+| L | 1.30 | 584 mm | 12.99–15.05 | 12.15–14.21 kg | $11,405.51 |
+| HD | 1.30 | 584 mm | 14.03–16.30 | 10.90–13.17 kg | $11,507.72 |
 
 - **Craig's decisions, 11:09 PM PT (section 10):** HD-M's core set moves to the pelvis (applied; bay 131.5 mm vs 158.4 mm, model torso fill 60–62 %, CoM 1.3–1.5 mm lower); HD-S gets a smaller 4S pack (recommended: a 4S2P Molicel P50B build, 136.7 mm core set, fits; needs Craig's pick); a stronger ankle at HD-M, L and HD (recommended: STS3250 with a 2.5:1 stage; needs Craig's OK).
-- **Mass:** both new sizes are under the 27.2 kg (60 lb) cap: high ends 14.16 kg (HD-S) and 15.58 kg (HD-M), 13.0 and 11.6 kg of headroom at the high end.
-- **Cost** (floor estimates, pro-rata, same method as the existing totals, **including the two thumb-opposition servos that are now on main**, +$78.96 per robot at every size): HD-S $10,951.13, HD-M $11,074.50, which is $4,048.87 and $3,925.50 under the $15,000 sanity check.
+- **Mass:** both new sizes are under the 27.2 kg (60 lb) cap: high ends 14.08 kg (HD-S) and 15.50 kg (HD-M), 13.1 and 11.7 kg of headroom at the high end (after the 11:11 PM PT BMS change, −76 to −156 g; were 14.16 and 15.58 kg).
+- **Cost** (floor estimates, pro-rata, same method as the existing totals, **including the two thumb-opposition servos that are now on main**, +$78.96 per robot at every size): HD-S $11,316.30, HD-M $11,439.67 (with Craig's 11:11 PM PT BMS change, +$365.17 ex-VAT at every size: TinyBMS set and sensor replace the DALY; they were $10,951.13 and $11,074.50 with the DALY), which is $3,683.70 and $3,560.33 under the $15,000 sanity check.
 - **Packaging is the hard problem, and HD-S is where it fails** (section 6.6). The Nexus pack (475 cm³) does not fit the HD-S torso (148–156 % full) and only just fits the HD-S pelvis footprint (the pelvis core set would need 171 mm of bay height against a 139.1 mm torso); the HD-S hip blocks are already 2.1 mm wider than the hip. HD-M's torso is 100–106 % full with the pack in it (marginal fail) and, like M, takes the pack in the pelvis. With the selected parts every size fails on main's new check, HD-S and HD-M included (section 6.6).
 - **Knee:** the XH540-W150-T keeps 1.5× stall margin in the two-leg bend only to 79.2° (HD-S) and 60.9° (HD-M) without the second spring. The second spring (engaging past 60°) must supply 0.55 N·m (HD-S) and 2.01 N·m (HD-M) at 90° (section 6.2).
 - **Speed gap:** loaded XH540 knee speed is 0.666 (HD-S) and 0.705 (HD-M) of Craig's size-scaled target, so the gap is **larger at the smaller sizes** (section 6.4); it never closes.
@@ -41,7 +41,7 @@ Ladder by scale (new sizes in bold): S 1.00 → **HD-S 1.075** → M 1.15 → **
 | Pack | Nexus 4S3P Molicel P50B 15 Ah, 216 Wh, 180 A continuous, 900 g, 93 × 71 × 72 mm (475 cm³), $252.00 | `bom/mass_budget.py` `BATTERY`, `docs/SYSTEMS_SPEC.md` section 6 |
 | Onboard computer | NVIDIA Orin Nano Super developer kit (175 g, $399.00), as M, L and HD (S alone takes the bare module) | `bom/mass_budget.py` `DEVKIT_SIZES`, `bom/build_bom.py` |
 | Undrawn structure | guess × s³ × `wall_k` | `sim/variants.py` `lines()` |
-| Everything else | identical to every size: XH540-W150-T knees, XM540-W270-T hip roll, XM430-W350-T yaw, MX-64AT pitch, STS3250 ankles, DALY 200 A BMS, GV200MAB-1 contactor, Blue Sea 5028 blocks, 125 A main fuse, 12 TDK converters | `bom/build_bom.py` |
+| Everything else | identical to every size: XH540-W150-T knees, XM540-W270-T hip roll, XM430-W350-T yaw, MX-64AT pitch, STS3250 ankles, Enepaq TinyBMS s516 150 A (Craig, 11:11 PM PT; was the DALY 200 A), GV200MAB-1 contactor, Blue Sea 5028 blocks, 125 A main fuse, 12 TDK converters | `bom/build_bom.py` |
 | Not applied | carbon-fiber spar inserts: an approved option at HD, in no total | `docs/SYSTEMS_SPEC.md` 14 d |
 
 ## 3. Geometry table (rows as in the `docs/SCALE.md` variants block)
@@ -90,9 +90,11 @@ Method: `bom/build_bom.py` evaluated with its HD column at the new scale. Quanti
 | **Pro-rata total** | **$10,951.13** | **$11,074.50** | $11,142.55 |
 | Whole-pack total (closer to one robot's spend) | $11,242.50 | $11,339.78 | $11,405.98 |
 | Margin to the $15,000 sanity check (pro-rata) | $4,048.87 | $3,925.50 | $3,857.45 |
+
+*This breakdown was computed before the 11:11 PM PT BMS change; add $365.17 to each pro-rata and whole-pack total (HD-S $11,316.30, HD-M $11,439.67, HD $11,507.72 pro-rata) and subtract $365.17 from each margin.*
 | Difference from HD | −$191.42 | −$68.05 | $0.00 |
 
-Existing sizes (pro-rata): S $10,673.84, M $10,718.74, L $11,040.68, HD $11,142.55. HD-S costs $232.39 more than M; HD-M costs $355.77 more than M and $33.82 more than L. The ladder is nearly flat because $9,437.72 of each total (servos, protection and power hardware) is the same at every size; the step from M to HD-S is mostly the Nexus pack (+$215.24 over the Rapid pack).
+Existing sizes (pro-rata, with the DALY, before the 11:11 PM PT BMS change; add $365.17 to every size and to HD-S and HD-M alike): S $10,673.84, M $10,718.74, L $11,040.34, HD $11,142.55. HD-S costs $232.39 more than M; HD-M costs $355.76 more than M and $34.16 more than L. The ladder is nearly flat because $9,437.72 of each total (servos, protection and power hardware) is the same at every size; the step from M to HD-S is mostly the Nexus pack (+$215.24 over the Rapid pack).
 
 **Not included, labeled so:** (1) the **second knee spring** (section 6.2), TBD, for the fabricator to source; (2) the thumb-opposition turret, tendon routing and pack space, which the BOM row itself marks TBD for the fabricator; (3) shipping, tax, tools and printers, as in the existing totals; (4) the packaging fix of section 6.6, whichever option Craig picks (it can lower the cost by up to $215.24 if the pack is swapped).
 
@@ -346,7 +348,7 @@ Applied as M was at cfc87a0: `sim/variants.py` `PELVIS_AT` now lists HD-M behind
 | :--- | :--- | :--- |
 | Model torso fill | 74–84 % | **60–62 %** |
 | Selected-hardware torso fill (DALY BMS counted, as in section 6.6) | 213–216 % | 167–170 % |
-| Same, with the TinyBMS (option A) in the bay slot instead of the DALY in the torso (245 cm³ less) | — | about 155–157 % (estimate; regenerate after the BOM job lands) |
+| Same, with the TinyBMS (option A) in the bay slot instead of the DALY in the torso (245 cm³ less) | — | about 155–157 % (estimate; the BOM change landed at the 11:11 PM PT commit, `bom/pelvis_packaging.py`) |
 | Pelvis bay height for the core set (Nexus 4S3P) | — | **131.5 mm vs the 158.4 mm torso (fits, 26.9 mm spare)** |
 | Model pelvis (pack + electronics guess, 266–408 cm³, 105.0 × 85.8 mm) | — | 30–45 mm |
 | TinyBMS on edge in the bay slot (`docs/BMS_FIT_OPTIONS.md`) | — | fits, 1.1 mm spare |
