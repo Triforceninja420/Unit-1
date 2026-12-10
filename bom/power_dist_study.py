@@ -44,6 +44,41 @@ def dlt(lo, hi):
     return f"{lo:+,.2f}" if abs(hi - lo) < 0.005 else f"{lo:+,.2f} to {hi:+,.2f}"
 
 
+# ---- the pick (Jade's call for Craig's review, scope change 11:46 PM PT): set A in a rear pod. ASSUMPTIONS, 6S numbers are not on main yet:
+PICK_SET = "A"
+BANK_CM3, BANK_G = 750.0, 840.0      # gait job 14.8: two 7S 350 F strings, window A (12 V numbers); the volume is about the same per joule at 6S (more cells in series, fewer farads)
+BANK_B_CM3 = 375.0                   # one string, window B (12.8 -> 10.0 V) if proven
+STOP_ELEC_G = 300.0                  # GUESS: stop electronics and resistors
+TOTAL_KG_LO = {"S": None, "M": None, "L": None, "HD": None, "HD-S": 12.24, "HD-M": 13.39}   # HD-S / HD-M: docs/SIZE_LADDER_PROPOSAL.md low ends
+
+
+def pod(name, bank=BANK_CM3):
+    """Rear pod: face = shoulder width 0.259 H by (torso height 0.288 H + core bay height); depth from the demand at 75 % packing."""
+    if name in V.VARIANTS:
+        H, s = V.VARIANTS[name]["H"], V.VARIANTS[name]["s"]
+    else:
+        H, s = P.EXTRA[name]["H"], P.EXTRA[name]["s"]
+    bh = P.core(name)["h"] if name in V.VARIANTS else (136.7 if name == "HD-S" else 131.5)
+    bd = board()
+    c = tot(SETS[PICK_SET][1])
+    dem = c[0] + bd["vol"] + SENSORS + CS_ELEC + bank
+    W, Hf = 0.259 * H, 0.288 * H + bh
+    depth = dem / 0.75 * 1000.0 / (W * Hf)
+    td = 70.0 * s
+    mass = c[1] + bd["mass"] + sum(i[2] * i[3] for i in P.SENSORS_GUESS) + BANK_G + STOP_ELEC_G
+    return dict(W=W, Hf=Hf, depth=depth, td=td, dem=dem, vol=dem / 0.75, mass=mass, bh=bh)
+
+
+def com_aft(name, d):
+    tl = MB_LO(name)
+    return d["mass"] / 1000.0 * (0.5 * d["td"] + 0.5 * d["depth"]) / tl
+
+
+def MB_LO(name):
+    import mass_budget as MB
+    return MB.final(name)[0] if name in V.VARIANTS else TOTAL_KG_LO[name]
+
+
 def box(p):
     return p[0][0] * p[0][1] * p[0][2] / 1000.0
 
@@ -206,6 +241,18 @@ def render():
         c = rows[k]["c"]
         lo, hi = c[2] + bd["holders"], c[3] + bd["holders"]
         w(f"| {k} | {rows[k]['m']:,.0f} | {rows[k]['m'] - 1330:+,.0f} | {usd(lo, hi)} | {dlt(lo - 345.11, hi - 345.11)} |")
+    w("")
+    w("**Pick (Jade's call for Craig's review): set A in a rear pod.** Pod demand = the 1a set of A (1,020 cm³) + sensors and stop electronics (268 cm³, GUESS) + the reserve bank "
+      f"(assumed {BANK_CM3:,.0f} cm³ / {BANK_G:,.0f} g, window A; window B {BANK_B_CM3:,.0f} cm³), at 75 % packing; face = shoulder width × (torso height + core bay height). "
+      "Torso free volume is left alone as harness margin and the pelvis keeps the core set and the TinyBMS. The aft CoM shift is the whole pod mass treated as new at the pod centroid "
+      "behind the torso mid-depth (upper bound at the low total mass; the sim job owns the real number).")
+    w("")
+    w("| Size | Pelvis bay (core set, unchanged) mm | Torso free kept as margin (cm³) | Pod face W × H (mm) | Pod volume (cm³) | **Pod depth (mm)** | Torso depth (mm) | Pod depth ÷ torso depth | Depth with the 375 cm³ bank (mm) | Pod mass (g) | CoM aft shift bound (mm) |")
+    w("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+    for n in SIZES:
+        d, d2 = pod(n), pod(n, BANK_B_CM3)
+        fr = max(0.0, torso_free(n)[1])
+        w(f"| {n} | {d['bh']:.0f} | {fr:,.0f} | {d['W']:.0f} × {d['Hf']:.0f} | {d['vol']:,.0f} | **{d['depth']:.0f}** | {d['td']:.0f} | {d['depth'] / d['td']:.2f} | {d2['depth']:.0f} | {d['mass']:,.0f} | {com_aft(n, d):.0f} |")
     w("")
     wt, nf = fuse_watts()
     w("PCB thermal estimate (IPC-2221 external layer, ΔT 20 °C, 1 oz = 35 µm; formula I = 0.048 ΔT^0.44 A^0.725, A in mil²):")
