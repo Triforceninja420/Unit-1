@@ -1,0 +1,11 @@
+{
+ "verdicts": {
+  "quiet_standing": true,
+  "weight_shift": null,
+  "slow_walk": false,
+  "turn_in_place_90": false,
+  "forward_reach": false,
+  "arm_swing": false
+ },
+ "fails": 4
+}
