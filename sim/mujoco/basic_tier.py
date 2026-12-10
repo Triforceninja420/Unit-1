@@ -22,12 +22,27 @@ CTRL = dict(feedback=0.0, posture=0.0, ank=(2.0, 0.0), ank_roll=(0.0, 0.0), gff=
 # walking: from a grid over ankle gains, timing, ZMP offset, step width and step length (scratch runs, kv 0.03);
 # 0.03 m steps at 0.6 s single / 0.3 s double support was the fastest setting that finished; 0.04 m and up fell
 SEED = 0   # sensor-noise seed (sensors.py)
+MODE = "legacy"   # module default (other scripts import this file as written); main() defaults to "balance". step 5: "balance" = step 2 balance.py in the loop + the walk_study.py gait; "legacy" = the step 1 scripted controller
+DAMP = None        # balance D-gain set override (None = SIZE_DAMPING)
+
+
+def run(r, pl, sens, **kw):
+    """gait.execute with the controller of the chosen MODE (balance: DCM / ankle / toe / hip controller on measured signals)."""
+    if MODE == "balance":
+        import balance as B
+        c = dict(feedback=0.0, posture=0.0, ank=(0.0, 0.0), ank_roll=(0.0, 0.0), gff=1.0)
+        c.update(kw)
+        return gait.execute(r, pl, sens=sens, bal=B.Balance(r, None, damping=DAMP), **c)
+    return gait.execute(r, pl, sens=sens, **dict(CTRL, **kw))
 WALK = dict(t_ss=0.6, t_ds=0.3, lift=0.02, zmp_fwd=0.01, half_width=0.03, ank=(6.0, 0.0))
 
 
 def settle(r, n=300):
     """Drop onto the floor and hold the stance with the static gravity feed-forward (50 / 50) and the toe sheath
     compensation, as the firmware would before the balance controller starts (avoids a start-up torque step)."""
+    if MODE == "balance":
+        import balance as B
+        B.apply_gains(r, DAMP, toe_soft=1.0)   # standing D-gain set before settle (as standing_check.py)
     r.reset_stand()
     q = r.q_stand + r.toe_compensation(r.q_stand)
     ff = None
@@ -46,7 +61,7 @@ def leg_length(r):
 def quiet_standing(r, T=30.0):
     settle(r)
     pl = gait.hold_plan(r, T)
-    log, fell = gait.execute(r, pl, sens=Sensors(r, seed=SEED), **CTRL)
+    log, fell = run(r, pl, Sensors(r, seed=SEED))
     s = metrics.cop_sway(log["cop"][int(1.0 / 0.01):], 0.01)   # skip the first second
     s.update(fell=bool(fell), duration_s=float(log["t"][-1] - log["t"][0]), load=metrics.torque_load(r, log))
     return s
@@ -70,7 +85,7 @@ def weight_shift(r, cycles=3, period=4.0):
                 off = np.array([a * ph, 0.0]) if axis == "fore_aft" else np.array([0.0, a * ph])
                 return com0[:2] + off
             pl = gait.hold_plan(r, T, com_fn)
-            log, fell = gait.execute(r, pl, sens=Sensors(r, seed=SEED), **CTRL)
+            log, fell = run(r, pl, Sensors(r, seed=SEED))
             if fell:
                 break
             best = float(a)
@@ -98,7 +113,19 @@ def walk_steps(r, n, L, half_width, yaw_step=0.0):
     return steps
 
 
+def walk_setting(size):
+    """The size's walk_study.py result (fastest setting that completed all validation runs)."""
+    return json.load(open(os.path.join(HERE, "walk_study.json")))["result"][size]
+
+
 def slow_walk(r, L=0.03, n=10):
+    if MODE == "balance":
+        import walk_study as W
+        o = walk_setting(r.meta["size"])
+        w = W.walk(r.meta["size"], r.meta["mass_case"], o["frac"], o["t_ss"], o["t_ds"], seed=SEED, n=n, zin=o["zin"], damp=o["damp"])
+        w.update(peak_knee_vel_deg_s=w["knee_vel_peak_deg_s"], planned_speed_m_s=w["planned_speed_m_s"], setting=o,
+                 froude_leg_m=w["leg_m"], froude_planned=w["planned_speed_m_s"] / math.sqrt(9.81 * w["leg_m"]))
+        return w
     settle(r)
     pl = gait.plan(r, walk_steps(r, n, L, WALK["half_width"]), WALK["t_ss"], WALK["t_ds"], lift=WALK["lift"],
                    zmp_fwd=WALK["zmp_fwd"])
@@ -114,6 +141,14 @@ def slow_walk(r, L=0.03, n=10):
 
 
 def turn_in_place(r, total_deg=90.0, per_pair_deg=22.5):
+    if MODE == "balance":
+        import walk_study as W
+        o = walk_setting(r.meta["size"])
+        n = int(round(total_deg / per_pair_deg)) * 2
+        w = W.walk(r.meta["size"], r.meta["mass_case"], 0.0, o["t_ss"], o["t_ds"], seed=SEED, n=n, yaw_step=math.radians(per_pair_deg),
+                   zin=o["zin"], damp=o["damp"])
+        w.update(achieved_yaw_deg=w["yaw_deg"], planned_yaw_deg=total_deg, planned_steps=n, planned_duration_s=float(n * (o["t_ss"] + o["t_ds"])))
+        return w
     settle(r)
     n = int(round(total_deg / per_pair_deg)) * 2
     steps = walk_steps(r, n, 0.0, WALK["half_width"], yaw_step=math.radians(per_pair_deg))
@@ -155,7 +190,7 @@ def forward_reach(r):
                 start = r.d.xpos[hand].copy()
             return extra(i, q)
         ctrl = dict(CTRL, feedback=1.0)
-        log, fell = gait.execute(r, pl, sens=Sensors(r, seed=SEED), extra=ex2, **ctrl)
+        log, fell = run(r, pl, Sensors(r, seed=SEED), extra=ex2, feedback=(1.0 if MODE == 'legacy' else 0.0))
         if fell or start is None:
             break
         reach = float(r.d.xpos[hand][0] - start[0])
@@ -172,7 +207,7 @@ def arm_swing(r, freq=0.9, T=8.0):
         settle(r)
         A = math.radians(p2p / 2)
         pl = gait.hold_plan(r, T, arm_fn=lambda t: {"L": A * math.sin(2 * math.pi * freq * t), "R": -A * math.sin(2 * math.pi * freq * t)})
-        log, fell = gait.execute(r, pl, sens=Sensors(r, seed=SEED), **CTRL)
+        log, fell = run(r, pl, Sensors(r, seed=SEED))
         j = r.idx["R_shoulder_pitch"]
         a = metrics.amplitude(np.asarray(log["q"])[:, j], log["t"])
         a.update(commanded_p2p_deg=p2p, fell=bool(fell), max_tilt_deg=float(np.max(log["tilt"])),
@@ -186,9 +221,11 @@ def main():
     ap.add_argument("--size", default="M")
     ap.add_argument("--mass-case", default="mid")
     ap.add_argument("--out", default=os.path.join(HERE, "basic_results.json"))
+    ap.add_argument("--controller", default="balance", choices=("balance", "legacy"))
     a = ap.parse_args()
+    globals()["MODE"] = a.controller
     r = Robot(a.size, a.mass_case)
-    res = dict(size=a.size, mass_case=a.mass_case, controller=dict(CTRL, walk=WALK))
+    res = dict(size=a.size, mass_case=a.mass_case, controller=dict(CTRL, walk=WALK) if MODE == "legacy" else "balance.py + walk_study.py settings")
     for name, fn in (("quiet_standing", quiet_standing), ("weight_shift", weight_shift), ("slow_walk", slow_walk),
                      ("turn_in_place_90", turn_in_place), ("forward_reach", forward_reach), ("arm_swing", arm_swing)):
         res[name] = fn(r)

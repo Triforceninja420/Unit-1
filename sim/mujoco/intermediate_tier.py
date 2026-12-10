@@ -29,6 +29,9 @@ FAST = dict(t_ss=0.40, t_ds=0.20, lift=0.025, zmp_fwd=0.01, half_width=0.03, ank
 
 
 def _run(r, pl, extra=None, ctrl=None):
+    if B.MODE == "balance":   # step 5: the step 2 balance controller in the loop (basic_tier.run); the legacy ankle gains do not apply
+        kw = dict(feedback=(ctrl or CTRL).get("feedback", 0.0)) if ctrl is None else {}
+        return B.run(r, pl, Sensors(r, seed=B.SEED), extra=extra, **kw)
     return gait.execute(r, pl, sens=Sensors(r, seed=B.SEED), extra=extra, **(ctrl or CTRL))
 
 
@@ -51,6 +54,8 @@ def knee_torque_per_kg(r, log, i0=0, i1=None):
 def comfortable_walk(r, smoke=False):
     """Ten steps at a faster cadence than Basic (0.6 s per step, 0.05 m): start, walk, stop."""
     L, n = 0.05, (4 if smoke else 10)
+    if B.MODE == "balance":   # step 5: the size's walk_study.py setting (the fastest walk that completes), same as the Basic slow walk
+        return B.slow_walk(r, L=L, n=n)
     B.settle(r)
     pl = gait.plan(r, B.walk_steps(r, n, L, FAST["half_width"]), FAST["t_ss"], FAST["t_ds"], lift=FAST["lift"], zmp_fwd=FAST["zmp_fwd"])
     log, fell = _run(r, pl, ctrl=dict(B.CTRL, ank=FAST["ank"]))
@@ -62,6 +67,13 @@ def comfortable_walk(r, smoke=False):
 
 def walking_turn_90(r, smoke=False):
     """90 deg turn in two step pairs of 45 deg (fewer, faster steps than the Basic turn): duration is the planned time."""
+    if B.MODE == "balance":   # step 5: 45 deg step pairs with the walk_study.py setting of this size
+        import walk_study as W
+        o = B.walk_setting(r.meta["size"])
+        n = 2 * (1 if smoke else 2)
+        w = W.walk(r.meta["size"], r.meta["mass_case"], 0.0, o["t_ss"], o["t_ds"], seed=B.SEED, n=n, yaw_step=math.radians(45.0), zin=o["zin"], damp=o["damp"])
+        w.update(achieved_yaw_deg=w["yaw_deg"], planned_steps=n, planned_duration_s=float(n * (o["t_ss"] + o["t_ds"])))
+        return w
     B.settle(r)
     n = 2 * (1 if smoke else 2)
     steps = B.walk_steps(r, n, 0.0, FAST["half_width"], yaw_step=math.radians(45.0))
@@ -252,10 +264,12 @@ def main():
     ap.add_argument("--mass-case", default="mid")
     ap.add_argument("--out", default=os.path.join(HERE, "intermediate_results.json"))
     ap.add_argument("--only", default="")
+    ap.add_argument("--controller", default="balance", choices=("balance", "legacy"), help="step 5: balance.py in the loop (default) or the step 1 scripted controller")
     ap.add_argument("--smoke", action="store_true", help="short runs that only prove the script executes; nothing is written")
     a = ap.parse_args()
+    B.MODE = a.controller
     r = Robot(a.size, a.mass_case)
-    res = dict(size=a.size, mass_case=a.mass_case, controller=dict(CTRL=CTRL, FAST=FAST))
+    res = dict(size=a.size, mass_case=a.mass_case, controller=dict(CTRL=CTRL, FAST=FAST) if a.controller == "legacy" else "balance.py + walk_study.py settings")
     want = [x for x in a.only.split(",") if x]
     for name, fn in TESTS:
         if want and name not in want:

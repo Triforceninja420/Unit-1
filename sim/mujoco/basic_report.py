@@ -13,8 +13,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 H_HUMAN_MM = 1740.0
 
 
-def main():
-    r = json.load(open(os.path.join(HERE, "basic_results.json")))
+def main(src="basic_results.json"):
+    tag = "" if src == "basic_results.json" else "_" + os.path.basename(src).split(".")[0].replace("basic_results_", "")
+    r = json.load(open(os.path.join(HERE, src)))
     meta = json.load(open(os.path.join(HERE, f"unit1_{r['size']}.meta.json")))
     k = meta["H_mm"] / H_HUMAN_MM
     L, V, T, W = k, math.sqrt(k), math.sqrt(k), 1 / math.sqrt(k)
@@ -33,7 +34,7 @@ def main():
     q = r["quiet_standing"]
     b = BASIC["quiet_standing"]
     qs_ok = row("Quiet standing 30 s", "CoP mean velocity", q["mean_vel_mm_s"], b["extra"]["mean_velocity_mm_s"], V, False, "mm/s",
-                "fell" if q["fell"] else "no sensor noise in the sim")
+                "fell" if q["fell"] else "realistic sensing, seed 0")
     row("", "CoP 95 % ellipse area", q["ellipse95_mm2"], b["extra"]["ellipse_area_mm2"], L * L, False, "mm²")
     if q["fell"]:
         qs_ok = False
@@ -76,10 +77,11 @@ def main():
     lines += ["", f"Movements failing the scaled bar: {fails} of 6 (weight shift has no baseline: TBD).",
               "Gate (Craig, 22:21): 3 or more Basic failures park the Challenging tier." if fails >= 3 else "", "",
               "Sources: see baselines.py (each value with its citation)."]
-    open(os.path.join(HERE, "basic_results.md"), "w").write("\n".join(lines) + "\n")
-    json.dump(dict(verdicts=verdicts, fails=fails), open(os.path.join(HERE, "basic_verdicts.json"), "w"), indent=1)
+    open(os.path.join(HERE, f"basic_results{tag}.md"), "w").write("\n".join(lines) + "\n")
+    json.dump(dict(verdicts=verdicts, fails=fails), open(os.path.join(HERE, f"basic_verdicts{tag}.json"), "w"), indent=1)
     print("\n".join(lines))
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(*sys.argv[1:2])
