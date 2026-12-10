@@ -7,7 +7,7 @@ Inputs, each with its source:
   stance     straighter candidate 20.0 deg (HD-S) and 16.0 deg (HD-M): section 6.1; ankle y from the same rule as the
              other sizes (hip-ankle distance 2 L cos(flex / 2), x = config.h STANCE_X_MM x s)
   knee assist  stage-1 drum radius and straight-knee preload: section 6.2 (11.83 mm / 29.2 N, 13.48 mm / 25.6 N)
-  pack       HD-M: Nexus 4S3P 900 g (as L / HD). HD-S: custom 4S2P P50B build, about 600 g (Craig 2026-12-09
+  pack       HD-M: Nexus 4S3P 900 g (as L / HD). HD-S: 6S1P of 6 P50B, about 450 g (Craig 11:43 PM PT; was 4S2P 600 g, 2026-12-09
              11:21 PM PT; mass is an ESTIMATE until the pack is built)
   SBC        Orin dev kit at both (HD class, as in the proposal's mass method)
   HD-M pelvis  core set in the pelvis (Craig 11:09 PM PT): whole-robot CoM 1.3-1.5 mm lower (section 10.1); the
@@ -25,7 +25,7 @@ ROWS = {
 }
 STANCE_FLEX_DEG = {"HD-S": 20.0, "HD-M": 16.0}
 KNEE_ASSIST = {"HD-S": (11.83, 29.2), "HD-M": (13.48, 25.6)}
-PACK_G = {"HD-S": 600.0, "HD-M": 900.0}
+PACK_G = {"HD-S": 450.0, "HD-M": 900.0}   # fallback only: main's bom/mass_budget.py BATTERY wins (HD-S 6S1P 450 g, Craig 11:43 PM PT)
 COM_DROP_MM = {"HD-M": 1.4}
 BASE_LINK_MM = 110.0
 STANCE_X_MM = -15.0

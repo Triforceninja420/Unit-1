@@ -198,6 +198,13 @@ class Balance:
                 # a CoP-dependent toe torque that raised sway to 4.5-760 mm/s, so it is not used
                 g = self.grip * float(np.clip(1.0 + dp[0] / self.relax_m, 0.0, 1.0)) if self.relax_m else self.grip
                 ts = g * stall_t + need / 5.0
+                if getattr(r, "toe_shin", False) and r.toe_share > 0:
+                    # shin-anchored tendons: route a share of the ankle's sagittal moment (static + feedback) through the
+                    # toe lines; the ankle feed-forward drops by the tendon moment T x r_ankle
+                    tot = mg * w[s] * (p0[0] + dp[0])
+                    T = float(np.clip(r.toe_share * tot / r.toe_r_ankle, 0.0, 5 * (self.toe_cap * stall_t - ts) / r.toe_r_mtp))
+                    ts += T * r.toe_r_mtp / 5.0
+                    out[ip] -= T * r.toe_r_ankle
                 ts = min(ts, self.toe_cap * stall_t)
                 for i in self.it[s]:
                     out[i] += ts * r.stall[i] / stall_t     # equal fraction of stall per toe (big toe has the same servo)

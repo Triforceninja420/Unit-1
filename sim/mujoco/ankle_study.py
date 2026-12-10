@@ -53,7 +53,7 @@ def run(size, case, ankle, scen, kw):
     import sensors as SN
     from harness import Robot
     suf = "" if case == "mid" else "_" + case
-    tag = "" if ankle == "ideal" else "_" + ankle
+    tag = "" if ankle in ("ideal", "default") else "_" + ankle      # default = the model build_model writes by default
     r = Robot(xml=os.path.join(HERE, f"unit1_{size}{suf}{tag}.xml"))
     toes = kw.get("toes", True)
     B.apply_gains(r, kw.get("damping"), toe_soft=1.0)

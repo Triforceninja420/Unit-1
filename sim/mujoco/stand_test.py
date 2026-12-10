@@ -127,7 +127,7 @@ def run(size="M", mass_case="mid", seconds=10.0, png=None, quiet=False, kp_scale
             ff = r.gravity_ff({"L": 0.5, "R": 0.5})
         r.step(r.q_stand, None, ff)
         zs[k] = d.qpos[2]
-        tau[k] = d.ctrl
+        tau[k] = r.tau_net
         qd[k] = d.qvel[r.vadr]
         comx[k] = d.subtree_com[1][:2]
     stall = np.array([a["stall_nm"] for a in acts])
