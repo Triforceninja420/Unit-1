@@ -77,7 +77,7 @@ class Sensors:
         d = self.r.d
         R = d.xmat[1].reshape(3, 3).copy()
         w = d.qvel[3:6].copy()                       # body-frame angular velocity (MuJoCo free joint)
-        self.hist.append((d.time, d.qpos[self.r.qadr].copy(), R, w))
+        self.hist.append((d.time, self.r.encoder_pos(), R, w))
 
     def _at(self, lag_steps):
         lag = min(int(lag_steps), len(self.hist) - 1)
@@ -88,7 +88,7 @@ class Sensors:
             return self.r.d.qpos[self.r.qadr].copy()
         n = len(self.r.names)
         q = np.array([self._at(self.enc_lag[i])[1][i] for i in range(n)])
-        res = 2 * math.pi / COUNTS
+        res = 2 * math.pi / COUNTS / self.r.enc_ratio      # geared ankle: the encoder turns ratio x per output turn
         return np.round(q / res) * res
 
     def imu(self):

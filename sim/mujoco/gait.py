@@ -133,7 +133,8 @@ def execute(robot, pl, extra=None, feedback=0.0, posture=0.0, ank=(6.0, 0.6), an
             com_meas = c3[:2]
         off = rotz(yaw)[:2, :2] @ pl["pelvis_minus_com"]
         pxy = com_ref + off - feedback * (com_meas - com_ref)
-        ppos = np.array([pxy[0], pxy[1], pl["pel_z"]])
+        pz = pl["pel_z"][i] if np.ndim(pl["pel_z"]) else pl["pel_z"]     # a plan may lower the pelvis (array)
+        ppos = np.array([pxy[0], pxy[1], pz])
         tg = []
         for s in ("L", "R"):
             # stance-foot re-anchoring: while the plan holds a foot still, target where it actually is (xy), so the

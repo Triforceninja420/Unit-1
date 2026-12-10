@@ -35,13 +35,16 @@ K_XI = (2.0, 0.5)     # CoP target per DCM error (sagittal, lateral; dimensionle
 # 30 s quiet standing, mid and high mass, 3 noise seeds: ESTIMATE. Heavier sizes need more roll damping to keep the
 # double-support side-to-side mode (the 3 Hz limit cycle) damped; S falls with the L / HD ankle-pitch value.
 SIZE_DAMPING = {"S": dict(roll=4.0, ankle_pitch=1.0), "M": dict(roll=5.0, ankle_pitch=1.0),
-                "L": dict(roll=8.0, ankle_pitch=3.5), "HD": dict(roll=8.0, ankle_pitch=3.5)}
+                "L": dict(roll=8.0, ankle_pitch=3.5), "HD": dict(roll=8.0, ankle_pitch=3.5),
+                "HD-S": dict(roll=7.0, ankle_pitch=2.0), "HD-M": dict(roll=8.0, ankle_pitch=2.0)}
 MARGIN = 0.25         # fraction of the sole half-length / half-width kept as margin
 ANKLE_CAP = 0.85      # x stall
 GRIP = 0.25           # toe baseline flexion torque x stall
 TOE_CAP = 0.85        # toe peak x stall
 TOE_SOFT = 10.0       # toe position gain divisor (compliant toes)
 TOE_FROM = 0.25       # ankle carries the forward demand alone up to this fraction of its cap; the toes curl above it
+TOE_REF_STALL = 4.903325   # N.m: the toe threshold is TOE_FROM x ANKLE_CAP x the stock STS3250 stall (1.04 N.m), the same
+                           # torque for the stock and the geared ankle (a cap-relative threshold delayed the toes 2.5x with the gear)
 KH, DH = 0.0, 0.10    # hip pitch / roll: x m g z per rad, x m g z / w0 per rad/s
 
 
@@ -188,9 +191,9 @@ class Balance:
             ty = -mg * w[s] * dp[1]
             # toes: share of the forward CoP shift beyond the MTP band goes through the toes (curl / push)
             ts = 0.0
-            if self.use_toes:
+            if self.use_toes and w[s] > 0.05:        # toes relax on an unloaded (swing) foot
                 stall_t = r.stall[self.it[s][0]]
-                need = max(0.0, tx - self.ankle_cap * r.stall[ip] * self.toe_from)   # ankle alone up to toe_from x its cap
+                need = max(0.0, tx - self.ankle_cap * min(r.stall[ip], TOE_REF_STALL) * self.toe_from)   # ankle alone up to 1.04 N.m
                 # relax_m (option, off): grip fades as the CoP target moves back; tested 0.005 and 0.02 m, it adds
                 # a CoP-dependent toe torque that raised sway to 4.5-760 mm/s, so it is not used
                 g = self.grip * float(np.clip(1.0 + dp[0] / self.relax_m, 0.0, 1.0)) if self.relax_m else self.grip

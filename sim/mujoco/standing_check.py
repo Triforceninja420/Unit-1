@@ -16,7 +16,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-CASES = [(s, c) for s in ("S", "M", "L", "HD") for c in ("mid", "high")] + [("M", "low")]
+CASES = [(s, c) for s in ("S", "M", "L", "HD", "HD-S", "HD-M") for c in ("mid", "high")] + [("M", "low")]
 
 
 def one(args):
