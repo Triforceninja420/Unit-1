@@ -66,7 +66,8 @@ def lib(tmp_path_factory):
         "sim_set_err": (None, [I, I]), "sim_set_busoff": (None, [I, I]), "sim_set_txfail": (None, [I]),
         "sim_recoveries": (I, []), "sim_run": (None, [I, F, F, F, F, I, I, I, I, F]), "sim_enable": (I, []),
         "sim_operator_lower": (None, []), "sim_operator_disable": (None, []), "sim_clear": (I, []),
-        "sim_state": (I, []), "sim_single": (I, [I]), "sim_lift": (I, [I]), "sim_faults": (I, []), "sim_cause": (I, []), "sim_now": (U32, []),
+        "sim_state": (I, []), "sim_single": (I, [I]), "sim_lift": (I, [I]), "sim_faults": (I, []),
+        "sim_set_stage2": (None, [I, I, I, I]), "sim_stage2": (I, []), "sim_stage2_refused": (I, []), "sim_cause": (I, []), "sim_now": (U32, []),
         "sim_flex": (F, [I]), "sim_sp": (F, [I]), "sim_cap": (F, [I]), "sim_winding": (F, [I]),
         "sim_last_error": (I, [I]), "sim_mit": (F, [I, I]), "sim_mit_count": (I, [I]),
         "sim_disable_count": (I, [I]), "sim_disable_ack": (I, [I]), "sim_rest_count": (I, []),
@@ -646,3 +647,53 @@ def test_docs_and_wiring_are_updated():
     assert m and m.group(1) in notes and m.group(1) in sec
     main = read("firmware/src/main.cpp")
     assert "knees.update(now, kin)" in main and "LEFT_LEG.knee" not in main
+
+
+# ---------------------------------------------------------------- stage-2 spring release (B29): supported postures only
+S2_ARMED, S2_RELEASING, S2_RELEASED = 0, 1, 2
+
+
+def test_stage2_release_only_in_supported_posture(lib):
+    assert start(lib, flex=98.0) == 1
+    run(lib, 100, cmd=98.0)
+    assert lib.sim_stage2() == S2_ARMED
+    lib.sim_set_stage2(1, 0, 0, 0)                                   # request, not supported
+    run(lib, 20, cmd=98.0)
+    assert lib.sim_stage2() == S2_ARMED and lib.sim_stage2_refused() == 1
+    run(lib, 1000, cmd=135.0)
+    assert lib.sim_sp(0) <= 100.0 + 1e-3                            # armed: flexion limited to 100 deg
+    lib.sim_set_stage2(1, 1, 0, 0)                                   # request in a supported posture
+    run(lib, 20, cmd=98.0)
+    assert lib.sim_stage2() == S2_RELEASING and lib.sim_stage2_refused() == 0
+    lib.sim_set_stage2(0, 1, 1, 0)                                   # gate-open confirmation
+    run(lib, 20, cmd=98.0)
+    assert lib.sim_stage2() == S2_RELEASED
+    run(lib, 2000, cmd=135.0)
+    assert lib.sim_sp(0) == pytest.approx(135.0, abs=0.1)
+    lib.sim_set_stage2(0, 0, 1, 0)                                   # support lost: re-arm
+    run(lib, 20, cmd=135.0)
+    assert lib.sim_stage2() == S2_ARMED
+
+
+def test_stage2_release_refused_before_98_and_during_lowering(lib):
+    assert start(lib, flex=60.0) == 1
+    lib.sim_set_stage2(1, 1, 0, 0)
+    run(lib, 20, cmd=60.0)
+    assert lib.sim_stage2() == S2_ARMED and lib.sim_stage2_refused() == 1   # not yet at the 98 deg point
+    assert start(lib, flex=98.0) == 1
+    run(lib, 10, power=1)
+    lib.sim_set_stage2(1, 1, 0, 0)
+    run(lib, 20, power=1)
+    assert lib.sim_state() == LOWERING and lib.sim_stage2() == S2_ARMED and lib.sim_stage2_refused() == 1
+
+
+def test_stage2_rearm_on_seat_confirmation(lib):
+    assert start(lib, flex=98.0) == 1
+    lib.sim_set_stage2(1, 1, 1, 0)
+    run(lib, 20, cmd=98.0)
+    lib.sim_set_stage2(0, 1, 1, 0)
+    run(lib, 20, cmd=98.0)
+    assert lib.sim_stage2() == S2_RELEASED
+    lib.sim_set_stage2(0, 1, 0, 1)                                   # ferrule seated on return
+    run(lib, 20, cmd=98.0)
+    assert lib.sim_stage2() == S2_ARMED

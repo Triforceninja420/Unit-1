@@ -116,6 +116,7 @@ static uint32_t g_now = 0;
 static struct Mot { float pos_deg; float iq; int temp; int err; bool fb; bool follow; bool ack_pending;
                     float mit[5]; int mit_count; int disable_count; } g_m[2];
 static KneeCalibration g_cal;
+static bool g_s2_req = false, g_s2_sup = false, g_s2_open = false, g_s2_seat = false;
 
 static uint8_t sid(int i) { return i == 0 ? C::CAN_ID_LEFT : C::CAN_ID_RIGHT; }
 
@@ -193,11 +194,13 @@ void sim_run(int ms, float c0, float c1, float t0, float t1, int kill, int bms, 
     in.cmd_deg[0] = c0; in.cmd_deg[1] = c1; in.tff_nm[0] = t0; in.tff_nm[1] = t1;
     in.kill_switch = kill != 0; in.bms_trip = bms != 0; in.power_loss = power != 0;
     in.shed_level = (uint8_t)shed; in.rest_stance_deg = rest;
+    in.stage2_release_request = g_s2_req; in.supported_posture = g_s2_sup;
+    in.stage2_gate_open = g_s2_open; in.stage2_seat_confirmed = g_s2_seat;
     for (int t = 0; t < ms; t += (int)C::CONTROL_PERIOD_MS) tick(in);
 }
 int sim_enable() {
     motorsTx();
-    g_knee->update(g_now, KneeInputs{{0, 0}, {0, 0}, false, false, false, 0, 0});
+    g_knee->update(g_now, KneeInputs{{0, 0}, {0, 0}, false, false, false, 0, 0, false, false, false, false});
     motorsRx();
     int ok = g_knee->enable(g_now) ? 1 : 0;
     g_now += C::CONTROL_PERIOD_MS;
@@ -207,6 +210,9 @@ void sim_operator_lower() { g_knee->operatorLower(g_now); }
 void sim_operator_disable() { g_knee->operatorDisable(); motorsRx(); }
 int sim_clear() { return g_knee->clearFaults() ? 1 : 0; }
 int sim_state() { return g_knee->state(); }
+void sim_set_stage2(int req, int sup, int open, int seat) { g_s2_req = req; g_s2_sup = sup; g_s2_open = open; g_s2_seat = seat; }
+int sim_stage2() { return (int)g_knee->stage2State(); }
+int sim_stage2_refused() { return g_knee->stage2ReleaseRefused() ? 1 : 0; }
 int sim_single(int i) { return g_knee->singleKneeLowering(i) ? 1 : 0; }
 int sim_lift(int i) { return g_knee->liftActive(i) ? 1 : 0; }
 int sim_faults() { return g_knee->faults(); }
