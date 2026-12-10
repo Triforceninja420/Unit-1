@@ -1,0 +1,1522 @@
+{
+ "size": "M",
+ "mass_case": "mid",
+ "controller": {
+  "feedback": 0.0,
+  "posture": 0.0,
+  "ank": [
+   2.0,
+   0.0
+  ],
+  "ank_roll": [
+   0.0,
+   0.0
+  ],
+  "gff": 1.0,
+  "walk": {
+   "t_ss": 0.6,
+   "t_ds": 0.3,
+   "lift": 0.02,
+   "zmp_fwd": 0.01,
+   "half_width": 0.03,
+   "ank": [
+    6.0,
+    0.0
+   ]
+  }
+ },
+ "quiet_standing": {
+  "path_mm": 12947.585425069534,
+  "mean_vel_mm_s": 446.31456136054925,
+  "ellipse95_mm2": 9561.142469161094,
+  "rms_mm": 33.41555799441641,
+  "fell": false,
+  "duration_s": 30.00000000001406,
+  "load": {
+   "per_joint": {
+    "L_hip_yaw": {
+     "peak_frac_stall": 0.2288090637479958,
+     "rms_over_cont": 0.2663809559960064,
+     "sat_run_s": 0.0
+    },
+    "L_hip_roll": {
+     "peak_frac_stall": 0.49160477979607764,
+     "rms_over_cont": 0.7024322087781205,
+     "sat_run_s": 0.0
+    },
+    "L_hip_pitch": {
+     "peak_frac_stall": 0.3116414624508615,
+     "rms_over_cont": 0.42758247264315513,
+     "sat_run_s": 0.0
+    },
+    "L_knee": {
+     "peak_frac_stall": 0.4128990237396953,
+     "rms_over_cont": 0.7306704216152531,
+     "sat_run_s": 0.0
+    },
+    "L_ankle_pitch": {
+     "peak_frac_stall": 0.8846430188867477,
+     "rms_over_cont": 0.8829241175732345,
+     "sat_run_s": 0.0
+    },
+    "L_ankle_roll": {
+     "peak_frac_stall": 0.6243218681722831,
+     "rms_over_cont": 0.4949660938870396,
+     "sat_run_s": 0.0
+    },
+    "L_toe": {
+     "peak_frac_stall": 0.2365875603506816,
+     "rms_over_cont": 0.23067545563320194,
+     "sat_run_s": 0.0
+    },
+    "L_shoulder_pitch": {
+     "peak_frac_stall": 0.056419367630172315,
+     "rms_over_cont": 0.06094676023938827,
+     "sat_run_s": 0.0
+    },
+    "L_shoulder_roll": {
+     "peak_frac_stall": 0.062187983368646914,
+     "rms_over_cont": 0.07226159424150645,
+     "sat_run_s": 0.0
+    },
+    "L_shoulder_yaw": {
+     "peak_frac_stall": 0.0008666223045004939,
+     "rms_over_cont": 0.0005751664483057916,
+     "sat_run_s": 0.0
+    },
+    "L_elbow": {
+     "peak_frac_stall": 0.07879209726702714,
+     "rms_over_cont": 0.0593134183252623,
+     "sat_run_s": 0.0
+    },
+    "L_forearm_roll": {
+     "peak_frac_stall": 0.0029224184402002525,
+     "rms_over_cont": 0.0011784263424991503,
+     "sat_run_s": 0.0
+    },
+    "L_wrist_flex": {
+     "peak_frac_stall": 0.07255462312806986,
+     "rms_over_cont": 0.033491767638560724,
+     "sat_run_s": 0.0
+    },
+    "L_wrist_dev": {
+     "peak_frac_stall": 0.07287076110420128,
+     "rms_over_cont": 0.033746312249068905,
+     "sat_run_s": 0.0
+    },
+    "R_hip_yaw": {
+     "peak_frac_stall": 0.22216148861512366,
+     "rms_over_cont": 0.24496074997492603,
+     "sat_run_s": 0.0
+    },
+    "R_hip_roll": {
+     "peak_frac_stall": 0.48892067206527257,
+     "rms_over_cont": 0.6943969130840009,
+     "sat_run_s": 0.0
+    },
+    "R_hip_pitch": {
+     "peak_frac_stall": 0.33593866732988975,
+     "rms_over_cont": 0.4536395539425406,
+     "sat_run_s": 0.0
+    },
+    "R_knee": {
+     "peak_frac_stall": 0.48770059629275664,
+     "rms_over_cont": 0.8105682893495046,
+     "sat_run_s": 0.0
+    },
+    "R_ankle_pitch": {
+     "peak_frac_stall": 0.7781214087872952,
+     "rms_over_cont": 0.8535218053456615,
+     "sat_run_s": 0.0
+    },
+    "R_ankle_roll": {
+     "peak_frac_stall": 0.695951152784589,
+     "rms_over_cont": 0.4760090388138279,
+     "sat_run_s": 0.0
+    },
+    "R_toe": {
+     "peak_frac_stall": 0.29095745681120455,
+     "rms_over_cont": 0.2280623768524709,
+     "sat_run_s": 0.0
+    },
+    "R_shoulder_pitch": {
+     "peak_frac_stall": 0.08093949049413013,
+     "rms_over_cont": 0.06448468327549672,
+     "sat_run_s": 0.0
+    },
+    "R_shoulder_roll": {
+     "peak_frac_stall": 0.06270453492239153,
+     "rms_over_cont": 0.072332222397179,
+     "sat_run_s": 0.0
+    },
+    "R_shoulder_yaw": {
+     "peak_frac_stall": 0.0008800252780470693,
+     "rms_over_cont": 0.0005721407474656219,
+     "sat_run_s": 0.0
+    },
+    "R_elbow": {
+     "peak_frac_stall": 0.13455768687372066,
+     "rms_over_cont": 0.06437722909614313,
+     "sat_run_s": 0.0
+    },
+    "R_forearm_roll": {
+     "peak_frac_stall": 0.0030134550894852967,
+     "rms_over_cont": 0.0011787071870226328,
+     "sat_run_s": 0.0
+    },
+    "R_wrist_flex": {
+     "peak_frac_stall": 0.0964238117348966,
+     "rms_over_cont": 0.0375518739757696,
+     "sat_run_s": 0.0
+    },
+    "R_wrist_dev": {
+     "peak_frac_stall": 0.07352077690571247,
+     "rms_over_cont": 0.03379093234586651,
+     "sat_run_s": 0.0
+    },
+    "neck_tilt": {
+     "peak_frac_stall": 0.01316508368866632,
+     "rms_over_cont": 0.01561417485404202,
+     "sat_run_s": 0.0
+    },
+    "head_yaw": {
+     "peak_frac_stall": 0.004930883302848262,
+     "rms_over_cont": 0.0019466849297556045,
+     "sat_run_s": 0.0
+    }
+   },
+   "worst_joint": "L_ankle_pitch",
+   "worst_peak_frac_stall": 0.8846430188867477,
+   "longest_sat_run_s": 0.0,
+   "continuous_saturation": false
+  }
+ },
+ "weight_shift": {
+  "lateral": {
+   "max_amp_m": 0.049999999999999996,
+   "frac_of_half_width": 1.0146515686513247,
+   "fell_at_next": true,
+   "load": {
+    "per_joint": {
+     "L_hip_yaw": {
+      "peak_frac_stall": 0.2550006946948691,
+      "rms_over_cont": 0.22884599791387492,
+      "sat_run_s": 0.0
+     },
+     "L_hip_roll": {
+      "peak_frac_stall": 0.7185299846230447,
+      "rms_over_cont": 1.4380347201247483,
+      "sat_run_s": 0.0
+     },
+     "L_hip_pitch": {
+      "peak_frac_stall": 0.23988884660967805,
+      "rms_over_cont": 0.4283045259590143,
+      "sat_run_s": 0.0
+     },
+     "L_knee": {
+      "peak_frac_stall": 0.324721629407296,
+      "rms_over_cont": 0.729280222086053,
+      "sat_run_s": 0.0
+     },
+     "L_ankle_pitch": {
+      "peak_frac_stall": 0.799936356582623,
+      "rms_over_cont": 1.0632194014534504,
+      "sat_run_s": 0.0
+     },
+     "L_ankle_roll": {
+      "peak_frac_stall": 0.7424877163300758,
+      "rms_over_cont": 0.8040221488593218,
+      "sat_run_s": 0.0
+     },
+     "L_toe": {
+      "peak_frac_stall": 0.30661843984302184,
+      "rms_over_cont": 0.29930411297404946,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_pitch": {
+      "peak_frac_stall": 0.04691873993673039,
+      "rms_over_cont": 0.05070753849465164,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_roll": {
+      "peak_frac_stall": 0.06093242162167699,
+      "rms_over_cont": 0.07694977095698069,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_yaw": {
+      "peak_frac_stall": 0.0007384613236009778,
+      "rms_over_cont": 0.0005017919946235824,
+      "sat_run_s": 0.0
+     },
+     "L_elbow": {
+      "peak_frac_stall": 0.06667133775161269,
+      "rms_over_cont": 0.051287485176199105,
+      "sat_run_s": 0.0
+     },
+     "L_forearm_roll": {
+      "peak_frac_stall": 0.002677286053776435,
+      "rms_over_cont": 0.0010408923912542372,
+      "sat_run_s": 0.0
+     },
+     "L_wrist_flex": {
+      "peak_frac_stall": 0.050943467915328465,
+      "rms_over_cont": 0.026817458427362894,
+      "sat_run_s": 0.0
+     },
+     "L_wrist_dev": {
+      "peak_frac_stall": 0.07779631329899109,
+      "rms_over_cont": 0.041061603766026536,
+      "sat_run_s": 0.0
+     },
+     "R_hip_yaw": {
+      "peak_frac_stall": 0.1709459041848037,
+      "rms_over_cont": 0.2598381533275322,
+      "sat_run_s": 0.0
+     },
+     "R_hip_roll": {
+      "peak_frac_stall": 0.6389630814245152,
+      "rms_over_cont": 1.3930803823820868,
+      "sat_run_s": 0.0
+     },
+     "R_hip_pitch": {
+      "peak_frac_stall": 0.2077623977956945,
+      "rms_over_cont": 0.42996134315425366,
+      "sat_run_s": 0.0
+     },
+     "R_knee": {
+      "peak_frac_stall": 0.44758243762984085,
+      "rms_over_cont": 0.7508228919232753,
+      "sat_run_s": 0.0
+     },
+     "R_ankle_pitch": {
+      "peak_frac_stall": 0.9419027296716693,
+      "rms_over_cont": 1.106958214371468,
+      "sat_run_s": 0.0
+     },
+     "R_ankle_roll": {
+      "peak_frac_stall": 0.7125761466087375,
+      "rms_over_cont": 0.6485752287216658,
+      "sat_run_s": 0.0
+     },
+     "R_toe": {
+      "peak_frac_stall": 0.49255939598251336,
+      "rms_over_cont": 0.3100138410838282,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_pitch": {
+      "peak_frac_stall": 0.07956357026756575,
+      "rms_over_cont": 0.05956129534583675,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_roll": {
+      "peak_frac_stall": 0.06140183003694925,
+      "rms_over_cont": 0.07692348611221644,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_yaw": {
+      "peak_frac_stall": 0.0007096739133476198,
+      "rms_over_cont": 0.0004997715021536583,
+      "sat_run_s": 0.0
+     },
+     "R_elbow": {
+      "peak_frac_stall": 0.11243812505393681,
+      "rms_over_cont": 0.06197500202792379,
+      "sat_run_s": 0.0
+     },
+     "R_forearm_roll": {
+      "peak_frac_stall": 0.0026605169307446245,
+      "rms_over_cont": 0.0010393197506948682,
+      "sat_run_s": 0.0
+     },
+     "R_wrist_flex": {
+      "peak_frac_stall": 0.07880866670904278,
+      "rms_over_cont": 0.03548293449273757,
+      "sat_run_s": 0.0
+     },
+     "R_wrist_dev": {
+      "peak_frac_stall": 0.0780719848249509,
+      "rms_over_cont": 0.041046795648011426,
+      "sat_run_s": 0.0
+     },
+     "neck_tilt": {
+      "peak_frac_stall": 0.015359945673186423,
+      "rms_over_cont": 0.014793389029036352,
+      "sat_run_s": 0.0
+     },
+     "head_yaw": {
+      "peak_frac_stall": 0.004308163313104419,
+      "rms_over_cont": 0.0017124213332878647,
+      "sat_run_s": 0.0
+     }
+    },
+    "worst_joint": "R_ankle_pitch",
+    "worst_peak_frac_stall": 0.9419027296716693,
+    "longest_sat_run_s": 0.0,
+    "continuous_saturation": false
+   }
+  },
+  "fore_aft": {
+   "max_amp_m": 0.02,
+   "frac_of_half_width": null,
+   "fell_at_next": true,
+   "load": {
+    "per_joint": {
+     "L_hip_yaw": {
+      "peak_frac_stall": 0.11294041294360795,
+      "rms_over_cont": 0.12140591242356648,
+      "sat_run_s": 0.0
+     },
+     "L_hip_roll": {
+      "peak_frac_stall": 0.2594717756749915,
+      "rms_over_cont": 0.2219422133664295,
+      "sat_run_s": 0.0
+     },
+     "L_hip_pitch": {
+      "peak_frac_stall": 0.10295939070257888,
+      "rms_over_cont": 0.14640344207325107,
+      "sat_run_s": 0.0
+     },
+     "L_knee": {
+      "peak_frac_stall": 0.26866122520236385,
+      "rms_over_cont": 0.3451029389411521,
+      "sat_run_s": 0.0
+     },
+     "L_ankle_pitch": {
+      "peak_frac_stall": 0.6982027487886312,
+      "rms_over_cont": 1.2067286097459917,
+      "sat_run_s": 0.0
+     },
+     "L_ankle_roll": {
+      "peak_frac_stall": 0.39144896553184105,
+      "rms_over_cont": 0.3219381826280253,
+      "sat_run_s": 0.0
+     },
+     "L_toe": {
+      "peak_frac_stall": 0.2406354795306133,
+      "rms_over_cont": 0.3025046155748301,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_pitch": {
+      "peak_frac_stall": 0.023098463100032947,
+      "rms_over_cont": 0.026703847619819185,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_roll": {
+      "peak_frac_stall": 0.050871965616209394,
+      "rms_over_cont": 0.04331111831148199,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_yaw": {
+      "peak_frac_stall": 0.0003370139814083222,
+      "rms_over_cont": 0.0001974932662231732,
+      "sat_run_s": 0.0
+     },
+     "L_elbow": {
+      "peak_frac_stall": 0.03331035936948536,
+      "rms_over_cont": 0.030337076791328896,
+      "sat_run_s": 0.0
+     },
+     "L_forearm_roll": {
+      "peak_frac_stall": 0.0011581157934449496,
+      "rms_over_cont": 0.00040431302125905187,
+      "sat_run_s": 0.0
+     },
+     "L_wrist_flex": {
+      "peak_frac_stall": 0.023870491351427332,
+      "rms_over_cont": 0.015299629428846936,
+      "sat_run_s": 0.0
+     },
+     "L_wrist_dev": {
+      "peak_frac_stall": 0.04789585376750163,
+      "rms_over_cont": 0.018698511856200983,
+      "sat_run_s": 0.0
+     },
+     "R_hip_yaw": {
+      "peak_frac_stall": 0.0984219294978045,
+      "rms_over_cont": 0.10742732251939642,
+      "sat_run_s": 0.0
+     },
+     "R_hip_roll": {
+      "peak_frac_stall": 0.18594655331927126,
+      "rms_over_cont": 0.21200121288330548,
+      "sat_run_s": 0.0
+     },
+     "R_hip_pitch": {
+      "peak_frac_stall": 0.08221670202058716,
+      "rms_over_cont": 0.14464092172568943,
+      "sat_run_s": 0.0
+     },
+     "R_knee": {
+      "peak_frac_stall": 0.2401443657327033,
+      "rms_over_cont": 0.34868792930675546,
+      "sat_run_s": 0.0
+     },
+     "R_ankle_pitch": {
+      "peak_frac_stall": 0.6954616960891719,
+      "rms_over_cont": 1.2089955673971968,
+      "sat_run_s": 0.0
+     },
+     "R_ankle_roll": {
+      "peak_frac_stall": 0.4061541196080812,
+      "rms_over_cont": 0.29808640626077665,
+      "sat_run_s": 0.0
+     },
+     "R_toe": {
+      "peak_frac_stall": 0.2523837747412214,
+      "rms_over_cont": 0.29212365383693806,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_pitch": {
+      "peak_frac_stall": 0.01994092717301485,
+      "rms_over_cont": 0.025440693882811085,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_roll": {
+      "peak_frac_stall": 0.050904827095108664,
+      "rms_over_cont": 0.04333120127849694,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_yaw": {
+      "peak_frac_stall": 0.000338112229909193,
+      "rms_over_cont": 0.00019752241931764506,
+      "sat_run_s": 0.0
+     },
+     "R_elbow": {
+      "peak_frac_stall": 0.028600884754548844,
+      "rms_over_cont": 0.028971408706115895,
+      "sat_run_s": 0.0
+     },
+     "R_forearm_roll": {
+      "peak_frac_stall": 0.0011558743515247439,
+      "rms_over_cont": 0.0004056503560604059,
+      "sat_run_s": 0.0
+     },
+     "R_wrist_flex": {
+      "peak_frac_stall": 0.02176780712807412,
+      "rms_over_cont": 0.014338023744183755,
+      "sat_run_s": 0.0
+     },
+     "R_wrist_dev": {
+      "peak_frac_stall": 0.04794373616269112,
+      "rms_over_cont": 0.018715681702899185,
+      "sat_run_s": 0.0
+     },
+     "neck_tilt": {
+      "peak_frac_stall": 0.008009144620359442,
+      "rms_over_cont": 0.005929146222369895,
+      "sat_run_s": 0.0
+     },
+     "head_yaw": {
+      "peak_frac_stall": 0.0019261051899077271,
+      "rms_over_cont": 0.0006696368136254951,
+      "sat_run_s": 0.0
+     }
+    },
+    "worst_joint": "L_ankle_pitch",
+    "worst_peak_frac_stall": 0.6982027487886312,
+    "longest_sat_run_s": 0.0,
+    "continuous_saturation": false
+   }
+  }
+ },
+ "slow_walk": {
+  "fell": true,
+  "completed_steps": 2,
+  "planned_steps": 10,
+  "com_distance_m": 0.19105962350422695,
+  "mean_speed_m_s": 0.012023275280886543,
+  "duration_s": 3.14999999999973,
+  "peak_knee_vel_deg_s": 167.03248776518615,
+  "step_length_m": 0.03,
+  "cadence_steps_min": 66.66666666666667,
+  "planned_speed_m_s": 0.03333333333333333,
+  "load": {
+   "per_joint": {
+    "L_hip_yaw": {
+     "peak_frac_stall": 0.3656546815822959,
+     "rms_over_cont": 0.5111107167446644,
+     "sat_run_s": 0.0
+    },
+    "L_hip_roll": {
+     "peak_frac_stall": 0.6521380284372896,
+     "rms_over_cont": 1.3018099888856716,
+     "sat_run_s": 0.0
+    },
+    "L_hip_pitch": {
+     "peak_frac_stall": 0.7719955695207966,
+     "rms_over_cont": 1.4207569113902945,
+     "sat_run_s": 0.0
+    },
+    "L_knee": {
+     "peak_frac_stall": 0.8452702974481329,
+     "rms_over_cont": 1.9675174061374856,
+     "sat_run_s": 0.001
+    },
+    "L_ankle_pitch": {
+     "peak_frac_stall": 0.9962587776132056,
+     "rms_over_cont": 1.1999938784680422,
+     "sat_run_s": 0.1380000000000001
+    },
+    "L_ankle_roll": {
+     "peak_frac_stall": 0.5347798615039051,
+     "rms_over_cont": 0.5928936233535793,
+     "sat_run_s": 0.0
+    },
+    "L_toe": {
+     "peak_frac_stall": 0.4854716261029005,
+     "rms_over_cont": 0.3794101031421623,
+     "sat_run_s": 0.0
+    },
+    "L_shoulder_pitch": {
+     "peak_frac_stall": 0.09544690601241423,
+     "rms_over_cont": 0.16279518080445624,
+     "sat_run_s": 0.0
+    },
+    "L_shoulder_roll": {
+     "peak_frac_stall": 0.09054383623497453,
+     "rms_over_cont": 0.12103466629369379,
+     "sat_run_s": 0.0
+    },
+    "L_shoulder_yaw": {
+     "peak_frac_stall": 0.001039093769710672,
+     "rms_over_cont": 0.0014354365323684323,
+     "sat_run_s": 0.0
+    },
+    "L_elbow": {
+     "peak_frac_stall": 0.1672754633920189,
+     "rms_over_cont": 0.1786959442936494,
+     "sat_run_s": 0.0
+    },
+    "L_forearm_roll": {
+     "peak_frac_stall": 0.003495133626564921,
+     "rms_over_cont": 0.0029327860512645193,
+     "sat_run_s": 0.0
+    },
+    "L_wrist_flex": {
+     "peak_frac_stall": 0.11966437492539587,
+     "rms_over_cont": 0.1142366487974657,
+     "sat_run_s": 0.0
+    },
+    "L_wrist_dev": {
+     "peak_frac_stall": 0.0978553703013819,
+     "rms_over_cont": 0.08163862748088029,
+     "sat_run_s": 0.0
+    },
+    "R_hip_yaw": {
+     "peak_frac_stall": 0.4048553991204827,
+     "rms_over_cont": 0.5290517145009929,
+     "sat_run_s": 0.0
+    },
+    "R_hip_roll": {
+     "peak_frac_stall": 0.6985126865789933,
+     "rms_over_cont": 1.927986932177271,
+     "sat_run_s": 0.0
+    },
+    "R_hip_pitch": {
+     "peak_frac_stall": 0.65487982177765,
+     "rms_over_cont": 1.2800269218175344,
+     "sat_run_s": 0.0
+    },
+    "R_knee": {
+     "peak_frac_stall": 0.7196479501435764,
+     "rms_over_cont": 1.6933588067466685,
+     "sat_run_s": 0.001
+    },
+    "R_ankle_pitch": {
+     "peak_frac_stall": 0.6632126820437342,
+     "rms_over_cont": 0.9006285820425737,
+     "sat_run_s": 0.0
+    },
+    "R_ankle_roll": {
+     "peak_frac_stall": 0.6582302697041498,
+     "rms_over_cont": 0.9199724922311984,
+     "sat_run_s": 0.0
+    },
+    "R_toe": {
+     "peak_frac_stall": 0.3190573074041148,
+     "rms_over_cont": 0.26547758305857,
+     "sat_run_s": 0.0
+    },
+    "R_shoulder_pitch": {
+     "peak_frac_stall": 0.1333142799255768,
+     "rms_over_cont": 0.15560515036666558,
+     "sat_run_s": 0.0
+    },
+    "R_shoulder_roll": {
+     "peak_frac_stall": 0.08597187727097176,
+     "rms_over_cont": 0.121475892563855,
+     "sat_run_s": 0.0
+    },
+    "R_shoulder_yaw": {
+     "peak_frac_stall": 0.001070468011541941,
+     "rms_over_cont": 0.001393151318439597,
+     "sat_run_s": 0.0
+    },
+    "R_elbow": {
+     "peak_frac_stall": 0.15698050771982294,
+     "rms_over_cont": 0.17491989241470043,
+     "sat_run_s": 0.0
+    },
+    "R_forearm_roll": {
+     "peak_frac_stall": 0.0035806390697524938,
+     "rms_over_cont": 0.002904670173473398,
+     "sat_run_s": 0.0
+    },
+    "R_wrist_flex": {
+     "peak_frac_stall": 0.15960128692750908,
+     "rms_over_cont": 0.11179184401807608,
+     "sat_run_s": 0.0
+    },
+    "R_wrist_dev": {
+     "peak_frac_stall": 0.09793725379283341,
+     "rms_over_cont": 0.08147929502711397,
+     "sat_run_s": 0.0
+    },
+    "neck_tilt": {
+     "peak_frac_stall": 0.024755995304372194,
+     "rms_over_cont": 0.023407081168102046,
+     "sat_run_s": 0.0
+    },
+    "head_yaw": {
+     "peak_frac_stall": 0.00578781317889334,
+     "rms_over_cont": 0.004721233580943039,
+     "sat_run_s": 0.0
+    }
+   },
+   "worst_joint": "L_ankle_pitch",
+   "worst_peak_frac_stall": 0.9962587776132056,
+   "longest_sat_run_s": 0.1380000000000001,
+   "continuous_saturation": false
+  },
+  "froude_leg_m": 0.20372647897743976,
+  "froude_planned": 0.023578735025536326
+ },
+ "turn_in_place_90": {
+  "fell": true,
+  "completed_steps": 7,
+  "planned_steps": 8,
+  "com_distance_m": 0.21202190371076382,
+  "mean_speed_m_s": -0.006455548604047007,
+  "duration_s": 7.1200000000008155,
+  "achieved_yaw_deg": 62.50332312048196,
+  "planned_yaw_deg": 90.0,
+  "planned_duration_s": 7.199999999999999,
+  "load": {
+   "per_joint": {
+    "L_hip_yaw": {
+     "peak_frac_stall": 0.42278672719542015,
+     "rms_over_cont": 0.5370020920355676,
+     "sat_run_s": 0.0
+    },
+    "L_hip_roll": {
+     "peak_frac_stall": 0.841574334730034,
+     "rms_over_cont": 1.5574358414369642,
+     "sat_run_s": 0.0
+    },
+    "L_hip_pitch": {
+     "peak_frac_stall": 0.8179337936431357,
+     "rms_over_cont": 1.1984305196412848,
+     "sat_run_s": 0.0
+    },
+    "L_knee": {
+     "peak_frac_stall": 1.0,
+     "rms_over_cont": 1.9925839669089356,
+     "sat_run_s": 0.010000000000000002
+    },
+    "L_ankle_pitch": {
+     "peak_frac_stall": 0.9959624796363471,
+     "rms_over_cont": 1.276628067010924,
+     "sat_run_s": 0.1310000000000001
+    },
+    "L_ankle_roll": {
+     "peak_frac_stall": 0.9711294492419685,
+     "rms_over_cont": 0.6547012467373354,
+     "sat_run_s": 0.002
+    },
+    "L_toe": {
+     "peak_frac_stall": 0.4990200255847054,
+     "rms_over_cont": 0.37344778462245254,
+     "sat_run_s": 0.0
+    },
+    "L_shoulder_pitch": {
+     "peak_frac_stall": 0.15930227088131738,
+     "rms_over_cont": 0.17296175695494123,
+     "sat_run_s": 0.0
+    },
+    "L_shoulder_roll": {
+     "peak_frac_stall": 0.1452115942728871,
+     "rms_over_cont": 0.12846825564550035,
+     "sat_run_s": 0.0
+    },
+    "L_shoulder_yaw": {
+     "peak_frac_stall": 0.0014316688664300792,
+     "rms_over_cont": 0.0013367488627233507,
+     "sat_run_s": 0.0
+    },
+    "L_elbow": {
+     "peak_frac_stall": 0.1894854165730879,
+     "rms_over_cont": 0.18594817633316116,
+     "sat_run_s": 0.0
+    },
+    "L_forearm_roll": {
+     "peak_frac_stall": 0.00519015736969698,
+     "rms_over_cont": 0.0027275286396219677,
+     "sat_run_s": 0.0
+    },
+    "L_wrist_flex": {
+     "peak_frac_stall": 0.1728185498581158,
+     "rms_over_cont": 0.12071019733350198,
+     "sat_run_s": 0.0
+    },
+    "L_wrist_dev": {
+     "peak_frac_stall": 0.19665571809491458,
+     "rms_over_cont": 0.0950105743860625,
+     "sat_run_s": 0.0
+    },
+    "R_hip_yaw": {
+     "peak_frac_stall": 0.43230687224539655,
+     "rms_over_cont": 0.6163480488125991,
+     "sat_run_s": 0.0
+    },
+    "R_hip_roll": {
+     "peak_frac_stall": 0.6793187522112426,
+     "rms_over_cont": 1.8374564672784306,
+     "sat_run_s": 0.0
+    },
+    "R_hip_pitch": {
+     "peak_frac_stall": 0.8092865954299979,
+     "rms_over_cont": 1.1899754420369593,
+     "sat_run_s": 0.0
+    },
+    "R_knee": {
+     "peak_frac_stall": 0.8827232697412144,
+     "rms_over_cont": 1.8361981571467978,
+     "sat_run_s": 0.001
+    },
+    "R_ankle_pitch": {
+     "peak_frac_stall": 0.7272159546719443,
+     "rms_over_cont": 0.8620499828425012,
+     "sat_run_s": 0.0
+    },
+    "R_ankle_roll": {
+     "peak_frac_stall": 0.8439023225451465,
+     "rms_over_cont": 0.7643086040140129,
+     "sat_run_s": 0.0
+    },
+    "R_toe": {
+     "peak_frac_stall": 0.4073173295773897,
+     "rms_over_cont": 0.3140974292677449,
+     "sat_run_s": 0.0
+    },
+    "R_shoulder_pitch": {
+     "peak_frac_stall": 0.11908076456852407,
+     "rms_over_cont": 0.13000609863612853,
+     "sat_run_s": 0.0
+    },
+    "R_shoulder_roll": {
+     "peak_frac_stall": 0.15108432899698318,
+     "rms_over_cont": 0.1272007414432939,
+     "sat_run_s": 0.0
+    },
+    "R_shoulder_yaw": {
+     "peak_frac_stall": 0.0014329270702601107,
+     "rms_over_cont": 0.0013434277303340583,
+     "sat_run_s": 0.0
+    },
+    "R_elbow": {
+     "peak_frac_stall": 0.1623816388623524,
+     "rms_over_cont": 0.15138745366350204,
+     "sat_run_s": 0.0
+    },
+    "R_forearm_roll": {
+     "peak_frac_stall": 0.0048315638326216805,
+     "rms_over_cont": 0.0027300932339286194,
+     "sat_run_s": 0.0
+    },
+    "R_wrist_flex": {
+     "peak_frac_stall": 0.1459797549662603,
+     "rms_over_cont": 0.0970954686216294,
+     "sat_run_s": 0.0
+    },
+    "R_wrist_dev": {
+     "peak_frac_stall": 0.20367947351937316,
+     "rms_over_cont": 0.09459655225011365,
+     "sat_run_s": 0.0
+    },
+    "neck_tilt": {
+     "peak_frac_stall": 0.03459652730214059,
+     "rms_over_cont": 0.02372475970583294,
+     "sat_run_s": 0.0
+    },
+    "head_yaw": {
+     "peak_frac_stall": 0.007805720794070885,
+     "rms_over_cont": 0.004492456699393656,
+     "sat_run_s": 0.0
+    }
+   },
+   "worst_joint": "L_knee",
+   "worst_peak_frac_stall": 1.0,
+   "longest_sat_run_s": 0.1310000000000001,
+   "continuous_saturation": false
+  }
+ },
+ "forward_reach": {
+  "reach_m": 0.025924517057504537,
+  "hip_flex_deg": 25.0,
+  "load": {
+   "per_joint": {
+    "L_hip_yaw": {
+     "peak_frac_stall": 6.52069315878507e-10,
+     "rms_over_cont": 6.676878235786683e-10,
+     "sat_run_s": 0.0
+    },
+    "L_hip_roll": {
+     "peak_frac_stall": 2.1268705784179872e-10,
+     "rms_over_cont": 2.210936679076242e-10,
+     "sat_run_s": 0.0
+    },
+    "L_hip_pitch": {
+     "peak_frac_stall": 0.6431621948589804,
+     "rms_over_cont": 1.934753217426621,
+     "sat_run_s": 0.0
+    },
+    "L_knee": {
+     "peak_frac_stall": 0.32659982719705827,
+     "rms_over_cont": 0.9548358209947556,
+     "sat_run_s": 0.0
+    },
+    "L_ankle_pitch": {
+     "peak_frac_stall": 0.7318888214063017,
+     "rms_over_cont": 1.5269941258382829,
+     "sat_run_s": 0.0
+    },
+    "L_ankle_roll": {
+     "peak_frac_stall": 5.802761045593832e-10,
+     "rms_over_cont": 3.2665708388732847e-10,
+     "sat_run_s": 0.0
+    },
+    "L_toe": {
+     "peak_frac_stall": 0.3363302833226235,
+     "rms_over_cont": 0.47712656259306047,
+     "sat_run_s": 0.0
+    },
+    "L_shoulder_pitch": {
+     "peak_frac_stall": 0.6963810922786864,
+     "rms_over_cont": 1.7547447774635556,
+     "sat_run_s": 0.0
+    },
+    "L_shoulder_roll": {
+     "peak_frac_stall": 1.8027857002151886e-10,
+     "rms_over_cont": 1.6342524866136465e-10,
+     "sat_run_s": 0.0
+    },
+    "L_shoulder_yaw": {
+     "peak_frac_stall": 5.642182673960794e-13,
+     "rms_over_cont": 6.035022439694519e-13,
+     "sat_run_s": 0.0
+    },
+    "L_elbow": {
+     "peak_frac_stall": 0.3494319683558473,
+     "rms_over_cont": 0.992245645181398,
+     "sat_run_s": 0.0
+    },
+    "L_forearm_roll": {
+     "peak_frac_stall": 2.9521992504637137e-12,
+     "rms_over_cont": 1.66623499926052e-12,
+     "sat_run_s": 0.0
+    },
+    "L_wrist_flex": {
+     "peak_frac_stall": 0.26921142383782737,
+     "rms_over_cont": 0.4465987880799525,
+     "sat_run_s": 0.0
+    },
+    "L_wrist_dev": {
+     "peak_frac_stall": 1.891502086643587e-10,
+     "rms_over_cont": 1.0174424528202802e-10,
+     "sat_run_s": 0.0
+    },
+    "R_hip_yaw": {
+     "peak_frac_stall": 6.519015453339795e-10,
+     "rms_over_cont": 6.674546289893962e-10,
+     "sat_run_s": 0.0
+    },
+    "R_hip_roll": {
+     "peak_frac_stall": 2.1206313664883426e-10,
+     "rms_over_cont": 2.2099282108840761e-10,
+     "sat_run_s": 0.0
+    },
+    "R_hip_pitch": {
+     "peak_frac_stall": 0.6431621948566764,
+     "rms_over_cont": 1.9347532172889885,
+     "sat_run_s": 0.0
+    },
+    "R_knee": {
+     "peak_frac_stall": 0.3265998271957639,
+     "rms_over_cont": 0.9548358209409935,
+     "sat_run_s": 0.0
+    },
+    "R_ankle_pitch": {
+     "peak_frac_stall": 0.7318888214043158,
+     "rms_over_cont": 1.5269941257889683,
+     "sat_run_s": 0.0
+    },
+    "R_ankle_roll": {
+     "peak_frac_stall": 5.80595142036002e-10,
+     "rms_over_cont": 3.266999583269781e-10,
+     "sat_run_s": 0.0
+    },
+    "R_toe": {
+     "peak_frac_stall": 0.33633028332393766,
+     "rms_over_cont": 0.47712656259380437,
+     "sat_run_s": 0.0
+    },
+    "R_shoulder_pitch": {
+     "peak_frac_stall": 0.6963810922786839,
+     "rms_over_cont": 1.754744777462663,
+     "sat_run_s": 0.0
+    },
+    "R_shoulder_roll": {
+     "peak_frac_stall": 1.8027856381578873e-10,
+     "rms_over_cont": 1.6342524858661963e-10,
+     "sat_run_s": 0.0
+    },
+    "R_shoulder_yaw": {
+     "peak_frac_stall": 5.642077895119357e-13,
+     "rms_over_cont": 6.035028599445089e-13,
+     "sat_run_s": 0.0
+    },
+    "R_elbow": {
+     "peak_frac_stall": 0.3494319683558386,
+     "rms_over_cont": 0.9922456451773259,
+     "sat_run_s": 0.0
+    },
+    "R_forearm_roll": {
+     "peak_frac_stall": 2.9522402439697444e-12,
+     "rms_over_cont": 1.6662354209865245e-12,
+     "sat_run_s": 0.0
+    },
+    "R_wrist_flex": {
+     "peak_frac_stall": 0.2692114238378236,
+     "rms_over_cont": 0.4465987880792275,
+     "sat_run_s": 0.0
+    },
+    "R_wrist_dev": {
+     "peak_frac_stall": 1.8915021169659261e-10,
+     "rms_over_cont": 1.0174424570112179e-10,
+     "sat_run_s": 0.0
+    },
+    "neck_tilt": {
+     "peak_frac_stall": 0.02469466537158969,
+     "rms_over_cont": 0.05470609814784286,
+     "sat_run_s": 0.0
+    },
+    "head_yaw": {
+     "peak_frac_stall": 3.6115903021770466e-12,
+     "rms_over_cont": 2.017718215666747e-12,
+     "sat_run_s": 0.0
+    }
+   },
+   "worst_joint": "L_ankle_pitch",
+   "worst_peak_frac_stall": 0.7318888214063017,
+   "longest_sat_run_s": 0.0,
+   "continuous_saturation": false
+  }
+ },
+ "arm_swing": {
+  "16deg": {
+   "p2p_deg": 16.12578697973449,
+   "peak_vel_deg_s": 46.146267020967485,
+   "commanded_p2p_deg": 16.0,
+   "fell": false,
+   "max_tilt_deg": 1.4294064298792362,
+   "load": {
+    "per_joint": {
+     "L_hip_yaw": {
+      "peak_frac_stall": 0.10644970239146946,
+      "rms_over_cont": 0.18721061229296598,
+      "sat_run_s": 0.0
+     },
+     "L_hip_roll": {
+      "peak_frac_stall": 0.3230380134004946,
+      "rms_over_cont": 0.5589745507592114,
+      "sat_run_s": 0.0
+     },
+     "L_hip_pitch": {
+      "peak_frac_stall": 0.1436238571411096,
+      "rms_over_cont": 0.23470234243159216,
+      "sat_run_s": 0.0
+     },
+     "L_knee": {
+      "peak_frac_stall": 0.2396004059157547,
+      "rms_over_cont": 0.46202380787988284,
+      "sat_run_s": 0.0
+     },
+     "L_ankle_pitch": {
+      "peak_frac_stall": 0.5886027206211037,
+      "rms_over_cont": 0.8326564611267552,
+      "sat_run_s": 0.0
+     },
+     "L_ankle_roll": {
+      "peak_frac_stall": 0.41333642637469575,
+      "rms_over_cont": 0.5456166114130655,
+      "sat_run_s": 0.0
+     },
+     "L_toe": {
+      "peak_frac_stall": 0.37145211172656784,
+      "rms_over_cont": 0.26926034552648653,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_pitch": {
+      "peak_frac_stall": 0.3610744861018588,
+      "rms_over_cont": 0.8497138461395585,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_roll": {
+      "peak_frac_stall": 0.044867636495300435,
+      "rms_over_cont": 0.07406698809561427,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_yaw": {
+      "peak_frac_stall": 0.0003798522653575874,
+      "rms_over_cont": 0.0003717308427541962,
+      "sat_run_s": 0.0
+     },
+     "L_elbow": {
+      "peak_frac_stall": 0.20758585198568955,
+      "rms_over_cont": 0.10843253295148424,
+      "sat_run_s": 0.0
+     },
+     "L_forearm_roll": {
+      "peak_frac_stall": 0.0012989722238639556,
+      "rms_over_cont": 0.0007623032245097598,
+      "sat_run_s": 0.0
+     },
+     "L_wrist_flex": {
+      "peak_frac_stall": 0.1479751131232636,
+      "rms_over_cont": 0.03723588341399478,
+      "sat_run_s": 0.0
+     },
+     "L_wrist_dev": {
+      "peak_frac_stall": 0.04317393886185831,
+      "rms_over_cont": 0.034583829578559405,
+      "sat_run_s": 0.0
+     },
+     "R_hip_yaw": {
+      "peak_frac_stall": 0.14813678072584324,
+      "rms_over_cont": 0.19674245114051164,
+      "sat_run_s": 0.0
+     },
+     "R_hip_roll": {
+      "peak_frac_stall": 0.32852538622297345,
+      "rms_over_cont": 0.5586496063238569,
+      "sat_run_s": 0.0
+     },
+     "R_hip_pitch": {
+      "peak_frac_stall": 0.15048933286530194,
+      "rms_over_cont": 0.24051740959860807,
+      "sat_run_s": 0.0
+     },
+     "R_knee": {
+      "peak_frac_stall": 0.234040884854774,
+      "rms_over_cont": 0.4675030799173888,
+      "sat_run_s": 0.0
+     },
+     "R_ankle_pitch": {
+      "peak_frac_stall": 0.5509570789266911,
+      "rms_over_cont": 0.8335089834740229,
+      "sat_run_s": 0.0
+     },
+     "R_ankle_roll": {
+      "peak_frac_stall": 0.510636669732338,
+      "rms_over_cont": 0.5553297624841361,
+      "sat_run_s": 0.0
+     },
+     "R_toe": {
+      "peak_frac_stall": 0.23329730387823142,
+      "rms_over_cont": 0.21055052223565232,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_pitch": {
+      "peak_frac_stall": 0.34774086699407886,
+      "rms_over_cont": 0.8491952107727244,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_roll": {
+      "peak_frac_stall": 0.046329900244949256,
+      "rms_over_cont": 0.07504396918304415,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_yaw": {
+      "peak_frac_stall": 0.0003754913853409568,
+      "rms_over_cont": 0.0003739580791921672,
+      "sat_run_s": 0.0
+     },
+     "R_elbow": {
+      "peak_frac_stall": 0.06739233236667383,
+      "rms_over_cont": 0.0940139003721552,
+      "sat_run_s": 0.0
+     },
+     "R_forearm_roll": {
+      "peak_frac_stall": 0.0012890770909301007,
+      "rms_over_cont": 0.0007647014270404306,
+      "sat_run_s": 0.0
+     },
+     "R_wrist_flex": {
+      "peak_frac_stall": 0.12941275182050366,
+      "rms_over_cont": 0.03575308449118431,
+      "sat_run_s": 0.0
+     },
+     "R_wrist_dev": {
+      "peak_frac_stall": 0.04587948940599877,
+      "rms_over_cont": 0.03571791096693167,
+      "sat_run_s": 0.0
+     },
+     "neck_tilt": {
+      "peak_frac_stall": 0.005835954732735841,
+      "rms_over_cont": 0.0070130162868530565,
+      "sat_run_s": 0.0
+     },
+     "head_yaw": {
+      "peak_frac_stall": 0.0021359859807725517,
+      "rms_over_cont": 0.001253024960793269,
+      "sat_run_s": 0.0
+     }
+    },
+    "worst_joint": "L_ankle_pitch",
+    "worst_peak_frac_stall": 0.5886027206211037,
+    "longest_sat_run_s": 0.0,
+    "continuous_saturation": false
+   }
+  },
+  "23deg": {
+   "p2p_deg": 23.246118762558083,
+   "peak_vel_deg_s": 68.17239114571396,
+   "commanded_p2p_deg": 23.0,
+   "fell": false,
+   "max_tilt_deg": 1.4305328603652223,
+   "load": {
+    "per_joint": {
+     "L_hip_yaw": {
+      "peak_frac_stall": 0.16231260217292565,
+      "rms_over_cont": 0.20800482164933243,
+      "sat_run_s": 0.0
+     },
+     "L_hip_roll": {
+      "peak_frac_stall": 0.3307850719985344,
+      "rms_over_cont": 0.5585983218083216,
+      "sat_run_s": 0.0
+     },
+     "L_hip_pitch": {
+      "peak_frac_stall": 0.1496783988369808,
+      "rms_over_cont": 0.3092440289524305,
+      "sat_run_s": 0.0
+     },
+     "L_knee": {
+      "peak_frac_stall": 0.23293747276630164,
+      "rms_over_cont": 0.4198787853219063,
+      "sat_run_s": 0.0
+     },
+     "L_ankle_pitch": {
+      "peak_frac_stall": 0.5579629085248836,
+      "rms_over_cont": 0.8422755000854149,
+      "sat_run_s": 0.0
+     },
+     "L_ankle_roll": {
+      "peak_frac_stall": 0.590019973391595,
+      "rms_over_cont": 0.5791750482867287,
+      "sat_run_s": 0.0
+     },
+     "L_toe": {
+      "peak_frac_stall": 0.2593209897999784,
+      "rms_over_cont": 0.2216478165850775,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_pitch": {
+      "peak_frac_stall": 0.5136987182663925,
+      "rms_over_cont": 1.221050979111054,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_roll": {
+      "peak_frac_stall": 0.055540148981035556,
+      "rms_over_cont": 0.08586409229460479,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_yaw": {
+      "peak_frac_stall": 0.00087087663617243,
+      "rms_over_cont": 0.0007073341029960107,
+      "sat_run_s": 0.0
+     },
+     "L_elbow": {
+      "peak_frac_stall": 0.2907476045886581,
+      "rms_over_cont": 0.16089926061580573,
+      "sat_run_s": 0.0
+     },
+     "L_forearm_roll": {
+      "peak_frac_stall": 0.0030297466781287656,
+      "rms_over_cont": 0.0014456770489547656,
+      "sat_run_s": 0.0
+     },
+     "L_wrist_flex": {
+      "peak_frac_stall": 0.20762886657697002,
+      "rms_over_cont": 0.053418924886228444,
+      "sat_run_s": 0.0
+     },
+     "L_wrist_dev": {
+      "peak_frac_stall": 0.05879397351425158,
+      "rms_over_cont": 0.04247179022475129,
+      "sat_run_s": 0.0
+     },
+     "R_hip_yaw": {
+      "peak_frac_stall": 0.13856478654150362,
+      "rms_over_cont": 0.24728407964967503,
+      "sat_run_s": 0.0
+     },
+     "R_hip_roll": {
+      "peak_frac_stall": 0.40452792368312473,
+      "rms_over_cont": 0.5832570721827075,
+      "sat_run_s": 0.0
+     },
+     "R_hip_pitch": {
+      "peak_frac_stall": 0.13294900216854152,
+      "rms_over_cont": 0.27241724398092115,
+      "sat_run_s": 0.0
+     },
+     "R_knee": {
+      "peak_frac_stall": 0.25660036399842745,
+      "rms_over_cont": 0.5292120380370113,
+      "sat_run_s": 0.0
+     },
+     "R_ankle_pitch": {
+      "peak_frac_stall": 0.5110769028078181,
+      "rms_over_cont": 0.8285324272903958,
+      "sat_run_s": 0.0
+     },
+     "R_ankle_roll": {
+      "peak_frac_stall": 0.5841300636552824,
+      "rms_over_cont": 0.5985939777245658,
+      "sat_run_s": 0.0
+     },
+     "R_toe": {
+      "peak_frac_stall": 0.26693425298177365,
+      "rms_over_cont": 0.2007860124981669,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_pitch": {
+      "peak_frac_stall": 0.5079523562586389,
+      "rms_over_cont": 1.2212286106509966,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_roll": {
+      "peak_frac_stall": 0.0687764218776873,
+      "rms_over_cont": 0.0882872372484646,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_yaw": {
+      "peak_frac_stall": 0.0008677046834611103,
+      "rms_over_cont": 0.0007011874016695141,
+      "sat_run_s": 0.0
+     },
+     "R_elbow": {
+      "peak_frac_stall": 0.09353762239419969,
+      "rms_over_cont": 0.14279757377380337,
+      "sat_run_s": 0.0
+     },
+     "R_forearm_roll": {
+      "peak_frac_stall": 0.0029816796589263463,
+      "rms_over_cont": 0.00143463980119464,
+      "sat_run_s": 0.0
+     },
+     "R_wrist_flex": {
+      "peak_frac_stall": 0.1949412805106272,
+      "rms_over_cont": 0.05277008827787953,
+      "sat_run_s": 0.0
+     },
+     "R_wrist_dev": {
+      "peak_frac_stall": 0.07244565909383005,
+      "rms_over_cont": 0.045069763078478334,
+      "sat_run_s": 0.0
+     },
+     "neck_tilt": {
+      "peak_frac_stall": 0.01018894711218731,
+      "rms_over_cont": 0.007787247411289452,
+      "sat_run_s": 0.0
+     },
+     "head_yaw": {
+      "peak_frac_stall": 0.005004729987499368,
+      "rms_over_cont": 0.0023658900845362867,
+      "sat_run_s": 0.0
+     }
+    },
+    "worst_joint": "L_ankle_roll",
+    "worst_peak_frac_stall": 0.590019973391595,
+    "longest_sat_run_s": 0.0,
+    "continuous_saturation": false
+   }
+  },
+  "36deg": {
+   "p2p_deg": 36.337527040360115,
+   "peak_vel_deg_s": 105.26036915873988,
+   "commanded_p2p_deg": 36.0,
+   "fell": false,
+   "max_tilt_deg": 2.179545120895879,
+   "load": {
+    "per_joint": {
+     "L_hip_yaw": {
+      "peak_frac_stall": 0.193240843856621,
+      "rms_over_cont": 0.3433011569230906,
+      "sat_run_s": 0.0
+     },
+     "L_hip_roll": {
+      "peak_frac_stall": 0.4266024474036929,
+      "rms_over_cont": 0.5930604040358831,
+      "sat_run_s": 0.0
+     },
+     "L_hip_pitch": {
+      "peak_frac_stall": 0.22787492776637144,
+      "rms_over_cont": 0.4350393176153203,
+      "sat_run_s": 0.0
+     },
+     "L_knee": {
+      "peak_frac_stall": 0.24958968726787983,
+      "rms_over_cont": 0.4738060971473722,
+      "sat_run_s": 0.0
+     },
+     "L_ankle_pitch": {
+      "peak_frac_stall": 0.6524622589305084,
+      "rms_over_cont": 0.8957001662429253,
+      "sat_run_s": 0.0
+     },
+     "L_ankle_roll": {
+      "peak_frac_stall": 0.6495016804911036,
+      "rms_over_cont": 0.5886864816142099,
+      "sat_run_s": 0.0
+     },
+     "L_toe": {
+      "peak_frac_stall": 0.23776600960444752,
+      "rms_over_cont": 0.22218816078681705,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_pitch": {
+      "peak_frac_stall": 0.7543672021001337,
+      "rms_over_cont": 1.9109378184194143,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_roll": {
+      "peak_frac_stall": 0.05725866635951477,
+      "rms_over_cont": 0.08651159350175508,
+      "sat_run_s": 0.0
+     },
+     "L_shoulder_yaw": {
+      "peak_frac_stall": 0.0008716990721050132,
+      "rms_over_cont": 0.0006593963120830083,
+      "sat_run_s": 0.0
+     },
+     "L_elbow": {
+      "peak_frac_stall": 0.42527541362428545,
+      "rms_over_cont": 0.25282956318133937,
+      "sat_run_s": 0.0
+     },
+     "L_forearm_roll": {
+      "peak_frac_stall": 0.0029644719911062585,
+      "rms_over_cont": 0.0013410537400579082,
+      "sat_run_s": 0.0
+     },
+     "L_wrist_flex": {
+      "peak_frac_stall": 0.30790944583798796,
+      "rms_over_cont": 0.07285298875380157,
+      "sat_run_s": 0.0
+     },
+     "L_wrist_dev": {
+      "peak_frac_stall": 0.06698445640618719,
+      "rms_over_cont": 0.04229899417089549,
+      "sat_run_s": 0.0
+     },
+     "R_hip_yaw": {
+      "peak_frac_stall": 0.19493813999546175,
+      "rms_over_cont": 0.311211386238374,
+      "sat_run_s": 0.0
+     },
+     "R_hip_roll": {
+      "peak_frac_stall": 0.5618117913572056,
+      "rms_over_cont": 0.6289348841385317,
+      "sat_run_s": 0.0
+     },
+     "R_hip_pitch": {
+      "peak_frac_stall": 0.2558114553796324,
+      "rms_over_cont": 0.411773936128727,
+      "sat_run_s": 0.0
+     },
+     "R_knee": {
+      "peak_frac_stall": 0.29399054846683376,
+      "rms_over_cont": 0.581724405361189,
+      "sat_run_s": 0.0
+     },
+     "R_ankle_pitch": {
+      "peak_frac_stall": 0.6194852204260491,
+      "rms_over_cont": 0.8660484280777723,
+      "sat_run_s": 0.0
+     },
+     "R_ankle_roll": {
+      "peak_frac_stall": 0.5950646024308226,
+      "rms_over_cont": 0.5941316361702256,
+      "sat_run_s": 0.0
+     },
+     "R_toe": {
+      "peak_frac_stall": 0.20051348384197473,
+      "rms_over_cont": 0.21416536805811126,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_pitch": {
+      "peak_frac_stall": 0.746745677229147,
+      "rms_over_cont": 1.9093901765407797,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_roll": {
+      "peak_frac_stall": 0.07569893138134409,
+      "rms_over_cont": 0.08873041722891203,
+      "sat_run_s": 0.0
+     },
+     "R_shoulder_yaw": {
+      "peak_frac_stall": 0.0008477889811506353,
+      "rms_over_cont": 0.0006638895119668171,
+      "sat_run_s": 0.0
+     },
+     "R_elbow": {
+      "peak_frac_stall": 0.13824956130188756,
+      "rms_over_cont": 0.22397178761634629,
+      "sat_run_s": 0.0
+     },
+     "R_forearm_roll": {
+      "peak_frac_stall": 0.0029188139303057805,
+      "rms_over_cont": 0.0013518485218894135,
+      "sat_run_s": 0.0
+     },
+     "R_wrist_flex": {
+      "peak_frac_stall": 0.3088778785835221,
+      "rms_over_cont": 0.07211586818308766,
+      "sat_run_s": 0.0
+     },
+     "R_wrist_dev": {
+      "peak_frac_stall": 0.07803701027710779,
+      "rms_over_cont": 0.04426224652867481,
+      "sat_run_s": 0.0
+     },
+     "neck_tilt": {
+      "peak_frac_stall": 0.00918362861348188,
+      "rms_over_cont": 0.010090767848215646,
+      "sat_run_s": 0.0
+     },
+     "head_yaw": {
+      "peak_frac_stall": 0.004844001484844359,
+      "rms_over_cont": 0.0021899304634730196,
+      "sat_run_s": 0.0
+     }
+    },
+    "worst_joint": "L_shoulder_pitch",
+    "worst_peak_frac_stall": 0.7543672021001337,
+    "longest_sat_run_s": 0.0,
+    "continuous_saturation": false
+   }
+  }
+ }
+}
