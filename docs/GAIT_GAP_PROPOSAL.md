@@ -4,7 +4,7 @@
 
 **Craig's design decisions, 2026-12-09 10:26 PM PT (applied in this revision):**
 
-1. The speed target is the **size-scaled (Froude) bar, 505–576°/s**, not absolute human speed, and it is the **hard pass/fail target**. The XH540-W150-T does **not** meet it (sections 3 and 4.1). It stays as the best part available today (already approved) and the shortfall is a **known gap** against the hard target. Which actuator class could close it is a design item for Craig (section 10).
+1. **Raised 2026-12-10, 12:10 AM PT (Craig): the swing-end knee speed bar is now the calibrated human peak, 770 / 742 / 718 / 695 / 675 / 675 °/s at S / HD-S / M / HD-M / L / HD (section 2.1.2). The 505–576 °/s figures in this paragraph are the earlier toe-off bar.** The speed target is the **size-scaled (Froude) bar, 505–576°/s**, not absolute human speed, and it is the **hard pass/fail target**. The XH540-W150-T does **not** meet it (sections 3 and 4.1). It stays as the best part available today (already approved) and the shortfall is a **known gap** against the hard target. Which actuator class could close it is a design item for Craig (section 10).
 2. Deep two-leg knee bends stay at **90° on every size** (S, M, L, HD), with a **second assist spring that engages past 60°** at M and slightly earlier at L (56°) and HD (52°), where the margin at 60° is already below 1.5× (section 9.6). The physical spring is TBD, for the fabricator to source to that spec.
 3. The **stance strategy is open**: the configured stance and the straighter stance are both kept as candidates (section 9.5) while the sim job compares them.
 4. Craig is **not building Unit-1**; he decides design and specs. Stock, ordering, drawing downloads and choosing particular spring parts are on the fabricator's list (section 11), not questions for him. The weight cap is **60 lb (27.2 kg)**.
@@ -30,7 +30,7 @@ Everything below is an estimate from datasheets, published gait papers and the r
 ## 1. Summary
 
 - **The gap is speed, not range of motion.** The knee ROM in CAD is 135° (`docs/SIM_RESULTS.md` section 4) against a human walking peak of about 54–68°. The XM540-W270-T knee reaches **173°/s no-load at the 11.5 V branch** (28.9 rpm, interpolated), against a published human knee flexion velocity at toe-off of **292.7°/s** at normal walking speed: 59 % of the human mean, before any load.
-- **The hard target is the size-scaled bar: 576 / 537 / 505 / 505°/s (S / M / L / HD)** (Craig, 10:26 PM PT). **The XH540-W150-T does not meet it.** Loaded in swing it reaches 372 / 369 / 366 / 365°/s, which is **0.65 / 0.69 / 0.72 / 0.72** of the bar (no-load, 407°/s: 0.71 / 0.76 / 0.81 / 0.81). It does clear the *absolute* human mean, by 1.25–1.27×, but that is no longer the pass/fail line. It is kept as the best available part and the 28–35 % shortfall is logged as a known gap. No X-series Dynamixel at 11.5 V reaches the bar. **Section 12 designs the fix** (CubeMars AK60-6 V1.1 KV140 knees on a 6S pack) as a recommendation for Craig's OK; it changes the BOM and the power architecture, so nothing in `bom/` is edited.
+- **Raised 2026-12-10, 12:10 AM PT (Craig): the swing-end knee speed bar is now the calibrated human peak, 770 / 742 / 718 / 695 / 675 / 675 °/s at S / HD-S / M / HD-M / L / HD (section 2.1.2). The 505–576 °/s figures in this paragraph are the earlier toe-off bar.** **The hard target was the size-scaled bar: 576 / 537 / 505 / 505°/s (S / M / L / HD)** (Craig, 10:26 PM PT). **The XH540-W150-T does not meet it.** Loaded in swing it reaches 372 / 369 / 366 / 365°/s, which is **0.65 / 0.69 / 0.72 / 0.72** of the bar (no-load, 407°/s: 0.71 / 0.76 / 0.81 / 0.81). It does clear the *absolute* human mean, by 1.25–1.27×, but that is no longer the pass/fail line. It is kept as the best available part and the 28–35 % shortfall is logged as a known gap. No X-series Dynamixel at 11.5 V reaches the bar. **Section 12 designs the fix** (CubeMars AK60-6 V1.1 KV140 knees on a 6S pack) as a recommendation for Craig's OK; it changes the BOM and the power architecture, so nothing in `bom/` is edited.
 - **The straighter stance is not what limits knee bend while walking.** The stance flexion (17–30°, `firmware/include/config.h`) is a static ready pose. Walking uses the full 135° ROM. The stance matters for the continuous-hold rating only (section 4.3). Which stance to use is **open** (section 9.5).
 - **Deep bends to 90° at every size need a second spring.** With the XH540-W150-T and the first assist, the two-leg 90° bend margin is 1.70 / 1.32 / 1.02 / 0.94× (S / M / L / HD). A second spring stage that engages only past 60° (M), 56° (L) or 52° (HD) restores 1.5× to 90° at M, L and HD (S already passes) and adds nothing to the swing below the engagement angle (section 9.6). The physical spring is TBD, for the fabricator.
 - **Fit check (10:57 PM PT): the AK60-6 does not fit at any size** (section 13); the XH540-W150-T stays. Power-loss behaviour, the stage-2 release and the L 3/8 in pin are in sections 14, 15 and 16.
@@ -93,9 +93,53 @@ The toe-off figure is a floor, not the peak: the 2018 paper reports the largest 
 
 **Jade's calls for Craig's review.** (1) Computed the stride, stance and extension values from the open dataset instead of leaving them TBD; (2) reported the extension speed both as computed and calibrated, and take the calibrated (higher) one as the bar; (3) used the 1.0–1.5 m/s group as "normal", the group the existing toe-off figure uses.
 
-**Needs Craig's OK (conservative option kept: nothing changed).** (a) Raise the swing-end knee speed bar from the toe-off floor (292.7 °/s human) to the calibrated peak extension speed (−391 °/s human; −770 / −742 / −718 / −695 / −675 / −675 °/s at S / HD-S / M / HD-M / L / HD)? The sim step 5 and the AK45-10 speed comparison should then be read against it. (b) Extend the knee range of motion past 135° toward the deep-squat 154–157° (a stops and knee-block change), or keep 135°.
+**Decided (Craig, 2026-12-10 12:10 AM PT).** (a) The swing-end knee speed bar is raised to the calibrated human peak, 770 / 742 / 718 / 695 / 675 / 675 °/s (section 2.1.2 has the per-size check of the AK45-10). (b) The knee range of motion past 135° toward the deep-squat 154–157° is to be studied, not built: the 155° knee study (next commit). (c) The 41 °C skin cap applies over the knees: `docs/KNEE_THERMAL.md` section 7.
 
 **For the fabricator.** Nothing: no part, order or drawing is involved.
+
+### 2.1.2 The raised swing-end speed bar and the AK45-10 knee (Craig, 2026-12-10 12:10 AM PT)
+
+**Decision.** The pass/fail bar for knee speed in swing is the calibrated human peak knee extension speed of terminal swing, **390.9 °/s** (section 2.1.1: −372.36 °/s computed × the 1.050 toe-off calibration; a derived estimate, not a published number), scaled by the Froude factor √(H ÷ 1,740 mm): **770 / 742 / 718 / 695 / 675 / 675 °/s at S / HD-S / M / HD-M / L / HD** (it replaces the toe-off bar of 576 / 556 / 537 / 521 / 505 / 505 °/s).
+
+**Check of the adopted AK45-10 V3.0 knee against it** (`python bom/swing_speed_bar.py`; every figure is an estimate). The speed model is the one in `docs/AK45_DEEP_KNEE_PROPOSAL.md` (150 rpm no-load at 24 V scaled by V ÷ 24, droop 10 rpm per N·m up to 2 N·m, read from the vendor's operating points; the vendor speed graph was not read: TBD, bench). The swing load is rebuilt for the raised bar: shank weight at a horizontal shank, plus the shank inertia accelerated to the new bar in 0.1 s (which raises the load from 0.238–0.335 N·m to 0.345–0.480 N·m before the assist), plus the adopted 0.355 N·m stage-1 assist at 68°.
+
+<!-- swing_speed_bar.py BEGIN (generated by bom/swing_speed_bar.py; do not edit by hand) -->
+
+| Quantity | S | HD-S | M | HD-M | L | HD |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Height H (mm) | 449 | 483 | 516 | 550 | 584 | 584 |
+| Froude factor sqrt(H / 1740) | 0.508 | 0.527 | 0.545 | 0.562 | 0.579 | 0.579 |
+| Old bar, toe-off 292.7 / factor (deg/s) | 576 | 556 | 537 | 521 | 505 | 505 |
+| **New bar, peak 390.9 / factor (deg/s)** | **770** | **742** | **718** | **695** | **675** | **675** |
+| Swing load at 68 deg: shank + inertia to the new bar in 0.1 s + 0.355 N.m assist (N.m) | 0.718 | 0.769 | 0.793 | 0.852 | 0.872 | 0.894 |
+| AK45-10 loaded at 18.0 V (6S cut, 3.0 V/cell): deg/s = ratio to the new bar | 632 = **0.821** | 629 = **0.848** | 627 = **0.874** | 624 = **0.897** | 623 = **0.923** | 621 = **0.921** |
+| AK45-10 loaded at 21.0 V: deg/s = ratio to the new bar | 744 = **0.967** | 741 = **0.999** | 740 = **1.031** | 736 = **1.059** | 735 = **1.090** | 734 = **1.088** |
+| AK45-10 loaded at 21.6 V (3.6 V/cell nominal): deg/s = ratio to the new bar | 767 = **0.997** | 764 = **1.030** | 762 = **1.062** | 759 = **1.092** | 758 = **1.123** | 756 = **1.121** |
+| AK45-10 loaded at 22.2 V (3.7 V/cell nominal): deg/s = ratio to the new bar | 789 = **1.026** | 786 = **1.060** | 785 = **1.093** | 781 = **1.124** | 780 = **1.156** | 779 = **1.154** |
+| AK45-10 loaded at 25.2 V (full): deg/s = ratio to the new bar | 902 = **1.172** | 899 = **1.211** | 897 = **1.250** | 894 = **1.286** | 893 = **1.323** | 891 = **1.321** |
+| Bus voltage at which the loaded AK45-10 reaches the new bar (V) | 21.7 | 21.0 | 20.4 | 19.9 | 19.4 | 19.4 |
+| XH540-W150-T loaded at 11.5 V (deg/s) = ratio to the new bar (not adopted; for the record) | 364 = 0.473 | 361 = 0.486 | 359 = 0.501 | 356 = 0.512 | 355 = 0.526 | 353 = 0.524 |
+
+- **At 21.0 V:** meets the new bar at M, HD-M, L, HD; misses at S, HD-S (S 96.7 %, HD-S 99.9 % of the bar).
+- **At 22.2 V (3.7 V/cell nominal):** meets the new bar at S, HD-S, M, HD-M, L, HD; misses at no size.
+- **At the 18.0 V cut:** meets at no size; the ratio is 0.82-0.92.
+
+<!-- swing_speed_bar.py END -->
+
+**Plain statement of pass and miss (loaded, estimate):**
+- **At 22.2 V nominal (3.7 V per cell): the AK45-10 meets the raised bar at all six sizes**, by 2.6 % (S) to 15.6 % (L).
+- **At 21.0 V: it meets M, HD-M, L and HD (3.1–9.0 % over) and misses S (96.7 % of the bar, 26 °/s short). HD-S is at 99.9 %, which is on the bar within the model's error; counting it as a miss is the conservative reading.**
+- **At 21.6 V (the repo's 3.6 V per cell nominal): S is at 99.7 % and misses by 0.3 %; the other five meet it.**
+- **At the 18.0 V cut (3.0 V per cell): no size meets it (82–92 % of the bar).**
+- **Where the bar is lost.** The loaded AK45-10 reaches the bar only above a bus voltage of 21.7 / 21.0 / 20.4 / 19.9 / 19.4 / 19.4 V (S / HD-S / M / HD-M / L / HD), which is 3.62 / 3.50 / 3.40 / 3.32 / 3.23 / 3.23 V per cell on a 6S pack. On the lower part of the discharge (and with pack sag under load, not modelled) the knee falls under the bar even though it passes at nominal. The earlier estimate of 94–105 % at 21 V used the old toe-off load; the table above, with the raised bar's own acceleration load, gives 96.7–109.0 %.
+- The XH540-W150-T would reach only 0.47–0.53 of the raised bar, so the AK45-10 decision is not weakened by the new bar.
+
+**What the raised bar changes elsewhere (not edited here; other jobs own these).**
+1. **Firmware slew limit.** `firmware/include/knee_ak45_config.h` clamps each knee command to a slew of **600 °/s** (`CMD_SLEW_DPS`), written as "above the 505–576 °/s human target". It is **below the new bar at every size (675–770 °/s)**, so it would cap the gait. The firmware job needs a slew limit above 770 °/s; a value that keeps 20 % over the largest bar is 925 °/s (**estimate, Jade's call for Craig's review**), which is still under the AK45-10's no-load 945 °/s at 25.2 V and the driver's 1,146 °/s (20 rad/s) MIT speed range.
+2. **Sim.** `sim/mujoco/basic_report.py` reports the peak knee speed against the absolute 292.7 °/s as information; sim step 5 should read it against the scaled bar of this section.
+3. **`docs/AK45_DEEP_KNEE_PROPOSAL.md`** (generated by `bom/ak45_study.py`) still uses the toe-off bar for its section C and its "closes the gap" line; its loaded speeds are unchanged, only the ratios move. The generator's owner should switch `HUMAN_TOEOFF` and the swing-load acceleration to this section's values.
+
+**Needs Craig's OK: none new** (the bar is his decision). **Jade's calls for Craig's review:** the acceleration-to-the-bar load assumption (0.1 s), counting HD-S at 21.0 V as a miss, and the 925 °/s slew value. **For the fabricator:** bench the knee speed against load at 21.0, 22.2 and 25.2 V on one AK45-10 (the vendor speed graph was not read), and log the pack voltage under a walking load.
 
 ### 2.2 Actuator data (ROBOTIS e-Manual, fetched 2026-12-09)
 
@@ -112,7 +156,7 @@ All four accept 10.0–14.8 V. The knee branch runs at **11.5 V** (`docs/SYSTEMS
 
 The criterion did not say whether a 1/4-scale robot must match human joint speeds in absolute terms or at dynamically similar walking. Craig has chosen the scaled reading.
 
-- **Dynamic-similarity (Froude) reading: the hard pass/fail target.** Joint angular velocity scales with the square root of body size, so the target is 292.7 × √(1740 mm ÷ robot height), with heights from `docs/SPEC_SHEET.md` (S 449, M 516, L and HD 584 mm): **S 576°/s (96 rpm), M 537°/s (90 rpm), L and HD 505°/s (84 rpm)**. Fukuchi et al. (PeerJ 2018) normalise walking speed by Froude number for the same reason. The 1,740 mm is the mean height of the dataset (1.74 ± 0.09 m); the robot's own gait speed target is not set (TBD).
+- **Dynamic-similarity (Froude) reading: the hard pass/fail target** (raised 2026-12-10 12:10 AM PT to the calibrated peak, section 2.1.2; the toe-off numbers here are the earlier bar)**.** Joint angular velocity scales with the square root of body size, so the target is 292.7 × √(1740 mm ÷ robot height), with heights from `docs/SPEC_SHEET.md` (S 449, M 516, L and HD 584 mm): **S 576°/s (96 rpm), M 537°/s (90 rpm), L and HD 505°/s (84 rpm)**. Fukuchi et al. (PeerJ 2018) normalise walking speed by Froude number for the same reason. The 1,740 mm is the mean height of the dataset (1.74 ± 0.09 m); the robot's own gait speed target is not set (TBD).
 - **Absolute reading: context only.** The knee reaching the literal human angular velocity, 292.7°/s. The XH540-W150-T clears it (1.25–1.27× loaded). It is no longer the pass/fail line.
 - **Why the scaled reading is the right one.** At an absolute 1.3 m/s the robot's Froude number (using the stance height, 212–282 mm) is 0.61–0.81. A human with a hip height of about 0.9 m (assumption, TBD) is near 0.2. Matching absolute human walking speed with 220 mm legs is dynamically closer to a run than a walk.
 
@@ -356,7 +400,7 @@ The rate and the 5 N preload are the rule "torque = radius × (preload + rate ×
 
 ## 10. Actuator classes that could reach the scaled speed target (design item for Craig)
 
-Target: 505–576°/s (84–96 rpm loaded; about 94–105 rpm no-load, section 4.1), with the torque the knee needs: at least 7.1 N·m stall-equivalent so the springs of section 9.6 stay valid, and the two-leg stance hold of about 1.0–1.1 N·m continuous. Specs below are the vendors' published figures read 2026-12-09; "peak" and "maximum" torques are short-duration ratings, not stall ratings on the repo's rule. Anything not read is TBD. Nothing here is a BOM change.
+Target (earlier toe-off bar; raised to 675–770°/s on 2026-12-10, section 2.1.2): 505–576°/s (84–96 rpm loaded; about 94–105 rpm no-load, section 4.1), with the torque the knee needs: at least 7.1 N·m stall-equivalent so the springs of section 9.6 stay valid, and the two-leg stance hold of about 1.0–1.1 N·m continuous. Specs below are the vendors' published figures read 2026-12-09; "peak" and "maximum" torques are short-duration ratings, not stall ratings on the repo's rule. Anything not read is TBD. Nothing here is a BOM change.
 
 | Class and part | No-load speed | Torque | Voltage, bus | Mass, size | Reaches the bar? | Source |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
