@@ -305,3 +305,28 @@ Limits of this estimate: one lumped node pair, linear in loss power (winding res
 - **K5:** log the pack and room temperature of a real 30 minute scene with both knees under the skin; the cap must hold at the end.
 
 **For the fabricator (not Craig's items).** The 3 mm 6061 rear plate and 0.5 mm sleeve for the O2 option (mass above; no price sourced, so it is not in `docs/BOM.md`), the bench steps K1–K5, and the NTC location question of section 6.
+
+## 8. Turn in place and walking against the 2.5 N·m continuous rating with Craig's springs (Jade's call for Craig's review)
+
+Craig's stage-1 springs (12:47 AM PT: S 0.95, HD-S 0.95, M, HD-M, L and HD 1.15 N·m) are kept as decided; nothing here changes a spring. Torques are `bom/ak45_study.py` `duty_rows` (walking RMS model calibrated on the sim, turn = 1.0127 × walking RMS, the sim's turn-in-place ratio). Rating 2.5 N·m. Estimates.
+
+| Quantity | S | HD-S | M | HD-M | L | HD |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Turn-in-place RMS (N·m) | 2.530 | 2.452 | 2.492 | 2.491 | 2.485 | 2.541 |
+| Turn: rating ÷ RMS | **0.988** | 1.020 | 1.003 | 1.004 | 1.006 | **0.984** |
+| Turn: share of time turning allowed with two-leg standing between (RMS rule) | 97.6 % | unlimited | unlimited | unlimited | unlimited | 96.7 % |
+| Walking RMS (N·m) | 2.498 | 2.421 | 2.461 | 2.459 | 2.453 | 2.510 |
+| Walking: rating ÷ RMS | 1.001 | 1.033 | 1.016 | 1.017 | 1.019 | **0.996** |
+| Walking: share of time walking allowed with standing between | unlimited | unlimited | unlimited | unlimited | unlimited | 99.2 % |
+
+**Shortfall.** Turn in place is 1.2 % over the rating at S (2.530 N·m) and 1.7 % at HD (2.541 N·m); the copper heat goes with the square of the torque, so +2.4 % and +3.3 %. The other four sizes pass turning (1.003–1.020×). Walking is 0.09 % under at S (passes) and 0.4 % over at HD (2.510 N·m, +0.8 % heat).
+
+**Proposed fix (Jade's call for Craig's review): a duty limit with short standing rests, no spring change.**
+1. **S and HD, turn in place:** at most **95 %** of any 10-minute window turning, the rest two-leg standing (standing hold 0.49 and 0.32 N·m). The RMS rule needs 97.6 % (S) and 96.7 % (HD), so 95 % leaves a margin. In practice that is a standing pause of about **30 s after every 9.5 min** of turning, or about 3 s after every 60 s.
+2. **HD, walking:** at most **98 %** of a window walking, the rest standing (needs 99.2 %). About 12 s standing per 10 min.
+3. **S walking:** 1.001×, meets the rule; no limit beyond the existing thermal time limit below.
+4. The limit is on the share of time, not on turn speed: slowing a turn does not lower the knee holding torque, so a turn-rate cap is not the fix.
+
+**Owners.** The duty limit is a parameter of the behaviour / gait layer and, if enforced in firmware, of the firmware job (`firmware/`); no firmware or sim file was edited here. The springs stay as Craig decided.
+
+**Is it binding?** For the motor's continuous rating only. The 41 °C skin cap (section 7) is reached after about 4.3–9.3 min of walking from a cold start, so it already ends a long walk or turn sooner than these duty limits would; the duty limits matter for the motor winding when the skin is not the constraint (for example with the O2 plate and sleeve, or in short repeated turns).

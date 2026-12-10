@@ -93,7 +93,7 @@ The toe-off figure is a floor, not the peak: the 2018 paper reports the largest 
 
 **Jade's calls for Craig's review.** (1) Computed the stride, stance and extension values from the open dataset instead of leaving them TBD; (2) reported the extension speed both as computed and calibrated, and take the calibrated (higher) one as the bar; (3) used the 1.0–1.5 m/s group as "normal", the group the existing toe-off figure uses.
 
-**Decided (Craig, 2026-12-10 12:10 AM PT).** (a) The swing-end knee speed bar is raised to the calibrated human peak, 770 / 742 / 718 / 695 / 675 / 675 °/s (section 2.1.2 has the per-size check of the AK45-10). (b) The knee range of motion past 135° toward the deep-squat 154–157° is to be studied, not built: the 155° knee study (next commit). (c) The 41 °C skin cap applies over the knees: `docs/KNEE_THERMAL.md` section 7.
+**Decided (Craig, 2026-12-10 12:10 AM PT).** (a) The swing-end knee speed bar is raised to the calibrated human peak, 770 / 742 / 718 / 695 / 675 / 675 °/s (section 2.1.2 has the per-size check of the AK45-10). (b) The knee range of motion past 135° toward the deep-squat 154–157° is to be studied, not built: the 155° knee study (`docs/KNEE_ROM_155_STUDY.md`: verdict no to 155°, the calf meets the thigh at 142–148° with skin). (c) The 41 °C skin cap applies over the knees: `docs/KNEE_THERMAL.md` section 7.
 
 **For the fabricator.** Nothing: no part, order or drawing is involved.
 

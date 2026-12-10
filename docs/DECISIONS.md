@@ -723,7 +723,7 @@ Bench check of the stock STS3250 at the ankle:
 | # | Question | Conservative option kept |
 | :--- | :--- | :--- |
 | 1 | Does the 41 °C skin cap apply over the knees? The knee housing under the skin is estimated at 74–79 °C steady in a two-leg hold; skin conductivity is unsourced, so the outside temperature cannot be estimated and the cap is not shown to be met (`docs/KNEE_THERMAL.md` section 5) | Cap listed as unverified; skin-surface thermocouple added to bench K1 |
-| 2 | Knee ROM stop is 135°, the published deep squat is 154–157° (19–22° more) | Keep 135°; flagged (`docs/GAIT_GAP_PROPOSAL.md` sections 2.1.1 and 4.2) |
+| 2 | Knee ROM stop is 135°, the published deep squat is 154–157° (19–22° more) | Keep 135°; flagged (`docs/GAIT_GAP_PROPOSAL.md` sections 2.1.1 and 4.2). **Studied since (Craig 12:10 AM PT (b)): `docs/KNEE_ROM_155_STUDY.md`, verdict no to 155°** |
 | 3 | Raise the swing-end knee speed bar from the toe-off floor (292.7 °/s human) to the calibrated peak extension speed (about 391 °/s human; 770 / 742 / 718 / 695 / 675 / 675 °/s at S / HD-S / M / HD-M / L / HD)? The AK45-10 at 21 V is about 94–105 % of that bar (parent's estimate) | Bar not changed |
 
 ### Remaining design flags found by the scan (not procurement; owner in brackets)
@@ -1377,3 +1377,23 @@ Nothing here changes an approved spec (sizes, 27.2 kg cap, AK45-10 knees on 6S, 
 - **FR-1 lowering path:** the knee controller has no torso-trip input. `firmware/include/safety_hooks.h` `foldTorsoTrip()` folds the latched trip into the existing power-loss input of `KneeInputs`, so the lowering is the same profile with the lifted window. The log will name it power loss until a cause of its own exists. Not wired into `main.cpp`.
 - **FR-3** (auxiliary contacts of both series main contactors, log a weld = commanded open and contact closed): stub `firmware/include/contactor_weld.h` / `firmware/src/contactor_weld.cpp`. Qualification 100 ms (contactor release time not in the repo; B40 measures it). Weld latches until `clearLog()`; an auxiliary-contact fault is reported separately, never as a weld. No output to a coil. Sense circuits, pins and polarity TBD (fabricator).
 - **FR-4** (one-knee CAN loss unchanged): no knee code touched. `safety_hooks.h` `gaitAllowed()` is false while the knees are lowering or cut or either knee runs the single-knee lowering; the caller uses it. Tests: `test/test_safety_requirements.py`.
+
+## 2026-12-10, about 1:35 AM PT: 155° knee study, and turn in place against the continuous rating with Craig's springs
+
+**155° knee study (Craig 12:10 AM PT (b): study, do not build).** `docs/KNEE_ROM_155_STUDY.md`, `bom/knee_rom_155.py`, `test/test_knee_rom_155.py`. The canonical knee CAD (`cad/ak45_knee.scad`, `cad/ak45_knee_lib.scad`) was read only.
+- **Verdict: no to 155° at any size.** The calf and foot meet the back of the thigh at **142.25–147.75°** with 3 mm skin on each facing surface and at **148.0–154.5°** bare (S / HD-S / M / HD-M / L / HD: skin 147.75 / 144.5 / 146.0 / 143.0 / 144.5 / 142.25; bare 154.5 / 151.0 / 152.25 / 148.75 / 150.5 / 148.0). At 155° the penetration is 1.0–7.5 mm bare, 6.8–13.2 mm with skin.
+- **Knee block:** as drawn the hard flexion stop face (140°) makes the femur overlap the yoke from just past 140° (3.6–9.3 cm³ at 155°). Moving the face to 160° clears S, M and L; HD-S, HD-M and HD keep 0.04–0.24 cm³ in the far corner of cheek A, cleared at 155° by a 10 × 6 mm corner cut. But the move cuts the stop bridge between the cheeks to **45–61 %** of its volume (yoke 9.6–24.2 g lighter per knee, which is not a gain). Proposal for the knee CAD job only.
+- **Springs and motor:** stage-1 cord travel grows 3.8–6.2 mm from 135° to 155°. Two-leg squat at 155° with stage 2 engaged: 3.87–6.79 N·m (1.03–1.81× of the 7 N·m peak); with the B29 release open 5.51–10.08 N·m, over the peak at M, HD-M, L and HD.
+- **Jade's call for Craig's review:** stay at 135°. If Craig wants more flexion, the joint-stops rule allows a soft limit of 147.5 / 144.5 / 146.0 / 143.0 / 144.5 / 142.0° (142° at the tightest size, HD), still short of the human 154–157°.
+- **Needs Craig's OK:** accept no to 155°, and say whether a partial extension toward 142° is worth a stop-face change.
+
+**Turn in place and walking against the 2.5 N·m continuous rating with Craig's springs (S 0.95, HD-S 0.95, others 1.15 N·m; springs unchanged).** `docs/KNEE_THERMAL.md` section 8.
+- Turn-in-place RMS: S 2.530 N·m = **0.988×**, HD 2.541 N·m = **0.984×** (1.2 % and 1.7 % over; heat +2.4 % and +3.3 %). The other four sizes pass (1.003–1.020×).
+- Walking RMS: S 2.498 N·m = 1.001× (passes), HD 2.510 N·m = **0.996×** (0.4 % over).
+- **Jade's call for Craig's review, conservative fix (a duty limit, not a spring change):** S and HD turn in place at most **95 %** of any 10-minute window, the rest two-leg standing (the RMS rule needs 97.6 % and 96.7 %): about 30 s standing after every 9.5 min of turning. HD walking at most **98 %** (needs 99.2 %). S walking needs nothing. A turn-rate cap does not help because slowing a turn does not lower the holding torque.
+- **Owners:** the duty limit belongs to the behaviour / gait layer and, if enforced, to the firmware job; no firmware or sim file was edited.
+- The 41 °C skin cap is reached after about 4.3–9.3 min of walking from a cold start, so it ends a long walk sooner than these duty limits.
+
+**For the fabricator.** Nothing to order from either item.
+
+**Knee cord rating basis (steering 1:36 AM PT).** `docs/AK45_KNEE_BLOCK.md` table C and its fabricator cord line now rate the cord, ferrule and crimp at **2× the tension at 135° with the keeper latched** (SYSTEMS_SPEC 17.5, SAFETY 6.3): **S 182, HD-S 151, M 222, HD-M 551, L 719, HD 708 N**. The old 100° release basis (90.8 / 75.5 / 106.6 / 189.2 / 240.8 / 236.8 N) stays as a superseded row. `sim/ak45_knee.py` has `cord_135()` and `CORD_RATING_N`; `test/test_knee_rom_155.py` checks them.
