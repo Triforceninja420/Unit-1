@@ -12,9 +12,11 @@ trajectory-controller harness and the Basic tier of the human-motion tests. Size
     .venv/bin/python sim/mujoco/basic_report.py                # -> basic_results.md (pass/fail vs human baselines)
     .venv/bin/python sim/mujoco/knee_stance_study.py           # XH540 knee + assist, config vs trimmed stance, all sizes
     .venv/bin/python sim/mujoco/gain_study.py M                # ankle stiffness threshold, XM540 vs XH540 knee
+    .venv/bin/python sim/mujoco/standing_check.py              # 30 s quiet standing, all sizes, ideal vs realistic sensing
 
 `build_model.py` options: `--size S|M|L|HD --mass-case low|mid|high --kp-rad 0.05 --kv-ratio 0.015
---knee-servo XH540-W150-T|XM540-W270-T --no-knee-assist --stance config|trim --out DIR --tag SUFFIX`.
+--knee-servo XH540-W150-T|XM540-W270-T --no-knee-assist --stance trim|config --out DIR --tag SUFFIX`. The default stance
+is the straighter one (`trim`, GAIT_GAP_PROPOSAL s9.5 candidate B: 25.0 / 20.0 / 15.5 / 14.5°), Craig 2026-12-09 22:40 PT.
 `openscad` on the PATH is used for the hip / shoulder block volumes.
 
 ## Files
@@ -25,7 +27,9 @@ trajectory-controller harness and the Basic tier of the human-motion tests. Size
 - `build_model.py`: generator. Every value not from the repo or a manufacturer is registered as ESTIMATE or TBD in
   `unit1_<size>.meta.json` under `estimates`. The total mass is reconciled to `bom/mass_budget.py` `final()`
   (M 11.73-13.47 kg; the difference to the item-by-item model is a torso lump: ESTIMATE placement).
-- `harness.py`: `Robot` (servo model, sensing, IK, gravity feed-forward), ZMP preview control.
+- `harness.py`: `Robot` (servo model, toe tendon coupling, IK, gravity feed-forward), ZMP preview control.
+- `sensors.py`: BNO085 and servo-bus timing, noise and quantization; CoM estimate from encoders + IMU (step 1).
+- `standing_check.py`: quiet standing at every size and mass case, ideal vs realistic sensing.
 - `gait.py`: footstep plan -> ZMP reference -> preview CoM -> leg IK -> servo targets; `hold_plan` for pose tests.
 - `metrics.py`: CoP sway (path, velocity, 95 % ellipse), torque load vs stall / continuous, saturation runs, walking
   speed and steps, swing amplitude and peak velocity, Froude speed.
@@ -33,9 +37,9 @@ trajectory-controller harness and the Basic tier of the human-motion tests. Size
 - `basic_tier.py`, `basic_report.py`: the six Basic movements and the results table.
 - `stand_test.py`, `gain_study.py`, `knee_stance_study.py`: standing checkpoint and studies; `*_result*.json`, `*.md`: outputs.
 
-## Servo model (all 30 actuators, every Dynamixel and Feetech)
+## Servo model (all 38 actuators, every Dynamixel and Feetech)
 
-    tau = kp (q_ref - q) + ki * integral (off by default) + kv qd_ref + tau_ff,   kp = stall / kp_rad (kp_rad 0.05 rad)
+    tau = kp (q_ref - q) + ki * integral + kv qd_ref + tau_ff,   kp = stall / kp_rad (kp_rad 0.05 rad), ki = 0
     motoring (tau and qd same sign): |tau| <= stall (1 - |qd| / w_noload);  braking: |tau| <= stall
     plus implicit joint damping kv = 0.015 kp (in the MJCF), and the knee spring assist as a joint spring.
 
@@ -45,12 +49,40 @@ are ESTIMATES (ROBOTIS N-T curves sit below the line). `tau_ff` is a static grav
 feed-forward). Gains are tuned in the sim, not servo firmware values: ESTIMATE. Note: a large kv steals torque because
 the implicit damping sits outside the torque clip; kv = 0.12 kp capped joints near 0.8 rad/s and made walking fail; at 12.6 kg, 0.03 kp let the servo-only hold fall after about 13 s while 0.015 kp held 30 s.
 
-Toes: one lumped toe joint per foot (range 40° each way from `cad/toe_joint.scad`), driven by a "TOE5" pseudo-servo:
-5 STS3032 through the 5 mm spool / 2.7 mm toe channel (docs/SCALE.md), 1.19 N.m stall. Fingers are lumped into the hand.
+ki = 0 is the servo factory default (Dynamixel X / MX(2.0) Position I Gain defaults to 0, ROBOTIS e-Manual; Feetech STS
+default I = 0). Until step 1 (2026-12-09 ~22:50 PT) `harness.py` had `ki_ratio = 3.0` (my ESTIMATE) although this README
+said "off": that integral term was the 1.8 / 3.1 Hz standing limit cycle behind the 446 mm/s Basic-tier sway.
+`tau_ff` is applied as a torque; on the real servos (no torque input in position mode) the firmware would apply it as a
+goal-position offset tau_ff / kp, which is the same thing while kp is known (B-series bench item for the fabricator).
+
+Toes (step 1): **10 toes**, 5 per foot, each on its own MTP joint with the CAD ROM (big toe 70° extension / 45° flexion,
+lesser 40 / 40, `cad/toe_joint.scad`) and the CAD widths / lengths and slot layout (`cad/forefoot.scad`, big toe medial),
+each driven by one STS3032 through its tendon loop (servo `TOE1`, built per size in `build_model.py`): joint torque =
+servo torque x channel offset (0.30 x toe depth = 2.7 mm x s) / spool radius (5 mm plain-spool design value; the stepped
+spool radii are not drawn: ESTIMATE) x sheath efficiency exp(-mu x bend) (mu 0.075, the midpoint of SCALE.md's assumed
+0.05-0.1; 90° shin-to-forefoot bend ESTIMATE) = 0.21 / 0.24 / 0.28 N.m stall per toe at S / M / L-HD; speed scales the
+other way. **Tendon coupling across the ankle** (SCALE.md flag B): each radian of ankle pitch or roll bends the toe
+sheaths and shifts the line by the 0.2 mm sheath gap (`firmware/NOTES.md`), i.e. 0.074 / 0.064 / 0.057 rad of toe per
+rad of ankle at S / M / L-HD, toward extension (sign ESTIMATE until bench B4). The controller compensates it the way
+`firmware/NOTES.md` does for the hand (spool command + gap x measured ankle angle; `Robot.toe_comp`). Sheath friction
+hysteresis and tendon stretch are not modelled. Fingers are still lumped into the hand.
 
 Knee spring assist (docs/GAIT_GAP_PROPOSAL.md section 9.4, option I): r (F0 + k r theta) opposing flexion, drum radius
 8.8 / 10.1 / 11.4 / 14.3 mm, preload 39.4 / 34.2 / 30.3 / 24.0 N (S / M / L / HD), k = 0.2 N/mm (ASSUMED rate; spring part TBD).
 The second assist spring that engages past 60° (Craig 22:26) is **not modelled** yet: its numbers are not on main.
+
+## Sensing and bus timing (step 1, `sensors.py`)
+
+The controller (100 Hz, `config.h` LOOP_PERIOD_MS) no longer reads the true state. `gait.execute(..., sens=Sensors(r))`
+gives it: BNO085 game rotation vector at 200 Hz with the datasheet's 3.7 ms typical latency (CEVA BNO08X datasheet
+section 6.8), 0.05° RMS noise and a 0.5° roll / pitch bias (ESTIMATE); encoders quantized to 4096 counts / rev and aged
+by the 1 Mbps SYNC READ (Dynamixel line 1.4 ms mean with Return Delay Time set to 0, 9.4 ms for the last servo at the
+factory default 500 us; STS A 0.8 ms; STS B 2 ms); commands land 6 ms after the tick (reads + 1 ms compute + writes).
+The CoM is estimated from encoders + IMU by kinematics, anchored on the planned stance feet (no ground-truth CoM or
+foot position is used by the controller). Metrics (CoP, CoM) are still measured from the true state, like a force plate.
+`basic_tier.py` uses the realistic sensing in every test. Joint stops: knee 0-135° (CAD geometry check,
+`docs/SIM_RESULTS.md` section 4) and the toe ROMs come from CAD; every other range is still the AAOS human ROM (the
+robot's own stops are not in the CAD: TBD).
 
 ## Controllers (scripted, no learning)
 
@@ -77,9 +109,10 @@ normal ROM placeholders, not the robot's mechanical stops (TBD).
 
 ## Known limits
 
-No sensor noise or delay (quiet-standing sway is not comparable to a human's without them); no self-collision; foot
-friction 1.0 (ESTIMATE); armature 0 (TBD); joint stops TBD; the servo-only standing hold is sensitive to the drop
-transient near the gain threshold (M low mass falls at kp_rad 0.05 but stands at 0.04 and 0.06).
+No self-collision; foot friction 1.0 sliding / 0.005 torsional (ESTIMATE, sole material not selected); armature 0 (TBD);
+joint stops other than knee and toes TBD; servo-internal encoder quantization and tendon stretch not modelled; the
+hip / shoulder block volume is not scaled with s (pre-existing; total mass is reconciled to the budget, only its
+placement is affected). The servo-only standing hold is sensitive to the drop transient near the gain threshold.
 
 ## Results in this commit (size M unless noted; 2026-12-09)
 
@@ -89,3 +122,6 @@ transient near the gain threshold (M low mass falls at kp_rad 0.05 but stands at
 - `gain_study.json`: ankle stiffness threshold, XM540 (no assist) vs XH540 (+ assist) knee, M mid. **Run at kv 0.03 kp**
   (before the damping change), 10 s.
 - `basic_results.json`, `basic_results.md`, `basic_verdicts.json`: Basic tier, pass/fail against the size-scaled bar.
+  **Pre-step-1** (ideal sensing, ki 3.0, config stance, lumped toes): superseded when the Basic tier is rerun.
+- `standing_check.json` / `.md` (step 1): 30 s quiet standing at every size and mass case with the Basic-tier controller,
+  ideal vs realistic sensing, straighter stance (Craig 22:40), 10 tendon toes.

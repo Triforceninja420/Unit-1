@@ -405,3 +405,19 @@ Craig asked for a design that closes the knee speed gap at every size, including
 | Torque | Driver limited to about 7.1 N·m (estimate), so the 90° bend with the second spring and the stance tables carry over; the straighter stance is no longer needed (rated 3 N·m ÷ hold is 2.2–2.3×) | none |
 | Cost and mass per robot | −$643.98 on the knees (S $9,950.90 / M $9,995.80 / L $10,126.46 / HD $10,419.61 before the TBD items); +406 g | totals for HD-S and HD-M follow the size ladder |
 | Rejected | YM070-210-R051-RH ($2,748.39 each, sold out, 4–6 month lead; +$4,255.00 per robot, +1,250 g); step-up belt or gear (torque halves, radial load exceeds 40 N); spring storage (does not raise the servo's speed limit); AK70-10 (larger, kept as the alternative if more than 9 N·m peak is needed) | none |
+
+## Sim gap fixes, step 1: realistic sim (2026-12-09, ~10:40–11:05 PM PT; no BOM or firmware change)
+
+Craig's directive (10:37 PM PT): fix all the gaps, prioritized by the Basic-tier gate, making the sim realistic before tuning. Craig's 10:40 PM PT decision: the straighter stance is the sim default. Step 1 is in `sim/mujoco/sensors.py`, `sim/mujoco/harness.py`, `sim/mujoco/gait.py`, `sim/mujoco/build_model.py` and `sim/mujoco/servos.py`; results are in `sim/mujoco/standing_check.md`.
+
+### Jade's call for Craig's review: modelling choices in step 1
+
+| Item | Call |
+| :--- | :--- |
+| Servo integral gain | **0** in the sim (the Dynamixel X / MX(2.0) and Feetech STS factory default). The sim had an own-estimate I term (3/s) that caused the 1.8 / 3.1 Hz standing limit cycle behind the 446 mm/s Basic-tier sway |
+| Dynamixel Return Delay Time | Modelled at **0** (firmware sets it at boot). At the factory default (500 µs per servo) a 14-servo Sync Read takes 9.4 ms instead of 2.4 ms, close to the whole 10 ms loop. For the firmware job, not a hardware change |
+| IMU | BNO085 game rotation vector at **200 Hz** (3.7 ms typical latency, CEVA datasheet section 6.8) rather than 100 Hz (6.6 ms) |
+| Stance at L | The straighter stance at L is **15.5°, Y −282.7 mm**, the value on main in `docs/GAIT_GAP_PROPOSAL.md` section 9.5 after the L mass rose (the 10:24 PM message had 16.0°, −282.5 mm) |
+| Toe sheath coupling | Ankle pitch and roll shift each toe by sheath gap ÷ channel offset (0.074 / 0.064 / 0.057 rad per rad at S / M / L-HD). The controller compensates it from the measured ankle angles, the `firmware/NOTES.md` hand method extended to the toes. The direction of the shift is an estimate until bench B4 |
+| Toe drive | One STS3032 per toe (10 toes). Plain 5 mm spool (the stepped spool radii are not drawn) and sheath friction μ 0.075 over a 90° bend, both estimates: **0.21 / 0.24 / 0.28 N·m stall per toe** at S / M / L-HD |
+| Joint stops | Knee 0–135° and the toe ROMs come from CAD. The other joints keep the AAOS human ROM, because the robot's stops are not in the CAD (TBD) |
