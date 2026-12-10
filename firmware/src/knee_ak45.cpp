@@ -26,7 +26,9 @@ KneeAk45::KneeAk45(KneeCanPort &port)
     : port_(port), state_(KNEE_OFF), faults_(0), cause_(LOWER_NONE),
       model_{KneeThermal::WindingModel(kModel), KneeThermal::WindingModel(kModel)},
       rest_(C::TH_REST_ENTER_C, C::TH_REST_EXIT_C, C::REST_MIN_MS),
-      lower_t0_(0), last_update_ms_(0), have_update_(false), tx_fail_(0), recoveries_(0) {
+      lower_t0_(0), last_update_ms_(0), have_update_(false), tx_fail_(0), recoveries_(0),
+      single_{false, false}, single_start_{0.0f, 0.0f}, single_t0_{0, 0},
+      lift_active_{false, false}, lift_started_{false, false}, lift_t0_{0, 0} {
     cal_.valid = false;
     for (int i = 0; i < 2; i++) {
         cal_.zero_out_deg[i] = 0.0f;
@@ -153,10 +155,30 @@ void KneeAk45::sendDisable(int i) {
     t_[i].disable_sent++;
 }
 
+// Torque cap of a knee that is running the lowering profile. Craig 2026-12-10 12:13 AM PT: the heat
+// throttle and the shed cap stay active. Craig 2026-12-10 12:23 AM PT: in the power-loss lowering only,
+// both are lifted (cap = LIFT_MAX_NM = the 7 N*m peak) from the profile setpoint LIFT_START_DEG for at
+// most LIFT_TIME_CAP_MS (bounds: Jade's call for Craig's review, SYSTEMS_SPEC 16.7).
+float KneeAk45::loweringCap(int i, uint8_t shed_level, bool lift_allowed, uint32_t now_ms) {
+    float th_cap = KneeThermal::thermalCapNm(t_[i].winding_c, kDerate);
+    float cap = KneeThermal::kneeCapNm(th_cap, shed_level, C::SHED_LEG_FACTOR, C::SHED_LEG_FLOOR,
+                                       C::TORQUE_PEAK_NM);
+    lift_active_[i] = false;
+    if (lift_allowed && sp_[i] >= C::LIFT_START_DEG) {
+        if (!lift_started_[i]) { lift_started_[i] = true; lift_t0_[i] = now_ms; }
+        if ((uint32_t)(now_ms - lift_t0_[i]) < C::LIFT_TIME_CAP_MS) {
+            cap = C::LIFT_MAX_NM;
+            lift_active_[i] = true;
+        }
+    }
+    return cap;
+}
+
 void KneeAk45::startLowering(uint32_t now_ms, LowerCause c) {
     state_ = KNEE_LOWERING;
     cause_ = c;
     lower_t0_ = now_ms;
+    single_[0] = single_[1] = false;
     for (int i = 0; i < 2; i++) lower_start_[i] = fresh(i, now_ms) ? romClamp(t_[i].flex_deg) : romClamp(sp_[i]);
 }
 
@@ -185,6 +207,7 @@ void KneeAk45::operatorLower(uint32_t now_ms) {
 bool KneeAk45::clearFaults() {
     if (state_ != KNEE_OFF && state_ != KNEE_CUT) return false;
     faults_ = 0; cause_ = LOWER_NONE; tx_fail_ = 0; recoveries_ = 0;
+    for (int i = 0; i < 2; i++) { single_[i] = false; lift_active_[i] = false; lift_started_[i] = false; }
     for (int i = 0; i < 2; i++) { t_[i].last_error = 0; t_[i].disable_ack = false; t_[i].disable_sent = 0; }
     state_ = KNEE_OFF;
     return true;
@@ -211,11 +234,26 @@ void KneeAk45::update(uint32_t now_ms, const KneeInputs &in) {
     bool driving = (state_ == KNEE_RUN || state_ == KNEE_REST || state_ == KNEE_LOWERING);
     if (driving) checkFaults(now_ms);
 
+    // Craig 2026-12-10 12:23 AM PT: a CAN loss of one knee lowers only that knee. Both knees silent, or any
+    // other fault, still lowers both.
+    const uint16_t can_bits = KF_CAN_LOSS_L | KF_CAN_LOSS_R;
+    const uint16_t can_f = faults_ & can_bits;
+    const bool one_can = (can_f == KF_CAN_LOSS_L) || (can_f == KF_CAN_LOSS_R);
+
     if (state_ == KNEE_RUN || state_ == KNEE_REST) {
-        if (faults_)              startLowering(now_ms, LOWER_FAULT);
-        else if (in.kill_switch)  startLowering(now_ms, LOWER_KILL);
+        if (in.kill_switch)       startLowering(now_ms, LOWER_KILL);
         else if (in.bms_trip)     startLowering(now_ms, LOWER_BMS);
         else if (in.power_loss)   startLowering(now_ms, LOWER_POWER);
+        else if (faults_ & ~can_bits) startLowering(now_ms, LOWER_FAULT);
+        else if (can_f == can_bits)   startLowering(now_ms, LOWER_FAULT);
+        else if (one_can) {
+            int f = (can_f == KF_CAN_LOSS_L) ? 0 : 1;
+            if (!single_[f]) {
+                single_[f] = true;
+                single_t0_[f] = now_ms;
+                single_start_[f] = romClamp(sp_[f]);   // no read-back: start from the last setpoint
+            }
+        }
     }
 
     if (state_ == KNEE_RUN || state_ == KNEE_REST) {
@@ -228,6 +266,17 @@ void KneeAk45::update(uint32_t now_ms, const KneeInputs &in) {
             returning_[0] = returning_[1] = true;
         }
         for (int i = 0; i < 2; i++) {
+            if (single_[i]) {
+                uint32_t el = (uint32_t)(now_ms - single_t0_[i]);
+                float rate = 0.0f;
+                sp_[i] = lowerProfileDeg(single_start_[i], el / 1000.0f, &rate);
+                sendMit(i, sp_[i], rate, C::KP_LOWER, C::KD_LOWER, in.tff_nm[i], loweringCap(i, in.shed_level, false, now_ms), now_ms);
+                float end_s = lowerProfileEndS(single_start_[i]);
+                if ((el / 1000.0f >= end_s + C::LOWER_DONE_GRACE_MS / 1000.0f || el >= C::LOWER_WATCHDOG_MS) &&
+                    !t_[i].disable_ack && t_[i].disable_sent < C::DISABLE_RETRIES)
+                    sendDisable(i);
+                continue;
+            }
             float target, rate;
             if (state_ == KNEE_REST) {
                 target = romClamp(in.rest_stance_deg);
@@ -256,11 +305,7 @@ void KneeAk45::update(uint32_t now_ms, const KneeInputs &in) {
             sp_[i] = lowerProfileDeg(lower_start_[i], t, &rate);
             float e = lowerProfileEndS(lower_start_[i]);
             if (e > end_s) end_s = e;
-            // Craig 2026-12-10 12:13 AM PT: the heat throttle and the torque limits stay active during the
-            // lowering (same caps as RUN), and the lowering still ends at 135 deg.
-            float th_cap = KneeThermal::thermalCapNm(t_[i].winding_c, kDerate);
-            float cap = KneeThermal::kneeCapNm(th_cap, in.shed_level, C::SHED_LEG_FACTOR, C::SHED_LEG_FLOOR,
-                                               C::TORQUE_PEAK_NM);
+            float cap = loweringCap(i, in.shed_level, cause_ == LOWER_POWER, now_ms);
             sendMit(i, sp_[i], rate, C::KP_LOWER, C::KD_LOWER, in.tff_nm[i], cap, now_ms);
             if (!(fresh(i, now_ms) && t_[i].flex_deg >= C::LOWER_END_DEG - C::LOWER_DONE_TOL_DEG)) done = false;
         }
@@ -268,6 +313,7 @@ void KneeAk45::update(uint32_t now_ms, const KneeInputs &in) {
                    (el_ms >= C::LOWER_WATCHDOG_MS);
         if (cut) {
             state_ = KNEE_CUT;
+            lift_active_[0] = lift_active_[1] = false;
             for (int i = 0; i < 2; i++) sendDisable(i);
         }
         return;

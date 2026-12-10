@@ -66,7 +66,7 @@ def lib(tmp_path_factory):
         "sim_set_err": (None, [I, I]), "sim_set_busoff": (None, [I, I]), "sim_set_txfail": (None, [I]),
         "sim_recoveries": (I, []), "sim_run": (None, [I, F, F, F, F, I, I, I, I, F]), "sim_enable": (I, []),
         "sim_operator_lower": (None, []), "sim_operator_disable": (None, []), "sim_clear": (I, []),
-        "sim_state": (I, []), "sim_faults": (I, []), "sim_cause": (I, []), "sim_now": (U32, []),
+        "sim_state": (I, []), "sim_single": (I, [I]), "sim_lift": (I, [I]), "sim_faults": (I, []), "sim_cause": (I, []), "sim_now": (U32, []),
         "sim_flex": (F, [I]), "sim_sp": (F, [I]), "sim_cap": (F, [I]), "sim_winding": (F, [I]),
         "sim_last_error": (I, [I]), "sim_mit": (F, [I, I]), "sim_mit_count": (I, [I]),
         "sim_disable_count": (I, [I]), "sim_disable_ack": (I, [I]), "sim_rest_count": (I, []),
@@ -392,23 +392,89 @@ def test_torque_bound_limits_position_error(lib):
     assert lib.sim_cap(0) == pytest.approx(5.95)
 
 
-def test_can_loss_starts_lowering_then_cuts(lib):
-    assert start(lib) == 1
-    run(lib, 200)
-    lib.sim_set_fb(1, 0)
-    run(lib, 40)
-    assert lib.sim_state() == RUN                                  # within the 50 ms timeout
-    run(lib, 30)
-    assert lib.sim_state() == LOWERING and lib.sim_cause() == CAUSE_FAULT
+def test_one_knee_can_loss_lowers_only_that_knee(lib):
+    """Craig 2026-12-10 12:23 AM PT: a CAN loss of one knee lowers only the faulted knee."""
+    assert start(lib, flex=25.0) == 1
+    run(lib, 200, cmd=25.0)
+    lib.sim_set_fb(1, 0)                                            # right knee silent
+    run(lib, 40, cmd=25.0)
+    assert lib.sim_state() == RUN and lib.sim_single(1) == 0        # within the 50 ms timeout
+    run(lib, 30, cmd=25.0)
+    assert lib.sim_state() == RUN                                   # the healthy knee does not auto-lower
+    assert lib.sim_single(1) == 1 and lib.sim_single(0) == 0
     assert lib.sim_faults() & KF_CAN_R and not lib.sim_faults() & KF_CAN_L
-    end = lib.k_profile_end(25.0)
-    run(lib, int((end + 0.4) * 1000))
-    assert lib.sim_state() == LOWERING                             # right knee never confirms 135 deg
-    run(lib, 200)
-    assert lib.sim_state() == CUT and lib.sim_cut() == 1
-    assert lib.sim_disable_count(0) == 1 and lib.sim_disable_ack(0) == 1   # left acknowledged at once
-    run(lib, 500)
-    assert lib.sim_disable_count(1) == 10                           # right: retries, then stops
+    run(lib, 1000, cmd=25.0)
+    assert lib.sim_sp(0) == pytest.approx(25.0, abs=0.01)           # left keeps the caller's target
+    assert lib.sim_sp(1) > 25.0                                     # right runs the lowering profile
+    assert lib.sim_state() == RUN and lib.sim_cut() == 0
+    run(lib, 15000, cmd=25.0)
+    assert lib.sim_state() == RUN and lib.sim_cut() == 0            # no leg cut from a one-knee CAN loss
+    assert lib.sim_disable_count(1) == 10 and lib.sim_disable_count(0) == 0   # only the faulted knee
+
+
+def test_both_knees_can_loss_lowers_both(lib):
+    assert start(lib) == 1
+    lib.sim_set_fb(0, 0)
+    lib.sim_set_fb(1, 0)
+    run(lib, 80)
+    assert lib.sim_state() == LOWERING and lib.sim_cause() == CAUSE_FAULT
+
+
+def test_power_loss_during_one_knee_can_loss_lowers_both_with_lift(lib):
+    assert start(lib) == 1
+    lib.sim_set_fb(1, 0)
+    run(lib, 80)
+    assert lib.sim_single(1) == 1 and lib.sim_state() == RUN
+    run(lib, 10, power=1)
+    assert lib.sim_state() == LOWERING and lib.sim_cause() == CAUSE_POWER and lib.sim_single(1) == 0
+
+
+def test_power_loss_lift_window(lib):
+    """Lifted window (Craig 12:23 AM PT; bounds Jade's call): power-loss lowering, profile setpoint >= 30 deg."""
+    assert start(lib, flex=25.0) == 1
+    for i in (0, 1):
+        lib.sim_set_temp(i, 92)                                     # NTC 92: derated, under the 95 C fault
+    run(lib, 100, shed=3)
+    run(lib, 10, power=1, shed=3)
+    assert lib.sim_state() == LOWERING and lib.sim_cause() == CAUSE_POWER
+    assert lib.sim_sp(0) < 30.0 and lib.sim_lift(0) == 0
+    assert lib.sim_cap(0) < 3.0                                     # before 30 deg: caps on
+    for _ in range(100):
+        run(lib, 10, power=1, shed=3)
+        if lib.sim_lift(0):
+            break
+    assert lib.sim_lift(0) == 1 and lib.sim_sp(0) >= 30.0
+    assert lib.sim_cap(0) == pytest.approx(7.0) and lib.sim_cap(1) == pytest.approx(7.0)
+    run(lib, 4000, power=1, shed=3)
+    assert lib.sim_lift(0) == 1 and lib.sim_cap(0) == pytest.approx(7.0)   # 4 s in the window: still lifted
+
+
+def test_power_loss_lift_lasts_until_the_cut(lib):
+    """The 10 s time cap (LIFT_TIME_CAP_MS) is a backstop: the lowering is cut at the profile end + 0.5 s, or by
+    the 15 s watchdog, so the lifted window never outlives the lowering. Here the knee does not follow."""
+    assert start(lib, flex=40.0) == 1
+    for i in (0, 1):
+        lib.sim_set_follow(i, 0)
+        lib.sim_set_temp(i, 92)
+    run(lib, 10, power=1)
+    assert lib.sim_state() == LOWERING and lib.sim_lift(0) == 1 and lib.sim_cap(0) == pytest.approx(7.0)
+    end = lib.k_profile_end(40.0)
+    run(lib, int((end + 0.3) * 1000), power=1)
+    assert lib.sim_state() == LOWERING and lib.sim_lift(0) == 1     # still lifted inside the grace
+    run(lib, 400, power=1)
+    assert lib.sim_state() == CUT and lib.sim_lift(0) == 0          # the cut ends the lifted window
+
+
+def test_lift_only_for_power_loss(lib):
+    assert start(lib, flex=60.0) == 1
+    lib.sim_operator_lower()
+    run(lib, 100, shed=3)
+    assert lib.sim_state() == LOWERING and lib.sim_sp(0) >= 60.0
+    assert lib.sim_lift(0) == 0 and lib.sim_cap(0) == pytest.approx(5.95)
+    assert start(lib, flex=60.0) == 1
+    run(lib, 10, kill=1, shed=3)
+    run(lib, 100, kill=1, shed=3)
+    assert lib.sim_cause() == CAUSE_KILL and lib.sim_lift(0) == 0 and lib.sim_cap(0) == pytest.approx(5.95)
 
 
 @pytest.mark.parametrize("which,cause", [("kill", CAUSE_KILL), ("bms", CAUSE_BMS), ("power", CAUSE_POWER)])

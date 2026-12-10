@@ -82,6 +82,16 @@ namespace KneeAk45Config {
     constexpr uint32_t LOWER_DONE_GRACE_MS = 500;   // [none] cut this long after the profile ends even if the
                                                     // read-back never arrives
 
+    // ---- Lifted window at the end of the power-loss lowering (Craig 2026-12-10 12:23 AM PT: lift the heat
+    //      throttle and the battery current-limit cap for the final part so the knee holds the profile to
+    //      135 deg). Bounds, Jade's call for Craig's review (docs/SYSTEMS_SPEC.md 16.7): ----
+    constexpr float    LIFT_START_DEG    = 30.0f;   // profile setpoint at or past 30 deg knee flexion: the
+                                                    // required torque first exceeds the 2.0 N*m floor at
+                                                    // 32.75 deg at HD, the worst size (bom/ak45_study.py)
+    constexpr float    LIFT_MAX_NM       = 7.0f;    // = the 7 N*m peak; the largest need is 6.42 N*m (M, 135 deg)
+    constexpr uint32_t LIFT_TIME_CAP_MS  = 10000;   // from entering the window: planned 8.5 s (30 -> 90 at
+                                                    // 30 deg/s 2 s, 2 s hold, 90 -> 135 at 10 deg/s 4.5 s) + 1.5 s
+
     // ---- Thermal model and thresholds (aligned 2026-12-10 with docs/KNEE_THERMAL.md, the two-exponential fit
     //      to CubeMars's AK45-10 V3.0 temperature-rise curves; every value is an estimate for the B32 / K1 fit) ----
     // Two signals per knee:

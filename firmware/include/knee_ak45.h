@@ -82,6 +82,9 @@ public:
     uint16_t faults() const { return faults_; }
     LowerCause lowerCause() const { return cause_; }
     bool cutRequested() const { return state_ == KNEE_CUT; }   // drive the leg-branch cut output
+    // Craig 2026-12-10 12:23 AM PT: a CAN loss of one knee lowers only that knee; the other keeps running.
+    bool singleKneeLowering(int i) const { return single_[i]; }
+    bool liftActive(int i) const { return lift_active_[i]; }   // power-loss lowering, lifted window (16.7)
     bool restActive() const { return state_ == KNEE_REST; }
     uint32_t restCount() const { return rest_.count(); }
     const KneeTelemetry &knee(int i) const { return t_[i]; }
@@ -97,6 +100,7 @@ private:
     void startLowering(uint32_t now_ms, LowerCause c);
     void sendMit(int i, float sp_deg, float v_dps, float kp, float kd, float tff, float cap, uint32_t now_ms);
     void sendDisable(int i);
+    float loweringCap(int i, uint8_t shed_level, bool lift_allowed, uint32_t now_ms);
     bool fresh(int i, uint32_t now_ms) const;
     float knee2out(int i, float flex_deg) const;
     float out2knee(int i, float out_deg) const;
@@ -121,4 +125,10 @@ private:
     bool have_update_;
     uint8_t tx_fail_;
     uint8_t recoveries_;
+    bool  single_[2];          // that knee alone runs the lowering profile (one-knee CAN loss)
+    float single_start_[2];
+    uint32_t single_t0_[2];
+    bool  lift_active_[2];
+    bool  lift_started_[2];
+    uint32_t lift_t0_[2];
 };
