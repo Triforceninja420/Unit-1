@@ -2145,3 +2145,19 @@ Craig's calls on the picks of `docs/BODY_AUDIT.md` (his words in quotes):
 **Jumping jacks (Craig, 6:34 AM PT).** Parked as a later-phase motion goal beside the dance routine (`docs/OPEN_FLAGS.md` E15, E28); it starts only after Basic walking passes. Craig's stated ambition is for Unit-1 to eventually "do more than any human ever could". No design work yet. Note for that phase: jumping needs flight phases, landing impact absorption, and much higher leg peak torque and power than walking, which is an actuator-class question for that phase.
 
 **For the fabricator:** the pitch-stage parts at all six sizes (one per ankle; `docs/ANKLE_STAGE.md` section 9, `docs/OPEN_FLAGS.md` C5) and bench B44 before the stage is built into a robot.
+
+## 2026-12-10, 7:26 AM PT — Chore roadmap picks (Craig; logged by Jade about 8:05 AM PT)
+
+**Chore roadmap picks (Craig, 7:26 AM PT, Dec 10 2026: "Go with yours" to all seven).** Source: the chore roadmap Page (laundry, breakfast and mowing), section "Decided design picks". Design and spec decisions only; no hardware, CAD, firmware, sim or mass-model file changed.
+
+1. **Reach:** laundry and breakfast are planned around a chore station or step-up platform at the L and HD sizes, settled after a Phase 1 reach study. A larger size class above 600 mm is opened only if that study fails. Basis: overhead grip reach 654-831 mm against a 981 mm washer top and a 914 mm counter.
+2. **Mowing:** supervise a robotic mower first. Pushing a standard push mower (25.5-33.1 kg, handle about 973 mm) needs a robot taller than the handle and heavier than the mower.
+3. **Hands:** keep the tendon-driven hands with servos in the torso. Add fingertip touch and force sensing, key pinch and thumb opposition first. Bench B23 and B26 judge the hand.
+4. **Protection:** splash-resistant limbs through replaceable sleeves, with a sealed and serviceable core; no submersion rating; no mowing in rain.
+5. **Session length:** chore sessions of 30 minutes or less, with dock and cool-down between them, matching the existing 30 min powered-session cap. Revisit active cooling once bench thermal data exists.
+6. **Task AI:** LOCAL profile on the home network for chores; TRAVEL stays deferred (OPEN_FLAGS D1).
+7. **Breakfast staging:** cold items, toaster and pouring first; the stovetop goes last, behind a heat-safety review, and after laundry is proven.
+
+Craig's repairability principle (6:37 AM PT, "It can always be repaired if anything gets damaged too.") and the 6:39 AM PT note that skin repair means patching with fresh platinum silicone or a silicone adhesive from the Dragon Skin family are recorded on the same Page, "Repairability by design". Self-healing elastomers are noted as a future option only.
+
+**For the fabricator:** robotic-mower choice and dock/boundary hardware; chore station or platform build; fingertip touch and force sensors; gaskets, seals and vent filters; platinum silicone and silicone adhesive picks for patching Dragon Skin 10; bench B23/B26 (grip and pinch).
