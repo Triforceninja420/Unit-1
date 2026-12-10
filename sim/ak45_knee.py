@@ -121,9 +121,19 @@ def speed_ratio(n, ta, V, rotor=True, old_bar=False):
     return A.ak45_rpm(swing_load(n, ta, rotor), V) * 6.0 / B.bar(n)
 
 
+# Craig 2026-12-10 about 12:30 AM PT, on the three needs-OK items of AK45 knee 3/n:
+#   (1) S uses the FULL 1.25 N.m stage 1 and accepts 0.938 of the raised swing bar at 22.2 V (one-leg stance margin 1.49x).
+#   (2) HD-S keeps 0.85 N.m and meets the bar.
+#   (3) The B29 second-spring release is allowed only in supported postures.
+TA_CRAIG = {"S": 1.25}
+TA_RULE = {"S": "Craig 12:30 AM PT", "HD-S": "Jade's call (rule), kept by Craig 12:30 AM PT"}
+
+
 def pick_ta(n):
-    """Jade's call: the stiffest stage 1 (0.05 N.m steps, capped at the study's 1.25) whose loaded knee, rotor included,
-    still reaches Craig's raised bar at 22.2 V."""
+    """Applied stage 1 at the stance flexion: S 1.25 N.m (Craig, 12:30 AM PT); otherwise the stiffest stage 1 (0.05 N.m steps,
+    capped at the study's 1.25) whose loaded knee, rotor included, still reaches Craig's raised bar at 22.2 V."""
+    if n in TA_CRAIG:
+        return TA_CRAIG[n]
     ta = TA_CAP
     while ta > TA_OLD and speed_ratio(n, ta, VPICK) < 1.0:
         ta = round(ta - 0.05, 2)
@@ -242,7 +252,8 @@ def render():
     a("| :--- | " + " | ".join(["---:"] * len(ORDER)) + " |")
     a(row("Mass used (high end with the AK45, kg; bom/ak45_study.py)", [f(holds(n, TA_OLD)["m"]) for n in ORDER]))
     a(row("Stance flexion, deg", [f(A.SIZES[n]["stance"], 1) for n in ORDER]))
-    a(row("**Stage-1 torque at the stance, N.m: applied pick (Jade's call)**", [f"**{f(picks[n])}**" for n in ORDER]))
+    a(row("**Stage-1 torque at the stance, N.m: applied**", [f"**{f(picks[n])}**" for n in ORDER]))
+    a(row("Stage 1: who set it", ["**" + TA_RULE[n] + "**" if n in TA_RULE else "Jade's call (rule)" for n in ORDER]))
     for lab, tas in [("old 0.355", {n: TA_OLD for n in ORDER}), ("study 1.25", {n: TA_STUDY for n in ORDER}), ("applied", picks)]:
         a(row(f"Two-leg stance hold net, N.m = rated / net ({lab})", [f"{f(holds(n, tas[n])['two'])} = {f(holds(n, tas[n])['two_x'], 1)}x" for n in ORDER]))
         a(row(f"One-leg walking-stance hold, N.m (rated 2.5) ({lab})", [f"{f(holds(n, tas[n])['one'])} ({f(holds(n, tas[n])['one_x'])}x)" for n in ORDER]))
@@ -251,7 +262,7 @@ def render():
     a(row("Swing at 22.2 V / raised bar, study 1.25 (rotor + yoke in)", [f"{speed_ratio(n, TA_STUDY, VPICK):.3f}" for n in ORDER]))
     a(row("Swing at 18.0 V / old toe-off bar (576 ... 505), applied (study method, no rotor)", [f"{speed_ratio(n, picks[n], 18.0, old_bar=True):.3f}" for n in ORDER]))
     a(row("**Swing-speed cost of the stiffer spring at 22.2 V, deg/s lost (applied vs 0.355)**", [f"**{(speed_ratio(n, TA_OLD, VPICK) - speed_ratio(n, picks[n], VPICK)) * B.bar(n):.1f}**" for n in ORDER]))
-    a(row("Kneel / sit past 100 deg, stage 2 released (B29): two-leg net at 135 deg, N.m = 7 N.m peak / net",
+    a(row("B29 release, supported postures only (Craig 12:30 AM PT): free two-leg net at 135 deg, stage 2 released, N.m = 7 N.m peak / net",
           [f"{f(A.net_knee(n, 135.0, holds(n, picks[n])['m'], 0.0, picks[n]))} = {f(A.AK45['peak'] / A.net_knee(n, 135.0, holds(n, picks[n])['m'], 0.0, picks[n]), 2)}x" for n in ORDER]))
     a(row("Rotor + yoke + drum 1 share of the swing load at the raised bar, N.m", [f"{swing_load(n, picks[n]) - swing_load(n, picks[n], rotor=False):.3f}" for n in ORDER]))
     a("")

@@ -55,16 +55,18 @@ def test_doc_block_is_current():
     assert K.current(t) == K.render()
 
 
-def test_stage1_pick_meets_the_brief_at_every_size():
+def test_stage1_applied_craig_picks():
+    # Craig 2026-12-10 about 12:30 AM PT: S 1.25 (accepts 0.938 of the raised bar at 22.2 V), HD-S 0.85, others 1.25
     K = _mod()
+    picks = {n: K.pick_ta(n) for n in K.ORDER}
+    assert picks == {"S": 1.25, "HD-S": 0.85, "M": 1.25, "HD-M": 1.25, "L": 1.25, "HD": 1.25}
     for n in K.ORDER:
-        ta = K.pick_ta(n)
-        h = K.holds(n, ta)
-        assert K.TA_OLD < ta <= K.TA_CAP, n
+        h = K.holds(n, picks[n])
         assert h["two_x"] >= 2.0, n                      # two-leg hold at least 2x the rating
         assert h["one"] <= 2.5, n                        # one-leg walking stance at or under the 2.5 N.m rating
-        assert K.speed_ratio(n, ta, 22.2) >= 1.0, n      # Craig's raised bar at 22.2 V, rotor and yoke included
-        assert K.speed_ratio(n, ta, 18.0, old_bar=True) >= 1.0, n   # the old toe-off bar at the 18.0 V cut
+        r = K.speed_ratio(n, picks[n], 22.2)              # Craig's raised bar at 22.2 V, rotor and yoke included
+        assert r >= 1.0 if n != "S" else abs(r - 0.938) < 0.001, (n, r)
+        assert K.speed_ratio(n, picks[n], 18.0, old_bar=True) >= 1.0, n   # the old toe-off bar at the 18.0 V cut
 
 
 def test_stage2_kept_with_unchanged_angles_and_stops_clear():
