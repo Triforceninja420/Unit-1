@@ -739,3 +739,39 @@ Bench check of the stock STS3250 at the ankle:
 ### For the fabricator (not Craig's items)
 - Bench test K1 for the AK45-10 knee in a real skin sample (housing, in-skin air and outside skin thermocouples), driver over-temperature thresholds read with the CubeMars upper computer, NTC location in the motor.
 - No part, order or drawing is involved in the human reference or the mass fixes.
+
+## 2026-12-09, 11:37 PM PT — Craig approved the AK45-10 V3.0 knees at all six sizes (pending the fit, mass and thermal checks)
+
+| # | Craig's decision | Applied |
+| :--- | :--- | :--- |
+| 1 | **Knees: CubeMars AK45-10 V3.0 KV75 at all six sizes, on a 6S pack**, in a deeper knee block (60–66 mm). It reverses the 11:23 PM PT "keep the XH540-W150-T" call | Design study and checks in `docs/AK45_DEEP_KNEE_PROPOSAL.md`, the knee block in `cad/knee_block_ak45.scad`, the numbers in `bom/ak45_study.py`. **Approved pending these checks; nothing adopted yet:** the BOM, `VARIANTS`, `cad/femur_knee.scad`, `cad/knee_assist.scad` and the sim are unchanged. The remaining changes are the adoption checklist, section 10 of the study |
+| 2 | **Continuous-torque fix: a stiffer stage-1 spring plus firmware heat throttling** on the motor NTC | Stage 1 re-sized to 1.25 N·m at the stance (Jade's pick, section 5 of the study); the thermal model is in the knee firmware another job is landing (`firmware/include/knee_ak45_config.h`) |
+
+**Check results:**
+- **Speed: passes at all six sizes.** Loaded swing ÷ the scaled target at the 18.0 V cut is 1.01 / 1.05 / 1.08 / 1.11 / 1.14 / 1.14 (S / HD-S / M / HD-M / L / HD), and at the 21.6 V nominal 1.25–1.41. The gap is closed.
+- **Knee block fit and the 0–135° range: pass at all six sizes.** Block depth is 60.3–66.8 mm (HD is 0.8 mm over 66 because of the 0.25 mm fit clearance).
+- **Mass: passes.** High ends are 12.68–16.96 kg, at least 10.24 kg under the 27.2 kg cap.
+- **Continuous torque: passes thinly.** Walking RMS is 1.01–1.09× the 2.5 N·m rating and turning 1.00–1.08×; standing is 11–17×. A held 90° bend is 0.54–0.73×, so it is time-limited by the throttle.
+
+**Checks that fail (stated plainly):**
+- **S:** no 6S pack fits the trunk (the custom 6S1P needs 142.4 mm against 129.3 mm), the same failure S has on 4S today.
+- **M:** the 120 A 6S2P is 1.5 mm over the bay (150.1 against 148.6 mm), so M takes the Nexus 6S1P.
+- **The 6S1P at S, M and HD-S:** its 60 A rating is under the 80 A that the 1.2 × rule needs for the 1,200 W sustained limit at 18.0 V.
+- **The lowering:** the 135° end point is under the 1.5× line at S 1.44×, HD-S 1.15×, M 1.09×, HD-M 1.36× and L 1.42× (inside the 7.0 N·m peak).
+- **The AK60-39 V3.0 (11:34 PM PT add):** it does not fit the 60–66 mm block at any size (it needs 86.3–92.8 mm), does not fit at hip pitch, and is slower than the XH540 on 6S.
+
+**Needs Craig's OK:**
+- **The pack and current limit at S, M and HD-S.** Conservative: the 6S1P with 50 A sustained (900 W at 18.0 V) and never above 60 A, the numbers `docs/POWER_6S.md` proposes for HD-S. The alternatives are the 6S2P at M at 76 % packing, or a larger bay.
+- **The 135° end of the lowering at the five sizes under 1.5×.** Conservative: end the descent earlier, at an angle set on the bench in B28.
+
+**Jade's calls for Craig's review:**
+- **Knee block:** the actuator in a lateral cup, with the medial drums, arm and stub axle; a 0.25 mm motor fit; a 4 mm aluminium tibia plate.
+- **Springs:** the stage-1 drum at 0.5 × the bar depth, at 1.25 N·m; no stage 2 or release at HD-S (the CAD keeps the stack); M keeps a light stage 2.
+- **Power:** one 6S pack and no split, with the existing converters; the 125 A main fuse kept; two 10 A knee-branch fuses; the reserve window 17.0 → 15.0 V.
+
+**For the fabricator (not Craig's items):**
+- **Actuators and springs:** AK45-10 V3.0 stock; the stage-1 and stage-2 springs to the study's specs.
+- **Knee parts:** the tibia plate material; M2.5 inserts.
+- **Power:** the 6S packs and the custom 6S1P at S; the charger at 6S from the 24 V dock; the OVP input rating.
+- **Electronics:** the CAN transceiver; reserve-bank parts rated above 25.2 V.
+- **Measurements:** the plug clocking from the STEP model; the knee thermal constants on the bench.
