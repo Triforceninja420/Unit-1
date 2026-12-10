@@ -393,3 +393,15 @@ The four hard calls of the hand pass above are decided. Craig's standing rule (1
 | Pinch opposition angle | 70 deg proposal `[none]`, set by B26 |
 | Power grasp | Opposition stays 0 `[none]` |
 | Not drawn | Turret tendon routing, extra sheath seats, bearing, strength: TBD for the fabricator |
+
+## Knee speed fix against the scaled target (recommendation for Craig's OK, 2026-12-09, 10:37 PM PT; not applied)
+
+Craig asked for a design that closes the knee speed gap at every size, including HD-S (s about 1.075) and HD-M (s about 1.225). It is in `docs/GAIT_GAP_PROPOSAL.md` section 12. It changes the BOM and the power architecture, so it is a recommendation only: `bom/` and `docs/BOM.md` are not edited, and option I (XH540-W150-T knees) stays the standing design until Craig decides. All numbers are estimates; HD-S and HD-M use placeholder masses until the size-ladder proposal lands.
+
+| Item | Recommendation | Open |
+| :--- | :--- | :--- |
+| Actuator | **CubeMars AK60-6 V1.1 KV140** on both knees ($298.90 each on the vendor page; 368 g; Ø79 × 39.5 mm; rated 3 N·m, peak 9 N·m, 560 rpm no-load at 24 V; CAN). Loaded speed is 4.3–4.9× the scaled bar at the 6S cutoff (3.0–3.4× if the driver speed field is capped at 30 rad/s) against 0.65–0.72× for the XH540-W150-T | Craig's OK; fit of a Ø79 mm knee on the 110 mm link; power-off collapse of a back-drivable knee (brake or controlled stop) |
+| Power | **6S pack** so the knees run at 24 V directly; existing 9–53 V converters and the 4S–8S BMS accept it. Hip branch 15.7 A to 10.8 A; 12 V rail 69.2 A to 59.4 A; battery-side bound 115.85 A to 99.9 A with the 10 A DC board rating per knee (137.5 A if the vendor's 22.7 A phase current were all DC, which is not physical at stall; bench TBD) | 6S packs, charger, dock, knee fuse, CAN transceiver: TBD, not priced |
+| Torque | Driver limited to about 7.1 N·m (estimate), so the 90° bend with the second spring and the stance tables carry over; the straighter stance is no longer needed (rated 3 N·m ÷ hold is 2.2–2.3×) | none |
+| Cost and mass per robot | −$643.98 on the knees (S $9,950.90 / M $9,995.80 / L $10,126.46 / HD $10,419.61 before the TBD items); +406 g | totals for HD-S and HD-M follow the size ladder |
+| Rejected | YM070-210-R051-RH ($2,748.39 each, sold out, 4–6 month lead; +$4,255.00 per robot, +1,250 g); step-up belt or gear (torque halves, radial load exceeds 40 N); spring storage (does not raise the servo's speed limit); AK70-10 (larger, kept as the alternative if more than 9 N·m peak is needed) | none |

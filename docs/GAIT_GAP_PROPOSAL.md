@@ -16,7 +16,7 @@ Everything below is an estimate from datasheets, published gait papers and the r
 ## 1. Summary
 
 - **The gap is speed, not range of motion.** The knee ROM in CAD is 135° (`docs/SIM_RESULTS.md` section 4) against a human walking peak of about 54–68°. The XM540-W270-T knee reaches **173°/s no-load at the 11.5 V branch** (28.9 rpm, interpolated), against a published human knee flexion velocity at toe-off of **292.7°/s** at normal walking speed: 59 % of the human mean, before any load.
-- **The hard target is the size-scaled bar: 576 / 537 / 505 / 505°/s (S / M / L / HD)** (Craig, 10:26 PM PT). **The XH540-W150-T does not meet it.** Loaded in swing it reaches 372 / 369 / 366 / 365°/s, which is **0.65 / 0.69 / 0.72 / 0.72** of the bar (no-load, 407°/s: 0.71 / 0.76 / 0.81 / 0.81). It does clear the *absolute* human mean, by 1.25–1.27×, but that is no longer the pass/fail line. It is kept as the best available part and the 28–35 % shortfall is logged as a known gap. No X-series Dynamixel at 11.5 V reaches the bar; the actuator classes that could are in section 10 (design item for Craig).
+- **The hard target is the size-scaled bar: 576 / 537 / 505 / 505°/s (S / M / L / HD)** (Craig, 10:26 PM PT). **The XH540-W150-T does not meet it.** Loaded in swing it reaches 372 / 369 / 366 / 365°/s, which is **0.65 / 0.69 / 0.72 / 0.72** of the bar (no-load, 407°/s: 0.71 / 0.76 / 0.81 / 0.81). It does clear the *absolute* human mean, by 1.25–1.27×, but that is no longer the pass/fail line. It is kept as the best available part and the 28–35 % shortfall is logged as a known gap. No X-series Dynamixel at 11.5 V reaches the bar. **Section 12 designs the fix** (CubeMars AK60-6 V1.1 KV140 knees on a 6S pack) as a recommendation for Craig's OK; it changes the BOM and the power architecture, so nothing in `bom/` is edited.
 - **The straighter stance is not what limits knee bend while walking.** The stance flexion (17–30°, `firmware/include/config.h`) is a static ready pose. Walking uses the full 135° ROM. The stance matters for the continuous-hold rating only (section 4.3). Which stance to use is **open** (section 9.5).
 - **Deep bends to 90° at every size need a second spring.** With the XH540-W150-T and the first assist, the two-leg 90° bend margin is 1.70 / 1.32 / 1.02 / 0.94× (S / M / L / HD). A second spring stage that engages only past 60° (M), 56° (L) or 52° (HD) restores 1.5× to 90° at M, L and HD (S already passes) and adds nothing to the swing below the engagement angle (section 9.6). The physical spring is TBD, for the fabricator.
 - **Option I is approved and unchanged:** XH540-W150-T on both knees (+$276.00 per robot, same envelope and mass, +0.5 A per knee), the knee spring assist re-sized for it, now with the second spring stage. The BOM is not changed here.
@@ -126,14 +126,14 @@ Stall margin on the **90° two-leg bend** (the binding case; bending to the floo
 
 For the XH540-W150-T with the re-sized assist, the 60° two-leg bend margin is 2.48× / 1.91× / 1.48× / 1.36×; the deepest two-leg bend that keeps 1.5× *without a second spring* is 59° at L and 54° at HD (S and M pass 60° with room). Craig's decision (10:26 PM PT) is to keep the 90° bend at every size and add a second spring instead of capping the bend (section 9.6). Loading response and one-leg stance holds pass with at least 2.0× stall margin at every size (XH540-W150-T: 3.47× / 2.74× / 2.16× / 2.00× in loading response). A one-leg bend to 90° (not in the test plan) needs 9.2–16.0 N·m and fails for every single-servo option at every size.
 
-**Continuous hold (two legs).** The repo's rule is continuous = 20 % of stall (ROBOTIS America estimate; open-air). At the configured stance, no spring:
+**Continuous hold (two legs).** The figures are the continuous rating divided by the two-leg hold torque per knee: 1.00 or more passes; below 1.00 the hold exceeds the rating. The repo's rule is continuous = 20 % of stall (ROBOTIS America estimate; open-air). At the configured stance, no spring:
 
-| Knee servo | Continuous | S | M | L | HD |
+| Knee servo | Continuous rating | S | M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | XM540-W270-T | 2.12 N·m | 1.27× | 1.25× | 1.24× | 1.28× |
 | XH540-W150-T | 1.42 N·m | 0.85× | 0.84× | 0.83× | 0.86× |
 
-The stance flexion at which the XH540-W150-T two-leg hold equals the continuous rating without a spring is **S 25.4°, M 20.0°, L 15.7°, HD 14.5°** (configured 29.95° / 24° / 19° / 17°). With the re-sized assist carrying 0.355 N·m at the stance flexion, the hold at the configured stance is only 1.08× / 1.06× / 1.05× / 1.09× of continuous (the one-leg stall margin is 2.4× / 2.3× / 2.3× / 2.4×), and at the straighter stance (S 25.0°, M 20.0°, L 15.5°, HD 14.5°) it is 1.37× / 1.34× / 1.36× / 1.34× with the assist and 1.00–1.02× without. Which stance to use is open (section 9.5).
+The stance flexion at which the XH540-W150-T two-leg hold equals the continuous rating without a spring is **S 25.4°, M 20.0°, L 15.7°, HD 14.5°** (configured 29.95° / 24° / 19° / 17°). With the re-sized assist carrying 0.355 N·m at the stance flexion, the continuous rating exceeds the hold at the configured stance by only 1.08× / 1.06× / 1.05× / 1.09× (the one-leg stall margin is 2.4× / 2.3× / 2.3× / 2.4×), and at the straighter stance (S 25.0°, M 20.0°, L 15.5°, HD 14.5°) the same ratio is 1.37× / 1.34× / 1.36× / 1.34× with the assist and 1.00–1.02× without. Which stance to use is open (section 9.5).
 
 ## 5. Options
 
@@ -172,7 +172,7 @@ Notes.
 
 ### Needs Craig's OK (design decisions only)
 
-1. **DESIGN: which actuator class for knee speed (section 10).** Three sourced classes reach 505–576°/s at the needed torque (ROBOTIS Dynamixel Y-series YM070-210-R051-RH; CubeMars AK60-6 V1.1 KV140; CubeMars AK70-10 KV100), but all need 24 V (or 24/48 V), a new femur pocket and, for the CubeMars parts, a CAN bus. Whether to take that departure from the 12 V Dynamixel architecture, and when, is Craig's call. Prices not read are TBD.
+1. **DESIGN: the knee speed fix (section 12 recommends one option; section 10 lists the classes).** Three sourced classes reach 505–576°/s at the needed torque (ROBOTIS Dynamixel Y-series YM070-210-R051-RH; CubeMars AK60-6 V1.1 KV140; CubeMars AK70-10 KV100), but all need 24 V (or 24/48 V), a new femur pocket and, for the CubeMars parts, a CAN bus. Whether to take that departure from the 12 V Dynamixel architecture, and when, is Craig's call. Prices not read are TBD.
 2. **DESIGN: L and HD second-spring engagement angles (56° and 52°, earlier than the 60° Craig named).** HD's two-leg margin is 1.36× at 60°, so a spring that engages at 60° cannot keep 1.5× from 54°. L has the same problem to a smaller degree (1.48× at 60° with the first assist only). The spec uses **60° at M, 56° at L and 52° at HD**, so the margin stays at or above 1.5× from engagement to 90°. Alternatives for HD: engage HD at 60° and accept 1.36× between 54° and 60°, or enlarge the first assist at HD. Which?
 3. **DESIGN: flexion beyond 100° with the second spring.** Without a stop, the second spring still pulls at 135° (unloaded hold 1.96 / 5.45 / 6.49 N·m at M / L / HD including the first assist, which is 1.30× stall at L and 1.09× at HD). The spec limits spring-assisted flexion to 100° (a stop or a firmware limit). Does the test plan need loaded or held flexion beyond 100° (full kneel, sit)? If so, a release for the second stage is a new design item.
 4. **DESIGN: L knee pin.** The 5/16 in pin has 1.42× yield margin at the current L mass (15.09 kg) and the 3 × weight rule; adding the second-spring cord load arithmetically takes it to 0.91× (M 1.48×, HD 1.49×, S unchanged). A deep bend is not a 3 × weight landing, so the real combination is TBD, but the L pin needs a decision (3/8 in as at HD, or a sim check at the combined load).
@@ -248,14 +248,14 @@ Spring requirement for each size: rate about 0.2 N/mm (assumed), initial tension
 
 Craig has left the stance strategy open, and the sim job is comparing the two. Both candidates stay here so the standing test stance spec can use either. At the current masses the XH540-W150-T two-leg hold equals its continuous rating (no spring) at 25.4° / 20.0° / 15.7° / 14.5° (S / M / L / HD). Floored to 0.5° as the repo's `stance_flex_for` does, the straighter targets are:
 
-| Size | Candidate A: configured flexion, STANCE_Y | Candidate B: straighter flexion | Candidate B STANCE_Y (x = −15 mm × s) | Two-leg hold ÷ continuous, A with assist | Two-leg hold ÷ continuous, B (no assist / with assist) |
+| Size | Candidate A: configured flexion, STANCE_Y | Candidate B: straighter flexion | Candidate B STANCE_Y (x = −15 mm × s) | Continuous rating ÷ two-leg hold, A with assist | Continuous rating ÷ two-leg hold, B (no assist / with assist) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | S | 29.95°, −212.0 mm | 25.0° | −214.3 mm | 1.08× | 1.02× / 1.37× |
 | M | 24.0°, −246.9 mm | 20.0° | −248.6 mm | 1.06× | 1.00× / 1.34× |
 | L | 19.0°, −281.4 mm | 15.5° | −282.7 mm | 1.05× | 1.02× / 1.36× |
 | HD | 17.0°, −282.2 mm | 14.5° | −283.0 mm | 1.09× | 1.00× / 1.34× |
 
-Trade-off, as estimates: candidate A holds only 1.05–1.09× of the continuous rating with the assist (one-leg stall margin 2.3–2.4×, so a stand is safe but thermally marginal for unlimited holds); candidate B holds 1.34–1.37× of continuous, at the cost of 2.5–5° less flexion available for balance trim. The link lengths do not change in either; only the target height does (+2.3, +1.7, +1.3 and +0.8 mm). The second spring does not act at either stance (it engages at 52–60°). Candidate B at L is 15.5° rather than the 16.0° of the first version, because the L mass rose to 15.09 kg. The Y values are computed from the two-link geometry in `firmware/include/config.h` (links 110 mm × s) and are not checked on hardware.
+Trade-off, as estimates: candidate A has the continuous rating only 1.05–1.09× above the hold with the assist (one-leg stall margin 2.3–2.4×, so a stand is safe but thermally marginal for unlimited holds); candidate B has 1.34–1.37×, at the cost of 2.5–5° less flexion available for balance trim. The link lengths do not change in either; only the target height does (+2.3, +1.7, +1.3 and +0.8 mm). The second spring does not act at either stance (it engages at 52–60°). Candidate B at L is 15.5° rather than the 16.0° of the first version, because the L mass rose to 15.09 kg. The Y values are computed from the two-link geometry in `firmware/include/config.h` (links 110 mm × s) and are not checked on hardware.
 
 ### 9.6 Second assist spring: deep-bend stage (design spec; estimates)
 
@@ -304,7 +304,7 @@ Target: 505–576°/s (84–96 rpm loaded; about 94–105 rpm no-load, section 4
 | **ROBOTIS DYNAMIXEL-Y YM070-210-R051-RH** | 111.3 rpm (668°/s); 106 rpm (637°/s) at 0.73 N·m by the first-order estimate | continuous 8.2 N·m at 39.2 rpm; maximum 16.3 N·m | 24 V, RS-485, Dynamixel protocol | 790 g, Ø70 × 71.1 mm, hollow shaft Ø14 mm | **Yes**, 1.11–1.26× the bar | https://emanual.robotis.com/docs/en/dxl/y/ym070-210-r051-rh/ |
 | **CubeMars AK60-6 V1.1 KV140** (quasi-direct drive, 6:1) | 560 rpm at 24 V | rated 3 N·m at 420 rpm; peak 9 N·m | 24 V, CAN | 368 g, Ø79 × 39.5 mm | **Yes**, far above the bar; peak 9 N·m covers 7.1 N·m only for short bursts (thermal TBD) | https://www.cubemars.com/product/ak60-6-v1-1-kv140-robotic-actuator.html ($298.90 on that page) |
 | **CubeMars AK70-10 KV100** (10:1) | 240 rpm at 24 V (480 at 48 V) | rated 8.3 N·m at 148 rpm (24 V); peak 24.8 N·m | 24/48 V, CAN | 621 g (vendor table) or 521 g (vendor page; the two sources conflict), Ø89 × 50.25 mm | **Yes**, above the bar | https://www.bldcmotorsource.com/product/robotic-actuators/cubemars-ak70-10-kv100-robotic-actuator.html; https://www.cubemars.com/product/ak70-10-kv100-r-link-cable-package.html; a third-party listing gives $399 (unverified) |
-| XH540-W150-T at 14.8 V (current class) | 86 rpm (516°/s) | stall 8.5 N·m | 14.8 V | 165 g, same body | **No**: 472°/s loaded, 0.82–0.94× of the bar | https://emanual.robotis.com/docs/en/dxl/x/xh540-w150/ |
+| XH540-W150-T at 14.8 V (current class) | 86 rpm (516°/s) | stall 8.5 N·m | 14.8 V | 165 g, same body | **No**: 472°/s loaded, 0.83–0.94× of the bar | https://emanual.robotis.com/docs/en/dxl/x/xh540-w150/ |
 | XD540-T150 (X-series, waterproof) | 70 rpm at 12 V, 86 rpm at 14.8 V | stall 7.1 N·m at 12 V, 8.5 N·m at 14.8 V (same figures as the XH540-W150-T) | 12–14.8 V | 170 g, same body | **No** | https://emanual.robotis.com/docs/en/dxl/x/xd540-t150/ |
 | YM080-230-R099-RH | 32.2 rpm | continuous 26.0 N·m; maximum 61.4 N·m | 24 V | 1,200 g, Ø80 × 78.1 mm | **No** (slow) | https://emanual.robotis.com/docs/en/dxl/y/ym080-230-r099-rh/ |
 | PH42-020-S300-R | 32.7 rpm | continuous 5.1 N·m | 24 V | 340 g, 42 × 84 × 42 mm | **No** (slow) | https://emanual.robotis.com/docs/en/dxl/p/ph42-020-s300-r/ |
@@ -322,3 +322,93 @@ What the three classes that qualify change, as arithmetic from the table (not a 
 5. **Drum 2, lug and dowel material and the seat depth:** metal drum 2 and lug, hardened dowel, deeper seat (section 9.6, dog loads). Cord for both stages.
 6. **Bench measurements** (belong in `docs/BENCH_PROCEDURES.md`, procedure TBD): knee speed against load at 11.5 V on one XH540-W150-T (the figures here are interpolated datasheet values); stage-2 torque against angle; the spring-2 engagement angle.
 7. **Prices still unread:** the YM070-210-R051-RH and any other section 10 class if Craig takes that path.
+
+## 12. Closing the speed gap: recommended knee actuator change (recommendation for Craig's OK)
+
+Craig's 10:37 PM PT scope: fix the knee speed gap against the scaled target at every size, including the two new sizes HD-S (s ≈ 1.075) and HD-M (s ≈ 1.225), meeting 505–576°/s **loaded** while keeping the torque margins (stance hold, 90° bend with the second spring) and the power-branch bounds. This section is a recommendation: it changes the BOM and the power architecture, so **nothing in `bom/` or `docs/BOM.md` is edited**, and option I (section 6) stays the standing design until Craig decides.
+
+**Placeholder warning.** The size-ladder proposal that defines HD-S and HD-M was not in main when this was written. For those two sizes only the scale factor (s) is Craig's; their masses, link lengths and stance flexion below are **placeholders**: link 110 mm × s, high-end mass interpolated between the S, M and L high ends at that s plus the L-to-HD premium of 1.24 kg (HD-S 14.10 kg, HD-M 15.52 kg), assist drum 0.4 × 1.25 × 22 mm × s, stance flexion interpolated from the configured stances. Rows marked * must be recomputed from the ladder's own numbers. The method is the same as everywhere above (repo static knee model, first-order speed model).
+
+### 12.1 Options considered
+
+| Option | Reaches the bar loaded? | Torque and holds | Power | Cost per robot (two knees) | Mass | Verdict |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| XH540-W150-T (current, option I) | No: 0.65–0.72 | as sections 4.3 and 9.6 | 12 V, 15.7 A branch | baseline | baseline | known gap |
+| X-series at higher voltage (XH540-W150-T at 14.8 V; XH540-V150-T at 24 V: 60 rpm, 6.4 N·m) | No: 0.83–0.94 at 14.8 V; V150 is slower (60 rpm) | similar | needs a 14.8 V or 24 V branch | n/a | n/a | rejected |
+| 2:1 step-up belt or gear on an X-series servo | Speed yes (about 2×) | **torque halves** (7.1 to about 3.5 N·m), and the belt load of 49–90 N exceeds the 40 N radial rating at the horn (section 5, option F) | none | about +$62 to +$73 plus bearings | TBD | rejected |
+| Spring storage or series elastic stage to supply toe-off speed | Not demonstrated | the swing needs only about 6 W (0.7 N·m at 9 rad/s); the limit is the servo's gear ratio, not energy, so a spring needs a latch and release control and does not raise the servo's speed limit | none | TBD | TBD | rejected: no sourced part, and it does not remove the limit |
+| ROBOTIS YM070-210-R051-RH (Dynamixel-Y) | Yes (about 1.1–1.3×) | max 16.3 N·m | 24 V, RS-485 | **$2,748.39 each** (robotis.us; sold out, lead time listed as 4–6 months; robotis.com lists $2,389.90): +$4,255.00 per robot at the US price | 790 g each: +1,250 g | rejected: cost and lead time |
+| CubeMars AK70-10 KV100 (10:1 QDD) | Yes | peak 24.8 N·m, rated 8.3 N·m | 24/48 V, CAN | $399 each (third-party listing, unverified): −$443.78 | 521–621 g each (sources conflict): +712 to +912 g | alternative if more than 9 N·m peak is ever needed; larger than the AK60-6 (Ø89 × 50.25 mm) |
+| **CubeMars AK60-6 V1.1 KV140 (6:1 QDD, integrated driver board V2.2), 6S pack** | **Yes: 4.3–4.9× the bar** | peak 9 N·m, rated 3 N·m (limited in the driver to about 7.1 N·m so every torque table above carries over) | 24 V class, CAN | **$298.90 each: −$643.98** on the knees | 368 g each: +406 g | **recommended** |
+
+### 12.2 Recommended option: AK60-6 V1.1 KV140 on both knees, a 6S pack, CAN to the knees
+
+**Part.** CubeMars AK60-6 V1.1 KV140 (https://www.cubemars.com/product/ak60-6-v1-1-kv140-robotic-actuator.html; $298.90 on that page; stock TBD). Vendor specs: 6:1 planetary, 24 V, no-load 560 rpm, rated 3 N·m at 420 rpm (6.5 A), peak 9 N·m (22.7 A), Ø79 × 39.5 mm, 368 g, backlash 0.55°, back-drive torque 0.2 N·m, 14-bit single-turn encoder, CAN with MIT and servo modes. The integrated driver (Driver-board V2.2, https://store.cubemars.com/products/driver-board-v2-2): 24 V rated, 28 V maximum, 10 A DC rated, 30 A DC maximum, CAN (the manual's example runs at 1 Mbit/s), UART; a third-party listing says 4–6S supply (not confirmed by the vendor page).
+
+**Why this one.** It is the only sourced class that reaches the bar at every size with the torque margin kept, at a lower cost than the XH540-W150-T, and in the smallest body of the qualifying classes (the AK70-10 is larger and heavier, the YM070 costs $2,748.39 each). It also removes the knee from the 12 V Dynamixel branches and the 12 V converter limit that fixed the speed.
+
+**Per-size specification** (two-leg 90° bend, one-leg stance and the swing load as in sections 4.1 and 4.3; * = placeholder inputs, section 12 preface):
+
+| Item | S | M | L | HD | HD-S* | HD-M* |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Robot height (449 mm × s) | 449 mm | 516 mm | 584 mm | 584 mm | 483 mm | 550 mm |
+| **Scaled target** | **576°/s** | **537°/s** | **505°/s** | **505°/s** | **556°/s** | **521°/s** |
+| XH540-W150-T loaded, ratio (known gap) | 0.65 | 0.69 | 0.72 | 0.72 | 0.67 | 0.71 |
+| Swing load incl. first assist at 68° | 0.60 N·m | 0.66 | 0.71 | 0.73 | 0.64 | 0.70 |
+| **AK60-6 loaded, linear model at 24 V** (560 rpm no-load, 420 rpm at 3 N·m) | 3,191°/s | 3,176 | 3,161 | 3,157 | 3,182 | 3,165 |
+| **AK60-6 loaded at the 6S cutoff, 18.75 V** (speed scales with voltage) | 2,493°/s = **4.3×** | 2,482 = **4.6×** | 2,469 = **4.9×** | 2,466 = **4.9×** | 2,486 = **4.5×** | 2,473 = **4.8×** |
+| Ratio if the driver's speed field is capped at 30 rad/s (1,719°/s, the range in the manual's example code) | 3.0× | 3.2× | 3.4× | 3.4× | 3.1× | 3.3× |
+| 90° bend, two legs: load torque (N·m) | 4.55 | 5.77 | 7.32 | 7.94 | 5.65* | 7.10* |
+| Driver torque limit | about 7.1 N·m (phase-current limit about 18 A, estimate: 9 N·m ÷ 22.7 A = 0.396 N·m/A) | same | same | same | same | same |
+| Second spring (section 9.6) needed at 90° for 1.5× | none (1.70×) | 0.66 N·m, 60° | 2.20 N·m, 56° | 2.81 N·m, 52° | 0.53 N·m, 60° | 1.97 N·m, 60° |
+| Second spring rate / preload / travel to 90° / load at 90° | n/a | 11.3 N/mm, 5 N, 5.3 mm, 65 N | 27.6 N/mm, 5 N, 6.8 mm, 193 N | 20.2 N/mm, 5 N, 9.5 mm, 196 N | 6.5 N/mm, 5 N, 6.2 mm, 45 N | 20.1 N/mm, 5 N, 7.1 mm, 146 N |
+| Continuous rating (3.0 N·m rated) ÷ two-leg hold at the configured stance, with the first assist | 2.29× | 2.24× | 2.21× | 2.30× | 2.18× | 2.23× |
+| Same ratio for the XH540-W150-T (for comparison) | 1.08× | 1.06× | 1.05× | 1.09× | 1.03× | 1.06× |
+| Loading response and one-leg stance | stall-margin figures of section 4.3 carry over (at least 2.0×) at the 7.1 N·m limit | | | | | |
+
+Results: the speed gap closes at every size with at least 3× in hand even on the most conservative speed assumption; the 90° bend keeps 1.5× at the 7.1 N·m limit exactly as in section 9.6 (the second spring is still needed at M, L, HD, HD-S and HD-M, with HD-S and HD-M specs re-solved at their placeholder inputs); and the **stance question resolves**: with the rated 3 N·m the configured stance already holds 2.2–2.3× the hold torque, so the straighter-stance candidate (section 9.5) is no longer needed. If the driver limit is raised toward the 9 N·m peak the bend margin rises by up to 1.27× (limited by the power numbers below). The 0.2 N·m back-drive torque and 6:1 ratio mean the knee has **no holding torque with power off**: an emergency stop collapses the knee (the XH540's 152:1 gearbox resists back-driving). That needs a decision (a brake, or a controlled-lowering stop) and is open item 3 below.
+
+**Electrical (estimates; repo bound method).** The AK60-6 needs a 24 V class supply, so the recommendation moves the whole robot to a **6S pack** (25.2 V full, 18.75 V at the 3.125 V/cell cutoff the repo uses for 4S). The existing 12 V and 6 V converters (TDK-Lambda i6A4W020A033V-001-R, 9–53 V input, `docs/BOM.md`) and the DALY 4S–8S BMS (`docs/SYSTEMS_SPEC.md`) accept 6S; the pack, charger and dock do not and are new. The knees run directly from the pack on their own fused branch, off the 12 V converters.
+
+| Quantity | Now (XH540-W150-T, 4S) | With AK60-6 knees, 6S |
+| :--- | :--- | :--- |
+| Hip branch (12 V converter) stall-sum | 15.7 A (2.3 + 4.4 + 4.1 + 4.9) | **10.8 A** (2.3 + 4.4 + 4.1), 54 % of the 20 A converter |
+| 12 V rail bound | 69.2 A | **59.4 A** |
+| Knee branch, each (24 V, own fuse) | n/a | rated driver current **10 A DC** (board rating); estimated stall DC current about 2–3 A (copper loss at the 7.1 N·m limit, 1.5 I²R with R = 0.101 Ω per phase, **estimate**, bench TBD); fuse and wire for at least 10 A, size TBD |
+| Battery-side bound, repo method (12 V rail × 11.5 V + 6 V rail × 6.0 V + SBC 4.2 A × 12 V + knees, ÷ 0.9, at 1.5 × the repo's 12.0 V = 18.0 V) | 115.85 A at 12.0 V | **99.9 A** at 18.0 V with the 10 A knee bound ((683.1 + 405.0 + 50.4 + 480) ÷ 0.9 ÷ 18.0); 20 % headroom needs a pack of at least 119.9 A (now 139.1 A). Under the 125 A main fuse by 20 % |
+| Upper bound if the vendor's 22.7 A peak were all DC | n/a | 137.5 A at 18.0 V: over the 125 A fuse and the 130 A wire. This is not physical at stall (the 22.7 A is a phase current and stall copper loss is about 78 W per knee, estimate), but the vendor does not give a DC stall current, so a bench measurement is required before the 125 A fuse is relied on |
+| Peak-torque duty | n/a | rated 3 N·m, peak 9 N·m; thermal time at the 7.1 N·m limit TBD, bench |
+
+**Cost and mass per robot** (before items that are TBD):
+
+| Item | S | M | L | HD |
+| :--- | :--- | :--- | :--- | :--- |
+| Knee actuators: 2 × $298.90 against 2 × $620.89 | −$643.98 | −$643.98 | −$643.98 | −$643.98 |
+| Totals now in main (`docs/BOM.md`) → with the knee change only | $10,594.88 → $9,950.90 | $10,639.78 → $9,995.80 | $10,770.44 → $10,126.46 | $11,063.59 → $10,419.61 |
+| Mass: 2 × (368 − 165) g | +406 g | +406 g | +406 g | +406 g |
+| High-end mass, to the 27.2 kg (60 lb) cap | 12.67 kg | 13.88 kg | 15.50 kg | 16.74 kg |
+| **TBD, not priced:** 6S packs for each size, 6S charger and dock input, knee branch fuse and wire, CAN transceivers and cable, any brake | TBD | TBD | TBD | TBD |
+
+HD-S and HD-M costs and totals depend on the size ladder and are TBD; the knee delta is the same −$643.98.
+
+### 12.3 What changes outside the knee, and what does not
+
+- **Changes:** pack (6S, same Wh per size, packs and discharge ratings TBD); charger and dock; a knee branch with its own fuse; a CAN link from the SBC or the ESP32-S3 to the two knees (the ESP32-S3's CAN controller needs an external transceiver; part TBD) with the existing Dynamixel data lines unchanged for every other joint; the femur: a Ø79 × 39.5 mm drum replaces the 33.5 × 58.5 × 44 mm pocket on a 110 mm link, so `cad/femur_knee.scad` is redrawn and the fit at S is **not verified** (the actuator spans about 72 % of the link length at S); the spring-assist drums (`cad/knee_assist.scad`) move to the AK60-6 output flange.
+- **Unchanged:** option I's first spring, the second spring of section 9.6, the torque tables, the 6 V rail, and every joint other than the knees.
+- **Firmware:** knee commands move from Dynamixel Protocol 2.0 to the CAN MIT or servo mode; the current gait and stand code is not changed here.
+
+### 12.4 Checks before this is relied on (TBD)
+
+1. **Fit and appearance of a Ø79 mm knee at S and HD-S** (the table above is torque and speed only).
+2. **Driver DC current at the 7.1 N·m limit and at stall**, and the thermal time at 7–9 N·m (bench; the vendor gives only phase-current ratings and a 3 N·m rated torque).
+3. **Power-off behaviour:** the knee collapses unpowered; decide a brake or a controlled stop (a hardware safety item, not drawn).
+4. **Supply range of the driver board** at the 6S cutoff (18.75 V): the vendor page gives 24 V rated and 28 V maximum; the lower limit is not stated (TBD) and a third-party listing says 4–6S.
+5. **Speed and the driver speed field:** the 560 rpm and 420 rpm figures are vendor table values; the performance graph was not read; the MIT-mode speed range (±30 rad/s) is from an example in the manual and must be checked for the V2.2 board.
+6. **HD-S and HD-M inputs** and the pack discharge rating at 6S for each size (at least 119.9 A under the bound above).
+7. Backlash is 0.55° at the actuator (about 1 mm at the foot for a 110 mm link, estimate).
+
+### 12.5 Decision for Craig, and what moves to the fabricator
+
+**Recommend: AK60-6 V1.1 KV140 knees and a 6S pack** (Craig's OK is required because it changes the BOM and the power architecture). The alternative that keeps the current architecture is to stay with the XH540-W150-T and carry the known gap (0.65–0.72 of the bar). Questions for Craig: (1) approve the 6S/AK60-6 change; (2) the power-off knee behaviour (a brake or a controlled stop); (3) the HD-S and HD-M numbers once the size ladder lands.
+
+**For the fabricator, if approved:** buy two AK60-6 V1.1 KV140 (stock TBD) and hold the XH540-W150-T order until Craig decides; source the 6S pack, charger and CAN transceiver; measure the items in 12.4; redraw the knee pocket.
