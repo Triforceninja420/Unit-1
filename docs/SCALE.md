@@ -182,8 +182,8 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 
 | Case | 12 V rail: 10 MX-64 + 4 XL430 + 4 C018 | 6 V rail: 47 STS3032 + 2 STS3215 (eye/jaw +4 STS3032 not counted) |
 | :--- | :--- | :--- |
-| Standby / idle | 1.21 A Dynamixel (100 / 52 mA each); C018 idle TBD | 0.29 A (6 mA each) |
-| All moving, no load | TBD for Dynamixel (not in the e-Manual extract); C018 TBD | 7.35 A (150 mA each) |
+| Standby / idle | 1.21 A Dynamixel (100 / 52 mA each); C018 idle 0.120 A (4 x 30 mA, Feetech ST-3215-C018 specification; `docs/COMPONENT_DATA.md` section 3) | 0.29 A (6 mA each) |
+| All moving, no load | TBD for Dynamixel (not in the e-Manual extract); C018 0.720 A (4 x 180 mA, same specification; `docs/COMPONENT_DATA.md` section 3) | 7.35 A (150 mA each) |
 | All stalled | **57.4 A** (41.0 + 5.6 + 10.8) | 61.4 A (47 × 1.2 + 2 × 2.5); 67.5 A with the face servos (2 eyes + jaw STS3032, neck tilt STS3215) |
 
 - Servo count 14 + 4 + 2 + 47 = 67 (frame). Sources: ROBOTIS e-Manuals (stall currents), Feetech specs linked above.

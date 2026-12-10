@@ -1397,3 +1397,15 @@ Nothing here changes an approved spec (sizes, 27.2 kg cap, AK45-10 knees on 6S, 
 **For the fabricator.** Nothing to order from either item.
 
 **Knee cord rating basis (steering 1:36 AM PT).** `docs/AK45_KNEE_BLOCK.md` table C and its fabricator cord line now rate the cord, ferrule and crimp at **2× the tension at 135° with the keeper latched** (SYSTEMS_SPEC 17.5, SAFETY 6.3): **S 182, HD-S 151, M 222, HD-M 551, L 719, HD 708 N**. The old 100° release basis (90.8 / 75.5 / 106.6 / 189.2 / 240.8 / 236.8 N) stays as a superseded row. `sim/ak45_knee.py` has `cord_135()` and `CORD_RATING_N`; `test/test_knee_rom_155.py` checks them.
+
+## 2026-12-10 1:47 AM PT: mouth skin = Ecoflex 00-30 lip patch (Craig's decision, 1:43 AM PT); C018 current cells in SCALE.md (Jade)
+
+- **Craig's decision (1:43 AM PT):** the skin crosses the mouth with a softer Ecoflex 00-30 lip patch. Applied in `docs/SYSTEMS_SPEC.md` section 13 and `docs/COMPONENT_DATA.md` section 8 (generated tables in section 5). It closes the "mouth skin pattern" item that was open for Craig.
+- **Patch extent and thickness (ESTIMATES, no head CAD):** free span 23.1 mm (S) to 30.0 mm (L, HD), set so the patch strain is 20 % at the largest normal speech gape (18 mm human, scaled: jaw travel 4.62-6.01 mm); 12 % at the mean gape. Thickness 3 mm, flush with the body skin. Width = jaw width (30.9-40.2 mm). Overall vertical extent with a 10 mm scarf top and bottom: 43.1-50.0 mm.
+- **Bond and transition:** scarf (tapered overlap) through the 3 mm over 10 mm at top, bottom and both sides. Cast against freshly cured Dragon Skin 10 (Smooth-On: fresh platinum silicone bonds to freshly cured platinum silicone if clean), or Sil-Poxy if both are cured. Bond strength TBD, bench B41.
+- **Re-sized jaw load:** 0.471 kg.cm (S) to 0.838 kg.cm (HD) at 7.7 deg pp and 7.84 syl/s, 31-56 % of the STS3032 rated 1.5 kg.cm (was 100-173 % for a full-width Dragon Skin 10 strip at 30 % strain). Speed needed 189 deg/s; loaded-speed estimate 597-543 deg/s (straight-line torque-speed estimate, no published curve), so speed is not the limit.
+- **Bench:** B41, patch cycling and bond peel, appended to `docs/BENCH_PROCEDURES.md`.
+- **Jade's calls for Craig's review:** 20 % design strain (fatigue life TBD, so low is conservative); 3 mm patch thickness; scarf joint; B41 checkpoints and proposed pass values.
+- **SCALE.md:** the stale "C018 idle TBD" and "C018 TBD" cells in the rail-current table now read 0.120 A (4 x 30 mA) and 0.720 A (4 x 180 mA), from the Feetech ST-3215-C018 specification (`docs/COMPONENT_DATA.md` section 3). Only those two cells changed.
+- **Needs Craig:** nothing new.
+- **For the fabricator:** Ecoflex 00-30 for the patch (about 2-4 g per robot, inside the skin kit's waste allowance); Sil-Poxy if the cured-to-cured route is used (not priced); coupons for B41 from the same batches and cure schedule as the skin.

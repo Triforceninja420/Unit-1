@@ -399,6 +399,12 @@ Area: Mosteller body surface area for a 175 cm, 70 kg reference adult, sqrt(175 
 
 Fatigue life, adhesion around the steel discs and seams: **TBD**. Size classes follow in Phase 4 (`SCALE.md`).
 
+**Mouth: Ecoflex 00-30 lip patch (Craig's decision, 2026-12-10 1:43 AM PT).** The skin crosses the mouth with a softer Ecoflex 00-30 lip patch. ESTIMATES, no head CAD; numbers and the bond and bench details in `docs/COMPONENT_DATA.md` section 8.
+- **Extent:** a band of the jaw width (0.8 x head width: 30.9 mm at S to 40.2 mm at L and HD). Its free span (upper lip line to lower lip line) is set so the patch strain is 20 % at the largest normal speech gape (18 mm human, scaled by H / 1,750 mm; jaw travel 4.62 mm at S to 6.01 mm at L and HD): free span **23.1 mm (S), 24.8 (HD-S), 26.5 (M), 28.3 (HD-M), 30.0 (L and HD)**; at the mean gape the strain is 12 %. Overall vertical extent with a 10 mm scarf at the top and the bottom: 43.1-50.0 mm (62-76 % of the head box height; fit is a head-CAD check).
+- **Thickness:** 3 mm, the body-skin thickness, flush with the face.
+- **Bond and transition to the Dragon Skin 10 face:** a scarf (tapered overlap) through the 3 mm thickness over 10 mm at the top, bottom and both sides; cast against the freshly cured Dragon Skin 10 face (Smooth-On: fresh platinum silicone bonds to freshly cured platinum silicone if clean), or Sil-Poxy if both are cured. Bond strength TBD (bench B41).
+- **Jaw load with the patch:** 0.47 kg.cm (S) to 0.84 kg.cm (HD) at the largest speech gape and 7.84 syl/s, 31-56 % of the STS3032 rated 1.5 kg.cm (was 100-173 % for a full-width Dragon Skin 10 strip at 30 % strain). Speed is not the limit.
+
 ## 14. Conflicts with locked specs
 
 Items (a)–(g) are the original brief's list; (h)–(o) are further conflicts found in the work.

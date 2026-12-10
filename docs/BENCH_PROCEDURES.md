@@ -412,3 +412,14 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B38 | | | | | |
 | B39 | | | | | |
 | B40 | | | | | |
+| B41 | | | | | |
+
+## 4. Added procedures (appended)
+
+### B41. Ecoflex 00-30 lip patch: cycling and bond peel (`docs/COMPONENT_DATA.md` section 8; Craig's decision 2026-12-10 1:43 AM PT)
+
+- **Measure:** (a) **cycling:** on a cast coupon of the patch (Ecoflex 00-30, 3 mm thick, the size's free span: 23.1 mm at S to 30.0 mm at L and HD, width the jaw width) and on a coupon that includes the scarf joint to Dragon Skin 10: the peak force at the design strain, the change of that force and of the permanent set from the first cycle to the last, and any crack, whitening, softening or lifting of the bond edge, at 0, 10^4, 10^5 and 10^6 cycles (Jade's call for the checkpoints); (b) **bond peel:** the 180 deg peel force per unit width of the scarf joint, Dragon Skin 10 to Ecoflex 00-30, for the two bond routes (cast against freshly cured Dragon Skin 10; Sil-Poxy on cured silicone), and where the joint fails (in the bond or in the Ecoflex).
+- **Equipment:** a cyclic tensile rig or a crank-driven jaw dummy with a load cell (range 10 N or less, 0.01 N resolution) and a displacement sensor, a camera, coupons cast from the same batches and cure schedule as the skin, a 180 deg peel fixture and a tensile tester at 50 mm/min or the tester's lowest standard speed.
+- **Conditions:** room 23 +/- 2 C; strain from 0 to 20 % (the design strain at the largest speech gape) at 7.84 Hz (the fastest published mean syllable rate) and also at 3 Hz; 3 coupons per case and bond route; the coupon is unstretched at the closed-mouth position.
+- **Pass:** (proposed, Jade's call for Craig's review; no fatigue or peel figure is published for these materials) (a) no visible crack, whitening or bond-edge lifting after 10^6 cycles, the peak force at 20 % strain falls by no more than 30 % from the first cycle, and the permanent set is at most 5 % of the free span; (b) the peel force per unit width is at least 0.083 N/mm, the estimated peel demand at the design strain (`docs/COMPONENT_DATA.md` section 8.2), with a margin to be set once the spread is known; a joint that fails in the Ecoflex rather than in the bond is acceptable. All pass values are proposals `[none]`; the 0.083 N/mm peel demand is `[derived]` (`docs/COMPONENT_DATA.md` section 8.2).
+- **Record:** section 3 row B41; then `docs/COMPONENT_DATA.md` section 8 and `docs/SYSTEMS_SPEC.md` section 13.
