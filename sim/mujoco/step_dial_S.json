@@ -1,0 +1,176 @@
+{
+ "size": "S",
+ "ankle": "stock",
+ "knee_spring_nm": 1.5,
+ "rate_m_per_step": 0.02,
+ "results": {
+  "0.060": {
+   "fell": false,
+   "completed_steps": 12,
+   "planned_steps": 10,
+   "mean_speed_m_s": 0.20419431506492783,
+   "com_distance_m": 0.6006378503716207,
+   "duration_s": 5.0300000000001175,
+   "planned_speed_m_s": 0.2040816326530612,
+   "step_lengths_m": [
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.0
+   ]
+  },
+  "0.075": {
+   "fell": false,
+   "completed_steps": 10,
+   "planned_steps": 10,
+   "mean_speed_m_s": 0.19708601875711776,
+   "com_distance_m": 0.6461704118979851,
+   "duration_s": 5.350000000000224,
+   "planned_speed_m_s": 0.2293577981651376,
+   "step_lengths_m": [
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.0
+   ]
+  },
+  "0.080": {
+   "fell": true,
+   "completed_steps": 4,
+   "planned_steps": 10,
+   "mean_speed_m_s": 0.04982083216212274,
+   "com_distance_m": 0.06921634004362205,
+   "duration_s": 1.8099999999998773,
+   "planned_speed_m_s": 0.26696329254727486,
+   "step_lengths_m": [
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.0
+   ]
+  },
+  "0.100": {
+   "fell": true,
+   "completed_steps": 3,
+   "planned_steps": 10,
+   "mean_speed_m_s": 0.15731669315429292,
+   "com_distance_m": 0.2610506611257679,
+   "duration_s": 1.5799999999999024,
+   "planned_speed_m_s": 0.37735849056603776,
+   "step_lengths_m": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.0
+   ]
+  },
+  "0.120": {
+   "fell": true,
+   "completed_steps": 3,
+   "planned_steps": 10,
+   "mean_speed_m_s": 0.14098258619939408,
+   "com_distance_m": 0.23944574621034584,
+   "duration_s": 1.619999999999898,
+   "planned_speed_m_s": 0.40955631399317405,
+   "step_lengths_m": [
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.0
+   ]
+  },
+  "0.130": {
+   "fell": true,
+   "completed_steps": 3,
+   "planned_steps": 10,
+   "mean_speed_m_s": 0.14121676809463576,
+   "com_distance_m": 0.22943759719764842,
+   "duration_s": 1.5699999999999035,
+   "planned_speed_m_s": 0.5158730158730159,
+   "step_lengths_m": [
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.0
+   ]
+  },
+  "0.060->0.130@step3": {
+   "fell": true,
+   "completed_steps": 9,
+   "planned_steps": 10,
+   "mean_speed_m_s": 0.24372407139500052,
+   "com_distance_m": 0.5632188858215242,
+   "duration_s": 2.6899999999997806,
+   "planned_speed_m_s": 0.3762075512539571,
+   "step_lengths_m": [
+    0.06,
+    0.06,
+    0.06,
+    0.08,
+    0.1,
+    0.12000000000000001,
+    0.13,
+    0.13,
+    0.13,
+    0.0
+   ]
+  },
+  "0.060->0.075@step3": {
+   "fell": false,
+   "completed_steps": 11,
+   "planned_steps": 10,
+   "mean_speed_m_s": 0.18932005673307903,
+   "com_distance_m": 0.6090232239057033,
+   "duration_s": 5.260000000000194,
+   "planned_speed_m_s": 0.2230387567871185,
+   "step_lengths_m": [
+    0.06,
+    0.06,
+    0.06,
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.0
+   ]
+  }
+ }
+}

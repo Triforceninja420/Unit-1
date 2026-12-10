@@ -1,0 +1,194 @@
+{
+ "S": {
+  "tilt_limit_45": {
+   "reach_m": 0.08746665528836794,
+   "lean_deg": 42.5,
+   "pelvis_dz_m": 0.004399999999999987,
+   "pelvis_dx_m": 0.0001047343611717144,
+   "com_x_over_front_edge_m": -2.7327110366237584e-09,
+   "knee_deg": 9.649497679083963,
+   "ankle_deg": -8.775665150417447,
+   "size": "S",
+   "H_mm": 449,
+   "max_lean_deg": 45.0,
+   "bar_m": 0.10941149425287357,
+   "support_front_edge_ahead_of_ankle_m": 0.054598400000000005,
+   "passes_bar": false
+  },
+  "no_tilt_limit": {
+   "reach_m": 0.10402989202347113,
+   "lean_deg": 77.5,
+   "pelvis_dz_m": 0.004399999999999987,
+   "pelvis_dx_m": -0.02221689724922181,
+   "com_x_over_front_edge_m": -2.300361630347414e-09,
+   "knee_deg": 11.880220414824443,
+   "ankle_deg": -4.050088508221249,
+   "size": "S",
+   "H_mm": 449,
+   "max_lean_deg": 80.0,
+   "bar_m": 0.10941149425287357,
+   "support_front_edge_ahead_of_ankle_m": 0.054598400000000005,
+   "passes_bar": false
+  }
+ },
+ "HD-S": {
+  "tilt_limit_45": {
+   "reach_m": 0.08711929240531702,
+   "lean_deg": 42.5,
+   "pelvis_dz_m": 0.004730000000000012,
+   "pelvis_dx_m": -0.006858007834851749,
+   "com_x_over_front_edge_m": -4.413710903705681e-09,
+   "knee_deg": 1.1816120797946538e-07,
+   "ankle_deg": -2.238911843902279,
+   "size": "HD-S",
+   "H_mm": 483,
+   "max_lean_deg": 45.0,
+   "bar_m": 0.11769655172413793,
+   "support_front_edge_ahead_of_ankle_m": 0.0587328,
+   "passes_bar": false
+  },
+  "no_tilt_limit": {
+   "reach_m": 0.10406989690353086,
+   "lean_deg": 75.0,
+   "pelvis_dz_m": 0.004730000000000012,
+   "pelvis_dx_m": -0.03029424923658372,
+   "com_x_over_front_edge_m": -5.780984649317311e-10,
+   "knee_deg": 8.90201778265207e-11,
+   "ankle_deg": 3.42097299338108,
+   "size": "HD-S",
+   "H_mm": 483,
+   "max_lean_deg": 80.0,
+   "bar_m": 0.11769655172413793,
+   "support_front_edge_ahead_of_ankle_m": 0.0587328,
+   "passes_bar": false
+  }
+ },
+ "M": {
+  "tilt_limit_45": {
+   "reach_m": 0.09429713692985336,
+   "lean_deg": 42.5,
+   "pelvis_dz_m": 0.005060000000000009,
+   "pelvis_dx_m": -0.006100972643494608,
+   "com_x_over_front_edge_m": -8.13881977090869e-09,
+   "knee_deg": 2.6396033175800636e-11,
+   "ankle_deg": -2.5166811571901833,
+   "size": "M",
+   "H_mm": 516,
+   "max_lean_deg": 45.0,
+   "bar_m": 0.12573793103448275,
+   "support_front_edge_ahead_of_ankle_m": 0.06274560000000001,
+   "passes_bar": false
+  },
+  "no_tilt_limit": {
+   "reach_m": 0.11319374405119809,
+   "lean_deg": 75.0,
+   "pelvis_dz_m": 0.005060000000000009,
+   "pelvis_dx_m": -0.03035056114196777,
+   "com_x_over_front_edge_m": -7.414821250051329e-09,
+   "knee_deg": 1.1302753111409901e-12,
+   "ankle_deg": 2.9564793742543767,
+   "size": "M",
+   "H_mm": 516,
+   "max_lean_deg": 80.0,
+   "bar_m": 0.12573793103448275,
+   "support_front_edge_ahead_of_ankle_m": 0.06274560000000001,
+   "passes_bar": false
+  }
+ },
+ "HD-M": {
+  "tilt_limit_45": {
+   "reach_m": 0.08821233580615512,
+   "lean_deg": 42.5,
+   "pelvis_dz_m": -0.008085000000000009,
+   "pelvis_dx_m": -0.01880115308016539,
+   "com_x_over_front_edge_m": -4.014363168269863e-09,
+   "knee_deg": 33.426369310575666,
+   "ankle_deg": -16.61858826459973,
+   "size": "HD-M",
+   "H_mm": 550,
+   "max_lean_deg": 45.0,
+   "bar_m": 0.13402298850574712,
+   "support_front_edge_ahead_of_ankle_m": 0.06688,
+   "passes_bar": false
+  },
+  "no_tilt_limit": {
+   "reach_m": 0.10720443403207969,
+   "lean_deg": 70.0,
+   "pelvis_dz_m": -0.008085000000000009,
+   "pelvis_dx_m": -0.04164287710040808,
+   "com_x_over_front_edge_m": -7.463385583161841e-09,
+   "knee_deg": 31.842930306671295,
+   "ankle_deg": -10.770437468781882,
+   "size": "HD-M",
+   "H_mm": 550,
+   "max_lean_deg": 80.0,
+   "bar_m": 0.13402298850574712,
+   "support_front_edge_ahead_of_ankle_m": 0.06688,
+   "passes_bar": false
+  }
+ },
+ "L": {
+  "tilt_limit_45": {
+   "reach_m": 0.09374039241165344,
+   "lean_deg": 42.5,
+   "pelvis_dz_m": -0.008579999999999977,
+   "pelvis_dx_m": -0.01988847578763962,
+   "com_x_over_front_edge_m": -5.9628410750689476e-09,
+   "knee_deg": 33.14384888299748,
+   "ankle_deg": -16.49072640778188,
+   "size": "L",
+   "H_mm": 584,
+   "max_lean_deg": 45.0,
+   "bar_m": 0.1423080459770115,
+   "support_front_edge_ahead_of_ankle_m": 0.0710144,
+   "passes_bar": false
+  },
+  "no_tilt_limit": {
+   "reach_m": 0.11484759417280999,
+   "lean_deg": 75.0,
+   "pelvis_dz_m": -0.008579999999999977,
+   "pelvis_dx_m": -0.04761340240240097,
+   "com_x_over_front_edge_m": -8.991696207050204e-10,
+   "knee_deg": 31.060602917279436,
+   "ankle_deg": -9.674591816516653,
+   "size": "L",
+   "H_mm": 584,
+   "max_lean_deg": 80.0,
+   "bar_m": 0.1423080459770115,
+   "support_front_edge_ahead_of_ankle_m": 0.0710144,
+   "passes_bar": false
+  }
+ },
+ "HD": {
+  "tilt_limit_45": {
+   "reach_m": 0.08874213242620649,
+   "lean_deg": 42.5,
+   "pelvis_dz_m": -0.008579999999999977,
+   "pelvis_dx_m": -0.02488673577308656,
+   "com_x_over_front_edge_m": -8.260119685465916e-09,
+   "knee_deg": 32.644880999744736,
+   "ankle_deg": -15.197895675224679,
+   "size": "HD",
+   "H_mm": 584,
+   "max_lean_deg": 45.0,
+   "bar_m": 0.1423080459770115,
+   "support_front_edge_ahead_of_ankle_m": 0.0710144,
+   "passes_bar": false
+  },
+  "no_tilt_limit": {
+   "reach_m": 0.10718041063963718,
+   "lean_deg": 67.5,
+   "pelvis_dz_m": -0.008579999999999977,
+   "pelvis_dx_m": -0.04820873569250108,
+   "com_x_over_front_edge_m": -3.516543216341983e-09,
+   "knee_deg": 30.51763119145563,
+   "ankle_deg": -9.286482501451054,
+   "size": "HD",
+   "H_mm": 584,
+   "max_lean_deg": 80.0,
+   "bar_m": 0.1423080459770115,
+   "support_front_edge_ahead_of_ankle_m": 0.0710144,
+   "passes_bar": false
+  }
+ }
+}
