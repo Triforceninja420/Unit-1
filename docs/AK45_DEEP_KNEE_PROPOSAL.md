@@ -2,9 +2,9 @@
 
 **Status.** Craig greenlit this design study at 11:33 PM PT on 2026-12-09, after deciding at 11:23 PM PT to keep the XH540-W150-T and accept the speed gap. At **11:37 PM PT he approved the AK45-10 V3.0 for the knees at all six sizes, with a stiffer stage-1 knee spring plus firmware heat throttling as the continuous-torque fix, pending the fit, mass and thermal checks below** (logged in `docs/DECISIONS.md`). This document is those checks plus the adoption checklist (section 10). **Nothing adopted is changed here:** `bom/`, `docs/BOM.md`, the `VARIANTS` table in `cad/unit1_master.scad`, `cad/femur_knee.scad`, `cad/knee_assist.scad`, the firmware and the sim still describe the XH540-W150-T knee on the 4S pack. New files: this document, `cad/knee_block_ak45.scad` (the knee block, all six sizes), `bom/ak45_study.py` (every number in the generated block) and `test/test_ak45_study.py`.
 
-> **Superseded (Craig, 12:47 AM PT, 2026-12-10): the stage-1 spring is S 0.95, HD-S 0.95, M 1.15, HD-M 1.15, L 1.15, HD 1.15 N·m** (`docs/AK45_KNEE_BLOCK.md` section 3). The 1.25 N·m stage-1 spring recommended below (sections 1, 5 and the recommendation list) is the study's proposal and is superseded; its numbers are kept as a record.
-
 Written against main at e48179d. HD-S already carries Craig's 6S1P pack (11:43 PM PT, `docs/POWER_6S.md`), and another job is writing the AK45 knee firmware (`firmware/include/knee_ak45_config.h`). Where this document and `docs/POWER_6S.md` overlap on the power chain, `docs/POWER_6S.md` is the owner and its numbers govern; the differences are listed in section 4.3. Sizes are ordered by height: S (s 1.00, H 449), HD-S (s 1.075, H 483), M (s 1.15, H 516), HD-M (s 1.225, H 550), L (s 1.30, H 584), HD (s 1.30, wall factor 1.5, H 584). HD-S and HD-M are the size-ladder proposal (`docs/SIZE_LADDER_PROPOSAL.md`), not `VARIANTS` rows. **Every figure is an estimate** from vendor pages, the repo's own static models and the CAD renders; nothing is measured. A value that could not be sourced is **TBD**. Prices are vendor-page prices read 2026-12-09.
+
+**Update, Craig 12:47 AM PT on 2026-12-10.** The stage-1 springs applied are S and HD-S 0.95 N·m and M, HD-M, L, HD 1.15 N·m (`sim/ak45_knee.py` `pick_ta`, which `bom/ak45_study.py` now reads for every default). The generated tables A to H below follow those values. The prose of sections 1 to 5 and 14 is the 11:37 PM PT proposal at 1.25 N·m and is kept as written for the record; where it quotes a 1.25 N·m result, the 1.250 row of table C2 still carries it and the applied numbers are in tables C, D, E and G. The current walking, turn and thermal verdicts are in `docs/KNEE_THERMAL.md` and `docs/AK45_KNEE_BLOCK.md`.
 
 ## 1. Verdict
 
@@ -171,7 +171,7 @@ See tables B and B2.
 ## 5. Knee comparison and the stiffer stage-1 spring
 
 **Stage-1 re-size (Jade's pick within Craig's 11:37 PM PT approval):**
-- **Torque:** ~~1.25 N·m~~ **Superseded (Craig, 12:47 AM PT, 2026-12-10): the stage-1 spring is S 0.95, HD-S 0.95, M 1.15, HD-M 1.15, L 1.15, HD 1.15 N·m** (`docs/AK45_KNEE_BLOCK.md` section 3) at the stance flexion, up from 0.355 N·m, rising to 1.30–1.38 N·m at 135°. The rate stays at 0.2 N/mm and the drum radius is 0.5 × the bar depth (11.0–17.9 mm).
+- **Torque:** 1.25 N·m at the stance flexion, up from 0.355 N·m, rising to 1.30–1.38 N·m at 135°. The rate stays at 0.2 N/mm and the drum radius is 0.5 × the bar depth (11.0–17.9 mm).
 - **Spring requirement for the fabricator:** cord tension at the stance 70–114 N, travel 25.9–42.1 mm from 0° to 135°.
 - **Why 1.25 N·m (table C2):**
   - 1.00 N·m leaves walking below the rating at M, HD-M, L and HD (0.97–0.99×);
@@ -197,7 +197,7 @@ Rated 2.5 N·m continuous; 7 N·m is the peak.
 
 | Option | Standing | Walking (RMS) | Basic-tier moves | Mass | Complexity | Depth cost | Fits all six on 6S? |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **(1) Stiffer stage-1 spring, ~~1.25 N·m~~ (recommended, approved; superseded by Craig 12:47 AM PT: S 0.95, HD-S 0.95, others 1.15 N·m)** | 11.3–16.8× | **1.01–1.09×** | turn 1.00–1.08×; sit-to-stand window 1.37–1.86×; 90° bend held 0.54–0.73× (time-limited) | +20 to +50 g per robot (GUESS) | low: same drum, cord and anchor concept, stronger spring | none: the drum fits the 19 mm stack and the anchor stays flush | yes; speed at the 18.0 V cut 1.01–1.14× |
+| **(1) Stiffer stage-1 spring, 1.25 N·m (recommended, approved)** | 11.3–16.8× | **1.01–1.09×** | turn 1.00–1.08×; sit-to-stand window 1.37–1.86×; 90° bend held 0.54–0.73× (time-limited) | +20 to +50 g per robot (GUESS) | low: same drum, cord and anchor concept, stronger spring | none: the drum fits the 19 mm stack and the anchor stays flush | yes; speed at the 18.0 V cut 1.01–1.14× |
 | **(2) Firmware thermal management with the motor NTC (approved, alongside (1))** | enforces the limit; adds no margin | with the 0.355 spring alone, walking is allowed for 62–72 % of the time with standing rests; with (1), unlimited at these RMS figures | times the 90° bend hold and the deep-bend moves | 0 | medium: CAN reads of the NTC and current; a first-order I²t model, with R_th and τ from a bench test (TBD) | none | yes |
 | (3) A second parallel AK45-10 per knee | 2× | about 2× | about 2× | +262 g + mount per knee | high: two drivers per knee, load sharing on CAN | width +47.5 mm per knee: the inner knee gap goes **negative at every size** (−35 to −60 mm), or the knee sticks out about 100 mm laterally | **no (rejected)** |
 | (4) The existing second spring at 60/56/52° | no effect: it engages above the standing flexion (14.5–25°) | no effect in stance (loading response about 15°); adds load only in late swing above 52–60° | carries the deep bend, kneeling up to the 100° release, and the lowering | already in the design | — | — | **confirmed** (re-solved in table D) |
@@ -263,7 +263,7 @@ Rated 2.5 N·m continuous; 7 N·m is the peak.
 
 **Recommendation (needs Craig's OK where marked):**
 
-1. **Adopt the AK45-10 V3.0 at all six sizes, with the ~~1.25 N·m~~ stage-1 spring and the NTC thermal throttle** (**Superseded (Craig, 12:47 AM PT, 2026-12-10): the stage-1 spring is S 0.95, HD-S 0.95, M 1.15, HD-M 1.15, L 1.15, HD 1.15 N·m** (`docs/AK45_KNEE_BLOCK.md` section 3)). Craig approved this at 11:37 PM PT, pending these checks. The checks pass on fit, mass and speed. Continuous torque passes thinly (walking 1.01–1.09×), and the throttle is what makes it safe.
+1. **Adopt the AK45-10 V3.0 at all six sizes, with the 1.25 N·m stage-1 spring and the NTC thermal throttle.** Craig approved this at 11:37 PM PT, pending these checks. The checks pass on fit, mass and speed. Continuous torque passes thinly (walking 1.01–1.09×), and the throttle is what makes it safe.
 2. **Needs Craig's OK: the pack and current limit at S, M and HD-S.** The conservative option, taken in this document, is a 6S1P with the sustained limit at 50 A / 900 W and the peak at 60 A. The alternatives are:
    - (a) accept the 6S2P at M at an assumed 76 % packing, gaining 1.2× and full peaks there;
    - (b) a larger M or HD-S bay;
@@ -273,7 +273,7 @@ Rated 2.5 N·m continuous; 7 N·m is the peak.
 4. **Jade's calls for Craig's review:**
    - the layout of section 3: lateral cup, medial drums and arm, aluminium tibia plate;
    - the 0.25 mm motor fit;
-   - ~~the stage-1 torque of 1.25 N·m~~ **Superseded (Craig, 12:47 AM PT, 2026-12-10): the stage-1 spring is S 0.95, HD-S 0.95, M 1.15, HD-M 1.15, L 1.15, HD 1.15 N·m** (`docs/AK45_KNEE_BLOCK.md` section 3);
+   - the stage-1 torque of 1.25 N·m;
    - ~~no stage 2 and no release at HD-S~~ **HD-S keeps stage 2 and the release** (superseded 2026-12-10, review row 21);
    - M keeps a light stage 2;
    - one 6S pack, not a split;
@@ -389,10 +389,10 @@ All figures are estimates (vendor data, the repo's static models, CAD renders); 
 | AK45 loaded at 25.2 V (full), current 0.355 N.m assist: deg/s = ratio | 908 = **1.58** | 906 = **1.63** | 905 = **1.68** | 902 = **1.73** | 901 = **1.78** | 900 = **1.78** |
 | AK45 loaded at 21.6 V (nominal), current 0.355 N.m assist: deg/s = ratio | 773 = **1.34** | 771 = **1.39** | 770 = **1.43** | 767 = **1.47** | 766 = **1.52** | 765 = **1.51** |
 | AK45 loaded at 18.0 V (cut), current 0.355 N.m assist: deg/s = ratio | 638 = **1.11** | 636 = **1.14** | 635 = **1.18** | 632 = **1.21** | 631 = **1.25** | 630 = **1.25** |
-| AK45 swing load with the re-sized 1.25 N.m stage 1 (proposed) at 68 deg (N.m) | 1.506 | 1.548 | 1.562 | 1.611 | 1.622 | 1.644 |
-| AK45 loaded at 25.2 V (full), re-sized 1.25 N.m stage 1 (proposed): deg/s = ratio | 855 = **1.48** | 852 = **1.53** | 851 = **1.58** | 848 = **1.63** | 848 = **1.68** | 846 = **1.68** |
-| AK45 loaded at 21.6 V (nominal), re-sized 1.25 N.m stage 1 (proposed): deg/s = ratio | 720 = **1.25** | 717 = **1.29** | 716 = **1.33** | 713 = **1.37** | 713 = **1.41** | 711 = **1.41** |
-| AK45 loaded at 18.0 V (cut), re-sized 1.25 N.m stage 1 (proposed): deg/s = ratio | 585 = **1.01** | 582 = **1.05** | 581 = **1.08** | 578 = **1.11** | 578 = **1.14** | 576 = **1.14** |
+| AK45 swing load with the re-sized stage 1 as applied (S, HD-S 0.95; M, HD-M, L, HD 1.15 N.m) at 68 deg (N.m) | 1.206 | 1.248 | 1.462 | 1.511 | 1.522 | 1.544 |
+| AK45 loaded at 25.2 V (full), re-sized stage 1 as applied (S, HD-S 0.95; M, HD-M, L, HD 1.15 N.m): deg/s = ratio | 873 = **1.51** | 870 = **1.57** | 857 = **1.60** | 854 = **1.64** | 854 = **1.69** | 852 = **1.69** |
+| AK45 loaded at 21.6 V (nominal), re-sized stage 1 as applied (S, HD-S 0.95; M, HD-M, L, HD 1.15 N.m): deg/s = ratio | 738 = **1.28** | 735 = **1.32** | 722 = **1.34** | 719 = **1.38** | 719 = **1.42** | 717 = **1.42** |
+| AK45 loaded at 18.0 V (cut), re-sized stage 1 as applied (S, HD-S 0.95; M, HD-M, L, HD 1.15 N.m): deg/s = ratio | 603 = **1.05** | 600 = **1.08** | 587 = **1.09** | 584 = **1.12** | 584 = **1.16** | 582 = **1.15** |
 | AK45 no-load by KV x V / ratio at 25.2 V (upper bound; the vendor's 150 rpm at 24 V is 0.83 x KV x V / ratio) | 1,134 | 1,134 | 1,134 | 1,134 | 1,134 | 1,134 |
 | **Closes the gap (loaded >= target at the 18.0 V cut, proposed spring)?** | **yes** | **yes** | **yes** | **yes** | **yes** | **yes** |
 | AK60-39 V3.0 loaded at 6S 25.2 / 21.6 / 18.0 V (deg/s) | 307 / 263 / 219 | 307 / 263 / 219 | 307 / 263 / 219 | 307 / 262 / 218 | 306 / 262 / 218 | 306 / 262 / 218 |
@@ -400,13 +400,15 @@ All figures are estimates (vendor data, the repo's static models, CAD renders); 
 | AK60-39 ratio at 48 V rated / at the 12S cut 36.0 V | 1.02 / 0.76 | 1.06 / 0.79 | 1.09 / 0.82 | 1.13 / 0.84 | 1.16 / 0.87 | 1.16 / 0.87 |
 | AK45-36 V3.0 (8 N.m rated) no-load 52 rpm at 24 V = 312 deg/s: ratio | 0.54 | 0.56 | 0.58 | 0.60 | 0.62 | 0.62 |
 
-**C2. Stage-1 torque sweep (Jade's pick 1.25 N.m): speed at the 18.0 V cut vs walking RMS against the 2.5 N.m rating**
+**C2. Stage-1 torque sweep (Craig's picks S and HD-S 0.95, others 1.15 N.m): speed at the 18.0 V cut vs walking RMS against the 2.5 N.m rating**
 
 | Stage-1 torque at the stance | S | HD-S | M | HD-M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 0.355 N.m: speed ratio / walk 2.5 / RMS / stand 2.5 / hold | 1.11x / 0.84x / 2.3x | 1.14x / 0.87x / 2.4x | 1.18x / 0.83x / 2.3x | 1.21x / 0.83x / 2.3x | 1.25x / 0.84x / 2.3x | 1.25x / 0.82x / 2.2x |
 | 0.750 N.m: speed ratio / walk 2.5 / RMS / stand 2.5 / hold | 1.07x / 0.95x / 3.6x | 1.10x / 0.98x / 3.9x | 1.14x / 0.93x / 3.5x | 1.17x / 0.93x / 3.6x | 1.20x / 0.94x / 3.6x | 1.20x / 0.92x / 3.5x |
+| 0.950 N.m: speed ratio / walk 2.5 / RMS / stand 2.5 / hold | 1.05x / 1.00x / 5.1x | 1.08x / 1.03x / 5.6x | 1.11x / 0.98x / 4.8x | 1.15x / 0.98x / 5.0x | 1.18x / 0.98x / 5.0x | 1.18x / 0.96x / 4.8x |
 | 1.000 N.m: speed ratio / walk 2.5 / RMS / stand 2.5 / hold | 1.04x / 1.01x / 5.6x | 1.07x / 1.04x / 6.3x | 1.11x / 0.99x / 5.4x | 1.14x / 0.99x / 5.5x | 1.17x / 0.99x / 5.6x | 1.17x / 0.97x / 5.3x |
+| 1.150 N.m: speed ratio / walk 2.5 / RMS / stand 2.5 / hold | 1.03x / 1.04x / 8.5x | 1.06x / 1.07x / 10.0x | 1.09x / 1.02x / 7.9x | 1.12x / 1.02x / 8.2x | 1.16x / 1.02x / 8.4x | 1.15x / 1.00x / 7.8x |
 | 1.250 N.m: speed ratio / walk 2.5 / RMS / stand 2.5 / hold | 1.01x / 1.06x / 12.9x | 1.05x / 1.09x / 16.8x | 1.08x / 1.03x / 11.6x | 1.11x / 1.03x / 12.2x | 1.14x / 1.03x / 12.7x | 1.14x / 1.01x / 11.2x |
 | 1.500 N.m: speed ratio / walk 2.5 / RMS / stand 2.5 / hold | 0.99x / 1.09x / 44.2x | 1.02x / 1.11x / 24.8x | 1.05x / 1.06x / 73.6x | 1.08x / 1.06x / 54.6x | 1.11x / 1.06x / 47.5x | 1.11x / 1.03x / 90.2x |
 
@@ -414,30 +416,30 @@ All figures are estimates (vendor data, the repo's static models, CAD renders); 
 
 | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Stage-1 torque at the stance / at 90 / at 135 deg (N.m) | 1.25 / 1.28 / 1.30 | 1.25 / 1.30 / 1.34 | 1.25 / 1.29 / 1.31 | 1.25 / 1.32 / 1.37 | 1.25 / 1.30 / 1.34 | 1.25 / 1.33 / 1.38 |
-| Stage-1 cord tension at the stance (N) and travel 0-135 deg (mm) | 114 / 25.9 | 85 / 34.8 | 99 / 29.8 | 74 / 39.7 | 87 / 33.7 | 70 / 42.1 |
+| Stage-1 torque at the stance / at 90 / at 135 deg (N.m) | 0.95 / 0.98 / 1.00 | 0.95 / 1.00 / 1.04 | 1.15 / 1.19 / 1.21 | 1.15 / 1.22 / 1.27 | 1.15 / 1.20 / 1.24 | 1.15 / 1.23 / 1.28 |
+| Stage-1 cord tension at the stance (N) and travel 0-135 deg (mm) | 86 / 25.9 | 64 / 34.8 | 91 / 29.8 | 68 / 39.7 | 80 / 33.7 | 64 / 42.1 |
 | Two-leg 90 deg bend load (N.m) | 4.72 | 5.70 | 5.97 | 7.39 | 7.59 | 8.25 |
-| Stage-2 rate needed for 1.5x on 7.0 N.m, engagement as decided (N/mm at the cord) | none | none | 5 N preload only (rate about 0) | 7.8 at 56 deg | 12.8 at 56 deg | 10.2 at 52 deg |
-| Margin just below engagement, stage 1 only | n/a | n/a | 2.37x | 1.94x | 1.86x | 1.83x |
-| Two-leg 90 deg bend: knee torque after springs / peak margin | 3.44 / 2.04x | 4.39 / 1.59x | 4.62 / 1.52x | 4.67 / 1.50x | 4.67 / 1.50x | 4.67 / 1.50x |
-| Loading response, one leg, 15 deg, 1.2 BW: torque after stage 1 / peak margin | 0.87 / 8.04x | 1.31 / 5.36x | 1.43 / 4.90x | 2.06 / 3.40x | 2.15 / 3.26x | 2.44 / 2.87x |
-| 135 deg lowering, stage 2 latched: knee torque / peak margin | 4.86 / 1.44x | 6.11 / 1.15x | 6.42 / 1.09x | 5.15 / 1.36x | 4.91 / 1.42x | 4.59 / 1.53x |
+| Stage-2 rate needed for 1.5x on 7.0 N.m, engagement as decided (N/mm at the cord) | none | 5 N preload only (rate about 0) | 0.6 at 60 deg | 8.4 at 56 deg | 13.6 at 56 deg | 10.7 at 52 deg |
+| Margin just below engagement, stage 1 only | n/a | 2.30x | 2.30x | 1.88x | 1.81x | 1.78x |
+| Two-leg 90 deg bend: knee torque after springs / peak margin | 3.74 / 1.87x | 4.62 / 1.52x | 4.67 / 1.50x | 4.67 / 1.50x | 4.67 / 1.50x | 4.67 / 1.50x |
+| Loading response, one leg, 15 deg, 1.2 BW: torque after stage 1 / peak margin | 1.17 / 5.98x | 1.61 / 4.36x | 1.53 / 4.58x | 2.16 / 3.24x | 2.25 / 3.11x | 2.54 / 2.76x |
+| 135 deg lowering, stage 2 latched: knee torque / peak margin | 5.16 / 1.36x | 6.33 / 1.11x | 6.40 / 1.09x | 5.02 / 1.40x | 4.78 / 1.46x | 4.47 / 1.57x |
 
 **E. Continuous duty against the 2.5 N.m rating (RMS rule; walking model calibrated on the sim, K = 1.462; ratios >= 1.00 pass)**
 
 | Case | S | HD-S | M | HD-M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Standing, two legs, straighter stance: hold per knee after stage 1, 0.355 -> proposed (N.m) | 1.09 -> 0.19 | 1.04 -> 0.15 | 1.11 -> 0.22 | 1.10 -> 0.20 | 1.09 -> 0.20 | 1.12 -> 0.22 |
-| **Standing ratio, 0.355 -> proposed** | 2.30x -> **12.92x** | 2.39x -> **16.78x** | 2.25x -> **11.57x** | 2.27x -> **12.24x** | 2.29x -> **12.67x** | 2.24x -> **11.25x** |
+| Standing, two legs, straighter stance: hold per knee after stage 1, 0.355 -> proposed (N.m) | 1.09 -> 0.49 | 1.04 -> 0.45 | 1.11 -> 0.32 | 1.10 -> 0.30 | 1.09 -> 0.30 | 1.12 -> 0.32 |
+| **Standing ratio, 0.355 -> proposed** | 2.30x -> **5.07x** | 2.39x -> **5.57x** | 2.25x -> **7.91x** | 2.27x -> **8.22x** | 2.29x -> **8.41x** | 2.24x -> **7.76x** |
 | No spring at all (two-leg hold) ratio | 1.73x | 1.79x | 1.71x | 1.72x | 1.73x | 1.70x |
-| Walking gait-cycle RMS, 0.355 -> proposed (N.m) | 2.96 -> 2.35 | 2.87 -> 2.29 | 3.02 -> 2.42 | 3.00 -> 2.42 | 2.99 -> 2.42 | 3.04 -> 2.47 |
-| **Walking ratio, 0.355 -> proposed** | 0.84x -> **1.06x** | 0.87x -> **1.09x** | 0.83x -> **1.03x** | 0.83x -> **1.03x** | 0.84x -> **1.03x** | 0.82x -> **1.01x** |
-| Turn in place RMS, proposed (N.m) / ratio | 2.38 / 1.05x | 2.32 / 1.08x | 2.45 / 1.02x | 2.45 / 1.02x | 2.45 / 1.02x | 2.50 / 1.00x |
-| Sit-to-stand window (1.5 s at the 90 deg torque + 8.5 s standing) RMS / ratio | 1.34 / 1.86x | 1.71 / 1.46x | 1.80 / 1.39x | 1.82 / 1.38x | 1.82 / 1.38x | 1.82 / 1.37x |
-| 90 deg bend held: torque / ratio (time-limited by the thermal model) | 3.44 / 0.73x | 4.39 / 0.57x | 4.62 / 0.54x | 4.67 / 0.54x | 4.67 / 0.54x | 4.67 / 0.54x |
+| Walking gait-cycle RMS, 0.355 -> proposed (N.m) | 2.96 -> 2.50 | 2.87 -> 2.42 | 3.02 -> 2.46 | 3.00 -> 2.46 | 2.99 -> 2.45 | 3.04 -> 2.51 |
+| **Walking ratio, 0.355 -> proposed** | 0.84x -> **1.00x** | 0.87x -> **1.03x** | 0.83x -> **1.02x** | 0.83x -> **1.02x** | 0.84x -> **1.02x** | 0.82x -> **1.00x** |
+| Turn in place RMS, proposed (N.m) / ratio | 2.53 / 0.99x | 2.45 / 1.02x | 2.49 / 1.00x | 2.49 / 1.00x | 2.48 / 1.01x | 2.54 / 0.98x |
+| Sit-to-stand window (1.5 s at the 90 deg torque + 8.5 s standing) RMS / ratio | 1.52 / 1.65x | 1.84 / 1.36x | 1.83 / 1.37x | 1.83 / 1.37x | 1.83 / 1.37x | 1.83 / 1.36x |
+| 90 deg bend held: torque / ratio (time-limited by the thermal model) | 3.74 / 0.67x | 4.62 / 0.54x | 4.67 / 0.54x | 4.67 / 0.54x | 4.67 / 0.54x | 4.67 / 0.54x |
 | Walking share of time allowed with standing in between, 0.355 spring (firmware throttling alone) | 67 % | 72 % | 64 % | 65 % | 65 % | 62 % |
-| Walking share of time allowed with standing in between (proposed) | unlimited | unlimited | unlimited | unlimited | unlimited | unlimited |
-| Copper loss per knee at the walking RMS (W, 1.5 I^2 R, R 2.2 ohm) | 11.3 | 10.7 | 12.0 | 12.0 | 12.0 | 12.5 |
+| Walking share of time allowed with standing in between (proposed) | unlimited | unlimited | unlimited | unlimited | unlimited | 99 % |
+| Copper loss per knee at the walking RMS (W, 1.5 I^2 R, R 2.2 ohm) | 12.8 | 12.0 | 12.4 | 12.4 | 12.3 | 12.9 |
 
 **F. 6S pack fit (core set in the bay, bom/pelvis_packaging.py method) and current**
 
@@ -462,11 +464,11 @@ All figures are estimates (vendor data, the repo's static models, CAD renders); 
 | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Total powered time (s) | 8.68 | 8.85 | 8.85 | 8.98 | 9.00 | 9.03 |
-| Knees, both, copper loss + standby (J) | 486 | 775 | 855 | 767 | 752 | 734 |
+| Knees, both, copper loss + standby (J) | 563 | 849 | 865 | 759 | 744 | 729 |
 | Hips and ankles (J, section 14.3 scaled by mass) | 430 | 484 | 468 | 544 | 520 | 567 |
-| **Bank energy (J)** (4S XH540 design: 1,133 / 1,282 / 1,246 / 1,303 / 1,273 / 1,320) | **984** | **1,332** | **1,395** | **1,391** | **1,349** | **1,385** |
-| **Capacitance on 17.0 -> 15.0 V (F)** | **30.7** | **41.6** | **43.6** | **43.5** | **42.2** | **43.3** |
-| Stored at 25.2 V, to discharge (kJ) | 9.8 | 13.2 | 13.8 | 13.8 | 13.4 | 13.7 |
+| **Bank energy (J)** (4S XH540 design: 1,133 / 1,282 / 1,246 / 1,303 / 1,273 / 1,320) | **1,061** | **1,406** | **1,405** | **1,383** | **1,341** | **1,379** |
+| **Capacitance on 17.0 -> 15.0 V (F)** | **33.1** | **43.9** | **43.9** | **43.2** | **41.9** | **43.1** |
+| Stored at 25.2 V, to discharge (kJ) | 10.5 | 14.0 | 13.9 | 13.7 | 13.3 | 13.7 |
 
 **H. Centre of mass, hip and ankle effects (estimates; CoM height assumed at the hip axis for the added mass)**
 

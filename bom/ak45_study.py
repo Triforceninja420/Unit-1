@@ -98,11 +98,21 @@ def xh_loaded(load):
 
 
 # ---------------------------------------------------------------- stage-1 spring (re-sized) and stage 2
-TA_SET = [0.355, 0.75, 1.00, 1.25, 1.50]
-TA = 1.25           # Jade's pick (section 5 of the document): stage-1 torque at the stance flexion, N.m
+TA_SET = [0.355, 0.75, 0.95, 1.00, 1.15, 1.25, 1.50]
 
 
-def t1(n, flex, ta=TA):
+def applied_ta(n):
+    """Stage-1 torque at the stance flexion, N.m, per size: the single source is sim/ak45_knee.py pick_ta
+    (Craig 12:47 AM PT: S and HD-S 0.95, M / HD-M / L / HD 1.15). Imported on call because sim/ak45_knee.py imports this module."""
+    sim = os.path.join(HERE, "..", "sim")
+    if sim not in sys.path:
+        sys.path.insert(0, sim)
+    import ak45_knee
+    return ak45_knee.pick_ta(n)
+
+
+def t1(n, flex, ta=None):
+    ta = applied_ta(n) if ta is None else ta
     r = CAD[n]["r1"]
     return ta + K_SPRING * r * r * math.radians(flex - SIZES[n]["stance"]) / 1000.0
 
@@ -196,7 +206,8 @@ def ak45_power(T):
     return 1.5 * i * i * AK45["r_phase"] + AK45["standby_w"]
 
 
-def net_knee(n, flex, m, k2, ta=TA):
+def net_knee(n, flex, m, k2, ta=None):
+    ta = applied_ta(n) if ta is None else ta
     t = knee_static(m, flex, 2, n) - t1(n, flex, ta)
     e = SIZES[n]["engage"]
     if e is not None and k2 > 0 and flex > e:
@@ -205,7 +216,8 @@ def net_knee(n, flex, m, k2, ta=TA):
     return t
 
 
-def solve_stage2(n, m, ta=TA):
+def solve_stage2(n, m, ta=None):
+    ta = applied_ta(n) if ta is None else ta
     """Smallest stage-2 rate (N/mm, 5 N preload, drum radius = stage-1 radius) keeping 1.5x on the 7 N.m peak from engagement to 90."""
     e = SIZES[n]["engage"]
     lim = AK45["peak"] / 1.5
@@ -224,7 +236,8 @@ def solve_stage2(n, m, ta=TA):
     return hi, below
 
 
-def lowering(n, m, k2, ta=TA):
+def lowering(n, m, k2, ta=None):
+    ta = applied_ta(n) if ta is None else ta
     st = SIZES[n]["stance"]
     dt = 0.01
     e_knee = 0.0
@@ -263,7 +276,8 @@ K_DYN = SIM_WALK_RMS / walk_model_rms("M", M_MID, 0.355)
 K_TURN = SIM_TURN_RMS / SIM_WALK_RMS
 
 
-def duty_rows(n, ta=TA):
+def duty_rows(n, ta=None):
+    ta = applied_ta(n) if ta is None else ta
     m = mass_new(n)[1]
     st = SIZES[n]["stance"]
     stand = abs(knee_static(m, st, 2, n) - t1(n, st, ta))
@@ -381,14 +395,15 @@ def render():
     A(row("Swing load without spring (N.m)", [f(swing_base(n), 3) for n in ORDER]))
     A(row("XH540 swing load with the 0.355 N.m assist at 68 deg (N.m)", [f(swing_base(n) + 0.355, 3) for n in ORDER]))
     A(row("XH540 loaded (deg/s) and ratio (accepted gap)", [f"{f(xh_loaded(swing_base(n) + 0.355), 1)} = {f(xh_loaded(swing_base(n) + 0.355) / target(n), 3)}" for n in ORDER]))
-    for ta in (0.355, TA):
-        lab = "current 0.355 N.m assist" if ta == 0.355 else f"re-sized {ta:.2f} N.m stage 1 (proposed)"
-        A(row(f"AK45 swing load with the {lab} at 68 deg (N.m)", [f(swing_base(n) + t1(n, 68.0, ta), 3) for n in ORDER]))
+    for old in (True, False):
+        tas = {n: 0.355 if old else applied_ta(n) for n in ORDER}
+        lab = "current 0.355 N.m assist" if old else f"re-sized stage 1 as applied (S, HD-S {applied_ta('S'):.2f}; M, HD-M, L, HD {applied_ta('M'):.2f} N.m)"
+        A(row(f"AK45 swing load with the {lab} at 68 deg (N.m)", [f(swing_base(n) + t1(n, 68.0, tas[n]), 3) for n in ORDER]))
         for vk in ("full", "nominal", "cut"):
             V = V6[vk]
             vals = []
             for n in ORDER:
-                w = ak45_rpm(swing_base(n) + t1(n, 68.0, ta), V) * 6
+                w = ak45_rpm(swing_base(n) + t1(n, 68.0, tas[n]), V) * 6
                 vals.append(f"{f(w, 0)} = **{f(w / target(n), 2)}**")
             A(row(f"AK45 loaded at {V} V ({vk}), {lab}: deg/s = ratio", vals))
     A(row("AK45 no-load by KV x V / ratio at 25.2 V (upper bound; the vendor's 150 rpm at 24 V is 0.83 x KV x V / ratio)",
@@ -401,7 +416,7 @@ def render():
     A(row("AK45-36 V3.0 (8 N.m rated) no-load 52 rpm at 24 V = 312 deg/s: ratio", [f(312.0 / target(n), 2) for n in ORDER]))
     A("")
     # ---- stage-1 sweep
-    A("**C2. Stage-1 torque sweep (Jade's pick 1.25 N.m): speed at the 18.0 V cut vs walking RMS against the 2.5 N.m rating**")
+    A("**C2. Stage-1 torque sweep (Craig's picks S and HD-S 0.95, others 1.15 N.m): speed at the 18.0 V cut vs walking RMS against the 2.5 N.m rating**")
     A("")
     A(head("Stage-1 torque at the stance"))
     for ta in TA_SET:
