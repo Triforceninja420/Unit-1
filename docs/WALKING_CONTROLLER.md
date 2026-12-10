@@ -239,3 +239,7 @@ python3 dcm_basic.py --size S --xml-dir <folder> --out runs/S_stock.json   # one
 python3 dcm_basic.py --collect runs --out walking_controller_results.json
 python3 reach_bound.py --write
 ```
+
+## 12. Walk mode (pointer)
+
+Walk mode (Craig 5:32-5:38 AM PT: human-style foot roll, ankle, knee, hip/pelvis and upper-body patterns, the parked articulation items) and its second round (Craig 5:54-6:31 AM PT: hybrid foot, foot-skin thickness sweep, toe silicone, ball of the foot and oblique toe break, bare / current / full silicone body, and the proposed 2.5:1 ankle as the walk-mode default) are written up in `docs/WALK_MODE_FOOT_SKIN.md`, with results in `sim/mujoco/walk_mode_results.json` and `sim/mujoco/foot_skin_results.json`. The Basic-tier results above are unchanged (stock ankle per the per-size pick in force when they were run). ESTIMATES (Jade).

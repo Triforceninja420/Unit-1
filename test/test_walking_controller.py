@@ -213,3 +213,29 @@ def test_hip_lean_reach():
             assert c["static_nm"]["hip_pitch"] <= 5.72 + 1e-6
         assert v["sim_no_tilt_cap"]["passes_bar"] == (v["sim_no_tilt_cap"]["reach_m"] >= b["bar_m"])
         assert f"| {s} | {b['bar_m']:.3f} | {a['reach_m']:.3f} | {b['reach_m']:.3f}" in doc
+
+
+def test_walk_mode_foot_skin_and_proposed_ankle():
+    """Walk mode round 2 (Jade): hybrid foot, foot-skin sweep, ball / oblique, skin cases, proposed ankle."""
+    d = json.load(open(os.path.join(SIM, "foot_skin_results.json")))
+    pts = d["foot_skin_sweep_S"]["points"]
+    assert set(pts) == {"0", "0.5", "1", "1.5", "2"}
+    # 1x baseline is the per-size human-scaled skin from b873720/10a0722 (S 4.6 / 2.6 / 1.0 mm)
+    fp = pts["1"]["foot_pads"]
+    assert (fp["heel_mm"], fp["fore_mm"], fp["top_mm"]) == (4.6, 2.6, 1.0)
+    assert abs(pts["2"]["foot_pads"]["heel_mm"] - 9.2) < 1e-6
+    for k in ("flat_forefoot_square", "ball_square", "flat_forefoot_oblique", "ball_oblique"):
+        assert d["ball_oblique_S"][k]["search"]["speed_m_s"] > 0
+    cases = d["skin_and_ankle_cases"]
+    for s in ("S", "HD-S", "M", "HD-M", "L", "HD"):
+        for v in ("bare_prop", "current_prop", "full_prop", "current_stock"):
+            c = cases[s][v]
+            # every skin and ankle case stays under the 27.2 kg cap (final() high end plus the case's added mass)
+            assert 0 < c["margin_to_27_2_kg"] and c["final_high_kg"] < 27.2
+            assert abs(c["margin_to_27_2_kg"] - (27.2 - c["final_high_kg"])) < 0.02
+    # the proposed ankle is the walk-mode default: 28 deg controller soft limit, 30 deg hard stop
+    pe = d["flat_vs_hybrid_S"]["hybrid_keel_proposed_ankle"]["eval"]
+    assert pe["dorsiflexion"]["stop_deg"] == 28.0
+    assert pe["dorsiflexion"]["peak_dorsi_deg"] > 20.0
+    doc = open(os.path.join(SIM, "..", "..", "docs", "WALK_MODE_FOOT_SKIN.md"), encoding="utf-8").read()
+    assert "No case reaches its bar" in doc and "Needs Craig" in doc
