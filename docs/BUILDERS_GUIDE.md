@@ -48,7 +48,7 @@ Do not order the MX-106T: it is not needed (section 9).
 - **SLA printer** of the Form 3 class (the CAD uses the 0.5 mm Formlabs part clearance) and post-cure; **FDM printer** with a 220 × 220 × 250 mm volume for the dock (`docs/FAB_GUIDE.md` section 2).
 - OpenSCAD to export STL (`openscad --hardwarnings -D 'variant="M"' -o femur_M.stl cad/unit1_master.scad`; every part renders with `--hardwarnings` in CI).
 - Tube cutter or saw and deburring tools for the stainless pins (`docs/FAB_GUIDE.md` section 3), a 2.4 mm and a 1.4 mm drill.
-- Crimp tools: a hydraulic or hammer crimper for 2 AWG lugs, and a crimper suited to the JST SEH-001T-P0.6 contacts (see `docs/BOM.md` section 4).
+- Crimp tools: a hydraulic crimper rated for 1/0 AWG lugs (main feed 1/0 AWG, Craig decided G-1, 2026-12-10 1:09 AM PT; was 2 AWG), and a crimper suited to the JST SEH-001T-P0.6 contacts (see `docs/BOM.md` section 4).
 - Soldering station, heat gun, multimeter, and a **current-limited bench supply** that covers 0–20 V and at least the fuse rating of the branch you test (20 A for the largest branches).
 - An oscilloscope is recommended to time the E-stop (no timing figure is specified in the repo; the kill-switch drop-time row of the bring-up card in `docs/MEASUREMENT_CARD.md` is blank).
 - For the Dynamixels: a USB interface for the TTL bus and the ROBOTIS Dynamixel Wizard 2.0 software (firmware update and recovery are in its Tools menu, per the ROBOTIS e-Manual; ROBOTIS lists the U2D2 as its USB interface; price not fetched).
@@ -73,7 +73,7 @@ The assembly order is in `docs/FAB_GUIDE.md` section 5; do not skip a step and d
 
 The branch layout, wire gauges, fuse ratings and the worst-case proof are in `docs/SYSTEMS_SPEC.md` section 11; the pins are in `docs/pinout.md`. Build in this order:
 
-1. **Main path:** pack → XT150-class connector → contactor (contacts) → 125 A MEGA fuse → bus bar, in 2 AWG (about 0.3 m: battery, contactor, main fuse and bus bar are co-located, Craig-approved 2026-12-09). The kill switch operates the contactor coil only (`docs/SYSTEMS_SPEC.md` section 8): no MCU, SBC or bus signal in that loop.
+1. **Main path:** pack → XT150-class connector → 125 A MEGA fuse (F0) → contactor K1 (GV200, contacts) → bus bar, in 1/0 AWG (Craig decided G-1, 2026-12-10 1:09 AM PT; was 2 AWG with the contactor ahead of the fuse) (about 0.3 m: battery, contactor, main fuse and bus bar are co-located, Craig-approved 2026-12-09). The kill switch operates the contactor coil only (`docs/SYSTEMS_SPEC.md` section 8): no MCU, SBC or bus signal in that loop.
 2. **Branches:** for each of the 4 + 5 + 1 converters, input fuse → converter → (12 V branches only) overvoltage cut-off → output fuse → load wire. Use the fuse value from the section 11 table (standard ATO ratings 3, 5, 7.5, 10, 15 or 20 A only; no fuse above 20 A in this design). Never join two converter outputs.
 3. **Trim:** fit the 0.1 % trim resistor on each converter (1.95 kΩ for 11.5 V, 5.90 kΩ for 6.0 V, 1.82 kΩ for the 12.0 V SBC branch; formula and datasheet in `docs/SYSTEMS_SPEC.md` section 11).
 4. **Ground:** common ground, star point at the pack negative (`docs/pinout.md`).
