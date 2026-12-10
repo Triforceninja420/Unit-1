@@ -350,7 +350,7 @@ All figures are estimates (vendor data, the repo's static models, CAD renders); 
 | Tibia setback needed where the tibia overlaps the medial arm slab (mm) | 26.5 | 28.5 | 30.5 | 32.5 | 34.5 | 34.5 |
 | 0-135 deg kept (first contact beyond 140 deg) | yes | yes | yes | yes | yes | yes |
 
-**B. Mass per robot, adoption deltas (g) and totals against the 27.2 kg (60 lb) cap**
+**B. Mass per robot, adoption deltas (g) and totals against the 40.82 kg (90 lb) cap**
 
 | Item | S | HD-S | M | HD-M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -363,7 +363,7 @@ All figures are estimates (vendor data, the repo's static models, CAD renders); 
 | **Total change (g)** | **+404 to +454** | **+534 to +584** | **+450 to +500** | **+583 to +633** | **+526 to +576** | **+607 to +657** |
 | Skin-on mass on main (kg) | 10.61-12.23 | 11.80-13.63 | 11.61-13.43 | 13.39-15.50 | 12.99-15.05 | 14.03-16.30 |
 | **With the AK45 adoption (kg)** | **11.01-12.68** | **12.33-14.21** | **12.06-13.93** | **13.97-16.13** | **13.52-15.63** | **14.64-16.96** |
-| Headroom to 27.2 kg at the high end (kg) | 14.52 | 12.99 | 13.27 | 11.07 | 11.57 | 10.24 |
+| Headroom to 40.82 kg at the high end (kg) | 28.14 | 26.61 | 26.89 | 24.69 | 25.19 | 23.86 |
 
 **B2. Parts cost per robot, sourced prices only (TBD items are not in the sum)**
 
