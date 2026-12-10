@@ -46,16 +46,56 @@ Craig's acceptance criterion (`docs/DECISIONS.md`): meet or exceed published hum
 | :--- | :--- | :--- |
 | Knee flexion velocity at toe-off, normal speed 1.0–1.49 m/s | **292.7 ± 37.7 °/s** (n = 50 dataset); slow 0.5–0.99 m/s: 201.4 ± 52.1; fast 1.5–1.99 m/s: 365.6 ± 35.5 | Hameau et al., The Knee, 2025 (Table 1, KAV3), on the Schreiber and Moissenet public dataset |
 | Knee flexion velocity at toe-off, healthy controls, another protocol | 382.8 °/s (SE 13.4) | Sci Rep 2024, "Altered muscle synergy structure in patients with poststroke stiff knee gait", Table 3 |
-| Peak knee extension velocity (terminal swing) | larger than the toe-off value (stated by the authors); the number was not retrievable: **TBD** | Mentiplay et al., Gait Posture 2018;65:190–196 (abstract) |
+| Peak knee extension velocity (terminal swing, "swing-end knee speed") | **−372 ± 53 °/s** as computed from the public dataset at 1.0–1.5 m/s (n = 700 leg cycles, 48 adults), about **−391 °/s** once scaled by the 1.050 ratio that matches the same pipeline to Hameau's published toe-off value; fast 1.5–2.0 m/s: −419 ± 39 computed, about −456 scaled. **Derived estimate, not a published figure**: Mentiplay et al. (Gait Posture 2018;65:190–196) state that the largest lower-limb velocity is the knee extending in terminal swing but give no number in the abstract. Method, validation and limits in section 2.1.1 | Schreiber and Moissenet, Sci Data 2019 (CC BY 4.0), computed by `bom/human_gait_reference.py`; Mentiplay 2018 for the qualitative statement |
 | Stance-phase knee velocity (minimum, extending) | −65.5 ± 24.1 °/s at normal speed | Hameau 2025, KAV2 |
 | Peak knee flexion in swing | 54.3 ± 6.8° (normal speed, n = 40); 61 ± 5° (self-selected) and 61 ± 4° (1.2 m/s) (n = 20); 67.9° (SE 1.2) | J Phys Ther Sci 2015 (PMC4339165); Radboud stiff-knee paper; Sci Rep 2024 Table 3 |
 | Knee flexion in loading response | about 15° | AAPMR KnowledgeNow, "Biomechanics of Normal Gait", 2025 |
 | Comfortable walking speed | 127.2–146.2 cm/s across age and sex groups; 1.42 ± 0.24 m/s in the Radboud controls | Bohannon, Age Ageing 1997;26:15–19; Radboud paper |
 | Peak vertical ground force in walking | about 1.2 body weight (the slowest speed studied, 1.5 m/s) | PubMed 11415629 |
 | Human height in the dataset | 1.74 ± 0.09 m | Hameau 2025 |
-| Stride time, stance time, human maximum flexion (deep squat), human knee torque per kg | **TBD** (in the public datasets, not extracted here) | Schreiber and Moissenet; Fukuchi et al., PeerJ 2018 |
+| Stride time, normal speed 1.0–1.5 m/s (mean 1.21 m/s) | **1.096 ± 0.096 s** (n = 700 leg cycles, 48 adults, mean height 1.74 m); fast 1.5–2.0 m/s: 0.935 ± 0.075 s. Cross-check from published cadence, adults 20–59 at a comfortable pace: 112.5 steps/min (men) and 119.4 (women) give 1.067 s and 1.005 s | Schreiber and Moissenet, Sci Data 2019, events by its authors, computed by `bom/human_gait_reference.py`; McKay et al., Gait Posture 2017;58:78–87 (Table, 1000 Norms Project; stride time = 2 × 60 ÷ cadence, derived) |
+| Stance time, normal speed 1.0–1.5 m/s | **0.696 ± 0.068 s = 63.4 ± 1.7 % of the stride**; fast 1.5–2.0 m/s: 0.572 ± 0.048 s = 61.3 ± 1.5 % | same dataset and script |
+| Maximum knee flexion, deep squat | **157 ± 6°** heels up and **153.7 ± 10.4°** heels down (30 healthy Indian adults, mean age 48.2 ± 7.6 y, electromagnetic tracking; the heels-up value is the paper's abstract, the heels-down value is its table as quoted by a secondary source; n = 26 for each squat) | Hemmerich et al., J Orthop Res 2006;24:770–781, [PubMed 16514664](https://pubmed.ncbi.nlm.nih.gov/16514664/), DOI 10.1002/jor.20114 |
+| Human knee torque per kg | **TBD** (not in the three items closed on 2026-12-09 11:45 PM PT; inverse dynamics of the public datasets, not extracted) | Schreiber and Moissenet; Fukuchi et al., PeerJ 2018 |
 
-The toe-off figure is a floor, not the peak: the 2018 paper reports the largest knee velocity in terminal swing. The peak number is TBD and would raise the bar.
+The toe-off figure is a floor, not the peak: the 2018 paper reports the largest knee velocity in terminal swing, and the derived peak extension velocity above (−391 °/s, an estimate) is 34 % higher than the 292.7 °/s toe-off figure the accepted-gap numbers were written against, so the bar rises (scaled values in section 2.1.1).
+
+### 2.1.1 Derivation of the stride time, stance time, deep-squat flexion and swing-end knee speed (added 2026-12-09, 11:45 PM PT, Craig approved; replaces three TBDs)
+
+**What is published and what is derived.** The deep-squat flexion is a published figure (Hemmerich 2006). Stride and stance time at normal speed are not tabulated in Hameau 2025, so they are computed from the public Rehazenter dataset (Schreiber and Moissenet 2019: 50 adults, 100 Hz markers, one gait cycle per trial with the authors' own foot-strike and foot-off events; [data](https://doi.org/10.6084/m9.figshare.7734767), [paper](https://www.nature.com/articles/s41597-019-0124-4), CC BY 4.0) and cross-checked against the cadence of the 1000 Norms Project. The peak knee extension velocity in terminal swing is **not published as a number that could be retrieved**, so it is computed from the same dataset; it is a **derived estimate** and is labeled that way everywhere.
+
+**Method** (`python bom/human_gait_reference.py <folder> 10`, needs numpy, scipy and ezc3d; not run in CI): per leg and trial, stride time = second minus first foot strike of that leg, stance time = foot off minus first strike, speed = pelvis-marker centroid displacement over the stride; knee flexion = sagittal angle between the thigh (greater trochanter to the midpoint of the femoral epicondyles) and the shank (that midpoint to the midpoint of the malleoli), low-pass filtered at 10 Hz with a zero-lag second-order Butterworth filter, then differentiated; peak extension velocity = the most negative knee velocity between peak swing flexion and the next foot strike. Cycles are grouped by their own speed in the five groups of Hameau et al. 2026 (The Knee 58:104293, the paper this document already cites as "2025"). 2,210 leg cycles from 48–49 adults; 88 files were skipped (missing markers or gaps).
+
+| Speed group (m/s) | Leg cycles (adults) | Stride time (s) | Stance time (s) | Stance (% of stride) | Knee velocity at toe-off (°/s) | Peak swing-end extension velocity (°/s) | Peak swing flexion (°) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 0.0–0.5 | 508 (49) | 2.825 ± 0.353 | 2.100 ± 0.308 | 74.3 ± 5.4 | 100.7 ± 37.4 | −151.9 ± 42.1 | 52.6 ± 6.9 |
+| 0.5–1.0 | 731 (49) | 1.473 ± 0.239 | 0.989 ± 0.182 | 66.9 ± 2.7 | 192.0 ± 52.9 | −261.9 ± 67.1 | 57.9 ± 4.9 |
+| **1.0–1.5 (normal)** | **700 (48)** | **1.096 ± 0.096** | **0.696 ± 0.068** | **63.4 ± 1.7** | **278.8 ± 36.1** | **−372.4 ± 53.3** | **62.9 ± 3.6** |
+| 1.5–2.0 (fast) | 244 (37) | 0.935 ± 0.075 | 0.572 ± 0.048 | 61.3 ± 1.5 | 336.1 ± 32.8 | −418.7 ± 39.5 | 64.8 ± 3.3 |
+| 2.0 and up | 27 (7) | 0.795 ± 0.059 | 0.475 ± 0.034 | 59.7 ± 1.6 | 397.8 ± 36.3 | −458.3 ± 60.2 | 65.2 ± 4.3 |
+
+**Validation against the published numbers.** The toe-off knee velocity (the one quantity Hameau et al. publish from this same dataset) comes out 4.7 % low at normal speed (278.8 against 292.7 ± 37.7 °/s) and 8.1 % low at fast speed (336.1 against 365.6 ± 35.5 °/s); the pipeline is trochanter-based and differs from theirs in model and filter, and raising the cutoff from 6 to 10 to 15 Hz moves the normal-speed peak extension velocity only from −363 to −372 to −374 °/s. The peak extension velocity is therefore reported two ways: as computed (−372 ± 53 °/s) and **scaled by the toe-off ratio 292.7 ÷ 278.8 = 1.050 to −391 ± 56 °/s** (fast group: ratio 1.088, −456 °/s). The scaled value is the conservative design bar (the higher). The 5–95 % range of single cycles at normal speed is −456 to −281 °/s as computed. The stride and stance times need no such scaling: they come from the dataset's own event times (10 ms resolution). Peak swing flexion (62.9 ± 3.6° as computed) is 8.4° (12 %) below Hameau's 71.3 ± 3.5° for the same speed group, so the pipeline also under-reads flexion angle; only the velocity is calibrated (by the toe-off ratio), the angles above are not corrected.
+
+**Scaled to the robot sizes** (Froude factor √(H ÷ 1,740 mm); times × factor, angular velocities ÷ factor; angles unchanged; the toe-off column reproduces the existing 576 / 556 / 537 / 521 / 505 / 505 °/s targets; all estimates):
+
+| Size | H (mm) | Factor | Stride time (s) | Stance time (s) | Toe-off knee speed bar (°/s) | Peak extension speed, as computed (°/s) | Peak extension speed, scaled (°/s) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| S | 449 | 0.508 | 0.557 | 0.353 | 576 | 733 | 770 |
+| HD-S | 483 | 0.527 | 0.577 | 0.366 | 556 | 707 | 742 |
+| M | 516 | 0.545 | 0.597 | 0.379 | 537 | 684 | 718 |
+| HD-M | 550 | 0.562 | 0.616 | 0.391 | 521 | 662 | 695 |
+| L | 584 | 0.579 | 0.635 | 0.403 | 505 | 643 | 675 |
+| HD | 584 | 0.579 | 0.635 | 0.403 | 505 | 643 | 675 |
+
+**Deep squat and the 135° knee.** The sim and the firmware limit the knee to 0–135° (the AAOS-style placeholder range, `sim/mujoco/build_model.py`; `firmware/include/knee_ak45_config.h`). The published deep-squat maximum is 154–157°, **19–22° more** than 135°. If "meet or exceed published human ROM" is read at the deep-squat extreme the knee falls short; if it is read at the usual 135° it does not. This is a design question for the joint stops (the AK45-10 knee block stops are being redrawn), **flagged for Craig's OK** below. The population caveat: Hemmerich studied 30 Indian adults of mean age 48 y who squat daily; a Western or younger group would likely flex less (no sourced figure here).
+
+**Limits.** One dataset (50 adults, walkway, no treadmill); markers rather than a musculoskeletal model; trochanter instead of a regression hip centre; the toe-off ratio is a single-quantity calibration; Hameau et al. use the same dataset, so the validation is not independent of the data, only of the pipeline. The cadence cross-check (1.005–1.067 s) is 3–8 % under the dataset's 1.096 s because the 1000 Norms walkers moved at a comfortable pace and the dataset group spans 1.0–1.5 m/s (mean 1.21 m/s).
+
+**Jade's calls for Craig's review.** (1) Computed the stride, stance and extension values from the open dataset instead of leaving them TBD; (2) reported the extension speed both as computed and calibrated, and take the calibrated (higher) one as the bar; (3) used the 1.0–1.5 m/s group as "normal", the group the existing toe-off figure uses.
+
+**Needs Craig's OK (conservative option kept: nothing changed).** (a) Raise the swing-end knee speed bar from the toe-off floor (292.7 °/s human) to the calibrated peak extension speed (−391 °/s human; −770 / −742 / −718 / −695 / −675 / −675 °/s at S / HD-S / M / HD-M / L / HD)? The sim step 5 and the AK45-10 speed comparison should then be read against it. (b) Extend the knee range of motion past 135° toward the deep-squat 154–157° (a stops and knee-block change), or keep 135°.
+
+**For the fabricator.** Nothing: no part, order or drawing is involved.
 
 ### 2.2 Actuator data (ROBOTIS e-Manual, fetched 2026-12-09)
 
@@ -205,7 +245,7 @@ See section 11: XH540-W150-T stock and ordering, the hole-drawing download, both
 
 1. Bench-measure speed against load on one XH540-W150-T and one XM540-W270-T at 11.5 V (the no-load figures here are interpolated datasheet values; the procedure is **TBD** and belongs in `docs/BENCH_PROCEDURES.md`).
 2. Feed these torque-speed lines into the human-motion simulation tiers (Basic, Intermediate, Challenging) and replace the illustrative 0.1 s swing acceleration with the simulated value.
-3. Fetch the three missing human numbers (peak terminal-swing extension velocity, stride and stance time, deep-bend maximum flexion) from the public datasets.
+3. ~~Fetch the three missing human numbers~~ Done 2026-12-09, 11:45 PM PT (section 2.1.1): stride and stance time and the peak terminal-swing extension velocity computed from the public dataset (the last is a derived estimate), deep-squat flexion from Hemmerich 2006. The human knee torque per kg remains TBD.
 4. Re-run the knee-pin check with the second-spring cord load (section 9.6) and the sim's deep-bend case at the final spring rates.
 5. Procurement and drawing items (XH540 mounting pattern, springs) are the fabricator's: section 11.
 
@@ -215,7 +255,7 @@ See section 11: XH540-W150-T stock and ordering, the hole-drawing download, both
 - Static knee torque: x = L·sin(θ/2) with L = 110 mm × s; torque = x × (F − m_shank ÷ 2); F = m·g (one leg) or m·g ÷ 2 (two legs), times 1.2 in loading response. Checked against `knee_torque` in `sim/unit1_sim.py` (2.80 N·m at S, 29.95°, one leg).
 - Branch bound: 15.2 A = 2.3 + 4.4 + 4.1 + 4.4 A (`docs/SYSTEMS_SPEC.md` section 11); D changes the last term to 4.9 A.
 - ROBOTIS e-Manual: emanual.robotis.com/docs/en/dxl/x/xm540-w270/, xm540-w150/, xh540-w150/, and dxl/mx/mx-64/. Prices: robotis.us/products/dynamixel-xm540-w150-t, dynamixel-xh540-w150-t, dynamixel-xm540-w270-t, dynamixel-mx-64at (product data, 2026-12-09). Pulleys and belts: goBILDA 5mm HTD Timing Pulleys and ServoCity 5mm HTD Timing Belts pages (2026-12-09).
-- Gait data: Hameau S. et al., The Knee 2025 (S0968-0160(25)00315-1); Mentiplay B.F. et al., Gait Posture 2018, PMID 30558929; Bohannon R.W., Age Ageing 1997, PMID 9143432; J Phys Ther Sci 2015, PMC4339165; Sci Rep 2024 (s41598-024-71083-1) Table 3; Radboud University repository paper "Towards a precision rehabilitation approach for post-stroke stiff knee gait"; AAPMR KnowledgeNow "Biomechanics of Normal Gait"; PubMed 11415629; Fukuchi C.A., Fukuchi R.K., Duarte M., PeerJ 2018 (PMC5922232). Perry and Winter textbooks were not available this run; the numbers above come from the papers listed.
+- Gait data: Hameau S. et al., The Knee 2025 (S0968-0160(25)00315-1); Mentiplay B.F. et al., Gait Posture 2018, PMID 30558929; Bohannon R.W., Age Ageing 1997, PMID 9143432; J Phys Ther Sci 2015, PMC4339165; Sci Rep 2024 (s41598-024-71083-1) Table 3; Radboud University repository paper "Towards a precision rehabilitation approach for post-stroke stiff knee gait"; AAPMR KnowledgeNow "Biomechanics of Normal Gait"; PubMed 11415629; Fukuchi C.A., Fukuchi R.K., Duarte M., PeerJ 2018 (PMC5922232); Schreiber C., Moissenet F., Sci Data 2019;6:111 (doi 10.1038/s41597-019-0124-4; data doi 10.6084/m9.figshare.7734767); Hemmerich A. et al., J Orthop Res 2006;24:770–781 (PMID 16514664); McKay M.J. et al., Gait Posture 2017;58:78–87 (doi 10.1016/j.gaitpost.2017.07.004); Hameau S. et al., The Knee 2026;58:104293 (doi 10.1016/j.knee.2025.104293). Perry and Winter textbooks were not available this run; the numbers above come from the papers listed.
 
 ## 9. Implementation spec for the approved option
 
