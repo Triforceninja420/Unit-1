@@ -1,6 +1,6 @@
 # SCALE.md — which machine this repo is
 
-Locked 2026-09-20. Updated 2026-12-09 for articulated extremities; same day: toe drive set, extremity servo class set, servo rail reconciled. Craig's decisions of 2026-12-09 (t310u) applied: bare-mass limit 3.5 kg, 7 DoF per arm, 12 V shoulder servo, hand servos moved out of the forearm, stronger knee servo (pending sim).
+Locked 2026-09-20. Updated 2026-12-09 for articulated extremities; same day: toe drive set, extremity servo class set, servo rail reconciled. Craig's decisions of 2026-12-09 (t310u) applied: mass limit 3.5 kg (raised to 15 kg by Craig, t320u, later the same day), 7 DoF per arm, 12 V shoulder servo, hand servos moved out of the forearm, stronger knee servo (pending sim).
 
 This tree builds **one** robot. Firmware, CAD numbers, and the README table must agree.
 
@@ -10,7 +10,7 @@ This tree builds **one** robot. Firmware, CAD numbers, and the README table must
 | :--- | :--- |
 | Class | 1/3–1/4 scale articulated endoskeleton |
 | Height | 450–600 mm |
-| Bare mass | **≤ 3.5 kg** skeleton, no skin, no battery. Locked 2026-12-09 by Craig (was 1.2–1.8 kg); reason: servo mass estimate, servos alone are ≈ 2.2 kg. Estimate 3.24–3.68 kg: **the high end exceeds the limit by ≈ 0.18 kg, flagged** (see Mass) |
+| Mass limit | **≤ 15 kg (about 33.1 lb)**. Craig, 2026-12-09, t320u (was 3.5 kg set earlier the same day, t310u; before that 1.2–1.8 kg). A cap, not an estimate. Frame and servos alone are estimated at 3.24–3.68 kg, which fits with 11.3–11.8 kg of headroom (see Mass). The brain board, PCM brick, battery, speakers, eyes, jaw, fan and dock magnets count toward the limit (`SYSTEMS_SPEC.md`) |
 | Leg links | L1 = L2 = 110 mm (`EndoskeletonConfig`) |
 | Stance IK target | x = −15 mm, y = −200 mm |
 | DoF this loop | **66** frame DoF = 12 legs + 10 toes + 30 fingers + 14 arms (7 per arm, locked 2026-12-09); head yaw makes 67. Arithmetic below |
@@ -79,7 +79,7 @@ One actuator per DoF: 66 frame servos (67 with head yaw). The 40 extremity servo
 - **Selected: Feetech STS3032** (decided 2026-12-09). It is the same STS family the firmware already writes (`STS_REG_GOAL_POSITION = 0x2A`), so no SCS register work is needed, and it has twice the SCS0009 rated torque for tendon drive. Cost: +6.8 g per servo, +272 g over 40 servos. SCS0009 stays on file as the lighter alternative; it would need its register map checked and SCS support written first.
 - **Flag:** STS3032 voltage differs between sources: product page 4.8–6 V, spec sheet input 4–7.4 V. Design for 6.0 V.
 - Servo mass for 40 extremity servos: 40 × 20 g = 800 g (STS3032, selected); 40 × 13.2 g = 528 g (SCS0009).
-- 800 g is 23 % of the 3.5 kg bare-mass limit. Full estimate in the Mass section below.
+- 800 g is 5.3 % of the 15 kg mass limit (23 % of the earlier 3.5 kg). Full estimate in the Mass section below.
 - Tendon force check (estimate): STS3032 rated 1.5 kg·cm on a 5 mm radius tendon spool gives about 3 kgf tendon tension (1.5 / 0.5). On the 2.1–3.6 mm channel offsets in the Phase 2 CAD (toes 2.7, fingers 2.4–3.0, thumb 3.0–3.6) that is ≈ 0.6–1.1 kg·cm at the joint before sheath friction (see Arms for the finger path), enough to move unloaded toes and fingers. Grip force and toe push-off are not V1 claims.
 
 ### Arms (locked 2026-12-09, 7 DoF per arm)
@@ -183,7 +183,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 
 ### Mass (ESTIMATE — not measured)
 
-**Limit: ≤ 3.5 kg, bare frame, no skin, no battery. Locked 2026-12-09 by Craig.** Reason: the servo mass estimate. All figures below are estimates; the measurement card number replaces them.
+**Limit: ≤ 15 kg (about 33.1 lb). Craig, 2026-12-09, t320u.** It replaces ≤ 3.5 kg (t310u, same day), which replaced 1.2–1.8 kg. The limit is a cap; the table below is the estimate of the frame and servos only (no brain board, PCM, battery, speakers, eyes, jaw, fan, magnets or skin), and the measurement card number replaces it. All figures below are estimates.
 
 | Item | Basis | Mass |
 | :--- | :--- | :--- |
@@ -204,10 +204,10 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 | **Total** | | **≈ 3.24–3.68 kg** |
 
 - Resin density 1.20 g/cm³: Formlabs Tough 2000 (V1), post-cured ([Formlabs, Density of selected SLA resins](https://formlabs.com/support/Density-of-selected-Formlabs-SLA-resins/)). The V2 TDS gives 1.09 g/mL, which takes about 42 g off the 463 g of printed parts.
-- **Fit against 3.5 kg: the low estimate fits (0.26 kg of headroom). The high estimate exceeds the limit by ≈ 0.18 kg. FLAG.** The guessed lines (undrawn structure, torso pack, fasteners, electronics) set the spread; the first measured build will settle it. Ways to recover mass if it measures high: shoulder yaw on the 12 V STS3215 variant (−39 g), resin V2 (−42 g), lighter sheath or shorter routing, less undrawn structure. Not applied.
+- **Fit against 15 kg: both estimates fit, with 11.3–11.8 kg of headroom for the brain board, PCM, battery, speakers, eyes, jaw, fan, magnets and skin** (budget in `SYSTEMS_SPEC.md`). The earlier flag that the high end exceeded 3.5 kg by ≈ 0.18 kg is superseded. The guessed lines (undrawn structure, torso pack, fasteners, electronics) still set the spread; the first measured build will settle it.
 - Change from the previous estimate (2.85–3.19 kg): +0.39 kg (low) and +0.49 kg (high). Main items: STS3250 in place of STS3215 on shoulders and knees +156 g; torso pack +100–200 g; Bowden sheaths +103 g; extra regulator and fusing +20 g; the arm structure itself is unchanged.
-- Servos alone are 2.20 kg, which is why the old 1.8 kg bound could not hold.
-- Battery not included (pack TBD).
+- Servos alone are 2.20 kg, which is why the old 1.8 kg bound could not hold. (Superseded: the limit is now 15 kg.)
+- Battery, brain board, PCM, speakers, eyes, jaw, fan, magnets and skin are not in this table; they are budgeted in `SYSTEMS_SPEC.md`.
 
 ### Knee torque and knee servo (estimate; PENDING Phase 3 sim confirmation)
 
@@ -218,7 +218,7 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 | :--- | :--- | :--- | :--- | :--- |
 | 1.8 kg (old limit) | 2.6 kg·cm | 5.3 kg·cm | 1.9× / 0.95× | 6.1× / 3.0× |
 | 3.24 kg (low est.) | 5.9 kg·cm | 11.8 kg·cm | 0.85× / 0.43× | 2.7× / 1.36× |
-| 3.5 kg (limit) | 6.5 kg·cm | 12.9 kg·cm | 0.77× / 0.39× | 2.5× / 1.24× |
+| 15 kg (limit, a cap, not an estimate) | 32.5 kg·cm | 64.9 kg·cm | 0.15× / 0.08× | 0.49× / 0.25× |
 | 3.68 kg (high est.) | 6.9 kg·cm | 13.8 kg·cm | 0.73× / 0.36× | 2.3× / 1.16× |
 
 (Margins shown as two legs / one leg.)

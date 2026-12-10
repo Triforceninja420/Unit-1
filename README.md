@@ -15,7 +15,7 @@ Modular high-torque humanoid endoskeleton meant to sit inside a flexible elastom
 | Parameter | Specification | Notes |
 | :--- | :--- | :--- |
 | Height | 450–600 mm | 1/3 to 1/4 scale. CAD / firmware use 110 mm links |
-| Bare skeleton mass | **≤ 3.5 kg** (locked 2026-12-09, was 1.2–1.8 kg) | No elastomer skin, no battery. Reason: servo mass estimate (servos alone ≈ 2.2 kg). Estimate 3.24–3.68 kg; high end is over the limit, flagged in `docs/SCALE.md` |
+| Mass limit | **≤ 15 kg (about 33.1 lb)** (Craig, 2026-12-09, t320u; was 3.5 kg earlier the same day, before that 1.2–1.8 kg) | A cap, not an estimate. Frame and servos alone are estimated at 3.24–3.68 kg (`docs/SCALE.md`); the brain board, PCM, battery, speakers, eyes, jaw, fan and magnets count toward the limit (`docs/SYSTEMS_SPEC.md`) |
 | Lower body | 22 DoF = 12 legs (6 × 2) + 10 toes (5 × 2) | Leg IDs 1–12. 5 toes per foot (big toe + 4), one pivot each, tendon drive from shin-mounted servos |
 | Hands | 30 DoF = 2 × (4 fingers × 3 + thumb × 3) | Fingers MCP/PIP/DIP, thumb CMC/MCP/IP. One actuator per joint. Servos in a torso pack, tendons in Bowden sheaths |
 | Arms | 14 DoF = 2 × (3 shoulder + 1 elbow + 1 forearm roll + 2 wrist) | Locked 2026-12-09. Shoulders Feetech STS3250 (12 V), elbow STS3215, forearm roll and wrist STS3032 |

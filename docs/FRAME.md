@@ -3,7 +3,7 @@
 Design owned by Craig. Locked 2026-09-15 as a full-size armature note. Updated 2026-12-09.
 
 **Firmware and CAD in this repo do not build this envelope.**
-Active scale is 450–600 mm in `SCALE.md` and `firmware/include/config.h`.
+Active scale is 450–600 mm in `SCALE.md` and `firmware/include/config.h`. The active-scale mass limit is ≤ 15 kg (Craig, 2026-12-09, t320u); it does not change this coupon's 8–14 kg.
 Keep this file as the adult-height coupon spec. Do not copy 8–14 kg or 160 cm into `config.h`.
 
 Rigid biped. Hobby servos. Open-loop gait. Wobbly C-3PO demo.

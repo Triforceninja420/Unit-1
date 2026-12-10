@@ -32,7 +32,8 @@ Do not paste 32 kg soft-shell mass into the Frame torque box.
 
 These apply to the 450–600 mm frame in `SCALE.md`. They do not change the frozen items above; frozen item 3 (8–14 kg) is the 160 cm coupon and is unchanged.
 
-- **Bare-frame mass limit: ≤ 3.5 kg**, no skin, no battery. Was 1.2–1.8 kg (`SCALE.md`, `README.md`, `DESIGN.md`). Decided 2026-12-09. Reason: the servo mass estimate; servos alone are ≈ 2.2 kg.
+- **Mass limit: ≤ 15 kg (about 33.1 lb).** Craig-decided 2026-12-09 (t320u), a hard lock change. Replaces ≤ 3.5 kg (t310u, same day), which replaced 1.2–1.8 kg (`SCALE.md`, `README.md`, `DESIGN.md`). It is a cap, not an estimate: the frame and servos alone are estimated at 3.24–3.68 kg (`SCALE.md`). The brain board, PCM brick, battery, speakers, eyes, jaw, fan and dock magnets count toward it (Craig, t319u). Whether the skin counts follows decision t319u (skin-on is the fully operational condition); the skin mass is TBD until Phase 4.
+  - Observation, no change made: 15 kg is above the archived 160 cm coupon's 8–14 kg (frozen item 3, unchanged), for a 450–600 mm frame. Static leg-joint torque scales with total mass, so Phase 3 checks the legs at the estimated total, not at the cap.
 - **Arms: 7 DoF per arm** (shoulder pitch, roll, yaw; elbow; forearm roll; two wrist axes). Frame DoF 66, 67 with head yaw.
 - **Shoulders on a 12 V serial servo** (Feetech STS3250 class) on a separate fused 12 V rail cut by the same hardware E-stop.
 - **Hand servos live in a torso pack**, tendons in Bowden sheaths down the arm.

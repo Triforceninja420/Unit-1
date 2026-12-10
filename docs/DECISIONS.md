@@ -2,6 +2,15 @@
 
 Running list, one line per call I made while Craig was away. Easy calls are decided and recorded here. Hard calls (locked items, safety-relevant power changes, new actuator classes, money) take the most conservative option and are marked **PROPOSED — needs Craig sign-off**. Each phase appends to this file.
 
+## Craig-decided (2026-12-09)
+
+These are Craig's own decisions, not mine and not PROPOSED.
+
+| Ref | Decision | Where applied |
+| :--- | :--- | :--- |
+| t310u | 7 DoF per arm; 12 V shoulder servo; hand servos in a torso pack; stronger knee servo (pending sim) | commit C |
+| t320u | **Mass limit raised from 3.5 kg to 15 kg (about 33.1 lb).** The earlier instruction to flag systems mass above 3.5 kg is superseded. The knee servo call stays PENDING the Phase 3 sim. Phase 3 checks the leg joints at the full skin-on estimated total, not at the cap, and flags any leg servo other than the knees that falls short | README, DESIGN, SCALE, LOCKS, FRAME |
+
 ## Decided
 
 | Phase | Decision | Why |

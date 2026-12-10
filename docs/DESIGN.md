@@ -2,7 +2,7 @@
 Project: Unit-1 / Protocol Frame
 Inventor: Craig Edward Ralls
 Status: Public Frame kit locked (articulated extremities added)
-Date: 2026-09-15 (updated 2026-12-09: extremities, toe drive, rails, aesthetic wording, arms, 3.5 kg limit)
+Date: 2026-09-15 (updated 2026-12-09: extremities, toe drive, rails, aesthetic wording, arms, 15 kg limit)
 
 ## 1. Core architecture
 
@@ -42,7 +42,7 @@ Not this repo. Not closed-loop parkour. Not DittoBot programmable matter.
 | Item | Locked value |
 | :--- | :--- |
 | Height | 160–168 cm (coupon) / 450–600 mm (active) |
-| Bare mass | 8–14 kg (coupon); ≤ 3.5 kg, no skin, no battery (active scale; locked 2026-12-09, was 1.2–1.8 kg, reason: servo mass estimate). Estimate 3.24–3.68 kg, high end flagged (`SCALE.md`) |
+| Mass limit | 8–14 kg (coupon); ≤ 15 kg (about 33.1 lb) at active scale (Craig, 2026-12-09, t320u; was 3.5 kg earlier the same day, before that 1.2–1.8 kg). A cap, not an estimate; frame and servos alone are estimated at 3.24–3.68 kg (`SCALE.md`) |
 | Walk | Open-loop hobby-servo gait on Frame / light plates only |
 | Extremities | 5 toes per foot + thumb and 4 fingers per hand (MCP/PIP/DIP; thumb CMC/MCP/IP), one actuator per joint |
 | Frame DoF (active scale) | 66 = 12 legs + 10 toes + 30 fingers + 14 arms; 67 with head yaw. Arithmetic in `SCALE.md` |
