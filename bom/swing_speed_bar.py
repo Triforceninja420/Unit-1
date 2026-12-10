@@ -5,7 +5,8 @@ The bar is the calibrated human peak knee extension speed in terminal swing, 390
 -372.36 deg/s computed x 1.050 toe-off calibration), scaled by the Froude factor sqrt(H / 1740 mm): angular velocity / factor.
 The AK45-10 loaded speed uses bom/ak45_study.py's speed model read-only (150 rpm at 24 V scaled by V / 24, load droop from the
 vendor's points) with the swing load: shank weight at a horizontal shank + inertia x (acceleration to the bar in 0.1 s) + the
-stage-1 assist at 68 deg (the repo's adopted 0.355 N.m at the stance flexion). All of it is an ESTIMATE; the vendor speed
+stage-1 assist at 68 deg (0.355 N.m, the value when the bar was raised) + the reflected rotor, yoke and drum 1 that the applied
+knee block adds (sim/ak45_knee.py; the first version of this file left them out and read 1.5-2 % high). All of it is an ESTIMATE; the vendor speed
 graph was not read (TBD, bench).
 
   python bom/swing_speed_bar.py          print the block
@@ -43,15 +44,22 @@ def old_bar(n):
     return TOEOFF_HUMAN / factor(n)
 
 
-def swing_load(n):
-    """Shank weight at horizontal + I alpha to the (raised, scaled) bar in 0.1 s, + stage-1 assist at 68 deg (0.355 N.m at stance)."""
-    L = A.link_m(n)
-    base = A.SHANK * A.G * L / 2 + A.SHANK * L * L / 3 * (math.radians(bar(n)) / 0.1)
-    return base + A.t1(n, 68.0, 0.355)
+def swing_load(n, ta=0.355):
+    """Shank weight at horizontal + I alpha to the (raised, scaled) bar in 0.1 s + stage 1 at 68 deg (default: the 0.355 N.m the repo
+    carried when the bar was raised), plus the reflected rotor and the yoke + drum 1 that the applied knee block adds
+    (sim/ak45_knee.py swing_load, imported here so the two files cannot disagree; about 0.22 N.m at every size)."""
+    sys.path.insert(0, os.path.join(HERE, "..", "sim"))
+    import ak45_knee as K  # noqa: E402  (lazy: ak45_knee imports this module)
+    return K.swing_load(n, ta, rotor=True)
 
 
-def ak45_dps(n, V):
-    return A.ak45_rpm(swing_load(n), V) * 6.0
+def ak45_dps(n, V, ta=0.355):
+    return A.ak45_rpm(swing_load(n, ta), V) * 6.0
+
+
+def ratio(n, V, ta=0.355):
+    """Loaded AK45-10 speed over the raised bar."""
+    return ak45_dps(n, V, ta) / bar(n)
 
 
 def v_needed(n):

@@ -33,7 +33,7 @@ def test_pass_and_miss_at_the_stated_voltages():
     assert all(v[0] < 1.0 for v in r.values())                           # nothing meets it at the 18.0 V cut
     assert all(v[2] > 1.0 for v in r.values())                           # everything meets it at 22.2 V
     assert [n for n in B.ORDER if r[n][1] >= 1.0] == ["M", "HD-M", "L", "HD"]
-    assert abs(r["S"][1] - 0.967) < 0.002 and abs(r["HD-S"][1] - 0.999) < 0.002
+    assert abs(r["S"][1] - 0.950) < 0.002 and abs(r["HD-S"][1] - 0.981) < 0.002
 
 
 def test_voltage_needed_is_consistent_with_the_speed_model():
@@ -44,6 +44,6 @@ def test_voltage_needed_is_consistent_with_the_speed_model():
 def test_documents_state_the_decision_and_the_numbers():
     g, s = read("docs/GAIT_GAP_PROPOSAL.md"), read("docs/SIZE_LADDER_PROPOSAL.md")
     assert "770 / 742 / 718 / 695 / 675 / 675" in g and "770 / 742 / 718 / 695 / 675 / 675" in s
-    assert "meets the raised bar at all six sizes" in g and "misses S (96.7 % of the bar" in g
+    assert "meets the raised bar at all six sizes" in g and "misses S (95.0 % of the bar" in g
     assert "CMD_SLEW_DPS" in g and "925" in g                           # firmware slew limit below the new bar, documented not edited
     assert "Raised 2026-12-10, 12:10 AM PT" in g
