@@ -126,15 +126,17 @@ Holder pitch along the row 14.0 mm (holder 6.73 mm wide, 7.27 mm gap); holder 16
 
 | Case | S | M | L | HD | HD-S | HD-M |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Old, 375 cm³ bank envelope | 68.5 (+1.5) | 56.9 (+23.1) | 51.5 (+39.5) | 51.5 (+39.5) | 67.7 (+7.3) | 53.8 (+32.2) |
-| Bank 536 cm³ | 75.1 (−5.1) | 62.4 (+17.6) | 56.5 (+34.5) | 56.5 (+34.5) | 74.3 (+0.7) | 59.1 (+26.9) |
-| Bank 640 cm³ | 79.4 (−9.4) | 65.9 (+14.1) | 59.7 (+31.3) | 59.7 (+31.3) | 78.5 (−3.5) | 62.4 (+23.6) |
-| Bank 536 cm³ + pack in S/M pod | 84.5 (−14.5) | 70.2 (+9.8) | 56.5 (+34.5) | 56.5 (+34.5) | 74.3 (+0.7) | 59.1 (+26.9) |
-| Bank 640 cm³ + pack in S/M pod | 88.8 (−18.8) | 73.7 (+6.3) | 59.7 (+31.3) | 59.7 (+31.3) | 78.5 (−3.5) | 62.4 (+23.6) |
+| Old, 375 cm³ bank envelope (superseded) | 68.5 (+1.5) | 56.9 (+23.1) | 51.5 (+39.5) | 51.5 (+39.5) | 67.7 (+7.3) | 53.8 (+32.2) |
+| **Current grown pod, bank 536 cm³** (S, HD-S and M capped at 536; packs in the S and M pod) | **100.0 (−30.0)** | **80.4 (+0.1)** | 56.5 (+34.5) | 56.5 (+34.5) | **74.2 (+1.1)** | 56.3 (+29.5) |
+| Bank 640 cm³ end (HD-M, L and HD only; superseded for S, HD-S and M by the 536 cap) | — | — | 59.7 (+31.3) | 59.7 (+31.3) | — | 59.5 (+26.2) |
 
-The fuse boards' own depth (about 24 mm, coplanar) is well inside every pod depth above. S (and HD-S at the 640 cm³ end) become deeper than the torso with the grown bank; Craig decided the pod grows, so this is recorded, not reopened.
+**Updated 2026-12-10 (Jade, for the regen and dock job's note on main at 0d2d623).** The earlier version of this table listed S 75.1–88.8, M 62.4–73.7 and HD-S 74.3–78.5 mm from the earlier pod model, before the S and M packs moved into the pod (Craig 12:36 AM PT) and the bank cap (536 cm³ at S, HD-S and M). The current model (`bom/power_dist_study.py` `grown_pod()`, same numbers as `docs/CHARGING_DOCK.md` section C) gives **S 100.0 mm, M 80.4 mm, HD-S 74.2 mm** at the 536 cm³ bank. The S pod is 30.0 mm deeper than the 70 mm torso; the flush fit comes from **Craig's 1:40 AM PT decision to deepen the S torso shell by about 30 mm**, not from the bank cap (Craig 1:23 AM PT).
 
-**Placement with the S/M pack in the rear pod (Jade's call for Craig's review).** Put the input board's bar feed studs (J_LEG_A, J_NLG_A, at the split) at the end nearest the pack, the GV200 and the 125 A MEGA, so the unfused pack → GV200 → MEGA → input board path stays short. The fused branch leads from the output studs to the converters in the pelvis are then the longer runs, which is acceptable because each is behind its own fuse.
+**S pod layout (Craig approved the 7.5 mm shift at 3:27 AM PT and the in-pod contents layout at 4:01 AM PT, d5278be; `docs/DECISIONS.md`).** The S pod keeps its envelope and the dock `POD_X` (S 138.0 mm), but its contents centroid sits **7.5 mm forward** of the envelope centre, **50.5 mm from the front face**, which puts the pack (450 g), the reserve bank and the second contactor (380 g) in the front half of the pod (`bom/power_dist_study.py` `POD_FWD_MM`). The S CoM is then +0.007 mm from the ankle axis (+0.0 mm rounded; ESTIMATE). The 125 A MEGA at the S pack terminals sits in that front half too.
+
+The fuse boards' own depth (about 24 mm, coplanar) is well inside every pod depth above. S becomes 30.0 mm deeper than the 70 mm torso with the grown bank (M +0.1 mm, HD-S +1.1 mm margin); Craig decided the pod grows, and at S the flush fit comes from Craig's 1:40 AM PT decision to deepen the S torso shell by about 30 mm.
+
+**Placement with the S/M pack in the rear pod (Jade's call for Craig's review).** Put the input board's bar feed studs (J_LEG_A, J_NLG_A, at the split) at the end nearest the pack, the GV200 and the 125 A MEGA, so the pack → MEGA → GV200 → input board path stays short (F0 MEGA at the pack terminals on S and M, Jade's call for Craig's review, DECISIONS 2:25 AM PT; only the short pack-terminal → F0 stub is then unfused). The fused branch leads from the output studs to the converters in the pelvis are then the longer runs, which is acceptable because each is behind its own fuse.
 
 ## 7. Jade's calls for Craig's review
 

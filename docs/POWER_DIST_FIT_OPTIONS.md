@@ -192,12 +192,16 @@ Fuse heating at the all-stall bounds, from the Littelfuse 297 typical voltage dr
 
 Model: `bom/power_dist_study.py` `grown_pod(name, bank_cm3)`. **No pod CAD exists; the pod CAD is pending**, so these are envelope dimensions only. Full table and impacts: `docs/POWER_6S.md` section 10.
 
-| Size | Pod contents added | Grown pod W × H × D mm, bank 536–640 cm³ | Torso depth | Depth margin |
+| Size | Pod contents added | Grown pod W × H × D mm (S, HD-S, M: bank capped at 536 cm³; HD-M, L, HD: 536–640) | Torso depth | Depth margin |
 | :--- | :--- | :--- | :--- | :--- |
-| S | 6S1P pack + 10S bank | 116 × 235 × 100–105 | 70 mm | **−30 to −35 mm** |
-| HD-S | 10S bank | 125 × 262 × 74–78 | 75 mm | +1 to −3 mm |
-| M | 6S1P pack + 10S bank | 134 × 255 × 80–85 | 80.5 mm | +0 to −4 mm |
+| S | 6S1P pack + 10S bank | 116 × 235 × **100.0** | 70 mm | **−30.0 mm** (flush fit from Craig's 1:40 AM PT S torso deepening, about 30 mm) |
+| HD-S | 10S bank | 125 × 262 × **74.2** | 75.2 mm | +1.1 mm |
+| M | 6S1P pack + 10S bank | 134 × 255 × **80.4** | 80.5 mm | +0.1 mm |
 | HD-M | 10S bank | 142 × 303 × 56–60 | 86 mm | +30 to +26 mm |
 | L, HD | 10S bank | 151 × 285 × 57–60 | 91 mm | +35 to +31 mm |
+
+**Updated 2026-12-10 (Jade, for the regen and dock job's note on main at 0d2d623).** The earlier table gave the 536–640 cm³ bank range for every size. S, HD-S and M are now capped at the 536 cm³ bank (Jade's call 1:21 AM PT for M and HD-S; S Craig's decision 1:23 AM PT), so their depths are single values from `grown_pod()`: **S 100.0 mm, M 80.4 mm, HD-S 74.2 mm**. The S pod stays 30.0 mm deeper than the 70 mm torso; the flush fit comes from **Craig's 1:40 AM PT decision to deepen the S torso shell by about 30 mm**, not from the bank cap.
+
+**S pod layout (Craig approved the 7.5 mm shift at 3:27 AM PT and the in-pod contents layout at 4:01 AM PT, d5278be; `docs/DECISIONS.md`).** The S pod keeps its envelope and the dock `POD_X` (S 138.0 mm), but its contents centroid sits **7.5 mm forward** of the envelope centre, **50.5 mm from the front face**, which puts the pack (450 g), the reserve bank and the second contactor (380 g) in the front half of the pod (`bom/power_dist_study.py` `POD_FWD_MM`). The S CoM is then +0.007 mm from the ankle axis (+0.0 mm rounded; ESTIMATE). The 125 A MEGA at the S pack terminals sits in that front half too.
 
 Mass added: +185 to +217 g per size (bank +180 g, shell growth GUESS). Pod cost: TBD (no sourced price). **For the fabricator:** pod shell and mounting.
