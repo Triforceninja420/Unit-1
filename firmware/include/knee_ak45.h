@@ -84,7 +84,7 @@ public:
     void operatorDisable();                        // disable both drivers now (robot must be supported)
     void operatorLower(uint32_t now_ms);           // start the controlled lowering by command
     bool clearFaults();                            // only in OFF or CUT
-    void update(uint32_t now_ms, const KneeInputs &in);
+    void update(uint32_t now_ms, const KneeInputs &in);   // updateCore() + the arm-payload interlock
 
     KneeState state() const { return state_; }
     uint16_t faults() const { return faults_; }
@@ -93,6 +93,12 @@ public:
     // Craig 2026-12-10 12:23 AM PT: a CAN loss of one knee lowers only that knee; the other keeps running.
     bool singleKneeLowering(int i) const { return single_[i]; }
     bool liftActive(int i) const { return lift_active_[i]; }
+    // Arm-payload interlock (Jade's call for Craig's review, 2026-12-10 12:58 AM PT; SYSTEMS_SPEC 16.7): true from the
+    // start of any emergency lowering (every cause but the operator's) until it ends, and for a one-knee CAN-loss
+    // lowering until its lifted window has run out. The arm code must pass its payload-lift request through
+    // gateArmLift(), which sheds the lift while this is true, so the lifted knees and an arm payload lift never
+    // draw current together (the 62.6-67.4 A coincidence at S, HD-S and M against the 60 A limit).
+    bool armLiftBlocked() const { return arm_lift_blocked_; }
     Stage2State stage2State() const { return stage2_; }
     bool stage2ReleaseRefused() const { return release_refused_; }   // a request arrived outside a supported posture
     float flexionLimitDeg() const;                                   // 100 armed / releasing, 135 released   // power-loss lowering, lifted window (16.7)
@@ -112,6 +118,8 @@ private:
     void sendMit(int i, float sp_deg, float v_dps, float kp, float kd, float tff, float cap, uint32_t now_ms);
     void sendDisable(int i);
     void updateStage2(const KneeInputs &in);
+    void updateCore(uint32_t now_ms, const KneeInputs &in);
+    void refreshArmLiftBlock(uint32_t now_ms);
     float loweringCap(int i, uint8_t shed_level, bool lift_allowed, uint32_t now_ms);
     bool fresh(int i, uint32_t now_ms) const;
     float knee2out(int i, float flex_deg) const;
@@ -145,4 +153,9 @@ private:
     uint32_t lift_t0_[2];
     Stage2State stage2_;
     bool  release_refused_;
+    bool  arm_lift_blocked_;
 };
+
+// Payload-lift request of an arm (N*m at the shoulder, or any payload measure >= 0) passed through the interlock:
+// 0 while a lifted-window lowering is active (the lift is blocked, or shed if it was already running), else the request.
+static inline float gateArmLift(bool blocked, float requested) { return blocked ? 0.0f : requested; }

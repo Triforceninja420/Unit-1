@@ -66,7 +66,7 @@ def lib(tmp_path_factory):
         "sim_set_err": (None, [I, I]), "sim_set_busoff": (None, [I, I]), "sim_set_txfail": (None, [I]),
         "sim_recoveries": (I, []), "sim_run": (None, [I, F, F, F, F, I, I, I, I, F]), "sim_enable": (I, []),
         "sim_operator_lower": (None, []), "sim_operator_disable": (None, []), "sim_clear": (I, []),
-        "sim_state": (I, []), "sim_single": (I, [I]), "sim_lift": (I, [I]), "sim_faults": (I, []),
+        "sim_state": (I, []), "sim_single": (I, [I]), "sim_lift": (I, [I]), "sim_arm_blocked": (I, []), "sim_gate_arm": (F, [I, F]), "sim_faults": (I, []),
         "sim_set_stage2": (None, [I, I, I, I]), "sim_stage2": (I, []), "sim_stage2_refused": (I, []), "sim_cause": (I, []), "sim_now": (U32, []),
         "sim_flex": (F, [I]), "sim_sp": (F, [I]), "sim_cap": (F, [I]), "sim_winding": (F, [I]),
         "sim_last_error": (I, [I]), "sim_mit": (F, [I, I]), "sim_mit_count": (I, [I]),
@@ -775,3 +775,49 @@ def test_stage2_rearm_on_seat_confirmation(lib):
     lib.sim_set_stage2(0, 1, 0, 1)                                   # ferrule seated on return
     run(lib, 20, cmd=98.0)
     assert lib.sim_stage2() == S2_ARMED
+
+
+def test_arm_payload_lift_interlock(lib):
+    """Jade's call for Craig's review (12:58 AM PT): the arm payload lift is blocked/shed while a lifted-window lowering
+    is active, so the lifted knees and the arm lift never draw together (SYSTEMS_SPEC 16.7)."""
+    assert lib.sim_gate_arm(0, 5.0) == 5.0 and lib.sim_gate_arm(1, 5.0) == 0.0
+    assert start(lib, flex=20.0) == 1
+    run(lib, 200, shed=3)
+    assert lib.sim_arm_blocked() == 0                                # normal running: the arm may lift
+    lib.sim_operator_lower()
+    run(lib, 3000, shed=3)
+    assert lib.sim_state() == LOWERING and lib.sim_arm_blocked() == 0   # operator lowering keeps its caps, no interlock
+    for trig, cause in (({"kill": 1}, CAUSE_KILL), ({"bms": 1}, CAUSE_BMS), ({"power": 1}, CAUSE_POWER)):
+        assert start(lib, flex=20.0) == 1
+        run(lib, 100, shed=3)
+        run(lib, 20, shed=3, **trig)
+        assert lib.sim_state() == LOWERING and lib.sim_cause() == cause
+        assert lib.sim_arm_blocked() == 1                            # blocked from the start, before the 30 deg window
+        run(lib, 4000, shed=3, **trig)
+        assert lib.sim_lift(0) == 1 and lib.sim_arm_blocked() == 1   # and inside the lifted window
+        run(lib, 6000, shed=3, **trig)
+        assert lib.sim_state() == CUT and lib.sim_arm_blocked() == 0  # released at the cut
+        assert lib.sim_clear() == 1
+    assert start(lib, flex=20.0) == 1                                # over-temperature fault lowering
+    run(lib, 100, shed=3)
+    lib.sim_set_temp(0, int(lib.k_const(T_FAULT)))
+    run(lib, 20, shed=3)
+    assert lib.sim_cause() == CAUSE_FAULT and lib.sim_arm_blocked() == 1
+
+
+def test_arm_payload_interlock_one_knee_can_loss(lib):
+    assert start(lib, flex=20.0) == 1
+    run(lib, 200, cmd=20.0, shed=3)
+    assert lib.sim_arm_blocked() == 0
+    lib.sim_set_fb(1, 0)
+    run(lib, 80, cmd=20.0, shed=3)
+    assert lib.sim_single(1) == 1 and lib.sim_arm_blocked() == 1     # the single-knee lowering is lifted too
+    run(lib, 2500, cmd=20.0, shed=3)
+    assert lib.sim_lift(1) == 1 and lib.sim_arm_blocked() == 1
+    run(lib, 12000, cmd=20.0, shed=3)                                # lifted window used up (10 s cap)
+    assert lib.sim_lift(1) == 0 and lib.sim_arm_blocked() == 0
+
+
+def test_arm_interlock_documented():
+    spec = read("docs/SYSTEMS_SPEC.md")
+    assert "armLiftBlocked" in spec and "gateArmLift" in spec and "Jade's call for Craig's review (12:58 AM PT)" in spec

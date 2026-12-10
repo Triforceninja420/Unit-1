@@ -215,6 +215,8 @@ int sim_stage2() { return (int)g_knee->stage2State(); }
 int sim_stage2_refused() { return g_knee->stage2ReleaseRefused() ? 1 : 0; }
 int sim_single(int i) { return g_knee->singleKneeLowering(i) ? 1 : 0; }
 int sim_lift(int i) { return g_knee->liftActive(i) ? 1 : 0; }
+int sim_arm_blocked() { return g_knee->armLiftBlocked() ? 1 : 0; }
+float sim_gate_arm(int blocked, float req) { return gateArmLift(blocked != 0, req); }
 int sim_faults() { return g_knee->faults(); }
 int sim_cause() { return g_knee->lowerCause(); }
 uint32_t sim_now() { return g_now; }

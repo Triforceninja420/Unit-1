@@ -29,7 +29,7 @@ KneeAk45::KneeAk45(KneeCanPort &port)
       lower_t0_(0), last_update_ms_(0), have_update_(false), tx_fail_(0), recoveries_(0),
       single_{false, false}, single_start_{0.0f, 0.0f}, single_t0_{0, 0},
       lift_active_{false, false}, lift_started_{false, false}, lift_t0_{0, 0},
-      stage2_(STAGE2_ARMED), release_refused_(false) {
+      stage2_(STAGE2_ARMED), release_refused_(false), arm_lift_blocked_(false) {
     cal_.valid = false;
     for (int i = 0; i < 2; i++) {
         cal_.zero_out_deg[i] = 0.0f;
@@ -217,7 +217,21 @@ bool KneeAk45::clearFaults() {
     return true;
 }
 
+void KneeAk45::refreshArmLiftBlock(uint32_t now_ms) {
+    bool b = (state_ == KNEE_LOWERING && cause_ != LOWER_OPERATOR);
+    for (int i = 0; i < 2; i++) {
+        if (lift_active_[i]) b = true;
+        if (single_[i] && !(lift_started_[i] && (uint32_t)(now_ms - lift_t0_[i]) >= C::LIFT_TIME_CAP_MS)) b = true;
+    }
+    arm_lift_blocked_ = b;
+}
+
 void KneeAk45::update(uint32_t now_ms, const KneeInputs &in) {
+    updateCore(now_ms, in);
+    refreshArmLiftBlock(now_ms);
+}
+
+void KneeAk45::updateCore(uint32_t now_ms, const KneeInputs &in) {
     float dt = have_update_ ? (float)(uint32_t)(now_ms - last_update_ms_) / 1000.0f : 0.0f;
     last_update_ms_ = now_ms;
     have_update_ = true;
