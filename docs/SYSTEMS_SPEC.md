@@ -423,7 +423,7 @@ TinyBMS standing on edge in the free slot beside the pack (layout of `cad/pelvis
 | M | 142 | 24.36 | 15.36 | 100 mm | yes |
 | L | 117 | 16.54 | 7.54 | 100 mm | yes |
 | HD | 117 | 16.54 | 7.54 | 100 mm | yes |
-| HD-S | 117 (as L, proposal) | 18.25 | 9.25 | 100 mm | yes |
+| HD-S | 117 (as L, proposal) | 17.25 | 8.25 | 100 mm | yes |
 | HD-M | 117 (as L, proposal) | 10.05 | 1.05 | 100 mm | yes |
 
 Torso fill (gross box 0.288 H × 0.259 H × 70 s). "Model" is `sim/variants.py` with its original volume guesses; "selected hardware" adds the real boxes of every electrical part that stays in the torso (at S and M the contactor and five fuse blocks; at L and HD all of it):

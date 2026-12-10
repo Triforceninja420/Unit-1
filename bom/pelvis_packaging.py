@@ -125,8 +125,15 @@ def com_shift(name, h_bay, extra_g=0.0):
 CORE = ("Turnigy", "Nexus", "Enepaq", "TDK", "OVP", "MEGA", "Bus bars", "Logic")   # parts that fit a pelvis bay at S and M (below)
 
 
+# HD-S pack (Craig's pick, 2026-12-09 11:21 PM PT; docs/SIZE_LADDER_PROPOSAL.md section 11): 8 Molicel P50B cells (Ø21.55 x 70.15 mm) as 4S2P,
+# about 89 x 46 x 73 mm built (ESTIMATE: 4 x 21.55 + 3, 2 x 21.55 + 3, 70.15 + 3), about 600 g, 10 Ah, 144 Wh. The repo model keeps HD-S out of
+# VARIANTS and MB.BATTERY, so only slot() reads it; pack() would map a 600 g battery to the Rapid, so HD-S must not be added to MB.BATTERY at
+# 600 g without a branch for this tuple (core height with it: 136.7 mm against the 139.1 mm torso).
+PACK_4S2P_BUILD = ("4S2P build, 8 x Molicel P50B (HD-S pack)", (73.0, 46.0, 89.0), 1, 600, "ESTIMATE: cells vendor data, built size and mass estimated")
+
+
 EXTRA = {   # size-ladder proposal (docs/SIZE_LADDER_PROPOSAL.md, not approved): s, H, pack footprint across the bay width (mm)
-    "HD-S": dict(s=1.075, H=483, pack_w=72.0),     # Nexus on end (71 x 72 base, 93 mm high)
+    "HD-S": dict(s=1.075, H=483, pack_w=73.0),     # Craig 11:21 PM PT: 4S2P build (PACK_4S2P_BUILD) on its 46 x 73 end, 89 mm high; was the Nexus on end (71 x 72 base, 93 mm high)
     "HD-M": dict(s=1.225, H=550, pack_w=93.0),     # Nexus flat (93 x 71 base)
 }
 
