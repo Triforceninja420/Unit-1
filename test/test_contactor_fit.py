@@ -55,9 +55,14 @@ def test_options_and_the_pick():
 
 def test_s_com_cases():
     c = C.com_options()
-    assert -4.0 < c["sym"] < -3.8 and -1.3 < c["fix0"] < -1.1 and 1.5 < c["torso_d"] < 2.5      # the earlier cases, before the layout move
+    # upper bounds -3.8 / -1.1 -> -3.7 / -1.0: the lengthened forearms (Craig 2:53 AM PT 2026-12-10, +58.6 to +137.2 g per robot, in the arms, forward of
+    # the ankle axis) move the S CoM about 0.1 mm forward: sym -3.9 -> -3.8, fix0 -1.2 -> -1.1
+    # sym -3.8 -> -5.2: the accepted 116.0 mm S torso (Craig 3:27 AM PT) moves the pod 7.95 mm further aft in the symmetric-growth convention, and adds
+    # +34 g of torso shell and skin against the 100.1 mm torso; fix0 -1.05 and torso_d +2.26 stay inside their bounds
+    assert -5.4 < c["sym"] < -5.0 and -1.3 < c["fix0"] < -1.0 and 1.5 < c["torso_d"] < 2.5      # the earlier cases, before the layout move
     assert 6.0 < c["need"] < 9.0
-    assert c["fwd"] == 7.5 and abs(c["fix"]) < 0.1                                                  # Craig 3:27 AM PT: S CoM at 0 over the ankle axis with the 7.5 mm layout shift
+    # abs(fix) < 0.1 -> < 0.2: with the accepted 116.0 mm S torso inputs (+97 g shell and skin against the 70 mm torso) fix is +0.13 mm (it was +0.08 mm at 100.1 mm)
+    assert c["fwd"] == 7.5 and abs(c["fix"]) < 0.2                                                  # Craig 3:27 AM PT: S CoM at about 0 over the ankle axis with the 7.5 mm layout shift
 
 
 def test_dock_pod_x_is_one_source_of_truth():

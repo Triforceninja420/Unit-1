@@ -16,7 +16,9 @@ def test_generated_doc_is_current():
 
 
 def test_final_is_unchanged_and_gaps_are_additive():
-    want = {"S": (11.72, 13.72), "HD-S": (13.09, 15.25), "M": (12.80, 14.96), "HD-M": (14.75, 17.12), "L": (14.26, 16.62), "HD": (15.41, 17.91)}
+    # final() before the lengthened forearms: S 11.72-13.72, HD-S 13.09-15.25, M 12.80-14.96, HD-M 14.75-17.12, L 14.26-16.62, HD 15.41-17.91.
+    # Now includes the longer forearms (+58.6 to +137.2 g per robot, bom/arm_wrist.py mass_extra_g; Craig 2:53 AM PT 2026-12-10).
+    want = {"S": (11.80, 13.80), "HD-S": (13.23, 15.38), "M": (12.87, 15.04), "HD-M": (14.87, 17.25), "L": (14.32, 16.68), "HD": (15.52, 18.02)}
     for n, w in want.items():
         lo, hi = M.final(n)
         assert abs(lo - w[0]) < 0.006 and abs(hi - w[1]) < 0.006, n               # final() is not touched by this layer
@@ -37,8 +39,10 @@ def test_gap_lines_are_labeled_and_sourced():
 
 def test_second_contactor_pod_depth_and_s_torso():
     s = G.pod_envelope("S")
-    assert abs(s["grown"]["depth"] - 100.0) < 0.1 and abs(s["gv"]["depth"] - 116.0) < 0.1 and s["td"] == 100.1      # S torso 100.1 mm (docs/TORSO_SHELL.md)
-    assert abs(G.pod_envelope("S", False)["td"] - 70.0) < 1e-9 and abs(s["gv"]["depth"] - s["td"] - 15.9) < 0.05
+    # S torso 116.0 mm: the accepted S torso with the second series contactor (Craig 3:27 AM PT); it was 100.1 mm (Craig 1:40 AM PT), and then the
+    # 116 mm pod with the contactor was 15.9 mm over it. Now the pod is flush with the torso (gv depth - torso depth about 0).
+    assert abs(s["grown"]["depth"] - 100.0) < 0.1 and abs(s["gv"]["depth"] - 116.0) < 0.1 and s["td"] == 116.0
+    assert abs(G.pod_envelope("S", False)["td"] - 70.0) < 1e-9 and abs(s["gv"]["depth"] - s["td"]) < 0.05
     for n in ("HD-S", "M"):                                                               # within 1 mm of the torso depth before, 12-13 mm over with the contactor
         e = G.pod_envelope(n)
         assert e["grown"]["depth"] - e["td"] < 1.0 and 12.0 < e["gv"]["depth"] - e["td"] < 13.0, n
@@ -52,11 +56,14 @@ def test_com_moves_aft_and_s_goes_behind_the_ankle():
         c = G.com(n)
         assert c["complete"][0] < c["record"][0], n
         assert abs(c["complete"][1] - c["record"][1]) < 3.0, n
-    assert G.com("S")["complete"][0] < 0.0 and abs(G.com("S", False)["complete"][0]) < 0.1                                               # S CoM behind the ankle axis with the complete pod (PROVISIONAL, S torso deepening pending)
+    # S pod contents centroid 7.5 mm forward by layout (Craig 3:27 AM PT): the dock-convention case (pod stays at the pelvis-bay back wall,
+    # com(S, False)) is +0.08 mm at the 100.1 mm torso and +0.13 mm at the accepted 116.0 mm S torso (+97 g of torso shell and skin, in front of the ankle axis).
+    # The symmetric-growth convention com(S, True) is -4.0 mm, behind the ankle.
+    assert G.com("S")["complete"][0] < 0.0 and abs(G.com("S", False)["complete"][0]) < 0.2
 
 
 def test_s_torso_deepening_is_in_the_gaps():
     ls = {l[0]: l for l in G.lines("S")}
     row = [l for l in G.lines("S") if l[3] == "torso"][0]
-    assert abs(row[1] - 44.1) < 1e-9 and abs(row[2] - 81.9) < 1e-9                       # +63 g +-30 %, docs/TORSO_SHELL.md
+    assert abs(row[1] - 67.9) < 1e-9 and abs(row[2] - 126.1) < 1e-9                      # +97 g +-30 % at the accepted 116.0 mm S torso (was +63 g, 44.1-81.9, at 100.1 mm), docs/TORSO_SHELL.md
     assert all([l for l in G.lines(n) if l[3] == "torso"][0][1:3] == (0.0, 0.0) for n in G.SIZES if n != "S") and ls

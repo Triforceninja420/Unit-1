@@ -78,7 +78,7 @@ def test_harness_copper_per_size_and_totals():
     for n in M.SIZES:
         s = M.V.VARIANTS[n]["s"]
         lo, hi = M.budget_final(n)                            # the budget without the knee block and ankles (knee/ankle are not copper)
-        one_lo, one_hi = M.stage(n, thumb=True, cu_factor=0.5)
+        one_lo, one_hi = M.stage(n, thumb=True, cu_factor=0.5, forearm=True)     # same options as budget_final (which now carries the lengthened forearms, Craig 2:53 AM PT 2026-12-10), so only the copper differs
         # halving the copper removes half of the line: the budget carries the full two-conductor line
         assert abs((lo - one_lo) * 1000 - 0.5 * M.CU_S_G * s) < 0.01
         assert abs((hi - one_hi) * 1000 - 0.5 * M.CU_S_G * M.CU_INSUL_HIGH * s) < 0.01

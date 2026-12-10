@@ -211,6 +211,10 @@ def catalogue():
                                 ("thigh_anchor", "Toe spring line: thigh anchor (femur medial face, 2 x M3)", "laid flat on the plate face")]:
         add(group="Toe tendon spring line", name=label, file="toe_tendon_spring.scad", defs={"part": part},
             sizevar="variant", kind="size", qty=2, material="Tough 2000", process="SLA", orient=orient)
+    # forearm straight section (Craig 2:53 AM PT 2026-12-10: forearm lengthened so the three STS3032 fit; docs/ARM_WRIST.md). The straight section only:
+    # the elbow tongue, wrist hinge and conduit are not drawn, so this is an envelope volume, not a finished print file.
+    add(group="Forearm", name="Forearm: straight section with three STS3032 pockets", file="forearm.scad", defs={"part": "bar"},
+        sizevar="variant", kind="size", qty=2, material="Tough 2000", process="SLA", orient="standing on an end face (TBD, for the fabricator)")
     add(group="Charging dock", name="Dock: base plate", file="dock.scad", defs={"part": "base"}, sizevar="variant",
         kind="size", qty=1, material="PETG", process="FDM", orient="flat on the plate bottom")
     add(group="Charging dock", name="Dock: contact head", file="dock.scad", defs={"part": "head"}, sizevar="variant",
