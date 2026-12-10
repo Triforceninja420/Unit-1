@@ -11,9 +11,9 @@
  "cad_sha256_16": {
   "ak45_knee.scad": "624a392a8f6029f0",
   "ak45_knee_lib.scad": "1480980f8adeae40",
-  "ankle_joint.scad": "915518186d3ca8ca",
+  "ankle_joint.scad": "4005945390a4db84",
   "ankle_linkage.scad": "e0c853f8d1ae751d",
-  "ankle_stage.scad": "7ecac963c52983a6",
+  "ankle_stage.scad": "df6a8680814d0eec",
   "cf_spar.scad": "a4dd3531bd6b4be5",
   "dock.scad": "d4c9875aa8febc07",
   "dxl_servos.scad": "ce28e085286cfc2a",
@@ -29,9 +29,10 @@
   "knee_block_ak45.scad": "23a58956d597228f",
   "knee_pad.scad": "e5aae2ff698ab9b4",
   "palm.scad": "8d39ec8aae305a9a",
-  "pelvis_bay.scad": "9c6a954adb9ce876",
+  "pelvis_bay.scad": "0915ec2ce3af1d37",
   "servo_cluster.scad": "788c58d8a1c727ca",
   "shoulder_block.scad": "66b27d96ab6216d5",
+  "spine_opening.scad": "85e5045bfd24af28",
   "tendon_takeup.scad": "f57aae8dbbfe78b4",
   "thumb_opposition.scad": "f020e447ab0ec2f2",
   "toe_joint.scad": "d5cf9bae13349503",
@@ -212,51 +213,51 @@
    "qty": 2,
    "per_size": {
     "S": {
-     "vol": 19.8539,
+     "vol": 28.4424,
      "bbox": [
       40.0,
-      58.1,
-      42.25
+      94.77,
+      46.81
      ]
     },
     "HD-S": {
-     "vol": 36.0896,
+     "vol": 50.3248,
      "bbox": [
       40.83,
-      65.45,
-      45.93
+      102.12,
+      50.49
      ]
     },
     "M": {
-     "vol": 25.1044,
+     "vol": 35.8287,
      "bbox": [
       41.65,
-      59.9,
-      43.15
+      96.57,
+      47.71
      ]
     },
     "HD-M": {
-     "vol": 45.3884,
+     "vol": 62.9903,
      "bbox": [
       42.48,
-      68.15,
-      47.28
+      104.82,
+      51.84
      ]
     },
     "L": {
-     "vol": 31.0326,
+     "vol": 44.1229,
      "bbox": [
       43.3,
-      61.7,
-      44.05
+      98.37,
+      48.61
      ]
     },
     "HD": {
-     "vol": 50.4956,
+     "vol": 69.9253,
      "bbox": [
       43.3,
-      69.5,
-      47.95
+      106.17,
+      52.51
      ]
     }
    }
@@ -267,51 +268,51 @@
    "qty": 2,
    "per_size": {
     "S": {
-     "vol": 32.5682,
+     "vol": 37.8627,
      "bbox": [
-      60.47,
-      59.77,
-      64.5
+      69.25,
+      60.77,
+      67.74
      ]
     },
     "HD-S": {
-     "vol": 50.9891,
+     "vol": 56.9324,
      "bbox": [
-      65.45,
-      59.77,
-      67.56
+      72.64,
+      60.77,
+      70.81
      ]
     },
     "M": {
-     "vol": 37.0429,
+     "vol": 40.6769,
      "bbox": [
-      64.65,
-      59.77,
-      65.25
+      69.25,
+      60.77,
+      68.49
      ]
     },
     "HD-M": {
-     "vol": 58.6355,
+     "vol": 61.8308,
      "bbox": [
-      68.15,
-      59.77,
-      68.69
+      70.05,
+      60.77,
+      71.93
      ]
     },
     "L": {
-     "vol": 41.8962,
+     "vol": 43.6235,
      "bbox": [
       70.06,
-      59.77,
-      66.0
+      60.77,
+      69.24
      ]
     },
     "HD": {
-     "vol": 62.6145,
+     "vol": 64.6758,
      "bbox": [
       70.06,
-      59.77,
-      69.25
+      60.77,
+      72.49
      ]
     }
    }
