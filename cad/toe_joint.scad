@@ -23,9 +23,21 @@ $fn = 48;
 // Method of Measuring and Recording, 1965).
 big_toe_mtp_ext    = 70;
 big_toe_mtp_flex   = 45;
-// Lesser toes: TBD. No verified source in the repo. Placeholders only.
-lesser_toe_mtp_ext  = 40;   // TBD
-lesser_toe_mtp_flex = 40;   // TBD
+// Lesser toes (2-5) MTP: normal passive extension 40, flexion 40.
+// Sources (both fetched 2026-12-09):
+//  - OrthopaedicsOne, "Lesser toe joints passive range of motion" (updated
+//    2024-06-27): MTP 40 ext / 40 flex.
+//  - Reider, The Orthopaedic Physical Examination, ch. 7 (Lower Leg, Foot, and
+//    Ankle), lesser toes: normal passive MTP extension about 40, flexion about 40.
+// These replace the earlier 40/40 placeholders; the numbers did not change.
+lesser_toe_mtp_ext  = 40;
+lesser_toe_mtp_flex = 40;
+// Lesser toe PIP / DIP (same sources). NOT modeled: the interphalangeal joints
+// are fixed in V1, so each toe is one rigid segment. Listed so a later
+// articulated version has the numbers. PIP ext 0 / flex 35; DIP ext 30 / flex 60.
+lesser_toe_pip_ext  = 0;   lesser_toe_pip_flex = 35;   // not used in V1
+lesser_toe_dip_ext  = 30;  lesser_toe_dip_flex = 60;   // not used in V1
+// Reider notes these motions vary considerably between individuals.
 
 part_clearance  = 0.5;   // Formlabs minimum clearance between parts (mm)
 

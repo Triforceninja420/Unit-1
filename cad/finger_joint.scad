@@ -23,9 +23,22 @@ finger_pip_flex = 100;  finger_pip_ext = 0;
 finger_dip_flex = 90;   finger_dip_ext = 0;
 thumb_mcp_flex  = 50;   thumb_mcp_ext  = 0;
 thumb_ip_flex   = 80;   thumb_ip_ext   = 0;
-// Thumb CMC: one actuated axis in V1. Values TBD - placeholders only, no
-// verified primary source in the repo. Do not treat as human data.
-thumb_cmc_flex  = 15;   thumb_cmc_ext  = 20;   // TBD
+// Thumb CMC. AAOS (1965): flexion 15, extension 20, abduction 70.
+// Source: AAOS values as tabulated at motionarc.ai/resources/thumb-range-of-motion
+// (fetched 2026-12-09; cites AAOS Joint Motion 1965 and Hendriks et al., Plast
+// Reconstr Surg Glob Open 2020). These replace the earlier 15/20 placeholders;
+// the numbers did not change.
+// V1 actuates ONE CMC axis (flexion/extension), so knuckle_e uses 15 / 20.
+thumb_cmc_flex  = 15;   thumb_cmc_ext  = 20;
+// The human CMC has a second axis, abduction 0-70 (AAOS). NOT actuated in V1
+// (locked DoF). Named here so adding it later is one parameter. Not used.
+thumb_cmc_abd   = 70;
+// Cross-check, Barakat, Field, Taylor (2013), 100 healthy adults, PMC3653006
+// (fetched 2026-12-09), different measurement convention: CMC palmar abduction
+// 61.2 deg (50-71), radial abduction 62.9 (53-71), retroposition 31 (25-38),
+// adduction 10.2; thumb MCP flexion 60 (43-70) / extension 8.1; IP flexion 88
+// (80-90) / extension 12 (0-45). AAOS values above are used for consistency
+// with the other joints; V1 thumb MCP/IP extension stops stay at 0.
 
 rom_margin_deg  = 5;    // geometric margin beyond ROM before segment contact
 part_clearance  = 0.5;  // Formlabs minimum clearance between parts (mm)

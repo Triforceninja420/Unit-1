@@ -232,8 +232,32 @@ Assumptions: 110 mm upper arm and forearm (same section as the femur), resin 1.2
 - Every joint (legs, toes, fingers, thumb) must reach its full range of motion on the **bare frame with zero skin**.
 - No binding, no segment-to-segment clash, no tendon or wire pinch, anywhere in the sweep.
 - Minimum gap between adjacent parts through the sweep: 0.5 mm, the minimum clearance Formlabs recommends between printed parts ([Formlabs Form 3 design specifications](https://formlabs.com/eu/support/Design-specifications-for-3D-models-form-3/)).
-- Per-joint range-of-motion limits are named CAD parameters (Phase 2: `cad/toe_joint.scad`, `cad/finger_joint.scad`), with cited human values or marked TBD.
+- Per-joint range-of-motion limits are named CAD parameters (Phase 2: `cad/toe_joint.scad`, `cad/finger_joint.scad`). Values and sources are in the table below.
 - The skin is designed around a frame that already passes this; the skin never fixes a frame clash.
+
+### Joint range-of-motion limits used in CAD (degrees, human normative values)
+
+All values were fetched 2026-12-09. AAOS = American Academy of Orthopaedic Surgeons, *Joint Motion: Method of Measuring and Recording* (1965).
+
+| Joint | Extension | Flexion | Modeled in V1 | Source |
+| :--- | :--- | :--- | :--- | :--- |
+| Finger MCP | 0 | 90 | yes | AAOS, [goniometer.io](https://goniometer.io/range-of-motion) |
+| Finger PIP | 0 | 100 | yes | same |
+| Finger DIP | 0 | 90 | yes | same |
+| Thumb MCP | 0 | 50 | yes | same |
+| Thumb IP | 0 | 80 | yes | same |
+| Thumb CMC (one axis) | 20 | 15 | yes | AAOS, [MotionArc thumb ROM table](https://motionarc.ai/resources/thumb-range-of-motion/) |
+| Thumb CMC abduction (second axis) | | 70 abduction | **no** (locked V1 DoF) | AAOS, same page |
+| Great toe MTP | 70 | 45 | yes | AAOS as tabulated in Hendriks et al., *Plast Reconstr Surg Glob Open* 2020, [SDC1](https://cdn-links.lww.com/permalink/prsgo/b/prsgo_8_6_2020_04_17_hendriks_gox-d-20-00155r2_sdc1.pdf) |
+| Lesser toes 2–5 MTP | 40 | 40 | yes | [OrthopaedicsOne, lesser toe joints passive ROM](https://www.orthopaedicsone.com/orthopaedicsone-articles-lesser-toe-joints-passive-range-of-motion/); Reider, *The Orthopaedic Physical Examination*, ch. 7 |
+| Lesser toes PIP | 0 | 35 | no (fixed in V1) | same two sources |
+| Lesser toes DIP | 30 | 60 | no (fixed in V1) | same two sources |
+
+- The earlier 40/40 (lesser toe MTP) and 15/20 (thumb CMC) CAD placeholders matched the sourced values, so the numbers are unchanged; they are now cited.
+- **Source note:** I did not find the lesser-toe values in an AAOS table I could open. They come from the two clinical references above, which agree with each other. Treat them as standard clinical values, not as AAOS-tabulated.
+- **Thumb CMC flag.** The human CMC has two axes. AAOS gives flexion 15 and extension 20 on one axis and abduction 70 on the other. V1 actuates one axis (`thumb_cmc_flex` / `thumb_cmc_ext` in `cad/finger_joint.scad`), so the thumb cannot oppose. The second axis would add 1 DoF per hand (+2 frame DoF, +2 STS3032 and 4 more tendon lines and sheaths); it is not trivially compatible with the locked count and is not added. `thumb_cmc_abd = 70` is named in the CAD, unused. **Craig to decide** whether the single V1 axis should be flexion/extension (current) or abduction, which matters more for grasp.
+- Cross-check, Barakat et al. (100 healthy adults, [PMC3653006](https://pmc.ncbi.nlm.nih.gov/articles/PMC3653006/)), a different measurement convention: CMC palmar abduction 61.2° (50–71), radial abduction 62.9° (53–71); thumb MCP flexion 60° (43–70) and extension 8.1°; IP flexion 88° (80–90) and extension 12° (0–45). The AAOS thumb MCP and IP extension of 0° is therefore conservative; V1 keeps 0.
+- Knuckle clearances recompute from these (`knuckle_e` in `cad/finger_joint.scad`): MCP 5.5, PIP 6.52, DIP 5.0 mm; the toe segment asserts a ROM below 90°.
 
 ## Archived envelope (docs only)
 
