@@ -2,7 +2,9 @@
 
 Written 2026-12-09. Completed the same day with Craig's verbatim nine points (t317u) and his sign-off of the items proposed so far (t327u). Companion to `SCALE.md` (frame, servos, torque), `DESIGN.md` and `LOCKS.md`. **No locked number is changed by this file.** Where a locked statement is overtaken by a Craig decision, `LOCKS.md` and `DECISIONS.md` record it and section 14 lists it.
 
-> **2026-12-09 switch (Craig-decided, 9:37–9:45 PM PT):** main is now the optimized variant with best parts: XM540-W270-T knees and hip roll, XM430-W350-T hip and shoulder yaw, MX-64AT hip pitch and shoulder pitch/roll, STS3250 ankles, leg branches split (hip/knee + ankle), two arm branches, 125 A main fuse, BNO085 IMU, Panther 6000 mAh at L/HD, stepped spools, Dynamixel star hub, bare Orin Nano module at S (`docs/DECISIONS.md`, "Switch to the optimized variant"). Sections 6, 10, 11 and 12 below are updated for it; other sections that still name the MX-64AT knees, the XL430, the C018 ankles, the MPU-6050 or the 100 A fuse describe the previous baseline and are listed as stale in `docs/POLISH_NOTES.md` item 30.
+> **2026-12-09 switch (Craig-decided, 9:37–9:45 PM PT):** main is now the optimized variant with best parts: XM540-W270-T knees and hip roll, XM430-W350-T hip and shoulder yaw, MX-64AT hip pitch and shoulder pitch/roll, STS3250 ankles, leg branches split (hip/knee + ankle), two arm branches, 125 A main fuse, BNO085 IMU, Panther 6000 mAh at L, stepped spools, Dynamixel star hub, bare Orin Nano module at S (`docs/DECISIONS.md`, "Switch to the optimized variant"). Sections 6, 10, 11 and 12 below are updated for it; other sections that still name the MX-64AT knees, the XL430, the C018 ankles, the MPU-6050 or the 100 A fuse describe the previous baseline and are listed as stale in `docs/POLISH_NOTES.md` item 30.
+>
+> **2026-12-09 follow-up (Craig-approved 9:55 PM PT: replacement BMS, best battery, HD margin):** BMS is the DALY Smart Active Balance 4S-8S 200 A; contactor is the Gigavac GV200MAB-1 (the SW80 interrupts only 100 A); fuse blocks are the Blue Sea 5028; HD uses the Nexus 4S3P Molicel P50B pack (216 Wh, 180 A), L keeps the Panther, S and M keep the Turnigy Rapid. The mass budget (section 12) now counts the selected electrical hardware bottom-up instead of a 300–600 g guess: **HD is 13.99–16.19 kg before the dev-kit correction, so its high end is over the 15 kg cap until Craig decides the options in `docs/DECISIONS.md`**. Review in section 5 ("Best-battery and BMS review") and section 12.
 
 How to read it:
 
@@ -75,17 +77,58 @@ Craig-decided later: 4S or larger; 6 V / 12 V rails with the hips (and, by my pe
 
 | Item | Value | Status / basis |
 | :--- | :--- | :--- |
-| Pack | **Single 4S1P LiPo brick, 5.0 Ah nominal = 72 Wh** at 3.6 V/cell, in the torso cavity | 4S Craig-decided; capacity Craig-approved (t327u) |
+| Pack | **Per size (Craig-approved best-battery review, 2026-12-09):** S and M Turnigy Rapid 4S1P 5.0 Ah (74.0 Wh, 490 g); L Turnigy Graphene Panther 4S 6.0 Ah (88.8 Wh, 624 g); HD Nexus 4S3P Molicel P50B 15 Ah (216 Wh, 900 g). All 4S, torso cavity (pelvis at S) | 4S Craig-decided; capacity Craig-approved (t327u) for S and M; L and HD packs are Craig-approved picks of the best-battery review below |
 | Voltage window | 12.0 V (3.0 V/cell) to 16.8 V (4.2 V/cell); nominal 14.4–14.8 V | common LiPo limits; cell datasheet **TBD** |
 | Converters | **One converter per branch, none in parallel** (Craig-approved, voice call 2026-12-09): 4 × 12 V servo branches trimmed to **11.5 V**, 5 × 6 V servo branches trimmed to 6.0 V, 1 × SBC branch at 12.0 V, plus a 5 V / 3.3 V logic converter; worst-case 12 V-branch output **11.96 V ≤ 12.0 V** (proof in section 11) | stand-in TDK-Lambda i6A4W020A033V, **not selected**; requirement spec in section 11 |
 | Converter cutoff | about 3.125 V/cell (12.5 V pack) for an 11.5 V output; the i6A4W datasheet gives only "Vin > Vo" with a 10 V minimum operating input and no numeric dropout, so the headroom at 12.5 V in and full branch current is a **bench check** (section 11) | assumption |
-| Cell mass | 327–480 g (72 Wh at 220–150 Wh/kg, assumed cell-level range, source **TBD**) | |
-| Pack volume, BMS, connector | **TBD** | stand-ins and requirements in `BOM.md` |
+| Cell mass | Rapid 490 g, Panther 624 g, Nexus 900 g (vendor pages; the earlier 327–480 g assumption is replaced; section 12) | vendor data |
+| Pack volume, BMS, connector | Rapid 136 × 44 × 43.5 mm (260 cm³), Panther 168 × 69 × 27 mm (313 cm³), Nexus 93 × 71 × 72 mm (475 cm³, without cable); BMS: DALY Smart Active Balance 4S-8S 200 A, 176.7 × 66 × 21 mm (245 cm³); connector: XT150 pigtail (the Nexus QS8 lead is re-terminated, the XT90 is not used); parts and requirements in `BOM.md` | vendor data; section 14 item i for the volume check |
 
-- At 72 Wh the pack supplies an average of 144 W for 30 min, before converter and usable-window loss. Dynamixel standby alone is 14.5 W (10 × 100 mA + 4 × 52 mA at 12 V).
+- At 72 Wh (the earlier nominal figure; 74.0 Wh for the Rapid, 88.8 Wh for the Panther, 216 Wh for the Nexus) the pack supplies an average of 144 W for 30 min, before converter and usable-window loss. Dynamixel standby alone is 14.5 W (10 × 100 mA + 4 × 52 mA at 12 V).
 - **Worst-case currents (sum of sourced stall currents, a sizing bound, not a duty cycle):** 12 V rail **68.2 A** since the 2026-12-09 switch (6 MX-64 × 4.1 + 4 XM540 × 4.4 + 4 XM430 × 2.3 + 4 STS3250 × 4.2; previous baseline 57.4 A = 10 MX-64 × 4.1 + 4 XL430 × 1.4 + 4 C018 × 2.7). 6 V rail **67.5 A** (50 STS3032 × 1.2, including eyes and jaw, + 3 STS3215 × 2.5, elbows and neck tilt). Battery side: 57.4 × 12 + 67.5 × 6 + 15 (SBC) = 1,109 W → **92.4 A** at 12.0 V, 77.0 A at 14.4 V, 102.7 A at an assumed 90 % converter efficiency. That is about 20C on 5.0 Ah; the pack C rating is **TBD** and a current limit is **TBD**.
 - 4S full charge (16.8 V) against the XL430's 12.0 V maximum: section 14 item f.
 - Torso volume: section 14 item i.
+
+### Best-battery and BMS review (Craig-approved follow-up, 2026-12-09 9:55 PM PT)
+
+All masses, runtimes and heating figures are **estimates**; prices and specifications are the vendor's and carry the source in `docs/BOM.md`. Nothing was measured. Criteria, in Craig's order: safety and real discharge capability for a sustained 114.7 A bound with at least 20 % headroom (at least 137.6 A), energy density (Wh/kg), then reputable brand and availability; cost second; 15 kg cap per size.
+
+**Pack, per size**
+
+| Size | Pack | Energy | Mass | Wh/kg (pack) | Volume | Continuous discharge against the 114.7 A bound | Price |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| S, M | Turnigy Rapid 4S 5000 mAh 100C (kept) | 74.0 Wh | 490 g | about 151 | 260 cm³ | vendor C rating only (100C = 500 A, no cell datasheet): **unverified** | $36.76 |
+| L | Turnigy Graphene Panther 4S 6000 mAh 75C (kept) | 88.8 Wh | 624 g | about 142 | 313 cm³ | vendor C rating only (75C = 450 A): **unverified** | $60.72 |
+| HD | **Nexus 4S3P Molicel P50B 15 Ah (new)** | **216 Wh** | 900 g | **about 240** | 475 cm³ | **180 A maker rating, 1.57 ×**; 38.2 A per cell against the P50B's 60 A continuous | $252.00 |
+
+- **Why the Nexus pack is the best found:** Molicel P50B 21700 cells in a steel can from a tier-1 maker, a stated 180 A continuous (cell datasheet: 60 A per cell, three in parallel), the highest pack-level energy density among the options (240 Wh/kg against about 142–151 for the hobby LiPo), assembled in Henderson, NV (NDAA-compliant per the maker), balance-lead option that the maker lists as compatible with the DALY BMS, build time about 1–2 weeks. The pack-level current figure is the maker's claim; the cell datasheet supports it.
+- **Rejected:** the Nexus 4S1P P50B (60 A: fails); the Nexus 4S2P (120 A, 1.05 × the bound: fails the 1.20 × rule); Amprius cells (quote only, SA117 12 A maximum continuous: fails); the Panther or Rapid as a "best" pack (they stay because nothing else fits, below).
+- **Why S, M and L do not change:** the 475 cm³ Nexus pack does not fit the S pelvis or the M torso (item i below, M is already over with the BMS) and, at L, would put the high end of the mass estimate at 15.09 kg, 0.09 kg over the cap (`bom/mass_budget.py`). HD is over the cap with either pack (section 12), so its pick is made on safety and energy; the Nexus costs +276 g there. **The S, M and L packs remain hobby LiPo whose discharge rating is a vendor claim**; a cell-level datasheet and a bench check (B24) are needed before relying on the 20 % headroom at those sizes.
+- **Connector:** the Nexus lead is ordered as QS8 (8 AWG, 300 A per the maker). A QS8-S connector pair is rated about 110 A continuous (Rotorama), below the 114.7 A bound, so the lead is re-terminated in the XT150 pair of the BOM (150 A per the manufacturer). The XT90 (90 A) is not used at any size; the Rapid and Panther XT90 leads are replaced by XT150 as before.
+- **Runtime (review estimate, not simulated):** the earlier standing-runtime estimate was about 55–64 min on the 72 Wh figure. Scaled linearly with nominal energy (load unchanged; usable window, sag and cold-cell loss not modeled): **S and M about 57–66 min (74.0 Wh), L about 68–79 min (88.8 Wh), HD about 165–192 min (216 Wh)**, an upper estimate because the converters cut off at about 12.5 V (3.125 V/cell), which leaves part of a Li-ion pack unused.
+- **PCM hold (review estimate):** about 44–47 min at every size, unchanged: it depends on the 429 g PCM brick and the heat load, not on the battery. The runtime now exceeds the PCM hold at every size and by about 3.5 × at HD, so what limits the temperature after the PCM is saturated (fan and vents) is not covered by any current estimate; **the thermal sim is not re-run**. Pack self-heating is also not estimated: at the bound the Nexus carries 38.2 A per cell and the P50B datasheet resistance is not yet entered here.
+- **Charger and dock:** the SkyRC B6 Neo (10 A, 200 W; Li-ion 4.2 V/cell mode, not a LiPo storage profile) charges all three packs; the Nexus maximum continuous charge is 15 A and the dock contacts carry 2 A each (3 + 3 contacts = 6 A), so **set the dock charge limit to 5 A or less**: about 1.0C at 5 Ah, 0.83C at 6 Ah (Panther) and 0.33C at 15 Ah (Nexus). Estimated full charge of the Nexus pack at 5 A: about 3 h plus the constant-voltage tail (216 Wh at about 77 W). The charge path runs through the BMS common port (P−); never connect the charger at B−. Mean Well LRS-150-24 (156 W) covers 5 A × 16.8 V = 84 W. Charge-complete criterion and state-of-charge method stay **TBD**.
+
+**BMS**
+
+| Candidate | Continuous / protection | Balancing | Port | Mass, size | Verdict |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **DALY Smart Active Balance 4S-8S 200 A (R24TM-200A family)** | 200 A continuous, 300 A discharge protection, 600 A short circuit (DALY manual) | active, 1.1 ± 0.2 A | UART, CAN / RS485, Bluetooth, 2 NTC, switch | 375 g (manual), 176.7 × 66 × 21 mm | **chosen**: 1.74 × the 114.7 A bound, 1.6 × the 125 A fuse |
+| DALY Smart Active Balance 4S-8S 150 A | 150 A continuous | active | same | 320 g | 1.31 ×: below the 1.50 × target; 55 g lighter |
+| DALY passive 4S 200 A | 200 A | passive, about 30 mA | UART, BT | listings disagree (275 g to 1.86 kg) | no datasheet depth, passive balance |
+| JBD 4S 150 A | 150 A | passive | UART, BT | not compared | same margin problem, passive |
+| JK PB series | 200 A class | active | CAN, RS485 | not compared | starts at 7S: does not support 4S |
+| REC Q, Orion, EMUS, Electrodacus | contactor or controller type, no 4S MOSFET path at this rating | various | CAN | n/a | not a drop-in 4S BMS (REC Q needs 5 cells or more) |
+
+- **Honest caveat:** DALY is a volume brand, not a premium one. No premium-brand 4S MOSFET BMS with a datasheet at 135 A or more, 1 A active balancing and a readable port was found; the DALY manual is the only datasheet-grade source for that combination. The manual gives no main-circuit resistance and no current-sense accuracy: **B24 measures the voltage drop at 100 A** (a resistance near 20 mΩ would dissipate 263 W at 114.7 A; the part is expected to be far lower, but it is not documented).
+- **Mass conflict:** the DALY manual says 375 g, OnVOLT 350 g, Amazon and Banggood 275 g. The manual value is used (section 12); weigh the part (B9).
+- **Price:** EUR 113.38 at OnVOLT (in stock, 2026-12-09) = $123.36 at the ECB rate 1.088; the US Amazon listing shows no offer. Import, VAT and shipping extra.
+- **Settings to configure over the app or the UART (requirements):** 4 cells, Li-ion; charge cut 4.20 V per cell; discharge cut about 3.0 V (12.0 V), below the converters' 12.5 V working cutoff so the BMS is the last resort; discharge overcurrent left at the factory 300 A (the 125 A fuse opens first); temperature probes on the pack. The BMS sits in series with the main feed ahead of the contactor, so the contactor and fuse see its on-resistance drop.
+- **Link to the ESP32-S3:** the S3's three UARTs are all assigned to servo lines, so the BMS data go over **CAN (the S3's TWAI controller with an external transceiver, two free GPIOs, pins TBD)** or through the SBC (Bluetooth or USB-UART). Read-only: pack voltage, cell voltages, current, temperatures, state of charge. The BMS is **not** in the E-stop path and does not replace the state-of-charge TBD above. Daly UART protocol (0x90 frame set) has open-source ESP32 libraries; the CAN frame set must be confirmed with DALY.
+
+**Contactor rating check (replaces the "check against 114.7 A" flag).** The Albright SW80 is rated 100 A interrupted and 125 A uninterrupted: the 114.7 A all-stall bound is above its interrupt rating, so it fails. The Gigavac GV200MAB-1 is rated 500+ A at 12–800 V DC, contact resistance 0.4 mΩ maximum at rated carry current (at most about 5 W at 114.7 A), 380 g, hermetic; coil 'M' 12/24 V PWM, maximum coil voltage 36 V (the pack reaches 16.8 V), pick-up at 8.5 V or less with 3.6 A for 75 ms, hold 0.13 A at 12 V. Two items remain **open**: the DC break rating at 125 A or more is a chart on the datasheet and must be confirmed with Gigavac, and the E-stop switch in the coil loop must carry the 3.6 A pick-up at 16.8 V DC (the stand-in switch is rated AC 10 A; its DC rating is TBD). Chain of ratings: BMS 200 A continuous (300 A protection) > contactor 500 A > 125 A MEGA fuse (opens first) < 130 A 2 AWG main feed; the fuse is the protective element, not the BMS.
+
+**Firmware current budget.** Unchanged: at most 100 A battery side (80 % of the 125 A fuse, a proposal still awaiting Craig's OK). The BMS does not change it: its 300 A discharge protection sits above the fuse and is not a servo limit. The BMS pack current over CAN can cross-check the budget on the bench; its accuracy is not in the manual (**TBD**).
 
 ## 6. Brain
 
@@ -114,10 +157,10 @@ Craig-decided later: 4S or larger; 6 V / 12 V rails with the hips (and, by my pe
 > **Craig's spec:** "EMERGENCY STOP: Physical hardware kill switch on torso cutting all power instantly, independent of firmware and both controller lines."
 
 - **Requirement (Craig, extended to the third line by the original brief):** a physical kill switch on the torso cuts **all power** (every converter: the servo branches, the SBC branch and the logic converter), instantly, and works **independent of firmware and of all three controller lines** (the two STS bus branches and the Dynamixel data line).
-- **Implementation (Craig-approved, t331u):** the switch breaks the **battery main feed** upstream of every converter. Either the switch carries the main current itself, or it sits in the coil loop of a normally-open DC contactor that is held closed only through the switch (opening the switch drops the contactor with no firmware involved). Rating: ≥ 100 A continuous DC at ≥ 16.8 V; DC interrupt rating **TBD**; part not selected. No GPIO, MCU, SBC or bus signal is in this path.
+- **Implementation (Craig-approved, t331u):** the switch breaks the **battery main feed** upstream of every converter. Either the switch carries the main current itself, or it sits in the coil loop of a normally-open DC contactor that is held closed only through the switch (opening the switch drops the contactor with no firmware involved). Rating: ≥ 125 A continuous DC and a DC break rating ≥ 125 A at ≥ 16.8 V (the 125 A fuse opens first and the contactor must be able to break a fault up to that). Part selected 2026-12-09: Gigavac GV200MAB-1 (500+ A; section 5, contactor check; its DC break curve and the switch's DC coil rating are open). The Albright SW80 (100 A interrupt) is the superseded fallback. No GPIO, MCU, SBC or bus signal is in this path.
 - **Convention (mirrors Craig's DittoBot convention by reference only, no ratings copied):** normally-closed, break-to-open, series; one-way until manually reset; no firmware re-enable.
 - `SERVO_ENABLE` (GPIO 5, `pinout.md`) stays as a *secondary*, firmware-controlled enable. It is not the E-stop. `LOCKS.md` frozen item 5 ("E-stop cuts servo enable") is met a fortiori: cutting the battery feed also removes servo power.
-- Main feed 2 AWG with a 100 A main fuse (Craig-approved, t327u; section 11).
+- Main feed 2 AWG with a 125 A main fuse (100 A before the 2026-12-09 switch; Craig-approved, t327u; section 11).
 
 ## 9. Voice
 
@@ -159,7 +202,7 @@ Counts: 14 Dynamixel (6 MX-64AT, 4 XM540-W270-T, 4 XM430-W350-T), 4 STS3250, 3 S
 
 Ampacity source: the AWG tables at [rftools.io](https://rftools.io/reference/values/awg-wire-gauge/) and [Telewire Technologies](https://www.telewiretech.com/blogs/technical-resources/a-guide-to-awg-american-wire-gauge-for-custom-cable-wire-harness-assemblies), using the conservative **bundled power-transmission column** (2 AWG 130 A, 4 AWG 60 A, 6 AWG 37 A, 8 AWG 24 A, 10 AWG 15 A, 12 AWG 9.3 A).
 
-**Architecture.** Battery → hardware kill switch / contactor (section 8) → 125 A main fuse (100 A in the previous baseline) → bus bar; the battery, contactor, main fuse and bus bar are co-located so the 2 AWG main feed is about 0.3 m (Craig-approved, 2026-12-09) → one **input fuse** → one **converter** → (12 V servo branches only: overvoltage cut-off) → one **output fuse** → the loads of that branch. Each converter feeds exactly one branch, so nothing is paralleled. Fuse blocks: five Blue Sea 5025 (30 A per circuit, 100 A per block, [page](https://powerwerx.com/blue-sea-5025-6circuit-fuse-block)); every blade fuse is a standard Littelfuse ATO rating and ≤ 20 A, so none exceeds a circuit rating. The 12 V trunk (60 A) and the 36 A / 35 A 6 V fuses of the earlier draft are gone.
+**Architecture.** Battery → hardware kill switch / contactor (section 8) → 125 A main fuse (100 A in the previous baseline) → bus bar; the battery, contactor, main fuse and bus bar are co-located so the 2 AWG main feed is about 0.3 m (Craig-approved, 2026-12-09) → one **input fuse** → one **converter** → (12 V servo branches only: overvoltage cut-off) → one **output fuse** → the loads of that branch. Each converter feeds exactly one branch, so nothing is paralleled. Fuse blocks: five Blue Sea 5028 with cover, no negative bus (30 A per circuit, 100 A per block, 32 V DC, 0.19 kg, [manufacturer page](https://www.bluesea.com/products/5028); Jade's call, 2026-12-09, replaces the 0.25 kg 5025; the returns land on the main negative bus bar); every blade fuse is a standard Littelfuse ATO rating and ≤ 20 A, so none exceeds a circuit rating. The 12 V trunk (60 A) and the 36 A / 35 A 6 V fuses of the earlier draft are gone.
 
 | Branch | Loads | Stall-sum bound | Converter (set) | Input fuse / wire | Output fuse / wire |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -177,9 +220,9 @@ Ampacity source: the AWG tables at [rftools.io](https://rftools.io/reference/val
 | SBC | Jetson Orin Nano class, 25 W mode | 4.2 A (jack maximum) | 1 × 20 A, 12.0 V | 7.5 A / 12 AWG | 5 A / 12 AWG |
 | Logic | ESP32-S3 DevKitC-1 and IMU, 5 V | about 1 A (estimate) | 1 × 5 A, 5 V | 3 A / 12 AWG | 3 A / 12 AWG |
 
-Branch sums: 12 V 68.2 A (= 2 × 15.2 + 2 × 8.4 + 2 × 10.5; 57.4 A in the previous baseline), 6 V 67.5 A (= 18.0 + 18.0 + 12.1 + 12.1 + 7.3). Battery main feed: 2 AWG, about 0.3 m, wire 130 A, 125 A MEGA main fuse; battery-side all-stall bound about 114.7 A at 12.0 V and an assumed 90 % converter efficiency ((68.2 × 11.5 + 67.5 × 6.0 + 4.2 × 12.0) ÷ 0.9 ÷ 12.0; previous baseline 102.7 A), under the 125 A fuse by 9 %. The 120 A BMS stand-in is only 5 % above it; its requirement is now ≥ 135 A (`docs/BOM.md` section 3). The contactor (100/125 A class) must be checked against 114.7 A. Fuse count 30 (26 before), which fills the five 6-circuit blocks.
+Branch sums: 12 V 68.2 A (= 2 × 15.2 + 2 × 8.4 + 2 × 10.5; 57.4 A in the previous baseline), 6 V 67.5 A (= 18.0 + 18.0 + 12.1 + 12.1 + 7.3). Battery main feed: 2 AWG, about 0.3 m, wire 130 A, 125 A MEGA main fuse; battery-side all-stall bound about 114.7 A at 12.0 V and an assumed 90 % converter efficiency ((68.2 × 11.5 + 67.5 × 6.0 + 4.2 × 12.0) ÷ 0.9 ÷ 12.0; previous baseline 102.7 A), under the 125 A fuse by 9 %. The BMS is now the DALY Smart Active Balance 200 A (1.74 × the bound, 1.6 × the fuse) and the contactor the Gigavac GV200MAB-1 (500+ A); the check is in section 5 ("Best-battery and BMS review"). Fuse count 30 (26 before), which fills the five 6-circuit blocks.
 
-**Firmware current budget (Craig-approved, 2026-12-09; requirement).** The all-stall bound (about 114.7 A) is close to the 125 A main fuse, so the firmware shall set per-servo current or torque limits such that the sum of the limits, converted to battery-side current at 90 % efficiency, stays at or below 100 A (80 % of the fuse rating; the 80 % figure is a proposal). Register support is **unverified**: Current Limit (38) on the XM540 and XM430 (ROBOTIS control table), the equivalent on the MX-64AT under MX(2.0) firmware, and the torque-limit register on the Feetech STS servos must be confirmed on the bench before relying on them. The V0.8 firmware does not do this.
+**Firmware current budget (Craig-approved, 2026-12-09; requirement).** The all-stall bound (about 114.7 A) is close to the 125 A main fuse, so the firmware shall set per-servo current or torque limits such that the sum of the limits, converted to battery-side current at 90 % efficiency, stays at or below 100 A (80 % of the fuse rating; the 80 % figure is a proposal and **still awaits Craig's OK**; the 2026-12-09 BMS change does not alter it, because the BMS discharge protection is 300 A, above the fuse). Register support is **unverified**: Current Limit (38) on the XM540 and XM430 (ROBOTIS control table), the equivalent on the MX-64AT under MX(2.0) firmware, and the torque-limit register on the Feetech STS servos must be confirmed on the bench before relying on them. The V0.8 firmware does not do this.
 
 **Fuse rule (Craig-approved, voice call 2026-12-09).** Every fuse is a standard rating, at or above its branch stall-sum bound (no fuse below the expected stall draw, so no nuisance trip), at or below the wire ampacity, and at or below the 30 A circuit rating of the block. In the previous baseline the 20 A and 10 A leg/arm fuses sat 4.7 % and 4.2 % above their bounds; now the hip/knee 20 A fuses sit 32 % above 15.2 A, the ankle 10 A fuses 19 % above 8.4 A and the arm 15 A fuses 43 % above 10.5 A; the bounds assume every joint of a branch stalls at once. Where a branch would need more than 30 A, it is split into branches (the 36.0 A hand pack became two 18.0 A packs; the 31.5 A "6 V-B" became three branches).
 
@@ -205,7 +248,7 @@ Branch sums: 12 V 68.2 A (= 2 × 15.2 + 2 × 8.4 + 2 × 10.5; 57.4 A in the prev
 | Tendon lines, pins, fasteners | 60 | 110 | guess |
 | ESP32-S3, IMU, signal wiring | 120 | 220 | guess |
 | Harness copper (+ insulation, high) | 818 | 1,096 | section 11 |
-| Converters, fuses, kill switch / contactor, BMS | 300 | 600 | **guess**; parts not selected |
+| Converters, fuses, kill switch / contactor, BMS | 300 | 600 | **guess** (previous baseline; replaced after the 2026-12-09 follow-up by the bottom-up 2,356–2,686 g below) |
 | Aluminum heat spreaders, 1.5 mm, under 20 servos | 148 | 148 | section 2 (Craig-approved, t331u) |
 | SBC module | 28 | 28 | carrier and heat sink **TBD** |
 | PCM brick | 429 | 429 | section 2; Phase 3 sim needs ≥ 376 g for 30 min (Craig-approved, t331u: fixed at 429 g) |
@@ -217,8 +260,64 @@ Branch sums: 12 V 68.2 A (= 2 × 15.2 + 2 × 8.4 + 2 × 10.5; 57.4 A in the prev
 | Speakers, eye shells / LEDs / lenses, IR receivers and beacon parts, fan, dock contacts | 50 | 150 | **guess**; parts not selected |
 | **Total** | **7,254** | **8,950** | |
 
-- **Previous baseline:** the table above. **After the 2026-12-09 switch (estimate, sim not re-run):** servo and branch changes add 383 g at S and M (XM540 4 × 30 g, STS3250 4 × 19.5 g, XM430 4 × 24.8 g, 2 converters 30 g, 2 cut-offs 56 g) and 517 g at L and HD (plus the Panther pack, +134 g); the re-derived harness copper replaces the 818–1,096 g line with about 1,726–2,313 g at S, 1,985–2,660 g at M and 2,244–3,007 g at L and HD. Skin-on totals then become about **S 8.55–10.21, M 9.53–11.44, L 10.75–12.94, HD 11.78–14.19 kg**, all under 15 kg; the high-end headroom is 4.79 / 3.56 / 2.06 / 0.81 kg. The HD high end is within 0.81 kg of the cap, so the HD harness must be weighed (B9). The S module-plus-carrier change is not in these figures (the table counts the 28 g module only; carrier mass TBD).
-- **Fits 15 kg with 6.05–7.75 kg of headroom** (previous baseline) on these estimates (Craig-decided limit). The guess lines set most of the spread; the first weighed build replaces them.
+- **Previous baseline:** the table above (7,254–8,950 g at S, before the 2026-12-09 switch). The table's totals stay as the baseline; the post-switch budget follows.
+- **Post-switch budget (estimate; Craig-approved follow-up, 2026-12-09 9:55 PM PT).** Reproducible with `python bom/mass_budget.py` (it reads the generic lines of `sim/variants.py` and applies the corrections below, each with its source); `test/test_mass.py` fails if this block differs from the script. **The earlier post-switch figures (S 8.55–10.21, M 9.53–11.44, L 10.75–12.94, HD 11.78–14.19 kg) were too low**: the 300–600 g "converters, fuses, kill switch, BMS" guess was carried forward although the selected hardware weighs 2,356–2,686 g (12 TDK converters 180 g, 6 OVP modules 168 g, GV200 contactor 380 g, five fuse blocks 950 g, BMS 375 g, plus about 300–630 g of guessed E-stop, MEGA fuse and holder, bus bars and lugs).
+
+<!-- MASS:BEGIN (generated by bom/mass_budget.py) -->
+
+**Per-size mass, skin on (estimate, kg)**
+
+| Size | Low | High | Headroom to 15 kg at the high end | Published before this change |
+| :--- | :--- | :--- | :--- | :--- |
+| S | 10.72 | 12.26 | +2.74 | 8.55 to 10.21 |
+| M | 11.73 | 13.47 | +1.53 | 9.53 to 11.44 |
+| L | 12.83 | 14.81 | +0.19 | 10.75 to 12.94 |
+| HD | 14.14 | 16.33 | -1.33 | 11.78 to 14.19 |
+
+**From the published figure to the final one (low to high, kg)**
+
+| Step | S | M | L | HD |
+| :--- | :--- | :--- | :--- | :--- |
+| Published section 12 (reproduced from its own stated deltas) | 8.54 to 10.20 | 9.52 to 11.43 | 10.75 to 12.93 | 11.78 to 14.18 |
+| 1. copper scaled by s (the publication subtracted an unscaled 818 g) | 8.54 to 10.20 | 9.40 to 11.27 | 10.67 to 12.62 | 11.70 to 13.86 |
+| 2. + hip blocks at 140.58 cm3 (+48.03 g) | 8.59 to 10.25 | 9.45 to 11.31 | 10.72 to 12.66 | 11.75 to 13.91 |
+| 3. bottom-up electrical hardware replaces the 300-600 g guess | 10.56 to 12.25 | 11.42 to 13.31 | 12.69 to 14.66 | 13.72 to 15.91 |
+| 4. selected pack (S, M Rapid 490 g; L Panther 624 g; HD Nexus 900 g) | 10.72 to 12.26 | 11.58 to 13.32 | 12.69 to 14.66 | 13.99 to 16.19 |
+| 5. Orin dev kit 175 g instead of the 28 g module (M, L, HD) = final | 10.72 to 12.26 | 11.73 to 13.47 | 12.83 to 14.81 | 14.14 to 16.33 |
+
+**Electrical hardware, bottom-up (g, same at every size): 2356 to 2686**
+
+| Item | Low | High |
+| :--- | :--- | :--- |
+| TDK i6A4W converters x12 (15 g each, datasheet) | 180 | 180 |
+| Pololu D36V28F5 logic converter (3.3 g) | 3.3 | 3.3 |
+| PN Labs Protect OVP modules x6 (28 g, vendor page) | 168 | 168 |
+| Gigavac GV200MAB-1 contactor (380 g, Sensata datasheet) | 380 | 380 |
+| Blue Sea 5028 blade fuse blocks x5 (0.19 kg each, vendor spec) | 950 | 950 |
+| Daly Smart Active Balance BMS 4-8S 200 A (375 g, Daly manual) | 375 | 375 |
+| E-stop switch (guess) | 40 | 80 |
+| 125 A MEGA fuse and holder (guess) | 100 | 150 |
+| Bus bars (guess) | 100 | 250 |
+| Ring terminals, lugs, heat shrink (guess) | 60 | 150 |
+
+**Options not applied, saving at HD (g, low to high; each needs Craig's OK)**
+
+| Option | Saving |
+| :--- | :--- |
+| Skin Heavy 5.0 mm to Standard 3.4 mm | 352 to 352 |
+| Branch wire one standard step down (8 to 12, 10 to 14, 12 to 16 AWG) | 1214 to 1627 |
+| Eaton 15600-06-20 fuse panels x5 (50 g each, 16-12 AWG quick-connect, no cover) instead of Blue Sea 5028 | 700 to 700 |
+| Panther 4S 6000 (624 g) instead of Nexus 4S3P P50B | 276 to 276 |
+| Hollow or lattice printed frame, 25 % of printed mass (strength unverified) | 630 to 630 |
+
+<!-- MASS:END -->
+
+- **Reconciliation, finding 1 (hip blocks).** The committed hip block renders at 140.58 cm³ and the shoulder block at 120.57 cm³ (`cad/hip_block.scad`, `cad/shoulder_block.scad`, OpenSCAD `--hardwarnings` renders). The table above and `sim/variants.py` count 120.57 cm³ for all four blocks. The difference is 20.01 cm³ per hip block = **24.0 g per hip block, 48.03 g for the two** (the "about 48 g" reported by the sim job is the pair); the four blocks are 626.8 g, not 578.7 g. Added at every size (step 2).
+- **Reconciliation, finding 2 (M).** The published M figure came from subtracting the **unscaled** 818 g copper line instead of 818 g × s (1.15 at M) before adding the re-derived copper: that over-counted M by 0.12 kg (low) and 0.16 kg (high) (818 × 0.15 g and 1,096 × 0.15 g); S is unaffected (s = 1); L and HD carry the same error, 0.25 kg low and 0.33 kg high (s = 1.30), partly offset there by a second inconsistency (the published Panther delta of +134 g was added to the 327–480 g battery line, giving 461–614 g, while the Panther weighs 624 g), net −0.08 kg low and −0.31 kg high. The sim job's 0.13 and 0.17 kg are the same error at M, within rounding (this script reproduces the published M as 9.52–11.43 from the stated deltas and gets 9.40–11.27 once the copper is scaled). Step 1.
+- **Orin dev kit (step 5).** SBC at M, L and HD is the Orin Nano Super Developer Kit, about 175 g with carrier and heat sink (RS Components datasheet), not the 28 g module the table counts: +147 g at M, L, HD. S uses a bare module on a carrier whose mass is **TBD**, so S is unchanged.
+- **Open data in these figures:** the E-stop switch, MEGA fuse and holder, bus bars and lugs are guesses; Blue Sea listings disagree on the 5028 mass (3.2 oz at some sellers, 0.19 kg on the manufacturer page, used here); the DALY BMS is 275 g at Amazon and 375 g in the manual (manual used); the Panther is 624 g on the HobbyKing global page and 800 g on the en_us variant (624 g used); the harness insulation (+34 %) is a guess; the run lengths of section 11 (0.3 m per converter run) look short for the leg branches, which reach the ankles, so the copper may be low.
+- **HD margin (Craig-approved task: optimize the HD margin).** Changes applied: Blue Sea 5028 instead of 5025 (−300 g, Jade's call); GV200 contactor 380 g in place of a 400 g SW80 class part; BMS and pack chosen by the review above (the Nexus is +276 g against the Panther). **The reductions that do not trade safety are not enough:** the HD high end is 16.33 kg, 1.33 kg over the 15 kg cap (low end 14.14 kg). Options that would close it, none applied, are in the table above and in `docs/DECISIONS.md` ("needs Craig's OK"): a standard-gauge harness (−1.2 to −1.6 kg; trades the bundled-ampacity margin), the Eaton 15600 panels (−0.7 kg; no cover, 16–12 AWG quick-connect), Standard instead of Heavy skin (−0.35 kg), a hollowed printed frame (−0.6 kg, strength unverified), or the Panther at HD (−0.28 kg). Aluminum conductor is not proposed: equal-resistance aluminum needs about 1.6 × the cross-section for about half the mass, but it does not survive continuous flexing in the limbs, its terminations (crimp, oxide) are a known failure source, and the connectors and fuse blocks here are rated for copper.
+- **Fits 15 kg with 6.05–7.75 kg of headroom** (previous baseline only; after the post-switch correction above the headroom is 2.74 / 1.53 / 0.19 / −1.33 kg at S / M / L / HD) on these estimates (Craig-decided limit). The guess lines set most of the spread; the first weighed build replaces them.
 - **Phase 3 checks the leg joints at this estimate (7.25–8.95 kg), not at the 15 kg cap** (Craig-decided, t320u). 15 kg stays as a stress case.
 
 ## 13. Skin (engineering spec; Craig-approved, t327u)
@@ -255,7 +354,7 @@ Items (a)–(g) are the original brief's list; (h)–(o) are further conflicts f
 | f | **4S pack for the 12 V buck.** 4S is 16.8 V at full charge; the XL430 maximum is 12.0 V; a buck that fails short (high-side switch shorted) would put up to 16.8 V on the rail. At the low end a 4S pack at 3.0 V/cell (12.0 V) cannot hold an 11.5 V output | Converter setpoint 11.5 V (Craig-approved), set on an adjustable converter with worst case 11.96 V (section 11). **Craig-approved (t331u):** overvoltage protection on the 12 V branches (OVP cut-off at 12.0 V, upstream of the XL430s; kept in the electrical fixes); converter cutoff about 3.125 V/cell. MX-64 tolerates up to 14.8 V; the C018 lists 4–14 V | setpoint Craig-approved; OVP **Craig-approved (t331u)** |
 | g | **Duplication with the DittoBot kill switch conventions.** Unit-1's E-stop mirrors DittoBot's convention (NC, break-to-open, series, one-way, no firmware re-enable). Copying text or ratings across repos would let them drift apart or mix stacks (`LOCKS.md`: stacks stay unmixed) | Unit-1 states its own requirement (section 8) and cites the DittoBot convention by name only; no DittoBot ratings, tests or files are copied; DittoBot is untouched | **Craig-approved (t331u)** |
 | h | **Walk-in docking** (spec item 1) vs the firmware lock "Not a walk" and frozen items 2 and 4 | Docking is by hand placement until a walk is on the measurement card; the IR lock-on and seating hardware are built now | **Craig-approved (t331u)** |
-| i | **Torso volume.** Torso ≈ 1,050 cm³ gross (`SCALE.md`). Hand pack 480 cm³ + PCM 466 cm³ (429 g) = 946 cm³ before battery, SBC (dev kit 166 cm³), bucks, speakers, fan | Battery and converters moved to the pelvis at S (266–408 cm³; needs 44–68 mm of pelvis height in an 85.8 × 70 mm footprint, pelvis height not drawn). **S torso is still over: contents 1,158–1,208 cm³ against 1,053 cm³ gross (110–115 %), flagged.** M 89–101 %, L and HD 62–70 % (`SCALE.md`, Size variants) | **Craig-approved (t331u)**; S torso flagged |
+| i | **Torso volume.** Torso ≈ 1,050 cm³ gross (`SCALE.md`). Hand pack 480 cm³ + PCM 466 cm³ (429 g) = 946 cm³ before battery, SBC (dev kit 166 cm³), converters, speakers, fan | Battery and converters moved to the pelvis at S (needs 94–104 mm of pelvis height in an 85.8 × 70 mm footprint with the 260 cm³ Rapid pack and the 245 cm³ BMS plus the old 60–120 cm³ allowance for the other electronics; it was 44–68 mm before the BMS volume was counted; pelvis height not drawn). **S torso is still over: contents 1,158–1,208 cm³ against 1,053 cm³ gross (110–115 %), flagged.** **M is now over with the BMS volume counted: about 108–115 % (1,723–1,833 cm³ against 1,599 cm³; it was 89–101 %), flagged (estimate; fuse blocks, contactor and OVP modules not yet carried).** L about 77–81 % (Panther) and HD about 84–88 % (Nexus 475 cm³) of 2,315 cm³ (estimates, same limits). Moving the M battery and electronics to the pelvis as at S is an option that needs Craig's OK | **Craig-approved (t331u)**; S flagged; M newly flagged |
 | j | **Frozen item 5 "E-stop cuts servo enable"** vs spec item 8 "cutting all power instantly" | Spec item 8 is stricter and meets item 5; frozen text unchanged | Craig's spec governs |
 | k | **Hip and shoulder block width** (124 mm) vs human hip width 0.191 H (86–115 mm; value from Winter Fig. 4.1, not re-checked) | Stacked layout implemented in `cad/hip_block.scad` and `cad/shoulder_block.scad` (47.2 × 65.1 × 129.5 mm, 120.57 cm³; render-checked). Two hip blocks 94.4 mm: PASS for M, L, HD; **FAIL by 8.6 mm at S** (flagged); shoulders PASS | **Craig-approved (t331u)**; S hips flagged |
 | l | **Knee continuous torque.** MX-64 continuous (20 % of stall) was below the knee hold torque at the old stance (0.63–0.78× on two legs) | **Fixed (Craig-approved t331u):** straighter stance target (-15, -212) mm = 29.95° knee flexion at S (was 48.5°), plus a passive spring assist (`cad/knee_assist.scad`, 3.06 kg·cm at the stance). Two-leg hold is now 1.33–1.80× of continuous at the base size; one-leg stall margin 2.79–3.58×. Per size and mass in `SIM_RESULTS.md` section 7. MX-106T and gear reduction not needed | **Craig-approved (t331u)**; skin-on duty unquantified, flagged |
