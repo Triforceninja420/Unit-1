@@ -39,3 +39,38 @@ def test_femur_files_render_the_ak45_femur_by_default():
 def test_knee_stops_follow_the_joint_stops_rule():
     lib = src("ak45_knee_lib.scad")
     assert "soft 0 / 135 deg" in lib and "hard -5 deg" in lib and "140 deg" in lib
+
+
+def _mod():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ak45_knee", os.path.join(ROOT, "sim", "ak45_knee.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_doc_block_is_current():
+    K = _mod()
+    t = open(K.DOC, encoding="utf-8").read()
+    assert K.current(t) == K.render()
+
+
+def test_stage1_pick_meets_the_brief_at_every_size():
+    K = _mod()
+    for n in K.ORDER:
+        ta = K.pick_ta(n)
+        h = K.holds(n, ta)
+        assert K.TA_OLD < ta <= K.TA_CAP, n
+        assert h["two_x"] >= 2.0, n                      # two-leg hold at least 2x the rating
+        assert h["one"] <= 2.5, n                        # one-leg walking stance at or under the 2.5 N.m rating
+        assert K.speed_ratio(n, ta, 22.2) >= 1.0, n      # Craig's raised bar at 22.2 V, rotor and yoke included
+        assert K.speed_ratio(n, ta, 18.0, old_bar=True) >= 1.0, n   # the old toe-off bar at the 18.0 V cut
+
+
+def test_stage2_kept_with_unchanged_angles_and_stops_clear():
+    K = _mod()
+    assert K.ENGAGE == {"S": None, "HD-S": 60.0, "M": 60.0, "HD-M": 56.0, "L": 56.0, "HD": 52.0}
+    for n in K.ORDER:
+        assert K.free_range(n) == (-4.5, 139.5), n
+        assert K.STOP_SWEEP[n][0] > 0 and K.STOP_SWEEP[n][-1] > 0, n
+        assert 60.0 <= K.CAD[n]["depth"] <= 67.0, n

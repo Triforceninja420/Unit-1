@@ -1,3 +1,7 @@
+// AK45 KNEE (Craig-approved 2026-12-09 11:37 PM PT): the applied knee's drums (0.5 x bar depth, drum 2 on the floor-plate hub,
+// 4 mm release allowance) are in cad/ak45_knee_lib.scad (parts drum1 / drum2 of cad/ak45_knee.scad) and the stage-1 / stage-2
+// specs in docs/AK45_KNEE_BLOCK.md. The drums below are the XH540-era ones the sim still models; the keeper and gate (B29
+// release) are reused unchanged at the spring end.
 // Unit-1: knee passive spring assist (docs/SIM_RESULTS.md section 1; Craig-approved t331u). Units: mm.
 // An extension spring in series with a cord wraps a drum concentric with the knee pin. The drum is fixed to
 // the tibia tongue (tibia not drawn yet, attachment screws TBD); the cord runs up the front of the femur to the
