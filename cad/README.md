@@ -11,6 +11,7 @@ Render with `openscad --hardwarnings` (CI checks `cad/femur_knee.scad`; `tools/p
 | `cad/ankle_joint.scad` | ankle joint (pitch over roll), two Feetech STS3250 in direct drive, with hard stops and bumpers. Units: mm. |
 | `cad/ankle_linkage.scad` | Parallel-linkage ankle, CONCEPT envelopes only (the linkage study). Not the design of record: the drawn ankle is |
 | `cad/ankle_stage.scad` | ankle 2.5:1 spur stage on the Feetech STS3250 (docs/mechanical/ANKLE_STAGE.md). Units: mm. |
+| `cad/arm_articulation.scad` | full-articulation arm parts (Craig's 5:04 PM PT picks): the upper-arm pack check (how many STS3032 hand servos fit in the upper-arm bar: 1 to 2 against 20 needed) and the 1.5:1 wrist-flex spur stage for HD-M, L and HD, concept envelopes, all six sizes (docs/articulation/CHEST_AND_ARMS.md, JAD-83). Units: mm. |
 | `cad/cf_spar.scad` | optional carbon-fibre spar inserts for the HD-family femur bar (JAD-65, checklist item 46). Units: mm. |
 | `cad/dock.scad` | printable vertical standing dock (SYSTEMS_SPEC.md section 1, docs/electrical/CHARGING_DOCK.md). Units: mm. |
 | `cad/dxl_servos.scad` | ROBOTIS Dynamixel servo envelopes and pocket helpers (library, no top-level geometry). |

@@ -53,14 +53,14 @@ The pinch force at the thumb pad is the tendon tension × the drum radius ÷ the
 
 **Wrist flexion holding the hand level with the full-body hand layer (STS3032, rated 0.147 N.m).**
 
-| Size | Hand g (with splay yokes and sensors) | of which hand layer g | Wrist torque N.m | of rated | Payload left at rated, g (at 0.75 hand length) | Fingertip opening at 20° splay mm |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| S | 137 | 13 | 0.058 | 40 % | 139 | 17.4 |
-| HD-S | 174 | 16 | 0.080 | 54 % | 98 | 18.8 |
-| M | 199 | 20 | 0.097 | 66 % | 68 | 20.1 |
-| HD-M | 246 | 24 | 0.128 | 87 % | 24 | 21.4 |
-| L | 277 | 28 | 0.154 | 104 % | 0 | 22.7 |
-| HD | 288 | 28 | 0.159 | 108 % | 0 | 22.7 |
+| Size | Hand g (with splay yokes and sensors) | of which hand layer g | Wrist torque N.m | of the STS3032 rating | Stage (Craig pick 6) | of the rating at the stage (x ratio x 0.95) | Wrist no-load deg/s | Payload left at rated, g (at 0.75 hand length) | Fingertip opening at 20° splay mm |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S | 137 | 13 | 0.058 | 40 % | none | 40 % | 666 | 139 | 17.4 |
+| HD-S | 174 | 16 | 0.080 | 54 % | none | 54 % | 666 | 98 | 18.8 |
+| M | 199 | 20 | 0.097 | 66 % | none | 66 % | 666 | 68 | 20.1 |
+| HD-M | 246 | 24 | 0.128 | 87 % | 1.5:1 | 61 % | 444 | 104 | 21.4 |
+| L | 277 | 28 | 0.154 | 104 % | 1.5:1 | 73 % | 444 | 67 | 22.7 |
+| HD | 288 | 28 | 0.159 | 108 % | 1.5:1 | 76 % | 444 | 60 | 22.7 |
 
 <!-- articulation.py END HANDS_WRISTS.md -->
 

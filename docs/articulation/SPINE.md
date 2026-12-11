@@ -33,7 +33,7 @@ The harness (12 V arm branches, 6 V hand and face rails, SBC, signal, CAN) goes 
 
 | Size | Chest kg | Chest CoM above waist mm | Yaw inertia 1e-4 kg.m2 | 45° move s | Inertia N.m | Skin twist at 45°, tight N.m | Pleated N.m | Peak need N.m | Stall / cont at joint N.m | Stall margin | Loaded speed deg/s | Hip yaw need (pelvis turn) N.m | Hip yaw stall margin |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| S | 4.71 | 62.6 | 122.119 | 0.94 | 0.063 | 20.93 | 2.093 | 2.156 | 9.34 / 1.87 | 4.3 | 82 | 0.195 | 20.2 |
+| S | 4.71 | 62.6 | 122.119 | 0.94 | 0.063 | 20.93 | 1.570 | 1.633 | 9.34 / 1.87 | 5.7 | 88 | 0.195 | 20.2 |
 | HD-S | 4.56 | 72.9 | 122.605 | 0.94 | 0.063 | 9.30 | 0.930 | 0.993 | 9.34 / 1.87 | 9.4 | 95 | 0.196 | 20.1 |
 | M | 4.41 | 77.6 | 134.006 | 0.94 | 0.069 | 11.37 | 1.137 | 1.206 | 9.34 / 1.87 | 7.7 | 93 | 0.220 | 17.9 |
 | HD-M | 5.08 | 84.0 | 183.643 | 0.94 | 0.095 | 13.75 | 1.375 | 1.470 | 9.34 / 1.87 | 6.4 | 90 | 0.256 | 15.4 |
