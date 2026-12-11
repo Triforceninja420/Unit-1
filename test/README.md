@@ -110,6 +110,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/sim/test_walk_d9.py` | D9 drawn ankle stage in the sim models (Jade, walk-mode pass 2; Craig 7:53 AM PT D9, ankle job 5e97a81) |
 | `test/sim/test_walk_speed_requirements.py` | Walk pass 3 speed targets and actuator requirements (`sim/walk_speed_requirements.py`): JSON current, slow bars unchanged, cap from CAP_KG, full silicone body sized to the human targets with the lighter configurations at least as fast, the trapezoidal swing profile |
 | `test/sim/test_gait4.py` | Walk pass 4 gait planner (`sim/mujoco/gait4.py`): step period and DCM offset inverse, longer steps go faster, stride ramp and closing step, timing clip, human-feature keys exist in the walker |
+| `test/sim/test_torque5.py` | Walk pass 5 torque-aware joint layer (`sim/mujoco/torque5.py`): reference rate limit and error clamp on the leg joints only, speed governor brakes only past its threshold, per-group overrides (stub robot, no MuJoCo) |
 | `test/sim/test_walking_controller.py` | DCM walking controller (docs/sim/WALKING_CONTROLLER.md): saved results and the planner math |
 
 ## parts/ — BOM, mass, print manifest, component data
