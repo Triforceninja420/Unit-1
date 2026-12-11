@@ -276,11 +276,11 @@ Torque-density growth per year from the small-servo rows: **slow 4.2 %** (STS303
 - **Why S3 stays far off at the small sizes:** at HD-S the girdle, waist and bend actuators alone (561 cm³ packed) are close to the whole chest (579 cm³). No actuator trend in the data closes a 7.5 × volume gap by 2032.
 - **Coupled hands stay** at S, HD-S and M until S1 is proven at that size; nothing built so far changes.
 
-**Picks for Craig** (my recommendation in [brackets]; design choices only):
+**Craig's picks (answered 2026-12-11, 11:46 AM PT, "Yes to all 3"; `docs/DECISIONS.md`):**
 
-1. **Plan in three stages, per size (S1, S2, S3), and build each stage when it fits, with S3 the long-term target at every size?** [Yes: it matches Craig's upgrade principle and costs nothing now.]
-2. **Study moving the upper pod contents (SBC and three boards, 190 to 266 cm³) out of the chest, for example into the lower pod or the head, before any decision?** It would bring S2 (spine rotation) to L and HD and S1 to HD-S. [Yes, a layout study only; no spec changes until the study shows it fits and keeps the CoM low.]
-3. **Keep the small sizes (S, HD-S, M) on the coupled hands for now and open the 40-servo hands there only after B71 and E72 pass?** [Yes: S1 is a redesign check, not a new part.]
+1. **Approved: three stages per size (S1, S2, S3), each built when it fits, with S3 the long-term target at every size.**
+2. **Approved: run a layout study on moving the upper pod contents out of the chest.** It is a study only: no spec change unless it shows the contents fit and the CoM stays low. Under way; the write-up follows in a separate commit.
+3. **Approved: S, HD-S and M stay on the coupled hands until S1 passes B71 and E72 at that size.**
 
 ## 8. For the fabricator
 

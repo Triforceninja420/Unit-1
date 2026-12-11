@@ -2327,3 +2327,13 @@ Write-up: `docs/articulation/CHEST_AND_ARMS.md` section 7.1; numbers from `bom/f
 ## 2026-12-11, about 12:45 PM PT — Walk pass 6 results recorded: controller variation study (Jade; Jade's call for Craig's review where marked)
 
 Write-up `docs/sim/WALK_MODE_PASS6.md`, results `sim/mujoco/results/walk_mode_pass6_results.json`, variants `sim/mujoco/walk_variation6.py` (all sim ESTIMATES). Baseline: the pass-5 full-skin walks of record (rated-torque servo model, torque-aware layer on), rerun exactly (S 0.337, HD-S 0.384, M 0.317, HD-M 0.240, L 0.228, HD 0.188 m/s, all 8/8). Three families, one knob at a time, 33 variants × 6 sizes, seed 0 + 8 robustness + 6 held-out runs, 20 mm rule. **Stride timing moves the needle most** (mean +0.010 m/s over sizes): S +0.044 m/s (+12.9 %, 0.381 m/s, step period × 0.77, 8/8, held-out 6/6) and HD-M +0.011 m/s (+4.6 %, 0.251 m/s, period × 1.3, 8/8, held-out 5/6). The hip–knee torque split and the arm-swing coupling give no gain beyond noise (≤ +0.003 m/s) and mostly break 8/8. Torque-aware layer active on 61–73 % of control steps. **Jade's call for Craig's review:** the S and HD-M walks of record take the two timing settings above (software settings only); the other sizes keep the pass-5 walks. **Pick for Craig:** next walk-pass focus, [recommended: per-size re-search of the stride timing with the robust test in the loop] vs more split / arm tuning vs the HD turn first. No approved spec changes.
+
+## 2026-12-11, 11:46 AM PT — Full articulation plan: Craig approved all three picks ("Yes to all 3"; logged by Jade)
+
+Craig answered the three picks of the 2026-12-11 plan entry (`docs/articulation/CHEST_AND_ARMS.md` section 7.1) with "Yes to all 3":
+
+1. **Three stages per size, each built when it fits, with stage 3 as the long-term target everywhere.** S1 = 40 hand servos, key-pinch swaps and spine bend; S2 = + spine rotation; S3 = + shoulder girdle.
+2. **Run a layout study on moving the upper pod contents (190–266 cm³ on the section 2 screen) out of the chest.** A study only: no spec change unless it shows the contents fit and the CoM stays low. The pod split of the 4:05 AM PT entry stands until then. The study write-up follows in a separate commit (Jade, same day).
+3. **S, HD-S and M stay on the coupled hands until S1 passes bench B71 and the 3D layout E72 at that size.**
+
+No approved spec changed with this entry.
