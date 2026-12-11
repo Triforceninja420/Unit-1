@@ -56,3 +56,27 @@ def test_chest_packaging_flag():
     f = {n: A.chest_fill(n)["frac"] for n in A.SIZES}
     assert f["HD-S"] > 1.0 and f["M"] > 1.0 and f["S"] >= 0.99, f
     assert 0.70 < f["L"] < 0.80 and f["L"] == f["HD"], f
+
+
+def test_round2_picks():
+    # Craig's 5:04 PM PT picks (JAD-83 round 2, docs/articulation/CHEST_AND_ARMS.md)
+    y = A.spine_yaw("S")
+    assert A.WAIST_K["S"] == 0.075 and y["margin_cont"] > 1.0, y["margin_cont"]          # pick 3: the 7.5 % band holds full twist at S
+    for n in ("HD-M", "L", "HD"):
+        h = A.hands(n)
+        assert h["wrist_ratio"] == 1.5 and h["wrist_frac_unstaged"] > 0.85 and h["wrist_frac"] < 0.80, (n, h["wrist_frac"])   # pick 6
+        assert A.added_g(n)[0]["2 hands and wrists"]["wrist_stage"] > 0
+    for n in A.SIZES:
+        assert A.arm_pack(n)["n_fit"] <= 2 < A.arm_pack(n)["need"], n                     # pick 1: the 40-servo move does not fit
+        assert A.build(n)["final"]["frac"] <= 1.0 or n == "HD-S", n
+        tb = A.totals_built(n)
+        assert tb["new"][1] < A.CAP_KG and tb["added"] <= A.totals(n)["added"], n
+    assert A.build("HD-S")["today"]["frac"] > 1.0 and A.build("HD-S")["hand_parts"] == "sensors"   # HD-S over before any chest item
+    assert A.build("M")["hand_parts"] == "no splay"
+    assert "6 spine bending" in A.build("L")["built"] and "6 spine bending" not in A.build("S")["built"]
+    for n in A.SIZES:
+        assert "1 spine rotation" not in A.build(n)["built"] and "5 shoulder girdle" not in A.build(n)["built"], n
+    # pick 2: the MX-64AT is not smaller than the AK45-10, so the switch never helps the re-check
+    assert A._box(A.MX64) > A.AK45_CM3
+    h = A.hds_pack()
+    assert 0.3 < h["com_back_mm"] < 0.6 and h["short_mm"] > 0     # pick 10: the bay gives 13.6 of the 23.7 mm

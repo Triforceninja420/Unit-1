@@ -76,7 +76,26 @@ CAD_CM3 = {
     "spine_yaw":   {"S": 23.06, "HD-S": 25.28, "M": 22.42, "HD-M": 37.52, "L": 32.46, "HD": 44.89},   # cad/spine.scad part="printed_yaw"
     "spine_pitch": {"S": 29.22, "HD-S": 48.52, "M": 39.69, "HD-M": 72.14, "L": 57.61, "HD": 86.41},   # cad/spine.scad part="printed_pitch"
     "splay_finger_hs1": 1.36 + 0.59,   # cad/finger_splay.scad socket + yoke, per finger at hand scale 1 (x s^3 per size)
+    "wrist_stage": {"HD-M": 0.61, "L": 0.52, "HD": 0.61},   # cad/arm_articulation.scad part="wrist_stage_printed" (12 T + 18 T + bracket), per wrist
 }
+
+# ---- Craig's picks of 2026-12-10, 5:04 PM PT (docs/DECISIONS.md; all ten bracketed recommendations approved) ----------------
+WAIST_K = {"S": 0.075}   # pick 3: looser waist band at S, 7.5 % residual instead of PLEAT_K (bench B60 confirms; 3:1 if B60 fails)
+WRIST_STAGE = {"HD-M": 1.5, "L": 1.5, "HD": 1.5}   # pick 6: 1.5:1 wrist-flex stage (12 T : 18 T, module 0.5)
+WRIST_STAGE_HW_G = 3.0   # per wrist: two MR63 bearings, 2 mm shaft, screws (ESTIMATE)
+HAND_NODE = dict(g=10.0, cm3=10.0)   # pick 7: one ESP32-S3 hand node per hand, bus B IDs 82 / 83 (docs/mechanical/HANDS.md section 6; ESTIMATE)
+# pick 1: build order = Craig's 4:05 AM PT ranking (docs/DECISIONS.md); chest servos stop being added at the first item that fails the re-check
+RANKING = ["8 hip flexion 120", "9 head turn 80", "4 neck side bend", "3 subtalar ankle", "7 knee twist", "2 hands and wrists",
+           "6 spine bending", "1 spine rotation", "5 shoulder girdle"]
+CHEST_ITEMS = ("2 hands and wrists", "6 spine bending", "1 spine rotation", "5 shoulder girdle")
+# packaging re-check allowances (Jade's calls, ESTIMATES): tendon-driven hand servos packed at 2 x body volume (spools, sheath exits,
+# the docs/overview/SCALE.md 50 % fill), other servos 1.3 x (brackets, horns); structure and wiring 20 % of the space; the upper pod
+# contents (SBC 166 cm3, 90 at S, plus three boards 30 + 40 + 30 cm3)
+PACK_HAND, PACK_OTHER, STRUCT_WIRING = 2.0, 1.3, 0.20
+POD_UPPER_CM3 = {n: (90.0 if n == "S" else 166.0) + 30.0 + 40.0 + 30.0 for n in ["S", "HD-S", "M", "HD-M", "L", "HD"]}
+# pick 10: HD-S pack against the rear wall (cad/pelvis_bay.scad hds_pack_back = 1); hip flexion from sim/joint_stops.py design_relief()
+# with the pack moved (the TinyBMS and decks taken as moved by Craig's earlier concept); 120 deg needs the pack 23.7 mm back
+HDS_PACK = dict(pack_g=450.0, back_mm=13.575, decks_g=12 * 15.0, decks_back_mm=4.725, deck_tray_g=8.0, hip_soft_moved=105.0, need_mm=23.7)
 
 # ---- human references (sourced; angles unchanged by scale) -------------------------------------------------------------------
 REF = dict(
@@ -220,7 +239,7 @@ def spine_yaw(n):
     T, a = minjerk(D["yaw_rom"], D["yaw_speed"])
     th = math.radians(D["yaw_rom"])
     tau_skin_tight = sl["k_twist"] * th
-    tau_skin = PLEAT_K * tau_skin_tight
+    tau_skin = WAIST_K.get(n, PLEAT_K) * tau_skin_tight
     I = c["Iz"] + 1e-9 * AK45["mass_g"] * (25.0 * SNAP[n]["s"]) ** 2
     tau_in = I * a
     need_peak = tau_in + tau_skin
@@ -294,11 +313,13 @@ def hands(n):
     fill_g = 2 * (hd * hw + hw * hl + hd * hl) * t_h / 1000 * SILICONE
     m_hand = v["arm"][6] + fill_g + 6 * 1.5 + 5 + 3 + 4 * CAD_CM3["splay_finger_hs1"] * RESIN * s ** 3
     tau_w = m_hand / 1000 * G * hl / 2 / 1000
-    cont = STS3032["cont_nm"]
+    ratio = WRIST_STAGE.get(n, 1.0)
+    cont = STS3032["cont_nm"] * (ratio * 0.95 if ratio > 1 else 1.0)
     payload = max(0.0, (cont - tau_w) / (G * 0.75 * hl / 1000)) * 1000
     # splay: adjacent-finger web skin stretch at 20 deg (bend sleeve over a finger, hand layer)
     gap = 1.0
-    return dict(pinch=out, target_n=target, hand_g=m_hand, fill_g=fill_g, wrist_tau=tau_w, wrist_frac=tau_w / cont,
+    return dict(pinch=out, target_n=target, hand_g=m_hand, fill_g=fill_g, wrist_tau=tau_w, wrist_frac=tau_w / cont, wrist_ratio=ratio,
+                wrist_frac_unstaged=tau_w / STS3032["cont_nm"], wrist_noload=STS3032["noload_rpm"] * 6.0 / ratio,
                 payload_g=payload, splay_tip_open_mm=(sum([24.0, 15.0, 12.0]) * s) * math.sin(math.radians(D["splay"])),
                 gap_mm=gap)
 
@@ -483,6 +504,8 @@ def added_g(n):
     hn = hands(n)
     out["2 hands and wrists"] = dict(splay_servos=8 * STS3032["mass_g"], key_pinch_servo_swap=2 * (STS3215["mass_g"] - STS3032["mass_g"]),
                                      sheaths_lines=8 * (2.58 + 2.75) * s, splay_yokes=8 * CAD_CM3["splay_finger_hs1"] * RESIN * s ** 3, touch_sensing=2 * (6 * 1.5 + 5 + 3),
+                                     hand_nodes=2 * HAND_NODE["g"],
+                                     wrist_stage=(2 * (CAD_CM3["wrist_stage"][n] * RESIN + WRIST_STAGE_HW_G) if n in WRIST_STAGE else 0.0),
                                      skin_web=2 * 4 * pleat_g(2 * 10 * s, hn["splay_tip_open_mm"] * 0.3, HUMAN_LAYER_MM["hand"] * v["H"] / 1740))
     out["3 subtalar ankle"] = dict(hinge_linkage=2 * 18.0 * s ** 3 * wk ** 0.5, heel_base_change=2 * 6.0 * s ** 3)
     out["4 neck side bend"] = dict(servo=STS3032["mass_g"] if nk["pick"] == "STS3032" else STS3215["mass_g"], bracket=6.0 * s ** 3 * wk,
@@ -497,6 +520,7 @@ def added_g(n):
     out["7 knee twist"] = dict(discs=2 * disc, elastomer=2 * 6 * (4.0 * s) * (4.0 * s) * (3.0 * s) / 1000 * 1.1, pin_bearing=2 * 8.0 * s,
                                skin_pleat=2 * pleat_g(kt["sleeve"]["perim_mm"], kt["pleat_mm"] * 0.5, kt["sleeve"]["t_mm"]))
     out["8 hip flexion 120"] = dict(relief_resin=-2.0 * s ** 3, relocation_cable=(25.0 * s if n in ("HD-M", "L", "HD") else 0.0),
+                                    deck_tray=(HDS_PACK["deck_tray_g"] if n == "HD-S" else 0.0),
                                     skin_pleat=2 * pleat_g(hp_perim(n), (hp["pleat_120"] - hp["pleat_today"]) * 0.5, sleeve(n, "thigh", 31 * s / 2, 22 * s / 2, 1.0)["t_mm"]))
     out["9 head turn 80"] = dict(cable_loop=2.0, skin_slack=pleat_g(nk["sleeve"]["perim_mm"], 0.3 * (nk["yaw_pleat_mm"]), nk["sleeve"]["t_mm"]) * 0.5)
     for k_, v_ in out.items():
@@ -594,8 +618,11 @@ def block_hands():
     rows = []
     for n in SIZES:
         h = hands(n)
-        rows.append([n, f(h["hand_g"], 0), f(h["fill_g"], 0), f(h["wrist_tau"], 3), f(100 * h["wrist_frac"], 0) + " %", f(h["payload_g"], 0), f(h["splay_tip_open_mm"], 1)])
-    L.append(tbl(["Size", "Hand g (with splay yokes and sensors)", "of which hand layer g", "Wrist torque N.m", "of rated", "Payload left at rated, g (at 0.75 hand length)", "Fingertip opening at 20° splay mm"], rows))
+        rows.append([n, f(h["hand_g"], 0), f(h["fill_g"], 0), f(h["wrist_tau"], 3), f(100 * h["wrist_frac_unstaged"], 0) + " %",
+                     (f"{h['wrist_ratio']:.1f}:1" if h["wrist_ratio"] > 1 else "none"), f(100 * h["wrist_frac"], 0) + " %", f(h["wrist_noload"], 0),
+                     f(h["payload_g"], 0), f(h["splay_tip_open_mm"], 1)])
+    L.append(tbl(["Size", "Hand g (with splay yokes and sensors)", "of which hand layer g", "Wrist torque N.m", "of the STS3032 rating", "Stage (Craig pick 6)",
+                  "of the rating at the stage (x ratio x 0.95)", "Wrist no-load deg/s", "Payload left at rated, g (at 0.75 hand length)", "Fingertip opening at 20° splay mm"], rows))
     return "\n".join(L)
 
 
@@ -661,6 +688,169 @@ def chest_fill(n):
     return dict(chest=chest, new=sum(new.values()), parts=new, today=today, frac=tot / chest)
 
 
+# ================================================================================================= round 2: chest and arms (Craig's picks 1, 2, 7, 10)
+def _box(sv):
+    return sv["dims_mm"][0] * sv["dims_mm"][1] * sv["dims_mm"][2] / 1000
+
+
+AK45_CM3 = math.pi * 26.5 ** 2 * 43.0 / 1000
+
+
+def arm_pack(n):
+    """Pick 1 study: could the 40 hand servos (20 per hand) sit in the upper arms? Upper-arm bar inner section and free length
+    (between the shoulder-yaw XM430 and the elbow pivot zone), STS3032 that fit (cad/arm_articulation.scad part="upper_arm_pack"),
+    and what a full move would do to the arm (hypothetical: it does not fit)."""
+    v = SNAP[n]
+    s, wk, L, FL = v["s"], WALL_K.get(n, 1.0), v["L"], v["FL"]
+    inner = (31 * s - 4 * wk, 22 * s - 4 * wk)
+    free = L - 20 * s - XM430["dims_mm"][1]
+    fit_x = inner[0] >= STS3032["dims_mm"][0] + 1 and inner[1] >= STS3032["dims_mm"][1] + 1
+    n_fit = int(free // (STS3032["dims_mm"][2] + 1.0)) if fit_x else 0
+    fits_3215 = inner[0] >= STS3215["dims_mm"][1] + 1 and inner[1] >= STS3215["dims_mm"][2] + 1
+    layer = HUMAN_LAYER_MM["upper_arm"] * v["H"] / 1740
+    # hypothetical move: 20 STS3032 + spools per arm at mid upper arm
+    add = 20 * STS3032["mass_g"] + 20 * 1.75 * s
+    sp, sr, ua, fa, wa, wb, hd = v["arm"]
+    hl = v["hand_env"][2]
+    segs = [(ua, L / 2), (fa, L + FL / 2), (wa + wb, L + FL), (hd, L + FL + hl / 2)]
+    tau_out = sum(m * r for m, r in segs) * 1e-6 * G
+    I_sw = sum(m * r ** 2 for m, r in segs) * 1e-9
+    d_tau = add * (L / 2) * 1e-6 * G
+    d_I = add * (L / 2) ** 2 * 1e-9
+    return dict(inner=inner, free_mm=free, n_fit=n_fit, need=20, fits_sts3215=fits_3215, layer_mm=layer, add_g=add,
+                tau_out=tau_out, d_tau=d_tau, d_tau_frac=d_tau / tau_out, I_swing=I_sw, d_I_frac=d_I / I_sw)
+
+
+def packing(n, built, hand_parts="full", move_hands=False, pitch="AK45-10"):
+    """Pick 1 re-check (cm3): servo envelopes (hand servos x PACK_HAND, others x PACK_OTHER) + the upper pod contents + the hand
+    nodes + STRUCT_WIRING of the space, against the whole torso, or against the chest above the waist (0.60 of the torso height)
+    once the waist rotation splits the torso. ESTIMATE volume screen; a 3D layout re-check is open (docs/OPEN_FLAGS.md E72)."""
+    d, w, h = torso_dims(n)
+    split = "1 spine rotation" in built
+    space = d * w * h / 1000 * ((1 - D["waist_frac"]) if split else 1.0)
+    c = {}
+    if not move_hands:
+        c["hand servos today (32 STS3032)"] = 32 * _box(STS3032) * PACK_HAND
+    if "2 hands and wrists" in built:
+        if hand_parts == "full" and not move_hands:
+            c["8 splay STS3032"] = 8 * _box(STS3032) * PACK_HAND
+        if hand_parts in ("full", "no splay") and not move_hands:
+            c["2 key-pinch STS3215 swaps"] = 2 * (_box(STS3215) - _box(STS3032)) * PACK_HAND
+        if hand_parts == "full":
+            c["2 hand nodes"] = 2 * HAND_NODE["cm3"]
+    if "6 spine bending" in built:
+        c["spine pitch " + pitch] = (AK45_CM3 if pitch == "AK45-10" else _box(MX64)) * PACK_OTHER
+    if "1 spine rotation" in built:
+        c["waist XM430"] = _box(XM430) * PACK_OTHER
+    if "5 shoulder girdle" in built:
+        c["girdle 2 MX-64AT + 2 XM430"] = 2 * (_box(MX64) + _box(XM430)) * PACK_OTHER
+    c["upper pod contents"] = POD_UPPER_CM3[n]
+    c["structure and wiring"] = STRUCT_WIRING * space
+    tot = sum(c.values())
+    return dict(space=space, split=split, parts=c, total=tot, frac=tot / space)
+
+
+def build(n):
+    """Pick 1: walk Craig's ranking; non-chest items are built; at the first chest item that fails the re-check (fill > 100 %),
+    build only what of it fits (hands: sensors, then the key-pinch swaps) and stop adding chest servos."""
+    built, steps, parts, stopped = [], [], "full", None
+    for k in RANKING:
+        if k not in CHEST_ITEMS:
+            built.append(k)
+            continue
+        if stopped:
+            steps.append((k, None, "waits"))
+            continue
+        trial = packing(n, built + [k])
+        if trial["frac"] <= 1.0:
+            built.append(k)
+            steps.append((k, trial["frac"], "built"))
+            continue
+        if k == "2 hands and wrists":
+            for hp in ("no splay", "sensors"):
+                tr = packing(n, built + [k], hand_parts=hp)
+                if tr["frac"] <= 1.0 or hp == "sensors":
+                    built.append(k)
+                    parts = hp
+                    steps.append((k, trial["frac"], f"partial: {hp} ({100 * tr['frac']:.0f} %)"))
+                    break
+        else:
+            steps.append((k, trial["frac"], "fails, waits"))
+        stopped = k
+    today = packing(n, [k for k in RANKING if k not in CHEST_ITEMS])
+    return dict(built=built, hand_parts=parts, steps=steps, today=today, final=packing(n, built, hand_parts=parts), stopped=stopped)
+
+
+def hand_parts_g(a2, parts):
+    keep = dict(full=list(a2), **{"no splay": ["key_pinch_servo_swap", "touch_sensing", "wrist_stage"], "sensors": ["touch_sensing", "wrist_stage"]})[parts]
+    return sum(v for k, v in a2.items() if k != "total" and k in keep)
+
+
+def totals_built(n):
+    a, _ = added_g(n)
+    b = build(n)
+    g = 0.0
+    for k in b["built"]:
+        g += hand_parts_g(a[k], b["hand_parts"]) if k == "2 hands and wrists" else a[k]["total"]
+    lo, hi = SNAP[n]["complete"]
+    add = g / 1000
+    return dict(added=add, new=(lo + add, hi + add), cap_margin=CAP_KG - (hi + add), ceiling_margin=CEILING_KG - (hi + add))
+
+
+def hds_pack():
+    m = SNAP["HD-S"]["complete"][1] * 1000
+    mom = HDS_PACK["pack_g"] * HDS_PACK["back_mm"] + HDS_PACK["decks_g"] * HDS_PACK["decks_back_mm"]
+    return dict(com_back_mm=mom / m, short_mm=HDS_PACK["need_mm"] - HDS_PACK["back_mm"], **HDS_PACK)
+
+
+def block_chest2():
+    L = ["**Packaging re-check (pick 1), volumes in cm³ (ESTIMATES).** Hand servos at 2 × their body volume, other servos at 1.3 ×, the upper pod contents, the hand nodes, and 20 % of the space for structure and wiring. The space is the whole torso until the waist rotation is built, then the chest above the waist (0.60 of the torso height).\n"]
+    rows = []
+    for n in SIZES:
+        t0 = packing(n, [])
+        hands_full = packing(n, ["2 hands and wrists"])
+        all9 = packing(n, RANKING)
+        all9m = packing(n, RANKING, move_hands=True)
+        mx = packing(n, ["2 hands and wrists", "6 spine bending"], pitch="MX-64AT")
+        ak = packing(n, ["2 hands and wrists", "6 spine bending"])
+        rows.append([n, f(t0["space"], 0), f"{100 * t0['frac']:.0f} %", f"{100 * hands_full['frac']:.0f} %", f"{100 * ak['frac']:.0f} % / {100 * mx['frac']:.0f} %",
+                     f"{100 * all9['frac']:.0f} %", f"{100 * all9m['frac']:.0f} %"])
+    L.append(tbl(["Size", "Torso volume", "Today", "+ hands (full)", "+ spine bend: AK45-10 / MX-64AT 3:1", "All nine (chest above the waist)", "All nine, 40 hand servos moved out"], rows))
+    L.append("\n**Build per size in Craig's ranking order** (hip 120, head 80, neck bend, ankle, knee twist, hands, spine bend, spine rotation, girdle). The five non-chest items are built at every size; the chest items in order until one fails.\n")
+    rows = []
+    for n in SIZES:
+        b = build(n)
+        st = {k: (s_, fr) for k, fr, s_ in b["steps"]}
+        cell = lambda k: (st[k][0] + (f" ({100 * st[k][1]:.0f} %)" if st[k][1] is not None and st[k][0] in ("built", "fails, waits") else ""))  # noqa: E731
+        rows.append([n, f"{100 * b['today']['frac']:.0f} %", cell("2 hands and wrists"), cell("6 spine bending"), cell("1 spine rotation"), cell("5 shoulder girdle"),
+                     f"{100 * b['final']['frac']:.0f} %"])
+    L.append(tbl(["Size", "Today (non-chest items add no chest volume)", "Hands", "Spine bend (AK45-10)", "Spine rotation", "Shoulder girdle", "Built fill"], rows))
+    L.append("\n**Mass as built** (the items above; hands partial where marked) against Craig's 40.82 kg (90 lb) cap and his 68.04 kg (150 lb) ceiling; all nine for reference.\n")
+    rows = []
+    for n in SIZES:
+        tb, ta = totals_built(n), totals(n)
+        rows.append([n, f(tb["added"]), f"{tb['new'][0]:.2f} / {tb['new'][1]:.2f}", f(tb["cap_margin"]), f(tb["ceiling_margin"]), f(ta["added"]), f"{ta['new'][1]:.2f}", f(ta["cap_margin"])])
+    L.append(tbl(["Size", "Added as built kg", "New kg (low / high)", "Margin to 40.82 kg", "Margin to 68.04 kg", "All nine: added kg", "All nine: high kg", "All nine: margin to 40.82 kg"], rows))
+    return "\n".join(L)
+
+
+def block_arms():
+    L = ["**Upper-arm pack (pick 1 study): STS3032 that fit inside the upper-arm bar** (`cad/arm_articulation.scad` part `upper_arm_pack`; bar 31 s × 22 s, wall 2 × wall factor, free length = upper arm − 2 × 10 s pivot zones − the 46.5 mm shoulder-yaw XM430). A full move needs 20 per arm.\n"]
+    rows = []
+    for n in SIZES:
+        a = arm_pack(n)
+        rows.append([n, f"{a['inner'][0]:.1f} × {a['inner'][1]:.1f}", f(a["free_mm"], 1), str(a["n_fit"]), "no" if not a["fits_sts3215"] else "yes", f(a["layer_mm"], 1),
+                     f(a["add_g"], 0), f"+{a['d_tau']:.2f} N·m (+{100 * a['d_tau_frac']:.0f} %)", f"+{100 * a['d_I_frac']:.0f} %"])
+    L.append(tbl(["Size", "Bar inner mm", "Free length mm", "STS3032 that fit", "STS3215 fits", "Human-outline layer mm", "Hypothetical move: g per arm",
+                  "Shoulder arm-out torque", "Arm swing inertia"], rows))
+    h = hds_pack()
+    L.append(f"\n**HD-S pack (pick 10).** Against the rear wall the 6S1P pack moves back {h['back_mm']:.3f} mm and the converter stack on it {h['decks_back_mm']:.3f} mm "
+             f"(1 mm to the rear top bosses; it overhangs the pack front by {h['back_mm'] - h['decks_back_mm']:.2f} mm, deck tray {h['deck_tray_g']:.0f} g). Robot CoM moves back "
+             f"{h['com_back_mm']:.2f} mm at the high HD-S mass. Hip flexion reaches {h['hip_soft_moved']:.0f}° (today 96°); 120° needs the pack {h['need_mm']:.1f} mm back, "
+             f"{h['short_mm']:.1f} mm more than the bay has.")
+    return "\n".join(L)
+
+
 def block_chest():
     L = ["**Chest packaging (servo bodies only, cm³).** Chest = torso depth × width × the 0.60 of the torso height above the waist.\n"]
     rows = []
@@ -674,6 +864,7 @@ def block_chest():
 
 BLOCKS = {
     "ARTICULATION_OVERVIEW.md": lambda: block_overview() + "\n\n" + block_breakdown() + "\n\n" + block_chest(),
+    "CHEST_AND_ARMS.md": lambda: block_chest2() + "\n\n" + block_arms(),
     "SPINE.md": block_spine,
     "HANDS_WRISTS.md": block_hands,
     "LEGS.md": block_legs,
@@ -689,7 +880,11 @@ def results():
         out["sizes"][n] = dict(added_g={k: round(v["total"], 1) for k, v in a.items()}, added_kg=round(t["added"], 3),
                                new_kg=[round(x, 3) for x in t["new"]], cap_margin_kg=round(t["cap_margin"], 3), ceiling_margin_kg=round(t["ceiling_margin"], 3),
                                side_bend_option_kg=round(t["side_opt"], 3), neck_roll_servo=neck(n)["pick"],
-                               chest_servo_fill=round(chest_fill(n)["frac"], 3))
+                               chest_servo_fill=round(chest_fill(n)["frac"], 3),
+                               built=build(n)["built"], hand_parts=build(n)["hand_parts"], built_fill=round(build(n)["final"]["frac"], 3),
+                               built_added_kg=round(totals_built(n)["added"], 3), built_new_kg=[round(x, 3) for x in totals_built(n)["new"]],
+                               built_cap_margin_kg=round(totals_built(n)["cap_margin"], 3), upper_arm_sts3032_fit=arm_pack(n)["n_fit"],
+                               wrist_ratio=hands(n)["wrist_ratio"], wrist_frac=round(hands(n)["wrist_frac"], 3), waist_margin_cont=round(spine_yaw(n)["margin_cont"], 3))
     return out
 
 

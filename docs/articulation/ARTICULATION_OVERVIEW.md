@@ -27,37 +27,37 @@ Added mass per item, g per robot (ESTIMATES; servo masses from `sim/mujoco/servo
 | Item | S | HD-S | M | HD-M | L | HD |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 spine rotation | 565 | 392 | 433 | 502 | 553 | 567 |
-| 2 hands and wrists | 326 | 334 | 343 | 352 | 363 | 363 |
+| 2 hands and wrists | 346 | 354 | 363 | 380 | 390 | 390 |
 | 3 subtalar ankle | 48 | 70 | 73 | 103 | 105 | 123 |
 | 4 neck side bend | 34 | 42 | 39 | 50 | 46 | 55 |
 | 5 shoulder girdle | 604 | 675 | 668 | 762 | 747 | 813 |
 | 6 spine bending | 502 | 439 | 453 | 520 | 534 | 568 |
 | 7 knee twist | 29 | 39 | 37 | 51 | 47 | 58 |
-| 8 hip flexion 120 | 4 | 8 | 7 | 44 | 45 | 50 |
+| 8 hip flexion 120 | 4 | 16 | 7 | 44 | 45 | 50 |
 | 9 head turn 80 | 6 | 8 | 8 | 10 | 10 | 12 |
-| **All nine** | **2117** | **2006** | **2061** | **2395** | **2449** | **2609** |
+| **All nine** | **2137** | **2034** | **2081** | **2422** | **2477** | **2636** |
 
 New totals against Craig's 40.82 kg (90 lb) cap and his 68.04 kg (150 lb) ceiling. Base = `bom/mass_gaps.py` complete low / high at main c41ccce (snapshot).
 
 | Size | Base kg (low / high) | Added kg | New kg (low / high) | Margin to 40.82 kg | Margin to 68.04 kg | Spine side-bend option, +kg |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| S | 12.93 / 15.66 | 2.12 | 15.05 / 17.78 | 23.04 | 50.26 | 0.163 |
-| HD-S | 14.13 / 16.61 | 2.01 | 16.14 / 18.61 | 22.21 | 49.43 | 0.181 |
-| M | 13.96 / 16.81 | 2.06 | 16.02 / 18.87 | 21.95 | 49.17 | 0.175 |
-| HD-M | 15.79 / 18.50 | 2.39 | 18.19 / 20.90 | 19.92 | 47.14 | 0.200 |
-| L | 15.23 / 17.94 | 2.45 | 17.68 / 20.39 | 20.43 | 47.65 | 0.189 |
-| HD | 16.46 / 19.29 | 2.61 | 19.07 / 21.90 | 18.92 | 46.14 | 0.211 |
+| S | 12.93 / 15.66 | 2.14 | 15.07 / 17.80 | 23.02 | 50.24 | 0.163 |
+| HD-S | 14.13 / 16.61 | 2.03 | 16.17 / 18.64 | 22.18 | 49.40 | 0.181 |
+| M | 13.96 / 16.81 | 2.08 | 16.04 / 18.89 | 21.93 | 49.15 | 0.175 |
+| HD-M | 15.79 / 18.50 | 2.42 | 18.22 / 20.93 | 19.89 | 47.11 | 0.200 |
+| L | 15.23 / 17.94 | 2.48 | 17.71 / 20.41 | 20.41 | 47.63 | 0.189 |
+| HD | 16.46 / 19.29 | 2.64 | 19.10 / 21.93 | 18.89 | 46.11 | 0.211 |
 
 Where each item's grams come from (g per robot; component names as in `bom/articulation.py` `added_g()`):
 
 - **1 spine rotation:** servo 82 / 82 / 82 / 82 / 82 / 82; bearing ring 50 / 58 / 66 / 75 / 85 / 85; resin 34 / 38 / 36 / 56 / 52 / 67; harness loop 15 / 16 / 17 / 18 / 20 / 20; fasteners 8 / 9 / 9 / 10 / 10 / 10; skin pleat 336 / 149 / 182 / 221 / 264 / 264; pod split 40 / 40 / 40 / 40 / 40 / 40 (S / HD-S / M / HD-M / L / HD)
-- **2 hands and wrists:** splay servos 160 / 160 / 160 / 160 / 160 / 160; key pinch servo swap 70 / 70 / 70 / 70 / 70 / 70; sheaths lines 43 / 46 / 49 / 52 / 55 / 55; splay yokes 19 / 23 / 28 / 34 / 41 / 41; touch sensing 34 / 34 / 34 / 34 / 34 / 34; skin web 1 / 1 / 1 / 2 / 2 / 2 (S / HD-S / M / HD-M / L / HD)
+- **2 hands and wrists:** splay servos 160 / 160 / 160 / 160 / 160 / 160; key pinch servo swap 70 / 70 / 70 / 70 / 70 / 70; sheaths lines 43 / 46 / 49 / 52 / 55 / 55; splay yokes 19 / 23 / 28 / 34 / 41 / 41; touch sensing 34 / 34 / 34 / 34 / 34 / 34; hand nodes 20 / 20 / 20 / 20 / 20 / 20; wrist stage 0 / 0 / 0 / 7 / 7 / 7; skin web 1 / 1 / 1 / 2 / 2 / 2 (S / HD-S / M / HD-M / L / HD)
 - **3 subtalar ankle:** hinge linkage 36 / 55 / 55 / 81 / 79 / 97; heel base change 12 / 15 / 18 / 22 / 26 / 26 (S / HD-S / M / HD-M / L / HD)
 - **4 neck side bend:** servo 20 / 20 / 20 / 20 / 20 / 20; bracket 6 / 11 / 9 / 17 / 13 / 20; cable 3 / 3 / 3 / 3 / 3 / 3; skin pleat 5 / 8 / 7 / 10 / 10 / 12 (S / HD-S / M / HD-M / L / HD)
 - **5 shoulder girdle:** servos 434 / 434 / 434 / 434 / 434 / 434; clavicle links 60 / 112 / 91 / 165 / 132 / 198; bearings stage 36 / 42 / 48 / 54 / 61 / 61; spring 20 / 23 / 26 / 30 / 34 / 34; cable ext 20 / 22 / 23 / 24 / 26 / 26; skin pleat 34 / 43 / 46 / 54 / 61 / 61 (S / HD-S / M / HD-M / L / HD)
 - **6 spine bending:** ak45 262 / 262 / 262 / 262 / 262 / 262; yoke resin 35 / 58 / 48 / 87 / 69 / 104; spring assist 25 / 31 / 38 / 46 / 55 / 55; feed can 12 / 13 / 14 / 15 / 16 / 16; skin pleat 168 / 75 / 91 / 110 / 132 / 132 (S / HD-S / M / HD-M / L / HD)
 - **7 knee twist:** discs 8 / 15 / 12 / 22 / 18 / 27; elastomer 1 / 1 / 1 / 1 / 1 / 1; pin bearing 16 / 17 / 18 / 20 / 21 / 21; skin pleat 4 / 6 / 5 / 8 / 7 / 9 (S / HD-S / M / HD-M / L / HD)
-- **8 hip flexion 120:** relief resin -2 / -2 / -3 / -4 / -4 / -4; relocation cable 0 / 0 / 0 / 31 / 32 / 32; skin pleat 6 / 10 / 10 / 17 / 16 / 22 (S / HD-S / M / HD-M / L / HD)
+- **8 hip flexion 120:** relief resin -2 / -2 / -3 / -4 / -4 / -4; relocation cable 0 / 0 / 0 / 31 / 32 / 32; deck tray 0 / 8 / 0 / 0 / 0 / 0; skin pleat 6 / 10 / 10 / 17 / 16 / 22 (S / HD-S / M / HD-M / L / HD)
 - **9 head turn 80:** cable loop 2 / 2 / 2 / 2 / 2 / 2; skin slack 4 / 6 / 6 / 8 / 8 / 10 (S / HD-S / M / HD-M / L / HD)
 
 **Chest packaging (servo bodies only, cm³).** Chest = torso depth × width × the 0.60 of the torso height above the waist.
