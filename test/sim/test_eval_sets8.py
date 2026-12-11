@@ -41,3 +41,16 @@ def test_floor_sets_disjoint_and_match_floor_test():
     fam = {(k, lv) for k, levels in F8.FAMILIES.items() for _, lv in levels}
     assert ev <= fam
     assert not tune & fam
+
+
+def test_slope_episodes_reproducible_and_in_range():
+    import floor_generalization8 as F8
+    for r in E.SLOPE_RANGES:
+        a, b = E.slope_episodes(r), E.slope_episodes(r)
+        assert a == b and len(a) == len(E.selection_sets())
+        for name, pv, fl in a:
+            (k, (p, t)), (k2, mu) = fl
+            assert k == "grav2" and abs(p) <= r and abs(t) <= r and k2 == "mu_abs" and E.SLOPE_MU[0] <= mu <= E.SLOPE_MU[1]
+    for fam, sgn in (("slope_up", 1), ("slope_down", -1)):
+        assert all(abs(x - y) < 1e-9 for x, y in zip(E.gravity_slope(sgn * 1.0, 0.0), F8.gravity_for(fam, 1.0)))
+    assert all(abs(x - y) < 1e-9 for x, y in zip(E.gravity_slope(0.0, 1.0), F8.gravity_for("tilt", 1.0)))

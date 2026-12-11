@@ -24,6 +24,7 @@ trunk tilt under END_TILT_DEG at the end. The old 1.5 s window let a slow post-t
 All results built on these sets are MuJoCo sim ESTIMATES."""
 import hashlib
 import json
+import math
 import random
 
 ROBUST = [("seed0", dict(seed=0)), ("seed1", dict(seed=1)), ("seed2", dict(seed=2)), ("seed3", dict(seed=3)), ("seed4", dict(seed=4)),
@@ -50,6 +51,13 @@ FLOOR_TUNE = [("up0.25", ("slope_up", 0.25)), ("up0.75", ("slope_up", 0.75)), ("
 FLOOR_EVAL = [("mu0.5", ("friction", 0.5)), ("mu0.4", ("friction", 0.4)), ("mu0.3", ("friction", 0.3)),
               ("up0.5", ("slope_up", 0.5)), ("up1", ("slope_up", 1.0)), ("down0.5", ("slope_down", 0.5)),
               ("down1", ("slope_down", 1.0)), ("tilt0.5", ("tilt", 0.5)), ("tilt1", ("tilt", 1.0))]
+# Randomized-slope training (Craig 2:07 PM PT): every tuning episode of variant B is one ROBUST + TUNE run on a floor
+# whose pitch (up / down) and lateral tilt are drawn uniformly from +-range deg (fixed seed per range), friction
+# optionally uniform in SLOPE_MU. The +-2 deg range spans the 0.5 / 1 deg FLOOR_EVAL angles: those evaluation episodes
+# are unseen, but their angles are in-distribution. FLOOR_EVAL, HOLD and FRESH stay fixed and are never tuned on.
+SLOPE_SEED = 20261212
+SLOPE_RANGES = (2.0, 3.0, 4.0)
+SLOPE_MU = (0.45, 1.0)
 TURN_HOLD_S = 3.0
 END_TILT_DEG = 10.0
 CLEAR_MM = 20.0
@@ -73,7 +81,8 @@ def key(pv):
 def digest():
     """sha256 of all four sets, recorded in the results so a later change to a set is visible."""
     s = json.dumps(dict(ROBUST=ROBUST, TUNE=TUNE, HOLD=HOLD, FRESH=FRESH, TURN_HOLD_S=TURN_HOLD_S, END_TILT_DEG=END_TILT_DEG,
-                        FLOOR_TUNE=FLOOR_TUNE, FLOOR_EVAL=FLOOR_EVAL), sort_keys=True)
+                        FLOOR_TUNE=FLOOR_TUNE, FLOOR_EVAL=FLOOR_EVAL, SLOPE_SEED=SLOPE_SEED, SLOPE_RANGES=SLOPE_RANGES,
+                        SLOPE_MU=SLOPE_MU), sort_keys=True)
     return hashlib.sha256(s.encode()).hexdigest()
 
 
@@ -85,6 +94,27 @@ def selection_sets():
 def validation_sets():
     """Evaluated once, after the pick is frozen."""
     return dict(HOLD=HOLD, FRESH=FRESH)
+
+
+def slope_episodes(rng_deg, with_mu=True, seed=SLOPE_SEED):
+    """One randomized floor per ROBUST + TUNE run: (name, pv, floor) with floor = ("grav2", (pitch_deg, tilt_deg)) or,
+    with_mu, a list [("grav2", ...), ("mu_abs", mu)]. pitch > 0 = uphill, tilt > 0 = left side up (as FLOOR_EVAL tilt)."""
+    rng = random.Random(seed + int(round(10 * rng_deg)))
+    out = []
+    for n, pv in selection_sets():
+        pi, ti = round(rng.uniform(-rng_deg, rng_deg), 3), round(rng.uniform(-rng_deg, rng_deg), 3)
+        mu = round(rng.uniform(*SLOPE_MU), 3)
+        fl = [("grav2", (pi, ti))] + ([("mu_abs", mu)] if with_mu else [])
+        out.append((f"{n}@p{pi:+.2f}t{ti:+.2f}" + (f"mu{mu:.2f}" if with_mu else ""), pv, fl))
+    return out
+
+
+def gravity_slope(pitch_deg, tilt_deg, g=9.80665):
+    """Gravity in the floor frame for a combined pitch / tilt floor (walking is +x, y left), matching
+    floor_generalization8.gravity_for for the single-axis cases."""
+    a, b = math.radians(pitch_deg), math.radians(tilt_deg)
+    v = [-math.sin(a) * math.cos(b), -math.sin(b), -math.cos(a) * math.cos(b)]
+    return [g * x for x in v]
 
 
 def floor_sets():
