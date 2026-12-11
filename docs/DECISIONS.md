@@ -2410,3 +2410,14 @@ Jade's calls for Craig's review:
 - The walks of record are unchanged. The proposed next step is a search with the unseen floors inside the loop.
 
 Open items are in OPEN_FLAGS B22. No approved spec changed with this entry.
+
+## 2026-12-11, 1:19 PM PT — Parallel RSU ankle: Craig confirmed all four design calls (Craig; logged by Jade)
+
+Craig confirmed 2026-12-11 1:19 PM PT: yes to all four ankle design calls of `docs/mechanical/PARALLEL_ANKLE_RSU.md` section 9:
+
+1. **The RSU parallel linkage is the target 3-DOF ankle layout.** The serial STS3250 ankle stays the design of record until a fitting motor exists.
+2. **Do not lengthen the knee-to-ankle distance.** The approved link lengths stay.
+3. **±25° roll is a parallel-ankle-only target.** The serial ankle keeps its −35°/+15° roll stops.
+4. **"3-DOF" means plantarflexion, dorsiflexion and inversion-eversion on two axes (pitch and roll), with no ankle twist.**
+
+Status: target layout chosen, no production motor yet, open until 2030-class parts arrive. The motor-fit blockers stay open (E82 shank fit, E83 J6248P voltage window on 6S, E84 no catalogue actuator meets the 1.2–1.4 m/s ankle and fits). Recorded in `docs/MASTER_SPEC.md` section 3 and `docs/OPEN_FLAGS.md` E79. The actuator pick stays for the fabricator.

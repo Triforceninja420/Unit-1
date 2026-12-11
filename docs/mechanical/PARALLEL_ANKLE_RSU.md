@@ -243,6 +243,8 @@ That is the same gap the walk passes found at the hip and knee (`docs/MASTER_SPE
 
 ## 9. Per-size recommendation (Jade's call for Craig's review)
 
+**Confirmed: Craig confirmed 2026-12-11, 1:19 PM PT, yes to all four design choices below** (`docs/DECISIONS.md`; `docs/MASTER_SPEC.md` section 3). Status: target layout chosen, no production motor yet, open until 2030-class parts arrive.
+
 | Size | Recommendation | Why |
 | :--- | :--- | :--- |
 | S | **Keep the drawn serial STS3250 ankle as the design of record. Adopt the RSU chain as the 3-DOF ankle's target architecture, actuator TBD (section 8).** Do not adopt the J6248P or the J10010 | J6248P band short by 38.0 mm, 81.9 mm too wide side by side, +2.29 kg, leg inertia +81 % |
