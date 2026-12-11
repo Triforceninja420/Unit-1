@@ -17,28 +17,29 @@
 
 - **Target (Craig, 2026-12-11):** normal walk **1.2–1.4 m/s** at human pace, skin-on, full silicone body.
 - **Previous target (2026-12-10 5:00 PM PT, E43):** human gait scaled to Unit-1's leg length, normal walk S 0.61–0.71, HD-S 0.63–0.74, M 0.65–0.76, HD-M 0.67–0.79, L and HD 0.70–0.81 m/s. The run (1.78–2.03 m/s) and sprint (3.54–4.04 m/s) targets of E43 were not part of the 12:22 PM PT specs and are left as they are.
-- **Older passes measured against the old bar.** Walk passes 3–6 (`docs/sim/WALK_MODE_PASS3.md` … `docs/sim/WALK_MODE_PASS6.md`) report percentages "of the normal-walk low end" against the old 0.61–0.81 m/s target. Those docs are kept as the historical record. Against the new 1.2 m/s low end, every pass-6 speed is a smaller share (table below).
+- **Older passes measured against the old bar.** Walk passes 3–7 (`docs/sim/WALK_MODE_PASS3.md` … `docs/sim/WALK_MODE_PASS7.md`) report percentages "of the normal-walk low end" against the old 0.61–0.81 m/s target. Those docs are kept as the historical record. Against the new 1.2 m/s low end, every pass-6 speed is a smaller share (table below).
 - **Milestone 1, the slow-walk bars, is unchanged:** S 0.483, HD-S 0.501, M 0.517, HD-M 0.534, L 0.55, HD 0.55 m/s. They come from the Basic tier's 0.95 √(H / 1740) m/s, 70 % of the comfortable human speed (`sim/mujoco/baselines.py`, `docs/sim/WALK_MODE_PASS3.md` section 4), not from the old normal-walk target, so they are kept as milestone 1.
 - **Open item (flag E78):** the sim still carries the old targets. `test/sim/test_walk_speed_requirements.py` pins the E43 values and asserts the normal-walk high end is below 1.2 m/s, and the walk sim's target functions compute the scaled values. Updating the sim and its pinned test to 1.2–1.4 m/s is for the walk sim job.
 
-### 2.1 Walk results per size (latest committed pass: walk pass 6, commit 21d7351)
+### 2.1 Walk results per size (latest committed pass: walk pass 7, `docs/sim/WALK_MODE_PASS7.md`, commit 45e45ca)
 
-All sim ESTIMATES on the rated-torque servo model with the torque-aware layer on, full silicone body (`docs/sim/WALK_MODE_PASS6.md`, `sim/mujoco/results/walk_mode_pass6_results.json`). Speed is the steady CoM speed, the minimum over the held runs.
+All sim ESTIMATES on the rated-torque servo model with the torque-aware layer on, full silicone body (`docs/sim/WALK_MODE_PASS7.md`, `sim/mujoco/results/walk_mode_pass7_results.json`). Speed is the steady CoM speed, the minimum over the seed-0 and 8 robustness runs. Adopting the pass-7 picks as the walks of record is logged as Jade's call for Craig's review.
 
-| Size | Name | Walk of record m/s | Robust (of 8) | Held-out (of 6) | Limiter active % | Share of the 1.2 m/s low end (ESTIMATE) |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| S | small | 0.381 (step period × 0.77) | 8/8 | 6/6 | 60.7 | 32 % |
-| HD-S | HD small | 0.384 | 8/8 | 6/6 | 73.0 | 32 % |
-| M | medium | 0.317 | 8/8 | 6/6 | 72.7 | 26 % |
-| HD-M | medium HD | 0.251 (step period × 1.3) | 8/8 | 5/6 | 72.8 | 21 % |
-| L | large | 0.228 | 8/8 | 4/6 | 71.5 | 19 % |
-| HD | HD | 0.188 | 8/8 | 5/6 | 65.3 | 16 % |
+| Size | Name | Pass 7 m/s | Pass 6 m/s | Robust (of 8) | Held-out (of 6) | Limiter active % | Tracking % | Share of the 1.2 m/s low end (ESTIMATE) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S | small | 0.393 | 0.381 | 8/8 | 6/6 | 59.6 | 111.3 | 33 % |
+| HD-S | HD small | 0.401 | 0.386 | 8/8 | 6/6 | 71.3 | 108.2 | 33 % |
+| M | medium | 0.339 | 0.317 | 8/8 | 6/6 | 70.2 | 88.1 | 28 % |
+| HD-M | medium HD | 0.257 | 0.251 | 8/8 | 6/6 | 71.6 | 76.2 | 21 % |
+| L | large | 0.235 | 0.228 | 8/8 | 6/6 | 73.9 | 64.5 | 20 % |
+| HD | HD | 0.193 | 0.188 | 8/8 | 6/6 | 70.3 | 54.8 | 16 % |
 
-- **What the data shows:** M holds 8/8 robust and 6/6 held-out. HD-M holds 8/8 robust but 5/6 held-out, so it is not a 100 % held-out pass. L holds 4/6 and HD 5/6 held-out.
-- **Turns:** the pass 5 HD turn held 7/8 robust and 2/6 held-out (`docs/sim/WALK_MODE_PASS5.md`). The "HD 4/6 held-out" figure is the **HD turn** in walk pass 7's progress (8/8 robust, 4/6 held-out), not the HD walk.
-- **Limit:** passes 5 and 6 found the large sizes limited mostly by step-to-step tracking (the walker follows only about 55–70 % of its planned speed at HD-M, L and HD in the pass-6 baseline), not by a lack of torque on its own. The torque-aware layer clips on 61–73 % of control steps at every size, so the walks run at the servo envelope.
+(The pass-6 doc lists HD-S at 0.384; pass 7 reran the pass-6 walks through its own final check, which reads 0.386.)
 
-**Walk pass 7: in progress.** Pass 7 (a per-size stride-timing re-search with the robust test in the loop) has not committed its final results yet; only its helper script is on main (719f961). This table will be replaced with pass 7's per-size numbers once docs/sim/WALK_MODE_PASS7.md is on main. No claim that pass 7 confirms hardware as the bottleneck is recorded here until that doc says so.
+- **What the data shows:** in pass 7 all six sizes hold 8/8 robust and 6/6 held-out, so M and HD-M (and every other size) do hold 100 % of both. **Caveat from the pass-7 doc:** each size's final pick was chosen on the 6 held-out runs, so held-out is no longer an independent check for these picks. In pass 6 (21d7351) the held-out counts were S 6/6, HD-S 6/6, M 6/6, HD-M 5/6, L 4/6, HD 5/6, all 8/8 robust.
+- **No size reaches its milestone-1 slow-walk bar** (best 80 %, HD-S); gains over pass 6 are +0.005 to +0.022 m/s.
+- **Turns:** the pass 5 HD turn held 7/8 robust and 2/6 held-out (`docs/sim/WALK_MODE_PASS5.md`). The "HD 4/6 held-out" figure is the **HD turn** with the pass-7 HD timing (8/8 robust, 4/6 held-out; `docs/sim/WALK_MODE_PASS7.md` section 4), not the HD walk, which holds 6/6.
+- **Bottleneck:** pass 7 does **not** say hardware is the bottleneck. It says timing is not what limits speed, the torque-aware layer still clips on 60–74 % of control steps at every size, and the big sizes realise only 55 % (HD), 64 % (L) and 76 % (HD-M) of their planned speed (tracking). Passes 5 and 6 likewise found the large sizes limited mostly by step-to-step tracking. Whether the remaining gap is the controller or the motors is not settled by the committed docs (E81).
 
 ## 3. Ankles: 3-DOF
 
