@@ -115,6 +115,173 @@ Where a smaller or lighter actuator would pay off most, with the envelope it wou
 
 Lighter actuators help most at the hands and the upper arm. Finger and splay servo mass sits in the chest or the upper arm, so it barely changes the arm torques: the one upper-arm fan servo adds only 1–1.5 % of shoulder arm-out torque. Mass is not the limit anywhere; the margin to 40.82 kg is 20–25 kg as built.
 
+### 7.1 Full articulation at every size: what is missing, the shrink needed and an estimated timeline (Craig, 11 Dec 2026: "We should also plan in how long it will take to make all sizes fully articulated not just the larger sizes")
+
+Everything in this subsection is an ESTIMATE on paper from the volume screen of section 2 (nothing built or measured), and the timeline is an estimate of a trend, not a forecast. Script: `bom/full_articulation_timeline.py` (`--write` refreshes the generated block, `--check` is the CI test `test/mechanical/test_full_articulation_timeline.py`).
+
+**Headline (estimate).** No announced part shrinks the chest packing enough: the smallest published servo is only 11 % smaller than today's STS3032 (at half the torque), and the larger actuators have not gotten denser since 2016. Today only the large sizes have the full 40 hand servos. Redesign alone (a bench-proved hand pack, a tighter structure share) brings the 40-servo hand plus spine bend to S, M and HD-M in 2027, and the pod contents moving out of the chest would also bring spine rotation to HD-M, L and HD. The shoulder girdle, the last item, needs every chest actuator about 1.3 × (L, HD) to 2.4 × (HD-S) denser than today's even with all three levers pulled (3.2 × to 7.5 × with today's packing). So full articulation of all six sizes is **not reached by 2032 on the slow trend, and on the mid trend only L and HD get there (2032, with the pod contents out)**. On the fast trend (the most the sourced data allows, and optimistic for the larger actuators) and with the pod contents out, L and HD reach it in 2029, HD-M in 2030, S in 2031, M in 2032 and HD-S about 2034; without the pod pick only L and HD reach it, in 2032.
+
+**What "fully articulated" needs, in three stages** (build order is Craig's ranking, `ARTICULATION_OVERVIEW.md`):
+
+- **S1, hands and spine bend:** the full 40 hand servos (no coupled DIP, no one-servo splay) with the two STS3215 key-pinch swaps, plus the AK45-10 spine bend. Built today at L and HD only. S and M have the spine bend but the coupled hands (26 servos), HD-M has the 40 hand servos but not the spine bend (102 %), and HD-S has coupled hands without the swaps and no spine bend.
+- **S2, plus spine rotation:** the waist XM430 on the hollow ring. Splits the torso, so the space becomes the chest above the waist (0.60 of the height).
+- **S3, plus the shoulder girdle (fully articulated):** two MX-64AT and two XM430. The packed volume of the four girdle actuators alone is 379 cm³ against a whole chest of 579 (HD-S) to 1024 cm³ (L, HD).
+
+**Parts that could close the gap, sourced** (fetched 2026-12-11; box volumes are W × H × D or Ø × H as published, torques as published):
+
+| Part | Status and date | Size and torque | Against today's part | Source |
+| :--- | :--- | :--- | :--- | :--- |
+| ROBOTIS XM335-T323-T finger servo | released Feb 2026 | 19 × 35 × 22 mm = 14.6 cm³, 1.03 N·m stall at 11.1 V, 27 g (docs.robotis.com; the ROBOTIS America blog says about 82 g, to be confirmed) | 1.8 × the STS3032's volume (8.0 cm³, 0.44 N·m at 6 V), 2.3 × the stall torque; **no volume saving**, needs the 12 V rail | https://docs.robotis.com/docs/dxl/model_reference/x_series/xm_series/xm335-t323/ , https://robotis.us/blogs/robotis-ir-pr-blog/new-products-hx5-d20-xm335-t323-t |
+| Feetech SCS0009 | listed, current | 23.2 × 12.1 × 25.25 mm = 7.1 cm³, 2.3 kg·cm (0.23 N·m) stall at 6 V, 13.2 g | 11 % less volume, half the torque; **not enough** | https://www.feetech.cn/en/6v-23kg-serial-bus-steering-gear_65522 |
+| ROBOTIS XL330-M288-T | released 2021 | 20 × 34 × 26 mm = 17.7 cm³, 0.52 N·m at 5 V, 18 g | larger than the STS3032 | https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/ |
+| ROBOTIS Dynamixel-Q QC050 | preview, expected Q1 2027 | Ø46 × 52 mm = 86.4 cm³, 2.5 N·m continuous, 8 N·m max, 250 g, 48 V | 9 % less volume than the AK45-10 (94.9 cm³, 2.5 / 7 N·m, Ø53 × 43); 48 V does not fit the 6S pack, which tops out at 25.2 V (6 × 4.2 V) | https://robotis.us/collections/dynamixel-q , https://www.robotis.com/en/product/dynamixel-q.php |
+| ROBOTIS Dynamixel-Q QC060 | preview, expected Q1 2027 | Ø58 × 60 mm = 158.5 cm³, 10.6 N·m continuous, 30 N·m max, 455 g, 48 V | far larger than any chest actuator here; a hip or knee class part | same pages |
+| RobStride RS00 | shipping | 57 × 57 × 51 mm = 165.7 cm³, 5 N·m rated, 14 N·m peak, 310 g, 24 to 60 V | 1.7 × the AK45-10's volume for 2 × the rated torque; no chest saving | https://sourcebotics.com/components/actuators-joint-modules/robstride-rs00/ , https://openelab.io/products/robstride00-qdd-14n-m-integrated-joint-motor-module |
+| ROBOTIS "larger and smaller actuators" | CEO Kim Byung-soo, 4 Nov 2026: "Starting in January of next year, we plan to launch AI Sapiens, the actuators used in it, as well as larger and smaller actuators" | no model names or sizes published | **watch item**: the one announcement that could change this table; nothing to size against until specs are published | https://en.edaily.co.kr/news/eda202611055071/ |
+
+So the named parts give no chest relief today. The only upside in the trend data is the finger-servo class: its torque per cm³ rose from 0.017 (XL-320, 2014) to 0.070 N·m per cm³ (XM335, 2026), about 12.7 % a year, but the XM335 spent that gain on torque (and a higher voltage), not on size.
+
+<!-- full_articulation_timeline.py BEGIN CHEST_AND_ARMS.md (generated by bom/full_articulation_timeline.py; do not edit by hand) -->
+
+**Sourced density datapoints** (stall torque per cm³ of the published W × H × D box; stall is quoted at each part's own voltage, so voltage choice inflates some of the gain; ESTIMATES of a trend, not a forecast).
+
+| Part | Year | Box cm³ | Stall N·m | N·m per cm³ | Source |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| Dynamixel AX-12 (user manual dated 2006-06-14) | 2006 | 64.0 | 1.50 at 12 V | 0.0234 | https://emanual.robotis.com/docs/en/dxl/ax/ax-12a/ ; manual https://www.hizook.com/robotis-dynamixel-servos-overview-applications-tear-down-and-open-source-software/AX-12_Robotis_Dynamixel_Servo_UserGuide.pdf |
+| Dynamixel XL-320 (beta announced 2014-02-12) | 2014 | 23.3 | 0.39 at 7.4 V | 0.0167 | https://emanual.robotis.com/docs/en/dxl/x/xl320/ ; https://famouscircuits.blogspot.com/2014/02/trossen-robotics-blog.html |
+| Dynamixel XL330-M288 (release notice 2021-01-04) | 2021 | 17.7 | 0.52 at 5 V | 0.0294 | https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/ ; https://en.robotis.com/model/board.php?bo_table=store_notice_en&wr_id=18 |
+| Feetech STS3032 (spec PDF dated 2020-06-11; the part in the repo) | 2020 | 8.0 | 0.44 at 6 V | 0.0552 | sim/mujoco/servos.py (https://www.feetech.cn/Data/feetechrc/upload/file/20200611/6372749220559698399729459.pdf) |
+| Feetech SCS0009 (listed Dec 2026) | 2026 | 7.1 | 0.23 at 6 V | 0.0318 | https://www.feetech.cn/en/6v-23kg-serial-bus-steering-gear_65522 |
+| Dynamixel XM335-T323-T finger servo (released Feb 2026) | 2026 | 14.6 | 1.03 at 11.1 V | 0.0704 | https://docs.robotis.com/docs/dxl/model_reference/x_series/xm_series/xm335-t323/ ; https://robotis.us/blogs/robotis-ir-pr-blog/new-products-hx5-d20-xm335-t323-t |
+
+| Larger actuator | Year | Volume cm³ | Peak or max N·m | N·m per cm³ | Source |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| Dynamixel XM430-W350 (released May 2016), 12 V stall | 2016 | 45.1 | 4.1 | 0.091 | https://docs.robotis.com/docs/dxl/model_reference/x_series/xm_series/xm430-w350/ ; https://www.hizook.com/new-dynamixel-servos-xm430-series-updated-mechanical-design-and-constant-torque-mode/ |
+| CubeMars AK45-10 (in the design), peak, cylinder 53 x 43 | 2026 | 94.9 | 7 | 0.074 | https://www.cubemars.com/product/AK45-10-robotic-actuatuor.html |
+| RobStride RS00, peak, box 57 x 57 x 51 (310 g) | 2026 | 165.7 | 14 | 0.084 | https://sourcebotics.com/components/actuators-joint-modules/robstride-rs00/ ; https://raw.githubusercontent.com/RobStride/Product_Information/main/Product%20Literature/CAN2.0/RS00/RS00User%20Manual260713.pdf |
+| ROBOTIS Dynamixel-Q QC050 (preview, expected Q1 2027), max, cylinder 46 x 52 | 2027 | 86.4 | 8 | 0.093 | https://robotis.us/collections/dynamixel-q ; https://www.robotis.com/en/product/dynamixel-q.php |
+
+Torque-density growth per year from the small-servo rows: **slow 4.2 %** (STS3032 2020 to XM335 2026); **mid 5.7 %** (AX-12 2006 to XM335 2026); **fast 12.7 %** (XL-320 2014 to XM335 2026). The larger class is flat: the XM430 (2016) is 0.091 N·m per cm³ and the previewed QC050 (2027) 0.093; the RS00 doubles the AK45-10's torque at 1.7 × the box volume (0.084 against 0.074 N·m per cm³).
+
+**What full articulation means here, and the fill it gives with today's parts** (volume screen of section 2, ESTIMATES): 40 hand servos (no coupled DIP, no one-servo splay) with the two STS3215 key-pinch swaps, spine bend (AK45-10), spine rotation (waist XM430) and the shoulder girdle (2 MX-64AT + 2 XM430), all in the chest above the waist, with the upper pod contents and 20 % structure and wiring.
+
+| Size | Built today | S1: 40 hand servos and spine bend | S2: + spine rotation | S3: + shoulder girdle (fully articulated) |
+| :--- | ---: | ---: | ---: | ---: |
+| S | 85 % | 105 % | 170 % | 219 % |
+| HD-S | 89 % | 142 % | 233 % | 298 % |
+| M | 98 % | 120 % | 194 % | 248 % |
+| HD-M | 94 % | 102 % | 164 % | 208 % |
+| L | 89 % | 89 % | 140 % | 177 % |
+| HD | 89 % | 89 % | 140 % | 177 % |
+
+**Shrink needed.** The uniform volume factor on every actuator in the chest (same torque, pod contents and the 20 % structure share unchanged) that brings the fill to 100 %, and the same as a linear factor (cube root). Lower is harder.
+
+| Size | S1 | S2 | S3 | STS3032 body at S3 (cm³) |
+| :--- | ---: | ---: | ---: | ---: |
+| S | 0.92 (linear 0.97) | 0.43 (linear 0.76) | 0.31 (linear 0.67) | 8.0 to 2.5 cm³ |
+| HD-S | 0.55 (linear 0.82) | 0.19 (linear 0.57) | 0.13 (linear 0.51) | 8.0 to 1.1 cm³ |
+| M | 0.74 (linear 0.90) | 0.30 (linear 0.67) | 0.21 (linear 0.60) | 8.0 to 1.7 cm³ |
+| HD-M | 0.96 (linear 0.99) | 0.42 (linear 0.75) | 0.30 (linear 0.67) | 8.0 to 2.4 cm³ |
+| L | fits | 0.56 (linear 0.83) | 0.40 (linear 0.74) | 8.0 to 3.2 cm³ |
+| HD | fits | 0.56 (linear 0.83) | 0.40 (linear 0.74) | 8.0 to 3.2 cm³ |
+
+**Redesign levers, S3 (fully articulated) fill and the shrink left.** Each row adds to the one above. Rows 2 and 3 are Jade's calls to be checked at the bench and in the 3D layout (B71, E72); row 4 changes the approved pod split and is pick 2 for Craig (a study first).
+
+| Size | today's parts, today's packing | + hand pack 1.5 x (bench B71; Jade's call) | + structure and wiring 15 % (after the 3D layout, E72) | + pod contents out of the chest (pick 2) |
+| :--- | ---: | ---: | ---: | ---: |
+| S | 219 % / 0.31 | 194 % / 0.36 | 189 % / 0.39 | 165 % / 0.56 |
+| HD-S | 298 % / 0.13 | 265 % / 0.16 | 260 % / 0.18 | 214 % / 0.42 |
+| M | 248 % / 0.21 | 221 % / 0.25 | 216 % / 0.28 | 178 % / 0.51 |
+| HD-M | 208 % / 0.30 | 186 % / 0.35 | 181 % / 0.39 | 150 % / 0.62 |
+| L | 177 % / 0.40 | 159 % / 0.47 | 154 % / 0.52 | 128 % / 0.75 |
+| HD | 177 % / 0.40 | 159 % / 0.47 | 154 % / 0.52 | 128 % / 0.75 |
+
+**S1 and S2 with the redesign levers (fill; S1 = 40 hand servos and spine bend, S2 = + spine rotation).** Columns as in the lever table above.
+
+| Size | S1 fill: levers 1 / 2 / 3 / 4 | S2 fill: levers 1 / 2 / 3 / 4 |
+| :--- | ---: | ---: |
+| S | 105 % / 90 % / 85 % / 71 % | 170 % / 145 % / 140 % / 115 % |
+| HD-S | 142 % / 122 % / 117 % / 89 % | 233 % / 200 % / 195 % / 149 % |
+| M | 120 % / 103 % / 98 % / 76 % | 194 % / 167 % / 162 % / 125 % |
+| HD-M | 102 % / 89 % / 84 % / 65 % | 164 % / 142 % / 137 % / 106 % |
+| L | 89 % / 78 % / 73 % / 57 % | 140 % / 122 % / 117 % / 91 % |
+| HD | 89 % / 78 % / 73 % / 57 % | 140 % / 122 % / 117 % / 91 % |
+
+**Estimated year each size is fully articulated (S3), 2026 to 2032 (ESTIMATE).** Year = 2026 + the years the actuators need to gain the density 1 / k at the slow / mid / fast growth rates above. The larger actuators have not followed these rates (flat since 2016), so read the fast column as optimistic.
+
+| Size | Today's parts and packing (slow / mid / fast) | Levers 2 and 3 (slow / mid / fast) | Levers 2, 3 and 4, pod out (slow / mid / fast) | Fast-case model year, levers 2 to 4 |
+| :--- | ---: | ---: | ---: | ---: |
+| S | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2031 | 2031 |
+| HD-S | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 | 2034 |
+| M | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2032 | 2032 |
+| HD-M | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2030 | 2030 |
+| L | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2032 | after 2032 / 2032 / 2029 | 2029 |
+| HD | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2032 | after 2032 / 2032 / 2029 | 2029 |
+
+**Intermediate stages (S1 and S2), slow / mid / fast**, today's packing and then with levers 2 and 3.
+
+| Size | S1 today's packing (slow / mid / fast) | S1 levers 2, 3 | S2 today's packing | S2 levers 2, 3 |
+| :--- | ---: | ---: | ---: | ---: |
+| S | 2028 / 2028 / 2027 | 2027 / 2027 / 2027 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2031 |
+| HD-S | after 2032 / after 2032 / 2032 | after 2032 / 2031 / 2029 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 |
+| M | after 2032 / 2032 / 2029 | 2027 / 2027 / 2027 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 |
+| HD-M | 2027 / 2027 / 2027 | 2027 / 2027 / 2027 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2031 |
+| L | now / now / now | 2027 / 2027 / 2027 | after 2032 / after 2032 / 2031 | after 2032 / 2031 / 2029 |
+| HD | now / now / now | 2027 / 2027 / 2027 | after 2032 / after 2032 / 2031 | after 2032 / 2031 / 2029 |
+
+**Year by year, furthest stage reached, case A: levers 2 and 3 only (no pick needed), fast growth** (ESTIMATE; S0 = as built today; the levers count from 2027, after the bench and layout checks).
+
+| Year | S | HD-S | M | HD-M | L | HD |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026 | S0 | S0 | S0 | S0 | S1 | S1 |
+| 2027 | S1 | S0 | S1 | S1 | S1 | S1 |
+| 2028 | S1 | S0 | S1 | S1 | S1 | S1 |
+| 2029 | S1 | S1 | S1 | S1 | S2 | S2 |
+| 2030 | S1 | S1 | S1 | S1 | S2 | S2 |
+| 2031 | S2 | S1 | S1 | S2 | S2 | S2 |
+| 2032 | S2 | S1 | S1 | S2 | S3 | S3 |
+
+**Year by year, furthest stage reached, case B: levers 2, 3 and 4 (pod contents out, pick 2), fast growth** (ESTIMATE; S0 = as built today; the levers count from 2027, after the bench and layout checks).
+
+| Year | S | HD-S | M | HD-M | L | HD |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026 | S0 | S0 | S0 | S0 | S1 | S1 |
+| 2027 | S1 | S1 | S1 | S2 | S2 | S2 |
+| 2028 | S2 | S1 | S1 | S2 | S2 | S2 |
+| 2029 | S2 | S1 | S2 | S2 | S3 | S3 |
+| 2030 | S2 | S2 | S2 | S3 | S3 | S3 |
+| 2031 | S3 | S2 | S2 | S3 | S3 | S3 |
+| 2032 | S3 | S2 | S3 | S3 | S3 | S3 |
+
+**Year by year, furthest stage reached, case C: levers 2, 3 and 4, slow growth** (ESTIMATE; S0 = as built today; the levers count from 2027, after the bench and layout checks).
+
+| Year | S | HD-S | M | HD-M | L | HD |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026 | S0 | S0 | S0 | S0 | S1 | S1 |
+| 2027 | S1 | S1 | S1 | S1 | S2 | S2 |
+| 2028 | S1 | S1 | S1 | S2 | S2 | S2 |
+| 2029 | S1 | S1 | S1 | S2 | S2 | S2 |
+| 2030 | S1 | S1 | S1 | S2 | S2 | S2 |
+| 2031 | S2 | S1 | S1 | S2 | S2 | S2 |
+| 2032 | S2 | S1 | S1 | S2 | S2 | S2 |
+
+<!-- full_articulation_timeline.py END CHEST_AND_ARMS.md -->
+
+**Reading it (Jade's calls for Craig's review).**
+
+- **Method.** The volume of every actuator in the chest scales by one factor k at the same torque; the upper pod contents, the two hand nodes and the 20 % structure share stay fixed. k is the exact figure that brings the fill to 100 %. The year is 2026 plus the years the density trend needs to deliver 1 / k. It is a screen, not a layout (E72).
+- **Growth rates** come only from the sourced rows in the first table: slow 4.2 % a year (the best small servo of 2020 to the best of 2026), mid 5.7 % (2006 to 2026), fast 12.7 % (2014 to 2026). Stall torque is quoted at each part's own voltage, so some of the gain is voltage, not size. The larger actuators (spine bend, waist, girdle) have not followed any of these rates, so the S3 years are optimistic.
+- **What is achievable now through redesign** (no new parts): lever 2, a hand servo pack at 1.5 × the body volume instead of 2 × (the tendon spools and sheath exits laid out on the bench, B71), and lever 3, the structure and wiring share at 15 % instead of 20 % after the 3D layout (E72). Together they put S1 at S 85 %, M 98 % and HD-M 84 % (HD-S 117 %), so the 40 hand servos and the spine bend can be designed at S, M and HD-M now; they only count as done after B71 and E72. They do not reach spine rotation anywhere (S2 117 % at L and HD, 137 to 195 % elsewhere).
+- **The one big lever is pick 2:** the upper pod contents (SBC, three boards: 190 cm³ at S, 266 cm³ elsewhere) are 25 % (S) to 46 % (HD-S) of the chest above the waist. With them out, S1 fits at every size (HD-S 89 %) and S2 fits at L and HD (91 %) and nearly at HD-M (106 %). The girdle still does not fit at any size (128 % at L and HD). Moving them changes the approved pod split (`docs/DECISIONS.md`, 4:05 AM PT), so it is a pick and a layout study first.
+- **Why S3 stays far off at the small sizes:** at HD-S the girdle, waist and bend actuators alone (561 cm³ packed) are close to the whole chest (579 cm³). No actuator trend in the data closes a 7.5 × volume gap by 2032.
+- **Coupled hands stay** at S, HD-S and M until S1 is proven at that size; nothing built so far changes.
+
+**Picks for Craig** (my recommendation in [brackets]; design choices only):
+
+1. **Plan in three stages, per size (S1, S2, S3), and build each stage when it fits, with S3 the long-term target at every size?** [Yes: it matches Craig's upgrade principle and costs nothing now.]
+2. **Study moving the upper pod contents (SBC and three boards, 190 to 266 cm³) out of the chest, for example into the lower pod or the head, before any decision?** It would bring S2 (spine rotation) to L and HD and S1 to HD-S. [Yes, a layout study only; no spec changes until the study shows it fits and keeps the CoM low.]
+3. **Keep the small sizes (S, HD-S, M) on the coupled hands for now and open the 40-servo hands there only after B71 and E72 pass?** [Yes: S1 is a redesign check, not a new part.]
+
 ## 8. For the fabricator
 
 - The deck tray under the HD-S converter stack, and a fit check of the moved pack against the rear wall and bosses with real parts.
@@ -122,3 +289,5 @@ Lighter actuators help most at the hands and the upper arm. Finger and splay ser
 - The DIP coupler: link and pin sizes, and whether a crossed tendon works better than the printed link.
 - The 1.5:1 wrist gears: material and backlash (bench B72).
 - Chest layout with real parts (E72).
+- Full-articulation planning (7.1): when ROBOTIS publishes the January 2027 "larger and smaller actuators", check their box volume and torque against the shrink table; check the XM335 mass (27 g on docs.robotis.com, about 82 g on the ROBOTIS America blog); any part at 48 V (QC050, QC060, RS00) needs a converter or a different pack, which is a procurement and electrical question, not a design pick.
+- The hand pack at 1.5 × (bench B71) and the 15 % structure share (E72 layout) are the two checks behind the S1 results of 7.1.
