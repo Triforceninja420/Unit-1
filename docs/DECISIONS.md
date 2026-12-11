@@ -2421,3 +2421,17 @@ Craig confirmed 2026-12-11 1:19 PM PT: yes to all four ankle design calls of `do
 4. **"3-DOF" means plantarflexion, dorsiflexion and inversion-eversion on two axes (pitch and roll), with no ankle twist.**
 
 Status: target layout chosen, no production motor yet, open until 2030-class parts arrive. The motor-fit blockers stay open (E82 shank fit, E83 J6248P voltage window on 6S, E84 no catalogue actuator meets the 1.2–1.4 m/s ankle and fits). Recorded in `docs/MASTER_SPEC.md` section 3 and `docs/OPEN_FLAGS.md` E79. The actuator pick stays for the fabricator.
+
+## 2026-12-11, 3:50 PM PT — Walk pass 8: 3 s stand rule, stabilizer walks of record, flat tuning kept, normal-walk target in the sim (Jade; for Craig's review)
+
+Walk pass 8 (`docs/sim/WALK_MODE_PASS8.md`, results `sim/mujoco/results/walk_mode_pass8_results.json`; all sim ESTIMATES). Craig's 1:12, 1:32, 2:06 and 2:07 PM PT briefs.
+
+1. **Jade's call for Craig's review: the walk and turn pass rule now includes a 3 s stand after the last step** (no fall, end tilt ≤ 10°, ≥ 20 mm clearance). With it, the pass-7 walks of record hold S 19/19, HD-S 12/19, M 10/19, HD-M 2/19, L 0/19 and HD 7/19 tuning runs, and the pass-7 HD turn falls in 23/23 runs. The pass-3 to pass-7 counts used a 1.5 s window that ended before the post-stop collapse.
+2. **Jade's call for Craig's review: the pass-8 variant-A picks (continuous stabilizer plus the stop fixes the search kept, tuned flat) become the walks of record for all six sizes.** Stand 17–19/19 at every size; held-out (first run) HD 13/14, L 11/14, HD-M 14/14, S 13/14, HD-S 6/14, M 12/14; speeds within −0.006 to +0.014 m/s of pass 7.
+3. **Jade's call for Craig's review: flat tuning (A) is kept over randomized-slope tuning (B, ±2°).** B is worse on the stand, held-out and floor test at HD, L and HD-M, and no randomization range was stable.
+4. **Normal-walk target 1.2–1.4 m/s in the sim** (Craig 2026-12-11 12:22 PM PT; flag E78 closed): `sim/walk_speed_requirements.py` `targets()` and `test/sim/test_walk_speed_requirements.py`, commit d323d2f. The milestone-1 slow-walk bars are unchanged. Conservative option, needs Craig's OK: the paper actuator-sizing tables are not re-run at a literal 1.4 m/s.
+5. **Needs Craig's OK (conservative option taken): the HD turn is recorded as not passed** (3/23 strict with the stabilizer); no turn of record is changed.
+6. The pre-load is implemented as the corrective pre-load against the backward post-stop tip (Jade's reading of "pre-load backward / toward the expected tip").
+
+Open items: OPEN_FLAGS B23. No approved spec changed with this entry.
+
