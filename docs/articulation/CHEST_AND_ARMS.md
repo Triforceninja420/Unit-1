@@ -276,6 +276,8 @@ Torque-density growth per year from the small-servo rows: **slow 4.2 %** (STS303
 - **Why S3 stays far off at the small sizes:** at HD-S the girdle, waist and bend actuators alone (561 cm³ packed) are close to the whole chest (579 cm³). No actuator trend in the data closes a 7.5 × volume gap by 2032.
 - **Coupled hands stay** at S, HD-S and M until S1 is proven at that size; nothing built so far changes.
 
+**Craig's roadmap targets (2026-12-11, 12:22 PM PT; targets, not estimates; `docs/MASTER_SPEC.md` section 5):** full articulation by 2035; small sizes fully articulated by 2032; L and HD possibly by 2027; walking by 2030. Set beside the estimates above (screen basis): on the fast trend with the pod out, L and HD 2029, HD-M 2030, S 2031, M 2032, HD-S about 2034; on the mid trend only L and HD (2032). **Flag (E80):** HD-S at about 2034 on the trend is later than the 2032 small-size target, and Craig approved leaving HD-S unchanged with no relocation (12:09 PM PT). On the pod study's shell basis, L and HD are 2027–2028 with pod-out plus levers (`docs/articulation/POD_RELOCATION_STUDY.md`).
+
 **Craig's picks (answered 2026-12-11, 11:46 AM PT, "Yes to all 3"; `docs/DECISIONS.md`):**
 
 1. **Approved: three stages per size (S1, S2, S3), each built when it fits, with S3 the long-term target at every size.**
