@@ -51,6 +51,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/mechanical/test_ankle_dorsi_stage.py` | bom/ankle_dorsi_stage.py, cad/ankle_joint.scad and docs/mechanical/ANKLE_JOINT.md section 13 agree. |
 | `test/mechanical/test_ankle_joint.py` | cad/ankle_joint.scad, bom/ankle_joint.py and docs/mechanical/ANKLE_JOINT.md agree; travel matches the sim ROM. |
 | `test/mechanical/test_ankle_linkage_study.py` | bom/ankle_linkage_study.py, cad/ankle_linkage.scad and docs/mechanical/ANKLE_LINKAGE_STUDY.md agree; the kinematics close. |
+| `test/mechanical/test_parallel_ankle_rsu.py` | bom/parallel_ankle_rsu.py and docs/mechanical/PARALLEL_ANKLE_RSU.md agree; the RSU kinematics close; the cited datasheet figures. |
 | `test/mechanical/test_ankle_stage.py` | docs/mechanical/ANKLE_STAGE.md carries the numbers bom/ankle_stage.py computes, and the stage CAD and BOM rows exist. |
 | `test/mechanical/test_ankle_stage_drawn.py` | The 2.5:1 ankle pitch stage drawn beside the ankle (Craig 2026-12-10 7:53 AM PT, D9; docs/mechanical/ANKLE_JOINT.md section 15): the SCAD draws it by default, ... |
 | `test/mechanical/test_articulation.py` | Full articulation (JAD-83, bom/articulation.py, docs/articulation/): fresh blocks, mass under the 40.82 kg cap and the 68.04 kg ceiling, sizing claims. |
