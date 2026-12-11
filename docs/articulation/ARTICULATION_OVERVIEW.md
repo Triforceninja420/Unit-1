@@ -2,20 +2,20 @@
 
 Written 2026-12-10 by Jade (JAD-83) for Craig ("We should get the full articulated skeleton started... the 9 articles we haven't done yet", about 3:45 PM PT). **Status: designed on paper with concept CAD at all six sizes; nothing built, measured or re-simulated in MuJoCo.** Every joint follows the concept Craig approved at 4:05 AM PT ("later-phase articulation", `docs/DECISIONS.md`) and, for the hands, his chore-roadmap pick 3 (E31 in `docs/OPEN_FLAGS.md`). No approved spec is changed here: sizes, the AK45-10 knees, 6S, the pod, the joint-stop numbers and the stock STS3250 ankle stand. Where a joint needs a new soft limit, that is a pick for Craig (pick 8). The masculine and feminine variants are out of scope. Primary configuration: the full silicone body (E41), so every joint below is sized skin-on and gets its skin pleat or slack band.
 
-Numbers: `bom/articulation.py` (sizing math, masses, totals; `python bom/articulation.py --write` refreshes the generated blocks and `docs/articulation/articulation.json`; `--check` is the CI test in `test/mechanical/test_articulation.py`). Detail pages: `docs/articulation/SPINE.md`, `docs/articulation/HANDS_WRISTS.md`, `docs/articulation/LEGS.md`, `docs/articulation/NECK_HEAD_GIRDLE.md`. Bench procedures B60–B69: `docs/articulation/ARTICULATION_BENCH.md`. CAD: `cad/spine.scad`, `cad/finger_splay.scad`, `cad/leg_articulation.scad`, `cad/upper_articulation.scad` (all rendered with `openscad --hardwarnings` at every size, no warnings; PNG renders are not committed, the box cannot push binary files; `.github/workflows/render-images.yml` can make them).
+Numbers: `bom/articulation.py` (sizing math, masses, totals; `python bom/articulation.py --write` refreshes the generated blocks and `docs/articulation/articulation.json`; `--check` is the CI test in `test/mechanical/test_articulation.py`). Detail pages: `docs/articulation/SPINE.md`, `docs/articulation/HANDS_WRISTS.md`, `docs/articulation/LEGS.md`, `docs/articulation/NECK_HEAD_GIRDLE.md`. Round 2 (Craig's picks of 5:04 and 5:23 PM PT): `docs/articulation/CHEST_AND_ARMS.md`. Bench procedures B60–B72: `docs/articulation/ARTICULATION_BENCH.md`. CAD: `cad/spine.scad`, `cad/finger_splay.scad`, `cad/leg_articulation.scad`, `cad/upper_articulation.scad` (all rendered with `openscad --hardwarnings` at every size, no warnings; PNG renders are not committed, the box cannot push binary files; `.github/workflows/render-images.yml` can make them).
 
 ## 1. Summary, in Craig's order
 
 | # | Joint | Target range (human reference) | Mechanism and actuator | Added mass per robot (range over the six sizes) | Status |
 | :--- | :--- | :--- | :--- | ---: | :--- |
-| 1 | Spine rotation | torso ±90° with the feet planted = waist ±45° + pelvis ±45° (VA trunk rotation 30°; Suzuki 2018 standing turn: pelvis 42°, trunk 33°, head-neck 52° at a 150° target) | XM430-W350-T through 2.5:1 on a hollow bearing ring at the torso floor, harness up the bore; hip yaw XM430s turn the pelvis; pod split | 0.39–0.57 kg | sized, CAD drawn; **S holds the full 45° twist only time-limited** (skin), pick 3 |
-| 2 | Hands and wrists | key pinch to the scaled human force (Mathiowetz 1985), opposition 0–70° (AAOS 70), splay 0–20° (MSD 25), touch and force at the pads, wrist unchanged (AAOS) | opposition servo STS3032 → STS3215 on a 10 mm drum; MEMS-barometer pads with a palm hub on bus B; 4 splay STS3032 per hand on tendons | 0.33–0.36 kg | sized, CAD drawn; key pinch reaches the target only near stall; wrist over its rating at L and HD (pick 6) |
+| 1 | Spine rotation | torso ±90° with the feet planted = waist ±45° + pelvis ±45° (VA trunk rotation 30°; Suzuki 2018 standing turn: pelvis 42°, trunk 33°, head-neck 52° at a 150° target) | XM430-W350-T through 2.5:1 on a hollow bearing ring at the torso floor, harness up the bore; hip yaw XM430s turn the pelvis; pod split | 0.39–0.57 kg | sized, CAD drawn; S holds the full 45° twist with the 7.5 % band (pick 3, 1.19× continuous) |
+| 2 | Hands and wrists | key pinch to the scaled human force (Mathiowetz 1985), opposition 0–70° (AAOS 70), splay 0–20° (MSD 25), touch and force at the pads, wrist unchanged (AAOS) | opposition servo STS3032 → STS3215 on a 10 mm drum; MEMS-barometer pads with a palm hub on bus B; 4 splay STS3032 per hand on tendons | 0.33–0.36 kg | sized, CAD drawn; key pinch reaches the target only near stall; wrist 1.5:1 stage at HD-M, L, HD (pick 6); coupled DIP and upper-arm splay at S, HD-S, M (pick 11) |
 | 3 | Swiveling subtalar ankle | inversion 35° / eversion 15° (AAOS), axis 41° up (Isman & Inman 1969) | STS3250 roll re-clocked to a 40° oblique hinge, servo kept flat, push rod 1 : 1.3; D9 pitch stage kept | 0.05–0.12 kg | sized, CAD drawn; walk re-check in MuJoCo needed (E63) |
 | 4 | Neck side bend | ±30° (Craig; VA cervical side bend 45°) | STS3032 roll stage between neck tilt and head yaw (head-load check passes at every size) | 0.03–0.06 kg | sized, CAD drawn; head-base room unchecked (E65) |
 | 5 | Shoulder girdle | elevation 30° / depression 8° (Hallaçeli & Günal 2002: 37.7 / 8.4), protraction ±25° (range 51°, JSES 2008) | per side: clavicle link, MX-64AT elevation through 3:1 with a 0.6 spring, XM430 protraction | 0.60–0.81 kg | sized, CAD drawn; arm-out hold at HD 0.88× continuous; **chest packaging** (pick 1) |
 | 6 | Spine bending | flexion 45° / extension 20° (VA 90 / 30; the hips give the rest); no side bend (Craig) | AK45-10 direct at a lateral pitch axis on the waist yoke, torsion spring balanced against the full-body sleeve | 0.44–0.57 kg | sized, CAD drawn; side bend sized as an option only (pick 4) |
 | 7 | Knee twist | ±15° passive (Zarins 1983: 23° / 10° near extension) | elastomer torsion stage at the top of the shank, k 3.0 N·m/rad, stops ±17°, lock pin | 0.03–0.06 kg | sized, CAD drawn; locked in walk mode (pick 9) |
-| 8 | Hip flexion | 120° (AAOS) | HIP_RELIEF_120 cuts plus moving the TinyBMS and decks (relocation at HD-M, L, HD); thin-skin crease band at the groin | 0.004–0.05 kg | squat check done (hip is the limit today); HD-S pack conflict (pick 10) |
+| 8 | Hip flexion | 120° (AAOS) | HIP_RELIEF_120 cuts plus moving the TinyBMS and decks (relocation at HD-M, L, HD); thin-skin crease band at the groin | 0.004–0.05 kg | squat check done (hip is the limit today); HD-S pack moved back, 105° accepted at HD-S (picks 10, 12) |
 | 9 | Head turn | ±80° (VA cervical rotation 80°) | firmware limit 60 → 80° on the existing STS3032, longer clock-spring cable loop | 0.006–0.012 kg | sized, CAD drawn (loop housing) |
 
 ## 2. Mass against the 40.82 kg cap and the 68.04 kg ceiling
@@ -27,7 +27,7 @@ Added mass per item, g per robot (ESTIMATES; servo masses from `sim/mujoco/servo
 | Item | S | HD-S | M | HD-M | L | HD |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 spine rotation | 565 | 392 | 433 | 502 | 553 | 567 |
-| 2 hands and wrists | 346 | 354 | 363 | 380 | 390 | 390 |
+| 2 hands and wrists | 8 | 10 | 13 | 380 | 390 | 390 |
 | 3 subtalar ankle | 48 | 70 | 73 | 103 | 105 | 123 |
 | 4 neck side bend | 34 | 42 | 39 | 50 | 46 | 55 |
 | 5 shoulder girdle | 604 | 675 | 668 | 762 | 747 | 813 |
@@ -35,15 +35,15 @@ Added mass per item, g per robot (ESTIMATES; servo masses from `sim/mujoco/servo
 | 7 knee twist | 29 | 39 | 37 | 51 | 47 | 58 |
 | 8 hip flexion 120 | 4 | 16 | 7 | 44 | 45 | 50 |
 | 9 head turn 80 | 6 | 8 | 8 | 10 | 10 | 12 |
-| **All nine** | **2137** | **2034** | **2081** | **2422** | **2477** | **2636** |
+| **All nine** | **1799** | **1690** | **1731** | **2422** | **2477** | **2636** |
 
 New totals against Craig's 40.82 kg (90 lb) cap and his 68.04 kg (150 lb) ceiling. Base = `bom/mass_gaps.py` complete low / high at main c41ccce (snapshot).
 
 | Size | Base kg (low / high) | Added kg | New kg (low / high) | Margin to 40.82 kg | Margin to 68.04 kg | Spine side-bend option, +kg |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| S | 12.93 / 15.66 | 2.14 | 15.07 / 17.80 | 23.02 | 50.24 | 0.163 |
-| HD-S | 14.13 / 16.61 | 2.03 | 16.17 / 18.64 | 22.18 | 49.40 | 0.181 |
-| M | 13.96 / 16.81 | 2.08 | 16.04 / 18.89 | 21.93 | 49.15 | 0.175 |
+| S | 12.93 / 15.66 | 1.80 | 14.73 / 17.46 | 23.36 | 50.58 | 0.163 |
+| HD-S | 14.13 / 16.61 | 1.69 | 15.82 / 18.30 | 22.52 | 49.74 | 0.181 |
+| M | 13.96 / 16.81 | 1.73 | 15.69 / 18.54 | 22.28 | 49.50 | 0.175 |
 | HD-M | 15.79 / 18.50 | 2.42 | 18.22 / 20.93 | 19.89 | 47.11 | 0.200 |
 | L | 15.23 / 17.94 | 2.48 | 17.71 / 20.41 | 20.41 | 47.63 | 0.189 |
 | HD | 16.46 / 19.29 | 2.64 | 19.10 / 21.93 | 18.89 | 46.11 | 0.211 |
@@ -51,7 +51,7 @@ New totals against Craig's 40.82 kg (90 lb) cap and his 68.04 kg (150 lb) ceilin
 Where each item's grams come from (g per robot; component names as in `bom/articulation.py` `added_g()`):
 
 - **1 spine rotation:** servo 82 / 82 / 82 / 82 / 82 / 82; bearing ring 50 / 58 / 66 / 75 / 85 / 85; resin 34 / 38 / 36 / 56 / 52 / 67; harness loop 15 / 16 / 17 / 18 / 20 / 20; fasteners 8 / 9 / 9 / 10 / 10 / 10; skin pleat 336 / 149 / 182 / 221 / 264 / 264; pod split 40 / 40 / 40 / 40 / 40 / 40 (S / HD-S / M / HD-M / L / HD)
-- **2 hands and wrists:** splay servos 160 / 160 / 160 / 160 / 160 / 160; key pinch servo swap 70 / 70 / 70 / 70 / 70 / 70; sheaths lines 43 / 46 / 49 / 52 / 55 / 55; splay yokes 19 / 23 / 28 / 34 / 41 / 41; touch sensing 34 / 34 / 34 / 34 / 34 / 34; hand nodes 20 / 20 / 20 / 20 / 20 / 20; wrist stage 0 / 0 / 0 / 7 / 7 / 7; skin web 1 / 1 / 1 / 2 / 2 / 2 (S / HD-S / M / HD-M / L / HD)
+- **2 hands and wrists:** splay servos 40 / 40 / 40 / 160 / 160 / 160; key pinch servo swap 70 / 70 / 70 / 70 / 70 / 70; sheaths lines 19 / 19 / 20 / 52 / 55 / 55; dip coupling -195 / -198 / -201 / 0 / 0 / 0; splay yokes 19 / 23 / 28 / 34 / 41 / 41; touch sensing 34 / 34 / 34 / 34 / 34 / 34; hand nodes 20 / 20 / 20 / 20 / 20 / 20; wrist stage 0 / 0 / 0 / 7 / 7 / 7; skin web 1 / 1 / 1 / 2 / 2 / 2 (S / HD-S / M / HD-M / L / HD)
 - **3 subtalar ankle:** hinge linkage 36 / 55 / 55 / 81 / 79 / 97; heel base change 12 / 15 / 18 / 22 / 26 / 26 (S / HD-S / M / HD-M / L / HD)
 - **4 neck side bend:** servo 20 / 20 / 20 / 20 / 20 / 20; bracket 6 / 11 / 9 / 17 / 13 / 20; cable 3 / 3 / 3 / 3 / 3 / 3; skin pleat 5 / 8 / 7 / 10 / 10 / 12 (S / HD-S / M / HD-M / L / HD)
 - **5 shoulder girdle:** servos 434 / 434 / 434 / 434 / 434 / 434; clavicle links 60 / 112 / 91 / 165 / 132 / 198; bearings stage 36 / 42 / 48 / 54 / 61 / 61; spring 20 / 23 / 26 / 30 / 34 / 34; cable ext 20 / 22 / 23 / 24 / 26 / 26; skin pleat 34 / 43 / 46 / 54 / 61 / 61 (S / HD-S / M / HD-M / L / HD)
@@ -79,10 +79,12 @@ Where each item's grams come from (g per robot; component names as in `bom/artic
 
 The chest packaging table above counts servo bodies only. The new upper-body servos (the AK45-10, the two girdle pairs, the eight splay servos and the two key-pinch swaps) are about 513 cm³; with today's 32 hand servos in the torso pack the bodies alone fill **100 % (S), 133 % (HD-S), 109 % (M), 90 % (HD-M) and 75 % (L, HD)** of the chest above the waist, before the upper pod half, the structure, the harness and the speakers. At S, HD-S and M it cannot fit as drawn; at HD-M, L and HD it is very tight. This drives pick 1. The torso packaging re-check is E61.
 
+**Round 2 (picks 1 and 11 applied, `docs/articulation/CHEST_AND_ARMS.md`).** A fuller volume screen (servo envelopes, the upper pod contents, hand nodes, 20 % structure and wiring) with the build in Craig's ranking order gives these built fills: **S 85 %, HD-S 89 %, M 98 %, HD-M 94 %, L 89 %, HD 89 %**. Built per size: the five non-chest items everywhere; hands at every size (HD-S without the key-pinch STS3215 swaps); spine bend at S, M, L and HD. Spine rotation and the shoulder girdle wait at every size (the chest above the waist would be 137–158 %). HD-S was already at 101 % before any chest item; the DIP coupling of pick 11 brings it under. The 40-servo move to the upper arms does not fit (1–2 STS3032 per arm against 20). As built, the complete high mass is 16.3–20.6 kg, 20.3–24.5 kg under the 40.82 kg cap and 47.5–51.7 kg under the 68.04 kg ceiling.
+
 ## 4. Controller impact (all items)
 
 - **New actuated joints: 15 per robot.** Dynamixel line: waist yaw (1 XM430), girdle (2 MX-64AT, 2 XM430). CAN: spine pitch (1 AK45-10, the knees' rules). STS bus B: 8 splay STS3032; head bus: 1 neck-roll STS3032. The subtalar re-clock, the knee twist (passive), hip 120 and head 80 add no actuator.
-- **Bus B** goes to 53 servos: one SYNC WRITE of 432 bytes, 4.32 ms against B16's 3.7 ms (pick 7), plus the two palm hubs.
+- **Bus B** would go to 53 servos: one SYNC WRITE of 432 bytes, 4.32 ms against B16's 3.7 ms. **Resolved by pick 7:** a bus per hand on its own hand node (IDs 82 / 83 on bus B). Each hand bus carries 13 servos (112 bytes, 1.12 ms) at S, HD-S and M, and 20 (168 bytes, 1.68 ms) at HD-M, L and HD. Bus B drops to about 2.3 ms (`docs/mechanical/HANDS.md` section 6, bench B70).
 - **Walk mode:** spine (both axes) held at 0°, knee twist locked, girdle at 0°, until the walking controller models them; the earlier free-articulation run walked slower or not at all with the unchanged controller.
 - **Balance terms** for later: CoM shift with spine flexion (44–63 mm at 45°), the coupled subtalar axis (roll with toe-in), the turn shared pelvis / waist / head in human proportions.
 - **New soft limits** (pick 8): hip 120°, head yaw 80°, subtalar about the oblique axis, waist ±45°, spine −20 / +45°, neck roll ±30°, girdle, splay.
@@ -101,23 +103,26 @@ The chest packaging table above counts servo bodies only. The new upper-body ser
 9. Neck roll pass rule "rated ≥ 2 × static"; the neck sleeve as a slack band.
 10. Girdle 3:1 elevation, spring at 0.6 of the hanging moment, ranges 30 / 8 / ±25°, MX-64 laid front-to-back.
 
-## 6. Needs Craig: design choices (numbered; my recommendation in [brackets])
+## 6. Craig's picks (all ten bracketed picks approved 5:04 PM PT; picks 11 and 12 at 5:23 PM PT; pick 13 at 5:40 PM PT)
 
-1. **Chest packaging.** The servo bodies overfill the chest at S, HD-S and M. (a) Build the full articulation in Craig's ranking order and stop adding chest servos when the packaging re-check fails, so the girdle (ranked last) and spine bend wait; (b) move the 40 hand servos out of the chest into the upper arms (tendons then cross only the elbow and wrist); (c) a deeper chest, which changes the approved outline. [**(a) now, and (b) studied as the real fix before items 5 and 6 are built**]
-2. **Spine pitch actuator at S and HD-S** if the re-check fails there: keep the AK45-10 (approved), or an MX-64AT through 3:1 (smaller, 135 g; continuous 3.26 N·m against the 0.70–1.57 N·m holds). [**Keep the AK45-10; MX-64AT 3:1 only at S and HD-S if the re-check fails**]
-3. **Waist at S** (the full 45° twist needs 2.09 N·m against 1.87 continuous): a looser waist band (7.5 % residual instead of 10 %, bench B60), or 3:1 (88 deg/s no-load), or accept a time-limited hold at full twist. [**Looser band, confirmed on B60; 3:1 if B60 fails**]
-4. **Spine side bend**: you said no side bend at 4:05 AM PT; the brief listed it. Keep it out, or add the sized option. [**Keep it out**]
-5. **Touch sensors in the hands**: confirm that pick 3 of the chore roadmap overrides the "no sensors may be added" line of `docs/mechanical/HANDS.md` section 8. [**Yes, add them**]
-6. **Wrist flexion at HD-M, L and HD** (87 %, 104 %, 108 % of the STS3032 rating just holding the skin-on hand level): a 1.5:1 wrist-flex stage there, or an STS3215 (does not fit the drawn forearm). [**1.5:1 stage at HD-M, L and HD**]
-7. **STS bus B over its frame budget** with the splay servos: split the hand servos onto their own bus (one per hand), or slow the hand update rate. [**Own bus per hand**]
-8. **New soft limits** for the new ranges (hip 120°, head yaw 80°, subtalar, waist, spine, neck roll, girdle, splay): approve the ranges in this page as the joint-stop targets once the parts are built. [**Approve as targets; firmware changes after the bench**]
-9. **Knee twist in walk mode**: lock pin in until the controller models it, or always free. [**Lock pin in for walk mode**]
-10. **Hip 120 at HD-S**: the pack also conflicts with the relief by 16.78 mm (your concept moved only the TinyBMS and decks at HD-S): move the pack back too, or keep today's 96° at HD-S. [**Move the pack back**]
+1. **Chest packaging.** The servo bodies overfill the chest at S, HD-S and M. (a) Build the full articulation in Craig's ranking order and stop adding chest servos when the packaging re-check fails, so the girdle (ranked last) and spine bend wait; (b) move the 40 hand servos out of the chest into the upper arms (tendons then cross only the elbow and wrist); (c) a deeper chest, which changes the approved outline. [**(a) now, and (b) studied as the real fix before items 5 and 6 are built**] **Resolved (Craig, 5:04 PM PT): (a), and (b) studied.** The full move does not fit (1–2 servos per upper arm); build per size in `CHEST_AND_ARMS.md`.
+2. **Spine pitch actuator at S and HD-S** if the re-check fails there: keep the AK45-10 (approved), or an MX-64AT through 3:1 (smaller, 135 g; continuous 3.26 N·m against the 0.70–1.57 N·m holds). [**Keep the AK45-10; MX-64AT 3:1 only at S and HD-S if the re-check fails**] **Resolved: the AK45-10 stays at every size.** Correction: the MX-64AT is lighter, not smaller (100.7 cm³ box against about 95 cm³), so the switch would not help the re-check. Spine bend waits at HD-S under the ranking rule anyway.
+3. **Waist at S** (the full 45° twist needs 2.09 N·m against 1.87 continuous): a looser waist band (7.5 % residual instead of 10 %, bench B60), or 3:1 (88 deg/s no-load), or accept a time-limited hold at full twist. [**Looser band, confirmed on B60; 3:1 if B60 fails**] **Resolved: 7.5 % band at S.** The hold at 45° is 1.57 N·m against 1.87 continuous (1.19×); B60 confirms it.
+4. **Spine side bend**: you said no side bend at 4:05 AM PT; the brief listed it. Keep it out, or add the sized option. [**Keep it out**] **Resolved: out** (option only).
+5. **Touch sensors in the hands**: confirm that pick 3 of the chore roadmap overrides the "no sensors may be added" line of `docs/mechanical/HANDS.md` section 8. [**Yes, add them**] **Resolved: added;** `docs/mechanical/HANDS.md` section 8 updated.
+6. **Wrist flexion at HD-M, L and HD** (87 %, 104 %, 108 % of the STS3032 rating just holding the skin-on hand level): a 1.5:1 wrist-flex stage there, or an STS3215 (does not fit the drawn forearm). [**1.5:1 stage at HD-M, L and HD**] **Resolved: the stage is drawn** (`cad/arm_articulation.scad`, 12 T : 18 T, about 7 g per robot). The hold is now 61 / 73 / 76 % of the staged rating, at 444 deg/s no-load.
+7. **STS bus B over its frame budget** with the splay servos: split the hand servos onto their own bus (one per hand), or slow the hand update rate. [**Own bus per hand**] **Resolved:** a hand node per hand (section 4).
+8. **New soft limits** for the new ranges (hip 120°, head yaw 80°, subtalar, waist, spine, neck roll, girdle, splay): approve the ranges in this page as the joint-stop targets once the parts are built. [**Approve as targets; firmware changes after the bench**] **Resolved:** the targets are in `docs/mechanical/JOINT_STOPS.md` section 8.
+9. **Knee twist in walk mode**: lock pin in until the controller models it, or always free. [**Lock pin in for walk mode**] **Resolved:** the lock pin is in for walk mode (`LEGS.md` section 2).
+10. **Hip 120 at HD-S**: the pack also conflicts with the relief by 16.78 mm (your concept moved only the TinyBMS and decks at HD-S): move the pack back too, or keep today's 96° at HD-S. [**Move the pack back**] **Resolved:** the pack is moved back 13.575 mm, all the bay allows (CoM 0.42 mm back), which gives 105° (see pick 12).
+11. **(Craig, 5:23 PM PT) Hands at S, HD-S and M:** the splay servos go to the upper arm, and each long finger's DIP is coupled to its PIP (one servo). HD-M, L and HD keep the full count. **Done:** 26 hand servos at these sizes, 24 of them in the chest (32 today), `CHEST_AND_ARMS.md` section 4.
+12. **(Craig, 5:23 PM PT) HD-S hip flexion 105°**, size-specific; revisit if chores return (E74). **Done:** `docs/mechanical/JOINT_STOPS.md` section 8, `docs/articulation/LEGS.md` section 3.
+13. **(Craig approved, 5:40 PM PT) Coupled splay at S, HD-S and M.** Only one STS3032 fits in each upper arm there, not four, so the drawn design uses one splay servo per arm that spreads all four fingers together through a fan. The other options are four splay servos per hand back in the chest with the DIP coupling kept, or no splay at these sizes. In the chest, the hands-built fill would be S 86 %, M 98 % and HD-S 116 %, and spine bend would then fail at S (95 % holds, but M goes to 109 %). [**One coupled-splay servo per arm, as drawn: it follows your pick and keeps spine bend at S and M**] **Resolved: approved as drawn (E73 closed).**
 
 ## 7. For the fabricator (not Craig's)
 
-Hollow bearing ring, ring gear and pinion, AK45 adapter and spine spring with preload; splay pins, drums and tendon routing, the STS3215 drum line rating or torque cap, pad sensors, palm hub and potting; subtalar hinge, push rod and rod ends; knee elastomer and lock pin; hip relief cuts and the relocations; neck-roll bracket inside the head, clock-spring cable loop; clavicle links, the 3:1 elevation stage and spring, protraction shaft; all skin pleat and slack-band patterns. Bench B60–B69.
+Hollow bearing ring, ring gear and pinion, AK45 adapter and spine spring with preload; splay pins, drums and tendon routing, the STS3215 drum line rating or torque cap, pad sensors, palm hub and potting; subtalar hinge, push rod and rod ends; knee elastomer and lock pin; hip relief cuts and the relocations; neck-roll bracket inside the head, clock-spring cable loop; clavicle links, the 3:1 elevation stage and spring, protraction shaft; all skin pleat and slack-band patterns. Bench B60–B72. Round 2: the HD-S deck tray and moved-pack fit, the splay fan, the DIP coupler, the 1.5:1 wrist gears, the hand nodes, and the chest layout with real parts (`CHEST_AND_ARMS.md` section 7).
 
 ## 8. Commits (main)
 
-f3c24d8 (tool and test), 4feea98 (spine CAD), 53df4f8 (SPINE.md), e31647e (hands), 4c41730 (legs), 7248665 (neck, head, girdle), 33fe3d6 (chest packaging check and fixes), 79de9a2 (this page and the bench file), then the DECISIONS entry and the open flags E60–E69.
+f3c24d8 (tool and test), 4feea98 (spine CAD), 53df4f8 (SPINE.md), e31647e (hands), 4c41730 (legs), 7248665 (neck, head, girdle), 33fe3d6 (chest packaging check and fixes), 79de9a2 (this page and the bench file), then the DECISIONS entry and the open flags E60–E69. Round 2: 0fa17d0 (Craig's 5:04 PM PT picks, HANDS.md), 52b20e7 and d4a821b (script, test, arm CAD), 06bd90a (5:23 PM PT picks, coupled hands), fe317b2 (CHEST_AND_ARMS.md), then the limits, bench, legs, flags and this page.

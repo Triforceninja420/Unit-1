@@ -20,7 +20,7 @@ Written 2026-12-10 by Jade (JAD-83) for Craig. **Status: designed on paper and d
 
 **Mechanism and placement** (`cad/leg_articulation.scad`, part "knee_twist"). A **torsion stage at the top of the shank, under the AK45-10 knee block**: two printed discs on a centre pin, six elastomer blocks between them (the spring), a rim lug on the upper disc that runs in a ±17° window of the lower disc's rim wall (hard stop 2° past the range), and a **removable lock pin** through both discs at 0°. The stack is 9.0 mm (S) to 15.6 mm (HD) tall and is taken out of the shank bar, so the leg lengths do not change. Spring rate 3.0 N·m/rad (Jade's call): 0.79 N·m at 15°, equal to the hip-yaw XM430's continuous torque, so the hip yaw can wind the knee through its full range on purpose and the knee gives way under a twisting foot load the same size. Elastomer grade and block size for the fabricator.
 
-**Controller.** Walk mode keeps the lock pin in (Jade's call; overview pick 9) until the controller models a passive knee twist: a free twist puts an unmodeled yaw spring in the stance leg. Unlocked it is for turning on the spot and for kneeling or sitting poses.
+**Controller.** Walk mode keeps the lock pin in (Craig approved, 5:04 PM PT, pick 9) until the controller models a passive knee twist: a free twist puts an unmodeled yaw spring in the stance leg. Unlocked it is for turning on the spot and for kneeling or sitting poses.
 
 **Skin.** A tight shank sleeve would take 0.12–0.28 N·m and shear 0.25 over its free length at 15°; with the pleat it is 0.01–0.03 N·m and needs a 4.9–6.4 mm fold allowance.
 
@@ -32,9 +32,11 @@ Written 2026-12-10 by Jade (JAD-83) for Craig. **Status: designed on paper and d
 
 **Mechanism** (no new CAD part). The hip block's range comes from the **HIP_RELIEF_120** cuts of `sim/joint_stops.py` on the pelvis bay's front-bottom edge (S 55° face, 24.57 × 35.09 mm; HD-S 45°, 39.36 × 39.36; M 35°, 32.68 × 22.88; HD-M 30°, 50.89 × 29.38; L 35°, 41.19 × 28.84; HD 30°, 56.46 × 32.60). The cuts collide with bay contents, which Craig's concept moves: TinyBMS and converter decks back 19.0 / 23.5 / 14.0 mm at S / HD-S / M (against the conflicts of 17.79 / 19.02 at S, 23.47 at HD-S, 14.01 / 11.86 at M), and the parts relocated to the pod or torso at HD-M, L and HD (pack 15.41 / 11.01 / 16.88 mm, TinyBMS 19.66 / 15.88 / 21.13, decks 18.32 / 10.72 / 16.63). **One conflict is not covered by the concept:** at HD-S the pack is also in the way, by 16.78 mm (overview pick 10).
 
+**HD-S (Craig picks 10 and 12, 5:04 and 5:23 PM PT).** The pack moves back against the rear wall (`cad/pelvis_bay.scad` `hds_pack_back = 1`). That is 13.575 mm, all the bay allows, and the converter stack on it moves back 4.725 mm. The relief then reaches **105°** (today 96°); 120° would need 23.7 mm. The robot CoM moves back about 0.42 mm at the high HD-S mass, and the clearance to the rear top bosses is 1 mm. **Craig accepted 105° at HD-S only** as a size-specific limit: walking and running need far less, and 120° only matters for deep squats. Revisit if chores return (E74). Details: `docs/articulation/CHEST_AND_ARMS.md` section 6.
+
 **Skin.** Full-body fill at the groin cannot fold 120° as a solid; a thin-skin crease band at the hip front is needed, with a fold allowance of 39.8–51.7 mm at 120° (the table). Mass of that band is in the overview.
 
-**Controller.** New soft limits (a joint-stop change for Craig to approve, pick 8), and the squat and sit-to-stand motions get the extra range.
+**Controller.** New soft limits, approved as targets (pick 8): 120° at every size except HD-S, which gets 105° (pick 12). They are listed in `docs/mechanical/JOINT_STOPS.md` section 8, and the firmware changes after the bench. The squat and sit-to-stand motions get the extra range.
 
 ## 4. Numbers (ESTIMATES)
 
