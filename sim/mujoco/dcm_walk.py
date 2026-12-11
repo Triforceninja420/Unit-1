@@ -41,6 +41,20 @@ except ImportError:        # pragma: no cover
     mujoco = SN = None
 
 
+def _grav_frame(gv):
+    """Rotation taking the simulation world frame to a gravity-aligned frame (gravity along -z): the attitude a real
+    IMU reports. Identity on a level floor; on a slope / tilt the sim rotates gravity, so the IMU sees the incline."""
+    z = -np.asarray(gv, float)
+    z = z / max(np.linalg.norm(z), 1e-12)
+    zw = np.array([0.0, 0.0, 1.0])
+    v = np.cross(z, zw)
+    c = float(np.dot(z, zw))
+    if np.linalg.norm(v) < 1e-12:
+        return np.eye(3)
+    vx = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + vx + vx @ vx * (1.0 / (1.0 + c))
+
+
 def rotz(a):
     c, s = math.cos(a), math.sin(a)
     return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
@@ -294,6 +308,41 @@ DEFAULT = dict(
                          # acceleration fraction a (peak swing speed 1 / (1 - a) x the mean, against 1.875 x for min-jerk)
     torso_yaw_deg=0.0,   # walk-mode model only (waist_yaw joint): chest counter-rotation against the pelvis, +-deg; the
                          # waist also cancels the pelvic rotation so the chest faces the walking direction
+    # Walk pass 8 continuous stabilizer (docs/sim/WALK_MODE_PASS8.md; Craig 1:32 PM PT). Off unless stab=True. One
+    # loop that runs every tick in every phase (single and double support, swing, stop and stand) on MEASURED state only
+    # (encoder CoM estimate + IMU-style tilt estimator; no floor slope or friction is given to it):
+    #   e = measured DCM - commanded DCM (low-passed, stab_tau)
+    #   ankle strategy  loaded ankles pitch / roll offset = k_ank * e (foot frame), clipped at stab_ank_lim deg
+    #   hip strategy    the part of e the clipped ankles cannot take goes to the loaded hips (k_hip), clipped
+    #   CoM projection  a slow integral of e shifts the commanded CoM (adapts to a slope / bias), clipped at stab_i_lim
+    # Step adjustment during the gait stays the capture-point law above (step_gain, step_fb).
+    stab=False,
+    stab_tau=0.02,       # s, DCM-error low-pass
+    stab_k_ank=(0.0, 0.0),   # rad per m of DCM error: ankle pitch (x) / roll (y), foot frame
+    stab_ank_lim=(4.0, 4.0), # deg
+    stab_k_hip=(0.0, 0.0),   # rad per m of the DCM error left after the ankle clip: hip pitch / roll
+    stab_hip_lim=(6.0, 6.0), # deg
+    stab_ki=0.0,         # 1/s, integral of the DCM error onto the commanded CoM
+    stab_i_lim=0.02,     # m (x size scale)
+    stab_imu=0.0,        # 0..1: weight of the gravity-referenced IMU attitude in the stabilizer's tilt estimate
+    stab_att_tau=0.3,    # s, complementary-filter time constant of that estimate
+    stab_gait=1.0,       # gain schedule: ankle / hip / integral gains are x1 standing, x stab_gait from the first swing to
+                         # the last one (ramped over stab_ramp s each way); the loop itself never switches off
+    stab_ramp=0.3,       # s
+    stab_est=False,      # True: the gait's CoM / DCM estimator also uses the stabilizer's IMU-fused attitude
+    # Walk pass 8 stop fixes (Craig 2:06 PM PT), each opt-in. The stop phase runs from the start of the last stop_n swings
+    # to the end of the last swing; s_stop ramps 0 -> 1 over it (min-jerk), is held in the stand and eases back over
+    # stop_ease s (0 = hold).
+    stop_n=2,
+    stop_ease=0.0,
+    rec_step=False,      # 1. recovery step: the final (closing) step is a capture step sized from the measured DCM
+    rec_gain=1.0,        #    gain on (predicted touchdown DCM - reference), measured state
+    rec_lim=(0.06, 0.03),  # m (x size scale): forward / lateral limit of the capture-step shift
+    rec_freeze=0.7,      #    swing phase after which the capture step is frozen
+    crouch_dz=0.0,       # 2. active CoM drop: pelvis lowered by crouch_dz m (x size scale) x s_stop
+    pre_ank_deg=0.0,     # 3. ankle pre-load: loaded ankle pitch offset x s_stop, deg; negative = dorsiflexion = shin and
+                         #    body lean forward, i.e. against the backward post-stop tip
+    pre_hip_deg=0.0,     #    hip pitch offset x s_stop, deg (the sign is searched)
 )
 
 
@@ -417,10 +466,25 @@ class Walker:
         t_now = 0.0
         rate_f = np.zeros(2)
         adm_f = np.zeros(2)
+        stab_f = np.zeros(2)
+        stab_i = np.zeros(2)
+        stab_ang = None
+        cs_prev, vs_f, cs = None, np.zeros(2), None
+        t_sw_end = max([x[2] for x in plan.swing], default=t_start)
+        t_sw_0 = min([x[1] for x in plan.swing], default=t_start)
+        _sws = sorted(plan.swing, key=lambda x: x[1])
+        t_dec0 = _sws[-min(int(P["stop_n"]), len(_sws))][1] if _sws else t_start
+        stop_on = bool(P["rec_step"] or P["crouch_dz"] or P["pre_ank_deg"] or P["pre_hip_deg"])
         self.events = []
         hist = []
         for i in range(n_ticks):
             t_now = i * dt
+            if stop_on:
+                s_stop = min_jerk(float(np.clip((t_now - t_dec0) / max(t_sw_end - t_dec0, 1e-6), 0.0, 1.0)))
+                if P["stop_ease"] and t_now > t_sw_end:
+                    s_stop *= float(np.clip(1.0 - (t_now - t_sw_end) / P["stop_ease"], 0.0, 1.0))
+            else:
+                s_stop = 0.0
             # ---------------- phase
             sw = None
             for (side, ta, tb, fr, to) in plan.swing:
@@ -443,8 +507,37 @@ class Walker:
                 R_meas = d.xmat[1].reshape(3, 3).copy()
             else:
                 R_meas = tilt.update(q_meas, gyro, stance, cur_feet[stance][1], yaw_ref, dt)
+            R_stab = None
+            if P["stab"] and P["stab_imu"] > 0.0:
+                # stabilizer-only attitude (the gait estimator above is left unchanged): complementary filter whose
+                # low-frequency source blends the flat-foot encoder tilt with the IMU attitude, which (like a real IMU)
+                # is referenced to gravity, so it sees a foot rolling onto its heel or edge, and a slope
+                R_i = sens.imu()[0]
+                gv = m.opt.gravity / max(np.linalg.norm(m.opt.gravity), 1e-9)
+                R_i = _grav_frame(gv) @ R_i
+                c_, s_ = math.cos(yaw_ref), math.sin(yaw_ref)
+                Rl = np.array([[c_, s_, 0], [-s_, c_, 0], [0, 0, 1.0]]) @ R_i
+                a_imu = np.array([math.atan2(Rl[2, 1], Rl[2, 2]), math.atan2(-Rl[2, 0], math.hypot(Rl[2, 1], Rl[2, 2]))])
+                a_kin = tilt.kin_tilt(q_meas, stance, cur_feet[stance][1])
+                a_src = (1.0 - P["stab_imu"]) * a_kin + P["stab_imu"] * a_imu
+                if stab_ang is None:
+                    stab_ang = a_src.copy()
+                stab_ang = stab_ang + np.array([gyro[0], gyro[1]]) * dt
+                stab_ang = stab_ang + (dt / (P["stab_att_tau"] + dt)) * (a_src - stab_ang)
+                # heading from the gait estimator (gyro-tracked pelvis yaw), so stab_est does not change the yaw it sees
+                R_stab = rotz(math.atan2(R_meas[1, 0], R_meas[0, 0])) @ SN._ry(stab_ang[1]) @ SN._rx(stab_ang[0])
+                if P["stab_est"]:
+                    R_meas = R_stab
             sup = {s: np.array([cur_feet[s][0][0], cur_feet[s][0][1], fz[s]]) + heel_off[s] for s in "LR"}
             c3, kin_feet = SN.estimate_com(r, q_meas, R_meas, sup, (1.0 if stance == "L" else 0.0) if sw is not None else wl)
+            if R_stab is not None:
+                cs3, _ = SN.estimate_com(r, q_meas, R_stab, sup, (1.0 if stance == "L" else 0.0) if sw is not None else wl)
+                cs = cs3[:2]
+                if cs_prev is None:
+                    cs_prev = cs.copy()
+                a_s = dt / (P["tau_v"] + dt)
+                vs_f = (1 - a_s) * vs_f + a_s * (cs - cs_prev) / dt
+                cs_prev = cs.copy()
             c = c3[:2]
             if c_prev is None:
                 c_prev = c.copy()
@@ -477,19 +570,21 @@ class Walker:
                 hi = np.maximum(cur_feet["L"][0], cur_feet["R"][0]) + np.array([box[1], box[2]])
                 p_cl = np.clip(p_cmd, lo, hi)
             # ---------------- step adjustment (capture point): residual DCM error moves the swing landing
-            if sw is not None and P["step_gain"]:
+            is_rec = bool(P["rec_step"] and sw is not None and abs(sw[2] - t_sw_end) < 1e-9)
+            if sw is not None and (P["step_gain"] or is_rec):
                 side, ta, tb, fr, to = sw
                 ph = (t_now - ta) / (tb - ta)
-                if ph < P["freeze"]:
+                if ph < (P["rec_freeze"] if is_rec else P["freeze"]):
                     tau_rem = tb - t_now
                     # predicted DCM at touchdown with the clipped ZMP, minus the reference DCM at touchdown
-                    xi_s = xi if P["step_fb"] == "meas" else xi_fb
+                    xi_s = xi if (P["step_fb"] == "meas" or is_rec) else xi_fb
                     xi_td = p_cl + (xi_s - p_cl) * math.exp(w * tau_rem)
                     _, xi_td_ref = plan.at(tb - 1e-6)
-                    delta = P["step_gain"] * (xi_td - xi_td_ref)
+                    # stop fix 1: the closing step becomes a capture step on the measured DCM
+                    delta = (P["rec_gain"] if is_rec else P["step_gain"]) * (xi_td - xi_td_ref)
                     Rz = rotz(to[1])[:2, :2]
                     dl = Rz.T @ delta
-                    lim = np.array(P["step_lim"]) * sc
+                    lim = np.array(P["rec_lim"] if is_rec else P["step_lim"]) * sc
                     dl = np.clip(dl, -lim, lim)
                     # no crossing: keep the lateral distance to the stance foot >= 0.6 x the stance width
                     delta = Rz @ dl
@@ -513,6 +608,18 @@ class Walker:
                 a2 = dt / (P["adm_tau"] + dt)
                 adm_f = (1 - a2) * adm_f + a2 * e_m
                 x_out = xc + np.clip(np.array(P["k_adm"]) * adm_f, -P["adm_lim"] * sc, P["adm_lim"] * sc)
+            if P["stab"]:
+                # x1 while standing before the first swing, ramps to x stab_gait into the gait and back to x1 after it
+                rr = max(P["stab_ramp"], 1e-6)
+                g_in = float(np.clip((t_sw_0 - t_now) / rr, 0.0, 1.0))
+                g_out = float(np.clip((t_now - t_sw_end) / rr, 0.0, 1.0))
+                g_s = P["stab_gait"] + (1.0 - P["stab_gait"]) * max(g_in, g_out)
+                e_s = (xi if cs is None else cs + vs_f / w) - (xc + vc / w)
+                a3 = dt / (P["stab_tau"] + dt)
+                stab_f = (1 - a3) * stab_f + a3 * e_s
+                if P["stab_ki"]:
+                    stab_i = np.clip(stab_i - g_s * P["stab_ki"] * stab_f * dt, -P["stab_i_lim"] * sc, P["stab_i_lim"] * sc)
+                    x_out = x_out + stab_i
             if P["com_off"] is not None:
                 x_out = x_out + np.array([P["com_off"](t_now), 0.0])
             # ---------------- legs: swing foot target
@@ -616,6 +723,8 @@ class Walker:
                 pz = pel0[2] + (z_nom - pel0[2]) * min_jerk(min(1.0, t_now / max(P["z_ramp"], 1e-3)))
                 if P["z_drop"] is not None:
                     pz -= float(P["z_drop"](t_now))
+                if P["crouch_dz"]:
+                    pz -= P["crouch_dz"] * sc * s_stop        # stop fix 2: active CoM drop over the deceleration
                 for s in loaded + ([sw[0]] if sw is not None and (t_now - sw[1]) / (sw[2] - sw[1]) > 0.6 else []):
                     hip = np.array([x_out[0] + off[0], x_out[1] + off[1], 0.0]) + Rp @ hip_off[s]
                     fp = tg[0 if s == "L" else 1][2]
@@ -656,6 +765,29 @@ class Walker:
                     if not (sw is not None and sw[0] == s):
                         ir = r.idx[f"{s}_ankle_roll"]
                         q[ir] = float(np.clip(q[ir] + d_r, r.lo[ir], r.hi[ir]))
+            if P["stab"]:
+                yf = 0.5 * (cur_feet["L"][1] + cur_feet["R"][1]) if sw is None else cur_feet[stance][1]
+                el = rotz(yf)[:2, :2].T @ stab_f
+                ka, kh = g_s * np.array(P["stab_k_ank"], float), g_s * np.array(P["stab_k_hip"], float)
+                la, lh = np.radians(P["stab_ank_lim"]), np.radians(P["stab_hip_lim"])
+                d_a = np.clip(ka * el, -la, la)
+                ex = el - np.where(np.abs(ka) > 1e-9, d_a / np.where(np.abs(ka) > 1e-9, ka, 1.0), 0.0)
+                d_h = np.clip(kh * ex, -lh, lh)
+                for s in "LR":
+                    if sw is not None and sw[0] == s:
+                        continue
+                    wgt = 1.0 if sw is not None else (wl if s == "L" else 1 - wl)
+                    for j, v in ((f"{s}_ankle_pitch", d_a[0]), (f"{s}_ankle_roll", d_a[1]), (f"{s}_hip_pitch", wgt * d_h[0]), (f"{s}_hip_roll", wgt * d_h[1])):
+                        ij = r.idx[j]
+                        q[ij] = float(np.clip(q[ij] + v, r.lo[ij], r.hi[ij]))
+            if P["pre_ank_deg"] or P["pre_hip_deg"]:
+                for s in "LR":       # stop fix 3: ankle / hip pitch pre-load against the backward post-stop tip
+                    if sw is not None and sw[0] == s:
+                        continue
+                    for j, v in ((f"{s}_ankle_pitch", P["pre_ank_deg"]), (f"{s}_hip_pitch", P["pre_hip_deg"])):
+                        if v:
+                            ij = r.idx[j]
+                            q[ij] = float(np.clip(q[ij] + math.radians(v) * s_stop, r.lo[ij], r.hi[ij]))
             if P["push_deg"]:
                 for s in "LR":       # toe-off push: extra plantarflexion on the rising trailing foot
                     if push_f[s] > 0 and not (sw is not None and sw[0] == s):
