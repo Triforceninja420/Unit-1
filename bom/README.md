@@ -13,6 +13,7 @@
 | `bom/ankle_redesign_study.py` | Ankle redesign study, all six sizes (Craig 2026-12-10 5:42 AM PT, audit pick 1: "Open the design" - more ankle pitch torque and dorsiflexion past 20 deg) |
 | `bom/ankle_stage.py` | Ankle 2.5:1 spur stage on the Feetech STS3250 (docs/mechanical/ANKLE_STAGE.md) |
 | `bom/arm_wrist.py` | Arm and wrist (checklist item 40): does the forearm hold its three STS3032 servos (forearm roll, wrist flex, wrist deviation) next to the elbow tongue the joint-stop ... |
+| `bom/articulation.py` | Full articulation, the nine remaining joints (JAD-83): sizing math, added mass and skin numbers for docs/articulation/ |
 | `bom/build_bom.py` | Unit-1 bill of materials as data |
 | `bom/cf_spar.py` | Optional carbon-fibre spar inserts in the HD-family femur bar (JAD-65, checklist item 46): geometry of cad/cf_spar.scad, section stiffness with and without the ... |
 | `bom/component_data.py` | Sourced component data and head-load ESTIMATES (JAD-64, checklist items 59, 60, 133) |

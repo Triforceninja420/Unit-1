@@ -53,6 +53,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/mechanical/test_ankle_linkage_study.py` | bom/ankle_linkage_study.py, cad/ankle_linkage.scad and docs/mechanical/ANKLE_LINKAGE_STUDY.md agree; the kinematics close. |
 | `test/mechanical/test_ankle_stage.py` | docs/mechanical/ANKLE_STAGE.md carries the numbers bom/ankle_stage.py computes, and the stage CAD and BOM rows exist. |
 | `test/mechanical/test_ankle_stage_drawn.py` | The 2.5:1 ankle pitch stage drawn beside the ankle (Craig 2026-12-10 7:53 AM PT, D9; docs/mechanical/ANKLE_JOINT.md section 15): the SCAD draws it by default, ... |
+| `test/mechanical/test_articulation.py` | Full articulation (JAD-83, bom/articulation.py, docs/articulation/): fresh blocks, mass under the 40.82 kg cap and the 68.04 kg ceiling, sizing claims. |
 | `test/mechanical/test_cad_consistency.py` | CAD parameter consistency: constants repeated across cad/*.scad must agree |
 | `test/mechanical/test_cf_spar.py` | Optional CF spar inserts in the HD-family femur bar (JAD-65, checklist item 46): the generated doc block is current, the slots clear the bay, the wire tunnel and the ... |
 | `test/mechanical/test_fab.py` | Phase 5: FAB_GUIDE present with the dock, dock SCAD table matches the variants, variant sim sane. |
