@@ -417,6 +417,8 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B42 | | | | | |
 | B43 | | | | | |
 | B44 | | | | | |
+| B45 | | | | | |
+| B46 | | | | | |
 
 ## 4. Added procedures (appended)
 
@@ -461,3 +463,23 @@ Craig accepted HD at 1.17 × the heel-rise torque against the 1.20 target **on c
 - **Pass:** η ≥ 0.92 at every load point `[doc]` (`docs/mechanical/ANKLE_STAGE.md` section 9, A1; design 0.95, ESTIMATE); output stall ≥ 9.99 N·m, the HD heel-rise need at the high mass with the foot skin and the stage `[derived]` (`docs/mechanical/ANKLE_REDESIGN_STUDY.md`, option B); η ≥ 0.92 gives about 1.13 × at HD and the break-even is η ≈ 0.815 `[derived]`; the HD heel lift holds for 5 s without the servo's overload protection tripping `[none]` (Jade's call).
 - **If it fails:** report to Craig with the measured η and margin; the options in the study (a higher ratio at HD, a different actuator class) are his.
 - **Record:** section 3 row B44; then `docs/mechanical/ANKLE_JOINT.md` section 14 and `docs/OPEN_FLAGS.md`.
+
+### B45. Full-body sleeves: torque against joint angle and pleat travel at the hip, knee and ankle (walk pass 3, docs/sim/WALK_MODE_PASS3.md section 6.3; Jade's call for Craig's review, 2026-12-10)
+
+The full silicone body is the primary walking configuration (Craig 3:29 PM PT). The sim models each joint sleeve as a linear spring and damper (pleated: 10 % of the tight tube; ankle slack), with no limit on pleat travel. If a pleat runs out of travel, the sleeve acts as the tight tube: 1.9–3.4 N·m at the hip pitch at the normal walk and 2.5–4.6 N·m in the run (ESTIMATE), a third to over half of the hip pitch servo's stall.
+
+- **Measure:** the sleeve's restoring torque against the joint angle at the hip pitch, hip roll, knee and ankle pitch, through the gait range and the joint-stop range, loading and unloading. Record the angle where the torque curve turns steep (the pleat runs out of travel) and the hysteresis loop at 1 Hz and 3 Hz.
+- **Equipment:** one leg of the size under test with the full-body skin and sleeves fitted, unpowered and with the servos back-driven or removed; a torque arm with a load cell or a calibrated spring scale; a protractor or encoder on the joint; a camera for the pleats.
+- **Conditions:** 20–25 °C; skin at room temperature for at least 1 h; joints at the stance angles at the start; three runs per joint.
+- **Pass:** (a) no pleat runs out of travel within 60° of hip pitch, 15° of hip roll, 90° of knee flexion and the full ankle range (the run's excursions in section 6.1 plus margin, `[derived]`); (b) torque within the gait range at most 2 × the pleated estimate for the size in the JSON's `sleeves` block `[none]` (Jade's call); (c) no fill bunching that stops the knee short of the 135° soft limit.
+- **If it fails:** report to Craig with the measured curve; the sleeve pattern, fill share and pleat depth are design choices for him; the sim then uses the measured curve.
+- **Record:** append the result to section 3 of this file as B45, then docs/sim/WALK_MODE_PASS3.md section 6.3 and `docs/OPEN_FLAGS.md`.
+
+### B46. Ankle stage clearance in a 90° turn on the gantry (walk pass 3, Craig 2:51 PM PT pick 1: 20 mm hard rule)
+
+- **Measure:** the closest approach of each ankle pitch stage (output gear and plates) to the other leg (foot, toes, shank, its stage) and to the floor, through the size's pass-3 90° turn and 10 steps of the walk. Use high-speed video from two angles against a scale, or contact tape at the gear and plate edges.
+- **Equipment:** the robot on the gantry (rated at least 3 kN, `docs/overview/SAFETY.md` section 7) with the full-body skin fitted, the turn and walk settings of `sim/mujoco/results/walk_mode_pass3_results.json`, two cameras at 240 fps or more, a 5 mm grid board.
+- **Conditions:** flat, dry, hard floor; harness slack 25 mm; five turns each way.
+- **Pass:** minimum clearance ≥ 20 mm in every run `[doc]` (the pass-3 search rule; sim minimum 39.5–50.2 mm on the baseline-skin turns, ESTIMATE).
+- **If it fails:** no run is counted; the turn settings are re-searched with the measured envelope.
+- **Record:** append the result to section 3 of this file as B46; docs/sim/WALK_MODE_PASS3.md section 2.
