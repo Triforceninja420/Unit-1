@@ -78,3 +78,25 @@ def test_full_body_is_headline_and_bare_is_faster():
             for j in W.JOINTS:
                 s_ = e["sleeves"][g]
                 assert s_["full"][j]["tight"] >= s_["full"][j]["pleated"] >= s_["baseline"][j]["pleated"]
+
+
+# Craig 5:00 PM PT: the targets are human gait scaled to the leg length (dynamic similarity); the literal 1.2-1.4 m/s is rejected
+APPROVED = {  # size: (normal_lo, normal_hi, run, sprint_ref) m/s, skin-on
+    "S": (0.61, 0.71, 1.78, 3.54), "HD-S": (0.63, 0.74, 1.84, 3.67), "M": (0.65, 0.76, 1.91, 3.80),
+    "HD-M": (0.67, 0.79, 1.97, 3.92), "L": (0.70, 0.81, 2.03, 4.04), "HD": (0.70, 0.81, 2.03, 4.04)}
+
+
+def test_approved_speed_targets_pinned():
+    for n, (lo, hi, run, spr) in APPROVED.items():
+        t = W.targets(n)
+        assert abs(t["normal_lo"] - lo) < 0.006 and abs(t["normal_hi"] - hi) < 0.006, n
+        assert abs(t["run"] - run) < 0.006 and abs(t["sprint_ref"] - spr) < 0.006, n
+        assert abs(t["slow"] - BARS[n]) < 0.003, n                      # slow bars stay as milestone 1
+        assert t["normal_hi"] < 1.2                                     # not the literal human 1.2-1.4 m/s
+    spec = open(os.path.join(ROOT, "docs", "overview", "SPEC_SHEET.md")).read()
+    row = [l for l in spec.splitlines() if l.startswith("| Walking speed targets")][0]
+    for n, (lo, hi, run, spr) in APPROVED.items():
+        assert f"{lo:.2f}–{hi:.2f}" in row and f"{run:.2f}" in row, n
+    assert "literal 1.2–1.4 m/s is rejected" in row and "5:00 PM PT" in row
+    dec = open(os.path.join(ROOT, "docs", "DECISIONS.md")).read()
+    assert "The literal human 1.2–1.4 m/s at Unit-1's size is rejected" in dec

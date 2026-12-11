@@ -122,6 +122,7 @@ All applied in the commits of the last column; the DECISIONS entry is "Craig's f
 | E40 | Walk pass 3 picks (were the pass-2 section 6 brackets) | **Keep the stage with a hard 20 mm clearance rule in every turn and step search; controller first, no hardware change, then a paper torque-headroom study; slow-walk bar unchanged** (Craig 2:51 PM PT, on the call). | same, 2:51 PM PT |
 | E41 | Primary walking configuration | **Full silicone body** (the pass-2 "full" skin: current skin, human-outline fill, pleated hip and knee sleeves, slack ankle sleeve) for walking and for the normal-walk and sprint targets; the baseline skin is the second column (Craig 3:29 PM PT). | `docs/DECISIONS.md` 3:29 PM PT |
 | E42 | Ultimate walking goal | **Skin-on moves like a normal person:** the human normal-walk and run targets are set for the full body, the actuator requirements are sized skin-on, and the bare-chassis top speeds with the same actuators are a second column (Craig 3:30 PM PT). | same, 3:30 PM PT |
+| E43 | Walking speed targets | **Human gait scaled to Unit-1's leg length (dynamic similarity):** normal walk 0.61–0.81 m/s across sizes, run with a flight phase 1.78–2.03 m/s, sprint 3.54–4.04 m/s (higher tiers only), skin-on; the bare-chassis top speeds are a second column; the literal 1.2–1.4 m/s is rejected; the slow-walk bars stay as milestone 1. Per-size values: `docs/overview/SPEC_SHEET.md` (Craig 5:00 PM PT). | same, 5:00 PM PT |
 
 ## Full articulation open items E60–E69 (JAD-83, 2026-12-10; open, appended at the end of the file)
 

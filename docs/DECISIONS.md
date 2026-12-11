@@ -2252,3 +2252,18 @@ Design pages: `docs/articulation/ARTICULATION_OVERVIEW.md` (summary, totals, che
 **Jade's calls for Craig's review** (details in the overview, section 5): (1) waist yaw through 2.5:1 at 90 deg/s; (2) spine bend 45° flexion / 20° extension, spring balanced per size against the full-body sleeve; (3) **side bend left out of the baseline, as Craig said at 4:05 AM PT, although the brief listed it; it is sized as an option (MX-64AT 2:1, ±20°, +0.16–0.21 kg)**; (4) key pinch on an STS3215 opposition servo with a 10 mm drum, reacting on the index's 0° splay stop; (5) MEMS-barometer pad sensors with a palm hub on bus B (IDs 82 / 83 proposed), splay servo IDs 74–81 proposed; (6) splay 0–20°, middle ±10°, tendons crossing at the splay axis; (7) subtalar axis in the sagittal plane, servo flat, 1 : 1.3 push rod; (8) knee twist 3.0 N·m/rad, stops ±17°; (9) neck-roll pass rule rated ≥ 2 × static, neck sleeve as a slack band (the STS3032 passes at every size); (10) girdle 3:1 elevation, spring at 0.6 of the hanging moment, 30 / 8 / ±25°.
 
 **Headline finding:** servo bodies alone fill 75 % (L, HD) to 133 % (HD-S) of the chest above the waist with all nine items, so the chest does not hold them as drawn at S, HD-S and M. Ten design picks for Craig are in the overview, section 6.
+
+## 2026-12-10, 5:00 PM PT — "Walks like a normal person" means human gait scaled to Unit-1's leg length (Craig; logged by Jade about 5:05 PM PT)
+
+Craig approved both bracketed picks of walk pass 3. **Speed targets (skin-on, full silicone body):** human gait scaled to each size's leg length by dynamic similarity (same Froude number v² / (g l), Alexander & Jayes 1983; human hip height 922 mm), as derived in `docs/sim/WALK_MODE_PASS3.md` section 5 and `sim/walk_speed_requirements.py` `targets()`:
+
+| Size | Normal walk m/s (human 1.2–1.4) | Run with a flight phase m/s (human 3.5) | Sprint m/s, higher tiers only (human 6.97) |
+|---|---|---|---|
+| S | 0.61–0.71 | 1.78 | 3.54 |
+| HD-S | 0.63–0.74 | 1.84 | 3.67 |
+| M | 0.65–0.76 | 1.91 | 3.80 |
+| HD-M | 0.67–0.79 | 1.97 | 3.92 |
+| L | 0.70–0.81 | 2.03 | 4.04 |
+| HD | 0.70–0.81 | 2.03 | 4.04 |
+
+Across sizes: normal walk 0.61–0.81 m/s, run 1.78–2.03 m/s, sprint 3.54–4.04 m/s (higher tiers). **The literal human 1.2–1.4 m/s at Unit-1's size is rejected** (on Unit-1's 0.24–0.31 m legs it is Fr 0.47–0.84, a fast walk at or past the human walk-to-run transition near Fr 0.5; a human normal walk is Fr 0.16–0.22). **The bare-chassis column is kept:** the leg actuators are sized skin-on at these targets and the bare-chassis top speeds with the same actuators are reported beside them (paper ESTIMATE, walk pass 3 section 6.5: walk 0.75–0.86 m/s, run 1.86–2.14 m/s). The slow-walk bars stay as **milestone 1** (S 0.483, HD-S 0.501, M 0.517, HD-M 0.534, L 0.55, HD 0.55 m/s). Pinned by `test/sim/test_walk_speed_requirements.py`; listed in `docs/overview/SPEC_SHEET.md` and `docs/OPEN_FLAGS.md` E43. No approved hardware spec changed with this entry.
