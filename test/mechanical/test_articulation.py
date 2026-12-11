@@ -71,9 +71,17 @@ def test_round2_picks():
         assert A.build(n)["final"]["frac"] <= 1.0 or n == "HD-S", n
         tb = A.totals_built(n)
         assert tb["new"][1] < A.CAP_KG and tb["added"] <= A.totals(n)["added"], n
-    assert A.build("HD-S")["today"]["frac"] > 1.0 and A.build("HD-S")["hand_parts"] == "sensors"   # HD-S over before any chest item
-    assert A.build("M")["hand_parts"] == "no splay"
-    assert "6 spine bending" in A.build("L")["built"] and "6 spine bending" not in A.build("S")["built"]
+    # Craig 5:23 PM PT pick 11: DIP coupled + one splay servo per upper arm at S, HD-S, M; the full count at HD-M, L, HD
+    assert A.build("HD-S")["today"]["frac"] > 1.0 and A.build("HD-S")["hand_parts"] == "no swap"   # coupling brings HD-S under 100 %
+    assert A.build("M")["hand_parts"] == "full" and A.build("S")["hand_parts"] == "full"
+    assert "6 spine bending" in A.build("L")["built"] and "6 spine bending" not in A.build("HD-M")["built"]
+    for n in A.COUPLED:
+        assert A.hand_count(n)["total"] == 26 and A.arm_pack(n)["n_fit"] >= 1, n   # the one splay servo per arm fits
+    for n in ("HD-M", "L", "HD"):
+        assert A.hand_count(n)["total"] == 40, n
+    for n in A.SIZES:
+        assert A.bus_load(n)["ms"] < A.bus_load(n)["limit_ms"], n
+    assert A.HDS_HIP_ACCEPTED == 105.0 == A.HDS_PACK["hip_soft_moved"]     # pick 12
     for n in A.SIZES:
         assert "1 spine rotation" not in A.build(n)["built"] and "5 shoulder girdle" not in A.build(n)["built"], n
     # pick 2: the MX-64AT is not smaller than the AK45-10, so the switch never helps the re-check

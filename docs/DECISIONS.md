@@ -2284,3 +2284,12 @@ Craig approved every bracketed pick of `docs/articulation/ARTICULATION_OVERVIEW.
 10. **Hip 120 at HD-S:** move the battery pack back as well; check the CoM shift and the clearance.
 
 Implementation and results: `docs/articulation/ARTICULATION_OVERVIEW.md` (picks marked resolved) and the pages beside it; open items E70 on in `docs/OPEN_FLAGS.md`; bench B70 on in `docs/articulation/ARTICULATION_BENCH.md`.
+
+## 2026-12-10, 5:23 PM PT — Full articulation picks 11 and 12: coupled hands at S, HD-S and M; 105° hip flexion at HD-S (Craig; logged by Jade, JAD-83)
+
+11. **Hand motors at S, HD-S and M:** move only the four finger-spread (splay) servos per arm into the upper arm, and couple each finger's two distal joints (DIP and PIP driven by one servo through a linkage or tendon) to cut the hand servo count. HD-M, L and HD keep the full servo count where it already fits.
+12. **HD-S hip flexion:** accept 105° at HD-S only, as a size-specific limit (walking and running need far less; 120° only matters for deep squats). Revisit if chores return (`docs/OPEN_FLAGS.md` E74). The battery pack-back move stays as designed.
+
+**Finding while implementing pick 11 (Jade's call for Craig's review):** only one STS3032 fits per upper arm at S, HD-S and M. The bar's free length is 43.5–57.0 mm against the 118 mm four splay servos need. So the four splay servos per arm become **one per arm in the upper arm, driving all four fingers' spread through a fan linkage** (coupled splay). The DIP couples to the PIP at 0.9 on the four long fingers; the thumb is unchanged. Hand servos at S, HD-S and M: 26 in all, 24 in the chest (32 today). The question to Craig is in `docs/articulation/ARTICULATION_OVERVIEW.md` section 6.
+
+Results: `docs/articulation/CHEST_AND_ARMS.md`. No approved spec changed with this entry (sizes, AK45-10, 6S, pod, joint-stop numbers, stock STS3250 ankle, forearm lengths and standing height are unchanged; the HD-S limit applies after the bench, like the other new soft limits).
