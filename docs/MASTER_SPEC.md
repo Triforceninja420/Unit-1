@@ -40,13 +40,14 @@ All sim ESTIMATES on the rated-torque servo model with the torque-aware layer on
 - **No size reaches its milestone-1 slow-walk bar** (best 80 %, HD-S); gains over pass 6 are +0.005 to +0.022 m/s.
 - **Turns:** the pass 5 HD turn held 7/8 robust and 2/6 held-out (`docs/sim/WALK_MODE_PASS5.md`). The "HD 4/6 held-out" figure is the **HD turn** with the pass-7 HD timing (8/8 robust, 4/6 held-out; `docs/sim/WALK_MODE_PASS7.md` section 4), not the HD walk, which holds 6/6.
 - **Bottleneck:** pass 7 does **not** say hardware is the bottleneck. It says timing is not what limits speed, the torque-aware layer still clips on 60–74 % of control steps at every size, and the big sizes realise only 55 % (HD), 64 % (L) and 76 % (HD-M) of their planned speed (tracking). Passes 5 and 6 likewise found the large sizes limited mostly by step-to-step tracking. Whether the remaining gap is the controller or the motors is not settled by the committed docs (E81).
+- **In progress:** at 1:12 PM PT Craig approved an HD turn fix plus walk pass 8, with no tuning on the held-out runs. No results from that work are recorded here yet; the table above stays on pass 7 until they are committed.
 
 ## 3. Ankles: 3-DOF
 
 - **Spec (Craig, 2026-12-11):** each ankle is **3-DOF: plantarflexion, dorsiflexion and inversion-eversion**. It is no longer described as a single STS3250 servo.
-- **Today's design, for comparison:** the drawn ankle has pitch (plantarflexion and dorsiflexion, with the 2.5:1 pitch stage of Craig's 6:31 AM PT pick A1, drawn beside the ankle, D9) and roll (`cad/ankle_joint.scad`, two STS3250 in direct drive), plus the swiveling subtalar roll re-clock of the full-articulation design (`docs/articulation/LEGS.md`). How Craig's three motions map onto axes and actuators is not yet drawn.
+- **Today's design, for comparison:** the drawn ankle has pitch (plantarflexion and dorsiflexion, with the 2.5:1 pitch stage of Craig's 6:31 AM PT pick A1, drawn beside the ankle, D9) and roll (`cad/ankle_joint.scad`, two STS3250 in direct drive), plus the swiveling subtalar roll re-clock of the full-articulation design (`docs/articulation/LEGS.md`). The parallel RSU ankle study (1:05 PM PT, `docs/mechanical/PARALLEL_ANKLE_RSU.md`) maps the three motions on paper: plantarflexion and dorsiflexion are pitch, inversion-eversion is roll.
 - **Open question (flag E79):** the shared rules file on the box (`/workspace/unit1_common_rules.md`) said "stock STS3250 ankle", while the walk specs use the AK45-10 at every leg joint. Which actuator drives the ankle is **unresolved**. Actuator selection is parked **for the fabricator**; the DOF spec itself is Craig's.
-- **Mass and volume:** 3-DOF ankles add mass and volume that are **not yet budgeted** anywhere (no figure exists yet; TBD). Any added mass is re-checked against the 40.82 kg cap (B16).
+- **Mass and volume:** 3-DOF ankles add mass and volume that are **not yet budgeted** anywhere (later quantified for one candidate, the DAMIAO pairs of the RSU study: +2.19–2.29 kg or +5.70–5.81 kg per robot, ESTIMATE, E79 update; neither pair fits the shank, E82). Any added mass is re-checked against the 40.82 kg cap (B16).
 
 ## 4. Size lineup
 
@@ -92,6 +93,6 @@ It reports new releases, price drops, spec improvements and shipping-date change
 | Flag | Item | Who |
 | :--- | :--- | :--- |
 | E78 | Sim and pinned test still use the old 0.61–0.81 m/s normal-walk target | walk sim job |
-| E79 | Ankle actuator unresolved: "stock STS3250" in the rules file vs AK45-10 at every leg joint elsewhere; 3-DOF mapping not drawn; added mass and volume not budgeted | design pass; actuator pick for the fabricator |
+| E79 | Ankle actuator unresolved: "stock STS3250" in the rules file vs AK45-10 at every leg joint elsewhere (axis mapping and candidate masses added by the RSU study, 1:05 PM PT; E82–E85) | design pass; actuator pick for the fabricator |
 | E80 | Roadmap targets vs estimates: HD-S about 2034 without pod-out, later than the 2032 small-size target | tracked; daily parts sweep |
-| E81 | Walk-result claims not supported by the committed data (see `docs/OPEN_FLAGS.md`) | docs, when pass 7 lands |
+| E81 | Walk-result claims compared with the pass-7 data (see `docs/OPEN_FLAGS.md`) | walk sim job, next pass |
