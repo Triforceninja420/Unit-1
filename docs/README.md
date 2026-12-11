@@ -119,6 +119,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 | `docs/sim/WALK_MODE_PASS4.md` | Walk pass 4 (full silicone body headline): new gait planner (stride ramp, energy-aware LIPM step timing, human gait features), speed against the slow bar and the normal-walk target, full-body L and HD turns fixed, HD-M re-check (sim ESTIMATES) |
 | `docs/sim/WALK_MODE_PASS5.md` | Walk pass 5 (full silicone body headline): torque-aware joint layer (`sim/mujoco/torque5.py`); every size holds 8/8 robust on the rated-torque servo model, speed against the slow bar and the normal walk, full-body L and HD turns re-checked on the rated model, HD turn torque-headroom paper sweep (sim ESTIMATES) |
 | `docs/sim/WALK_MODE_PASS6.md` | Walk pass 6 controller variation study (full silicone body, rated-torque model, torque-aware layer on): stride timing, hip–knee torque split, arm-swing coupling; ranked against the pass-5 walks of record (sim ESTIMATES) |
+| `docs/sim/WALK_MODE_PASS7.md` | Walk pass 7 per-size stride-timing re-search with the robust test in the loop (full silicone body, rated-torque model, torque-aware layer on): pass 6 vs pass 7 speed, robust, held-out, limiter rate and tracking per size, plus the HD turn check (sim ESTIMATES) |
 
 ## articulation/ — full articulation: the nine later-phase joints (JAD-83)
 

@@ -2371,3 +2371,15 @@ Craig confirmed these specs for the Unit-1 docs ("Craig confirmed: update the Un
 4. **Chassis: under 90 lb (40.82 kg), absolute ceiling 150 lb (68.04 kg), 6S battery** (unchanged).
 5. **Size lineup: S (small), HD-S (HD small), M (medium), HD-M (medium HD), L (large), HD.** Walk results are taken only from the latest committed pass docs (pass 6, 21d7351, until pass 7 lands).
 6. **Daily parts sweep as a standing process:** a daily routine around 8 AM PT over six part categories, logged to /workspace/unit1_parts_watch/log.md and reported to Craig in chat.
+
+## 2026-12-11, 12:55 PM PT — Walk pass 7: per-size stride-timing re-search, picks adopted (Jade)
+
+Craig approved pass 7 at 11:48 AM PT ("Yeah run another pass"). Result, in `docs/sim/WALK_MODE_PASS7.md` (all numbers sim ESTIMATES; rated-torque model, full silicone body, torque-aware layer on):
+
+- **Every size improves and holds 8/8 robust and 6/6 held-out** (36/36, up from 32/36): S 0.381 → 0.393, HD-S 0.386 → 0.401, M 0.317 → 0.339, HD-M 0.251 → 0.257, L 0.228 → 0.235, HD 0.188 → 0.193 m/s. Gains are +2 to +7 %; no size reaches its slow-walk bar (best 80 %, HD-S).
+- **Timing is not the limit:** the limiter rate stays 60–74 % and tracking at HD, L and HD-M stays 55–76 %.
+- **HD turn:** with the pass-7 HD swing timing and double support it holds 8/8 robust (was 7/8) and 4/6 held-out (was 2/6) in 0.606 s. No turn-controller rework.
+
+Jade's calls for Craig's review: the pass-7 picks become the walks of record at all six sizes; the HD turn uses the pass-7 HD swing timing and double support (0.0205 s); the final pick is chosen on the held-out runs, flagged as a selection caveat (B21 f).
+
+Open items are in OPEN_FLAGS B21. No approved spec changed with this entry.
