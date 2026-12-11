@@ -71,6 +71,12 @@ FILL_SHARE = 0.5
 PLEAT_K = 0.10
 NECK_K = 0.05      # the neck sleeve is a slack band (fold-out allowance), half the pleated residual: the tight tube cannot be turned by the head yaw (Jade's call)
 
+# ---- printed-part volumes rendered from the new CAD (openscad --hardwarnings, STL volume; cm3; update when the CAD changes)
+CAD_CM3 = {
+    "spine_yaw":   {"S": 23.06, "HD-S": 25.28, "M": 22.42, "HD-M": 37.52, "L": 32.46, "HD": 44.89},   # cad/spine.scad part="printed_yaw"
+    "spine_pitch": {"S": 29.22, "HD-S": 48.52, "M": 39.69, "HD-M": 72.14, "L": 57.61, "HD": 86.41},   # cad/spine.scad part="printed_pitch"
+}
+
 # ---- human references (sourced; angles unchanged by scale) -------------------------------------------------------------------
 REF = dict(
     trunk_rot_va=30.0,     # thoracolumbar rotation each side, VA 38 CFR 4.71a reference (physio-pedia ROM normative values, Table 2)
@@ -470,7 +476,7 @@ def added_g(n):
     out = {}
     ring_od = 0.70 * min(d, w)
     flange = 2 * math.pi / 4 * (ring_od ** 2 - (24.0 * s) ** 2) * 4.0 * s * wk / 1000 * RESIN
-    out["1 spine rotation"] = dict(servo=XM430["mass_g"], bearing_ring=50.0 * s ** 2, resin=flange + 6.0 * s ** 3,
+    out["1 spine rotation"] = dict(servo=XM430["mass_g"], bearing_ring=50.0 * s ** 2, resin=CAD_CM3["spine_yaw"][n] * RESIN + 6.0 * s ** 3,
                                    harness_loop=15.0 * s, fasteners=8.0 * s, skin_pleat=pleat_g(sl_t["perim_mm"], sy["pleat_mm"] * 0.5, sl_t["t_mm"]),
                                    pod_split=40.0)
     hn = hands(n)
@@ -484,7 +490,7 @@ def added_g(n):
                                     bearings_stage=2 * 18.0 * s ** 2, spring=2 * 10.0 * s ** 2, cable_ext=2 * 10.0 * s,
                                     skin_pleat=2 * pleat_g(gd and sleeve(n, "upper_arm", 31 * s / 2 + 8, 31 * s / 2 + 8, 1.0)["perim_mm"], gd["pleat_mm"] * 0.5,
                                                            sleeve(n, "upper_arm", 31 * s / 2 + 8, 31 * s / 2 + 8, 1.0)["t_mm"]))
-    out["6 spine bending"] = dict(ak45=AK45["mass_g"], yoke_resin=2 * 60 * s * 40 * s * 4 * s * wk / 1000 * RESIN, spring_assist=25.0 * s ** 3,
+    out["6 spine bending"] = dict(ak45=AK45["mass_g"], yoke_resin=CAD_CM3["spine_pitch"][n] * RESIN, spring_assist=25.0 * s ** 3,
                                   feed_can=12.0 * s, skin_pleat=pleat_g(sl_t["perim_mm"] * 0.5, sp["pleat_front_mm"] * 0.5, sl_t["t_mm"]))
     disc = 2 * math.pi * ((14.0 * s) ** 2 - (4.0 * s) ** 2) * 3.0 * s * wk / 1000 * RESIN
     out["7 knee twist"] = dict(discs=2 * disc, elastomer=2 * 6 * (4.0 * s) * (4.0 * s) * (3.0 * s) / 1000 * 1.1, pin_bearing=2 * 8.0 * s,
@@ -696,6 +702,7 @@ def main():
                 stale.append(name)
     js = json.dumps(results(), indent=1) + "\n"
     if mode == "--write":
+        os.makedirs(os.path.dirname(JSON_OUT), exist_ok=True)
         open(JSON_OUT, "w", encoding="utf-8").write(js)
     elif mode == "--check":
         if os.path.exists(JSON_OUT) and open(JSON_OUT, encoding="utf-8").read() != js:
