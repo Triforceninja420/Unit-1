@@ -2337,3 +2337,16 @@ Craig answered the three picks of the 2026-12-11 plan entry (`docs/articulation/
 3. **S, HD-S and M stay on the coupled hands until S1 passes bench B71 and the 3D layout E72 at that size.**
 
 No approved spec changed with this entry.
+
+## 2026-12-11 — Pod relocation layout study at all six sizes (Jade; results for Craig's three picks)
+
+Craig approved the study at 11:46 AM PT ("Yes to all 3"). Result, in `docs/articulation/POD_RELOCATION_STUDY.md` (volume arithmetic from existing CAD echoes and packing rules; ESTIMATES; no pod CAD exists):
+
+- **Fits with no outline change at HD-M, L and HD.** The SBC and three boards (424 cm³ with the dev-kit SBC) go into the free pelvis-bay volume (86 / 211 cm³), the free lower-band volume (58 / 165 cm³) and the rear pod's unused depth (280 / 49 cm³ of pod growth, 8.6 and 1.5 mm into margins of 16.1 and 21.2 mm). CoM height about 2 mm lower (0.34–0.42 % of H, upper bound), 2.4–2.6 g of harness. Shell-basis fill with the pod out: S2 111 % (HD-M) and 96 % (L, HD) against 148 and 127 % with it in; S3 144 % and 124 %.
+- **Does not fit at S, HD-S and M** without deepening the torso by 9.8, 17.2 and 6.5 mm (a spec change); the bay and band are almost full (S, HD-S). Nothing changes there, as Craig's pick 3 holds those sizes on the coupled hands.
+- **The head, thighs, upper arms and the back were rejected** (the head box is smaller than the demand and raises the CoM).
+- **New finding (E76):** on the torso-shell basis (shoulder-width box, PCM brick, speakers, fan, dev-kit SBC) built today is 102–112 % full, against 85–98 % on the section 2 screen. With the pod out and a bench-proved hand pack and 15 % structure share, S3 at L and HD needs k 0.94 (2027–2028 on the sourced trends), M 0.73, HD-M 0.77, S 0.68, HD-S 0.54. E77: no pod CAD.
+
+Jade's calls for Craig's review: shell basis as the planning basis (screen kept as the conservative bound); PCM brick in the lower band after the waist split; waist stack 20 mm; centroids 0.00 / 0.20 / 0.15; harness 1 g/m per conductor; greedy placement bay, band, pod.
+
+Picks for Craig (in the study, section 7): design the pod-out at HD-M, L and HD [yes]; leave S, HD-S, M as they are [yes]; confirm the PCM brick in the lower band [yes]. Not answered yet.
