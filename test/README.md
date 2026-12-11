@@ -113,6 +113,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/sim/test_gait4.py` | Walk pass 4 gait planner (`sim/mujoco/gait4.py`): step period and DCM offset inverse, longer steps go faster, stride ramp and closing step, timing clip, human-feature keys exist in the walker |
 | `test/sim/test_torque5.py` | Walk pass 5 torque-aware joint layer (`sim/mujoco/torque5.py`): reference rate limit and error clamp on the leg joints only, speed governor brakes only past its threshold, per-group overrides (stub robot, no MuJoCo) |
 | `test/sim/test_walk_variation6.py` | Walk pass 6 variation definitions (`sim/mujoco/walk_variation6.py`): family coverage, hip–knee product identity, timing and arm apply, arm-lag delay of position and velocity (stub robot, no MuJoCo) |
+| `test/sim/test_timing7.py` | Walk pass 7 timing search helpers (`sim/mujoco/timing7.py`): gene round trip and clipping, mutation stays in range, robust-first score with the 20 mm rule (no MuJoCo) |
 | `test/sim/test_walking_controller.py` | DCM walking controller (docs/sim/WALKING_CONTROLLER.md): saved results and the planner math |
 
 ## parts/ — BOM, mass, print manifest, component data
