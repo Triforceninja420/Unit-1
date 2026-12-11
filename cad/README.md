@@ -26,6 +26,7 @@ Render with `openscad --hardwarnings` (CI checks `cad/femur_knee.scad`; `tools/p
 | `cad/knee_assist.scad` | AK45 KNEE (Craig-approved 2026-12-09 11:37 PM PT): the applied knee's drums (0.5 x bar depth, drum 2 on the floor-plate hub, |
 | `cad/knee_block_ak45.scad` | SUPERSEDED STUDY SKETCH (Jade's call for Craig's review, 2026-12-10): the applied AK45-10 knee CAD is cad/ak45_knee.scad with |
 | `cad/knee_pad.scad` | AK45-10 knee flexion-stop pad (JAD-65, checklist item 45; seated-crouch end of the knee range). Units: mm. |
+| `cad/leg_articulation.scad` | full-articulation leg parts: the 40° oblique subtalar hinge with its push-rod lever (STS3250 kept flat) and the passive knee-twist elastomer stage with stops and lock pin, concept envelopes, all six sizes (docs/articulation/LEGS.md, JAD-83). Units: mm. |
 | `cad/palm.scad` | Unit-1 Bipedal Endoskeleton: Palm (MCP clevis block + thumb CMC mount + tendon routing) |
 | `cad/pelvis_bay.scad` | pelvis electronics bay (Craig-approved t331u at S; 2026-12-09 10:40 PM PT at M). Units: mm. |
 | `cad/servo_cluster.scad` | 3-DoF servo cluster block (shared by hip_block.scad and shoulder_block.scad). |
