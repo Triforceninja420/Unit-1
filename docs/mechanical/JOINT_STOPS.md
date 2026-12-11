@@ -448,3 +448,21 @@ The first five questions were answered on 2026-12-10, 12:15 AM PT (section 2a). 
 - **Shoulder yaw sign (sim): fixed by sim step 5 (`5d5dcba`).** The left `shoulder_yaw` range is now `-(ROM["sh_ir"]), (ROM["sh_er"])` before the JSON soft limits are applied.
 - `cad/pelvis_bay.scad` has no HD-S or HD-M row yet; its `HIP_RELIEF` table already carries them (HD-S and HD-M contents not drawn: every content box taken to span the thigh strip; the HD-S 6S1P pack box is TBD). The generator's HD-M bay height is 145.0 mm since 3:27 AM PT.
 - Run-away loads for all six sizes come from the MuJoCo model built by `sim/mujoco/build_model.py` (default mass model). That model now places the AK45-10 knee block, the drawn ankles and the rear pod from `sim/sim_mass.py` (`docs/sim/SIM_MASS.md`), which answers that file's note that the leg subtree inertias were low. Re-running `--write` on 2026-12-10 at about 1:30 AM PT changed the stored inertias by −1.9 % to +1.0 % (hip pitch: S 0.0285 → 0.0288, M 0.0448 → 0.0451, HD 0.0815 → 0.0800 kg·m²), so the stored tables already carried that mass. Each JSON records its `inertia_source` (model total, mid case).
+
+## 8. Approved targets for the full articulation (Craig, 2026-12-10, 5:04 PM PT pick 8 and 5:23 PM PT pick 12; firmware after the bench)
+
+These are **targets**, not limits in force: the joint-stop numbers above, the generated block and the firmware are unchanged until the parts are built and benched (`docs/articulation/ARTICULATION_BENCH.md`). Sizing: `docs/articulation/`.
+
+| Joint | Target | Sizes | Source | Bench |
+| :--- | :--- | :--- | :--- | :--- |
+| Hip flexion | 120° | S, M, HD-M, L, HD | AAOS; `docs/articulation/LEGS.md` section 3 (relief cuts and the content moves) | B66 |
+| Hip flexion | **105°** (size-specific; Craig pick 12) | HD-S | pack moved back 13.575 mm, all the bay allows; 120° would need 23.7 mm; revisit if chores return (`docs/OPEN_FLAGS.md` E74) | B66 |
+| Head yaw | ±80° (firmware 60 → 80°) | all | `docs/articulation/NECK_HEAD_GIRDLE.md` section 2 | B68 |
+| Subtalar | inversion 35° / eversion 15° (42.4° / 19.3° about the 40° oblique axis) | all | `docs/articulation/LEGS.md` section 1 | B64 |
+| Waist yaw | ±45° (plus hip yaw ±45° = ±90° torso) | all | `docs/articulation/SPINE.md` section 1 | B60 |
+| Spine pitch | flexion 45° / extension 20° | where built | `docs/articulation/SPINE.md` section 2 | B61 |
+| Neck roll | ±30° | all | `docs/articulation/NECK_HEAD_GIRDLE.md` section 1 | B67 |
+| Shoulder girdle | elevation 30° / depression 8°, protraction ±25° | where built | `docs/articulation/NECK_HEAD_GIRDLE.md` section 3 | B69 |
+| Finger splay | index, ring, little 0–20°; middle ±10° (coupled through the fan at S, HD-S, M) | all | `docs/articulation/HANDS_WRISTS.md` section 4, `docs/articulation/CHEST_AND_ARMS.md` section 4 | B71 |
+| Finger DIP | coupled to PIP at 0.9 (90° at PIP 100°) | S, HD-S, M | `docs/articulation/CHEST_AND_ARMS.md` section 4 | B71 |
+| Knee twist | ±15° passive, hard stops ±17°; locked in walk mode (pick 9) | all | `docs/articulation/LEGS.md` section 2 | B65 |

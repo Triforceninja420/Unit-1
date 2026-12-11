@@ -140,3 +140,14 @@ These are open items of the full-articulation design (`docs/articulation/ARTICUL
 | E67 | Skin patterns at the new joints | Waist band, trunk bend pleat, finger webs, ankle twist, knee-twist and girdle folds, groin crease band, neck slack band: fold allowances are in the detail pages; patterns and the measured residual stiffness (B60, B61) | fabricator |
 | E68 | HANDS.md section 8 item 5 | Still says no fingertip sensors may be added; update once Craig confirms pick 5 | docs, after pick 5 |
 | E69 | Bench B60–B69 | None run; `docs/articulation/ARTICULATION_BENCH.md` | fabricator |
+
+## Full articulation round 2 (Craig's picks of 2026-12-10, 5:04 and 5:23 PM PT; JAD-83)
+
+| # | Item | What is open | Who |
+| :--- | :--- | :--- | :--- |
+| E70 | E60–E69 status | Picks 1–12 are resolved (`docs/articulation/ARTICULATION_OVERVIEW.md` section 6). E61 is answered by the volume screen in `docs/articulation/CHEST_AND_ARMS.md` (see E72); E66 is answered by the bus per hand (B70); E68 is done (`docs/mechanical/HANDS.md` section 8). The others stand. | — |
+| E71 | HD-S chest over before any chest item | The volume screen puts HD-S at 101 % today, before the full articulation; the DIP coupling (pick 11) brings it to 89 % as built, without the key-pinch STS3215 swaps | design pass, with E72 |
+| E72 | Chest layout in 3D | The re-check is a volume screen (packing factors, 20 % structure and wiring), not a layout; built fills are 85–98 %, M at 98 % is tight; check a real 3D layout before building spine bend at M | design pass |
+| E73 | Coupled splay at S, HD-S, M | **Closed 5:40 PM PT: Craig approved** one splay STS3032 per upper arm spreading all four fingers through the fan (overview pick 13). Only bench B71 remains | fabricator (B71) |
+| E74 | HD-S hip flexion 105° | Craig accepted 105° at HD-S only (5:23 PM PT); revisit if chores return (deep squats, kneeling, floor pick-up). 120° there needs the pack 23.7 mm back, 10.1 mm more than the bay has | revisit with the chore roadmap |
+| E75 | Firmware for round 2 | Hand-node firmware (`HandController` on the node, IDs 82 / 83), the coupled PIP+DIP joint map and the fan splay at S, HD-S, M, the new soft-limit targets (`docs/mechanical/JOINT_STOPS.md` section 8): all after the bench | firmware, after the bench |

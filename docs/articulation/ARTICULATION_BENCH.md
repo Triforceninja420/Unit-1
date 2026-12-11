@@ -63,3 +63,25 @@ Written 2026-12-10 by Jade. These are for the fabricator; none has been run. The
 - **Measure:** elevation MX-64AT temperature holding the girdle at 30° with the skin-on arm out level, at HD first; the spring preload.
 - **Pass:** at S to L, stable temperature for 10 min; at HD, record the time to the MX-64AT temperature limit (the hold is 0.88× continuous by design, so it is time-limited).
 - **Record:** NECK_HEAD_GIRDLE.md section 3.
+
+## Round 2 (Craig's picks of 5:04 and 5:23 PM PT)
+
+B60's 7.5 % pass line at S is Craig's pick 3 (approved 5:04 PM PT); 3:1 on the waist is the fallback if S fails it.
+
+### B70. Hand bus timing with the hand nodes (pick 7, `docs/mechanical/HANDS.md` section 6)
+
+- **Measure:** on each hand node, the SYNC WRITE plus the position reads per frame on the hand bus: 13 servos at S, HD-S and M, 20 at HD-M, L and HD. On bus B, the frame time with the two hand nodes (IDs 82 / 83) in place of the hand servos.
+- **Pass:** hand bus 1.12 ms (13) or 1.68 ms (20) of writes plus reads under B16's 3.7 ms; bus B about 2.3 ms, under 3.7 ms; no missed frame in 10 min of hand motion.
+- **Record:** `docs/articulation/CHEST_AND_ARMS.md` section 3; B16 in `docs/BENCH_PROCEDURES.md` gets the hand-bus split noted when it is rerun.
+
+### B71. Coupled hand at S, HD-S and M: splay fan and DIP coupler (pick 11)
+
+- **Measure:** with the one upper-arm splay STS3032 per arm, the spread angle of index, ring and little (and the middle's travel) at full spool travel, the servo load at full spread with the skin on, and line friction across the elbow, forearm roll and wrist; DIP angle against PIP angle over the PIP range.
+- **Pass:** each finger reaches its splay target (`docs/mechanical/JOINT_STOPS.md` section 8) within 2°; load under the STS3032 rating; DIP at 0.9 × PIP within 5° and 90° at full PIP.
+- **Record:** `docs/articulation/CHEST_AND_ARMS.md` section 4.
+
+### B72. Wrist 1.5:1 stage (pick 6, HD-M, L, HD)
+
+- **Measure:** backlash at the wrist, the servo load holding the skin-on hand level for 10 min, and the temperature.
+- **Pass:** backlash under 1°; load at most 80 % of the staged rating (design 61 / 73 / 76 %); temperature under the hand module's 60 °C derate point.
+- **Record:** `docs/articulation/HANDS_WRISTS.md` section 5.
