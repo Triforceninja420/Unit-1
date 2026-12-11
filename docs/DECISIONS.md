@@ -2383,3 +2383,13 @@ Craig approved pass 7 at 11:48 AM PT ("Yeah run another pass"). Result, in `docs
 Jade's calls for Craig's review: the pass-7 picks become the walks of record at all six sizes; the HD turn uses the pass-7 HD swing timing and double support (0.0205 s); the final pick is chosen on the held-out runs, flagged as a selection caveat (B21 f).
 
 Open items are in OPEN_FLAGS B21. No approved spec changed with this entry.
+
+## 2026-12-11, 1:05 PM PT — Parallel RSU ankle spec: DAMIAO J6248P and J10010 pairs against the serial STS3250 ankle (Jade's calls for Craig's review)
+
+Craig's brief (12:46 PM PT) asked for a spec of a parallel ankle: two actuators on the shank near the knee driving the foot through RSU chains (rods together pitch the foot, rods opposed roll it), with the DAMIAO DM-J6248P-2EC as primary and the DM-J10010-2EC as the heavy-duty option for L and HD, a ±25° workspace, and a comparison with the serial STS3250 ankle. Result in `docs/mechanical/PARALLEL_ANKLE_RSU.md` (script `bom/parallel_ankle_rsu.py`; all numbers ESTIMATES except the cited datasheet figures):
+
+- Datasheets checked: J6248P 97 N·m peak, 30 N·m rated, 48:1, 24 V rated (20 V minimum), 660 g (manual V1.4; 628 g on the product page), $265.00; J10010 150 / 40 N·m, 10:1, 48 V rated, 1,485 g, $355.00 today (Craig's $357 is the Foxtech listing).
+- On paper the RSU chain works with either pair: all 121 poses of ±25° × ±25°, transmission angle 76–111°, and the 1.4 m/s, stair and balance requirements met. Mass moving with the foot falls from 258–312 g to 90–129 g, and the estimated bandwidth rises from 5.7 Hz (serial pitch) to 21.6–28.9 Hz.
+- Neither pair fits Unit-1's shank at any size (E82), and the speed requirement, not torque, sizes the actuator (E84).
+
+Jade's calls for Craig's review: the drawn serial STS3250 ankle stays the design of record at all six sizes; the RSU chain is proposed as the 3-DOF ankle's target architecture with the actuator TBD (for the fabricator, against the stated requirement); the J10010 is not recommended at any size; the RSU geometry (U-joint 10.5 mm above the deck, lugs 22 s mm forward and ±16 s mm to the side, crank sized to the speed corner) is a paper concept. Craig's design choices are listed in section 9 of the doc. No approved spec changed with this entry.
