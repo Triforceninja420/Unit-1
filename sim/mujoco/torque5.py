@@ -14,6 +14,9 @@ joint's request inside its envelope, in priority order:
 
 It only reshapes the reference and adds a feed-forward the servo's own clip still bounds, so it never raises the delivered
 torque above the rating. All numbers are sim ESTIMATES; gains are per walk entry (p['tac']).
+
+Walk pass 6: r.tac_stats counts control steps (ticks) and the ticks where the layer clips at least one leg joint, per
+stage (rate limit, error clamp, governor) and in total ('any'); activation rate = count / ticks.
 """
 import numpy as np
 
@@ -57,14 +60,21 @@ def install(r, tac):
         # 1. reference rate limit
         vmax = vf * r.w0 * dt
         dq = q_ref - st["q_prev"]
+        c_rate = leg & (np.abs(dq) > vmax)
         q_ref = np.where(leg, st["q_prev"] + np.clip(dq, -vmax, vmax), q_ref)
         st["q_prev"] = q_ref.copy()
         # 2. error clamp (damping priority)
         emax = ef * r.stall / np.maximum(r.kp, 1e-9)
         q_cmd = np.where(leg, q + np.clip(q_ref - q, -emax, emax), q_ref)
+        c_clamp = leg & (np.abs(q_ref - q) > emax)
         # 3. speed governor
         over = np.clip(np.abs(qd) / np.maximum(r.w0, 1e-9) - vs, 0.0, None)
         brake = np.where(leg, -kg * r.stall * over * np.sign(qd), 0.0)
+        c_gov = leg & (over > 0) & (kg > 0)
+        ts = r.tac_stats
+        ts["ticks"] += 1
+        ts["rate"] += int(c_rate.any()); ts["clamp"] += int(c_clamp.any()); ts["gov"] += int(c_gov.any())
+        ts["any"] += int((c_rate | c_clamp | c_gov).any())
         tau_ff = (np.zeros(n) if tau_ff is None else np.array(tau_ff, float)) + brake
         if qd_ref is not None:
             qd_ref = np.where(leg, np.clip(qd_ref, -vf * r.w0, vf * r.w0), qd_ref)
@@ -77,7 +87,16 @@ def install(r, tac):
     def reset_stand(*a, **k):
         reset()
         return base_reset(*a, **k)
+    r.tac_stats = dict(ticks=0, rate=0, clamp=0, gov=0, any=0)
     r.step = step
     r.reset_stand = reset_stand
     r.tac_reset = reset
     return r
+
+
+def activation(r):
+    """Share of control steps where the layer clipped at least one leg joint: {'any', 'rate', 'clamp', 'gov'} in 0..1."""
+    ts = getattr(r, "tac_stats", None)
+    if not ts or not ts["ticks"]:
+        return None
+    return {k: ts[k] / ts["ticks"] for k in ("any", "rate", "clamp", "gov")}

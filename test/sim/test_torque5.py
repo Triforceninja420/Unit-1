@@ -59,3 +59,16 @@ def test_per_group_override():
     q = r.calls[-1][0]
     assert abs(q[r.idx["L_knee"]] - 0.2 * 5.0 / 100.0) < 1e-12
     assert abs(q[r.idx["L_hip_pitch"]] - 1.0 * 5.0 / 100.0) < 1e-12
+
+
+def test_activation_counts():
+    r = stub()
+    T5.install(r, dict(vf=100.0, ef=0.4, vs=0.8, kg=4.0))
+    assert T5.activation(r) is None
+    r.step(np.zeros(len(r.names)))                         # nothing clipped
+    r.step(np.full(len(r.names), 1.0))                     # error clamp clips
+    r.d.qvel[r.idx["L_knee"]] = 9.0
+    r.step(r.d.qpos.copy())                                # governor brakes
+    a = T5.activation(r)
+    assert r.tac_stats["ticks"] == 3
+    assert abs(a["clamp"] - 1 / 3) < 1e-12 and abs(a["gov"] - 1 / 3) < 1e-12 and abs(a["any"] - 2 / 3) < 1e-12
