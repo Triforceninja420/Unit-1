@@ -6,7 +6,7 @@
   "S": {
    "added_g": {
     "1 spine rotation": 564.6,
-    "2 hands and wrists": 317.2,
+    "2 hands and wrists": 326.3,
     "3 subtalar ankle": 48.0,
     "4 neck side bend": 34.2,
     "5 shoulder girdle": 604.0,
@@ -15,20 +15,21 @@
     "8 hip flexion 120": 3.8,
     "9 head turn 80": 6.1
    },
-   "added_kg": 2.108,
+   "added_kg": 2.117,
    "new_kg": [
-    15.042,
-    17.773
+    15.051,
+    17.782
    ],
-   "cap_margin_kg": 23.047,
-   "ceiling_margin_kg": 50.267,
+   "cap_margin_kg": 23.038,
+   "ceiling_margin_kg": 50.258,
    "side_bend_option_kg": 0.163,
-   "neck_roll_servo": "STS3032"
+   "neck_roll_servo": "STS3032",
+   "chest_servo_fill": 0.996
   },
   "HD-S": {
    "added_g": {
     "1 spine rotation": 391.6,
-    "2 hands and wrists": 322.9,
+    "2 hands and wrists": 334.2,
     "3 subtalar ankle": 69.7,
     "4 neck side bend": 41.8,
     "5 shoulder girdle": 675.3,
@@ -37,20 +38,21 @@
     "8 hip flexion 120": 7.7,
     "9 head turn 80": 8.1
    },
-   "added_kg": 1.995,
+   "added_kg": 2.006,
    "new_kg": [
-    16.127,
-    18.602
+    16.138,
+    18.613
    ],
-   "cap_margin_kg": 22.218,
-   "ceiling_margin_kg": 49.438,
+   "cap_margin_kg": 22.207,
+   "ceiling_margin_kg": 49.427,
    "side_bend_option_kg": 0.181,
-   "neck_roll_servo": "STS3032"
+   "neck_roll_servo": "STS3032",
+   "chest_servo_fill": 1.327
   },
   "M": {
    "added_g": {
     "1 spine rotation": 433.1,
-    "2 hands and wrists": 329.0,
+    "2 hands and wrists": 342.9,
     "3 subtalar ankle": 73.0,
     "4 neck side bend": 39.4,
     "5 shoulder girdle": 668.3,
@@ -59,20 +61,21 @@
     "8 hip flexion 120": 6.8,
     "9 head turn 80": 7.8
    },
-   "added_kg": 2.047,
+   "added_kg": 2.061,
    "new_kg": [
-    16.004,
-    18.856
+    16.018,
+    18.87
    ],
-   "cap_margin_kg": 21.964,
-   "ceiling_margin_kg": 49.184,
+   "cap_margin_kg": 21.95,
+   "ceiling_margin_kg": 49.17,
    "side_bend_option_kg": 0.175,
-   "neck_roll_servo": "STS3032"
+   "neck_roll_servo": "STS3032",
+   "chest_servo_fill": 1.086
   },
   "HD-M": {
    "added_g": {
     "1 spine rotation": 502.0,
-    "2 hands and wrists": 335.6,
+    "2 hands and wrists": 352.3,
     "3 subtalar ankle": 103.1,
     "4 neck side bend": 50.0,
     "5 shoulder girdle": 762.3,
@@ -81,20 +84,21 @@
     "8 hip flexion 120": 44.2,
     "9 head turn 80": 10.4
    },
-   "added_kg": 2.378,
+   "added_kg": 2.395,
    "new_kg": [
-    18.171,
-    20.881
+    18.188,
+    20.898
    ],
-   "cap_margin_kg": 19.939,
-   "ceiling_margin_kg": 47.159,
+   "cap_margin_kg": 19.922,
+   "ceiling_margin_kg": 47.142,
    "side_bend_option_kg": 0.2,
-   "neck_roll_servo": "STS3032"
+   "neck_roll_servo": "STS3032",
+   "chest_servo_fill": 0.898
   },
   "L": {
    "added_g": {
     "1 spine rotation": 552.5,
-    "2 hands and wrists": 342.6,
+    "2 hands and wrists": 362.6,
     "3 subtalar ankle": 105.5,
     "4 neck side bend": 46.1,
     "5 shoulder girdle": 747.1,
@@ -103,20 +107,21 @@
     "8 hip flexion 120": 44.6,
     "9 head turn 80": 10.0
    },
-   "added_kg": 2.429,
+   "added_kg": 2.449,
    "new_kg": [
-    17.663,
-    20.366
+    17.683,
+    20.386
    ],
-   "cap_margin_kg": 20.454,
-   "ceiling_margin_kg": 47.674,
+   "cap_margin_kg": 20.434,
+   "ceiling_margin_kg": 47.654,
    "side_bend_option_kg": 0.189,
-   "neck_roll_servo": "STS3032"
+   "neck_roll_servo": "STS3032",
+   "chest_servo_fill": 0.75
   },
   "HD": {
    "added_g": {
     "1 spine rotation": 567.4,
-    "2 hands and wrists": 342.6,
+    "2 hands and wrists": 362.6,
     "3 subtalar ankle": 123.2,
     "4 neck side bend": 54.9,
     "5 shoulder girdle": 813.0,
@@ -125,15 +130,16 @@
     "8 hip flexion 120": 49.8,
     "9 head turn 80": 11.7
    },
-   "added_kg": 2.589,
+   "added_kg": 2.609,
    "new_kg": [
-    19.048,
-    21.879
+    19.068,
+    21.899
    ],
-   "cap_margin_kg": 18.941,
-   "ceiling_margin_kg": 46.161,
+   "cap_margin_kg": 18.921,
+   "ceiling_margin_kg": 46.141,
    "side_bend_option_kg": 0.211,
-   "neck_roll_servo": "STS3032"
+   "neck_roll_servo": "STS3032",
+   "chest_servo_fill": 0.75
   }
  }
 }

@@ -49,3 +49,10 @@ def test_docs_have_markers():
             b, e = A.markers(name)
             s = open(p, encoding="utf-8").read()
             assert b in s and e in s, name
+
+
+def test_chest_packaging_flag():
+    # the headline packaging finding the docs state: servo bodies alone fill 75-133 % of the chest above the waist
+    f = {n: A.chest_fill(n)["frac"] for n in A.SIZES}
+    assert f["HD-S"] > 1.0 and f["M"] > 1.0 and f["S"] >= 0.99, f
+    assert 0.70 < f["L"] < 0.80 and f["L"] == f["HD"], f

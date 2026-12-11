@@ -8,7 +8,7 @@ Written 2026-12-10 by Jade (JAD-83) for Craig. **Status: designed on paper and d
 
 | Order | Feature | Target | Human reference | Mechanism |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Key pinch** (thumb pad on the side of the index) | size-scaled human force (table below) | Mathiowetz et al. 1985, Arch Phys Med Rehabil 66:69–74: key (lateral) pinch 26.4 lbf men / 17.7 lbf women, mean of all ages; scaled × robot mass / 84.1 kg, the repo's force rule | the opposition axis of `docs/mechanical/HANDS.md` section 10 swings the thumb across onto the index; its servo moves up from the STS3032 to an **STS3215** with a **10 mm drum** (was STS3032, 6 mm); the index presses against its own splay stop at 0°, so the pinch force goes into the palm, not into a servo |
+| 1 | **Key pinch** (thumb pad on the side of the index) | size-scaled human force (table below) | Mathiowetz et al. 1985, Arch Phys Med Rehabil 66:69–74: key (lateral) pinch 26.4 lbf men / 17.7 lbf women, ages 20–29, right hand; scaled × robot mass / 84.1 kg, the repo's force rule | the opposition axis of `docs/mechanical/HANDS.md` section 10 swings the thumb across onto the index; its servo moves up from the STS3032 to an **STS3215** with a **10 mm drum** (was STS3032, 6 mm); the index presses against its own splay stop at 0°, so the pinch force goes into the palm, not into a servo |
 | 2 | **Opposition** (thumb pad to finger pads) | 0–70° about the axis normal to the palm, as section 10 | AAOS thumb CMC abduction 70° | unchanged geometry (12 mm riser, pin axis); the same STS3215 drives it; pad-to-pad contact is still a bench finding (B26) |
 | 3 | **Touch and force sensing** | contact and normal force at five pads per hand | — (no human force-resolution target set; TBD) | one sealed MEMS barometer per fingertip and one in the palm heel (six per hand), cast into the silicone, the TakkTile principle (Tenzer, Jentoft & Howe, "The Feel of MEMS Barometers: Inexpensive and Easily Customized Tactile Array Sensors", IEEE Robotics & Automation Magazine 21(3), 2014); a palm hub reads them |
 | 4 | **Finger splay** at the MCP | index, ring, little 0–20° away from the middle finger; middle ±10° | MSD Manual: MCP abduction 25° | one STS3032 per finger in the torso pack (8 per robot), closed tendon loop on a 4 mm drum around a vertical splay pin, 7 mm behind the MCP flexion axis (`cad/finger_splay.scad`) |
@@ -55,16 +55,16 @@ The pinch force at the thumb pad is the tendon tension × the drum radius ÷ the
 
 | Size | Hand g (with splay yokes and sensors) | of which hand layer g | Wrist torque N.m | of rated | Payload left at rated, g (at 0.75 hand length) | Fingertip opening at 20° splay mm |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| S | 132 | 13 | 0.056 | 38 % | 142 | 17.4 |
-| HD-S | 168 | 16 | 0.077 | 52 % | 102 | 18.8 |
-| M | 192 | 20 | 0.094 | 64 % | 72 | 20.1 |
-| HD-M | 237 | 24 | 0.124 | 84 % | 29 | 21.4 |
-| L | 267 | 28 | 0.148 | 101 % | 0 | 22.7 |
-| HD | 277 | 28 | 0.154 | 105 % | 0 | 22.7 |
+| S | 137 | 13 | 0.058 | 40 % | 139 | 17.4 |
+| HD-S | 174 | 16 | 0.080 | 54 % | 98 | 18.8 |
+| M | 199 | 20 | 0.097 | 66 % | 68 | 20.1 |
+| HD-M | 246 | 24 | 0.128 | 87 % | 24 | 21.4 |
+| L | 277 | 28 | 0.154 | 104 % | 0 | 22.7 |
+| HD | 288 | 28 | 0.159 | 108 % | 0 | 22.7 |
 
 <!-- articulation.py END HANDS_WRISTS.md -->
 
-**Reading the wrist table.** With the full-body hand layer and the splay yokes and sensors, holding the hand level takes 38 % (S) to 105 % (HD) of the wrist-flex STS3032's rating. At L and HD there is nothing left for a payload at rated torque; at HD-M 29 g. Pick 6 in the overview: a 1.5:1 wrist-flex stage at HD-M, L and HD [recommended], or an STS3215 there (it does not fit the forearm section drawn today; `docs/mechanical/ARM_WRIST.md`).
+**Reading the wrist table.** With the full-body hand layer and the splay yokes and sensors, holding the hand level takes 40 % (S) to 108 % (HD) of the wrist-flex STS3032's rating. At L and HD there is nothing left for a payload at rated torque; at HD-M 24 g. Pick 6 in the overview: a 1.5:1 wrist-flex stage at HD-M, L and HD [recommended], or an STS3215 there (it does not fit the forearm section drawn today; `docs/mechanical/ARM_WRIST.md`).
 
 ## 6. Mass and centre of mass
 

@@ -75,6 +75,7 @@ NECK_K = 0.05      # the neck sleeve is a slack band (fold-out allowance), half 
 CAD_CM3 = {
     "spine_yaw":   {"S": 23.06, "HD-S": 25.28, "M": 22.42, "HD-M": 37.52, "L": 32.46, "HD": 44.89},   # cad/spine.scad part="printed_yaw"
     "spine_pitch": {"S": 29.22, "HD-S": 48.52, "M": 39.69, "HD-M": 72.14, "L": 57.61, "HD": 86.41},   # cad/spine.scad part="printed_pitch"
+    "splay_finger_hs1": 1.36 + 0.59,   # cad/finger_splay.scad socket + yoke, per finger at hand scale 1 (x s^3 per size)
 }
 
 # ---- human references (sourced; angles unchanged by scale) -------------------------------------------------------------------
@@ -89,7 +90,7 @@ REF = dict(
     hip_rot=45.0,          # AAOS internal / external rotation
     subtalar_inv=35.0, subtalar_ev=15.0,  # AAOS (sim/audit/human_ref.py); Milgrom et al. 1985 Foot Ankle 6(3): mean inversion 32 deg
     subtalar_incl=41.0, subtalar_dev=23.0,  # Isman & Inman 1969 Bull Prosthet Res 10:97: axis 41 +-9 deg to horizontal, 23 +-11 deg medial
-    knee_rot_er=45.0, knee_rot_ir=25.0,      # Haddad? no: "Rotational motion of the knee", Am J Sports Med 1983 11(3), 30-90 deg flexion
+    knee_rot_er=45.0, knee_rot_ir=25.0,      # Zarins, Rowe, Harris & Watkins, "Rotational motion of the knee", Am J Sports Med 1983 11(3), PMID 6869656; 30-90 deg flexion
     knee_rot_er5=23.0, knee_rot_ir5=10.0,    # same paper, at 5 deg of flexion
     scap_elev=37.74, scap_dep=8.39,          # Hallaceli & Gunal 2002, Arch Orthop Trauma Surg 122:99 (n = 30, goniometer)
     scap_protraction_range=51.0,             # max scapular retraction-protraction range about the vertical axis, J Shoulder Elbow Surg 2008;17:936-942
@@ -291,7 +292,7 @@ def hands(n):
     hd, hw, hl = v["hand_env"]
     t_h = HUMAN_LAYER_MM["hand"] * v["H"] / 1740.0
     fill_g = 2 * (hd * hw + hw * hl + hd * hl) * t_h / 1000 * SILICONE
-    m_hand = v["arm"][6] + fill_g + 6 * 1.5 + 5 + 3 + 4 * 1.2 * s ** 3
+    m_hand = v["arm"][6] + fill_g + 6 * 1.5 + 5 + 3 + 4 * CAD_CM3["splay_finger_hs1"] * RESIN * s ** 3
     tau_w = m_hand / 1000 * G * hl / 2 / 1000
     cont = STS3032["cont_nm"]
     payload = max(0.0, (cont - tau_w) / (G * 0.75 * hl / 1000)) * 1000
@@ -481,7 +482,7 @@ def added_g(n):
                                    pod_split=40.0)
     hn = hands(n)
     out["2 hands and wrists"] = dict(splay_servos=8 * STS3032["mass_g"], key_pinch_servo_swap=2 * (STS3215["mass_g"] - STS3032["mass_g"]),
-                                     sheaths_lines=8 * (2.58 + 2.75) * s, splay_yokes=8 * 1.2 * s ** 3, touch_sensing=2 * (6 * 1.5 + 5 + 3),
+                                     sheaths_lines=8 * (2.58 + 2.75) * s, splay_yokes=8 * CAD_CM3["splay_finger_hs1"] * RESIN * s ** 3, touch_sensing=2 * (6 * 1.5 + 5 + 3),
                                      skin_web=2 * 4 * pleat_g(2 * 10 * s, hn["splay_tip_open_mm"] * 0.3, HUMAN_LAYER_MM["hand"] * v["H"] / 1740))
     out["3 subtalar ankle"] = dict(hinge_linkage=2 * 18.0 * s ** 3 * wk ** 0.5, heel_base_change=2 * 6.0 * s ** 3)
     out["4 neck side bend"] = dict(servo=STS3032["mass_g"] if nk["pick"] == "STS3032" else STS3215["mass_g"], bracket=6.0 * s ** 3 * wk,
@@ -647,8 +648,32 @@ def block_upper():
     return "\n".join(L)
 
 
+def chest_fill(n):
+    """Servo-body volume above the waist against the chest volume above the waist (cm3). Bodies only: no structure, wiring,
+    upper pod half or skin. The AK45-10 as a 53 x 43 mm cylinder; the others as boxes from sim/mujoco/servos.py."""
+    d, w, h = torso_dims(n)
+    chest = d * w * h * (1 - D["waist_frac"]) / 1000
+    box = lambda sv: sv["dims_mm"][0] * sv["dims_mm"][1] * sv["dims_mm"][2] / 1000
+    new = dict(ak45=math.pi * 26.5 ** 2 * 43.0 / 1000, girdle=2 * (box(MX64) + box(XM430)), splay=8 * box(STS3032),
+               key_pinch_swap=2 * (box(STS3215) - box(STS3032)))
+    today = 32 * box(STS3032)
+    tot = sum(new.values()) + today
+    return dict(chest=chest, new=sum(new.values()), parts=new, today=today, frac=tot / chest)
+
+
+def block_chest():
+    L = ["**Chest packaging (servo bodies only, cm³).** Chest = torso depth × width × the 0.60 of the torso height above the waist.\n"]
+    rows = []
+    for n in SIZES:
+        c = chest_fill(n)
+        p = c["parts"]
+        rows.append([n, f(c["chest"], 0), f(p["ak45"], 0), f(p["girdle"], 0), f(p["splay"], 0), f(p["key_pinch_swap"], 0), f(c["today"], 0), f(100 * c["frac"], 0) + " %"])
+    L.append(tbl(["Size", "Chest volume", "AK45-10", "Girdle (2 MX-64AT + 2 XM430)", "8 splay STS3032", "2 STS3215 swaps", "Today's 32 hand STS3032", "Servo bodies / chest"], rows))
+    return "\n".join(L)
+
+
 BLOCKS = {
-    "ARTICULATION_OVERVIEW.md": lambda: block_overview() + "\n\n" + block_breakdown(),
+    "ARTICULATION_OVERVIEW.md": lambda: block_overview() + "\n\n" + block_breakdown() + "\n\n" + block_chest(),
     "SPINE.md": block_spine,
     "HANDS_WRISTS.md": block_hands,
     "LEGS.md": block_legs,
@@ -663,7 +688,8 @@ def results():
         t = totals(n)
         out["sizes"][n] = dict(added_g={k: round(v["total"], 1) for k, v in a.items()}, added_kg=round(t["added"], 3),
                                new_kg=[round(x, 3) for x in t["new"]], cap_margin_kg=round(t["cap_margin"], 3), ceiling_margin_kg=round(t["ceiling_margin"], 3),
-                               side_bend_option_kg=round(t["side_opt"], 3), neck_roll_servo=neck(n)["pick"])
+                               side_bend_option_kg=round(t["side_opt"], 3), neck_roll_servo=neck(n)["pick"],
+                               chest_servo_fill=round(chest_fill(n)["frac"], 3))
     return out
 
 
