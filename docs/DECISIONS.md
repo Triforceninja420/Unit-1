@@ -2267,3 +2267,20 @@ Craig approved both bracketed picks of walk pass 3. **Speed targets (skin-on, fu
 | HD | 0.70–0.81 | 2.03 | 4.04 |
 
 Across sizes: normal walk 0.61–0.81 m/s, run 1.78–2.03 m/s, sprint 3.54–4.04 m/s (higher tiers). **The literal human 1.2–1.4 m/s at Unit-1's size is rejected** (on Unit-1's 0.24–0.31 m legs it is Fr 0.47–0.84, a fast walk at or past the human walk-to-run transition near Fr 0.5; a human normal walk is Fr 0.16–0.22). **The bare-chassis column is kept:** the leg actuators are sized skin-on at these targets and the bare-chassis top speeds with the same actuators are reported beside them (paper ESTIMATE, walk pass 3 section 6.5: walk 0.75–0.86 m/s, run 1.86–2.14 m/s). The slow-walk bars stay as **milestone 1** (S 0.483, HD-S 0.501, M 0.517, HD-M 0.534, L 0.55, HD 0.55 m/s). Pinned by `test/sim/test_walk_speed_requirements.py`; listed in `docs/overview/SPEC_SHEET.md` and `docs/OPEN_FLAGS.md` E43. No approved hardware spec changed with this entry.
+
+## 2026-12-10, 5:04 PM PT — Full articulation picks: all ten bracketed recommendations approved (Craig; logged by Jade, JAD-83)
+
+Craig approved every bracketed pick of `docs/articulation/ARTICULATION_OVERVIEW.md` section 6 ("Okay lets do all the stuff in the brackets"), and Jade's calls of the 4:55 PM PT entry stand:
+
+1. **Chest packaging:** build in Craig's ranking order (hip 120, head 80, neck bend, ankle, knee twist, hands, spine bend, spine rotation, girdle) and stop adding chest servos when the packaging re-check fails; study moving the 40 hand servos into the upper arms before the girdle and spine bend are built.
+2. **Spine pitch:** keep the AK45-10; switch to an MX-64AT through 3:1 at S and HD-S only if the packaging re-check fails there.
+3. **Waist at S:** a looser waist band (7.5 % residual stiffness instead of 10 %), confirmed on bench B60; 3:1 only if B60 fails.
+4. **Spine side bend:** stays out; it remains a sized option only.
+5. **Touch sensors in the hands:** yes. The chore roadmap (E31) overrides the "none may be added" line of `docs/mechanical/HANDS.md` section 8, which is updated.
+6. **Wrist flexion at HD-M, L and HD:** a 1.5:1 stage on the wrist-flex STS3032.
+7. **Hand servos:** a separate STS bus per hand.
+8. **New soft limits approved as targets** (hip 120°, head yaw ±80°, subtalar, waist ±45°, spine −20 / +45°, neck roll ±30°, girdle, splay); the firmware changes after the bench.
+9. **Knee twist:** lock pin in for walk mode.
+10. **Hip 120 at HD-S:** move the battery pack back as well; check the CoM shift and the clearance.
+
+Implementation and results: `docs/articulation/ARTICULATION_OVERVIEW.md` (picks marked resolved) and the pages beside it; open items E70 on in `docs/OPEN_FLAGS.md`; bench B70 on in `docs/articulation/ARTICULATION_BENCH.md`.
