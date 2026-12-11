@@ -27,6 +27,7 @@ Unit-1 is a design for a 450–600 mm, 71-servo articulated humanoid endoskeleto
 
 | To do this | Read |
 | :--- | :--- |
+| See Craig's current specs and targets in one place | `docs/MASTER_SPEC.md` (master spec, single source of truth) |
 | See the whole design on one page | `docs/overview/SPEC_SHEET.md` |
 | Build it | `docs/build/BUILDERS_GUIDE.md` (order of work, gates, what to buy), then `docs/build/FAB_GUIDE.md` (printing and assembly) |
 | Buy the parts | `docs/parts/BOM.md` (`docs/parts/BOM.csv`) |

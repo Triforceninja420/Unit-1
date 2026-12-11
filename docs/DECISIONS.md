@@ -2360,3 +2360,14 @@ Craig answered the three picks of `docs/articulation/POD_RELOCATION_STUDY.md` se
 3. **The PCM brick goes in the lower band at every size after the waist split.**
 
 No approved outline or other spec changed with this entry.
+
+## 2026-12-11, 12:22 PM PT — Craig's confirmed specs: master spec created (Craig's decisions; logged by Jade)
+
+Craig confirmed these specs for the Unit-1 docs ("Craig confirmed: update the Unit One repo docs to match these specs", 12:22 PM PT). They are recorded in `docs/MASTER_SPEC.md`, the single source of truth for Craig's current specs; the other docs point there.
+
+1. **Normal walking speed target: 1.2–1.4 m/s (human pace)**, replacing the leg-length-scaled 0.61–0.81 m/s of the 5:00 PM PT entry of 2026-12-10 (E43), which had rejected the literal 1.2–1.4 m/s. Older walk passes measured against the old bar and are kept as history. The milestone-1 slow-walk bars (S 0.483, HD-S 0.501, M 0.517, HD-M 0.534, L and HD 0.55 m/s) are unchanged; they come from the Basic tier's 0.95 √(H / 1740), not from the old normal target. The run and sprint targets of E43 were not part of this confirmation.
+2. **Ankles are 3-DOF: plantarflexion, dorsiflexion and inversion-eversion**, no longer a single STS3250 servo. Open question: the shared rules file said "stock STS3250 ankle" while the walk specs use the AK45-10 at every leg joint, so which actuator drives the ankle is unresolved (flag E79); actuator selection is parked for the fabricator. 3-DOF ankles add mass and volume not yet budgeted.
+3. **Roadmap targets (Craig's targets, not estimates):** walking by 2030; full articulation by 2035; small sizes fully articulated by 2032; L and HD possibly by 2027. Set beside the paper estimates of `docs/articulation/CHEST_AND_ARMS.md` 7.1 and `docs/articulation/POD_RELOCATION_STUDY.md`.
+4. **Chassis: under 90 lb (40.82 kg), absolute ceiling 150 lb (68.04 kg), 6S battery** (unchanged).
+5. **Size lineup: S (small), HD-S (HD small), M (medium), HD-M (medium HD), L (large), HD.** Walk results are taken only from the latest committed pass docs (pass 6, 21d7351, until pass 7 lands).
+6. **Daily parts sweep as a standing process:** a daily routine around 8 AM PT over six part categories, logged to /workspace/unit1_parts_watch/log.md and reported to Craig in chat.

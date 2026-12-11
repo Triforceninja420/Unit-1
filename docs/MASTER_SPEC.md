@@ -1,0 +1,96 @@
+# MASTER_SPEC.md — Unit-1 master spec: Craig's current specs and targets in one place
+
+**Single source of truth for Craig's current specs.** Created 2026-12-11 by Jade to hold Craig's confirmed specs of 2026-12-11, 12:22 PM PT (`docs/DECISIONS.md`, same date). Where another doc disagrees with this page on the items below, **this page wins**, and the other doc should point here rather than copy it. Detail pages keep their own numbers; this page only records the specs, the targets and where the detail lives. Every sim or paper number is an ESTIMATE unless labeled otherwise; nothing has been built or measured.
+
+## 1. Craig's specs of 2026-12-11, 12:22 PM PT
+
+| # | Item | Current spec (Craig, 2026-12-11 12:22 PM PT) | What it replaces | Detail |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Normal walking speed target | **1.2–1.4 m/s (human pace)**, skin-on | the leg-length-scaled normal walk of 0.61–0.81 m/s (E43, 2026-12-10 5:00 PM PT), which had rejected the literal 1.2–1.4 m/s | section 2 |
+| 2 | Ankles | **3-DOF ankles: plantarflexion, dorsiflexion and inversion-eversion** | "a single STS3250 servo" at the ankle | section 3 |
+| 3 | Roadmap targets | **Walking by 2030. Full articulation by 2035. Small sizes fully articulated by 2032. L and HD possibly by 2027.** These are Craig's targets, not estimates | nothing written down before | section 5 |
+| 4 | Chassis | **Under 90 lb (40.82 kg); absolute ceiling 150 lb (68.04 kg); 6S battery** | no change (the same cap and ceiling as 2026-12-10 3:02 PM PT) | `docs/overview/SPEC_SHEET.md`, `bom/mass_budget.py` |
+| 5 | Size lineup | **Six sizes:** S (small), HD-S (HD small), M (medium), HD-M (medium HD), L (large), HD | no change | section 4 |
+| 6 | Daily parts sweep | **A standing daily process** | — | section 6 |
+
+## 2. Walking speed target
+
+- **Target (Craig, 2026-12-11):** normal walk **1.2–1.4 m/s** at human pace, skin-on, full silicone body.
+- **Previous target (2026-12-10 5:00 PM PT, E43):** human gait scaled to Unit-1's leg length, normal walk S 0.61–0.71, HD-S 0.63–0.74, M 0.65–0.76, HD-M 0.67–0.79, L and HD 0.70–0.81 m/s. The run (1.78–2.03 m/s) and sprint (3.54–4.04 m/s) targets of E43 were not part of the 12:22 PM PT specs and are left as they are.
+- **Older passes measured against the old bar.** Walk passes 3–6 (`docs/sim/WALK_MODE_PASS3.md` … `docs/sim/WALK_MODE_PASS6.md`) report percentages "of the normal-walk low end" against the old 0.61–0.81 m/s target. Those docs are kept as the historical record. Against the new 1.2 m/s low end, every pass-6 speed is a smaller share (table below).
+- **Milestone 1, the slow-walk bars, is unchanged:** S 0.483, HD-S 0.501, M 0.517, HD-M 0.534, L 0.55, HD 0.55 m/s. They come from the Basic tier's 0.95 √(H / 1740) m/s, 70 % of the comfortable human speed (`sim/mujoco/baselines.py`, `docs/sim/WALK_MODE_PASS3.md` section 4), not from the old normal-walk target, so they are kept as milestone 1.
+- **Open item (flag E78):** the sim still carries the old targets. `test/sim/test_walk_speed_requirements.py` pins the E43 values and asserts the normal-walk high end is below 1.2 m/s, and the walk sim's target functions compute the scaled values. Updating the sim and its pinned test to 1.2–1.4 m/s is for the walk sim job.
+
+### 2.1 Walk results per size (latest committed pass: walk pass 6, commit 21d7351)
+
+All sim ESTIMATES on the rated-torque servo model with the torque-aware layer on, full silicone body (`docs/sim/WALK_MODE_PASS6.md`, `sim/mujoco/results/walk_mode_pass6_results.json`). Speed is the steady CoM speed, the minimum over the held runs.
+
+| Size | Name | Walk of record m/s | Robust (of 8) | Held-out (of 6) | Limiter active % | Share of the 1.2 m/s low end (ESTIMATE) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| S | small | 0.381 (step period × 0.77) | 8/8 | 6/6 | 60.7 | 32 % |
+| HD-S | HD small | 0.384 | 8/8 | 6/6 | 73.0 | 32 % |
+| M | medium | 0.317 | 8/8 | 6/6 | 72.7 | 26 % |
+| HD-M | medium HD | 0.251 (step period × 1.3) | 8/8 | 5/6 | 72.8 | 21 % |
+| L | large | 0.228 | 8/8 | 4/6 | 71.5 | 19 % |
+| HD | HD | 0.188 | 8/8 | 5/6 | 65.3 | 16 % |
+
+- **What the data shows:** M holds 8/8 robust and 6/6 held-out. HD-M holds 8/8 robust but 5/6 held-out, so it is not a 100 % held-out pass. L holds 4/6 and HD 5/6 held-out.
+- **Turns:** the pass 5 HD turn held 7/8 robust and 2/6 held-out (`docs/sim/WALK_MODE_PASS5.md`). The "HD 4/6 held-out" figure is the **HD turn** in walk pass 7's progress (8/8 robust, 4/6 held-out), not the HD walk.
+- **Limit:** passes 5 and 6 found the large sizes limited mostly by step-to-step tracking (the walker follows only about 55–70 % of its planned speed at HD-M, L and HD in the pass-6 baseline), not by a lack of torque on its own. The torque-aware layer clips on 61–73 % of control steps at every size, so the walks run at the servo envelope.
+
+**Walk pass 7: in progress.** Pass 7 (a per-size stride-timing re-search with the robust test in the loop) has not committed its final results yet; only its helper script is on main (719f961). This table will be replaced with pass 7's per-size numbers once docs/sim/WALK_MODE_PASS7.md is on main. No claim that pass 7 confirms hardware as the bottleneck is recorded here until that doc says so.
+
+## 3. Ankles: 3-DOF
+
+- **Spec (Craig, 2026-12-11):** each ankle is **3-DOF: plantarflexion, dorsiflexion and inversion-eversion**. It is no longer described as a single STS3250 servo.
+- **Today's design, for comparison:** the drawn ankle has pitch (plantarflexion and dorsiflexion, with the 2.5:1 pitch stage of Craig's 6:31 AM PT pick A1, drawn beside the ankle, D9) and roll (`cad/ankle_joint.scad`, two STS3250 in direct drive), plus the swiveling subtalar roll re-clock of the full-articulation design (`docs/articulation/LEGS.md`). How Craig's three motions map onto axes and actuators is not yet drawn.
+- **Open question (flag E79):** the shared rules file on the box (`/workspace/unit1_common_rules.md`) said "stock STS3250 ankle", while the walk specs use the AK45-10 at every leg joint. Which actuator drives the ankle is **unresolved**. Actuator selection is parked **for the fabricator**; the DOF spec itself is Craig's.
+- **Mass and volume:** 3-DOF ankles add mass and volume that are **not yet budgeted** anywhere (no figure exists yet; TBD). Any added mass is re-checked against the 40.82 kg cap (B16).
+
+## 4. Size lineup
+
+| Code | Name | Scale |
+| :--- | :--- | ---: |
+| S | small | 1.00 |
+| HD-S | HD small | 1.075 |
+| M | medium | 1.15 |
+| HD-M | medium HD | 1.225 |
+| L | large | 1.30 |
+| HD | HD | 1.30 (wall_k 1.5) |
+
+Walk results per size: section 2.1.
+
+## 5. Roadmap targets against the paper estimates
+
+Craig's roadmap targets (2026-12-11; targets, not estimates) beside the paper ESTIMATES of `docs/articulation/CHEST_AND_ARMS.md` section 7.1 and `docs/articulation/POD_RELOCATION_STUDY.md`. "Full articulation" = stage 3 (S3): 40-servo hands, spine bend, spine rotation and the shoulder girdle.
+
+| Craig's target | Year | Paper estimate | Gap |
+| :--- | :--- | :--- | :--- |
+| Walking | by 2030 | No dated estimate exists for reaching the walk target. Pass 6 walks are 0.188–0.384 m/s against the 1.2–1.4 m/s target (sim ESTIMATE) | not comparable yet |
+| Full articulation, all sizes | by 2035 | S3 at every size: not reached by 2032 on the slow trend; HD-S about 2034 on the fast trend (7.1, screen basis) | the estimates stop at 2032 or are open-ended; 2035 is after every dated estimate |
+| Small sizes fully articulated | by 2032 | S 2030–2031, M 2029–2032, HD-M 2029–2030 on the fast trend only (pod study, shell basis); HD-S 2032 on the fast trend with pod-out plus levers, but **about 2034 without pod-out** (7.1) | **HD-S:** Craig approved leaving HD-S unchanged with no relocation (12:09 PM PT), so its estimate is about 2034, **later than the 2032 small-size target** |
+| L and HD fully articulated | possibly by 2027 | 2027–2028 with pod-out plus levers 2 and 3 (pod study, shell basis, k 0.94); 2029 on the 7.1 screen basis | in line with the earliest estimate (2027) |
+
+Where a target is earlier than the estimate it is flagged (E80). All estimates assume actuator density keeps rising at the sourced trend rates; the larger actuators have been flat since 2016, so the fast-trend years are optimistic.
+
+## 6. Daily parts sweep (standing process)
+
+Every day, around 8 AM PT, a routine scans the web for newly released or announced parts in six categories:
+
+1. Actuators and servos (RobStride RS00, MyActuator RMD-X4 V4.1, the Dynamixel-Q line, Silica Q-9, AK45-10 alternatives, harmonic drives, high-torque-density actuators under 1 kg)
+2. Structural components (carbon fiber frames, 3D-printable joints, lightweight alloys)
+3. Power systems (6S LiPo batteries, power distribution boards, DC-DC converters)
+4. Sensors (IMUs, joint encoders, force/torque sensors, vision cameras)
+5. Compute (edge AI boards, single-board computers, motor drivers such as DRV8871)
+6. Hands and grippers (dexterous hands, parallel grippers, tendon-driven fingers)
+
+It reports new releases, price drops, spec improvements and shipping-date changes since the previous day, compares them against this spec (6S battery, under 90 lb chassis, 1.2–1.4 m/s normal walk, stair climbing with 3-DOF ankles, walking by 2030, full articulation by 2035), flags anything that could move those timelines earlier, and organizes the result by category. Results are logged to /workspace/unit1_parts_watch/log.md (on the box, not in the repo) and reported to Craig in chat.
+
+## 7. Open items from this update
+
+| Flag | Item | Who |
+| :--- | :--- | :--- |
+| E78 | Sim and pinned test still use the old 0.61–0.81 m/s normal-walk target | walk sim job |
+| E79 | Ankle actuator unresolved: "stock STS3250" in the rules file vs AK45-10 at every leg joint elsewhere; 3-DOF mapping not drawn; added mass and volume not budgeted | design pass; actuator pick for the fabricator |
+| E80 | Roadmap targets vs estimates: HD-S about 2034 without pod-out, later than the 2032 small-size target | tracked; daily parts sweep |
+| E81 | Walk-result claims not supported by the committed data (see `docs/OPEN_FLAGS.md`) | docs, when pass 7 lands |

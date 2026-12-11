@@ -15,6 +15,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 
 | File | What it is |
 | :--- | :--- |
+| `docs/MASTER_SPEC.md` | Unit-1 master spec: Craig's current specs and targets in one place (single source of truth; 2026-12-11, 12:22 PM PT) |
 | `docs/overview/DESIGN.md` | Unit-1 design baseline |
 | `docs/overview/DIMENSION_SHEET.md` | Unit‑1 companion module dimension sheet |
 | `docs/overview/LOCKS.md` | Unit-1 paper locks — 2026-09-15 |
