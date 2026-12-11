@@ -61,6 +61,7 @@ Every result file written by the scripts in `sim/mujoco/` (CI has no MuJoCo, so 
 | `sim/mujoco/results/tightening_results.json` | saved result (JSON, sim ESTIMATE); read by `test/sim/test_walking_controller.py` |
 | `sim/mujoco/results/walk_mode_pass2_results.json` | saved result (JSON, sim ESTIMATE) |
 | `sim/mujoco/results/walk_mode_pass3_results.json` | saved result (JSON, sim ESTIMATE): walk pass 3 turns, walks (full silicone body and baseline skin, both servo models), sim headroom runs; docs/sim/WALK_MODE_PASS3.md |
+| `sim/mujoco/results/walk_mode_pass4_results.json` | saved result (JSON, sim ESTIMATE): walk pass 4 gait-planner walks (full body and baseline skin, both servo models), stride ladders, full-body L and HD turns, HD-M re-check; docs/sim/WALK_MODE_PASS4.md |
 | `sim/mujoco/results/walk_speed_requirements.json` | saved result (JSON, paper ESTIMATE); written by `sim/walk_speed_requirements.py --write` (walk pass 3) |
 | `sim/mujoco/results/walk_mode_results.json` | saved result (JSON, sim ESTIMATE) |
 | `sim/mujoco/results/walk_study.json` | saved result (JSON, sim ESTIMATE); named in `sim/mujoco/walk_study.py` |
