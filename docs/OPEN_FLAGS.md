@@ -122,3 +122,20 @@ All applied in the commits of the last column; the DECISIONS entry is "Craig's f
 | E40 | Walk pass 3 picks (were the pass-2 section 6 brackets) | **Keep the stage with a hard 20 mm clearance rule in every turn and step search; controller first, no hardware change, then a paper torque-headroom study; slow-walk bar unchanged** (Craig 2:51 PM PT, on the call). | same, 2:51 PM PT |
 | E41 | Primary walking configuration | **Full silicone body** (the pass-2 "full" skin: current skin, human-outline fill, pleated hip and knee sleeves, slack ankle sleeve) for walking and for the normal-walk and sprint targets; the baseline skin is the second column (Craig 3:29 PM PT). | `docs/DECISIONS.md` 3:29 PM PT |
 | E42 | Ultimate walking goal | **Skin-on moves like a normal person:** the human normal-walk and run targets are set for the full body, the actuator requirements are sized skin-on, and the bare-chassis top speeds with the same actuators are a second column (Craig 3:30 PM PT). | same, 3:30 PM PT |
+
+## Full articulation open items E60–E69 (JAD-83, 2026-12-10; open, appended at the end of the file)
+
+These are open items of the full-articulation design (`docs/articulation/ARTICULATION_OVERVIEW.md`), numbered in this job's E60–E99 range. Design choices for Craig are the overview's section 6 picks; the rest is for the fabricator, the sim or a later design pass.
+
+| # | Item | What is open | Who |
+| :--- | :--- | :--- | :--- |
+| E60 | Full-articulation picks | Ten design choices with recommendations: chest packaging, spine actuator at S / HD-S, waist at S, side bend, hand sensors vs HANDS.md section 8, wrist stage at HD-M / L / HD, bus B split, new soft limits, knee-twist lock in walk mode, HD-S pack for hip 120 (overview section 6) | Craig |
+| E61 | Torso packaging re-check | Servo bodies fill 75–133 % of the chest above the waist (overview section 3); a 3D layout of the chest with the AK45-10, girdle, splay and hand servos, the upper pod half and the harness, at every size | design pass, before items 5 and 6 are built |
+| E62 | Key-pinch line and torque cap | The STS3215 on the 10 mm drum puts 324 N on the line at stall; the line part and rating, and the torque cap that keeps it under the rating | fabricator |
+| E63 | Oblique subtalar in the walk sim | The walk must be re-run with the 40° axis (roll couples with toe-in; frontal stall −5 %); the pass-2 ankle-roll peaks were not found in the results | walk sim job |
+| E64 | Articulation mass in the sim | The earlier walk-mode "articulated" model carried about 0.9 kg for these items; this design adds 2.0–2.6 kg; the squat at 120° hip flexion is a static model only | walk sim job |
+| E65 | Neck-roll stage inside the head | The stage must sink into the head's lower volume to keep the standing height; room beside the eyes, jaw and camera (`bom/head_design.py`) not checked | design pass |
+| E66 | Bus B frame budget | 53 servos make a 432-byte SYNC WRITE, 4.32 ms against B16's 3.7 ms; depends on pick 7 | firmware, after pick 7 |
+| E67 | Skin patterns at the new joints | Waist band, trunk bend pleat, finger webs, ankle twist, knee-twist and girdle folds, groin crease band, neck slack band: fold allowances are in the detail pages; patterns and the measured residual stiffness (B60, B61) | fabricator |
+| E68 | HANDS.md section 8 item 5 | Still says no fingertip sensors may be added; update once Craig confirms pick 5 | docs, after pick 5 |
+| E69 | Bench B60–B69 | None run; `docs/articulation/ARTICULATION_BENCH.md` | fabricator |

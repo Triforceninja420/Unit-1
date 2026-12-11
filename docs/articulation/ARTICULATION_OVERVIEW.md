@@ -120,4 +120,4 @@ Hollow bearing ring, ring gear and pinion, AK45 adapter and spine spring with pr
 
 ## 8. Commits (main)
 
-f3c24d8 (tool and test), 4feea98 (spine CAD), 53df4f8 (SPINE.md), e31647e (hands), 4c41730 (legs), 7248665 (neck, head, girdle), then this page, the bench file, the DECISIONS entry and the open flags E60–E69.
+f3c24d8 (tool and test), 4feea98 (spine CAD), 53df4f8 (SPINE.md), e31647e (hands), 4c41730 (legs), 7248665 (neck, head, girdle), 33fe3d6 (chest packaging check and fixes), 79de9a2 (this page and the bench file), then the DECISIONS entry and the open flags E60–E69.
