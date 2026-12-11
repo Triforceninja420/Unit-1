@@ -86,7 +86,7 @@ WRIST_STAGE_HW_G = 3.0   # per wrist: two MR63 bearings, 2 mm shaft, screws (EST
 # Craig 5:23 PM PT pick 11 (S, HD-S, M): each long finger's DIP coupled to its PIP (one servo, ratio DIP:PIP 0.9 so both reach the
 # AAOS 90 / 100 deg together; Jade's call), 4 servos fewer per hand; the splay servos into the upper arm. Only one STS3032 fits per upper
 # arm at these sizes (arm_pack), so the four splay servos become one per arm driving all four fingers through a fan linkage (coupled
-# splay; Jade's call, question to Craig). HD-M, L and HD keep the full count (20 per hand) in the chest.
+# splay; Craig approved 5:40 PM PT, pick 13). HD-M, L and HD keep the full count (20 per hand) in the chest.
 COUPLED = ("S", "HD-S", "M")
 DIP_PIP_RATIO = 0.9
 COUPLER_G = 1.0          # per finger: printed coupler link / crossed tendon and pin (ESTIMATE)

@@ -63,6 +63,14 @@ pack_in_bay = (variant == "L" || variant == "HD" || variant == "HD-S" || variant
 pk = variant == "HD-S" ? hds_pack : (pack_in_bay ? nexus : rapid);
 // deck layout: "beside" = two decks side by side in X beside the pack (S, M, L, HD); "top" = 2 x 2 x 3 stack on top of the pack (HD-S);
 // "tandem" = all 12 converters in one 12.1 mm column, 3 along Y x 4 levels, beside the pack (HD-M)
+// Craig pick 10 (2026-12-10, 5:04 PM PT, JAD-83): move the HD-S pack back toward the 120 deg hip relief. hds_pack_back = 1 draws it against the
+// rear (-Y) inner wall with the same 1 mm gap as the side wall: 13.575 mm back, all the bay allows (120 deg needs 23.7 mm). The flat converter
+// stack on the pack moves back only until it keeps 1 mm to the rear top bosses (4.7 mm) and overhangs the pack front by the rest (deck tray,
+// for the fabricator). Default 0 until the HD-S relief cut and the joint-stop update after the bench (joint-stop numbers unchanged until then);
+// docs/articulation/CHEST_AND_ARMS.md section 5.
+hds_pack_back = 0;
+pack_back = (variant == "HD-S" && hds_pack_back == 1) ? D / 2 - 1 - pk[1] / 2 : 0;
+deck_back = (variant == "HD-S" && hds_pack_back == 1) ? min(pack_back, (D / 2 - 4) - 4.5 - 1 - (2 * 22.9 + 1) / 2) : 0;
 deck_layout = variant == "HD-S" ? "top" : (variant == "HD-M" ? "tandem" : "beside");
 beside = deck_layout == "beside";
 deck_gap_x = (variant == "L" || variant == "HD") ? 1.344 : 2;   // between the two decks along X (Craig 4:19 AM PT: 1.344 at L and HD, was 2)
@@ -101,13 +109,14 @@ function relief_keep(y, z) = rcx > 0 ? rn[0] * (y - rA[0]) + rn[1] * (z - rA[1])
 // front face (Y) of the converter decks that stand on the floor: two rows of 33 beside the pack, or HD-M's 3 x 22.9 column 2 mm off the rear wall
 deck_front_y = deck_layout == "tandem" ? -D / 2 + 2 + 3 * 22.9 + 2 * gap : -D / 2 + 2 + 2 * tdk[1] + gap;
 // content front-bottom corners in a strip (the 5 mm mounting zone under them counts as content), +Y front
-assert(!pack_in_bay || relief_keep(pk[1] / 2, 0) >= 0.5, "hip relief cuts into the pack");
+assert(!pack_in_bay || relief_keep(pk[1] / 2 - pack_back, 0) >= 0.5, "hip relief cuts into the pack");
 assert(relief_keep(tiny[1] / 2, 0) >= 0.5, "hip relief cuts into the TinyBMS");
 assert(deck_layout == "top" || relief_keep(deck_front_y, 0) >= 0.5, "hip relief cuts into the converter decks");
-echo(str("PELVIS_BAY ", variant, " hip-relief keep (wall-less, >= 0.5): pack ", pack_in_bay ? relief_keep(pk[1] / 2, 0) : 1e9,
+echo(str("PELVIS_BAY ", variant, " hip-relief keep (wall-less, >= 0.5): pack ", pack_in_bay ? relief_keep(pk[1] / 2 - pack_back, 0) : 1e9,
          ", TinyBMS ", relief_keep(tiny[1] / 2, 0), ", converter decks ", deck_layout == "top" ? 1e9 : relief_keep(deck_front_y, 0)));
 // front floor bosses (r 4, 5 high) behind the relief's inner face + 0.5 mm
 boss_yf = rcx > 0 ? min(D / 2 - 5, rA[0] + ((wall + 0.5) - rn[1] * (0 - rA[1])) / rn[0] - 4) : D / 2 - 5;
+if (pack_back > 0) echo(str("PELVIS_BAY ", variant, " pack moved back ", pack_back, " mm (rear wall), decks moved back ", deck_back, " mm, deck overhang at the pack front ", pack_back - deck_back, " mm"));
 echo(str("PELVIS_BAY ", variant, " hip relief ", rcx, " x ", rcz, " mm over ", rstrip, " mm strips; front bosses at y ", boss_yf));
 
 module relief2d() { polygon([[D / 2 + wall - rcx, -wall], [D / 2 + wall + 0.01, -wall - 0.01], [D / 2 + wall, -wall + rcz]]); }
@@ -142,7 +151,7 @@ module bay() {
 
 module contents() {
     // pack against the -X wall (HD-S, HD-M, L, HD; at S and M the pack is in the rear pod and its old footprint stays empty)
-    if (pack_in_bay) color("orange") translate([-W / 2 + 1, -pk[1] / 2, 5]) cube(pk);
+    if (pack_in_bay) color("orange") translate([-W / 2 + 1, -pk[1] / 2 - pack_back, 5]) cube(pk);
     // TinyBMS on edge in the slot, against the +X wall
     color("red") translate([W / 2 - 1 - tiny[0], -tiny[1] / 2, 5]) cube(tiny);
     // converter decks: two vertical decks of 6 converters on edge side by side beside the pack (S, M, L, HD), a 2 x 2 x 3 stack on
@@ -157,7 +166,7 @@ module contents() {
     } else {
         // HD-S: 12 converters flat on the 12.1 mm side, 2 across (33) x 2 deep (22.9) x 3 levels, on top of the pack, centred on it
         for (k = [0, 1], j = [0 : 2], i = [0, 1])
-            color("green") translate([-W / 2 + 1 + (pk[0] - (2 * 33 + gap)) / 2 + k * (33 + gap), -(2 * 22.9 + gap) / 2 + i * (22.9 + gap), 5 + pk[2] + 2 + j * (12.1 + 2)]) cube([33, 22.9, 12.1]);
+            color("green") translate([-W / 2 + 1 + (pk[0] - (2 * 33 + gap)) / 2 + k * (33 + gap), -(2 * 22.9 + gap) / 2 - deck_back + i * (22.9 + gap), 5 + pk[2] + 2 + j * (12.1 + 2)]) cube([33, 22.9, 12.1]);
     }
 }
 
