@@ -59,3 +59,26 @@ def test_classify_and_flags():
     fl = F8.overfit_flags(base, {"tilt": [("tilt2", lv(0.20, 9)), ("tilt4", lv(0.12, 4))]})
     assert fl == [("tilt", "tilt4", 0.4)]
     assert all(len(v) >= 2 for v in F8.FAMILIES.values())
+
+
+def test_gravity_estimator_finds_slope_without_truth():
+    rng = np.random.default_rng(0)
+    est = F8.GravityEstimator(rng=rng)
+    g = F8.gravity_for("slope_up", 4.0)
+    for _ in range(300):
+        est.update(-g, 0.01)                # robot at rest: specific force = -g
+    p, r = est.slope()
+    assert abs(math.degrees(p) - 4.0) < 0.2 and abs(math.degrees(r)) < 0.2
+    est = F8.GravityEstimator(noise=0.0)
+    for _ in range(300):
+        est.update(-F8.gravity_for("tilt", 2.0), 0.01)
+    assert abs(math.degrees(est.slope()[1]) - 2.0) < 1e-6
+
+
+def test_lean_offset_and_widen():
+    d = F8.lean_offset((math.radians(4.0), 0.0), 0.3)
+    assert d[0] > 0 and abs(d[0] - 0.3 * math.tan(math.radians(4.0))) < 1e-12 and d[1] == 0.0
+    assert abs(F8.lean_offset((math.radians(30), 0.0), 0.3)[0] - 0.3 * math.tan(math.radians(8.0))) < 1e-12
+    st = [dict(side="L", dxy=(0.08, 0.1)), dict(side="R", dxy=(0.08, -0.1))]
+    w = F8.widen_steps(st, 1.3)
+    assert w[0]["dxy"] == (0.08, 0.1 * 1.3) and w[1]["dxy"][1] == -0.1 * 1.3 and st[0]["dxy"][1] == 0.1

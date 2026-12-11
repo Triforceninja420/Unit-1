@@ -100,3 +100,76 @@ def overfit_flags(base, fam_levels):
             if r < OVERFIT_RATIO:
                 out.append((fam, name, round(r, 3)))
     return out
+
+
+# ---------------------------------------------------------------- balance fixes (Craig, 12:43 PM PT Dec 11)
+# Sim-only controller additions, applied by the floor runner on top of the walk of record (sim ESTIMATES):
+#   width   lateral footstep offset x WIDTH_MULT (bigger support polygon)
+#   lean    IMU-style gravity estimate -> whole-body lean into the slope / tilt: CoM shifted uphill of the feet by
+#           LEAN_GAIN x z_c x tan(estimated slope) in both axes (the walker's whole-body IK is given the shifted pelvis,
+#           so the ankles and hips carry it), plus a sagittal torso pitch of TORSO_GAIN x the estimated slope
+#   crouch  lower walking CoM (stance knee flexion + CROUCH_KNEE_DEG) and stronger active ankle roll
+#           (inversion / eversion): lateral ankle-roll gain x ANK_ROLL_GAIN_MULT, clip ANK_ROLL_LIM_DEG
+# The estimate never reads the true slope: it low-passes the pelvis accelerometer specific force (finite-difference
+# pelvis acceleration minus gravity, white noise ACC_NOISE), expressed in the floor frame through the walker's attitude.
+# Values picked on HD-M seed-0 probes (Jade's call for Craig's review): torso pitch gain 1.0 and an ankle-lean settle
+# both made seed-0 walks fall (kept at 0); lean gain 1.5 / 2.0 fell at 1 deg; crouch +6 / +12 deg fell on the level
+# floor, +4 held; ankle-roll gain x1.25 / x1.5 with +2 / +4 deg crouch fell on the level floor, so the gain stays x1.0
+# and only the clip opens (5 -> 10 deg).
+FIXES = {"width": dict(WIDTH_MULT=1.3),
+         "lean": dict(LEAN_GAIN=1.0, TORSO_GAIN=0.0, SETTLE_GAIN=0.0, SETTLE_MS=100, LEAN_MAX_DEG=8.0),
+         "crouch": dict(CROUCH_KNEE_DEG=4.0, ANK_ROLL_GAIN_MULT=1.0, ANK_ROLL_LIM_DEG=10.0)}
+FIX_FAMILIES = ("friction", "slope_up", "slope_down", "tilt")
+# standing slope estimate: after the stock 0.3 s settle the stand pose is held 0.1 s more while the accelerometer is
+# sampled every 10 ms (tau 0.03 s); the estimate is then frozen for the walk (a walking update with tau 0.3 or 3 s
+# read the gait accelerations as 2-9 deg of slope on the level floor in HD-M probes)
+ACC_NOISE = 0.05     # m/s^2 rms per sample (estimate, accelerometer class noise)
+EST_TAU = 0.3        # s, low-pass time constant
+
+
+class GravityEstimator:
+    """Low-passed accelerometer gravity direction in the floor frame (IMU-style, no knowledge of the true slope).
+    update(f_floor, dt): f_floor = measured specific force (a - g) in the floor frame. g_hat = -LPF(f)."""
+
+    def __init__(self, tau=EST_TAU, noise=ACC_NOISE, rng=None):
+        self.tau, self.noise, self.rng = tau, noise, rng
+        self.f = None
+
+    def update(self, f_floor, dt):
+        f = np.asarray(f_floor, float)
+        if self.noise and self.rng is not None:
+            f = f + self.rng.normal(0.0, self.noise, 3)
+        if self.f is None:
+            self.f = f.copy()
+        else:
+            a = dt / (self.tau + dt)
+            self.f = self.f + a * (f - self.f)
+        return self.g_hat()
+
+    def g_hat(self):
+        return -self.f if self.f is not None else np.array([0.0, 0.0, -G])
+
+    def slope(self):
+        """(pitch, roll) of gravity in the floor frame, rad: pitch > 0 uphill (gravity pulls back), roll > 0 floor
+        falling to the right (gravity pulls right)."""
+        g = self.g_hat()
+        return math.atan2(-g[0], -g[2]), math.atan2(-g[1], -g[2])
+
+
+def lean_offset(slope, z_c, gain=1.0, max_deg=8.0):
+    """CoM shift (dx, dy) in the floor frame that puts the CoM over the support along gravity: uphill / to the high
+    side by gain x z_c x tan(angle), angle clipped to +-max_deg."""
+    lim = math.radians(max_deg)
+    p, r = (float(np.clip(a, -lim, lim)) for a in slope)
+    return np.array([gain * z_c * math.tan(p), gain * z_c * math.tan(r)])
+
+
+def widen_steps(steps, mult):
+    """Copy of a gait4 footstep list with each step's lateral offset to the other foot x mult."""
+    out = []
+    for s in steps:
+        s = dict(s)
+        if "dxy" in s:
+            s["dxy"] = (s["dxy"][0], s["dxy"][1] * mult)
+        out.append(s)
+    return out
