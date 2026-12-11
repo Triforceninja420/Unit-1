@@ -137,6 +137,7 @@ GAIT_ORDER = ["slow", "normal", "run", "sprint_ref"]
 BRANCH = {"walk": ["slow", "normal", "fastwalk"], "run": ["run", "run5", "sprint_ref"]}
 SIZING = {"walk": "normal", "run": "run"}   # Craig 3:30 PM PT: skin-on (full body) sized to the human targets
 NORMAL_RANGE_H = (1.2, 1.4)  # Craig's "normal speeds" (Bohannon 1997 comfortable 1.27-1.46 m/s)
+NORMAL_TARGET = (1.2, 1.4)   # m/s at every size, skin-on (Craig 2026-12-11 12:22 PM PT; replaces the E43 leg-length scaling)
 SWING_RESERVE = 1 - 1 / SWING_HEADROOM   # share of stall the swing needs at the peak swing speed (0.2)
 SIZE_TO = 0.9            # size so the converged skin-on mass stays at or under 90 % of the cap (Jade's call)
 
@@ -361,8 +362,12 @@ def top_speed(n, branch, sz, cfg):
 def targets(n):
     r = leg_mm(n) / L_H_MM
     f = math.sqrt(r)
+    # Craig 2026-12-11 12:22 PM PT (docs/MASTER_SPEC.md section 2, flag E78 closed in walk pass 8): the normal-walk
+    # target is the literal human pace 1.2-1.4 m/s at every size, skin-on. The leg-length-scaled E43 values (2026-12-10
+    # 5:00 PM PT) are kept as normal_scaled_* for the record. Run, sprint and the slow-walk bars are unchanged.
     return dict(leg_mm=leg_mm(n), H_mm=V.VARIANTS[n]["H"], slow=SLOW_H * f,
-                normal_lo=NORMAL_RANGE_H[0] * f, normal_hi=NORMAL_RANGE_H[1] * f,
+                normal_lo=NORMAL_TARGET[0], normal_hi=NORMAL_TARGET[1],
+                normal_scaled_lo=NORMAL_RANGE_H[0] * f, normal_scaled_hi=NORMAL_RANGE_H[1] * f,
                 run=GAITS["run"]["v_h"] * f, sprint_ref=GAITS["sprint_ref"]["v_h"] * f,
                 fr_run=GAITS["run"]["v_h"] ** 2 / (G * L_H_MM / 1000.0))
 
@@ -394,11 +399,12 @@ def build():
 def md(o):
     L = []
     A = L.append
-    A("| Size | Leg mm | Slow bar m/s | Normal walk m/s | Run (flight) m/s | Sprint ref m/s | Full body kg | Baseline skin kg | Bare kg |")
-    A("|---|---|---|---|---|---|---|---|---|")
+    A("| Size | Leg mm | Slow bar m/s | Normal walk target m/s | E43 scaled normal (old) m/s | Run (flight) m/s | Sprint ref m/s | Full body kg | Baseline skin kg | Bare kg |")
+    A("|---|---|---|---|---|---|---|---|---|---|")
     for n, e in o["sizes"].items():
         t, ms = e["targets"], e["mass"]
-        A(f"| {n} | {t['leg_mm']:.0f} | {t['slow']:.3f} | {t['normal_lo']:.2f}-{t['normal_hi']:.2f} | {t['run']:.2f} | "
+        A(f"| {n} | {t['leg_mm']:.0f} | {t['slow']:.3f} | {t['normal_lo']:.2f}-{t['normal_hi']:.2f} | "
+          f"{t['normal_scaled_lo']:.2f}-{t['normal_scaled_hi']:.2f} | {t['run']:.2f} | "
           f"{t['sprint_ref']:.2f} | {ms['full']:.2f} | {ms['baseline']:.2f} | {ms['bare']:.2f} |")
     for g in GAIT_ORDER:
         A("")
