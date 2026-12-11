@@ -2393,3 +2393,20 @@ Craig's brief (12:46 PM PT) asked for a spec of a parallel ankle: two actuators 
 - Neither pair fits Unit-1's shank at any size (E82), and the speed requirement, not torque, sizes the actuator (E84).
 
 Jade's calls for Craig's review: the drawn serial STS3250 ankle stays the design of record at all six sizes; the RSU chain is proposed as the 3-DOF ankle's target architecture with the actuator TBD (for the fabricator, against the stated requirement); the J10010 is not recommended at any size; the RSU geometry (U-joint 10.5 mm above the deck, lugs 22 s mm forward and ±16 s mm to the side, crank sized to the speed corner) is a paper concept. Craig's design choices are listed in section 9 of the doc. No approved spec changed with this entry.
+
+## 2026-12-11, 1:20 PM PT — Floor generalization test and balance fixes (Jade; Craig's requests of 12:38 and 12:43 PM PT)
+
+Craig asked for the current best walk settings of HD-M, L, HD-S and S to be run on unseen floors, then for three balance fixes to be tried. Result in `docs/sim/FLOOR_GENERALIZATION.md` (sim ESTIMATES; pass-7 picks, rated-torque model, full silicone body):
+
+- **No fixes.** Every size is an OVERFITTING RISK. 0/9 runs pass on the 1° uphill at all four sizes, and only S holds 0.5° uphill. No size passes 2° uphill or downhill. Slick floors are graceful only at HD-M.
+- **Fixes** (wider stance x1.3; a lean into the slope from an accelerometer-style standing estimate; +4° crouch with the ankle-roll clip at 10°). None removes the cliff, and every size still falls at 0.5° or 1°. The lean alone helps HD-M uphill (0.5°: 0/9 to 9/9) and L downhill (0.5° and 1°: 0/9 to 8/9) but costs runs in other directions. All three combined break level walking.
+
+Jade's calls for Craig's review:
+- Slopes and tilt are modelled by rotating gravity, and the controller is kept blind to them.
+- 0.5° and 1° levels were added.
+- Fix values were picked on HD-M seed-0 probes only and not tuned per size: torso pitch gain 0, a frozen standing estimate, crouch +4° (+6° and +12° fell on the level floor), ankle-roll gain x1.0 with the clip opened to 10°.
+- The lean drives the shift through the whole-body IK. The shared walker `sim/mujoco/dcm_walk.py` is not edited.
+- The ankle-roll joint already exists in the sim model (4.90 N·m, 7.85 rad/s, the model's assumption; the real 3-DOF ankle is E79).
+- The walks of record are unchanged. The proposed next step is a search with the unseen floors inside the loop.
+
+Open items are in OPEN_FLAGS B22. No approved spec changed with this entry.
