@@ -31,3 +31,13 @@ def test_sizes_and_names_unique():
 
 def test_digest_stable():
     assert E.digest() == E.digest() and len(E.digest()) == 64
+
+
+def test_floor_sets_disjoint_and_match_floor_test():
+    import floor_generalization8 as F8
+    tune = {f for _, f in E.FLOOR_TUNE}
+    ev = {f for _, f in E.FLOOR_EVAL}
+    assert not tune & ev
+    fam = {(k, lv) for k, levels in F8.FAMILIES.items() for _, lv in levels}
+    assert ev <= fam
+    assert not tune & fam

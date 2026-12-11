@@ -15,6 +15,9 @@ Fixed and committed BEFORE any tuning, so that no search or pick ever sees a hel
 Each run is a dict of perturbation keys as in the walk runner: seed (controller noise seed), k (knee spring factor),
 mu (floor friction factor), dm (added pelvis mass as a share of the total mass).
 
+FLOOR_TUNE / FLOOR_EVAL (added 1:40 PM PT, before the stabilizer was tuned): intermediate practice floors and the
+clean floor-test levels; never overlapping.
+
 TURN pass rule (stricter than passes 3-7, from the HD turn diagnosis): the turn holds, yaws >= 85 deg, keeps >= 20 mm
 stage clearance, fits the turn-time bar, AND the robot then stands for TURN_HOLD_S after the last planned step with the
 trunk tilt under END_TILT_DEG at the end. The old 1.5 s window let a slow post-turn fall count as a pass.
@@ -37,6 +40,16 @@ FRESH = [("fresh1", dict(seed=161, k=0.979, mu=0.624, dm=0.044)), ("fresh2", dic
          ("fresh3", dict(seed=177, k=1.019, mu=0.666, dm=0.055)), ("fresh4", dict(seed=191, k=0.99, mu=0.767, dm=0.03)),
          ("fresh5", dict(seed=118, k=1.025, mu=0.707, dm=0.045)), ("fresh6", dict(seed=138, k=0.986, mu=0.733, dm=0.049)),
          ("fresh7", dict(seed=106, k=0.991, mu=0.726, dm=0.018)), ("fresh8", dict(seed=122, k=1.026, mu=0.591, dm=0.038))]
+# Floors (Craig 1:32 PM PT): the stabilizer is tuned on intermediate floors only; the exact floor-test levels of
+# docs/sim/FLOOR_GENERALIZATION.md (floor_generalization8.FAMILIES) are a clean evaluation, run once at the end.
+# (family, level) as in floor_generalization8.apply_floor: friction = absolute mu, slopes / tilt in degrees.
+FLOOR_TUNE = [("up0.25", ("slope_up", 0.25)), ("up0.75", ("slope_up", 0.75)), ("up1.5", ("slope_up", 1.5)),
+              ("down0.25", ("slope_down", 0.25)), ("down0.75", ("slope_down", 0.75)), ("down1.5", ("slope_down", 1.5)),
+              ("tilt0.25", ("tilt", 0.25)), ("tilt0.75", ("tilt", 0.75)), ("tilt1.5", ("tilt", 1.5)),
+              ("mu0.45", ("friction", 0.45)), ("mu0.35", ("friction", 0.35))]
+FLOOR_EVAL = [("mu0.5", ("friction", 0.5)), ("mu0.4", ("friction", 0.4)), ("mu0.3", ("friction", 0.3)),
+              ("up0.5", ("slope_up", 0.5)), ("up1", ("slope_up", 1.0)), ("down0.5", ("slope_down", 0.5)),
+              ("down1", ("slope_down", 1.0)), ("tilt0.5", ("tilt", 0.5)), ("tilt1", ("tilt", 1.0))]
 TURN_HOLD_S = 3.0
 END_TILT_DEG = 10.0
 CLEAR_MM = 20.0
@@ -59,7 +72,8 @@ def key(pv):
 
 def digest():
     """sha256 of all four sets, recorded in the results so a later change to a set is visible."""
-    s = json.dumps(dict(ROBUST=ROBUST, TUNE=TUNE, HOLD=HOLD, FRESH=FRESH, TURN_HOLD_S=TURN_HOLD_S, END_TILT_DEG=END_TILT_DEG), sort_keys=True)
+    s = json.dumps(dict(ROBUST=ROBUST, TUNE=TUNE, HOLD=HOLD, FRESH=FRESH, TURN_HOLD_S=TURN_HOLD_S, END_TILT_DEG=END_TILT_DEG,
+                        FLOOR_TUNE=FLOOR_TUNE, FLOOR_EVAL=FLOOR_EVAL), sort_keys=True)
     return hashlib.sha256(s.encode()).hexdigest()
 
 
@@ -71,6 +85,11 @@ def selection_sets():
 def validation_sets():
     """Evaluated once, after the pick is frozen."""
     return dict(HOLD=HOLD, FRESH=FRESH)
+
+
+def floor_sets():
+    """FLOOR_TUNE may be used to tune; FLOOR_EVAL only for the one-shot evaluation."""
+    return dict(FLOOR_TUNE=FLOOR_TUNE, FLOOR_EVAL=FLOOR_EVAL)
 
 
 if __name__ == "__main__":
