@@ -38,6 +38,7 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/` 
 | `sim/mujoco/dcm_walk_params.json` | data (JSON); named in `sim/mujoco/dcm_walk.py` |
 | `sim/mujoco/gait4.py` | Walk pass 4 gait planner on top of the DCM walker: stride ramp, energy-aware LIPM step timing (T = ln(1 + L / b) / w), human gait features (heel strike, roll, toe-off, pelvis, arms, trunk); docs/sim/WALK_MODE_PASS4.md |
 | `sim/mujoco/torque5.py` | Walk pass 5 torque-aware joint layer between the walking controller and the leg servos: reference rate limit (vf x no-load speed), error clamp (ef x stall / kp, damping priority) and speed governor (brakes past vs x no-load speed); keeps every request inside the rated torque-speed envelope; docs/sim/WALK_MODE_PASS5.md |
+| `sim/mujoco/walk_variation6.py` | Walk pass 6 controller variation study: stride timing, hip–knee torque split and arm-swing coupling (gain and phase lag) against the pass-5 full-skin walks of record; docs/sim/WALK_MODE_PASS6.md |
 | `sim/mujoco/forearm_effect.py` | Effect of the lengthened forearm on the standing arm swing and the forward reach (docs/mechanical/ARM_WRIST.md section 5) |
 | `sim/mujoco/gain_study.py` | Standing gain study: servo-only standing hold (stand_test.run) vs the global stiffness setting kp = stall / kp_rad, for each knee servo, and the knee-ankle ... |
 | `sim/mujoco/gait.py` | Scripted walking / turning: footstep plan -> ZMP reference -> preview-control CoM -> leg IK -> servo targets. |
