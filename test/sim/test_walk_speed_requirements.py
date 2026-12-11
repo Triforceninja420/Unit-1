@@ -98,5 +98,7 @@ def test_approved_speed_targets_pinned():
     for n, (lo, hi, run, spr) in APPROVED.items():
         assert f"{lo:.2f}–{hi:.2f}" in row and f"{run:.2f}" in row, n
     assert "literal 1.2–1.4 m/s is rejected" in row and "5:00 PM PT" in row
+    # Craig 2026-12-11 12:22 PM PT: the normal walking speed target is 1.2-1.4 m/s; the old target is kept above as history
+    assert "superseded 2026-12-11 12:22 PM PT" in row and "docs/MASTER_SPEC.md" in row
     dec = open(os.path.join(ROOT, "docs", "DECISIONS.md")).read()
     assert "The literal human 1.2–1.4 m/s at Unit-1's size is rejected" in dec
