@@ -122,6 +122,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 | :--- | :--- |
 | `docs/articulation/ARTICULATION_OVERVIEW.md` | start here: summary of the nine joints, mass against 40.82 kg and the 68.04 kg ceiling, chest packaging, controller impact, Jade's calls and the picks for Craig |
 | `docs/articulation/ARTICULATION_BENCH.md` | bench procedures B60–B69 for the full articulation (for the fabricator) |
+| `docs/articulation/CHEST_AND_ARMS.md` | round 2 (Craig's picks 1, 2, 7, 10, 11, 12): packaging re-check and the ranking-order build per size, the upper-arm move study, coupled DIP and the upper-arm splay servo at S, HD-S and M, hand counts and the bus per hand, the HD-S pack moved back and 105° accepted |
 | `docs/articulation/HANDS_WRISTS.md` | hands and wrists, item 2: key pinch (STS3215 on a 10 mm drum), opposition, fingertip touch and force sensing, finger splay, wrist load with the full-body hand |
 | `docs/articulation/LEGS.md` | legs, items 3, 7 and 8: 40° oblique subtalar ankle, passive knee twist ±15°, hip flexion to 120° (squat check, relief cuts, deck moves) |
 | `docs/articulation/NECK_HEAD_GIRDLE.md` | neck side bend ±30° (STS3032 passes the head-load check), head turn to ±80°, shoulder girdle (items 4, 9, 5) and the chest packaging flag |

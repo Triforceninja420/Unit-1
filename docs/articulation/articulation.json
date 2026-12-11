@@ -6,7 +6,7 @@
   "S": {
    "added_g": {
     "1 spine rotation": 564.6,
-    "2 hands and wrists": 346.3,
+    "2 hands and wrists": 7.7,
     "3 subtalar ankle": 48.0,
     "4 neck side bend": 34.2,
     "5 shoulder girdle": 604.0,
@@ -15,13 +15,13 @@
     "8 hip flexion 120": 3.8,
     "9 head turn 80": 6.1
    },
-   "added_kg": 2.137,
+   "added_kg": 1.799,
    "new_kg": [
-    15.071,
-    17.802
+    14.733,
+    17.464
    ],
-   "cap_margin_kg": 23.018,
-   "ceiling_margin_kg": 50.238,
+   "cap_margin_kg": 23.356,
+   "ceiling_margin_kg": 50.576,
    "side_bend_option_kg": 0.163,
    "neck_roll_servo": "STS3032",
    "chest_servo_fill": 0.996,
@@ -31,17 +31,21 @@
     "4 neck side bend",
     "3 subtalar ankle",
     "7 knee twist",
-    "2 hands and wrists"
+    "2 hands and wrists",
+    "6 spine bending"
    ],
    "hand_parts": "full",
-   "built_fill": 0.957,
-   "built_added_kg": 0.467,
+   "built_fill": 0.854,
+   "built_added_kg": 0.63,
    "built_new_kg": [
-    13.401,
-    16.132
+    13.564,
+    16.295
    ],
-   "built_cap_margin_kg": 24.688,
+   "built_cap_margin_kg": 24.525,
    "upper_arm_sts3032_fit": 1,
+   "hand_servos": 26,
+   "hand_servos_chest": 24,
+   "hand_bus_ms": 1.12,
    "wrist_ratio": 1.0,
    "wrist_frac": 0.397,
    "waist_margin_cont": 1.19
@@ -49,7 +53,7 @@
   "HD-S": {
    "added_g": {
     "1 spine rotation": 391.6,
-    "2 hands and wrists": 354.2,
+    "2 hands and wrists": 10.0,
     "3 subtalar ankle": 69.7,
     "4 neck side bend": 41.8,
     "5 shoulder girdle": 675.3,
@@ -58,13 +62,13 @@
     "8 hip flexion 120": 15.7,
     "9 head turn 80": 8.1
    },
-   "added_kg": 2.034,
+   "added_kg": 1.69,
    "new_kg": [
-    16.166,
-    18.641
+    15.822,
+    18.297
    ],
-   "cap_margin_kg": 22.179,
-   "ceiling_margin_kg": 49.399,
+   "cap_margin_kg": 22.523,
+   "ceiling_margin_kg": 49.743,
    "side_bend_option_kg": 0.181,
    "neck_roll_servo": "STS3032",
    "chest_servo_fill": 1.327,
@@ -76,15 +80,18 @@
     "7 knee twist",
     "2 hands and wrists"
    ],
-   "hand_parts": "sensors",
-   "built_fill": 1.006,
-   "built_added_kg": 0.208,
+   "hand_parts": "no swap",
+   "built_fill": 0.894,
+   "built_added_kg": 0.114,
    "built_new_kg": [
-    14.34,
-    16.815
+    14.246,
+    16.721
    ],
-   "built_cap_margin_kg": 24.005,
+   "built_cap_margin_kg": 24.099,
    "upper_arm_sts3032_fit": 1,
+   "hand_servos": 26,
+   "hand_servos_chest": 24,
+   "hand_bus_ms": 1.12,
    "wrist_ratio": 1.0,
    "wrist_frac": 0.542,
    "waist_margin_cont": 2.008
@@ -92,7 +99,7 @@
   "M": {
    "added_g": {
     "1 spine rotation": 433.1,
-    "2 hands and wrists": 362.9,
+    "2 hands and wrists": 13.1,
     "3 subtalar ankle": 73.0,
     "4 neck side bend": 39.4,
     "5 shoulder girdle": 668.3,
@@ -101,13 +108,13 @@
     "8 hip flexion 120": 6.8,
     "9 head turn 80": 7.8
    },
-   "added_kg": 2.081,
+   "added_kg": 1.731,
    "new_kg": [
-    16.038,
-    18.89
+    15.688,
+    18.54
    ],
-   "cap_margin_kg": 21.93,
-   "ceiling_margin_kg": 49.15,
+   "cap_margin_kg": 22.28,
+   "ceiling_margin_kg": 49.5,
    "side_bend_option_kg": 0.175,
    "neck_roll_servo": "STS3032",
    "chest_servo_fill": 1.086,
@@ -117,17 +124,21 @@
     "4 neck side bend",
     "3 subtalar ankle",
     "7 knee twist",
-    "2 hands and wrists"
+    "2 hands and wrists",
+    "6 spine bending"
    ],
-   "hand_parts": "no splay",
-   "built_fill": 0.965,
-   "built_added_kg": 0.268,
+   "hand_parts": "full",
+   "built_fill": 0.978,
+   "built_added_kg": 0.63,
    "built_new_kg": [
-    14.225,
-    17.077
+    14.587,
+    17.439
    ],
-   "built_cap_margin_kg": 23.743,
+   "built_cap_margin_kg": 23.381,
    "upper_arm_sts3032_fit": 1,
+   "hand_servos": 26,
+   "hand_servos_chest": 24,
+   "hand_bus_ms": 1.12,
    "wrist_ratio": 1.0,
    "wrist_frac": 0.662,
    "waist_margin_cont": 1.643
@@ -171,6 +182,9 @@
    ],
    "built_cap_margin_kg": 21.679,
    "upper_arm_sts3032_fit": 2,
+   "hand_servos": 40,
+   "hand_servos_chest": 40,
+   "hand_bus_ms": 1.68,
    "wrist_ratio": 1.5,
    "wrist_frac": 0.613,
    "waist_margin_cont": 1.359
@@ -215,6 +229,9 @@
    ],
    "built_cap_margin_kg": 21.706,
    "upper_arm_sts3032_fit": 2,
+   "hand_servos": 40,
+   "hand_servos_chest": 40,
+   "hand_bus_ms": 1.68,
    "wrist_ratio": 1.5,
    "wrist_frac": 0.732,
    "waist_margin_cont": 1.136
@@ -259,6 +276,9 @@
    ],
    "built_cap_margin_kg": 20.274,
    "upper_arm_sts3032_fit": 2,
+   "hand_servos": 40,
+   "hand_servos_chest": 40,
+   "hand_bus_ms": 1.68,
    "wrist_ratio": 1.5,
    "wrist_frac": 0.761,
    "waist_margin_cont": 1.136
