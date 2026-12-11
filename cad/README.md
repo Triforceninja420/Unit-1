@@ -16,6 +16,7 @@ Render with `openscad --hardwarnings` (CI checks `cad/femur_knee.scad`; `tools/p
 | `cad/dxl_servos.scad` | ROBOTIS Dynamixel servo envelopes and pocket helpers (library, no top-level geometry). |
 | `cad/femur_knee.scad` | Unit-1 Bipedal Endoskeleton: Femur & Knee Segment |
 | `cad/finger_joint.scad` | Unit-1 Bipedal Endoskeleton: Finger Joint Stack (MCP / PIP / DIP) |
+| `cad/finger_splay.scad` | full-articulation finger splay at the MCP (palm socket, splay pin stubs, yoke with tendon drum and stops, key-pinch stop) and the fingertip touch-sensor pocket, concept envelopes at hand scale (docs/articulation/HANDS_WRISTS.md, JAD-83). Units: mm. |
 | `cad/forearm.scad` | forearm, straight section that holds the three STS3032 (forearm roll, wrist flex, wrist deviation). Units: mm. |
 | `cad/forefoot.scad` | Unit-1 Bipedal Endoskeleton: Forefoot (MTP clevis block + tendon routing) |
 | `cad/head_shell.scad` | head shell (checklist item 38). Units: mm. Envelope and interfaces, not a stress-checked part. Numbers: bom/head_design.py, docs/mechanical/HEAD_DESIGN.md. |
