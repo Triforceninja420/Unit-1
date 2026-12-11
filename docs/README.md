@@ -114,6 +114,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 | `docs/sim/WALKING_CONTROLLER.md` | DCM walking and balance controller (sim), Basic tier at all six sizes |
 | `docs/sim/WALK_MODE_FOOT_SKIN.md` | Walk mode: hybrid foot, foot skin, ball of the foot, full-body skin and the proposed ankle |
 | `docs/sim/WALK_MODE_PASS2.md` | Walk mode on the adopted ankle: per-size speed, robustness and turn (pass 2) |
+| `docs/sim/WALK_MODE_PASS3.md` | Walk pass 3 (full silicone body headline): 20 mm stage clearance as a hard rule, robust-first controller, rated-torque check, normal-walk and run targets, actuator requirements and the 40.82 kg cap (sim and paper ESTIMATES) |
 
 ## articulation/ — full articulation: the nine later-phase joints (JAD-83)
 
