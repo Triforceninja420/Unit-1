@@ -1,0 +1,33 @@
+"""Evaluation sets of the HD turn fix and walk pass 8 (sim/mujoco/eval_sets8.py): tuning and validation never overlap."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "sim", "mujoco"))
+import eval_sets8 as E  # noqa: E402
+
+
+def test_sets_disjoint():
+    sel = {E.key(pv) for _, pv in E.selection_sets()}
+    for name, s in E.validation_sets().items():
+        assert not sel & {E.key(pv) for _, pv in s}, name
+    assert not {E.key(pv) for _, pv in E.HOLD} & {E.key(pv) for _, pv in E.FRESH}
+
+
+def test_seeds_disjoint():
+    sel = {pv.get("seed", 0) for _, pv in E.selection_sets()}
+    for s in E.validation_sets().values():
+        assert not sel & {pv.get("seed", 0) for _, pv in s if "seed" in pv}
+
+
+def test_fresh_matches_its_draw():
+    assert E.draw_fresh() == E.FRESH
+
+
+def test_sizes_and_names_unique():
+    assert (len(E.ROBUST), len(E.TUNE), len(E.HOLD), len(E.FRESH)) == (9, 10, 6, 8)
+    names = [n for s in (E.ROBUST, E.TUNE, E.HOLD, E.FRESH) for n, _ in s]
+    assert len(names) == len(set(names))
+
+
+def test_digest_stable():
+    assert E.digest() == E.digest() and len(E.digest()) == 64
