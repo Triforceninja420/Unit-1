@@ -10,6 +10,7 @@
 | `bom/ankle_dorsi_stage.py` | Ankle dorsiflexion headroom beyond the 20 deg stop and the 2.5:1 stage keep-out (docs/mechanical/ANKLE_JOINT.md section 13) |
 | `bom/ankle_joint.py` | Unit-1 ankle joint numbers (docs/mechanical/ANKLE_JOINT.md, cad/ankle_joint.scad) |
 | `bom/ankle_linkage_study.py` | Parallel-linkage ankle study (docs/mechanical/ANKLE_LINKAGE_STUDY.md): kinematics, torque, speed, backlash, mass, inertia, part count |
+| `bom/parallel_ankle_rsu.py` | Parallel RSU ankle (docs/mechanical/PARALLEL_ANKLE_RSU.md): ankle requirement per size, RSU kinematics and crank sizing, torque, speed, mass, hip inertia, bandwidth, battery draw and shank packaging for the DAMIAO J6248P and J10010 pairs against the serial STS3250 ankle; `--md` prints the doc tables |
 | `bom/ankle_redesign_study.py` | Ankle redesign study, all six sizes (Craig 2026-12-10 5:42 AM PT, audit pick 1: "Open the design" - more ankle pitch torque and dorsiflexion past 20 deg) |
 | `bom/ankle_stage.py` | Ankle 2.5:1 spur stage on the Feetech STS3250 (docs/mechanical/ANKLE_STAGE.md) |
 | `bom/arm_wrist.py` | Arm and wrist (checklist item 40): does the forearm hold its three STS3032 servos (forearm roll, wrist flex, wrist deviation) next to the elbow tongue the joint-stop ... |
