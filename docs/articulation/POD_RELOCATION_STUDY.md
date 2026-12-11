@@ -133,11 +133,11 @@ Placement is greedy: bay, then band, then pod. Where it goes changes the CoM hei
 - 24 signal conductors at 1 g/m for the harness mass (GUESS).
 - Greedy placement order: bay, band, pod.
 
-## 7. Picks for Craig (design choices only; my recommendation in [brackets])
+## 7. Craig's picks (answered 2026-12-11, 12:09 PM PT, "Yes to all brackets"; `docs/DECISIONS.md`)
 
-1. **Design the pod-out at HD-M, L and HD as the stage-2 route there** (SBC and boards into the free bay and band volume and the pod's unused depth, no outline change, CoM about 2 mm lower)? Design work only; hardware waits for the pod CAD, the thermal check and the 3D layout. [Yes.]
-2. **Leave S, HD-S and M as they are** (no relocation, no deeper torso: it would cost +9.8, +17.2 and +6.5 mm of depth)? They stay on the coupled hands under pick 3 of 11:46 AM PT. [Yes; revisit when the pod CAD exists and a real layout shows more room.]
-3. **Confirm the PCM brick sits in the lower band at every size once the waist splits the torso?** It fills the band at S and overflows it by 53 cm³ at HD-S, which is one more reason S and HD-S wait. [Yes.]
+1. **Design the pod-out at HD-M, L and HD as the stage-2 route there** (SBC and boards into the free bay and band volume and the pod's unused depth, no outline change, CoM about 2 mm lower)? Design work only; hardware waits for the pod CAD, the thermal check and the 3D layout. **Approved.**
+2. **Leave S, HD-S and M as they are** (no relocation, no deeper torso: it would cost +9.8, +17.2 and +6.5 mm of depth)? They stay on the coupled hands under pick 3 of 11:46 AM PT. [Yes; revisit when the pod CAD exists and a real layout shows more room.] **Approved.**
+3. **Confirm the PCM brick sits in the lower band at every size once the waist splits the torso?** It fills the band at S and overflows it by 53 cm³ at HD-S, which is one more reason S and HD-S wait. **Approved.**
 
 ## 8. For the fabricator
 

@@ -2350,3 +2350,13 @@ Craig approved the study at 11:46 AM PT ("Yes to all 3"). Result, in `docs/artic
 Jade's calls for Craig's review: shell basis as the planning basis (screen kept as the conservative bound); PCM brick in the lower band after the waist split; waist stack 20 mm; centroids 0.00 / 0.20 / 0.15; harness 1 g/m per conductor; greedy placement bay, band, pod.
 
 Picks for Craig (in the study, section 7): design the pod-out at HD-M, L and HD [yes]; leave S, HD-S, M as they are [yes]; confirm the PCM brick in the lower band [yes]. Not answered yet.
+
+## 2026-12-11, 12:09 PM PT — Pod relocation study: Craig approved all three picks ("Yes to all brackets"; logged by Jade)
+
+Craig answered the three picks of `docs/articulation/POD_RELOCATION_STUDY.md` section 7 with "Yes to all brackets":
+
+1. **Pod-out is the stage-2 route at HD-M, L and HD, as design only.** The SBC and boards (the upper pod contents) go into the free pelvis-bay and lower-band volume and the rear pod's unused depth, with no outline change. Hardware waits for the pod CAD, the thermal check and the 3D layout.
+2. **S, HD-S and M stay unchanged, with no relocation and no deeper torso.** They remain on the coupled hands under the 11:46 AM PT pick 3.
+3. **The PCM brick goes in the lower band at every size after the waist split.**
+
+No approved outline or other spec changed with this entry.

@@ -284,6 +284,8 @@ Torque-density growth per year from the small-servo rows: **slow 4.2 %** (STS303
 
 **Pod relocation study (pick 2 above, done 2026-12-11; `docs/articulation/POD_RELOCATION_STUDY.md`).** Moving the SBC and boards (the upper pod contents) out of the chest fits with no outline change at HD-M, L and HD (CoM about 2 mm lower, ESTIMATE) and does not fit at S, HD-S and M without a 6.5–17.2 mm deeper torso. It also found that the section 2 screen above omits the PCM brick, speakers and fan: on the torso-shell basis what is built today is 102–112 % full and S3 at L and HD needs only about 6 % shrink with the pod out and both levers above (2027–2028), against 25 % on the screen basis (flag E76).
 
+**Craig's answer on the study picks (12:09 PM PT, "Yes to all brackets"; `docs/DECISIONS.md`):** pod-out is the stage-2 route at HD-M, L and HD, as design only (hardware waits for the pod CAD, the thermal check and the 3D layout); S, HD-S and M stay unchanged, with no relocation and no deeper torso; the PCM brick goes in the lower band at every size after the waist split.
+
 ## 8. For the fabricator
 
 - The deck tray under the HD-S converter stack, and a fit check of the moved pack against the rear wall and bosses with real parts.
