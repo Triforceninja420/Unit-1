@@ -1,6 +1,6 @@
 # CUSTOM_MODEL_SOFTWARE_TRACK.md — Unit-1 software improvement plan, the companion track to the custom model (CONTINGENT, not started)
 
-*Jade, 2026-12-12. Craig ruled at about 4:48 AM PT that better software is a parallel workstream, not a blocker for the custom model (`sim/custom_model.json`, `docs/sim/CUSTOM_MODEL.md`). This page is the plan card posted at about 4:28 AM PT, kept as written (source: the card, /workspace/sw-plan/card.md). **CONTINGENT: no implementation has been done.** Nothing was run, tuned or committed for it. All figures are simulation ESTIMATES from main 7707b8e on practice sets only.*
+*Jade, 2026-12-12. Craig ruled at about 4:48 AM PT that better software is a parallel workstream, not a blocker for the custom model (`sim/custom_model.json`, `retired/docs/sim/CUSTOM_MODEL.md`). This page is the plan card posted at about 4:28 AM PT, kept as written (source: the card, /workspace/sw-plan/card.md). **CONTINGENT: no implementation has been done.** Nothing was run, tuned or committed for it. All figures are simulation ESTIMATES from main 7707b8e on practice sets only.*
 
 Status of the condition: the plan applies only if the unlimited-hardware run shows the controller, not the motors, is the ceiling. The card's "unverified early read" below dates from 4:28 AM PT, before the unlimited run's final table; it has not been updated here.
 

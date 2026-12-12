@@ -34,4 +34,4 @@ The six-foot L full-size scaling (factor 1830/584) is a parallel effort that bui
 
 **Cost philosophy (full-size project).** Phase one: build-at-any-cost. Get a working full-size robot assembled with custom parts first, without optimizing for price. Phase two: cheapen-as-much-as-possible, which means swapping in cheaper stock parts and simplifying components, as a separate later phase. (Craig, 2026-12-12 5:06 AM PT.)
 
-This cost philosophy applies to the full-size project. The earlier small-scale budget bands (under $15,000 fine; $15,000–20,000 sweating it but possibly proceeding; over $20,000 walk away from custom parts) were for the small-scale custom model (`docs/sim/CUSTOM_MODEL.md`).
+This cost philosophy applies to the full-size project. The earlier small-scale budget bands (under $15,000 fine; $15,000–20,000 sweating it but possibly proceeding; over $20,000 walk away from custom parts) were for the small-scale custom model (`retired/docs/sim/CUSTOM_MODEL.md`).
