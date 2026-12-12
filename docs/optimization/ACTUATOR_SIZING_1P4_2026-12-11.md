@@ -52,7 +52,7 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 | Hip roll: XM540-W270-T (BOM) | 0.85 -> 1.10 -> **1.22** | 0.82 -> 1.04 -> **1.14** | 0.79 -> 0.98 -> **1.09** | 0.81 -> 1.00 -> **1.20** | 0.86 -> 1.02 -> **1.20** | 0.91 -> 1.09 -> **1.28** |
 | Hip roll: AK45-10 (as in the walk sim) | 0.77 -> 1.06 -> **1.24** | 0.91 -> 1.19 -> **1.40** | 0.99 -> 1.26 -> **1.48** | 1.19 -> 1.46 -> **1.71** | 1.26 -> 1.50 -> **1.76** | 1.34 -> 1.60 -> **1.88** |
 | Knee: AK45-10 | 1.15 -> 1.91 -> **2.70** | 1.11 -> 1.98 -> **2.81** | 1.08 -> 1.94 -> **2.78** | 1.04 -> 2.08 -> **2.99** | 1.01 -> 1.98 -> **2.87** | 1.08 -> 2.11 -> **3.07** |
-| Ankle pitch: STS3250 + 2.5:1 stage (interim) | 3.61 -> 9.03 -> **12.54** | 4.02 -> 9.31 -> **13.12** | 4.28 -> 9.12 -> **13.04** | 4.94 -> 9.68 -> **14.07** | 5.09 -> 9.17 -> **13.55** | 5.43 -> 9.77 -> **14.44** |
+| Ankle pitch: STS3250 + 2.5:1 stage (interim) | 3.61 -> 9.04 -> **12.55** | 4.02 -> 9.31 -> **13.12** | 4.28 -> 9.12 -> **13.04** | 4.94 -> 9.68 -> **14.07** | 5.09 -> 9.17 -> **13.55** | 5.43 -> 9.77 -> **14.44** |
 | Ankle pitch: 2 x DM-J6248P RSU (target) | 0.72 -> 0.91 -> **0.99** | 0.73 -> 0.91 -> **0.99** | 0.75 -> 0.92 -> **1.00** | 0.76 -> 0.92 -> **1.00** | 0.77 -> 0.92 -> **0.99** | 0.77 -> 0.92 -> **0.99** |
 | Ankle roll: STS3250 direct (interim) | 0.72 -> 0.72 -> **0.72** | 0.88 -> 0.88 -> **0.88** | 0.94 -> 0.94 -> **0.94** | 1.13 -> 1.13 -> **1.13** | 1.16 -> 1.16 -> **1.16** | 1.26 -> 1.26 -> **1.26** |
 | Ankle roll: 2 x DM-J6248P RSU (target) | 0.10 -> 0.10 -> **0.10** | 0.12 -> 0.12 -> **0.12** | 0.12 -> 0.12 -> **0.12** | 0.13 -> 0.13 -> **0.13** | 0.13 -> 0.13 -> **0.13** | 0.14 -> 0.14 -> **0.14** |
@@ -61,7 +61,7 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 
 | Size | Leg mm | Skin-on kg | Old v m/s (E43) | Fr at old | v 1.2: Fr / human-equiv m/s | v 1.4: Fr / human-equiv m/s |
 |---|---|---|---|---|---|---|
-| S | 238 | 17.88 | 0.71 | 0.22 | 0.62 / 2.36 | 0.84 / 2.76 |
+| S | 238 | 17.89 | 0.71 | 0.22 | 0.62 / 2.36 | 0.84 / 2.76 |
 | HD-S | 256 | 19.40 | 0.74 | 0.22 | 0.57 / 2.28 | 0.78 / 2.66 |
 | M | 273 | 19.97 | 0.76 | 0.22 | 0.54 / 2.20 | 0.73 / 2.57 |
 | HD-M | 292 | 22.34 | 0.79 | 0.22 | 0.50 / 2.13 | 0.69 / 2.49 |
@@ -112,7 +112,7 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 | S | Hip roll | XM540-W270-T (BOM) | 8.7 / 10.3 | 3.7 / 3.0 | 8 / 8 | **x1.22** (speed) | x2.11 (4.3 / 2.1) | x0.85 |
 | S | Hip roll | AK45-10 (as in the walk sim) | 8.7 / 7.0 | 3.7 / 14.5 | 8 / 25 | **x1.24** (peak torque) | x1.73 (4.3 / 2.5) | x0.77 |
 | S | Knee | AK45-10 | 11.8 / 7.0 | 23.2 / 14.5 | 69 / 25 | **x2.70** (power) | x2.35 (5.9 / 2.5) | x1.15 |
-| S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 13.1 / 11.6 | 15.7 / 3.1 | 115 / 9 | **x12.54** (power) | x1.75 (6.5 / 3.7) | x3.61 |
+| S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 13.1 / 11.6 | 15.7 / 3.1 | 115 / 9 | **x12.55** (power) | x1.75 (6.5 / 3.7) | x3.61 |
 | S | Ankle pitch | 2 x DM-J6248P RSU (target) | 13.1 / 39.4 | 15.7 / 15.8 | 115 / 156 | **x0.99** (speed) | x0.53 (6.5 / 12.2) | x0.72 |
 | S | Ankle roll | STS3250 direct (interim) | 3.5 / 4.9 | - | - | **x0.72** (peak torque) | x1.12 (1.8 / 1.6) | x0.72 |
 | S | Ankle roll | 2 x DM-J6248P RSU (target) | 3.5 / 34.3 | - | - | **x0.10** (peak torque) | x0.17 (1.8 / 10.6) | x0.10 |
@@ -171,7 +171,7 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 | S | Hip roll | XM540-W270-T (BOM) | 7.4 / 10.3 | 3.3 / 3.0 | 6 / 8 | **x1.10** (speed) | x1.88 (3.9 / 2.1) | x0.85 |
 | S | Hip roll | AK45-10 (as in the walk sim) | 7.4 / 7.0 | 3.3 / 14.5 | 6 / 25 | **x1.06** (peak torque) | x1.55 (3.9 / 2.5) | x0.77 |
 | S | Knee | AK45-10 | 8.9 / 7.0 | 21.9 / 14.5 | 49 / 25 | **x1.91** (power) | x1.85 (4.6 / 2.5) | x1.15 |
-| S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 11.5 / 11.6 | 14.4 / 3.1 | 83 / 9 | **x9.03** (power) | x1.60 (6.0 / 3.7) | x3.61 |
+| S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 11.5 / 11.6 | 14.4 / 3.1 | 83 / 9 | **x9.04** (power) | x1.60 (6.0 / 3.7) | x3.61 |
 | S | Ankle pitch | 2 x DM-J6248P RSU (target) | 11.5 / 39.4 | 14.4 / 15.8 | 83 / 156 | **x0.91** (speed) | x0.49 (6.0 / 12.2) | x0.72 |
 | S | Ankle roll | STS3250 direct (interim) | 3.5 / 4.9 | - | - | **x0.72** (peak torque) | x1.18 (1.8 / 1.6) | x0.72 |
 | S | Ankle roll | 2 x DM-J6248P RSU (target) | 3.5 / 34.3 | - | - | **x0.10** (peak torque) | x0.17 (1.8 / 10.6) | x0.10 |
@@ -237,7 +237,7 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 | Size | Joint | Actuator | Required N m/kg | Available N m/kg | Needed / available |
 |---|---|---|---|---|---|
 | S | Hip pitch | MX-64AT (BOM) | 66.6 | 42.4 | x1.57 |
-| S | Hip pitch | AK45-10 (as in the walk sim) | 34.3 | 26.7 | x1.28 |
+| S | Hip pitch | AK45-10 (as in the walk sim) | 34.3 | 26.7 | x1.29 |
 | S | Hip roll | XM540-W270-T (BOM) | 52.8 | 62.2 | x0.85 |
 | S | Hip roll | AK45-10 (as in the walk sim) | 33.2 | 26.7 | x1.24 |
 | S | Knee | AK45-10 | 45.2 | 26.7 | x1.69 |
@@ -295,9 +295,9 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 
 | Size | Joint | u = 0 (fast-walk moments) | Bridge (used) | u = 1 (run moments) |
 |---|---|---|---|---|
-| S | Hip pitch | 5.6 N m, x1.06 (speed) | 9.0 N m, x1.36 (power) | 11.5 N m, x1.73 (power) |
+| S | Hip pitch | 5.7 N m, x1.06 (speed) | 9.0 N m, x1.36 (power) | 11.5 N m, x1.73 (power) |
 | S | Hip roll | 5.4 N m, x0.78 (peak torque) | 8.7 N m, x1.24 (peak torque) | 11.1 N m, x1.59 (peak torque) |
-| S | Knee | 4.3 N m, x1.60 (speed) | 11.8 N m, x2.70 (power) | 17.4 N m, x3.96 (power) |
+| S | Knee | 4.3 N m, x1.60 (speed) | 11.8 N m, x2.70 (power) | 17.4 N m, x3.97 (power) |
 | HD-S | Hip pitch | 6.6 N m, x1.02 (speed) | 10.2 N m, x1.48 (power) | 13.4 N m, x1.95 (power) |
 | HD-S | Hip roll | 6.3 N m, x0.91 (peak torque) | 9.8 N m, x1.40 (peak torque) | 13.0 N m, x1.86 (peak torque) |
 | HD-S | Knee | 5.1 N m, x1.52 (speed) | 13.0 N m, x2.81 (power) | 20.3 N m, x4.40 (power) |
@@ -318,7 +318,7 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 
 | Size | Skin-on kg today | Old: converged kg | 1.2 m/s: converged kg (margin to cap) / min class W/kg | 1.4 m/s: converged kg (margin to cap) / min class W/kg |
 |---|---|---|---|---|
-| S | 17.88 | 19.15 (+21.67) | 24.08 (+16.74) / 34 | 29.02 (+11.80) / 46 |
+| S | 17.89 | 19.16 (+21.66) | 24.09 (+16.73) / 34 | 29.03 (+11.79) / 46 |
 | HD-S | 19.40 | 21.07 (+19.75) | 26.08 (+14.74) / 35 | 31.47 (+9.35) / 48 |
 | M | 19.97 | 21.82 (+19.00) | 26.30 (+14.52) / 34 | 31.44 (+9.38) / 48 |
 | HD-M | 22.34 | 24.80 (+16.02) | 29.46 (+11.36) / 38 | 35.31 (+5.51) / 53 |
@@ -329,7 +329,7 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 
 | Size | Needed | DM-J6248P-2EC: avail. (needed / avail.) | DM-J8006-2EC V1.1: avail. (needed / avail.) | AK45-10: avail. (needed / avail.) |
 |---|---|---|---|---|
-| S | 270 | 564 (x0.48) | 376 (x0.72) | 102 (x2.65) |
+| S | 270 | 564 (x0.48) | 376 (x0.72) | 102 (x2.66) |
 | HD-S | 281 | 564 (x0.50) | 376 (x0.75) | 102 (x2.76) |
 | M | 275 | 564 (x0.49) | 376 (x0.73) | 102 (x2.71) |
 | HD-M | 295 | 564 (x0.52) | 376 (x0.78) | 102 (x2.90) |

@@ -31,7 +31,7 @@ G = A.G
 # STL volume and centroid by signed tetrahedra; knee frame: x along the axis (+ lateral, 0 at the rotor boss face), y distal
 # from the axis, z front). Echo line: block depth, knee width (cheek A outer face to cheek B outer face), stage-2 stack.
 CAD = {   # cm3 and (x, y) centroid mm
-    "S":    dict(femur=(74.435, -35.96), plate=10.874, tube=0.758, yoke=(35.335, 28.29), drum1=1.785, drum2=0.0, depth=60.30, width=73.20, r=11.000, tc=4.00, xd1=57.20),
+    "S":    dict(femur=(74.435, -35.96), plate=10.874, tube=0.930, yoke=(36.985, 28.83), drum1=1.785, drum2=0.0, depth=60.30, width=78.50, r=11.000, tc=4.00, xd1=62.50),   # widened +5.3 mm lateral, Craig 2026-12-11 5:42 PM PT (tube 0.758 -> 0.930, yoke 35.335 -> 36.985 cm3, re-rendered)
     "HD-S": dict(femur=(133.090, -41.87), plate=11.097, tube=1.306, yoke=(55.480, 29.84), drum1=3.461, drum2=3.142, depth=64.47, width=84.35, r=14.781, tc=6.45, xd1=63.45),
     "M":    dict(femur=(102.341, -45.31), plate=11.099, tube=0.981, yoke=(46.220, 30.89), drum1=2.520, drum2=2.261, depth=61.32, width=80.65, r=12.650, tc=4.60, xd1=63.45),
     "HD-M": dict(femur=(177.395, -50.86), plate=11.097, tube=1.343, yoke=(68.997, 31.83), drum1=4.663, drum2=4.344, depth=66.00, width=86.15, r=16.844, tc=7.35, xd1=63.45),

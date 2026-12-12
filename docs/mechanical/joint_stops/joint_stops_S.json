@@ -26,7 +26,7 @@
    "rhub": 18.5,
    "yjoin": 47.15,
    "xc": 26.200000000000003,
-   "width": 73.2,
+   "width": 78.5,
    "bd": 22.0,
    "plan": [
     [
@@ -41,12 +41,12 @@
     ],
     [
      -30.200000000000003,
-     41.0,
+     46.3,
      18.5
     ],
     [
      19.5,
-     43.0,
+     48.3,
      3.969
     ]
    ]
@@ -130,15 +130,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 61.82397078506169,
-     "f_peak_capped_n": 449.09577526138787,
+     "ke_capped_mj": 63.63567087555706,
+     "f_peak_capped_n": 452.9403222587528,
      "stall_nm": 5.722222222222222,
      "noload_rad_s": 6.306456363872844,
-     "inertia_kgm2": 0.03454407685695679,
-     "ke_mj": 686.9330087229076,
-     "bumper_energy_mj": 986.5478636486009,
+     "inertia_kgm2": 0.03555636232444005,
+     "ke_mj": 707.0630097284119,
+     "bumper_energy_mj": 1006.6778646541051,
      "f_stall_n": 317.90123456790127,
-     "f_peak_n": 1775.6183533844187,
+     "f_peak_n": 1818.3355422440295,
      "lug_r_mm": 18.0
     }
    ]
@@ -159,15 +159,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 61.82397078506169,
-     "f_peak_capped_n": 449.09577526138787,
+     "ke_capped_mj": 63.63567087555706,
+     "f_peak_capped_n": 452.9403222587528,
      "stall_nm": 5.722222222222222,
      "noload_rad_s": 6.306456363872844,
-     "inertia_kgm2": 0.03454407685695679,
-     "ke_mj": 686.9330087229076,
-     "bumper_energy_mj": 986.5478636486009,
+     "inertia_kgm2": 0.03555636232444005,
+     "ke_mj": 707.0630097284119,
+     "bumper_energy_mj": 1006.6778646541051,
      "f_stall_n": 317.90123456790127,
-     "f_peak_n": 1775.6183533844187,
+     "f_peak_n": 1818.3355422440295,
      "lug_r_mm": 18.0
     }
    ]
@@ -188,15 +188,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 14.328201017896772,
-     "f_peak_capped_n": 600.7757572718717,
+     "ke_capped_mj": 14.931625404991347,
+     "f_peak_capped_n": 602.0562635917157,
      "stall_nm": 10.266666666666667,
      "noload_rad_s": 3.0252373701235045,
-     "inertia_kgm2": 0.034790465448074154,
-     "ke_mj": 159.20223353218634,
-     "bumper_energy_mj": 696.7636431464399,
+     "inertia_kgm2": 0.036255646964128904,
+     "ke_mj": 165.90694894434833,
+     "bumper_energy_mj": 703.468358558602,
      "f_stall_n": 570.3703703703704,
-     "f_peak_n": 908.2080026092738,
+     "f_peak_n": 922.4358506075404,
      "lug_r_mm": 18.0
     }
    ]
@@ -222,15 +222,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 14.328201017896772,
-     "f_peak_capped_n": 600.7757572718717,
+     "ke_capped_mj": 14.931625404991347,
+     "f_peak_capped_n": 602.0562635917157,
      "stall_nm": 10.266666666666667,
      "noload_rad_s": 3.0252373701235045,
-     "inertia_kgm2": 0.034790465448074154,
-     "ke_mj": 159.20223353218634,
-     "bumper_energy_mj": 696.7636431464399,
+     "inertia_kgm2": 0.036255646964128904,
+     "ke_mj": 165.90694894434833,
+     "bumper_energy_mj": 703.468358558602,
      "f_stall_n": 570.3703703703704,
-     "f_peak_n": 908.2080026092738,
+     "f_peak_n": 922.4358506075404,
      "lug_r_mm": 18.0
     }
    ]
@@ -249,23 +249,23 @@
    "servo": "XM430-W350-T",
    "limiter": "none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop",
    "extra": {
-    "swept_radius_mm": 44.98055135277912,
-    "gap_between_swept_thighs_mm": -4.2021027055582465,
+    "swept_radius_mm": 49.85920175855205,
+    "gap_between_swept_thighs_mm": -13.959403517104093,
     "knee_medial_reach_mm": 38.97309391929471,
     "knee_gap_both_at_hard_stop_mm": 7.8128121614105766
    },
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.473126398583824,
-     "f_peak_capped_n": 246.96283940896154,
+     "ke_capped_mj": 1.0307149843609484,
+     "f_peak_capped_n": 248.29398410353227,
      "stall_nm": 3.933333333333333,
      "noload_rad_s": 4.642575810304917,
-     "inertia_kgm2": 0.0004878054615326424,
-     "ke_mj": 5.256959984264711,
-     "bumper_energy_mj": 211.2058117195956,
+     "inertia_kgm2": 0.0010626936061056075,
+     "ke_mj": 11.45238871512165,
+     "bumper_energy_mj": 217.40124045045255,
      "f_stall_n": 245.83333333333331,
-     "f_peak_n": 258.38340084031364,
+     "f_peak_n": 273.1738974466551,
      "lug_r_mm": 16.0
     }
    ]
@@ -284,23 +284,23 @@
    "servo": "XM430-W350-T",
    "limiter": "none (thigh top is below the bay); knee blocks vs each other is a coupled limit; Dynamixel cable service loop sized to the hard stop",
    "extra": {
-    "swept_radius_mm": 44.98055135277912,
-    "gap_between_swept_thighs_mm": -4.2021027055582465,
+    "swept_radius_mm": 49.85920175855205,
+    "gap_between_swept_thighs_mm": -13.959403517104093,
     "knee_medial_reach_mm": 38.97309391929471,
     "knee_gap_both_at_hard_stop_mm": 7.8128121614105766
    },
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.473126398583824,
-     "f_peak_capped_n": 246.96283940896154,
+     "ke_capped_mj": 1.0307149843609484,
+     "f_peak_capped_n": 248.29398410353227,
      "stall_nm": 3.933333333333333,
      "noload_rad_s": 4.642575810304917,
-     "inertia_kgm2": 0.0004878054615326424,
-     "ke_mj": 5.256959984264711,
-     "bumper_energy_mj": 211.2058117195956,
+     "inertia_kgm2": 0.0010626936061056075,
+     "ke_mj": 11.45238871512165,
+     "bumper_energy_mj": 217.40124045045255,
      "f_stall_n": 245.83333333333331,
-     "f_peak_n": 258.38340084031364,
+     "f_peak_n": 273.1738974466551,
      "lug_r_mm": 16.0
     }
    ]
@@ -321,15 +321,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 36.12981334691566,
-     "f_peak_capped_n": 394.57107972989013,
+     "ke_capped_mj": 36.56903941668443,
+     "f_peak_capped_n": 395.50314639840377,
      "stall_nm": 5.722222222222222,
      "noload_rad_s": 6.306456363872844,
-     "inertia_kgm2": 0.020187494158575216,
-     "ke_mj": 401.4423705212851,
-     "bumper_energy_mj": 701.0572254469785,
+     "inertia_kgm2": 0.020432911250344063,
+     "ke_mj": 406.32266018538263,
+     "bumper_energy_mj": 705.937515111076,
      "f_stall_n": 317.90123456790127,
-     "f_peak_n": 1169.788403034444,
+     "f_peak_n": 1180.1446993512627,
      "lug_r_mm": 18.0
     }
    ]
@@ -357,15 +357,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 36.12981334691566,
-     "f_peak_capped_n": 394.57107972989013,
+     "ke_capped_mj": 36.56903941668443,
+     "f_peak_capped_n": 395.50314639840377,
      "stall_nm": 5.722222222222222,
      "noload_rad_s": 6.306456363872844,
-     "inertia_kgm2": 0.020187494158575216,
-     "ke_mj": 401.4423705212851,
-     "bumper_energy_mj": 701.0572254469785,
+     "inertia_kgm2": 0.020432911250344063,
+     "ke_mj": 406.32266018538263,
+     "bumper_energy_mj": 705.937515111076,
      "f_stall_n": 317.90123456790127,
-     "f_peak_n": 1169.788403034444,
+     "f_peak_n": 1180.1446993512627,
      "lug_r_mm": 18.0
     }
    ]
@@ -389,15 +389,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 36.35699755486083,
-     "f_peak_capped_n": 395.053179592382,
+     "ke_capped_mj": 36.79279452795888,
+     "f_peak_capped_n": 395.97796949175586,
      "stall_nm": 5.722222222222222,
      "noload_rad_s": 6.306456363872844,
-     "inertia_kgm2": 0.020314433089224447,
-     "ke_mj": 403.96663949845373,
-     "bumper_energy_mj": 703.581494424147,
+     "inertia_kgm2": 0.020557934176934682,
+     "ke_mj": 408.80882808843205,
+     "bumper_energy_mj": 708.4236830141252,
      "f_stall_n": 317.90123456790127,
-     "f_peak_n": 1175.1450681732426,
+     "f_peak_n": 1185.420511499619,
      "lug_r_mm": 18.0
     }
    ]
@@ -421,15 +421,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 36.35699755486083,
-     "f_peak_capped_n": 395.053179592382,
+     "ke_capped_mj": 36.79279452795888,
+     "f_peak_capped_n": 395.97796949175586,
      "stall_nm": 5.722222222222222,
      "noload_rad_s": 6.306456363872844,
-     "inertia_kgm2": 0.020314433089224447,
-     "ke_mj": 403.96663949845373,
-     "bumper_energy_mj": 703.581494424147,
+     "inertia_kgm2": 0.020557934176934682,
+     "ke_mj": 408.80882808843205,
+     "bumper_energy_mj": 708.4236830141252,
      "f_stall_n": 317.90123456790127,
-     "f_peak_n": 1175.1450681732426,
+     "f_peak_n": 1185.420511499619,
      "lug_r_mm": 18.0
     }
    ]
@@ -450,15 +450,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.07861752671286446,
-     "f_peak_capped_n": 246.02101885318348,
+     "ke_capped_mj": 0.0845338681408881,
+     "f_peak_capped_n": 246.03514307793282,
      "stall_nm": 3.933333333333333,
      "noload_rad_s": 4.642575810304917,
-     "inertia_kgm2": 8.105668805950003e-05,
-     "ke_mj": 0.8735280745873829,
-     "bumper_energy_mj": 206.82237980991826,
+     "inertia_kgm2": 8.715658793725002e-05,
+     "ke_mj": 0.9392652015654234,
+     "bumper_energy_mj": 206.88811693689632,
      "f_stall_n": 245.83333333333331,
-     "f_peak_n": 247.91872799833524,
+     "f_peak_n": 248.07566382888345,
      "lug_r_mm": 16.0
     }
    ]
@@ -479,15 +479,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.07861752671286446,
-     "f_peak_capped_n": 246.02101885318348,
+     "ke_capped_mj": 0.0845338681408881,
+     "f_peak_capped_n": 246.03514307793282,
      "stall_nm": 3.933333333333333,
      "noload_rad_s": 4.642575810304917,
-     "inertia_kgm2": 8.105668805950003e-05,
-     "ke_mj": 0.8735280745873829,
-     "bumper_energy_mj": 206.82237980991826,
+     "inertia_kgm2": 8.715658793725002e-05,
+     "ke_mj": 0.9392652015654234,
+     "bumper_energy_mj": 206.88811693689632,
      "f_stall_n": 245.83333333333331,
-     "f_peak_n": 247.91872799833524,
+     "f_peak_n": 248.07566382888345,
      "lug_r_mm": 16.0
     }
    ]
@@ -515,15 +515,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 5.423888981001869,
-     "f_peak_capped_n": 130.37675343613904,
+     "ke_capped_mj": 5.417297026716902,
+     "f_peak_capped_n": 130.35876814284038,
      "stall_nm": 1.61809725,
      "noload_rad_s": 4.39822971502571,
-     "inertia_kgm2": 0.006230780629248783,
-     "ke_mj": 60.265433122242996,
-     "bumper_energy_mj": 144.98880701214046,
+     "inertia_kgm2": 0.006223208014615348,
+     "ke_mj": 60.19218918574336,
+     "bumper_energy_mj": 144.9155630756408,
      "f_stall_n": 115.578375,
-     "f_peak_n": 280.0048020682116,
+     "f_peak_n": 279.80496547600427,
      "lug_r_mm": 14.0
     }
    ]
@@ -544,15 +544,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 5.423888981001869,
-     "f_peak_capped_n": 130.37675343613904,
+     "ke_capped_mj": 5.417297026716902,
+     "f_peak_capped_n": 130.35876814284038,
      "stall_nm": 1.61809725,
      "noload_rad_s": 4.39822971502571,
-     "inertia_kgm2": 0.006230780629248783,
-     "ke_mj": 60.265433122242996,
-     "bumper_energy_mj": 144.98880701214046,
+     "inertia_kgm2": 0.006223208014615348,
+     "ke_mj": 60.19218918574336,
+     "bumper_energy_mj": 144.9155630756408,
      "f_stall_n": 115.578375,
-     "f_peak_n": 280.0048020682116,
+     "f_peak_n": 279.80496547600427,
      "lug_r_mm": 14.0
     }
    ]
@@ -573,15 +573,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.16758498981620967,
-     "f_peak_capped_n": 44.77005250841411,
+     "ke_capped_mj": 0.1673905255837678,
+     "f_peak_capped_n": 44.76930970976177,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 2.756255097616669e-05,
-     "ke_mj": 1.86205544240233,
-     "bumper_energy_mj": 24.968430139647094,
+     "inertia_kgm2": 2.7530567620583358e-05,
+     "ke_mj": 1.859894728708531,
+     "bumper_energy_mj": 24.966269425953293,
      "f_stall_n": 44.129925,
-     "f_peak_n": 51.24245287126792,
+     "f_peak_n": 51.234199552908535,
      "lug_r_mm": 10.0
     }
    ]
@@ -602,15 +602,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.16758498981620967,
-     "f_peak_capped_n": 44.77005250841411,
+     "ke_capped_mj": 0.1673905255837678,
+     "f_peak_capped_n": 44.76930970976177,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 2.756255097616669e-05,
-     "ke_mj": 1.86205544240233,
-     "bumper_energy_mj": 24.968430139647094,
+     "inertia_kgm2": 2.7530567620583358e-05,
+     "ke_mj": 1.859894728708531,
+     "bumper_energy_mj": 24.966269425953293,
      "f_stall_n": 44.129925,
-     "f_peak_n": 51.24245287126792,
+     "f_peak_n": 51.234199552908535,
      "lug_r_mm": 10.0
     }
    ]
@@ -635,15 +635,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 1.501985110622028,
-     "f_peak_capped_n": 49.867085515342154,
+     "ke_capped_mj": 1.5001055665510012,
+     "f_peak_capped_n": 49.85990618583024,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 0.00024703012616084986,
-     "ke_mj": 16.68872345135587,
-     "bumper_energy_mj": 39.79509814860063,
+     "inertia_kgm2": 0.00024672099925559154,
+     "ke_mj": 16.66783962834446,
+     "bumper_energy_mj": 39.77421432558923,
      "f_stall_n": 44.129925,
-     "f_peak_n": 107.87615294824613,
+     "f_peak_n": 107.796382620336,
      "lug_r_mm": 10.0
     }
    ]
@@ -668,15 +668,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 1.501985110622028,
-     "f_peak_capped_n": 49.867085515342154,
+     "ke_capped_mj": 1.5001055665510012,
+     "f_peak_capped_n": 49.85990618583024,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 0.00024703012616084986,
-     "ke_mj": 16.68872345135587,
-     "bumper_energy_mj": 39.79509814860063,
+     "inertia_kgm2": 0.00024672099925559154,
+     "ke_mj": 16.66783962834446,
+     "bumper_energy_mj": 39.77421432558923,
      "f_stall_n": 44.129925,
-     "f_peak_n": 107.87615294824613,
+     "f_peak_n": 107.796382620336,
      "lug_r_mm": 10.0
     }
    ]
@@ -701,15 +701,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 1.6063332795544354,
-     "f_peak_capped_n": 50.26566616065849,
+     "ke_capped_mj": 1.604330970503115,
+     "f_peak_capped_n": 50.258017903463724,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 0.00026419217467499984,
-     "ke_mj": 17.84814755060484,
-     "bumper_energy_mj": 40.954522247849596,
+     "inertia_kgm2": 0.0002638628567249998,
+     "ke_mj": 17.825899672256835,
+     "bumper_energy_mj": 40.9322743695016,
      "f_stall_n": 44.129925,
-     "f_peak_n": 112.30482678509433,
+     "f_peak_n": 112.21984614959693,
      "lug_r_mm": 10.0
     }
    ]
@@ -734,15 +734,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 1.6063332795544354,
-     "f_peak_capped_n": 50.26566616065849,
+     "ke_capped_mj": 1.604330970503115,
+     "f_peak_capped_n": 50.258017903463724,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 0.00026419217467499984,
-     "ke_mj": 17.84814755060484,
-     "bumper_energy_mj": 40.954522247849596,
+     "inertia_kgm2": 0.0002638628567249998,
+     "ke_mj": 17.825899672256835,
+     "bumper_energy_mj": 40.9322743695016,
      "f_stall_n": 44.129925,
-     "f_peak_n": 112.30482678509433,
+     "f_peak_n": 112.21984614959693,
      "lug_r_mm": 10.0
     }
    ]
@@ -768,15 +768,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.19728657885009268,
-     "f_peak_capped_n": 116.11664587250881,
+     "ke_capped_mj": 0.1970120950639208,
+     "f_peak_capped_n": 116.1158969790568,
      "stall_nm": 1.61809725,
      "noload_rad_s": 4.39822971502571,
-     "inertia_kgm2": 0.0002266361642385351,
-     "ke_mj": 2.1920730983343635,
-     "bumper_energy_mj": 86.9154469882318,
+     "inertia_kgm2": 0.00022632084652758765,
+     "ke_mj": 2.1890232784880093,
+     "bumper_energy_mj": 86.91239716838547,
      "f_stall_n": 115.578375,
-     "f_peak_n": 121.55916247232022,
+     "f_peak_n": 121.55084143396445,
      "lug_r_mm": 14.0
     }
    ]
@@ -797,15 +797,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.19728657885009268,
-     "f_peak_capped_n": 116.11664587250881,
+     "ke_capped_mj": 0.1970120950639208,
+     "f_peak_capped_n": 116.1158969790568,
      "stall_nm": 1.61809725,
      "noload_rad_s": 4.39822971502571,
-     "inertia_kgm2": 0.0002266361642385351,
-     "ke_mj": 2.1920730983343635,
-     "bumper_energy_mj": 86.9154469882318,
+     "inertia_kgm2": 0.00022632084652758765,
+     "ke_mj": 2.1890232784880093,
+     "bumper_energy_mj": 86.91239716838547,
      "f_stall_n": 115.578375,
-     "f_peak_n": 121.55916247232022,
+     "f_peak_n": 121.55084143396445,
      "lug_r_mm": 14.0
     }
    ]
@@ -826,15 +826,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.3480290058915843,
-     "f_peak_capped_n": 45.459297879048094,
+     "ke_capped_mj": 0.34755583382790717,
+     "f_peak_capped_n": 45.45749049489928,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 5.724001431507422e-05,
-     "ke_mj": 3.866988954350937,
-     "bumper_energy_mj": 26.973363651595697,
+     "inertia_kgm2": 5.7162192135773416e-05,
+     "ke_mj": 3.861731486976746,
+     "bumper_energy_mj": 26.968106184221508,
      "f_stall_n": 44.129925,
-     "f_peak_n": 58.900734767201065,
+     "f_peak_n": 58.88065272110315,
      "lug_r_mm": 10.0
     }
    ]
@@ -855,15 +855,15 @@
    "impact": [
     {
      "stage": "stock",
-     "ke_capped_mj": 0.3480290058915843,
-     "f_peak_capped_n": 45.459297879048094,
+     "ke_capped_mj": 0.34755583382790717,
+     "f_peak_capped_n": 45.45749049489928,
      "stall_nm": 0.44129925000000003,
      "noload_rad_s": 11.623892818282235,
-     "inertia_kgm2": 5.724001431507422e-05,
-     "ke_mj": 3.866988954350937,
-     "bumper_energy_mj": 26.973363651595697,
+     "inertia_kgm2": 5.7162192135773416e-05,
+     "ke_mj": 3.861731486976746,
+     "bumper_energy_mj": 26.968106184221508,
      "f_stall_n": 44.129925,
-     "f_peak_n": 58.900734767201065,
+     "f_peak_n": 58.88065272110315,
      "lug_r_mm": 10.0
     }
    ]
@@ -884,7 +884,7 @@
   ],
   [
    "knee_block",
-   "AK45-10 knee block (cad/ak45_knee_lib.scad, applied knee): cup radius 30.15 mm (block depth 60.30), yoke bridge radius 37.15 (taken as a full circle), knee width 73.20 mm, 30.20 mm medial / 43.00 mm lateral of the bar centre; the XH540 that stood proud of the femur's back face is gone"
+   "AK45-10 knee block (cad/ak45_knee_lib.scad, applied knee): cup radius 30.15 mm (block depth 60.30), yoke bridge radius 37.15 (taken as a full circle), knee width 78.50 mm, 30.20 mm medial / 48.30 mm lateral of the bar centre; the XH540 that stood proud of the femur's back face is gone"
   ],
   [
    "hip_relief",
@@ -926,14 +926,14 @@
  "inertia_source": {
   "model": "sim/mujoco/build_model.py, default mass model (AK45-10 knee block, drawn ankles and rear pod from sim/sim_mass.py)",
   "mass_case": "mid",
-  "total_mass_kg": 13.174,
+  "total_mass_kg": 13.24,
   "sim_mass_total_kg": [
-   12.175506710928689,
-   14.172804464528689
+   12.2417057376698,
+   14.2390034912698
   ],
   "knee_net_g": [
-   448.15,
-   498.15
+   454.86199999999997,
+   504.86199999999997
   ]
  },
  "layout_notes": [
@@ -951,7 +951,7 @@
   ],
   [
    "knee_block",
-   "AK45-10 knee block (cad/ak45_knee_lib.scad, applied knee): cup radius 30.15 mm (block depth 60.30), yoke bridge radius 37.15 (taken as a full circle), knee width 73.20 mm, 30.20 mm medial / 43.00 mm lateral of the bar centre; the XH540 that stood proud of the femur's back face is gone"
+   "AK45-10 knee block (cad/ak45_knee_lib.scad, applied knee): cup radius 30.15 mm (block depth 60.30), yoke bridge radius 37.15 (taken as a full circle), knee width 78.50 mm, 30.20 mm medial / 48.30 mm lateral of the bar centre; the XH540 that stood proud of the femur's back face is gone"
   ],
   [
    "hip_relief",
