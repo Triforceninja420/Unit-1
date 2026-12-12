@@ -34,6 +34,7 @@ POSTURE = dict(com_off=(0.0, -0.005, -0.010, -0.015), trunk=(-0.05, 0.0, 0.05), 
 DORSI_MAX = 22.0
 UPHILL_PY = os.environ.get("UPHILL_PY", "/workspace/parallel-ankle-sim/uphill.py")
 BASE = dict(L=1.0, T=1.0, lift=1.0, swing_knee=1.0, knee_nom=1.0, pelvis_drop_deg=1.0, heel_add=0.0, push=1.0, k_ank=1.0)
+RSU_VARIANT = os.environ.get("RSU_VARIANT", "rsu")      # "rsu_clr" = the same model plus the zero-mass clearance envelope
 LOG = os.environ.get("RSU_TUNE_LOG", "/workspace/parallel-ankle-sim/tune/rsu_tune_runs.jsonl")
 OUT = os.path.join(HERE, "results", "rsu_ankle_tuning.json")
 
@@ -124,7 +125,9 @@ def _job(a):
                 _PEAK["knee_sat"] = max(_PEAK.get("knee_sat", 0.0), float(self.sat_time[self.idx[s + "_knee"]]))
             return out
         harness.Robot.step = step
-    w3.MODELS = os.path.join(RA.RSU_MODELS, "rsu")
+    w3.MODELS = os.path.join(RA.RSU_MODELS, RSU_VARIANT)
+    if RSU_VARIANT == "rsu_clr":         # 6:56 PM PT: clearance measured on the RSU envelope
+        RA.patch_probe(w3, n)
     k = dict(BASE, **c)["k_ank"]
     def inst(r, _o=w3._rsu_orig[1]):
         _o(r)
@@ -149,7 +152,7 @@ def _job(a):
 
 
 def score(R):
-    return (sum(map(RA.strict, R)), sum(not r["fell"] for r in R), -sum(min(r["end_tilt_deg"] or 99, 99) for r in R))
+    return (sum(map(RA.strict_rsu, R)), sum(not r["fell"] for r in R), -sum(min(r["end_tilt_deg"] or 99, 99) for r in R))
 
 
 def main():
@@ -188,10 +191,10 @@ def main():
                 selection=[dict(cid=i, cand=cands[i], sel_strict=score([r for r in R if r["cid"] == i])[0],
                                 sel_upright=score([r for r in R if r["cid"] == i])[1]) for i in ranked],
                 pick=cands[best],
-                final=dict(stand_strict=sum(map(RA.strict, st)), stand_n=len(st), falls=sum(bool(r["fell"]) for r in st),
-                           seed0_walk_stop=RA.strict(s0), seed0_speed_m_s=s0["sp"], seed0_v_plan=s0["v_plan"],
-                           floor_tune_strict=sum(map(RA.strict, fl)), floor_tune_n=len(fl),
-                           floor_tune={r["group"][6:]: RA.strict(r) for r in fl},
+                final=dict(stand_strict=sum(map(RA.strict_rsu, st)), stand_n=len(st), falls=sum(bool(r["fell"]) for r in st),
+                           seed0_walk_stop=RA.strict_rsu(s0), seed0_speed_m_s=s0["sp"], seed0_v_plan=s0["v_plan"],
+                           floor_tune_strict=sum(map(RA.strict_rsu, fl)), floor_tune_n=len(fl),
+                           floor_tune={r["group"][6:]: RA.strict_rsu(r) for r in fl},
                            peak_dorsi_deg=max(r["peak_dorsi_deg"] for r in F),
                            peak_dorsi_upright_deg=max([r["peak_dorsi_deg"] for r in F if not r["fell"]] or [None])),
                 runs=F)
@@ -246,9 +249,9 @@ def posture(N=10):
             ups = [r["peak_dorsi_deg"] for r in F if not r["fell"]]
             out["sizes"][n]["posture"] = dict(
                 selection=[dict(cand=cands[i], key=list(sc(i))) for i in ranked], pick=cands[b],
-                final=dict(stand_strict=sum(map(RA.strict, st)), upright=sum(not r["fell"] for r in st), stand_n=len(st),
-                           floor_tune_strict=sum(map(RA.strict, fl_)), floor_tune_n=len(fl_),
-                           up1_strict=sum(map(RA.strict, up_)), up1_upright=sum(not r["fell"] for r in up_), up1_n=len(up_),
+                final=dict(stand_strict=sum(map(RA.strict_rsu, st)), upright=sum(not r["fell"] for r in st), stand_n=len(st),
+                           floor_tune_strict=sum(map(RA.strict_rsu, fl_)), floor_tune_n=len(fl_),
+                           up1_strict=sum(map(RA.strict_rsu, up_)), up1_upright=sum(not r["fell"] for r in up_), up1_n=len(up_),
                            peak_dorsi_upright_deg=max(ups) if ups else None, peak_dorsi_deg=max(r["peak_dorsi_deg"] for r in F)),
                 runs=F)
             json.dump(out, open(OUT, "w"), indent=1, sort_keys=True, default=float)
@@ -270,7 +273,7 @@ def stab():
                 c = dict(out["sizes"][n]["pick"], stab_gait=gk)
                 jobs = [(n, 100 + k, c, g, nm, pv, None) for g, S_ in (("robust", E.ROBUST), ("tune", E.TUNE)) for nm, pv in S_]
                 R = list(pool.imap_unordered(_job, jobs))
-                res[str(gk)] = dict(stand_strict=sum(map(RA.strict, R)), upright=sum(not r["fell"] for r in R), n=len(R),
+                res[str(gk)] = dict(stand_strict=sum(map(RA.strict_rsu, R)), upright=sum(not r["fell"] for r in R), n=len(R),
                                     peak_dorsi_deg=max(r["peak_dorsi_deg"] for r in R))
             out["sizes"][n]["stab_gait"] = res
             json.dump(out, open(OUT, "w"), indent=1, sort_keys=True, default=float)
@@ -302,7 +305,7 @@ def finalize():
             else:
                 up_ = list(pool.imap_unordered(_job, [(n, 400, s["pick"], "up1:" + nm, nm, pv, fl) for nm, pv, fl in UP]))
                 src = "round2"
-            s["record"] = dict(source=src, pick=p["pick"] if keep else s["pick"], up1_strict=sum(map(RA.strict, up_)),
+            s["record"] = dict(source=src, pick=p["pick"] if keep else s["pick"], up1_strict=sum(map(RA.strict_rsu, up_)),
                                up1_upright=sum(not r["fell"] for r in up_), up1_n=len(up_),
                                up1_peak_dorsi_deg=max(r["peak_dorsi_deg"] for r in up_), up1_runs=up_)
             json.dump(out, open(OUT, "w"), indent=1, sort_keys=True, default=float)
@@ -332,7 +335,7 @@ def heel():
             res = []
             for i, c in enumerate(cands):
                 Ri = [r for r in R if r["cid"] == 500 + i]
-                res.append(dict(cand=c, key=list(score(Ri)), floor_strict=sum(map(RA.strict, Ri)),
+                res.append(dict(cand=c, key=list(score(Ri)), floor_strict=sum(map(RA.strict_rsu, Ri)),
                                 floor_upright=sum(not r["fell"] for r in Ri), n=len(Ri),
                                 peak_dorsi_deg=max(r["peak_dorsi_deg"] for r in Ri), runs=Ri))
             best = max(range(len(cands)), key=lambda i: res[i]["key"])
@@ -343,7 +346,7 @@ def heel():
             if any(r["floor_upright"] for r in res):   # control: the CoM-back candidate on the current heel
                 cc = dict(b, com_off=-0.005)
                 Rc = list(pool.imap_unordered(_job, [(n, 600, cc, "floor:" + f_, "seed0", dict(seed=0), fl) for f_, fl in E.FLOOR_TUNE]))
-                s["heel17"]["current_heel_com_back_control"] = dict(cand=cc, floor_strict=sum(map(RA.strict, Rc)),
+                s["heel17"]["current_heel_com_back_control"] = dict(cand=cc, floor_strict=sum(map(RA.strict_rsu, Rc)),
                     floor_upright=sum(not r["fell"] for r in Rc), n=len(Rc), peak_dorsi_deg=max(r["peak_dorsi_deg"] for r in Rc), runs=Rc)
             json.dump(out, open(OUT, "w"), indent=1, sort_keys=True, default=float)
             print(n, "cur", s["heel17"]["current_heel"], "| +17", [(r["floor_strict"], r["floor_upright"], r["peak_dorsi_deg"]) for r in res], "best", best, flush=True)
@@ -358,7 +361,7 @@ def score4(R):
     """Round-4 key: strict passes, upright runs, upright runs with peak dorsiflexion <= DORSI_MAX (a run that fell never
     counts here), then shorter knee saturation, then lower end tilt."""
     up = [r for r in R if not r["fell"]]
-    return (sum(map(RA.strict, R)), len(up), sum(r["peak_dorsi_deg"] <= DORSI_MAX for r in up),
+    return (sum(map(RA.strict_rsu, R)), len(up), sum(r["peak_dorsi_deg"] <= DORSI_MAX for r in up),
             -round(sum(r.get("knee_sat_s") or 0.0 for r in R) / max(len(R), 1), 4),
             -sum(min(r["end_tilt_deg"] or 99, 99) for r in R))
 
@@ -403,7 +406,7 @@ def retune(N=16):
             def summ(rs):
                 up = [r for r in rs if not r["fell"]]
                 ks = [r.get("knee_sat_s") or 0.0 for r in rs]
-                return dict(strict=sum(map(RA.strict, rs)), upright=len(up), n=len(rs),
+                return dict(strict=sum(map(RA.strict_rsu, rs)), upright=len(up), n=len(rs),
                             upright_dorsi_ok=sum(r["peak_dorsi_deg"] <= DORSI_MAX for r in up),
                             peak_dorsi_upright_deg=max([r["peak_dorsi_deg"] for r in up] or [None]),
                             knee_sat_max_s=round(max(ks), 4) if ks else None, knee_sat_mean_s=round(sum(ks) / len(ks), 4) if ks else None,
@@ -435,8 +438,49 @@ def record4():
     json.dump(out, open(OUT, "w"), indent=1, sort_keys=True, default=float)
 
 
+def rescore(procs=2):
+    """Re-score under the 6:56 PM PT rule (RA.strict_rsu: RSU leg clearance >= 20 mm and walked speed >= 50 % of planned).
+    No new tuning: the two picks of each size, the round-2 pick (before the round-4 re-tune) and the round-4 pick, are rerun on
+    the practice sets (ROBUST + TUNE 19, FLOOR_TUNE x seed 0 11, PRACTICE_UP1 12) on the model with the clearance envelope.
+    Dynamics are unchanged; only the clearance is new. Needs RSU_VARIANT=rsu_clr."""
+    import eval_sets8 as E
+    from multiprocessing import Pool
+    assert RSU_VARIANT == "rsu_clr", "set RSU_VARIANT=rsu_clr"
+    out = json.load(open(OUT))
+    UP, udig = _uphill()
+    with Pool(procs) as pool:
+        for n in ["HD", "HD-M", "S", "L", "M", "HD-S"]:
+            s = out["sizes"][n]
+            if "rescore" in s:
+                continue
+            t0 = time.time()
+            picks = dict(round2=s["record"]["pick"], round4=s["retune"]["pick"])
+            res = {}
+            for tag, c in picks.items():
+                jobs = [(n, 900, c, g, nm, pv, None) for g, S_ in (("robust", E.ROBUST), ("tune", E.TUNE)) for nm, pv in S_]
+                jobs += [(n, 900, c, "floor:" + f_, "seed0", dict(seed=0), fl) for f_, fl in E.FLOOR_TUNE]
+                jobs += [(n, 900, c, "up1:" + nm, nm, pv, fl) for nm, pv, fl in UP]
+                R = list(pool.imap_unordered(_job, jobs))
+                def sm(rs):
+                    up = [r for r in rs if not r["fell"]]
+                    clr = [r["clear_mm"] for r in rs if r.get("clear_mm") is not None]
+                    return dict(n=len(rs), strict_rsu=sum(map(RA.strict_rsu, rs)), strict_old=sum(map(RA.strict_rsu, rs)), upright=len(up),
+                                upright_clear_ok=sum(1 for r in up if (r.get("clear_mm") or 0) >= RA.CLR_MARGIN_MM),
+                                upright_fast_ok=sum(1 for r in up if r.get("v_plan") and r["sp"] >= RA.MIN_SPEED_FRAC * r["v_plan"]),
+                                min_clear_mm=min(clr) if clr else None,
+                                speed_frac_best=round(max([r["sp"] / r["v_plan"] for r in up if r.get("v_plan")] or [0.0]), 3))
+                res[tag] = dict(pick=c, stand=sm([r for r in R if r["group"] in ("robust", "tune")]),
+                                floors=sm([r for r in R if r["group"].startswith("floor:")]),
+                                uphill=sm([r for r in R if r["group"].startswith("up1:")]), runs=R)
+                print(n, tag, {k: v for k, v in res[tag].items() if k in ("stand", "floors", "uphill")}, flush=True)
+            s["rescore"] = dict(res, wall_s=round(time.time() - t0, 1), rule="strict_rsu: no fall, end tilt <= 10 deg, RSU clearance >= 20 mm, speed >= 50 % of planned")
+            json.dump(out, open(OUT, "w"), indent=1, sort_keys=True, default=float)
+
+
 if __name__ == "__main__":
-    if "--record4" in sys.argv:
+    if "--rescore" in sys.argv:
+        rescore(int(sys.argv[sys.argv.index("--procs") + 1]) if "--procs" in sys.argv else 2)
+    elif "--record4" in sys.argv:
         record4()
     elif "--retune" in sys.argv:
         retune()
