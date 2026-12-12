@@ -205,6 +205,39 @@
     "shortfall_mm": null,
     "status": "TBD until parts are chosen; solve later: custom part geometry or adjusted joint layout (later phase)"
    }
+  ],
+  "quick_fix_rule": "Craig 5:10 AM PT, six-foot L only: auto-fix a known issue when an offset or dimension change of about 10 % or less of the local part dimension, with no new part or mechanism, clears it while keeping joint count, DOF layout and topology; anything else stays flagged. Small-scale models are never changed.",
+  "auto_fixed": [],
+  "flagged": [
+   {
+    "part_pair": "RSU ankle bays, cranks and rods vs the other leg, practice walks (docs/OPEN_FLAGS.md E112; small-L figure is the all-size range 35-78 mm inside the other leg's envelope, sim ESTIMATE)",
+    "required_mm": 62.67,
+    "measured_mm": [
+     -244.42,
+     -109.67
+    ],
+    "shortfall_mm": [
+     172.34,
+     307.09
+    ],
+    "why_not_quick_fix": "172-307 mm is controller or stance-width scale, far above 10 % of the local part dimension",
+    "status": "solve later: custom part geometry or adjusted joint layout (later phase)"
+   },
+   {
+    "part_pair": "Parts that do not scale (bearings, connectors, fasteners) vs neighbours",
+    "required_mm": 62.67,
+    "measured_mm": null,
+    "shortfall_mm": null,
+    "why_not_quick_fix": "parts not chosen yet (TBD)",
+    "status": "TBD until parts are chosen; solve later: custom part geometry or adjusted joint layout (later phase)"
+   }
+  ],
+  "passes": [
+   {
+    "part_pair": "RSU ankle vs the other leg, standing envelope (E112: L 34.0 mm)",
+    "required_mm": 62.67,
+    "measured_mm": 106.54
+   }
   ]
  }
 }
