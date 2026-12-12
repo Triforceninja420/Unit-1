@@ -265,7 +265,7 @@ The J6248P RSU stays. The gap is recorded beside the knee as the **2030 ankle pi
 | Size | Peak N m (sizing + rotor = total) | Speed rad/s at 25 % of peak | Power W | Continuous rating N m (RMS) | Joint rotor inertia kg m^2 | J6248P pair realistic shortfall (was ideal) |
 |---|---|---|---|---|---|---|
 | S | 13.1 + 21.0 = 34.1 | 15.7 at 8.5 N m | 115 | 14.7 (11.2) | 0.041 | x1.37 (x0.99) |
-| HD-S | 14.8 + 21.4 = 36.1 | 14.8 at 9.0 N m | 120 | 15.6 (11.8) | 0.046 | x1.35 (x0.99) |
+| HD-S | 14.8 + 21.4 = 36.2 | 14.8 at 9.0 N m | 120 | 15.6 (11.8) | 0.046 | x1.35 (x0.99) |
 | M | 15.8 + 21.8 = 37.6 | 14.1 at 9.4 N m | 119 | 16.2 (12.3) | 0.052 | x1.33 (x1.00) |
 | HD-M | 18.4 + 22.2 = 40.5 | 13.4 at 10.1 N m | 129 | 17.6 (13.4) | 0.058 | x1.33 (x1.00) |
 | L | 19.0 + 22.2 = 41.2 | 12.8 at 10.3 N m | 124 | 17.9 (13.6) | 0.063 | x1.30 (x0.99) |
