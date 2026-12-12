@@ -1,0 +1,1043 @@
+{
+ "label": "sim ESTIMATE; Speed controller v1 (footstep MPC + whole-body tracking), on the HYPOTHETICAL 2030-class actuators (sim ESTIMATE; set to the 1.4 m/s requirement, not a part)",
+ "what": "Speed controller v1 interim practice result (Craig picks 1-3, 5:58 PM PT Dec 11); docs/sim/SPEED_CONTROLLER.md",
+ "generated_by": "sim/mujoco/speed_ctrl.py (search, evaluate)",
+ "sets_digest": "3250de7988495a746ca6926c08cdb1ac9b43b49eb7779288cf0ec3d618c54f62",
+ "runs_used": "eval_sets8.ROBUST + TUNE, flat floor (practice); search screen = seed0, seed1, friction_x0.7",
+ "held_out_run": {
+  "HOLD": false,
+  "FRESH": false,
+  "FLOOR_EVAL": false,
+  "FLOOR_EVAL9": false,
+  "FLOOR_EVAL10": false,
+  "eval_sets9": false,
+  "STAIR_HELDOUT": false,
+  "FROZEN_FLOOR_SET": false
+ },
+ "sizes": {
+  "M": {
+   "passes_of_19": 12,
+   "robust_passes_of_9": 6,
+   "min_m_s_robust9": 0.0,
+   "median_pass_m_s": 0.5968,
+   "max_pass_m_s": 0.61,
+   "at_1p2_of_19": 0,
+   "binding_counts": {
+    "hip_roll": 12
+   },
+   "v_level": 0.7,
+   "plan": {
+    "v_plan": 0.6814,
+    "L_steady": 0.1261,
+    "T_steady": 0.185,
+    "run_steps": 0,
+    "fr_peak": 0.198
+   },
+   "mpc": {
+    "l0": 0.3444423179680821,
+    "t_start": 0.1640859335573942,
+    "v_target": 0.7,
+    "accel": 0.08005197990520997,
+    "n_hold": 6,
+    "n_down": 2,
+    "lmax": 0.7664989594556132,
+    "dl_max": 0.05,
+    "t_min": 0.12,
+    "t_max": 0.34,
+    "t_ds": 0.01463837706857944,
+    "t_ds_run": 0.012550068938974446,
+    "b_max": 0.6981845255924758,
+    "r_L": 3.0151551951582736,
+    "r_T": 49.16679774174154,
+    "swing_peak": 1.875,
+    "swing_frac": 0.7520351559571767,
+    "knee_run": 50.122023754308316,
+    "fr_run": 0.5
+   },
+   "genes": {
+    "L": 0.08743661290476337,
+    "T": 0.20028665714613975,
+    "t_ds": 0.017213484959087227,
+    "n_ramp": 5.168433270315365,
+    "lift": 0.023843457590484944,
+    "swing_shape": 0.0,
+    "step_gain": 1.6,
+    "k_xi": 1.8694682038607255,
+    "lean_per_mps": 0.0,
+    "e_max": 0.012077495437052603,
+    "swing_knee_deg": 33.50137889966351,
+    "push_deg": 2.3880352901621107,
+    "stab_gait": 0.0,
+    "tac_ef": 0.9279404960054606,
+    "tac_vf": 3.0,
+    "kp_hip_roll": 0.8731283155663263,
+    "kv_hip_roll": 1.1559812443024846,
+    "kp_hip_pitch": 0.8814697967348167,
+    "kv_hip_pitch": 0.48533632010915684,
+    "kp_knee": 0.8889585417782948,
+    "kv_knee": 0.4422031464981243,
+    "kp_ankle_pitch": 1.0783583390681462,
+    "kv_ankle_pitch": 1.4023390544421281
+   },
+   "use_seed0": {
+    "hip_roll": {
+     "stall_nm": 10.4,
+     "w0_rad_s": 14.53,
+     "peak_nm": 10.4,
+     "peak_rad_s": 2.45,
+     "peak_w": 18.5,
+     "torque_use": 1.0,
+     "speed_use": 0.17,
+     "power_use": 0.49,
+     "at_limit": 0.28
+    },
+    "hip_pitch": {
+     "stall_nm": 10.7,
+     "w0_rad_s": 19.02,
+     "peak_nm": 10.33,
+     "peak_rad_s": 8.42,
+     "peak_w": 48.4,
+     "torque_use": 0.97,
+     "speed_use": 0.44,
+     "power_use": 0.95,
+     "at_limit": 0.053
+    },
+    "knee": {
+     "stall_nm": 13.4,
+     "w0_rad_s": 28.09,
+     "peak_nm": 13.07,
+     "peak_rad_s": 19.25,
+     "peak_w": 111.8,
+     "torque_use": 0.98,
+     "speed_use": 0.69,
+     "power_use": 1.19,
+     "at_limit": 0.068
+    },
+    "ankle_pitch": {
+     "stall_nm": 47.5,
+     "w0_rad_s": 14.1,
+     "peak_nm": 17.64,
+     "peak_rad_s": 3.08,
+     "peak_w": 32.1,
+     "torque_use": 0.37,
+     "speed_use": 0.22,
+     "power_use": 0.19,
+     "at_limit": 0.0
+    },
+    "ankle_roll": {
+     "stall_nm": 39.3,
+     "w0_rad_s": 14.1,
+     "peak_nm": 9.64,
+     "peak_rad_s": 5.11,
+     "peak_w": 34.3,
+     "torque_use": 0.25,
+     "speed_use": 0.36,
+     "power_use": 0.25,
+     "at_limit": 0.0
+    }
+   },
+   "runs": [
+    {
+     "name": "seed0",
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.596,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed1",
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.5994,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed2",
+     "pv": {
+      "seed": 2
+     },
+     "strict": false,
+     "sp": 0.0,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed3",
+     "pv": {
+      "seed": 3
+     },
+     "strict": true,
+     "sp": 0.5897,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed4",
+     "pv": {
+      "seed": 4
+     },
+     "strict": true,
+     "sp": 0.6092,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "knee_x0.99",
+     "pv": {
+      "k": 0.99
+     },
+     "strict": false,
+     "sp": 0.0,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "knee_x1.01",
+     "pv": {
+      "k": 1.01
+     },
+     "strict": true,
+     "sp": 0.61,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "friction_x0.7",
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.586,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "mass_+3pct",
+     "pv": {
+      "dm": 0.03
+     },
+     "strict": false,
+     "sp": 0.0,
+     "binding": null
+    },
+    {
+     "name": "seed7",
+     "pv": {
+      "seed": 7
+     },
+     "strict": true,
+     "sp": 0.6005,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed8",
+     "pv": {
+      "seed": 8
+     },
+     "strict": false,
+     "sp": 0.0,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed9",
+     "pv": {
+      "seed": 9
+     },
+     "strict": true,
+     "sp": 0.5852,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "mass_+4pct",
+     "pv": {
+      "dm": 0.04
+     },
+     "strict": false,
+     "sp": 0.0,
+     "binding": null
+    },
+    {
+     "name": "mass_+6pct",
+     "pv": {
+      "dm": 0.06
+     },
+     "strict": false,
+     "sp": 0.0,
+     "binding": null
+    },
+    {
+     "name": "friction_x0.65",
+     "pv": {
+      "mu": 0.65
+     },
+     "strict": true,
+     "sp": 0.6014,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "friction_x0.55",
+     "pv": {
+      "mu": 0.55
+     },
+     "strict": true,
+     "sp": 0.5852,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "knee_x0.985",
+     "pv": {
+      "k": 0.985
+     },
+     "strict": true,
+     "sp": 0.5968,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "knee_x1.015",
+     "pv": {
+      "k": 1.015
+     },
+     "strict": true,
+     "sp": 0.578,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed10_mass_+2pct_friction_x0.75",
+     "pv": {
+      "seed": 10,
+      "dm": 0.02,
+      "mu": 0.75
+     },
+     "strict": false,
+     "sp": 0.0,
+     "binding": null
+    }
+   ],
+   "compare": {
+    "current_median": 0.3701,
+    "walk2030_median": 0.4896
+   }
+  },
+  "HD-M": {
+   "passes_of_19": 18,
+   "robust_passes_of_9": 9,
+   "min_m_s_robust9": 0.3141,
+   "median_pass_m_s": 0.3379,
+   "max_pass_m_s": 0.3644,
+   "at_1p2_of_19": 0,
+   "binding_counts": {
+    "hip_roll": 18
+   },
+   "v_level": 0.55,
+   "plan": {
+    "v_plan": 0.536,
+    "L_steady": 0.0869,
+    "T_steady": 0.1622,
+    "run_steps": 0,
+    "fr_peak": 0.112
+   },
+   "mpc": {
+    "l0": 0.1962303255330097,
+    "t_start": 0.1658238845502074,
+    "v_target": 0.55,
+    "accel": 0.11928788386971524,
+    "n_hold": 7,
+    "n_down": 1,
+    "lmax": 0.5865233577593727,
+    "dl_max": 0.16120946712445394,
+    "t_min": 0.16221003290714137,
+    "t_max": 0.34,
+    "t_ds": 0.018335068814263774,
+    "t_ds_run": 0.001509280912954283,
+    "b_max": 0.721822247579063,
+    "r_L": 3.4647142657556613,
+    "r_T": 42.70048916755788,
+    "swing_peak": 1.875,
+    "swing_frac": 0.722962636688477,
+    "knee_run": 45.01202387459969,
+    "fr_run": 0.5
+   },
+   "genes": {
+    "L": 0.06122448979591836,
+    "T": 0.15,
+    "t_ds": 0.01808673745613717,
+    "n_ramp": 5.0868591030352786,
+    "lift": 0.02271975373689402,
+    "swing_shape": 0.2863822942078964,
+    "step_gain": 1.094872368936678,
+    "k_xi": 1.1346180803084998,
+    "lean_per_mps": 0.0,
+    "e_max": 0.00790492239867023,
+    "swing_knee_deg": 35.844204914604155,
+    "push_deg": 0.0,
+    "stab_gait": 0.04669750267422844,
+    "tac_ef": 0.8255830677163674,
+    "tac_vf": 2.8567538409828637,
+    "kp_hip_roll": 1.0,
+    "kv_hip_roll": 2.1984062400802884,
+    "kp_hip_pitch": 1.0,
+    "kv_hip_pitch": 0.3,
+    "kp_knee": 1.0495820984128856,
+    "kv_knee": 0.3190315547772364,
+    "kp_ankle_pitch": 1.1363575864851592,
+    "kv_ankle_pitch": 1.0008108670867937
+   },
+   "use_seed0": {
+    "hip_roll": {
+     "stall_nm": 12.0,
+     "w0_rad_s": 14.53,
+     "peak_nm": 12.0,
+     "peak_rad_s": 2.0,
+     "peak_w": 16.6,
+     "torque_use": 1.0,
+     "speed_use": 0.14,
+     "power_use": 0.38,
+     "at_limit": 0.336
+    },
+    "hip_pitch": {
+     "stall_nm": 12.4,
+     "w0_rad_s": 18.43,
+     "peak_nm": 12.4,
+     "peak_rad_s": 7.55,
+     "peak_w": 40.8,
+     "torque_use": 1.0,
+     "speed_use": 0.41,
+     "power_use": 0.71,
+     "at_limit": 0.043
+    },
+    "knee": {
+     "stall_nm": 15.1,
+     "w0_rad_s": 26.81,
+     "peak_nm": 14.81,
+     "peak_rad_s": 16.41,
+     "peak_w": 112.9,
+     "torque_use": 0.98,
+     "speed_use": 0.61,
+     "power_use": 1.12,
+     "at_limit": 0.047
+    },
+    "ankle_pitch": {
+     "stall_nm": 51.6,
+     "w0_rad_s": 13.4,
+     "peak_nm": 19.67,
+     "peak_rad_s": 2.81,
+     "peak_w": 32.0,
+     "torque_use": 0.38,
+     "speed_use": 0.21,
+     "power_use": 0.19,
+     "at_limit": 0.0
+    },
+    "ankle_roll": {
+     "stall_nm": 41.9,
+     "w0_rad_s": 13.4,
+     "peak_nm": 16.83,
+     "peak_rad_s": 7.49,
+     "peak_w": 93.2,
+     "torque_use": 0.4,
+     "speed_use": 0.56,
+     "power_use": 0.66,
+     "at_limit": 0.0
+    }
+   },
+   "runs": [
+    {
+     "name": "seed0",
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.3377,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed1",
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.3472,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed2",
+     "pv": {
+      "seed": 2
+     },
+     "strict": true,
+     "sp": 0.329,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed3",
+     "pv": {
+      "seed": 3
+     },
+     "strict": true,
+     "sp": 0.343,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed4",
+     "pv": {
+      "seed": 4
+     },
+     "strict": true,
+     "sp": 0.3644,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "knee_x0.99",
+     "pv": {
+      "k": 0.99
+     },
+     "strict": true,
+     "sp": 0.3591,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "knee_x1.01",
+     "pv": {
+      "k": 1.01
+     },
+     "strict": true,
+     "sp": 0.3141,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "friction_x0.7",
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.3369,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "mass_+3pct",
+     "pv": {
+      "dm": 0.03
+     },
+     "strict": true,
+     "sp": 0.3171,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed7",
+     "pv": {
+      "seed": 7
+     },
+     "strict": true,
+     "sp": 0.3422,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed8",
+     "pv": {
+      "seed": 8
+     },
+     "strict": true,
+     "sp": 0.3283,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed9",
+     "pv": {
+      "seed": 9
+     },
+     "strict": true,
+     "sp": 0.3498,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "mass_+4pct",
+     "pv": {
+      "dm": 0.04
+     },
+     "strict": false,
+     "sp": 0.0,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "mass_+6pct",
+     "pv": {
+      "dm": 0.06
+     },
+     "strict": true,
+     "sp": 0.3466,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "friction_x0.65",
+     "pv": {
+      "mu": 0.65
+     },
+     "strict": true,
+     "sp": 0.3515,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "friction_x0.55",
+     "pv": {
+      "mu": 0.55
+     },
+     "strict": true,
+     "sp": 0.3376,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "knee_x0.985",
+     "pv": {
+      "k": 0.985
+     },
+     "strict": true,
+     "sp": 0.3379,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "knee_x1.015",
+     "pv": {
+      "k": 1.015
+     },
+     "strict": true,
+     "sp": 0.3206,
+     "binding": "hip_roll"
+    },
+    {
+     "name": "seed10_mass_+2pct_friction_x0.75",
+     "pv": {
+      "seed": 10,
+      "dm": 0.02,
+      "mu": 0.75
+     },
+     "strict": true,
+     "sp": 0.3073,
+     "binding": "hip_roll"
+    }
+   ],
+   "compare": {
+    "current_median": 0.2588,
+    "walk2030_median": 0.2848
+   }
+  }
+ },
+ "search_log": [
+  {
+   "size": "M",
+   "v_level": 0.5,
+   "score": 3.517,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.4747
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.4695
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.4798
+    }
+   ]
+  },
+  {
+   "size": "M",
+   "v_level": 0.6,
+   "score": 3.6116,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.5609
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.5676
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.5555
+    }
+   ]
+  },
+  {
+   "size": "M",
+   "v_level": 0.7,
+   "score": 2.0401,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.6122
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.5922
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": false,
+     "sp": 0.0
+    }
+   ]
+  },
+  {
+   "size": "HD-M",
+   "v_level": 0.5,
+   "score": 0.0,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": false,
+     "sp": 0.0
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": false,
+     "sp": 0.0
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": false,
+     "sp": 0.0
+    }
+   ]
+  },
+  {
+   "size": "M",
+   "v_level": 0.65,
+   "score": 3.6372,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.5869
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.5785
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.5964
+    }
+   ]
+  },
+  {
+   "size": "M",
+   "v_level": 0.7,
+   "score": 2.0379,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.5453
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": false,
+     "sp": 0.0
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.5923
+    }
+   ]
+  },
+  {
+   "size": "HD-M",
+   "v_level": 0.3,
+   "score": 3.1116,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.1238
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.1146
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.1003
+    }
+   ]
+  },
+  {
+   "size": "HD-M",
+   "v_level": 0.35,
+   "score": 3.1497,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.1543
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.1468
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.1352
+    }
+   ]
+  },
+  {
+   "size": "HD-M",
+   "v_level": 0.4,
+   "score": 2.0113,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": false,
+     "sp": 0.0
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.1738
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.1652
+    }
+   ]
+  },
+  {
+   "size": "HD-M",
+   "v_level": 0.45,
+   "score": 3.1984,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.2259
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.2411
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.1769
+    }
+   ]
+  },
+  {
+   "size": "HD-M",
+   "v_level": 0.5,
+   "score": 3.332,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.3215
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.3476
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.2997
+    }
+   ]
+  },
+  {
+   "size": "HD-M",
+   "v_level": 0.55,
+   "score": 3.371,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.3377
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.3472
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.3369
+    }
+   ]
+  },
+  {
+   "size": "HD-M",
+   "v_level": 0.6,
+   "score": 2.0317,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.4932
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.4592
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": false,
+     "sp": 0.0
+    }
+   ]
+  },
+  {
+   "size": "M",
+   "v_level": 0.7,
+   "score": 3.6454,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": true,
+     "sp": 0.596
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": true,
+     "sp": 0.5994
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": true,
+     "sp": 0.586
+    }
+   ]
+  },
+  {
+   "size": "M",
+   "v_level": 0.75,
+   "score": 0.0,
+   "screen": [
+    {
+     "pv": {
+      "seed": 0
+     },
+     "strict": false,
+     "sp": 0.0
+    },
+    {
+     "pv": {
+      "seed": 1
+     },
+     "strict": false,
+     "sp": 0.0
+    },
+    {
+     "pv": {
+      "mu": 0.7
+     },
+     "strict": false,
+     "sp": 0.0
+    }
+   ]
+  }
+ ]
+}
