@@ -3,7 +3,7 @@
  "label": "six-foot target (1830 mm), full-size L",
  "file_version": 1,
  "created": "2026-12-12, Craig ruling 4:55-5:00 AM PT (voice): rescale L from H 584 mm to 1830 mm; geometry first, motors not pre-assigned",
- "status": "PAPER MODEL ONLY. Not an official size; S, HD-S, M, HD-M, L and HD in sim/variants.py are unchanged. Nothing built, quoted or simulated; every number is a scaled repo value or an ESTIMATE.",
+ "status": "PAPER MODEL ONLY. A parallel full-size effort (Craig, 5:03 AM PT): the small-scale models stay as they are, and a later review decides what small-scale work ports over. Not an official size; S, HD-S, M, HD-M, L and HD in sim/variants.py are unchanged. Nothing built, quoted or simulated; every number is a scaled repo value or an ESTIMATE.",
  "base_model": {
   "module": "sim/variants.py",
   "symbol": "VARIANTS",
