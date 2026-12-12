@@ -2744,3 +2744,17 @@ No approved spec, servo, pick or joint stop changed with this entry.
 **Updated:** OPEN_FLAGS E86 (revised 2030 knee requirement: peak 12.7–16.8 N·m, continuous rating 7.8–11.0 N·m, 19.3–23.2 rad/s under load at 3.2–4.2 N·m, 69–78 W); new flags E100–E104. **Not edited (owned elsewhere):** MASTER_SPEC, HAND_DESIGN, PARALLEL_ANKLE_RSU and the running jobs' docs; the follow-up edits they need are listed in the report section 8.
 
 **Picks for Craig (report section 6, none decided yet):** 1 speed under load as the sizing rule [yes]; 2 rotor torque added straight onto the peak [yes, for screening]; 3 ankle speed gap recorded as a 2030 ankle requirement [yes]; 4 knife grip as a short-duty squeeze [yes]; 5 a tendon stretch limit of 5 mm or less at continuous tension [yes]. Jade's calls for Craig's review: 25 % torque at peak speed, 35 °C ambient, x1.5 sleeve thermal resistance, 0.92 RSU linkage efficiency, the 12 V reading of the ROBOTIS graphs, the arm-pose wrap angles. No part, approved spec, controller or sim parameter changed.
+
+## 2026-12-11, 5:37 PM PT — Stabilizer envelope: Craig approved all three picks; heel-length study approved on practice floors (Craig; logged by Jade)
+
+Craig approved the three picks of `docs/sim/STABILIZER_ENVELOPE.md` section 9 on the voice call at 5:37 PM PT, Dec 11 2026, each as recommended:
+1. **Pick 1a.** Hands-assisted chair rise and deep squat-to-stand are the default at every size (arms take 25–40 % through straight-arm struts), with hands-free as a 2030 goal.
+2. **Pick 2a.** Hands-free rises and yoga-style single-leg holds are 2030-motor goals. Only short (≤ 2–3 s) leaned-trunk single-leg holds at S are a near-term skill.
+3. **Pick 3a.** Run the heel-length study (sole +0, +17 and +21 mm, +10 mm if cheap, at all six sizes) on PRACTICE floors only, before any drawing change. No held-out set (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10) is run. Serial-ankle model of record; the RSU caveat (OPEN_FLAGS E89) applies.
+4. **E92 (uphill 1°) stays an open gap.** The uphill fix is a separate running job and is not touched here.
+
+**Applied:** `docs/sim/STABILIZER_ENVELOPE.md` (section 9 marked approved, section 7 items 5, 7, 8 and 9, new section 13) and OPEN_FLAGS E92, E94 and E95. The work is on branch `envelope-picks-2026-12-11`, not on main; it is not merged without Craig's go.
+
+**Jade's call for Craig's review:** while preparing the study the model showed that the flat rear contact of the sole is the heelmid box, 7.5 mm behind the ankle axis at HD. The 12–16 mm of the envelope doc was the raised heel-pad corner. The study therefore measures the +10 / +17 / +21 mm extension from the real contact. Both figures are recorded in the doc and in E95.
+
+No approved spec changed with this entry.
