@@ -3289,3 +3289,16 @@ New paper model `sim/unit1_L_fullsize_6ft.json` ("six-foot target (1830 mm), ful
 - Cost ROUGH GUESS (not a quote): $52,526–$97,691 per robot, 1.75–3.26 × the $30,000 anchor; band: under $100k; servo drives, machining labor and engineering not included.
 
 No approved spec changed with this entry.
+
+## 2026-12-12, 5:04 AM PT — Full-size target size ladder: FS-S 5 ft, FS-M 5 ft 6 in, FS-L 6 ft (Craig, voice, 5:04 AM PT, Medium corrected 5:05 AM PT; Jade, branch fullsize-size-ladder-2026-12-12)
+
+Craig defined a new size ladder for the Unit-1 target sizes going forward, with Medium corrected by Craig at 5:05 AM PT to 5 ft 6 in:
+
+- **Small (FS-S):** 5 ft = 60 in = 152.4 cm = 1524 mm.
+- **Medium (FS-M):** 5 ft 6 in = 66 in = 167.64 cm = 1676 mm (Craig's correction, 5:05 AM PT).
+- **Large (FS-L):** 6 ft = 72 in = 182.88 cm; 1830 mm is the design value, matching the six-foot L scaling work.
+
+This ladder replaces the old small-scale S/M/L millimeter ladder (449 / 516 / 584 mm) as the target sizes. The existing small-scale S, HD-S, M, HD-M, L and HD models, and the custom model, stay in the repo untouched and active; they will be reviewed for porting only after the six-foot build exists. The six-foot L full-size scaling (factor 1830/584) is a parallel effort, built first. The sizing spec is `docs/overview/FULLSIZE_SIZE_LADDER.md` (docs only, no model files). No approved spec changed with this entry.
+
+- **Standing build rule, full-size project (Craig, 2026-12-12 5:06 AM PT): custom-assemble-first.** Build every component custom from the start; swap in off-the-shelf stock parts only as they are found and verified to meet the scaled requirements. Custom is the default; catalog is the upgrade path.
+- **Cost philosophy, full-size project (Craig, 2026-12-12 5:06 AM PT).** Phase one: build-at-any-cost. Get a working full-size robot assembled with custom parts first, without optimizing for price. Phase two: cheapen-as-much-as-possible, which means swapping in cheaper stock parts and simplifying components, as a separate later phase. This applies to the full-size project; the earlier small-scale budget bands (under $15,000 fine, $15,000–20,000 sweating it, over $20,000 walk away) were for the small-scale custom model.
