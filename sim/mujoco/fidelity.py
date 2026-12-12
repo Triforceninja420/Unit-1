@@ -115,8 +115,10 @@ SOFT_PATCH_LEN_MM = 30.0          # contact patch length along a shin / forearm 
 KNEEL_PAD_SIZES = SIZES                          # Craig 4:21 PM PT pick A at M-HD; pick 2 (5:50 PM PT) adds S and HD-S
 # Lower-bay raise (Craig 6:14 PM PT pick 1): mm the LOWER front bay (and its pad) sits higher than the drawn chain, per size.
 # Set from the measured walking clearance of the pad (docs/sim/SIM_FIDELITY_UPGRADES.md section 2b); 0 = as drawn.
-RAISE_LOWER_MM = {"S": 11.5, "HD-S": 10.0, "M": 7.0, "HD-M": 6.5, "L": 10.0, "HD": 9.5}   # the most the front stack allows: the two bays keep >= 2 mm apart
-# (center distance >= 76 mm OD + 2 mm; docs/sim/SIM_FIDELITY_UPGRADES.md 2b). The walking clearance needs 28-40 mm: not reachable by raising alone.
+# RETIRED by Craig's 7:20 PM PT pick (kneel pad option 1): the lower bay alone could only rise 6.5-11.5 mm (bay gap >= 2 mm) against the 28-59 mm the
+# swing clearance asks for. It is kept at 0 and the whole front stack (both bays) rises instead: sim/mujoco/stack_raise.py STACK_RAISE_MM.
+RAISE_LOWER_MM = {"S": 0.0, "HD-S": 0.0, "M": 0.0, "HD-M": 0.0, "L": 0.0, "HD": 0.0}
+RAISE_LOWER_MM_6_14PM = {"S": 11.5, "HD-S": 10.0, "M": 7.0, "HD-M": 6.5, "L": 10.0, "HD": 9.5}   # the 6:14 PM PT pick (history; branch sim-fidelity-2026-12-11)
 KNEEL_PAD = dict(thickness_mm=10.0,             # ESTIMATE: the pad is not sized in any spec (TBD, for the fabricator)
                  overhang_mm=2.0,               # past each bay face (ESTIMATE)
                  motor_od_mm=76.0,              # DM-J6248P-2EC housing OD (rsu_ankle.py cradle shell)
@@ -144,16 +146,19 @@ def soft_contact(size, half_width_m, thick_mm=None, length_mm=SOFT_PATCH_LEN_MM,
     return f"{tc:.6g} {zeta:.6g}", f"0.9 0.95 {width:.6g} 0.5 2", K
 
 
-def kneel_pads(n, raise_mm=None):
+def kneel_pads(n, raise_mm=None, stack_mm=None):
     """Kneel pad boxes over the front faces of the two RSU bays, in the U (ankle) frame, mm: [(x_c, z_c, hx, hy, hz)];
-    index 0 = upper bay, 1 = lower bay (raised by raise_mm, default RAISE_LOWER_MM[n])."""
+    index 0 = upper bay, 1 = lower bay. Both bays rise by stack_mm (default stack_raise.STACK_RAISE_MM[n], Craig 7:20 PM PT); the lower
+    bay alone rises by raise_mm more (default RAISE_LOWER_MM[n], retired = 0)."""
     import rsu_ankle as RA
+    import stack_raise as SRz
+    sz = SRz.STACK_RAISE_MM[n] if stack_mm is None else stack_mm
     t = KNEEL_PAD["thickness_mm"]
     r = KNEEL_PAD["motor_od_mm"] / 2
     rz = RAISE_LOWER_MM[n] if raise_mm is None else raise_mm
     out = []
     for k, ch in enumerate(RA.chains(n, 1, RA.CRANK_T)):
-        out.append((ch["xc"] + r + t / 2, ch["zc"] + (rz if k == 1 else 0.0), t / 2, KNEEL_PAD["half_width_mm"], r + KNEEL_PAD["overhang_mm"]))
+        out.append((ch["xc"] + r + t / 2, ch["zc"] + sz + (rz if k == 1 else 0.0), t / 2, KNEEL_PAD["half_width_mm"], r + KNEEL_PAD["overhang_mm"]))
     return out
 
 
@@ -555,7 +560,7 @@ PASS8_MODELS = os.environ.get("PASS8_MODELS", "/workspace/walkctl/models8")
 FID_MODELS = os.environ.get("FID_MODELS", "/workspace/jad103/work/models_fid")
 RESULTS = os.path.join(HERE, "results", "sim_fidelity_practice.json")
 RETUNE_KEYS = ("adm_lim", "adm_tau", "k_xi", "ankle_budget", "hip_d", "e_max")
-_PAD_HITS = [0]
+_PAD_HITS = [0, 0]
 
 
 def _pick(n):
@@ -595,16 +600,25 @@ def _job(a):
     sensors.CMD_DELAY_S = sensors._fid_delay0
     fid = not variant.startswith("base")
     dr = variant.endswith("_dr")
-    caps = variant.startswith("cap")                       # capn / capp (+ _rt): the controller sees the motor model's caps
+    caps = variant.startswith("cap")                       # capn / capp / capv (+ _rt): the controller sees the motor model's caps
     padm = variant.startswith("capp") or variant.startswith("fid_pad")
+    virt = variant.startswith("capv")                      # nopad model + non-colliding virtual pads (clearance measurement); caps on
     if fid:
-        w3.MODELS = os.path.join(FID_MODELS, "pad" if padm else "nopad")
+        w3.MODELS = os.path.join(FID_MODELS, "virt" if virt else ("pad" if padm else "nopad"))
         def inst(r, _o=w3._fid_orig[1]):
             _o(r); install(r, ctrl_caps=caps)
         w3.install_servo = inst
-    _PAD_HITS[0] = 0
+    _PAD_HITS[0] = _PAD_HITS[1] = 0
+
+    hook = None
+    if os.environ.get("FID_HOOK"):                          # "module:Class": Class().attach(r) in pre, .result() into out["hook"]
+        import importlib
+        hmod, hcls = os.environ["FID_HOOK"].split(":")
+        hook = getattr(importlib.import_module(hmod), hcls)()
 
     def pre(r, e):
+        if hook is not None:
+            hook.attach(r, e)
         gname = lambda g: mujoco.mj_id2name(r.m, mujoco.mjtObj.mjOBJ_GEOM, g) or ""
         pads = [g for g in range(r.m.ngeom) if "kneel_pad" in gname(g)]
         if dr:
@@ -614,18 +628,37 @@ def _job(a):
         if pads:
             st = r.step
             ps = set(pads)
+            fl_id = mujoco.mj_name2id(r.m, mujoco.mjtObj.mjOBJ_GEOM, "floor")
             def step(*aa, **kk):
                 st(*aa, **kk)
                 d = r.d
+                hit = fl = False
                 for c in range(d.ncon):
-                    if d.contact[c].geom1 in ps or d.contact[c].geom2 in ps:
-                        _PAD_HITS[0] += 1
-                        break
+                    g1, g2 = d.contact[c].geom1, d.contact[c].geom2
+                    if g1 in ps or g2 in ps:
+                        hit = True
+                        if g1 == fl_id or g2 == fl_id:
+                            fl = True
+                            break
+                _PAD_HITS[0] += hit
+                _PAD_HITS[1] += fl
             r.step = step
-    fn = lambda r, e: feas8.plan(float(r.com()[2]), w4.half_width(r), e["g"], w4.SCALE[n])
+    def hw_for(r, e):
+        """Planned stance width: the model's, or at least e["stk"]["width_min_m"] after the w_s factor (Craig 7:55 PM PT, stack width)."""
+        hw = w4.half_width(r)
+        wmin = (e.get("stk") or {}).get("width_min_m")
+        if wmin:
+            lo, hi = getattr(feas8, "W_S_RANGE", (0.75, 1.1))
+            ws = min(max(float(e["g"].get("w_s", 1.0)), lo), hi)
+            hw = max(hw, float(wmin) / ws)
+        return hw
+    fn = lambda r, e: feas8.plan(float(r.com()[2]), hw_for(r, e), e["g"], w4.SCALE[n])
     res = walk8.safe(n, pick or _pick(n), dict(pv), t_end=3.0, steps_fn=fn, floor=tuple(fl) if fl else None, pre=pre)
     out = {k: res.get(k) for k in ("fell", "sp", "v_plan", "clear_mm", "end_tilt_deg", "lim_pct", "err")}
-    out["pad_contact_steps"] = _PAD_HITS[0]
+    out["pad_contact_steps"] = _PAD_HITS[0]               # steps with any pad contact (floor, other leg, own body)
+    out["pad_floor_steps"] = _PAD_HITS[1]                 # steps with a pad-floor contact
+    if hook is not None:
+        out["hook"] = hook.result()
     return a[:4], out
 
 
