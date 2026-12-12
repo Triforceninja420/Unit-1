@@ -90,7 +90,8 @@ ak_hub_od = ak_pin + 4.0;
 ak_tc     = 4.0 * ak_s * ak_k;     // yoke cheek (old clevis-arm rule)
 ak_drum_r = 0.5 * ak_bd;           // stage-1 and stage-2 drum radius (AK45 re-size; was 0.4 x bar depth)
 ak_xd2    = ak_xmed + 4.25;           // drum 2 lateral of the 4 mm release allowance
-ak_xd1    = ak_st2 ? ak_xd2 + 6.0 + 3.0 : ak_xmed + ak_hub_l + 0.5;
+ak_wide_s = variant == "S" ? 5.3 : 0;   // S knee block widened 73.20 -> 78.50 mm on the lateral side (Craig approved 2026-12-11 5:42 PM PT): drum 1 and cheek B move 5.3 mm lateral
+ak_xd1    = (ak_st2 ? ak_xd2 + 6.0 + 3.0 : ak_xmed + ak_hub_l + 0.5) + ak_wide_s;
 ak_xcb    = ak_xd1 + 6.0;
 ak_ret    = 2.0;                   // tube retention beyond cheek B (collar or clip: fabricator)
 ak_tube_x0 = ak_xfl + 0.5;
