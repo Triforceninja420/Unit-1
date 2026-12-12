@@ -27,9 +27,11 @@ def test_power_bounds_rederive_from_stall_currents():
 def test_bom_has_two_ak45_knees_and_two_xm540_hip_rolls():
     """The AK45-10 V3.0 (Craig 11:37 PM PT 2026-12-09) is the knee in the totals; the XH540-W150-T is an option row outside them."""
     rows = list(csv.DictReader(io.StringIO(read("docs/parts/BOM.csv"))))
-    ak = [r for r in rows if "AK45-10 V3.0" in r["part/model"] and r["category"] == "servos"]
+    ak = [r for r in rows if "AK45-10 V3.0" in r["part/model"] and r["category"] == "servos" and r["item"].startswith("Knees")]
     assert len(ak) == 1
     ak = ak[0]
+    hp = [r for r in rows if "AK45-10 V3.0" in r["part/model"] and r["item"] == "Hip pitch (2)"]   # hip pitch AK45-10 since 2026-12-11 9:59 PM PT
+    assert len(hp) == 1 and hp[0]["status"] == "selected" and all(hp[0]["qty_" + s] == "2" for s in ("S", "M", "L", "HD", "HD-S", "HD-M"))
     assert ak["status"] == "selected" and float(ak["unit_price_usd"]) == 155.90
     assert all(ak["qty_" + s] == "2" for s in ("S", "M", "L", "HD", "HD-S", "HD-M"))
     xh = [r for r in rows if "XH540-W150-T" in r["part/model"]][0]
