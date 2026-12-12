@@ -2561,3 +2561,15 @@ Flags: OPEN_FLAGS E86, E87, E88; B23(g) closed. No approved spec changed with th
 - **Jade's call for Craig's review:** the name FLOOR_EVAL10 (FLOOR_EVAL9 was already taken), 32 episodes, the 0.3–1.4° range (below the 2° levels where every size already fails), and pairing each floor with its own walk perturbation. Pass-8 variant B trained on ±2° random slopes, so these angles are in-distribution for B (unseen episodes); the variant-A walks of record never trained on slopes.
 
 No approved spec, servo, pick or joint stop changed with this entry.
+
+
+## 2026-12-11, 4:41 PM PT — Craig approved all four picks of the literal-1.4 m/s actuator sizing report (recorded by Jade)
+
+Craig approved all four bracketed picks of `docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md` section 4 at 4:41 PM PT. Applied in commit [b52b2c8](https://github.com/Triforceninja420/Unit-1/commit/b52b2c8d0b2730e97a9744f45156cf4948a978ec) (MASTER_SPEC section 9, OPEN_FLAGS E86–E88, LEGS.md section 7, MASS_GAPS.md note); this entry and the report's approval note are the second commit. Paper ESTIMATES; no drawn part, BOM row, controller or sim parameter changed.
+
+1. **Knee, pick 1a:** keep the AK45-10 knee and the 1.2–1.4 m/s target, and record the gap as the **2030 knee motor requirement**. Required at 1.4 m/s, peak N·m / rad/s / W: S 11.8 / 23.2 / 69, HD-S 12.9 / 22.0 / 71, M 13.4 / 21.0 / 71, HD-M 15.1 / 20.1 / 76, L 15.1 / 19.3 / 73, HD 16.2 / 19.3 / 78. Shortfall x2.70, 2.80, 2.78, 2.99, 2.87, 3.07 (x1.91–2.11 at 1.2 m/s). Written in MASTER_SPEC section 9 and OPEN_FLAGS E86.
+2. **Hips, pick 2:** the hip class of record moves to the **AK45-10 class as a minimum class**, still x1.36–1.95 short at the hip pitch and x1.24–1.88 at the hip roll. Written in MASTER_SPEC section 9 and LEGS.md section 7; OPEN_FLAGS E87 updated. The drawn and BOM hip parts stay MX-64AT and XM540-W270-T, so no generated BOM or mass number changes. If the four hip actuators were physically swapped for AK45-10 the robot would gain 0.448 kg (ESTIMATE), the hip block (`cad/hip_block.scad`) is drawn for the Dynamixel pockets, and the AK45-10 is a 6S CAN drive while the hips are on the 12 V Dynamixel branch. No mass budget is broken by the class statement alone (HD complete design 19.29 kg high end, 21.53 kg under the 40.82 kg cap).
+3. **Gait basis, pick 3:** size with the **linear bridge** between the human fast-walk (1.75 m/s) and run (3.50 m/s) data, and use the **fast-walk-moment bound** as the pass/fail floor for part screening. Documented as the sizing rule in MASTER_SPEC section 9 item 3, including for the daily parts sweep; OPEN_FLAGS E88 closed as a rule.
+4. **HD mass, pick 4a:** the fully sized HD mass of **37.14 kg** at 1.4 m/s is accepted, 3.68 kg under the 40.82 kg cap (0.40 kg over the 90 % sizing guide, not a hard limit). Written in MASS_GAPS.md and MASTER_SPEC section 9. The design-of-record mass is unchanged (HD complete design 16.46–19.29 kg).
+
+Flags: OPEN_FLAGS E86 (2030 knee motor requirement), E87 (hip class floor), E88 (sizing rule). No approved spec changed beyond these four calls.

@@ -340,6 +340,10 @@ Class specific power of the actuators of record, W/kg: Hip pitch 67, Hip roll 47
 
 <!-- END GENERATED -->
 
+## 8. Craig's approval of the four picks (2026-12-11, 4:41 PM PT)
+
+Craig approved all four bracketed picks of section 4: (1a) keep the AK45-10 knee and the 1.2–1.4 m/s target, the gap recorded as the 2030 knee motor requirement; (2) the hip class of record moves to the AK45-10 class as a minimum class, still ×1.36–1.95 short at the hip pitch; (3) size with the linear bridge and screen parts against the fast-walk-moment bound; (4a) accept the fully sized HD mass of 37.14 kg, 3.68 kg under the 40.82 kg cap. Recorded in `docs/MASTER_SPEC.md` section 9, `docs/articulation/LEGS.md` section 7, `docs/parts/MASS_GAPS.md`, OPEN_FLAGS E86–E88 and `docs/DECISIONS.md` (entry of 4:41 PM PT). The tables of section 6 are unchanged.
+
 ## 7. Reproduce
 
 ```
