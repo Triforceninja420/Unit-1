@@ -3376,3 +3376,10 @@ Craig's standing rule: on design picks he takes the recommended option; auto-pic
 - For the fabricator: rating checks listed in the slot map section 6 (contactors, fuses, holders, XT90, disconnect, shunt, camera FOV, regulators, USB hub, reserve bank, regen clamp, PCM enclosure).
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-12, about 8:05 AM PT — Six-foot L B-lite (97.15 kg) walking re-tune to 19/19: per-joint servo gains sized to the B-lite load (Craig's go 7:25 AM PT)
+
+- `sim/mujoco/six_foot_retune.py` (opt-in): new `kpg_<group>` / `kvr` tokens; `RETUNE_BLITE` now sizes each leg joint group's gains to its B-lite load instead of one uniform multiplier: net over the rho-scaled gains kp x4 / kv x6 on hip yaw, knee and both ankle axes, hip roll x2.6 / x3.9, hip pitch x2 / x3 (the B-lite hip pitch carries about 0.85x its rho-scaled walking torque, hip roll 1.4x, knee 1.3x); swing-leg inverse-dynamics feed-forward 0.5 (model-based, follows the heavier legs); trunk-roll posture gain 0.8. Torque cap at ref stall x rho kept.
+- B-lite flat practice (ROBUST + TUNE): 19/19 (was 13/19; seed3, seed7, knee_x0.99, knee_x0.985, mass_+6pct and friction_x0.65 now pass); end tilt 0.5-2.6 deg. Neighbouring settings score 18-19/19. 628.5 kg RETUNE6 19/19 and small L 18/19 re-run unchanged. MuJoCo ESTIMATES; no held-out set.
+
+No approved spec changed with this entry.
