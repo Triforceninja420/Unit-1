@@ -39,8 +39,9 @@ A_2AWG, A_1_0AWG, A_6AWG = 33.6, 53.5, 13.3              # mm2 (the budget uses 
 G_PER_M_1_0 = 0.462 * 453.592 / 0.3048                   # 687.5 g per m insulated, BatteryCablesUSA S1/0BK vendor table (0.462 lb per foot)
 GV200_G, GV200_CM3 = 380.0, 327.0                        # POWER_DIST_FIT_OPTIONS.md (80.5 x 56 x 72.6 mm)
 GV210_G = 190.0                                          # reseller figure for the smaller GV210 class (drawing not read); only if it meets the 125 A DC break (open)
-TORSO_D = {"S": 116.0}                                  # S torso depth 116.0 mm: the accepted S torso with the second series contactor (Craig 3:27 AM PT; docs/mechanical/TORSO_SHELL.md, docs/electrical/CONTACTOR_FIT.md); was 100.1 (Craig 1:40 AM PT); the others stay 70 x s
+TORSO_D = {"S": 116.0, "HD-S": 87.5}                                  # S torso depth 116.0 mm: the accepted S torso with the second series contactor (Craig 3:27 AM PT; docs/mechanical/TORSO_SHELL.md, docs/electrical/CONTACTOR_FIT.md); was 100.1 (Craig 1:40 AM PT); the others stay 70 x s
 TORSO_S_G = (67.9, 126.1)                                # S shell +41 g and skin +55 g = +97 g at the accepted 116.0 mm S torso, ESTIMATE +-30 % (docs/mechanical/TORSO_SHELL.md); was (44.1, 81.9) = +63 g at 100.1 mm; S PROVISIONAL
+TORSO_HDS_G = (30.9, 57.5)                              # HD-S shell +18 g and skin +26 g = +44.2 g at the 87.5 mm HD-S torso (Craig approved 6:08 PM PT: pod flush; +11.6 mm at 5:35 PM PT = 86.85 mm, +41.9 g), ESTIMATE +-30 %: bom/articulation.py hds_torso() (the S method of bom/torso_shell.py); HD-S PROVISIONAL
 EXT_M = {"S": (0.4, 0.8), "M": (0.4, 0.8)}               # main-feed extension at S and M, pack in the pod: 0.2 to 0.4 m per conductor x 2 (docs/electrical/POWER_6S.md section 10)
 
 
@@ -84,6 +85,7 @@ def lines(n):
             ("Toe-tendon parts, thigh mount: springs, eyelet posts, thigh anchors, idlers, fairleads, line", *toe_g(n), "ankle", "sim/toe_thigh_mount.py mass_com (ESTIMATE); thigh-mount spring (Craig 2:01 AM PT)"),
             ("Ankle bumper pads, adhesive and inserts", *GUESS["ankle_misc"], "ankle", "GUESS"),
             ("S torso shell 46.0 mm deeper (70 to 116.0 mm), shell and skin (S only)", *(TORSO_S_G if n == "S" else (0.0, 0.0)), "torso", "docs/mechanical/TORSO_SHELL.md ESTIMATE +-30 %, PROVISIONAL"),
+            ("HD-S torso shell 12.25 mm deeper (75.25 to 87.5 mm, pod flush), shell and skin (HD-S only; Craig 5:35 PM PT pick 2, 87.5 mm approved 6:08 PM PT)", *(TORSO_HDS_G if n == "HD-S" else (0.0, 0.0)), "torso", "bom/articulation.py hds_torso() ESTIMATE +-30 %, PROVISIONAL"),
             ("Elbow servos STS3250 class replace the STS3215, both arms (Craig 5:42 AM PT pick 4; class: Jade's call for Craig's review)", ELBOW_UPGRADE_G, ELBOW_UPGRADE_G, "elbow",
              "docs/mechanical/ELBOW_UPGRADE_STUDY.md: 2 x (74.5 - 55.0) g, Feetech datasheets (sim/mujoco/servos.py)")]
 
