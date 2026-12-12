@@ -220,20 +220,6 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 | `docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md` | actuator sizing re-run at a literal 1.2 and 1.4 m/s: per-size, per-joint required vs available (AK45-10, MX-64AT, XM540, STS3250, DM-J6248P), shortfall factors, torque density, mass budget, picks (2026-12-11) |
 | `docs/optimization/TORQUE_BUDGET_REALISTIC_2026-12-11.md` | realistic torque budget at a literal 1.4 and 1.2 m/s (Craig 5:14 PM PT): makers' torque-speed curves, efficiency at the operating point, reflected rotor inertia, thermal derating and the hand tendon losses per size and joint; ideal vs realistic status, flagged pass-to-fail changes, revised 2030 knee requirement (E86); tables written by `sim/torque_budget_realistic.py` `--write`; paper ESTIMATES with datasheet / calculated / estimate labels |
 
-## archive/ — older notes (superseded numbers possible)
+## Older notes (moved)
 
-| File | What it is |
-| :--- | :--- |
-| `docs/archive/BUILD.md` | build a C-3PO-class frame |
-| `docs/archive/CONSTITUTION.md` | optional protocol-droid voice |
-| `docs/archive/FAILURES.md` | Unit-1 known failure modes |
-| `docs/archive/FRAME.md` | 160 cm protocol coupon (docs only) |
-| `docs/archive/INDUSTRIAL.md` | silicone-capable Unit-1 chassis (not the public kit) |
-| `docs/archive/MASTER_DESIGN.md` | notes |
-| `docs/archive/MIN_PARTS.md` | one bare C-3PO |
-| `docs/archive/OPTIMUS_MAP.md` | public Tesla numbers vs Unit-1 coupons |
-| `docs/archive/OPTIONAL_SHELL.md` | later cover / adult hang (not the kit) |
-| `docs/archive/PIPELINE.md` | industrial Unit-1: talk first, move honest, chores later |
-| `docs/archive/TORQUE.md` | Unit-1 hip and knee torque budget |
-| `docs/archive/UBHP-1.md` | notes |
-| `docs/archive/VISION.md` | UBHP-1 (north star, not the public build) |
+The 13 older design notes that lived in the former archive folder are now in `retired/superseded/docs/` (see `retired/README.md`, Moved files table). Superseded numbers possible.

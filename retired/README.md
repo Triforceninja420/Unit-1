@@ -1,13 +1,40 @@
-# retired/: records of retired branches (cleanup of 2026-12-11)
+# retired/: retired material, one folder, one subfolder per reason (cleanup of 2026-12-11)
 
 Written 2026-12-11, about 9:15 PM PT, by Jade for Craig's review (Craig's ask at 9:12 PM PT). Jade's call for Craig's review.
 
-This folder is a **record**, not a copy of working files. It covers the four branches from the Dec 11 cleanup whose content is already on `main`: `torque-picks-2026-12-11`, `getup-picks-2026-12-11`, `stair-picks-2026-12-11` and `s-knee-block-2026-12-11`.
+This is the one place for retired material in the repo. Each subfolder is a retirement category (see Moved files below). The branch records are a **record**, not a copy of working files; they cover the four branches from the Dec 11 cleanup whose content is already on `main`: `torque-picks-2026-12-11`, `getup-picks-2026-12-11`, `stair-picks-2026-12-11` and `s-knee-block-2026-12-11`.
 
 - **No duplicate code, tests or docs.** Their content is on `main`. Copies of `.py` files or docs here could be picked up by pytest, break link checks, or drift from `main`.
 - **`branches/*.patch`** holds one patch per branch, made with `git format-patch --stdout <base>..<tip>`, where `<base>` is the branch's merge-base with `main`. Each patch keeps the branch's own commits, messages and diffs, and applying it on `<base>` with `git am` reproduces the branch tip's tree exactly (checked for all four). Patch files are inert: nothing runs or collects them.
-- **Decision records stay where they are.** `docs/DECISIONS.md` is append-only and is the log of record, so no entry was moved or edited. Nothing outside this folder and one row in the root `README.md` changed.
+- **Decision records stay where they are.** `docs/DECISIONS.md` is append-only and is the log of record, so no entry was moved or edited. Its older links to the moved notes still resolve through `docs/MOVED_FILES.md`.
 - The four branches themselves were **not deleted** by this change. Deleting them is a separate step.
+
+## Moved files
+
+Moved on 2026-12-11 at Craig's request, with `git mv`, content unchanged, nothing deleted. A file went into a category only when it was explicitly marked (here: it sat in the `docs/archive/` folder, whose docs/README.md heading said "older notes, superseded numbers possible") and nothing imports it. Ambiguous files stayed where they are.
+
+Categories (only categories that hold files exist):
+
+- **`superseded/`**: files replaced by a newer design or document. The path under the category keeps a hint of where the file lived (`superseded/docs/` = from `docs/`).
+- **`branches/`**: patch records of the four superseded branches (table below); not moved files.
+
+| Old path | New path | Category | Reason |
+| :--- | :--- | :--- | :--- |
+| `docs/archive/BUILD.md` | `retired/superseded/docs/BUILD.md` | superseded | C-3PO-class 160 cm coupon build note, from before the 450–600 mm systems spec |
+| `docs/archive/CONSTITUTION.md` | `retired/superseded/docs/CONSTITUTION.md` | superseded | optional protocol-droid voice note for the old public kit |
+| `docs/archive/FAILURES.md` | `retired/superseded/docs/FAILURES.md` | superseded | known failure modes of the old public kit, from 2026-09-15 |
+| `docs/archive/FRAME.md` | `retired/superseded/docs/FRAME.md` | superseded | 160 cm protocol coupon note; the active scale is 450–600 mm (docs/overview/SCALE.md) |
+| `docs/archive/INDUSTRIAL.md` | `retired/superseded/docs/INDUSTRIAL.md` | superseded | industrial silicone-capable chassis note, from before the systems spec |
+| `docs/archive/MASTER_DESIGN.md` | `retired/superseded/docs/MASTER_DESIGN.md` | superseded | early master design notes (2026-09-20) |
+| `docs/archive/MIN_PARTS.md` | `retired/superseded/docs/MIN_PARTS.md` | superseded | one-bare-C-3PO parts list for the old public kit |
+| `docs/archive/OPTIMUS_MAP.md` | `retired/superseded/docs/OPTIMUS_MAP.md` | superseded | research map of public Tesla numbers against the old coupons |
+| `docs/archive/OPTIONAL_SHELL.md` | `retired/superseded/docs/OPTIONAL_SHELL.md` | superseded | later cover / adult hang note, not part of the kit |
+| `docs/archive/PIPELINE.md` | `retired/superseded/docs/PIPELINE.md` | superseded | industrial pipeline note (talk first, move honest, chores later), from before the systems spec |
+| `docs/archive/TORQUE.md` | `retired/superseded/docs/TORQUE.md` | superseded | 2026-09-15 hip and knee torque budget; replaced by the sizing and torque budget reports |
+| `docs/archive/UBHP-1.md` | `retired/superseded/docs/UBHP-1.md` | superseded | UBHP-1 design brief rev 0.1.0, unvalidated |
+| `docs/archive/VISION.md` | `retired/superseded/docs/VISION.md` | superseded | UBHP-1 north-star sketch, not the public build |
+
+Old links inside these notes are historical and were not repointed (nothing scans them any more). Live docs that cited them (`docs/overview/LOCKS.md`, `docs/overview/DESIGN.md`, `docs/overview/SCALE.md`, `docs/mechanical/PARALLEL_ANKLE_RSU.md`, `firmware/include/config.h`) now point at the new paths, and `docs/MOVED_FILES.md` has a row for each, which is how the older `docs/DECISIONS.md` entries still resolve.
 
 ## The four retired branches
 
