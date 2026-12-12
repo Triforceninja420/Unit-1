@@ -2648,7 +2648,6 @@ No approved spec changed with this entry.
 
 No approved spec changed with this entry.
 
-<<<<<<< Updated upstream
 
 ## 2026-12-11, 5:00 PM PT — Hip interpretation approved (Craig approved)
 
@@ -2657,7 +2656,7 @@ Craig approved the hip interpretation on the voice call at 5:00 PM PT. **Craig a
 - Recorded in `docs/MASTER_SPEC.md` section 9 item 2, `docs/articulation/LEGS.md` section 7 and `docs/OPEN_FLAGS.md` E87 (marked resolved).
 - The fabricator notes stay as conditional: only if a fabricator later swaps the hips for AK45-10 would the robot gain +0.448 kg, the hip block (`cad/hip_block.scad`) need a redraw, and the drive move from the 12 V Dynamixel branch to the 6S CAN bus.
 - No drawn part, BOM row, mass number, controller or sim parameter changed.
-=======
+
 ## 2026-12-11, 5:25 PM PT — In-gait stabilizer search: no in-gait gain kept at any size
 
 **Craig, Dec 11, 2026, 4:26 PM PT** approved the in-gait stabilizer search (OPEN_FLAGS B23 h) on practice conditions only, after the frozen FLOOR_EVAL10 set (sha256 2167a28fa986d0f0badc72422f4073286882eda2024052e119e1ff44c63c509a, commit 20554f8, recorded in the 4:31 PM PT entry above).
@@ -2668,4 +2667,3 @@ Craig approved the hip interpretation on the voice call at 5:00 PM PT. **Craig a
 - **To re-check:** the same search on the RSU parallel-ankle model once its option lands in `sim/mujoco/build_model.py`. B23(h) updated; details in `docs/sim/STABILIZER_IN_GAIT.md` and `sim/mujoco/results/stabilizer_in_gait.json`.
 
 No approved spec, pick or joint stop changed with this entry.
->>>>>>> Stashed changes
