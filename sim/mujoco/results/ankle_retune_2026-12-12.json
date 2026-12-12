@@ -1,0 +1,1928 @@
+{
+ "doc": "docs/sim/ANKLE_RETUNE_2026-12-12.md",
+ "dw_grid_mm": [
+  0.0,
+  5.0,
+  10.0,
+  15.0,
+  20.0,
+  30.0
+ ],
+ "sets_digest": "3250de7988495a746ca6926c08cdb1ac9b43b49eb7779288cf0ec3d618c54f62",
+ "sizes": {
+  "HD": {
+   "adopted": false,
+   "after": {
+    "floors": {
+     "max_clear_upright_mm": -41.2,
+     "min_clear_upright_mm": -54.0,
+     "n": 11,
+     "peak_dorsi_upright_deg": 25.53,
+     "speed_frac_best": 0.2,
+     "strict_rsu": 0,
+     "upright": 7,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "stand": {
+     "max_clear_upright_mm": -40.5,
+     "min_clear_upright_mm": -57.0,
+     "n": 19,
+     "peak_dorsi_upright_deg": 25.58,
+     "speed_frac_best": 0.233,
+     "strict_rsu": 0,
+     "upright": 18,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "uphill": {
+     "max_clear_upright_mm": -49.0,
+     "min_clear_upright_mm": -55.8,
+     "n": 12,
+     "peak_dorsi_upright_deg": 25.55,
+     "speed_frac_best": 0.206,
+     "strict_rsu": 0,
+     "upright": 6,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "wide1": {
+     "max_clear_upright_mm": -42.2,
+     "min_clear_upright_mm": -48.8,
+     "n": 6,
+     "peak_dorsi_upright_deg": 25.51,
+     "speed_frac_best": 0.209,
+     "strict_rsu": 0,
+     "upright": 3,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    }
+   },
+   "before": {
+    "floors": {
+     "min_clear_mm": -65.4,
+     "n": 11,
+     "speed_frac_best": 0.303,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 7,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "stand": {
+     "min_clear_mm": -74.2,
+     "n": 19,
+     "speed_frac_best": 0.336,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 18,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "uphill": {
+     "min_clear_mm": -76.0,
+     "n": 12,
+     "speed_frac_best": 0.168,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 11,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "wide1": {
+     "max_clear_upright_mm": -44.7,
+     "min_clear_upright_mm": -55.9,
+     "n": 6,
+     "peak_dorsi_upright_deg": 25.53,
+     "speed_frac_best": 0.244,
+     "strict_rsu": 0,
+     "upright": 4,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    }
+   },
+   "before_pick": {
+    "L": 0.6,
+    "T": 1.25,
+    "adm_k": 0.5,
+    "adm_lim_s": 1.0,
+    "adm_tau_s": 0.5,
+    "heel_add": 0.0,
+    "k_ank": 2.0,
+    "knee_ef": 0.75,
+    "knee_kp": 1.3,
+    "knee_kv": 0.5,
+    "knee_nom": 0.7,
+    "knee_vf": 0.5,
+    "lift": 0.6,
+    "swing_knee": 1.0,
+    "tac_ef": 0.6,
+    "tac_kg": 0.5
+   },
+   "dw_grid": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    30.0
+   ],
+   "pick": {
+    "L": 0.6,
+    "T": 1.25,
+    "adm_k": 0.5,
+    "adm_lim_s": 1.0,
+    "adm_tau_s": 0.5,
+    "dw_mm": 5.0,
+    "heel_add": 0.0,
+    "k_ank": 2.0,
+    "knee_ef": 0.75,
+    "knee_kp": 1.3,
+    "knee_kv": 0.5,
+    "knee_nom": 0.7,
+    "knee_vf": 0.5,
+    "lift": 0.6,
+    "swing_knee": 1.0,
+    "tac_ef": 0.6,
+    "tac_kg": 0.5
+   },
+   "record": {
+    "L": 0.6,
+    "T": 1.25,
+    "adm_k": 0.5,
+    "adm_lim_s": 1.0,
+    "adm_tau_s": 0.5,
+    "heel_add": 0.0,
+    "k_ank": 2.0,
+    "knee_ef": 0.75,
+    "knee_kp": 1.3,
+    "knee_kv": 0.5,
+    "knee_nom": 0.7,
+    "knee_vf": 0.5,
+    "lift": 0.6,
+    "swing_knee": 1.0,
+    "tac_ef": 0.6,
+    "tac_kg": 0.5
+   },
+   "rule": "strict_rsu",
+   "selection": [
+    {
+     "cand": {
+      "L": 0.6,
+      "T": 1.25,
+      "adm_k": 0.5,
+      "adm_lim_s": 1.0,
+      "adm_tau_s": 0.5,
+      "dw_mm": 5.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_ef": 0.75,
+      "knee_kp": 1.3,
+      "knee_kv": 0.5,
+      "knee_nom": 0.7,
+      "knee_vf": 0.5,
+      "lift": 0.6,
+      "swing_knee": 1.0,
+      "tac_ef": 0.6,
+      "tac_kg": 0.5
+     },
+     "key": [
+      0,
+      0,
+      6,
+      -46.7,
+      -0.071
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.6,
+      "T": 1.25,
+      "adm_k": 0.5,
+      "adm_lim_s": 1.0,
+      "adm_tau_s": 0.5,
+      "dw_mm": 0.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_ef": 0.75,
+      "knee_kp": 1.3,
+      "knee_kv": 0.5,
+      "knee_nom": 0.7,
+      "knee_vf": 0.5,
+      "lift": 0.6,
+      "swing_knee": 1.0,
+      "tac_ef": 0.6,
+      "tac_kg": 0.5
+     },
+     "key": [
+      0,
+      0,
+      6,
+      -53.0,
+      -0.0782
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.6,
+      "T": 1.25,
+      "adm_k": 0.5,
+      "adm_lim_s": 1.0,
+      "adm_tau_s": 0.5,
+      "dw_mm": 10.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_ef": 0.75,
+      "knee_kp": 1.3,
+      "knee_kv": 0.5,
+      "knee_nom": 0.7,
+      "knee_vf": 0.5,
+      "lift": 0.6,
+      "swing_knee": 1.0,
+      "tac_ef": 0.6,
+      "tac_kg": 0.5
+     },
+     "key": [
+      0,
+      0,
+      5,
+      -46.0,
+      -0.0835
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.6,
+      "T": 1.25,
+      "adm_k": 0.5,
+      "adm_lim_s": 1.0,
+      "adm_tau_s": 0.5,
+      "dw_mm": 15.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_ef": 0.75,
+      "knee_kp": 1.3,
+      "knee_kv": 0.5,
+      "knee_nom": 0.7,
+      "knee_vf": 0.5,
+      "lift": 0.6,
+      "swing_knee": 1.0,
+      "tac_ef": 0.6,
+      "tac_kg": 0.5
+     },
+     "key": [
+      0,
+      0,
+      1,
+      -43.8,
+      -0.0692
+     ]
+    }
+   ],
+   "strict_after": 0,
+   "strict_before": 0,
+   "upright_after": 31,
+   "upright_before": 36,
+   "wall_s": 321.9,
+   "wide1": [
+    [
+     "wide_seed40_mu_x0.50",
+     {
+      "mu": 0.5,
+      "seed": 40
+     }
+    ],
+    [
+     "wide_seed41_mass_+7pct",
+     {
+      "dm": 0.07,
+      "seed": 41
+     }
+    ],
+    [
+     "wide_seed42_knee_x0.975",
+     {
+      "k": 0.975,
+      "seed": 42
+     }
+    ],
+    [
+     "wide_seed43_knee_x1.025",
+     {
+      "k": 1.025,
+      "seed": 43
+     }
+    ],
+    [
+     "wide_seed44_mass_+4.5pct_mu_x0.55",
+     {
+      "dm": 0.045,
+      "mu": 0.55,
+      "seed": 44
+     }
+    ],
+    [
+     "wide_seed45_mass_+7pct_mu_x0.50",
+     {
+      "dm": 0.07,
+      "mu": 0.5,
+      "seed": 45
+     }
+    ]
+   ]
+  },
+  "HD-M": {
+   "adopted": true,
+   "after": {
+    "floors": {
+     "max_clear_upright_mm": -37.9,
+     "min_clear_upright_mm": -51.1,
+     "n": 11,
+     "peak_dorsi_upright_deg": 25.14,
+     "speed_frac_best": 0.29,
+     "strict_rsu": 0,
+     "upright": 6,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "stand": {
+     "max_clear_upright_mm": -38.2,
+     "min_clear_upright_mm": -54.1,
+     "n": 19,
+     "peak_dorsi_upright_deg": 25.14,
+     "speed_frac_best": 0.372,
+     "strict_rsu": 0,
+     "upright": 9,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "uphill": {
+     "max_clear_upright_mm": -40.3,
+     "min_clear_upright_mm": -56.9,
+     "n": 12,
+     "peak_dorsi_upright_deg": 25.14,
+     "speed_frac_best": 0.177,
+     "strict_rsu": 0,
+     "upright": 11,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "wide1": {
+     "max_clear_upright_mm": -43.1,
+     "min_clear_upright_mm": -62.8,
+     "n": 6,
+     "peak_dorsi_upright_deg": 25.14,
+     "speed_frac_best": 0.249,
+     "strict_rsu": 0,
+     "upright": 4,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    }
+   },
+   "before": {
+    "floors": {
+     "min_clear_mm": -55.3,
+     "n": 11,
+     "speed_frac_best": 0.29,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 6,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "stand": {
+     "min_clear_mm": -54.1,
+     "n": 19,
+     "speed_frac_best": 0.372,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 9,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "uphill": {
+     "min_clear_mm": -56.9,
+     "n": 12,
+     "speed_frac_best": 0.177,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 11,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "wide1": {
+     "max_clear_upright_mm": -43.1,
+     "min_clear_upright_mm": -62.8,
+     "n": 6,
+     "peak_dorsi_upright_deg": 25.14,
+     "speed_frac_best": 0.249,
+     "strict_rsu": 0,
+     "upright": 4,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    }
+   },
+   "before_pick": {
+    "L": 0.6,
+    "T": 1.25,
+    "heel_add": 0.0,
+    "k_ank": 1.0,
+    "knee_nom": 0.7,
+    "lift": 1.0,
+    "swing_knee": 0.6
+   },
+   "dw_grid": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    30.0
+   ],
+   "pick": {
+    "L": 0.6,
+    "T": 1.25,
+    "dw_mm": 0.0,
+    "heel_add": 0.0,
+    "k_ank": 1.0,
+    "knee_nom": 0.7,
+    "lift": 1.0,
+    "swing_knee": 0.6
+   },
+   "record": {
+    "L": 0.6,
+    "T": 1.25,
+    "dw_mm": 0.0,
+    "heel_add": 0.0,
+    "k_ank": 1.0,
+    "knee_nom": 0.7,
+    "lift": 1.0,
+    "swing_knee": 0.6
+   },
+   "rule": "strict_rsu",
+   "selection": [
+    {
+     "cand": {
+      "L": 0.6,
+      "T": 1.25,
+      "dw_mm": 0.0,
+      "heel_add": 0.0,
+      "k_ank": 1.0,
+      "knee_nom": 0.7,
+      "lift": 1.0,
+      "swing_knee": 0.6
+     },
+     "key": [
+      0,
+      0,
+      3,
+      -38.5,
+      -0.0232
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.6,
+      "T": 1.25,
+      "dw_mm": 5.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_nom": 0.7,
+      "lift": 1.0,
+      "swing_knee": 0.6
+     },
+     "key": [
+      0,
+      0,
+      2,
+      -28.9,
+      -0.0293
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.6,
+      "T": 1.25,
+      "dw_mm": 20.0,
+      "heel_add": 0.0,
+      "k_ank": 1.0,
+      "knee_nom": 0.7,
+      "lift": 1.0,
+      "swing_knee": 0.6
+     },
+     "key": [
+      0,
+      0,
+      2,
+      -34.5,
+      -0.0333
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.6,
+      "T": 1.25,
+      "dw_mm": 5.0,
+      "heel_add": 0.0,
+      "k_ank": 1.0,
+      "knee_nom": 0.7,
+      "lift": 1.0,
+      "swing_knee": 0.6
+     },
+     "key": [
+      0,
+      0,
+      2,
+      -37.4,
+      -0.037
+     ]
+    }
+   ],
+   "strict_after": 0,
+   "strict_before": 0,
+   "upright_after": 26,
+   "upright_before": 26,
+   "wall_s": 353.7,
+   "wide1": [
+    [
+     "wide_seed40_mu_x0.50",
+     {
+      "mu": 0.5,
+      "seed": 40
+     }
+    ],
+    [
+     "wide_seed41_mass_+7pct",
+     {
+      "dm": 0.07,
+      "seed": 41
+     }
+    ],
+    [
+     "wide_seed42_knee_x0.975",
+     {
+      "k": 0.975,
+      "seed": 42
+     }
+    ],
+    [
+     "wide_seed43_knee_x1.025",
+     {
+      "k": 1.025,
+      "seed": 43
+     }
+    ],
+    [
+     "wide_seed44_mass_+4.5pct_mu_x0.55",
+     {
+      "dm": 0.045,
+      "mu": 0.55,
+      "seed": 44
+     }
+    ],
+    [
+     "wide_seed45_mass_+7pct_mu_x0.50",
+     {
+      "dm": 0.07,
+      "mu": 0.5,
+      "seed": 45
+     }
+    ]
+   ]
+  },
+  "HD-S": {
+   "adopted": false,
+   "after": {
+    "floors": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 11,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "stand": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 19,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "uphill": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 12,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "wide1": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 6,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    }
+   },
+   "before": {
+    "floors": {
+     "min_clear_mm": -56.0,
+     "n": 11,
+     "speed_frac_best": 0.0,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "stand": {
+     "min_clear_mm": -56.0,
+     "n": 19,
+     "speed_frac_best": 0.0,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "uphill": {
+     "min_clear_mm": -51.5,
+     "n": 12,
+     "speed_frac_best": 0.0,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "wide1": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 6,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    }
+   },
+   "before_pick": {
+    "L": 1.0,
+    "T": 1.0,
+    "adm_k": 1.5,
+    "adm_lim_s": 0.5,
+    "adm_tau_s": 1.0,
+    "heel_add": 0.0,
+    "k_ank": 1.0,
+    "knee_ef": 1.0,
+    "knee_kp": 0.7,
+    "knee_kv": 0.5,
+    "knee_nom": 1.0,
+    "knee_vf": 1.0,
+    "lift": 1.0,
+    "swing_knee": 1.0,
+    "tac_ef": 0.6,
+    "tac_kg": 1.0
+   },
+   "dw_grid": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    30.0
+   ],
+   "note": "no candidate stayed upright in selection; tie, record4 pick kept (no lever)",
+   "pick": {
+    "L": 1.0,
+    "T": 1.0,
+    "adm_k": 1.5,
+    "adm_lim_s": 0.5,
+    "adm_tau_s": 1.0,
+    "dw_mm": 20.0,
+    "heel_add": 0.0,
+    "k_ank": 2.0,
+    "knee_ef": 1.0,
+    "knee_kp": 0.7,
+    "knee_kv": 0.5,
+    "knee_nom": 1.0,
+    "knee_vf": 1.0,
+    "lift": 1.0,
+    "swing_knee": 1.0,
+    "tac_ef": 0.6,
+    "tac_kg": 1.0
+   },
+   "record": {
+    "L": 1.0,
+    "T": 1.0,
+    "adm_k": 1.5,
+    "adm_lim_s": 0.5,
+    "adm_tau_s": 1.0,
+    "heel_add": 0.0,
+    "k_ank": 1.0,
+    "knee_ef": 1.0,
+    "knee_kp": 0.7,
+    "knee_kv": 0.5,
+    "knee_nom": 1.0,
+    "knee_vf": 1.0,
+    "lift": 1.0,
+    "swing_knee": 1.0,
+    "tac_ef": 0.6,
+    "tac_kg": 1.0
+   },
+   "rule": "strict_rsu",
+   "selection": [
+    {
+     "cand": {
+      "L": 1.0,
+      "T": 1.0,
+      "adm_k": 1.5,
+      "adm_lim_s": 0.5,
+      "adm_tau_s": 1.0,
+      "dw_mm": 20.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_ef": 1.0,
+      "knee_kp": 0.7,
+      "knee_kv": 0.5,
+      "knee_nom": 1.0,
+      "knee_vf": 1.0,
+      "lift": 1.0,
+      "swing_knee": 1.0,
+      "tac_ef": 0.6,
+      "tac_kg": 1.0
+     },
+     "key": [
+      0,
+      0,
+      0,
+      -999.0,
+      -0.0053
+     ]
+    },
+    {
+     "cand": {
+      "L": 1.0,
+      "T": 1.0,
+      "adm_k": 1.5,
+      "adm_lim_s": 0.5,
+      "adm_tau_s": 1.0,
+      "dw_mm": 5.0,
+      "heel_add": 0.0,
+      "k_ank": 1.0,
+      "knee_ef": 1.0,
+      "knee_kp": 0.7,
+      "knee_kv": 0.5,
+      "knee_nom": 1.0,
+      "knee_vf": 1.0,
+      "lift": 1.0,
+      "swing_knee": 1.0,
+      "tac_ef": 0.6,
+      "tac_kg": 1.0
+     },
+     "key": [
+      0,
+      0,
+      0,
+      -999.0,
+      -0.0057
+     ]
+    },
+    {
+     "cand": {
+      "L": 1.0,
+      "T": 1.0,
+      "adm_k": 1.5,
+      "adm_lim_s": 0.5,
+      "adm_tau_s": 1.0,
+      "dw_mm": 0.0,
+      "heel_add": 0.0,
+      "k_ank": 1.0,
+      "knee_ef": 1.0,
+      "knee_kp": 0.7,
+      "knee_kv": 0.5,
+      "knee_nom": 1.0,
+      "knee_vf": 1.0,
+      "lift": 1.0,
+      "swing_knee": 1.0,
+      "tac_ef": 0.6,
+      "tac_kg": 1.0
+     },
+     "key": [
+      0,
+      0,
+      0,
+      -999.0,
+      -0.0072
+     ]
+    },
+    {
+     "cand": {
+      "L": 1.0,
+      "T": 1.0,
+      "adm_k": 1.5,
+      "adm_lim_s": 0.5,
+      "adm_tau_s": 1.0,
+      "dw_mm": 5.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_ef": 1.0,
+      "knee_kp": 0.7,
+      "knee_kv": 0.5,
+      "knee_nom": 1.0,
+      "knee_vf": 1.0,
+      "lift": 1.0,
+      "swing_knee": 1.0,
+      "tac_ef": 0.6,
+      "tac_kg": 1.0
+     },
+     "key": [
+      0,
+      0,
+      0,
+      -999.0,
+      -0.0095
+     ]
+    }
+   ],
+   "strict_after": 0,
+   "strict_before": 0,
+   "upright_after": 0,
+   "upright_before": 0,
+   "wall_s": 132.1,
+   "wide1": [
+    [
+     "wide_seed40_mu_x0.50",
+     {
+      "mu": 0.5,
+      "seed": 40
+     }
+    ],
+    [
+     "wide_seed41_mass_+7pct",
+     {
+      "dm": 0.07,
+      "seed": 41
+     }
+    ],
+    [
+     "wide_seed42_knee_x0.975",
+     {
+      "k": 0.975,
+      "seed": 42
+     }
+    ],
+    [
+     "wide_seed43_knee_x1.025",
+     {
+      "k": 1.025,
+      "seed": 43
+     }
+    ],
+    [
+     "wide_seed44_mass_+4.5pct_mu_x0.55",
+     {
+      "dm": 0.045,
+      "mu": 0.55,
+      "seed": 44
+     }
+    ],
+    [
+     "wide_seed45_mass_+7pct_mu_x0.50",
+     {
+      "dm": 0.07,
+      "mu": 0.5,
+      "seed": 45
+     }
+    ]
+   ]
+  },
+  "L": {
+   "adopted": true,
+   "after": {
+    "floors": {
+     "max_clear_upright_mm": -15.9,
+     "min_clear_upright_mm": -21.2,
+     "n": 11,
+     "peak_dorsi_upright_deg": 25.82,
+     "speed_frac_best": 0.198,
+     "strict_rsu": 0,
+     "upright": 4,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "stand": {
+     "max_clear_upright_mm": -17.9,
+     "min_clear_upright_mm": -33.0,
+     "n": 19,
+     "peak_dorsi_upright_deg": 25.86,
+     "speed_frac_best": 0.18,
+     "strict_rsu": 0,
+     "upright": 15,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "uphill": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 12,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "wide1": {
+     "max_clear_upright_mm": -21.2,
+     "min_clear_upright_mm": -33.2,
+     "n": 6,
+     "peak_dorsi_upright_deg": 25.85,
+     "speed_frac_best": 0.142,
+     "strict_rsu": 0,
+     "upright": 3,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    }
+   },
+   "before": {
+    "floors": {
+     "min_clear_mm": -69.7,
+     "n": 11,
+     "speed_frac_best": 0.012,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 1,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "stand": {
+     "min_clear_mm": -75.6,
+     "n": 19,
+     "speed_frac_best": 0.087,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 2,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "uphill": {
+     "min_clear_mm": -67.3,
+     "n": 12,
+     "speed_frac_best": 0.0,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "wide1": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 6,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    }
+   },
+   "before_pick": {
+    "L": 0.8,
+    "T": 1.25,
+    "adm_k": 1.0,
+    "adm_lim_s": 2.0,
+    "adm_tau_s": 0.5,
+    "heel_add": 0.0,
+    "k_ank": 1.0,
+    "knee_ef": 0.75,
+    "knee_kp": 0.7,
+    "knee_kv": 2.0,
+    "knee_nom": 1.0,
+    "knee_vf": 1.0,
+    "lift": 1.0,
+    "swing_knee": 0.6,
+    "tac_ef": 1.5,
+    "tac_kg": 2.0
+   },
+   "dw_grid": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    30.0
+   ],
+   "pick": {
+    "L": 0.8,
+    "T": 1.25,
+    "adm_k": 1.0,
+    "adm_lim_s": 2.0,
+    "adm_tau_s": 0.5,
+    "dw_mm": 30.0,
+    "heel_add": 0.0,
+    "k_ank": 2.0,
+    "knee_ef": 0.75,
+    "knee_kp": 0.7,
+    "knee_kv": 2.0,
+    "knee_nom": 1.0,
+    "knee_vf": 1.0,
+    "lift": 1.0,
+    "swing_knee": 0.6,
+    "tac_ef": 1.5,
+    "tac_kg": 2.0
+   },
+   "record": {
+    "L": 0.8,
+    "T": 1.25,
+    "adm_k": 1.0,
+    "adm_lim_s": 2.0,
+    "adm_tau_s": 0.5,
+    "dw_mm": 30.0,
+    "heel_add": 0.0,
+    "k_ank": 2.0,
+    "knee_ef": 0.75,
+    "knee_kp": 0.7,
+    "knee_kv": 2.0,
+    "knee_nom": 1.0,
+    "knee_vf": 1.0,
+    "lift": 1.0,
+    "swing_knee": 0.6,
+    "tac_ef": 1.5,
+    "tac_kg": 2.0
+   },
+   "rule": "strict_rsu",
+   "selection": [
+    {
+     "cand": {
+      "L": 0.8,
+      "T": 1.25,
+      "adm_k": 1.0,
+      "adm_lim_s": 2.0,
+      "adm_tau_s": 0.5,
+      "dw_mm": 30.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_ef": 0.75,
+      "knee_kp": 0.7,
+      "knee_kv": 2.0,
+      "knee_nom": 1.0,
+      "knee_vf": 1.0,
+      "lift": 1.0,
+      "swing_knee": 0.6,
+      "tac_ef": 1.5,
+      "tac_kg": 2.0
+     },
+     "key": [
+      0,
+      0,
+      5,
+      -19.5,
+      -0.1268
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.8,
+      "T": 1.25,
+      "adm_k": 1.0,
+      "adm_lim_s": 2.0,
+      "adm_tau_s": 0.5,
+      "dw_mm": 20.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_ef": 0.75,
+      "knee_kp": 0.7,
+      "knee_kv": 2.0,
+      "knee_nom": 1.0,
+      "knee_vf": 1.0,
+      "lift": 1.0,
+      "swing_knee": 0.6,
+      "tac_ef": 1.5,
+      "tac_kg": 2.0
+     },
+     "key": [
+      0,
+      0,
+      4,
+      -25.2,
+      -0.0505
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.8,
+      "T": 1.25,
+      "adm_k": 1.0,
+      "adm_lim_s": 2.0,
+      "adm_tau_s": 0.5,
+      "dw_mm": 15.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_ef": 0.75,
+      "knee_kp": 0.7,
+      "knee_kv": 2.0,
+      "knee_nom": 1.0,
+      "knee_vf": 1.0,
+      "lift": 1.0,
+      "swing_knee": 0.6,
+      "tac_ef": 1.5,
+      "tac_kg": 2.0
+     },
+     "key": [
+      0,
+      0,
+      4,
+      -32.9,
+      -0.0767
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.8,
+      "T": 1.25,
+      "adm_k": 1.0,
+      "adm_lim_s": 2.0,
+      "adm_tau_s": 0.5,
+      "dw_mm": 10.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_ef": 0.75,
+      "knee_kp": 0.7,
+      "knee_kv": 2.0,
+      "knee_nom": 1.0,
+      "knee_vf": 1.0,
+      "lift": 1.0,
+      "swing_knee": 0.6,
+      "tac_ef": 1.5,
+      "tac_kg": 2.0
+     },
+     "key": [
+      0,
+      0,
+      3,
+      -41.1,
+      -0.0253
+     ]
+    }
+   ],
+   "strict_after": 0,
+   "strict_before": 0,
+   "upright_after": 19,
+   "upright_before": 3,
+   "wall_s": 339.9,
+   "wide1": [
+    [
+     "wide_seed40_mu_x0.50",
+     {
+      "mu": 0.5,
+      "seed": 40
+     }
+    ],
+    [
+     "wide_seed41_mass_+7pct",
+     {
+      "dm": 0.07,
+      "seed": 41
+     }
+    ],
+    [
+     "wide_seed42_knee_x0.975",
+     {
+      "k": 0.975,
+      "seed": 42
+     }
+    ],
+    [
+     "wide_seed43_knee_x1.025",
+     {
+      "k": 1.025,
+      "seed": 43
+     }
+    ],
+    [
+     "wide_seed44_mass_+4.5pct_mu_x0.55",
+     {
+      "dm": 0.045,
+      "mu": 0.55,
+      "seed": 44
+     }
+    ],
+    [
+     "wide_seed45_mass_+7pct_mu_x0.50",
+     {
+      "dm": 0.07,
+      "mu": 0.5,
+      "seed": 45
+     }
+    ]
+   ]
+  },
+  "M": {
+   "adopted": true,
+   "after": {
+    "floors": {
+     "max_clear_upright_mm": -60.1,
+     "min_clear_upright_mm": -60.1,
+     "n": 11,
+     "peak_dorsi_upright_deg": 25.0,
+     "speed_frac_best": 0.1,
+     "strict_rsu": 0,
+     "upright": 1,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "stand": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 19,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "uphill": {
+     "max_clear_upright_mm": -65.7,
+     "min_clear_upright_mm": -73.7,
+     "n": 12,
+     "peak_dorsi_upright_deg": 25.02,
+     "speed_frac_best": 0.097,
+     "strict_rsu": 0,
+     "upright": 4,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "wide1": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 6,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    }
+   },
+   "before": {
+    "floors": {
+     "min_clear_mm": -69.2,
+     "n": 11,
+     "speed_frac_best": 0.1,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 1,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "stand": {
+     "min_clear_mm": -54.5,
+     "n": 19,
+     "speed_frac_best": 0.0,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "uphill": {
+     "min_clear_mm": -78.1,
+     "n": 12,
+     "speed_frac_best": 0.097,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 4,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "wide1": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 6,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    }
+   },
+   "before_pick": {
+    "L": 0.8,
+    "T": 1.0,
+    "adm_k": 1.5,
+    "adm_lim_s": 1.0,
+    "adm_tau_s": 0.5,
+    "heel_add": 0.0,
+    "k_ank": 1.0,
+    "knee_ef": 1.0,
+    "knee_kp": 0.7,
+    "knee_kv": 2.0,
+    "knee_nom": 1.0,
+    "knee_vf": 1.0,
+    "lift": 1.0,
+    "swing_knee": 0.6,
+    "tac_ef": 1.5,
+    "tac_kg": 1.0
+   },
+   "dw_grid": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    30.0
+   ],
+   "pick": {
+    "L": 0.8,
+    "T": 1.0,
+    "adm_k": 1.5,
+    "adm_lim_s": 1.0,
+    "adm_tau_s": 0.5,
+    "dw_mm": 0.0,
+    "heel_add": 0.0,
+    "k_ank": 1.0,
+    "knee_ef": 1.0,
+    "knee_kp": 0.7,
+    "knee_kv": 2.0,
+    "knee_nom": 1.0,
+    "knee_vf": 1.0,
+    "lift": 1.0,
+    "swing_knee": 0.6,
+    "tac_ef": 1.5,
+    "tac_kg": 1.0
+   },
+   "record": {
+    "L": 0.8,
+    "T": 1.0,
+    "adm_k": 1.5,
+    "adm_lim_s": 1.0,
+    "adm_tau_s": 0.5,
+    "dw_mm": 0.0,
+    "heel_add": 0.0,
+    "k_ank": 1.0,
+    "knee_ef": 1.0,
+    "knee_kp": 0.7,
+    "knee_kv": 2.0,
+    "knee_nom": 1.0,
+    "knee_vf": 1.0,
+    "lift": 1.0,
+    "swing_knee": 0.6,
+    "tac_ef": 1.5,
+    "tac_kg": 1.0
+   },
+   "rule": "strict_rsu",
+   "selection": [
+    {
+     "cand": {
+      "L": 0.8,
+      "T": 1.0,
+      "adm_k": 1.5,
+      "adm_lim_s": 1.0,
+      "adm_tau_s": 0.5,
+      "dw_mm": 0.0,
+      "heel_add": 0.0,
+      "k_ank": 1.0,
+      "knee_ef": 1.0,
+      "knee_kp": 0.7,
+      "knee_kv": 2.0,
+      "knee_nom": 1.0,
+      "knee_vf": 1.0,
+      "lift": 1.0,
+      "swing_knee": 0.6,
+      "tac_ef": 1.5,
+      "tac_kg": 1.0
+     },
+     "key": [
+      0,
+      0,
+      1,
+      -71.5,
+      -0.0125
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.8,
+      "T": 1.0,
+      "adm_k": 1.5,
+      "adm_lim_s": 1.0,
+      "adm_tau_s": 0.5,
+      "dw_mm": 30.0,
+      "heel_add": 0.0,
+      "k_ank": 1.0,
+      "knee_ef": 1.0,
+      "knee_kp": 0.7,
+      "knee_kv": 2.0,
+      "knee_nom": 1.0,
+      "knee_vf": 1.0,
+      "lift": 1.0,
+      "swing_knee": 0.6,
+      "tac_ef": 1.5,
+      "tac_kg": 1.0
+     },
+     "key": [
+      0,
+      0,
+      0,
+      -999.0,
+      -0.0095
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.8,
+      "T": 1.0,
+      "adm_k": 1.5,
+      "adm_lim_s": 1.0,
+      "adm_tau_s": 0.5,
+      "dw_mm": 10.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_ef": 1.0,
+      "knee_kp": 0.7,
+      "knee_kv": 2.0,
+      "knee_nom": 1.0,
+      "knee_vf": 1.0,
+      "lift": 1.0,
+      "swing_knee": 0.6,
+      "tac_ef": 1.5,
+      "tac_kg": 1.0
+     },
+     "key": [
+      0,
+      0,
+      0,
+      -999.0,
+      -0.0105
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.8,
+      "T": 1.0,
+      "adm_k": 1.5,
+      "adm_lim_s": 1.0,
+      "adm_tau_s": 0.5,
+      "dw_mm": 15.0,
+      "heel_add": 0.0,
+      "k_ank": 2.0,
+      "knee_ef": 1.0,
+      "knee_kp": 0.7,
+      "knee_kv": 2.0,
+      "knee_nom": 1.0,
+      "knee_vf": 1.0,
+      "lift": 1.0,
+      "swing_knee": 0.6,
+      "tac_ef": 1.5,
+      "tac_kg": 1.0
+     },
+     "key": [
+      0,
+      0,
+      0,
+      -999.0,
+      -0.0108
+     ]
+    }
+   ],
+   "strict_after": 0,
+   "strict_before": 0,
+   "upright_after": 5,
+   "upright_before": 5,
+   "wall_s": 181.9,
+   "wide1": [
+    [
+     "wide_seed40_mu_x0.50",
+     {
+      "mu": 0.5,
+      "seed": 40
+     }
+    ],
+    [
+     "wide_seed41_mass_+7pct",
+     {
+      "dm": 0.07,
+      "seed": 41
+     }
+    ],
+    [
+     "wide_seed42_knee_x0.975",
+     {
+      "k": 0.975,
+      "seed": 42
+     }
+    ],
+    [
+     "wide_seed43_knee_x1.025",
+     {
+      "k": 1.025,
+      "seed": 43
+     }
+    ],
+    [
+     "wide_seed44_mass_+4.5pct_mu_x0.55",
+     {
+      "dm": 0.045,
+      "mu": 0.55,
+      "seed": 44
+     }
+    ],
+    [
+     "wide_seed45_mass_+7pct_mu_x0.50",
+     {
+      "dm": 0.07,
+      "mu": 0.5,
+      "seed": 45
+     }
+    ]
+   ]
+  },
+  "S": {
+   "adopted": false,
+   "after": {
+    "floors": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 11,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "stand": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 19,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "uphill": {
+     "max_clear_upright_mm": -3.7,
+     "min_clear_upright_mm": -7.6,
+     "n": 12,
+     "peak_dorsi_upright_deg": 25.14,
+     "speed_frac_best": 0.337,
+     "strict_rsu": 0,
+     "upright": 3,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "wide1": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 6,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    }
+   },
+   "before": {
+    "floors": {
+     "min_clear_mm": -34.2,
+     "n": 11,
+     "speed_frac_best": 0.144,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 2,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "stand": {
+     "min_clear_mm": -35.5,
+     "n": 19,
+     "speed_frac_best": 0.0,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "uphill": {
+     "min_clear_mm": -34.9,
+     "n": 12,
+     "speed_frac_best": 0.323,
+     "strict_old": 0,
+     "strict_rsu": 0,
+     "upright": 12,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    },
+    "wide1": {
+     "max_clear_upright_mm": null,
+     "min_clear_upright_mm": null,
+     "n": 6,
+     "peak_dorsi_upright_deg": null,
+     "speed_frac_best": 0.0,
+     "strict_rsu": 0,
+     "upright": 0,
+     "upright_clear_ok": 0,
+     "upright_fast_ok": 0
+    }
+   },
+   "before_pick": {
+    "L": 0.8,
+    "T": 1.25,
+    "adm_k": 1.0,
+    "adm_lim_s": 1.0,
+    "adm_tau_s": 1.0,
+    "heel_add": 6.0,
+    "k_ank": 1.0,
+    "knee_ef": 1.0,
+    "knee_kp": 1.0,
+    "knee_kv": 0.5,
+    "knee_nom": 1.0,
+    "knee_vf": 0.2,
+    "lift": 1.0,
+    "swing_knee": 0.6,
+    "tac_ef": 1.0,
+    "tac_kg": 1.0
+   },
+   "dw_grid": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    30.0
+   ],
+   "pick": {
+    "L": 0.8,
+    "T": 1.25,
+    "adm_k": 1.0,
+    "adm_lim_s": 1.0,
+    "adm_tau_s": 1.0,
+    "dw_mm": 20.0,
+    "heel_add": 6.0,
+    "k_ank": 1.0,
+    "knee_ef": 1.0,
+    "knee_kp": 1.0,
+    "knee_kv": 0.5,
+    "knee_nom": 1.0,
+    "knee_vf": 0.2,
+    "lift": 1.0,
+    "swing_knee": 0.6,
+    "tac_ef": 1.0,
+    "tac_kg": 1.0
+   },
+   "record": {
+    "L": 0.8,
+    "T": 1.25,
+    "adm_k": 1.0,
+    "adm_lim_s": 1.0,
+    "adm_tau_s": 1.0,
+    "heel_add": 6.0,
+    "k_ank": 1.0,
+    "knee_ef": 1.0,
+    "knee_kp": 1.0,
+    "knee_kv": 0.5,
+    "knee_nom": 1.0,
+    "knee_vf": 0.2,
+    "lift": 1.0,
+    "swing_knee": 0.6,
+    "tac_ef": 1.0,
+    "tac_kg": 1.0
+   },
+   "rule": "strict_rsu",
+   "selection": [
+    {
+     "cand": {
+      "L": 0.8,
+      "T": 1.25,
+      "adm_k": 1.0,
+      "adm_lim_s": 1.0,
+      "adm_tau_s": 1.0,
+      "dw_mm": 20.0,
+      "heel_add": 6.0,
+      "k_ank": 1.0,
+      "knee_ef": 1.0,
+      "knee_kp": 1.0,
+      "knee_kv": 0.5,
+      "knee_nom": 1.0,
+      "knee_vf": 0.2,
+      "lift": 1.0,
+      "swing_knee": 0.6,
+      "tac_ef": 1.0,
+      "tac_kg": 1.0
+     },
+     "key": [
+      0,
+      0,
+      1,
+      -4.4,
+      -0.0212
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.8,
+      "T": 1.25,
+      "adm_k": 1.0,
+      "adm_lim_s": 1.0,
+      "adm_tau_s": 1.0,
+      "dw_mm": 15.0,
+      "heel_add": 6.0,
+      "k_ank": 1.0,
+      "knee_ef": 1.0,
+      "knee_kp": 1.0,
+      "knee_kv": 0.5,
+      "knee_nom": 1.0,
+      "knee_vf": 0.2,
+      "lift": 1.0,
+      "swing_knee": 0.6,
+      "tac_ef": 1.0,
+      "tac_kg": 1.0
+     },
+     "key": [
+      0,
+      0,
+      1,
+      -11.7,
+      -0.0238
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.8,
+      "T": 1.25,
+      "adm_k": 1.0,
+      "adm_lim_s": 1.0,
+      "adm_tau_s": 1.0,
+      "dw_mm": 10.0,
+      "heel_add": 6.0,
+      "k_ank": 1.0,
+      "knee_ef": 1.0,
+      "knee_kp": 1.0,
+      "knee_kv": 0.5,
+      "knee_nom": 1.0,
+      "knee_vf": 0.2,
+      "lift": 1.0,
+      "swing_knee": 0.6,
+      "tac_ef": 1.0,
+      "tac_kg": 1.0
+     },
+     "key": [
+      0,
+      0,
+      1,
+      -14.6,
+      -0.0145
+     ]
+    },
+    {
+     "cand": {
+      "L": 0.8,
+      "T": 1.25,
+      "adm_k": 1.0,
+      "adm_lim_s": 1.0,
+      "adm_tau_s": 1.0,
+      "dw_mm": 5.0,
+      "heel_add": 6.0,
+      "k_ank": 1.0,
+      "knee_ef": 1.0,
+      "knee_kp": 1.0,
+      "knee_kv": 0.5,
+      "knee_nom": 1.0,
+      "knee_vf": 0.2,
+      "lift": 1.0,
+      "swing_knee": 0.6,
+      "tac_ef": 1.0,
+      "tac_kg": 1.0
+     },
+     "key": [
+      0,
+      0,
+      1,
+      -22.7,
+      -0.0173
+     ]
+    }
+   ],
+   "strict_after": 0,
+   "strict_before": 0,
+   "upright_after": 3,
+   "upright_before": 14,
+   "wall_s": 164.4,
+   "wide1": [
+    [
+     "wide_seed40_mu_x0.50",
+     {
+      "mu": 0.5,
+      "seed": 40
+     }
+    ],
+    [
+     "wide_seed41_mass_+7pct",
+     {
+      "dm": 0.07,
+      "seed": 41
+     }
+    ],
+    [
+     "wide_seed42_knee_x0.975",
+     {
+      "k": 0.975,
+      "seed": 42
+     }
+    ],
+    [
+     "wide_seed43_knee_x1.025",
+     {
+      "k": 1.025,
+      "seed": 43
+     }
+    ],
+    [
+     "wide_seed44_mass_+4.5pct_mu_x0.55",
+     {
+      "dm": 0.045,
+      "mu": 0.55,
+      "seed": 44
+     }
+    ],
+    [
+     "wide_seed45_mass_+7pct_mu_x0.50",
+     {
+      "dm": 0.07,
+      "mu": 0.5,
+      "seed": 45
+     }
+    ]
+   ]
+  }
+ },
+ "what": "RSU ankle re-tune 2026-12-12: stance-width lever dw_mm (per side) and the WIDE1 practice set; practice sets only; MuJoCo ESTIMATES",
+ "wide1": [
+  [
+   "wide_seed40_mu_x0.50",
+   {
+    "mu": 0.5,
+    "seed": 40
+   }
+  ],
+  [
+   "wide_seed41_mass_+7pct",
+   {
+    "dm": 0.07,
+    "seed": 41
+   }
+  ],
+  [
+   "wide_seed42_knee_x0.975",
+   {
+    "k": 0.975,
+    "seed": 42
+   }
+  ],
+  [
+   "wide_seed43_knee_x1.025",
+   {
+    "k": 1.025,
+    "seed": 43
+   }
+  ],
+  [
+   "wide_seed44_mass_+4.5pct_mu_x0.55",
+   {
+    "dm": 0.045,
+    "mu": 0.55,
+    "seed": 44
+   }
+  ],
+  [
+   "wide_seed45_mass_+7pct_mu_x0.50",
+   {
+    "dm": 0.07,
+    "mu": 0.5,
+    "seed": 45
+   }
+  ]
+ ]
+}
