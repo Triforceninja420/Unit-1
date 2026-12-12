@@ -234,7 +234,7 @@ def binding(use):
     return max(use, key=lambda g: (use[g]["at_limit"], use[g]["torque_use"])) if use else None
 
 
-def run_walk(size, act="current", gait=None, p_over=None, pv=None, floor=None, kp_follow=False, entry=None, clear=True, ctrl="full", alpha=1.0):
+def run_walk(size, act="current", gait=None, p_over=None, pv=None, floor=None, kp_follow=False, entry=None, clear=True, ctrl="full", alpha=1.0, plan_fn=None):
     """One practice walk. -> dict(strict, fell, sp (m/s, 0 on a fail), sp_raw, v_plan, end_tilt_deg, clear_mm, use, binding)."""
     import numpy as np, mujoco
     import dcm_walk as DW, feas8, gait4 as G4
@@ -247,7 +247,10 @@ def run_walk(size, act="current", gait=None, p_over=None, pv=None, floor=None, k
     W = DW.Walker(r, e["p"], seed=pv.get("seed", 0)); W.settle()
     _, _, feet0, _ = r.stand_kinematics()
     hw = abs(float(feet0["L"][0][1]) - float(feet0["R"][0][1]))
-    steps, info = feas8.plan(float(r.com()[2]), hw, e["g"], SCALE[size])
+    if plan_fn is None:
+        steps, info = feas8.plan(float(r.com()[2]), hw, e["g"], SCALE[size])
+    else:                                   # an external footstep planner (speed_ctrl.py): same contract as feas8.plan
+        steps, info = plan_fn(float(r.com()[2]), hw, e["g"], SCALE[size])
     mg = float(m.body_subtreemass[1]) * 9.80665
     tilts, acc = [], dict(n=0, clear=1e9)
     gid = lambda n: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, n)
