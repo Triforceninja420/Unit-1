@@ -42,7 +42,7 @@ LABEL_2030 = "HYPOTHETICAL 2030-class actuators (sim ESTIMATE; set to the 1.4 m/
 # docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md section 6, 1.4 m/s column: (peak N m, speed rad/s, power W), paper ESTIMATES
 REQ_1P4 = {
     "S":    dict(hip_pitch=(9.0, 15.4, 35), hip_roll=(8.7, 3.7, 8), knee=(11.8, 23.2, 69)),
-    "HD-S": dict(hip_pitch=(10.1, 14.8, 37), hip_roll=(9.8, 3.5, 8), knee=(12.9, 22.0, 71)),
+    "HD-S": dict(hip_pitch=(10.2, 14.8, 38), hip_roll=(9.8, 3.5, 8), knee=(13.0, 22.0, 71)),
     "M":    dict(hip_pitch=(10.7, 14.3, 38), hip_roll=(10.4, 3.3, 8), knee=(13.4, 21.0, 71)),
     "HD-M": dict(hip_pitch=(12.4, 13.8, 43), hip_roll=(12.0, 3.1, 9), knee=(15.1, 20.1, 76)),
     "L":    dict(hip_pitch=(12.7, 13.4, 42), hip_roll=(12.3, 3.0, 9), knee=(15.1, 19.3, 73)),

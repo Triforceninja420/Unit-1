@@ -62,6 +62,8 @@ The pinch force at the thumb pad is the tendon tension × the drum radius ÷ the
 | L | 282 | 28 | 0.156 | 106 % | 1.5:1 | 75 % | 444 | 64 | 22.7 |
 | HD | 293 | 28 | 0.162 | 110 % | 1.5:1 | 77 % | 444 | 57 | 22.7 |
 
+**Where the hand actuators sit (Craig 5:35 PM PT, picks 1 and 2; chest tables in CHEST_AND_ARMS.md, numbers in HAND_DESIGN.md section 11 and Table 7).** Chest pack, except four power flexors in the pelvis bay at M and 2 / 3 / 2 STS3032 per upper arm at HD-M / L / HD; no forearm slots. The wrist payload and pinch figures above are unchanged by it.
+
 <!-- articulation.py END HANDS_WRISTS.md -->
 
 **Reading the wrist table.** With the full-body hand layer and the splay yokes and sensors, holding the hand level takes 40 % (S) to 108 % (HD) of the wrist-flex STS3032's rating. At L and HD there is nothing left for a payload at rated torque; at HD-M 24 g. Pick 6 in the overview: a 1.5:1 wrist-flex stage at HD-M, L and HD [recommended], or an STS3215 there (it does not fit the forearm section drawn today; `docs/mechanical/ARM_WRIST.md`).
