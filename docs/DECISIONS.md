@@ -3256,3 +3256,11 @@ No approved spec changed with this entry.
 Craig approved both open items of the 2026-12-12 repo audit (`docs/AUDIT_2026-12-12.md`). (1) `docs/sim/WALK_MODE_PASS2.md` to `WALK_MODE_PASS7.md` and `docs/sim/UPHILL_DIAGNOSIS.md` were moved to `retired/docs/sim/` (same file names; content unchanged except path references). Every doc, code comment, test docstring and result-note reference was updated to the new paths, and `docs/MOVED_FILES.md` now maps the old paths, which is how the older entries in this file still resolve. Walk pass 8 (`docs/sim/WALK_MODE_PASS8.md`) is the walk of record. (2) A superseded banner was added at the top of `docs/mechanical/GAIT_GAP_PROPOSAL.md`: the XH540-W150-T knee approval is superseded by the AK45-10 decision of 2026-12-09, 11:37 PM PT. No design value, threshold or logic changed.
 
 No approved spec changed with this entry.
+
+## 2026-12-12, about 1:16 AM PT — Auto-PR + auto-merge workflow (Craig, Dec 12, 2026 1:16 AM PT)
+
+Auto-PR + auto-merge: once a non-main, non-auto-opt branch's push CI passes, a PR is opened and merged (merge commit) automatically; head branch is deleted after main's CI passes on the merge. Supersedes 'Craig merges every PR' (Craig, Dec 12, 2026 1:16 AM PT).
+
+- `.github/workflows/auto-pr.yml` runs when the CI workflow completes with success on a push to a branch other than main, skipping branches named `auto-opt-*`. It skips a branch that no longer exists or has 0 commits ahead of main, opens a PR to main only if none is open (title: the branch's latest commit subject; body: an auto-generated note, the CI run link and the commit list), and merges with `gh pr merge --merge` only if the PR head equals the commit CI passed on. A failed merge leaves the PR open, adds a comment with the reason and fails the job.
+- `.github/workflows/auto-branch-cleanup.yml` runs when the CI workflow completes with success on a push to main. For each PR merged into main by that commit it deletes the head branch only if the branch is not main and its tip is contained in main (compare status behind or identical, ahead_by 0).
+- Needs the repo setting "Allow GitHub Actions to create and approve pull requests".
