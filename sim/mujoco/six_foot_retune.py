@@ -17,8 +17,11 @@ Controller re-tune tokens (VAR joined by '+'):
   cal      standstill IMU calibration: gyro zero-rate and IMU-tilt-vs-encoder-kinematic offsets estimated in a stand before
            the walk and subtracted (the 1.5 deg tilt bias and 0.01 rad/s gyro bias drove the slow post-stop tip)
   P:key=v  a walk parameter in small-L units (scaled by the same rules); the pick is RETUNE6
-  kpleg=F / kvleg=F / kpar=F  leg servo kp / kv (and ankle-roll kp) multipliers over the rho-scaled gains: the light
-           distribution (torso 35-38 % of mass vs 48 %, relatively heavier legs) needs stiffer legs; B-lite: RETUNE_BLITE
+  kpleg=F / kvleg=F / kpar=F  leg servo kp / kv (and ankle-roll kp) multipliers over the rho-scaled gains
+  kpg_<group>=F / kvr=R  per-joint-group kp x F, kv x F x R (default R 1.5), on top of kpleg: per-joint sizing to the
+           B-lite load (torso 35-38 % of mass vs 48 %, heavier legs). B-lite RETUNE_BLITE, net over rho scaling: kp x4 and
+           kv x6 on hip yaw / knee / ankles, hip roll kp x2.6 / kv x3.9, hip pitch kp x2 / kv x3; swing-leg inverse
+           dynamics feed-forward 0.5 (model-based, so it follows the real leg masses); trunk-roll posture 0.8
   wfloor=F lateral step-width floor (F x stance width) for the RSU ankle clip; bulge=B swing-foot lateral path (exploratory)
 Usage: python3 six_foot_retune.py build OUTDIR [K] | battery TAG K VAR OUTJSONL
 Env: PASS8_MODELS (small clrfull models), SIX_FOOT_MODELS / SMALL_L_MODELS (built or light-frame model roots),
@@ -335,6 +338,20 @@ def install(var, G):
                         self.kp = _np.where(ar, self.kp * f, self.kp); self.kv = _np.where(ar, self.kv * f, self.kv)
                 harness.Robot.__init__ = ni; harness.Robot._kpleg = True
             ST[t.split('=')[0]] = float(t.split('=')[1])
+    for t in T:
+        if t.startswith('kpg_'):
+            g_, f_ = t[4:].split('='); ST.setdefault('kpg', {})[g_] = float(f_)
+            import harness, numpy as _np
+            if not getattr(harness.Robot, '_kpg', False):
+                i2 = harness.Robot.__init__
+                def ni3(self, *a, **kw):
+                    i2(self, *a, **kw)
+                    kvr = ST.get('kvr', 1.5)
+                    for g2, f2 in ST['kpg'].items():
+                        msk = _np.array([g2 in a_['joint'] and any(x in a_['joint'] for x in ('hip', 'knee', 'ankle')) for a_ in self.acts])
+                        self.kp = _np.where(msk, self.kp * f2, self.kp); self.kv = _np.where(msk, self.kv * f2 * kvr, self.kv)
+                harness.Robot.__init__ = ni3; harness.Robot._kpg = True
+        if t.startswith('kvr='): ST['kvr'] = float(t[4:])
     if 'cal' in T:
         _install_cal(G, 0.4 * sq)
     if 'settle' in T:
@@ -458,7 +475,8 @@ def extra_metrics(G):
 # ---- the pick (six-foot L, proportional motors; practice ROBUST + TUNE) ----
 RETUNE6 = 'sim1+settle+cal+P:hip_d=0.2+P:knee_nom=32+P:lift=0.034'   # 628.5 kg similar model: 19/19
 
-RETUNE_BLITE = 'sim1+settle+cal+P:hip_d=0.2+P:knee_nom=30+P:lift=0.034+kpleg=5+kvleg=7.5'   # B-lite 97.15 kg light frame (SIX_FOOT_MODELS = capped light root): 13/19, NOT 19/19
+RETUNE_BLITE = ('sim1+settle+cal+P:hip_d=0.2+P:knee_nom=30+P:lift=0.034+P:swing_id=0.5+P:posture=3,0.8'
+                '+kpleg=4+kvleg=6+kvr=1+kpg_hip_pitch=0.5+kpg_hip_roll=0.65')   # B-lite 97.15 kg (capped light root): 19/19
 
 
 # ---- model build: dynamic-similarity scaling + proportional motors + RSU envelope ----
