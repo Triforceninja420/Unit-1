@@ -42,7 +42,7 @@ def deg2c(lib, i, d):
 
 
 def test_zero_table_refuses_until_calibrated_and_converts(lib, lib_ids):
-    i = lib_ids[(JN["JOINT_HIP_PITCH"], SD["SIDE_LEFT"])]
+    i = lib_ids[(JN["JOINT_ANKLE_PITCH"], SD["SIDE_LEFT"])]
     assert deg2c(lib, i, 0.0) is None                                              # uncalibrated: refuse
     assert lib.z_capture(i, 2100) == 1 and lib.z_captured(i) == 1
     assert deg2c(lib, i, 0.0) == 2100
@@ -54,13 +54,14 @@ def test_zero_table_refuses_until_calibrated_and_converts(lib, lib_ids):
     assert deg2c(lib, i, 180.0) is None                                            # 2100 + 2048 > 4095: the horn must be re-mounted
     assert lib.z_capture(i, 4096) == 0 and lib.z_capture(99, 100) == 0
     assert lib.z_capture(4, 2048) == 0 and lib.z_capture(10, 2048) == 0           # the CAN knees have no entry here
+    assert lib.z_capture(3, 2048) == 0 and lib.z_capture(9, 2048) == 0            # nor the AK45-10 hip pitch on CAN (2026-12-11 9:59 PM PT)
     assert lib.z_set_dir(i, 0) == 0 and lib.z_set_dir(i, 2) == 0 and lib.z_set_dir(i, -1) == 1 and lib.z_dir(i) == -1
     assert deg2c(lib, i, 45.0) == 2100 - 512
 
 
 def test_left_right_mirroring_of_the_default_directions(lib, lib_ids):
     mirrored = {"JOINT_HIP_YAW", "JOINT_HIP_ROLL", "JOINT_ANKLE_ROLL", "JOINT_SHOULDER_ROLL", "JOINT_SHOULDER_YAW", "JOINT_FOREARM_ROLL", "JOINT_WRIST_DEV"}
-    for j in ("JOINT_HIP_YAW", "JOINT_HIP_ROLL", "JOINT_HIP_PITCH", "JOINT_ANKLE_PITCH", "JOINT_ANKLE_ROLL", "JOINT_SHOULDER_ROLL",
+    for j in ("JOINT_HIP_YAW", "JOINT_HIP_ROLL", "JOINT_ANKLE_PITCH", "JOINT_ANKLE_ROLL", "JOINT_SHOULDER_ROLL",
               "JOINT_SHOULDER_PITCH", "JOINT_SHOULDER_YAW", "JOINT_ELBOW", "JOINT_FOREARM_ROLL", "JOINT_WRIST_FLEX", "JOINT_WRIST_DEV"):
         l, r = lib_ids[(JN[j], SD["SIDE_LEFT"])], lib_ids[(JN[j], SD["SIDE_RIGHT"])]
         assert lib.z_default_dir(l) == 1
@@ -73,19 +74,19 @@ def test_left_right_mirroring_of_the_default_directions(lib, lib_ids):
 
 
 def test_leg_counts_all_or_none_and_ids(lib):
-    assert [lib.z_leg_id(0, s) for s in range(5)] == [1, 2, 3, 5, 6]                # no knee (ID 4) in the list
-    assert [lib.z_leg_id(1, s) for s in range(5)] == [7, 8, 9, 11, 12]
-    assert lib.z_leg_id(2, 0) == 0 and lib.z_leg_id(0, 5) == 0
-    deg = (C.c_float * 5)(10.0, 5.0, -20.0, 15.0, -3.0)
-    out = (C.c_int * 5)(-1, -1, -1, -1, -1)
-    assert lib.z_leg_counts(0, deg, out) == 0 and list(out) == [-1] * 5            # nothing calibrated
-    for i in (1, 2, 3, 5):
+    assert [lib.z_leg_id(0, s) for s in range(4)] == [1, 2, 5, 6]                   # no hip pitch (3) or knee (4): both AK45-10 on CAN
+    assert [lib.z_leg_id(1, s) for s in range(4)] == [7, 8, 11, 12]
+    assert lib.z_leg_id(2, 0) == 0 and lib.z_leg_id(0, 4) == 0
+    deg = (C.c_float * 4)(10.0, 5.0, 15.0, -3.0)
+    out = (C.c_int * 4)(-1, -1, -1, -1)
+    assert lib.z_leg_counts(0, deg, out) == 0 and list(out) == [-1] * 4            # nothing calibrated
+    for i in (1, 2, 5):
         lib.z_capture(i, 2048)
-    assert lib.z_leg_counts(0, deg, out) == 0 and list(out) == [-1] * 5            # ankle roll (6) missing: no half-commanded leg
+    assert lib.z_leg_counts(0, deg, out) == 0 and list(out) == [-1] * 4            # ankle roll (6) missing: no half-commanded leg
     lib.z_capture(6, 2048)
     assert lib.z_leg_counts(0, deg, out) == 1
     k = 4096 / 360
-    assert list(out) == [round(2048 + d * k) for d in (10.0, 5.0, -20.0, 15.0, -3.0)]
+    assert list(out) == [round(2048 + d * k) for d in (10.0, 5.0, 15.0, -3.0)]
 
 
 def test_zero_table_blob_round_trip_and_corruption(lib):

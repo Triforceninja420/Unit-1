@@ -21,8 +21,8 @@ int z_captured(int id) { return g_zero.isCaptured((uint8_t)id); }
 int z_deg_to_counts(int id, float deg, int *counts) { uint16_t c = 0; bool ok = g_zero.degToCounts((uint8_t)id, deg, c); *counts = c; return ok; }
 int z_counts_to_deg(int id, int counts, float *deg) { return g_zero.countsToDeg((uint8_t)id, (uint16_t)counts, *deg); }
 int z_leg_counts(int side, const float *deg, int *out) {
-    uint16_t o[5]; if (!g_zero.legCounts((ServoMap::Side)side, deg, o)) return 0;
-    for (int i = 0; i < 5; i++) out[i] = o[i];
+    uint16_t o[JointZero::LEG_SLOTS]; if (!g_zero.legCounts((ServoMap::Side)side, deg, o)) return 0;
+    for (int i = 0; i < JointZero::LEG_SLOTS; i++) out[i] = o[i];
     return 1;
 }
 int z_leg_id(int side, int slot) { return JointZero::Table::legServoId((ServoMap::Side)side, slot); }
