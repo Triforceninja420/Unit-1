@@ -2,6 +2,8 @@
 
 *Jade, Dec 11 2026, about 5:50 PM PT (JAD-99). Brief: Craig's go on the 1° uphill fix (5:03 PM PT), then Craig's 5:38 PM PT priority: deliver a root-cause diagnosis of E92 (0 of 72 uphill 1° in docs/sim/STABILIZER_ENVELOPE.md) before more fix attempts. **Branch only (uphill-diagnosis-2026-12-11), not on main.** **Every number is a MuJoCo sim ESTIMATE, not a measurement.** No approved spec changed. Code: sim/mujoco/uphill.py (practice sets and the opt-in uphill option). Runner: Jade's pass-8 walk runner (not in the repo, same gap as E96).*
 
+**Update 2026-12-11 (JAD-99, after Craig approved fix 1 at 5:50 PM PT):** the 50-of-72 (and the 5 -> 50 fix numbers) in sections 1, 3 and 4 used a slope estimate taken with 0.3 s of extra pre-walk stand on the walk robot. That start-state change alone cost 12 level passes (110 -> 98) and flipped HD-M. With the estimate taken on a clone of the robot (final runner), the shared pick gives 40 of 72 on the tuning floors and 43 of 72 on the never-searched check floors, and the per-size lean gives 54 of 72 on both, with level 110 -> 110 of 114. The diagnosis itself (failure mode, causes a-d, shank-mass A/B) is unchanged. See docs/sim/UPHILL_FIX.md sections 1 and 5.
+
 ## 1. Answer
 
 - **Failure mode and timing.** With the serial ankle, the robot falls **backward during the walk**, not after the stop: median 3–11 of 14 landings, about 1.9–3.7 s after the start (the walk starts at 0.6 s). The DCM runs **26–33 mm behind** its reference on average at HD-S, M, HD-M, L and HD. S is the exception: it finishes the walk and then falls **forward** in the stand (7 of 12). E92's "backward collapse after the stop" fits none of the sizes as well as this does.
