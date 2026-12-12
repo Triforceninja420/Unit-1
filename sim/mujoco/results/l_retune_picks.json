@@ -50,7 +50,7 @@
     "knee": 0.28938589278788535
    },
    "land_ph": 1.0,
-   "lean_per_mps": 2.9,
+   "lean_per_mps": 2.519,
    "lift": 0.04,
    "pelvis_drop_deg": 1.22519611939725,
    "pelvis_yaw_deg": 4.1979019610704515,
@@ -60,6 +60,7 @@
    ],
    "press": 0.00148467819858077,
    "push_deg": 0.0,
+   "rec_gain": 0.936,
    "rec_lim": [
     0.06,
     0.03344122692292007
@@ -71,7 +72,7 @@
    ],
    "stab": true,
    "stab_ank_lim": [
-    10.0,
+    9.807,
     6.0
    ],
    "stab_att_tau": 0.636787966472921,
@@ -81,10 +82,10 @@
     5.852497528069628
    ],
    "stab_i_lim": 0.04,
-   "stab_imu": 0.6038478017584448,
+   "stab_imu": 0.612,
    "stab_k_ank": [
-    6.464211852574993,
-    -0.14836453818265274
+    6.955,
+    0.0
    ],
    "stab_k_hip": [
     0.0,
@@ -94,6 +95,7 @@
    "stab_ramp": 0.5513125431621271,
    "step_fb": "meas",
    "step_gain": 0.801348942490957,
+   "stop_n": 3,
    "strike_deg": 7.200457564011657,
    "strike_ph": 0.7883126324092619,
    "swing_id": 0,
@@ -113,6 +115,147 @@
  },
  "approval": "Craig approved 5:45 PM PT Dec 11 2026: trunk lean 2.9 deg/(m/s) as the L fix; the full re-tune refines it within 1.5-4.5",
  "held_out": "not run (eval_sets9 one-shot only on Craig's say-so)",
+ "lean_only_2_9": {
+  "L": {
+   "g": {
+    "L": 0.0944,
+    "b_off": 0.0221,
+    "l0_frac": 0.656,
+    "n_ramp": 2,
+    "n_steps": 14,
+    "t_ds": 0.015,
+    "t_max": 0.42,
+    "t_min": 0.1921,
+    "v_cap": null
+   },
+   "kneeT": 0.95,
+   "p": {
+    "adm_lim": 0.012529555790113736,
+    "adm_tau": 0.021367447374909792,
+    "ankle_budget": 0.5487433656967697,
+    "arm_amp_deg": 11.559717429906812,
+    "clear_deg": 9.127721765457718,
+    "e_max": 0.012052626571740534,
+    "elbow_deg": 25.586165044063897,
+    "fb": "adm",
+    "flat_t": 0.042982812534013176,
+    "freeze": 0.4942774169330711,
+    "heel_deg": 13.40083498445307,
+    "heel_dx": 0.025273036162008277,
+    "heel_pre": 0.020519316112366192,
+    "heel_ret": 0.36385564084293576,
+    "heel_t": 0.11186611268625,
+    "hip_d": 0.13376121213336362,
+    "k_adm": [
+     -0.0289271882482471,
+     -0.02
+    ],
+    "k_ank_roll": -2.1962457907003294,
+    "k_xi": 2.898774975993152,
+    "knee_min": 3,
+    "knee_nom": 34,
+    "kp_mult": {
+     "ankle_pitch": 1.0,
+     "hip_pitch": 0.8690763705887524,
+     "knee": 1.0
+    },
+    "kv": {
+     "ankle_pitch": 0.9791637242307959,
+     "ankle_roll": 0.6649138322714533,
+     "hip_pitch": 0.5476692415291339,
+     "hip_roll": 0.5154672818881493,
+     "knee": 0.28938589278788535
+    },
+    "land_ph": 1.0,
+    "lean_per_mps": 2.9,
+    "lift": 0.04,
+    "pelvis_drop_deg": 1.22519611939725,
+    "pelvis_yaw_deg": 4.1979019610704515,
+    "posture": [
+     3.0,
+     1.290636462446662
+    ],
+    "press": 0.00148467819858077,
+    "push_deg": 0.0,
+    "rec_lim": [
+     0.06,
+     0.03344122692292007
+    ],
+    "rec_step": true,
+    "roll": [
+     0.00921546443119763,
+     0.0229166090094737
+    ],
+    "stab": true,
+    "stab_ank_lim": [
+     10.0,
+     6.0
+    ],
+    "stab_att_tau": 0.636787966472921,
+    "stab_gait": 0.0,
+    "stab_hip_lim": [
+     4.0,
+     5.852497528069628
+    ],
+    "stab_i_lim": 0.04,
+    "stab_imu": 0.6038478017584448,
+    "stab_k_ank": [
+     6.464211852574993,
+     -0.14836453818265274
+    ],
+    "stab_k_hip": [
+     0.0,
+     0.0
+    ],
+    "stab_ki": 2.0,
+    "stab_ramp": 0.5513125431621271,
+    "step_fb": "meas",
+    "step_gain": 0.801348942490957,
+    "strike_deg": 7.200457564011657,
+    "strike_ph": 0.7883126324092619,
+    "swing_id": 0,
+    "swing_knee_deg": 42.771334708631926,
+    "swing_shape": 0.2304,
+    "swing_world": 0.2710365002755809,
+    "tac": {
+     "ef": 0.7901952688490121,
+     "kg": 2.963476403724825,
+     "vf": 5.0,
+     "vs": 0.5618196001449355
+    },
+    "torso_yaw_deg": 8.0,
+    "tstart": 0.6,
+    "z_ramp": 0.4
+   }
+  },
+  "c": {
+   "flat": [
+    17,
+    19
+   ],
+   "ftune": [
+    52,
+    99
+   ],
+   "push01": [
+    32,
+    36
+   ],
+   "push02": [
+    15,
+    36
+   ],
+   "slope1": [
+    4,
+    19
+   ],
+   "slope2": [
+    1,
+    19
+   ]
+  },
+  "note": "Craig-approved fix (5:45 PM PT Dec 11): pass-8 A pick + lean 2.9; full 228-run practice set"
+ },
  "practice_screen": {
   "base": {
    "flat": 17,
@@ -140,6 +283,58 @@
   },
   "note": "docs/sim/L_STANDING_ANALYSIS.md section 5; practice conditions only, N = 209 per candidate, single change, no re-tuning"
  },
- "source": "walk_mode_pass8_results.json picks.walk.L.A with p.lean_per_mps 0.0 -> 2.9; nothing else changed",
- "what": "L walk/stand setting of record on branch l-retune-2026-12-11: the frozen pass-8 A pick (flat tuning) with trunk lean 2.9 deg per m/s (sim ESTIMATES)"
+ "retune": {
+  "chosen": {
+   "c": {
+    "flat": [
+     18,
+     19
+    ],
+    "ftune": [
+     48,
+     99
+    ],
+    "push01": [
+     36,
+     36
+    ],
+    "push02": [
+     14,
+     36
+    ],
+    "slope1": [
+     5,
+     19
+    ],
+    "slope2": [
+     2,
+     19
+    ]
+   },
+   "score": 3.162,
+   "stage": "cem5",
+   "x": {
+    "k_ank_x": 6.955,
+    "k_ank_y": 0.0,
+    "k_hip_x": 0.0,
+    "lean_per_mps": 2.519,
+    "lim_x": 9.807,
+    "lim_y": 6.0,
+    "rec_gain": 0.936,
+    "stab_imu": 0.612,
+    "stop_n": 3,
+    "v_cap": null
+   }
+  },
+  "search": "sim/mujoco/l_retune.py; results sim/mujoco/results/l_retune_search.json",
+  "status": "practice targets NOT all met (meets=False in all 21 full evaluations); only flat >= 18/19 reached. One-shot eval_sets9 check waits for the heel-length study (Craig standing decision).",
+  "targets": {
+   "flat": 18,
+   "ftune": 70,
+   "push02": 20,
+   "slope1": 10
+  }
+ },
+ "source": "walk_mode_pass8_results.json picks.walk.L.A with the over-rides in retune.chosen.x (lean, stop_n, rec_gain, stabilizer ankle gains / limits, IMU weight, hip gain)",
+ "what": "L walk/stand setting on branch l-retune-2026-12-11: the re-tune best (search round 5), refining the approved trunk lean (sim ESTIMATES, practice sets only; not validated on any held-out set)"
 }

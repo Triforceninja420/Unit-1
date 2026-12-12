@@ -143,3 +143,47 @@ For lean 2.9 by level (of 9, base in brackets): μ 0.45 8 (0), μ 0.35 6 (0), do
   - scripts: ldiag.py, batch.py, cand.py, geo.py
   - run results: diag_base.json, cand_L*.json
 - Fresh one-shot sets: `sim/mujoco/eval_sets9.py` + `test/sim/test_eval_sets9.py`.
+
+
+## 9. L re-tune result (branch `l-retune-2026-12-11`, practice sets only, sim ESTIMATES)
+
+Craig approved the re-tune at 5:44 PM PT. At 5:45 PM PT he approved trunk lean 2.9°/m/s as L's fix, with the re-tune refining it.
+
+- **Search:** `sim/mujoco/l_retune.py`, 2 processes, finished 8:51 PM PT Dec 11.
+  - Free settings: lean 1.5–4.5°/(m/s), speed cap (none or 0.34–0.40 m/s), 2 or 3 stop steps, recovery gain, stabilizer ankle gains and limits, IMU weight and hip gain.
+  - Stages: a 5-point lean sweep, then 8 search rounds of 10 quick screens (46 runs each) plus the best 2 on the full practice set.
+  - Total: 101 evaluations (21 full, 80 quick), 8,468 sim runs.
+  - Full practice set, 228 runs: flat ROBUST+TUNE 19, FLOOR_TUNE x ROBUST 99, slopes ±2° 19, slopes ±1° (seed 909) 19, and pushes 0.1/0.2 m/s x 4 directions x ROBUST 72.
+- **Not run:** HOLD, FRESH, FLOOR_EVAL*, eval_sets9 (FLOOR_EVAL9 / STAND_EVAL9), FLOOR_EVAL10 and the stair held-out set.
+- **What `meets` means:** each full evaluation in `sim/mujoco/results/l_retune_search.json` carries a `meets` flag. It is `True` only when all four practice targets hold at once: flat 18/19 or better, 0.2 m/s pushes 20/36 or better, FLOOR_TUNE 70/99 or better, and ±1° slopes 10/19 or better (`l_retune.meets`). It is `False` in all 21 full evaluations, including both round-7 ones, so no setting reached every target.
+
+| Practice set | Target | Before (pass-8 A, lean 0) | Lean 2.9 only (approved) | **Re-tune best (round 5, chosen)** | Best single value seen in the search |
+|---|---|---|---|---|---|
+| Flat 3 s stand /19 | ≥ 18 | 17 | 17 | **18 (met)** | 18 |
+| Pushes 0.2 m/s /36 | ≥ 20 | 14 | 15 | **14 (missed by 6)** | 16 |
+| FLOOR_TUNE /99 | ≥ 70 | 25 | 52 | **48 (missed by 22)** | 57 |
+| Slopes ±1° /19 | ≥ 10 | 2 | 4 | **5 (missed by 5)** | 6 |
+| Slopes ±2° /19 | - | 1 | 1 | 2 | 4 |
+| Pushes 0.1 m/s /36 | - | 34 | 32 | **36** | 36 |
+| Total /228 | - | 93 | 121 | 123 | - |
+
+The "before" column comes from section 5 for the 209 shared runs, plus the section 2 diagnosis for the ±1° slopes. Its 0.1 m/s push count is from the section 5 screen.
+
+The "best single value" column is the best seen on each row in any full evaluation, not one setting.
+
+**Chosen setting (round 5, score 3.162 vs 3.073 for lean 2.9 only)**, written to `sim/mujoco/results/l_retune_picks.json`:
+- lean 2.519°/(m/s), no speed cap, 3 stop steps, recovery gain 0.936
+- stabilizer k_ank (6.955, 0.0) rad/m, ankle limits (9.81°, 6.0°), IMU weight 0.612, hip gain 0
+- everything else is the pass-8 A pick
+
+It is within run-to-run noise of lean 2.9 alone on floors and hard pushes (48 vs 52, 14 vs 15). Its gains are flat 17 → 18 and 0.1 m/s pushes 32 → 36.
+
+**Reading:**
+- Control alone has plateaued: the refined L still misses three of four targets.
+- The remaining failures are the hard backward and sideways pushes and the uphill or tilted backward tip. Both are heel-side failures, with about 20 mm of CoM margin to the heel (sections 3–5).
+- Per Craig's standing decision, no one-shot check (eval_sets9) is run. The next step waits for the heel-length study.
+
+**Pick for Craig:**
+1. L's setting on this branch:
+   - (a) **[recommended]** The round-5 refinement: lean 2.52, 3 stop steps. It is the only setting to reach the flat target (18/19), and it passes all 36 light pushes.
+   - (b) Plain lean 2.9, the approved fix. It is slightly better on floors (52 vs 48) and hard pushes (15 vs 14), but flat is 17/19.
