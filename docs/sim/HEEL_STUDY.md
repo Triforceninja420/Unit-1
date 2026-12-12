@@ -1,6 +1,6 @@
 # HEEL_STUDY.md — does a longer heel help? Practice-floor study of a +10 / +17 / +21 mm rear sole extension (serial-ankle model)
 
-*Jade, Dec 11 2026, about 6:10 PM PT. Brief: Craig's approval of pick 3a at 5:37 PM PT (`docs/sim/STABILIZER_ENVELOPE.md` section 13, OPEN_FLAGS E95): run a heel-length study on PRACTICE floors only, before any drawing change. Code: `sim/mujoco/heel_study.py`. Results: `sim/mujoco/results/heel_study.json`. **Every number is a MuJoCo sim ESTIMATE.** No approved spec, part, drawing or controller default is changed; this is on branch `envelope-picks-2026-12-11`, not main.*
+*Jade, Dec 11 2026, about 6:10 PM PT. Brief: Craig's approval of pick 3a at 5:37 PM PT (`docs/sim/STABILIZER_ENVELOPE.md` section 13, OPEN_FLAGS E95): run a heel-length study on PRACTICE floors only, before any drawing change. Code: `sim/mujoco/heel_study.py`. Results: `sim/mujoco/results/heel_study.json`. **Every number is a MuJoCo sim ESTIMATE.** No approved spec, part, drawing or controller default is changed; this was on branch `envelope-picks-2026-12-11` (deleted 2026-12-11; content on main).*
 
 ## 1. Verdict
 

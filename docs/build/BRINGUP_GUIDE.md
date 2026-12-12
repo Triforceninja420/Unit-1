@@ -73,8 +73,8 @@ tools named in them and a test sketch built on the driver headers: `firmware/inc
 ## 4. Servo buses: IDs, framing, scan (still no motion)
 
 Connect **one servo at a time** to a bus when you set its ID, so no two servos ever share an ID (`docs/electrical/pinout.md`: IDs are unique
-across all 73). The map: IDs 1–3 and 7–9 are the hip yaw, roll and pitch (Dynamixel XM430, XM540, MX-64AT), 4 and 10 the knees
-(**CAN, AK45-10, not Dynamixel**; the pinout table row still lists the earlier XH540), 5–6 and 11–12 the STS3250 ankles, 13–22 the
+across all 73). The map: IDs 1–2 and 7–8 are the hip yaw and roll (Dynamixel XM430, XM540), 3 and 9 the hip pitch and 4 and 10 the knees
+(**CAN, AK45-10, not Dynamixel**; the hip pitch moved to the AK45-10 at all six sizes by Jade's delegated pick, Craig delegated 2026-12-11 9:59 PM PT, DECISIONS 9:59 PM PT pick A), 5–6 and 11–12 the STS3250 ankles, 13–22 the
 toes, 23–52 the hands, 53 head yaw, 54–56 and 61–63 the shoulders (MX-64AT pitch and roll, XM430 yaw), 57 and 64 the elbows
 (STS3215), 58–60 and 65–67 forearm roll and wrist, 68–69 eyes, 70 jaw, 71 neck tilt, 72–73 thumb opposition.
 
@@ -129,9 +129,9 @@ host-tested (`test/firmware/test_joint_zero.py`).
 
 1. **Mount the horns at their marked zero** (the zero pose: leg straight down, thigh vertical, shank in line, sole level and
    parallel to the pelvis, feet pointing forward). Do this with torque off.
-2. **Capture the zero counts** of the five non-knee leg joints per leg (hip yaw, hip roll, hip pitch, ankle pitch, ankle roll) by
-   reading the present position at the zero pose (`Table::captureZero`). Hold the pose with a jig, not by hand. The knee has no
-   entry in this table (it is on CAN; its zero comes from B32). `Table::legCounts` converts all five joints of a leg or none.
+2. **Capture the zero counts** of the four serial-line leg joints per leg (hip yaw, hip roll, ankle pitch, ankle roll) by
+   reading the present position at the zero pose (`Table::captureZero`). Hold the pose with a jig, not by hand. The knee and the hip pitch have no
+   entry in this table (they are on CAN; the knee zero comes from B32, and the hip pitch CAN driver is OPEN_FLAGS E114). `Table::legCounts` converts all four joints of a leg or none.
 3. **Direction and mirroring.** A command is an angle in the left-side convention of `docs/mechanical/JOINT_STOPS.md` section 3.4. Pitch joints
    have the same sign on both sides; roll and yaw joints (and ankle roll) are mirror images: the same shared command is the
    negative counts direction on the right (`docs/mechanical/JOINT_STOPS.md`: "the right side mirrors roll, yaw and deviation"). That is the

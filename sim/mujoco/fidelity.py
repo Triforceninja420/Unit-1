@@ -1,5 +1,5 @@
 """Sim fidelity upgrades 1-8 for the Unit-1 MuJoCo sim (Jade, 2026-12-11; Craig's voice call ~5:20 PM PT; branch
-sim-fidelity-2026-12-11, not merged). docs/sim/SIM_FIDELITY_UPGRADES.md has the values, sources and what is an ESTIMATE.
+sim-fidelity-2026-12-11; branch deleted 2026-12-11, content on main). docs/sim/SIM_FIDELITY_UPGRADES.md has the values, sources and what is an ESTIMATE.
 
 Everything here is OPT-IN: build_model.py, harness.py and the pass-8 walks of record are unchanged. A model gets the
 upgrades through convert() (MJCF side: 1 friction, 2 kneel pad + soft contact, 4 joint frictionloss, 7 pad stiffness) and a
