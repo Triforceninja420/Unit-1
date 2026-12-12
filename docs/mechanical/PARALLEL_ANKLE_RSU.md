@@ -63,8 +63,8 @@ Method (ESTIMATE): the repo's dynamic-similarity method from `sim/walk_speed_req
 
 | Size | Skin-on mass today (kg) | Leg length (mm) | Froude number at 1.4 m/s | Human-equivalent speed (m/s) | Pitch: 1.4 m/s walk (N m) | Pitch: stairs (N m) | Pitch: sim balance peak x 1.2 (N m) | **Pitch requirement (N m)** | **Roll requirement (N m)** | Peak joint speed x 1.25 (rad/s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S | 17.89 | 238.0 | 0.84 | 2.76 | 13.1 | 9.8 | 5.16 | **13.1** | **3.54** | 15.7 |
-| HD-S | 19.34 | 256.0 | 0.78 | 2.66 | 14.8 | 11.4 | 5.93 | **14.8** | **4.32** | 14.8 |
+| S | 17.88 | 238.0 | 0.84 | 2.76 | 13.1 | 9.8 | 5.16 | **13.1** | **3.54** | 15.7 |
+| HD-S | 19.40 | 256.0 | 0.78 | 2.66 | 14.8 | 11.4 | 5.93 | **14.8** | **4.32** | 14.8 |
 | M | 19.97 | 273.5 | 0.73 | 2.57 | 15.8 | 12.6 | 6.23 | **15.8** | **4.60** | 14.1 |
 | HD-M | 22.34 | 291.5 | 0.69 | 2.49 | 18.4 | 15.0 | 6.79 | **18.4** | **5.55** | 13.4 |
 | L | 22.32 | 309.5 | 0.65 | 2.42 | 19.0 | 15.9 | 7.18 | **19.0** | **5.67** | 12.8 |
@@ -134,12 +134,12 @@ At every size the 1.4 m/s walk sets pitch, not the stairs. The robot mass in the
 
 | Size | Option | Per ankle (g) | Actuator centre height above the ground (mm) | Moves with the foot (g) | Robot change vs serial (kg) | Robot skin-on (kg) | Under the 40.82 kg cap by (kg) | Leg inertia about the hip, change (%) |
 |---|---|---|---|---|---|---|---|---|
-| S | serial STS3250 (drawn + 2.5:1 stage) | 468 | 64 (pitch axis) | 258 | 0 | 17.89 | 22.93 | 0 |
-| S | RSU, 2 x J6248P | 1614 | 79 | 90 | +2.29 | 20.18 | 20.64 | +81 |
+| S | serial STS3250 (drawn + 2.5:1 stage) | 468 | 64 (pitch axis) | 258 | 0 | 17.88 | 22.94 | 0 |
+| S | RSU, 2 x J6248P | 1614 | 79 | 90 | +2.29 | 20.17 | 20.65 | +81 |
 | S | RSU, 2 x J10010 | 3370 | 101 | 96 | +5.81 | 23.69 | 17.13 | +151 |
-| HD-S | serial STS3250 (drawn + 2.5:1 stage) | 516 | 68 (pitch axis) | 285 | 0 | 19.34 | 21.48 | 0 |
-| HD-S | RSU, 2 x J6248P | 1632 | 80 | 103 | +2.23 | 21.57 | 19.25 | +69 |
-| HD-S | RSU, 2 x J10010 | 3389 | 102 | 109 | +5.74 | 25.08 | 15.74 | +134 |
+| HD-S | serial STS3250 (drawn + 2.5:1 stage) | 516 | 68 (pitch axis) | 285 | 0 | 19.40 | 21.42 | 0 |
+| HD-S | RSU, 2 x J6248P | 1632 | 80 | 103 | +2.23 | 21.63 | 19.19 | +69 |
+| HD-S | RSU, 2 x J10010 | 3389 | 102 | 109 | +5.74 | 25.14 | 15.68 | +134 |
 | M | serial STS3250 (drawn + 2.5:1 stage) | 487 | 67 (pitch axis) | 271 | 0 | 19.97 | 20.85 | 0 |
 | M | RSU, 2 x J6248P | 1626 | 82 | 101 | +2.28 | 22.25 | 18.57 | +77 |
 | M | RSU, 2 x J10010 | 3382 | 104 | 107 | +5.79 | 25.76 | 15.06 | +152 |
@@ -203,9 +203,9 @@ Reflected rotor inertia dominates: 0.153 kg·m² at the J6248P output (665 g·cm
 | Size | Option | Push-off estimate per robot, 22.2 V / 20.0 V (A) | Datasheet bound, 4 motors, 22.2 V / 20.0 V (A) |
 |---|---|---|---|
 | S | J6248P | 12.4 / 13.8 | 69 / 77 |
-| S | J10010 | 13.9 / 15.4 | 321 / 321 |
-| HD-S | J6248P | 12.7 / 14.1 | 69 / 77 |
-| HD-S | J10010 | 14.0 / 15.5 | 321 / 321 |
+| S | J10010 | 13.8 / 15.4 | 321 / 321 |
+| HD-S | J6248P | 12.8 / 14.2 | 69 / 77 |
+| HD-S | J10010 | 14.1 / 15.6 | 321 / 321 |
 | M | J6248P | 12.5 / 13.9 | 69 / 77 |
 | M | J10010 | 13.6 / 15.1 | 321 / 321 |
 | HD-M | J6248P | 13.5 / 15.0 | 69 / 77 |
@@ -323,8 +323,8 @@ Before any custom motor is specified for S and HD-S, does the drawn serial STS32
 
 | Size | Pitch: STS3250 + 2.5:1 vs need (N m) | Pitch speed vs need (rad/s) | Roll: STS3250 direct vs need (N m) | Pitch power product, have / need (N m rad/s) | Verdict |
 |---|---|---|---|---|---|
-| S | 11.6 vs 13.1 | 3.14 vs 15.7 | 4.90 vs 3.54 | 36.6 / 206.8 | **fails pitch torque and speed**; roll passes |
-| HD-S | 11.6 vs 14.8 | 3.14 vs 14.8 | 4.90 vs 4.32 | 36.6 / 219.5 | **fails pitch torque and speed**; roll passes |
+| S | 11.6 vs 13.1 | 3.14 vs 15.7 | 4.90 vs 3.54 | 36.6 / 206.7 | **fails pitch torque and speed**; roll passes |
+| HD-S | 11.6 vs 14.8 | 3.14 vs 14.8 | 4.90 vs 4.32 | 36.6 / 220.1 | **fails pitch torque and speed**; roll passes |
 
 - **The serial ankle fails at S and HD-S on pitch torque and pitch speed. Roll passes.** The parallel ankle is therefore needed at S and HD-S.
 - **More reduction cannot fix both together.** A gear stage trades speed for torque at a constant product. The STS3250 pitch product is 11.6 N·m × 3.14 rad/s = 36.6 N·m·rad/s, against 206.7 (S) and 219.5 (HD-S) needed: 5.6–6.0× short. Even direct drive (4.90 N·m at 7.85 rad/s) misses the speed by half.
@@ -335,7 +335,7 @@ Every model in the 2025 selection manual [m3] that is no larger than the J8009 w
 
 | DAMIAO model (2025 selection manual) | OD x height (mm) | Envelope volume (cm3) | Rated / peak (N m) | No-load at 24 V (rpm) | Mass (g) | S: clears? | HD-S: clears? | S: speed / torque use (rad/s, % of peak) | HD-S: speed / torque use |
 |---|---|---|---|---|---|---|---|---|---|
-| DM-J4310-2EC V1.1 | 57 x 46 | 117 | 3.0 / 7.0 | 200.0 | 300 | **no**: pitch torque (9.8 vs 14.8 N m); pitch + roll together (193 % of peak, limit 90 %) | **no**: pitch torque (10.6 vs 16.5 N m); pitch + roll together (203 % of peak, limit 90 %) | 16.2 / 193 | 15.4 / 203 |
+| DM-J4310-2EC V1.1 | 57 x 46 | 117 | 3.0 / 7.0 | 200.0 | 300 | **no**: pitch torque (9.8 vs 14.8 N m); pitch + roll together (193 % of peak, limit 90 %) | **no**: pitch torque (10.6 vs 16.5 N m); pitch + roll together (204 % of peak, limit 90 %) | 16.2 / 193 | 15.4 / 204 |
 | DM-J4340-2EC | 57 x 53.3 | 136 | 9.0 / 27.0 | 52.5 | 362 | **no**: pitch torque (9.6 vs 14.8 N m); pitch + roll together (197 % of peak, limit 90 %) | **no**: pitch torque (10.6 vs 16.5 N m); pitch + roll together (205 % of peak, limit 90 %) | 15.8 / 197 | 14.9 / 205 |
 | DM-J4340P-2EC | 57 x 56.5 | 144 | 9.0 / 27.0 | 52.5 | 375 | **no**: pitch torque (9.6 vs 14.8 N m); pitch + roll together (197 % of peak, limit 90 %) | **no**: pitch torque (10.6 vs 16.5 N m); pitch + roll together (205 % of peak, limit 90 %) | 15.8 / 197 | 14.9 / 205 |
 | DM-J6006-2EC | 76 x 36.5 | 166 | 4.0 / 11.0 | 226.0 | 335 | **no**: pitch + roll together (111 % of peak, limit 90 %) | **no**: pitch + roll together (117 % of peak, limit 90 %) | 16.1 / 111 | 15.4 / 117 |
@@ -362,7 +362,7 @@ Craig, 3:55 PM PT: S and HD-S use the smaller DAMIAO in the RSU parallel layout.
 
 | Size | Motor (Craig 3:55 PM PT; S, HD-S J6248P by pick B, 4:21 PM PT) | Layout | Bay height needed, OD + 2 x 3 mm cradle (mm) | Shank band available today (mm) | Band conflict (mm) | Front stack: motor centres x, z from U (mm) | Front surface ahead of U / beyond the toes (mm) | Upper bay above the knee axis (mm) | Width over the 4 mm cranks / vs the knee block (mm) | Pitch torque, worst pose vs need (N m) | Roll torque, worst pose vs need (N m) | Pitch speed, worst pose vs need (rad/s) | Motor use, pitch + roll together (% of peak) | Poses reached | Crank ratio rc/a, rc upper / lower (mm) | Mass at the foot, RSU / serial (g) | Placeholder |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S | DAMIAO DM-J6248P-2EC | RSU front stack (both motors ahead of the shin, one above the other) | 82 | 38.0 | **+44.0** (resolved by moving the bays ahead of the shin) | (146, 126) / (78, 76) | 187.0 / **135.4** | 60.5 | 78.5 / +0.0 | 40.8 vs 14.8 | 27.1 vs 3.5 | 16.0 vs 15.7 | 48 | 121 / 121 | 2.90, 108.6 / 58.0 | 90 / 258 | STS3250 on adapter |
+| S | DAMIAO DM-J6248P-2EC | RSU front stack (both motors ahead of the shin, one above the other) | 82 | 38.0 | **+44.0** (resolved by moving the bays ahead of the shin) | (146, 126) / (78, 76) | 187.0 / **135.4** | 60.5 | 78.5 / +5.3 | 40.8 vs 14.8 | 27.1 vs 3.5 | 16.0 vs 15.7 | 48 | 121 / 121 | 2.90, 108.6 / 58.0 | 90 / 258 | STS3250 on adapter |
 | HD-S | DAMIAO DM-J6248P-2EC | RSU front stack (both motors ahead of the shin, one above the other) | 82 | 43.1 | **+38.9** (resolved by moving the bays ahead of the shin) | (148, 134) / (82, 82) | 189.0 / **135.3** | 59.4 | 78.5 / -5.9 | 44.8 vs 16.5 | 29.0 vs 4.3 | 14.9 vs 14.8 | 51 | 121 / 121 | 2.70, 108.0 / 59.8 | 103 / 285 | STS3250 on adapter |
 | M | DAMIAO DM-J6248P-2EC | RSU front stack (both motors ahead of the shin, one above the other) | 82 | 51.4 | **+30.6** (resolved by moving the bays ahead of the shin) | (132, 144) / (92, 70) | 173.0 / **113.3** | 60.9 | 78.5 / -2.1 | 51.5 vs 17.6 | 29.4 vs 4.6 | 14.2 vs 14.1 | 48 | 121 / 121 | 2.55, 94.8 / 66.1 | 101 / 271 | STS3250 on adapter |
 | HD-M | DAMIAO DM-J6248P-2EC | RSU front stack (both motors ahead of the shin, one above the other) | 82 | 56.2 | **+25.8** (resolved by moving the bays ahead of the shin) | (130, 152) / (98, 74) | 171.0 / **109.1** | 59.8 | 78.5 / -7.6 | 57.0 vs 20.2 | 31.1 vs 5.5 | 13.4 vs 13.4 | 51 | 121 / 121 | 2.40, 91.8 / 69.2 | 116 / 303 | STS3250 on adapter |
@@ -379,7 +379,7 @@ Craig, 3:55 PM PT: S and HD-S use the smaller DAMIAO in the RSU parallel layout.
   - Front stack: the shallowest clear pair puts the front surface 235.0 / 237.0 mm ahead of U, and its far motor cannot be geared to the near-1:1 crank this fast motor needs. A lug lever of 92.0 / 93.0 mm would be needed, against 49.6 / 53.7 mm on the foot.
   - The generated CAD data now labels the J6248P at all six sizes.
 - **Width (pick C, option 1, Craig 4:21 PM PT: 4 mm cranks instead of 6 mm).** The width over the cranks is 78.5 mm at every size (motor 62.5 + 2 × 3 cradle + 2 × 1 gap + 2 × 4 crank). Against the knee block width:
-  - S 73.20 before, **78.50 after** (Craig approved 5:42 PM PT: widen the S knee block by 5.3 mm on the lateral side): **0.0 mm, fits**
+  - S 73.20: **+5.3 mm, still over**
   - HD-S 84.35: −5.9 mm
   - M 80.65: −2.1 mm
   - HD-M 86.15: −7.6 mm
@@ -423,6 +423,6 @@ The frame is built once, around the DAMIAO bays. The drawn serial ankle (`cad/an
 
   [1].
 
-  **Resolved: Craig approved option 1 on the voice call on Dec 11, 2026 at 4:21 PM PT: 4 mm cranks instead of 6 mm, which fixes the width at M and L. Option 2 was rejected.** Applied: 4 mm cranks in `bom/rsu_shank_frame.py` and the generated data; M and L now fit the width. S was 5.3 mm over its knee block; **resolved: Craig approved 5:42 PM PT widening the S knee block by 5.3 mm (73.20 to 78.50 mm)**, so S now fits (0.0 mm). For the fabricator to check the 4 mm crank plate for stress at the J6248P torques; no stress check was done here.
+  **Resolved: Craig approved option 1 on the voice call on Dec 11, 2026 at 4:21 PM PT: 4 mm cranks instead of 6 mm, which fixes the width at M and L. Option 2 was rejected.** Applied: 4 mm cranks in `bom/rsu_shank_frame.py` and the generated data; M and L now fit the width. **S is still 5.3 mm over its knee block (73.20 mm).** For the fabricator to check the 4 mm crank plate for stress at the J6248P torques; no stress check was done here.
 
 Reproduce: `python3 bom/rsu_shank_frame.py` (summary), `--md` (the tables of sections 14–16), `--scad` (regenerates `cad/rsu_shank_frame_data.scad`). It runs in about 40 s.
