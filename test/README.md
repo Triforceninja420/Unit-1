@@ -61,6 +61,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/mechanical/test_fab.py` | Phase 5: FAB_GUIDE present with the dock, dock SCAD table matches the variants, variant sim sane. |
 | `test/mechanical/test_hands.py` | Hand design study: generated block current, catalog numbers, swinging finger mass under 100 g, grip and leash claims, comb caps under ISO/TS 15066. |
 | `test/mechanical/test_head_arm.py` | Head design (item 38) and arm / wrist fit (item 40): generated blocks, fit checks, CAD table and bookkeeping. |
+| `test/mechanical/test_hip_yaw_clearance.py` | Hip-yaw clearance (docs/mechanical/HIP_YAW_CLEARANCE.md): the full swept circle is not reachable, the reachable-range gap passes at every size, the flexed-hip toe-in limits are pinned, and the generated doc block is current. |
 | `test/mechanical/test_joint_stops.py` | Joint stops (docs/mechanical/JOINT_STOPS.md): generated files are current and the stop rule holds |
 | `test/mechanical/test_knee.py` | XH540-W150-T knee change (Craig-approved 2026-12-09 10:17 PM PT) and the 27.2 kg limit (10:22 PM PT): the power bounds re-derive from the stall currents, the BOM ... |
 | `test/mechanical/test_knee_cheek_cap.py` | Knee CAD additions for the toe spring (docs/mechanical/TOE_TENDON_REDESIGN.md section 12, docs/mechanical/AK45_KNEE_BLOCK.md section 10): a flush stud-cap pocket on ... |
