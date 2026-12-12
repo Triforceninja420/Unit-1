@@ -237,3 +237,5 @@ Old path to new path. docs/DECISIONS.md is append-only, so its older entries sti
 | `docs/sim/WALK_MODE_PASS6.md` | `retired/docs/sim/WALK_MODE_PASS6.md` |
 | `docs/sim/WALK_MODE_PASS7.md` | `retired/docs/sim/WALK_MODE_PASS7.md` |
 | `docs/sim/UPHILL_DIAGNOSIS.md` | `retired/docs/sim/UPHILL_DIAGNOSIS.md` |
+| `docs/build/ASSEMBLY_OUTLINE.md` | `retired/docs/build/ASSEMBLY_OUTLINE.md` |
+| `docs/sim/CUSTOM_MODEL.md` | `retired/docs/sim/CUSTOM_MODEL.md` |
