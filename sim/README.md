@@ -73,6 +73,7 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/` 
 | `sim/mujoco/walk_margins.py` | Margins of the DCM walking controller (docs/sim/WALKING_CONTROLLER.md, tightening pass): per run, the peak delivered torque as a fraction of the limit, the ZMP ... |
 | `sim/mujoco/walk_mode_eval.py` | Walk mode: one straight walk with the walk-mode controller settings, measured like a gait lab (Craig, 5:32-5:38 AM PT) |
 | `sim/mujoco/walk_mode_model.py` | Walk-mode model (Craig, 5:38 AM PT): the generated stock model plus every approved articulation item that is parked for hardware (docs/DECISIONS.md 2026-12-10 4:05 AM ... |
+| `sim/mujoco/walk_speed_2030.py` | Walk speed toward 1.2-1.4 m/s (docs/sim/WALK_SPEED_1P2_1P4.md, Craig's go 5:03 PM PT Dec 11): actuator override layer on a built walk-mode robot (current = model of record; HYPOTHETICAL 2030 set = hips and knee at the per-size 1.4 m/s requirement floored at the AK45-10 class, RSU ankle limits as a stand-in; controller view full / rate / plant; continuation blend), practice-only guard (refuses HOLD, FRESH, FLOOR_EVAL), pass-8 strict runner with steady-window speed and joint use against limits, speed ladder, continuation and speed-climb searches; needs MuJoCo for runs only; test `test/sim/test_walk_speed_2030.py` |
 | `sim/mujoco/walk_study.py` | Step 5 walking study: the fastest walk each size completes, measured (not planned), with the step 2 balance controller in the loop, realistic sensing, stock STS3250 ... |
 
 ## sim/audit/ — whole-body movement audit
