@@ -483,3 +483,8 @@ The full silicone body is the primary walking configuration (Craig 3:29 PM PT). 
 - **Pass:** minimum clearance ≥ 20 mm in every run `[doc]` (the pass-3 search rule; sim minimum 39.5–50.2 mm on the baseline-skin turns, ESTIMATE).
 - **If it fails:** no run is counted; the turn settings are re-searched with the measured envelope.
 - **Record:** append the result to section 3 of this file as B46; docs/sim/WALK_MODE_PASS3.md section 2.
+
+### Uphill slope estimate: startup level-floor IMU calibration (hard requirement; Craig 6:42 PM PT Dec 11; JAD-99, branch uphill-diagnosis-2026-12-11; OPEN_FLAGS E108)
+
+- **Requirement:** before any slope-aware walking (docs/sim/UPHILL_FIX.md), the IMU attitude is calibrated on a level floor at startup so that the residual bias is within +-0.25 deg per axis (ESTIMATE; the sensor model's static bias is 1.5 deg, larger than the 1 deg slope).
+- **Status:** requirement recorded; procedure not written. **For the fabricator:** the physical calibration procedure and the bench ramp test (toe stub on a real incline, E110). No measurement yet.

@@ -86,8 +86,9 @@ All rows use the shared pick (lean 0.5), N = 12 per size:
 - The IMU calibration assumption (section 3).
 - The runner is committed (sim/mujoco/uphill_run.py) but still needs Jade's pass-8 runner files, which are not in the repo (E96).
 
-## 8. Picks for Craig
+## 8. Picks for Craig — decided
 
-1. **Per-size lean or one shared lean.** The shared lean (0.5) is 43 of 72 on the check floors, and the per-size lean is 54 of 72 with a knife-edge at HD-M. [Per-size lean for now; revisit after the RSU retune]
-2. **Hold fix 1 behind the option.** The plan is off by default (UP_DEFAULT) and nothing in main changes. [Keep it as an opt-in controller option, and do not make it the default until the RSU retune and an L fix are in]
-3. **IMU bring-up calibration** as a requirement on the fabricator's bring-up list, so the slope estimate has ±0.25° or better. [Yes]
+Craig picked all three recommendations at 6:42 PM PT Dec 11 (recorded in docs/DECISIONS.md):
+1. **Per-size lean for now:** `UP_PICK_BY_SIZE` is the gain set used when the slope plan is enabled (lean 0.75 at S and HD-M, 0.5 elsewhere). Revisit after the parallel-ankle re-tune.
+2. **The slope plan stays opt-in and off by default** until the parallel-ankle re-tune and an L fix are in. The controller defaults are unchanged (`UP_DEFAULT` is all zeros, and the runner applies the plan only when a config passes `opts`).
+3. **Startup level-floor IMU calibration is a hard requirement** (spec / bring-up requirement, residual +-0.25 deg, estimate): docs/BENCH_PROCEDURES.md section 4, OPEN_FLAGS E108. The physical calibration procedure and the bench ramp test stay under "For the fabricator".

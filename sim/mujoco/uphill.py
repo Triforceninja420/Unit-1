@@ -33,11 +33,14 @@ RES_BIAS_DEG = 0.25      # deg, residual IMU bias after a level-floor calibratio
 UP_EST_S = 0.3           # s, standing hold after the settle used for the estimate (second half averaged)
 UP_STEP_MIN = 0.6
 UP_DEFAULT = dict(up_lean=0.0, up_trunk=0.0, up_step=0.0, up_stab_gait=None, up_ramp=0.4, up_dead_deg=0.35)
-# The pick (JAD-99, chosen on PRACTICE_UP1 only, one setting for all six sizes; docs/sim/UPHILL_FIX.md section 4).
+# The shared pick (JAD-99, chosen on PRACTICE_UP1 only, one setting for all six sizes; docs/sim/UPHILL_FIX.md section 4).
+# Superseded as the gain set by UP_PICK_BY_SIZE (Craig 6:42 PM PT: per-size lean for now).
 # pitch_hat over-reads a 1.0 deg floor as about 2.1-3.1 deg (the heel pads compress, so the body leans back further than
 # the floor), so the gains act on that estimate, not on the true slope; the dead band keeps it off on level floors.
 UP_PICK = dict(up_lean=0.5, up_step=0.2, up_trunk=2.0, up_dead_deg=0.8)
-# Per-size lean (JAD-99 5:50 PM PT pass; chosen on PRACTICE_UP1 only, N = 12 per size; confirmed once on PRACTICE_UP1_CHECK).
+# Per-size lean = the gain set used when the plan is enabled (Craig 6:42 PM PT, pick 1). The plan itself stays
+# opt-in and OFF by default (pick 2): nothing applies it unless a caller passes opts / calls slope_aware_plan.
+# (JAD-99 5:50 PM PT pass; chosen on PRACTICE_UP1 only, N = 12 per size; confirmed once on PRACTICE_UP1_CHECK).
 # Only the CoM-lean gain differs: it is knife-edge at S and HD-M (0.75 holds 11 / 12 and 12 / 12 on the tuning floors, 0.5 holds
 # 8 / 12 and 1 / 12), while 0.5 is best at HD-S, M and HD. L fails every setting tried and keeps the shared pick.
 UP_PICK_BY_SIZE = {s: dict(UP_PICK, up_lean=lean) for s, lean in
