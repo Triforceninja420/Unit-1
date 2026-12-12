@@ -2550,3 +2550,14 @@ Craig approved two picks at 4:06 PM PT. Paper study only: every number is an EST
 For the fabricator: the per-joint required peak torque, no-load speed and power are report tables 2–4 and 8 (needed per-motor torque x speed for the ankle, 270–305 N·m·rad/s); no supplier, price or lead time is stated.
 
 Flags: OPEN_FLAGS E86, E87, E88; B23(g) closed. No approved spec changed with this entry.
+
+## 2026-12-11, 4:31 PM PT — FLOOR_EVAL10: fresh frozen one-shot floor set, committed before the in-gait stabilizer search
+
+**Craig, Dec 11, 2026, 4:26 PM PT:** approved the in-gait stabilizer work, starting with a fresh frozen floor set (his standing rule: never tune on held-out runs; FLOOR_EVAL was spent by the pass-8 one-shot validation val8b).
+
+- **Set:** FLOOR_EVAL10, 32 episodes per size, drawn by `sim/mujoco/eval_sets10.py` from seed 20261215 and saved to `sim/mujoco/results/floor_eval10.json` (6,321 bytes, **sha256 2167a28fa986d0f0badc72422f4073286882eda2024052e119e1ff44c63c509a**), commit 20554f8 (4:31 PM PT), pinned by `test/sim/test_eval_sets10.py`.
+- **Contents:** level-floor friction mu 0.32–0.58 (4), uphill 0.3–1.4° (4), downhill (4), left-side-up tilt (3), right-side-up tilt (3, a direction no earlier set used), diagonal pitch + tilt (6), and diagonal + low friction (8). Every angle is ≥ 0.05° and every mu ≥ 0.01 away from the FLOOR_TUNE / FLOOR_EVAL levels; walk seeds 300–399 are disjoint from every earlier set (0–10, 100–199, 200–299).
+- **Use:** committed before any tuning and **never run by any controller**. It is reserved for one one-shot validation, when Craig asks. FLOOR_EVAL9 (4:11 PM PT, standing-stability pass) stays reserved for that pass.
+- **Jade's call for Craig's review:** the name FLOOR_EVAL10 (FLOOR_EVAL9 was already taken), 32 episodes, the 0.3–1.4° range (below the 2° levels where every size already fails), and pairing each floor with its own walk perturbation. Pass-8 variant B trained on ±2° random slopes, so these angles are in-distribution for B (unseen episodes); the variant-A walks of record never trained on slopes.
+
+No approved spec, servo, pick or joint stop changed with this entry.
