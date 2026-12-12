@@ -88,3 +88,25 @@ def test_chest_pack_budget_with_the_power_flexors():
         assert c["after"] > 1.0, n                      # the chest volume budget is broken at every size (HN8)
         assert c["before"] <= 1.0, n                    # it held before pick 3a
         assert AR.totals_built(n)["new"][1] < AR.CAP_KG  # the mass cap is not broken
+
+
+def test_packing_picks_resolve_the_chest_budget():
+    """Craig 5:35 PM PT picks 1 and 2 (HN8): levers 1.5 x and 15 % (UNMEASURED), staggered layout by size, HD-S torso 87.5 mm (pod flush, Craig 6:08 PM PT; +11.6 mm at 5:35 PM PT); every compartment at or under 100 %."""
+    assert (AR.PACK_HAND_LEVER, AR.STRUCT_LEVER, AR.HDS_TORSO_EXTRA_MM, AR.PACK_ARM) == (1.5, 0.15, 12.25, 2.0)
+    assert AR.STAGGER == {"S": dict(upper=0, pelvis=0), "HD-S": dict(upper=0, pelvis=0), "M": dict(upper=0, pelvis=4),
+                          "HD-M": dict(upper=2, pelvis=0), "L": dict(upper=3, pelvis=0), "HD": dict(upper=2, pelvis=0)}   # no forearm slots
+    assert abs(AR.torso_dims("HD-S")[0] - 87.5) < 1e-9
+    want = {"S": 99.5, "HD-S": 99.3, "M": 93.8, "HD-M": 98.0, "L": 90.2, "HD": 91.6}
+    for n in AR.SIZES:
+        s = AR.stagger_layout(n)
+        assert abs(100 * s["chest"] - want[n]) < 0.06, n
+        assert s["chest"] <= 1.0 and s["over_cm3"] == 0.0, n                    # the chest holds at every size (HD-S with 0.4 cm3 to spare: no margin)
+        assert s["ua_ok"] and s["ua_fill"] <= 1.0 and s["fa_fill"] <= 1.0, n    # the arm compartments hold
+        assert s["pel_fill"] <= 1.0, n
+        assert AR.chest_with_flexors(n)["after"] > 1.0, n                       # on the old screen basis the chest is still over (the levers are what clear it)
+        assert s["d_I_frac"] < 0.015 or s["k_up"] == 0, n                       # upper-arm servos add at most 1.3 % shoulder inertia, none at the elbow
+    assert abs(AR.stagger_layout("M")["pel_fill"] - 0.91) < 0.01 and AR.stagger_layout("M")["pel_free"] > 250.0
+    assert [AR.upper_arm_slots(n)["free"] for n in AR.SIZES] == [0, 0, 0, 2, 3, 2]
+    assert AR.build("HD-S")["hand_parts"] == "no swap"                          # the pick 1 build ranking is left as approved (run at the pre-pick-2 torso depth)
+    h = AR.hds_torso()
+    assert abs(h["tot_g"] - 44.2) < 0.1 and h["rule"] == 87.5 and abs(h["new"] - 87.5) < 1e-9
