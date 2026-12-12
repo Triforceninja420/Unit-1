@@ -241,7 +241,7 @@ See `docs/OPEN_FLAGS.md`, section "Stabilizer envelope open items".
 
 1. **Pick 1a: hands-assisted chair rise and deep squat-to-stand are the default at every size** (arms take 25–40 % through straight-arm struts), with hands-free as a 2030 goal. Hands-free needs the 2030 hip pitch at every size (×1.02–1.91 today).
 2. **Pick 2a: hands-free rises and yoga-style single-leg holds are 2030-motor goals; only short (≤ 2–3 s) leaned-trunk holds at S are a near-term skill.**
-3. **Pick 3a: run the heel-length study on PRACTICE floors only** (sole extended by +17 and +21 mm, and +0 as the control, with +10 if cheap), before any drawing change. Held-out sets (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10) are not run. The study, its script and its result are docs/sim/HEEL_STUDY.md (not yet written) (added after this entry; see its README row), on branch `envelope-picks-2026-12-11`.
+3. **Pick 3a: run the heel-length study on PRACTICE floors only** (sole extended by +17 and +21 mm, and +0 as the control, with +10 if cheap), before any drawing change. Held-out sets (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10) are not run. The study, its script and its result are `docs/sim/HEEL_STUDY.md` (added after this entry; see its README row), on branch `envelope-picks-2026-12-11`.
 4. **E92 (uphill 1°) stays an open gap** and is not touched here; the uphill fix is a separate running job.
 
 No approved spec changed: these are targets and a study, not a part or drawing change. Heel drawing and part work, if the study supports it, are for the fabricator (section 10).
