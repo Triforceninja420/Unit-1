@@ -78,6 +78,8 @@ Stand = 19 tuning runs with the 3 s stand. Held-out = HOLD (6 old) + FRESH (8 ne
 
 Pass-7 speeds (1.5 s window) for reference: S 0.393, HD-S 0.401, M 0.339, HD-M 0.257, L 0.235, HD 0.193 m/s.
 
+*2026-12-11 highlight:* L turns around from zero with the variant-A stabilizer: 3 s stand 0 → 17 of 19, held-out 0 → 11 of 14, FLOOR_EVAL 1 → 11 of 81 (rows above). L's floor score is still the lowest of all six sizes.
+
 ### 3.2 Floor test per level (strict passes of 9; FLOOR_EVAL, 3 s stand)
 
 JAD-88 column = the same levels from `sim/mujoco/results/floor_generalization8.json` (pass 7, 1.5 s window), for reference.

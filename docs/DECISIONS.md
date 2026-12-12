@@ -2465,3 +2465,15 @@ Open items: OPEN_FLAGS B23. No approved spec changed with this entry.
    - "with margin" means ≤ 90 % of peak
 
 Flags: OPEN_FLAGS E82 (per-size conflict table), E83 (J8006 24 V supply on 6S), E84. No other approved spec changed with this entry: the sizes, the mass cap, the AK45-10 knees, the knee range, 6S and the 3-DOF spec are unchanged.
+
+## 2026-12-11, 4:06 PM PT — Foundational fall-recovery / get-up skills added to the walk pass 8 spec (Craig; spec logged by Jade)
+
+Craig's brief of 4:06 PM PT adds a foundational fall-recovery / get-up skill set to the pass-8 spec, written in `docs/sim/FALL_RECOVERY.md` and linked from `docs/sim/WALK_MODE_PASS8.md` section 8. Spec and docs only: nothing was trained or tuned.
+
+1. **Three reusable primitives:** fall cushioning (detection from the stabilizer's IMU-fused attitude and measured DCM; forward, backward and side contact postures; arm and leg compliance at impact), roll-over from supine to prone, and self-rise (knees → squat → stand). Chain: cushion → (roll-over if supine) → knees → squat → stand → hand-off to the 3 s stand check and the stabilizer.
+2. **Ordering (Craig 4:06 PM PT):** these primitives are **prerequisites for any future sparring or dynamic-movement work** and are trained as foundational skills **before** any dynamic movement.
+3. **Data hygiene:** practice falls, poses and seeds for training; held-out fall poses and seeds kept clean for one-shot validation, as in `sim/mujoco/eval_sets8.py`.
+4. **Torque shortfall (hand-calculation ESTIMATE):** quasi-static squat-to-stand knee torque is over the AK45-10 peak (7.0 N·m) at every size except S at 90° knee flexion, and at all sizes at 120°; HD-M, L and HD need 1.4–1.9 × peak. Open in OPEN_FLAGS B24, with picks for Craig in the doc section 8.
+
+Open items: OPEN_FLAGS B24. No approved spec changed with this entry.
+

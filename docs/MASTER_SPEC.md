@@ -108,3 +108,8 @@ It reports new releases, price drops, spec improvements and shipping-date change
 | E79 | Ankle actuator unresolved: "stock STS3250" in the rules file vs AK45-10 at every leg joint elsewhere (axis mapping and candidate masses added by the RSU study, 1:05 PM PT; E82–E85) | design pass; actuator pick for the fabricator |
 | E80 | Roadmap targets vs estimates: HD-S about 2034 without pod-out, later than the 2032 small-size target | tracked; daily parts sweep |
 | E81 | Walk-result claims compared with the pass-7 data (see `docs/OPEN_FLAGS.md`) | walk sim job, next pass |
+
+## 8. Roadmap note: fall recovery before dynamic movement (Craig, 2026-12-11 4:06 PM PT)
+
+The foundational fall-recovery / get-up skills (fall cushioning, roll-over supine to prone, self-rise) are specified in `docs/sim/FALL_RECOVERY.md` (walk pass 8; spec only, nothing trained). They are **prerequisites for any future sparring or dynamic-movement work** and are trained as foundational skills before any dynamic movement. Open torque shortfalls: `docs/OPEN_FLAGS.md` B24.
+
