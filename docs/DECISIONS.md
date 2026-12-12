@@ -2744,3 +2744,13 @@ No approved spec, servo, pick or joint stop changed with this entry.
 **Updated:** OPEN_FLAGS E86 (revised 2030 knee requirement: peak 12.7–16.8 N·m, continuous rating 7.8–11.0 N·m, 19.3–23.2 rad/s under load at 3.2–4.2 N·m, 69–78 W); new flags E100–E104. **Not edited (owned elsewhere):** MASTER_SPEC, HAND_DESIGN, PARALLEL_ANKLE_RSU and the running jobs' docs; the follow-up edits they need are listed in the report section 8.
 
 **Picks for Craig (report section 6, none decided yet):** 1 speed under load as the sizing rule [yes]; 2 rotor torque added straight onto the peak [yes, for screening]; 3 ankle speed gap recorded as a 2030 ankle requirement [yes]; 4 knife grip as a short-duty squeeze [yes]; 5 a tendon stretch limit of 5 mm or less at continuous tension [yes]. Jade's calls for Craig's review: 25 % torque at peak speed, 35 °C ambient, x1.5 sleeve thermal resistance, 0.92 RSU linkage efficiency, the 12 V reading of the ROBOTIS graphs, the arm-pose wrap angles. No part, approved spec, controller or sim parameter changed.
+
+## 2026-12-11, 5:42 PM PT — S knee block widened by 5.3 mm (73.20 to 78.50 mm) so the 78.5 mm crank width fits (Craig approved 5:42 PM PT; applied by Jade on branch `s-knee-block-2026-12-11`)
+
+**Craig approved 5:42 PM PT: widen S knee block +5.3 mm.** The S knee block width (cheek A outer face to cheek B outer face) goes from 73.20 to 78.50 mm, all on the lateral side (drum 1 and cheek B move 5.3 mm lateral), so the 78.5 mm width over the 4 mm cranks of the J6248P front stack fits at S with 0.0 mm to spare. HD-S, M, HD-M, L and HD are unchanged (84.35 / 80.65 / 86.15 / 81.85 / 87.05 mm). Applied on branch `s-knee-block-2026-12-11` off main cec9048; not merged to main until Craig's explicit go.
+
+**Changed:** `cad/ak45_knee_lib.scad` (ak_wide_s = 5.3 at S), `sim/joint_stops.py` (same offset), `sim/ak45_knee.py` (re-rendered S tube 0.758 -> 0.930 cm3, yoke 35.335 -> 36.985 cm3), and the generated blocks and records that follow from them (AK45_KNEE_BLOCK, JOINT_STOPS and joint_stops_S.json, SIM_MASS, MASS_GAPS, SYSTEMS_SPEC mass block, mass_com.json and the downstream generated docs). PARALLEL_ANKLE_RSU section 16 and 18, OPEN_FLAGS E82 and the MASTER_SPEC per-size ankle line now show the S width resolved.
+
+**Mass (CAD render, ESTIMATE):** +3.36 g per S knee (yoke +2.06 g printed, tube +1.38 g steel), +6.71 g per S robot. S skin-on final() 12.23-14.23 -> 12.24-14.24 kg.
+
+**Jade's calls for Craig's review:** the widening is on the lateral side only, so the medial reach, the knee-to-knee gap and the foot-to-foot gap are unchanged; the pinned test values that quote the S mass or shank CoM were updated to the new numbers.

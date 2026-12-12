@@ -119,9 +119,10 @@ def test_model_totals_equal_the_sim_total_and_place_the_blocks():
 
 
 def test_shank_com_matches_the_knee_job():
-    # the shank carries the 0.319 kg assembly at L/2 plus yoke and drum 1: CoM 51.6 ... 64.2 mm below the knee
+    # the shank carries the 0.319 kg assembly at L/2 plus yoke and drum 1: CoM 51.4 ... 64.2 mm below the knee
+    # (S 51.6 before the S knee block was widened 73.20 -> 78.50 mm, Craig 2026-12-11 5:42 PM PT)
     import ak45_knee as K
-    want = {"S": 51.6, "HD-S": 53.5, "M": 58.0, "HD-M": 59.2, "L": 64.2, "HD": 61.7}
+    want = {"S": 51.4, "HD-S": 53.5, "M": 58.0, "HD-M": 59.2, "L": 64.2, "HD": 61.7}
     for n, w in want.items():
         assert abs(K.shank_com(n)["new"] - w) < 0.06, n
 
