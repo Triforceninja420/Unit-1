@@ -104,3 +104,73 @@ def test_approved_speed_targets_pinned():
     assert "superseded 2026-12-11 12:22 PM PT" in row and "docs/MASTER_SPEC.md" in row
     dec = open(os.path.join(ROOT, "docs", "DECISIONS.md")).read()
     assert "The literal human 1.2–1.4 m/s at Unit-1's size is rejected" in dec
+
+
+# ---- actuator sizing at a literal 1.2 / 1.4 m/s (Craig 2026-12-11 4:06 PM PT; sim/actuator_sizing_literal.py,
+# docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md). Paper ESTIMATES; the old (E43) column is the repo's own normal gait.
+import actuator_sizing_literal as AS  # noqa: E402
+
+_AS = {}
+
+
+def _as_build():
+    if not _AS:
+        _AS["o"] = AS.build()
+    return _AS["o"]
+
+
+def test_literal_sizing_report_is_current():
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "sim", "actuator_sizing_literal.py"), "--check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_literal_sizing_changes_no_part_and_keeps_the_old_column():
+    assert W.JOINTS == {"hip_pitch": "MX-64AT", "hip_roll": "XM540-W270-T", "knee": "AK45-10", "ankle_pitch": "STS3250-G2.5"}
+    for n, e in _as_build()["sizes"].items():
+        q = W.need(n, "normal", W.mass0(n, "full"), "full")
+        for j in ("hip_pitch", "hip_roll", "knee"):
+            assert abs(e["old"][j]["T"] - q[j]["T"]) < 1e-9 and abs(e["old"][j]["w"] - W.SWING_HEADROOM * q[j]["w"]) < 1e-9, (n, j)
+        assert abs(e["old_v"] - W.targets(n)["normal_scaled_hi"]) < 1e-9, n
+
+
+def test_literal_requirements_exceed_the_old_walk_and_grow_with_speed():
+    for n, e in _as_build()["sizes"].items():
+        assert 0.4 < e["fr"][1.2] < e["fr"][1.4] < 0.9, n                    # past the human walk-to-run transition near Fr 0.5
+        assert 1.75 < e["vh"][1.2] < e["vh"][1.4] < 3.5, n                   # inside the fast-walk to run bridge
+        for j in ("hip_pitch", "hip_roll", "knee", "ankle_pitch"):
+            for k in ("T", "w", "P"):
+                assert e["old"][j][k] < e["new"][1.2][j][k], (n, j, k)
+                # the bridge's peak joint speed is nearly flat (hip pitch: longer range but a shorter stride): allow 2 % either way
+                assert e["new"][1.4][j][k] > e["new"][1.2][j][k] * (0.98 if k == "w" else 1.0), (n, j, k)
+
+
+def test_literal_ankle_matches_the_parallel_ankle_study():
+    for n, e in _as_build()["sizes"].items():
+        r = AS.RSU["requirement"](n, W.mass0(n, "full"), 1.4)
+        assert abs(e["new"][1.4]["ankle_pitch"]["T"] - r["pitch"]) < 1e-6, n
+        assert abs(e["new"][1.4]["ankle_pitch"]["w"] - r["w_need"]) < 1e-6, n
+        assert abs(e["new"][1.4]["ankle_roll"]["T"] - r["roll"]) < 1e-6, n
+
+
+KNEE_1P4 = {"S": 2.70, "HD-S": 2.80, "M": 2.78, "HD-M": 2.99, "L": 2.87, "HD": 3.07}   # AK45-10 knee shortfall at 1.4 m/s
+
+
+def test_literal_shortfalls_pinned():
+    for n, e in _as_build()["sizes"].items():
+        assert abs(e["fac"][1.4]["knee"][0]["short"] - KNEE_1P4[n]) < 0.006, n
+        assert e["fac"][1.4]["ankle_pitch"][0]["short"] > 10.0, n            # serial STS3250 pitch (power / speed)
+        assert e["fac"][1.4]["ankle_pitch"][1]["short"] <= 1.0 + 0.011, n    # the two-J6248P RSU: sized to the 1.4 m/s speed corner
+        assert e["fac"][1.4]["hip_pitch"][0]["short"] > 3.0, n               # MX-64AT of the BOM
+        lo = e["sens"]["knee"][0][1]["short"]
+        assert lo > 1.2, n                                                   # the AK45-10 knee misses even with the fast-walk moments
+        for j in e["fac"][1.4]:
+            for k in range(len(e["fac"][1.4][j])):
+                assert e["fac"][1.4][j][k]["short"] >= e["fac"][1.2][j][k]["short"] - 1e-9, (n, j, k)
+
+
+def test_literal_mass_iteration_stays_under_the_cap():
+    for n, e in _as_build()["sizes"].items():
+        for v in AS.SPEEDS:
+            it = e["it"][v]
+            assert it["converged"] and it["m"] < MB.CAP_KG and it["m"] > e["m"], (n, v)
+        assert e["it"][1.2]["m"] < e["it"][1.4]["m"], n

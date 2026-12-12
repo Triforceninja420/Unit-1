@@ -8,7 +8,7 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 2. **Required vs the old walk, 1.4 m/s over E43, per joint (all sizes):** peak torque ×1.40–1.61 at the hip pitch, ×1.40–1.61 at the hip roll, ×2.15–2.75 at the knee, ×1.19–1.34 at the ankle pitch; peak joint speed ×1.21–1.22, ×1.31–1.43, ×1.31–1.38 and ×1.29–1.39; power ×1.70–1.97, ×1.84–2.30, ×2.83–3.80 and ×2.66–3.51 (table 2).
 3. **The AK45-10 knee misses the target at every size:** shortfall ×2.70 (S) to ×3.07 (HD) at 1.4 m/s and ×1.91–2.11 at 1.2 m/s, set by power (19–23 rad/s needed against its 14.5 rad/s no-load speed at 22.2 V). It already missed the E43 walk by ×1.01–1.15.
 4. **The hips:** the BOM parts (MX-64AT hip pitch, XM540-W270-T hip roll) fall short by ×3.83–5.05 (hip pitch, power) and ×1.09–1.28 (hip roll). The AK45-10 in the hip (what the walk sim assumes at every leg joint) falls short by ×1.36–1.95 (pitch) and ×1.24–1.88 (roll). The BOM hip pitch cannot do it at any size; this is an open design question (pick 2).
-5. **The ankle:** the serial STS3250 pitch misses by ×12.5–14.4 (power: 3.14 rad/s against 12.8–15.7 rad/s) and its roll by ×1.13–1.26 at HD-M, L and HD (passes at S, HD-S, M). The two-DM-J6248P RSU target meets the pitch at ×0.99–1.00 at every size and the roll at ×0.10–0.14. The pitch sits at ×1.00 because its crank is sized to exactly meet the 1.4 m/s speed corner (`bom/parallel_ankle_rsu.py` `size_crank`): it has no spare speed. At 1.2 m/s it is ×0.91–0.92.
+5. **The ankle:** the serial STS3250 pitch misses by ×12.5–14.4 (power: 3.14 rad/s against 12.8–15.7 rad/s) and its roll by ×1.13–1.26 at HD-M, L and HD (passes at S, HD-S, M). The two-DM-J6248P RSU target meets the pitch at ×0.99–1.00 at every size and the roll at ×0.10–0.14. For reference (table 8): the DM-J8006-2EC V1.1, Craig's conditional S / HD-S pick of 3:55 PM PT that his 4:21 PM PT call replaced with the J6248P front stack (commit 3476856), would carry ×0.72 and ×0.74 of the per-motor torque × speed the ankle needs; the J6248P ×0.48–0.54. The pitch sits at ×1.00 because its crank is sized to exactly meet the 1.4 m/s speed corner (`bom/parallel_ankle_rsu.py` `size_crank`): it has no spare speed. At 1.2 m/s it is ×0.91–0.92.
 6. **Mass (repo iteration, table 7):** closing the 1.4 m/s requirement with actuator classes of record costs 29.02 kg (S) to 37.14 kg (HD) converged (today 17.88–23.79 kg), under the 40.82 kg cap by 11.80 to 3.68 kg. HD (37.14 kg) is 0.40 kg over the 90 %-of-cap sizing guide of `sim/walk_speed_requirements.py` (36.74 kg), still 3.68 kg under the cap. At 1.2 m/s: 24.08–31.07 kg.
 
 ## 2. What changed
@@ -324,6 +324,17 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 | HD-M | 22.34 | 24.80 (+16.02) | 29.46 (+11.36) / 38 | 35.31 (+5.51) / 53 |
 | L | 22.32 | 24.84 (+15.98) | 28.78 (+12.04) / 36 | 34.21 (+6.61) / 50 |
 | HD | 23.79 | 26.57 (+14.25) | 31.07 (+9.75) / 39 | 37.14 (+3.68) / 55 |
+
+**8. Parallel ankle: per-motor peak torque x no-load speed at 22.2 V (N m rad/s), needed at 1.4 m/s vs available.** Needed = `need_product()` of bom/parallel_ankle_rsu.py (the J6248P solution meets the speed corner exactly, so it is the product that solution uses; ESTIMATE). Available = datasheet peak x no-load speed (DAMIAO 24 V figures scaled linearly to 22.2 V, ESTIMATE; DM-J8006-2EC V1.1 is the conditional S / HD-S pick of 3:55 PM PT, replaced by the J6248P front stack on Craig's 4:21 PM PT call (commit 3476856); shown for reference). Ratio = needed / available (above 1.00 it falls short).
+
+| Size | Needed | DM-J6248P-2EC: avail. (needed / avail.) | DM-J8006-2EC V1.1: avail. (needed / avail.) | AK45-10: avail. (needed / avail.) |
+|---|---|---|---|---|
+| S | 270 | 564 (x0.48) | 376 (x0.72) | 102 (x2.65) |
+| HD-S | 280 | 564 (x0.50) | 376 (x0.74) | 102 (x2.75) |
+| M | 275 | 564 (x0.49) | 376 (x0.73) | 102 (x2.71) |
+| HD-M | 295 | 564 (x0.52) | 376 (x0.78) | 102 (x2.90) |
+| L | 286 | 564 (x0.51) | 376 (x0.76) | 102 (x2.81) |
+| HD | 305 | 564 (x0.54) | 376 (x0.81) | 102 (x2.99) |
 
 Class specific power of the actuators of record, W/kg: Hip pitch 67, Hip roll 47, Knee 97, Ankle pitch 52.
 

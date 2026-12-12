@@ -191,6 +191,19 @@ def moment_case(n, v, u):
     return g
 
 
+def ankle_product():
+    """Per-motor peak torque x no-load speed (N m rad/s at 22.2 V) the RSU ankle needs at 1.4 m/s (bom/parallel_ankle_rsu.py need_product,
+    from the J6248P solution; ESTIMATE) against the motors in the repo: DM-J6248P (ACT), DM-J8006-2EC V1.1 (Craig 3:55 PM PT, conditional at S and
+    HD-S, replaced by the J6248P at 4:21 PM PT; selection-manual figures scaled linearly from 24 V) and the AK45-10."""
+    need = RSU["need_product"]()
+    k = RSU["V_NOM"] / 24.0 * 2 * math.pi / 60
+    j8 = RSU["CATALOGUE"]["DM-J8006-2EC V1.1"]
+    ak = SV.SERVOS["AK45-10"]
+    avail = {"DM-J6248P-2EC": RSU["ACT"]["J6248P"]["peak"] * RSU["ACT"]["J6248P"]["w0"], "DM-J8006-2EC V1.1": j8[1] * j8[2] * k,
+             "AK45-10": ak["stall_nm"] * ak["noload_rpm"] * 2 * math.pi / 60}
+    return need, avail
+
+
 def build():
     o = dict(sizes={})
     for n in SIZES:
@@ -326,6 +339,16 @@ def md(o):
                 return "diverges" + (" / none under cap" if "min_class" in it and mc is None else "")
             return "%.2f (%+.2f)%s" % (it["m"], it["margin"], tail if mc is not None else (" / none under cap" if "min_class" in it else ""))
         A("| %s | %.2f | %s | %s | %s |" % (n, e["m"], c(e["it"]["old"]), c(e["it"][1.2]), c(e["it"][1.4])))
+    need, avail = ankle_product()
+    A("")
+    A("**8. Parallel ankle: per-motor peak torque x no-load speed at 22.2 V (N m rad/s), needed at 1.4 m/s vs available.** Needed = `need_product()` of "
+      "bom/parallel_ankle_rsu.py (the J6248P solution meets the speed corner exactly, so it is the product that solution uses; ESTIMATE). Available = datasheet peak x no-load speed "
+      "(DAMIAO 24 V figures scaled linearly to 22.2 V, ESTIMATE; DM-J8006-2EC V1.1 is the conditional S / HD-S pick of 3:55 PM PT, replaced by the J6248P front stack on Craig's 4:21 PM PT call (commit 3476856); shown for reference). Ratio = needed / available (above 1.00 it falls short).")
+    A("")
+    A("| Size | Needed | " + " | ".join("%s: avail. (needed / avail.)" % k_ for k_ in avail) + " |")
+    A("|---|---|" + "---|" * len(avail))
+    for n in SIZES:
+        A("| %s | %.0f | " % (n, need[n]) + " | ".join("%.0f (x%.2f)" % (v_, need[n] / v_) for v_ in avail.values()) + " |")
     cd = W.class_density()
     A("")
     A("Class specific power of the actuators of record, W/kg: " + ", ".join("%s %.0f" % (JNAME[j], cd[j]) for j in JT) + ".")
