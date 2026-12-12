@@ -3277,3 +3277,15 @@ Craig asked (about 4:37 AM PT, voice call) for a separate "custom model" entry a
 - **Target dates (Craig, about 4:08 AM PT):** committed target July 2028, stretch target December 2027. The relay did not say which milestone these apply to; they are recorded as Craig gave them.
 
 No approved spec changed with this entry. The custom model is a paper entry only.
+
+
+## 2026-12-12, about 5:00 AM PT — Six-foot full-size L paper model (Craig, voice, 4:55–5:00 AM PT)
+
+New paper model `sim/unit1_L_fullsize_6ft.json` ("six-foot target (1830 mm), full-size L"), checked by `test/sim/test_unit1_L_fullsize_6ft.py`. Craig's rulings: rescale the whole L geometry by the exact factor 1830/584 = 3.1335616 (k^4 = 96.417, k^3 = 30.769); lock the scaled geometry; assign no motor (actuator choice is an output of the scaled requirements); keep S, HD-S, M, HD-M, L and HD unchanged; the hybrid build (custom skeleton, catalog parts where they meet the requirement) is a chat card, with its ROUGH GUESS cost in the model's notes.
+
+- Scaled geometry: H 1830 mm (standing 1840.97 mm), link 448.10 mm, leg 969.90 mm; the 20 mm clearance rule scales to 62.67 mm, and the plain 20 mm rule still holds. Clearances of catalog parts that do not scale are TBD until parts are selected.
+- Mass at constant geometry and density: 694.48 kg with the full silicone body (22.5706 kg × k^3); the approved 40.82 kg cap is unchanged, so the paper model is ×17.0 over it — needs Craig.
+- Per-joint peak torque from `sim/actuator_sizing_literal.py` req() on the scaled L at 1.4 × √k = 2.478 m/s (ESTIMATES): hip pitch 1211.6, hip roll 1196.2, knee 1460.0, ankle pitch 1849.7, ankle roll 546.6 N·m.
+- Cost ROUGH GUESS (not a quote): $52,526–$97,691 per robot, 1.75–3.26 × the $30,000 anchor; band: under $100k; servo drives, machining labor and engineering not included.
+
+No approved spec changed with this entry.
