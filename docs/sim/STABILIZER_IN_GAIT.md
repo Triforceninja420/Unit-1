@@ -7,7 +7,7 @@
 - **Result: no in-gait gain was kept.** Giving the stabilizer any real gain during the steps (`stab_gait` ≥ 0.15) makes the level walk fall at S, M, L and HD, and drops HD-S and HD-M walks or floors. The pass-8 picks (`stab_gait` = 0) stay the walks of record at all six sizes.
 - The only candidates that match a baseline are tiny gains (0.03–0.075), and they do not clear the keep rule: HD-M at 0.075 ties the baseline on passes (19/19 walks + 7/11 floors, both 26/30) with a slightly higher speed; HD-S at 0.03 gains two floors (7/11 vs 5/11) but loses one level walk (16/19 vs 17/19). Neither is a pick.
 - **The in-gait loop is not the missing piece on this model.** Falls with `stab_gait` ≥ 0.15 are fast backward / sideways falls (end tilt 23–36° in the seed-0 checks) with the torque-aware layer clipping on 76–88 % of control steps, against 46–56 % in the baseline walks. Zeroing the integral gain does not stop them (section 5).
-- **Re-check on the parallel-ankle (RSU) model** once its `build_model.py` option lands: this search used the default serial model, whose ankle roll torque is far below the J6248P parallel ankle's. The result may change when the ankle can really push.
+- **Re-check on the parallel-ankle (RSU) model** once its `sim/mujoco/build_model.py` option lands: this search used the default serial model, whose ankle roll torque is far below the J6248P parallel ankle's. The result may change when the ankle can really push.
 
 ## 2. Data hygiene (Craig's standing rule)
 
@@ -142,7 +142,7 @@ Reading the table:
 
 - The failing walks fall backward or sideways during the gait: end tilt 23–36° in the seed-0 checks and the torque-aware layer clips on 76–88 % of control steps (baseline 46–56 %). The pass-8 picks leave the gait to the pass-7 controller (which already has its own CoM admittance); the extra ankle and hip offsets from the stabilizer appear to fight it while the stance leg is already near its torque and speed limits (B23 e). This is a hypothesis; no ablation of the pass-7 admittance was run.
 - **Integral gain ruled out (seed-0 check, S and L):** with `stab_ki` = 0 the 0.15 gain still falls (S end tilt 34.0°, L 28.3°; with the pick's `stab_ki` 31.2° and 28.8°); with gain 0 it holds either way. So the proportional ankle / hip terms are what break the gait.
-- **The model assumption to check:** the sim's ankle roll torque is much lower than the approved J6248P parallel ankle's. Re-run this search on the RSU model once its option lands in `build_model.py` (another job is adding it; this job used the default serial model and did not edit `build_model.py`).
+- **The model assumption to check:** the sim's ankle roll torque is much lower than the approved J6248P parallel ankle's. Re-run this search on the RSU model once its option lands in `sim/mujoco/build_model.py` (another job is adding it; this job used the default serial model and did not edit `sim/mujoco/build_model.py`).
 
 ## 6. Recommended settings
 
@@ -154,5 +154,5 @@ Reading the table:
 
 - Re-check on the RSU (parallel-ankle) model (OPEN_FLAGS B23 h). Note E89 (commit 60081e4): with the pass-8 picks unchanged the RSU model falls in every practice stand run at all six sizes (0 of 19), so the RSU-specific practice-only tuning pass has to come first; the in-gait gain should be searched inside that pass, not on the current picks.
 - A different in-gait scheme (ankle torque feed-forward in single support, roll-only gain, or gain only in the double-support window) was not searched; this note covers the single `stab_gait` schedule and its ramp.
-- The search script needs the pass-8 walk runner chain (`walk8.py` and the `w3` / `w4` / `stack` files), which are still Jade's work files and not in the repo (B23 f stays open for them).
+- The search script needs the pass-8 walk runner chain (walk8, w3, w4 and stack, no repo path), which are still Jade's work files and not in the repo (B23 f stays open for them).
 - Uphill 1° and 1.2–1.4 m/s walking work were not started (Craig's instruction).
