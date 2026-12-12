@@ -2789,3 +2789,19 @@ Both open picks of `docs/sim/HEEL_STUDY.md` (branch `envelope-picks-2026-12-11`,
 2. **Pick 2a approved: build a practice-only backward-push test on NEW seeds and run it at +0 and +17 mm at all six sizes (serial ankle model).** STAND_EVAL9 and every other held-out set stay unrun. The new seed list is frozen and its sha256 recorded before the first run. The set is `sim/mujoco/eval_sets_push.py`: 10 new runs (seeds 400-499, disjoint from every earlier set) x straight-back pushes of 0 (control), 0.10, 0.15 and 0.20 m/s, 0.1 s long, 0.8 s after the last landing = 40 episodes per size and heel length. Frozen in commit ef0d3f5 before any run. Seed-list sha256 69eaea244444c0468d3c6fffd29268b54a67dfb226869142979126f5803cf330, set sha256 17f68191f075d1109bce8beddd650e259388e4c2df1f0d766bb5e03d1dca4f4c.
 
 E92 (1° uphill failure) stays open and is not touched by this job. The result of the push test is logged in a later entry. No approved spec changed with this entry.
+
+## 2026-12-11, 6:40 PM PT — Backward-push test result: the +17 mm heel helps at 0.15 and 0.20 m/s pushes, not at 0.10 m/s, and costs level walks (Craig's pick 2a of 6:13 PM PT; logged by Jade)
+
+Study `docs/sim/PUSH_STUDY.md`, code `sim/mujoco/push_study.py`, frozen set `sim/mujoco/eval_sets_push.py` (commit ef0d3f5, before the first run), results `sim/mujoco/results/push_study.json`, on branch `envelope-picks-2026-12-11` (not main). PRACTICE only: 10 new runs (seeds 400-499; seed-list sha256 69eaea244444c0468d3c6fffd29268b54a67dfb226869142979126f5803cf330, set sha256 17f68191f075d1109bce8beddd650e259388e4c2df1f0d766bb5e03d1dca4f4c) x straight-back pushes of 0 (control) / 0.10 / 0.15 / 0.20 m/s, 480 episodes, serial ankle, pass-8 picks unchanged. STAND_EVAL9 and every held-out set were not run. All numbers are MuJoCo sim ESTIMATES.
+
+**Passes of 60 (six sizes x 10 runs), +0 → +17 mm:** control 49 → 44; 0.10 m/s 42 → 41; 0.15 m/s 17 → 29; 0.20 m/s 3 → 8. On the 36 runs that pass their control at both lengths: 30 → 33, 11 → 21, 2 → 7 of 36. By size, the pushes passed of 30 are S 15 → 18, HD-S 8 → 21, M 9 → 17, HD-M 14 → 7, L 8 → 5, HD 8 → 10. A 0.20 m/s backward push is still mostly a fall.
+
+**Reading:** the longer heel moves the 0.15 m/s case (the E92 failure class), at the price of level walks (control 49 → 44, HD 10 → 5). Mixed by size: better at S, HD-S, M, HD; worse at HD-M and L. Small numbers (10 runs per cell, read as ±2); no retune; RSU not run (E89). Supports pick 1a: keep +17 mm in the retune inside the RSU tuning job, no drawing change.
+
+**Jade's calls for Craig's review:** backward only, levels 0.10 / 0.15 / 0.20 m/s, a no-push control and a paired table added, +10 and +21 mm not run.
+
+**Pick for Craig (open):** when to spend a held-out push check (STAND_EVAL9, one-shot): (a) after the retune has frozen its picks, on the retuned robot and the +0 baseline [recommended]; (b) now on the pass-8 picks (not recommended).
+
+**For the fabricator:** unchanged; heel drawing and parts wait for the retune; bench-test backward push on a real foot at +0 and +17 mm.
+
+No approved spec changed with this entry. E92 untouched.
