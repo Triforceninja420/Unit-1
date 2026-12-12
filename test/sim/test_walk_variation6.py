@@ -1,4 +1,4 @@
-"""Walk pass 6 variation definitions (sim/mujoco/walk_variation6.py, docs/sim/WALK_MODE_PASS6.md). No MuJoCo."""
+"""Walk pass 6 variation definitions (sim/mujoco/walk_variation6.py, retired/docs/sim/WALK_MODE_PASS6.md). No MuJoCo."""
 import os
 import sys
 from types import SimpleNamespace as NS

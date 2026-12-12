@@ -69,7 +69,7 @@ def min_jerk(s):
 
 def trap_profile(s, a):
     """Trapezoidal-velocity position profile 0 -> 1 over s in [0, 1] with acceleration fraction a (0 < a <= 0.5): the peak
-    speed is 1 / (1 - a) x the mean (min-jerk: 1.875 x). Walk pass 3 (docs/sim/WALK_MODE_PASS3.md): the swing hip pitch
+    speed is 1 / (1 - a) x the mean (min-jerk: 1.875 x). Walk pass 3 (retired/docs/sim/WALK_MODE_PASS3.md): the swing hip pitch
     runs at up to 0.8 x its no-load speed with min-jerk, where the servo has little torque left; a flatter profile asks
     for a lower peak speed for the same step."""
     s = min(max(s, 0.0), 1.0)

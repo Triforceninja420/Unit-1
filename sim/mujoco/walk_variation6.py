@@ -1,4 +1,4 @@
-"""Walk pass 6 controller variation study (docs/sim/WALK_MODE_PASS6.md): the variant definitions and how each one changes
+"""Walk pass 6 controller variation study (retired/docs/sim/WALK_MODE_PASS6.md): the variant definitions and how each one changes
 a pass-5 walk entry (sim ESTIMATES). Baseline: the pass-5 full-skin walks of record
 (sim/mujoco/results/walk_mode_pass5_results.json, rated-torque servo model, torque-aware layer sim/mujoco/torque5.py on).
 

@@ -1,4 +1,4 @@
-"""Walk pass 4 gait planner (Jade, 2026-12-10; docs/sim/WALK_MODE_PASS4.md). No hardware change. Every number is a sim ESTIMATE.
+"""Walk pass 4 gait planner (Jade, 2026-12-10; retired/docs/sim/WALK_MODE_PASS4.md). No hardware change. Every number is a sim ESTIMATE.
 
 It sits on top of the DCM walker (dcm_walk.Walker) and plans the footstep list, so the walker's DCM law, capture-point
 stepping and admittance stabiliser stay as they are. What it adds:

@@ -1,6 +1,6 @@
 # WALK_MODE_PASS6.md — Walk pass 6: controller variation study (stride timing, hip–knee torque split, arm-swing coupling)
 
-*Jade, Dec 11 2026 (PT). Baseline: the walk pass 5 full-skin walks of record at commit 93df410 (`docs/sim/WALK_MODE_PASS5.md`): all six sizes, full silicone body, rated-torque servo model, torque-aware layer `sim/mujoco/torque5.py` on. Variant definitions: `sim/mujoco/walk_variation6.py` (tests `test/sim/test_walk_variation6.py`). Results: `sim/mujoco/results/walk_mode_pass6_results.json`. **Every number is a MuJoCo sim ESTIMATE; nothing is measured on hardware.** No hardware, motor or spec change.*
+*Jade, Dec 11 2026 (PT). Baseline: the walk pass 5 full-skin walks of record at commit 93df410 (`retired/docs/sim/WALK_MODE_PASS5.md`): all six sizes, full silicone body, rated-torque servo model, torque-aware layer `sim/mujoco/torque5.py` on. Variant definitions: `sim/mujoco/walk_variation6.py` (tests `test/sim/test_walk_variation6.py`). Results: `sim/mujoco/results/walk_mode_pass6_results.json`. **Every number is a MuJoCo sim ESTIMATE; nothing is measured on hardware.** No hardware, motor or spec change.*
 
 ## 1. Summary
 

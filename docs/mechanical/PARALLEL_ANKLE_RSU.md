@@ -257,7 +257,7 @@ That is the same gap the walk passes found at the hip and knee (`docs/MASTER_SPE
 | L | Same as S. **The J6248P comes closest here** (10.7 mm short) but is still 78.3 mm too wide and hangs 64.4 mm behind the heel. **J10010: no** (54.7 mm short, +5.77 kg, half speed on 6S, uses 30 % of its peak) | the heavy-duty option is heavier and larger without being faster |
 | HD | Same as L (J6248P 12.9 mm short, 70.5 mm too wide; J10010 56.9 mm short, +5.70 kg) | as L |
 
-**Why the serial stays for now:** it is drawn, Craig approved it, and today's sim walks (0.193–0.401 m/s, walk pass 7, `docs/sim/WALK_MODE_PASS7.md`) run on it. It does **not** meet the literal 1.2–1.4 m/s ankle requirement at any size. Its pitch speed is 3.14 rad/s against a need of 12.8–15.7, its pitch torque is 11.6 N·m against 13.1–20.2, and the 15° eversion stop misses 22 of the 121 ±25° poses. No option in this spec meets that requirement and also fits.
+**Why the serial stays for now:** it is drawn, Craig approved it, and today's sim walks (0.193–0.401 m/s, walk pass 7, `retired/docs/sim/WALK_MODE_PASS7.md`) run on it. It does **not** meet the literal 1.2–1.4 m/s ankle requirement at any size. Its pitch speed is 3.14 rad/s against a need of 12.8–15.7, its pitch torque is 11.6 N·m against 13.1–20.2, and the 15° eversion stop misses 22 of the 121 ±25° poses. No option in this spec meets that requirement and also fits.
 
 **Design choices only Craig can make (Jade's recommendation in brackets):**
 1. **The ankle concept.** Adopt the RSU parallel chain as the target architecture of the 3-DOF ankle, with plantar/dorsiflexion as the common mode and inversion-eversion as the differential, while the drawn serial ankle stays the design of record until an actuator fits [yes].

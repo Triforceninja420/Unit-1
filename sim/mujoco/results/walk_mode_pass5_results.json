@@ -1,5 +1,5 @@
 {
- "note": "Walk pass 5 (docs/sim/WALK_MODE_PASS5.md): torque-aware joint layer (sim/mujoco/torque5.py), searched and ranked on the RATED-torque servo model (D term inside the torque-speed clip). Every number is a MuJoCo sim ESTIMATE. Walk speed: steady-state CoM speed between the touchdowns after the stride ramp (14-step walks), min over the held runs. Tracking = steady speed / planned steady speed (gait4 plan).",
+ "note": "Walk pass 5 (retired/docs/sim/WALK_MODE_PASS5.md): torque-aware joint layer (sim/mujoco/torque5.py), searched and ranked on the RATED-torque servo model (D term inside the torque-speed clip). Every number is a MuJoCo sim ESTIMATE. Walk speed: steady-state CoM speed between the touchdowns after the stride ramp (14-step walks), min over the held runs. Tracking = steady speed / planned steady speed (gait4 plan).",
  "bars_m_s": {
   "S": 0.483,
   "HD-S": 0.501,

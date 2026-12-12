@@ -1,4 +1,4 @@
-"""Walk pass 4 gait planner (sim/mujoco/gait4.py, docs/sim/WALK_MODE_PASS4.md): stride ramp and energy-aware LIPM step
+"""Walk pass 4 gait planner (sim/mujoco/gait4.py, retired/docs/sim/WALK_MODE_PASS4.md): stride ramp and energy-aware LIPM step
 timing. Pure planner checks, no MuJoCo."""
 import math
 import os

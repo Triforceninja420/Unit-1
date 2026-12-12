@@ -1,6 +1,6 @@
 # WALK_MODE_PASS5.md — Walk pass 5: a torque-aware controller that holds walks on the rated-torque servo model
 
-*Jade, Dec 11 2026 (PT). Brief: Craig approved the bracketed next step of walk pass 4 at 11:17 PM PT (`docs/DECISIONS.md`). Layer: `sim/mujoco/torque5.py` (tests `test/sim/test_torque5.py`). Results: `sim/mujoco/results/walk_mode_pass5_results.json`. **Every number is a MuJoCo sim ESTIMATE; nothing is measured on hardware.** No hardware or motor change: same models as walk pass 4 (`docs/sim/WALK_MODE_PASS4.md`), same servos, 2.5:1 ankle pitch stage, stock STS3250 ankle. The full silicone body is the headline configuration; the baseline skin is the second column.*
+*Jade, Dec 11 2026 (PT). Brief: Craig approved the bracketed next step of walk pass 4 at 11:17 PM PT (`docs/DECISIONS.md`). Layer: `sim/mujoco/torque5.py` (tests `test/sim/test_torque5.py`). Results: `sim/mujoco/results/walk_mode_pass5_results.json`. **Every number is a MuJoCo sim ESTIMATE; nothing is measured on hardware.** No hardware or motor change: same models as walk pass 4 (`retired/docs/sim/WALK_MODE_PASS4.md`), same servos, 2.5:1 ankle pitch stage, stock STS3250 ankle. The full silicone body is the headline configuration; the baseline skin is the second column.*
 
 ## 1. Summary
 

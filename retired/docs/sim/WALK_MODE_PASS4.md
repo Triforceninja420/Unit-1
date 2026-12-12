@@ -1,6 +1,6 @@
 # WALK_MODE_PASS4.md — Walk pass 4: a new gait planner (stride ramp, energy-aware step timing, human gait features), full-body turns fixed, speed against the normal-walk target
 
-*Jade, Dec 10 2026 (PT). Brief: Craig approved both bracketed picks of walk pass 3 at 5:00 PM PT (`docs/DECISIONS.md`). Planner: `sim/mujoco/gait4.py` (tests `test/sim/test_gait4.py`). Results: `sim/mujoco/results/walk_mode_pass4_results.json`. **Every number is a MuJoCo sim ESTIMATE; nothing is measured on hardware.** No hardware or motor change: same models as walk pass 3 (`docs/sim/WALK_MODE_PASS3.md`), same servos, 2.5:1 ankle pitch stage, stock STS3250 ankle. The full silicone body is the headline configuration; the baseline skin is the second column.*
+*Jade, Dec 10 2026 (PT). Brief: Craig approved both bracketed picks of walk pass 3 at 5:00 PM PT (`docs/DECISIONS.md`). Planner: `sim/mujoco/gait4.py` (tests `test/sim/test_gait4.py`). Results: `sim/mujoco/results/walk_mode_pass4_results.json`. **Every number is a MuJoCo sim ESTIMATE; nothing is measured on hardware.** No hardware or motor change: same models as walk pass 3 (`retired/docs/sim/WALK_MODE_PASS3.md`), same servos, 2.5:1 ankle pitch stage, stock STS3250 ankle. The full silicone body is the headline configuration; the baseline skin is the second column.*
 
 ## 1. Summary
 

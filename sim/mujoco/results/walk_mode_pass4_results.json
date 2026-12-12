@@ -1,5 +1,5 @@
 {
- "note": "Walk pass 4 (docs/sim/WALK_MODE_PASS4.md). Every number is a MuJoCo sim ESTIMATE. Walk speed: steady-state CoM speed between the touchdowns after the stride ramp (14-step walks), min over the held runs; pass 3 used the whole-walk average over 10 steps.",
+ "note": "Walk pass 4 (retired/docs/sim/WALK_MODE_PASS4.md). Every number is a MuJoCo sim ESTIMATE. Walk speed: steady-state CoM speed between the touchdowns after the stride ramp (14-step walks), min over the held runs; pass 3 used the whole-walk average over 10 steps.",
  "bars_m_s": {
   "S": 0.483,
   "HD-S": 0.501,

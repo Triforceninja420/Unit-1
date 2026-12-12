@@ -1,6 +1,6 @@
 # WALK_MODE_PASS7.md — Walk pass 7: per-size stride-timing re-search with the robust test in the loop
 
-*Jade, Dec 11 2026 (PT). Start: the pass-6 walks of record at commit 21d7351 (`docs/sim/WALK_MODE_PASS6.md`): S at step period × 0.77, HD-M at × 1.3, the other four sizes on their pass-5 walks. Setup unchanged: all six sizes, full silicone body, rated-torque servo model, torque-aware layer `sim/mujoco/torque5.py` on. Search helpers: `sim/mujoco/timing7.py` (test `test/sim/test_timing7.py`). Results: `sim/mujoco/results/walk_mode_pass7_results.json`. **Every number is a MuJoCo sim ESTIMATE, not a measurement.** No approved spec changed.*
+*Jade, Dec 11 2026 (PT). Start: the pass-6 walks of record at commit 21d7351 (`retired/docs/sim/WALK_MODE_PASS6.md`): S at step period × 0.77, HD-M at × 1.3, the other four sizes on their pass-5 walks. Setup unchanged: all six sizes, full silicone body, rated-torque servo model, torque-aware layer `sim/mujoco/torque5.py` on. Search helpers: `sim/mujoco/timing7.py` (test `test/sim/test_timing7.py`). Results: `sim/mujoco/results/walk_mode_pass7_results.json`. **Every number is a MuJoCo sim ESTIMATE, not a measurement.** No approved spec changed.*
 
 ## 1. Summary
 
