@@ -1,4 +1,1941 @@
-[... earlier output omitted: 1938 lines, 331031 characters dropped from the start ...]
+# DECISIONS.md — decisions made for Craig (2026-12-09)
+
+Running list, one line per call I (Jade, the assistant doing this work) made while Craig was away. Easy calls are decided and recorded here. Hard calls (locked items, safety-relevant power changes, new actuator classes, money) took the most conservative option and were marked PROPOSED until Craig approved them in one batch (t331u); they now read **Craig-approved (t331u)**. Approval is not a pass: items that are still weak are listed, with numbers, in `POLISH_NOTES.md` (Flagged for review). Each phase appends to this file.
+
+## Craig-decided (2026-12-09)
+
+These are Craig's own decisions, not mine.
+
+| Ref | Decision | Where applied |
+| :--- | :--- | :--- |
+| t310u | 7 DoF per arm; 12 V shoulder servo; hand servos in a torso pack; stronger knee servo (sim done; t331u) | commit C |
+| t317u | Craig's nine-point systems spec: charging dock, thermal, skin mount, eyeballs, battery, brain, jaw / lip-sync, emergency stop, voice (verbatim in `SYSTEMS_SPEC.md` sections 1–9) | systems spec commits |
+| t319u | Two rails only (6 V and 12 V; each leg joint placed on one by its sourced rating, conservatively); battery 4S or larger; SBC, PCM, battery, speakers, eyes, jaw, fan and dock magnets count toward the mass limit; **skin-on is the fully operational condition** ("later add-on" wording removed) | systems spec commit |
+| t322u / t323u | **Tiered servos:** Dynamixel XL430 or MX-64 only on hips, shoulders and knees (knees Dynamixel by decision; sim still verifies torque); STS3032 stays on fingers, toes, hands, wrists, forearm roll, head; STS3215-class on the remaining leg joints (ankles). Approved corrections: keep STS3032 on fingers and toes; keep the STS serial bus (not PWM); hips on 12 V; the third controller line is Dynamixel data only, power from the 12 V rail | servo-tier commits |
+| t331u | Approved every PROPOSED item from the Phase 3–6 report at once, asked for anything that could be improved to be flagged, and set the knee path: cheapest conservative fix first (straighter stance at or below the continuous-hold flexion, passive spring assist), MX-106T only if the one-leg knee still failed stall at M, L or HD, gear reduction or a second MX-64 only if the MX-106 also failed | this commit; `SIM_RESULTS.md` |
+| voice call 2026-12-09 (8:23 PM PST) | **Electrical fixes approved:** (1) 12 V rail: no paralleled fixed-12 V bucks; adjustable converters, one per branch, set to 11.5 V with worst case ≤ 12.0 V, OVP kept, same review for 6 V; (2) every fuse a standard rating inside its fuse block's rating and not below the stall-sum draw; (3) SBC power matched to the selected board's input spec | `SYSTEMS_SPEC.md` sections 5, 6, 10, 11 |
+| t320u | **Mass limit raised from 3.5 kg to 15 kg (about 33.1 lb).** The earlier instruction to flag systems mass above 3.5 kg is superseded. The knee servo call was settled by the Phase 3 / 5 sim and the t331u fix. Phase 3 checks the leg joints at the full skin-on estimated total, not at the cap, and flags any leg servo other than the knees that falls short | README, DESIGN, SCALE, LOCKS, FRAME |
+
+## Decided
+
+| Phase | Decision | Why |
+| :--- | :--- | :--- |
+| C | Shoulders (all 3 joints per arm): STS3250, 12 V (SUPERSEDED by the Craig-decided Dynamixel tier, t322u) | only stronger 12 V serial servo in the same body size at the time |
+| C | Hand servos live in a torso pack, 30 STS3032 | chosen by volume; the upper arm holds at most about 4 of 15 |
+| C | Tendon sheath: generic PTFE 1 mm ID × 2 mm OD | one cited listing and a precedent paper; no vendor datasheet |
+| C | Sheath bundle routed outside the bone on cable guides | keeps the bone tunnel free for sensor wiring |
+| C | Forearm stays 110 mm; forearm and elbow servo classes unchanged | torque margins hold (elbow 2.8×) |
+| D | Thumb CMC V1 actuates flexion/extension only; abduction axis named, not driven | locked DoF count |
+| D | Lesser-toe ROM taken from two clinical references (MTP 40/40) | no AAOS table could be opened |
+| E | One pin stock for all toe, finger and thumb joints: 304 stainless 13 RW, OD 2.41 / ID 1.80 mm | 14 RW failed the cross-hole stress estimate, 12 RW failed the 0.5 mm channel gap at finger depth 8 |
+| E | Knee pin: 6 RW, OD 5.15 / ID 4.39 mm, replaces the M4 bolt | 9 RW with a Ø2.4 cross-hole estimated at about 1,285 MPa under 110 N |
+| E | Lesser toe depth 7 → 9 mm | keeps the five MTP axes collinear and 0.5 mm from the channels |
+| E | Pin fits: running +0.15 mm, fixed +0.05 mm on the bore diameter | assumption, tune on a test print |
+| E | Wire path sized for 4 conductors in toes and fingers, about 12 at the knee | conductor count is TBD (sensor not chosen) |
+| F | Palm 51 mm wide (4 × 12 + 3 × 1), 36 mm long; thumb block beside it at 1 mm gap | assumed build values |
+| F | Palm and forefoot repeat constants from the joint files; a test keeps them in sync | OpenSCAD cannot import variables without rendering the other file |
+| F | `tendon_col` 1.6 → 1.7 mm | 0.4 mm wall between line channels → 0.5 mm |
+| F | Palm and forefoot mass moved out of the "undrawn structure" guess | no change to the total |
+| S | Per-joint rail log: Dynamixel (hips, shoulders, knees) and C018 ankles on 12 V; elbows STS3215 on 6 V (2.2× margin at 1.8 kg·cm static); all STS3032 on 6 V | sourced voltage ranges; see `SYSTEMS_SPEC.md` section 10 |
+| S | MX-64 pocket in the femur: bone 31 → 48 mm wide, clevis section kept 31 mm | pin span stays 27 mm |
+| S | Knee pin: 5/16 in × 0.065 in wall 304 tube (7.94 / 4.64 mm), replaces 6 RW 5.15 / 4.39 mm | 6 RW estimated about 707 MPa at the cross-hole under 259 N (3 × 8.79 kg); the new tube about 74 MPa against about 234 MPa yield (3.2×). Supersedes the E knee-pin row |
+| S | Dynamixel pockets drawn as hip and shoulder blocks (3 pockets each, 123.9 × 68.1 × 44.5 mm); axles and links not drawn | servo bodies housed, structure TBD |
+| S | Battery 4S1P 5.0 Ah proposed capacity; wire and fuse sizes from stall-current sums (main 2 AWG / 100 A) | sourced ampacity tables, conservative bundled column |
+| S | Skin 3 mm body / 5 mm load patches (average 3.4 mm), Dragon Skin 10 | sourced Smooth-On data; no earlier thickness existed |
+| P5 | Dock printed FDM in PETG, column split into sections on 6 mm dowels | not load-critical; too tall for the SLA build volume |
+| P5 | Dock contact head at mid-torso height (0.530 + 0.818) / 2 × H; foot recesses at 0.191 H | Drillis & Contini ratios |
+| P5 | Variant sim keeps the shank mass at the base value | lower shank mass gives a higher knee torque (conservative) |
+| P4 | Variant scale factors S 1.00 / M 1.15 / L 1.30; HD (Heavy-Duty) = L geometry with walls × 1.5, bar depth × 1.25 | all inside the locked 450–600 mm class; S = the base size |
+| P4 | Servo pockets do not scale; the MX-64AT knee pocket is used in all four variants | no larger sourced servo class in the repo |
+| P4 | HD knee pin 3/8 × 0.065 in 304 tube (Speedy Metals 4468, 9.525 / 6.223 mm); S/M/L keep 5/16 in | sourced stock, same alloy as the approved pin |
+| P4 | Skin weight classes Light 2.0 mm / Standard 3.4 mm avg / Heavy 5.0 mm, Dragon Skin 10 | Standard = the Craig-approved spec |
+| P4 | Variant mass scaling rules as labeled in `sim/variants.py` | estimates; first weighed build replaces them |
+
+## Craig-approved (t327u)
+
+Items I proposed that Craig signed off on 2026-12-09 (t327u).
+
+| Item | Value |
+| :--- | :--- |
+| XL430 / MX-64 split | 10 × MX-64AT (hip pitch/roll, shoulder pitch/roll, knees) + 4 × XL430 (hip yaw, shoulder yaw) |
+| Dynamixel cost | $3,794.60 for the 14 servos (ROBOTIS web shop, 2026-12-09) |
+| New actuator class | Dynamixel accepted under gate 6; bring-up order in `SYSTEMS_SPEC.md` section 10 |
+| Third line | Dynamixel chain uses the third of the three ESP32-S3 UARTs; every MX-64 on MX(2.0) firmware |
+| 12 V rail setpoint | 11.5 V nominal (XL430 maximum 12.0 V) |
+| Battery | 4S1P, 5.0 Ah (72 Wh) |
+| Harness | main 2 AWG / 100 A, wire gauges by ampacity; branch fuses revised in the electrical fixes below (the 12 V trunk 4 AWG / 60 A and the 6 V 36 A / 35 A fuses are removed) |
+| Knee pin | 5/16 in × 0.065 in wall 304 tube, 3 × body-weight load basis |
+| Skin | Dragon Skin 10, 3 mm body, 5 mm load patches |
+| MX-64 radial limit | separate load-bearing pivots at every Dynamixel leg and shoulder joint; servo supplies torque only |
+| Ankles and elbows | ankles ST-3215-C018 on 12 V; elbows STS3215 on 6 V |
+| Dock contacts | 3 + 3 power pogo contacts + 2 sense/data (part of the battery / charge item) |
+
+## Craig-approved (t331u)
+
+Everything I had marked PROPOSED in the Phase 3–6 report, approved at once on 2026-12-09 (t331u). "Status" says what was done with it. Weak spots are in `POLISH_NOTES.md`.
+
+| Phase | Item | Status after t331u |
+| :--- | :--- | :--- |
+| S | MX-64 knee continuous thermal duty: two-leg hold was 0.63–0.78× of the 20 %-of-stall continuous figure at the old 48.5° stance | **Fixed:** stance target (−15, −212) mm = 29.95° at S (30.0° / 24.0° / 19.0° / 17.0° for S / M / L / HD) and a passive spring assist (`cad/knee_assist.scad`, 3.06 kg·cm at the stance). Two-leg hold now 1.33–1.80× of continuous, one-leg stall 2.79–3.58× (base size). MX-106T not needed: one-leg stall at the high mass is S 2.92×, M 2.85×, L 2.86×, HD 2.85× with the MX-64AT; no gear reduction or second MX-64 |
+| S | Hip and shoulder block width | **Implemented:** stacked layout in `cad/hip_block.scad` / `shoulder_block.scad`, 47.2 × 65.1 × 129.5 mm; hips still 8.6 mm over at S (flagged) |
+| S | Face servos: 2 eyes and jaw on STS3032, neck tilt on STS3215 (6 V, IDs 68–71) | approved |
+| S | Aluminum heat spreaders, 1.5 mm, under the 20 large servos (148 g) | approved |
+| S | 40 skin snap points (D42-class magnet + 10 × 1 mm steel disc, 55 g) | approved; bench pull test before final count |
+| S | E-stop breaks the battery main feed (switch or switch-held contactor), no firmware or bus in the path | approved |
+| S | MX-64 pocket drawn from the envelope; hole pattern unverified | approved; flagged (pattern unverified, screws TBD) |
+| S2 | Conflict d: frame stays printed resin; carbon fiber only as an HD option | approved; no carbon CAD drawn |
+| S2 | Conflict e: skin opening over the spine contacts; snap-point keep-out around the dock magnets; alternating-polarity dock magnets | approved; keep-out distance TBD by bench test |
+| S2 | Conflict f: overvoltage protection on the 12 V rail below 12.0 V | approved; part TBD |
+| S2 | Conflict g: Unit-1 E-stop text stands alone, cites the DittoBot convention by name only | approved; DittoBot untouched |
+| S2 | Conflict h: hand-placed docking until a walk is on the measurement card | approved; walk-in docking not built (flagged) |
+| S2 | Conflict i: torso volume | **Implemented:** battery and converters in the pelvis at S; S torso still 110–115 % full (flagged) |
+| S2 | Default brain profile at power-up: LOCAL | approved |
+| S2 | Chest speaker array minimum: two full-range drivers | approved; parts TBD |
+| P3 | PCM brick fixed at 429 g | **Implemented** in the budget and `SYSTEMS_SPEC.md` section 2 (sim: ≥ 362 g for 30 min at the high mass) |
+| P3 | Hip roll (MX-64AT) single-support hold below continuous (0.32–0.41×) | approved: short-duty single-leg holds; flagged |
+| P3 | Tendon closed loops: loop-length error 2.1–14.1 mm vs 0.5 mm (8 of 8 FAIL as drawn) | **Implemented:** take-up spring per loop (`cad/tendon_takeup.scad`, 40 loops, 16 mm stroke); 8 of 8 pass with the spring; flagged |
+| P3 | Elbow and torso-to-palm sheath lost motion above the 0.377 mm limit | **Implemented as a firmware requirement:** `firmware/NOTES.md`, `SHEATH_GAP_MM` in `config.h` |
+| P3 | Knee and elbow child setback 31.5 / 52.0 mm and tongue depth ≤ 21 mm | approved; tibia / forearm CAD not drawn yet |
+| P4 | Variant scale factors S 1.00 / M 1.15 / L 1.30; HD = L geometry with walls × 1.5, bar depth × 1.25 | approved; `cad/unit1_master.scad` |
+| P4 | Servo pockets do not scale; MX-64AT knee pocket in all four variants | approved |
+| P4 | HD knee pin 3/8 × 0.065 in 304 tube (Speedy Metals 4468); S/M/L keep 5/16 in | approved |
+| P4 | Skin weight classes Light 2.0 mm / Standard 3.4 mm avg / Heavy 5.0 mm; pairing S, M, L Standard, HD Heavy | approved |
+| P4 | Variant mass scaling rules as labeled in `sim/variants.py` | approved; estimates |
+| P5 | Knee one-leg stall under 1.5× at M, L, HD (1.28×, 1.02×, 0.91× at the old stance) | **Resolved by the stance fix and spring** (2.85–2.92× at the high mass); the second MX-64 / gear reduction option was not used |
+| P5 | Hip roll one-leg under 1.5× (M 1.42×, L 1.23×, HD 1.06×); ankle C018 under continuous on one leg (L 0.96×, HD 0.86×) | approved: short-duty single-leg holds; flagged |
+| P5 | Dock contact head carries flat target pads; spring contacts stay on the robot's spine; PETG print; head at mid-torso height | approved; `cad/dock.scad` |
+| P5 | Variant sim keeps the shank mass at the base value | approved (conservative for the knee) |
+| P6 | Move the older design notes to `docs/archive/` (move only, nothing deleted) | **Implemented** (see `POLISH_NOTES.md` for the list and the three kept in place) |
+
+### Not covered by t331u (still open)
+
+| Item | Status |
+| :--- | :--- |
+| Unselected parts and TBDs (converters, OVP, contactor, fuses, cells, IR, speakers, LEDs, fan, SBC carrier, dock pads, springs) | sourced numbers only; `SYSTEMS_SPEC.md` section 15 |
+| Rewording of frozen item 2 in `docs/LOCKS.md` | not applied; not in the Phase 3–6 report |
+| Pin wall strength, toe and finger (0.305 mm wall, about 287 MPa at the cross-hole, estimate) | bench-test one pin before relying on it |
+
+## Craig-approved (electrical fixes, voice call 2026-12-09)
+
+Found while pricing the BOM; approved by Craig as design corrections. Weak spots are in `POLISH_NOTES.md`. The resulting parts, their stand-in requirement specs and per-size totals are in `docs/BOM.md`.
+
+| Item | Before | After |
+| :--- | :--- | :--- |
+| 12 V converters | 4 fixed 12 V ±4 % buck modules in parallel (Pololu D24V150F12; max 12.48 V, above the XL430 12.0 V maximum; minimum operating input 14.5 V, 15.2 V at 15 A, above the 12.5 V pack cutoff) | **4 adjustable converters, one per branch (left leg 19.1 A, right leg 19.1 A, left arm 9.6 A, right arm 9.6 A), none paralleled**, each trimmed to 11.5 V; worst case 11.96 V ≤ 12.0 V; OVP kept per branch. Stand-in TDK-Lambda i6A4W020A033V-001-R (20 A, 15 g), **not selected**; requirement spec in `SYSTEMS_SPEC.md` section 11 |
+| 6 V converters | 3 fixed 6 V modules in parallel per rail (6 V-A 36.0 A, 6 V-B 31.5 A) | **5 independent branches** (two 18.0 A hand packs, left and right toes + arm 12.1 A, head and face 7.3 A), same part trimmed to 6.0 V (worst case 6.25 V) |
+| Fuses | 36 A (not a standard rating), 35 A (above the 30 A circuit rating of the Blue Sea 5025), 60 A trunk, 10 A and 20 A branches | 26 ATO blade fuses, all standard ratings 3–20 A, each at or above its stall-sum bound, at or below its wire ampacity and the 30 A circuit rating; five Blue Sea 5025 blocks (≤ 100 A each) |
+| SBC power | 5 V rail into a dev kit whose DC jack takes 9–20 V (4.2 A max) | **SBC branch: own converter at 12.0 V**, 5 A output fuse; a 5 V converter remains only for ESP32-S3 logic |
+| Harness copper 818 g | one conductor, trunk-based run lengths | unchanged figure, flagged: run lengths of the branch layout not re-derived; return conductors not counted |
+
+## Jade's call (t315u rule), review (polish passes, 2026-12-09)
+
+Easy calls made under Craig's instruction (t341u) to polish the repo. None changes a lock or an approved design value. Each is documentation only and is open for Craig's review.
+
+| Item | Call | Where |
+| :--- | :--- | :--- |
+| Servo ID map | All 71 IDs assigned: the locked leg map 1–12 and the DIMENSION_SHEET ranges kept; Dynamixel shoulders are the first three IDs of each arm range (54–56, 61–63); STS servos split between two buses as `SCALE.md` recommends (A: ankles and toes, 14 servos; B: arms, hands, head and face, 43) | `docs/pinout.md` |
+| Controller pins | STS bus B on GPIO 4 / 6 / 7 and the Dynamixel line on GPIO 10 / 11 / 12, chosen from the ESP32-S3-DevKitC-1 header table to avoid strapping pins (0, 3, 45, 46), USB (19, 20), UART0 defaults (43, 44), octal-PSRAM pins (35–37) and the existing assignments. **Unverified on hardware; `config.h` and the firmware are unchanged** | `docs/pinout.md`, `docs/POLISH_NOTES.md` item 22 |
+| IMU stand-in | BOM IMU changed from the Adafruit BNO055 (4646, $29.95) to the Adafruit MPU-6050 (3886, $12.95), because the firmware writes MPU-6050 registers at I2C address 0x68 and the BNO055 would fail the firmware's IMU init. BOM totals fall by $17.00 per variant (S 8,198.96 / M 8,287.54 / L 8,387.92 / HD 8,489.79 pro-rata) | `bom/build_bom.py`, `docs/BOM.md` |
+| Pin verification | The 13 controller pins in `docs/pinout.md` were checked against the Espressif DevKitC-1 v1.1 header table and the ESP32-S3 datasheet v2.2: none is strapping, USB, JTAG, UART0, flash or PSRAM. 10 kΩ external pull-downs are required on GPIO 5, 7, 12 and 18 because the datasheet lists no pull on them at reset | `docs/pinout.md` "Pin verification" |
+| Dynamixel baud rate | 1,000,000 bps on the Dynamixel line, matching the STS buses; value 3 in the XL430 table, to be confirmed for MX(2.0) at gate 4. Estimated cycle: sync write 84 bytes = 0.84 ms; sync read 28-byte request plus 14 replies of 15 bytes = 2.38 ms; write plus read = 3.22 ms with the Return Delay Time set to 0, or 10.22 ms with the default of 250 (14 × 0.5 ms = 7 ms more), which is over the 10 ms loop, so the delay must be set to 0 (estimates) | `docs/pinout.md`, `docs/BENCH_PROCEDURES.md` B17 |
+| Tendon line against the firmware constant (POLISH_NOTES item 20) | Conservative fix: the BOM tendon line is now a 0.80 mm line (Leadertec PRO RIGGER, 110 lb), so `SHEATH_GAP_MM = 0.2` and `LINE_DIA = 0.8` stay as they are and no code changes. The USD price is a carried-over, unverified figure (the vendor lists GBP 12.95 per 25 m) | `bom/build_bom.py`, `docs/BOM.md` |
+| BMS stand-in (POLISH_NOTES item 21) | Spec change for the stand-in only: continuous rating at least 120 A (was 100 A, below the 102.7 A battery-side bound; above the 100 A main fuse so the fuse opens first). Stand-in changed from the LiTech HS-028 ($99.00, 100 A, 360 cm³) to a DALY 120 A 4S-8S BMS ($72, UNVERIFIED, about 121 cm³; the listing does not say whether 120 A is continuous) | `bom/build_bom.py`, `docs/BOM.md` |
+| Turnigy pack price | $36.76 (page value, 2026-12-09), was $25.99. With the BMS change, BOM totals are now S 8,182.73 / M 8,271.31 / L 8,371.69 / HD 8,473.56 (pro-rata). The earlier IMU line gave 8,198.96 / 8,287.54 / 8,387.92 / 8,489.79 | `docs/BOM.md` section 1 and section 7 |
+| Gallery captions | Rewritten from the five images themselves; CAD is linked only where it partly matches (foot and hand) | `README.md` |
+| Bench procedures | Items that need measurement or live vendor data have a procedure in `docs/BENCH_PROCEDURES.md`; items that can be settled on paper were settled | `docs/BENCH_PROCEDURES.md`, `docs/POLISH_NOTES.md` |
+| Spelling and terms | US spelling; "Dynamixel"; "HD" defined as Heavy-Duty at first use per document; "E-stop" | whole repo |
+
+## Jade's call (t315u rule), review: hardware picks (2026-12-09, 9:29 PM PT)
+
+Four open hardware selections closed for Craig's review. None changes a lock or an approved design value. The parts were researched in a separate pass; the repo's own page fetches are recorded in `docs/BOM.md` section 7 (price verification log), including what a fetch could not confirm. All four rows are **STAND-IN, not selected** in the BOM until Craig approves them. New per-size totals (pro-rata, floor estimate): S 8,202.21 / M 8,290.79 / L 8,391.16 / HD 8,493.03, up $19.48 from the totals above (converter −$1.00, buffer +$0.53, camera +$19.95; the SBC row was already priced at $399.00).
+
+| Item | Call | Where |
+| :--- | :--- | :--- |
+| Dynamixel half-duplex buffer | TI SN74LVC2G241DCUR (dual 3-state buffer, VSSOP-8), about $0.526 each at 1–99 (UNVERIFIED: not on the fetched TI page; stock status conflicting), per the ROBOTIS TTL reference circuit. Run at VCC 3.3 V (inputs accept 5.5 V) and move the RX-side pull-up to 3.3 V. **OPEN:** ROBOTIS says its circuit is designed for a 5 V or 5 V-tolerant MCU and to use a level shifter otherwise; the 3.3 V drive level on the data line needs a bench scope check (B17). If it fails, use a level shifter | `docs/pinout.md`, `bom/build_bom.py`, `docs/BENCH_PROCEDURES.md` B17 |
+| 5 V logic supply | Pololu D36V28F5 (#3782), $31.95, input 5.3–50 V, 2.5–4 A typical, in place of the D24V50F5 ($32.95). **Correction:** this converter is the battery-to-5 V supply for the DevKitC-1 5 V pin, not a level shifter between the 3.3 V S3 and the servo buses (that job belongs to the buffer above). **Correction:** the D24V50F5 was not on backorder (a separate check reported 162 in stock; the Pololu page text shows status "Rationed (Active)" and no count), so POLISH_NOTES item 19 is corrected | `bom/build_bom.py`, `docs/POLISH_NOTES.md` item 19 |
+| SBC | Jetson Orin Nano Super Developer Kit 8 GB (SparkFun DEV-22098, $399.00; module and carrier in one board); DC jack 9–20 V, 4.2 A max; modes 7 W, 15 W, 25 W and MAXN SUPER; about 2.1 A at 25 W from 12 V, so it fits the 12.0 V SBC branch (11.52–12.46 V) and its 5 A fuse. **Correction:** the SBC does not run the Unit-1 firmware or drive the three UARTs; the ESP32-S3 does. **OPEN:** the SBC link would share the S3's native USB (GPIO 19 and 20) with the console because all three UARTs are on servos; the firmware decision is TBD | `bom/build_bom.py`, `docs/pinout.md`, `docs/POLISH_NOTES.md` items 10 and 15 |
+| Camera | Arducam IMX219 B0191 (SparkFun SEN-28170), $19.95, about 5 g (not on the SparkFun page), MIPI CSI-2; mounted on the brow above the eyes without changing the locked eye design (the head is not drawn, so the fit is TBD). **Incompatibility:** its 15-pin ribbon needs the Arducam CB014 15-to-22-pin cable for the dev kit's 22-pin CSI connector (price TBD, a `TBD` row in the BOM). Power draw TBD; the 5 g is not added to the mass budget | `bom/build_bom.py`, `docs/pinout.md` |
+
+## Documentation scope (Craig, relayed 2026-12-09)
+
+| Item | Decision |
+| :--- | :--- |
+| Goal | Craig is **not building now**. The goal is documentation completeness: a competent stranger should be able to build Unit-1 from the documents alone. |
+| Bill of materials | `docs/BOM.md` and `docs/BOM.csv`, generated by `bom/build_bom.py`; floor estimate as of 2026-12-09, excluding shipping, tax, tools, molds and printers; ROBOTIS prices are a snapshot taken during the shop migration. |
+| Stand-ins | every part the repo does not select is labeled **STAND-IN, not selected** with the requirement a substitute must meet; every unpriced item has a sourced price or `TBD — guidance:` |
+| Builder's guide | `docs/BUILDERS_GUIDE.md`: what to order first, print and machine, harness, safe power-up sequence, open decisions |
+
+## Pending, conditional: optimized variant switch (Craig-decided, voice, 2026-12-09; threshold amended twice at 9:33 PM PT)
+
+**Status: CONDITION MET and APPLIED (2026-12-09, 9:37 PM PT).** The optimized-variant price result put every size under $15,000 (S $8,919.46, M $9,008.04, L $9,143.15, HD $9,245.02, from the separate pricing job), so main switched to the optimized variant; see the next section. The rows below are kept as the decision history.
+
+| Item | Decision |
+| :--- | :--- |
+| Craig's decision | A performance-optimized BOM variant is being priced as a separate proposal. If its per-size totals come in at around $15,000 or below, the main design switches to the optimized variant. If they come in significantly above, the current BOM stays and the optimized variant is documented as an optional upgrade path. |
+| Interpretation (Jade's call (t315u rule), review) | The switch applies only if all four sizes (S, M, L, HD) are at or below about $15,000, floor estimate, excluding shipping and tax. Mixed results, or any total above about $15,000, go back to Craig. |
+| Superseded 9:33 PM | Earlier thresholds, history only: about $10,000 (9:24 PM, with totals from $10,000 to about $10,500 going back to Craig), then about $12,000 (9:33 PM, with totals above about $12,000 going back to Craig). Both are replaced by the $15,000 threshold above. |
+| Current BOM for comparison | Pro-rata floor totals today: S $8,202.21, M $8,290.79, L $8,391.16, HD $8,493.03 (`docs/BOM.md` section 1). |
+| Effect | At the time of the entry, none. Applied on 2026-12-09 at 9:37 PM PT (next section). The "current BOM for comparison" row is the previous baseline. |
+
+## Switch to the optimized variant, best parts, two arm branches (2026-12-09, 9:37–9:45 PM PT)
+
+Tags: **Craig-decided (conditional switch met, 2026-12-09)** for the swaps SW1–SW7 and locks 1–4; **Craig-decided (best parts, 9:38 PM)** for taking the top-spec part wherever a part was held back for cost only; **Craig-decided (9:39–9:40 PM)** for two arm branches and the XM430 on shoulder yaw; **Craig-approved (2026-12-09)** for the six design-review items. The $15,000 figure is a sanity check, not a block (Craig, 9:38 PM).
+
+| Item | Decision | Effect |
+| :--- | :--- | :--- |
+| SW1 / SW2 | Dynamixel XM540-W270-T on both knees and both hip rolls (4), replacing the MX-64AT | $482.89 each (robotis.us product data); knee one-leg stall margin at high mass 5.16 / 5.04 / 5.05 / 5.04× (S/M/L/HD) and hip roll 2.51× (M), 2.17× (L), 1.87× (HD), per the optimized-variant analysis (sim/ not re-run); 30 rpm against the MX-64's 63 rpm |
+| SW3 | Feetech STS3250 ankles (4), replacing the ST-3215-C018 | same envelope and connector; stall 4.2 A each; rated 6–12 V |
+| SW4a/b/c | Each 12 V leg branch split into a hip/knee branch and an ankle branch: +2 TDK converters, +2 PN Labs cut-offs, +4 × 10 A fuses | hip/knee bound 15.2 A, ankle 8.4 A |
+| SW5 | MEGA main fuse 125 A (was 100 A) | battery-side all-stall bound about 114.7 A (estimate) |
+| SW6 | Adafruit BNO085 IMU (was MPU-6050) | **open:** the firmware still drives an MPU-6050 at 0x68; a BNO08x driver is needed |
+| SW7 | Turnigy Graphene Panther 4S 6000 mAh at L and HD only | S and M keep the 5000 mAh pack (torso fill). **Since the 9:55 PM follow-up: L only; HD uses the Nexus 4S3P P50B** |
+| Lock 1 (kept) | Surge and overvoltage protection stay as separate PN Labs modules | no 20 A converter with a built-in OVP that trips at or below 12.0 V was found |
+| Lock 2 (superseded) | Single 12 V arm branch, applied 9:37 PM, **superseded 9:39 PM** by Craig: two arm branches restored (one converter, one cut-off and one fuse pair per arm) | the −$69.47 saving is undone |
+| Lock 3 (kept) | The 20 A output fuses stay | the TDK i6A4W overcurrent threshold is 27 A, above 20 A |
+| Lock 4 | Stepped (unequal-radius) printed spools replace the 40 take-up springs and carriers | **open:** spool CAD not drawn; residual loop error needs a re-simulation; the thumb does not fit one ratio |
+| Best parts: hip yaw | XM430-W350-T on both hip yaws (was XL430-W250-T) | $310.39 each (robotis.us product data, 2026-12-09); same 28.5 × 46.5 × 34 mm envelope; 82 g; stall 2.3 A |
+| Shoulder yaw (resolved, Craig-decided 9:39–9:40 PM) | XM430-W350-T on both shoulder yaws with two arm branches; non-negotiable per Craig | per-arm stall bound 10.5 A (2 × 4.1 + 2.3) on a 20 A converter; arm fuses 10 A → 15 A (10 AWG, 15 A bundled); same envelope, so the shoulder block does not change |
+| Shoulder pitch and roll | Stay MX-64AT | not a cost tradeoff: an XM540 halves the speed and nothing there is short of torque |
+| Not a cost tradeoff (kept) | XM540 on hip pitch (speed, no deficiency), Dynamixel ankles (fit, 17.6 A), a 6S pack (new BMS, charger, fuses, trims), the Panther at S and M (torso fill) | unchanged |
+| Fingers and toes | Stay STS3032 | a Dynamixel does not fit the finger and toe envelopes or the mass budget |
+| Review 1: SBC power profile | The SBC drops to its 7 W mode whenever it is not running inference | requirement in `SYSTEMS_SPEC.md` section 6; PCM and runtime figures are review estimates (about 44–47 min PCM, 55–64 min runtime), sim not re-run |
+| Review 2: SBC link | SBC to ESP32-S3 over the S3's native USB, shared with the console | firmware decision open; VBUS must not back-feed the 5 V logic rail |
+| Review 3: harness | Copper re-derived from the branch layout with return conductors (about 1.73 kg at S); battery, contactor, main fuse and bus bar co-located; main feed about 0.3 m; branch-wire BOM rows now priced for both conductors | mass check in `SYSTEMS_SPEC.md` section 12 |
+| Review 4: firmware current budget | Firmware sets servo current or torque limits so the simultaneous draw stays under the main fuse | register support unverified |
+| Review 5: Dynamixel star hub | One spur per limb from a passive TTL hub (ROBOTIS 3P Extension PCB, $4.03) instead of one daisy chain | VDD must not pass through the hub between branches |
+| Review 6: S compute | Size S uses a bare Orin Nano 8 GB module and a compact carrier to fix the torso overflow; M, L and HD keep the dev kit | module $449.00 UNVERIFIED (Octopart listing of Arrow); carrier TBD |
+| Totals (pro-rata, `bom/build_bom.py`) | S $10,214.86, M $10,259.76, L $10,390.42, HD $10,492.29 (whole packs S $10,438.24, M $10,538.08, L $10,653.85, HD $10,755.72); **superseded by the 9:55 PM follow-up totals below (S $10,318.88, M $10,363.78, L $10,494.44, HD $10,787.59)** | previous baseline S $8,202.21, M $8,290.79, L $8,391.16, HD $8,493.03 (`docs/BOM.md` section 8); margin to $15,000 at least $4,507.71 (HD) |
+
+Why the repo totals differ from the pricing job's $8,919.46–$9,245.02: the job started from an older baseline, priced one arm branch and kept the XL430s. The repo adds the best-part XM430s (+$1,145.96), the second arm branch, the S module (+$50.00 over the dev kit), the hub (+$4.03), the two-conductor branch wire and the 10 AWG ankle wire, and the shorter main feed.
+
+### Jade's call (t315u rule), review: calls made while applying the switch
+
+| Item | Call |
+| :--- | :--- |
+| Arm fuses | 10 A → 15 A, because the XM430 raises the per-arm stall bound to 10.5 A, above 10 A; 15 A is the 10 AWG bundled rating, so the wire stays 10 AWG |
+| Ankle-branch wire | 10 AWG (a 10 A fuse needs more than the 9.3 A of 12 AWG); priced with the existing 10 AWG row |
+| Hip block CAD | Hip roll pocket changed to the XM540 envelope and the yaw pockets to the XM430 (same size as the XL430); the hip stack grows from 129.5 to 132.5 mm |
+| Knee CAD | Not changed; annotated. The XM540 fits loosely inside the MX-64 femur pocket; a fitted pocket changes `bone_width`, the CI-checked keys and the variant table, which need a sim re-run |
+| BMS stand-in requirement | Raised from ≥ 120 A to ≥ 135 A continuous (1.17 × the new 114.7 A bound, the same ratio as before). The DALY 120 A stand-in no longer meets it and is flagged, not replaced. **Replaced 2026-12-09 9:55 PM PT follow-up** by the DALY Smart Active Balance 200 A (below) |
+| Previous baseline | Kept in `docs/BOM.md` section 8 for comparison |
+
+### Known limitations and deferred items (Craig, 9:43–9:45 PM)
+
+| Item | Status |
+| :--- | :--- |
+| Human-motion test protocol | Unit-1 has a human-motion test protocol (walking, turning, reaching, bending, posture and transitions, arm swing). **Hard acceptance criterion:** meet or exceed published human baselines for joint range of motion, gait timing, arm swing and balance during transitions. The baseline numbers are **TBD**, to be sourced from published clinical or gait data; none is invented here. **Known gap:** the straighter stance and the XM540 knees (about 30 rpm) likely miss human walking speed and knee bend. **DEFERRED** by Craig to a follow-up iteration after this switch and the human-motion sim results; the XM540 knees and the stance geometry are not changed. |
+| Hands (deferred backlog) | Basic grip ability **and** human-like finger movement (natural, coordinated finger motion; fine manipulation still not required). Out of scope for the 2026-12-09 switch; a later pass will verify both with the existing 15-DoF-per-hand STS3032 tendon fingers. No finger servo or gripper hardware is changed. **Update 2026-12-09 (hand pass):** firmware module, host tests and `docs/HANDS.md` written; nothing is verified on hardware (B19 to B23). |
+
+### Craig-approved follow-up (9:55 PM PT, 2026-12-09): replacement BMS, best battery, HD margin
+
+Craig: "Pick a replacement board. Top tier if possible. Best battery possible. And HD margins should be optimized." Every part below is real and sourced in `docs/BOM.md` (URL, price, fetched 2026-12-09); anything unsourced is TBD. Details, tables and the mass ladder: `docs/SYSTEMS_SPEC.md` sections 5 and 12; `bom/mass_budget.py` reproduces every mass figure.
+
+| Item | Pick | Price | Why it beats the alternatives |
+| :--- | :--- | :--- | :--- |
+| BMS | DALY Smart Active Balance 4S-8S 200 A (R24TM-200A family) | EUR 113.38 at OnVOLT = $123.36 (ECB 1.088); VAT, shipping, import extra | 200 A continuous (1.73 × the 115.9 A bound, 1.6 × the fuse; the bound was 114.7 A before the 10:17 PM knee change), 300 A discharge protection, 600 A short circuit, 1.1 A active balance, UART / CAN / RS485 / Bluetooth, 375 g, 176.7 × 66 × 21 mm, all from the DALY manual. The 150 A model is 1.31 ×; passive 4S 200 A parts have no datasheet depth; JK PB starts at 7S; REC Q and the controller-type BMSs are not 4S MOSFET parts. **Caveat: DALY is a volume brand, not premium**; no premium 4S part met the numbers with a datasheet |
+| Pack, L and HD | Nexus 4S3P Molicel P50B 15 Ah, QS8 lead (re-terminated to XT150) | $252.00 | 216 Wh, 180 A continuous (1.55 ×; 38.2 A per cell against the cell's 60 A), 900 g, about 240 Wh/kg against about 142–151 for hobby LiPo, steel-can cells from a tier-1 maker, NDAA, USA-assembled |
+| Pack, S and M | Turnigy Rapid 4S 5000 mAh (kept) | $36.76 | the Nexus (475 cm³) does not fit the S pelvis or the M torso; the Nexus 4S2P is 1.05 ×, below the 1.20 × rule |
+| Pack, L (changed; approved by Craig 10:33 PM PT, see the 10:22 PM entry below) | Turnigy Graphene Panther 4S 6000 mAh was kept at 9:55 PM; now the Nexus 4S3P | $60.72 (Panther, now the fallback) | at 9:55 PM the Nexus would have put the L high end at 15.09 kg, over the then 15 kg cap; the cap is now 27.2 kg |
+| Contactor | Gigavac GV200MAB-1 (500+ A, 380 g, hermetic, 12/24 V PWM coil) | $180.16, UNVERIFIED (Heilind page needs a browser; Octopart price) | the Albright SW80 interrupts 100 A and carries 125 A uninterrupted: the 115.9 A bound (114.7 A at 9:55 PM) exceeds its interrupt rating. SW80 kept as a fallback row |
+| Fuse blocks | Blue Sea 5028 (with cover, no negative bus) | $32.99 | same ratings (100 A per block, 30 A per circuit, 32 V), 0.19 kg against 0.25 kg: −300 g, −$53.50 |
+
+**Totals after the follow-up (pro-rata subtotal; whole packs in brackets), margin to the $15,000 sanity check:** S $10,318.88 ($10,542.26), margin $4,681.12; M $10,363.78 ($10,642.10), $4,636.22; L $10,494.44 ($10,757.87), $4,505.56; HD $10,787.59 ($11,051.02), $4,212.41 (whole packs: $3,948.98). Before: S $10,214.86, M $10,259.76, L $10,390.42, HD $10,492.29. **Mass after (skin on, estimate, low to high; before):** S 10.72–12.26 kg (8.55–10.21), M 11.73–13.47 (9.53–11.44), L 12.83–14.81 (10.75–12.94), HD 14.14–16.33 (11.78–14.19); headroom to the then 15 kg cap at the high end +2.74, +1.53, +0.19 and **−1.33 kg**; **superseded: the limit is now 27.2 kg (60 lb) and no size is over it (entry below, 10:22 PM PT; L also moved to the Nexus pack, so its figure is now 13.11–15.09 kg).** Cause: the post-switch figures carried a 300–600 g guess for converters, fuses, contactor and BMS while the selected hardware weighs 2,356–2,686 g; the follow-up also corrected the hip blocks (+48 g), the M copper scaling (−0.12 / −0.16 kg at M) and the SBC dev-kit mass at M, L and HD (+147 g).
+
+#### Jade's call for Craig's review (easy, reversible; applied)
+
+| Item | Call |
+| :--- | :--- |
+| Fuse blocks | Blue Sea 5028 instead of 5025 (−300 g, −$53.50); returns land on the main negative bus bar. Reverts to 5025 if a block-local negative bus is wanted (+300 g) |
+| Contactor | GV200MAB-1 in place of the SW80 (a rating failure, not a preference). Open: its DC break curve and the E-stop switch's 3.6 A DC coil pick-up rating (bench item B24) |
+| Packs at S and M | Unchanged (reasons above). L was left on the Panther at 9:55 PM because of the 15 kg cap; the Nexus now takes L (see below) |
+| BMS link | CAN to the S3's TWAI controller (transceiver, two free GPIOs, pins TBD) or through the SBC, because all three UARTs are used by servo lines; read-only, outside the E-stop path |
+| Nexus lead | Ordered with the QS8 option and re-terminated in the XT150 pair (QS8-S is about 110 A continuous, below the bound; XT90 is 90 A) |
+| Dock charge limit | At most 5 A (3 + 3 pogo contacts at 2 A each), which is 0.33C on the Nexus |
+| Mass accounting | Hip blocks at 140.58 cm³ (+48.03 g); copper scaled by s; bottom-up electrical hardware; SBC dev kit at M, L, HD; reproducible in `bom/mass_budget.py` with `test/test_mass.py` |
+| BMS price | The only quote available is in euros; converted at the ECB reference rate, shown as such |
+
+#### Needs Craig's OK (real design trade-offs only; conservative option kept; nothing below is applied)
+
+Revised at 10:25 PM PT 2026-12-09 for two standing changes from Craig: the mass limit is now 27.2 kg (60 lb), so the HD-trim options of the 9:55 PM table (standard-gauge harness, Eaton panels, Standard skin, hollow frame, Panther at HD, and "pick a package") are **not needed and not applied**; and Craig is not building Unit-1, so stock, price, sourcing and bench checks are TBD items for the fabricator (list below), not decisions for him.
+
+| # | Decision | Conservative option kept | Alternative and effect |
+| :--- | :--- | :--- | :--- |
+| 1 | ~~M torso overfill~~ **Approved by Craig 2026-12-09 10:40 PM PT: the M battery and electronics move to the pelvis as at S** (applied; see "Craig's decisions (10:40 PM PT)" below) | — | — |
+| 1a | **Closed: approved by Craig 2026-12-09 11:56 PM PT ("Yes do the swap with the backup bank"): the rear electronics pod, option A (GV200 main, two EV100AAANA group contactors, custom two-board mini-blade PCB), at all six sizes, with the 375 cm³ backup-bank envelope (pod depth 68 / 57 / 51 / 51 / 68 / 54 mm at S / M / L / HD / HD-S / HD-M, all inside the torso depth; the bank's chemistry and type stay TBD, set by the 6S job's recompute, GAIT_GAP_PROPOSAL section 14.8 for 6S, but it must fit 375 cm³ or less). BOM: the five Blue Sea 5028 blocks leave the totals (−$164.95, −950 g); two EV100s (+$425.40, +260 g) and 30 Keystone 3568 holders (+$25.59) enter; boards and pod shell stay TBD. Mass budget: pod estimate +0.21 to +0.56 kg per robot, labeled. Still open: the pod CAD, the spine-dock conflict on the back, and the aft CoM shift (bound 9–11 mm with the 375 cm³ bank; 12–16 mm with the 750 cm³ bank), which the sim job applies. Record: `docs/POWER_DIST_FIT_OPTIONS.md`.** History: **Electrical hardware does not fit the body at any size (new, found while applying 1)**: the selected set was 2,754 cm³ at S / M and 2,969 cm³ at L / HD with the DALY BMS (176.7 mm), which fitted no torso or pelvis in any orientation; **after Craig's 11:11 PM PT BMS pick (TinyBMS, 1b) it is 2,564 cm³ at S / M and 2,779 cm³ at L / HD and the BMS has a home in the pelvis slot; the contactor and the five Blue Sea 5028 blocks (1,508 cm³) still have none, so this item stays open**; with the real parts every torso is 170–289 % full (`docs/SYSTEMS_SPEC.md` section 14 item i, `bom/pelvis_packaging.py`) | Parts unchanged, flagged only | (a) five Eaton 15600-06-20 panels without cover instead of the 5028 (−942 cm³, −700 g, loses the covers); (b) one custom fuse-distribution board for the 30 fuses (volume and part TBD); (c) ~~a shorter-format 4S BMS~~ done at 11:11 PM PT: the TinyBMS in contactor mode (1b); (d) a smaller contactor with a DC break rating of at least 125 A (none selected); (e) an external electronics box, which changes the silhouette. Each changes a Craig-approved part or the outer shape, so it is a design trade-off ; **researched 11:44 PM PT in `docs/POWER_DIST_FIT_OPTIONS.md` (options A, B, C; none fits any torso, and the reserve bank of gait job 14.8 and the two group contactors of the controlled stop add to the set); after Craig approved finding the home, Jade's call for Craig's review (11:50 PM PT): option A hardware (GV200 main kept, two EV100 group contactors, custom two-board mini-blade PCB) in a rear electronics pod at all six sizes, pod depth 84 / 70 / 63 / 63 / 83 / 66 mm at S / M / L / HD / HD-S / HD-M, on stated 6S assumptions; BOM totals unchanged, three pending-review rows added; Craig confirms or replaces** |
+| 1b | ~~BMS fit~~ **Decided by Craig 2026-12-09 11:11 PM PT: option A, the Enepaq TinyBMS s516 with the GV200 contactor as the disconnect and a Hall current sensor** (applied; see "Craig's decision (11:11 PM PT)" below). Original entry: the DALY 200 A BMS (176.7 mm) fits nowhere at any size | DALY kept in the BOM, flagged (until the pick) | three options in `docs/BMS_FIT_OPTIONS.md`: (A) Enepaq TinyBMS s516 with the existing GV200 contactor and a Hall current sensor, fits every bay slot (HD-S and HD-M included), +$365.13 and −278 g before the sensor mass and a coil driver (both TBD), 150 mA passive balancing; (B) Chargery BMS8T-300 with the contactor, −$3.50 and −105 g, does not fit the bays; (C) keep the DALY in a back pod, $0 in parts, silhouette change and a clash with the spine dock contacts. **A chosen** |
+| 2 | ~~Firmware current limit~~ **Approved by Craig 2026-12-09 11:00 PM PT: the two-level limit** (see "Craig's decision (11:00 PM PT)" below) | — | — |
+| 3 | ~~Stance trim~~ **Approved by Craig 2026-12-09 10:40 PM PT: the straighter stance is the default** where the sim shows it lowers load at S and M (adjust as needed); the sim job owns the firmware and sim change (sim default at 038cb54) | — | — |
+| 4 | **Mass-trim options at HD** (gauge step, Eaton panels, Standard skin, hollow frame) | **Craig 10:40 PM PT: not applied; reference only** unless a later job shows a real need | listed in `docs/SYSTEMS_SPEC.md` section 12 for reference only |
+
+#### For the fabricator (TBD items, not decisions for Craig)
+
+- **XH540-W150-T:** robotis.us lists it Sold out with a stale 11/18/25 stock date and the ROBOTIS web shop is offline until 2026-12-14: confirm stock, lead time and price (page price $620.89); read the X540 drawing for the hole pattern (download returned HTTP 500) and settle the 44 mm (e-Manual) versus 45 mm (robotis.us) depth before cutting the knee pocket.
+- **XM540-W270-T, XM430-W350-T, MX-64AT:** same stock check (listed sold out); MX-64AT and MX-106T prices are repo snapshots.
+- **Knee spring assist:** pick an extension spring (about 0.2 N/mm, preload and travel per size in the BOM row and `cad/knee_assist.scad`) and cord; none is sourced.
+- **GV200MAB-1 contactor:** price is an Octopart figure ($180.16, UNVERIFIED); confirm the DC break rating at 125 A or more with Gigavac and the E-stop switch's DC coil rating (3.6 A pick-up at 16.8 V).
+- **DALY 200 A BMS:** replaced at 11:11 PM PT (nothing to buy); the BMS items are in the TinyBMS bullets below.
+- **Nexus 4S3P P50B (L and HD):** order the QS8 lead and re-terminate it to the XT150 pair; build time about 1–2 weeks.
+- **S and M hobby LiPo (Rapid):** bench-check the 20 % discharge headroom (B24); the C rating is a vendor claim.
+- **BMS link:** the TinyBMS talks UART, MODBUS or CAN through the Enepaq converter, or Bluetooth through its module; choose one, read the protocol document (not read), and settle the ESP32 pins and transceiver (TBD).
+- **Dock charge limit and charge-complete criterion:** set at 5 A or less; criterion TBD.
+- **Pelvis bay (M and S):** settle the bay height, the hip-yaw interface and the floor and flange bolt patterns (`cad/pelvis_bay.scad` is an envelope study; OVP, MEGA holder and bus-bar boxes are guesses to be replaced by the parts bought).
+- **Main fuse rerating:** read the Littelfuse MEGA temperature rerating graph at the measured pelvis-bay temperature (`docs/CURRENT_LIMIT_STUDY.md`).
+- **Main-feed current sensor (two-level limit):** source a part to the section 11 requirement (bidirectional ±150 A or more, ≥ 100 Hz, ±2 %, readable by the ESP32-S3) and run B27.
+- **TinyBMS (Craig's pick, 11:11 PM PT; `docs/BMS_FIT_OPTIONS.md`):** confirm stock, shipping, customs and US duty (the prices are ex-VAT euro quotes from Faktor Elektronik, `docs/BOM.md` price log; the set page was seen only in a search result); confirm the cooling-plate need in contactor mode (the plate is 12.4 mm thick and would not fit the S or HD-M slot); get the LEM DHAB S/133 body drawing (the dimensions in the packaging model are guesses); the TinyBMS contactor-control output pin and logic level; the GV200 coil economizer question (Gigavac AN-016 versus one seller page); the DC break rating of the GV200 at 125 A.
+- **Contactor coil driver (new part, TBD, requirement in `docs/SYSTEMS_SPEC.md` section 5):** at least 5 A at 16.8 V from the pack, driven by the TinyBMS output (3.0–75 V logic, 250 mA), 0.13 A hold at 12 V, flyback clamp, the section 8 full-cut chain (controlled stop, watchdog, service disconnect) in the coil loop, opens when unpowered; pick a part and put it on the BOM.
+- **Separate main-feed current sensor (Jade's call below):** source to the section 11 requirement (bidirectional ±150 A or more, ≥ 100 Hz, ±2 %, ESP32-readable), alongside the TinyBMS's LEM sensor (3.3 %, 70 Hz).
+- **Current logging:** log the pack current over the TinyBMS link during the study's cases in B24 to replace the estimates; B31 logs end-of-charge cell spread to replace the balancing-time estimate.
+- **Sim and tuning (design follow-up):** re-run `sim/` with the XH540 knee, the new assist and the 27.2 kg stress case, then retune the ankle PD gains (the earlier sim needed about 20–25 N·m/rad).
+
+### Craig's decision (2026-12-09, 11:11 PM PT): BMS option A, the Enepaq TinyBMS s516 in contactor mode
+
+Logged under Craig's name. **Decided: option A of `docs/BMS_FIT_OPTIONS.md`**: the Enepaq TinyBMS s516 150 A, using the existing Gigavac GV200MAB-1 contactor as the disconnect, plus a Hall current sensor. **Needs-OK 1b is closed.** The DALY R24TM-200A is removed from the BOM at all six sizes (S, M, L, HD, and the HD-S / HD-M proposal). No new authorization id came with this message; it is cited by time only.
+
+| Item | Applied (numbers are estimates; EUR at the ECB 1.088) |
+| :--- | :--- |
+| BOM | DALY $123.36 replaced by the TinyBMS set $347.43 (EUR 380 incl. 19 % VAT = EUR 319.33 ex-VAT) and its current sensor $141.10 (EUR 154.33 incl. VAT = EUR 129.69 ex-VAT); the main-feed sensor and the coil driver are unpriced TBD lines. **+$365.17 per robot ex-VAT at every size** (Craig's figure +$365.13 differs by rounding); **+$457.99 at the listed euro prices** (the DALY line was the listed price, probably incl. VAT). Shipping, customs and US duty are extra and unpriced |
+| Pro-rata totals | S $11,039.01, M $11,083.91, L $11,405.51, HD $11,507.72 (were $10,673.84, $10,718.74, $11,040.34, $11,142.55); whole packs $11,262.39, $11,362.23, $11,668.94, $11,771.15. HD-S and HD-M proposal totals move by the same $365.17 (`docs/SIZE_LADDER_PROPOSAL.md`) |
+| Mass | −278 g (97 g for 375 g) + 82 g LEM sensor + 40–120 g guessed for the main-feed sensor, coil driver and cable kit = −156 to −76 g. Skin-on S 10.61–12.23, M 11.61–13.43, L 12.99–15.05, HD 14.03–16.30 kg (was 10.76–12.30, 11.77–13.51, 13.15–15.13, 14.18–16.37); HD high end 10.90 kg under the 27.2 kg limit |
+| Fit | 95 × 65 × 9 mm board on edge in the slot beside the pack: spare width S 2.6, M 15.4, L and HD 7.5 mm, HD-S 9.3, HD-M 1.05 (about 1.1) mm; bay heights unchanged (150 / 142 / 117 mm); `cad/pelvis_bay.scad` models it and renders with `--hardwarnings`; check in `bom/pelvis_packaging.py` and `test/test_packaging.py` |
+| Balancing and dock time | 150 mA passive (100 mA typical) instead of 1.1 A active. A matched pack needs almost none and the balance runs in the CV tail of the 5 A dock charge, so no added dock time; a pack with 0.3 Ah of cell mismatch needs about 2 h at 150 mA against about 16 min at 1.1 A (estimate; `docs/SYSTEMS_SPEC.md` section 5; measured in B31 step h) |
+| Coil driver | requirement written (section 5 and section 8); part TBD, on the fabricator list below. Flagged: a BMS trip is an instant cut that bypasses the 11:23 PM PT controlled stop, so the reserve bank must sit on the load side of the contactor (layout, needs-OK 1a) |
+| Current limit and study | `bom/current_study.py` adds 2.7 W (coil hold 1.7 W plus BMS and sensors about 1 W, GUESS): every case +0.2 to 0.3 A, the all-stall bound row 117.6 A to 117.9 A (94 % of the fuse, 2.1 A under the 120 A fault bin). Peak study unchanged otherwise |
+| Bench | B24 retargeted to the contactor path and the TinyBMS thresholds; **B31 added: BMS trip opens the contactor** (cell over / under voltage, temperature, overcurrent, BMS power loss, E-stop independence, coil driver, balancing) |
+| Still open | needs-OK 1a (the contactor and the five fuse blocks have no home) |
+
+#### Jade's call for Craig's review (11:11 PM PT)
+
+| Call | Why | Effect if Craig prefers the other |
+| :--- | :--- | :--- |
+| **Keep the limit's ±2 % and ≥ 100 Hz on a separate main-feed sensor** (requirement only, part TBD, fabricator); the TinyBMS's LEM sensor (3.3 %, 70 Hz) is the cross-check | The approved two-level limit sets the sensor at ±2 % and ≥ 100 Hz; the LEM misses both. The conservative choice keeps Craig's numbers | Using the LEM alone saves one sensor (about 40–120 g guess and an unpriced part) but loosens the limit to about ±3.3 % (a 100 A setting could pass about 103 A) at 70 Hz bandwidth, and Craig's numbers would need to change |
+| TinyBMS overcurrent trip set above the 120 A firmware fault bin, with a delay (value TBD, B31) | The firmware limit and the 125 A fuse should act first; the TinyBMS has no 300 A protection like the DALY | A lower trip would open the contactor under load before the firmware sheds |
+| Added load of 2.7 W in the current study, labelled GUESS | The coil hold is datasheet (1.7 W); the TinyBMS draw is not read | none needed unless the TinyBMS draws far more |
+| Prices ex-VAT for the new lines | They match Craig's +$365 figure; both bases are stated | the as-listed basis is +$457.99 |
+
+### Craig's decision (2026-12-09, 11:00 PM PT): two-level battery current limit
+
+Logged under Craig's name. **Approved: the two-level current limit** of `docs/CURRENT_LIMIT_STUDY.md` (option D): 100 A battery side averaged over a 10 s window; short peaks up to the all-stall bound (117.2 A) for at most 2 s; shedding order hands and small 6 V servos first, then arms, legs last. **Spec only; no firmware code change** unless Craig asks.
+
+| Item | Specified (Jade, from Craig's numbers; details are Jade's call for review) |
+| :--- | :--- |
+| Where | `docs/SYSTEMS_SPEC.md` section 11 ("Firmware current limit: two-level"), `firmware/NOTES.md` ("Two-level battery current limit"), bench test B27 in `docs/BENCH_PROCEDURES.md` |
+| Window and peak timer | 100 ms bins, 10 s sliding average; peak timer starts above 100 A, runs while above 95 A, sheds at 2.0 s; re-arms after 1 s below 95 A and the average below 90 A |
+| Shedding steps | one step per 0.5 s while over: (1) hands and small 6 V servos to 50 %; (2) those to 30 % and arms to 70 %; (3) legs to 85 % (floor) |
+| Recovery | average below 90 A and bin below 95 A for 2 s; one step per 2 s in reverse order; limits ramp back at 10 % per second |
+| Fault | a 100 ms bin above 120 A: step 3 at once and a latched fault |
+| Sensor | main-feed current sensor, part **TBD** (requirement in section 11; for the fabricator); TinyBMS (LEM) current as a cross-check, since 11:11 PM PT; a servo-register estimate with a +10 % bias as the logged fallback |
+| AK60-6 caveat | not in the design (another job is fit-checking it); if adopted, the bound may reach about 137.5 A if its peak is all DC, so the limit must be re-derived for 6S first |
+
+### Craig's decisions (2026-12-09, 10:40 PM PT): M pelvis, current limit, HD trims, stance
+
+Logged under Craig's name. Applied by Jade where marked.
+
+| # | Craig's decision | What was done |
+| :--- | :--- | :--- |
+| 1 | **M torso: approved.** Move the M battery and electronics into the pelvis as at S | Applied: `sim/variants.py` `PELVIS_AT` covers S and M (`docs/SCALE.md` regenerated: the M torso goes from 89–101 % to **72–76 %** with the model's volume guesses); `bom/pelvis_packaging.py` checks the selected parts by box and orientation; `cad/pelvis_bay.scad` draws the bay envelope, pack placeholder, converter decks and mount bosses for each size (renders with `--hardwarnings`); `docs/SYSTEMS_SPEC.md` section 14 item i and the section 12 CoM note; `test/test_packaging.py`. **M pelvis fit:** footprint 98.6 × 80.5 mm. The Rapid fits only on end (136 mm). The core set (pack, 12 converters, OVP, MEGA fuse, bus bars, logic converter; 673 cm³, 1,142 g) needs about **142 mm** of bay height, under the 148.6 mm torso height. The BMS, contactor and five fuse blocks (1,705 g, 2,080 cm³) do **not** fit: needs-OK item 1a. **CoM at M (for the sim job; `sim/mujoco/` not edited):** the core set drops 3.3 mm (lump at 74.3 mm above the hip plane, now 71.0 mm), so the whole-robot CoM drops **about 0.3 mm**; the whole set in a 72 mm bay would be about 9–10 mm, but it does not fit |
+| 2 | **Firmware current limit: not decided.** Study peak loads at every size first | Done: `docs/CURRENT_LIMIT_STUDY.md` (`bom/current_study.py`, `test/test_current_study.py`). Recommendation in needs-OK item 2. No firmware changed. HD-S and HD-M pending (the size-ladder proposal is not on main); the AK60-6 + 6S knee proposal (cfff253, not approved) is included as a scenario |
+| 3 | **HD weight trims: not applied**, reference only unless a later job surfaces a real need | needs-OK item 4 marked; nothing applied |
+| 4 | **Stance: go with what the sim says works; the straighter stance is the default** if it lowers load at S and M | needs-OK item 3 and the gait-gap "Stance strategy" row marked; the sim and firmware change belongs to the sim job (sim default at 038cb54) |
+
+### Craig decision (2026-12-09, 10:22 PM PT): mass limit raised from 15 kg to 27.2 kg (60 lb)
+
+The robot's weight cap is now **60 lb = 27.2 kg (27.22 kg)**. The 15 kg hard cap, the 0.5 kg margin requirement and the mandatory HD trim are dropped. Applied: `bom/mass_budget.py` (`CAP_KG = 27.2`), `docs/SYSTEMS_SPEC.md` section 12 and the headers that quote the limit, `docs/SPEC_SHEET.md`, `README.md`, `docs/SCALE.md`, `docs/DESIGN.md`, `docs/LOCKS.md`, `sim/variants.py` (headroom column), the tests (`test_mass`, `test_docs`, `test_sweep`, `test_sim`).
+
+| Size | Mass, skin on (estimate, kg) | Headroom to 27.2 kg at the high end | Over 27.2 kg? |
+| :--- | :--- | :--- | :--- |
+| S | 10.72–12.26 | +14.94 | no |
+| M | 11.73–13.47 | +13.73 | no |
+| L | 13.11–15.09 (Nexus pack) | +12.11 | no |
+| HD | 14.14–16.33 | +10.87 | no |
+
+No size is over the limit. Not done: no stress case at 27.2 kg was simulated (the leg-joint stress row at 15 kg is scaled linearly to 27.2 kg in `docs/SCALE.md`, estimate); the HD trim was not applied.
+
+**Approved by Craig 2026-12-09 10:33 PM PT: the Nexus 4S3P pack at L (+$191.28).** Proposed by Jade at 10:25 PM PT; no longer a call for review. With the 15 kg cap gone, the only reason L kept the Panther (the Nexus would have put the L high end at 15.09 kg) disappears, and the Nexus 4S3P P50B fits the L torso at about the same fill as at HD (84–88 %). L therefore takes the Nexus: +276 g, **+$191.28** (L pro-rata $10,770.44 to $10,961.72), 216 Wh against 88.8 Wh, a 180 A pack with cell-datasheet support against a vendor C rating, runtime 165–192 min against 68–79 (estimate). The Panther stays in the BOM as a fallback row. S and M cannot take it (volume).
+
+**Totals now (pro-rata; whole packs in brackets), margin to the $15,000 sanity check:** S $10,594.88 ($10,818.26), margin $4,405.12; M $10,639.78 ($10,918.10), $4,360.22; L $10,961.72 ($11,225.15), $4,038.28; HD $11,063.59 ($11,327.02), $3,936.41 (whole packs $3,672.98). Before the knee change and the L pack (9:55 PM follow-up): S $10,318.88, M $10,363.78, L $10,494.44, HD $10,787.59; before the follow-up: S $10,214.86, M $10,259.76, L $10,390.42, HD $10,492.29.
+
+**What raised the masses from S 8.55–10.21, M 9.53–11.44, L 10.75–12.94, HD 11.78–14.19 kg to 10.72–12.26 / 11.73–13.47 / 13.11–15.09 / 14.14–16.33 kg** (`python bom/mass_budget.py`): (1) the published figures carried a 300–600 g allowance for converters, fuses, contactor, BMS and E-stop, while the selected hardware weighs 2,356–2,686 g (12 TDK converters 180 g, 6 OVP modules 168 g, GV200 contactor 380 g, five Blue Sea 5028 blocks 950 g, DALY BMS 375 g, plus guessed E-stop, MEGA fuse, bus bars and lugs): about +1.97 kg at every size, the dominant step; (2) the battery: the Nexus at HD (+276 g against the Panther) and now at L (+276 g), the DALY BMS counted above; (3) the Orin dev kit at 175 g instead of the 28 g module at M, L, HD (+147 g); (4) the hip blocks at 140.58 cm³ (+48 g for the pair); (5) the M, L, HD copper scaled by s, which lowers M, L and HD (−0.12 / −0.16 kg at M) and is partly offset at L and HD by a Panther inconsistency. The knee change adds no mass (165 g for both knee servos).
+
+### Craig-approved knee change (2026-12-09, 10:17 PM PT): XH540-W150-T knees plus the re-sized spring assist (GAIT_GAP_PROPOSAL option I)
+
+Craig approved option I of `docs/GAIT_GAP_PROPOSAL.md`: both knees (all sizes) become the Dynamixel **XH540-W150-T**; hip roll stays the XM540-W270-T. Applied on top of the 9:55 PM follow-up, same job.
+
+| Item | Change | Source / number |
+| :--- | :--- | :--- |
+| Part | XH540-W150-T x 2, SKU 902-0140-000, replaces 2 of the 4 XM540-W270-T | $620.89 each at robotis.us (fetched 2026-12-09 10:2x PM PT; page says Sold out and a stale 11/18/25 stock date), https://robotis.us/products/dynamixel-xh540-w150-t; e-Manual https://emanual.robotis.com/docs/en/dxl/x/xh540-w150/ |
+| Cost | +$138.00 per knee, **+$276.00 per robot at every size** | S $10,318.88 -> $10,594.88; M $10,363.78 -> $10,639.78; L $10,494.44 -> $10,770.44; HD $10,787.59 -> $11,063.59 (pro-rata totals, `bom/build_bom.py`); Dynamixel line $5,392.52 -> $5,668.52 |
+| Mass | none | 165 g like the XM540-W270-T (e-Manual); `bom/mass_budget.py` unchanged |
+| Envelope | none | 33.5 x 58.5 x 44 mm per the e-Manual (the robotis.us page says 45 mm: check); one ROBOTIS drawing file covers the XM540 / XH540 / XD540 family, hole coordinates still TBD |
+| Torque, speed | 7.1 N.m stall (was 10.6), 70 rpm (was 30), +0.5 A | ROBOTIS e-Manual; speed gap analysis in `docs/GAIT_GAP_PROPOSAL.md` |
+| Hip/knee branch bound | 15.2 A -> **15.7 A** (2.3 + 4.4 + 4.1 + 4.9) | 78.5 % of the 20 A converter, output fuse and 8 AWG; input fuse load about 14.9 A at 12.5 V in |
+| 12 V rail / battery-side bound | 68.2 A -> **69.2 A**; 114.7 A -> **115.9 A** (115.85) | under the 125 A fuse by 8 %; under the 130 A feed |
+| BMS requirement | 135 A -> **136 A** (1.17 x 115.9); pack requirement 137.6 A -> **139.1 A** (1.2 x) | DALY 200 A is 1.73 x the bound, Nexus 180 A is 1.55 x, GV200 500 A is 4.3 x; the SW80 fallback fails (100 A interrupt) |
+| Firmware current limit | **unchanged** (proposal 100 A = 80 % of the fuse, still awaits Craig's OK) | it is now 86 % of the all-stall bound |
+| Spring assist | re-sized to 0.355 N.m (3.62 kg.cm; was 3.06 kg.cm): `cad/knee_assist.scad` documents it and the drum radius is unchanged; spring requirement per size and a **TBD** spring row (no sourced part) added to the BOM | `docs/GAIT_GAP_PROPOSAL.md` section 9.4 |
+| CAD | comments only (femur, master, servo library, cluster): same envelope as the XM540, so the pocket status is unchanged (MX-64 pocket, open) | renders with `--hardwarnings` |
+
+**Knock-ons.** (a) *Hip block:* it holds hip yaw (XM430), hip roll (XM540-W270-T) and hip pitch (MX-64) only; the knee sits in the femur (`cad/femur_knee.scad`), so the hip block, its 132.5 mm stack and the 140.58 cm3 render are unchanged. The femur/knee interface and cable routing do not change (same body, same connector, 3-pin TTL, one spur per leg). (b) *Ankle tuning:* a faster (70 vs 30 rpm), lower-torque knee changes the knee-ankle dynamics; the sim-found ankle PD requirement of about 20-25 N.m/rad was found with the previous knee and must be re-run with the XH540 and the new assist; sim/ was not re-run here. (c) *Other:* the stance trim (flexion 25.0 / 20.0 / 16.0 / 14.5 deg) is a firmware change and a stance-geometry item, **not made** (stance geometry is Craig-locked); deep two-leg bends lose margin (1.5 x to 90 deg at no size beyond S per the proposal); the one-leg knee stall margin falls to 0.67 x the XM540 figure in the BOM note (estimate); XH540 stock, lead time and the hole pattern are TBD items for the fabricator (list above); bring-up order and bench B12/B10 currents updated; the bench procedure for the speed-versus-load check is still TBD.
+
+## Conflicts with locked specs
+
+The full list, (a)–(g) from the brief and (h)–(o) found in the work, is in `SYSTEMS_SPEC.md` section 14. Resolved by Craig: (a) rails, (b) mass, (c) skin-on. Craig-approved (t327u): knee pin, gate 6 order, ESP32-S3 UARTs. Craig-approved (t331u): (d) carbon-fiber wording, (e) spine contacts and magnets, (f) OVP for the 4S / 12 V buck, (g) DittoBot kill-switch duplication, (h) hand-placed docking, (i) torso volume, (k) block width, (l) knee continuous torque.
+
+## Hand pass: basic grips and human-like finger movement (2026-12-09, no hardware change)
+
+Craig's rule: the 30 STS3032 finger servos (thumbs included), the tendons and the stepped spools stay as designed; no gripper, sensor or servo is added or swapped. Result: the firmware hand module (`firmware/include/hand.h`, `firmware/src/hand.cpp` and the headers it includes), host tests (`test/test_hand.py`) and `docs/HANDS.md`. Sources and numbers are in `docs/HANDS.md`; bench procedures B19 to B23 in `docs/BENCH_PROCEDURES.md`.
+
+### Jade's call for Craig's review: easy calls made in this pass
+
+| Item | Call |
+| :--- | :--- |
+| Code layout | Header-only math, grip and frame code plus one controller class behind a `HandBus` interface; the same sources run in the firmware and in the host tests. `main.cpp` is not touched, so the hand is not yet wired into the stand loop |
+| Servo access | Goal position, speed, acceleration and torque limit (RAM registers) only; nothing in servo EEPROM is ever written |
+| Contact sensing | From present load (duty) and position lag; present current only if B20 shows it works |
+| Feedback rate | 5 servos read per 10 ms tick (each joint every 30 ms) |
+| Closing time | 0.5 s default, from the human aperture closure time of 480 to 654 ms; the planner lengthens it to keep the servo-side speed under 50 % of the spec-sheet no-load speed |
+| Synergy | Min-jerk trajectories; joint order from Li et al. 2023 (PIP first when closing, DIP and MCP first when opening, thumb first, little finger last); the delay sizes are proposals to be tuned in B22 |
+| Rest curl | The measured resting posture of Lee and Jung 2014 (means over all postures), clamped to the joint ranges |
+| Grips | Open, rest, power, pinch and hook; a lateral (key) grip is not implemented because no joint can produce the sideways force |
+| Thumb CMC range | Kept at 0 to 15 deg (the CAD also names a 20 deg extension; not used) |
+| Tests | The real firmware sources compiled with the host C++ compiler and driven from pytest (needs `g++` or `clang++`, present on the CI image) |
+
+### Needs Craig's OK: hard calls, conservative option taken
+
+| Item | Conservative option taken | What Craig decides |
+| :--- | :--- | :--- |
+| Torque cap per finger servo | 333 of 1000 (rated 1.5 / stall 4.5 kg·cm), hold 250, setter ceiling 500 | whether a higher cap is allowed once B21 gives force and temperature; a stronger grip costs servo heat and tendon and spool load |
+| Run before calibration | `enable()` refuses until the bench calibration (B19) sets `valid`; the design spool ratios are estimates for a plain 5 mm spool, not for the stepped spools | none, unless Craig wants an uncalibrated bench mode |
+| Coupling and sheath compensation | Both off until their signs are measured | none: the signs are bench facts |
+| Pinch | Implemented as a same-plane pose; it is expected to fail pad-to-pad because the thumb cannot oppose | whether to add a second thumb axis (a hardware change, `docs/SCALE.md` "Thumb CMC flag"), which this pass excludes |
+| Human-baseline fit | The hand is expected to miss human fast-grip speed by 2 to 3 times and to have no grip-force or touch data | whether the later test suite scores those against the human numbers as fails, and whether any servo, sensor or spool change follows |
+
+## Follow-up: firmware build fix and CI build check (Jade's call for Craig's review, 2026-12-09)
+
+| Item | Call |
+| :--- | :--- |
+| `firmware/src/main.cpp` line 123 | `BalanceOffsets trim = {0.0f, 0.0f);` had a closing parenthesis where a brace belongs; changed to `{0.0f, 0.0f}`. Nothing else in `main.cpp` changed and the hand module is still not wired into the stand loop |
+| CI firmware build | The GitHub Actions workflow now runs the PlatformIO build of the existing env `esp32-s3-devkitc-1` (`pio run -d firmware`) after the unit tests. `platformio.ini` leaves `platform = espressif32` unpinned, so CI installs the current release (9.0.0 on 2026-12-09, arduino-esp32 4.4); a later release could change the result, and pinning it would be a separate decision |
+| Extra compile error found by that build | The hand module's state name `HandState::DISABLED` collides with the Arduino core macro `#define DISABLED 0x00`, so the PlatformIO build failed on `hand.h` even after the brace fix. The state is renamed `TORQUE_OFF` (value 0 unchanged); it is a name only, no behaviour change. `docs/HANDS.md` and the Python test names still say `DISABLED` for that state (same value); they are updated in the thumb-servo pass. This touches two hand-module files outside the three files named for this follow-up; it is needed for the build to pass |
+
+
+## Gait gap: Craig's design decisions (2026-12-09, 10:26 PM PT; no BOM change)
+
+Applied in `docs/GAIT_GAP_PROPOSAL.md` (sections 3, 4.1, 6, 9.5, 9.6, 10, 11) and `cad/knee_assist.scad`. Craig is not building Unit-1: he decides design and specs, so purchasing, stock, drawing downloads and choosing particular spring parts are listed for the fabricator (proposal section 11), not as his questions. All numbers are estimates.
+
+| Item | Decision | Open |
+| :--- | :--- | :--- |
+| Speed target | **Scaled to robot size (Froude), not absolute human speed; it is the hard pass/fail target**: 576 / 537 / 505 / 505°/s at S / M / L / HD (292.7°/s × √(1740 mm ÷ robot height)) | none |
+| XH540-W150-T against that target | **Does not meet it**: 372 / 369 / 366 / 365°/s loaded, 0.65 / 0.69 / 0.72 / 0.72 of the bar (no-load 407°/s, 0.71 / 0.76 / 0.81 / 0.81). Kept as the best available part (approved 10:17 PM PT). Logged as a **known gap**; the BOM is unchanged | which actuator class could close it (proposal section 10: Y-series YM070-210-R051-RH, CubeMars AK60-6 V1.1 KV140 and AK70-10 KV100 reach the bar on vendor specs; all 24 V class, new femur pocket) |
+| Deep knee bends | **Stay at 90° on every size**, no bend cap. A **second spring that engages only past 60°** (M; 56° at L and 52° at HD, whose margin at 60° is already under 1.5× at the current masses) carries the extra: 0.66 / 2.20 / 2.81 N·m at 90° for M / L / HD, none at S (1.70× without it). Rate 11.3 / 27.6 / 20.2 N/mm, preload about 5 N, travel 5.3 / 6.8 / 9.5 mm to 90°. Zero torque below the engagement angle, so no swing loading at toe-off (47.6°) and no change to the first assist. `cad/knee_assist.scad` gains `drum2` and `assembly2` (lost-motion dog on a free second drum) | L and HD engagement angles (56° and 52° vs 60°, which leaves 1.48× and 1.36×); flexion past 100° (the spec limits spring-assisted flexion to 100°); L knee pin (5/16 in) at the added cord load, 1.42× now (L at 15.09 kg) and 0.91× with the load added arithmetically |
+| Second spring part | **TBD, for the fabricator to source to the proposal section 9.6 spec**; drum 2, lug and dowel material also the fabricator's. Not added to the BOM | none for Craig |
+| Stance strategy | **Superseded by Craig's 10:40 PM PT decision: the straighter stance is the default (adjust as needed).** Earlier: **Open.** The configured stance (29.95° / 24° / 19° / 17°) and the straighter stance (25.0° / 20.0° / 15.5° / 14.5°) are both kept as candidates while the sim job compares them. This replaces the earlier recommendation of the straighter stance and the 60° (L) and 54° (HD) bend caps | which stance |
+| Weight cap | **60 lb (27.2 kg)**, replacing the 15 kg figure; the "HD over the cap" framing is removed from the proposal. The 15 kg wording in other pages is not changed by this commit | none |
+
+## Craig-decided (2026-12-09, 10:19 PM PT): the four hand questions
+
+The four hard calls of the hand pass above are decided. Craig's standing rule (10:25 PM PT): Craig designs and specifies Unit-1 and does not build it, so stock, ordering and drawing-download questions are not for him; they are marked TBD for the fabricator.
+
+| # | Decision | What changed |
+| :--- | :--- | :--- |
+| 1 | **Add a second thumb servo per hand** (thumb opposition/rotation across the palm) to enable a true fingertip pinch. Hardware change approved | Servo: Feetech STS3032, same family and bus B as the other finger joints (fits torque and torso-pack space on the same basis as the existing thumb CMC servo). IDs 72 (left) and 73 (right) on STS bus B. CAD: `cad/thumb_opposition.scad`. Firmware: joint 15, `PINCH` commands the opposition. Docs: `docs/HANDS.md` section 10, bench B26, `docs/pinout.md`. Parts, mass and 6 V current: see the BOM/mass/power commit |
+| 2 | **No pre-calibration bench mode**; keep the safety gate | `enable()` still refuses until the calibration is valid. Unchanged |
+| 3 | **Torque caps stay at 333 closing / 250 hold** until B21 measures force and heat | Unchanged |
+| 4 | **In the human-baseline tests the hand's speed and grip-force gaps are documented known limits, not failures**, but are still tracked as metrics | Recorded here and in `docs/HANDS.md` section 8 |
+
+### Jade's call for Craig's review: design choices in the opposition axis (not questions for Craig)
+
+| Item | Call |
+| :--- | :--- |
+| Axis | Z, normal to the palm, through the thumb CMC axis of the palm; the thumb swings across the palm in a plane parallel to the palm |
+| Lift | Thumb carried 12 mm above the palm top (palm depth 10 mm + 2 mm gap, gap `[none]`), because in the palm plane the thumb overlaps the straight fingers from about 25 deg |
+| Range | 0 to 70 deg, AAOS abduction (`cad/finger_joint.scad`) |
+| Pinch opposition angle | 70 deg proposal `[none]`, set by B26 |
+| Power grasp | Opposition stays 0 `[none]` |
+| Not drawn | Turret tendon routing, extra sheath seats, bearing, strength: TBD for the fabricator |
+
+## Knee speed fix against the scaled target (recommendation for Craig's OK, 2026-12-09, 10:37 PM PT; not applied)
+
+Craig asked for a design that closes the knee speed gap at every size, including HD-S (s about 1.075) and HD-M (s about 1.225). It is in `docs/GAIT_GAP_PROPOSAL.md` section 12. It changes the BOM and the power architecture, so it is a recommendation only: `bom/` and `docs/BOM.md` are not edited, and option I (XH540-W150-T knees) stays the standing design until Craig decides. All numbers are estimates; HD-S and HD-M use placeholder masses until the size-ladder proposal lands.
+
+| Item | Recommendation | Open |
+| :--- | :--- | :--- |
+| Actuator | **CubeMars AK60-6 V1.1 KV140** on both knees ($298.90 each on the vendor page; 368 g; Ø79 × 39.5 mm; rated 3 N·m, peak 9 N·m, 560 rpm no-load at 24 V; CAN). Loaded speed is 4.3–4.9× the scaled bar at the 6S cutoff (3.0–3.4× if the driver speed field is capped at 30 rad/s) against 0.65–0.72× for the XH540-W150-T | Craig's OK; fit of a Ø79 mm knee on the 110 mm link; power-off collapse of a back-drivable knee (brake or controlled stop) |
+| Power | **6S pack** so the knees run at 24 V directly; existing 9–53 V converters and the 4S–8S BMS accept it. Hip branch 15.7 A to 10.8 A; 12 V rail 69.2 A to 59.4 A; battery-side bound 115.85 A to 99.9 A with the 10 A DC board rating per knee (137.5 A if the vendor's 22.7 A phase current were all DC, which is not physical at stall; bench TBD) | 6S packs, charger, dock, knee fuse, CAN transceiver: TBD, not priced |
+| Torque | Driver limited to about 7.1 N·m (estimate), so the 90° bend with the second spring and the stance tables carry over; the straighter stance is no longer needed (rated 3 N·m ÷ hold is 2.2–2.3×) | none |
+| Cost and mass per robot | −$643.98 on the knees (S $9,950.90 / M $9,995.80 / L $10,126.46 / HD $10,419.61 before the TBD items); +406 g | totals for HD-S and HD-M follow the size ladder |
+| Rejected | YM070-210-R051-RH ($2,748.39 each, sold out, 4–6 month lead; +$4,255.00 per robot, +1,250 g); step-up belt or gear (torque halves, radial load exceeds 40 N); spring storage (does not raise the servo's speed limit); AK70-10 (larger, kept as the alternative if more than 9 N·m peak is needed) | none |
+
+## Sim gap fixes, step 1: realistic sim (2026-12-09, ~10:40–11:05 PM PT; no BOM or firmware change)
+
+Craig's directive (10:37 PM PT): fix all the gaps, prioritized by the Basic-tier gate, making the sim realistic before tuning. Craig's 10:40 PM PT decision: the straighter stance is the sim default. Step 1 is in `sim/mujoco/sensors.py`, `sim/mujoco/harness.py`, `sim/mujoco/gait.py`, `sim/mujoco/build_model.py` and `sim/mujoco/servos.py`; results are in `sim/mujoco/standing_check.md`.
+
+### Jade's call for Craig's review: modelling choices in step 1
+
+| Item | Call |
+| :--- | :--- |
+| Servo integral gain | **0** in the sim (the Dynamixel X / MX(2.0) and Feetech STS factory default). The sim had an own-estimate I term (3/s) that caused the 1.8 / 3.1 Hz standing limit cycle behind the 446 mm/s Basic-tier sway |
+| Dynamixel Return Delay Time | Modelled at **0** (firmware sets it at boot). At the factory default (500 µs per servo) a 14-servo Sync Read takes 9.4 ms instead of 2.4 ms, close to the whole 10 ms loop. For the firmware job, not a hardware change |
+| IMU | BNO085 game rotation vector at **200 Hz** (3.7 ms typical latency, CEVA datasheet section 6.8) rather than 100 Hz (6.6 ms) |
+| Stance at L | The straighter stance at L is **15.5°, Y −282.7 mm**, the value on main in `docs/GAIT_GAP_PROPOSAL.md` section 9.5 after the L mass rose (the 10:24 PM message had 16.0°, −282.5 mm) |
+| Toe sheath coupling | Ankle pitch and roll shift each toe by sheath gap ÷ channel offset (0.074 / 0.064 / 0.057 rad per rad at S / M / L-HD). The controller compensates it from the measured ankle angles, the `firmware/NOTES.md` hand method extended to the toes. The direction of the shift is an estimate until bench B4 |
+| Toe drive | One STS3032 per toe (10 toes). Plain 5 mm spool (the stepped spool radii are not drawn) and sheath friction μ 0.075 over a 90° bend, both estimates: **0.21 / 0.24 / 0.28 N·m stall per toe** at S / M / L-HD |
+| Joint stops | Knee 0–135° and the toe ROMs come from CAD. The other joints keep the AAOS human ROM, because the robot's stops are not in the CAD (TBD) |
+
+## Size ladder proposal: HD-S and HD-M (Craig's request 2026-12-09, 10:36 PM PT; proposal only, no hardware file changed)
+
+Craig asked for two HD-class sizes, a "small HD" between S and M and a "medium HD" between M and L. **Correction to the request:** HD is not the largest size. In `sim/variants.py` HD has the same scale as L (s = 1.30, H = 584 mm); it differs by `wall_k` 1.5, the 9.525 / 6.223 mm knee pin, the Heavy skin and the Nexus pack. The new sizes are therefore HD-class parts at s = 1.075 (HD-S, H 483 mm) and s = 1.225 (HD-M, H 550 mm). The full study is `docs/SIZE_LADDER_PROPOSAL.md`; `bom/`, `sim/variants.py`, `bom/mass_budget.py`, the CAD master table and the tests are **not** edited (another job owns them, and the new rows are not on main yet).
+
+| Size | s | H (mm) | Skin-on mass (kg, low–high) | Headroom to 27.2 kg | Parts cost, pro-rata (includes the two thumb opposition servos) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| HD-S | 1.075 | 483 | 12.40–14.16 | 13.04–14.80 | $10,951.13 |
+| HD-M | 1.225 | 550 | 13.55–15.58 | 11.62–13.65 | $11,074.50 |
+
+### Jade's call for Craig's review: easy calls made in the proposal
+
+| Item | Call |
+| :--- | :--- |
+| Scales | Midpoints: HD-S s = 1.075, HD-M s = 1.225 (the request named none); H computed as the repo does (449 mm × s) |
+| Names | `HD-S` and `HD-M`, in the pattern of S / M / L / HD; a dictionary key and column heading only |
+| HD-class parameters | `wall_k` 1.5, 3/8 in knee pin, Heavy skin, Nexus 4S3P pack, Orin dev kit, undrawn structure × `wall_k`; the pin fits the scaled bar at both sizes |
+| Pack at HD-S | Carried as the Nexus pack in every number and flagged FAIL on packaging until Craig picks an option (the request said HD-class parts) |
+| Stance | The straighter option-I stance (the sim default since 10:40 PM PT): HD-S 20.0°, HD-M 16.0° (the XH540 rule `hold = continuous`, floored to 0.5°) |
+| Stage-2 engagement | 60° at both (the proposal's rule); HD-M has only 1.52× at 60° with stage 1 alone |
+| Dock volume | Interpolated linearly in s between the S, M and L dock volumes (an estimate; effect under $4) |
+| Cost method | The pro-rata method of `docs/BOM.md`, on a scratch copy of `bom/build_bom.py` with two added columns; the four existing totals reproduce main exactly |
+| Sim runs | Done on a copy (`sim/mujoco/` not edited): the servo-only standing sweep and the Basic-tier standing check with the two sizes added |
+
+### Needs Craig's OK: design questions from the proposal (conservative option taken)
+
+| # | Question | Taken for now |
+| :--- | :--- | :--- |
+| 1 | **HD-S packaging.** The Nexus pack does not fit HD-S: the pelvis core set needs about 171 mm of bay height against a 139.1 mm torso, the hip blocks are 2.1 mm too wide, and the model torso is 109–123 % full with the pack in it. Options: drop HD-S; HD-S with the S/M Rapid pack in the pelvis; a larger small-HD scale (s ≥ 1.10); a smaller 4S pack (none selected) | HD-S carried with the Nexus pack, flagged FAIL |
+| 2 | **HD-M layout.** Move the pack and core set to the pelvis as at M (bay about 131 mm against a 158.4 mm torso), or keep them in the torso (my stricter check: 100–106 % full) | Numbers carry the Nexus pack in the torso; the move is the M precedent |
+| 3 | **HD-M ankle.** The STS3250 is at 97 % of its 1.57 N·m rating in static one-leg stance and 1.0–1.5× it in the Basic-tier standing check, at 100 % of stall; HD-S is at 88 % and 0.43–1.08×. Gain tuning does not fix it (the servo-only hold has no stiffness threshold with the integral gain at 0). Accept with a thermal watch, or a stronger ankle at HD-M, L and HD | STS3250 carried |
+| 4 | **HD-M's thin 60° knee margin** (1.52×): engage stage 2 at 60° or earlier | 60° |
+| 5 | **Scales.** Are the midpoints what Craig wants (the hip-block fit favors HD-S at s ≥ 1.10) | Midpoints |
+
+Knee numbers at the high-end mass (HD-S 14.16 kg, HD-M 15.58 kg): the second spring must supply 0.55 N·m (HD-S) and 2.01 N·m (HD-M) at 90° for a 1.5× two-leg margin (rate 6.8 and 20.4 N/mm); the XH540 loaded speed is 0.666 (HD-S) and 0.705 (HD-M) of the size-scaled target.
+
+### For the fabricator (not Craig's items)
+
+The stage-2 spring for each new size (spec in `docs/SIZE_LADDER_PROPOSAL.md` section 6.2), the stage-1 spring stretch, the XH540-W150-T order, the STS3250 position-loop stiffness, thermal limit and torque at 11.5 V (bench), the pelvis dimensions once drawn, and the as-built mass check.
+
+### Gaps found (listed for the other jobs; none fixed here)
+
+`bom/build_bom.py` hard-codes four size columns; `sim/variants.py` torso volumes are guesses and `PELVIS_AT` covers S and M only; the CAD master and `knee_assist.scad` tables need two rows; `firmware/include/config.h` has no HD-S / HD-M stance; `sim/mujoco/build_model.py` (`STANCE_TRIM_Y`, `KNEE_ASSIST`), `sim/mujoco/standing_check.py` and `sim/mujoco/knee_stance_study.py` need entries; `sim/mujoco/gain_study.json`, `standing_result_*.json` and the README lines that describe them predate the integral-gain fix (the brief's "stood at 24.5, fell at 19.6 N·m/rad" matches none of them); `docs/GAIT_GAP_PROPOSAL.md` section 12 carries HD-S / HD-M at placeholder masses; `bom/current_study.py` has four sizes; the tests and docs that count four sizes. Details and numbers: `docs/SIZE_LADDER_PROPOSAL.md` section 8.
+
+## 2026-12-09, 11:09 PM PT — Craig's decisions on the size-ladder questions (HD-S pack, HD-M layout, stronger ankle)
+
+Craig answered items 1–3 of `docs/SIZE_LADDER_PROPOSAL.md` section 7.2. Work and numbers: section 10 of that document. With Craig's 11:12 PM PT pick of BMS option A (Enepaq TinyBMS s516 on edge in the bay slot, GV200 contactor as the disconnect) assumed throughout.
+
+### Craig's decisions
+
+| # | Decision (Craig, 11:09 PM PT) | What was done |
+| :--- | :--- | :--- |
+| 1 | **HD-S: find a smaller 4S pack** so the pelvis core set fits under the 139.1 mm torso | Researched; options in section 10.2. **No BOM change**; the pick is Craig's |
+| 2 | **HD-M: battery and electronics in the pelvis, as at M** | Applied: `sim/variants.py` `PELVIS_AT` lists HD-M behind an `if n in VARIANTS` guard (a no-op until the integration job adds HD-M to `VARIANTS`; an unguarded key would raise a KeyError). Bay 131.5 mm vs 158.4 mm torso, model torso fill 74–84 % → 60–62 %, robot CoM 1.3–1.5 mm lower (estimates, section 10.1) |
+| 3 | **A stronger ankle for HD-M, L and HD** | Requirement and candidates in section 10.3. **No BOM change** until Craig approves |
+
+### Needs Craig's pick / OK
+
+| # | Question | Recommendation |
+| :--- | :--- | :--- |
+| 1 | **HD-S pack:** A, Nexus 4S2P P50B (off the shelf, 120 A, 144 Wh, core set 141.1 mm: 2.0 mm over at 75 % packing) or B, a 4S2P build from 8 Molicel P50B (120 A, 144 Wh, 136.7 mm: fits). Both meet the two-level limit (1.20 × 100 A sustained) but not the old 1.20 × 117.2 A rule; runtime 0.67 × the Nexus 4S3P, 1.95 × the Rapid | **B** (only one that fits at the 75 % estimate) |
+| 2 | **Ankle targets:** continuous ≥ 3.65 N·m (1.5 × the 2.43 N·m largest sim RMS), stall ≥ 6.2 N·m (1.5 × the 4.13 N·m toe-edge torque); toe offload from sim step 3 may lower them | Accept as the working targets |
+| 3 | **Ankle part:** STS3250 + 2.5:1 stage (12.26 / 3.92 N·m, 180 °/s, same bus, current bound unchanged), or STS3095-C002 (+480 g, +$56.04 per robot, does not fit the envelope, battery-side bound 141.1 A > 125 A fuse), or XM540-W270-T (+$1,631.60 per robot, bus move) | **STS3250 + 2.5:1** at HD-M, L and HD. **→ Update 2026-12-10: the stage FAILED Craig's condition (parent relay 11:46 PM PT, sim step 3 entry); option only, the stock STS3250 stays.** |
+| 4 | **M pack (optional):** a 4S2P pack also fits the M bay better than the Rapid (about 120–123 mm vs 142 mm against 148.6 mm), with 1.95 × the energy, +110 g | Not applied; Craig's choice |
+
+### Jade's calls for Craig's review
+
+- Pack criterion at HD-S: the two-level limit (≥ 1.20 × 100 A sustained, 117.2 A peak within the continuous rating), as approved; the old 1.20 × all-stall rule would exclude every pack that fits.
+- Rejected: CNHL G+Plus 4S 3000 70C (136 mm on end, 142.0 mm core set, the Rapid's failure; 44.4 Wh) and a 4S3P Molicel P30B build (90–108 A, below 120 A).
+- HD-M `PELVIS_AT` applied with a guard rather than waiting for the integration job, so the decision is in the model now and nothing breaks.
+
+### For the fabricator (not Craig's items)
+
+Cell sourcing and the 4S2P P50B pack build (spot-welded nickel, wrap, balance leads to the TinyBMS, XT150 lead; materials and cost TBD), or the Nexus 4S2P order if Craig picks A; the bay layout and the bus-bar position if A is picked; the ankle gear or linkage stage parts and drawing (mass, cost, envelope TBD) once Craig approves; bench check of the stage efficiency and the ankle speed.
+
+## Gait gap: Craig's decisions of 2026-12-09, 10:57 to 10:59 PM PT (fit check, power loss, steps 3 to 5)
+
+Applied in `docs/GAIT_GAP_PROPOSAL.md` sections 13 to 16, `cad/knee_assist.scad`, `bom/build_bom.py` and the L pin files. Craig designs and specifies; stock, ordering, and part picks are for the fabricator (section 11 of the proposal).
+
+| Item | Decision (Craig) | Result and what changed |
+| :--- | :--- | :--- |
+| Knee swap to the AK60-6 V1.1 KV140 plus a 6S pack (10:57 PM PT) | **Conditional on a fit check at every size together** | **Does not fit at any size** (Ø79 × 39.5 mm against a 22.0–35.8 mm bar; shortfall 21.6–28.5 mm per side in z, 26.5–29.5 mm distal in y). **Not approved; BOM, parts list and power documents not changed for it.** Options with numbers: resized knee block (+0.53 to +0.68 kg per robot), a smaller sourced motor (AK45-10 V3.0, 60–66 mm deep block), or carry the XH540 gap (recommended; needs Craig's OK). Section 13 |
+| Power-loss behaviour (10:58 PM PT) | **Controlled lowering to a safe crouch; no brake**, all sizes, either motor | Section 14: reserve bank on the knee branch, trigger below 12.8 V or contactor open, 30°/s descent to 90°, 2.17–2.52 s, 264–348 J (16.7–22.0 F on the 12.8 → 11.5 V window), 2 s hold, then limp; B28. Kill switch kept instant and total unless Craig says otherwise. Hip and ankle holds not yet in the reserve |
+| Second-spring engagement (10:59 PM PT, step 3) | **L 56°, HD 52°, M 60°.** Craig said "keep 60° on S and M"; **S has no second spring** (it passes 90° at 1.70× without one) | HD-S 60° and HD-M 56° are **Jade's calls for Craig's review** (interpolated in scale; HD-S is below M's scale and stays at 60°). Spring rows added to the BOM as TBD, for the fabricator. Sections 9.6 and 16 |
+| Spring release (10:59 PM PT, step 4) | **Design a release so the knee can kneel and sit beyond the 100° spring-assisted cap** | Commanded stage-2 cord keeper, fail-engaged: `cad/knee_assist.scad` parts `keeper`, `gate`, `assembly_release`; about 4.4 g per knee without the actuator; firmware behaviour is a spec only; B29. Compatible with the lowering (crouch 90°). Section 15 |
+| L knee pin (10:59 PM PT, step 5) | **5/16 in to 3/8 in (9.525 / 6.223 mm), as HD** | CAD (`unit1_master.scad`, `knee_assist.scad`), `sim/variants.py`, BOM (Speedy Metals 4468; L −$0.34 to $11,040.34 pro-rata), SCALE and SIM_RESULTS tables regenerated, FAB_GUIDE, B7, test added. +5.2 g per robot at L. Margin 2.61× at 3 × 15.09 kg (was 1.42×), 1.67× with the stage-2 cord load (was 0.91×) |
+
+**Jade's calls for Craig's review:** HD-S 60° and HD-M 56° engagement; the descent rate (30°/s), crouch (90°), 2 s hold and 2 W controller load in section 14 (all choices, not sourced); the release gate friction (an assumed μ of 0.2). **Open for Craig:** carry the XH540 gap or take a deeper knee block; whether a kill-switch press also triggers the lowering; whether the hip and ankle holds go in the reserve; what happens after the 90° hold (a 71–93 mm drop to the flexion stop).
+
+## Sim gap fixes, step 2: standing balance controller (2026-12-09, ~11:05–11:25 PM PT; no BOM or firmware change)
+
+Craig's directive (10:37 PM PT) step 2, with the 10:45 PM PT toe instruction (the controller actively uses the toes). Code in `sim/mujoco/balance.py`, `sim/mujoco/sensors.py` (tilt estimator), `sim/mujoco/gait.py` (hook), `sim/mujoco/basic_tier.py` (settle); results in `sim/mujoco/standing_check.md` (after) and `sim/mujoco/standing_check_basic.md` (before). Every size and mass case now stands 30 s with realistic sensing under the 4.54 mm/s bar (2.7–4.3 mm/s, three noise seeds; before 172–438 mm/s). All gains are sim estimates until the bench.
+
+### Jade's call for Craig's review: controller choices in step 2
+
+| Item | Call |
+| :--- | :--- |
+| Body tilt | From **leg kinematics + the BNO085 gyro** (complementary filter, 0.3 s), not the IMU orientation alone. The orientation's per-sample noise times the CoM height drove the ankles (150 mm/s sway) |
+| Balance law | Capture-point (DCM) feedback to a CoP target, ankle pitch / roll torque = weight × load share × CoP shift, capped at 85 % stall. A Kalman filter on the inverted-pendulum model was tried and dropped: it is wrong side-to-side in double support and brought the 3 Hz limit cycle back |
+| Servo D gain, standing set | Per size, on hip roll + ankle roll and on ankle pitch: × 4 / 1 (S), × 5 / 1 (M), × 8 / 3.5 (L, HD) over the default. One schedule for all sizes did not work (S and M failed with the L / HD values). A firmware register setting, not a hardware change. It slows those joints in the sim, so walking gets its own set (step 5) |
+| Toes | Compliant (STS P gain ÷ 10), 25 % stall baseline grip on all 10 toes, curl for forward tipping once the ankle passes 25 % of its cap, nothing extra backward or sideways. Quiet standing uses 17–21 % toe stall (the grip); a forward push survived rises 0–38 % with the toes, a backward push falls 0–25 % at S / M (grip moves the CoP forward). A grip that fades when tipping backward was tried and made standing unstable, so it is off |
+| Noise model | Gyro noise 0.005 rad/s per sample (estimate) and bias 0.01 rad/s; IMU tilt bias 1.5° (datasheet static error). At 0.02 rad/s gyro noise M high and HD sway 12–13 mm/s (fails the bar). For the fabricator: measure the real gyro noise on the bench |
+| Settle | The firmware holds the stance with gravity feed-forward and toe sheath compensation, and loads the standing gain set, before the balance loop starts (removes the start-up torque step that read as "100 % ankle" at L / HD in step 1) |
+| M pelvis move (Craig-approved 10:40 PM PT) | Not changed in the sim model: `bom/pelvis_packaging.py` on main gives a 0.3 mm whole-robot CoM drop for the core set that fits, below what the model resolves. The 9–10 mm drop applies only if the whole electrical set fits, which is the open 1a trade-off |
+
+Gain sensitivity (servo D ± 25 %, 32 runs, all stood): roll D changes keep 7 of 8 cases under the bar; ankle-pitch D changes keep 11 of 16 (worst 31 mm/s, S mid at × 1.25). For the fabricator: tune ankle-pitch D per size on the bench.
+
+## Gait gap: Craig's decisions of 2026-12-09, 11:23 PM PT, and the parent answers (logged as Jade's call for Craig's review)
+
+Applied in `docs/GAIT_GAP_PROPOSAL.md` (sections 6, 13.6, 14, 16), `docs/SYSTEMS_SPEC.md` section 8 and `docs/BENCH_PROCEDURES.md` (B28 revised, B30 new). No BOM, CAD or firmware change in this entry.
+
+| Item | Decision | Status |
+| :--- | :--- | :--- |
+| Q1 speed gap (11:23 PM PT) | **Craig: keep the XH540-W150-T and accept the speed gap.** The AK60-6 and AK45-10 options are **not adopted** (closed). The loaded ratios 0.65 / 0.69 / 0.72 / 0.72 / 0.67 / 0.71 of the scaled bar (S / M / L / HD / HD-S / HD-M) stay documented as an **accepted gap** | decided by Craig |
+| Q2 kill switch (11:23 PM PT) | **Craig: the kill switch triggers the controlled lowering** (not an instant total cut). Press: all non-leg loads cut at once; legs, hips and ankles run the lowering on the reserve; full cut at the end. A max-time **watchdog forces the full cut at 15 s** (Jade's number). The kill switch is now a **controlled stop** (like IEC 60204-1 category 1) rather than an instant cut (category 0). Revises `SYSTEMS_SPEC.md` section 8 | decided by Craig; watchdog value is Jade's call |
+| Service disconnect | **Jade's call for Craig's review:** a separate manual service disconnect cuts everything instantly, including the reserve bank, for maintenance and fire; the bank (10.1–11.8 kJ at 16.8 V) is discharged by a switched resistor (below 5 V in 60 s) plus a bleeder | Jade's call |
+| Q3 hip and ankle holds | **Parent answer: yes, include them in the reserve** (conservative). Bank resized: 1,133 / 1,246 / 1,273 / 1,320 / 1,282 / 1,303 J; 71.7 / 78.9 / 80.6 / 83.6 / 81.2 / 82.5 F (12.8 → 11.5 V window); 35.5 / 39.0 / 39.9 / 41.3 / 40.2 / 40.8 F (12.8 → 10.0 V) for S / M / L / HD / HD-S / HD-M | Jade's call for Craig's review |
+| Q4 after the 2 s hold | **Parent answer: no free drop.** Continue at 10°/s (Jade's number) from 90° to the 135° flexion stop, then go limp. Its energy is in the bank above | Jade's call for Craig's review |
+| Q5 HD-S / HD-M engagement | Kept as logged: 60° and 56° | Jade's call for Craig's review |
+| Q6 stance | Already decided by Craig at 10:40 PM PT: the straighter stance is the default. Question dropped | decided |
+| L pin load basis | The simulation table uses 3 × 10.51 kg = 309 N at L; the gait-gap figures use 3 × 15.09 kg = 444 N. Same rule, two mass tables. Not a quick fix (it would move the whole simulation pin table); listed as a gap for the sim job | gap |
+
+**Open for Craig:** none from Q1–Q6. **For the fabricator:** reserve bank, non-leg and leg contactors, watchdog timer, service disconnect, discharge resistors and indicator, seated-crouch contact.
+
+## Gait gap: reserve bank placement and mass/volume check (2026-12-09, ~11:40 PM PT)
+
+| Item | Entry | Status |
+| :--- | :--- | :--- |
+| Reserve bank placement | The reserve bank is on the **load side of the GV200 contactor** (fed through its diode), so a BMS trip, a kill-switch press or a main fuse opening still gets the controlled lowering (`docs/GAIT_GAP_PROPOSAL.md` section 14.7). Not safe when the fault is on the load side (BMS trip for load overcurrent or a short): the bank would feed the short; a bank-side fuse or current limit and a load-side fault detector are TBD, fabricator | Jade's call for Craig's review |
+| Reserve mass/volume | Estimate in `docs/GAIT_GAP_PROPOSAL.md` section 14.8: full lowering window A needs two 16 V 58 F modules (1.26 kg, 1,704 cm³) or two 7S strings of 350 F cells (0.84 kg, 750 cm³); window B halves it; a small LiFePO4 hold-up pack is 0.5–0.8 kg, 308–391 cm³. Mass is fine against 27.2 kg; volume adds to the homeless set of needs-OK 1a. Recommendation: small Li hold-up pack; not applied | needs Craig's OK |
+| LOCKS.md | Kill-switch entry updated to the controlled stop with the separate instant service disconnect; the gap note in `SYSTEMS_SPEC.md` is closed | done |
+
+## 2026-12-09, 11:21 PM PT — Craig's picks: the HD-S pack and the ankle stage
+
+Craig picked both open items of the 11:09 PM PT answers. Work: `docs/SIZE_LADDER_PROPOSAL.md` sections 1 and 11, new `docs/ANKLE_STAGE.md`, `cad/ankle_stage.scad`, `bom/ankle_stage.py`. Sim step 2 (4e8f991, 11:23 PM PT note) is cited next to the old numbers.
+
+### Craig's decisions
+
+| # | Decision (Craig, 11:21 PM PT) | What was done |
+| :--- | :--- | :--- |
+| 1 | **HD-S pack: the custom 4S2P built from 8 × Molicel P50B** (option B of section 10.2), TinyBMS not the DALY. **Do not apply 4S2P to M** (only offered) | Applied to the HD-S row (mass 11.95–13.78 kg, cost $11,144.22 + build materials TBD, core set **136.7 mm against 139.1 mm: fits**, about 600 g, cells $79.92, 144 Wh, runtime 111–128 min estimate, 120 A continuous). Model: `PACK_4S2P_BUILD` and the HD-S slot width in `bom/pelvis_packaging.py`, SYSTEMS_SPEC slot row regenerated, HD-S behind the `if n in VARIANTS` guard in `PELVIS_AT`. M unchanged |
+| 2 | **Ankle at HD-M, L and HD: STS3250 + a 2.5 : 1 stage, APPROVED PENDING the sim** (speed check, 180 °/s at the output; and, per the sim job's 11:23 PM PT note, sim step 3, which decides whether the stage is needed) | Stage designed (`docs/ANKLE_STAGE.md`, `cad/ankle_stage.scad`, renders with `--hardwarnings`). BOM: four **OPTION rows marked "pending sim step 3"**, not in totals; the STS3250 row stays. Sim numbers (ratio, output torque, speed, reflected inertia, backlash) in `docs/ANKLE_STAGE.md` section 2. **→ Update 2026-12-10: the stage FAILED Craig's condition (parent relay 11:46 PM PT, sim step 3 entry); option only, the stock STS3250 stays.** |
+
+### Jade's calls for Craig's review
+
+- **Mechanism: a single-stage spur gear pair** (20 : 50 teeth, module 1, centre distance 35 mm) over a toothed belt, a linkage or a tendon capstan: constant ratio, 0.38–0.61° lost motion at the joint, stock parts exist; the belt is the fallback if bench A2 fails (`docs/ANKLE_STAGE.md` section 3).
+- Stock KHK gears are a **prototype only** (catalogue surface durability 0.33 N·m against 1.57 N·m continuous): production pinion and gear hardened, custom.
+- **Sim step 3 decision rule (proposal):** build the stage at a size if any step-3 case has ankle RMS above 0.67 × the STS3250 continuous rating (1.05 N·m); on the step-2 numbers (RMS 1.36–1.40 N·m at L and HD) it is above that line, while the stock servo is under its rating (0.87–0.89 ×).
+- **Ratio:** 2.5 : 1 is sized to the old Basic-tier numbers; if step 3 resembles step 2, about 1.6 : 1 to 2 : 1 is enough (2 : 1 is 25 : 50 teeth, 225 °/s).
+- BOM rows are OPTION rows with quantities at L and HD (HD-M has no column yet: stated in the row text), so no total, SPEC_SHEET line or test count changes.
+- HD-S added to the guarded `PELVIS_AT` tuple, since the pack and core set go in its pelvis (Craig's decision 1 was about the pelvis core set).
+
+### Needs Craig's OK
+
+| # | Question | Recommendation |
+| :--- | :--- | :--- |
+| 1 | **Keep the 1.5 × margin rule for the ankle** (RMS ≤ 0.67 × continuous)? It decides 2.5 : 1 against about 2 : 1 and whether the stage is built at all if step 3 matches step 2 | Keep it for the heavy sizes |
+
+### For the fabricator (not Craig's items)
+
+HD-S pack build: cell holder or bracket for 8 cells (2 rows of 4, about 89 × 46 × 73 mm), nickel strip or busbar and welding for 120 A, balance leads to the TinyBMS, XT150 lead, insulation and wrap, cell matching, temperature sensors, mounting in the bay (`docs/SIZE_LADDER_PROPOSAL.md` section 11.1). Ankle stage, if sim step 3 says build: hardened pinion and lightened gear, plates, tie rods, shaft, horn adapter and eccentric cups; the Feetech horn bolt pattern and M2 ear hole positions on a sample; stock-part orders as in `docs/ANKLE_STAGE.md` section 5; bench tests A1–A6; weigh a built stage.
+
+### Open items
+
+The ankle CAD must provide the 73 × 55 × 66.6 mm stage space (the ankle is not drawn); sim step 3 (one-leg, walking, push, toe offload) with the stage numbers; the knee swing re-run for +0.37 kg per leg; HD-M's step-2 run (HD-M is not in `VARIANTS`); the integration changes listed in `docs/SIZE_LADDER_PROPOSAL.md` section 11.1 when HD-S is added.
+
+### Note, 11:37 PM PT: pack voltage to be revisited for 6S
+
+Craig approved the CubeMars AK45-10 knees, which need a 6S battery, pending a study. The HD-S 4S2P pick above stays as briefed, but its voltage is provisional: a 6S option from the P50B cells (6S2P, 12 cells, about 449 cm³ and a core set near 166 mm by scaling, ESTIMATE) is TBD and probably does not fit the 139.1 mm HD-S torso. No further 4S-specific optimization (`docs/SIZE_LADDER_PROPOSAL.md` section 11.1).
+
+## 2026-12-09, 11:43 PM PT — Craig's decision: the HD-S pack on 6S is a 6S1P of 6 × Molicel P50B
+
+| # | Craig's decision | Applied |
+| :--- | :--- | :--- |
+| 1 | **HD-S pack: a single six-cell string, 6S1P of 6 × Molicel P50B** (for the AK45-10 knees' 6S bus, approved 11:37 PM PT). It replaces the 4S2P of 11:21 PM PT | `bom/pelvis_packaging.py` `PACK_6S1P_BUILD` and `EXTRA["HD-S"]["pack_w"]` = 67.65; `docs/POWER_6S.md` section 1; `docs/SIZE_LADDER_PROPOSAL.md` HD-S row and section 11.3. Core set **123.1 mm against the 139.1 mm torso (16.0 mm spare)**; 450 g; 108 Wh; skin-on 11.80–13.63 kg; $11,124.24 + build materials TBD; runtime 83–96 min (estimates) |
+
+**Checks that fail (stated plainly):** the worst real peak, 51.6 A at 18.0 V, is 1.16 × the P50B's 60 A continuous rating (1.9 A short of the 1.20 × rule); the 1,200 W sustained limit carried over from 4S is 66.7 A (6.7 A over); the 91.6 A all-stall bound is 31.6 A over, and Molicel publishes no pulse rating.
+
+**HD-S current limit:** proposed here as needs-OK; **Craig approved it at 11:55 PM PT** (entry below).
+
+**Jade's calls for Craig's review:** cells upright in a 3 × 2 grid (67.65 mm across the bay), using the 4S2P's +3 mm build allowances and 75 g per cell with materials; HD-S and HD-M take the load cases of the heavier neighbouring size.
+
+**For the fabricator:** the 6-cell holder, the nickel strip or busbar for 60 A, the 6S balance leads to the TinyBMS, the XT150 lead, cell matching and a capacity check, the temperature sensors, the mount, weighing the pack; the cells (6 × Molicel P50B, $59.94 at the 11:21 PM PT price; the store's page got a 403 at 11:41 PM PT, so stock and price need rechecking).
+
+## Sim gap fixes, step 3: ankle sizing at every size (2026-12-09, ~11:30 PM–midnight PT; no BOM or firmware change)
+
+`sim/mujoco/ankle_study.py` produces `sim/mujoco/ankle_study.md`, and `sim/mujoco/standing_check.md` now includes HD-S and HD-M. All numbers are sim ESTIMATES.
+
+**Verdict:** keep the **stock STS3250 at every size**. The 2.5 : 1 stage is out of scope (parent's relay, 11:46 PM PT: it failed Craig's condition).
+- **Falls:** none with stock in any case or size.
+- **Quiet stand:** pitch RMS is 0.49–0.75 × rated.
+- **One-leg hold:** pitch RMS is ≤ 0.6 × rated.
+- **Pushes:** side pushes reach stall from M up, and forward pushes from HD-M up, but the robot survives. The stage would add 0.1–0.4 N·s of forward push (within about 2 × the bisection noise).
+- **Weight-shift roll:** RMS is 1.23 × rated (HD-S) and 1.44–1.48 × (HD-M, L, HD). This is a duty-cycle thermal risk, so it is a step 5 item. The one-leg hold roll is only 0.7–0.8 N·m, which points to a double-support position fight rather than a real need.
+- **Craig's 1.5 × margin rule** (RMS ≤ 1.05 N·m) is **not met with stock**:
+  - standing pitch at HD-M, L and HD is 1.13–1.25 N·m;
+  - weight-shift roll is above it at every size (1.12 N·m at S).
+- **Speed check of the stage, for the record:** it passed. The stage gives 3.14 rad/s against a peak demand of ≤ 1.22 rad/s (≤ 1.33 rad/s with low D), and at that speed it has 7.1–8.6 N·m available against a peak demand of ≤ 8.2 N·m.
+
+### Jade's calls for Craig's review
+- **Ankle model realism.** I added two things to the stock model:
+  - The STS3250 rotor inertia through its 1/345 gearbox. J_rotor 1e-7 kg·m² is an ESTIMATE (unpublished), giving 0.0119 kg·m² at the output.
+  - Its 0.5° backlash, modelled as a dead band on the position error.
+
+  The geared model used the stage numbers from docs/ANKLE_STAGE.md. Its 0.30° gear play is invisible to the servo encoder. Both models have the same output stiffness and damping, so the comparison is about the actuator only.
+- **Toe threshold:** absolute at 1.04 N·m, no longer relative to the ankle cap. As a relative value it would have delayed the toes 2.5 × with a stronger ankle. Toes relax on a foot carrying < 5 % of the weight.
+- **One-leg plan:** the pelvis lowers as the CoM moves sideways (k = 1.5). Without this the unloaded leg is driven straight, the IK goes singular, and the ankle reference steps at lift-off.
+- **HD-S and HD-M:**
+  - standing D gains, roll / ankle pitch: (7, 2) and (8, 2). HD-S is marginal: no single set keeps every mass case and seed under the 4.54 mm/s bar (sweep in scratch/hds_tune*.txt; (7, 1) gave 5.7–6.3 at high mass, (7, 2) gives 4.0–5.0);
+  - the HD-M torso electronics lump is lowered so the CoM drops 1.4 mm (electronics in the pelvis);
+  - the HD-S 4S2P pack is taken as 600 g (ESTIMATE, per the size-ladder doc).
+- **Toe statics:** the Bowden toes react on the foot, so for a given CoP they cannot lower the ankle torque. They only move the support edge forward past the MTP line. The measured offload of +5–10 % continuous pitch comes from better CoP control, not from load sharing.
+
+### For step 5 (gait)
+- **Swing-foot touch-down transients:** 0.8–2.3 N·m on the swing ankle, plus stance roll peaks of 2.5–3.7 N·m at touch-down. Needs force-aware landing.
+- **Weight-shift roll RMS:** reduce it in double support by blending the CoM-to-foot load distribution instead of position-fighting through both ankles.
+
+### Needs Craig's OK
+| # | Question | Recommendation |
+| :--- | :--- | :--- |
+| 1 | The 1.5 × ankle margin rule is not met with the stock STS3250 (standing pitch at HD-M, L and HD; weight-shift roll at HD-S and up). Accept stock against its rated torque (1.0 ×) rather than 0.67 ×, revisiting it after the step 5 weight-shift fix? | Yes. Nothing falls, and the worst sustained case looks like a controller artefact |
+| 2 | Real toe offload would need the toe tendons to react on the shank, not the foot (a design change) | Not now. Keep the Bowden-on-foot toes. Revisit only if the bench shows the ankle running hot |
+
+### For the fabricator (not Craig's items)
+Bench check of the stock STS3250 at the ankle:
+- temperature rise over 13 s weight-shift cycles at about 2.3 N·m RMS (HD-size load);
+- backlash measured at the output against the 0.5° datasheet value.
+
+### Open items
+- **HD-S pack:** this study used the 600 g 4S2P estimate. Craig's 11:43 PM PT 6S1P (about 450 g at 75 g per cell) would make HD-S about 150 g lighter, roughly 1 %. That is too small to change any verdict, so it was not rerun.
+- **Knees:** the knees are still modelled as XH540, as briefed. The AK45-10 knees are not in the sim yet.
+
+## 2026-12-09, 11:45 PM PT — Craig approved fixing the remaining open flags: log of the four items
+
+### Jade's calls for Craig's review
+- **Harness copper (item 1).** The premise (budget counts one conductor, 818 g) was already fixed earlier tonight: `bom/mass_budget.py` counts 1,726 / 1,985 / 2,244 g bare copper (S / M / L and HD; 1,726 g × s) and 2,313 / 2,660 / 3,007 g with the 1.34 insulation guess. The stale 818 g statements in `docs/BENCH_PROCEDURES.md` (B9), `docs/BUILDERS_GUIDE.md` and `docs/POLISH_NOTES.md` item 17 were corrected, and four tests were added (`test/test_mass.py`). No totals changed; the 27.2 kg cap headroom is unchanged. Wire gauges were not resized.
+- **Knee thermal (item 2).** `docs/KNEE_THERMAL.md` and `bom/knee_thermal.py` (a fit of CubeMars's own Temperature Rise Curves; skin factor k 1.0–2.0 and in-skin air 30/40/50 °C are labeled assumptions; the 80 °C throttle is a placeholder, CubeMars publishes no limit). Shared with the firmware job by documenting only.
+- **Human reference (item 3).** `docs/GAIT_GAP_PROPOSAL.md` section 2.1.1: stride 1.096 ± 0.096 s and stance 0.696 ± 0.068 s (63.4 ± 1.7 %) at 1.0–1.5 m/s from the public Rehazenter dataset; deep-squat flexion 157 ± 6° heels up and 153.7 ± 10.4° heels down (Hemmerich 2006); swing-end knee extension speed −372 ± 53 °/s computed, about −391 °/s calibrated (derived estimate, not a published number). `bom/human_gait_reference.py` reproduces it.
+
+### Needs Craig's OK (conservative option kept; nothing changed)
+| # | Question | Conservative option kept |
+| :--- | :--- | :--- |
+| 1 | Does the 41 °C skin cap apply over the knees? The knee housing under the skin is estimated at 74–79 °C steady in a two-leg hold; skin conductivity is unsourced, so the outside temperature cannot be estimated and the cap is not shown to be met (`docs/KNEE_THERMAL.md` section 5) | Cap listed as unverified; skin-surface thermocouple added to bench K1 |
+| 2 | Knee ROM stop is 135°, the published deep squat is 154–157° (19–22° more) | Keep 135°; flagged (`docs/GAIT_GAP_PROPOSAL.md` sections 2.1.1 and 4.2). **Studied since (Craig 12:10 AM PT (b)): `docs/KNEE_ROM_155_STUDY.md`, verdict no to 155°** |
+| 3 | Raise the swing-end knee speed bar from the toe-off floor (292.7 °/s human) to the calibrated peak extension speed (about 391 °/s human; 770 / 742 / 718 / 695 / 675 / 675 °/s at S / HD-S / M / HD-M / L / HD)? The AK45-10 at 21 V is about 94–105 % of that bar (parent's estimate) | Bar not changed |
+
+### Remaining design flags found by the scan (not procurement; owner in brackets)
+- AK45-10 position range, Kp and Kd, the 0x29 temperature source and mode, position units and 1:1 coupling, the torque constant (SW 1.1286 against PP 0.127), the kill-switch, BMS-trip and power-loss GPIOs: `docs/SYSTEMS_SPEC.md` section 16 (firmware and power jobs).
+- The firmware rest-window threshold (85 °C winding) is reached by the no-spring two-leg hold even at skin factor 1.0 (`docs/KNEE_THERMAL.md` section 4) (firmware thermal job, JAD-51).
+- 6S for the AK45-10 knees lowers branch currents, but the wire gauges were not resized (power job, JAD-49).
+- The sim still models the knees as XH540 and `docs/SIM_RESULTS.md` is the old baseline (sim job).
+- Human knee torque per kg, hand joint lag and grip and pinch force reference values: TBD, not sourced here (`docs/GAIT_GAP_PROPOSAL.md` section 2.1, `docs/HANDS.md`).
+- Seated-crouch contact at the 135° stop (padding), skin thermal conductivity, PCM-vent positions and skin-magnet pull against skin tear: TBD or bench (`docs/GAIT_GAP_PROPOSAL.md` section 14.2, `docs/SYSTEMS_SPEC.md` sections 2 and 3).
+- Ankle stage (FAILED Craig's condition; option only, these flags apply only if it is revived): production gear and pinion hardened and custom (catalogue FLAG in `docs/ANKLE_STAGE.md`), backlash set choice, the ankle joint interface (the ankle is not drawn), the servo output bearing radial limit (bench A5).
+- The AK60-6 and 6S tables in `docs/GAIT_GAP_PROPOSAL.md` section 12 are a closed option; their TBD items are left as history.
+
+### For the fabricator (not Craig's items)
+- Bench test K1 for the AK45-10 knee in a real skin sample (housing, in-skin air and outside skin thermocouples), driver over-temperature thresholds read with the CubeMars upper computer, NTC location in the motor.
+- No part, order or drawing is involved in the human reference or the mass fixes.
+
+## 2026-12-09, 11:37 PM PT — Craig approved the AK45-10 V3.0 knees at all six sizes (pending the fit, mass and thermal checks)
+
+| # | Craig's decision | Applied |
+| :--- | :--- | :--- |
+| 1 | **Knees: CubeMars AK45-10 V3.0 KV75 at all six sizes, on a 6S pack**, in a deeper knee block (60–66 mm). It reverses the 11:23 PM PT "keep the XH540-W150-T" call | Design study and checks in `docs/AK45_DEEP_KNEE_PROPOSAL.md`, the knee block in `cad/knee_block_ak45.scad`, the numbers in `bom/ak45_study.py`. **Approved pending these checks; nothing adopted yet:** the BOM, `VARIANTS`, `cad/femur_knee.scad`, `cad/knee_assist.scad` and the sim are unchanged. The remaining changes are the adoption checklist, section 10 of the study |
+| 2 | **Continuous-torque fix: a stiffer stage-1 spring plus firmware heat throttling** on the motor NTC | Stage 1 re-sized to 1.25 N·m at the stance (Jade's pick, section 5 of the study); the thermal model is in the knee firmware another job is landing (`firmware/include/knee_ak45_config.h`) |
+
+**Check results:**
+- **Speed: passes at all six sizes.** Loaded swing ÷ the scaled target at the 18.0 V cut is 1.01 / 1.05 / 1.08 / 1.11 / 1.14 / 1.14 (S / HD-S / M / HD-M / L / HD), and at the 21.6 V nominal 1.25–1.41. The gap is closed.
+- **Knee block fit and the 0–135° range: pass at all six sizes.** Block depth is 60.3–66.8 mm (HD is 0.8 mm over 66 because of the 0.25 mm fit clearance).
+- **Mass: passes.** High ends are 12.68–16.96 kg, at least 10.24 kg under the 27.2 kg cap.
+- **Continuous torque: passes thinly.** Walking RMS is 1.01–1.09× the 2.5 N·m rating and turning 1.00–1.08×; standing is 11–17×. A held 90° bend is 0.54–0.73×, so it is time-limited by the throttle.
+
+**Checks that fail (stated plainly):**
+- **S:** no 6S pack fits the trunk (the custom 6S1P needs 142.4 mm against 129.3 mm), the same failure S has on 4S today.
+- **M:** the 120 A 6S2P is 1.5 mm over the bay (150.1 against 148.6 mm), so M takes the Nexus 6S1P.
+- **The 6S1P at S, M and HD-S:** its 60 A rating is under the 80 A that the 1.2 × rule needs for the 1,200 W sustained limit at 18.0 V.
+- **The lowering:** the 135° end point is under the 1.5× line at S 1.44×, HD-S 1.15×, M 1.09×, HD-M 1.36× and L 1.42× (inside the 7.0 N·m peak).
+- **The AK60-39 V3.0 (11:34 PM PT add):** it does not fit the 60–66 mm block at any size (it needs 86.3–92.8 mm), does not fit at hip pitch, and is slower than the XH540 on 6S.
+
+**Needs Craig's OK:**
+- **The pack and current limit at S, M and HD-S.** Conservative: the 6S1P with 50 A sustained (900 W at 18.0 V) and never above 60 A, the numbers `docs/POWER_6S.md` proposes for HD-S. The alternatives are the 6S2P at M at 76 % packing, or a larger bay.
+- **The 135° end of the lowering at the five sizes under 1.5×.** Conservative: end the descent earlier, at an angle set on the bench in B28.
+
+**Jade's calls for Craig's review:**
+- **Knee block:** the actuator in a lateral cup, with the medial drums, arm and stub axle; a 0.25 mm motor fit; a 4 mm aluminium tibia plate.
+- **Springs:** the stage-1 drum at 0.5 × the bar depth, at 1.25 N·m; no stage 2 or release at HD-S (the CAD keeps the stack); M keeps a light stage 2.
+- **Power:** one 6S pack and no split, with the existing converters; the 125 A main fuse kept; two 10 A knee-branch fuses; the reserve window 17.0 → 15.0 V.
+
+**For the fabricator (not Craig's items):**
+- **Actuators and springs:** AK45-10 V3.0 stock; the stage-1 and stage-2 springs to the study's specs.
+- **Knee parts:** the tibia plate material; M2.5 inserts.
+- **Power:** the 6S packs and the custom 6S1P at S; the charger at 6S from the 24 V dock; the OVP input rating.
+- **Electronics:** the CAN transceiver; reserve-bank parts rated above 25.2 V.
+- **Measurements:** the plug clocking from the STEP model; the knee thermal constants on the bench.
+
+## 2026-12-09, 11:28 PM PT — Joint stops for the stand-in ranges (Craig-approved; all sizes at 11:46 PM PT)
+
+Work: `docs/JOINT_STOPS.md`, `sim/joint_stops.py`, `cad/joint_stops.scad`, `cad/joint_stops_data.scad`, `docs/joint_stops_M.json` and the other five sizes, renders generated from `cad/joint_stops.scad` (`docs/JOINT_STOPS.md` section 4), bench B33–B36. Hips, shoulders, elbow, forearm, wrist and neck at S, HD-S, M, HD-M, L and HD. **Ankle left to the separate ankle CAD job (20° up / 50° down); knee left for the AK45-10 block.** `sim/mujoco/build_model.py` and `firmware/include/config.h` not changed (`docs/JOINT_STOPS.md` section 7).
+
+### Jade's calls for Craig's review
+
+- **Stop rule:** soft limit = the smallest of the target, skin-on contact and bare contact − 5°; bumper at soft + 2°, rigid stop at soft + 5° (the 5° `ANGLE_BUFFER_DEG` of `sim/unit1_sim.py`).
+- **Skin rule:** skins may touch and compress up to half their thickness at the soft limit (3 mm Standard, 5 mm Heavy at HD, HD-S, HD-M).
+- **Hip pitch axis 23.6 mm below the pelvis bay floor** (the least that clears the MX-64 case); the hip-to-pelvis bracket is not drawn.
+- **Knee servo posterior, knee-assist anchor anterior** on the femur (as the femur file draws it); **elbow servo posterior** on the upper arm, so elbow flexion keeps its range.
+- **Elbow 150°** with a long forearm tongue (forearm full section 56.75–76.5 mm skin-on from the pivot) instead of a knee-style setback (about 133–137°).
+- **Lug radius by servo class** (18 / 16 / 14 / 10 mm, MX-64 and XM540 / XM430 / STS3215 / STS3032), not scaled with s; hardened steel dowel lugs Ø5 / Ø5 / Ø4 / Ø3 mm.
+- **Firmware approach cap:** 30 % of no-load speed in the last 10° before each soft limit; it cuts the estimated run-away stop energy about elevenfold (`docs/JOINT_STOPS.md` section 3.3).
+- **Coupled limits in firmware, not hard stops:** hip adduction against the other leg and shoulder roll against the torso.
+
+### Needs Craig's OK (design only)
+
+| # | Question | Recommendation |
+| :--- | :--- | :--- |
+| 1 | The hanging upper arm overlaps the torso / bay side by 2.2–3.3 mm at shoulder roll 0 (every size): narrow the torso, move the shoulder pivot out, or accept arms-out rest (M: 12.25° bare, 21.0° skin-on) | Narrow the upper torso shell to the section 3.2 half-width, or move the pivot out by the overlap |
+| 2 | Hip flexion soft 91–102.5° (M 98.5°) against 120°: accept, or relieve the bay's front-bottom edge | Accept for now (sitting works at every size); revisit with the hip bracket drawing |
+| 3 | The pelvis bay top rises above the shoulder line at S, HD-S and M with the hip servo under it; the head meets it at 0–21° neck flexion: lower the bay, raise the neck, or accept | Keep the bay below the shoulder line (the neck stops assume it) |
+| 4 | Elbow 150° with the long tongue, or the knee-style setback and about 133–137° | 150° with the tongue |
+| 5 | Skin compression up to half at the soft limit, or no skin contact | Half |
+
+### For the fabricator (not Craig's items)
+
+Pad elastomer pick, dowel pick, horn and case screw patterns per servo, ring and plate material against the section 3.3 loads (`docs/JOINT_STOPS.md` section 6).
+
+## Sim gap fixes, step 4: firmware ankle formula and the straighter stance (2026-12-10, ~12:10 AM PT)
+
+**Craig-approved (10:40 PM PT):** the straighter stance is the default. `firmware/include/config.h` now has `STANCE_Y_MM` = -214.3 mm, which is a 25.0° knee flexion at S; it was -212.0 mm (29.95°, t331u).
+- The per-size values are in the config comment: M -248.6, L -282.7, HD -283.0, HD-S -232.3, HD-M -266.2 mm.
+- `sim/unit1_sim.py` follows the config, and `docs/SIM_RESULTS.md` is regenerated. The S/M knee hold margins improve: two-leg stand 1.71–2.37 × continuous, up from 1.33–1.80 ×. The PCM still passes at 429 g.
+
+### Jade's call for Craig's review (ref. B25)
+`solveLegIK` now gives a level sole and always the knee-forward solution:
+- `ankle_rad = hip_rad - knee_rad`; the old `-(hip + knee)` was off by 2 × hip;
+- `hip_rad = alpha + beta`; there is no longer a `side` flip, which used to pick a backward knee for x ≥ 0.
+
+`test/test_unit1.py` mirrors the solver and checks that the sole is level and that forward kinematics give the target back.
+
+### For the fabricator (B25)
+- Confirm on the bench that the foot is flat at the new stance.
+- Set the per-joint sign and zero constants. The firmware has none yet, and the right leg still gets the left leg's commands unmirrored.
+
+## 2026-12-10, 12:13 AM PT — Craig's decision: the knee lowering ends at 135° with the protections on (AK45-10 firmware)
+
+**Craig-decided (12:13 AM PT):** the power-loss controlled lowering keeps going to 135° at every size, accepting the thinner knee margin there: 7.0 N·m peak against the 135° need is 1.44× at S, 1.15× at HD-S, 1.09× at M, 1.36× at HD-M and 1.42× at L (HD 1.53×), all inside the peak (`docs/AK45_DEEP_KNEE_PROPOSAL.md`). This closes the study's needs-OK on the 135° end point (its item 3; the conservative option of stopping short of 135° is not taken). The heat throttle and the torque limits stay active during the lowering.
+- Firmware: `LOWER_END_DEG` stays 135°; `KneeAk45::update()` now applies the same thermal derate and shed cap in the lowering as in running (it used the 7 N·m peak whatever the caps, an earlier Jade's call that this replaces). Test: `test_lowering_keeps_thermal_and_shed_caps`. Details: `docs/SYSTEMS_SPEC.md` section 16.7.
+- **Flagged for Craig (derived, no change made):** the 135° hold needs 7.0 ÷ margin = 4.86 (S), 6.09 (HD-S), 6.42 (M), 5.15 (HD-M), 4.93 (L) and 4.58 N·m (HD). With the caps on, the knee gets that only while its winding estimate is at or below 81.3–85.4 °C; shed level 3 (5.95 N·m) is short at HD-S and M; and a lowering started by the over-temperature fault (NTC ≥ 95 °C) runs at the 2.0 N·m floor, short at every size. In those cases the knee bends faster than the profile near the end instead of holding it. Craig decides whether the caps should be lifted for the last part of the descent.
+
+### Same commit series: knee thermal aligned with `docs/KNEE_THERMAL.md` (Jade's call for Craig's review)
+- The rest window (80 °C, the study's placeholder throttle; exit 70 °C after 60 s) and the over-temperature fault (95 °C) now act on the driver-reported NTC, the quantity the study models. The winding estimate only derates the torque (7.0 N·m to 80 °C, 2.5 N·m at 90 °C, 2.0 N·m floor from 95 °C); its constants are the study's fast part (22.8 K at the rated current, τ 70.5 s), replacing the unsourced 25 K / 60 s. With these, a two-leg hold with the stage-1 spring never reaches the fault in any case the study tabulates; a no-spring hold under the skin (k ≥ 1.5) and a one-leg hold (2.1–2.8 min) start a rest window instead (`docs/SYSTEMS_SPEC.md` section 16.5).
+- MIT ranges corrected to the SW manual's parameter table (page 31): position ±12.56 rad, Kp 0–500, Kd 0–5 apply to every model, the AK45-10 included (earlier marked TBD with ±12.5 rad).
+- The 0x29 temperature byte is read as the motor NTC (PM 4.3.1's table and example code; its prose says driver board): B32 step (d) confirms.
+- The torque-constant discrepancy no longer blocks anything: MIT torque is sent in N·m and the thermal model works in amps; Kt is used only by the bus-current fallback estimate.
+- Kill sense GPIO 15 and power sense GPIO 21, fail-safe (HIGH = healthy, a broken wire trips), 30 ms debounce (`docs/pinout.md`).
+
+### For the fabricator (not Craig's items)
+- 3.3 V level shifting (optocoupler or divider) and wiring for the kill sense and power sense inputs; B32 steps (i) and (j).
+
+## 2026-12-09, 11:55 PM PT — Craig's decision: the HD-S-only battery current limit on 6S
+
+| # | Craig's decision | Applied |
+| :--- | :--- | :--- |
+| 1 | **HD-S current limit: 50 A sustained (10 s average), never above 60 A, all shedding steps at once above 60 A, latched stop if still above 60 A after step 3** (was needs-OK in the 11:43 PM PT entry) | `docs/POWER_6S.md` sections 1 and 6; `docs/SIZE_LADDER_PROPOSAL.md` line 20 and section 11.3; `docs/SYSTEMS_SPEC.md` section 11 note; `firmware/NOTES.md` (spec only, no code changed); `docs/CURRENT_LIMIT_STUDY.md` note |
+
+Keeps Craig's 11:00 PM PT structure (average limit, 2 s peaks, the same shedding order, latching fault). With it the HD-S cells stay inside the P50B's 60 A continuous rating in every real case (worst real peak 51.6 A). Bench: B27 and B32.
+
+## 2026-12-09 — 6S power system for the AK45-10 knees (Jade's proposal; `docs/POWER_6S.md`, `bom/power_6s.py`)
+
+Craig approved the AK45-10 knees at every size at 11:37 PM PT, so the main pack goes to 6S Li-ion (25.2 / 21.6 / 18.0 V), inside the AK48 driver's 15–28 V.
+
+**Needs Craig's OK (conservative picks, specified until he answers; applied in `bom/mass_budget.py` final, which adds 0.09–0.24 kg over the pod numbers at S, M, L and HD):**
+1. **S: no 6S pack fits the S trunk.** The nearest is a 6S1P build of 6 × P50B with the HD-S limit: 142.4 mm against the 129.3 mm torso, 13.1 mm over (4S Rapid: 20.2 mm over). Options (`docs/POWER_6S.md` section 2): (a) MEGA fuse and holder to the rear pod, +8.7 mm; (b) the six OVP modules to the rear pod, +9.4 mm; (c) S torso 13.1 mm taller, just fits; (d) the pack in the rear pod, +23.3 mm. **Conservative recommendation: 6S1P + HD-S limit with (a) or (b).** Until Craig picks, S is logged as not fitting.
+2. **M pack: 6S1P build of 6 × P50B with the HD-S limit** (conservative, applied; 107.7 mm against 148.6 mm, +40.9 mm; 108 Wh, 450 g; reconciled with the AK45 study, 4570729). Option: the 6S2P build (216 Wh, 900 g, 120 A, the 1,200 W limit) fits with 5.0 mm at 75 % packing; the Nexus 6S2P is 1.5 mm over.
+3. **Reserve bank on 6S** (`docs/POWER_6S.md` section 7, the redo of GAIT_GAP section 14.8): Craig picks; options listed, no pick.
+
+**Jade's calls for Craig's review:**
+1. HD-M, L, HD: **Nexus 6S2P P50B** (216 Wh, 900 g, $252.00, 120 A; same as the 4S3P). HD-M stands it on end in the pelvis: 145.0 mm against 158.4 mm.
+2. **6S current limit for HD-M, L, HD:** 1,200 W on the 10 s average (66.7 A at 18.0 V), 2 s peaks up to the 91.6 A bound, the same shedding order, latch on a 100 ms bin above 95 A.
+3. The 12 converters, their trims and every fuse value kept; 125 A MEGA and 2 AWG kept; two new knee feeds, 15 A ATO on 10 AWG (32 fuse positions).
+4. Reserve trigger 18.3 V, floor 15.0 V (the AK48 minimum).
+5. TinyBMS at 6 cells, 4.20 / 3.0 V per cell, overcurrent trip above 95 A (above 60 A at HD-S, S and M).
+
+**Superseded assumptions:** the 1a pod study's 75 A battery-side bound and 750 cm³ bank placeholder (`docs/POWER_DIST_FIT_OPTIONS.md`): the 6S bound is 91.6 A and the smallest sourced 6S bank is a 10S string of 350 F cells, 536 cm³ before mounting (about 590–640 cm³ with it), 0.60 kg. The rear pod (Craig 11:56 PM PT) carries a 375 cm³ envelope with a 7S string (18.9 V) as its placeholder, which is not voltage-safe on 6S; the pod envelope or the bank part has to change (Craig's bank pick; the pod lines are not changed here). The pod PCB's 30 holders need two more for the knee feeds.
+
+**For the fabricator:** the S and M pack builds, the Nexus 6S2P orders, two knee-feed fuse holders, the coil driver and E-stop switch at 25.2 V, the charger's LiPo program check with SkyRC, the 25.2 V bleeder and discharge resistors, and the bank parts once Craig picks.
+
+## 2026-12-10, 12:30 AM PT — The ankle joint drawn for the first time (Craig-approved 11:45 PM PT)
+
+Work: `cad/ankle_joint.scad`, `bom/ankle_joint.py`, `docs/ANKLE_JOINT.md`, `test/test_ankle_joint.py`. Two Feetech STS3250 per leg in direct drive: pitch on the shank side (fork on the pitch servo's horn), roll on the foot side (roll servo bolted to the new heel base), a cradle between them, an external 688ZZ on an 8 mm stub at each idler side, and hard stops with 1.5 mm bumper pads at **20° up / 50° down** (Craig's travel; it equals the sim ROM, no mismatch) and **35° inversion / 15° eversion** (the sim's AAOS human-textbook stand-ins). All six sizes; HD-S and HD-M drawn as proposals. Every part renders with `openscad --hardwarnings`; the moving and fixed groups do not intersect anywhere in the travel at any size (`docs/ANKLE_JOINT.md` section 3). The 2.5:1 ankle stage stays an option and is not reserved. `sim/`, `firmware/`, the mass budget and the BOM are not changed.
+
+### Needs Craig's OK (design only; the conservative option is drawn)
+
+| # | Question | Drawn / recommendation |
+| :--- | :--- | :--- |
+| 1 | The pitch axis sits 64.50 (S) to 71.95 mm (HD) above the ground, 41.14–45.89 mm above the roll axis; the sim and firmware put both axes at 17.97–23.52 mm. Keep H and the knee height (32.22 mm of shank left at S, 64.77 mm at L), or lengthen the leg by 45.18–48.75 mm | Drawn: H and the knee unchanged. The sim and firmware need offset ankle axes either way; the shin-mounted toe servos may not fit at S without lengthening |
+| 2 | The ankle is 58.10–69.50 mm wide (foot 48.00–62.40 mm) and the roll servo reaches 5.02–12.22 mm past the lateral foot edge | Accept; narrowing needs a smaller servo or a linkage |
+| 3 | Parallel-linkage ankle (both servos on the shank, rods to the foot, both axes at the sim's ankle point) as the alternative if item 1 is not acceptable | Not drawn; rod ends not sourced; needs coupled firmware |
+
+### Jade's calls for Craig's review
+
+- Pitch over roll in the sim's joint order; roll servo body on the foot, pitch servo body on the cradle.
+- External 688ZZ bearings on each idler side (part already sourced in `docs/ANKLE_STAGE.md`).
+- Fork, cradle and heel base in Tough 2000, as the rest of the frame; bench proof load A-J1 at 481 N.
+- Bumpers touch at the travel limits; firmware soft limits 2° inside (18 / 48 / 33 / 13°), so the bumper is at soft + 2° as `docs/JOINT_STOPS.md` uses; rigid stops at 24.34 / 54.34 / 39.47 / 17.77° (soft + 4.77 to 6.47°, not + 5°: 1.5 mm pad at a 20 mm pin radius).
+- Roll axis on the foot centreline with the roll servo's long side lateral; forefoot bonded on its flat heel face plus a 2 mm deck lap (`cad/forefoot.scad` unchanged); pitch axis at 0.20 × foot length from the heel.
+- Assumed shank interface: flat plate with 4 × M3 at the corners of the sim's 31 s × 22 s tibia section, less 4 mm (the knee job owns the shank).
+
+### Mass and CoM (ESTIMATE)
+
+New structure and hardware per ankle 111.4 g (S) to 205.6 g (HD) against the undrawn feet share of 24.6–63.6 g (S) to 81.1–209.6 g (HD): per robot −7.9 to +249.1 g across the sizes. The ankle's mass centre is 29.5–35.6 mm higher than the sim lumps it.
+
+### For the fabricator (not Craig's items)
+
+Measure on an STS3250 sample: shaft offset (9.0 vs about 10.3 mm on the drawing), idler-face M2 holes, horn seat height and bolt pattern, plug height. Source (TBD): bumper pad material, 8 mm hardened stubs, 4 mm dowels, adhesive for the forefoot bond, M3 heat-set inserts; 688ZZ × 8 per robot is already sourced. Bench A-J1 to A-J8 (`docs/ANKLE_JOINT.md` section 10).
+
+## AK45-10 knee block applied, items 2 and 3 (2026-12-10, ~12:40 AM PT)
+
+Craig approved the AK45-10 knees at all six sizes (2026-12-09 11:37 PM PT). The knee block CAD is applied:
+`cad/ak45_knee.scad` + `cad/ak45_knee_lib.scad`, and `cad/femur_knee.scad` / `cad/unit1_master.scad` part femur now render the
+AK45 femur (the XH540 femur stays as `knee_block="xh540"` / `part="femur_xh540"` and in git at `30d85d4`). Numbers, springs,
+masses and CoM: `docs/AK45_KNEE_BLOCK.md` (generated by `sim/ak45_knee.py`).
+
+### Jade's calls for Craig's review
+
+- `cad/ak45_knee.scad` is the canonical knee CAD; the study sketch `cad/knee_block_ak45.scad` is marked superseded (same block
+  depths 60.30 / 64.47 / 61.32 / 66.00 / 62.34 / 66.76 mm and the same 0.5 × bar-depth drums).
+- Layout: motor medial and coaxial, drums and the second cheek lateral, two-cheek yoke, leg length unchanged.
+- Stops: soft 0 / 135°, hard −5 / 140° (JAD-47 rule), rendered sweep clear from −4.5 to 139.5° at every size.
+- Stage-1 spring: the stiffest value up to the study's 1.25 N·m that still reaches Craig's raised swing bar (12:10 AM PT) at
+  22.2 V with the rotor inertia included: 1.25 N·m at M, HD-M, L, HD; 0.85 at HD-S; 0.45 at S. Stage 2 is kept at the unchanged
+  angles (HD-S included) and re-solved; drum 2 sits on the floor-plate hub with a 4 mm B29 release allowance.
+
+### Needs Craig's OK (design only)
+
+- S stage 1 at 0.45 N·m (one-leg stance 1.01× the rating) versus 1.25 N·m (1.49×, but 0.938 of the raised bar at 22.2 V).
+- HD-S stage 1 at 0.85 N·m (1.25 N·m would be 0.969 of the bar at 22.2 V).
+- The B29 release stays a supported-posture command: a free two-leg squat at 135° with stage 2 released needs 8.3–9.4 N·m at
+  HD-M, L and HD, above the 7 N·m peak.
+
+### For the fabricator (not Craig's items)
+
+- Stage-1 and stage-2 spring and cord requirements per size: `docs/AK45_KNEE_BLOCK.md` table C and section 5.
+- The CubeMars STEP model (plug clocking, extra holes, central bore) before cutting the cup window and the floor plate.
+
+## 2026-12-10, 12:35 AM PT — HD-S and HD-M are official sizes (Craig-approved 2026-12-09 11:58 PM PT: "Yes Small HD and Medium HD are official sizes")
+
+Logged under Craig's name. `docs/SIZE_LADDER_PROPOSAL.md` is now status **adopted**. The sizes join the main tables: `sim/variants.py` (HD-S s = 1.075, H 483 mm; HD-M s = 1.225, H 550 mm; both wall factor 1.5, 3/8 in knee pin, Heavy skin; `PELVIS_AT` guard removed), `cad/unit1_master.scad`, `cad/dock.scad`, the BOM columns and quantities (`bom/build_bom.py`, `docs/BOM.md`, `docs/BOM.csv`), `bom/mass_budget.py`, `docs/SCALE.md`, `docs/SIM_RESULTS.md`, `docs/SYSTEMS_SPEC.md`, `docs/FAB_GUIDE.md`, `docs/BUILDERS_GUIDE.md`, `README.md`. Regenerated BOM floor totals: HD-S $11,409.71, HD-M $11,725.71 (the proposal's $11,410.28 for HD-S is replaced by the BOM value). The mass columns of `docs/SIZE_LADDER_PROPOSAL.md` and `docs/SPEC_SHEET.md` follow the 6S power job; `sim/joint_stops.py` is re-run for all six sizes by the joint-stops job. Nothing here needs Craig; ordering and build questions stay with the fabricator.
+
+## 2026-12-10, 12:23 AM PT — Craig's answers on the knee lowering and one-knee CAN loss (AK45-10 firmware)
+
+| # | Craig's answer | Applied |
+| :--- | :--- | :--- |
+| 1 | **Lift the heat throttle and the battery current-limit cap for the final part of the power-loss lowering**, so the knee can always hold the planned profile down to 135°. | `KneeAk45::loweringCap()`: in a lowering started by the power-loss trigger, from the profile setpoint **30°** and for at most **10 s**, the cap is **7.0 N·m**. Kill, BMS, over-temperature, fault and operator lowerings keep the caps of 12:13 AM PT. |
+| 2 | **A CAN loss of one knee: only the faulted knee reacts**; the healthy knee does not auto-lower. | The silent knee runs the lowering profile from its last setpoint and is disabled 0.5 s after its profile ends (at most 10 disable frames); the other knee keeps the caller's target; no leg-branch cut. Both knees silent, bus-off, transmit failures and the other faults still lower both; a kill, BMS or power-loss trigger lowers both. |
+| 3 | **On over-temperature, lower** (not hold). | Unchanged in code (already a lowering); closes that needs-OK. |
+
+**Lifted-window bounds (Jade's call for Craig's review):** start angle 30° (the required torque first exceeds the 2.0 N·m floor at 32.75° at HD, the worst size); max torque 7.0 N·m (the peak; largest need 6.42 N·m at M); time cap 10 s (planned window 8.5 s + 1.5 s; the cut at profile end + 0.5 s ends it sooner). Per-size temperatures and currents: `docs/SYSTEMS_SPEC.md` 16.7.
+- Worst case in the window: from a cool start the NTC ends at 55–66 °C; if the NTC is already 95 °C at the trigger it ends at 99.5–105.7 °C (winding estimate 147–159 °C with a one-leg-hold lead). The largest bus current (both knees, hips, ankles, logic) is 18.5 A at 15.0 V (M), under the HD-S limit (50 A sustained / 60 A max) and the 1,200 W limit of HD-M, L and HD.
+
+**Bench risk (item 2):** the faulted knee's behaviour depends on the driver's command-timeout behaviour (TBD, PM does not state it). If it goes limp, the robot sags on that side while the healthy knee holds: an asymmetric collapse. B32 step (k) measures it.
+
+**Open for Craig (design):** whether the lifted window should also cover the kill-switch, BMS-trip and over-temperature lowerings.
+
+## 2026-12-10, 12:34 AM PT — Craig's decision: keep the repo name and title "Unit-1"
+
+| # | Decision | Where |
+|---|---|---|
+| 1 | **Repo name and title stay "Unit-1"; no rename.** Settled; closes the open repo-title item. | This entry; no other files changed |
+
+## 2026-12-10 — Stage-2 spring release (B29) gated on a supported posture (AK45-10 knee firmware)
+
+Craig: the B29 second-spring release is allowed only in supported postures. Applied in firmware: `KneeAk45::updateStage2()` releases the stage-2 gate only on a request from the sit / kneel behaviour with `supported_posture` true, the knees not lowering, no latched fault and both knees at 98°; losing support re-arms it. While ARMED, commanded flexion is limited to 100° outside the lowering; the lowering still ends at 135° with the keeper latched. `main.cpp` has no supported-posture input yet (all false), so the gate stays ARMED. Details and TBDs: `docs/SYSTEMS_SPEC.md` 16.7a; bench: B29 supported-posture gate steps (m)–(q).
+
+## AK45-10 knee springs: Craig's answers on the three needs-OK items (2026-12-10, about 12:30 AM PT)
+
+Closes the three "Needs Craig's OK" items of the entry "AK45-10 knee block applied, items 2 and 3":
+
+1. **S stage 1 = 1.25 N·m** (the full study value; was Jade's 0.45 N·m). Craig accepts 0.938 of the raised swing bar at 22.2 V;
+   the one-leg stance margin is 1.49× the 2.5 N·m rating (was 1.01×).
+2. **HD-S stage 1 = 0.85 N·m**, kept; it meets the bar (1.001 at 22.2 V).
+3. **The B29 second-spring release is allowed only in supported postures.**
+
+Applied stage 1: 1.25 / 0.85 / 1.25 / 1.25 / 1.25 / 1.25 N·m (S / HD-S / M / HD-M / L / HD). S drum radius unchanged at
+11.000 mm (0.5 × bar depth; the torque is set by the spring preload); S has no stage 2, so no S second-spring number changes.
+Details: `docs/AK45_KNEE_BLOCK.md` sections 3 and 6.
+
+## 2026-12-10, 12:40 AM PT — Ankle 2.5 : 1 stage: failed Craig's condition, option only (status sweep)
+
+The repo still showed the stage as "approved pending the sim" in several places. Per the parent's relay (11:46 PM PT, logged in the sim step 3 entry above, restated at 12:28 AM PT), the stage **failed Craig's condition**: it is an **option only**, it is not built, and the **stock Feetech STS3250 stays at every size**. Updated to say so (labels and status only; no numbers, quantities, prices or totals changed):
+- `docs/ANKLE_STAGE.md` title and a status block at the top (the design text is kept as a record); `cad/ankle_stage.scad` header; `test/test_ankle_stage.py`.
+- BOM: the four option rows read "FAILED CRAIG'S CONDITION; option only ... not built; stock STS3250 stays" instead of "PENDING SIM STEP 3" (`bom/build_bom.py`, `docs/BOM.md`, `docs/BOM.csv` regenerated; still OPTION, not in totals).
+- `docs/SIZE_LADDER_PROPOSAL.md` sections 1, 10.3, 11 and the 11.2 status row; the 11:09 PM PT row 3 and 11:21 PM PT row 2 decision tables above and the 11:45 PM PT design-flag line carry an update note (history kept).
+- Comments in `sim/mujoco/servos.py` and `sim/joint_stops.py` (the geared model and the stage option rows stay as data); `docs/ANKLE_JOINT.md` section 9 wording.
+
+Restored at about 12:45 AM PT: c39f523 (repo-name entry) was written over a copy from before 7b599f7 and dropped these notes; nothing else of that commit changed. The record does not say which part of Craig's condition the stage failed (its speed check passed in step 3); that is left as written.
+
+## 2026-12-10, 12:45 AM PT — sim mass fix: the sim carries the design mass (Jade's calls for Craig's review)
+
+The sim was "about 3.7 kg light" because three layers were mixed up (`docs/SIM_MASS.md`, tables A-D): `sim/variants.py` `total_kg()` is the generic pre-switch base layer (7.25-11.75 kg) that `bom/mass_budget.py` corrects by +3.66 to +5.34 kg; the MuJoCo model already totalled `final()` but put the 2.69 kg difference in one torso lump at x = 0 (the rear pod was not aft); and `final()` has no AK45-10 knee block (XH540 165 g per knee, old femur) and no drawn ankle joint. No approved spec changed.
+
+| # | Call | Applied |
+| :--- | :--- | :--- |
+| 1 | **The sim total is `final()` + the AK45-10 knee block net of the XH540 + the drawn ankle joints net of the feet's 40 % share of the undrawn-structure guess they replace** (from `sim/ak45_knee.py`: +0.45 to +0.50 kg at S ... +0.57 to +0.62 kg at HD, with the knee job's spring and CAN GUESS lines, conservative by at most about 60 g; `bom/ankle_joint.py`: gross 111-206 g per ankle, net -8 to +249 g per robot; the gross figure is not added on top because the budget already carries 25-210 g per ankle of it as undrawn structure). Sim totals (kg, low-high): S 11.53-13.53, HD-S 12.91-15.06, M 12.60-14.77, HD-M 14.56-16.93, L 14.07-16.43, HD 15.23-17.71. Margin to 27.2 kg at the high end: 13.67 / 12.14 / 12.43 / 10.27 / 10.77 / 9.49 kg. | `sim/sim_mass.py` (one source, nothing re-typed); `sim/mujoco/build_model.py` reconciles to it; `--no-ak45-mass` keeps the previous model. |
+| 2 | **Validate at the high end**, the repo's convention (ankle and AK45 studies, standing checks); low and mid are built with `--mass-case`. | `docs/SIM_MASS.md` header. |
+| 3 | **The pod and the knee blocks are placed explicitly**: pod 1,541-1,891 g (budget rows + GV200) 68.8-71.4 mm aft of the torso mid-depth (pod-study convention, 375 cm3 bank); knee block items at the rendered centroids (thigh +44 to +55 mm toward the knee, shank CoM 51.6-64.2 mm below the knee, as the knee job gives). The ankle parts and both STS3250 sit at their drawn heights (the drawn ankle's CoM is 29.5-35.6 mm above the old lumping; joint axes NOT moved, the pitch axis height is pending Craig). Standing CoM moves 7.4-8.9 mm aft and 12.3-17.5 mm lower (`sim/mujoco/mass_com.json`). | `sim/mujoco/build_model.py`, `sim/mujoco/mass_com.py`. |
+| 4 | **Not changed:** `variants.py` / `budget.py` (the planar baseline; changing them double counts the budget), `final()`, SIZE_LADDER, SPEC_SHEET (the 6S job's mass columns), every approved spec. | - |
+
+**Needs Craig's OK:** whether the published mass columns (SIZE_LADDER, SPEC_SHEET, `final()`) should carry the AK45 knee block (+0.45 to +0.62 kg) and the drawn ankle (-0.01 to +0.25 kg); until then the sim total is `final()` plus those lines. **Results that used the light masses and may be optimistic (not re-run):** the planar SIM_RESULTS / FAB_GUIDE / SCALE variants (3.7-5.3 kg light, MX-64AT era), MuJoCo sim step 3 and the ankle study (0.58-0.66 kg and the CoM above), the joint-stop run-away inertias, and the AK45 study's speed, heat and skin numbers (0.75-0.77 kg light); see `docs/SIM_MASS.md`.
+
+## 2026-12-10, 12:35 AM PT — Craig delegated to Jade, 12:35 AM PT: frozen item 2 wording and the review of Jade's calls
+
+Craig delegated both items by voice at 12:35 AM PT and authorized the `LOCKS.md` edit. (A third delegated item, the cloud provider, was withdrawn by Craig at the same time and stays open for him; nothing was decided or logged for it.)
+
+### 1. Craig delegated to Jade, 12:35 AM PT: frozen item 2 reworded (`docs/LOCKS.md`)
+
+| | |
+| :--- | :--- |
+| Old text | "**Open-loop only** on this coupon. C-3PO wobble is the bar." |
+| New text | "**Open-loop only on this coupon, the archived 160 cm Frame** (`archive/FRAME.md`, `archive/BUILD.md`): hobby servos, gait table. C-3PO wobble is the bar. This item governs that coupon only. The active 450–600 mm scale is **closed-loop** under the active-scale locks below (the sim balance controller, the AK45-10 knees over CAN, the IMU), and this item does not apply to it." |
+| Reasoning | "This coupon" did not say which coupon, and read as covering the whole repo, which conflicts with the closed-loop work now on main (the sim balance controller, the AK45-10 knees over CAN, the IMU). The coupon meaning is kept word for word; only the scope is named. One bullet was added to the active-scale locks ("Control: closed-loop on the active scale") so the new text has something to point at; it restates the decided design and adds no limit. The 2026-12-09 "Proposed, not applied" wording (it dropped the film character) is superseded and its section is now "Applied edits to frozen text". No other frozen item and none of the 8 gates changed. |
+| Not changed, for Craig's information | `README.md` ("Firmware lock: open-loop stand + IMU PD trim. Not a walk"), `docs/SPEC_SHEET.md` (Firmware lock row), `docs/SCALE.md` and `docs/DESIGN.md` still say "open-loop" for the active scale. Those are the firmware lock and the no-walk-claim lines, not frozen item 2, so they were left alone. "Closed-loop balance" is still listed under "Explicitly not locked". If Craig wants the firmware-lock lines reworded the same way, that is one more small edit. |
+
+### 2. Craig delegated to Jade, 12:35 AM PT: independent review of every "Jade's call for Craig's review"
+
+Method: every entry marked "Jade's call for Craig's review" (or "Jade's call", "Jade's calls", "Jade's number") in this file was read, and the same wording in `docs/` and the firmware headers was searched. Each number that can be recomputed from the repo was recomputed; the full pytest run was 181 passed, 87 skipped on main at 3d48361. **Verdict key:** *reviewed, kept (Jade review 12/10)* = sound or improves the design, no change. **NEEDS CRAIG'S OK** = a real problem (arithmetic that has no single answer, a safety risk, a contradiction with an approved spec, or an unsourced part or price), with a proposed fix; nothing was changed for these. **No pure arithmetic or typo error with one clear right answer was found, so no numbers were edited.** Entries that Craig decided himself (his numbers and picks) were not reviewed; only Jade's details inside them were.
+
+| # | Call (entry, date) | Verdict | Check made, and problem if any |
+| :--- | :--- | :--- | :--- |
+| 1 | Polish passes, 12-09: servo ID map, 13 controller pins, pin verification | reviewed, kept (Jade review 12/10) | 14 STS bus A + 43 bus B = 57 STS IDs, leaving 14 for the Dynamixel hips, knees and shoulders (the subtraction was checked; the 14 were not re-counted from the pinout). KILL_SENSE on GPIO 15 is the XTAL_32K_P pin; the DevKitC-1 has no 32 kHz crystal, as `docs/pinout.md` says |
+| 2 | Same entry: Dynamixel baud and loop timing | reviewed, kept (Jade review 12/10) | Recomputed at 1 Mbps, 10 bits per byte: 84 B = 0.84 ms; 28 B + 14 × 15 B = 2.38 ms; sum 3.22 ms; with the default Return Delay Time 14 × 0.5 ms = 7 ms more gives 10.22 ms. All match |
+| 3 | Same entry: IMU stand-in, BMS stand-in, Turnigy price | reviewed, kept (Jade review 12/10) | History; the IMU is now the BNO085 and the BMS is the TinyBMS (Craig 11:11 PM PT). Delta check: 29.95 − 12.95 = $17.00 |
+| 4 | Same entry: **tendon line price** (POLISH_NOTES item 20) | **NEEDS CRAIG'S OK (unsourced price)** | `docs/BOM.md` carries $0.2399 per metre for a 100 m spool of the Leadertec 0.80 mm line, but the row's own verification log says the price is "carried-over, unverified" and the page lists GBP 12.95 per 25 m coil (GBP 0.518 per m), which is more than twice the BOM figure. Quantities are right (60 × 0.33 m × 1.25 + 5 m = 29.75 m at S; × s for the rest). **Proposed fix:** set the price to TBD until a page is opened with a price for the spool size actually specified; at the page's own GBP 0.518 per m the line would be about GBP 15.41 at S (29.75 m), against about $7.14 now, so totals move by roughly $8–11 (estimate; no exchange rate sourced). Changes BOM totals, so not applied |
+| 5 | Hardware picks, 12-09 9:29 PM PT: buffer, 5 V converter, SBC, camera | reviewed, kept (Jade review 12/10), except the price note in row 6 | Total change recomputed: −1.00 + 0.53 + 19.95 = +$19.48. Orin: 25 W ÷ 12 V = 2.08 A, inside the 5 A fuse |
+| 6 | Same entry: **SN74LVC2G241 price** $0.526 | **NEEDS CRAIG'S OK (unsourced price, small)** | `docs/BOM.md` section 7 says the price is not on the fetched TI page and is UNVERIFIED, yet it is in the totals. **Proposed fix:** TBD until a distributor page that was opened shows it (effect on totals $0.53). The 3.3 V drive-level question (B17) stays open on the bench |
+| 7 | Optimized-variant switch, 12-09: arm fuses 15 A, 10 AWG, hip stack 129.5 → 132.5 mm, BMS ≥ 135 A | reviewed, kept (Jade review 12/10) | 132.5 − 129.5 = 3.0 mm. 135 A ≥ 1.17 × 114.7 A (134.2 A). The BMS requirement is superseded by the TinyBMS contactor-mode pick |
+| 8 | HD margin follow-up, 12-09 9:55 PM PT: contactor GV200, BMS link on CAN, Nexus lead QS8 / XT150 | reviewed, kept (Jade review 12/10) | The GV200 DC break curve and the E-stop coil rating stay open as bench B24 |
+| 9 | Same entry: **dock charge limit** 5 A, "0.33C on the Nexus" (`docs/SYSTEMS_SPEC.md`, the "Charger and dock" bullet) | reviewed, kept, but the ratio line is stale (not changed) | 5 A is below the 6 A the 3 + 3 contacts carry (2 A each). The "0.33C at 15 Ah" and "216 Wh at about 77 W" figures belong to the 4S3P pack that no longer exists: the 6S packs are 5 Ah (6S1P: 1.0C at 5 A) and 10 Ah (6S2P: 0.5C), and 5 A × 25.2 V is 126 W. Whether the P50B tolerates 1.0C charge was not checked against its datasheet here. Owner: the 6S power job (`docs/POWER_6S.md`) |
+| 10 | Rear pod (1a), 11:50 PM PT, approved by Craig 11:56 PM PT | reviewed, kept (Jade review 12/10) | The pod itself is Craig-approved. The pod's 375 cm³ envelope against the backup bank is row 20 |
+| 11 | TinyBMS calls, 11:11 PM PT (separate ±2 % / 100 Hz main-feed sensor; overcurrent trip above the firmware fault bin; 2.7 W load label) | reviewed, kept (Jade review 12/10) | Consistent with the 6S numbers: the fault bin is now 95 A and the trip above 95 A (60 A at HD-S, S, M) |
+| 12 | Two-level current limit details (Jade's numbers inside Craig's 11:00 PM PT decision) | reviewed, kept (Jade review 12/10) | 6S version rechecked in `docs/POWER_6S.md` section 6: 100 A × 12 V = 1,200 W; 1,200 W ÷ 18.0 V = 66.7 A and ÷ 25.2 V = 47.6 A; 95 A ÷ 125 A = 76 %; 91.6 A ÷ 125 A = 73 % |
+| 13 | Hand pass, 12-09: code layout, servo access, closing time 0.5 s, synergy, grips | reviewed, kept (Jade review 12/10) | 0.5 s sits inside the 480–654 ms human closure range quoted. Nothing wired into the stand loop, as stated |
+| 14 | Firmware build fix, CI build check, `TORQUE_OFF` rename | reviewed, kept (Jade review 12/10) | Name-only change; CI is green. The unpinned `platform = espressif32` stays a separate decision (it could break a later CI run) |
+| 15 | Thumb opposition axis, lift, 0–70° | reviewed, kept (Jade review 12/10) | The 70° pinch angle is labelled `[none]` and set by B26 |
+| 16 | Sim step 1: integral gain 0, Return Delay 0, IMU 200 Hz, L stance 15.5° | reviewed, kept (Jade review 12/10) | 2.38 ms + 14 × 0.5 ms = 9.38 ms matches "9.4 ms" |
+| 17 | Size ladder, 12-09: scales 1.075 and 1.225, names HD-S / HD-M, costing method | reviewed, kept (Jade review 12/10) | Midpoints: (1.00 + 1.15) ÷ 2 = 1.075; (1.15 + 1.30) ÷ 2 = 1.225. H = 449 × s = 482.7 → 483 and 550.0 mm. Both sizes are now official (164cd6f) |
+| 18 | Size-ladder follow-ups, 11:09 PM and 11:21 PM PT: pack criterion at HD-S, pack rejects, `PELVIS_AT` guard, ankle-stage mechanism, HD-S 4S2P cells | reviewed, kept (Jade review 12/10) | Superseded by Craig's HD-S 6S1P pick (11:43 PM PT). Ankle stage: 20 : 50 teeth module 1 gives a 35 mm centre distance (correct); 0.67 × 1.57 = 1.05 N·m (correct); stage is an option only |
+| 19 | Second-spring engagement, HD-S 60° and HD-M 56° (step 3, 10:59 PM PT) | reviewed, kept, wording note; HD-S part is row 21 | The entry says HD-M was "interpolated in scale". Linear interpolation between M (1.15, 60°) and L (1.30, 56°) gives 58° at 1.225, not 56°. 56° is L's value, taken because HD-M has only 1.52× at 60°; earlier engagement is the conservative direction. Read it as "set to L's angle", not interpolated |
+| 20 | Reserve bank (14.8): resized bank, the 4S numbers, the later 6S recompute | **NEEDS CRAIG'S OK (contradicts an approved envelope)** | The 4S arithmetic is right (C = 2E ÷ (12.8² − 11.5²) gives 71.7 / 78.9 / 80.6 / 83.6 / 81.2 / 82.5 F; 12.8 → 10.0 V gives 35.5 / 39.0 / 39.9 / 41.3 / 40.2 / 40.8 F). But the 6S entry (12-10) shows the smallest sourced bank, one 10-cell string of 350 F cells, takes 536 cm³ (about 590–640 cm³ mounted), against the approved pod's 375 cm³ envelope, and the pod's 7S placeholder string is not voltage-safe on 6S. **Proposed fix (conservative):** keep the pod at 375 cm³ and treat the bank as unfitted until Craig either enlarges the pod envelope to about 640 cm³ or accepts a shorter or lighter lowering that needs less stored energy; the job on the backup bank (JAD-67) holds the numbers |
+| 21 | **HD-S stage 2** (AK45 deep-knee proposal 12-09 / 12-10) | **NEEDS CRAIG'S OK (contradiction between files)** | `docs/AK45_DEEP_KNEE_PROPOSAL.md` (the stage-2 layout bullet, the item-4 call list and table row 9) says HD-S has **no stage 2 and no B29 release** (90° margin 1.59× without them). `docs/BOM.md` rows 159–160 and 272–273 and `docs/AK45_KNEE_BLOCK.md` (the "Stage 2 and the B29 release" bullet) say stage 2 and the release are fitted at **M, L, HD, HD-S and HD-M** (60 / 56 / 52 / 60 / 56°), and the 12-10 knee-block entry keeps stage 2 at HD-S. Both cannot be true. **Proposed fix (conservative):** keep stage 2 and the release at HD-S as the BOM and CAD already have it (the 19 mm stack is drawn there, the hardware can be deleted later, and it is the lower-risk side); Craig confirms or removes it, then the proposal doc and one BOM quantity follow |
+| 22 | Kill-switch watchdog 15 s, service disconnect, descent rates (30°/s, 90°, 2 s hold, 10°/s) | reviewed, kept (Jade review 12/10) | Lowering time, at the 14.4° stance that reproduces the quoted figure (the per-size stance table was not re-read): (90 − 14.4) ÷ 30 + 2 + 45 ÷ 10 = 9.02 s, the longest quoted. The 15 s watchdog is 1.66 × that, and it matches `LOWER_WATCHDOG_MS` = 15000 in firmware |
+| 23 | **Reserve bank on the load side of the contactor** (12-09 11:40 PM PT) | **NEEDS CRAIG'S OK (safety)** | The entry says the bank is "not safe when the fault is on the load side": a short downstream of the diode is fed by the bank. No protective part is named (the pod PCB's parts list also leaves the bank fuse and the discharge resistor TBD). **Proposed fix:** make a fuse (or current limit) in the bank's feed a stated requirement, rated above the lowering draw and below the bank's short-circuit current, with the part left for the fabricator. This adds a requirement only; no BOM line or total changes yet |
+| 24 | Sim step 2 controller choices, gains, toes, noise | reviewed, kept (Jade review 12/10) | Sim-only; gain sets and the 4.54 mm/s bar are as logged; the sensitivity sweep result (11 of 16 ankle-pitch cases) is stated, with bench tuning left to the fabricator |
+| 25 | Sim step 3 ankle sizing: rotor inertia, dead band, toe threshold, HD-S 600 g estimate | reviewed, kept (Jade review 12/10) | 1 × 10⁻⁷ kg·m² × 345² = 0.0119 kg·m² (correct). The HD-S 4S2P pack figure is superseded by the 6S1P pick |
+| 26 | Harness copper, knee thermal study, human reference (11:45 PM PT) | reviewed, kept (Jade review 12/10) | 1,726 × 1.15 = 1,985; × 1.30 = 2,244; × 1.34 insulation = 2,313 / 2,660 / 3,007 g (all match). Stance 0.696 ÷ 1.096 = 63.5 % against 63.4 ± 1.7 % published. `docs/POLISH_NOTES.md` item 17 still reads "the budget is not changed", which contradicts this entry and `bom/mass_budget.py`; it is historical text, left as is |
+| 27 | Joint stops: stop rule, skin rule, hip axis 23.6 mm, lug radii, elbow 150°, 30 % approach cap | reviewed, kept (Jade review 12/10) | 20.1 + 3 + 0.5 = 23.6 mm. Ankle soft limits 18 / 48 / 33 / 13° are the 20 / 50 / 35 / 15° travel minus 2°, and the rigid stops (24.34 / 54.34 / 39.47 / 17.77°) are soft + 6.34 / 6.34 / 6.47 / 4.77°, which is inside the stated "+ 4.77 to 6.47°" |
+| 28 | Step-4 IK fix (`ankle = hip − knee`, one knee-forward solution) | reviewed, kept (Jade review 12/10) | Old minus new is −2 × hip as stated; covered by `test/test_unit1.py` (level sole and forward-kinematics round trip) |
+| 29 | Knee firmware: thermal on the NTC, 22.8 K / 70.5 s, 80 / 90 / 95 °C ladder, kill sense GPIO 15 and power sense GPIO 21 | reviewed, kept (Jade review 12/10) | Header values 80 / 90 / 95 °C and 2.5 / 2.0 N·m match the entry. The header comment's own arithmetic 0.344 × 10.63 × 2.5² is 22.85 K, which rounds to 22.9, not 22.8 (it was evidently done on unrounded inputs); the 0.05 K difference (0.2 %) changes nothing, so the constant stays |
+| 30 | Ankle joint drawn, 12-10: pitch over roll, 688ZZ bearings, Tough 2000, assumed shank interface | reviewed, kept (Jade review 12/10) | The pitch axis 41–46 mm above the roll axis is already a Craig item (needs Craig's OK #1 in that entry) |
+| 31 | Lifted-window bounds (30°, 7.0 N·m, 10 s) | reviewed, kept (Jade review 12/10) | 8.5 s planned window + 1.5 s = 10 s; 30 → 90° at 30°/s is 2 s, 2 s hold, 90 → 135° at 10°/s is 4.5 s: 8.5 s (matches `LIFT_TIME_CAP_MS`) |
+| 32 | AK45-10 knee CAD, 12-10: canonical `cad/ak45_knee.scad`, layout, stops 0 / 135° soft and −5 / 140° hard, stage-1 spring "0.45 at S" | reviewed, kept (Jade review 12/10) | The "0.45 N·m at S" line was replaced by Craig's own 12:31 AM pick (S 1.25 N·m, HD-S 0.85) and applied in 3d48361, so it no longer stands |
+| 33 | AK45-10 deep-knee proposal: knee-feed fuses "two 10 A", reserve trigger "17.0 V" | reviewed, kept, but two values are stale (not changed) | `docs/POWER_6S.md` and `docs/SYSTEMS_SPEC.md` (newer) use **15 A** knee fuses on 10 AWG and an **18.3 V** trigger (0.3 V over the 18.0 V pack cut). The proposal's 10 A would equal the driver's 10 A maximum (no margin) and its 17.0 V sits below the pack cut. The later values win; the proposal file belongs to another job and should be updated to match |
+| 34 | 6S power system, 12-10: Nexus 6S2P at HD-M, L, HD; 1,200 W limit; 95 A fault bin; reserve trigger 18.3 V, floor 15.0 V; TinyBMS settings; 125 A MEGA kept | reviewed, kept (Jade review 12/10) | 120 A ÷ 91.6 A = 1.31×; 120 A ÷ 66.7 A = 1.80×; 120 A ÷ 51.6 A = 2.33×. 25.2 V is inside the AK48's 15–28 V and 2.8 V under its top; the BMS cut must stay at 3.0 V per cell because the P50B floor (2.5 V per cell, 15.0 V) equals the driver minimum. The S pack (13.1 mm too tall), the M pack, and the 32-position fuse board remain open items already listed |
+| 35 | Needs-Craig / Jade's-call markers in `docs/SYSTEMS_SPEC.md`, `docs/GAIT_GAP_PROPOSAL.md`, `docs/POWER_6S.md`, `docs/KNEE_THERMAL.md`, `docs/JOINT_STOPS.md`, `docs/pinout.md`, `firmware/` headers | reviewed, kept (Jade review 12/10) | These repeat or detail the entries above (CAN on GPIO 13 / 14 is free in `docs/pinout.md`; the sensor, isolation, lug and stop rules all trace to rows already checked). No further problem found |
+
+**Problems found: 5 needing Craig's OK (rows 4 and 6 unsourced prices, row 20 bank against the 375 cm³ pod, row 21 HD-S stage 2, row 23 bank short-circuit protection) and 3 stale-text notes for the file owners (rows 9, 26 and 33).** Everything else: *reviewed, kept (Jade review 12/10)*.
+
+**Needs Craig (design only):** (a) HD-S stage 2: keep (proposed) or remove; (b) whether to enlarge the pod envelope for the backup bank or shorten the lowering energy; (c) approve the bank-feed fuse requirement; (d) approve setting the two unverified prices to TBD.
+
+**For the fabricator (not Craig's items):** a priced page for the tendon line spool size; a distributor page for the SN74LVC2G241; the bank-feed fuse part; the P50B charge-rate check for row 9.
+
+## 2026-12-10, 12:50 AM PT — Wiring and harness documentation (`docs/ELECTRONICS.md`, `hardware/schematics/`)
+
+Jade, for Craig's review. First wiring documentation in the repo: system one-line diagram, node layout of the controlled stop, 6S gauge table, harness tables for all six sizes, labels, CAN topology, safety signals, eye LEDs, IR receivers, amplifier, fan and the USB link; a KiCad-format netlist and a wire list generated by `hardware/schematics/gen_interconnect.py`. No approved spec changed; the BOM, `docs/SYSTEMS_SPEC.md`, `docs/POWER_6S.md` and the firmware are not edited (their owners apply what is accepted).
+
+**Needs Craig's OK:** G-1, the 2 AWG main feed against the 125 A MEGA. `docs/SYSTEMS_SPEC.md` section 11 cites 130 A for 2 AWG from the "bundled power-transmission column"; that column gives 94 A (rftools.io), and 130 A is the NEC 90 °C column (118 A after the 40 °C ambient derating). The fuse rule (fuse ≤ wire) fails either way. Conservative option: 1/0 AWG and keep the 125 A fuse (about +107 g at S); alternative: 1 AWG and a 100 A MEGA (about +47 g). The approved 2 AWG stays in the tables on HOLD until Craig picks.
+
+**Jade's calls for Craig's review:** the 6S resize of the converter-input fuses and wires (fuse ≥ 1.25 × the 18.0 V bound) and the hip outputs (15 A / 10 AWG); the knee feeds checked at 15 A / 10 AWG (the 6S job's proposal stands); the mid-bus CAN topology with terminators at the knee ends (replaces the end-fed layout of `docs/SYSTEMS_SPEC.md` 16.2, also a Jade's call; same pins and IDs); the TinyBMS on the SBC over its isolated USB-UART cable, not on the knee CAN bus (the ESP32-S3 has one TWAI controller); the contactor and coil-loop layout (K2 coil on +B, K3 held by the safety board, 3-pole service disconnect, bank charge limiter, 15 A bank fuse pending row 23 of the 12:35 AM PT review); KILL_SENSE on +B and POWER_SENSE as "pack ≥ 18.3 V and bank charged"; LEG_CUT active HIGH on GPIO 1 with a pull-down; eye LED PWM on GPIO 40, fan on GPIO 41 with tach on 47, dock IR receivers on 39 and 42 (rows added to `docs/pinout.md` as proposed); the eye LEDs, fan and amplifier on the SBC's 5 V auxiliary output; an I2S amplifier; the no-VBUS USB cable; harness segmentation, labels and voltage color bands; limb hubs with exactly one socket per servo.
+
+**Corrections for other owners (not edited):** 16.7 says the power sense sees a BMS trip; in contactor mode the kill sense sees it (same lowering). `docs/pinout.md` still lists IDs 4 and 10 as XH540 knees on the Dynamixel line, and its "free pins" sentence predates the proposed rows. The BOM's 1.73 kg harness-copper figure at S is about 2.5 × the geometric runs of `docs/ELECTRONICS.md` (both estimates; the BOM's is kept). Fuse positions: 37 needed against 30 holders, with a two-section input bus.
+
+## 2026-12-10, 12:42 AM PT — Craig's decision: knee over-temperature trigger lowered to 83 °C, and the lifted window in every lowering
+
+**Craig's decision 12:42 AM PT (two parts, relayed by the parent).** (1) Lower the knee over-temperature fault trigger so that a lowering that starts at the trigger always ends under the driver board's 100 °C limit at every size, with margin. (2) The lifted window (heat throttle and shed cap lifted for the final part, 7.0 N·m, 10 s cap, from the 30° profile setpoint) now also applies to the kill-switch, BMS-trip and over-temperature lowerings, not only power loss, so every lowering finishes to 135°. At 12:47 AM PT Craig also changed the stage-1 springs to S 0.95, HD-S 0.95, M / HD-M / L / HD 1.15 N·m (stage-2 angles unchanged); the check below uses them.
+
+- **Trigger: 95 °C → 83 °C** (`TH_FAULT_C`). Pick, **Jade's call for Craig's review within Craig's decision (≥ 3 °C margin)**: the highest whole degree for which the worst end NTC, across the six sizes and skin factors 1.0 / 1.5 / 2.0, counting one whole-degree sensor step above the trigger, is at most 97 °C in both the study's fast/slow split and the all-slow upper bound. Result at 83 °C: worst end **95.5 °C** (M, k = 2.0) and **96.6 °C** (all-slow bound): 4.5 and 3.4 °C under 100 °C. 84 °C would end at 96.5 / 97.6 °C (fails the bound). The old 95 °C trigger ended at 99.5–105.7 °C. Model: `bom/knee_lowering_window.py` (new; the study's torque along the profile with the new springs, KNEE_THERMAL's two-exponential NTC, 40 °C air); test `test_fault_trigger_keeps_every_lowering_3c_under_the_driver_limit` recomputes it.
+- **Rest thresholds not moved (80 / 70 °C):** the ordering holds (rest first, 3 °C under the fault). Moving them down would have cut the usable hold (a rest at 75 °C would make a 1.60 N·m two-leg hold at k = 1.0 rest forever, under the 1.65–1.71 N·m no-spring hold). The cost is the gap: 3 °C, about 21–32 s in the no-spring 2.8–3.0 N·m one-leg hold (was 2.4–3.8 min). Usable hold time to the rest window is unchanged (2.1–2.8 min no-spring one-leg; 11–38 min with the new springs' 1.77–1.97 N·m); two-leg holds with the springs (0.3–0.5 N·m) never rest. Flagged: a rest hand-off slower than the gap ends in a fault lowering instead (B32 step (q)).
+- **Lifted window in every lowering but the operator's:** `loweringCap` lifts for `cause_ != LOWER_OPERATOR`, and for the one-knee CAN-loss lowering. **Operator-requested lowering keeps the caps (Jade's call for Craig's review)**: a planned stop, no emergency. A lowering of any cause starts with the NTC under the 83 °C trigger (the fault would have started one first), so the hot-start end temperatures bound all causes.
+- **Pack current on the battery (lifted window):** kill ≤ 15.8 A (M, 18.0 V, 284 W) against 50 / 60 A; over-temperature (whole robot on, conservatively the 26.2 A quiet standing plus the knees and legs) ≤ 42.0 A at M and ≤ 38.1 A (686 W) at HD-M against 50 A and 1,200 W / 95 A. If the arms-with-payload worst case (51.6 A) coincided with an over-temperature lowering, the same conservative sum is 62.6–67.4 A at S / HD-S / M (above 60 A; the arm-shedding steps act first) and 62.6–63.5 A at HD-M / L / HD (under 1,200 W). SYSTEMS_SPEC 16.7 has the table.
+- **Spring change effect:** the largest need in the window rises at M from 6.42 to 6.52 N·m (1.07× of the 7.0 N·m peak), and the 2.0 N·m crossing moves earlier (HD 31.75°, 1.75° after `LIFT_START_DEG` 30°: thin; lowering it to 25° is the option if B32 shows an earlier crossing).
+- Files: `knee_ak45_config.h`, `knee_ak45.cpp`, `test_knee_ak45.py`, `bom/knee_lowering_window.py`, SYSTEMS_SPEC 16.4, 16.5, 16.7, 16.9, `firmware/NOTES.md`, B32 steps (i), (l), (q), (r). `docs/KNEE_THERMAL.md` (not edited here; the thermal job owns it) still says "the firmware's 95 °C fault" at its line 183 and in the firmware-comparison paragraph; the thermal job should refresh both to 83 °C.
+
+## 2026-12-10, about 12:50 AM PT — Toe tendons redesigned to unload the ankle (Craig approved the redesign at 12:08 AM PT; Jade's calls for Craig's review)
+
+Craig approved at 12:08 AM PT redesigning the toe tendons so they take load off the ankle, as part of the sim step 5 fix. Full study: `docs/TOE_TENDON_REDESIGN.md`; script `sim/toe_tendon_study.py`; raw MuJoCo rows `sim/toe_tendon_results.json`; drop-in sim parameters `sim/toe_tendon_params.json` (for the sim job to apply in `sim/mujoco/`; nothing there was edited); parts `cad/toe_tendon_spring.scad`; test `test/test_toe_tendon.py`. This supersedes "Sim gap fixes, step 3", Needs-OK item 2 ("Not now. Keep the Bowden-on-foot toes").
+
+| Size | Ankle pitch continuous before (N·m) | After (N·m) | Quiet stand before → after (N·m) |
+| :--- | ---: | ---: | :--- |
+| S | 0.90 | 0.53 | 0.77 → 0.28 |
+| HD-S | 1.06 | 0.66 | 0.91 → 0.36 |
+| M | 1.08 | 0.69 | 0.95 → 0.41 |
+| HD-M | 1.32 | 0.86 | 1.14 → 0.52 |
+| L | 1.38 | 0.90 | 1.17 → 0.55 |
+| HD | 1.49 | 0.98 | 1.24 → 0.60 |
+
+Sim estimates (stock STS3250, high mass, step 2 controller, built at 4920ccc). All six sizes meet the 1.05 N·m bar; no falls; push tolerance unchanged within the bisection step; toe servos unchanged at 0.39–0.56 × the STS3032's sourced 0.147 N·m rating. Ankle roll (weight-shift 1.12–2.32 N·m) is not changed and stays the step 5 item.
+
+**Jade's calls for Craig's review:**
+1. Option (c), a passive spring line per foot reacting on the shank, over (a) toe servos with tendons crossing the ankle (needs controller co-design; with today's controller it worsened the one-leg hold at S and M and ran the toe servos past rated) and (b) one shared shin servo per foot through a whiffletree (0.209 N·m from an STS3032 at its 400 mA rating, short of the 0.27 / 0.32 / 0.44 N·m needed at HD-M / L / HD).
+2. Forefoot insertion (at the MTP line), not the toes. The ten toe loops, servos, sheaths and firmware toe logic are unchanged.
+3. 12.0 mm arm on an idler coaxial with the ankle pitch axis (688ZZ), preload 0.040 N·m per kg (40.75–54.32 N, 0.489–0.652 N·m), 3 N/mm, ±15 N tensioner trim.
+4. Idler medial on a lengthened cradle stub; line along the roll axis through a 2.0 mm bore in the rear roll stub, so roll does not change it.
+5. Firmware ankle-pitch feed-forward includes the spring moment, stance and swing. Range stays 20° up / 50° down; the line goes slack only above 48.4° plantarflexion at S (past the 48° soft limit).
+
+Mass (ESTIMATE): +24.5 g per leg, +49.0 g per robot, CoM 0.74–0.83 mm lower, knee swing inertia +1.4–2.7 %.
+
+**Needs Craig's OK:**
+1. Where the spring goes: the drawn shank has 32.22–64.77 mm free against about 81 mm needed. Decide together with `docs/ANKLE_JOINT.md` Needs-OK item 1 (leg length).
+2. Accept the swing-ankle load (0.53–0.79 N·m RMS, was 0.02–0.07), with the preload adjustable to zero; step 5 to report walking-cycle ankle RMS with and without the spring.
+3. Toe insertion instead of forefoot (recommendation: no).
+
+**For the fabricator:** pick the spring against section 4.2 (no part sourced); two 688ZZ (source as `docs/ANKLE_STAGE.md`); crimp sleeves (TBD); the 2.0 mm rear-stub bore; print the parts in `cad/toe_tendon_spring.scad`; bench TT1–TT7. BOM: two TBD rows (spring, 688ZZ idler bearing), excluded from totals until Craig OKs.
+
+## 2026-12-10, 12:48 AM PT — Craig's answers on the ankle layout (`docs/ANKLE_JOINT.md` section 8)
+
+Craig answered the three needs-OK items of the ankle drawing (`docs/ANKLE_JOINT.md` section 8). Logged under his name. The work for each follows in later commits (this entry is updated when each lands).
+
+| # | Craig's decision | What it means |
+| :--- | :--- | :--- |
+| 1 | **Keep the leg height and move the ankle axis up, as drawn. Finalize it.** | Option (a) of needs-OK item 1: H, the hip and the knee height stay; the pitch axis sits 64.50–71.95 mm above the ground and the knee-to-pitch link is shorter than 110 × s. Not option (b), no longer leg. The sim and firmware get offset pitch and roll axes; the exact numbers per size go in a section of `docs/ANKLE_JOINT.md`. The sim and firmware files are owned by other jobs and are **not edited** here. |
+| 2 | **Widen the foot so it covers the roll servo's overhang, at all six sizes.** | Needs-OK item 2. The foot outline changes in CAD, the BOM mass and the docs. The toe tendon job also works in the foot, so every push is pulled first and merged. |
+| 3 | **Study a parallel-linkage ankle as an alternative; do not replace the drawn design.** | Needs-OK item 3. A study document compares it with direct drive per size (pitch axis height, width, mass, range of motion, servo torque against the stock STS3250 limit, backlash and part count, build complexity) with a recommendation. |
+
+**Jade's calls for Craig's review:** none in this entry (the calls made while doing items 1 to 3 are listed in the entries that report them).
+
+**For the fabricator (not Craig's items):** nothing new in this entry.
+
+## 2026-12-10, 12:47 AM PT — Craig: knee stage-1 springs switch to the in-between values
+
+**Craig's decision:** stage-1 assist at the stance flexion = **0.95 N·m at S, 0.95 at HD-S, 1.15 at M, HD-M, L and HD**.
+This replaces the picks of about 12:30 AM PT (S 1.25, HD-S 0.85, others 1.25; commits 3d48361, 687d92f, db7d280).
+
+Unchanged: stage-2 engagement (none on S, 60° HD-S and M, 56° L and HD-M, 52° HD); B29 release at the 98° request only in
+supported postures; flexion capped at 100° while ARMED; drum radius 0.5 × bar depth; stage-1 rate 0.2 N/mm.
+
+Per-size checks (ESTIMATE, `docs/AK45_KNEE_BLOCK.md` table G): swing at 22.2 V = 96.2 / 99.3 / 100.9 / 103.6 / 106.6 / 106.4 %
+of the raised bar; one-leg stance margin 1.27 / 1.33 / 1.38 / 1.40 / 1.41 / 1.37×; two-leg heat margin 23 / 27 / 38 / 39 / 39 /
+38 %; one-leg hold time to the 41 °C cap 7.0–17.5 min. S and HD-S are under the raised bar at 22.2 V (30 and 5 °/s short);
+no size binds in the rendered stop and dog checks.
+
+### For the fabricator (not Craig's items)
+
+- Stage-1 springs: low-rate (0.2 N/mm), high-preload extension springs, probably custom; requirements in
+  `docs/AK45_KNEE_BLOCK.md` table C and the BOM spring rows. No part picked.
+
+## 2026-12-10, 12:46 AM PT — Resolving the review flags of the 12:35 AM PT delegation (parent relay)
+
+The parent relay resolved the five flags and three stale-text notes of the 35-row review above. Rows 4, 6, 9, 20, 21, 23 and 33 of that table are updated by this entry; nothing else in it changes.
+
+| Review row | Resolution | Applied in |
+| :--- | :--- | :--- |
+| 4 tendon line price; 6 SN74LVC2G241 price | **Resolved: both prices set to TBD** (parent's standing rule: anything unsourced is TBD). The rows keep their quantities (29.75 / 34.212 / 38.675 / 38.675 / 31.981 / 36.444 m; 1 ea) and carry the note "for the fabricator: priced page needed". They are excluded from the totals. The two rows left section 3 (stand-in requirement specs) and appear in section 4 (unpriced items). | `bom/build_bom.py`, regenerated `docs/BOM.md` and `docs/BOM.csv` |
+| 20 backup bank against the 375 cm³ pod | **Resolved by Craig's decision of 2026-12-10 12:37 AM PT (relayed by the parent): grow the pod for the full bank.** The 6S job is applying it; this entry records the decision only. | This entry |
+| 21 HD-S second spring | **Resolved: HD-S keeps stage 2 and the B29 release, engaging at 60°**, matching the BOM, the CAD and the knee job. The four places in `docs/AK45_DEEP_KNEE_PROPOSAL.md` that said HD-S has no stage 2 or release are struck through and marked superseded. | `docs/AK45_DEEP_KNEE_PROPOSAL.md` |
+| 23 bank-feed fuse | **Jade's call:** the fuse board job is adding the bank-feed fuse as a requirement (rated above the lowering draw and below the bank's short-circuit current; part for the fabricator). No BOM line added here. | This entry |
+| 9 dock charge limit | **Fixed:** the ratio line now says 1.0C on the 6S1P P50B pack (5 Ah) and 0.5C on the 6S2P P50B pack (10 Ah). The Molicel P50B data sheet was opened: standard charge current 5.0 A, maximum 25 A, so 5 A is the cell's standard charge rate for 6S1P and 2.5 A per cell for 6S2P. Charge-time estimate at 5 A: about 1 h (108 Wh) and about 2 h (216 Wh), plus the constant-voltage tail. | `docs/SYSTEMS_SPEC.md`, "Charger and dock" bullet |
+| 26 POLISH_NOTES item 17 | **Fixed:** a correction sentence says the opening sentences are historical and the budget counts both conductors (1,726 g at S). | `docs/POLISH_NOTES.md` item 17 |
+| 33 deep-knee proposal 10 A knee fuses and 17.0 V trigger | **Fixed:** marked superseded by 15 A and 18.3 V. The bank's F and energy figures in that row were not re-derived. | `docs/AK45_DEEP_KNEE_PROPOSAL.md` |
+
+**BOM total change (pro-rata floor estimate):** S 11,325.05 → 11,317.39 (−7.66); M 11,369.95 → 11,361.21 (−8.74); L 11,691.55 → 11,681.74 (−9.81); HD 11,793.76 → 11,783.96 (−9.80); HD-S 11,409.71 → 11,401.52 (−8.19); HD-M 11,725.71 → 11,716.44 (−9.27). One robot, whole packs: S 11,548.43 → 11,523.92; M 11,648.27 → 11,623.76; L 11,954.98 → 11,930.46; HD 12,057.19 → 12,032.67; HD-S 11,701.68 → 11,677.16; HD-M 11,990.99 → 11,966.48 (about −$24.51 each: the tendon line's 100 m spool at $23.99 plus the $0.526 buffer). The quoted totals in `README.md`, `docs/SPEC_SHEET.md`, `docs/SIZE_LADDER_PROPOSAL.md` and the pinned totals in `test/test_power_dist.py` follow the new totals; the SPEC_SHEET margin to the $15,000 sanity check goes from at least $3,206.24 to at least $3,216.04.
+
+**Generator note:** `bom/build_bom.py` blanks the quantity columns of every TBD row. A flag `keep_qty` (set only when a row's note contains "PRICE SET TO TBD 2026-12-10") keeps the quantities and prints TBD in the price column, so the two rows show their known quantities.
+
+**For the fabricator (not Craig's items):** a priced page for the tendon line spool size and a distributor page for the SN74LVC2G241; the bank-feed fuse part.
+## 2026-12-10, 12:55 AM PT — Safety: hazard analysis and the full-robot E-stop requirement (`docs/SAFETY.md`, B39; Jade's calls for Craig's review)
+
+**What was added.** `docs/SAFETY.md` (hazard analysis: pinch and crush per joint, stored energy, battery handling, charging and storage, thermal, falls and tip-over, lifting and gantry or harness use, firmware failure modes, the kill switch, a safe first power-up, a severity × likelihood register with mitigations and verification), and bench test **B39** (full-robot E-stop). Standards: only the public summaries of ISO 13482:2014, ISO 13849-1:2023 and the IEC 60204-1 stop categories were read; no clause number is cited and no compliance is claimed.
+
+**Jade's calls for Craig's review.**
+- **The full-robot E-stop requirement (none existed; the 200 ms of `docs/PHASE0.md` is the Phase 0 heater coupon).** Time zero is the kill-switch contact opening. E1 non-leg group contactor open at most 25 ms (EV100 release 10 ms, TE datasheet); E2 every non-leg rail below 10 % within 50 ms (wrist travel at the MX-64AT no-load speed, 361°/s, is 69–90 mm in 50 ms, under one link length of 110–143 mm; the old 0.1 s would allow 139–180 mm); E3 leg supply never interrupted more than 10 ms (0.49 mm of free fall) with the knee driver above 15.0 V; E4 first lowering frame within 50 ms (30 ms debounce + 10 ms loop + 10 ms CAN); E5 safe state (both knees 135° ± 3°, torque off, leg contactor open) within the planned profile + 0.55 s (S 9.22, HD-S 9.38, M 9.38, HD-M 9.52, L 9.53, HD 9.57 s), ended by the knees and not by the 15 s watchdog; E6 service disconnect all power incl. the bank within 50 ms, bank below 5 V in 60 s; E7 the same with the firmware stopped. B39 replaces the two untested 0.1 s figures of B30 (B30 text not edited).
+- **Fall numbers.** CoM at 0.6 H (an estimate, no CoM height exists in the repo): the CoM drops 0.219–0.300 m in 0.21–0.25 s at 2.07–2.43 m/s and 29–52 J at the high-end mass (58–80 J at 27.2 kg). The lowering moves it at most 0.040–0.052 m/s (0.011–0.024 J), about 2,000 times less.
+- **Risk scale and acceptance rule** (residual at most 6 at every gate, none at 8 or more); **1 m clear zone**; **15 kg one-person lift limit**; **harness rated 2 kN with 25 mm of slack**; all `[none]` choices.
+- **CAN-loss tests on the gantry only** until B32 step (k) measures the driver's command timeout: with one knee lowering the leg-length difference is 61–79 mm at 90° and 132–172 mm at 135° (S to L).
+- **Welded-contactor detection** with the GV200's auxiliary contact (no new part).
+- **Cord rating rule** (note to the knee job, no spring number changed): the cord, ferrule and crimp are rated for 2× the latched tension at **135°**, not at the 100° release point. With table C after Craig's 12:47 AM PT springs (a291e8b) the 135° tension is 91 / 75 / 111 / 275 / 360 / 354 N (S / HD-S / M / HD-M / L / HD), so the table's 2× rating is 2.00× / 2.01× / 1.92× at S / HD-S / M but only 1.37× / 1.34× / 1.34× at HD-M / L / HD; the rule needs 182 / 151 / 222 / 551 / 719 / 708 N. Estimates.
+- **Run-away stop peaks.** The range quoted as "0.9–1.9 kN" covers S and M only; the tables of `docs/JOINT_STOPS.md` section 3.3 give up to 2.3–3.3 kN at L and HD (hip pitch 2,768 and 3,302 N). They exist only while the firmware has no soft-limit table (not yet in code).
+- **Knee fault trigger** (Craig's 83 °C, kept as a requirement here): the trigger plus the lowering's NTC rise must stay at least 3 °C under 100 °C.
+
+**Needs Craig's OK (conservative option taken, design only).** (1) The bank short-circuit protection (Jade review row 23): a bank-side fuse requirement, TBD. (2) A second series contactor against a welded GV200 contact (volume, mass, cost in the pod); not added. (3) Torso and pod temperature against the 41 °C cap: the torso reaches 65–101 °C steady after the PCM brick saturates (38–48 min) and the pod back face 45–51 °C at 7.7 W; conservative option: 30 min session limit and a torso temperature cut-off. (4) One-knee CAN loss: keep as decided, or freeze the healthy knee at its present angle (the robot lists 61–172 mm to the lowered side otherwise).
+
+**For the fabricator (not Craig's items).** A gantry or harness rated for at least 2 kN with 25 mm of slack and torso or pelvis hard points; a second tethered kill switch; the bank-side fuse, discharge resistors, bleeder switch and indicator; cord, ferrule and crimp ratings per the rule above; a cord and drum cover; covers for the pod bus bars; the packs' short-circuit current and the GV200's DC break rating at 17–25 V and 125 A; cell storage and charge data; carrier rules for the 108 and 216 Wh packs; safety data sheets for the resin, Dragon Skin and PureTemp 37; the scope and probes for B39.
+
+**Stale text noted for its owners, not changed here.** `docs/BUILDERS_GUIDE.md` section 7 gate 1 step 3 ("no figure is specified") and its 14.8 V, 12 V-lamp 4S wording; B30's two 0.1 s figures; `docs/KNEE_THERMAL.md` still says the firmware's 95 °C fault.
+
+## 2026-12-10, 12:58 AM PT — Arm-payload interlock during lifted-window lowerings (Jade's call for Craig's review, at Craig's request)
+
+Craig asked (relayed 12:58 AM PT) for a small interlock so that, while a knee lowering with the lifted window is active, the arm payload lift is blocked or shed, so the conservative 62.6–67.4 A coincidence at S, HD-S and M (arms lifted with a payload, 51.6 A, plus the lifted knees) cannot exceed the 60 A limit. **Jade's call, the conservative option:** `KneeAk45::armLiftBlocked()` is true from the start of every lowering except the operator's until the cut (and for a one-knee CAN-loss lowering until its 10 s window is used up); `gateArmLift(blocked, requested)` returns 0 while blocked (block a new lift, shed a running one: the arms hold or lower). It is blocked from the start of the lowering, not from the 30° window start, so no lift is running when the window opens. The operator lowering is not an emergency and does not block the arms. Wiring: `main.cpp` has no arm payload code yet; the arm joint code of the drivers job calls `gateArmLift`. Tests in `test_knee_ak45.py`; SYSTEMS_SPEC 16.7 and 16.9 (the open item is closed).
+
+## 2026-12-10, 1:01 AM PT — Correction to the 12:42 AM PT knee entry: the window model now reads the springs and stage 2 from `sim/ak45_knee.py` (83 °C kept)
+
+The parent noted that `bom/knee_lowering_window.py` still carried the earlier 1.25 / 0.85 N·m springs in a comment and used a stage-2 rate solved for the old stage 1. The model now reads Craig's 12:47 AM PT stage-1 picks (`TA_CRAIG`) and the re-solved stage 2 (`stage2()`: S none, HD-S preload only, M 0.6, HD-M 8.4, L 13.6, HD 10.7 N/mm) from `sim/ak45_knee.py`, with nothing hardcoded (a test checks it). **Re-run result: the 83 °C trigger stays.** Worst end NTC **95.2 °C** (M, k = 2.0, counting one sensor step) and **96.2 °C** in the all-slow bound, 4.8 and 3.8 °C under 100 °C; 84 °C would end at 96.2 / 97.2 °C and fails the 3 °C margin in the bound. The numbers of the 12:42 AM PT entry above change as follows (SYSTEMS_SPEC 16.5 / 16.7 carry the current ones): worst end 95.5 → 95.2 °C and 96.6 → 96.2 °C; largest window torque M 6.52 → 6.40 N·m (HD-S 6.33), 1.09× / 1.11× of the 7.0 N·m peak at M / HD-S; kill ≤ 15.8 → 15.3 A (M); over-temperature ≤ 42.0 → 41.5 A (M) and ≤ 38.1 → 37.4 A (HD-M); the 2.0 N·m crossing angles and the 30° window start are unchanged (HD 31.75°, 1.75° margin). The arms-with-payload coincidence is 62.6–66.9 A at S / HD-S / M (was 67.4), closed by the 12:58 AM PT interlock.
+
+## 2026-12-10, about 1:03 AM PT — Deep-knee proposal: 1.25 N·m stage-1 spring marked superseded (parent relay)
+
+`docs/AK45_DEEP_KNEE_PROPOSAL.md` now marks its 1.25 N·m stage-1 spring recommendation as **superseded by Craig's 12:47 AM PT springs: S 0.95, HD-S 0.95, M 1.15, HD-M 1.15, L 1.15, HD 1.15 N·m** (`docs/AK45_KNEE_BLOCK.md` section 3). Marked in a note at the top of the document, the section 5 torque bullet, the recommendation item 1, the item-4 call list and the option table row (1). The study's text and numbers are kept as a record; no spring value changed. Earlier in cb6993a the same file was fixed for review row 21 (HD-S keeps stage 2 and the B29 release) and row 33 (10 A knee fuses and 17.0 V trigger superseded by 15 A and 18.3 V).
+
+## 2026-12-10, about 1:05 AM PT — Fuse and distribution PCB (32 positions) and reserve-bank electronics (`docs/FUSE_PCB.md`, `docs/RESERVE_BANK_ELECTRONICS.md`)
+
+**Delivered.** `hardware/fuse_pcb/`: input fuse board (15 mini-blade holders, two separate bus-bar sections, leg and non-leg), output fuse board (17 holders), schematics, project, generators and `hardware/fuse_pcb/calc_fuse_pcb.py`; design note `docs/FUSE_PCB.md`. `hardware/reserve_bank/`: functional schematic of the reserve-bank electronics (ideal-diode OR-ing, bank-feed fuse, 18.3 V comparator, 15 s watchdog, cut latch and K3 coil loop, switched bleeder, service discharge, indicator, 3-pole service disconnect) and generator; design note `docs/RESERVE_BANK_ELECTRONICS.md`. PCB DRC: 0 unconnected items on both boards.
+
+**Changes and calls.**
+
+| # | Item | Status |
+| :--- | :--- | :--- |
+| 1 | **Fuse positions 30 → 32** (15 input + 17 output): each AK45-10 knee has its own 15 A fuse on 10 AWG. Boards: input 232.1 × 46.1 mm (106.7 cm²), output 250.1 × 46.1 mm (115.0 cm²), total 221.7 cm² (earlier 30-position estimate about 206 cm²). Both fit along the pod face height at every size. | Logged change (Jade's call for Craig's review) |
+| 2 | **Reserve bank: one 10S string of 350 F supercaps in the rear pod**, which Craig decided to grow for it (12:37 AM PT). The bank circuit is designed for it as final. Pod depth estimates with the grown bank: S 75–89 mm, above the 70 mm torso depth; HD-S up to 78.5 mm against 75 mm. Recorded, not reopened. | Craig decided (pod grows) |
+| 3 | **Bank feed fuse F_BANK downstream of the isolating diode Q2: 30 A, ≥ 32 V DC, interrupt rating ≥ 1 kA DC at ≥ 32 V.** Basis: largest bus current in the lifted window 18.5 A at 15.0 V (M), 1.25 × 18.5 = 23.1 A; 30 A is 1.62 × 18.5 A. Bank prospective short-circuit current 25.2 V ÷ (10 × 3.2 mΩ) = 788 A (Maxwell BCAP0350 datasheet, ESRDC max 3.2 mΩ). Differs from the 15 A bank fuse in `docs/ELECTRONICS.md` section 2, which is below 18.5 A. | **Requirement: parent's call for Craig's review (conservative safety).** Part for the fabricator. |
+| 4 | Input-board bar feed studs at the end nearest the pack, GV200 and MEGA on S and M, where the 6S pack is in the rear pod. | Jade's call for Craig's review |
+
+**For the fabricator (not Craig's items):** F_BANK part and its DC interrupt rating against the measured string ESR; heavy-copper (4 oz) PCB quote for the two boards; Keystone 3568 DC rating; 3 × 10 mm bus-bar stock; ideal-diode controllers and MOSFETs, charge limiter, comparators, 15 s timer, discharge resistors, bleeder relay, 3-pole service disconnect, cell balancing for the 10S string.
+
+## 2026-12-10, about 1:05 AM PT — Toe tendon spring home after Craig's 12:48 AM PT ankle layout decision (follow-up to the about 12:50 AM PT toe tendon entry)
+
+Craig's 12:48 AM PT decision keeps the leg height and moves the ankle axis up as drawn (`docs/ANKLE_JOINT.md`). That rules out option (i) of the toe tendon Needs-OK item 1 (spring along the back of a lengthened shank). The shank stays 32.22–64.77 mm free against about 81 mm needed for the 3 N/mm spring (ESTIMATE).
+
+**Jade's calls for Craig's review:** three more candidate homes, in `docs/TOE_TENDON_REDESIGN.md` section 9:
+- (iv) Spring in the thigh above the knee (hip-knee link 110–143 mm), line crossing the knee on the knee-pitch axis so knee flexion does not change its length. Fits every size on length alone; room beside the AK45 knee block and knee springs, and a hollow knee axle, are not checked yet.
+- (v) Spring inside the foot from the heel to the MTP line: 54.6 mm at S to 71.0 mm at HD, too short; not recommended.
+- (vi) A constant-force spring instead of a 3 N/mm extension spring (compact flat coil). None sourced.
+
+The 3 N/mm spec is kept. No design number changes: ankle RMS before/after, mass and CoM are as in the about 12:50 AM PT entry.
+
+**Needs Craig's OK (updated item 1):** where the spring goes, now between (ii) a shorter 6 N/mm spring (does not fit S or HD-S, slack early), (iii) the heel base (ankle job redraws it), and (iv) the thigh. The ankle job's foot widening (Craig 12:48 AM PT) must keep the sole-channel line on the roll-axis centreline and the forefoot anchor clear; requirements are listed in `docs/TOE_TENDON_REDESIGN.md` section 5.
+
+**For the fabricator:** nothing new. No price is added for the tendon line (its BOM price stays TBD).
+
+## 2026-12-10, 12:36 AM PT — Craig's decisions: S and M packs, both in the rear pod
+
+| # | Craig's decision | Applied |
+| :--- | :--- | :--- |
+| 1 | **S: 6S1P (6 × Molicel P50B) with the 50 A sustained / 60 A ceiling limit, the pack itself in the rear pod (option d)** | `bom/pelvis_packaging.py` `PACK_IN_POD`; `docs/POWER_6S.md` sections 2 and 10 |
+| 2 | **M: 6S1P with the 50/60 A limit (was conservative pending), the pack itself in the rear pod** | same files; `bom/mass_budget.py` M pack 450 g unchanged |
+
+S pelvis core set with the pack out: **106.0 mm against the 129.3 mm torso, +23.3 mm** (was 13.1 mm over). M: **106.0 mm against 148.6 mm, +42.6 mm**. **Correction:** Craig said "same as HD-S", but the HD-S 6S1P is in the pelvis bay (123.1 against 139.1 mm, +16.0 mm); HD-S is unchanged. S and M use the same pack and limit but differ in placement.
+
+## 2026-12-10, 12:37 AM PT — Craig's decision: grow the rear pod for the full 6S reserve bank
+
+The rear pod grows to fit one 10S string of 350 F supercaps, 536–640 cm³ mounted, +0.18 kg (was a 375 cm³ envelope). Combined with 12:36 AM PT: S and M pods hold the bank plus the 6S1P pack; HD-S, HD-M, L and HD hold the bank only. Envelope (`bom/power_dist_study.py` `grown_pod`, `docs/POWER_6S.md` section 10; pod CAD not drawn, pending): S 116 × 235 × 100–105 mm (2,737–2,876 cm³, **30–35 mm deeper than the 70 mm torso depth**), M 134 × 255 × 80–85 mm (+0 / −4 mm), HD-S 125 × 262 × 74–78 mm (+1 / −3 mm), HD-M, L, HD +26 to +35 mm spare. Mass added: bank +180 g plus shell growth (GUESS) = **+185 to +217 g per size** (not the 0.8–1.86 kg Craig heard). Mass totals with it (`final()`, AK45-10 knee mass not included): S 11.10–13.15, HD-S 12.33–14.60, M 12.13–14.39, HD-M 13.95–16.49, L 13.56–16.04, HD 14.59–17.29 kg.
+
+**Flagged, needing Craig's OK (applied in the specs):** the grown S pod is deeper than the torso depth; M and HD-S at the 640 cm³ bank by 3–4 mm; the unfused 2 AWG run from the pod pack to the 125 A fuse (put the MEGA in the pod); the spine-dock conflict on the back. Hip extension at the 35° hard stop keeps 14.6 mm or more skin-on clearance to the grown pod at every size.
+
+**For the fabricator:** pod shell and mounting for the grown envelope, routing of the pack leads and the main fuse in the pod, dock clearance at the spine.
+
+## 2026-12-10, 12:59 AM PT — Published mass columns carry the AK45-10 knee block and the drawn ankles (Jade's call for Craig's review)
+The parent relayed this as Jade's call for Craig's review. `bom/mass_budget.py` `final()` is now the published mass: `budget_final()` (through ladder step 10, the grown rear pod) + `sim/sim_mass.py` `knee_net_g` (AK45-10 knee block net of the XH540, +0.45 to +0.62 kg per robot) + `ankle_net_g` (drawn ankles net of the replaced feet share, −0.01 to +0.25 kg). Nothing is hardcoded; the knee and ankle numbers come from `sim/sim_mass.py`. `sim/sim_mass.py` `budget_kg` and `total_kg` now read `budget_final()`, so the sim total is unchanged (it equals the published `final()`). Ladder steps 11 and 12 show the two additions. Published: S 11.72–13.74, HD-S 13.09–15.26, M 12.80–14.99, HD-M 14.75–17.12, L 14.26–16.62, HD 15.41–17.91 kg; every size is under the 27.2 kg cap (HD high end 9.29 kg under).
+
+
+## 2026-12-10, about 1:10 AM PT — Fuse position count reconciled (37) and bank feed fuse rating (fuse PCB and reserve-bank job)
+
+Follows the entry "about 1:05 AM PT" above (fuse PCB and reserve-bank electronics).
+
+| # | Item | Status |
+| :--- | :--- | :--- |
+| 1 | **Final fuse position count: 37** = **32 on the two custom fuse boards** (15 input + 17 output, `hardware/fuse_pcb/`) + **5 elsewhere** (4 on the safety board: bank feed fuse and three contactor coil circuits; 1 charge fuse at the spine contacts), as the wiring job counts (`docs/ELECTRONICS.md` sections 3 and 11). The BOM's 30 Keystone 3568 holders are 7 short of 37. `docs/FUSE_PCB.md` section 2 updated. | Reconciled; holder count for the fabricator |
+| 2 | **Bank feed fuse F_BANK downstream of the isolating diode: stated rating 15 A** (the wiring job's value, `docs/ELECTRONICS.md` section 2). The requirement is settled as Jade's call, pending Craig's review (parent relay, 1:07 AM PT); this replaces the 30 A stated in the 1:05 AM PT entry. Sizing note, not a change: 15 A is below the 18.5 A largest bus current in the lifted window (M, 15.0 V), so it may open during such a lowering; a 30 A fuse would be 1.62 × 18.5 A. Interrupt rating must exceed the bank's prospective short-circuit current, 788–844 A. `docs/RESERVE_BANK_ELECTRONICS.md` section 3 and the schematic updated. | Jade's call, pending Craig's review |
+| 3 | Main feed wire gauge (G-1, `docs/ELECTRONICS.md` section 3): left as **HOLD**; Craig is deciding it. Not touched here. | HOLD, Craig deciding |
+
+## 2026-12-10 1:07 AM PT: leg-cut pin and BMS-trip sense (Jade's call for Craig's review; from the electronics job, `docs/ELECTRONICS.md` section 6)
+
+- **`PIN_LEG_CUT` = GPIO 1** in `firmware/include/knee_ak45_config.h`; `main.cpp` sets the level LOW, then makes the pin an output, and drives it HIGH while `cutRequested()` (the latched KNEE_CUT state). Active HIGH with an external 10 kΩ pull-down, so a reset or a dead MCU does not drop the legs of a standing robot; the safety board qualifies HIGH for 20 ms or more. Conservative because the hardware 15 s watchdog still cuts K3 if the firmware never does.
+- **BMS-trip wording corrected** (`docs/SYSTEMS_SPEC.md` 16.7, `firmware/NOTES.md`): a TinyBMS trip opens the main contactor K1, so +B collapses and the kill sense (KILL_SENSE on +B, GPIO 15) sees it, not POWER_SENSE (pack side, GPIO 21). The firmware result is unchanged (both inputs start the same lowering); `readBmsTrip()` stays false because there is no separate wire.
+- **Not edited here (other owners):** `docs/pinout.md` still says "a BMS cut shows here" on the POWER_SENSE row and "not in firmware yet" on the LEG_CUT row; both are now stale.
+
+## 2026-12-10, about 1:15 AM PT — Bank feed fuse resized to 30 A on 6 AWG (Jade's call for Craig's review; fuse PCB and reserve-bank job)
+
+Follows the entries "about 1:05 AM PT" (F_BANK 30 A, parent's call) and "about 1:10 AM PT" (stated 15 A) above.
+
+| # | Item | Status |
+| :--- | :--- | :--- |
+| 1 | **Bank feed fuse F_BANK resized to 30 A** so it can't open during an emergency lowering (parent, 1:12 AM PT: a bank-feed fuse must not open during an emergency lowering; size it above the 18.5 A worst lifted-window bus current, with margin for the fuse's derating). Littelfuse 297 MINI max allowed current at 20 / 40 / 60 / 80 °C ambient: 25 A → 21 / 20 / 18 / 17 A (below 18.5 A from 60 °C); **30 A → 26 / 24 / 22 / 20 A** (1.08–1.41 × 18.5 A). **Replaces the 15 A of the 1:10 AM PT entry.** | Jade's call for Craig's review |
+| 2 | **Bank-feed wire upsized from 10 AWG to 6 AWG**: power-transmission ampacity 10 AWG 15 A, 8 AWG 24 A, 6 AWG 37 A; the wire must be rated at or above the 30 A fuse. Updated in `hardware/schematics/gen_interconnect.py` (BANK row) and its generated tables in `docs/ELECTRONICS.md` section 11 and `hardware/schematics/harness_wirelist.csv`; harness copper + about 10–14 g (S–HD). | Jade's call for Craig's review |
+| 3 | Main feed wire gauge (G-1): Craig decided **1/0 AWG** at 1:09 AM PT, so G-1 is no longer HOLD; the electronics job is editing `docs/ELECTRONICS.md` for it. Not touched here. | Craig, 1:09 AM PT |
+| 4 | **BOM Keystone 3568 holder row**: quantity stays **30** because it is pinned (`test/test_power_dist.py` asserts 30 and the pinned totals). The 7-holder shortfall against 37 fuse positions is added as a fabricator note on that row (`bom/build_bom.py`, `docs/BOM.md`, `docs/BOM.csv`). Totals unchanged. | For the fabricator |
+
+## 2026-12-10, 1:20 AM PT — Intermediate and Challenging tier scripts and the missing human reference numbers (checklist items 123 and 124; Jade's calls for Craig's review)
+
+**State found.** The git log from the last 2 hours had only the Basic tier (25a37a9, 0a5356d) and the stride, stance and deep-squat commit (eddcb06); no partial Intermediate, Challenging or reference-number work existed, so nothing was redone.
+
+**Human reference numbers (item 123: knee moment per kg; item 124: grip and pinch force, hand joint lag).** Knee moment per kg: `docs/GAIT_GAP_PROPOSAL.md` section 2.1.3 and `bom/human_reference_values.py` (medians of study means from Zhang et al. 2020, an open-access review: level walking first peak 0.545 N·m/kg, stair ascent 0.910, stair descent 1.059, sit-to-stand 1.126, running at 2.0–3.5 m/s 1.798), scaled to each size by the Froude rule. **Finding: running needs 7.5–10.7 N·m per knee at HD-S, M, HD-M, L and HD (6.2 at S) against the 7 N·m peak, and HD sit-to-stand needs 6.7 N·m (96 % of the peak)**: a Challenging-tier figure, no knee change made. Grip and pinch force (`docs/HANDS.md` section 5): Mathiowetz 1985, adults 20–29, right hand, grip 538 ± 97 N men and 322 ± 64 N women; tip pinch 81 ± 17 / 51 ± 9 N, key pinch 117 ± 19 / 79 ± 9 N, palmar pinch 117 ± 21 / 78 ± 12 N (values as compiled by the University of Michigan ergonomics pages; the original paper's tables were read through that compilation). **Hand joint lag stays TBD:** Li et al. 2023 give the lags only in a figure and supplementary Tables S5–S12; the article and PDF were read and the supplement could not be fetched. Tried and not used: the Bournemouth treadmill dataset (tables are images) and the Moissenet stairs dataset (figshare refused this box with a 403; not retried).
+
+**Tier scripts.** `sim/mujoco/intermediate_tier.py` (comfortable walk, 90° walking turn, squat depth, rise from a squat as the sit-to-stand proxy since the model has no chair, bend to the floor, single-leg stance; stairs reported NOT RUN: no stair geometry) and `sim/mujoco/challenging_tier.py` (running as an analytic knee-torque and swing-flexion check, because the ZMP planner has no flight phase; vertical jump; jumping jack), with `INTERMEDIATE` and `CHALLENGING` baselines in `sim/mujoco/baselines.py` (each value cited; unsourced ones TBD: jump height, jumping-jack cadence, hand height to the floor). Bars are size-scaled as in `sim/mujoco/basic_report.py`; the movement lists are Jade's calls. **Craig's gate is built in:** `sim/mujoco/challenging_tier.py` reads `sim/mujoco/basic_verdicts.json` (4 Basic failures) and exits without running unless `--override-gate`. **No tier results were produced:** only short `--smoke` runs (nothing written) proved the scripts execute; Basic fails 4 of 6, so Craig's stop-and-report rule applies before any tier is run for results. Tests: `test/test_tiers.py`, `test/test_human_reference_values.py`.
+
+**Needs Craig's OK.** (1) Run the Intermediate tier for results now, or fix Basic first (Basic: 4 of 6 failing; Challenging stays parked either way). (2) Accept the median human knee moment as the target for the torque bars, or choose another percentile. (3) The 135° knee range against the 154–157° human deep squat (already listed) makes the squat bar a flagged FAIL by design.
+
+**Stale text for owners.** `sim/mujoco/README.md` still says the knee is the XH540-W150-T while main carries the AK45-10; the running check therefore compares against the model's 6.82 N·m servo stall, not the AK45-10's 7 N·m (the sim job should update `sim/mujoco/servos.py`).
+
+## 2026-12-10 1:40 AM PT: bring-up driver layer (Jade; parent job "firmware parts that do not depend on the knee safety logic")
+
+All of these are **Jade's calls for Craig's review** unless marked otherwise; none changes an approved spec, and none touches the knee safety code or the stage-2 gate (arm code only calls `gateArmLift`).
+
+- **IMU:** SYSTEMS_SPEC names no IMU model, so `ImuDriver` is an interface and `Mpu6050` (the part the V0.8 balance controller already talks to, address 0x68, +-500 dps and +-4 g as that controller sets them) is the working driver; `Bno08xUnselected` is a placeholder whose `begin()` fails, because the BOM's Adafruit BNO085 is a stand-in that is not selected. The IMU part stays TBD.
+- **Servo buses:** `dxl2.h` and `dxl2.cpp` (Dynamixel Protocol 2.0 for the hips and shoulders) and `sts_bus.h` (Feetech STS for the rest), with `servo_map.h` as the ID map generated from `docs/pinout.md` and checked against it by a test. The two knees (IDs 4 and 10) are on CAN (AK45-10); the pinout table still lists them as XH540 on the Dynamixel line (stale, not edited here: not my file).
+- **Joint limits:** `joint_limits.h` is the `docs/JOINT_STOPS.md` section 3.4 block, compared number by number with the doc in CI. **The coupled limits of section 3.2 (skin column) are applied in every pose** (conservative), because their pose dependence is not measured (B35): the arm cannot be commanded to roll 0, and the hip adduction stops at the coupled value (17.5 to 23.0 degrees by size) even with the other leg out of the way. Needs Craig's OK only if he wants the poses where the limit relaxes; otherwise B35 settles it.
+- **Zero calibration and mirroring:** `joint_zero.h` stores a zero, a direction and a captured flag per servo ID (no knees). Every conversion refuses until the zero is captured. The default direction is -1 on the right side for roll, yaw, ankle roll and wrist deviation (the "right mirrors roll, yaw and deviation" rule of JOINT_STOPS.md); it is a rule, not a measurement, and the builder overrides it after the direction check of the bring-up guide step 8. Storage is a 300-byte blob with a CRC-16; a bad blob leaves the table uncalibrated.
+- **Speed in the approach zone:** the planner returns a fraction (30 % in the last 10 degrees). The servo no-load speeds are not in the repo, so `speedUnits()` returns the slowest non-zero unit (a speed of 0 means maximum on both protocols). TBD: the no-load speeds.
+- **Not done, on purpose:** `main.cpp` is not moved onto the new layer (its routing puts all leg IDs on one STS bus and uses a fixed centre count; B25 may change the ankle line). The UART, direction-pin and `Wire` adapters, flash storage of the zero table, and soft limits for the eyes, jaw, toes, hands and thumb opposition are TBD. The lip-sync hook is an interface with a null implementation only.
+
+## 2026-12-10, about 1:25 AM PT — Ankle layout answers done: offset axes numbers, wider foot, linkage study (Craig's items 1 to 3 of 12:48 AM PT; Jade)
+
+All three of Craig's 12:48 AM PT answers are done and on main (commits `e015960` CAD, BOM mass, docs and tests for items 1 and 2; `cc31af5` and `de993af` for item 3, `22d2c7d` README repair). Jade's calls are for Craig's review. No sim or firmware file was edited.
+
+| # | Craig's decision | Result |
+| :--- | :--- | :--- |
+| 1 | Keep the leg height, move the ankle axis up, finalize it | Finalized in `docs/ANKLE_JOINT.md`. New **section 11** gives, per size, what the sim and firmware need for the offset pitch and roll axes: pitch axis 64.50 / 68.24 / 66.60 / 70.71 / 68.70 / 71.95 mm and roll axis 23.36 / 24.03 / 24.71 / 25.38 / 26.06 / 26.06 mm (S / HD-S / M / HD-M / L / HD), pitch-roll offset d = 41.14 to 45.89 mm, knee-to-pitch link L2 = 63.47 / 69.50 / 80.38 / 86.04 / 97.82 / 94.57 mm (was 110 × s), the roll-moves-the-pitch-axis rule, stance numbers at Craig's approved knee flexion (hip height rises 0.4 to 1.2 mm), and the new body masses and centres. The other jobs opt in. |
+| 2 | Widen the foot over the roll servo's overhang, all six sizes | Heel base gains a lateral wing (CAD, BOM mass, docs, tests). Foot width, before to now (mm): S 48.00 → 61.22, HD-S 51.60 → 63.02, M 55.20 → 64.82, HD-M 58.80 → 66.62, L 62.40 → 68.42, HD 62.40 → 68.42 (lateral edge 37.22 from the centre line at every size, 1.0 mm past the servo). Mass (ESTIMATE): +7.0 / +6.4 / +6.5 / +5.6 / +5.2 / +4.8 g per ankle, +14.0 / +12.9 / +13.1 / +11.2 / +10.5 / +9.7 g per robot. |
+| 3 | Study a parallel-linkage ankle; do not replace the drawn design | `docs/ANKLE_LINKAGE_STUDY.md`, `bom/ankle_linkage_study.py`, concept CAD `cad/ankle_linkage.scad`. **Verdict: keep direct drive; the linkage is option only.** It puts one joint centre at 21.5 to 24.2 mm (0.7 to 3.5 mm over the sim's ankle point; no offset axes, no foot wing) and gives x1.67 pitch torque at neutral, but loses 1 to 3 of 165 range poses, drops to x0.86 to x1.04 of the stock 4.903 N m in the weakest pitch pose, has about 0.85 to 1.04 deg backlash against 0.56 (ESTIMATE), and 28 parts against 14. The study lists the triggers that would reopen it. |
+
+**What the wider foot affects.** (a) `bom/ankle_joint.py` `mass()` and `com()` still return the pre-wing figures on purpose, because `sim/sim_mass.py`, `sim/mujoco/build_model.py` and their tests pin them; the wing figures are `mass(n, wing=True)` and `com(n, wing=True)`, for the sim mass job to adopt. (b) The sim's foot box (48 × s wide) and the dock recess (`cad/dock.scad`, foot width 0.055 H) are narrower than the new foot; they are other jobs' files and are not changed. (c) The fork's medial arm still passes the foot's medial edge by 0.00 to 6.93 mm above the ground (S 5.05, HD-S 6.93, M 2.35, HD-M 4.68, L 0.00, HD 3.55); Craig asked only about the roll servo, so this is unchanged. (d) The toe tendon files and the forefoot are untouched.
+
+**Jade's calls for Craig's review:** (1) The wing is lateral only (the medial edge stays at 24 × s) with a 1.0 mm margin past the servo, and as tall as the deck (9 × s + 2 mm), so the forefoot and the toe job's files are untouched. (2) The stance numbers keep Craig's approved knee flexion, so the hip rises 0.4 to 1.2 mm, rather than keeping the hip height and changing the flexion by 1.3 to 3.7 deg. (3) The linkage concept uses attach and crank sizes of 15 s and 18 s mm picked from a sweep; they are a starting point, not a design. (4) The recommendation is to keep the drawn ankle; this does not change Craig's decision.
+
+**Needs Craig's OK:** nothing.
+
+**For the fabricator (not Craig's items):** nothing new for the drawn ankle beyond `docs/ANKLE_JOINT.md` section 9. If the linkage is ever built: rod ends and rods are unsourced (`docs/ANKLE_LINKAGE_STUDY.md` section 11).
+
+## 2026-12-10, about 1:30 AM PT — Safety follow-up: the needs-Craig list resolved by the parent relay (1:21 AM PT) and stale text fixed (Jade's call for Craig's review, conservative option)
+
+The parent relay resolved my needs-Craig list. Applied in `docs/SAFETY.md` (sections 6.3, 6.6, 9.3, 10, 12, 13), `docs/SYSTEMS_SPEC.md` (new section 17), `docs/BENCH_PROCEDURES.md` (new B40, B30 pass figures) and here.
+
+| # | Item | Resolution | Where |
+| :--- | :--- | :--- | :--- |
+| 1 | Bank short-circuit protection | **Resolved.** The bank-feed fuse F_BANK is 30 A on 6 AWG (fuse board job), so it cannot open during a lowering. Referenced, not changed. | SAFETY 12, SYSTEMS_SPEC 17.1; DECISIONS about 1:15 AM PT |
+| 2 | Second series contactor against a welded GV200 | **Added.** A second normally-open DC contactor of the same rating class in series with the GV200 on the battery main feed, pack side of the reserve-bank tap; both coils in the same kill-switch loop; both auxiliary contacts read. Part for the fabricator. | SAFETY 9.3 and 12, SYSTEMS_SPEC 17.2, B40 (c) |
+| 3 | Torso and pod heat | **30 min session limit plus a temperature cut-off.** Sensors: inner face of the torso skin (back panel centre) and inner face of the skin on the pod's back face (centre). Warn at 38 °C; trip at 39 °C or 30 min, whichever first (2 °C under the 41 °C cap; 30 min uses at most 78 % of the shortest 38 min PCM hold). Firmware requirements FR-1 and FR-2, for the firmware job. | SAFETY 6.6, SYSTEMS_SPEC 17.3, B40 (a), (b) |
+| 4 | One-knee CAN loss | **Craig's decided behaviour kept** (only the silent knee lowers, 12:23 AM PT). | SAFETY 13, SYSTEMS_SPEC 17.4 |
+| 5 | Tiers | **Fix Basic first.** The Intermediate tier stays unrun until Basic passes; the walking sim job is on that. | this entry |
+| 6 | Torque bars | **The median human knee moment is the target** for the torque bars (`docs/GAIT_GAP_PROPOSAL.md` section 2.1.3). | this entry |
+| 7 | 135° squat | **A known gap, not a bug:** flagged FAIL against the human 154–157° deep squat; Craig chose 135°. | this entry |
+| 8 | Cord rating | **The spec requires 2× the 135° latched tension:** S 182, HD-S 151, M 222, HD-M 551, L 719, HD 708 N; not 2× the 100° release. Parts for the fabricator. `docs/AK45_KNEE_BLOCK.md` (knee job) still states the 100° basis. | SAFETY 6.3 and 12, SYSTEMS_SPEC 17.5 |
+
+**Stale text fixed.** `docs/BUILDERS_GUIDE.md` section 7 gate 1 step 1 (14.8 V and 12 V lamp → 21.6 V, 6S nominal, meter or lamp rated 25 V or more) and step 3 (now points to E1–E7, 25 ms and 50 ms), and gate 6 step 3 (charger 4S → 6S). B30's two 0.1 s figures → 50 ms (E2 and E6). `sim/mujoco/README.md`: the model's knee is still an XH540-W150-T stand-in, the AK45-10 swap is pending, and the running check uses the 6.82 N·m stall.
+
+**Firmware requirements (firmware job owns the code).** FR-1 torso and pod temperature cut-off; FR-2 session timer from power-up; FR-3 auxiliary-contact weld detection on both main contactors; FR-4 one-knee CAN loss unchanged.
+
+## 2026-12-10 1:28 AM PT: knee lowering re-check at the in-between springs, pinout corrections, torso / session stub
+
+- **Parent accepted (1:28 AM PT):** the two earlier Jade's calls for Craig's review stay as they are: the coupled limits of `docs/JOINT_STOPS.md` section 3.2 are applied in every pose until B35, and the default left/right mirroring rule is verified at bring-up.
+- **Knee lowering window, re-solved with the in-between stage-1 springs (Craig 12:47 AM PT: S 0.95, HD-S 0.95, M / HD-M / L / HD 1.15 N·m, stage 2 re-solved; `sim/ak45_knee.py`, a291e8b / 83648e7).** `bom/knee_lowering_window.py` already reads those springs and stage-2 rates from `sim/ak45_knee.py` (ebef35a), so no model change was needed. Re-run at the 83 °C trigger, end NTC (estimates), worst over the skin factors 1.0 / 1.5 / 2.0: S 89.9 °C nominal at the trigger (90.9 °C counting one sensor step, 91.9 °C all-slow bound); HD-S 94.0 (95.0, 96.0); M 94.2 (95.2, 96.2); HD-M 92.6 (93.6, 94.7); L 92.4 (93.4, 94.4); HD 92.2 (93.1, 94.2). Worst case M, k = 2.0: 95.2 °C and 96.2 °C, 4.8 and 3.8 °C under the driver's 100 °C. `TH_FAULT_C` = 83 °C still holds and is still the highest whole-degree trigger that keeps the 3 °C margin (84 °C gives 97.2 °C in the bound). The `docs/SAFETY.md` figures 95.2 / 96.2 °C match, so nothing was changed there.
+- **`docs/pinout.md` corrected** (the parent asked for it): IDs 4 and 10 are the CubeMars AK45-10 knees on CAN, not XH540 on the Dynamixel line; the totals are Dynamixel 12 + CAN 2 (+ STS A 14, STS B 45 = 73 IDs); the heading says 73 servo IDs (was 71 servos); POWER_SENSE no longer says "a BMS cut shows here" (a BMS trip opens K1 and shows on KILL_SENSE, +B); the LEG_CUT row says it is in firmware (`PIN_LEG_CUT = 1`). Two tests that parsed the table (`test/test_polish.py`, `test/test_sts_servo_map.py`) were updated to accept the CAN line. The row label keeps "(proposed)" because `test/test_electronics.py` matches that text.
+- **Torso and pod temperature cut-off and 30 min session limit (SAFETY 6.6, FR-1 / FR-2; SYSTEMS_SPEC 17.3):** stub `firmware/include/torso_session.h` and `firmware/src/torso_session.cpp` with `test/test_torso_session.py`. Constants 41 / 38 / 39 / 36 °C and 30 min. Decision logic only: not wired into `main.cpp` or the knee code, sensor type and pins TBD. Jade's call for Craig's review: a trip is latched until both sensors are healthy and below 36 °C, and the lowering request is one-shot.
+
+## Sim gap fixes, step 5: walking, Basic and Intermediate tiers (2026-12-10, ~1:35 AM PT)
+
+Numbers: `docs/SIM_STEP5.md` (generated), `sim/mujoco/README.md` "Walking, Basic and Intermediate tiers". All sim ESTIMATES. Craig approved steps 3-5 without a stop (11:46 PM PT); the stock STS3250 ankle stays (the 2.5:1 stage is an option only).
+
+**Result in one line.** No size reaches the scaled slow-walk bar: measured walking speed is 0.054-0.099 m/s (HD is PARTIAL: its best setting completed 2 of the 6 validation runs) (Froude-scaled human-equivalent 0.10-0.18 m/s, 0.22-0.41 mph) against bars of 0.48-0.55 m/s; the Basic tier fails 4 of 6 movements at S, HD-S and M and 3 of 6 at HD-M, L and HD (the gate of 3 failures parks the Challenging tier). The cause is torque, not speed: the ankle pitch peaks at 4.7-6.0 N.m in walking (stall 4.90). Lowering the sim's joint damping (kv ratio 0.0075 and 0.005, scratch study) lifts the knee peak to 300-413 deg/s but not the walking speed.
+
+**Jade's calls (for Craig's review).**
+1. **Reporting fix, not a dynamics change.** The logs recorded `ctrl`, which includes `kv * qd_ref`; every moving joint read `kv * qd` too high, which made the weight-shift roll look like a fight. `Robot.tau_net = out - kv * qd` is what the servo delivers and all reports use it. A clip on the net torque was tried and reverted (it broke M walking). Weight-shift roll RMS is now 0.34-0.84 N.m at every size (step 3: 1.12-2.32), all under 1.05; this is the reporting fix plus the heavier pod-aft model together.
+2. **Walking gait.** ZMP preview plan, feet at the stance width (the old Basic walk put them at +/-30 mm and fell after 2 steps), pelvis lowered as the CoM moves sideways, single-support ZMP inset 0.3 of the half stance width, walking D-gain set (3, 1) or (5, 1) instead of the standing set. Foot-placement feedback on the DCM error is implemented and did not help (off).
+3. **AK45-10 knee in the sim** (`sim/mujoco/servos.py`, `sim/mujoco/build_model.py`): 7 N.m peak, 2.5 rated, 150 rpm at 24 V scaled to 22.2 V on a linear line (pessimistic against the vendor droop), reflected rotor inertia, stage-1 spring read from `sim/ak45_knee.py` at build time; stage 2 not modelled.
+4. **Masses and pod** come from `sim/sim_mass.py` (the sim-mass job); my own pod placement was dropped in favour of it. The 12-16 mm (750 cm3 bank) pod sensitivity was not run separately.
+5. **Joint stops** are read from `docs/joint_stops_<size>.json` at build time; the left shoulder-yaw range was mirrored and is fixed (left (-internal, +external), right mirrored).
+6. **Toe tendons.** The 12:09 AM request is kept as parameters (`--toe-anchor shin ...`, off). The redesign that landed (passive plantar spring line on the shank) is applied behind `UNIT1_SPRING_LINE=1`; with it the continuous ankle pitch falls to 0.26-0.31 of rated, the standing ankle RMS from 0.2-0.7 N.m to 0.02-0.35 N.m, and one-leg and weight-shift loads are similar. Default runs are without it.
+7. **Intermediate tier** is `sim/mujoco/intermediate_tier.py` (the tier job's movement list and bars; stairs NOT RUN), run with the balance controller (`--controller balance`, added here; the walk and turn use the `sim/mujoco/walk_study.py` setting of the size). Push recovery is reported from `sim/mujoco/ankle_margin.py` (no bar).
+
+**Findings that need a design look.**
+- **Squat, rise from squat and bend to the floor fail at every size, at the first 4 cm of pelvis drop.** The stance ankle already sits at about -14 deg and its soft stop is -20 deg dorsiflexion (`docs/joint_stops_<size>.json`), so the ankle reference saturates within about 1 cm of drop and the robot tips back. A design trade-off for Craig: more dorsiflexion range, or a stance that leaves more of it (the step 4 straighter stance moved the ankle the other way).
+- HD falls in the 10 s one-leg hold at high mass (ankle roll peak 1.21 x stall; it held before the heavier sim mass). Weight-shift roll RMS is 0.84 N.m there, under 1.05.
+- Walking is ankle-torque limited at every size; the stock STS3250 does not get any size to the slow-walk bar. The open items stay open: the stock ankle is judged against its 1.0 x rating provisionally, and the toe tendon change is Craig's call (docs/TOE_TENDON_REDESIGN.md).
+- Knee swing speed: the capability ratio at 22.2 V with the applied stage-1 springs is S 0.96, HD-S 0.99, M 1.01, HD-M 1.04, L 1.07, HD 1.06 of the raised bar (S and HD-S miss); the sim gait itself peaks at 200-217 deg/s against 675-770, because it walks slowly, so it does not test the bar.
+
+**For the fabricator (not Craig's items).** None new from this step.
+
+## 2026-12-10 1:45 AM PT: component data, knee flexion-stop pad and CF spar inserts (Jade; JAD-64 and JAD-65, checklist items 59, 60, 133, 45, 46)
+
+Nothing here changes an approved spec (sizes, 27.2 kg cap, AK45-10 knees on 6S, the pod, the joint-stop decisions, the stock STS3250 ankle). Every sourced number is in `docs/COMPONENT_DATA.md` with its URL; anything not found in a document opened that day stays TBD.
+
+**Part A: `docs/COMPONENT_DATA.md` (generator `bom/component_data.py`, test `test/test_component_data.py`; SYSTEMS_SPEC section 15 has a pointer).**
+- Sourced: servo operating and protection temperatures (STS3032 -15 to +70 C; STS3215 and STS3250 -20 to +60 C, torque off above 70 C; C018 -10 to +60 C; Dynamixel -5 to +80 C, limit register 80 C), C018 idle 30 mA and no-load 180 mA at 12 V, Ecoflex 00-30 elongation 900 %, Dragon Skin 10 and Ecoflex 00-30 manufacturer properties, unfilled Ecoflex thermal conductivity 0.18 W/m.K, the STS3032 no-load speed (0.09 s per 60 deg) against speech syllable rates (jaw speed is not the limit for a speech-sized mouth: about 17-28 % of no load at 7.84 syllables/s).
+- Still TBD (no source): STS3032 over-heat threshold, Dynamixel no-load current, skin fatigue life, steel-disc pull-out, Dragon Skin 10 thermal conductivity, STS3032 speed under load. The only elastomer cycle counts found are for pneumatic tubes and are labelled as not a skin fatigue life.
+- Discrepancies found, not fixed (not my files): `docs/SCALE.md` still has the C018 idle and no-load cells as TBD; the STS3215 idle current is 6 mA in the A/0 specification and 21 mA in the A/1 specification.
+- **Jade's calls for Craig's review:** treat each servo's operating maximum as its continuous ceiling and the 70 C protection as the last resort (thresholds set from the bench); skin steel discs primed, keyed and embedded rather than surface-bonded; size the jaw with the skin stretch included, since the skin, not the head mass, loads the jaw servo.
+- **Needs Craig:** how the skin crosses the mouth (relief slit, a softer Ecoflex 00-30 lip patch, or a free span). Conservative option taken until he answers: jaw sized for a full-width stretched strip, skin spec unchanged.
+
+**Part B: `docs/KNEE_PAD.md` (item 45) and `docs/CF_SPAR_INSERTS.md` (item 46).**
+- Knee pad: a cast Dragon Skin 10 pad, 3.5 mm thick, in a pocket in the femur neck's back face; proud about 1.5 mm so the first contact is 137 deg (soft 135 + 2, the `docs/JOINT_STOPS.md` bumper rule) and the rigid contact stays at 140 deg; 43 % compression at the stop; the 135 deg crouch itself does not load it. `cad/knee_pad.scad` includes `cad/ak45_knee_lib.scad` unchanged and renders at all six sizes with `--hardwarnings`; a brute-force scan of the real yoke shape confirms first contact at 137.0 deg. It is a cushion for the last 3 deg, not an energy absorber (squash torque about 4-10 N.m by an order-of-magnitude model).
+- CF spar inserts: four 10 x 1 mm strips per femur standing in closed slots in the two side walls (`cad/cf_spar.scad`; HD, HD-S, HD-M walls; BOM option stays HD only): about 5.8x bending stiffness at HD for a net mass change under 0.2 g per femur, with the caveat that strength is not the issue at 7 N.m. The BOM quantity is now the drawn one (8 strips x 70.5 mm = 0.564 m per HD robot, was an estimate of 2.288 m); still an option, still outside every total, $8.99 per 1 m bar sourced; the vendor page listed the bar as unavailable on 2026-12-10. New TBD-priced BOM row for the two pads. Quoted totals are unchanged.
+- **Jade's calls for Craig's review:** pad at the flexion end only, cast Dragon Skin 10 (a stiffer 80-90 Shore A sheet fits the same pocket); 3.5 mm at every size; keyed pad; CF strips in the femur bar only (the one spar that is drawn), with HD-S and HD-M drawn as an extension.
+- **Needs Craig:** nothing from Part B. Both are options he can leave.
+- **For the fabricator:** pad casting or sheet choice, primer and cure (not priced); a 10 x 1 mm pultruded strip with a stated modulus (the listed bar is out of stock), the laminating epoxy and its bond to the Tough 2000 resin; the hip-end access of the slots once the hip bracket is drawn; bench: stop first-contact angle, pad squash torque and compression set (B33, B34), bar deflection with and without strips, a push-out test of one strip; the STS3032 loaded speed and servo temperature registers; the skin cycle test and the disc pull test. Thigh-on-calf padding at the 135 deg crouch stays TBD until the tibia is drawn.
+
+## 2026-12-10 1:36 AM PT: safety firmware requirements FR-1 to FR-4 as stubs (Jade's call for Craig's review)
+
+- **FR-1 / FR-2** (torso and pod skin sensors: warn 38 °C, trip 39 °C or 30 min, whichever first; no restart until both sensors are below 36 °C; sensor fault = trip; session timer from power-up): stub `firmware/include/torso_session.h` / `firmware/src/torso_session.cpp` (commit 0418b40), tests in `test/test_torso_session.py`. A trip is latched until both sensors are healthy and below 36 °C; the lowering request is one-shot.
+- **FR-1 lowering path:** the knee controller has no torso-trip input. `firmware/include/safety_hooks.h` `foldTorsoTrip()` folds the latched trip into the existing power-loss input of `KneeInputs`, so the lowering is the same profile with the lifted window. The log will name it power loss until a cause of its own exists. Not wired into `main.cpp`.
+- **FR-3** (auxiliary contacts of both series main contactors, log a weld = commanded open and contact closed): stub `firmware/include/contactor_weld.h` / `firmware/src/contactor_weld.cpp`. Qualification 100 ms (contactor release time not in the repo; B40 measures it). Weld latches until `clearLog()`; an auxiliary-contact fault is reported separately, never as a weld. No output to a coil. Sense circuits, pins and polarity TBD (fabricator).
+- **FR-4** (one-knee CAN loss unchanged): no knee code touched. `safety_hooks.h` `gaitAllowed()` is false while the knees are lowering or cut or either knee runs the single-knee lowering; the caller uses it. Tests: `test/test_safety_requirements.py`.
+
+## 2026-12-10, about 1:35 AM PT: 155° knee study, and turn in place against the continuous rating with Craig's springs
+
+**155° knee study (Craig 12:10 AM PT (b): study, do not build).** `docs/KNEE_ROM_155_STUDY.md`, `bom/knee_rom_155.py`, `test/test_knee_rom_155.py`. The canonical knee CAD (`cad/ak45_knee.scad`, `cad/ak45_knee_lib.scad`) was read only.
+- **Verdict: no to 155° at any size.** The calf and foot meet the back of the thigh at **142.25–147.75°** with 3 mm skin on each facing surface and at **148.0–154.5°** bare (S / HD-S / M / HD-M / L / HD: skin 147.75 / 144.5 / 146.0 / 143.0 / 144.5 / 142.25; bare 154.5 / 151.0 / 152.25 / 148.75 / 150.5 / 148.0). At 155° the penetration is 1.0–7.5 mm bare, 6.8–13.2 mm with skin.
+- **Knee block:** as drawn the hard flexion stop face (140°) makes the femur overlap the yoke from just past 140° (3.6–9.3 cm³ at 155°). Moving the face to 160° clears S, M and L; HD-S, HD-M and HD keep 0.04–0.24 cm³ in the far corner of cheek A, cleared at 155° by a 10 × 6 mm corner cut. But the move cuts the stop bridge between the cheeks to **45–61 %** of its volume (yoke 9.6–24.2 g lighter per knee, which is not a gain). Proposal for the knee CAD job only.
+- **Springs and motor:** stage-1 cord travel grows 3.8–6.2 mm from 135° to 155°. Two-leg squat at 155° with stage 2 engaged: 3.87–6.79 N·m (1.03–1.81× of the 7 N·m peak); with the B29 release open 5.51–10.08 N·m, over the peak at M, HD-M, L and HD.
+- **Jade's call for Craig's review:** stay at 135°. If Craig wants more flexion, the joint-stops rule allows a soft limit of 147.5 / 144.5 / 146.0 / 143.0 / 144.5 / 142.0° (142° at the tightest size, HD), still short of the human 154–157°.
+- **Needs Craig's OK:** accept no to 155°, and say whether a partial extension toward 142° is worth a stop-face change.
+
+**Turn in place and walking against the 2.5 N·m continuous rating with Craig's springs (S 0.95, HD-S 0.95, others 1.15 N·m; springs unchanged).** `docs/KNEE_THERMAL.md` section 8.
+- Turn-in-place RMS: S 2.530 N·m = **0.988×**, HD 2.541 N·m = **0.984×** (1.2 % and 1.7 % over; heat +2.4 % and +3.3 %). The other four sizes pass (1.003–1.020×).
+- Walking RMS: S 2.498 N·m = 1.001× (passes), HD 2.510 N·m = **0.996×** (0.4 % over).
+- **Jade's call for Craig's review, conservative fix (a duty limit, not a spring change):** S and HD turn in place at most **95 %** of any 10-minute window, the rest two-leg standing (the RMS rule needs 97.6 % and 96.7 %): about 30 s standing after every 9.5 min of turning. HD walking at most **98 %** (needs 99.2 %). S walking needs nothing. A turn-rate cap does not help because slowing a turn does not lower the holding torque.
+- **Owners:** the duty limit belongs to the behaviour / gait layer and, if enforced, to the firmware job; no firmware or sim file was edited.
+- The 41 °C skin cap is reached after about 4.3–9.3 min of walking from a cold start, so it ends a long walk sooner than these duty limits.
+
+**For the fabricator.** Nothing to order from either item.
+
+**Knee cord rating basis (steering 1:36 AM PT).** `docs/AK45_KNEE_BLOCK.md` table C and its fabricator cord line now rate the cord, ferrule and crimp at **2× the tension at 135° with the keeper latched** (SYSTEMS_SPEC 17.5, SAFETY 6.3): **S 182, HD-S 151, M 222, HD-M 551, L 719, HD 708 N**. The old 100° release basis (90.8 / 75.5 / 106.6 / 189.2 / 240.8 / 236.8 N) stays as a superseded row. `sim/ak45_knee.py` has `cord_135()` and `CORD_RATING_N`; `test/test_knee_rom_155.py` checks them.
+
+## 2026-12-10 1:47 AM PT: mouth skin = Ecoflex 00-30 lip patch (Craig's decision, 1:43 AM PT); C018 current cells in SCALE.md (Jade)
+
+- **Craig's decision (1:43 AM PT):** the skin crosses the mouth with a softer Ecoflex 00-30 lip patch. Applied in `docs/SYSTEMS_SPEC.md` section 13 and `docs/COMPONENT_DATA.md` section 8 (generated tables in section 5). It closes the "mouth skin pattern" item that was open for Craig.
+- **Patch extent and thickness (ESTIMATES, no head CAD):** free span 23.1 mm (S) to 30.0 mm (L, HD), set so the patch strain is 20 % at the largest normal speech gape (18 mm human, scaled: jaw travel 4.62-6.01 mm); 12 % at the mean gape. Thickness 3 mm, flush with the body skin. Width = jaw width (30.9-40.2 mm). Overall vertical extent with a 10 mm scarf top and bottom: 43.1-50.0 mm.
+- **Bond and transition:** scarf (tapered overlap) through the 3 mm over 10 mm at top, bottom and both sides. Cast against freshly cured Dragon Skin 10 (Smooth-On: fresh platinum silicone bonds to freshly cured platinum silicone if clean), or Sil-Poxy if both are cured. Bond strength TBD, bench B41.
+- **Re-sized jaw load:** 0.471 kg.cm (S) to 0.838 kg.cm (HD) at 7.7 deg pp and 7.84 syl/s, 31-56 % of the STS3032 rated 1.5 kg.cm (was 100-173 % for a full-width Dragon Skin 10 strip at 30 % strain). Speed needed 189 deg/s; loaded-speed estimate 597-543 deg/s (straight-line torque-speed estimate, no published curve), so speed is not the limit.
+- **Bench:** B41, patch cycling and bond peel, appended to `docs/BENCH_PROCEDURES.md`.
+- **Jade's calls for Craig's review:** 20 % design strain (fatigue life TBD, so low is conservative); 3 mm patch thickness; scarf joint; B41 checkpoints and proposed pass values.
+- **SCALE.md:** the stale "C018 idle TBD" and "C018 TBD" cells in the rail-current table now read 0.120 A (4 x 30 mA) and 0.720 A (4 x 180 mA), from the Feetech ST-3215-C018 specification (`docs/COMPONENT_DATA.md` section 3). Only those two cells changed.
+- **Needs Craig:** nothing new.
+- **For the fabricator:** Ecoflex 00-30 for the patch (about 2-4 g per robot, inside the skin kit's waste allowance); Sil-Poxy if the cured-to-cured route is used (not priced); coupons for B41 from the same batches and cure schedule as the skin.
+
+## 2026-12-10 1:46 AM PT: one-knee CAN loss lowers both knees, in sync (Craig's decision)
+
+- **Craig's decision 1:46 AM PT:** when one knee loses CAN, the healthy knee now lowers too, in sync with the silent knee, so the robot does not list 61–172 mm to one side. This replaces the 12:23 AM PT decision "only the silent knee lowers" (the row 4 of the 1:30 AM PT safety follow-up table above is superseded by this entry).
+- **Firmware (`firmware/src/knee_ak45.cpp`):** on a one-knee CAN loss both knees are put on the controlled lowering profile with one start time and one start angle. Jade's call for Craig's review: the common start angle is the **larger** of the healthy knee's read-back and the silent knee's last setpoint (the silent knee has no read-back), so neither knee is commanded to extend and the two setpoints are equal at every step. The lifted window is the one of every non-operator lowering, on both knees; the arm-lift interlock stays active while either knee runs it; no leg-branch cut comes from a one-knee CAN loss (unchanged). A kill, BMS or power-loss trigger during it takes over as that cause's both-knee lowering.
+- **Updated:** `test/test_knee_ak45.py` (both knees lower, equal setpoints, common start, lifted window on the healthy knee), `docs/SYSTEMS_SPEC.md` 16.4 (faults list and the one-knee CAN-loss bullet) and 17.4, `docs/SAFETY.md` F4, item 4 and FR-4, `docs/BENCH_PROCEDURES.md` B32 step (k), `firmware/NOTES.md`. `gaitAllowed()` in `safety_hooks.h` needed no logic change: it is already false while either knee runs the lowering.
+- **Still open:** what the silent driver does with no command (its command-timeout behaviour) is unmeasured, B32 step (k).
+
+## 2026-12-10, about 2 AM PT — Ankle: dorsiflexion headroom beyond 20° and the 2.5:1 stage keep-out (Craig's 1:39 and 1:46 AM PT items; Jade)
+
+On main in `7cfbcc0` (`bom/ankle_dorsi_stage.py`, `test/test_ankle_dorsi_stage.py`, README row) and `5459810` (`cad/ankle_joint.scad`, `docs/ANKLE_JOINT.md` section 13). **No stop was moved and the direct drive is still the default.** The heel-base spring pocket stays on hold, as ordered. Numbers are CAD bisection plus formulas; the plug keep-out that limits the range is an ESTIMATE.
+
+| # | Craig's item | Result |
+| :--- | :--- | :--- |
+| 1 | Reserve the 73 × 55 × 66.6 mm 2.5:1 stage space at HD-M, L, HD | `stage_mode="keepout"` in `cad/ankle_joint.scad` (default `"off"`). Per ankle: **+374 g** (+748 g per robot; +674 / +1348 g with stock KHK gears, ESTIMATE), swing inertia about the knee ×2.15–2.26 (×3.07–3.26 stock gears). Clearance: envelope **99 mm wide** against a 66.6–68.4 mm foot; dips 1.4–2.1 mm below the sole; P box tops out 2.2–2.3 mm above the fork crossbar underside (crossbar and shank interface rise about that much); overlaps the forefoot block and toe sweep by 41–51 cm³; heel base clear. Gear sides: default P forward, R lateral has the least box overlap. |
+| 2 | Build in as much dorsiflexion beyond 20° as is safe, per size, without moving the stop | **Mechanical maximum (last clear angle, fork medial arm against P's plug keep-out):** S 27.5°, HD-S 25.0°, M 27.0°, HD-M 24.5°, L 26.5°, HD 24.0° (same at roll 0, −35°, +15°). **Safe contact stop with the rigid stop (+4.34°) still clear:** S 23.1°, HD-S 20.6°, M 22.6°, HD-M 20.1°, L 22.1°, HD 20.0°. So **HD, HD-M and HD-S have almost no room**: HD's crushed-bumper rigid stop (24.34°) is already at its 24.0° limit. Bolder reading (stop 1° under the last clear angle): +6.5 / +4.0 / +6.0 / +3.5 / +5.5 / +3.0°. |
+| 3 | Costs | Stop: pocket arc 0.349 mm per degree; the P plate's 0.96 mm end wall is gone at about 22.8° (plate top must rise 0–1.1 mm at the safe stops, 1.0–2.2 mm at the bold ones). Crossbar: +0.52 mm per degree beyond about 20.5° to keep the 1.0 mm margin (not needed for clearance). Toe line: +0.209 mm and +0.628 N per degree, no added slack, force at the stop stays ≤ 61.8 N at the safe stops (≤ 63.9 N at the bold ones) against the 72 N design. |
+
+**Jade's calls for Craig's review:** (1) "Safe" means the rigid stop, not just the bumper contact, stays clear; the bold reading is given beside it. (2) The CAD keeps `dorsi_deg` = 20 and carries `dorsi_clear` and `part="check_dorsi"`; relieving the fork medial arm (or the plug zone once the real plug is drawn) is the step that unlocks range at the HD sizes, and waits for the tier job's minimum angle. (3) The stage stays option only: it more than doubles the ankle's swing inertia and widens the envelope to 99 mm.
+
+**Needs Craig's OK:** nothing new; the stop angle waits for the tier job.
+
+**For the fabricator (not Craig's items):** nothing new.
+
+## 2026-12-10 1:42 AM PT: regen braking, charging dock on 6S, and the 536 cm³ bank cap (Jade; Craig's 1:21 AM PT job; JAD regen/dock)
+
+Nothing here changes an approved spec (sizes, 27.2 kg cap, AK45-10 knees on 6S, the pod, the joint-stop decisions, the stock STS3250 ankle). Docs `docs/REGEN_BRAKING.md` (generator `bom/regen_study.py`, test `test/test_regen.py`) and `docs/CHARGING_DOCK.md` (generator `bom/dock_study.py`, test `test/test_dock.py`); bench items B42 and B43.
+
+**Craig's decision (1:23 AM PT): the S reserve bank envelope is capped at 536 cm³, like M and HD-S** (cap on M and HD-S was Jade's call 1:21 AM PT). Effects, applied in `bom/mass_budget.py`, `bom/power_dist_study.py`, `bom/power_6s.py` and the SIZE_LADDER, SYSTEMS_SPEC, SPEC_SHEET and POWER_6S numbers:
+- **Pod depth:** S 100.0 mm (was 105.1 at 640 cm³), M 80.4 (was 85), HD-S 74.2 (was 78). **S is still 30.0 mm deeper than the 70 mm torso: the cap did not make the S pod flush.** The pack-free S pod would still be 88.9 mm deep; reaching 70 mm needs about 616 cm³ less pod demand.
+- **Craig's decision (1:40 AM PT): deepen the S torso shell by about 30 mm so the pod sits flush.** The flush fit comes from the torso deepening, not from the bank cap. The backlog job draws it. The dock contacts stay on the pod's rear face, reachable with the deeper torso (`docs/CHARGING_DOCK.md` section 1); `POD_X` for S in `cad/dock.scad` assumes the pod does not move.
+- **Mass delta (high end, against the 640 cm³ envelope):** S −19 g, M −23 g, HD-S −15 g. Published ranges: S 11.72–13.72 kg (headroom 13.48–15.48), M 12.80–14.96 (12.24–14.40), HD-S 13.09–15.25 (11.95–14.11); totals under the 27.2 kg cap everywhere. The torso deepening's mass is not in these numbers.
+- **Lowering window and hold (one 10S string of 350 F cells, 35 F, 536 cm³ bare):** S needs 24.8 F for the full lowering (1,363 J), the string covers it 1.41×, longest 90° hold 5.6 s against the 2 s spec; HD-S 1.25× and 4.2 s; M 1.28× and 4.4 s. If the 536 cm³ must also hold mounting and balancing (bare string 450–487 cm³, 29.4–31.8 F, ESTIMATE): S 1.19–1.28× and 3.6–4.5 s, HD-S 1.05–1.14× and 2.4–3.2 s, M 1.08–1.16× and 2.7–3.4 s, all above 2 s. The supercap part pick stays with the fabricator.
+- **Hip-extension hard-stop clearance, skin on:** unchanged by the cap (the pod grows backward only): S 16.9, HD-S 14.6, M 19.0, HD-M 18.0, L 21.1, HD 15.1 mm; the minimum stays 14.6 mm.
+
+**Jade's calls for Craig's review: regeneration**
+- Knee regeneration cannot reach the pack or the bank (D1 and Q2 are one-way, the converters are bucks). The earlier POWER_6S text "the pack absorbs it" is corrected. **Requirement: D1 stays reverse-blocking.**
+- Power per size (both knees): controlled lowering 4.3–4.9 W, fast crouch 13–15 W, walking weight acceptance 24–30 W, bound (7.0 N·m at the 157.5 rpm no-load speed) 231 W. The first two stay under the legs' idle sink (16.0 W) so the bus stays at 25.2 V; walking exceeds idle by 8–14 W; the bound exceeds it by 215 W and takes the bus from 25.2 V to the driver's 28 V in 0.35 ms (1 mF GUESS).
+- **Brake clamp on +LEG:** 26.3 V on, 26.0 V off, 2.7 Ω, response 50 µs, pulse at least 61 J; peak bus 26.3 V (walking), 26.7 V (bound). Parts TBD (fabricator). **Firmware speed limit on knee braking** (the firmware job's).
+- The PN Labs Protect module cannot be used on a knee (its ideal diode blocks regeneration and it cannot see hub regeneration).
+- **Ankle hubs:** the STS3250 12.0 V limit against the 11.956 V worst converter output leaves no regeneration margin: bench B42, then a firmware limit, bulk C or TVS.
+
+**Jade's calls for Craig's review: dock**
+- **Dock contacts move from the spine to the pod's rear face** (contact height 0.144 H above the hip axis, inside the pod face at all six sizes; the 90 mm head clears the pod's bottom edge by 16.1 mm at S, the tightest).
+- Charge limit 5 A: 1.0C on 6S1P (S, HD-S, M), 0.5C on 6S2P (HD-M, L, HD); the cell standard rate (5.0 A) is the P50B datasheet value. 4 + 4 contacts for faster 6S2P charging is an option, not applied.
+- Dock supply: 126 W out, about 140 W in; Mean Well LRS-150-24 stays (margin 1.11×); the old 84 W text was the 4S figure. SkyRC B6neo in LiPo "Charge" mode.
+- Contact layout 3 + 3 power + 2 sense (Craig-approved t327u) as two 16 × 12 power pads and two 10 × 12 sense pads; two tapered Ø5 guide pins and 9 mm pod sockets (the foot recesses alone give ±7 to ±12 mm at the pod face against ±4 mm pad tolerance); the dock base splits into two dowelled sections (255–275 mm deep against the 219 mm bed).
+- A 7th PN Labs Protect module on the charge path (trip 26.2 V, +$24.99) and a 7.5 A fuse in the dock cable, on top of the robot-side 7.5 A fuse.
+- BOM: dock PETG volumes re-rendered (S 882.81, M 959.25, L 1033.25, HD 1034.88, HD-S 900.46, HD-M 981.61 cm³); 7th Protect module; dowels +3 per base seam; clamp row and dock-cable fuse row TBD (unpriced; the robot-side charge fuse was already in the harness). Totals (pro-rata) S 11,372.78, M 11,416.79, L 11,714.24, HD 11,816.50, HD-S 11,433.14, HD-M 11,748.43.
+
+**Needs Craig:** nothing blocks. For his review: the contact move, the clamp, the 7th module, the guide pins and split base, the 4 + 4 option; still open from before: the unfused 2 AWG run in the S and M pods, the ankle hub regeneration margin (after B42).
+
+**For the fabricator (not Craig's items).** Clamp parts; the contact part and pad material; pod face contact plate and guide sockets; the skin's framed opening; 7th module mounting and trim; the dock cable fuse holder; dowels and PETG; the pod shell cost. Charge-complete criterion stays TBD.
+
+## 2026-12-10 1:50 AM PT: torso shell (checklist item 37) and the S torso depth for the flush rear pod (Jade; Craig's decision at 1:40 AM PT)
+
+**Craig's decision (1:40 AM PT): the S torso shell is deeper so the rear pod sits flush.** The S pod is 116.3 × 235.3 × 100.03 mm (`bom/power_dist_study.py grown_pod("S", 536)`) against a 70 mm torso. **New S torso depth: 100.1 mm** (pod depth rounded up to 0.1 mm, +30.1 mm, margin +0.07 mm; skin-on 106.1 mm with the 3 mm Standard skin; same depth rule and skin and clearance rules as the other sizes). Files: `docs/TORSO_SHELL.md`, `cad/torso_shell.scad` (six sizes render with `--hardwarnings`), `bom/torso_shell.py`, `test/test_torso_shell.py`. No other size changes (depth 70 s; every pod fits).
+- **S effects (estimates):** gross box 1,053 → 1,505 cm³; fill of gross 110–115 % (FAIL) → 77–80 % (PASS). Mass **+63 g** (shell +27 g, skin +36 g, about ±30 %). CoM **1.98–2.07 mm aft** with the growth symmetric about the spine axis (pod mass 1,541–1,891 g × 15.05 mm ÷ 11.724–13.721 kg); 3.96–4.15 mm for the pod alone plus the torso lump if all the growth went aft. No neck limit changes (flat top plane at the shoulder line).
+- **Jade's calls for Craig's review:** symmetric growth about the spine axis; depth rounded up to 0.1 mm; shell as wide as the shoulder span 0.259 H (matches every existing volume); open back with a 6 mm pod land; 3 mm floor plate on the pelvis bay's M4 pattern; Ø30 neck bore; two slotted speaker grilles; 16 × 12 mm side cable slots (position TBD); the SBC counted at the dev-kit volume (324.4 cm³, `docs/SYSTEMS_SPEC.md` section 6) at every size but S, which shows the repo's 166 cm³ is stale.
+- **Needs Craig's OK (conservative option first):** (1) HD-S: with the dev kit the HD-S torso is 101–104 % full; compact carrier as S, or a torso at least 78.5 mm deep; until then HD-S is an open fit item. (2) S is 83–86 % of the inner volume against the 75 % packing rule of the pelvis and pod studies; keep 100.1 mm and check on the B6 mock-up, or go to 114.7 mm. (3) Shoulder width (`docs/JOINT_STOPS.md` question 1) is still open: narrowing the S shell to the arm-hang width (73.3 mm) would need 127.5 mm of depth, deeper than the pod, so at S the better answers are moving the pivots out or the arms-out rest with the firmware coupled limit.
+- **For the BOM / CoM and sim jobs:** S depth 100.1 mm and +63 g into the BOM and mass budget; `sim/variants.py torso()` / `pelvis()`, `bom/power_dist_study.py pod()` and `sim/mujoco/build_model.py torso_d` still use 70 s; `docs/SCALE.md` S row and `docs/BENCH_PROCEDURES.md` B6 still name the 1,053 cm³ box.
+- **For the fabricator:** pod fixing pattern and gasket, shoulder bracket slot positions, the Bowden bundle opening, speaker retention and grille material. Nothing to order.
+- **Knee CAD bug from the 155° study (steering 1:55 AM PT): the constant 0.72 cm³ "S tibia-side parts against the yoke and drum 1" overlap.** Reproduced with OpenSCAD pair intersections on `cad/ak45_knee_lib.scad`: in the drawn S assembly (no stage 2: `ak_st2` false, drum 1 at x 57.2–63.2, `sim/ak45_knee.py` drum2 = 0) no two parts overlap beyond noise (femur and floor plate 0.003 cm³ at all six sizes; tube against yoke or drum 1 0.0001 cm³, faceting). The 0.72 cm³ is the **stage-2 drum module** `ak_drum2()`, which was still drawable at S at the M-style position: 0.706 cm³ inside drum 1 and 0.004 cm³ inside the yoke, at every knee angle because the three are coaxial. It was never in the S assembly or the S mass. **Fix:** `ak_drum2()` now draws nothing when `ak_st2` is false (guard in `cad/ak45_knee_lib.scad`; test `test/test_knee_s_no_drum2.py`). All six assemblies still render with `--hardwarnings`; **`part="drum2"` at S now renders an empty object, which `--hardwarnings` rejects by design.** `docs/AK45_KNEE_BLOCK.md` line 46 ("all six sizes × all parts render clean") should read "except S drum2 (no stage 2)"; that file belongs to the knee job and was not edited. Jade's call for Craig's review (a CAD hygiene fix, no design change). The tibia itself (item 36) is not drawn, so there was no tibia part to fix.
+
+## 2026-12-10, about 2 AM PT — BOM and mass update for the AK45-10 knee design, mass reconciliation, mass gaps (backlog 155), CoM per size (Jade)
+
+On main: the BOM commit `cc9adc6` (BOM.md, BOM.csv, `bom/build_bom.py`, README, SPEC_SHEET, `test/test_knee.py`; the earlier prep commit `3163874` made `test/test_power_dist.py` read the BOM.md subtotal row instead of pinning dollars), then the mass commits (`bom/mass_gaps.py`, `docs/MASS_GAPS.md`, `test/test_mass_gaps.py`, `sim/mujoco/mass_com.json` refreshed; then `sim/sim_mass.py` and `docs/SIM_MASS.md` text, SPEC_SHEET mass row, this entry). All specs untouched (sizes, 27.2 kg cap, AK45-10, 6S packs, pod, joint stops, STS3250 ankle). Backlog item 155 is not defined in the repo; I read it as "the mass-budget gaps" (the items drawn or decided after `mass_budget.py`'s last line). Estimates are labeled; unsourced prices are TBD.
+
+**BOM (pro-rata totals, S / M / L / HD / HD-S / HD-M):** $10,494.71 / $10,546.90 / $10,840.61 / $10,967.11 / $10,566.22 / $10,892.70 after the first BOM commit (was $11,341.07 / $11,384.89 / $11,682.24 / $11,784.46 / $11,402.02 / $11,716.94); the charging-dock commit `e75cb11` (7th PN Labs Protect, dock PETG, pod-face rows) moved them to $10,526.43 / $10,578.80 / $10,872.60 / $10,999.15 / $10,597.35 / $10,924.19; the S torso deepening (+36 g skin, +27 g resin, bom/torso_shell.py estimates) makes S **$10,532.41** (whole packs $10,740.00 / $10,842.40 / $11,122.38 / $11,248.93 / $10,874.06 / $11,175.28; 127 rows, 41 TBD). AK45-10 V3.0 at $155.90 re-read 2026-12-10 replaces the XH540 ($620.89, now an option row), 1/0 AWG main feed at $9.36 per foot (stand-in vendor), 6 AWG bank wire and the ankle 688ZZ bearings priced; the second series contactor, F_BANK fuse, 1/0 lugs, temperature sensors, ankle stubs, dowels and bumpers, knee floor plate, drum 2, knee CAN bus and toe crimp sleeves are TBD rows (39 TBD rows at the first BOM commit, none counted). Pinout IDs 4 and 10 were already fixed on main (`docs/pinout.md`, 1:28 AM PT); nothing to change.
+
+**Mass reconciliation:** the 3.7 kg is three stacked layers (`docs/SIM_MASS.md`, root cause): `sim/variants.py` is the generic pre-switch base layer (not wrong, and not editable without double counting), `mass_budget.py` corrects it line by line (+3.66 to +5.34 kg), and the sim's lump put the pod at x = 0. `final()` already carries the AK45-10 knee block and the drawn ankles (ladder steps 11, 12) and equals `sim_mass.total_kg()`: S 11.72–13.72, HD-S 13.09–15.25, M 12.80–14.96, HD-M 14.75–17.12, L 14.26–16.62, HD 15.41–17.91 kg. Stale text fixed (the 9.49 kg margin line is 9.29 kg; SPEC_SHEET S high end 13.72, M 14.96, HD-S 15.25, headroom 13.48 / 12.24).
+
+**Gaps layer (`bom/mass_gaps.py`, `docs/MASS_GAPS.md`):** second series contactor 190–380 g, 1/0 AWG feed net of the 2 AWG already in the budget plus the S and M pod run 115–746 g, 6 AWG bank wire 48–64 g, F_BANK fuse 5–25 g (GUESS), two skin sensors 4–20 g (GUESS), toe-tendon parts 49 g, ankle bumpers and adhesive 4–16 g (GUESS): **+0.64 to +1.36 kg at S (with the S torso deepening, +63 g, +-30 %), +0.42 to +0.74 HD-S, +0.61 to +1.30 M, +0.43 to +0.76 HD-M, +0.44 to +0.78 L and HD**. Complete high ends S 15.08, HD-S 15.98, M 16.26, HD-M 17.89, L 17.40, HD 18.68 kg (8.5 to 12.1 kg under the cap). Knee block, springs, CAN, ankle structure and hardware, MEGA fuse and lugs were already in `final()`.
+
+**CoM from the ankle axis, standing, high mass (x forward, z up, mm):** sim record (re-run on the current main) S 6.3 / 224.6, HD-S 7.7 / 239.9, M 9.0 / 258.4, HD-M 10.7 / 270.4, L 11.3 / 293.2, HD 11.8 / 287.4. With the grown pod, the second contactor's depth and every gap: S **−3.9** / 226.3 (**−1.2** if the pod does not move when the torso deepens), HD-S 4.4 / 238.8, M 2.9 / 259.4, HD-M 8.0 / 268.7, L 8.4 / 292.4, HD 9.0 / 286.9. The sim still places the pod from the 375 cm3 envelope (`pod_geometry()`); that is most of the shift and is why the record is optimistic.
+
+**Jade's calls for Craig's review (easy calls, applied):** (1) AK45-10 at $155.90 each, counted at every size, XH540 kept as an option row. (2) BatteryCablesUSA S1/0BK ($9.36/ft, 0.462 lb/ft) as the 1/0 AWG stand-in, because the 2 AWG vendor does not list 1/0. (3) S and M main-feed extension priced at the low end, 0.2 m per conductor; the mass layer carries both ends (0.2 and 0.4 m). (4) 6 AWG bank wire 0.2 m per conductor (estimate). (5) Resin quantity now includes the knee, ankle, hip-block and toe extras. (6) The gaps are a separate additive layer and `final()` is NOT changed, because SIZE_LADDER, SPEC_SHEET and running sims are built on it; a sim job that wants the complete design adds `mass_gaps.gaps_g(n)`. (7) Second contactor mass 380 g (GV200 class) at the high end, 190 g (GV210 class, reseller figure) at the low end. (8) `sim/mujoco/mass_com.json` replaced by the re-run on the current main (z moved 0.3–2 mm).
+
+**Needs Craig's OK (hard calls; the conservative option is applied):**
+1. **The second series contactor does not fit the pod depths the specs assume.** Its 327 cm3 (GV200 class, at 75 % packing) deepens the pod by 10–16 mm: **S 100 → 116 mm** (the S torso at 100.1 mm, Craig's 1:40 AM PT decision, makes the pod flush *without* the second contactor; with it the pod is 15.9 mm deeper than the torso), **HD-S 74.2 → 87.5 mm (torso 75.2) and M 80.4 → 93.3 mm (torso 80.5)**, which were within 1 mm and are now 12–13 mm over; HD-M, L, HD stay inside (66–70 mm of 86–91). A smaller GV210-class part (115 cm3, 190 g; its 100 A / 150 A rating against the 125 A requirement is unverified) would give S 105.6, HD-S 78.8, M 85.0 mm. Applied: the 116 mm S pod and the 327 cm3 are carried as PROVISIONAL in the BOM pod row and MASS_GAPS; no spec changed. Choose: deepen the torsos further, a smaller contactor, or let the pod stand out.
+2. **S is provisional, and two jobs assume different things.** Torso depth 100.1 mm, +63 g (shell +27, skin +36, ±30 %) and 1.98–2.07 mm of CoM come from `docs/TORSO_SHELL.md`; that CoM figure moves the pod centroid 15.05 mm aft (growth symmetric about the spine), while `docs/CHARGING_DOCK.md` and `cad/dock.scad` `POD_X` (137.0 mm behind the ankle axis, pinned by `test/test_dock.py`) assume the pod does not move. I did not change `POD_X`. With the complete pod the S CoM from the ankle axis is **−3.9 mm** (pod moves) or **−1.2 mm** (pod stays): behind the ankle axis either way (high mass; the sim record has +6.3 mm). The stance target and ankle offset need a review once the torso and pod positions are final; if the pod moves, the dock head clearance (16.1 mm at S) must be re-checked with `POD_X`.
+3. **Toe-spring location** (heel base, the spring pocket is on hold) is provisional; the 49 g toe line moves only slightly with it.
+4. **Main-feed routing at S and M:** whether the 125 A MEGA fuse sits in the pod at the pack terminals (keeps the unfused run short) or in the pelvis (0.2–0.4 m unfused through the pod wall); it sets the extension (192 g of copper at 0.2 m per conductor to 550 g insulated at 0.4 m per conductor, at S and M).
+
+**For the fabricator (not Craig's items):** the second contactor part and its DC break rating at 17–25 V; the F_BANK fuse's DC interrupt rating (at least 1 kA, 297 MINI class); 1/0 AWG ring lugs and the hydraulic crimp tool, and whether 1/0 fits the XT150 solder cups; the two skin temperature sensors; ankle stubs, dowels, bumper pads and adhesive or inserts; drum 2 material; the knee CAN transceiver and bus cable; the BCAP0350 cell price; reserve-bank balancing.
+
+**Not mine, flagged for their owners:** SPEC_SHEET rows still quoting 4S (Power), the Stance row (knee flexion 29.95° at S) and the knee sim rows (MX-64AT / XM540 era); `docs/SIZE_LADDER_PROPOSAL.md` still quotes the old BOM totals ($11,341.07 and so on), left as a historical proposal (no test pins it). The ankle 2.5:1 stage option (+748 g per robot at HD-M, L, HD, entry above) is an option and is not in the gaps.
+
+## 2026-12-10, about 2:20 AM PT: four open items closed as Jade's calls for Craig's review (JAD-67; the B5 hold time, hand scoring, the reserve-bank chemistry, the failover timeouts)
+
+Craig was asleep and the parent asked for each item to be closed, taking the conservative option and giving the reasoning. None of these changes an approved spec (sizes, mass cap, AK45-10, 6S packs, the rear pod, joint stops, the stock STS3250 ankle). All four are **Jade's calls for Craig's review**; nothing here blocks the build, and each can be reversed by editing one number or one sentence.
+
+**1. B5 single-leg hold time (`docs/BENCH_PROCEDURES.md` B5, "the minimum single-leg hold time a walk needs is not stated `[none]`").**
+
+- **Call:** the pass bar for B5 is a hold of **at least 45 s** on one leg at the full base-size single-leg torque, with the case still under 70 °C at 45 s; the 5-minute run to 70 °C stays, so the time to 70 °C is still recorded. The procedure text is not rewritten; the addendum is appended to `docs/BENCH_PROCEDURES.md` section 4 (B5 addendum).
+- **Reasoning:** (a) a walk needs only a single-support phase, which is the other leg's swing: 0.400 s (normal-speed gait, stride 1.096 s minus stance 0.696 s, `docs/GAIT_GAP_PROPOSAL.md` section 2.1.1 `[doc]`) scaled by the size factor 0.508 to 0.579 gives **0.20 to 0.23 s per step** `[derived]`, so the walk itself asks almost nothing of the hold time. (b) The only reason to ask for more is Craig's rule that the robot should meet or exceed human numbers: healthy adults aged 18 to 39 stand on one leg, eyes open, for a mean 43.3 ± 5.1 s (best of three 44.7 ± 3.1 s), and the test is stopped at 45 s (Springer et al. 2007, J Geriatr Phys Ther 30(1):8-15 `[doc]`). 45 s is the strictest bar that has a source, so it is the conservative choice. (c) A shorter bar would have no source, and a longer one would have no human value to compare with.
+- **If it fails:** record the time to 70 °C. That is a finding, not a hardware change: the firmware then gets a one-leg stand time limit and a rest rule, and the result goes to Craig as a note on the single-leg item. The bar is checked on the fitted parts (hip roll XM540-W270-T, ankle STS3250); the B5 equipment line still names the older MX-64AT and ST-3215-C018, so the addendum says to use the fitted parts.
+- **Needs Craig:** nothing to build; he may change 45 s. **For the fabricator:** nothing.
+
+**2. Hand scoring (`docs/HANDS.md` section 8, the slower and weaker-than-human hand).**
+
+- **Call:** every hand figure is scored in three classes. **PASS:** at or above the sourced human value. **MISS (known limit):** below the sourced human value, with the ratio printed next to it; it is **never shown as a PASS** and it does not count as a gate failure, because Craig decided at 10:19 PM PT on 2026-12-09 to treat the hand's speed and grip-force gaps as documented known limits, tracked as metrics, not failures (row 4 of the hand decisions table in this file). **FAIL:** a gate failure, meaning the hand cannot do the grip, release or pinch it was designed for (B21 to B23 criteria), or a value that comes out worse than the documented derated bound (for example finger joint speed under 424 deg/s, where the derated bound is 424 to 511 deg/s). A figure with no human source in the repository is **NOT SCORED** and is not guessed.
+- **Reasoning:** the two simple options each hide something. Counting every shortfall as a failure would fail the hand on a limit Craig has already accepted, and every run would be red for a known reason. Quietly passing it would break the "meet or exceed human numbers" rule by omission. Three classes keep the known gap visible with its ratio (finger speed 2.2 to 3.1 times slower than the human 1110 to 1394 deg/s, thumb IP 418 against 738 deg/s, `[derived]` in `docs/HANDS.md` section 8), and still catch a regression.
+- **Needs Craig:** nothing; the classes follow his 10:19 PM PT decision. **For the fabricator:** nothing.
+
+**3. Reserve (backup) bank chemistry (SYSTEMS_SPEC and ELECTRONICS had "chemistry TBD").**
+
+- **Call:** the bank is the pod decision, unchanged: **one 10S string of 350 F EDLC supercapacitor cells** (Maxwell BCAP0350, 350 F, 2.7 V, 0.60 kg and 536 cm³ per cell, bare, as in `docs/RESERVE_BANK_ELECTRONICS.md`), **35 F and 27 V rated for the string**, with passive cell balancing. At the 25.2 V pack ceiling each cell sits at 2.52 V, 0.18 V under its rating, and the string stores about 11.1 kJ (0.5 x 35 F x 25.2² `[derived]`). Not a battery chemistry: no LFP, LTO or Li-ion cell in the bank.
+- **Reasoning:** this is the conservative choice because it is the one already approved for the pod, it matches the drawn envelope (the 536 cm³ cap, 1:42 AM PT entry) and the fuse and charge-path design in `docs/RESERVE_BANK_ELECTRONICS.md`, and a supercapacitor has no thermal-runaway mode, which is what the bank has to stay safe about in a fall. Any other chemistry would reopen the pod, the fuse rating and the charger.
+- **Stale text, for the owners (not edited here):** "bank chemistry TBD" still appears in `docs/ELECTRONICS.md`, `docs/SAFETY.md`, `docs/SIM_MASS.md`, `docs/POWER_DIST_FIT_OPTIONS.md` and `docs/SYSTEMS_SPEC.md` (around line 352). **Older bank figures still in those files:** `docs/ELECTRONICS.md` line 25 and `docs/POWER_DIST_FIT_OPTIONS.md` say a 375 cm³ bank, and `docs/POWER_DIST_FIT_OPTIONS.md` and `docs/SYSTEMS_SPEC.md` line 355 say one 7S string at 0.42 kg; the pod decision, with the 536 cm³ cap, is one 10S string. For scale, the 2 A charge limiter in `docs/RESERVE_BANK_ELECTRONICS.md` (U4) takes the 35 F string from empty to 18.3 V in about 320 s `[derived]` (35 F x 18.3 V / 2 A). None of this is edited here.
+- **Needs Craig:** nothing. **For the fabricator:** the cell and board stay TBD until the electronics job names sourced parts; nothing to order.
+
+**4. Failover timeouts (local assistant and cloud assistant, `docs/SYSTEMS_SPEC.md` section 6).**
+
+- **Call:** the race runs **only in TRAVEL mode**. LOCAL mode never opens a cloud connection. In TRAVEL mode a request goes to the local endpoint and the cloud endpoint at the same time, and the **first complete answer wins**; the slower request is cancelled at once. Timeouts: **connect 2 s**, **first token 5 s**, **total 30 s** per request. No automatic cloud retry, and **at most one local retry** (after 1 s, only if the local connection failed, not if it timed out). The first answer wins only when it is complete; a partial stream is not an answer. If nothing complete has arrived at 30 s, the robot says it could not get an answer and logs the event.
+- **Reasoning:** a cloud call that is retried automatically can cost money and expose more data every time it fails, so it gets none; the local model is free and private, so it may retry once. A 2 s connect and a 5 s first-token limit keep a conversation from sitting silent for more than a few seconds; 30 s is a plain upper bound for a spoken answer. Racing means a dead connection costs nothing, because the local answer is already running.
+- **Never on this path:** an answer, from either side, cannot command motion; motion stays on the on-robot controller and its limits, so a slow or failed answer can never be a safety issue.
+- **All the values are estimates** until they are tuned on the bench with the companion app and the real network; they are one config block, not an architecture. **The cloud provider is still open for Craig** (the earlier delegated item was withdrawn; nothing here names or prices one).
+- **Stale text, for the owner:** the "Cloud provider, timeouts and cancellation of the slower request: TBD" sentence in `docs/SYSTEMS_SPEC.md` section 6 (line 157) can point to this entry. **Needs Craig:** only the provider, as before. **For the fabricator:** nothing.
+
+## 2026-12-10 2:30 AM PT: head design (item 38) and arm / wrist fit (item 40) (Jade)
+
+**Head design (item 38): `docs/HEAD_DESIGN.md`, `cad/head_shell.scad` (six sizes × shell / jaw / assembly render with `--hardwarnings`), `bom/head_design.py`.** The head shell is the sim's head box (0.11 H × 0.086 H, from the neck-tilt axis up), wall 2.0 mm × wall_k, two eye sockets, a camera brow slot, a harness bore, a jaw plate and the three STS3032 envelopes. The neck stops are unchanged (same box). Fill is 19–48 % of the inner volume; the eyes are tight across the width at S and HD-S (2.4 and 1.8 mm eye-to-wall).
+- **Jade's calls for Craig's review:** eye diameter 0.35 × head width (13.5 mm at S, 17.5 at L and HD), centres ±0.21 × head width, height 0.62 of the box; horizontal gaze on the eye servos (vertical from the shared neck tilt); jaw hinged at the lower front (−0.2 d) with a slot around the neck link, not at the rear as the sim text says (a rear hinge puts the plate under the neck link); brow slot 12 × 8 mm is a GUESS (the camera drawing was not read); the head shell mass (33–90 g) is already in the sim head mass, so nothing is added to the BOM.
+- **Needs Craig's OK:** the face style (the renders show a skull-faced head; this is the engineering envelope, the look is skin or cosmetic plate, conservative: build the envelope and decide the look later); eyes at S and HD-S stay at 0.35 w or the head widens (a joint-stop re-run).
+- **For the fabricator:** Feetech horn patterns, eye shell, lens and LED parts, camera mount and 22-pin cable, neck link flange.
+
+**Arm and wrist (item 40): `docs/ARM_WRIST.md`, `bom/arm_wrist.py`. Result: the forearm cannot hold its three servos at any size, so it is not drawn.** After the elbow tongue the joint-stop numbers require for 150° (setback 56.75–76.5 mm skin-on), the straight section left is 53.0–71.3 mm; three STS3032 in line need 89.5 mm (short by 18.2–36.5 mm; the link would have to grow 13–33 %). Two wrist servos alone (60.0 mm) miss at S and HD-S by 6.8 and 7.0 mm. With the knee-style tongue three servos fit at M and above and still miss at S (+11.0) and HD-S (+5.1). The servo cross-section is not the limit (it fits across every bar). No joint-stop number, servo or link length was changed.
+- **Needs Craig's OK (conservative option first):** keep the 110 s link and the 150° elbow, leave the forearm undrawn, and likely lengthen the forearm 13–33 % (the only option that closes S and HD-S), or accept the knee-style elbow (about 134–137°) which closes M and above; moving the roll servo into the upper arm is unchecked because the upper arm is not drawn.
+- **Stale:** `docs/SCALE.md` kept the 110 mm forearm without checking the elbow tongue; `cad/palm.scad` still says the wrist is not drawn.
+- **For the fabricator:** nothing to order; the STS3032 horn and case drawings are needed for the screw bosses.
+
+## 2026-12-10, about 2:30 AM PT — Geared ankle stage and dorsiflexion study; Craig's goal: the full Basic tier passes at every size (Jade)
+
+Docs: `docs/GEARED_ANKLE_STUDY.md` (generated by `sim/mujoco/geared_ankle_study.py report` from the saved `sim/mujoco/geared_ankle_results/`), runner `sim/mujoco/tier_revalidation.py`, test `test/test_geared_ankle_study.py`. All numbers are **sim ESTIMATES** (MuJoCo 1 ms, existing controller and gait search, seeds 0-2). **No spec, joint stop, design file or walking-sim file was changed**: sizes, the 27.2 kg cap, AK45-10, 6S, the pod, the joint stops and the stock STS3250 ankle stay as approved.
+
+**Craig's decision (2:04 AM PT): the FULL Basic tier must pass at every size (hard requirement), and the design should reach as much of Intermediate and Challenging as possible. The geared ankle stage and the dorsiflexion stop are to be adopted wherever they are needed to pass Basic, not only where they clearly help.** Recorded as the goal. The study's answer to it:
+
+| Size | Basic failures, stock → geared (of 6; weight shift has no baseline) | Slow walk, geared, m/s (bar) | Failing movements with the stage | Stage clearly improves Basic? |
+| :--- | :--- | :--- | :--- | :--- |
+| S | 4 → 4 | 0.076 (0.483) | slow walk, turn, forward reach, arm swing | no |
+| HD-S | 4 → 4 | 0.092 (0.501) | slow walk, turn, forward reach, arm swing | no |
+| M | 4 → 4 | 0.141, only 3 of 6 runs complete (0.517) | slow walk, turn, forward reach, arm swing | no |
+| HD-M | 3 → 3 | 0.056 (0.534) | slow walk, turn, forward reach | no |
+| L | 3 → 3 | 0.056, 3 of 6 runs complete (0.550) | slow walk, turn, forward reach | no |
+| HD | 3 → 3 | 0.034, 4 of 6 runs complete (0.550) | slow walk, turn, forward reach | no |
+
+- **What it takes to pass all six Basic movements: not a stage ratio and not a stop angle.** The 2.5:1 stage (12.26 / 3.92 N·m ideal; 11.65 / 3.73 at η 0.95) turns no failing movement into a pass at any size. An actuator probe (ankle torque × 10 with the speed restored; hip roll × 3; hip pitch and knee × 3) leaves every faster gait falling at step 2 at every size, so the blocker is the walking gait and balance controller. Slow walk: the best completed gait is 0.03-0.15 m/s against bars of 0.48-0.55 m/s. Turn in place: the fastest 90° turn that did not fall is 1.32 s at HD-S, 2.2-2.8 s at the other sizes, none at HD, against 0.78-0.89 s. Forward reach: 0.04-0.05 m with a pelvis lean up to 35-45° (it falls beyond) against 0.11-0.14 m. **Arm swing at S, HD-S and M fails only because `sim/mujoco/basic_tier.py` swings at a fixed 0.9 Hz while the peak-velocity bar scales with size; at the Froude-scaled frequency it passes at all six sizes** (hardware is not the cause).
+- **Costs of adopting the stage anyway:** +0.374 kg per leg, +0.748 kg per robot (ESTIMATE; far under the cap); ankle no-load speed 180 °/s against 450 °/s; ankle RMS ÷ rated in the slow walk 0.49-0.98 geared against 0.85-1.66 stock (the stock ankle runs over its rating; no ankle thermal model exists, TBD); the 99 mm envelope and the HD-size keep-out of the 2 AM entry.
+- **Intermediate and Challenging with this configuration: NOT RUN.** The gate (Basic must pass) is not met at any size; the last committed run (stock ankle, `docs/SIM_STEP5.md`) passed 1 of 6 Intermediate movements (one-leg stance) at every size; Challenging has no run, its analytic running check needs a knee moment of 5.9-10.1 N·m against the 7.0 N·m AK45-10 peak (over at 5 of 6 sizes).
+- **Next limiting factor (per size):** S, HD-S, M: the gait and balance controller for slow walk, turn and reach, then the arm-swing test definition; HD-M, L, HD: the same three. HD also fails every 45°-per-step turn timing.
+- **Dorsiflexion (sensitivity only; stop stays 20°):** the full 135° squat needs 51.5-53° of dorsiflexion with the hip stop as built (about 43-46° with a 120° hip stop, 22-24° with a free hip), a 90° squat 31.5-32.5°, the bend to the hip stop 5.0-9.5°. The drawn ankle can reach only 24.0-27.5° (safe stops 20.0-23.1°, 2 AM entry), so **the CAD cannot allow a 90° squat or the full squat at any size**; the deepest balanced squat is 60-65° of knee flexion at 20° and 70-80° at the mechanical maximum. The bend needs less than the 20° already built. No stop from 20° to 60° makes the tier squat, rise or bend pass at any size: the squat bar (154-157° of knee flexion) is above the 135° knee stop and the bend bar (120° of hip flexion) above the 91-102.5° hip stop, so those two cannot pass whatever the ankle does.
+- **Gate wording for `sim/mujoco/tier_revalidation.py`:** Basic passes when quiet standing, slow walk, turn in place, forward reach and arm swing pass (weight shift: no baseline, not counted) and the swing-end knee speed bar (770/742/718/695/675/675 °/s) is met; Intermediate must pass all six movements (no verdict is not a pass) before Challenging runs. Stricter than `challenging_tier.gate_open()`. Run on the geared models at S, HD-S and M: Basic fails, Intermediate and Challenging NOT RUN (no numbers written).
+
+**Jade's calls for Craig's review:** (1) the stage is judged as the ideal η 1.0 model the brief gave, η 0.95 as sensitivity; (2) a stage "clearly improves" Basic if all six runs complete at 1.25 × the stock speed or fewer Basic checks fail: none does, so the study does not adopt it on its own; (3) the gait search is re-run per model; (4) the gate wording above; (5) the arm-swing frequency should scale with size (the test change is Craig's to approve; it is not made in `sim/mujoco/basic_tier.py`); (6) the extra static-geometry and held-pose analyses in section 5 stand in for tier tests that cannot isolate the stop.
+
+**Needs Craig's OK (conservative option taken: nothing changed):** (a) the goal cannot be met by the stage or the stop; it needs a new walking controller and gait (a faster gait with lateral and sagittal balance, a one- or two-step 90° turn, a reach that moves the pelvis back as the trunk leans), a job for the walking-sim work. Whether to adopt the 2.5:1 stage anyway for its lower ankle duty (+0.748 kg, 99 mm envelope) is his call. (b) Any ankle stop above 20°: a 90° squat would need 31.5-32.5° (above the CAD's 24.0-27.5°; needs the fork medial arm or plug zone relieved), the full squat 51.5-53° (the hip stop would have to move as well). (c) The arm-swing test change and the gate wording.
+
+**For the fabricator (not Craig's items):** nothing to order or build from this study; if the stage is adopted its parts stay TBD (`docs/ANKLE_STAGE.md`) and the CAD and BOM jobs own the envelope change.
+
+## 2026-12-10, about 2:35 AM PT — Ankle addendum to the 2 AM entry: arm relief builds in more dorsiflexion; stage space reserved at all six sizes (Craig's 2:04 AM PT goal; Jade)
+
+On main in `b663099`. **No stop was moved; the direct drive is still the default.** This supersedes the numbers of my 2 AM entry above where they differ (that entry's per-size limits were measured on the arm as first drawn).
+
+| # | Craig's item | Result |
+| :--- | :--- | :--- |
+| 1 | Push the mechanical maximum dorsiflexion as far as the geometry allows, per size | The fork's medial arm is **relieved** (`dorsi_relief_deg = 45`, built in): it no longer meets P's plug keep-out (an ESTIMATE). **Mechanical maximum as built (stop at 20°, crossbar at its drawn height): S 33.0°, HD-S 32.0°, M 31.0°, HD-M 30.5°, L 29.5°, HD 29.5°** (was 27.5 / 25.0 / 27.0 / 24.5 / 26.5 / 24.0). Contact stop that keeps the crushed-bumper rigid stop clear: 28.6 / 27.6 / 26.6 / 26.1 / 25.1 / 25.1°. With the crossbar raised, **nothing touches up to 69.5°** (end of the scan) at any size, roll 0 / −35° / +15°. What has to follow a stop beyond the as-built limit: P plate top +3.3 mm (30°) to +7.3 mm (45°); crossbar +0 (≤ 28–31°) to +9.6 mm at S / +12.9 mm at L and HD (45°); toe spring reaches the 72 N design force at about 39° (worst case), so a stop above ~39° needs the spring re-specified or moved to the thigh. Relief costs −0.19 to −0.23 g per ankle. |
+| 2 | Reserve the 2.5:1 stage space at all six sizes, or report exact numbers where it cannot fit | `stage_mode="keepout"` now works at all six sizes (default `"off"`). It fits at none without changes, worst at the small sizes: envelope 99 mm wide against a 61.2 / 63.0 / 64.8 / 66.6 / 68.4 / 68.4 mm foot; dips below the sole **4.1 / 3.5 / 2.8 / 2.1 / 1.4 / 1.4 mm** (S / HD-S / M / HD-M / L / HD); P box 2.2–2.3 mm above the crossbar underside; overlaps the forefoot block and toe sweep by 28.3 / 33.5 / 41.5 / 41.5 / 51.3 / 45.7 cm³; heel base clear. +374 g per ankle at every size (+748 g per robot, ESTIMATE), swing inertia about the knee ×2.50 / 2.34 / 2.37 / 2.21 / 2.26 / 2.15. |
+
+**Jade's calls for Craig's review:** (1) The relief cuts the swept keep-out plus 1.0 mm; if the real plug is smaller the arm can be relieved less. (2) "As built" keeps the crossbar low so no shank or layout number moves; raising `dorsi_deg` in the CAD raises the crossbar and the plate pocket with it. (3) The 45° relief is a round number above squat range, not a sim result: the tier job's minimum angle still sets the stop.
+
+**Needs Craig's OK:** nothing new.
+
+**For the fabricator (not Craig's items):** nothing new.
+
+## 2026-12-10, about 2:40 AM PT — Toe tendon spring on the thigh, S included; heel base ruled out (Jade; Craig's decisions 1:46 AM and 2:01 AM PT)
+
+Study: `docs/TOE_TENDON_REDESIGN.md` section 12 (thigh mount) and section 9 item 1; numbers `sim/toe_thigh_mount.py`; MuJoCo rows `sim/toe_tendon_results.json` (`THIGH_*`); parts `cad/toe_tendon_spring.scad`. All numbers are ESTIMATES; CAD numbers are measured from the rendered CAD at d336a20.
+
+**Craig's decisions:**
+- 1:46 AM PT: if the 81 mm spring does not fit the heel base at every size, move the spring home to the thigh; the line crosses the knee on the knee axis. This **replaces the 1:27 AM PT heel-base pick** (option (iii)).
+- 1:55 AM PT: the knee flexion limit stays 135° (hard stop 140°); the line does not restrict it.
+- 2:01 AM PT: **S gets a toe spring on the thigh too**, sized for S, with a rate that scales with S's mass and geometry. Generic spring specs only (rate, free length, OD, wire); the part pick is the fabricator's.
+
+**Heel base ruled out (Jade's call, needs Craig's OK):** the pocket needs 111.0 mm × Ø10.8 (81 mm spring plus the 30 mm tensioner), against a heel-base fore-aft of 44.60 / 44.60 / 48.18 / 47.80 / 54.77 / 50.87 mm at S / HD-S / M / HD-M / L / HD, short by 66.40 / 66.40 / 62.82 / 63.20 / 56.23 / 60.13 mm. A line routed inside the heel base reacts on the foot with a **moment arm of 0.0 mm**, so the ankle RMS stays at the base 0.90 / 1.06 / 1.08 / 1.32 / 1.38 / 1.49 N·m (above the 1.05 bar from HD-S to HD). The heel-base edits were discarded, never pushed.
+
+**Layout (Jade's calls for Craig's review):**
+- Spring on the **medial** face of the thigh, axis on the medial plane 4.0 mm outboard of the knee yoke's medial face; line straight down that plane to an **eyelet post on the knee axis** on cheek A's medial face; then in free space down the medial side of the shank to the medial ankle idler (unchanged; r_a 12.0 mm). Outside the knee: no hollow tube, no change to the knee tube or its wiring. The lateral alternative would cross 77–96 mm sideways below the knee.
+- **Rate per size:** the largest in 0.1 N/mm steps, capped at 3, that leaves 4.6 N at the 50° plantar stop: **2.5 N/mm at S** (3 N/mm slackened the S line at 48.4°, inside the stop; 2.5 gives 61.4° and 5.96 N left), 3.0 at the others.
+- **Springs that fit the stack** (hip end to cheek A's swept circle, less 5 mm at the hip, 4 mm anchor, 4 mm at the knee): stack 68.5 / 76.0 / 83.5 / 90.7 / 98.5 / 97.1 mm; Ø1.4 mm wire, mean coil Ø 11.0 / 8.5 / 7.75 / 7.5 / 7.0 / 7.25 mm, 11.4 / 20.7 / 27.3 / 30.1 / 37.0 / 33.3 active coils, OD 12.4 / 9.9 / 9.15 / 8.9 / 8.4 / 8.65 mm, longest 66.4 / 73.8 / 81.2 / 87.3 / 95.6 / 92.4 mm (spare 2.1–4.8 mm), 34–39 % of UTS at 67–90 N. The 81 mm shank example does not fit at HD-S, M or HD-M.
+- **Preload adjuster** moved into the free span of the line: a Ø4 × 30 mm turnbuckle or line clamp (TBD), 1.15 mm from the yoke face at S and 2.0 mm from the fork arm; the 30 mm tensioner block no longer exists (superseded in the CAD file). The drawn shank has no room: the yoke already runs 14.9 / 15.9 / 1.8 / 3.8 mm past the ankle's interface plane at S / HD-S / M / HD-M.
+- **Ankle pitch continuous RMS** (MuJoCo, same models): before 0.90 / 1.06 / 1.08 / 1.32 / 1.38 / 1.49 → **0.53 / 0.66 / 0.69 / 0.86 / 0.90 / 0.98 N·m**, all under 1.05; still under it at ±2 mm of eyelet offset (HD 1.00 at +2 mm). Nothing falls. Slack points 61.4 / 59.1 / 57.4 / 70.2 / 68.1 / 75.2°.
+- **Knee effect:** the line through the axis gives no knee torque and no length change; with an eyelet offset r_k (expected −0.5…+1.5 mm, bound ±2 mm) the knee torque is T × r_k = 0.041–0.054 N·m per mm (±2 mm: 0.08–0.11 N·m, extending when in front), the line lengthens r_k × knee angle (+4.9 mm and +12–15 N at +2 mm, 140°; it never goes slack), AK45 sustained RMS changes by 4–5 % (lower in front, higher behind), the firmware thermal model's one-leg winding rise (about 41.7 K) by 2.3–3.2 K. The shank line stays at least 4.7 mm from the thigh spring over 0–140° and first touches it at 155–165°.
+- Mass +21–26 g per leg (+43–52 g per robot), CoM −0.5 to −0.6 mm, +1.1–2.1 % shank-plus-foot inertia about the knee. Bench tests TT8 (eyelet friction) and TT9 (knee sweep) added.
+
+**Needs Craig's OK (conservative option taken: built as drawn, flagged):**
+1. **S legs 4.0 mm apart at the thigh spring** at the S hip width (85.8 mm; the knee blocks alone leave 25.4 mm, the ankle idlers 12.7 mm); the other sizes keep 12.3 / 19.9 / 25.7 / 33.3 / 32.3 mm. The S thighs have no abduction room. The alternative (a lateral spring at S with a 77 mm sideways crossing below the knee) is not drawn.
+2. **Preload adjuster as a bought turnbuckle or line clamp** instead of the 30 mm printed tensioner block.
+3. **Eyelet friction is not in the sim.** At μ 0.2 (ESTIMATE) the line loses or gains about 10.6–11.7 % of its tension at the stance knee; the margin before the 1.05 bar is 106 / 72 / 68 / 30 / 25 / 10 % of the spring moment, so HD has the least. Bench TT8 first; if friction is over 8 %, a pulley at the HD eyelet (3 mm radius, 0.16 N·m extending knee torque).
+
+**For other jobs:** knee job: a boss and M3 stud on cheek A's medial face on the axis, a femur medial-face anchor face for 2 × M3, and the hip-end clearance (the hip block's end is not drawn; 5 mm assumed). Pelvis job: the S thigh-spring gap. Mass job: `bom/mass_gaps.py` still reads the shank-layout mass (49.0 g per robot) and `tools/print_manifest.py` still lists the tensioner and slider. BOM row text still names the tensioner; the tendon line price stays TBD.
+
+**For the fabricator (not Craig's items):** the generic spring specs (rate, free length, OD, wire) and the hook stress and fatigue check; the adjuster part; the line's minimum bend radius over a 1.0 mm bell mouth; the 2.0 mm bore in the rear roll stub (ankle job); crimp sleeves.
+
+## 2026-12-10 2:50 AM PT: second series contactor against the pod, the S pod position, SPEC_SHEET rows (Jade)
+
+Steering from the BOM/mass job (`docs/MASS_GAPS.md`): the second series contactor deepens the pods by 10–16 mm. Study in `docs/CONTACTOR_FIT.md` (`bom/contactor_study.py`), ESTIMATES, no part chosen.
+
+**Jade's calls for Craig's review:**
+- **The second contactor stays in the pod** beside the GV200, on the pack side of the bank tap (option b of four: pelvis bay, deepen the torso, a smaller class, the torso interior). Reason: the kill path, the MEGA fuse, both contactors and the pod sensor stay in one enclosure with short runs; the pelvis would need a bay 72.7 / 62.9 / 55.0 mm taller at S / HD-S / M, and the torso interior would take the positive 1/0 AWG out of the pod and back (69–138 g).
+- **The torso follows the pod:** torso depth = pod depth with the 327 cm³ contactor, rounded up to 0.1 mm: **S 116.0 mm, HD-S 87.5 mm, M 93.3 mm** (HD-M, L, HD unchanged). Shell and skin against 70 s: **S +97 g, HD-S +44 g, M +31 g** (ESTIMATES ±30 %). HD-S now passes the 100 % gross rule with the dev-kit SBC (90 %), and S is at 71–74 % of its inner volume, inside the 75 % packing rule. `cad/torso_shell.scad`, `bom/torso_shell.py`, `docs/TORSO_SHELL.md` and `test/test_torso_shell.py` are updated; the six sizes render with `--hardwarnings`.
+- **One pod position (replaces my 1:50 AM PT symmetric growth):** the pod's front face is the pelvis-bay back wall at every size, the torso grows **forward** from a fixed back face, so the torso job no longer moves the pod. S CoM with the contactor in the pod: **−1.2 mm** from the ankle axis (high mass 15.08 kg, ESTIMATE; −3.9 under the symmetric convention, which is withdrawn). The added shell and skin move it 0.16 mm forward.
+- **Dock `POD_X` is counted from the ankle axis now.** The old table counted from the hip axis and called it the ankle axis; the sim stance puts the ankle 15 s behind the hip. New values, ankle axis to the pod rear face: S 138.0, HD-S 112.0, M 118.3, HD-M 97.1, L 97.8, HD 98.8 mm (were 137.0 / 114.8 / 122.7 / 105.4 / 107.2 / 108.2), with the contactor in the pod. `cad/dock.scad`, `bom/dock_study.py`, `test/test_dock.py` and `docs/CHARGING_DOCK.md` carry them; the hip-extension clearance (S 16.9, HD-S 14.6 minimum, M 19.0, HD-M 18.0, L 21.1, HD 15.1 mm skin-on) does not change.
+- **`docs/SPEC_SHEET.md`:** the Power row now describes the 6S system (packs per size, second series contactor, 91.6 A bound, 50/60 A and 1,200 W limits), the Stance row the sim stance (25.0 / 20.0 / 20.0 / 16.0 / 15.5 / 14.5°), and the two Knee sim rows the AK45-10 holds (`docs/AK45_KNEE_BLOCK.md` section B) and the MuJoCo quiet-standing knee peaks (`sim/mujoco/standing_check.md`). The Dock and Open rows are brought current in the same edit.
+
+**Needs Craig's OK (conservative option first):**
+- The torso depth: conservative is the torso following the pod (S 116.0 mm is 46 mm over 70 mm where he said about 30 mm at 1:40 AM PT). Alternatives: keep 100.1 mm at S and let the pod stand 15.9 mm deeper than the torso, or put the contactor in the torso (S torso 102.1 mm, CoM +2.1 mm, safety device away from the pack).
+- The S CoM at −1.2 mm (12.4 mm in front of the heel). Ahead of the axis needs the torso-interior option or a pod CAD that nests the pod 7.5 mm into the torso; neither is applied.
+
+**For the BOM / mass / sim jobs:** S torso shell and skin +97 g (not +63 g), HD-S +44 g, M +31 g are in no total; `bom/mass_gaps.py` `TORSO_D["S"]` is still 100.1 and its S CoM should use the pod-does-not-move case; `FRX_TORSO` (27 g) and the S skin (478 g) in `bom/build_bom.py` are the 100.1 mm figures; `sim/mujoco/build_model.py` `torso_d`, `sim/variants.py` `torso()` and `power_dist_study.pod()` use 70 s; `docs/print_manifest.json` pins `dock.scad` and `torso_shell.scad`, which changed.
+
+**For the fabricator:** which normally-open DC contactor meets 125 A continuous and DC break at 17–25 V, its real box, mass and coil current (a part of about 115 cm³ would cut the S torso to 105.7 mm); whether the aux-contact wiring and the 1/0 AWG lugs fit in the pod; the pod CAD. Nothing to order.
+
+## 2026-12-10, about 2:50 AM PT — Open-flag sweep: stale text fixed, `docs/OPEN_FLAGS.md` written (Jade)
+
+Craig was away (back about 3:30 AM PT) and asked for a flag list with every flag fixed that does not need him. `docs/OPEN_FLAGS.md` sorts every open flag found into A (fixed here), B (owned by a running job), C (for the fabricator) and D (needs Craig). No approved spec changed (sizes, 27.2 kg cap, AK45-10, 6S packs, the rear pod, the joint-stop decisions, the stock STS3250 ankle, the 135° knee).
+
+**Jade's calls for Craig's review (applied, each a documentation fix with a clear source of truth):**
+1. Current-state docs that still described the 4S pack and the XH540 knees now say 6S and AK45-10 (README Power and Joints rows and size-table note, DESIGN, FAB_GUIDE, BUILDERS_GUIDE incl. gate 2 at 18.0–25.2 V; 6936d32). Old text is struck through or kept as history.
+2. Reserve bank text: one 10S string of Maxwell BCAP0350 (35 F, 27 V, 0.60 kg, 536 cm³ before mounting) in SAFETY and POWER_DIST_FIT_OPTIONS (65d2f19), per `docs/POWER_6S.md` section 7 and the 2:20 AM PT entry item 3. The SYSTEMS_SPEC mass-block row is generated by `bom/mass_budget.py` and was restored (184e977); its text is for the BOM / mass job (OPEN_FLAGS B14).
+3. SYSTEMS_SPEC section 6 points to the failover-timeouts entry; the cloud provider stays Craig's (65d2f19). B5 equipment names the fitted XM540-W270-T and STS3250 (65d2f19).
+4. **Arm-swing test (`sim/mujoco/basic_tier.py`):** the default frequency is now Froude-scaled, 0.9 Hz × sqrt(1740 / H) (S 1.77 Hz), because `sim/mujoco/basic_report.py` already scales the bar by sqrt(1740 / H); at the fixed 0.9 Hz S, HD-S and M failed by test definition, and at the scaled frequency all six sizes pass (`docs/GEARED_ANKLE_STUDY.md` 4c). `freq=0.9` reproduces the old test. The saved Basic verdicts still hold the fixed-frequency run until the sim job re-runs them (8e18b04).
+5. **Gate wording** (`sim/mujoco/tier_revalidation.py`, `docs/GEARED_ANKLE_STUDY.md` section 9) accepted as written: Basic passes only when quiet standing, slow walk, turn in place, forward reach and arm swing all pass and the swing-end speed bar is met; weight shift (no baseline) and stairs (no geometry) are not counted. It is stricter than the old Challenging gate, so it is the conservative choice.
+6. Closed needs-OKs: KNEE_ROM_155_STUDY section 5 (Craig kept 135°); SKIN_SURFACE_MODEL torso and pod cap (closed by SAFETY 6.6 / FR-1); POWER_DIST_FIT_OPTIONS options table (option A, Craig 11:56 PM PT) (8e18b04, 65d2f19).
+
+**Needs Craig (D in OPEN_FLAGS, conservative pick in brackets):** cloud provider [LOCAL only until named]; companion app [defer]; ankle dorsiflexion above 20° [hold 20°]; forearm and elbow fit [lengthen the forearm 13–33 %, keep 150°]; head face style and S / HD-S eyes [build the envelope, keep 0.35 w]. The ankle per size (stock or 2.5:1) was decided by Craig at 2:36 AM PT (whichever works best with the new walking controller) and is B1. The joint-stop questions 1–3 were decided at 12:15 AM PT and are being applied (B3).
+
+**Noted for the parent, not a repo file:** `/workspace/unit1_common_rules.md` still lists the stage-1 springs as 1.25 / 0.85 / 1.25 / 1.25 / 1.25 / 1.25 N·m; the repo's current values are S 0.95, HD-S 0.95, M / HD-M / L / HD 1.15 N·m (Craig 12:47 AM PT).
+
+**For the fabricator:** nothing new; OPEN_FLAGS table C collects the existing fabricator items.
+
+## 2026-12-10, 12:15 AM PT — Craig's joint-stop decisions (answers to the five design questions of the 2026-12-09 11:28 PM PT joint-stops entry)
+
+Applied in `sim/joint_stops.py`, `cad/pelvis_bay.scad`, `cad/joint_stops.scad`, `docs/joint_stops_<size>.json`, `docs/JOINT_STOPS.md` section 2a (per-size table) and new `firmware/include/joint_limits.h`. The same pass redid the hip-pitch, hip-roll and hip-yaw clearances against the applied AK45-10 knee block (`cad/ak45_knee_lib.scad`). These replace "needs Craig's OK" rows 1–5 of the 2026-12-09 entry.
+
+### Craig's decisions (2026-12-10)
+
+| # | Question | Craig's decision | As applied (S / HD-S / M / HD-M / L / HD) |
+| :--- | :--- | :--- | :--- |
+| 1 | Hanging arm overlaps the bay side by 2.2–3.3 mm | Move the shoulder pivot outward | Pivots 116.29 / 125.10 / 133.64 / 142.45 / 151.26 / 151.26 mm apart → **134.76 / 153.58 / 152.21 / 171.03 / 169.84 / 179.84 mm** (+9.23 / +14.24 / +9.28 / +14.29 / +9.29 / +14.29 mm per side); hanging-arm bare gap 7.0 mm (3 mm skin) or 11.0 mm (5 mm skin) |
+| 2 | Hip flexion 91–102.5° against 120° | Chamfer or relieve the pelvis bay's front-bottom edge | Relief that fits the contents: hip flexion soft **103 / 96 / 101 / 92.5 / 98 / 91°** (was 102.5 / 95.5 / 98.5 / 92 / 95 / 91). 120° needs a bigger relief through the contents (open item below) |
+| 3 | Head meets the bay at S, HD-S, M (0–21° of nodding) | Raise the neck | Neck rise **42.0 / 9.5 / 17.0 / 1.5 / 1.0 / 3.0 mm** with the 4S bay heights now in `cad/pelvis_bay.scad` (recomputed from that file; 6S preview S 0.0 / HD-S 9.5 / M 0.0 / HD-M 14.5 / L 3.5 / HD 6.5 mm); neck flexion and extension 45 / 45° at every size (HD-M, L, HD were 41.5 / 43 / 38.5°); standing height **491.0 / 492.5 / 533.0 / 551.5 / 585.0 / 587.0 mm** (H 449 / 483 / 516 / 550 / 584 / 584) |
+| 4 | Elbow: 150° with a long forearm tongue, or about 133–137° with a setback | Keep 150° with the long forearm tongue | Confirmed; soft 150°, setbacks in `docs/JOINT_STOPS.md` section 3.2 |
+| 5 | May the skin compress up to half its thickness at a soft limit? | Yes, up to half | Confirmed; the skin-on rule of the tables |
+
+The bay in questions 2 and 3 is the same part: the pelvis electronics bay (`cad/pelvis_bay.scad`), which stands on the hip plane and at S, HD-S and M rises above the shoulder line. The 12:15 AM question called both the "pelvis bay"; that label was right.
+
+### Jade's calls for Craig's review
+
+- Shoulder: 1.0 mm of air between the two skins with the arm hanging straight down (bare gap = 2 × skin + 1.0 mm). The torso shell keeps its 0.259 H width; only the shoulder pivots move.
+- Hip relief: the bay's +Y end is its front (the file gave none; +Y has the larger content gaps). The 5 mm under the contents (strap plate and floor bosses, not drawn) counts as content. The relief's inner face keeps the wall plus 0.5 mm to every content box. Per size, the face angle with the most flexion: S 1.00 × 0.58 mm (30°), HD-S 4.32 × 0.76 (10°), M 7.31 × 2.66 (20°), HD-M 7.20 × 1.27 (10°), L 10.46 × 7.32 (35°), HD none (no relief that fits gains anything). The two front floor bosses move back behind the relief: M 6.1 mm, L 9.0 mm; S and HD are unchanged, and HD-S and HD-M are not drawn in `cad/pelvis_bay.scad` yet.
+- Neck: the smallest rise in 0.5 mm steps that reaches the 45° flexion and extension targets. The head keeps its size, so the standing height grows by the rise.
+- AK45-10 knee block as a hip obstacle: the yoke bridge is taken as a full circle (conservative), the knee-assist anchor envelope is kept, and the hip-yaw axis is on the femur bar centre (ESTIMATE). Results:
+  - The block does not bind in hip pitch.
+  - Hip extension now meets nothing up to 80°, since the XH540 is gone.
+  - Hip adduction against the other straight leg is tighter, at 9 / 9.75 / 12.5 / 13 / 15.5 / 14.5° skin-on (was 16.5–23°). It is a firmware coupled limit (`COUPLED_HIP_ADD_OTHER_LEG_DEG`).
+  - The knees keep 7.8 / 13.8 / 20.5 / 26.4 / 33.3 / 32.8 mm with both hips at the worst yaw hard stop.
+- `firmware/include/joint_limits.h` is a new generated header that is not included anywhere yet. `config.h` belongs to the firmware job, which is editing it now.
+
+### Needs Craig's OK (design only; the conservative option is applied)
+
+1. **Hip flexion to 120°.** The reliefs that reach 120° would cut into the bay contents:
+   - S 24.6 × 35.1 mm: pack by 9.0 mm, TinyBMS 17.8, converter decks 19.0.
+   - HD-S 39.4 × 39.4: TinyBMS 23.5, decks 22.7.
+   - M 32.7 × 22.9: pack 7.8, TinyBMS 14.0, decks 11.9.
+   - HD-M 50.9 × 29.4: pack 21.2, TinyBMS 19.7.
+   - L 41.2 × 28.8: pack 17.6, TinyBMS 15.9.
+   - HD 56.5 × 32.6: pack 22.6, TinyBMS 21.1.
+
+   The choice is to move those contents back or up, or to accept 91–103°. Applied: the contents stay where they are.
+2. **S standing height 491.0 mm with the current 4S bay.** The S bay (the Rapid pack on end) stands 46.3 mm above the shoulder line, so S needs a 42.0 mm neck rise and ends up taller than HD-S's 483 mm nominal. The rise is computed from `cad/pelvis_bay.scad`. Once that file takes the 6S core sets (S and M packs in the rear pod, Craig 12:36 AM PT), the preview is S 0.0 / HD-S 9.5 / M 0.0 / HD-M 14.5 / L 3.5 / HD 6.5 mm. HD-M, L and HD then grow, because their 6S2P core set is 145 mm tall. Applied: the rule as decided.
+3. **Height labels.** H stays the scaling base everywhere, and the standing height is H + rise. The options are to rename the sizes by standing height or keep H as the label. Applied: H unchanged.
+
+### Follow-ups for other jobs (not edited here because they are in flight)
+
+- **`sim/mujoco/build_model.py`:**
+  - ROM per size from `docs/joint_stops_<size>.json`: done by sim step 5 (`5d5dcba`).
+  - `sh_w` set to the moved-out spacing.
+  - `neck_z` raised by the rise, with the head unchanged.
+  - The left `shoulder_yaw` range was mirrored ([−90, +70] instead of [−70, +90]). Sim step 5 (`5d5dcba`) fixed it.
+- **`firmware/include/config.h`:** `firmware/include/joint_limits.h` (driver layer, `b759d9a`) now carries the new number tables, updated in place by `sim/joint_stops.py --firmware`. Still open: include it where the servo loop runs, then enforce the soft limits, the approach cap and the hip-adduction coupled limit.
+- **`cad/pelvis_bay.scad`:** HD-S and HD-M rows (the `HIP_RELIEF` table already has them), and the 6S core-set heights and contents (rear-pod packs at S and M). After that, run `python sim/joint_stops.py --design` (relief), then `--write` for each size, then `--doc --scad --firmware`.
+
+### For the fabricator (not Craig's items)
+
+- Move the pack strap-plate holes to match the moved front floor bosses (M, L). The strap plate is not drawn.
+- The neck spacer and the longer shoulder mounts: mass and parts are TBD (the neck and the shoulder-to-torso interface are not drawn).
+
+**Update (about 1:30 AM PT, joint stops follow-up).**
+- **Stop-load inertias.** `docs/SIM_MASS.md` noted that the run-away inertia table was low by the AK45-10 knee block and the drawn ankles. `sim/joint_stops.py` builds the MuJoCo model with `sim/mujoco/build_model.py`'s default mass model, which places both from `sim/sim_mass.py`. Each JSON now records this in `inertia_source`. Re-running `--write --doc` moved the stored inertias by −1.9 % to +1.0 %, so the stored tables already carried that mass. Against the old XH540-era mass model (`--no-ak45-mass`), the hip-pitch subtree inertia is 13–22 % higher. The mid mass case is kept, as before.
+- **Ankle stops.** They belong to the ankle CAD job and are only referenced: `docs/ANKLE_JOINT.md` section 3 gives bumper contact at 20° up / 50° down and 35° inversion / 15° eversion, and firmware soft limits of 18 / 48° and 33 / 13°.
+- **Knee springs** (Craig 12:47 AM PT: S and HD-S 0.95, others 1.15 N·m). These are assist torques and do not change the stop geometry or clearances here. The knee stops stay with the AK45-10 knee job.
+
+## 2026-12-10, 1:55 AM PT — Craig's decision: knee flexion limit stays at 135°, no partial extension toward 142–147°
+
+Craig decided at 1:55 AM PT, based on `docs/KNEE_ROM_155_STUDY.md` (verdict: no to 155°; the calf and foot meet the back of the thigh at 142.25–147.75° with skin), to **keep the knee flexion limit at 135°**. There is no partial extension toward 142–147°. This answers the study's needs-Craig item "say whether a partial extension toward 142° is worth a stop-face change": it is not.
+
+- **Unchanged:** the knee firmware soft limit stays **135°** and the knee hard stop stays **140°** (the AK45-10 knee block as drawn, `cad/ak45_knee.scad`). No stop-face change.
+- **Joint stops:** the joint-stops study does not set knee stops (they belong to the AK45-10 knee job) and does not use them as a limit, so no joint-stops number changes. The AK45-10 knee block stays an obstacle in the hip-pitch, hip-roll (other leg) and hip-yaw checks as before.
+
+## 2026-12-10 3:55 AM PT: S legs at the thigh spring, toe mass, print manifest, knee mounts, yoke past the ankle plane (Jade; steering from the toe-spring job)
+
+**Jade's calls for Craig's review:**
+1. **S thigh spring: the skins collided; fixed with a 2.75 mm eyelet post at S.** At the S hip width the two legs were 4.0 mm apart at the medial thigh spring (bare). With 3 mm Standard skin on each facing surface the skin-on gap was 4.0 − 6.0 = **−2.0 mm** at rest (1.0 mm even with the skins compressed to half): real interference. The repo's bare clearance rule is 0.5 mm, so 6.5 mm of bare gap is needed. The S eyelet post goes from 4.0 to **2.75 mm** off cheek A's face (`POST_SIZE` in `sim/toe_thigh_mount.py`, `variant` in `cad/toe_tendon_spring.scad`): each spring axis moves 1.25 mm toward the leg centre, gap **6.5 mm, skin-on 0.5 mm**. Every other size already clears (HD-S 2.3 mm skin-on, M 13.9, HD-M 15.7, L 27.3, HD 22.3). Costs at S: line to cheek A 3.6 → 2.35 mm, spring pocket to femur face 3.5 → 2.25 mm, adjuster to yoke 1.15 → 0.82 mm, line drift +1.15 → −0.10 mm, anchor arm 10.2 → 8.95 mm; the spring, rate and sim inputs are unchanged. The toe test thresholds for S are 2.0 mm pocket-to-bar and 0.5 mm adjuster-to-yoke (S only; the others keep 2.5 / 1.0). Alternatives not chosen: a lateral spring (77-96 mm sideways line), a wider S hip (pelvis job), a Light 2 mm skin patch (a skin-class exception). **Unverified:** the 0.82 mm adjuster clearance is an envelope (Ø4 × 30 mm, part TBD); the skin bulge over the pocket (the skin job should follow it).
+2. **Toe-tendon mass** in `bom/mass_gaps.py` is now the thigh mount's (42.5 / 45.8 / 48.6 / 49.3 / 52.0 / 50.4 g per robot at S / HD-S / M / HD-M / L / HD; was 49.0 everywhere, the superseded shank layout). `docs/MASS_GAPS.md` regenerated: complete S high end 15.07 kg (was 15.08), HD-S 15.98, M 16.26, HD-M 17.89, L 17.40, HD 18.68. `docs/BOM.md` `FRX_TOE` (15.8 g, upper bound) is not changed.
+3. **Print manifest** re-pointed: the superseded tensioner and slider are gone, the eyelet post and the thigh anchor are in (per size: post 2.75 mm at S, anchor arm 8.95 / 8.48 / 9.78 / 7.85 / 9.36 / 7.54 mm), `docs/print_manifest.json` and `docs/PRINT_MANIFEST.md` regenerated (`--stale`: none). New test `test_bom_resin_covers_the_drawn_parts`: the BOM resin (1.634 / 2.036 / 2.546 / 3.277 / 2.298 / 2.920 L at S / M / L / HD / HD-S / HD-M) is at or above the drawn parts (1.572 / 1.822 / 2.118 / 2.583 / 2.035 / 2.386 L); the BOM job had already reconciled it, so the BOM resin item needs no BOM change.
+4. **Knee CAD for the spring** (`cad/ak45_knee_lib.scad`, all six sizes render clean; `test/test_knee_cheek_cap.py`): a Ø12 × 1.0 mm flush pocket on cheek A's medial face on the axis for a stud cap (`part="cap"`, Ø3 M3 stud 2.5 mm proud: the eyelet post's tap hole is 2.0 mm deep), and two Ø2.5 pilot holes for the thigh anchor's 2 × M3 in the femur bar's medial wall, 20 mm from the hip end, z = ±4.5 mm. Flush on purpose: a raised boss would add to the post length and bring back the S skin collision. Cap, stud and the anchor screw fit are for the fabricator (unpriced). The cap closes the Ø8 rotor-centre hole on the medial side.
+5. **Hip-end clearance (5 mm assumed): unverified; the hip block is not drawn and not mine.** Noted in `docs/AK45_KNEE_BLOCK.md` section 10 with the check to run when the hip block exists.
+
+**Needs Craig's OK:**
+- **The yoke runs past the ankle interface plane: real, and not fixable in the yoke at S and HD-S.** Past the plane: S 14.93, HD-S 15.85, M 1.83, HD-M 3.84 mm (L and HD clear). The shortest yoke that keeps its stop bridge (`rout`) is still 4.93 mm (S) and 5.10 mm (HD-S) past it: the knee block ring (radius 37.15 / 39.68 mm) is larger than the 32.22 / 34.58 mm of shank the ankle drawing leaves. Nothing changed: trimming M and HD-M by 1.8 / 3.8 mm would move `yoke_dist` in the toe CAD numbers and `yjoin` in `sim/joint_stops.py` (generated firmware tables) for a small gain while S and HD-S stay open. A decision for the ankle and knee jobs: a lower interface plane or a fork plate that straddles the yoke (approved link lengths are not touched).
+- The S skin-on gap is exactly the 0.5 mm rule at rest; if Craig wants more, the next lever is the S hip width or a lateral spring.
+
+**Proposal, not applied (parent's 2:56 AM PT question: can the S pack lie flat to recover the 42 mm neck rise?):** the pack is already flat and already out of the bay. Craig's 12:36 AM PT decision put the S and M 6S1P pack (6 × P50B, 67.65 × 46.1 × 73.15 mm, 450 g) in the rear pod, and `bom/pelvis_packaging.py` `core6()` already sizes the S bay without it. The 42.0 mm rise comes from `cad/pelvis_bay.scad`, which still has the 4S Rapid pack on end (136 mm) and the 150 mm bay. With the 6S core set the S bay is **106.0 mm** against the 129.3 mm torso, and the rule in `sim/joint_stops.py` `neck_rise()` gives **S 0.0 mm (standing height 449.0 mm, not 491.0), M 0.0, HD-S 9.5, HD-M 14.5, L 3.5, HD 6.5 mm** (the section 2a preview of `docs/JOINT_STOPS.md`). No mass or CoM change: the pack is already in the pod in the mass budget and in the pod CoM (`docs/POWER_6S.md` section 10, `docs/CONTACTOR_FIT.md`). Putting the pack back into the bay, even lying flat (46.1 mm high, so the height is not the limit), would need a **142.4 mm** S bay (the 75 % packing of the core set plus the pack is volume-bound) and a 13 mm neck rise: worse, and it would take the pack out of the pod the S pod depth now includes. **The fix is a data update for the joint-stops job:** put the `core6()` bay heights (S 106.0, M 106.0, HD-S 123.1, HD-M / L / HD 145.0 mm) into `cad/pelvis_bay.scad` `VARIANTS`, drop its Rapid-on-end asserts, then regenerate `docs/joint_stops_*.json`, the firmware `joint_limits.h` tables and the neck rise rows. Not applied here (the joint-stops job owns those files and their generated outputs). Hip flexion stays 91-103°; 120° still needs cuts into the pack, TinyBMS and converter decks (7.8-23.5 mm), which Craig deferred.
+
+## 2026-12-10, about 3:10 AM PT — Craig's five bracket picks (2:53 AM PT) and two joint-stop picks (2:55 AM PT) applied (Jade)
+
+Craig, 2:53 AM PT ("do all the bracket fixes", the recommended picks of `docs/OPEN_FLAGS.md` D1–D5):
+
+1. **Travel mode runs local-only until Craig names a cloud provider (D1).** Nothing is built around a provider; the TRAVEL profile has no cloud endpoint until one is named, so it behaves as LOCAL. `docs/SYSTEMS_SPEC.md` section 6 and its open list, and `docs/SAFETY.md` H14, say so. The failover timeouts of the 2:20 AM PT entry (item 4) stay as the design for when a provider exists.
+2. **The companion app is deferred (D2).** Marked deferred in `docs/SYSTEMS_SPEC.md` (profile toggle bullet and open list) and `docs/SAFETY.md` H14. The bench keeps using Dynamixel Wizard, CubeMars Tool and a serial console; LOCAL is the only profile until an app exists.
+3. **Ankle dorsiflexion stays at the 20° stop (D3)** until the walking controller shows that the squat is the failing step. Logged only: no ankle file, stop or limit changed (the walking-controller job owns the sim and gait files; the CAD relief still allows S 33.0, HD-S 32.0, M 31.0, HD-M 30.5, L 29.5, HD 29.5° if it is ever raised).
+4. **Forearm lengthened at every size, 150° elbow kept (D4).** New forearm link (elbow pivot to wrist axis) and growth, mm: S 146.25 (+36.25, +33.0 %), HD-S 154.75 (+36.50, +30.9 %), M 153.75 (+27.25, +21.5 %), HD-M 162.25 (+27.50, +20.4 %), L 161.25 (+18.25, +12.8 %), HD 166.00 (+23.00, +16.1 %). Each is the elbow setback of `docs/JOINT_STOPS.md` section 3.2 plus the 89.5 mm three-STS3032 stack, so the three servos fit with 0.0 mm to spare beyond the 1 mm ribs. The upper arm (110 s), the joint-stop JSON layouts, every joint-stop number and the elbow soft limit are untouched. New `cad/forearm.scad` draws the straight section at all six sizes (hollow bar, three pockets, ribs; render clean with `openscad --hardwarnings`); `bom/arm_wrist.py` carries the lengths, mass and torque numbers; `docs/ARM_WRIST.md` regenerated and rewritten; `sim/mujoco/build_model.py` takes the longer forearm (`FOREARM_LONG`); `test/test_head_arm.py` has the new tests. Effects, all ESTIMATES (`docs/ARM_WRIST.md` sections 2 and 5):
+   - **Mass added, both arms:** S 77.7 g, HD-S 137.2, M 73.1, HD-M 123.3, L 58.6, HD 111.5 (printed bar at the budget's own rate, skin over the added length, sheaths at 5.2 g/m x 60). The 27.2 kg cap is not in question: the high-end headroom of `bom/mass_budget.py` `final()` before this change is 13.48 / 11.95 / 12.24 / 10.08 / 10.58 / 9.29 kg at S / HD-S / M / HD-M / L / HD and the forearms use at most 0.14 kg of it.
+   - **Reach and arm swing in the sim:** the standing arm swing is unchanged (peak-to-peak −0.2 to −0.6°, peak velocity +1 to +3 deg/s, no falls), the shoulder-pitch peak load rises 8–29 % (still below 0.85 of stall). Forward reach is unchanged within 1.5 mm at HD-S, M, HD-M and L; S (41.6 → 30.0 mm) and HD (45.0 → 30.5 mm) each lose one 5° lean step. All reach values were already far under the Basic bars before the change (the controller is the blocker). Saved verdict files were not regenerated (the sim job owns them).
+   - **Torque at S (base-size model of `docs/SCALE.md`):** shoulder pitch 5.18 → 6.10 kg·cm (margin 2.36× → 2.00×), elbow 1.68 → 2.26 kg·cm (2.38× → 1.77×).
+5. **Head: the drawn envelope stays; the look stays open (D5).** `cad/head_shell.scad` already draws the envelope at all six sizes, so nothing changes in CAD; whether the face is a skull-style bare face or fully skinned is a later choice. The eye size stays 0.35 × head width. The S and HD-S eyes have only **2.4 mm and 1.8 mm** of wall (eye to inner wall); they must not be enlarged without widening the head (which would re-run the neck stops). `docs/HEAD_DESIGN.md` section 3 updated.
+
+Craig, 2:55 AM PT (answers to the open items 1 and 2 of the 12:15 AM PT joint-stops entry; logged only, no geometry changed):
+
+6. **Hip flexion soft limits stay at the current 91–103° per size** (S 103, HD-S 96, M 101, HD-M 92.5, L 98, HD 91). No cut into the bay for 120° now; revisit after the walking-controller tests (`docs/JOINT_STOPS.md`, d042c06).
+7. **The S standing height of 491 mm is accepted for now** (the 42 mm neck rise from the Rapid pack standing on end); revisit if the backlog job finds a way to lay the pack flat. For the backlog job's own finding, recorded in the entry above this one: with the 6S core set in `cad/pelvis_bay.scad` the S rise would be 0.0 mm (449.0 mm), because the S pack already lies flat in the rear pod; that file is not changed here, so the 491 mm stands until it is.
+
+**Jade's calls for Craig's review:**
+- The new forearm links are the exact minimum that holds the stack; the wrist hinge hardware, the deviation clevis and the conduit are not drawn, so any room they need is added to the link when they are drawn (the S forearm would then be about that much longer than 146.25 mm).
+- The forearm mass uses the budget's own printed rate (0.368 cm³ per mm at S), above the drawn bar's 0.22 cm³ per mm: conservative.
+- **The longer forearms are not yet inside `bom/mass_budget.py` `final()`** or the blocks generated from it (`docs/SYSTEMS_SPEC.md` section 12, `docs/SIM_MASS.md`, `docs/MASS_GAPS.md`, the masses quoted in `docs/SPEC_SHEET.md` and `docs/SIZE_LADDER_PROPOSAL.md`, `sim/mujoco/mass_com.json`). Folding them in is a one-line change (`stage(..., forearm=True)`, prototyped and then backed out) that moves every one of those by +0.06 to +0.14 kg and fails seven tests that the mass and sim jobs own (`test_mass`, `test_mass_gaps`, `test_sim_mass`), so it is left for them; the generator and the per-size numbers are in `bom/arm_wrist.py` `mass_extra_g()` and the table in `docs/ARM_WRIST.md`.
+
+**Needs Craig's OK:** nothing new. (The five D items and the two joint-stop items are decided; the elbow tongue, wrist hinge and conduit are not drawn yet and will bring their own design choices when they are.)
+
+**For the fabricator (never Craig):** the forearm print orientation, supports and the servo insertion path (side cover or end plate) are the fabricator's; the Feetech STS3032 horn and case drawings are needed for the screw bosses; the forearm is not in `docs/PRINT_MANIFEST.md` yet (`tools/print_manifest.py --write`, about 5 min).
+
+## 2026-12-10, 3:45 AM PT — Craig's five picks (3:27 AM PT) applied: S height data fix, S balance, three accepts (Jade)
+
+Craig approved all five recommended picks of the toe-spring job's steering at 3:27 AM PT. Items 1 and 2 are applied; items 3 to 5 are logged only. Estimates are labelled; no approved spec changed (sizes, 27.2 kg cap, AK45-10, 6S packs, the pod, the joint-stop decisions, the stock STS3250 ankle).
+
+**Craig's decision (3:27 AM PT):** (1) put the 6S core-set bay heights into `cad/pelvis_bay.scad` and drop the Rapid-on-end asserts; (2) move the S rear pod 7.5 mm forward so the CoM sits at 0 over the ankle axis; (3) accept the S torso depth of 116 mm for now; (4) leave the yoke past the ankle plane until the walking results are in; (5) accept the 0.5 mm S skin gap at the spring.
+
+**1. S height data fix: applied.**
+- `cad/pelvis_bay.scad` `VARIANTS` now carry `core6()` heights: S 106.0, M 106.0, L 145.0, HD 145.0 mm (were 150 / 142 / 117 / 117: the S and M bays held the 136 mm Rapid pack on end and L and HD the 4S Nexus flat). The Rapid-on-end asserts that fixed the S and M pack in the bay are guarded (`pack_in_bay`), and the pack box is not drawn at S and M (the pack is in the rear pod, Craig 12:36 AM PT). Renders clean at S, M, L, HD (bay and assembly). `sim/joint_stops.py` `EXTRA_SIZES` HD-M bay is 145.0 mm (was 131.5).
+- Regenerated: `docs/joint_stops_<size>.json` (six), the generated block of `docs/JOINT_STOPS.md` (hand text updated), `cad/joint_stops_data.scad`; `firmware/include/joint_limits.h` was regenerated and **is already current: no number changes** (soft limits did not move). `test/test_joint_stops.py` and the neighbours updated.
+- **Result:** neck rises S 0.0 / HD-S 9.5 / M 0.0 / HD-M 14.5 / L 3.5 / HD 6.5 mm (S was 42.0, M 17.0, HD-M 1.5, L 1.0, HD 3.0); **S standing height 449.0 mm** (was 491.0); standing heights 449.0 / 492.5 / 516.0 / 564.5 / 587.5 / 590.5 mm.
+- **Limits rechecked:** hip flexion soft limits are unchanged at S 103, HD-S 96, M 101, HD-M 92.5, L 98, HD 91 deg (the hip relief is sized from the bay's front-bottom contents, which did not move; the pack was never the binding content at S and M). The neck flexion and extension soft limits stay 45 / 45 at every size. What moves: the neck-to-bay contact angles (skin-on S 53.0, HD-S 45.5, M 51.0, HD-M 45.0, L 46.0, HD 46.0 deg) and the impact tables in the generated block. The 120 deg hip option (still deferred) loses the pack as a conflict at S (was 9.0 mm) and M (was 7.8 mm): TinyBMS and converter decks remain.
+
+**2. S balance: applied as a layout inside the pod, not as a rigid move. Resolved: Craig approved that reading at 4:01 AM PT (see the 4:01 AM PT entry below).**
+- Moving the pod's mass 7.5 mm forward gives the S CoM **+0.007 mm** from the ankle axis (high mass 15.07 kg, ESTIMATE; was −1.177 mm with the contents centred).
+- A rigid 7.5 mm move of the whole pod envelope does not fit (`docs/CONTACTOR_FIT.md` section C2): the pod's front face is the pelvis-bay back wall and the converter decks sit 2 mm behind it (the front would go 3.5 mm into the decks past the 2.0 mm wall); the pod face is 116.3 mm wide against the 112.3 mm torso interior (5.0 mm too wide to enter with the 0.5 mm clearance); and the hip-extension stop clearance to the pod would fall from 16.9 to about 9.4 mm skin-on (bound, not re-derived). The conservative reading (Jade's call): the pod envelope, `POD_X` (S 138.0 mm), the dock contacts, the torso shell and the skin do not move, and the pod's contents are laid out so their centroid is 7.5 mm forward of the envelope centre (50.5 mm from the pod's front face instead of 58.0 mm of its 115.98 mm depth). No pod CAD exists: this is a requirement on it. If Craig wants the envelope itself moved, the torso shell, the converter decks and the hip-extension clearance need a redesign first.
+- One constant, `bom/power_dist_study.py` `POD_FWD_MM` = {S: 7.5}, read by `sim/sim_mass.py` `pod_geometry()` and `bom/mass_gaps.py` `pod_envelope()`. `sim/mujoco/mass_com.json` was regenerated by `sim/mujoco/mass_com.py` (S CoM from the ankle axis 6.33 → 7.36 mm in the sim record; the other five sizes unchanged) and `docs/MASS_GAPS.md` and `docs/CONTACTOR_FIT.md` by their generators, after pulling main; none was hand-merged. `docs/TORSO_SHELL.md` and `docs/CHARGING_DOCK.md` carry the note.
+- **Not edited (other jobs; the layout requirement is theirs to carry):** `docs/ELECTRONICS.md`, the power-distribution doc and the fuse PCB doc should say that the S pod places the pack (450 g), the bank and the contactor (380 g) in the front half, so the contents centroid is 50.5 mm or less from the front face. No other change is needed there.
+
+**3. S torso depth 116 mm: accepted for now** (Craig, 3:27 AM PT). Logged only. **4. Yoke past the ankle plane: left until the walking results are in** (S 14.93, HD-S 15.85, M 1.83, HD-M 3.84 mm past; no yoke, knee or toe file touched). **5. S skin gap at the thigh spring, 0.5 mm: accepted** (Craig, 3:27 AM PT). Logged only.
+
+**Still stale for other jobs (not edited here):** `bom/mass_gaps.py` `TORSO_D` (S 100.1) and `TORSO_S_G`, and `bom/build_bom.py` `FRX_TORSO` / skin kit `SK[0]`, against the accepted 116 mm S torso (+97 g); the M skin kit passes the 910 g cliff (918 g, +$37.50); `cad/pelvis_bay.scad` draws the 4S Nexus flat at L and HD, not the 6S2P pack. **For the fabricator:** nothing new.
+
+## 2026-12-10, 4:01 AM PT — Craig's call (voice): the S pod keeps the in-pod contents layout (Jade)
+
+Craig approved this by voice at 4:01 AM PT, closing the "Needs Craig's OK on that reading" line of item 2 in the 3:45 AM PT entry above.
+
+- **Decided:** the S pod's contents centroid sits **7.5 mm forward inside the unchanged envelope**. `POD_X` stays at **138.0**. The S CoM is **+0.007 mm** from the ankle axis (ESTIMATE; high mass 15.07 kg).
+- **Why:** a rigid 7.5 mm move of the whole pod does not fit the converter decks, the width or the hip clearance (`docs/CONTACTOR_FIT.md` section C2).
+- **Rejected by Craig:** centred contents with the CoM at **-1.2 mm** (-1.177 mm).
+- **Records updated:** `docs/OPEN_FLAGS.md` E12 points to this entry; the "Needs Craig's OK" wording of item 2 above is resolved here (old text not rewritten; this entry supersedes it).
+- **For the fabricator (never Craig):** nothing new; the layout requirement (pack 450 g, bank and contactors placed forward in the S pod) is for the fabricator's pod assembly.
+
+
+## 2026-12-10, 4:05 AM PT — Craig's call (voice): later-phase articulation, parked, no design work yet (Jade)
+
+Craig approved this at 4:05 AM PT (first sent at 4:04 AM PT as "Jade's call for Craig's review"; it is now **Craig's call**). He also approved the preferred option of every other item. **All of it stays parked: no CAD, sim or spec change is made by this entry.** Order of work when the phase opens is the ranking at the end.
+
+1. **Hip flexion to 120°.** At S, HD-S and M, make the `HIP_RELIEF_120` cuts and move the TinyBMS and converter decks back by **19.0, 23.5 and 14.0 mm** (S, HD-S, M). At HD-M, L and HD the pack also conflicts, so relocate the TinyBMS and the decks into the pod or the torso instead. **Check in the sim first that hip flexion is what limits squat depth and bend-to-floor.** (Supersedes nothing: the 2:55 AM PT soft limits S 103, HD-S 96, M 101, HD-M 92.5, L 98, HD 91 deg stand until then.)
+2. **Spine rotation.** Waist yaw at the torso floor, **±45°**, an **XM430 with a hollow bearing ring**, plus hip yaw ±45° to reach about **±90°** total. **Not** a yaw ring above the shoulders.
+3. **Spine bending.** Forward and back only, on an **AK45-10 with a spring assist**. **No side bend.**
+4. **One pod split for rotation and bending.** The lower half stays fixed in the pelvis and keeps the battery and the heavy parts, so the CoM stays low. The upper half rides the chest with the lighter electronics.
+5. **Head turn ±80°.** A firmware limit change plus a longer cable loop.
+6. **Neck side bend ±30°.** An **STS3215** roll stage, or an **STS3032 if the head-load check passes**.
+7. **Swiveling ankle.** Re-clock the **STS3250** roll axis to about **40° oblique**.
+8. **Knee twist.** A passive **±15°** elastomer or torsion stage.
+9. **Hands.** One **STS3032 per finger** for splay, on tendons.
+10. **Shoulder girdle.** Per side, an **MX-64 for elevation** and an **XM430 for protraction**.
+11. **Masculine and feminine variants come last.**
+
+**Ranking (first to last):** hip 120°, head ±80°, neck bend, ankle, knee twist, hands, spine bend, spine rotation, shoulder girdle; then the masculine and feminine variants.
+
+All servo and actuator names are as Craig approved them; mass, torque and fit numbers for these are not worked and any figure that appears later is an ESTIMATE until a job runs them.
+
+**For the fabricator (never Craig):** the hollow bearing ring and its bearing, the elastomer or torsion element for the knee twist, the spring for the spine assist, the tendon routing and sheaths for the finger splay, and the cable loop length for the head turn. Selecting, sourcing and ordering them is the fabricator's.
+
+
+## 2026-12-10, 4:05 AM PT — Craig approved all earlier "Jade's call for Craig's review" entries (Jade)
+
+Craig approved the low-stakes defaults he had been shown as "Jade's call for Craig's review" (his 3:45 AM PT approval of the smaller decision calls on the Unit-1 checklist). This entry records that approval for **81 paragraphs in 60 entries** of this file, listed by date and title below. **Old entries are not rewritten**; where one still reads "Jade's call for Craig's review", this entry is the approval. Any item Craig explicitly changed in a later entry (for example the 2:53, 2:55, 3:27 and 4:01 AM PT picks) keeps that later wording. Entries added after this one start a new batch.
+
+| # | Entry (date, title) | Paragraphs |
+| :--- | :--- | :--- |
+| 1 | Switch to the optimized variant, best parts, two arm branches (2026-12-09, 9:37–9:45 PM PT) | 3 |
+| 2 | Hand pass: basic grips and human-like finger movement (2026-12-09, no hardware change) | 1 |
+| 3 | Follow-up: firmware build fix and CI build check (Jade's call for Craig's review, 2026-12-09) | 1 |
+| 4 | Craig-decided (2026-12-09, 10:19 PM PT): the four hand questions | 1 |
+| 5 | Sim gap fixes, step 1: realistic sim (2026-12-09, ~10:40–11:05 PM PT; no BOM or firmware change) | 1 |
+| 6 | Size ladder proposal: HD-S and HD-M (Craig's request 2026-12-09, 10:36 PM PT; proposal only, no hardware file changed) | 1 |
+| 7 | 2026-12-09, 11:09 PM PT — Craig's decisions on the size-ladder questions (HD-S pack, HD-M layout, stronger ankle) | 1 |
+| 8 | Gait gap: Craig's decisions of 2026-12-09, 10:57 to 10:59 PM PT (fit check, power loss, steps 3 to 5) | 2 |
+| 9 | Sim gap fixes, step 2: standing balance controller (2026-12-09, ~11:05–11:25 PM PT; no BOM or firmware change) | 1 |
+| 10 | Gait gap: Craig's decisions of 2026-12-09, 11:23 PM PT, and the parent answers (logged as Jade's call for Craig's review) | 5 |
+| 11 | Gait gap: reserve bank placement and mass/volume check (2026-12-09, ~11:40 PM PT) | 1 |
+| 12 | 2026-12-09, 11:21 PM PT — Craig's picks: the HD-S pack and the ankle stage | 1 |
+| 13 | 2026-12-09, 11:43 PM PT — Craig's decision: the HD-S pack on 6S is a 6S1P of 6 × Molicel P50B | 1 |
+| 14 | Sim gap fixes, step 3: ankle sizing at every size (2026-12-09, ~11:30 PM–midnight PT; no BOM or firmware change) | 1 |
+| 15 | 2026-12-09, 11:45 PM PT — Craig approved fixing the remaining open flags: log of the four items | 1 |
+| 16 | 2026-12-09, 11:37 PM PT — Craig approved the AK45-10 V3.0 knees at all six sizes (pending the fit, mass and thermal checks) | 1 |
+| 17 | 2026-12-09, 11:28 PM PT — Joint stops for the stand-in ranges (Craig-approved; all sizes at 11:46 PM PT) | 1 |
+| 18 | Sim gap fixes, step 4: firmware ankle formula and the straighter stance (2026-12-10, ~12:10 AM PT) | 1 |
+| 19 | 2026-12-10, 12:13 AM PT — Craig's decision: the knee lowering ends at 135° with the protections on (AK45-10 firmware) | 1 |
+| 20 | 2026-12-09 — 6S power system for the AK45-10 knees (Jade's proposal; `docs/POWER_6S.md`, `bom/power_6s.py`) | 1 |
+| 21 | 2026-12-10, 12:30 AM PT — The ankle joint drawn for the first time (Craig-approved 11:45 PM PT) | 1 |
+| 22 | AK45-10 knee block applied, items 2 and 3 (2026-12-10, ~12:40 AM PT) | 1 |
+| 23 | 2026-12-10, 12:23 AM PT — Craig's answers on the knee lowering and one-knee CAN loss (AK45-10 firmware) | 1 |
+| 24 | 2026-12-10, 12:45 AM PT — sim mass fix: the sim carries the design mass (Jade's calls for Craig's review) | 1 |
+| 25 | 2026-12-10, 12:35 AM PT — Craig delegated to Jade, 12:35 AM PT: frozen item 2 wording and the review of Jade's calls | 2 |
+| 26 | 2026-12-10, 12:50 AM PT — Wiring and harness documentation (`docs/ELECTRONICS.md`, `hardware/schematics/`) | 1 |
+| 27 | 2026-12-10, 12:42 AM PT — Craig's decision: knee over-temperature trigger lowered to 83 °C, and the lifted window in every lowering | 2 |
+| 28 | 2026-12-10, about 12:50 AM PT — Toe tendons redesigned to unload the ankle (Craig approved the redesign at 12:08 AM PT; Jade's calls for Craig's review) | 2 |
+| 29 | 2026-12-10, 12:48 AM PT — Craig's answers on the ankle layout (`docs/ANKLE_JOINT.md` section 8) | 1 |
+| 30 | 2026-12-10, 12:55 AM PT — Safety: hazard analysis and the full-robot E-stop requirement (`docs/SAFETY.md`, B39; Jade's calls for Craig's review) | 2 |
+| 31 | 2026-12-10, 12:58 AM PT — Arm-payload interlock during lifted-window lowerings (Jade's call for Craig's review, at Craig's request) | 1 |
+| 32 | 2026-12-10, about 1:05 AM PT — Fuse and distribution PCB (32 positions) and reserve-bank electronics (`docs/FUSE_PCB.md`, `docs/RESERVE_BANK_ELECTRONICS.md`) | 2 |
+| 33 | 2026-12-10, about 1:05 AM PT — Toe tendon spring home after Craig's 12:48 AM PT ankle layout decision (follow-up to the about 12:50 AM PT toe tendon entry) | 1 |
+| 34 | 2026-12-10, 12:59 AM PT — Published mass columns carry the AK45-10 knee block and the drawn ankles (Jade's call for Craig's review) | 2 |
+| 35 | 2026-12-10 1:07 AM PT: leg-cut pin and BMS-trip sense (Jade's call for Craig's review; from the electronics job, `docs/ELECTRONICS.md` section 6) | 1 |
+| 36 | 2026-12-10, about 1:15 AM PT — Bank feed fuse resized to 30 A on 6 AWG (Jade's call for Craig's review; fuse PCB and reserve-bank job) | 3 |
+| 37 | 2026-12-10, 1:20 AM PT — Intermediate and Challenging tier scripts and the missing human reference numbers (checklist items 123 and 124; Jade's calls for Craig's review) | 1 |
+| 38 | 2026-12-10 1:40 AM PT: bring-up driver layer (Jade; parent job "firmware parts that do not depend on the knee safety logic") | 1 |
+| 39 | 2026-12-10, about 1:25 AM PT — Ankle layout answers done: offset axes numbers, wider foot, linkage study (Craig's items 1 to 3 of 12:48 AM PT; Jade) | 1 |
+| 40 | 2026-12-10, about 1:30 AM PT — Safety follow-up: the needs-Craig list resolved by the parent relay (1:21 AM PT) and stale text fixed (Jade's call for Craig's review, conservative option) | 1 |
+| 41 | 2026-12-10 1:28 AM PT: knee lowering re-check at the in-between springs, pinout corrections, torso / session stub | 2 |
+| 42 | 2026-12-10 1:45 AM PT: component data, knee flexion-stop pad and CF spar inserts (Jade; JAD-64 and JAD-65, checklist items 59, 60, 133, 45, 46) | 2 |
+| 43 | 2026-12-10 1:36 AM PT: safety firmware requirements FR-1 to FR-4 as stubs (Jade's call for Craig's review) | 1 |
+| 44 | 2026-12-10, about 1:35 AM PT: 155° knee study, and turn in place against the continuous rating with Craig's springs | 2 |
+| 45 | 2026-12-10 1:47 AM PT: mouth skin = Ecoflex 00-30 lip patch (Craig's decision, 1:43 AM PT); C018 current cells in SCALE.md (Jade) | 1 |
+| 46 | 2026-12-10 1:46 AM PT: one-knee CAN loss lowers both knees, in sync (Craig's decision) | 1 |
+| 47 | 2026-12-10, about 2 AM PT — Ankle: dorsiflexion headroom beyond 20° and the 2.5:1 stage keep-out (Craig's 1:39 and 1:46 AM PT items; Jade) | 1 |
+| 48 | 2026-12-10 1:42 AM PT: regen braking, charging dock on 6S, and the 536 cm³ bank cap (Jade; Craig's 1:21 AM PT job; JAD regen/dock) | 2 |
+| 49 | 2026-12-10 1:50 AM PT: torso shell (checklist item 37) and the S torso depth for the flush rear pod (Jade; Craig's decision at 1:40 AM PT) | 2 |
+| 50 | 2026-12-10, about 2 AM PT — BOM and mass update for the AK45-10 knee design, mass reconciliation, mass gaps (backlog 155), CoM per size (Jade) | 1 |
+| 51 | 2026-12-10, about 2:20 AM PT: four open items closed as Jade's calls for Craig's review (JAD-67; the B5 hold time, hand scoring, the reserve-bank chemistry, the failover timeouts) | 2 |
+| 52 | 2026-12-10 2:30 AM PT: head design (item 38) and arm / wrist fit (item 40) (Jade) | 1 |
+| 53 | 2026-12-10, about 2:30 AM PT — Geared ankle stage and dorsiflexion study; Craig's goal: the full Basic tier passes at every size (Jade) | 1 |
+| 54 | 2026-12-10, about 2:35 AM PT — Ankle addendum to the 2 AM entry: arm relief builds in more dorsiflexion; stage space reserved at all six sizes (Craig's 2:04 AM PT goal; Jade) | 1 |
+| 55 | 2026-12-10, about 2:40 AM PT — Toe tendon spring on the thigh, S included; heel base ruled out (Jade; Craig's decisions 1:46 AM and 2:01 AM PT) | 1 |
+| 56 | 2026-12-10 2:50 AM PT: second series contactor against the pod, the S pod position, SPEC_SHEET rows (Jade) | 1 |
+| 57 | 2026-12-10, about 2:50 AM PT — Open-flag sweep: stale text fixed, `docs/OPEN_FLAGS.md` written (Jade) | 1 |
+| 58 | 2026-12-10, 12:15 AM PT — Craig's joint-stop decisions (answers to the five design questions of the 2026-12-09 11:28 PM PT joint-stops entry) | 1 |
+| 59 | 2026-12-10 3:55 AM PT: S legs at the thigh spring, toe mass, print manifest, knee mounts, yoke past the ankle plane (Jade; steering from the toe-spring job) | 1 |
+| 60 | 2026-12-10, about 3:10 AM PT — Craig's five bracket picks (2:53 AM PT) and two joint-stop picks (2:55 AM PT) applied (Jade) | 1 |
+
+## 2026-12-10, 4:15 AM PT — The six leftover backlog items closed: 39, 131, 132, 134, 141, 145 (Craig's call, approved 3:45 AM PT; Jade)
+
+Craig approved closing the six leftovers at 3:45 AM PT with the conservative option wherever a design choice was needed. Each line is **Craig's call (approved 3:45 AM PT)**. Estimates are labelled in the pages named.
+
+| Item | Done | Files |
+| :--- | :--- | :--- |
+| 39 Pelvis housing | `cad/pelvis_bay.scad` drew the 4S3P Nexus flat at L and HD; it now draws the **6S2P Nexus on end, 72 × 48 × 139 mm** (48 mm deep: the 72 mm depth cut into the approved hip relief). Decks beside the pack, bay height unchanged (145.0 mm). TinyBMS slot at L and HD is 9.344 mm, spare 0.344 mm (tight, flagged). Conservative: pack kept in the bay, bay not grown | `cad/pelvis_bay.scad`, `docs/PELVIS_HOUSING.md` |
+| 131 Spine opening | The drawn **40 × 30 mm** torso floor opening holds the whole bundle at every size (case B, controller in the torso: 311.1 mm² of conductor, 32 % fill against the 40 % rule); no change to `cad/torso_shell.scad`. Edge frame and a 100 × 60 mm skin window over the dock head drawn as the conservative sizes | `bom/harness_bundle.py`, `bom/spine_opening.py`, `cad/spine_opening.scad`, `docs/SPINE_OPENING.md`, `test/test_openings.py` |
+| 132 Vents | Two low side intakes and one 40 mm fan window on the right side; one fan carries 4.8–16.7 W and lengthens the PCM hold (38.1 to 56.2 min at S in a 25 C room), but cannot hold the 41 C cap alone at the full load (ESTIMATES) | `bom/torso_vents.py`, `cad/torso_vents.scad`, `docs/TORSO_VENTS.md` (committed earlier, 6257775) |
+| 134 Skin outside temperature | Model against room temperature 20–35 C at the current geometry (S torso 116 mm, four air-touching faces, pod with the second contactor); skin conductivity bounded 0.1–1.0 | `bom/skin_outside_model.py`, `docs/SKIN_OUTSIDE_MODEL.md`, `test/test_thermal_paths.py` (6257775) |
+| 141 Assembly outline | Module-by-module map with the document and the gate that closes each | `docs/ASSEMBLY_OUTLINE.md` |
+| 145 Stale docs sweep | `docs/FAB_GUIDE.md` section 5 step 5 (battery and converters in the pelvis at S; S torso 110–115 % full) replaced with the current placement; `cad/pelvis_bay.scad` header comments; README rows added; the S pod "needs OK" line resolved in the 3:45 AM PT entry above | `docs/FAB_GUIDE.md`, `cad/pelvis_bay.scad`, `README.md` |
+
+**Still stale, not edited here (other generators own them; named so nobody trusts them):** `bom/mass_gaps.py` `TORSO_D` (S 100.1) and `TORSO_S_G` against the accepted 116 mm S torso (+97 g); `bom/build_bom.py` `FRX_TORSO` and skin kit `SK[0]`; the M skin kit passing the 910 g cliff (918 g, +$37.50); `docs/BMS_FIT_OPTIONS.md` and `bom/pelvis_packaging.py` still call HD-M a Nexus-flat proposal; HD-S and HD-M are not drawn in `cad/pelvis_bay.scad` (their heights live in `sim/joint_stops.py`); `docs/ELECTRONICS.md`, the power-distribution doc and the fuse PCB doc should say the S pod places the pack, bank and contactors forward (7.5 mm layout, 4:01 AM PT entry).
+
+**Jade's calls for Craig's review:** the 48 mm-deep orientation of the L and HD pack (against rotating it 90 degrees and cutting the hip relief); keeping the TinyBMS slot at 9.3 mm; the 100 × 60 mm skin window; the module order in the assembly outline.
+
+**Needs Craig's OK:** nothing. **For the fabricator (never Craig):** the real pack and TinyBMS outlines, wire outside diameters, tie slots, the printed bay fit check.
+
+
+## 2026-12-10, 4:30 AM PT — Walking and balance controller (sim): Craig's per-size ankle decision applied, Basic results (Jade)
+
+Controller in `sim/mujoco/dcm_walk.py`, Basic tier and ankle pick in `sim/mujoco/dcm_basic.py`, write-up `docs/WALKING_CONTROLLER.md`. All numbers are sim ESTIMATES on the models built from main (longer forearms included). No spec, stop, mass or firmware was changed.
+
+**Craig's decision (2:36 AM PT): best ankle per size**, stock vs the 2.5:1 stage (η 1.0 primary, 0.95 sensitivity, the 2:39 AM CAD costs in the model: +374 g per ankle at the ankle axis, swing inertia ×1.59–2.06 about the knee); rule: more Basic moves passed, then better margins, then the lighter. Result:
+
+| Size | Stock | Geared η 1.0 | Stage envelope clearance at the stance width, mm | Pick | Rule |
+|---|---|---|---|---|---|
+| S | 3 of 5, walk 0.210 m/s | 3 of 5, walk 0.000 m/s | -21.4 | **stock** | stage envelopes overlap at the stance width (-21.4 mm) |
+| HD-S | 3 of 5, walk 0.216 m/s | 3 of 5, walk 0.000 m/s | -13.2 | **stock** | stage envelopes overlap at the stance width (-13.2 mm) |
+| M | 3 of 5, walk 0.238 m/s | 3 of 5, walk 0.225 m/s | -5.0 | **stock** | stage envelopes overlap at the stance width (-5.0 mm) |
+| HD-M | 3 of 5, walk 0.210 m/s | 3 of 5, walk 0.000 m/s | +3.2 | **stock** | margins (slow-walk speed) |
+| L | 3 of 5, walk 0.222 m/s | 3 of 5, walk 0.187 m/s | +11.6 | **stock** | margins (slow-walk speed) |
+| HD | 3 of 5, walk 0.049 m/s | 3 of 5, walk 0.131 m/s | +11.6 | **geared** | margins (slow-walk speed) |
+
+**Basic passes at no size**: 3 of 5 everywhere (quiet standing, 90° turn, arm swing pass; slow walk 0.13–0.24 m/s against 0.48–0.55; forward reach fails and is shown unreachable on the current geometry by a static bound, `sim/mujoco/reach_bound.json`). The 20° dorsiflexion stop is kept (no evidence a higher stop is needed). Intermediate and Challenging not run (gated on Basic).
+
+**Jade's calls for Craig's review:** the admittance-style stabiliser; per-size leg servo D gains; the two-step turn at the hip-yaw limit; arms horizontal in the reach; the tie-break "better margins" read first as slow-walk speed against the bar when both ankles fail the walk, then worst load / limit; a walk counts as fallen when the feet carry under 30 % of the weight for 0.1 s; the step-length dial (`StepLengthDial`, 2 cm per step rate limit) in place of two fixed modes, per Craig's 3:50 AM PT ask.
+
+**Needs Craig's OK (conservative option taken):** (1) the stage is excluded at S, HD-S and M because its envelopes overlap at the stance width (−21.4 / −13.2 / −5.0 mm); (2) the forward-reach bar against the geometry (accept the shortfall, redefine the test, or change the geometry); (3) the S knee assist at 1.5 N·m instead of 0.95 (the step-length dial held only with 1.5; not applied); (4) the turn passes on motion but the ankle RMS and peak are over the limits (section 1 of the doc), so it does not count on hardware yet.
+
+**For the fabricator (never Craig):** nothing new.
+
+## 2026-12-10, 1:09 AM PT — Craig decided G-1: 1/0 AWG main feed, 125 A MEGA kept
+
+**Craig's decision (1:09 AM PT, Dec 10 2026, relayed by the parent):** the battery main feed is **1/0 AWG** and the **125 A MEGA** main fuse stays. This closes G-1 (`docs/ELECTRONICS.md` section 3; row 3 of the 1:05 AM PT fuse-PCB entry, which had left it HOLD).
+
+- **Ampacity citation fixed:** `docs/SYSTEMS_SPEC.md` section 11 now cites the rftools.io **power-transmission column** with its own numbers: 1/0 AWG 150 A, 1 AWG 119 A, 2 AWG 94 A (rftools.io fetched 2026-12-10). The earlier "2 AWG 130 A" was the NEC 310.16 90 °C column. Fuse rule: 91.6 A bound (6S, with logic) ≤ 125 A fuse ≤ 150 A wire.
+- **Applied in:** `docs/SYSTEMS_SPEC.md` sections 5, 8 and 11; `docs/ELECTRONICS.md` (G-1 marked decided; MAIN-FEED row 1/0 AWG / 125 A added to the generated tables); `hardware/schematics/gen_interconnect.py` and `hardware/schematics/harness_wirelist.csv` (MAIN-FEED, about 0.3 m, 300–390 mm S–HD); BOM (`bom/build_bom.py`, `docs/BOM.md`, `docs/BOM.csv`): the main-feed wire row is now 1/0 AWG, price TBD.
+- **Copper mass (estimate, conductor only, supply + return, 0.3 m × s):** 1/0 AWG 53.49 mm² against 2 AWG 33.63 mm², 8.96 g/cm³. Added mass: **S +107 g, HD-S +115 g, M +123 g, HD-M +131 g, L +139 g, HD +139 g** bare (+143 / +154 / +165 / +175 / +186 / +186 g with the +34 % insulation guess at the high end). **Where the mass is carried:** `bom/mass_budget.py` `final()` is left at its 2 AWG copper (1,726 g at S). The later mass-gaps layer (`bom/mass_gaps.py`, `docs/MASS_GAPS.md`) states that final() is not changed and carries the 1/0 delta as an additive gap, and putting it into final() moved the S CoM off the +0.007 mm of Craig's 3:27 / 4:01 AM PT S balance. So the complete mass = final() + gaps includes this delta once.
+- **Mass budget final() (unchanged by this entry, kg, low–high):** S 11.72–13.72, HD-S 13.09–15.25, M 12.80–14.96, HD-M 14.75–17.12, L 14.26–16.62, HD 15.41–17.91. With the gaps layer's 1/0 delta the complete mass is higher by the added-mass figures above; every size stays far under 27.2 kg.
+- **BOM:** the BOM on main already lists the main-feed row as 1/0 AWG (BatteryCablesUSA S1/0BK stand-in) with the 2 AWG row marked SUPERSEDED and not in totals; not changed here.
 - **For the fabricator:** the 1/0 AWG silicone wire and its price; tinned-copper 1/0 AWG ring lugs for the XT150 pigtail, K1 GV200, the MEGA holder and the bus-bar studs; a hydraulic crimper rated for 1/0 AWG; adhesive-lined heat-shrink for 1/0 AWG. The Nilight lug kit in the BOM covers 2–10 AWG only. Whether the XT150 and the MEGA holder accept 1/0 AWG is TBD.
 - **Not edited (other owners):** `docs/POWER_6S.md` (203, 205), `docs/BUILDERS_GUIDE.md` (51, 76), `docs/FAB_GUIDE.md` (68), `docs/BENCH_PROCEDURES.md` (228) and `docs/POWER_DIST_FIT_OPTIONS.md` (34) still say the main feed is 2 AWG.
 
