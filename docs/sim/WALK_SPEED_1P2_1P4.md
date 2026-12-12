@@ -98,6 +98,8 @@ Peak torque / stall, peak speed / no-load, peak motoring power / (stall × w0 / 
 2. **Controller path to speed.** (a) Keep tuning the pass-8 DCM walker family. (b) Start a new speed controller (whole-body MPC or a learned policy) built against the 2030 variant on practice floors, with the pass-8 walker kept for slow walking and standing. **[b]**: the pass-8 family is knife-edge (more motor headroom breaks it) and topped out at 0.5 m/s realised here.
 3. **2030 hip-roll requirement.** (a) Keep the paper hip-roll requirement (8.7–13.2 N·m). (b) Record hip roll as "requirement under review from sim", since hip roll binds on the 2030 numbers at every size that walked, and the paper figure is below the drawn XM540 at S and HD-S. **[b]**
 
+**Approved (Craig, 5:58 PM PT Dec 11), all three as recommended:** 1b (jog / grounded-run gait allowed above Fr ≈ 0.5), 2b (new speed controller on the 2030 variant, practice floors only; the pass-8 walker stays for slow walking and standing), 3b (2030 hip roll marked under review from sim, OPEN_FLAGS E105). Recorded on branch `speed-picks-2026-12-11` (not on main).
+
 ## 7. Open items (OPEN_FLAGS B30, E105–E106)
 
 - B30: 1.2 / 1.4 m/s not reached (0 of 19 at every size); HD-S, L and HD not carried onto the 2030 set; no current-set gene search; runner counts lower than pass 8 on the same picks; the clrfull models are not in the repo (as B25 d / E96).
