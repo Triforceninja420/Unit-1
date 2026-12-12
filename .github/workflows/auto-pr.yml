@@ -99,7 +99,7 @@ jobs:
         run: |
           set -euo pipefail
           if gh workflow run ci.yml --repo "$REPO" --ref main; then
-            echo "Dispatched CI on main after merging PR #$pr."
+            echo "Dispatched CI on main after the merge."
           else
             echo "Could not dispatch CI on main; dispatch it manually (workflow_dispatch on ci.yml, ref main)."
             exit 1
