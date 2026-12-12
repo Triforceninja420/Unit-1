@@ -14,17 +14,17 @@
    },
    "after": {
     "mass_kg": 14.239028571999999,
-    "com_x_from_ankle_mm": 7.76134643114319,
-    "com_z_from_ankle_mm": 217.79600307327593,
-    "com_x_from_pelvis_mm": -7.238653568856805,
-    "com_z_from_pelvis_mm": 3.4960030732759106,
+    "com_x_from_ankle_mm": 7.7603927983224406,
+    "com_z_from_ankle_mm": 217.79277469491328,
+    "com_x_from_pelvis_mm": -7.239607201677555,
+    "com_z_from_pelvis_mm": 3.49277469491327,
     "pelvis_kg": 7.716025387312763,
     "thigh_kg": 0.663149901767926,
     "shank_kg": 0.5037859651647899
    },
    "d_mass_kg": 1.033957599999999,
-   "d_com_x_mm": -7.474847996627393,
-   "d_com_z_mm": -21.04725203461024
+   "d_com_x_mm": -7.475801629448142,
+   "d_com_z_mm": -21.050480412972888
   },
   "HD-S": {
    "before": {

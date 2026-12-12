@@ -105,8 +105,8 @@ two-leg bend.
 | Thigh (femur + knee actuator) mass old -> new, g | 222.2 -> 388.1 | 290.2 -> 470.6 | 262.5 -> 428.7 | 351.7 -> 527.3 | 309.5 -> 472.7 | 386.5 -> 559.3 |
 | Thigh CoM from the hip end old -> new, mm | 45.8 -> 91.7 | 49.0 -> 93.3 | 51.0 -> 102.0 | 55.1 -> 102.0 | 56.8 -> 111.2 | 58.4 -> 106.0 |
 | **Thigh CoM change, mm toward the knee** | **+45.9** | **+44.3** | **+51.1** | **+46.8** | **+54.5** | **+47.5** |
-| Shank-side knee parts added (yoke + drum 1), g at mm below the axis | 46.5 at 27.0 | 70.7 at 28.1 | 58.5 at 29.3 | 88.4 at 29.8 | 71.0 at 31.2 | 99.5 at 30.1 |
-| **Shank CoM from the knee, mm (0.319 kg at L/2 assumed -> with the parts)** | 55.0 -> **51.4** | 59.1 -> **53.5** | 63.2 -> **58.0** | 67.4 -> **59.2** | 71.5 -> **64.2** | 71.5 -> **61.7** |
+| Shank-side knee parts added (yoke + drum 1), g at mm below the axis | 46.5 at 27.5 | 70.7 at 28.1 | 58.5 at 29.3 | 88.4 at 29.8 | 71.0 at 31.2 | 99.5 at 30.1 |
+| **Shank CoM from the knee, mm (0.319 kg at L/2 assumed -> with the parts)** | 55.0 -> **51.5** | 59.1 -> **53.5** | 63.2 -> **58.0** | 67.4 -> **59.2** | 71.5 -> **64.2** | 71.5 -> **61.7** |
 
 **B. Stage-1 assist spring (stiffer), holds and swing-speed cost**
 
@@ -131,7 +131,7 @@ two-leg bend.
 | Swing at 18.0 V / old toe-off bar (576 ... 505), applied (study method, no rotor) | 1.046 | 1.080 | 1.093 | 1.122 | 1.155 | 1.153 |
 | **Swing-speed cost of the stiffer spring at 22.2 V, deg/s lost (applied vs 0.355)** | **35.7** | **35.7** | **47.7** | **47.7** | **47.7** | **47.7** |
 | B29 release, supported postures only (Craig 12:30 AM PT): free two-leg net at 135 deg, stage 2 released, N.m = 7 N.m peak / net | 5.16 = 1.36x | 6.41 = 1.09x | 6.59 = 1.06x | 8.39 = 0.83x | 8.68 = 0.81x | 9.49 = 0.74x |
-| Rotor + yoke + drum 1 share of the swing load at the raised bar, N.m | 0.228 | 0.230 | 0.220 | 0.226 | 0.215 | 0.225 |
+| Rotor + yoke + drum 1 share of the swing load at the raised bar, N.m | 0.229 | 0.230 | 0.220 | 0.226 | 0.215 | 0.225 |
 
 **C. Spring requirements (for the fabricator; part TBD)**
 

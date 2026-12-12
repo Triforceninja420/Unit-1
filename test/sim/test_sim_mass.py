@@ -119,17 +119,29 @@ def test_model_totals_equal_the_sim_total_and_place_the_blocks():
 
 
 def test_shank_com_matches_the_knee_job():
-    # the shank carries the 0.319 kg assembly at L/2 plus yoke and drum 1: CoM 51.4 ... 64.2 mm below the knee
+    # the shank carries the 0.319 kg assembly at L/2 plus yoke and drum 1: CoM 51.5 ... 64.2 mm below the knee
     # (S 51.6 before the S knee block was widened 73.20 -> 78.50 mm, Craig 2026-12-11 5:42 PM PT)
     import ak45_knee as K
-    want = {"S": 51.4, "HD-S": 53.5, "M": 58.0, "HD-M": 59.2, "L": 64.2, "HD": 61.7}
+    want = {"S": 51.5, "HD-S": 53.5, "M": 58.0, "HD-M": 59.2, "L": 64.2, "HD": 61.7}
     for n, w in want.items():
         assert abs(K.shank_com(n)["new"] - w) < 0.06, n
+
+
+def test_s_widened_yoke_centroid_reaches_the_shank_model():
+    import ak45_knee as K
+    _, shank = SM.knee_items("S")
+    yoke = next(item for item in shank if "yoke" in item[0])
+    assert K.CAD["S"]["yoke"] == (36.985, 28.83)
+    assert yoke[2] == 28.83
+    mass, centroid = K.shank_add("S")
+    assert abs(mass * centroid - yoke[1] * 28.83) < 1e-9
 
 
 def test_com_record_is_consistent():
     rec = json.load(open(os.path.join(ROOT, "sim", "mujoco", "results", "mass_com.json")))
     assert rec["case"] == "high"
+    assert abs(rec["sizes"]["S"]["after"]["com_x_from_ankle_mm"] - 7.760393) < 1e-6
+    assert abs(rec["sizes"]["S"]["after"]["com_z_from_ankle_mm"] - 217.792775) < 1e-6
     for n, v in rec["sizes"].items():
         assert abs(v["after"]["mass_kg"] - SM.total_kg(n)[1]) < 5e-3, n
         assert -10.0 < v["d_com_x_mm"] < -6.0 and v["d_com_z_mm"] < -10.0, n

@@ -74,7 +74,7 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Pod centroid height above the hip axis, mm | -10.1 | 8.0 | 3.3 | 13.5 | 25.7 | 25.7 |
 | Whole-robot CoM shift aft from the pod alone, mm (high end) | 8.2 | 8.5 | 8.4 | 7.4 | 7.9 | 7.3 |
 | Thigh CoM toward the knee, mm (knee job, sim/ak45_knee.py) | +45.9 | +44.3 | +51.1 | +46.8 | +54.5 | +47.5 |
-| Shank CoM below the knee, mm: before -> after | 55.0 -> 51.4 | 59.1 -> 53.5 | 63.2 -> 58.0 | 67.4 -> 59.2 | 71.5 -> 64.2 | 71.5 -> 61.7 |
+| Shank CoM below the knee, mm: before -> after | 55.0 -> 51.5 | 59.1 -> 53.5 | 63.2 -> 58.0 | 67.4 -> 59.2 | 71.5 -> 64.2 | 71.5 -> 61.7 |
 
 <!-- sim_mass.py END -->
 
