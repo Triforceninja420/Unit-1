@@ -22,10 +22,10 @@ This is the project anyone builds if they want a bare, exposed-frame humanoid en
 ## 2. Version ladder
 
 **V0.8 Frame — the robot (now)**
-Rigid biped. Hobby servos. Open-loop gait. Articulated toes, fingers and arms locked (66 frame DoF). See `docs/archive/FRAME.md` and `docs/overview/SCALE.md`.
+Rigid biped. Hobby servos. Open-loop gait. Articulated toes, fingers and arms locked (66 frame DoF). See `retired/superseded/docs/FRAME.md` and `docs/overview/SCALE.md`.
 
 **V0.9 Voice (optional)**
-Pico or small SBC + speaker + local TTS. Polite translator prompt in `docs/archive/CONSTITUTION.md`.
+Pico or small SBC + speaker + local TTS. Polite translator prompt in `retired/superseded/docs/CONSTITUTION.md`.
 No heaters required. No cloud required.
 
 **V1.0 Plates**
@@ -58,5 +58,5 @@ Not this repo. Not closed-loop parkour. Not DittoBot programmable matter.
 ## 4. Optional stacks (not the kit)
 
 Soft companion covers, heat pads, tactile / “feel-me” research, sleeves, and local
-girlfriend brains live only in `docs/archive/OPTIONAL_SHELL.md`. They do not change Frame numbers.
-They do not walk. UBHP-1 north star stays in `docs/archive/VISION.md` if present; do not paste it here.
+girlfriend brains live only in `retired/superseded/docs/OPTIONAL_SHELL.md`. They do not change Frame numbers.
+They do not walk. UBHP-1 north star stays in `retired/superseded/docs/VISION.md` if present; do not paste it here.

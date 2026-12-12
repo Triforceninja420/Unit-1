@@ -82,13 +82,13 @@ def test_file_references_resolve():
 
 def test_code_comments_point_at_existing_docs():
     cfg = open(os.path.join(ROOT, "firmware", "include", "config.h"), encoding="utf-8").read()
-    for t in re.findall(r"docs/[A-Za-z0-9_/\-]+\.md", cfg):
+    for t in re.findall(r"(?<![A-Za-z0-9_/])docs/[A-Za-z0-9_/\-]+\.md", cfg):
         assert os.path.exists(os.path.join(ROOT, t)), t
 
 
 def test_archived_docs_exist():
     for n in "BUILD FRAME MASTER_DESIGN OPTIMUS_MAP UBHP-1 INDUSTRIAL PIPELINE TORQUE MIN_PARTS OPTIONAL_SHELL VISION CONSTITUTION FAILURES".split():
-        assert os.path.exists(os.path.join(ROOT, "docs", "archive", n + ".md")), n
+        assert os.path.exists(os.path.join(ROOT, "retired", "superseded", "docs", n + ".md")), n
 
 
 def test_moved_table_points_at_real_files():

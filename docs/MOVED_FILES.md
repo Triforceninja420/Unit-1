@@ -217,3 +217,16 @@ Old path to new path. docs/DECISIONS.md is append-only, so its older entries sti
 | `test/test_variants.py` | `test/sim/test_variants.py` |
 | `test/test_walk_d9.py` | `test/sim/test_walk_d9.py` |
 | `test/test_walking_controller.py` | `test/sim/test_walking_controller.py` |
+| `docs/archive/BUILD.md` | `retired/superseded/docs/BUILD.md` |
+| `docs/archive/CONSTITUTION.md` | `retired/superseded/docs/CONSTITUTION.md` |
+| `docs/archive/FAILURES.md` | `retired/superseded/docs/FAILURES.md` |
+| `docs/archive/FRAME.md` | `retired/superseded/docs/FRAME.md` |
+| `docs/archive/INDUSTRIAL.md` | `retired/superseded/docs/INDUSTRIAL.md` |
+| `docs/archive/MASTER_DESIGN.md` | `retired/superseded/docs/MASTER_DESIGN.md` |
+| `docs/archive/MIN_PARTS.md` | `retired/superseded/docs/MIN_PARTS.md` |
+| `docs/archive/OPTIMUS_MAP.md` | `retired/superseded/docs/OPTIMUS_MAP.md` |
+| `docs/archive/OPTIONAL_SHELL.md` | `retired/superseded/docs/OPTIONAL_SHELL.md` |
+| `docs/archive/PIPELINE.md` | `retired/superseded/docs/PIPELINE.md` |
+| `docs/archive/TORQUE.md` | `retired/superseded/docs/TORQUE.md` |
+| `docs/archive/UBHP-1.md` | `retired/superseded/docs/UBHP-1.md` |
+| `docs/archive/VISION.md` | `retired/superseded/docs/VISION.md` |
