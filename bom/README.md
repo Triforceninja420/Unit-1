@@ -34,7 +34,7 @@
 | `bom/knee_rom_155.py` | 155 deg knee study (Craig 2026-12-10 12:10 AM PT (b): study, do not build) |
 | `bom/knee_skin_thermal.py` | Skin surface temperature over the AK45-10 knee against the 41 deg C cap (Craig, 2026-12-10 12:10 AM PT) |
 | `bom/knee_thermal.py` | First-order thermal estimate for the CubeMars AK45-10 V3.0 knee under the skin (ESTIMATES, not measurements) |
-| `bom/mass_budget.py` | Unit-1 post-switch mass budget per size (S, M, L, HD): reproducible, estimates not measurements |
+| `bom/mass_budget.py` | Unit-1 post-switch mass budget per size (S, M, L, HD, HD-S, HD-M): reproducible, estimates not measurements |
 | `bom/mass_gaps.py` | Mass-budget gaps (backlog 155): what the design carries that bom/mass_budget.py final() does not, per size, and what that does to the mass and the centre of mass |
 | `bom/pelvis_packaging.py` | Pelvis-bay packaging check with the SELECTED electrical hardware (Jade, 2026-12-09, after Craig's 10:40 PM PT decision to move the M battery and electronics into the ... |
 | `bom/power_6s.py` | 6S power system for the AK45-10 knees (Jade, 2026-12-09; Craig approved the AK45-10 V3.0 knees and their adoption at 11:37 PM PT, and the HD-S 6S1P pack of 6 x ... |
