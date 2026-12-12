@@ -78,12 +78,22 @@ def test_convert_sets_friction_soft_contact_pad_and_joint_loss(tmp_path, ankle):
     assert meta["fidelity"]["motor_placeholder"] is False
 
 
-def test_no_kneel_pad_below_m(tmp_path):
+def test_kneel_pad_at_all_six_sizes_with_the_lower_bay_raised(tmp_path):
+    """Craig 4:21 PM PT (M-HD) + 5:50 PM PT (S, HD-S); 6:14 PM PT pick 1: the lower bay and its pad are raised, at most what keeps
+    the two bays 2 mm apart (76 mm OD)."""
+    import rsu_ankle as RA
+    assert F.KNEEL_PAD_SIZES == F.SIZES
+    for n in F.SIZES:
+        up, lo = RA.chains(n, 1)
+        gap = lambda r: math.hypot(up["xc"] - lo["xc"], up["zc"] - (lo["zc"] + r)) - F.KNEEL_PAD["motor_od_mm"]
+        assert 0 < F.RAISE_LOWER_MM[n] <= 12.0 and gap(F.RAISE_LOWER_MM[n]) >= 1.99, n
+        pads = F.kneel_pads(n)
+        assert abs(pads[1][1] - (lo["zc"] + F.RAISE_LOWER_MM[n])) < 1e-9 and abs(pads[0][1] - up["zc"]) < 1e-9
+        assert F.kneel_pads(n, raise_mm=0.0)[1][1] == lo["zc"]
     src = _mini_model(tmp_path)
     out = str(tmp_path / "s.xml")
     F.convert(src, "S", out)
-    assert not [e for e in ET.parse(out).getroot().iter("geom") if "kneel_pad" in e.get("name", "")]
-    assert F.KNEEL_PAD_SIZES == ("M", "HD-M", "L", "HD")
+    assert len([e for e in ET.parse(out).getroot().iter("geom") if "kneel_pad" in e.get("name", "")]) == 4
 
 
 # ---- 3 motor model (wired to JAD-101, sim/torque_budget_realistic.py)
@@ -202,3 +212,21 @@ def test_mit_frame_round_trip():
     assert abs(p - 1.0) < 1e-3 and abs(v + 2.0) < 0.03 and abs(kp - 10.0) < 0.2 and abs(kd - 0.5) < 2e-3 and abs(t - 3.0) < 0.01
     with pytest.raises(NotImplementedError):
         H.AK45CanDriver({"L_knee": 1}, armed=True).frames_torque({"L_knee": 1.0})  # ranges TBD (fabricator)
+
+
+# ---- controller caps (Craig 6:14 PM PT pick 2)
+def test_controller_caps_are_the_motor_model_caps_in_place():
+    import types
+    names = ["L_knee", "L_hip_pitch", "L_hip_roll", "L_hip_yaw", "L_ankle_pitch"]
+    acts = [dict(servo="AK45-10"), dict(servo="MX-64AT"), dict(servo="XM540-W270-T"), dict(servo="XM430-W350-T"), dict(servo="STS3250-G2.5")]
+    stall = np.array([7.0, 5.7222, 10.2667, 3.9333, 11.65])
+    w0 = np.array([14.53, 6.31, 3.03, 4.64, 3.14])
+    ref = stall
+    r = types.SimpleNamespace(names=names, acts=acts, stall=stall, w0=w0)
+    mm = F.MotorModel([a["servo"] for a in acts], r.stall, r.w0)
+    rep = F.apply_controller_caps(r, mm)
+    assert r.stall is ref                                                           # in place: the walker holds the same array
+    assert abs(r.stall[1] - 2.75) < 0.01 and abs(r.stall[2] - 8.33) < 0.01          # hip pitch 2.75, hip roll 8.33 N m
+    assert r.stall[0] == 7.0 and r.stall[3] == 3.9333 and r.stall[4] == 11.65       # AK45-10 peak; no JAD-101 curve: rating kept
+    assert set(rep) == {"L_hip_pitch", "L_hip_roll"}
+    assert np.all(r.w0 <= np.array([14.53, 6.31, 3.03, 4.64, 3.14]) + 1e-9)

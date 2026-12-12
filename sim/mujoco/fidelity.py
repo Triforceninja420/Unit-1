@@ -112,7 +112,11 @@ MEASURED_PAD = {"sole_heel": None, "sole_fore": None, "kneel_pad": None, "shin_s
 SKIN_MM = {"Standard": 3.4, "Heavy": 5.0}                       # sim/variants.py skin classes (walk_mode_model.EST note)
 SKIN_CLASS = {"S": "Standard", "HD-S": "Heavy", "M": "Standard", "HD-M": "Heavy", "L": "Standard", "HD": "Heavy"}
 SOFT_PATCH_LEN_MM = 30.0          # contact patch length along a shin / forearm (ESTIMATE)
-KNEEL_PAD_SIZES = ("M", "HD-M", "L", "HD")      # Craig 4:21 PM PT pick A, option 1
+KNEEL_PAD_SIZES = SIZES                          # Craig 4:21 PM PT pick A at M-HD; pick 2 (5:50 PM PT) adds S and HD-S
+# Lower-bay raise (Craig 6:14 PM PT pick 1): mm the LOWER front bay (and its pad) sits higher than the drawn chain, per size.
+# Set from the measured walking clearance of the pad (docs/sim/SIM_FIDELITY_UPGRADES.md section 2b); 0 = as drawn.
+RAISE_LOWER_MM = {"S": 11.5, "HD-S": 10.0, "M": 7.0, "HD-M": 6.5, "L": 10.0, "HD": 9.5}   # the most the front stack allows: the two bays keep >= 2 mm apart
+# (center distance >= 76 mm OD + 2 mm; docs/sim/SIM_FIDELITY_UPGRADES.md 2b). The walking clearance needs 28-40 mm: not reachable by raising alone.
 KNEEL_PAD = dict(thickness_mm=10.0,             # ESTIMATE: the pad is not sized in any spec (TBD, for the fabricator)
                  overhang_mm=2.0,               # past each bay face (ESTIMATE)
                  motor_od_mm=76.0,              # DM-J6248P-2EC housing OD (rsu_ankle.py cradle shell)
@@ -140,14 +144,16 @@ def soft_contact(size, half_width_m, thick_mm=None, length_mm=SOFT_PATCH_LEN_MM,
     return f"{tc:.6g} {zeta:.6g}", f"0.9 0.95 {width:.6g} 0.5 2", K
 
 
-def kneel_pads(n):
-    """Kneel pad boxes over the front faces of the two RSU bays, in the U (ankle) frame, mm: [(x_c, z_c, hx, hy, hz)]."""
+def kneel_pads(n, raise_mm=None):
+    """Kneel pad boxes over the front faces of the two RSU bays, in the U (ankle) frame, mm: [(x_c, z_c, hx, hy, hz)];
+    index 0 = upper bay, 1 = lower bay (raised by raise_mm, default RAISE_LOWER_MM[n])."""
     import rsu_ankle as RA
     t = KNEEL_PAD["thickness_mm"]
     r = KNEEL_PAD["motor_od_mm"] / 2
+    rz = RAISE_LOWER_MM[n] if raise_mm is None else raise_mm
     out = []
-    for ch in RA.chains(n, 1, RA.CRANK_T):
-        out.append((ch["xc"] + r + t / 2, ch["zc"], t / 2, KNEEL_PAD["half_width_mm"], r + KNEEL_PAD["overhang_mm"]))
+    for k, ch in enumerate(RA.chains(n, 1, RA.CRANK_T)):
+        out.append((ch["xc"] + r + t / 2, ch["zc"] + (rz if k == 1 else 0.0), t / 2, KNEEL_PAD["half_width_mm"], r + KNEEL_PAD["overhang_mm"]))
     return out
 
 
@@ -484,7 +490,24 @@ def convert(xml_in, n, xml_out, cfg=None):
 
 
 # ============================================================================== Robot side (3, 4)
-def install(r, motor=True, joint_loss=True):
+def apply_controller_caps(r, mm):
+    """Craig 6:14 PM PT pick 2: the controller sees the motor model's real caps. In place (the walker, the torque layer and the
+    servo law hold r.stall / r.w0 by reference): stall -> the curve torque at zero speed (MX-64AT 2.75, XM540 8.33, AK45-10 7.0 N m;
+    actuators JAD-101 has no curve for keep their rating), no-load speed -> the curve's (never raised). kp / kv are the servos'
+    own registers and stay. Returns {joint: (old, new)} for the report."""
+    cap = mm.curve(np.zeros(len(r.names)))
+    rep = {}
+    for i, jn in enumerate(r.names):
+        if mm.tb[i]:
+            if cap[i] < r.stall[i] - 1e-9:
+                rep[jn] = (float(r.stall[i]), float(cap[i]))
+                r.stall[i] = cap[i]
+            r.w0[i] = min(float(r.w0[i]), float(mm.tb[i][0]["w_nl"](mm.tb[i][1])))
+    mm.stall = r.stall
+    return rep
+
+
+def install(r, motor=True, joint_loss=True, ctrl_caps=False):
     """Wrap robot r's servo law (call after the runner's own servo install): backlash dead band and viscous loss on knees /
     hips (and the RSU ankle), and the motor model clip + winding temperature."""
     rsu = r.meta.get("ankle") == "rsu_j6248p"
@@ -499,6 +522,7 @@ def install(r, motor=True, joint_loss=True):
         r.backlash = bl
     mm = MotorModel([a["servo"] for a in r.acts], r.stall, r.w0) if motor else None
     r.motor_model = mm
+    r.ctrl_caps = apply_controller_caps(r, mm) if (mm is not None and ctrl_caps) else {}
     inner = r.servo_tau
     dt = r.m.opt.timestep
 
@@ -509,7 +533,13 @@ def install(r, motor=True, joint_loss=True):
         if mm is not None:
             mm.stall = r.stall
             lim = np.where(out * qd > 0, mm.limit(qd), r.stall * mm.derate())     # braking: rated stall (as harness.py)
-            new = np.clip(out, -lim, lim)
+            src = out
+            if ctrl_caps and getattr(r, "tau_cmd", None) is not None:
+                # the runner's own line (stall x (1 - |qd| / w0)) is more conservative than the published graph: re-clip the
+                # unclipped command to the graph so the plant follows the motor model, not the line
+                src = np.asarray(r.tau_cmd, float)
+                lim = np.where(src * qd > 0, mm.limit(qd), r.stall * mm.derate())
+            new = np.clip(src, -lim, lim)
             mm.update(new, qd, dt)
         new = new - visc * qd
         if hasattr(r, "tau_net"):
@@ -565,10 +595,12 @@ def _job(a):
     sensors.CMD_DELAY_S = sensors._fid_delay0
     fid = not variant.startswith("base")
     dr = variant.endswith("_dr")
+    caps = variant.startswith("cap")                       # capn / capp (+ _rt): the controller sees the motor model's caps
+    padm = variant.startswith("capp") or variant.startswith("fid_pad")
     if fid:
-        w3.MODELS = os.path.join(FID_MODELS, "pad" if variant.startswith("fid_pad") else "nopad")
+        w3.MODELS = os.path.join(FID_MODELS, "pad" if padm else "nopad")
         def inst(r, _o=w3._fid_orig[1]):
-            _o(r); install(r)
+            _o(r); install(r, ctrl_caps=caps)
         w3.install_servo = inst
     _PAD_HITS[0] = 0
 
@@ -733,10 +765,223 @@ def practice(sizes=SIZES, procs=2, budget_min=30.0, k_cand=2, save=RESULTS, vari
     return state
 
 
+# ============================================================================== capped re-tune (Craig 6:14 PM PT pick 2)
+CAPS_RESULTS = os.path.join(HERE, "results", "sim_fidelity_caps_practice.json")
+RETUNE_KEYS2 = ("adm_lim", "adm_tau", "k_xi", "ankle_budget", "hip_d", "e_max", "freeze", "clear_deg", "heel_deg", "k_adm")
+
+
+def retune_candidates2(n, k, seed=20261211):
+    """k perturbations of the pass-8 pick, practice only. Candidate i: RETUNE_KEYS2 x U(0.8, 1.2) and, because the real caps
+    (hip pitch 2.75 N m) make the pass-8 gaits too violent, a slow-down that grows with i: g.t_min x (1 + 0.05 i) x U(0.97, 1.03)
+    (longer steps in time, less hip acceleration) and g.L x (1 - 0.03 i) x U(0.97, 1.03) (shorter steps). i = 0 is a pure local move."""
+    assert_practice("PRACTICE")
+    rng = random.Random(seed + 100 + SIZES.index(n))
+    base = _pick(n)
+    out = []
+    for i in range(k):
+        e = copy.deepcopy(base)
+        for kk in RETUNE_KEYS2:
+            v = e["p"].get(kk)
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                e["p"][kk] = v * rng.uniform(0.8, 1.2)
+            elif isinstance(v, list):
+                e["p"][kk] = [x * rng.uniform(0.8, 1.2) for x in v]
+        e["g"]["t_min"] = min(0.9 * e["g"].get("t_max", 0.42), e["g"]["t_min"] * (1 + 0.05 * i) * rng.uniform(0.97, 1.03))
+        e["g"]["L"] = e["g"]["L"] * (1 - 0.03 * i) * rng.uniform(0.97, 1.03)
+        out.append(e)
+    return out
+
+
+def practice_caps(sizes=SIZES, procs=2, budget_min=40.0, rounds=5, save=CAPS_RESULTS, resume=None):
+    """Stages: A capn (pass-8 picks, caps, no pad) full practice set; B capp (raised pad, collision on) ROBUST level runs;
+    C re-tune rounds on capn (8-run practice subset per size); D the winners on the full practice set (capn_rt) and ROBUST (capp_rt).
+    Practice sets only; every stage saves as it goes."""
+    import time
+    from multiprocessing import Pool
+    t0 = time.time()
+    eps = practice_episodes()
+    build_models(sizes)
+    state = dict(what="Sim fidelity: controller sees the JAD-101 caps (hip pitch 2.75, hip roll 8.33 N m), lower bay raised, kneel pad at all six sizes; "
+                      "practice sets only. MuJoCo sim ESTIMATES.", doc="docs/sim/SIM_FIDELITY_UPGRADES.md", raise_lower_mm=dict(RAISE_LOWER_MM),
+                 rows=[], retune={}, picks={}, sizes={})
+    done = set()
+    if resume and os.path.exists(resume):
+        old = json.load(open(resume))
+        state.update({k: old[k] for k in ("retune", "picks", "retune_stopped") if k in old})
+        state["rows"] = old["rows"]
+        done = {(x["size"], x["variant"], x["group"], x["run"]) for x in state["rows"]}
+
+    def dump():
+        json.dump(state, open(save, "w"), indent=1, sort_keys=True, default=float)
+
+    def run(jobs, pool):
+        jobs = [j for j in jobs if (j[0], j[1], j[2], j[3]) not in done]
+        out = []
+        for a, r in pool.imap_unordered(_job, jobs, chunksize=1):
+            row = dict(size=a[0], variant=a[1], group=a[2], run=a[3], **r)
+            out.append(row); state["rows"].append(row); done.add((a[0], a[1], a[2], a[3]))
+            if len(state["rows"]) % 12 == 0:
+                dump()
+        dump()
+        return out
+
+    sub = [e for e in eps if (e[0].startswith("floor:") and e[1] == "seed0" and e[0][6:] in ("up0.75", "down0.75", "tilt0.75", "mu0.45", "mu0.35"))
+           or e[1] in ("seed0", "seed1", "seed2")]
+    subk = {(g, nm) for g, nm, _, _ in sub}
+    robust = [e for e in eps if e[0] == "robust"]
+    mins = lambda: (time.time() - t0) / 60
+    with Pool(procs) as pool:
+        run([(n, "capn", g, nm, pv, fl, None) for n in sizes for g, nm, pv, fl in eps], pool)
+        state["minutes_A"] = round(mins(), 1)
+        run([(n, "capp", g, nm, pv, fl, None) for n in sizes for g, nm, pv, fl in robust], pool)
+        state["minutes_B"] = round(mins(), 1)
+        cands = {n: retune_candidates2(n, rounds) for n in sizes}
+        screen = [e for e in sub if e[1] in ("seed0", "seed1") and e[0] == "robust"]
+        base_sub = {}
+        for n in sizes:
+            rows0 = [x for x in state["rows"] if x["size"] == n and x["variant"] == "capn" and (x["group"], x["run"]) in subk]
+            base_sub[n] = _score(rows0)
+            state["retune"][n] = [dict(cand="pass-8 pick", strict=base_sub[n][0], n=len(rows0), mean_sp=round(base_sub[n][1], 4))]
+        # C1: screen every candidate on seeds 0 and 1 (level), 4 candidates per batch, until the budget
+        i = 0
+        while i < rounds:
+            if mins() > budget_min * 0.45:
+                state["retune_stopped"] = f"compute budget: screened {i} of {rounds} candidates"
+                break
+            for ii in range(i, min(i + 4, rounds)):
+                run([(n, f"capn_s{ii}", g, nm, pv, fl, cands[n][ii]) for n in sizes for g, nm, pv, fl in screen], pool)
+            i += 4
+        nscr = min(i, rounds)
+        # C2: the two best screened candidates per size on the full 8-run practice subset (the screened runs are reused)
+        best = {n: (base_sub[n], None, -1) for n in sizes}
+        top = {}
+        for n in sizes:
+            sc = []
+            for ii in range(nscr):
+                R_ = [x for x in state["rows"] if x["size"] == n and x["variant"] == f"capn_s{ii}"]
+                sc.append((_score(R_), ii))
+            sc.sort(reverse=True)
+            top[n] = [ii for _, ii in sc[:2]]
+            for sc_, ii in sc:
+                state["retune"][n].append(dict(cand=ii, screen_strict=sc_[0], screen_n=len(screen), mean_sp=round(sc_[1], 4)))
+        run([(n, f"capn_s{ii}", g, nm, pv, fl, cands[n][ii]) for n in sizes for ii in top[n] for g, nm, pv, fl in sub], pool)
+        for n in sizes:
+            for ii in top[n]:
+                sc = _score([x for x in state["rows"] if x["size"] == n and x["variant"] == f"capn_s{ii}" and (x["group"], x["run"]) in subk])
+                state["retune"][n].append(dict(cand=ii, strict=sc[0], n=len(sub), mean_sp=round(sc[1], 4)))
+                if sc > best[n][0]:
+                    best[n] = (sc, cands[n][ii], ii)
+        dump()
+        state["minutes_C"] = round(mins(), 1)
+        for n in sizes:
+            state["picks"][n] = dict(cand=best[n][2], pick=best[n][1])
+        run([(n, "capn_rt", g, nm, pv, fl, best[n][1]) for n in sizes if best[n][1] is not None for g, nm, pv, fl in eps], pool)
+        run([(n, "capp_rt", g, nm, pv, fl, best[n][1]) for n in sizes if best[n][1] is not None for g, nm, pv, fl in robust], pool)
+    state["minutes"] = round(mins(), 1)
+    dump()
+    return state
+
+
+def _perturb(base, rng, lo, hi, tmin_f, l_f):
+    e = copy.deepcopy(base)
+    for kk in RETUNE_KEYS2:
+        v = e["p"].get(kk)
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            e["p"][kk] = v * rng.uniform(lo, hi)
+        elif isinstance(v, list):
+            e["p"][kk] = [x * rng.uniform(lo, hi) for x in v]
+    e["g"]["t_min"] = min(0.9 * e["g"].get("t_max", 0.42), e["g"]["t_min"] * rng.uniform(*tmin_f))
+    e["g"]["L"] = e["g"]["L"] * rng.uniform(*l_f)
+    return e
+
+
+def search_caps(resume, save, sizes=SIZES, procs=2, rounds=3, n_new=8, budget_min=28.0):
+    """Wider capped re-tune (practice only), continuing sim_fidelity_caps_practice.json: per round and size, n_new/2 wide candidates
+    (RETUNE_KEYS2 x U(0.75, 1.25), g.t_min x U(1.0, 1.6), g.L x U(0.55, 1.0)) and n_new/2 local moves around the size's current best
+    (x U(0.92, 1.08)); screen on seeds 0-2 (level); the two best screens run the 8-run practice subset; a candidate becomes the size's
+    best only if it beats it on that subset. Winners get the full practice set (capn_rt2) and the ROBUST runs with the pad (capp_rt2)."""
+    import time
+    from multiprocessing import Pool
+    t0 = time.time()
+    st = json.load(open(resume))
+    eps = practice_episodes()
+    build_models(sizes)
+    done = {(x["size"], x["variant"], x["group"], x["run"]) for x in st["rows"]}
+    sub = [e for e in eps if (e[0].startswith("floor:") and e[1] == "seed0" and e[0][6:] in ("up0.75", "down0.75", "tilt0.75", "mu0.45", "mu0.35"))
+           or e[1] in ("seed0", "seed1", "seed2")]
+    subk = {(g, nm) for g, nm, _, _ in sub}
+    screen = [e for e in sub if e[0] == "robust"]
+    robust = [e for e in eps if e[0] == "robust"]
+    mins = lambda: (time.time() - t0) / 60
+
+    def dump():
+        json.dump(st, open(save, "w"), indent=1, sort_keys=True, default=float)
+
+    def run(jobs, pool):
+        jobs = [j for j in jobs if (j[0], j[1], j[2], j[3]) not in done]
+        for a, r in pool.imap_unordered(_job, jobs, chunksize=1):
+            st["rows"].append(dict(size=a[0], variant=a[1], group=a[2], run=a[3], **r))
+            done.add((a[0], a[1], a[2], a[3]))
+            if len(st["rows"]) % 12 == 0:
+                dump()
+        dump()
+
+    score = lambda n, v, keys: _score([x for x in st["rows"] if x["size"] == n and x["variant"] == v and (x["group"], x["run"]) in keys])
+    best, bestpick = {}, {}
+    for n in sizes:
+        b = st["picks"].get(n, {})
+        bestpick[n] = b.get("pick") or _pick(n)
+        v = f"capn_s{b['cand']}" if b.get("cand", -1) >= 0 else "capn"
+        best[n] = score(n, v, subk)
+    st.setdefault("search2", {})
+    with Pool(procs) as pool:
+        for rd in range(rounds):
+            if mins() > budget_min * 0.8:
+                st["search2_stopped"] = f"compute budget: stopped before round {rd}"
+                break
+            cs = {}
+            for n in sizes:
+                rng = random.Random(20261211 + 1000 * (rd + 1) + SIZES.index(n))
+                base = _pick(n)
+                cs[n] = [_perturb(base, rng, 0.75, 1.25, (1.0, 1.6), (0.55, 1.0)) for _ in range(n_new // 2)] + \
+                        [_perturb(bestpick[n], rng, 0.92, 1.08, (0.96, 1.04), (0.96, 1.04)) for _ in range(n_new - n_new // 2)]
+            run([(n, f"capn2_r{rd}c{k}", g, nm, pv, fl, cs[n][k]) for n in sizes for k in range(n_new) for g, nm, pv, fl in screen], pool)
+            top = {}
+            for n in sizes:
+                sc = sorted(((score(n, f"capn2_r{rd}c{k}", subk), k) for k in range(n_new)), reverse=True)
+                top[n] = [k for _, k in sc[:2]]
+            run([(n, f"capn2_r{rd}c{k}", g, nm, pv, fl, cs[n][k]) for n in sizes for k in top[n] for g, nm, pv, fl in sub], pool)
+            for n in sizes:
+                for k in top[n]:
+                    sc = score(n, f"capn2_r{rd}c{k}", subk)
+                    st["search2"].setdefault(n, []).append(dict(round=rd, cand=k, strict=sc[0], n=len(sub), mean_sp=round(sc[1], 4)))
+                    if sc > best[n]:
+                        best[n], bestpick[n] = sc, cs[n][k]
+                        st["picks"][n] = dict(cand=f"r{rd}c{k}", pick=bestpick[n])
+            dump()
+        st["minutes_search2"] = round(mins(), 1)
+        run([(n, "capn_rt2", g, nm, pv, fl, bestpick[n]) for n in sizes for g, nm, pv, fl in eps], pool)
+        run([(n, "capp_rt2", g, nm, pv, fl, bestpick[n]) for n in sizes for g, nm, pv, fl in robust], pool)
+    st["minutes2"] = round(mins(), 1)
+    dump()
+    return st
+
+
 if __name__ == "__main__":
     if "--convert" in sys.argv:
         i = sys.argv.index("--convert")
         print(json.dumps(convert(sys.argv[i + 1], sys.argv[i + 2], sys.argv[i + 3]), default=str)[:2000])
+    elif "--search-caps" in sys.argv:
+        a = sys.argv
+        bud = float(a[a.index("--budget-min") + 1]) if "--budget-min" in a else 28.0
+        rd = int(a[a.index("--rounds") + 1]) if "--rounds" in a else 3
+        search_caps(os.environ["FID_RESUME"], os.environ.get("FID_RESULTS", CAPS_RESULTS), rounds=rd, budget_min=bud)
+    elif "--practice-caps" in sys.argv:
+        a = sys.argv
+        bud = float(a[a.index("--budget-min") + 1]) if "--budget-min" in a else 40.0
+        rd = int(a[a.index("--rounds") + 1]) if "--rounds" in a else 5
+        s_ = practice_caps(procs=2, budget_min=bud, rounds=rd, save=os.environ.get("FID_RESULTS", CAPS_RESULTS), resume=os.environ.get("FID_RESUME"))
+        print(json.dumps(s_["retune"]))
     elif "--practice" in sys.argv:
         a = sys.argv
         sz = a[a.index("--sizes") + 1].split(",") if "--sizes" in a else SIZES
