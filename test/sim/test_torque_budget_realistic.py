@@ -62,7 +62,7 @@ def test_other_joints_and_e86():
     for r in rows(1.4, "hip_roll", "XM540-W270-T") + rows(1.4, "hip_pitch", "MX-64AT"):
         assert r["short"] > r["old_short"] > 1.0
     flips = sorted(r["n"] for r in rows(1.2, "hip_roll", "XM540-W270-T") if r["old_short"] <= 1.0 + 1e-9 < r["short"])
-    assert flips == ["HD-M", "M"]
+    assert flips == ["M"]          # ["HD-M", "M"] before the AK45-10 hip pitch mass (+254 g, OPEN_FLAGS E114): HD-M is already short at the old figure now
     e86 = TB.knee_e86(O)
     assert set(e86) == set(TB.SIZES)
     for n, k in e86.items():
@@ -86,9 +86,9 @@ def test_picks_approved_549_pm():
     assert list(an) == list(TB.SIZES)
     assert [round(a["w"], 1) for a in an.values()] == [15.7, 14.8, 14.1, 13.4, 12.8, 12.8]
     tc = [a["T_corner"] for a in an.values()]
-    assert 8.5 <= min(tc) and max(tc) <= 10.65
+    assert 8.5 <= min(tc) and max(tc) <= 10.70     # 10.65 before the AK45-10 hip pitch mass (+254 g, OPEN_FLAGS E114)
     pk = [a["T_peak"] for a in an.values()]
-    assert 34.0 <= min(pk) and max(pk) <= 42.6
+    assert 34.0 <= min(pk) and max(pk) <= 42.7     # 42.6 before the AK45-10 hip pitch mass (+254 g, OPEN_FLAGS E114)
     for a in an.values():
         assert a["short"] > 1.0 >= a["old"] - 0.011
     assert TB.STRETCH_LIMIT_MM == 5.0                        # pick 5
