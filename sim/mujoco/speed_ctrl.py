@@ -79,7 +79,7 @@ def mpc_steps(m, leg, w, size_scale=1.0, v_swing=None):
         tds = m["t_ds_run"] if run else m["t_ds"]
         feas = (np.abs(LL - Lp) <= m["dl_max"] * leg) & (TT > tds + 0.05)
         if v_swing:
-            feas &= m["swing_peak"] * (LL + (Lp if k else 0.0)) / np.maximum(TT - tds, 1e-3) <= v_swing
+            feas &= m["swing_peak"] * 2 * LL / np.maximum(TT - tds, 1e-3) <= v_swing
         J1 = (LL / TT - v) ** 2 + m["r_L"] * (LL - Lp) ** 2 + m["r_T"] * (TT - Tp) ** 2
         # second horizon step: its best cost from each first-step pair (vectorized over a coarse sub-grid)
         Ls2, Ts2 = Ls[::4], Ts[::3]
@@ -89,7 +89,7 @@ def mpc_steps(m, leg, w, size_scale=1.0, v_swing=None):
             for T2 in Ts2:
                 ok = (np.abs(L2 - LL) <= m["dl_max"] * leg) & (T2 > tds2 + 0.05)
                 if v_swing:
-                    ok &= m["swing_peak"] * (L2 + LL) / max(T2 - tds2, 1e-3) <= v_swing
+                    ok &= m["swing_peak"] * 2 * L2 / max(T2 - tds2, 1e-3) <= v_swing
                 c = (L2 / T2 - v2) ** 2 + m["r_L"] * (L2 - LL) ** 2 + m["r_T"] * (T2 - TT) ** 2
                 J2 = np.where(ok, np.minimum(J2, c), J2)
         J = np.where(feas, J1 + 0.5 * J2, np.inf)
