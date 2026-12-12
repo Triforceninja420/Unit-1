@@ -2510,3 +2510,21 @@ Findings:
 For the fabricator (HN1–HN7 in `docs/OPEN_FLAGS.md`): the power-flexor part pick, chest-pack brackets, the line rating and pulley prints, pad friction, leash release, current feedback and the 2040 comb force sensor.
 
 No approved spec, servo, pick or joint stop changed with this entry.
+
+## 2026-12-11, 4:21 PM PT — Parallel ankle picks A, B and C: Craig chose option 1 on each (Craig's approved picks)
+
+**Craig, Dec 11, 2026, 4:21 PM PT, voice call:** he chose **option 1 on all three picks A, B and C** of `docs/mechanical/PARALLEL_ANKLE_RSU.md` section 18.
+
+- **A approved: option 1, a kneel pad over the front-stacked motor bays at M, HD-M, L and HD,** so kneeling on the shin stays a supported posture.
+  - Rejected:
+    - A2: stop using kneel-on-shin as a supported posture, and use sit-on-a-seat only.
+    - A3: move the upper bay lower and forward, at the cost of more toe overhang.
+- **B approved: option 1, the DM-J6248P-2EC front stack at S and HD-S as well.** This replaces the conditional smaller-DAMIAO (DM-J8006-2EC V1.1) status of the 4:05 PM PT entry. All six frames now reserve the J6248P front stack.
+  - Rejected:
+    - B2: keep the J8006 and lengthen the S and HD-S knee-to-ankle distance, which breaks the no-lengthening pick.
+    - B3: keep the J8006 with its axis vertical and a bell-crank, still 8.0 / 2.9 mm short.
+- **C approved: option 1, 4 mm cranks instead of 6 mm,** to fix the width at M (+1.9 mm) and L (+0.6 mm).
+  - Rejected: C2, accept the 1.9 / 0.6 mm over the knee block.
+- **Follow-up, not done in this entry:** applying the 4 mm cranks and the S/HD-S status change in the generated data (`cad/rsu_shank_frame_data.scad`, `bom/rsu_shank_frame.py`, and the tables and flags that quote them). This entry only records the decisions: no geometry, CAD data or script changed.
+
+`docs/mechanical/PARALLEL_ANKLE_RSU.md` section 18 marks A, B and C resolved. No other approved spec changed with this entry.

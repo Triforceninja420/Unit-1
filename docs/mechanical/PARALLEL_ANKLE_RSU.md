@@ -401,16 +401,22 @@ The frame is built once, around the DAMIAO bays. The drawn serial ankle (`cad/an
   3. Move the upper bay lower and forward, so the kneel contact stays on the shin, at the cost of more toe overhang.
 
   [1: a pad on the bays; the frame is designed around them anyway].
+
+  **Resolved: Craig approved option 1 on the voice call on Dec 11, 2026 at 4:21 PM PT: add a kneel pad over the front-stacked motor bays at M, HD-M, L and HD, so kneeling on the shin stays a supported posture. Options 2 and 3 were rejected.**
 - **B. S and HD-S: the smaller DAMIAO has no package inside today's frame.**
   1. Use the J6248P front stack at S and HD-S as well, 135 mm beyond the toes. It is reserved in the CAD data now.
   2. Keep the J8006 and lengthen the S and HD-S knee-to-ankle distance. This breaks Craig's pick 2 (no lengthening); the amount is not computed here.
   3. Keep the J8006 with its axis vertical and a bell-crank, still 8.0 / 2.9 mm short (needs its own study).
 
   [1: it is the only option that fits and clears the requirement without changing an approved dimension].
+
+  **Resolved: Craig approved option 1 on the voice call on Dec 11, 2026 at 4:21 PM PT: the J6248P front stack at S and HD-S, which replaces the conditional J8006 status. Options 2 and 3 were rejected.** Applying this to the generated data is follow-up work.
 - **C. Width at M and L** (82.5 mm over the cranks vs the knee block's 80.65 / 81.85 mm).
   1. 4 mm cranks instead of 6 mm (−4 mm).
   2. Accept the 1.9 / 0.6 mm over the knee block.
 
   [1].
+
+  **Resolved: Craig approved option 1 on the voice call on Dec 11, 2026 at 4:21 PM PT: 4 mm cranks instead of 6 mm, which fixes the width at M and L. Option 2 was rejected.** Applying the 4 mm cranks to the script and the generated data is follow-up work.
 
 Reproduce: `python3 bom/rsu_shank_frame.py` (summary), `--md` (the tables of sections 14–16), `--scad` (regenerates `cad/rsu_shank_frame_data.scad`). It runs in about 40 s.
