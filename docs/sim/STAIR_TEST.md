@@ -133,14 +133,18 @@ Reached level = the highest level any foot was loaded on (0 = never left the sta
 
 ## 6. Jade's calls for Craig's review
 
-1. **Stair scale: IRC x H / 1740, tread = sole + 20 mm** (section 2). Reason: the Froude factor already in use, a riser over leg ratio of 0.231 (person 0.213), and the sole longer than the scaled IRC tread.
+*Calls 1 and 3 were confirmed by Craig on the voice call at 5:31 PM PT, Dec 11 2026 (section 7). Calls 2, 4, 5 and 6 stay Jade's calls for Craig's review.*
+
+1. **Stair scale: IRC x H / 1740, tread = sole + 20 mm** (section 2; **confirmed by Craig, 5:31 PM PT Dec 11**). Reason: the Froude factor already in use, a riser over leg ratio of 0.231 (person 0.213), and the sole longer than the scaled IRC tread.
 2. **4 risers up and 4 down**, square nosing, solid blocks, 1.0 m wide. A longer flight needs a longer plan; 4 risers is 203 to 264 mm of rise, enough to expose the climb without a long run.
-3. **Alternating gait, not step-to**, with the rule of section 3 (every tread loaded, sole wholly on one tread, both feet together on the landing). Step-to fails on the plain floor today.
+3. **Alternating gait, not step-to** (**confirmed by Craig, 5:31 PM PT Dec 11**), with the rule of section 3 (every tread loaded, sole wholly on one tread, both feet together on the landing). Step-to fails on the plain floor today.
 4. **Strict rule mirrors pass 8** (no fall, 3.0 s stand, tilt 10 deg, clearance 20 mm) plus the tread-fit part.
 5. **Held-out = 12 hashed variants, never run**; variants span rise 0.4 to 1.5 x, margin 8 to 45 mm, mu 0.4 to 1.0.
 6. **Baseline controller = pass-8 picks unmodified**, so the result is what the controller of record does today.
 
-## 7. Picks for Craig
+## 7. Picks for Craig (both decided)
+
+**Decided by Craig on the voice call at 5:31 PM PT, Dec 11 2026:** Pick 1 = scaled stairs (option 1); Pick 2 = yes, stair controller after RSU tuning lands (option 1). The options below are kept as the record of what was offered.
 
 **1. What stairs must Unit-1 climb?** (the real design choice behind the geometry)
 1. Scaled stairs (riser 50.8 to 66.1 mm by size), the target for all six sizes [recommended: 449 to 584 mm robots, and the only version that is in range for the legs].
@@ -151,7 +155,7 @@ Reached level = the highest level any foot was loaded on (0 = never left the sta
 
 ## 8. What is left
 
-- **A stair-capable controller** (pick 2). Nothing in the walker uses terrain height today; this is the whole gap in the baseline.
+- **A stair-capable controller** (pick 2: Craig said yes at 5:31 PM PT Dec 11, to start after the RSU ankle tuning on branch `rsu-ankle-tuning-2026-12-11` lands; not started yet). Nothing in the walker uses terrain height today; this is the whole gap in the baseline.
 - **The one-shot held-out check** after a controller is frozen (`STAIR_HELDOUT_ONE_SHOT=1`).
 - **Parallel-ankle model.** This baseline uses the pass-8 ankle (two hinges); the other job's `sim/mujoco/build_model.py` option changes the ankle's limits, mass and inertia, so the baseline should be rerun on it before any stair result is used for the RSU ankle decision.
 - **Stair torque in the sim** (knee, ankle pitch and roll peak torque on the flight) once a flight completes; BODY_AUDIT's analytic numbers are the only torque numbers so far.
