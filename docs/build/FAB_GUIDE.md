@@ -49,7 +49,8 @@ Pin fits: fixed +0.05 mm, running +0.15 mm on the bore diameter (assumptions; tu
 
 | Class | Joints | Qty | Rail | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| ROBOTIS MX-64AT | hip pitch, shoulder pitch and roll | 6 | 12 V | Craig-decided; separate load-bearing pivots (radial limit 40 N) |
+| ROBOTIS MX-64AT | shoulder pitch and roll | 4 | 12 V | Craig-decided; separate load-bearing pivots (radial limit 40 N). The hip pitch left this row at 9:59 PM PT on 2026-12-11 (next row) |
+| CubeMars AK45-10 V3.0 | hip pitch | 2 | 6S pack direct (CAN) | **Hip pitch of record at all six sizes** (Jade's delegated pick, Craig delegated 2026-12-11 9:59 PM PT; DECISIONS 9:59 PM PT pick A; replaces the MX-64AT). $155.90 each (`docs/parts/BOM.md`). The hip block still draws the MX-64AT pocket until the redraw (OPEN_FLAGS E114) |
 | ROBOTIS XM540-W270-T | hip roll | 2 | 12 V | Craig-decided 2026-12-09 |
 | ~~ROBOTIS XH540-W150-T~~ **CubeMars AK45-10 V3.0 KV75** | knees | 2 | 6S pack direct (CAN) | **Current: AK45-10, Craig-approved 2026-12-09 11:37 PM PT** ($155.90 each, `docs/parts/BOM.md`; block in `docs/mechanical/AK45_KNEE_BLOCK.md`). The XH540-W150-T of 10:17 PM PT is an option row only, not in the totals |
 | ROBOTIS XM430-W350-T | hip yaw, shoulder yaw | 4 | 12 V | Craig-decided 2026-12-09 (best parts; two arm branches) |
@@ -57,7 +58,7 @@ Pin fits: fixed +0.05 mm, running +0.15 mm on the bore diameter (assumptions; tu
 | Feetech STS3215 | elbows ×2, neck tilt ×1 | 3 | 6 V | elbows Craig-approved; neck tilt Craig-approved (t331u) |
 | Feetech STS3032 | toes, fingers, thumbs and the remaining arm joints (47), eyes ×2, jaw ×1 | 50 | 6 V | face servos Craig-approved (t331u) |
 
-Total 71 servos and actuators (67 frame + 4 face; the two knees are now AK45-10 actuators, not Dynamixel). Dynamixel cost for the 14 with the earlier XH540 knees: $5,668.52 (MX-64AT at the $369.90 snapshot, XM540, XH540 and XM430 at robotis.us prices; $5,392.52 with XM540 knees; previous baseline $3,794.60). **Current: 12 Dynamixel, $4,426.74 (derived: $5,668.52 − 2 × $620.89 XH540), plus 2 × $155.90 AK45-10 = $311.80; `docs/parts/BOM.md` holds the priced totals.** The Feetech parts and every other part are priced in `docs/parts/BOM.md` (floor estimate; stand-ins and TBD rows are labeled there). The MX-106T ($589.90) is not needed: the stance fix and spring assist clear the one-leg knee stall at every size.
+Total 71 servos and actuators (67 frame + 4 face; the two knees and the two hip pitch actuators are now AK45-10, not Dynamixel). Dynamixel cost for the 14 with the earlier XH540 knees: $5,668.52 (MX-64AT at the $369.90 snapshot, XM540, XH540 and XM430 at robotis.us prices; $5,392.52 with XM540 knees; previous baseline $3,794.60). **Current: 10 Dynamixel, $3,686.94 (derived: $5,668.52 − 2 × $620.89 XH540 − 2 × $369.90 MX-64AT), plus 4 × $155.90 AK45-10 = $623.60; `docs/parts/BOM.md` holds the priced totals.** The Feetech parts and every other part are priced in `docs/parts/BOM.md` (floor estimate; stand-ins and TBD rows are labeled there). The MX-106T ($589.90) is not needed: the stance fix and spring assist clear the one-leg knee stall at every size.
 
 ## 5. Assembly order
 
