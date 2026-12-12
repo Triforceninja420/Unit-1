@@ -3362,3 +3362,17 @@ Craig asked at 3:24 AM PT for step 5 of the daily routine (the RSU ankle re-tune
 - For the fabricator: the S and HD-S standing envelope gap (8.3 mm and 14.3 mm against 20 mm) and the AK45-10 knee saturation under the RSU shank mass (E107) cannot move with the controller.
 
 No approved spec changed with this entry.
+
+
+## 2026-12-12, 7:40 AM PT — Six-foot L: all 193 slots filled and priced (recommended picks, Craig's standing auto-pick rule)
+
+Craig's standing rule: on design picks he takes the recommended option; auto-pick go-ahead for today at 5:58 AM PT; pricing for every slot requested at 7:23 AM PT. Applied, docs only (`docs/mechanical/SLOT_MAP_6FT_L.md`, `docs/overview/FULLSIZE_MASS_BUDGET.md`):
+
+- **The 88 open slots are filled:** 70 stock, 8 custom placeholders sized to requirement (2 fuse / distribution boards, safety board, bus bar, charge-path OVC, reserve bank, regen clamp, PCM enclosure), 10 n/a under 13S (8 of the 12 small-L branch-converter positions and 2 of the 7 OVC positions; every CAN actuator runs direct from 54.6 V). Map totals: 175 stock, 8 custom, 10 n/a, 0 open. New joint picks: finger splay 8 x STS3215-C018 (12 V rail), neck roll RS03, girdle elevation 2 x RS04 + custom 3:1 stage, girdle protraction 2 x RS03, knee stage-2 release 2 x RS05.
+- **Priced parts list (slot map section 8):** $31,784.67 = $29,344.67 stock list + $2,440.00 custom ESTIMATE; 12 lines unpriced (frame stock, covers, pad sensors, shunt, sheaths and tendon line, CAN cable, knee springs, small items). All actuators and servos: $23,238.58.
+- **Basis correction:** the 6:42 AM PT re-based total of $29,198.84 counted the fingers, eyes and jaw ($1,143.66) twice; the corrected basis is $28,055.18.
+- **Mass:** 112.42 kg (ESTIMATE), 12.42 kg over the 100 kg ceiling of Craig's 80-100 kg target. Sim at 112.42 kg (practice sets only): 5/5 verify checks, stand 19/19, flat 0/19, push 0/72 with the unchanged controller, same as B-lite; with the PR #51 re-tuned controller (RETUNE_BLITE) flat is 6/19, against 13/19 at 97.15 kg. Controller files not touched.
+- **Needs Craig (design choices, not decided here):** keep or defer the later-phase girdle and neck-roll joints on the six-foot L (about 6.55 kg); the 18 V minimum vs the stepped-down 12 V finger and 6 V eye rails (recommended: keep the stepped-down rails, as the repo already does).
+- For the fabricator: rating checks listed in the slot map section 6 (contactors, fuses, holders, XT90, disconnect, shunt, camera FOV, regulators, USB hub, reserve bank, regen clamp, PCM enclosure).
+
+No approved spec of the small-scale sizes changed with this entry.
