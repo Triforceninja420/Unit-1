@@ -764,8 +764,12 @@ def main():
     ap.add_argument("--tag", default="", help="suffix for the output file names (studies)")
     ap.add_argument("--knee-servo", default=KNEE_SERVO, choices=["AK45-10", "XH540-W150-T", "XM540-W270-T"])
     ap.add_argument("--no-ak45-mass", action="store_true", help="previous mass model: bom/mass_budget.py final() only (XH540-era knee, whole difference in one torso lump)")
-    ap.add_argument("--ankle", default="pitch_geared", choices=["ideal", "stock", "geared", "pitch_geared"],
-                    help="ankle actuator: ideal STS3250 (steps 1-2), stock STS3250 with rotor inertia and backlash, or geared STS3250 + 2.5:1 (step 3)")
+    ap.add_argument("--ankle", default="pitch_geared", choices=["ideal", "stock", "geared", "pitch_geared", "serial_sts3250", "rsu_j6248p"],
+                    help="ankle actuator: ideal STS3250 (steps 1-2), stock STS3250 with rotor inertia and backlash, or geared STS3250 + 2.5:1 (step 3); "
+                         "serial_sts3250 = pitch_geared (the pass-8 ankle); rsu_j6248p = the parallel DM-J6248P-2EC RSU ankle (sim/mujoco/rsu_ankle.py: "
+                         "coupled J^-T limits, +-25 deg stops, reflected armature, motor mass on the shank; Craig 4:21 PM PT Dec 11)")
+    ap.add_argument("--rsu-ratings", default="serial", choices=["serial", "rsu"],
+                    help="rsu_j6248p only: the ankle ratings the controller reads from the meta (serial = firmware unchanged)")
     ap.add_argument("--stage-eff", type=float, default=SV.STAGE_EFF, help="geared ankle: stage efficiency (sensitivity)")
     ap.add_argument("--stage-backlash-deg", type=float, default=SV.STAGE_BACKLASH_DEG, help="geared ankle: stage backlash (sensitivity)")
     ap.add_argument("--toe-anchor", default="foot", choices=["foot", "shin"], help="toe tendon sheath anchor (shin = redesign, crosses the ankle)")
@@ -776,7 +780,8 @@ def main():
     a = ap.parse_args()
     globals()["TOE_TENDON"] = dict(anchor=a.toe_anchor, anchor_mm_above_ankle=a.toe_anchor_mm, r_ankle_mm=a.toe_r_ankle_mm,
                                    series_k_n_per_mm=a.toe_series_k, share=a.toe_share)
-    globals()["ANKLE"] = a.ankle
+    ankle_model = a.ankle
+    globals()["ANKLE"] = "pitch_geared" if a.ankle in ("serial_sts3250", "rsu_j6248p") else a.ankle
     globals()["AK45_MASS"] = not a.no_ak45_mass
     globals()["STAGE_EFF"] = a.stage_eff
     globals()["STAGE_BACKLASH_DEG"] = a.stage_backlash_deg
@@ -812,6 +817,11 @@ def main():
     meta["body_mass_kg"] = body_mass
     meta["total_mass_kg_input"] = sum(body_mass.values())
     json.dump(meta, open(xml.replace(".xml", ".meta.json"), "w"), indent=1, default=str)
+    if ankle_model == "rsu_j6248p":   # the RSU ankle is a conversion of the serial two-hinge model (same file names)
+        sys.path.insert(0, HERE)
+        import rsu_ankle
+        info = rsu_ankle.convert(xml, a.size, xml, ratings=a.rsu_ratings)
+        print(f"  RSU ankle: +{info['added_kg']:.3f} kg, stops +-{rsu_ankle.STOP_DEG:.0f} deg; run with rsu_ankle.install(robot)")
     print(f"wrote {xml}\n  input mass total {meta['total_mass_kg_input']:.3f} kg ({a.mass_case}); {len(acts)} actuators")
 
 
