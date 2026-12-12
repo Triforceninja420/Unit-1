@@ -84,3 +84,7 @@ Item 3 adds 48–123 g per robot, item 7 adds 29–58 g and item 8 adds 4–50 g
 ## 6. For the fabricator
 
 Subtalar hinge pin, bearings or bushings, push rod and rod ends, the horn and lever; knee-twist elastomer grade and block size for 3.0 N·m/rad, the centre pin or bearing, the lock pin; the hip relief cuts and the relocation of the TinyBMS, decks and (HD-M, L, HD) pack with their cable lengths; the groin crease band. Bench: docs/articulation/ARTICULATION_BENCH.md B64–B66.
+
+## 7. Hip actuator class of record (Craig, 2026-12-11 4:41 PM PT)
+
+The hip class of record moves to the **AK45-10 class as a minimum class** for hip pitch and hip roll, from the literal-1.4 m/s sizing (`docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md`). It is still short at 1.4 m/s: hip pitch x1.36 (S) to x1.95 (HD), hip roll x1.24 to x1.88 (MASTER_SPEC section 9). The drawn hip block (`cad/hip_block.scad`: hip pitch MX-64AT, hip roll XM540-W270-T, hip yaw XM430-W350-T) and the BOM rows are unchanged; the part that meets the floor, its fit in the hip block and its mass are for the fabricator. If the four hip actuators were swapped for AK45-10 the robot gains 0.448 kg (ESTIMATE from the datasheet masses 262, 135 and 165 g), and the AK45-10 runs on the 6S CAN bus, not the 12 V Dynamixel branch.

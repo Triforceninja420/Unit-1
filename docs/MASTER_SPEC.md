@@ -113,3 +113,31 @@ It reports new releases, price drops, spec improvements and shipping-date change
 
 The foundational fall-recovery / get-up skills (fall cushioning, roll-over supine to prone, self-rise) are specified in `docs/sim/FALL_RECOVERY.md` (walk pass 8; spec only, nothing trained). They are **prerequisites for any future sparring or dynamic-movement work** and are trained as foundational skills before any dynamic movement. Open torque shortfalls: `docs/OPEN_FLAGS.md` B24.
 
+## 9. Actuator sizing calls (Craig, 2026-12-11 4:41 PM PT; `docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md`)
+
+Craig approved all four picks of the literal-1.4 m/s actuator sizing report at 4:41 PM PT. Paper ESTIMATES; the drawn parts, the BOM rows and the sim are unchanged.
+
+1. **Knee (pick 1a): the AK45-10 knee and the 1.2–1.4 m/s target both stay; the gap is the 2030 knee motor requirement.** Required at the knee joint (x1.2 margin, sleeve included; speed = peak joint speed x 1.25; power = the required power capability; RMS is an ESTIMATE). AK45-10 available: 7.0 N·m peak, 2.5 N·m rated, 14.5 rad/s no-load at 22.2 V, 25 W (peak x no-load / 4).
+
+| Size | Knee required at 1.4 m/s: peak N·m / rad/s / W | RMS N·m (ESTIMATE) | Shortfall at 1.4 m/s | Knee required at 1.2 m/s: peak N·m / rad/s / W | Shortfall at 1.2 m/s |
+| :--- | :--- | ---: | :--- | :--- | :--- |
+| S | 11.8 / 23.2 / 69 | 5.9 | x2.70 | 8.9 / 21.9 / 49 | x1.91 |
+| HD-S | 12.9 / 22.0 / 71 | 6.5 | x2.80 | 9.6 / 20.8 / 50 | x1.97 |
+| M | 13.4 / 21.0 / 71 | 6.8 | x2.78 | 9.9 / 19.9 / 49 | x1.94 |
+| HD-M | 15.1 / 20.1 / 76 | 7.8 | x2.99 | 11.1 / 19.1 / 53 | x2.08 |
+| L | 15.1 / 19.3 / 73 | 7.8 | x2.87 | 10.9 / 18.4 / 50 | x1.98 |
+| HD | 16.2 / 19.3 / 78 | 8.4 | x3.07 | 11.7 / 18.4 / 54 | x2.11 |
+
+2. **Hips (pick 2): the hip class of record moves to the AK45-10 class as a minimum class.** It is still short at 1.4 m/s: hip pitch x1.36 (S), 1.47, 1.53, 1.78, 1.81, 1.95 (HD); hip roll x1.24, 1.40, 1.48, 1.71, 1.76, 1.88. So it is a floor for screening, not an answer. The drawn and BOM hip parts stay the MX-64AT (hip pitch) and XM540-W270-T (hip roll); which part meets the floor is for the fabricator.
+
+| Size | Hip pitch required at 1.4 m/s: peak N·m / rad/s / W | Hip roll required at 1.4 m/s: peak N·m / rad/s / W |
+| :--- | :--- | :--- |
+| S | 9.0 / 15.4 / 35 | 8.7 / 3.7 / 8 |
+| HD-S | 10.1 / 14.8 / 37 | 9.8 / 3.5 / 8 |
+| M | 10.7 / 14.3 / 38 | 10.4 / 3.3 / 8 |
+| HD-M | 12.4 / 13.8 / 43 | 12.0 / 3.1 / 9 |
+| L | 12.7 / 13.4 / 42 | 12.3 / 3.0 / 9 |
+| HD | 13.6 / 13.4 / 46 | 13.2 / 3.0 / 10 |
+
+3. **Sizing rule (pick 3), for every actuator sizing and for the daily parts sweep:** size at a literal 1.2–1.4 m/s with the **linear bridge** between the human fast-walk (1.75 m/s) and run (3.50 m/s) data (the literal walk is a human-equivalent 2.07–2.76 m/s on Unit-1's legs), and use the **fast-walk-moment bound** (bridge entry u = 0) as the pass/fail floor when screening parts. A candidate that fails the floor fails; one that passes the floor but not the bridge is marginal (report section 6b).
+4. **HD mass (pick 4a): the fully sized HD mass of 37.14 kg at 1.4 m/s is accepted**, 3.68 kg under the 40.82 kg cap (0.40 kg over the 90 % sizing guide, which is not a hard limit). The design-of-record mass is unchanged (HD complete design 16.46–19.29 kg, `docs/parts/MASS_GAPS.md`).
