@@ -68,7 +68,7 @@ def test_servo_map_counts_unique_and_pinout(lib):
     lines = enum_of("firmware/include/servo_map.h", "Line")
     models = enum_of("firmware/include/servo_map.h", "Model")
     assert lib.m_servo_count() == 73
-    assert [lib.m_count(lines[k]) for k in ("LINE_DXL", "LINE_STS_A", "LINE_STS_B", "LINE_CAN")] == [12, 14, 45, 2]
+    assert [lib.m_count(lines[k]) for k in ("LINE_DXL", "LINE_STS_A", "LINE_STS_B", "LINE_CAN")] == [10, 14, 45, 4]   # hip pitch IDs 3 and 9 moved to CAN (AK45-10, 2026-12-11 9:59 PM PT)
     rows = pinout_rows()
     assert sorted(rows) == list(range(1, 74))
     want_line = {"Dynamixel": "LINE_DXL", "STS A": "LINE_STS_A", "STS B": "LINE_STS_B", "CAN": "LINE_CAN"}
@@ -99,3 +99,20 @@ def test_servo_map_leg_ids_and_sides(lib):
 
 
 
+
+
+def test_hip_pitch_ak45_on_can_and_config_ids_match():
+    """Hip pitch IDs 3 and 9 are AK45-10 on CAN (Jade's delegated pick, Craig delegated 2026-12-11 9:59 PM PT); the CAN IDs in
+    hip_pitch_ak45_config.h equal those servo IDs and do not collide with the knee CAN IDs."""
+    rows = pinout_rows()
+    assert rows[3] == ("Left hip pitch", "CubeMars AK45-10 (CAN, not a Dynamixel)", "CAN")
+    assert rows[9] == ("Right hip pitch", "CubeMars AK45-10 (CAN, not a Dynamixel)", "CAN")
+    cfg = read("firmware/include/hip_pitch_ak45_config.h")
+    knee = read("firmware/include/knee_ak45_config.h")
+    ids = {k: int(re.search(k + r"\s*=\s*(\d+);", cfg).group(1)) for k in ("CAN_ID_LEFT", "CAN_ID_RIGHT")}
+    kids = {int(re.search(k + r"\s*=\s*(\d+);", knee).group(1)) for k in ("CAN_ID_LEFT", "CAN_ID_RIGHT")}
+    assert ids == {"CAN_ID_LEFT": 3, "CAN_ID_RIGHT": 9} and not (set(ids.values()) & kids)
+    smap = read("firmware/include/servo_map.h")
+    assert "{3, LINE_CAN, MODEL_AK45, JOINT_HIP_PITCH, SIDE_LEFT, 0}" in smap and "{9, LINE_CAN, MODEL_AK45, JOINT_HIP_PITCH, SIDE_RIGHT, 0}" in smap
+    main = read("firmware/src/main.cpp")
+    assert "sendBusServoPosition(Serial1, LEFT_LEG.hip_pitch" not in main and "sendBusServoPosition(Serial1, RIGHT_LEG.hip_pitch" not in main
