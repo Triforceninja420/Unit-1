@@ -2616,3 +2616,22 @@ Craig approved all eight bracketed picks of `docs/mechanical/HAND_DESIGN.md` sec
 
 No approved spec changed beyond these eight picks.
 
+## 2026-12-11, 4:28 PM PT — Get-up spec: Craig approved all five picks (Craig; logged by Jade)
+
+Craig approved all five picks of `docs/sim/FALL_RECOVERY.md` section 8 at 4:28 PM PT, Dec 11 2026. Spec and docs only; nothing trained or tuned.
+
+1. **Rise strategy: (a), the momentum rise from a half-kneeling lunge with arm support on the thighs.** Craig framed it as "M size and up". The doc's torque table shows HD-S at 7.2 N·m at 90° knee flexion, also over the AK45-10 peak of 7.0 N·m, so it is applied at every size except S; squat-to-stand stays an allowed path at S. **Extending it to HD-S is a Jade's call for Craig's review.**
+2. **Impact limits:** ≤ 4 × body weight per contact and ≤ 8 × total, adopted as provisional sim limits.
+3. **Ankle assumed: the parallel DAMIAO RSU ankle with the front-stacked DM-J6248P at all six sizes.** This changes the earlier recommendation (serial STS3250 + 2.5:1 stage). It follows Craig's 4:21 PM PT approvals: J6248P at S and HD-S too, a kneel pad over the front motor bays at M through HD, and 4 mm cranks. The STS3250 stays the interim placeholder actuator only. The kneeling phase of the rise loads the kneel pad over the motor bays. RSU torque per `docs/mechanical/PARALLEL_ANKLE_RSU.md`: about 40–57 N·m pitch and 27–39 N·m roll per size (brief); the doc's section 5 table gives worst-pose 39.4–55.2 N·m pitch and 34.3–44.1 N·m roll.
+4. **Ordering confirmed:** no dynamic-movement or sparring training starts before the full recovery chain passes its one-shot validation.
+5. **Padding:** checking the silicone thickness on the forearms, buttocks and hip sides for impact is a required step before sim contact tuning; the physical check is for the fabricator.
+
+Open items: OPEN_FLAGS B24. No approved spec changed with this entry.
+
+## 2026-12-11, 5:03 PM PT — Craig's calls on the voice call: HD-S rise, 1° uphill fix, 1.2–1.4 m/s walking work (Craig; logged by Jade)
+
+1. **Craig approved extending the momentum rise to HD-S (Jade's call confirmed), approved 5:03 PM PT, size name confirmed 5:05 PM PT; resolved.** The momentum rise from a half-kneeling lunge with arm support on the thighs (get-up pick 1, approved 4:28 PM PT) covers **HD-S, M, HD-M, L and HD; only S is excluded**, and squat-to-stand stays an allowed path at S. Craig approved the bracketed "[Keep HD-S in]"; the size name was confirmed at 5:05 PM PT. Applied in `docs/sim/FALL_RECOVERY.md`, `docs/sim/WALK_MODE_PASS8.md` section 8 and OPEN_FLAGS B24 (f).
+2. **GO on the 1° uphill fix**, which had been parked earlier today. Work is starting. The failure itself (OPEN_FLAGS B23 (b): uphill 1° fails at every size) stays open until the fix is shown.
+3. **GO on the 1.2–1.4 m/s walking work**, which had been parked earlier today. Work is starting. OPEN_FLAGS B23 (i) records the GO; the tracking gap (B23 (e)) stays open.
+
+No approved spec changed with this entry.

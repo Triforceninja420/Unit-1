@@ -7,8 +7,8 @@
 - **Three reusable primitives,** chained into one recovery:
   1. **Fall cushioning** (§3): spread the impact over several body surfaces.
   2. **Roll-over, supine to prone** (§4): turn from the back onto the belly.
-  3. **Self-rise** (§5): knees → squat → stand.
-- **Chain:** cushion → (roll-over if supine) → knees → squat → stand → hand off to the 3 s stand check and the pass-8 continuous stabilizer.
+  3. **Self-rise** (§5): knees → half-kneeling lunge → stand (momentum rise at every size except S; squat-to-stand stays an allowed path at S).
+- **Chain:** cushion → (roll-over if supine) → knees → lunge (or squat at S) → stand → hand off to the 3 s stand check and the pass-8 continuous stabilizer.
 - **Ordering (Craig 4:06 PM PT):** these primitives are **prerequisites for any future sparring or dynamic-movement work**. They are trained as foundational skills **before** any dynamic movement. No sparring, jumping, running or other dynamic-movement training starts until the self-rise chain passes its one-shot validation (§6).
 - **Depends on:**
   - the pass-8 stabilizer and its measured-state estimates (IMU-fused, gravity-referenced attitude; measured DCM), `docs/sim/WALK_MODE_PASS8.md` §2.1;
@@ -28,11 +28,12 @@
 | Hip roll | XM540-W270-T | 10.27 | ≈ 2.05 |
 | Hip yaw, shoulder yaw | XM430-W350-T | 3.93 | ≈ 0.79 |
 | Knee | CubeMars AK45-10 | 7.0 peak | 2.5 rated |
-| Ankle pitch | STS3250 + 2.5:1 stage in the sim model | 11.65 | — |
-| Ankle roll, elbow | STS3250 | 4.90 | 1.57 (16 kg·cm) |
+| Ankle pitch / roll (recovery spec) | Parallel DAMIAO RSU ankle, front-stacked DM-J6248P pair, 4 mm cranks, all six sizes (Craig 4:21 and 4:28 PM PT) | pitch 60.1–76.2 neutral / 39.4–55.2 worst pose; roll 43.7–55.4 neutral / 34.3–44.1 worst pose (`docs/mechanical/PARALLEL_ANKLE_RSU.md` §5, J6248P table) | — |
+| Ankle pitch / roll (interim placeholder only) | STS3250, interim placeholder actuator until the DAMIAO parts arrive | 4.90 (pitch 11.65 with the 2.5:1 stage in the walk sim model) | 1.57 |
+| Elbow | STS3250 | 4.90 | 1.57 (16 kg·cm) |
 | Forearm roll, wrist | STS3032 | 0.44 | 0.15 |
 
-The sim model's ankle pitch uses the 2.5:1 stage. The bare STS3250 ankle pitch is 4.90 N·m stall. **Which ankle the recovery spec assumes is an open pick (§8, pick 3).**
+**Ankle assumed (Craig 4:28 PM PT, pick 3):** the recovery spec assumes the **parallel DAMIAO RSU ankle with the front-stacked DM-J6248P at all six sizes**, with the 4 mm cranks, and the kneel pad over the front motor bays at M, HD-M, L and HD (Craig 4:21 PM PT, `docs/mechanical/PARALLEL_ANKLE_RSU.md` §18). The STS3250 stays the **interim placeholder actuator only**. The RSU ankle gives about 40–57 N·m pitch and 27–39 N·m roll per size on the brief's figures; the §5 table of that doc gives worst-pose 39.4–55.2 N·m pitch and 34.3–44.1 N·m roll. Either way the ankle is far above the STS3250 and is not a recovery shortfall. The walk sim still runs the serial ankle model, so a recovery sim needs an RSU ankle model or a torque-limit stand-in (open, B24).
 
 | Size | Sim mass kg | Upper arm mm | Forearm mm | Thigh = shin mm |
 |---|---|---|---|---|
@@ -76,7 +77,7 @@ The goal is to land on several padded surfaces at once, never on one hard point 
 | **Backward** | Hips and knees flex so the robot sits down onto the buttocks; arms go back and out with elbows bent, forearms and palms behind the hips; chin tucked | Buttocks / rear pod underside, both forearms or hands behind, then the back |
 | **Side (left / right)** | The lower arm goes out and down with the elbow bent, forearm along the floor; the lower hip and knee flex; the upper arm crosses the chest | Lower forearm, lower hip / thigh side, lower shin side |
 
-- Contact surfaces should be the silicone skin and pads. The knee pad (`docs/mechanical/KNEE_PAD.md`) is drawn for the crouch stop, not for falls. Whether the forearm, buttock and hip sides carry enough silicone for impact is **not checked** (open, §8 pick 5).
+- Contact surfaces should be the silicone skin and pads. The knee pad (`docs/mechanical/KNEE_PAD.md`) is drawn for the crouch stop, not for falls. Whether the forearm, buttock and hip sides carry enough silicone for impact is **not checked**. **Required step (Craig 4:28 PM PT, pick 5):** check the silicone thickness on the forearms, buttocks and hip sides for impact **before** sim contact tuning. The physical thickness check and any padding are **for the fabricator**.
 - **Head rule:** no posture may put the head in contact first. The neck tucks the chin in forward falls and holds the head off the floor in backward and side falls.
 
 ### 3.4 Compliance and damping at impact
@@ -96,7 +97,7 @@ Assumptions:
 - impact speed v = √(2gh);
 - the peak force is m·v² / (2·d) + m·g, for a stopping distance d of 40 mm (stiff landing) or 80 mm (compliant landing with skin and yielding joints).
 
-| Size | Mass kg | Fall height m | v m/s | Peak force, d = 40 mm (N, × body weight) | Peak force, d = 80 mm (N, × body weight) | Proposed per-contact limit |
+| Size | Mass kg | Fall height m | v m/s | Peak force, d = 40 mm (N, × body weight) | Peak force, d = 80 mm (N, × body weight) | Provisional per-contact limit (adopted) |
 |---|---|---|---|---|---|---|
 | S | 15.52 | 0.220 | 2.08 | 990 (6.5 ×) | 571 (3.8 ×) | ≤ 4 × body weight per contact, ≤ 8 × total |
 | HD-S | 17.57 | 0.236 | 2.15 | 1189 (6.9 ×) | 681 (4.0 ×) | same |
@@ -105,7 +106,7 @@ Assumptions:
 | L | 20.43 | 0.286 | 2.37 | 1633 (8.2 ×) | 917 (4.6 ×) | same |
 | HD | 21.84 | 0.286 | 2.37 | 1746 (8.2 ×) | 980 (4.6 ×) | same |
 
-- The limits are **proposals for Craig's review**, not computed allowables. The structural and servo-gear impact allowables are not in the repo.
+- **Adopted (Craig 4:28 PM PT, pick 2):** ≤ 4 × body weight per contact and ≤ 8 × total are the **provisional sim limits**. They are not computed allowables. The structural and servo-gear impact allowables are not in the repo.
 - With three or more contacts, the per-contact force is roughly the total divided by the number of contacts, if the contacts share the load. That sharing is the point of the postures.
 - **Joint torque at impact (ESTIMATE):** a landing on a bent arm with the forearm near horizontal puts a large share of the impact force on the elbow and shoulder. At 3–4 × body weight per arm, the elbow torque can exceed the STS3250 stall (4.90 N·m) at every size. So the arms must **yield** (low impedance), not brace. A braced arm is a failure mode (§3.6).
 
@@ -154,8 +155,12 @@ After rest, classify the resting pose from the gravity-referenced attitude:
 1. **To the knees.**
    - From prone: push the torso up with both forearms and hands, draw the knees under the hips, and come to a kneeling or all-fours pose.
    - From seated: roll to the side or forward onto the knees.
-2. **Push into a squat.** From kneeling, bring one foot forward into a half-kneeling lunge, plant it flat, and push up with the front leg and both arms, if the arms can reach the floor or a thigh. Then bring the other foot forward into a deep squat.
-3. **Squat to stand.** Extend the knees, hips and ankles to standing, with the stabilizer on from the moment both feet carry the weight.
+2. **Kneeling and the half-kneeling lunge.** From kneeling, bring one foot forward into a half-kneeling lunge and plant it flat.
+   - **Kneeling contact:** at M, HD-M, L and HD the kneeling shin bears on the **kneel pad over the front motor bays** of the RSU ankle (Craig 4:21 PM PT), not on the bare bays. At S and HD-S no kneel pad was specified; the front-stacked J6248P bays are there too, so whether those sizes need the same pad is open (B24).
+3. **Rise to stand.**
+   - **HD-S, M, HD-M, L and HD: momentum rise (Craig 4:28 PM PT, pick 1).** Push up out of the half-kneeling lunge with the front leg, with both hands or forearms pressing on the thighs for support, and use the upward momentum to carry the body through the deep-knee range where the quasi-static knee torque is over the AK45-10 peak. Bring the rear foot forward and stand.
+   - **S:** squat-to-stand stays an allowed path (bring the rear foot forward into a squat, then extend), as is the momentum rise.
+   - The stabilizer comes on from the moment both feet carry the weight.
 
 ### 5.3 Joints and torque needs against the current actuators (ESTIMATES)
 
@@ -180,12 +185,9 @@ Each knee then carries about ½·m·g·L·sin(φ/2), with φ the knee flexion an
 - This matches the known stance torque saturation of the walking passes.
 - **Arm push-up from prone (ESTIMATE):** with about half the body weight on the arms and a lever of half the arm length, the shoulder torque is about 9.7 (S) to 16.6 (HD) N·m per arm, against 5.72 N·m stall. A straight-arm push (load along the arm) needs much less. So the rise from prone should keep the arms as struts, or use the forearms only to get to all fours.
 - **Hip pitch** (MX-64AT, 5.72 N·m) in a deep squat is of the same order as the knee torque, so it is also over stall at the large sizes (ESTIMATE).
-- **Ways around it** (none chosen; §8):
-  - momentum: a fast rise from the half-kneeling lunge;
-  - arm support on the thighs or the floor;
-  - a one-leg-forward lunge, which loads one knee less at the cost of balance;
-  - accepting help at the large sizes;
-  - stronger knee / hip actuators (a design change, for Craig).
+- **Chosen (Craig 4:28 PM PT, pick 1): the momentum rise from a half-kneeling lunge with arm support on the thighs**, at every size except S.
+  - Craig framed it as "M size and up". The table above shows HD-S at 7.2 N·m at 90°, also over the 7.0 N·m peak, so HD-S uses it too. **Craig approved extending the momentum rise to HD-S (Jade's call confirmed), approved 5:03 PM PT, size name confirmed 5:05 PM PT; resolved.**
+  - Whether the momentum rise keeps the knee, and the hip pitch, within peak through the motion is **not yet simulated**; it is the first question of the self-rise sim test (§6).
 
 ### 5.4 Failure and abort
 
@@ -200,7 +202,7 @@ Each knee then carries about ½·m·g·L·sin(φ/2), with φ the knee flexion an
 
 | Primitive | Pass |
 |---|---|
-| Cushioning | ≥ 3 contacts share the impact; no head contact first; peak total contact force ≤ 8 × body weight and per contact ≤ 4 × (proposed); joint torques at impact ≤ stall (joints yield); at rest within 3 s of contact |
+| Cushioning | ≥ 3 contacts share the impact; no head contact first; peak total contact force ≤ 8 × body weight and per contact ≤ 4 × (provisional sim limits, adopted); joint torques at impact ≤ stall (joints yield); at rest within 3 s of contact |
 | Roll-over | Prone at rest within 6 s; no head contact; impact limits as above |
 | Self-rise | Standing within 20 s of the rise start; then the 3 s stand check passes with the stabilizer on |
 | Full chain | From a fall during walking or standing: cushion → (roll-over) → rise → 3 s stand passes |
@@ -232,16 +234,17 @@ Report per size: success share, peak contact forces, peak joint torques against 
 
 ## 7. Open torque shortfalls (flags)
 
+- **Rise strategy chosen:** momentum rise from a half-kneeling lunge at HD-S, M, HD-M, L and HD; not yet simulated.
 - **Squat-to-stand knee:** over the AK45-10 peak at every size except S at 90°, and at all sizes at 120°. HD-M, L and HD need 1.4–1.9 × peak (ESTIMATE).
 - **Hip pitch in the deep squat:** of the same order, over the MX-64AT stall at the large sizes (ESTIMATE).
 - **Arm push-up from prone:** over the shoulder stall if the arms are bent (ESTIMATE); use strut postures.
 - **Impact on a braced arm:** the elbow can exceed the STS3250 stall; compliance is required.
 - **Servo compliance:** back-driving the bus servos fast enough at impact is unverified.
 
-## 8. Picks for Craig
+## 8. Picks for Craig — all five approved (Craig, 4:28 PM PT, Dec 11 2026)
 
-1. Recovery strategy at the large sizes, where squat-to-stand is over the knee peak: **(a) momentum rise from a half-kneeling lunge with arm support on the thighs [recommended]**; (b) accept assisted standing at HD-M, L and HD; (c) study stronger knee / hip actuators (design change).
-2. Impact limits: **adopt the proposed ≤ 4 × body weight per contact and ≤ 8 × total as provisional sim limits [recommended]**, or set others.
-3. Ankle assumed for recovery: **the sim model's STS3250 + 2.5:1 stage [recommended]**, or the bare STS3250 (4.90 N·m pitch).
-4. Ordering: **confirm that no dynamic-movement or sparring training starts before the full recovery chain passes one-shot validation [recommended]**.
-5. Padding: **check the forearm, buttock and hip-side silicone thickness for impact before sim contact tuning [recommended]**.
+1. **Rise strategy: (a), the momentum rise from a half-kneeling lunge with arm support on the thighs.** Applied at every size except S; squat-to-stand stays an allowed path at S. Extending it to HD-S (7.2 N·m at 90°, over the 7.0 N·m peak) was a Jade's call for Craig's review. **Craig approved extending the momentum rise to HD-S (Jade's call confirmed), approved 5:03 PM PT, size name confirmed 5:05 PM PT; resolved.**
+2. **Impact limits:** ≤ 4 × body weight per contact and ≤ 8 × total, adopted as provisional sim limits.
+3. **Ankle:** the parallel DAMIAO RSU ankle with the front-stacked DM-J6248P at all six sizes (Craig 4:21 PM PT: J6248P at S and HD-S too, kneel pad over the front motor bays at M through HD, 4 mm cranks). This differs from the earlier recommendation (the serial STS3250 + 2.5:1 stage). The STS3250 stays the interim placeholder actuator only. The kneeling phase loads the kneel pad over the motor bays.
+4. **Ordering:** confirmed. No dynamic-movement or sparring training starts before the full recovery chain passes its one-shot validation.
+5. **Padding:** required. Check the silicone thickness on the forearms, buttocks and hip sides for impact before sim contact tuning; the physical check is for the fabricator.
