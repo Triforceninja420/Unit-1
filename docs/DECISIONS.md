@@ -3302,3 +3302,14 @@ This ladder replaces the old small-scale S/M/L millimeter ladder (449 / 516 / 58
 
 - **Standing build rule, full-size project (Craig, 2026-12-12 5:06 AM PT): custom-assemble-first.** Build every component custom from the start; swap in off-the-shelf stock parts only as they are found and verified to meet the scaled requirements. Custom is the default; catalog is the upgrade path.
 - **Cost philosophy, full-size project (Craig, 2026-12-12 5:06 AM PT).** Phase one: build-at-any-cost. Get a working full-size robot assembled with custom parts first, without optimizing for price. Phase two: cheapen-as-much-as-possible, which means swapping in cheaper stock parts and simplifying components, as a separate later phase. This applies to the full-size project; the earlier small-scale budget bands (under $15,000 fine, $15,000–20,000 sweating it, over $20,000 walk away) were for the small-scale custom model.
+
+
+## 2026-12-12, about 5:45 AM PT — Main CI after auto-merge: dispatch CI on main (automation rule: main CI green, merged branches deleted)
+
+Cause: the Auto PR workflow merges with GITHUB_TOKEN, and GitHub does not start push-triggered workflows for events made with that token, so CI never ran on main merge commits (e.g. 5660510, PR #40; 42c77fe, PR #41). The branch cleanup only runs after a successful push-event CI on main, so merged branches stayed undeleted.
+
+- `.github/workflows/auto-pr.yml`: after a successful merge, `gh workflow run ci.yml --ref main` (ci.yml has `workflow_dispatch`, commit 7707b8e); permission `actions: write` added.
+- `.github/workflows/auto-branch-cleanup.yml`: also runs for a CI run on main with event `workflow_dispatch`; on such a run it also sweeps head branches of earlier merged PRs into main. Unchanged safety checks: the branch tip must be fully contained in main (status behind or identical, ahead_by 0), never main; added: never `auto-opt-*`.
+- Bootstrapping: this PR is itself merged by the old workflow on main, so main CI on its own merge is not dispatched; the next auto-merge uses the new workflow.
+
+No approved spec changed with this entry.

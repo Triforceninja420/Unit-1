@@ -16,26 +16,35 @@ jobs:
   delete-merged-branches:
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'push' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
       github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
       SHA: ${{ github.event.workflow_run.head_sha }}
+      EVENT: ${{ github.event.workflow_run.event }}
     steps:
       - name: Delete head branches of PRs merged by this main commit
         run: |
           set -euo pipefail
           prs=$(gh api "repos/$REPO/commits/$SHA/pulls" \
             --jq ".[] | select(.merged_at != null and .base.ref == \"main\" and .merge_commit_sha == \"$SHA\" and .head.repo.full_name == \"$REPO\") | \"\(.number) \(.head.ref)\"")
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            # Dispatched main CI (after an auto-merge): also sweep merged head branches left from earlier auto-merges,
+            # which never got main CI. Same safety checks below: tip fully contained in main, never main, never auto-opt-*.
+            old=$(gh api --paginate "repos/$REPO/pulls?state=closed&base=main&per_page=100" \
+              --jq '.[] | select(.merged_at != null and .head.repo.full_name == $ENV.REPO) | "\(.number) \(.head.ref)"')
+            prs=$(printf '%s\n%s\n' "$prs" "$old" | sed '/^$/d' | sort -u -k2,2)
+          fi
           if [ -z "$prs" ]; then
-            echo "No PR merged into main by commit $SHA; nothing to delete."
+            echo "No merged PR to clean up; nothing to delete."
             exit 0
           fi
           fail=0
           while read -r num branch; do
             [ -z "$branch" ] && continue
+            case "$branch" in auto-opt-*) echo "PR #$num: branch $branch is auto-opt-*; skipping."; continue ;; esac
             if [ "$branch" = "main" ]; then
               echo "PR #$num: head branch is main; skipping."
               continue

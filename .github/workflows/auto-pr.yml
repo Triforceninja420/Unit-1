@@ -18,6 +18,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: auto-pr-${{ github.event.workflow_run.head_branch }}
@@ -88,5 +89,18 @@ jobs:
             echo "$out"
             gh pr comment "$pr" --repo "$REPO" --body "$(printf 'Automatic merge failed, so this PR is left open for review.\n\nAttempted merge of head `%s` (CI passed: %s) with a merge commit.\n\nReason reported by GitHub:\n```\n%s\n```' "$HEAD_SHA" "$RUN_URL" "$out")" || true
             echo "Merge of PR #$pr failed; PR left open."
+            exit 1
+          fi
+
+      - name: Start CI on main after the merge
+        # A merge made with GITHUB_TOKEN does not start push-triggered workflows, so main's CI never ran on the
+        # merge commit and the branch cleanup (which waits for main CI) never ran. Dispatch CI on main explicitly.
+        # ci.yml has workflow_dispatch (commit 7707b8e); this needs the actions: write permission above.
+        run: |
+          set -euo pipefail
+          if gh workflow run ci.yml --repo "$REPO" --ref main; then
+            echo "Dispatched CI on main after merging PR #$pr."
+          else
+            echo "Could not dispatch CI on main; dispatch it manually (workflow_dispatch on ci.yml, ref main)."
             exit 1
           fi
