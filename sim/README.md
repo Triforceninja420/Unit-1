@@ -19,6 +19,7 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/` 
 | `sim/variants.py` | Unit-1 size variants S / M / L / HD / HD-S / HD-M (Phase 4; HD-S and HD-M adopted by Craig 11:58 PM PT 2026-12-09): per-variant geometry, mass budget, skin weight ... |
 | `sim/walk_speed_requirements.py` | Walk pass 3 (docs/sim/WALK_MODE_PASS3.md): stretch speed targets per size and the paper actuator-requirements study (full silicone body headline, baseline skin and bare chassis columns, mass iteration to the 40.82 kg cap); writes `sim/mujoco/results/walk_speed_requirements.json` |
 | `sim/actuator_sizing_literal.py` | Actuator sizing re-run at a literal 1.2 and 1.4 m/s (docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md): per-joint required vs available peak torque, RMS, speed and power for the AK45-10, MX-64AT, XM540, STS3250 and DM-J6248P, shortfall factors, torque density, mass iteration, gait-bridge sensitivity; `--write`/`--check` the report's generated tables (paper ESTIMATES) |
+| `sim/getup_skills.py` | Get-up skill set torque screen (docs/sim/GETUP_SKILLS.md): per-size quasi-static joint torque, rise-work check, chair heights, palm loads and the state graph of the new get-up skills; paper ESTIMATES, no sim, no held-out set; `--write` rewrites the generated block of the doc, `--check` fails if it is stale |
 
 ## sim/mujoco/ — MuJoCo models, controllers and studies (code and the one input file)
 
