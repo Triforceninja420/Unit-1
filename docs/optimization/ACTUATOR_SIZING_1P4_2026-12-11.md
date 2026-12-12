@@ -47,12 +47,12 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 
 | Joint / actuator | S | HD-S | M | HD-M | L | HD |
 |---|---|---|---|---|---|---|
-| Hip pitch: MX-64AT (BOM) | 1.99 -> 3.25 -> **3.83** | 2.21 -> 3.54 -> **4.17** | 2.33 -> 3.61 -> **4.24** | 2.71 -> 4.06 -> **4.76** | 2.76 -> 4.02 -> **4.71** | 2.97 -> 4.32 -> **5.05** |
-| Hip pitch: AK45-10 (as in the walk sim) | 0.87 -> 1.15 -> **1.36** | 0.94 -> 1.26 -> **1.48** | 1.02 -> 1.31 -> **1.53** | 1.23 -> 1.52 -> **1.78** | 1.29 -> 1.54 -> **1.81** | 1.39 -> 1.66 -> **1.95** |
-| Hip roll: XM540-W270-T (BOM) | 0.85 -> 1.10 -> **1.22** | 0.82 -> 1.04 -> **1.14** | 0.79 -> 0.98 -> **1.09** | 0.81 -> 1.00 -> **1.20** | 0.86 -> 1.02 -> **1.20** | 0.91 -> 1.09 -> **1.28** |
-| Hip roll: AK45-10 (as in the walk sim) | 0.77 -> 1.06 -> **1.24** | 0.91 -> 1.19 -> **1.40** | 0.99 -> 1.26 -> **1.48** | 1.19 -> 1.46 -> **1.71** | 1.26 -> 1.50 -> **1.76** | 1.34 -> 1.60 -> **1.88** |
-| Knee: AK45-10 | 1.15 -> 1.91 -> **2.70** | 1.11 -> 1.98 -> **2.81** | 1.08 -> 1.94 -> **2.78** | 1.04 -> 2.08 -> **2.99** | 1.01 -> 1.98 -> **2.87** | 1.08 -> 2.11 -> **3.07** |
-| Ankle pitch: STS3250 + 2.5:1 stage (interim) | 3.61 -> 9.04 -> **12.55** | 4.02 -> 9.31 -> **13.12** | 4.28 -> 9.12 -> **13.04** | 4.94 -> 9.68 -> **14.07** | 5.09 -> 9.17 -> **13.55** | 5.43 -> 9.77 -> **14.44** |
+| Hip pitch: MX-64AT (BOM) | 1.99 -> 3.29 -> **3.89** | 2.24 -> 3.58 -> **4.22** | 2.35 -> 3.65 -> **4.29** | 2.73 -> 4.10 -> **4.81** | 2.79 -> 4.06 -> **4.76** | 3.00 -> 4.36 -> **5.11** |
+| Hip pitch: AK45-10 (as in the walk sim) | 0.87 -> 1.17 -> **1.38** | 0.95 -> 1.27 -> **1.50** | 1.04 -> 1.32 -> **1.55** | 1.24 -> 1.53 -> **1.80** | 1.30 -> 1.56 -> **1.83** | 1.40 -> 1.68 -> **1.97** |
+| Hip roll: XM540-W270-T (BOM) | 0.85 -> 1.10 -> **1.22** | 0.82 -> 1.04 -> **1.14** | 0.79 -> 0.98 -> **1.11** | 0.82 -> 1.01 -> **1.21** | 0.87 -> 1.03 -> **1.21** | 0.92 -> 1.10 -> **1.29** |
+| Hip roll: AK45-10 (as in the walk sim) | 0.79 -> 1.08 -> **1.26** | 0.92 -> 1.21 -> **1.42** | 1.01 -> 1.28 -> **1.50** | 1.20 -> 1.48 -> **1.73** | 1.27 -> 1.52 -> **1.78** | 1.36 -> 1.62 -> **1.90** |
+| Knee: AK45-10 | 1.15 -> 1.94 -> **2.74** | 1.11 -> 2.00 -> **2.85** | 1.08 -> 1.96 -> **2.81** | 1.04 -> 2.10 -> **3.02** | 1.02 -> 2.00 -> **2.90** | 1.10 -> 2.13 -> **3.10** |
+| Ankle pitch: STS3250 + 2.5:1 stage (interim) | 3.63 -> 9.17 -> **12.73** | 4.08 -> 9.44 -> **13.29** | 4.34 -> 9.24 -> **13.21** | 5.00 -> 9.79 -> **14.23** | 5.15 -> 9.27 -> **13.70** | 5.48 -> 9.88 -> **14.60** |
 | Ankle pitch: 2 x DM-J6248P RSU (target) | 0.72 -> 0.91 -> **0.99** | 0.73 -> 0.91 -> **0.99** | 0.75 -> 0.92 -> **1.00** | 0.76 -> 0.92 -> **1.00** | 0.77 -> 0.92 -> **0.99** | 0.77 -> 0.92 -> **0.99** |
 | Ankle roll: STS3250 direct (interim) | 0.72 -> 0.72 -> **0.72** | 0.88 -> 0.88 -> **0.88** | 0.94 -> 0.94 -> **0.94** | 1.13 -> 1.13 -> **1.13** | 1.16 -> 1.16 -> **1.16** | 1.26 -> 1.26 -> **1.26** |
 | Ankle roll: 2 x DM-J6248P RSU (target) | 0.10 -> 0.10 -> **0.10** | 0.12 -> 0.12 -> **0.12** | 0.12 -> 0.12 -> **0.12** | 0.13 -> 0.13 -> **0.13** | 0.13 -> 0.13 -> **0.13** | 0.14 -> 0.14 -> **0.14** |
@@ -61,104 +61,104 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 
 | Size | Leg mm | Skin-on kg | Old v m/s (E43) | Fr at old | v 1.2: Fr / human-equiv m/s | v 1.4: Fr / human-equiv m/s |
 |---|---|---|---|---|---|---|
-| S | 238 | 17.89 | 0.71 | 0.22 | 0.62 / 2.36 | 0.84 / 2.76 |
-| HD-S | 256 | 19.40 | 0.74 | 0.22 | 0.57 / 2.28 | 0.78 / 2.66 |
-| M | 273 | 19.97 | 0.76 | 0.22 | 0.54 / 2.20 | 0.73 / 2.57 |
-| HD-M | 292 | 22.34 | 0.79 | 0.22 | 0.50 / 2.13 | 0.69 / 2.49 |
-| L | 310 | 22.32 | 0.81 | 0.22 | 0.47 / 2.07 | 0.65 / 2.42 |
-| HD | 310 | 23.79 | 0.81 | 0.22 | 0.47 / 2.07 | 0.65 / 2.42 |
+| S | 238 | 18.14 | 0.71 | 0.22 | 0.62 / 2.36 | 0.84 / 2.76 |
+| HD-S | 256 | 19.65 | 0.74 | 0.22 | 0.57 / 2.28 | 0.78 / 2.66 |
+| M | 273 | 20.23 | 0.76 | 0.22 | 0.54 / 2.20 | 0.73 / 2.57 |
+| HD-M | 292 | 22.60 | 0.79 | 0.22 | 0.50 / 2.13 | 0.69 / 2.49 |
+| L | 310 | 22.57 | 0.81 | 0.22 | 0.47 / 2.07 | 0.65 / 2.42 |
+| HD | 310 | 24.05 | 0.81 | 0.22 | 0.47 / 2.07 | 0.65 / 2.42 |
 
 **2. Before / after: required peak torque N m (x1.2 margin, sleeve included) / peak joint speed x1.25 rad/s / power capability W**, old E43 walk -> literal 1.2 -> literal 1.4 m/s, today's skin-on mass. Ankle pitch includes the repo's stair and sim balance terms; ankle roll has no speed requirement in the repo (TBD).
 
 | Size | Joint | Old | 1.2 m/s | 1.4 m/s | 1.4 / old (torque, speed, power) |
 |---|---|---|---|---|---|
-| S | Hip pitch | 5.6 / 12.6 / 18 | 7.7 / 15.3 / 29 | 9.0 / 15.4 / 35 | x1.61, x1.22, x1.97 |
-| S | Hip roll | 5.4 / 2.6 / 3 | 7.4 / 3.3 / 6 | 8.7 / 3.7 / 8 | x1.61, x1.43, x2.30 |
-| S | Knee | 4.3 / 16.8 / 18 | 8.9 / 21.9 / 49 | 11.8 / 23.2 / 69 | x2.75, x1.38, x3.80 |
-| S | Ankle pitch | 9.8 / 11.3 / 33 | 11.5 / 14.4 / 83 | 13.1 / 15.7 / 115 | x1.34, x1.39, x3.51 |
+| S | Hip pitch | 5.7 / 12.6 / 18 | 7.8 / 15.3 / 30 | 9.1 / 15.4 / 35 | x1.61, x1.22, x1.97 |
+| S | Hip roll | 5.5 / 2.6 / 4 | 7.5 / 3.3 / 6 | 8.8 / 3.7 / 8 | x1.61, x1.43, x2.30 |
+| S | Knee | 4.4 / 16.8 / 18 | 9.0 / 21.9 / 49 | 12.0 / 23.2 / 70 | x2.75, x1.38, x3.80 |
+| S | Ankle pitch | 10.0 / 11.3 / 33 | 11.6 / 14.4 / 84 | 13.3 / 15.7 / 116 | x1.34, x1.39, x3.51 |
 | S | Ankle roll | 3.5 / - / - | 3.5 / - / - | 3.5 / - / - | x1.00, -, - |
-| HD-S | Hip pitch | 6.6 / 12.1 / 20 | 8.7 / 14.7 / 32 | 10.2 / 14.8 / 38 | x1.55, x1.22, x1.89 |
-| HD-S | Hip roll | 6.3 / 2.5 / 4 | 8.3 / 3.1 / 7 | 9.8 / 3.5 / 8 | x1.55, x1.39, x2.16 |
-| HD-S | Knee | 5.1 / 16.2 / 20 | 9.7 / 20.8 / 50 | 13.0 / 22.0 / 71 | x2.57, x1.36, x3.50 |
-| HD-S | Ankle pitch | 11.4 / 10.9 / 37 | 12.9 / 13.6 / 85 | 14.8 / 14.8 / 120 | x1.30, x1.36, x3.26 |
+| HD-S | Hip pitch | 6.7 / 12.1 / 20 | 8.8 / 14.7 / 32 | 10.3 / 14.8 / 38 | x1.55, x1.22, x1.89 |
+| HD-S | Hip roll | 6.4 / 2.5 / 4 | 8.5 / 3.1 / 7 | 9.9 / 3.5 / 9 | x1.55, x1.39, x2.16 |
+| HD-S | Knee | 5.1 / 16.2 / 21 | 9.8 / 20.8 / 51 | 13.1 / 22.0 / 72 | x2.57, x1.36, x3.50 |
+| HD-S | Ankle pitch | 11.6 / 10.9 / 37 | 13.1 / 13.6 / 86 | 15.0 / 14.8 / 122 | x1.30, x1.36, x3.26 |
 | HD-S | Ankle roll | 4.3 / - / - | 4.3 / - / - | 4.3 / - / - | x1.00, -, - |
-| M | Hip pitch | 7.2 / 11.7 / 21 | 9.1 / 14.2 / 33 | 10.7 / 14.3 / 38 | x1.50, x1.22, x1.82 |
-| M | Hip roll | 7.0 / 2.4 / 4 | 8.9 / 3.0 / 7 | 10.4 / 3.3 / 8 | x1.49, x1.36, x2.04 |
-| M | Knee | 5.5 / 15.6 / 22 | 9.9 / 19.9 / 49 | 13.4 / 21.0 / 71 | x2.42, x1.34, x3.26 |
-| M | Ankle pitch | 12.6 / 10.6 / 39 | 13.8 / 13.0 / 83 | 15.8 / 14.1 / 119 | x1.26, x1.33, x3.05 |
+| M | Hip pitch | 7.2 / 11.7 / 21 | 9.3 / 14.2 / 33 | 10.8 / 14.3 / 39 | x1.50, x1.22, x1.82 |
+| M | Hip roll | 7.0 / 2.4 / 4 | 9.0 / 3.0 / 7 | 10.5 / 3.3 / 9 | x1.49, x1.36, x2.04 |
+| M | Knee | 5.6 / 15.6 / 22 | 10.0 / 19.9 / 50 | 13.6 / 21.0 / 71 | x2.42, x1.34, x3.26 |
+| M | Ankle pitch | 12.8 / 10.6 / 40 | 14.0 / 13.0 / 85 | 16.0 / 14.1 / 121 | x1.26, x1.33, x3.05 |
 | M | Ankle roll | 4.6 / - / - | 4.6 / - / - | 4.6 / - / - | x1.00, -, - |
-| HD-M | Hip pitch | 8.6 / 11.4 / 24 | 10.6 / 13.8 / 37 | 12.4 / 13.8 / 43 | x1.45, x1.22, x1.76 |
-| HD-M | Hip roll | 8.3 / 2.3 / 5 | 10.2 / 2.8 / 7 | 12.0 / 3.1 / 9 | x1.45, x1.34, x1.93 |
-| HD-M | Knee | 6.6 / 15.1 / 25 | 11.1 / 19.1 / 53 | 15.1 / 20.1 / 76 | x2.28, x1.33, x3.03 |
-| HD-M | Ankle pitch | 15.0 / 10.2 / 45 | 16.1 / 12.4 / 89 | 18.4 / 13.4 / 129 | x1.22, x1.31, x2.85 |
+| HD-M | Hip pitch | 8.7 / 11.4 / 25 | 10.7 / 13.8 / 37 | 12.6 / 13.8 / 43 | x1.45, x1.22, x1.76 |
+| HD-M | Hip roll | 8.4 / 2.3 / 5 | 10.3 / 2.8 / 7 | 12.1 / 3.1 / 9 | x1.45, x1.34, x1.93 |
+| HD-M | Knee | 6.7 / 15.1 / 25 | 11.2 / 19.1 / 53 | 15.3 / 20.1 / 77 | x2.28, x1.33, x3.03 |
+| HD-M | Ankle pitch | 15.2 / 10.2 / 46 | 16.2 / 12.4 / 90 | 18.6 / 13.4 / 130 | x1.22, x1.31, x2.85 |
 | HD-M | Ankle roll | 5.5 / - / - | 5.5 / - / - | 5.5 / - / - | x1.00, -, - |
-| L | Hip pitch | 9.0 / 11.0 / 25 | 10.8 / 13.4 / 36 | 12.7 / 13.4 / 42 | x1.40, x1.21, x1.71 |
-| L | Hip roll | 8.8 / 2.3 / 5 | 10.5 / 2.7 / 7 | 12.3 / 3.0 / 9 | x1.40, x1.31, x1.84 |
-| L | Knee | 7.0 / 14.7 / 26 | 10.9 / 18.4 / 50 | 15.1 / 19.3 / 73 | x2.16, x1.31, x2.83 |
-| L | Ankle pitch | 15.9 / 9.9 / 47 | 16.6 / 11.8 / 84 | 19.0 / 12.8 / 124 | x1.19, x1.29, x2.66 |
+| L | Hip pitch | 9.1 / 11.0 / 25 | 10.9 / 13.4 / 37 | 12.8 / 13.4 / 43 | x1.40, x1.21, x1.71 |
+| L | Hip roll | 8.9 / 2.3 / 5 | 10.6 / 2.7 / 7 | 12.5 / 3.0 / 9 | x1.40, x1.31, x1.84 |
+| L | Knee | 7.1 / 14.7 / 26 | 11.1 / 18.4 / 51 | 15.3 / 19.3 / 74 | x2.16, x1.31, x2.83 |
+| L | Ankle pitch | 16.1 / 9.9 / 47 | 16.8 / 11.8 / 85 | 19.2 / 12.8 / 125 | x1.19, x1.29, x2.66 |
 | L | Ankle roll | 5.7 / - / - | 5.7 / - / - | 5.7 / - / - | x1.00, -, - |
-| HD | Hip pitch | 9.7 / 11.0 / 27 | 11.6 / 13.4 / 39 | 13.6 / 13.4 / 46 | x1.40, x1.21, x1.70 |
-| HD | Hip roll | 9.4 / 2.3 / 5 | 11.2 / 2.7 / 8 | 13.2 / 3.0 / 10 | x1.40, x1.31, x1.84 |
-| HD | Knee | 7.5 / 14.7 / 28 | 11.7 / 18.4 / 54 | 16.2 / 19.3 / 78 | x2.15, x1.31, x2.83 |
-| HD | Ankle pitch | 17.0 / 9.9 / 50 | 17.7 / 11.8 / 89 | 20.2 / 12.8 / 132 | x1.19, x1.29, x2.66 |
+| HD | Hip pitch | 9.8 / 11.0 / 27 | 11.7 / 13.4 / 39 | 13.8 / 13.4 / 46 | x1.40, x1.21, x1.70 |
+| HD | Hip roll | 9.5 / 2.3 / 5 | 11.3 / 2.7 / 8 | 13.3 / 3.0 / 10 | x1.40, x1.31, x1.84 |
+| HD | Knee | 7.6 / 14.7 / 28 | 11.8 / 18.4 / 54 | 16.3 / 19.3 / 79 | x2.15, x1.31, x2.83 |
+| HD | Ankle pitch | 17.2 / 9.9 / 50 | 17.9 / 11.8 / 90 | 20.4 / 12.8 / 134 | x1.19, x1.29, x2.66 |
 | HD | Ankle roll | 6.2 / - / - | 6.2 / - / - | 6.2 / - / - | x1.00, -, - |
 
 **3. Required vs available at a literal 1.4 m/s.** Each cell is required / available. **Shortfall** = the largest of the peak-torque, speed and power factors (above 1.00 the actuator cannot do it) and the metric that sets it. The RMS factor (RMS torque / continuous or rated torque) is an ESTIMATE on both sides (rated figures: AK45-10 and STS3250 rated; MX-64AT and XM540 continuous = 20 % of stall, ESTIMATE in sim/mujoco/servos.py; DM-J6248P rated x pose factor) and is reported beside the shortfall, not inside it. Old (E43) shortfall in the last column.
 
 | Size | Joint | Actuator | Peak N m | Speed rad/s | Power W | **Shortfall** (sets it) | RMS factor (ESTIMATE) | Old shortfall |
 |---|---|---|---|---|---|---|---|---|
-| S | Hip pitch | MX-64AT (BOM) | 9.0 / 5.7 | 15.4 / 6.3 | 35 / 9 | **x3.83** (power) | x5.56 (6.4 / 1.1) | x1.99 |
-| S | Hip pitch | AK45-10 (as in the walk sim) | 9.0 / 7.0 | 15.4 / 14.5 | 35 / 25 | **x1.36** (power) | x2.54 (6.4 / 2.5) | x0.87 |
-| S | Hip roll | XM540-W270-T (BOM) | 8.7 / 10.3 | 3.7 / 3.0 | 8 / 8 | **x1.22** (speed) | x2.11 (4.3 / 2.1) | x0.85 |
-| S | Hip roll | AK45-10 (as in the walk sim) | 8.7 / 7.0 | 3.7 / 14.5 | 8 / 25 | **x1.24** (peak torque) | x1.73 (4.3 / 2.5) | x0.77 |
-| S | Knee | AK45-10 | 11.8 / 7.0 | 23.2 / 14.5 | 69 / 25 | **x2.70** (power) | x2.35 (5.9 / 2.5) | x1.15 |
-| S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 13.1 / 11.6 | 15.7 / 3.1 | 115 / 9 | **x12.55** (power) | x1.75 (6.5 / 3.7) | x3.61 |
-| S | Ankle pitch | 2 x DM-J6248P RSU (target) | 13.1 / 39.4 | 15.7 / 15.8 | 115 / 156 | **x0.99** (speed) | x0.53 (6.5 / 12.2) | x0.72 |
+| S | Hip pitch | MX-64AT (BOM) | 9.1 / 5.7 | 15.4 / 6.3 | 35 / 9 | **x3.89** (power) | x5.63 (6.4 / 1.1) | x1.99 |
+| S | Hip pitch | AK45-10 (as in the walk sim) | 9.1 / 7.0 | 15.4 / 14.5 | 35 / 25 | **x1.38** (power) | x2.58 (6.4 / 2.5) | x0.87 |
+| S | Hip roll | XM540-W270-T (BOM) | 8.8 / 10.3 | 3.7 / 3.0 | 8 / 8 | **x1.22** (speed) | x2.14 (4.4 / 2.1) | x0.85 |
+| S | Hip roll | AK45-10 (as in the walk sim) | 8.8 / 7.0 | 3.7 / 14.5 | 8 / 25 | **x1.26** (peak torque) | x1.76 (4.4 / 2.5) | x0.79 |
+| S | Knee | AK45-10 | 12.0 / 7.0 | 23.2 / 14.5 | 70 / 25 | **x2.74** (power) | x2.39 (6.0 / 2.5) | x1.15 |
+| S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 13.3 / 11.6 | 15.7 / 3.1 | 116 / 9 | **x12.73** (power) | x1.77 (6.6 / 3.7) | x3.63 |
+| S | Ankle pitch | 2 x DM-J6248P RSU (target) | 13.3 / 39.4 | 15.7 / 15.8 | 116 / 156 | **x0.99** (speed) | x0.54 (6.6 / 12.2) | x0.72 |
 | S | Ankle roll | STS3250 direct (interim) | 3.5 / 4.9 | - | - | **x0.72** (peak torque) | x1.12 (1.8 / 1.6) | x0.72 |
 | S | Ankle roll | 2 x DM-J6248P RSU (target) | 3.5 / 34.3 | - | - | **x0.10** (peak torque) | x0.17 (1.8 / 10.6) | x0.10 |
-| HD-S | Hip pitch | MX-64AT (BOM) | 10.2 / 5.7 | 14.8 / 6.3 | 38 / 9 | **x4.17** (power) | x6.28 (7.2 / 1.1) | x2.21 |
-| HD-S | Hip pitch | AK45-10 (as in the walk sim) | 10.2 / 7.0 | 14.8 / 14.5 | 38 / 25 | **x1.48** (power) | x2.88 (7.2 / 2.5) | x0.94 |
-| HD-S | Hip roll | XM540-W270-T (BOM) | 9.8 / 10.3 | 3.5 / 3.0 | 8 / 8 | **x1.14** (speed) | x2.40 (4.9 / 2.1) | x0.82 |
-| HD-S | Hip roll | AK45-10 (as in the walk sim) | 9.8 / 7.0 | 3.5 / 14.5 | 8 / 25 | **x1.40** (peak torque) | x1.97 (4.9 / 2.5) | x0.91 |
-| HD-S | Knee | AK45-10 | 13.0 / 7.0 | 22.0 / 14.5 | 71 / 25 | **x2.81** (power) | x2.61 (6.5 / 2.5) | x1.11 |
-| HD-S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 14.8 / 11.6 | 14.8 / 3.1 | 120 / 9 | **x13.12** (power) | x2.00 (7.5 / 3.7) | x4.02 |
-| HD-S | Ankle pitch | 2 x DM-J6248P RSU (target) | 14.8 / 43.5 | 14.8 / 14.9 | 120 / 162 | **x0.99** (speed) | x0.55 (7.5 / 13.4) | x0.73 |
+| HD-S | Hip pitch | MX-64AT (BOM) | 10.3 / 5.7 | 14.8 / 6.3 | 38 / 9 | **x4.22** (power) | x6.36 (7.3 / 1.1) | x2.24 |
+| HD-S | Hip pitch | AK45-10 (as in the walk sim) | 10.3 / 7.0 | 14.8 / 14.5 | 38 / 25 | **x1.50** (power) | x2.91 (7.3 / 2.5) | x0.95 |
+| HD-S | Hip roll | XM540-W270-T (BOM) | 9.9 / 10.3 | 3.5 / 3.0 | 9 / 8 | **x1.14** (speed) | x2.43 (5.0 / 2.1) | x0.82 |
+| HD-S | Hip roll | AK45-10 (as in the walk sim) | 9.9 / 7.0 | 3.5 / 14.5 | 9 / 25 | **x1.42** (peak torque) | x2.00 (5.0 / 2.5) | x0.92 |
+| HD-S | Knee | AK45-10 | 13.1 / 7.0 | 22.0 / 14.5 | 72 / 25 | **x2.85** (power) | x2.65 (6.6 / 2.5) | x1.11 |
+| HD-S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 15.0 / 11.6 | 14.8 / 3.1 | 122 / 9 | **x13.29** (power) | x2.03 (7.6 / 3.7) | x4.08 |
+| HD-S | Ankle pitch | 2 x DM-J6248P RSU (target) | 15.0 / 43.5 | 14.8 / 14.9 | 122 / 162 | **x0.99** (speed) | x0.56 (7.6 / 13.4) | x0.73 |
 | HD-S | Ankle roll | STS3250 direct (interim) | 4.3 / 4.9 | - | - | **x0.88** (peak torque) | x1.39 (2.2 / 1.6) | x0.88 |
 | HD-S | Ankle roll | 2 x DM-J6248P RSU (target) | 4.3 / 36.8 | - | - | **x0.12** (peak torque) | x0.19 (2.2 / 11.4) | x0.12 |
-| M | Hip pitch | MX-64AT (BOM) | 10.7 / 5.7 | 14.3 / 6.3 | 38 / 9 | **x4.24** (power) | x6.62 (7.6 / 1.1) | x2.33 |
-| M | Hip pitch | AK45-10 (as in the walk sim) | 10.7 / 7.0 | 14.3 / 14.5 | 38 / 25 | **x1.53** (peak torque) | x3.03 (7.6 / 2.5) | x1.02 |
-| M | Hip roll | XM540-W270-T (BOM) | 10.4 / 10.3 | 3.3 / 3.0 | 8 / 8 | **x1.09** (power) | x2.57 (5.3 / 2.1) | x0.79 |
-| M | Hip roll | AK45-10 (as in the walk sim) | 10.4 / 7.0 | 3.3 / 14.5 | 8 / 25 | **x1.48** (peak torque) | x2.11 (5.3 / 2.5) | x0.99 |
-| M | Knee | AK45-10 | 13.4 / 7.0 | 21.0 / 14.5 | 71 / 25 | **x2.78** (power) | x2.73 (6.8 / 2.5) | x1.08 |
-| M | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 15.8 / 11.6 | 14.1 / 3.1 | 119 / 9 | **x13.04** (power) | x2.16 (8.1 / 3.7) | x4.28 |
-| M | Ankle pitch | 2 x DM-J6248P RSU (target) | 15.8 / 47.5 | 14.1 / 14.1 | 119 / 168 | **x1.00** (speed) | x0.55 (8.1 / 14.7) | x0.75 |
+| M | Hip pitch | MX-64AT (BOM) | 10.8 / 5.7 | 14.3 / 6.3 | 39 / 9 | **x4.29** (power) | x6.70 (7.7 / 1.1) | x2.35 |
+| M | Hip pitch | AK45-10 (as in the walk sim) | 10.8 / 7.0 | 14.3 / 14.5 | 39 / 25 | **x1.55** (peak torque) | x3.07 (7.7 / 2.5) | x1.04 |
+| M | Hip roll | XM540-W270-T (BOM) | 10.5 / 10.3 | 3.3 / 3.0 | 9 / 8 | **x1.11** (power) | x2.61 (5.4 / 2.1) | x0.79 |
+| M | Hip roll | AK45-10 (as in the walk sim) | 10.5 / 7.0 | 3.3 / 14.5 | 9 / 25 | **x1.50** (peak torque) | x2.14 (5.4 / 2.5) | x1.01 |
+| M | Knee | AK45-10 | 13.6 / 7.0 | 21.0 / 14.5 | 71 / 25 | **x2.81** (power) | x2.76 (6.9 / 2.5) | x1.08 |
+| M | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 16.0 / 11.6 | 14.1 / 3.1 | 121 / 9 | **x13.21** (power) | x2.19 (8.2 / 3.7) | x4.34 |
+| M | Ankle pitch | 2 x DM-J6248P RSU (target) | 16.0 / 47.5 | 14.1 / 14.1 | 121 / 168 | **x1.00** (speed) | x0.55 (8.2 / 14.7) | x0.75 |
 | M | Ankle roll | STS3250 direct (interim) | 4.6 / 4.9 | - | - | **x0.94** (peak torque) | x1.49 (2.3 / 1.6) | x0.94 |
 | M | Ankle roll | 2 x DM-J6248P RSU (target) | 4.6 / 39.3 | - | - | **x0.12** (peak torque) | x0.19 (2.3 / 12.2) | x0.12 |
-| HD-M | Hip pitch | MX-64AT (BOM) | 12.4 / 5.7 | 13.8 / 6.3 | 43 / 9 | **x4.76** (power) | x7.68 (8.8 / 1.1) | x2.71 |
-| HD-M | Hip pitch | AK45-10 (as in the walk sim) | 12.4 / 7.0 | 13.8 / 14.5 | 43 / 25 | **x1.78** (peak torque) | x3.52 (8.8 / 2.5) | x1.23 |
-| HD-M | Hip roll | XM540-W270-T (BOM) | 12.0 / 10.3 | 3.1 / 3.0 | 9 / 8 | **x1.20** (power) | x3.00 (6.2 / 2.1) | x0.81 |
-| HD-M | Hip roll | AK45-10 (as in the walk sim) | 12.0 / 7.0 | 3.1 / 14.5 | 9 / 25 | **x1.71** (peak torque) | x2.46 (6.2 / 2.5) | x1.19 |
-| HD-M | Knee | AK45-10 | 15.1 / 7.0 | 20.1 / 14.5 | 76 / 25 | **x2.99** (power) | x3.11 (7.8 / 2.5) | x1.04 |
-| HD-M | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 18.4 / 11.6 | 13.4 / 3.1 | 129 / 9 | **x14.07** (power) | x2.53 (9.4 / 3.7) | x4.94 |
-| HD-M | Ankle pitch | 2 x DM-J6248P RSU (target) | 18.4 / 51.6 | 13.4 / 13.4 | 129 / 173 | **x1.00** (speed) | x0.59 (9.4 / 15.9) | x0.76 |
+| HD-M | Hip pitch | MX-64AT (BOM) | 12.6 / 5.7 | 13.8 / 6.3 | 43 / 9 | **x4.81** (power) | x7.77 (8.9 / 1.1) | x2.73 |
+| HD-M | Hip pitch | AK45-10 (as in the walk sim) | 12.6 / 7.0 | 13.8 / 14.5 | 43 / 25 | **x1.80** (peak torque) | x3.56 (8.9 / 2.5) | x1.24 |
+| HD-M | Hip roll | XM540-W270-T (BOM) | 12.1 / 10.3 | 3.1 / 3.0 | 9 / 8 | **x1.21** (power) | x3.03 (6.2 / 2.1) | x0.82 |
+| HD-M | Hip roll | AK45-10 (as in the walk sim) | 12.1 / 7.0 | 3.1 / 14.5 | 9 / 25 | **x1.73** (peak torque) | x2.49 (6.2 / 2.5) | x1.20 |
+| HD-M | Knee | AK45-10 | 15.3 / 7.0 | 20.1 / 14.5 | 77 / 25 | **x3.02** (power) | x3.14 (7.8 / 2.5) | x1.04 |
+| HD-M | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 18.6 / 11.6 | 13.4 / 3.1 | 130 / 9 | **x14.23** (power) | x2.56 (9.5 / 3.7) | x5.00 |
+| HD-M | Ankle pitch | 2 x DM-J6248P RSU (target) | 18.6 / 51.6 | 13.4 / 13.4 | 130 / 173 | **x1.00** (speed) | x0.60 (9.5 / 15.9) | x0.76 |
 | HD-M | Ankle roll | STS3250 direct (interim) | 5.5 / 4.9 | - | - | **x1.13** (peak torque) | x1.81 (2.8 / 1.6) | x1.13 |
 | HD-M | Ankle roll | 2 x DM-J6248P RSU (target) | 5.5 / 41.9 | - | - | **x0.13** (peak torque) | x0.22 (2.8 / 12.9) | x0.13 |
-| L | Hip pitch | MX-64AT (BOM) | 12.7 / 5.7 | 13.4 / 6.3 | 42 / 9 | **x4.71** (power) | x7.84 (9.0 / 1.1) | x2.76 |
-| L | Hip pitch | AK45-10 (as in the walk sim) | 12.7 / 7.0 | 13.4 / 14.5 | 42 / 25 | **x1.81** (peak torque) | x3.59 (9.0 / 2.5) | x1.29 |
-| L | Hip roll | XM540-W270-T (BOM) | 12.3 / 10.3 | 3.0 / 3.0 | 9 / 8 | **x1.20** (peak torque) | x3.11 (6.4 / 2.1) | x0.86 |
-| L | Hip roll | AK45-10 (as in the walk sim) | 12.3 / 7.0 | 3.0 / 14.5 | 9 / 25 | **x1.76** (peak torque) | x2.55 (6.4 / 2.5) | x1.26 |
-| L | Knee | AK45-10 | 15.1 / 7.0 | 19.3 / 14.5 | 73 / 25 | **x2.87** (power) | x3.13 (7.8 / 2.5) | x1.01 |
-| L | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 19.0 / 11.6 | 12.8 / 3.1 | 124 / 9 | **x13.55** (power) | x2.64 (9.8 / 3.7) | x5.09 |
-| L | Ankle pitch | 2 x DM-J6248P RSU (target) | 19.0 / 55.2 | 12.8 / 12.8 | 124 / 177 | **x0.99** (speed) | x0.57 (9.8 / 17.1) | x0.77 |
+| L | Hip pitch | MX-64AT (BOM) | 12.8 / 5.7 | 13.4 / 6.3 | 43 / 9 | **x4.76** (power) | x7.92 (9.1 / 1.1) | x2.79 |
+| L | Hip pitch | AK45-10 (as in the walk sim) | 12.8 / 7.0 | 13.4 / 14.5 | 43 / 25 | **x1.83** (peak torque) | x3.63 (9.1 / 2.5) | x1.30 |
+| L | Hip roll | XM540-W270-T (BOM) | 12.5 / 10.3 | 3.0 / 3.0 | 9 / 8 | **x1.21** (peak torque) | x3.14 (6.5 / 2.1) | x0.87 |
+| L | Hip roll | AK45-10 (as in the walk sim) | 12.5 / 7.0 | 3.0 / 14.5 | 9 / 25 | **x1.78** (peak torque) | x2.58 (6.5 / 2.5) | x1.27 |
+| L | Knee | AK45-10 | 15.3 / 7.0 | 19.3 / 14.5 | 74 / 25 | **x2.90** (power) | x3.17 (7.9 / 2.5) | x1.02 |
+| L | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 19.2 / 11.6 | 12.8 / 3.1 | 125 / 9 | **x13.70** (power) | x2.67 (9.9 / 3.7) | x5.15 |
+| L | Ankle pitch | 2 x DM-J6248P RSU (target) | 19.2 / 55.2 | 12.8 / 12.8 | 125 / 177 | **x0.99** (speed) | x0.58 (9.9 / 17.1) | x0.77 |
 | L | Ankle roll | STS3250 direct (interim) | 5.7 / 4.9 | - | - | **x1.16** (peak torque) | x1.87 (2.9 / 1.6) | x1.16 |
 | L | Ankle roll | 2 x DM-J6248P RSU (target) | 5.7 / 44.1 | - | - | **x0.13** (peak torque) | x0.22 (2.9 / 13.6) | x0.13 |
-| HD | Hip pitch | MX-64AT (BOM) | 13.6 / 5.7 | 13.4 / 6.3 | 46 / 9 | **x5.05** (power) | x8.42 (9.6 / 1.1) | x2.97 |
-| HD | Hip pitch | AK45-10 (as in the walk sim) | 13.6 / 7.0 | 13.4 / 14.5 | 46 / 25 | **x1.95** (peak torque) | x3.85 (9.6 / 2.5) | x1.39 |
-| HD | Hip roll | XM540-W270-T (BOM) | 13.2 / 10.3 | 3.0 / 3.0 | 10 / 8 | **x1.28** (peak torque) | x3.32 (6.8 / 2.1) | x0.91 |
-| HD | Hip roll | AK45-10 (as in the walk sim) | 13.2 / 7.0 | 3.0 / 14.5 | 10 / 25 | **x1.88** (peak torque) | x2.72 (6.8 / 2.5) | x1.34 |
-| HD | Knee | AK45-10 | 16.2 / 7.0 | 19.3 / 14.5 | 78 / 25 | **x3.07** (power) | x3.35 (8.4 / 2.5) | x1.08 |
-| HD | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 20.2 / 11.6 | 12.8 / 3.1 | 132 / 9 | **x14.44** (power) | x2.81 (10.5 / 3.7) | x5.43 |
-| HD | Ankle pitch | 2 x DM-J6248P RSU (target) | 20.2 / 55.2 | 12.8 / 12.8 | 132 / 177 | **x0.99** (speed) | x0.61 (10.5 / 17.1) | x0.77 |
+| HD | Hip pitch | MX-64AT (BOM) | 13.8 / 5.7 | 13.4 / 6.3 | 46 / 9 | **x5.11** (power) | x8.50 (9.7 / 1.1) | x3.00 |
+| HD | Hip pitch | AK45-10 (as in the walk sim) | 13.8 / 7.0 | 13.4 / 14.5 | 46 / 25 | **x1.97** (peak torque) | x3.89 (9.7 / 2.5) | x1.40 |
+| HD | Hip roll | XM540-W270-T (BOM) | 13.3 / 10.3 | 3.0 / 3.0 | 10 / 8 | **x1.29** (peak torque) | x3.35 (6.9 / 2.1) | x0.92 |
+| HD | Hip roll | AK45-10 (as in the walk sim) | 13.3 / 7.0 | 3.0 / 14.5 | 10 / 25 | **x1.90** (peak torque) | x2.75 (6.9 / 2.5) | x1.36 |
+| HD | Knee | AK45-10 | 16.3 / 7.0 | 19.3 / 14.5 | 79 / 25 | **x3.10** (power) | x3.38 (8.5 / 2.5) | x1.10 |
+| HD | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 20.4 / 11.6 | 12.8 / 3.1 | 134 / 9 | **x14.60** (power) | x2.84 (10.6 / 3.7) | x5.48 |
+| HD | Ankle pitch | 2 x DM-J6248P RSU (target) | 20.4 / 55.2 | 12.8 / 12.8 | 134 / 177 | **x0.99** (speed) | x0.62 (10.6 / 17.1) | x0.77 |
 | HD | Ankle roll | STS3250 direct (interim) | 6.2 / 4.9 | - | - | **x1.26** (peak torque) | x2.04 (3.2 / 1.6) | x1.26 |
 | HD | Ankle roll | 2 x DM-J6248P RSU (target) | 6.2 / 44.1 | - | - | **x0.14** (peak torque) | x0.24 (3.2 / 13.6) | x0.14 |
 
@@ -166,58 +166,58 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 
 | Size | Joint | Actuator | Peak N m | Speed rad/s | Power W | **Shortfall** (sets it) | RMS factor (ESTIMATE) | Old shortfall |
 |---|---|---|---|---|---|---|---|---|
-| S | Hip pitch | MX-64AT (BOM) | 7.7 / 5.7 | 15.3 / 6.3 | 29 / 9 | **x3.25** (power) | x4.74 (5.4 / 1.1) | x1.99 |
-| S | Hip pitch | AK45-10 (as in the walk sim) | 7.7 / 7.0 | 15.3 / 14.5 | 29 / 25 | **x1.15** (power) | x2.17 (5.4 / 2.5) | x0.87 |
-| S | Hip roll | XM540-W270-T (BOM) | 7.4 / 10.3 | 3.3 / 3.0 | 6 / 8 | **x1.10** (speed) | x1.88 (3.9 / 2.1) | x0.85 |
-| S | Hip roll | AK45-10 (as in the walk sim) | 7.4 / 7.0 | 3.3 / 14.5 | 6 / 25 | **x1.06** (peak torque) | x1.55 (3.9 / 2.5) | x0.77 |
-| S | Knee | AK45-10 | 8.9 / 7.0 | 21.9 / 14.5 | 49 / 25 | **x1.91** (power) | x1.85 (4.6 / 2.5) | x1.15 |
-| S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 11.5 / 11.6 | 14.4 / 3.1 | 83 / 9 | **x9.04** (power) | x1.60 (6.0 / 3.7) | x3.61 |
-| S | Ankle pitch | 2 x DM-J6248P RSU (target) | 11.5 / 39.4 | 14.4 / 15.8 | 83 / 156 | **x0.91** (speed) | x0.49 (6.0 / 12.2) | x0.72 |
+| S | Hip pitch | MX-64AT (BOM) | 7.8 / 5.7 | 15.3 / 6.3 | 30 / 9 | **x3.29** (power) | x4.81 (5.5 / 1.1) | x1.99 |
+| S | Hip pitch | AK45-10 (as in the walk sim) | 7.8 / 7.0 | 15.3 / 14.5 | 30 / 25 | **x1.17** (power) | x2.20 (5.5 / 2.5) | x0.87 |
+| S | Hip roll | XM540-W270-T (BOM) | 7.5 / 10.3 | 3.3 / 3.0 | 6 / 8 | **x1.10** (speed) | x1.91 (3.9 / 2.1) | x0.85 |
+| S | Hip roll | AK45-10 (as in the walk sim) | 7.5 / 7.0 | 3.3 / 14.5 | 6 / 25 | **x1.08** (peak torque) | x1.57 (3.9 / 2.5) | x0.79 |
+| S | Knee | AK45-10 | 9.0 / 7.0 | 21.9 / 14.5 | 49 / 25 | **x1.94** (power) | x1.88 (4.7 / 2.5) | x1.15 |
+| S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 11.6 / 11.6 | 14.4 / 3.1 | 84 / 9 | **x9.17** (power) | x1.62 (6.1 / 3.7) | x3.63 |
+| S | Ankle pitch | 2 x DM-J6248P RSU (target) | 11.6 / 39.4 | 14.4 / 15.8 | 84 / 156 | **x0.91** (speed) | x0.50 (6.1 / 12.2) | x0.72 |
 | S | Ankle roll | STS3250 direct (interim) | 3.5 / 4.9 | - | - | **x0.72** (peak torque) | x1.18 (1.8 / 1.6) | x0.72 |
 | S | Ankle roll | 2 x DM-J6248P RSU (target) | 3.5 / 34.3 | - | - | **x0.10** (peak torque) | x0.17 (1.8 / 10.6) | x0.10 |
-| HD-S | Hip pitch | MX-64AT (BOM) | 8.7 / 5.7 | 14.7 / 6.3 | 32 / 9 | **x3.54** (power) | x5.36 (6.1 / 1.1) | x2.21 |
-| HD-S | Hip pitch | AK45-10 (as in the walk sim) | 8.7 / 7.0 | 14.7 / 14.5 | 32 / 25 | **x1.26** (power) | x2.46 (6.1 / 2.5) | x0.94 |
-| HD-S | Hip roll | XM540-W270-T (BOM) | 8.3 / 10.3 | 3.1 / 3.0 | 7 / 8 | **x1.04** (speed) | x2.14 (4.4 / 2.1) | x0.82 |
-| HD-S | Hip roll | AK45-10 (as in the walk sim) | 8.3 / 7.0 | 3.1 / 14.5 | 7 / 25 | **x1.19** (peak torque) | x1.76 (4.4 / 2.5) | x0.91 |
-| HD-S | Knee | AK45-10 | 9.7 / 7.0 | 20.8 / 14.5 | 50 / 25 | **x1.98** (power) | x2.04 (5.1 / 2.5) | x1.11 |
-| HD-S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 12.9 / 11.6 | 13.6 / 3.1 | 85 / 9 | **x9.31** (power) | x1.83 (6.8 / 3.7) | x4.02 |
-| HD-S | Ankle pitch | 2 x DM-J6248P RSU (target) | 12.9 / 43.5 | 13.6 / 14.9 | 85 / 162 | **x0.91** (speed) | x0.51 (6.8 / 13.4) | x0.73 |
+| HD-S | Hip pitch | MX-64AT (BOM) | 8.8 / 5.7 | 14.7 / 6.3 | 32 / 9 | **x3.58** (power) | x5.43 (6.2 / 1.1) | x2.24 |
+| HD-S | Hip pitch | AK45-10 (as in the walk sim) | 8.8 / 7.0 | 14.7 / 14.5 | 32 / 25 | **x1.27** (power) | x2.49 (6.2 / 2.5) | x0.95 |
+| HD-S | Hip roll | XM540-W270-T (BOM) | 8.5 / 10.3 | 3.1 / 3.0 | 7 / 8 | **x1.04** (speed) | x2.17 (4.4 / 2.1) | x0.82 |
+| HD-S | Hip roll | AK45-10 (as in the walk sim) | 8.5 / 7.0 | 3.1 / 14.5 | 7 / 25 | **x1.21** (peak torque) | x1.78 (4.4 / 2.5) | x0.92 |
+| HD-S | Knee | AK45-10 | 9.8 / 7.0 | 20.8 / 14.5 | 51 / 25 | **x2.00** (power) | x2.06 (5.2 / 2.5) | x1.11 |
+| HD-S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 13.1 / 11.6 | 13.6 / 3.1 | 86 / 9 | **x9.44** (power) | x1.85 (6.9 / 3.7) | x4.08 |
+| HD-S | Ankle pitch | 2 x DM-J6248P RSU (target) | 13.1 / 43.5 | 13.6 / 14.9 | 86 / 162 | **x0.91** (speed) | x0.51 (6.9 / 13.4) | x0.73 |
 | HD-S | Ankle roll | STS3250 direct (interim) | 4.3 / 4.9 | - | - | **x0.88** (peak torque) | x1.45 (2.3 / 1.6) | x0.88 |
 | HD-S | Ankle roll | 2 x DM-J6248P RSU (target) | 4.3 / 36.8 | - | - | **x0.12** (peak torque) | x0.20 (2.3 / 11.4) | x0.12 |
-| M | Hip pitch | MX-64AT (BOM) | 9.1 / 5.7 | 14.2 / 6.3 | 33 / 9 | **x3.61** (power) | x5.65 (6.5 / 1.1) | x2.33 |
-| M | Hip pitch | AK45-10 (as in the walk sim) | 9.1 / 7.0 | 14.2 / 14.5 | 33 / 25 | **x1.31** (peak torque) | x2.59 (6.5 / 2.5) | x1.02 |
-| M | Hip roll | XM540-W270-T (BOM) | 8.9 / 10.3 | 3.0 / 3.0 | 7 / 8 | **x0.98** (speed) | x2.29 (4.7 / 2.1) | x0.79 |
-| M | Hip roll | AK45-10 (as in the walk sim) | 8.9 / 7.0 | 3.0 / 14.5 | 7 / 25 | **x1.26** (peak torque) | x1.88 (4.7 / 2.5) | x0.99 |
-| M | Knee | AK45-10 | 9.9 / 7.0 | 19.9 / 14.5 | 49 / 25 | **x1.94** (power) | x2.10 (5.3 / 2.5) | x1.08 |
-| M | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 13.8 / 11.6 | 13.0 / 3.1 | 83 / 9 | **x9.12** (power) | x1.97 (7.3 / 3.7) | x4.28 |
-| M | Ankle pitch | 2 x DM-J6248P RSU (target) | 13.8 / 47.5 | 13.0 / 14.1 | 83 / 168 | **x0.92** (speed) | x0.50 (7.3 / 14.7) | x0.75 |
+| M | Hip pitch | MX-64AT (BOM) | 9.3 / 5.7 | 14.2 / 6.3 | 33 / 9 | **x3.65** (power) | x5.72 (6.5 / 1.1) | x2.35 |
+| M | Hip pitch | AK45-10 (as in the walk sim) | 9.3 / 7.0 | 14.2 / 14.5 | 33 / 25 | **x1.32** (peak torque) | x2.62 (6.5 / 2.5) | x1.04 |
+| M | Hip roll | XM540-W270-T (BOM) | 9.0 / 10.3 | 3.0 / 3.0 | 7 / 8 | **x0.98** (speed) | x2.32 (4.8 / 2.1) | x0.79 |
+| M | Hip roll | AK45-10 (as in the walk sim) | 9.0 / 7.0 | 3.0 / 14.5 | 7 / 25 | **x1.28** (peak torque) | x1.90 (4.8 / 2.5) | x1.01 |
+| M | Knee | AK45-10 | 10.0 / 7.0 | 19.9 / 14.5 | 50 / 25 | **x1.96** (power) | x2.13 (5.3 / 2.5) | x1.08 |
+| M | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 14.0 / 11.6 | 13.0 / 3.1 | 85 / 9 | **x9.24** (power) | x2.00 (7.4 / 3.7) | x4.34 |
+| M | Ankle pitch | 2 x DM-J6248P RSU (target) | 14.0 / 47.5 | 13.0 / 14.1 | 85 / 168 | **x0.92** (speed) | x0.51 (7.4 / 14.7) | x0.75 |
 | M | Ankle roll | STS3250 direct (interim) | 4.6 / 4.9 | - | - | **x0.94** (peak torque) | x1.56 (2.4 / 1.6) | x0.94 |
 | M | Ankle roll | 2 x DM-J6248P RSU (target) | 4.6 / 39.3 | - | - | **x0.12** (peak torque) | x0.20 (2.4 / 12.2) | x0.12 |
-| HD-M | Hip pitch | MX-64AT (BOM) | 10.6 / 5.7 | 13.8 / 6.3 | 37 / 9 | **x4.06** (power) | x6.56 (7.5 / 1.1) | x2.71 |
-| HD-M | Hip pitch | AK45-10 (as in the walk sim) | 10.6 / 7.0 | 13.8 / 14.5 | 37 / 25 | **x1.52** (peak torque) | x3.00 (7.5 / 2.5) | x1.23 |
-| HD-M | Hip roll | XM540-W270-T (BOM) | 10.2 / 10.3 | 2.8 / 3.0 | 7 / 8 | **x1.00** (peak torque) | x2.66 (5.5 / 2.1) | x0.81 |
-| HD-M | Hip roll | AK45-10 (as in the walk sim) | 10.2 / 7.0 | 2.8 / 14.5 | 7 / 25 | **x1.46** (peak torque) | x2.19 (5.5 / 2.5) | x1.19 |
-| HD-M | Knee | AK45-10 | 11.1 / 7.0 | 19.1 / 14.5 | 53 / 25 | **x2.08** (power) | x2.36 (5.9 / 2.5) | x1.04 |
-| HD-M | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 16.1 / 11.6 | 12.4 / 3.1 | 89 / 9 | **x9.68** (power) | x2.30 (8.6 / 3.7) | x4.94 |
-| HD-M | Ankle pitch | 2 x DM-J6248P RSU (target) | 16.1 / 51.6 | 12.4 / 13.4 | 89 / 173 | **x0.92** (speed) | x0.54 (8.6 / 15.9) | x0.76 |
+| HD-M | Hip pitch | MX-64AT (BOM) | 10.7 / 5.7 | 13.8 / 6.3 | 37 / 9 | **x4.10** (power) | x6.63 (7.6 / 1.1) | x2.73 |
+| HD-M | Hip pitch | AK45-10 (as in the walk sim) | 10.7 / 7.0 | 13.8 / 14.5 | 37 / 25 | **x1.53** (peak torque) | x3.03 (7.6 / 2.5) | x1.24 |
+| HD-M | Hip roll | XM540-W270-T (BOM) | 10.3 / 10.3 | 2.8 / 3.0 | 7 / 8 | **x1.01** (peak torque) | x2.69 (5.5 / 2.1) | x0.82 |
+| HD-M | Hip roll | AK45-10 (as in the walk sim) | 10.3 / 7.0 | 2.8 / 14.5 | 7 / 25 | **x1.48** (peak torque) | x2.21 (5.5 / 2.5) | x1.20 |
+| HD-M | Knee | AK45-10 | 11.2 / 7.0 | 19.1 / 14.5 | 53 / 25 | **x2.10** (power) | x2.39 (6.0 / 2.5) | x1.04 |
+| HD-M | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 16.2 / 11.6 | 12.4 / 3.1 | 90 / 9 | **x9.79** (power) | x2.33 (8.7 / 3.7) | x5.00 |
+| HD-M | Ankle pitch | 2 x DM-J6248P RSU (target) | 16.2 / 51.6 | 12.4 / 13.4 | 90 / 173 | **x0.92** (speed) | x0.54 (8.7 / 15.9) | x0.76 |
 | HD-M | Ankle roll | STS3250 direct (interim) | 5.5 / 4.9 | - | - | **x1.13** (peak torque) | x1.89 (3.0 / 1.6) | x1.13 |
 | HD-M | Ankle roll | 2 x DM-J6248P RSU (target) | 5.5 / 41.9 | - | - | **x0.13** (peak torque) | x0.23 (3.0 / 12.9) | x0.13 |
-| L | Hip pitch | MX-64AT (BOM) | 10.8 / 5.7 | 13.4 / 6.3 | 36 / 9 | **x4.02** (power) | x6.68 (7.6 / 1.1) | x2.76 |
-| L | Hip pitch | AK45-10 (as in the walk sim) | 10.8 / 7.0 | 13.4 / 14.5 | 36 / 25 | **x1.54** (peak torque) | x3.06 (7.6 / 2.5) | x1.29 |
-| L | Hip roll | XM540-W270-T (BOM) | 10.5 / 10.3 | 2.7 / 3.0 | 7 / 8 | **x1.02** (peak torque) | x2.75 (5.6 / 2.1) | x0.86 |
-| L | Hip roll | AK45-10 (as in the walk sim) | 10.5 / 7.0 | 2.7 / 14.5 | 7 / 25 | **x1.50** (peak torque) | x2.26 (5.6 / 2.5) | x1.26 |
-| L | Knee | AK45-10 | 10.9 / 7.0 | 18.4 / 14.5 | 50 / 25 | **x1.98** (power) | x2.35 (5.9 / 2.5) | x1.01 |
-| L | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 16.6 / 11.6 | 11.8 / 3.1 | 84 / 9 | **x9.17** (power) | x2.40 (8.9 / 3.7) | x5.09 |
-| L | Ankle pitch | 2 x DM-J6248P RSU (target) | 16.6 / 55.2 | 11.8 / 12.8 | 84 / 177 | **x0.92** (speed) | x0.52 (8.9 / 17.1) | x0.77 |
+| L | Hip pitch | MX-64AT (BOM) | 10.9 / 5.7 | 13.4 / 6.3 | 37 / 9 | **x4.06** (power) | x6.75 (7.7 / 1.1) | x2.79 |
+| L | Hip pitch | AK45-10 (as in the walk sim) | 10.9 / 7.0 | 13.4 / 14.5 | 37 / 25 | **x1.56** (peak torque) | x3.09 (7.7 / 2.5) | x1.30 |
+| L | Hip roll | XM540-W270-T (BOM) | 10.6 / 10.3 | 2.7 / 3.0 | 7 / 8 | **x1.03** (peak torque) | x2.78 (5.7 / 2.1) | x0.87 |
+| L | Hip roll | AK45-10 (as in the walk sim) | 10.6 / 7.0 | 2.7 / 14.5 | 7 / 25 | **x1.52** (peak torque) | x2.28 (5.7 / 2.5) | x1.27 |
+| L | Knee | AK45-10 | 11.1 / 7.0 | 18.4 / 14.5 | 51 / 25 | **x2.00** (power) | x2.38 (5.9 / 2.5) | x1.02 |
+| L | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 16.8 / 11.6 | 11.8 / 3.1 | 85 / 9 | **x9.27** (power) | x2.42 (9.0 / 3.7) | x5.15 |
+| L | Ankle pitch | 2 x DM-J6248P RSU (target) | 16.8 / 55.2 | 11.8 / 12.8 | 85 / 177 | **x0.92** (speed) | x0.53 (9.0 / 17.1) | x0.77 |
 | L | Ankle roll | STS3250 direct (interim) | 5.7 / 4.9 | - | - | **x1.16** (peak torque) | x1.95 (3.1 / 1.6) | x1.16 |
 | L | Ankle roll | 2 x DM-J6248P RSU (target) | 5.7 / 44.1 | - | - | **x0.13** (peak torque) | x0.22 (3.1 / 13.6) | x0.13 |
-| HD | Hip pitch | MX-64AT (BOM) | 11.6 / 5.7 | 13.4 / 6.3 | 39 / 9 | **x4.32** (power) | x7.18 (8.2 / 1.1) | x2.97 |
-| HD | Hip pitch | AK45-10 (as in the walk sim) | 11.6 / 7.0 | 13.4 / 14.5 | 39 / 25 | **x1.66** (peak torque) | x3.29 (8.2 / 2.5) | x1.39 |
-| HD | Hip roll | XM540-W270-T (BOM) | 11.2 / 10.3 | 2.7 / 3.0 | 8 / 8 | **x1.09** (peak torque) | x2.94 (6.0 / 2.1) | x0.91 |
-| HD | Hip roll | AK45-10 (as in the walk sim) | 11.2 / 7.0 | 2.7 / 14.5 | 8 / 25 | **x1.60** (peak torque) | x2.41 (6.0 / 2.5) | x1.34 |
-| HD | Knee | AK45-10 | 11.7 / 7.0 | 18.4 / 14.5 | 54 / 25 | **x2.11** (power) | x2.52 (6.3 / 2.5) | x1.08 |
-| HD | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 17.7 / 11.6 | 11.8 / 3.1 | 89 / 9 | **x9.77** (power) | x2.56 (9.5 / 3.7) | x5.43 |
-| HD | Ankle pitch | 2 x DM-J6248P RSU (target) | 17.7 / 55.2 | 11.8 / 12.8 | 89 / 177 | **x0.92** (speed) | x0.56 (9.5 / 17.1) | x0.77 |
+| HD | Hip pitch | MX-64AT (BOM) | 11.7 / 5.7 | 13.4 / 6.3 | 39 / 9 | **x4.36** (power) | x7.25 (8.3 / 1.1) | x3.00 |
+| HD | Hip pitch | AK45-10 (as in the walk sim) | 11.7 / 7.0 | 13.4 / 14.5 | 39 / 25 | **x1.68** (peak torque) | x3.32 (8.3 / 2.5) | x1.40 |
+| HD | Hip roll | XM540-W270-T (BOM) | 11.3 / 10.3 | 2.7 / 3.0 | 8 / 8 | **x1.10** (peak torque) | x2.97 (6.1 / 2.1) | x0.92 |
+| HD | Hip roll | AK45-10 (as in the walk sim) | 11.3 / 7.0 | 2.7 / 14.5 | 8 / 25 | **x1.62** (peak torque) | x2.44 (6.1 / 2.5) | x1.36 |
+| HD | Knee | AK45-10 | 11.8 / 7.0 | 18.4 / 14.5 | 54 / 25 | **x2.13** (power) | x2.54 (6.4 / 2.5) | x1.10 |
+| HD | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 17.9 / 11.6 | 11.8 / 3.1 | 90 / 9 | **x9.88** (power) | x2.58 (9.6 / 3.7) | x5.48 |
+| HD | Ankle pitch | 2 x DM-J6248P RSU (target) | 17.9 / 55.2 | 11.8 / 12.8 | 90 / 177 | **x0.92** (speed) | x0.56 (9.6 / 17.1) | x0.77 |
 | HD | Ankle roll | STS3250 direct (interim) | 6.2 / 4.9 | - | - | **x1.26** (peak torque) | x2.12 (3.3 / 1.6) | x1.26 |
 | HD | Ankle roll | 2 x DM-J6248P RSU (target) | 6.2 / 44.1 | - | - | **x0.14** (peak torque) | x0.24 (3.3 / 13.6) | x0.14 |
 
@@ -225,69 +225,69 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 
 | Size | Hip pitch | Hip roll | Knee | Ankle pitch | Ankle roll |
 |---|---|---|---|---|---|
-| S | x1.36 AK45-10, top 0.84 m/s | x1.22 XM540-W270-T, top 1.02 m/s | x2.70 AK45-10, top below E43 (0.71) | x0.99 2 x DM-J6248P RSU, top 1.41 m/s | x0.10 2 x DM-J6248P RSU, top >= 4.00 m/s |
-| HD-S | x1.48 AK45-10, top 0.90 m/s | x1.14 XM540-W270-T, top 1.13 m/s | x2.81 AK45-10, top below E43 (0.74) | x0.99 2 x DM-J6248P RSU, top 1.41 m/s | x0.12 2 x DM-J6248P RSU, top >= 4.00 m/s |
-| M | x1.53 AK45-10, top below E43 (0.76) | x1.09 XM540-W270-T, top 1.24 m/s | x2.78 AK45-10, top below E43 (0.76) | x1.00 2 x DM-J6248P RSU, top 1.41 m/s | x0.12 2 x DM-J6248P RSU, top >= 4.00 m/s |
-| HD-M | x1.78 AK45-10, top below E43 (0.79) | x1.20 XM540-W270-T, top 1.20 m/s | x2.99 AK45-10, top below E43 (0.79) | x1.00 2 x DM-J6248P RSU, top 1.40 m/s | x0.13 2 x DM-J6248P RSU, top >= 4.00 m/s |
-| L | x1.81 AK45-10, top below E43 (0.81) | x1.20 XM540-W270-T, top 1.18 m/s | x2.87 AK45-10, top below E43 (0.81) | x0.99 2 x DM-J6248P RSU, top 1.41 m/s | x0.13 2 x DM-J6248P RSU, top >= 4.00 m/s |
-| HD | x1.95 AK45-10, top below E43 (0.81) | x1.28 XM540-W270-T, top 1.10 m/s | x3.07 AK45-10, top below E43 (0.81) | x0.99 2 x DM-J6248P RSU, top 1.41 m/s | x0.14 2 x DM-J6248P RSU, top >= 4.00 m/s |
+| S | x1.38 AK45-10, top 0.84 m/s | x1.22 XM540-W270-T, top 1.02 m/s | x2.74 AK45-10, top below E43 (0.71) | x0.99 2 x DM-J6248P RSU, top 1.41 m/s | x0.10 2 x DM-J6248P RSU, top >= 4.00 m/s |
+| HD-S | x1.50 AK45-10, top 0.90 m/s | x1.14 XM540-W270-T, top 1.13 m/s | x2.85 AK45-10, top below E43 (0.74) | x0.99 2 x DM-J6248P RSU, top 1.41 m/s | x0.12 2 x DM-J6248P RSU, top >= 4.00 m/s |
+| M | x1.55 AK45-10, top below E43 (0.76) | x1.11 XM540-W270-T, top 1.24 m/s | x2.81 AK45-10, top below E43 (0.76) | x1.00 2 x DM-J6248P RSU, top 1.41 m/s | x0.12 2 x DM-J6248P RSU, top >= 4.00 m/s |
+| HD-M | x1.80 AK45-10, top below E43 (0.79) | x1.21 XM540-W270-T, top 1.19 m/s | x3.02 AK45-10, top below E43 (0.79) | x1.00 2 x DM-J6248P RSU, top 1.40 m/s | x0.13 2 x DM-J6248P RSU, top >= 4.00 m/s |
+| L | x1.83 AK45-10, top below E43 (0.81) | x1.21 XM540-W270-T, top 1.16 m/s | x2.90 AK45-10, top below E43 (0.81) | x0.99 2 x DM-J6248P RSU, top 1.41 m/s | x0.13 2 x DM-J6248P RSU, top >= 4.00 m/s |
+| HD | x1.97 AK45-10, top below E43 (0.81) | x1.29 XM540-W270-T, top 1.09 m/s | x3.10 AK45-10, top below E43 (0.81) | x0.99 2 x DM-J6248P RSU, top 1.41 m/s | x0.14 2 x DM-J6248P RSU, top >= 4.00 m/s |
 
 **6. Required torque density at 1.4 m/s** (required peak torque / mass of the actuator that is there today, N m per kg; available = datasheet peak / mass). A drop-in at the same mass needs this much; the lighter the part, the higher the density.
 
 | Size | Joint | Actuator | Required N m/kg | Available N m/kg | Needed / available |
 |---|---|---|---|---|---|
-| S | Hip pitch | MX-64AT (BOM) | 66.6 | 42.4 | x1.57 |
-| S | Hip pitch | AK45-10 (as in the walk sim) | 34.3 | 26.7 | x1.29 |
-| S | Hip roll | XM540-W270-T (BOM) | 52.8 | 62.2 | x0.85 |
-| S | Hip roll | AK45-10 (as in the walk sim) | 33.2 | 26.7 | x1.24 |
-| S | Knee | AK45-10 | 45.2 | 26.7 | x1.69 |
-| S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 75.2 | 66.7 | x1.13 |
-| S | Ankle pitch | 2 x DM-J6248P RSU (target) | 9.9 | 29.9 | x0.33 |
+| S | Hip pitch | MX-64AT (BOM) | 67.6 | 42.4 | x1.59 |
+| S | Hip pitch | AK45-10 (as in the walk sim) | 34.8 | 26.7 | x1.30 |
+| S | Hip roll | XM540-W270-T (BOM) | 53.5 | 62.2 | x0.86 |
+| S | Hip roll | AK45-10 (as in the walk sim) | 33.7 | 26.7 | x1.26 |
+| S | Knee | AK45-10 | 45.8 | 26.7 | x1.71 |
+| S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 76.3 | 66.7 | x1.14 |
+| S | Ankle pitch | 2 x DM-J6248P RSU (target) | 10.1 | 29.9 | x0.34 |
 | S | Ankle roll | STS3250 direct (interim) | 47.6 | 65.8 | x0.72 |
 | S | Ankle roll | 2 x DM-J6248P RSU (target) | 2.7 | 25.9 | x0.10 |
-| HD-S | Hip pitch | MX-64AT (BOM) | 75.3 | 42.4 | x1.78 |
-| HD-S | Hip pitch | AK45-10 (as in the walk sim) | 38.8 | 26.7 | x1.45 |
-| HD-S | Hip roll | XM540-W270-T (BOM) | 59.4 | 62.2 | x0.95 |
-| HD-S | Hip roll | AK45-10 (as in the walk sim) | 37.4 | 26.7 | x1.40 |
-| HD-S | Knee | AK45-10 | 49.5 | 26.7 | x1.85 |
-| HD-S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 84.5 | 66.4 | x1.27 |
-| HD-S | Ankle pitch | 2 x DM-J6248P RSU (target) | 11.2 | 32.9 | x0.34 |
+| HD-S | Hip pitch | MX-64AT (BOM) | 76.2 | 42.4 | x1.80 |
+| HD-S | Hip pitch | AK45-10 (as in the walk sim) | 39.3 | 26.7 | x1.47 |
+| HD-S | Hip roll | XM540-W270-T (BOM) | 60.1 | 62.2 | x0.97 |
+| HD-S | Hip roll | AK45-10 (as in the walk sim) | 37.9 | 26.7 | x1.42 |
+| HD-S | Knee | AK45-10 | 50.2 | 26.7 | x1.88 |
+| HD-S | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 85.7 | 66.4 | x1.29 |
+| HD-S | Ankle pitch | 2 x DM-J6248P RSU (target) | 11.4 | 32.9 | x0.35 |
 | HD-S | Ankle roll | STS3250 direct (interim) | 58.0 | 65.8 | x0.88 |
 | HD-S | Ankle roll | 2 x DM-J6248P RSU (target) | 3.3 | 27.9 | x0.12 |
-| M | Hip pitch | MX-64AT (BOM) | 79.4 | 42.4 | x1.87 |
-| M | Hip pitch | AK45-10 (as in the walk sim) | 40.9 | 26.7 | x1.53 |
-| M | Hip roll | XM540-W270-T (BOM) | 63.0 | 62.2 | x1.01 |
-| M | Hip roll | AK45-10 (as in the walk sim) | 39.7 | 26.7 | x1.48 |
-| M | Knee | AK45-10 | 51.2 | 26.7 | x1.92 |
-| M | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 90.6 | 66.6 | x1.36 |
-| M | Ankle pitch | 2 x DM-J6248P RSU (target) | 12.0 | 36.0 | x0.33 |
+| M | Hip pitch | MX-64AT (BOM) | 80.4 | 42.4 | x1.90 |
+| M | Hip pitch | AK45-10 (as in the walk sim) | 41.4 | 26.7 | x1.55 |
+| M | Hip roll | XM540-W270-T (BOM) | 63.8 | 62.2 | x1.03 |
+| M | Hip roll | AK45-10 (as in the walk sim) | 40.2 | 26.7 | x1.50 |
+| M | Knee | AK45-10 | 51.9 | 26.7 | x1.94 |
+| M | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 91.8 | 66.6 | x1.38 |
+| M | Ankle pitch | 2 x DM-J6248P RSU (target) | 12.2 | 36.0 | x0.34 |
 | M | Ankle roll | STS3250 direct (interim) | 61.8 | 65.8 | x0.94 |
 | M | Ankle roll | 2 x DM-J6248P RSU (target) | 3.5 | 29.8 | x0.12 |
-| HD-M | Hip pitch | MX-64AT (BOM) | 92.1 | 42.4 | x2.17 |
-| HD-M | Hip pitch | AK45-10 (as in the walk sim) | 47.5 | 26.7 | x1.78 |
-| HD-M | Hip roll | XM540-W270-T (BOM) | 72.8 | 62.2 | x1.17 |
-| HD-M | Hip roll | AK45-10 (as in the walk sim) | 45.8 | 26.7 | x1.71 |
-| HD-M | Knee | AK45-10 | 57.7 | 26.7 | x2.16 |
-| HD-M | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 104.6 | 66.3 | x1.58 |
-| HD-M | Ankle pitch | 2 x DM-J6248P RSU (target) | 13.9 | 39.1 | x0.36 |
+| HD-M | Hip pitch | MX-64AT (BOM) | 93.1 | 42.4 | x2.20 |
+| HD-M | Hip pitch | AK45-10 (as in the walk sim) | 48.0 | 26.7 | x1.80 |
+| HD-M | Hip roll | XM540-W270-T (BOM) | 73.6 | 62.2 | x1.18 |
+| HD-M | Hip roll | AK45-10 (as in the walk sim) | 46.3 | 26.7 | x1.73 |
+| HD-M | Knee | AK45-10 | 58.4 | 26.7 | x2.18 |
+| HD-M | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 105.7 | 66.3 | x1.59 |
+| HD-M | Ankle pitch | 2 x DM-J6248P RSU (target) | 14.1 | 39.1 | x0.36 |
 | HD-M | Ankle roll | STS3250 direct (interim) | 74.5 | 65.8 | x1.13 |
 | HD-M | Ankle roll | 2 x DM-J6248P RSU (target) | 4.2 | 31.7 | x0.13 |
-| L | Hip pitch | MX-64AT (BOM) | 94.0 | 42.4 | x2.22 |
-| L | Hip pitch | AK45-10 (as in the walk sim) | 48.4 | 26.7 | x1.81 |
-| L | Hip roll | XM540-W270-T (BOM) | 74.7 | 62.2 | x1.20 |
-| L | Hip roll | AK45-10 (as in the walk sim) | 47.0 | 26.7 | x1.76 |
-| L | Knee | AK45-10 | 57.7 | 26.7 | x2.16 |
-| L | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 108.4 | 66.5 | x1.63 |
-| L | Ankle pitch | 2 x DM-J6248P RSU (target) | 14.4 | 41.9 | x0.34 |
+| L | Hip pitch | MX-64AT (BOM) | 95.0 | 42.4 | x2.24 |
+| L | Hip pitch | AK45-10 (as in the walk sim) | 49.0 | 26.7 | x1.83 |
+| L | Hip roll | XM540-W270-T (BOM) | 75.5 | 62.2 | x1.21 |
+| L | Hip roll | AK45-10 (as in the walk sim) | 47.6 | 26.7 | x1.78 |
+| L | Knee | AK45-10 | 58.4 | 26.7 | x2.18 |
+| L | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 109.6 | 66.5 | x1.65 |
+| L | Ankle pitch | 2 x DM-J6248P RSU (target) | 14.5 | 41.9 | x0.35 |
 | L | Ankle roll | STS3250 direct (interim) | 76.1 | 65.8 | x1.16 |
 | L | Ankle roll | 2 x DM-J6248P RSU (target) | 4.3 | 33.4 | x0.13 |
-| HD | Hip pitch | MX-64AT (BOM) | 100.9 | 42.4 | x2.38 |
-| HD | Hip pitch | AK45-10 (as in the walk sim) | 52.0 | 26.7 | x1.95 |
-| HD | Hip roll | XM540-W270-T (BOM) | 79.7 | 62.2 | x1.28 |
-| HD | Hip roll | AK45-10 (as in the walk sim) | 50.2 | 26.7 | x1.88 |
-| HD | Knee | AK45-10 | 61.7 | 26.7 | x2.31 |
-| HD | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 115.1 | 66.3 | x1.74 |
-| HD | Ankle pitch | 2 x DM-J6248P RSU (target) | 15.3 | 41.9 | x0.37 |
+| HD | Hip pitch | MX-64AT (BOM) | 101.9 | 42.4 | x2.41 |
+| HD | Hip pitch | AK45-10 (as in the walk sim) | 52.5 | 26.7 | x1.97 |
+| HD | Hip roll | XM540-W270-T (BOM) | 80.6 | 62.2 | x1.29 |
+| HD | Hip roll | AK45-10 (as in the walk sim) | 50.7 | 26.7 | x1.90 |
+| HD | Knee | AK45-10 | 62.3 | 26.7 | x2.33 |
+| HD | Ankle pitch | STS3250 + 2.5:1 stage (interim) | 116.3 | 66.3 | x1.76 |
+| HD | Ankle pitch | 2 x DM-J6248P RSU (target) | 15.5 | 41.9 | x0.37 |
 | HD | Ankle roll | STS3250 direct (interim) | 83.1 | 65.8 | x1.26 |
 | HD | Ankle roll | 2 x DM-J6248P RSU (target) | 4.7 | 33.4 | x0.14 |
 
@@ -295,46 +295,46 @@ Written 2026-12-11, 4:20 PM PT (Jade). Craig approved the re-run at 4:06 PM PT: 
 
 | Size | Joint | u = 0 (fast-walk moments) | Bridge (used) | u = 1 (run moments) |
 |---|---|---|---|---|
-| S | Hip pitch | 5.7 N m, x1.06 (speed) | 9.0 N m, x1.36 (power) | 11.5 N m, x1.73 (power) |
-| S | Hip roll | 5.4 N m, x0.78 (peak torque) | 8.7 N m, x1.24 (peak torque) | 11.1 N m, x1.59 (peak torque) |
-| S | Knee | 4.3 N m, x1.60 (speed) | 11.8 N m, x2.70 (power) | 17.4 N m, x3.97 (power) |
-| HD-S | Hip pitch | 6.6 N m, x1.02 (speed) | 10.2 N m, x1.48 (power) | 13.4 N m, x1.95 (power) |
-| HD-S | Hip roll | 6.3 N m, x0.91 (peak torque) | 9.8 N m, x1.40 (peak torque) | 13.0 N m, x1.86 (peak torque) |
-| HD-S | Knee | 5.1 N m, x1.52 (speed) | 13.0 N m, x2.81 (power) | 20.3 N m, x4.40 (power) |
-| M | Hip pitch | 7.2 N m, x1.03 (peak torque) | 10.7 N m, x1.53 (peak torque) | 14.7 N m, x2.10 (peak torque) |
-| M | Hip roll | 7.0 N m, x0.99 (peak torque) | 10.4 N m, x1.48 (peak torque) | 14.3 N m, x2.04 (peak torque) |
-| M | Knee | 5.6 N m, x1.45 (speed) | 13.4 N m, x2.78 (power) | 22.3 N m, x4.62 (power) |
-| HD-M | Hip pitch | 8.7 N m, x1.24 (peak torque) | 12.4 N m, x1.78 (peak torque) | 17.6 N m, x2.51 (peak torque) |
-| HD-M | Hip roll | 8.3 N m, x1.19 (peak torque) | 12.0 N m, x1.71 (peak torque) | 17.0 N m, x2.43 (peak torque) |
-| HD-M | Knee | 6.7 N m, x1.38 (speed) | 15.1 N m, x2.99 (power) | 26.7 N m, x5.27 (power) |
-| L | Hip pitch | 9.1 N m, x1.30 (peak torque) | 12.7 N m, x1.81 (peak torque) | 18.5 N m, x2.65 (peak torque) |
-| L | Hip roll | 8.8 N m, x1.26 (peak torque) | 12.3 N m, x1.76 (peak torque) | 18.1 N m, x2.58 (peak torque) |
-| L | Knee | 7.0 N m, x1.34 (power) | 15.1 N m, x2.87 (power) | 28.3 N m, x5.36 (power) |
-| HD | Hip pitch | 9.8 N m, x1.40 (peak torque) | 13.6 N m, x1.95 (peak torque) | 19.9 N m, x2.84 (peak torque) |
-| HD | Hip roll | 9.4 N m, x1.34 (peak torque) | 13.2 N m, x1.88 (peak torque) | 19.3 N m, x2.75 (peak torque) |
-| HD | Knee | 7.5 N m, x1.43 (power) | 16.2 N m, x3.07 (power) | 30.2 N m, x5.73 (power) |
+| S | Hip pitch | 5.7 N m, x1.06 (speed) | 9.1 N m, x1.38 (power) | 11.6 N m, x1.76 (power) |
+| S | Hip roll | 5.5 N m, x0.79 (peak torque) | 8.8 N m, x1.26 (peak torque) | 11.3 N m, x1.61 (peak torque) |
+| S | Knee | 4.4 N m, x1.60 (speed) | 12.0 N m, x2.74 (power) | 17.6 N m, x4.02 (power) |
+| HD-S | Hip pitch | 6.7 N m, x1.02 (speed) | 10.3 N m, x1.50 (power) | 13.6 N m, x1.98 (power) |
+| HD-S | Hip roll | 6.4 N m, x0.92 (peak torque) | 9.9 N m, x1.42 (peak torque) | 13.2 N m, x1.88 (peak torque) |
+| HD-S | Knee | 5.1 N m, x1.52 (speed) | 13.1 N m, x2.85 (power) | 20.6 N m, x4.46 (power) |
+| M | Hip pitch | 7.3 N m, x1.04 (peak torque) | 10.8 N m, x1.55 (peak torque) | 14.9 N m, x2.12 (peak torque) |
+| M | Hip roll | 7.0 N m, x1.01 (peak torque) | 10.5 N m, x1.50 (peak torque) | 14.5 N m, x2.07 (peak torque) |
+| M | Knee | 5.6 N m, x1.45 (speed) | 13.6 N m, x2.81 (power) | 22.6 N m, x4.67 (power) |
+| HD-M | Hip pitch | 8.8 N m, x1.25 (peak torque) | 12.6 N m, x1.80 (peak torque) | 17.8 N m, x2.54 (peak torque) |
+| HD-M | Hip roll | 8.4 N m, x1.20 (peak torque) | 12.1 N m, x1.73 (peak torque) | 17.2 N m, x2.46 (peak torque) |
+| HD-M | Knee | 6.7 N m, x1.38 (speed) | 15.3 N m, x3.02 (power) | 27.0 N m, x5.33 (power) |
+| L | Hip pitch | 9.2 N m, x1.31 (peak torque) | 12.8 N m, x1.83 (peak torque) | 18.7 N m, x2.68 (peak torque) |
+| L | Hip roll | 8.9 N m, x1.27 (peak torque) | 12.5 N m, x1.78 (peak torque) | 18.3 N m, x2.61 (peak torque) |
+| L | Knee | 7.1 N m, x1.35 (power) | 15.3 N m, x2.90 (power) | 28.6 N m, x5.42 (power) |
+| HD | Hip pitch | 9.9 N m, x1.41 (peak torque) | 13.8 N m, x1.97 (peak torque) | 20.1 N m, x2.87 (peak torque) |
+| HD | Hip roll | 9.5 N m, x1.36 (peak torque) | 13.3 N m, x1.90 (peak torque) | 19.5 N m, x2.78 (peak torque) |
+| HD | Knee | 7.6 N m, x1.45 (power) | 16.3 N m, x3.10 (power) | 30.5 N m, x5.79 (power) |
 
 **7. Mass budget with the repo's own iteration** (W.iterate: grow the leg actuators of record, frame and pack until the mass converges; class of record = each joint's stall x no-load / 4 per kg; minimum class = the smallest actuator class specific power W/kg, all four joints, that converges under the 40.82 kg cap). Design-of-record masses do not change in this pass; this is the mass the requirement would cost.
 
 | Size | Skin-on kg today | Old: converged kg | 1.2 m/s: converged kg (margin to cap) / min class W/kg | 1.4 m/s: converged kg (margin to cap) / min class W/kg |
 |---|---|---|---|---|
-| S | 17.89 | 19.16 (+21.66) | 24.09 (+16.73) / 34 | 29.03 (+11.79) / 46 |
-| HD-S | 19.40 | 21.07 (+19.75) | 26.08 (+14.74) / 35 | 31.47 (+9.35) / 48 |
-| M | 19.97 | 21.82 (+19.00) | 26.30 (+14.52) / 34 | 31.44 (+9.38) / 48 |
-| HD-M | 22.34 | 24.80 (+16.02) | 29.46 (+11.36) / 38 | 35.31 (+5.51) / 53 |
-| L | 22.32 | 24.84 (+15.98) | 28.78 (+12.04) / 36 | 34.21 (+6.61) / 50 |
-| HD | 23.79 | 26.57 (+14.25) | 31.07 (+9.75) / 39 | 37.14 (+3.68) / 55 |
+| S | 18.14 | 19.45 (+21.37) | 24.45 (+16.37) / 34 | 29.45 (+11.37) / 46 |
+| HD-S | 19.65 | 21.36 (+19.46) | 26.44 (+14.38) / 36 | 31.89 (+8.93) / 49 |
+| M | 20.23 | 22.11 (+18.71) | 26.65 (+14.17) / 35 | 31.85 (+8.97) / 48 |
+| HD-M | 22.60 | 25.09 (+15.73) | 29.81 (+11.01) / 38 | 35.70 (+5.12) / 53 |
+| L | 22.57 | 25.14 (+15.68) | 29.12 (+11.70) / 36 | 34.60 (+6.22) / 51 |
+| HD | 24.05 | 26.86 (+13.96) | 31.41 (+9.41) / 40 | 37.53 (+3.29) / 56 |
 
 **8. Parallel ankle: per-motor peak torque x no-load speed at 22.2 V (N m rad/s), needed at 1.4 m/s vs available.** Needed = `need_product()` of bom/parallel_ankle_rsu.py (the J6248P solution meets the speed corner exactly, so it is the product that solution uses; ESTIMATE). Available = datasheet peak x no-load speed (DAMIAO 24 V figures scaled linearly to 22.2 V, ESTIMATE; DM-J8006-2EC V1.1 is the conditional S / HD-S pick of 3:55 PM PT, replaced by the J6248P front stack on Craig's 4:21 PM PT call (commit 3476856); shown for reference). Ratio = needed / available (above 1.00 it falls short).
 
 | Size | Needed | DM-J6248P-2EC: avail. (needed / avail.) | DM-J8006-2EC V1.1: avail. (needed / avail.) | AK45-10: avail. (needed / avail.) |
 |---|---|---|---|---|
-| S | 270 | 564 (x0.48) | 376 (x0.72) | 102 (x2.66) |
-| HD-S | 281 | 564 (x0.50) | 376 (x0.75) | 102 (x2.76) |
-| M | 275 | 564 (x0.49) | 376 (x0.73) | 102 (x2.71) |
-| HD-M | 295 | 564 (x0.52) | 376 (x0.78) | 102 (x2.90) |
-| L | 286 | 564 (x0.51) | 376 (x0.76) | 102 (x2.81) |
-| HD | 305 | 564 (x0.54) | 376 (x0.81) | 102 (x2.99) |
+| S | 273 | 564 (x0.48) | 376 (x0.72) | 102 (x2.68) |
+| HD-S | 283 | 564 (x0.50) | 376 (x0.75) | 102 (x2.78) |
+| M | 278 | 564 (x0.49) | 376 (x0.74) | 102 (x2.73) |
+| HD-M | 298 | 564 (x0.53) | 376 (x0.79) | 102 (x2.93) |
+| L | 288 | 564 (x0.51) | 376 (x0.77) | 102 (x2.83) |
+| HD | 307 | 564 (x0.54) | 376 (x0.82) | 102 (x3.02) |
 
 Class specific power of the actuators of record, W/kg: Hip pitch 67, Hip roll 47, Knee 97, Ankle pitch 52.
 

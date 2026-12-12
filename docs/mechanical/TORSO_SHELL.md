@@ -56,10 +56,10 @@ Fill of the gross box (the repo's rule, `docs/overview/SCALE.md`: PASS at or und
 | Added skin | +55 g | 3 mm × 1.07 g/cm³ (Dragon Skin 10) over the same area |
 | **Mass delta, S** | **+97 g (about ±30 %)** | shell + skin; bosses, ribs and fasteners not counted; the contents do not change |
 | Pod mass (sim) | 1541–1891 g | `sim/sim_mass.py pod_g('S')` |
-| Whole-robot mass (sim, S) | 12.242–14.239 kg | `sim/sim_mass.py total_kg('S')` |
-| **CoM shift, back face fixed and the torso grows forward (adopted; Jade's call)** | **0.16 mm forward** | the pod stays on the pelvis-bay back wall (`cad/dock.scad` and `bom/dock_study.py` use the same plane); only the added shell and skin (97 g) move, about 23.0 mm ahead of the old centre, against the high-case whole-robot mass |
-| Withdrawn: growth symmetric about the spine axis | 2.90–3.05 mm aft | the pod would follow the back face 23.00 mm aft; it disagrees with the dock's pod position, so it is not used (`docs/electrical/CONTACTOR_FIT.md` section C) |
-| Existing S pod aft CoM shift (before this change) | 8.19 mm (high case) | `sim/sim_mass.py pod_com_aft_mm('S')` |
+| Whole-robot mass (sim, S) | 12.496–14.493 kg | `sim/sim_mass.py total_kg('S')` |
+| **CoM shift, back face fixed and the torso grows forward (adopted; Jade's call)** | **0.15 mm forward** | the pod stays on the pelvis-bay back wall (`cad/dock.scad` and `bom/dock_study.py` use the same plane); only the added shell and skin (97 g) move, about 23.0 mm ahead of the old centre, against the high-case whole-robot mass |
+| Withdrawn: growth symmetric about the spine axis | 2.84–3.00 mm aft | the pod would follow the back face 23.00 mm aft; it disagrees with the dock's pod position, so it is not used (`docs/electrical/CONTACTOR_FIT.md` section C) |
+| Existing S pod aft CoM shift (before this change) | 8.05 mm (high case) | `sim/sim_mass.py pod_com_aft_mm('S')` |
 
 **Shoulder-width dependency (open, owned by the joint-stop job).** The shell width above is the shoulder span 0.259 H, so the shoulder pivots sit at the shell's outer face. The hanging upper arm needs the torso side no wider than the half-width below (`docs/mechanical/JOINT_STOPS.md` section 3.2, open question 1). If Craig narrows the shell (option a) the volume the contents need moves into depth:
 

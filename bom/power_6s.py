@@ -39,6 +39,18 @@ P50B_WH = 18.0                 # typical, 17.5 Wh minimum (datasheet)
 SUSTAINED_W = 1200.0           # Craig's 100 A at 12.0 V carried over in watts (CURRENT_LIMIT_STUDY item 6)
 
 
+# AK45-10 hip pitch (Jade's delegated pick A, Craig delegated 2026-12-11 9:59 PM PT; OPEN_FLAGS E114 item 4): the two hip pitch joints
+# leave the 12 V hip converters (MX-64AT, 4.1 A stall, 0.10 A idle each) and run from the pack like the knees. Same joint torque demand
+# as the 4S cases (fraction of the MX-64AT's 5.72 N.m), same AK45-10 current law and the same 10 A driver maximum in the bound.
+HIP_PITCH_AK45 = True
+MX64_STALL_NM = CS.G["hip_pitch"][4]   # 5.72 N.m
+
+
+def hip_dc(f):
+    """DC current of one AK45-10 hip pitch for the joint torque f x 5.72 N.m (upper estimate; ESTIMATE)."""
+    return min(AK_PEAK_A, f * MX64_STALL_NM / AK_KT) + AK_IDLE_A
+
+
 def knee_dc(f):
     """DC current of one AK45-10 knee for the joint torque f x 6.82 N.m (upper estimate)."""
     return min(AK_PEAK_A, f * XH_STALL_NM / AK_KT) + AK_IDLE_A
@@ -46,18 +58,27 @@ def knee_dc(f):
 
 def batt6(f, sbc=CS.P_SBC, vb=V_FLOOR, bound_knee=None):
     g = dict(f, knee=0.0)
+    if HIP_PITCH_AK45:
+        g["hip_pitch"] = 0.0
     i12, i6 = CS.rails(g)
     i12 -= CS.G["knee"][0] * CS.G["knee"][3]          # no XH540 idle current on the 12 V rail any more
+    if HIP_PITCH_AK45:
+        i12 -= CS.G["hip_pitch"][0] * CS.G["hip_pitch"][3]   # nor the MX-64AT hip pitch idle current
     conv = (CS.V12 * i12 + CS.V6 * i6 + sbc + CS.P_LOGIC + CS.P_PROT) / CS.ETA / vb
     knees = 2 * (bound_knee if bound_knee is not None else knee_dc(f.get("knee", 0.0)))
-    return conv + knees
+    hips = 0.0
+    if HIP_PITCH_AK45:
+        hips = 2 * (bound_knee if bound_knee is not None else hip_dc(f.get("hip_pitch", 0.0)))
+    return conv + knees + hips
 
 
 def bound6(knee_a=AK_DRIVER_MAX_A, vb=V_FLOOR):
-    """Repo-method bound: every converter-fed servo at stall, SBC 50.4 W, both knees at knee_a (no logic)."""
-    i12 = sum(n * st for k, (n, v, st, _, _) in CS.G.items() if v == CS.V12 and k != "knee")
+    """Repo-method bound: every converter-fed servo at stall, SBC 50.4 W, both knees (and, with HIP_PITCH_AK45, both AK45-10 hip
+    pitch joints) at knee_a (no logic)."""
+    skip = ("knee", "hip_pitch") if HIP_PITCH_AK45 else ("knee",)
+    i12 = sum(n * st for k, (n, v, st, _, _) in CS.G.items() if v == CS.V12 and k not in skip)
     i6 = sum(n * st for n, v, st, _, _ in CS.G.values() if v == CS.V6)
-    return i12, i6, (CS.V12 * i12 + CS.V6 * i6 + CS.P_SBC_MAX) / CS.ETA / vb + 2 * knee_a
+    return i12, i6, (CS.V12 * i12 + CS.V6 * i6 + CS.P_SBC_MAX) / CS.ETA / vb + (4 if HIP_PITCH_AK45 else 2) * knee_a
 
 
 SIZES6 = ("S", "HD-S", "M", "HD-M", "L", "HD")
@@ -199,9 +220,9 @@ def bound_logic():
 
 # ---- converter branches on 6S (SYSTEMS_SPEC s11 branch table; same TDK i6A4W set, knees moved to their own feeds) ---------
 BRANCHES = [  # (branch, loads, stall-sum bound A out, Vout, efficiency used for the input current, input fuse A, output fuse A)
-    ("12 V left hip (was hip/knee)", "hip yaw XM430 2.3 + roll XM540 4.4 + pitch MX-64 4.1", 10.8, 11.5, 0.97, 20, 20),
+    ("12 V left hip (was hip/knee)", "hip yaw XM430 2.3 + roll XM540 4.4 (hip pitch now an AK45-10 on the pack, OPEN_FLAGS E114; was + pitch MX-64 4.1 = 10.8)", 6.7, 11.5, 0.97, 20, 20),
     ("12 V left ankle", "2 x STS3250 4.2", 8.4, 11.5, 0.97, 10, 10),
-    ("12 V right hip (was hip/knee)", "same as left", 10.8, 11.5, 0.97, 20, 20),
+    ("12 V right hip (was hip/knee)", "same as left", 6.7, 11.5, 0.97, 20, 20),
     ("12 V right ankle", "same", 8.4, 11.5, 0.97, 10, 10),
     ("12 V left arm", "shoulder XM430 2.3 + 2 x MX-64 4.1", 10.5, 11.5, 0.97, 15, 15),
     ("12 V right arm", "same", 10.5, 11.5, 0.97, 15, 15),

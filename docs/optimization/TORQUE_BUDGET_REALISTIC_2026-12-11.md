@@ -115,82 +115,82 @@ The J6248P RSU stays. The gap is recorded beside the knee as the **2030 ankle pi
 
 | Joint / actuator | S | HD-S | M | HD-M | L | HD |
 |---|---|---|---|---|---|---|
-| Hip pitch: MX-64AT (drawn) | 3.83 -> 5.77 | 4.17 -> >9.99 (over) | 4.24 -> >9.99 (over) | 4.76 -> >9.99 (over) | 4.71 -> >9.99 (over) | 5.05 -> >9.99 (over) |
-| Hip pitch: AK45-10 (screening minimum) | 1.36 -> 1.36 | 1.48 -> 1.52 | 1.53 -> 1.59 | 1.78 -> 1.83 | 1.81 -> 1.87 | 1.95 -> 2.00 |
-| Hip roll: XM540-W270-T (drawn) | 1.22 -> 1.54 | 1.14 -> 1.49 | 1.09 -> 1.43 | 1.20 -> 1.50 | 1.20 -> 1.53 | 1.28 -> 1.63 |
-| Hip roll: AK45-10 (screening minimum) | 1.24 -> 1.26 | 1.40 -> 1.42 | 1.48 -> 1.50 | 1.71 -> 1.73 | 1.76 -> 1.77 | 1.88 -> 1.89 |
-| Knee: AK45-10 | 2.70 -> 2.33 | 2.81 -> 2.34 | 2.78 -> 2.29 | 2.99 -> 2.41 | 2.87 -> 2.31 | 3.07 -> 2.47 |
-| Ankle pitch: 2 x J6248P RSU | **0.99 -> 1.37** | **0.99 -> 1.35** | **1.00 -> 1.33** | **1.00 -> 1.33** | **0.99 -> 1.30** | **0.99 -> 1.31** |
+| Hip pitch: MX-64AT (drawn) | 3.89 -> 5.89 | 4.22 -> >9.99 (over) | 4.29 -> >9.99 (over) | 4.81 -> >9.99 (over) | 4.76 -> >9.99 (over) | 5.11 -> >9.99 (over) |
+| Hip pitch: AK45-10 (screening minimum) | 1.38 -> 1.37 | 1.50 -> 1.54 | 1.55 -> 1.61 | 1.80 -> 1.85 | 1.83 -> 1.89 | 1.97 -> 2.02 |
+| Hip roll: XM540-W270-T (drawn) | 1.22 -> 1.55 | 1.14 -> 1.50 | 1.11 -> 1.44 | 1.21 -> 1.52 | 1.21 -> 1.55 | 1.29 -> 1.65 |
+| Hip roll: AK45-10 (screening minimum) | 1.26 -> 1.28 | 1.42 -> 1.44 | 1.50 -> 1.52 | 1.73 -> 1.75 | 1.78 -> 1.79 | 1.90 -> 1.91 |
+| Knee: AK45-10 | 2.74 -> 2.35 | 2.85 -> 2.37 | 2.81 -> 2.31 | 3.02 -> 2.44 | 2.90 -> 2.33 | 3.10 -> 2.49 |
+| Ankle pitch: 2 x J6248P RSU | **0.99 -> 1.37** | **0.99 -> 1.35** | **1.00 -> 1.33** | **1.00 -> 1.33** | **0.99 -> 1.30** | **0.99 -> 1.32** |
 | Ankle roll: 2 x J6248P RSU | 0.10 -> 0.11 | 0.12 -> 0.13 | 0.12 -> 0.13 | 0.13 -> 0.14 | 0.13 -> 0.14 | 0.14 -> 0.15 |
 
 **R1. Per size and joint at 1.4 m/s (drawn / approved actuators).** Required: sizing torque from sim/actuator_sizing_literal.py (C) + reflected-rotor torque J x alpha (C; J is D for the AK45-10, E for the others) = total; speed and power as the sizing script (C). Available: curve maximum torque (D / E), no-load speed at the bus (D / C), curve maximum power (C); RSU rows include the pose factors and the 0.92 linkage efficiency (E). Ratio = the realistic shortfall and the factor that sets it.
 
 | Size | Joint | Actuator | Required N m (sizing + rotor = total) | Available N m | Speed rad/s req / no-load | Power W req / max | Ratio (sets it) | Peak status | Old ratio (ideal) | What changed |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S | Hip pitch | MX-64AT (drawn) | 9.0 + 1.2 = 10.2 | 2.7 | 15.4 / 6.6 | 35 / 7 | x5.77 (speed under load) | **FAIL** | x3.83 | unchanged (fail) |
-| S | Hip roll | XM540-W270-T (drawn) | 8.7 + 0.7 = 9.4 | 8.3 | 3.7 / 3.0 | 8 / 8 | x1.54 (speed under load) | **FAIL** | x1.22 | unchanged (fail) |
-| S | Knee | AK45-10 | 11.8 + 0.9 = 12.8 | 7.0 | 23.2 / 14.5 | 69 / 33 | x2.33 (speed under load) | **FAIL** | x2.70 | unchanged (fail) |
-| S | Ankle pitch | 2 x J6248P RSU | 13.1 + 21.0 = 34.1 | 36.3 | 15.7 / 15.8 | 115 / 185 | x1.37 (speed under load) | **FAIL** | x0.99 | **FLAG: pass -> fail** |
+| S | Hip pitch | MX-64AT (drawn) | 9.1 + 1.2 = 10.4 | 2.7 | 15.4 / 6.6 | 35 / 7 | x5.89 (speed under load) | **FAIL** | x3.89 | unchanged (fail) |
+| S | Hip roll | XM540-W270-T (drawn) | 8.8 + 0.7 = 9.5 | 8.3 | 3.7 / 3.0 | 8 / 8 | x1.55 (speed under load) | **FAIL** | x1.22 | unchanged (fail) |
+| S | Knee | AK45-10 | 12.0 + 0.9 = 12.9 | 7.0 | 23.2 / 14.5 | 70 / 33 | x2.35 (speed under load) | **FAIL** | x2.74 | unchanged (fail) |
+| S | Ankle pitch | 2 x J6248P RSU | 13.3 + 21.0 = 34.3 | 36.3 | 15.7 / 15.8 | 116 / 185 | x1.37 (speed under load) | **FAIL** | x0.99 | **FLAG: pass -> fail** |
 | S | Ankle roll | 2 x J6248P RSU | 3.5 + 0.0 = 3.5 | 31.5 | - | - | x0.11 (peak torque) | PASS | x0.10 | unchanged (pass) |
-| HD-S | Hip pitch | MX-64AT (drawn) | 10.2 + 1.2 = 11.3 | 2.7 | 14.8 / 6.6 | 38 / 7 | x>9.99 (over) (speed under load) | **FAIL** | x4.17 | unchanged (fail) |
-| HD-S | Hip roll | XM540-W270-T (drawn) | 9.8 + 0.6 = 10.4 | 8.3 | 3.5 / 3.0 | 8 / 8 | x1.49 (speed under load) | **FAIL** | x1.14 | unchanged (fail) |
-| HD-S | Knee | AK45-10 | 13.0 + 0.8 = 13.8 | 7.0 | 22.0 / 14.5 | 71 / 33 | x2.34 (speed under load) | **FAIL** | x2.81 | unchanged (fail) |
-| HD-S | Ankle pitch | 2 x J6248P RSU | 14.8 + 21.4 = 36.2 | 40.0 | 14.8 / 14.9 | 120 / 192 | x1.35 (speed under load) | **FAIL** | x0.99 | **FLAG: pass -> fail** |
+| HD-S | Hip pitch | MX-64AT (drawn) | 10.3 + 1.2 = 11.5 | 2.7 | 14.8 / 6.6 | 38 / 7 | x>9.99 (over) (speed under load) | **FAIL** | x4.22 | unchanged (fail) |
+| HD-S | Hip roll | XM540-W270-T (drawn) | 9.9 + 0.6 = 10.5 | 8.3 | 3.5 / 3.0 | 9 / 8 | x1.50 (speed under load) | **FAIL** | x1.14 | unchanged (fail) |
+| HD-S | Knee | AK45-10 | 13.1 + 0.8 = 14.0 | 7.0 | 22.0 / 14.5 | 72 / 33 | x2.37 (speed under load) | **FAIL** | x2.85 | unchanged (fail) |
+| HD-S | Ankle pitch | 2 x J6248P RSU | 15.0 + 21.4 = 36.4 | 40.0 | 14.8 / 14.9 | 122 / 192 | x1.35 (speed under load) | **FAIL** | x0.99 | **FLAG: pass -> fail** |
 | HD-S | Ankle roll | 2 x J6248P RSU | 4.3 + 0.0 = 4.3 | 33.9 | - | - | x0.13 (peak torque) | PASS | x0.12 | unchanged (pass) |
-| M | Hip pitch | MX-64AT (drawn) | 10.7 + 1.1 = 11.8 | 2.7 | 14.3 / 6.6 | 38 / 7 | x>9.99 (over) (speed under load) | **FAIL** | x4.24 | unchanged (fail) |
-| M | Hip roll | XM540-W270-T (drawn) | 10.4 + 0.5 = 10.9 | 8.3 | 3.3 / 3.0 | 8 / 8 | x1.43 (speed under load) | **FAIL** | x1.09 | unchanged (fail) |
-| M | Knee | AK45-10 | 13.4 + 0.8 = 14.2 | 7.0 | 21.0 / 14.5 | 71 / 33 | x2.29 (speed under load) | **FAIL** | x2.78 | unchanged (fail) |
-| M | Ankle pitch | 2 x J6248P RSU | 15.8 + 21.8 = 37.6 | 43.7 | 14.1 / 14.1 | 119 / 198 | x1.33 (speed under load) | **FAIL** | x1.00 | **FLAG: pass -> fail** |
+| M | Hip pitch | MX-64AT (drawn) | 10.8 + 1.1 = 11.9 | 2.7 | 14.3 / 6.6 | 39 / 7 | x>9.99 (over) (speed under load) | **FAIL** | x4.29 | unchanged (fail) |
+| M | Hip roll | XM540-W270-T (drawn) | 10.5 + 0.5 = 11.1 | 8.3 | 3.3 / 3.0 | 9 / 8 | x1.44 (speed under load) | **FAIL** | x1.11 | unchanged (fail) |
+| M | Knee | AK45-10 | 13.6 + 0.8 = 14.4 | 7.0 | 21.0 / 14.5 | 71 / 33 | x2.31 (speed under load) | **FAIL** | x2.81 | unchanged (fail) |
+| M | Ankle pitch | 2 x J6248P RSU | 16.0 + 21.8 = 37.8 | 43.7 | 14.1 / 14.1 | 121 / 198 | x1.33 (speed under load) | **FAIL** | x1.00 | **FLAG: pass -> fail** |
 | M | Ankle roll | 2 x J6248P RSU | 4.6 + 0.0 = 4.6 | 36.2 | - | - | x0.13 (peak torque) | PASS | x0.12 | unchanged (pass) |
-| HD-M | Hip pitch | MX-64AT (drawn) | 12.4 + 1.0 = 13.5 | 2.7 | 13.8 / 6.6 | 43 / 7 | x>9.99 (over) (speed under load) | **FAIL** | x4.76 | unchanged (fail) |
-| HD-M | Hip roll | XM540-W270-T (drawn) | 12.0 + 0.5 = 12.5 | 8.3 | 3.1 / 3.0 | 9 / 8 | x1.50 (peak torque) | **FAIL** | x1.20 | unchanged (fail) |
-| HD-M | Knee | AK45-10 | 15.1 + 0.7 = 15.8 | 7.0 | 20.1 / 14.5 | 76 / 33 | x2.41 (speed under load) | **FAIL** | x2.99 | unchanged (fail) |
-| HD-M | Ankle pitch | 2 x J6248P RSU | 18.4 + 22.2 = 40.5 | 47.4 | 13.4 / 13.4 | 129 / 204 | x1.33 (speed under load) | **FAIL** | x1.00 | **FLAG: pass -> fail** |
+| HD-M | Hip pitch | MX-64AT (drawn) | 12.6 + 1.0 = 13.6 | 2.7 | 13.8 / 6.6 | 43 / 7 | x>9.99 (over) (speed under load) | **FAIL** | x4.81 | unchanged (fail) |
+| HD-M | Hip roll | XM540-W270-T (drawn) | 12.1 + 0.5 = 12.6 | 8.3 | 3.1 / 3.0 | 9 / 8 | x1.52 (peak torque) | **FAIL** | x1.21 | unchanged (fail) |
+| HD-M | Knee | AK45-10 | 15.3 + 0.7 = 16.0 | 7.0 | 20.1 / 14.5 | 77 / 33 | x2.44 (speed under load) | **FAIL** | x3.02 | unchanged (fail) |
+| HD-M | Ankle pitch | 2 x J6248P RSU | 18.6 + 22.2 = 40.7 | 47.4 | 13.4 / 13.4 | 130 / 204 | x1.33 (speed under load) | **FAIL** | x1.00 | **FLAG: pass -> fail** |
 | HD-M | Ankle roll | 2 x J6248P RSU | 5.5 + 0.0 = 5.5 | 38.5 | - | - | x0.14 (peak torque) | PASS | x0.13 | unchanged (pass) |
-| L | Hip pitch | MX-64AT (drawn) | 12.7 + 1.0 = 13.7 | 2.7 | 13.4 / 6.6 | 42 / 7 | x>9.99 (over) (speed under load) | **FAIL** | x4.71 | unchanged (fail) |
-| L | Hip roll | XM540-W270-T (drawn) | 12.3 + 0.4 = 12.8 | 8.3 | 3.0 / 3.0 | 9 / 8 | x1.53 (peak torque) | **FAIL** | x1.20 | unchanged (fail) |
-| L | Knee | AK45-10 | 15.1 + 0.6 = 15.8 | 7.0 | 19.3 / 14.5 | 73 / 33 | x2.31 (speed under load) | **FAIL** | x2.87 | unchanged (fail) |
-| L | Ankle pitch | 2 x J6248P RSU | 19.0 + 22.2 = 41.2 | 50.8 | 12.8 / 12.8 | 124 / 210 | x1.30 (speed under load) | **FAIL** | x0.99 | **FLAG: pass -> fail** |
+| L | Hip pitch | MX-64AT (drawn) | 12.8 + 1.0 = 13.8 | 2.7 | 13.4 / 6.6 | 43 / 7 | x>9.99 (over) (speed under load) | **FAIL** | x4.76 | unchanged (fail) |
+| L | Hip roll | XM540-W270-T (drawn) | 12.5 + 0.4 = 12.9 | 8.3 | 3.0 / 3.0 | 9 / 8 | x1.55 (peak torque) | **FAIL** | x1.21 | unchanged (fail) |
+| L | Knee | AK45-10 | 15.3 + 0.6 = 15.9 | 7.0 | 19.3 / 14.5 | 74 / 33 | x2.33 (speed under load) | **FAIL** | x2.90 | unchanged (fail) |
+| L | Ankle pitch | 2 x J6248P RSU | 19.2 + 22.2 = 41.4 | 50.8 | 12.8 / 12.8 | 125 / 210 | x1.30 (speed under load) | **FAIL** | x0.99 | **FLAG: pass -> fail** |
 | L | Ankle roll | 2 x J6248P RSU | 5.7 + 0.0 = 5.7 | 40.5 | - | - | x0.14 (peak torque) | PASS | x0.13 | unchanged (pass) |
-| HD | Hip pitch | MX-64AT (drawn) | 13.6 + 1.0 = 14.6 | 2.7 | 13.4 / 6.6 | 46 / 7 | x>9.99 (over) (speed under load) | **FAIL** | x5.05 | unchanged (fail) |
-| HD | Hip roll | XM540-W270-T (drawn) | 13.2 + 0.4 = 13.6 | 8.3 | 3.0 / 3.0 | 10 / 8 | x1.63 (peak torque) | **FAIL** | x1.28 | unchanged (fail) |
-| HD | Knee | AK45-10 | 16.2 + 0.6 = 16.8 | 7.0 | 19.3 / 14.5 | 78 / 33 | x2.47 (speed under load) | **FAIL** | x3.07 | unchanged (fail) |
-| HD | Ankle pitch | 2 x J6248P RSU | 20.2 + 22.2 = 42.5 | 50.8 | 12.8 / 12.8 | 132 / 210 | x1.31 (speed under load) | **FAIL** | x0.99 | **FLAG: pass -> fail** |
+| HD | Hip pitch | MX-64AT (drawn) | 13.8 + 1.0 = 14.7 | 2.7 | 13.4 / 6.6 | 46 / 7 | x>9.99 (over) (speed under load) | **FAIL** | x5.11 | unchanged (fail) |
+| HD | Hip roll | XM540-W270-T (drawn) | 13.3 + 0.4 = 13.7 | 8.3 | 3.0 / 3.0 | 10 / 8 | x1.65 (peak torque) | **FAIL** | x1.29 | unchanged (fail) |
+| HD | Knee | AK45-10 | 16.3 + 0.6 = 17.0 | 7.0 | 19.3 / 14.5 | 79 / 33 | x2.49 (speed under load) | **FAIL** | x3.10 | unchanged (fail) |
+| HD | Ankle pitch | 2 x J6248P RSU | 20.4 + 22.2 = 42.7 | 50.8 | 12.8 / 12.8 | 134 / 210 | x1.32 (speed under load) | **FAIL** | x0.99 | **FLAG: pass -> fail** |
 | HD | Ankle roll | 2 x J6248P RSU | 6.2 + 0.0 = 6.2 | 40.5 | - | - | x0.15 (peak torque) | PASS | x0.14 | unchanged (pass) |
 
 **R2. Continuous duty at 1.4 m/s (thermal).** RMS torque over the gait (C: the sizing script's RMS model, E, plus the RMS of the rotor torque over the joint's motion duty) against the continuous rating (D for the AK45-10, J6248P; E = 20 % of stall for the Dynamixels, servos.py) x the derating k (C from E: 35 C ambient, ratings at 25 C, sleeve x1.5 thermal resistance; winding / protection limit 100 C for CubeMars and DAMIAO, 80 C for Dynamixel). Old = the 4:20 PM PT RMS factor (no derating, no rotor). Efficiency = electrical in -> shaft at the RMS torque (D / C).
 
 | Size | Joint | Actuator | RMS N m (load, total) | Continuous N m (rating x k = derated) | Thermal ratio | Status | Old RMS ratio | Efficiency at RMS | What changed |
 |---|---|---|---|---|---|---|---|---|---|
-| S | Hip pitch | MX-64AT (drawn) | 6.4, 6.4 | 1.14 x 0.74 = 0.85 | x7.57 | **FAIL** | x5.56 | 24 % | unchanged (fail) |
-| S | Hip roll | XM540-W270-T (drawn) | 4.3, 4.3 | 2.05 x 0.74 = 1.52 | x2.86 | **FAIL** | x2.11 | 40 % | unchanged (fail) |
-| S | Knee | AK45-10 | 5.9, 5.9 | 2.50 x 0.76 = 1.90 | x3.10 | **FAIL** | x2.35 | 62 % | unchanged (fail) |
-| S | Ankle pitch | 2 x J6248P RSU | 6.5, 11.2 | 11.22 x 0.76 = 8.53 | x1.31 | **FAIL** | x0.53 | 75 % | **FLAG: pass -> fail** |
+| S | Hip pitch | MX-64AT (drawn) | 6.4, 6.5 | 1.14 x 0.74 = 0.85 | x7.67 | **FAIL** | x5.63 | 24 % | unchanged (fail) |
+| S | Hip roll | XM540-W270-T (drawn) | 4.4, 4.4 | 2.05 x 0.74 = 1.52 | x2.90 | **FAIL** | x2.14 | 40 % | unchanged (fail) |
+| S | Knee | AK45-10 | 6.0, 6.0 | 2.50 x 0.76 = 1.90 | x3.15 | **FAIL** | x2.39 | 62 % | unchanged (fail) |
+| S | Ankle pitch | 2 x J6248P RSU | 6.6, 11.2 | 11.22 x 0.76 = 8.53 | x1.32 | **FAIL** | x0.54 | 75 % | **FLAG: pass -> fail** |
 | S | Ankle roll | 2 x J6248P RSU | 1.8, 1.8 | 9.75 x 0.76 = 7.41 | x0.24 | PASS | x0.17 | 75 % | unchanged (pass) |
-| HD-S | Hip pitch | MX-64AT (drawn) | 7.2, 7.2 | 1.14 x 0.74 = 0.85 | x8.54 | **FAIL** | x6.28 | 24 % | unchanged (fail) |
-| HD-S | Hip roll | XM540-W270-T (drawn) | 4.9, 4.9 | 2.05 x 0.74 = 1.52 | x3.25 | **FAIL** | x2.40 | 38 % | unchanged (fail) |
-| HD-S | Knee | AK45-10 | 6.5, 6.5 | 2.50 x 0.76 = 1.90 | x3.44 | **FAIL** | x2.61 | 62 % | unchanged (fail) |
-| HD-S | Ankle pitch | 2 x J6248P RSU | 7.5, 11.8 | 12.37 x 0.76 = 9.40 | x1.26 | **FAIL** | x0.55 | 75 % | **FLAG: pass -> fail** |
+| HD-S | Hip pitch | MX-64AT (drawn) | 7.3, 7.3 | 1.14 x 0.74 = 0.85 | x8.64 | **FAIL** | x6.36 | 24 % | unchanged (fail) |
+| HD-S | Hip roll | XM540-W270-T (drawn) | 5.0, 5.0 | 2.05 x 0.74 = 1.52 | x3.30 | **FAIL** | x2.43 | 38 % | unchanged (fail) |
+| HD-S | Knee | AK45-10 | 6.6, 6.6 | 2.50 x 0.76 = 1.90 | x3.49 | **FAIL** | x2.65 | 62 % | unchanged (fail) |
+| HD-S | Ankle pitch | 2 x J6248P RSU | 7.6, 11.9 | 12.37 x 0.76 = 9.40 | x1.27 | **FAIL** | x0.56 | 75 % | **FLAG: pass -> fail** |
 | HD-S | Ankle roll | 2 x J6248P RSU | 2.2, 2.2 | 10.47 x 0.76 = 7.96 | x0.27 | PASS | x0.19 | 75 % | unchanged (pass) |
-| M | Hip pitch | MX-64AT (drawn) | 7.6, 7.6 | 1.14 x 0.74 = 0.85 | x8.99 | **FAIL** | x6.62 | 24 % | unchanged (fail) |
-| M | Hip roll | XM540-W270-T (drawn) | 5.3, 5.3 | 2.05 x 0.74 = 1.52 | x3.49 | **FAIL** | x2.57 | 38 % | unchanged (fail) |
-| M | Knee | AK45-10 | 6.8, 6.8 | 2.50 x 0.76 = 1.90 | x3.60 | **FAIL** | x2.73 | 62 % | unchanged (fail) |
-| M | Ankle pitch | 2 x J6248P RSU | 8.1, 12.3 | 13.52 x 0.76 = 10.28 | x1.20 | **FAIL** | x0.55 | 75 % | **FLAG: pass -> fail** |
+| M | Hip pitch | MX-64AT (drawn) | 7.7, 7.7 | 1.14 x 0.74 = 0.85 | x9.10 | **FAIL** | x6.70 | 24 % | unchanged (fail) |
+| M | Hip roll | XM540-W270-T (drawn) | 5.4, 5.4 | 2.05 x 0.74 = 1.52 | x3.53 | **FAIL** | x2.61 | 37 % | unchanged (fail) |
+| M | Knee | AK45-10 | 6.9, 6.9 | 2.50 x 0.76 = 1.90 | x3.64 | **FAIL** | x2.76 | 62 % | unchanged (fail) |
+| M | Ankle pitch | 2 x J6248P RSU | 8.2, 12.4 | 13.52 x 0.76 = 10.28 | x1.21 | **FAIL** | x0.55 | 75 % | **FLAG: pass -> fail** |
 | M | Ankle roll | 2 x J6248P RSU | 2.3, 2.3 | 11.19 x 0.76 = 8.51 | x0.28 | PASS | x0.19 | 75 % | unchanged (pass) |
-| HD-M | Hip pitch | MX-64AT (drawn) | 8.8, 8.8 | 1.14 x 0.74 = 0.85 | x10.43 | **FAIL** | x7.68 | 24 % | unchanged (fail) |
-| HD-M | Hip roll | XM540-W270-T (drawn) | 6.2, 6.2 | 2.05 x 0.74 = 1.52 | x4.07 | **FAIL** | x3.00 | 31 % | unchanged (fail) |
-| HD-M | Knee | AK45-10 | 7.8, 7.8 | 2.50 x 0.76 = 1.90 | x4.09 | **FAIL** | x3.11 | 62 % | unchanged (fail) |
-| HD-M | Ankle pitch | 2 x J6248P RSU | 9.4, 13.4 | 14.67 x 0.76 = 11.15 | x1.20 | **FAIL** | x0.59 | 75 % | **FLAG: pass -> fail** |
+| HD-M | Hip pitch | MX-64AT (drawn) | 8.9, 8.9 | 1.14 x 0.74 = 0.85 | x10.54 | **FAIL** | x7.77 | 24 % | unchanged (fail) |
+| HD-M | Hip roll | XM540-W270-T (drawn) | 6.2, 6.2 | 2.05 x 0.74 = 1.52 | x4.11 | **FAIL** | x3.03 | 30 % | unchanged (fail) |
+| HD-M | Knee | AK45-10 | 7.8, 7.9 | 2.50 x 0.76 = 1.90 | x4.13 | **FAIL** | x3.14 | 62 % | unchanged (fail) |
+| HD-M | Ankle pitch | 2 x J6248P RSU | 9.5, 13.4 | 14.67 x 0.76 = 11.15 | x1.20 | **FAIL** | x0.60 | 75 % | **FLAG: pass -> fail** |
 | HD-M | Ankle roll | 2 x J6248P RSU | 2.8, 2.8 | 11.91 x 0.76 = 9.05 | x0.31 | PASS | x0.22 | 75 % | unchanged (pass) |
-| L | Hip pitch | MX-64AT (drawn) | 9.0, 9.0 | 1.14 x 0.74 = 0.85 | x10.63 | **FAIL** | x7.84 | 24 % | unchanged (fail) |
-| L | Hip roll | XM540-W270-T (drawn) | 6.4, 6.4 | 2.05 x 0.74 = 1.52 | x4.21 | **FAIL** | x3.11 | 28 % | unchanged (fail) |
-| L | Knee | AK45-10 | 7.8, 7.8 | 2.50 x 0.76 = 1.90 | x4.12 | **FAIL** | x3.13 | 62 % | unchanged (fail) |
-| L | Ankle pitch | 2 x J6248P RSU | 9.8, 13.6 | 15.72 x 0.76 = 11.95 | x1.14 | **FAIL** | x0.57 | 75 % | **FLAG: pass -> fail** |
+| L | Hip pitch | MX-64AT (drawn) | 9.1, 9.1 | 1.14 x 0.74 = 0.85 | x10.75 | **FAIL** | x7.92 | 24 % | unchanged (fail) |
+| L | Hip roll | XM540-W270-T (drawn) | 6.5, 6.5 | 2.05 x 0.74 = 1.52 | x4.26 | **FAIL** | x3.14 | 27 % | unchanged (fail) |
+| L | Knee | AK45-10 | 7.9, 7.9 | 2.50 x 0.76 = 1.90 | x4.17 | **FAIL** | x3.17 | 62 % | unchanged (fail) |
+| L | Ankle pitch | 2 x J6248P RSU | 9.9, 13.7 | 15.72 x 0.76 = 11.95 | x1.15 | **FAIL** | x0.58 | 75 % | **FLAG: pass -> fail** |
 | L | Ankle roll | 2 x J6248P RSU | 2.9, 2.9 | 12.54 x 0.76 = 9.53 | x0.31 | PASS | x0.22 | 75 % | unchanged (pass) |
-| HD | Hip pitch | MX-64AT (drawn) | 9.6, 9.6 | 1.14 x 0.74 = 0.85 | x11.41 | **FAIL** | x8.42 | 24 % | unchanged (fail) |
-| HD | Hip roll | XM540-W270-T (drawn) | 6.8, 6.8 | 2.05 x 0.74 = 1.52 | x4.49 | **FAIL** | x3.32 | 22 % | unchanged (fail) |
-| HD | Knee | AK45-10 | 8.4, 8.4 | 2.50 x 0.76 = 1.90 | x4.40 | **FAIL** | x3.35 | 62 % | unchanged (fail) |
-| HD | Ankle pitch | 2 x J6248P RSU | 10.5, 14.1 | 15.72 x 0.76 = 11.95 | x1.18 | **FAIL** | x0.61 | 75 % | **FLAG: pass -> fail** |
+| HD | Hip pitch | MX-64AT (drawn) | 9.7, 9.7 | 1.14 x 0.74 = 0.85 | x11.53 | **FAIL** | x8.50 | 24 % | unchanged (fail) |
+| HD | Hip roll | XM540-W270-T (drawn) | 6.9, 6.9 | 2.05 x 0.74 = 1.52 | x4.54 | **FAIL** | x3.35 | 21 % | unchanged (fail) |
+| HD | Knee | AK45-10 | 8.5, 8.5 | 2.50 x 0.76 = 1.90 | x4.45 | **FAIL** | x3.38 | 62 % | unchanged (fail) |
+| HD | Ankle pitch | 2 x J6248P RSU | 10.6, 14.2 | 15.72 x 0.76 = 11.95 | x1.19 | **FAIL** | x0.62 | 75 % | **FLAG: pass -> fail** |
 | HD | Ankle roll | 2 x J6248P RSU | 3.2, 3.2 | 12.54 x 0.76 = 9.53 | x0.34 | PASS | x0.24 | 75 % | unchanged (pass) |
 
 **R3. Reflected rotor inertia and the acceleration term at 1.4 m/s (C).** alpha = pi x w_peak / t_move from the sizing trajectory (w_peak without the 1.25 headroom). Rotor inertia: AK45-10 157.33 g cm^2 (D); MX-64AT and XM540-W270-T 1.0 g cm^2 (E, coreless, not published); J6248P 665 g cm^2 (E, repo: the AK45-10's scaled by the diameter ratio^4, +-50 %), reflected through the worst-pose speed ratio of the RSU (2 x J N^2 / v^2).
@@ -209,22 +209,22 @@ The J6248P RSU stays. The gap is recorded beside the knee as the **2030 ankle pi
 | Size | Base | Rotor term off | Rotor J x 0.5 | Speed-under-load check at 0 % of peak (no-load) | Linkage efficiency 1.00 | All four optimistic |
 |---|---|---|---|---|---|---|
 | S | x1.37 (speed under load) | x1.11 (speed under load) | x1.23 (speed under load) | x0.99 (no-load speed) | x1.33 (speed under load) | x0.99 (no-load speed) |
-| HD-S | x1.35 (speed under load) | x1.12 (speed under load) | x1.22 (speed under load) | x0.99 (no-load speed) | x1.31 (speed under load) | x0.99 (no-load speed) |
-| M | x1.33 (speed under load) | x1.12 (speed under load) | x1.21 (speed under load) | x1.00 (no-load speed) | x1.30 (speed under load) | x1.00 (no-load speed) |
+| HD-S | x1.35 (speed under load) | x1.12 (speed under load) | x1.22 (speed under load) | x0.99 (no-load speed) | x1.32 (speed under load) | x0.99 (no-load speed) |
+| M | x1.33 (speed under load) | x1.12 (speed under load) | x1.22 (speed under load) | x1.00 (no-load speed) | x1.30 (speed under load) | x1.00 (no-load speed) |
 | HD-M | x1.33 (speed under load) | x1.13 (speed under load) | x1.22 (speed under load) | x1.00 (no-load speed) | x1.30 (speed under load) | x1.00 (no-load speed) |
 | L | x1.30 (speed under load) | x1.12 (speed under load) | x1.20 (speed under load) | x0.99 (no-load speed) | x1.27 (speed under load) | x0.99 (no-load speed) |
-| HD | x1.31 (speed under load) | x1.13 (speed under load) | x1.21 (speed under load) | x0.99 (no-load speed) | x1.28 (speed under load) | x0.99 (no-load speed) |
+| HD | x1.32 (speed under load) | x1.13 (speed under load) | x1.21 (speed under load) | x0.99 (no-load speed) | x1.28 (speed under load) | x0.99 (no-load speed) |
 
 **R5. Literal 1.2 m/s: ideal -> realistic shortfall (C).** Same method.
 
 | Joint / actuator | S | HD-S | M | HD-M | L | HD |
 |---|---|---|---|---|---|---|
-| Hip pitch: MX-64AT (drawn) | 3.25 -> 4.72 | 3.54 -> 5.20 | 3.61 -> 5.37 | 4.06 -> >9.99 (over) | 4.02 -> >9.99 (over) | 4.32 -> >9.99 (over) |
-| Hip pitch: AK45-10 (screening minimum) | 1.15 -> 1.24 | 1.26 -> 1.31 | 1.31 -> 1.37 | 1.52 -> 1.58 | 1.54 -> 1.60 | 1.66 -> 1.72 |
-| Hip roll: XM540-W270-T (drawn) | 1.10 -> 1.34 | 1.04 -> 1.29 | **0.98 -> 1.24** | **1.00 -> 1.28** | 1.02 -> 1.31 | 1.09 -> 1.39 |
-| Hip roll: AK45-10 (screening minimum) | 1.06 -> 1.08 | 1.19 -> 1.21 | 1.26 -> 1.28 | 1.46 -> 1.47 | 1.50 -> 1.51 | 1.60 -> 1.61 |
-| Knee: AK45-10 | 1.91 -> 1.89 | 1.98 -> 1.86 | 1.94 -> 1.80 | 2.08 -> 1.82 | 1.98 -> 1.74 | 2.11 -> 1.80 |
-| Ankle pitch: 2 x J6248P RSU | **0.91 -> 1.20** | **0.91 -> 1.19** | **0.92 -> 1.18** | **0.92 -> 1.18** | **0.92 -> 1.17** | **0.92 -> 1.18** |
+| Hip pitch: MX-64AT (drawn) | 3.29 -> 4.79 | 3.58 -> 5.29 | 3.65 -> 5.47 | 4.10 -> >9.99 (over) | 4.06 -> >9.99 (over) | 4.36 -> >9.99 (over) |
+| Hip pitch: AK45-10 (screening minimum) | 1.17 -> 1.24 | 1.27 -> 1.32 | 1.32 -> 1.39 | 1.53 -> 1.59 | 1.56 -> 1.62 | 1.68 -> 1.73 |
+| Hip roll: XM540-W270-T (drawn) | 1.10 -> 1.34 | 1.04 -> 1.30 | **0.98 -> 1.25** | 1.01 -> 1.29 | 1.03 -> 1.32 | 1.10 -> 1.41 |
+| Hip roll: AK45-10 (screening minimum) | 1.08 -> 1.09 | 1.21 -> 1.22 | 1.28 -> 1.29 | 1.48 -> 1.49 | 1.52 -> 1.53 | 1.62 -> 1.63 |
+| Knee: AK45-10 | 1.94 -> 1.91 | 2.00 -> 1.87 | 1.96 -> 1.81 | 2.10 -> 1.83 | 2.00 -> 1.75 | 2.13 -> 1.81 |
+| Ankle pitch: 2 x J6248P RSU | **0.91 -> 1.20** | **0.91 -> 1.19** | **0.92 -> 1.18** | **0.92 -> 1.19** | **0.92 -> 1.17** | **0.92 -> 1.18** |
 | Ankle roll: 2 x J6248P RSU | 0.10 -> 0.11 | 0.12 -> 0.13 | 0.12 -> 0.13 | 0.13 -> 0.14 | 0.13 -> 0.14 | 0.14 -> 0.15 |
 
 **R6. Hands: net power grip per hand with the tendon losses (STS3215-class power flexor, 3 mm spool, 4.0 s mm MCP pulley).** Line efficiency (C from E) = sheath capstan exp(-mu theta) (mu 0.05-0.10; 410 deg neutral arm, 515 deg worst pose) x palm channel (mu 0.20 over 30 deg) x MCP pin friction (mu 0.15, pin r 1.21 mm on the 4.0 s mm pulley); minus the four extensor preloads (2 N each, E). Continuous also x the chest-pack derating k = 0.72 (C from E: 70 C protection, 35 C ambient, x1.5). Old = HAND_DESIGN (sheath 0.5-0.7 only, no derating). Knife need 42.8 N (HAND_DESIGN Table 1).
@@ -242,12 +242,12 @@ The J6248P RSU stays. The gap is recorded beside the knee as the **2030 ankle pi
 
 | Size | Peak N m (load + rotor = total) | Continuous rating N m (RMS) | Speed rad/s at 25 % torque | Power W | AK45-10 realistic shortfall (sets it) | Was (ideal) |
 |---|---|---|---|---|---|---|
-| S | 11.8 + 0.9 = 12.8 | 7.8 (5.9) | 23.2 at 3.2 N m | 69 | x2.33 (speed under load) | x2.70 |
-| HD-S | 13.0 + 0.8 = 13.8 | 8.6 (6.5) | 22.0 at 3.5 N m | 71 | x2.34 (speed under load) | x2.81 |
-| M | 13.4 + 0.8 = 14.2 | 9.0 (6.8) | 21.0 at 3.5 N m | 71 | x2.29 (speed under load) | x2.78 |
-| HD-M | 15.1 + 0.7 = 15.8 | 10.2 (7.8) | 20.1 at 4.0 N m | 76 | x2.41 (speed under load) | x2.99 |
-| L | 15.1 + 0.6 = 15.8 | 10.3 (7.8) | 19.3 at 3.9 N m | 73 | x2.31 (speed under load) | x2.87 |
-| HD | 16.2 + 0.6 = 16.8 | 11.0 (8.4) | 19.3 at 4.2 N m | 78 | x2.47 (speed under load) | x3.07 |
+| S | 12.0 + 0.9 = 12.9 | 7.9 (6.0) | 23.2 at 3.2 N m | 70 | x2.35 (speed under load) | x2.74 |
+| HD-S | 13.1 + 0.8 = 14.0 | 8.7 (6.6) | 22.0 at 3.5 N m | 72 | x2.37 (speed under load) | x2.85 |
+| M | 13.6 + 0.8 = 14.4 | 9.1 (6.9) | 21.0 at 3.6 N m | 71 | x2.31 (speed under load) | x2.81 |
+| HD-M | 15.3 + 0.7 = 16.0 | 10.3 (7.9) | 20.1 at 4.0 N m | 77 | x2.44 (speed under load) | x3.02 |
+| L | 15.3 + 0.6 = 15.9 | 10.4 (7.9) | 19.3 at 4.0 N m | 74 | x2.33 (speed under load) | x2.90 |
+| HD | 16.3 + 0.6 = 17.0 | 11.1 (8.5) | 19.3 at 4.2 N m | 79 | x2.49 (speed under load) | x3.10 |
 
 **R8. The actuators' realistic figures used above (at the bus voltage; label per row).**
 
@@ -264,12 +264,12 @@ The J6248P RSU stays. The gap is recorded beside the knee as the **2030 ankle pi
 
 | Size | Peak N m (sizing + rotor = total) | Speed rad/s at 25 % of peak | Power W | Continuous rating N m (RMS) | Joint rotor inertia kg m^2 | J6248P pair realistic shortfall (was ideal) |
 |---|---|---|---|---|---|---|
-| S | 13.1 + 21.0 = 34.1 | 15.7 at 8.5 N m | 115 | 14.7 (11.2) | 0.041 | x1.37 (x0.99) |
-| HD-S | 14.8 + 21.4 = 36.2 | 14.8 at 9.0 N m | 120 | 15.6 (11.8) | 0.046 | x1.35 (x0.99) |
-| M | 15.8 + 21.8 = 37.6 | 14.1 at 9.4 N m | 119 | 16.2 (12.3) | 0.052 | x1.33 (x1.00) |
-| HD-M | 18.4 + 22.2 = 40.5 | 13.4 at 10.1 N m | 129 | 17.6 (13.4) | 0.058 | x1.33 (x1.00) |
-| L | 19.0 + 22.2 = 41.2 | 12.8 at 10.3 N m | 124 | 17.9 (13.6) | 0.063 | x1.30 (x0.99) |
-| HD | 20.2 + 22.2 = 42.5 | 12.8 at 10.6 N m | 132 | 18.6 (14.1) | 0.063 | x1.31 (x0.99) |
+| S | 13.3 + 21.0 = 34.3 | 15.7 at 8.6 N m | 116 | 14.8 (11.2) | 0.041 | x1.37 (x0.99) |
+| HD-S | 15.0 + 21.4 = 36.4 | 14.8 at 9.1 N m | 122 | 15.7 (11.9) | 0.046 | x1.35 (x0.99) |
+| M | 16.0 + 21.8 = 37.8 | 14.1 at 9.5 N m | 121 | 16.3 (12.4) | 0.052 | x1.33 (x1.00) |
+| HD-M | 18.6 + 22.2 = 40.7 | 13.4 at 10.2 N m | 130 | 17.7 (13.4) | 0.058 | x1.33 (x1.00) |
+| L | 19.2 + 22.2 = 41.4 | 12.8 at 10.4 N m | 125 | 18.1 (13.7) | 0.063 | x1.30 (x0.99) |
+| HD | 20.4 + 22.2 = 42.7 | 12.8 at 10.7 N m | 134 | 18.7 (14.2) | 0.063 | x1.32 (x0.99) |
 
 <!-- END GENERATED -->
 

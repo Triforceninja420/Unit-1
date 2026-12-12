@@ -52,3 +52,11 @@ Design, sources, decisions and TBDs: `docs/overview/SYSTEMS_SPEC.md` section 16.
 ## Bring-up driver layer (2026-12-10, Jade; host-tested, not yet run on hardware, not yet used by main.cpp)
 
 `dxl2.h/.cpp` Dynamixel Protocol 2.0 packets; `sts_bus.h` Feetech STS frames; `servo_map.h` the 73-ID map (checked against `docs/electrical/pinout.md`); `imu.h` + `imu_mpu6050.h` IMU interface and the MPU-6050 driver (BNO08x placeholder); `joint_limits.h/.cpp` the `docs/mechanical/JOINT_STOPS.md` soft and coupled limits; `joint_zero.h/.cpp` zero, direction and mirroring table; `arm_head.h/.cpp` the arm and head planner and the lip-sync interface. Tests: `test/firmware/test_dxl2.py`, `test/firmware/test_sts_servo_map.py`, `test/firmware/test_imu.py`, `test/firmware/test_joint_limits.py`, `test/firmware/test_joint_zero.py`, `test/firmware/test_arm_head.py`. Walkthrough for the builder: `docs/build/BRINGUP_GUIDE.md`.
+
+## AK45-10 hip pitch (OPEN_FLAGS E114; Jade 2026-12-11, not bench-tested)
+
+- **Files:** `include/hip_pitch_ak45.h` / `src/hip_pitch_ak45.cpp` (HipPitchAk45 and AkCanSplit), constants in `include/hip_pitch_ak45_config.h`. Tests: `test/firmware/test_hip_pitch_ak45.py` (host harness `test/firmware/hip_harness.cpp`).
+- **Bus:** the hips (IDs 3 and 9) share the knee CAN bus. AkCanSplit reads every frame once and routes it by driver ID, so KneeAk45 and HipPitchAk45 each see only their own drivers; only the knee side may start a bus-off recovery.
+- **Control:** MIT frames with the knee pattern; goal clamped to the per-size soft range (JointLimits::softRange, sim convention, flexion negative) and slewed at CMD_SLEW_DPS; torque bound = min(thermal derate, shed cap, CTRL_TORQUE_CAP_NM), as the knees.
+- **Faults:** CAN loss (FB_TIMEOUT_MS), motor error, NTC over 83 C, feedback more than FB_SANE_MARGIN_DEG outside the soft range, or TX failures put both hips in damping (Kp 0, Kd KD_DAMP, no feed-forward) and ask the knees for the planned lowering. The kill switch and a knee lowering put the hips in damping without a fault. Leg cut disables the hip drivers.
+- **Open:** the zero and direction calibration for IDs 3 and 9 (HipPitchCalibration stays invalid until bench B32), the run gains on the bench, and the stand firmware uses the S soft range until the size is a build flag.

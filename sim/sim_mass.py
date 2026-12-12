@@ -95,17 +95,31 @@ def d9_net_g(n):
     return 2.0 * AJ.d9_delta_g(n, PITCH_STAGE_G)["total"]
 
 
+# AK45-10 hip pitch (Jade's delegated pick A, Craig delegated 2026-12-11 9:59 PM PT; OPEN_FLAGS E114 item 3): per hip pitch the 262 g
+# AK45-10 (vendor, sim/mujoco/servos.py) replaces the 135 g MX-64AT the budget carries. ESTIMATE until the hip block is redrawn for the
+# actuator (for the fabricator): the pocket, bracket and fastener change is not in it.
+HIP_PITCH_AK45_G = 262.0
+HIP_PITCH_MX64_G = 135.0
+
+
+def hip_pitch_net_g(n):
+    """AK45-10 hip pitch on top of final(n)'s MX-64AT, per robot, (low, high) g = 2 x (262 - 135) = 254 g at every size (ESTIMATE)."""
+    d = 2.0 * (HIP_PITCH_AK45_G - HIP_PITCH_MX64_G)
+    return d, d
+
+
 def budget_kg(n):
     """bom/mass_budget.py budget_final(n), kg (low, high): the design budget through the grown rear pod, without the knee block and ankles."""
     return M.budget_final(n)
 
 
 def total_kg(n):
-    """The sim total, kg (low, high): final(n) + knee_net_g(n) + ankle_net_g(n)."""
+    """The sim total, kg (low, high): budget_final(n) + knee_net_g(n) + ankle_net_g(n) + hip_pitch_net_g(n) (= bom/mass_budget.py final(n))."""
     lo, hi = M.budget_final(n)
     kl, kh = knee_net_g(n)
     al, ah = ankle_net_g(n)
-    return lo + (kl + al) / 1000.0, hi + (kh + ah) / 1000.0
+    hl, hh = hip_pitch_net_g(n)
+    return lo + (kl + al + hl) / 1000.0, hi + (kh + ah + hh) / 1000.0
 
 
 def old_sim_kg(n):
@@ -262,7 +276,8 @@ def render():
     row("Design budget bom/mass_budget.py budget_final() (ladder steps 1-10: 6S, pod; XH540-era knees)", [f"{f(budget_kg(n)[0])}-{f(budget_kg(n)[1])}" for n in SIZES])
     row("Knee adoption on top, g (AK45-10 block net of the XH540, springs and CAN GUESS)", [f"{f(knee_net_g(n)[0], 0)} to {f(knee_net_g(n)[1], 0)}" for n in SIZES])
     row("Drawn ankle joints on top, g (2 x (drawn parts - the replaced 40 % feet share of the undrawn guess); low end carries the low share)", [f"{f(ankle_net_g(n)[0], 0)} to {f(ankle_net_g(n)[1], 0)}" for n in SIZES])
-    row("**Sim total = budget_final() + knee adoption + drawn ankles = final() (ladder steps 11, 12)**", [f"**{f(total_kg(n)[0])}-{f(total_kg(n)[1])}**" for n in SIZES])
+    row("AK45-10 hip pitch on top, g (2 x (262 - 135) g over the MX-64AT; ESTIMATE until the hip block redraw)", [f"{f(hip_pitch_net_g(n)[0], 0)}" for n in SIZES])
+    row("**Sim total = budget_final() + knee adoption + drawn ankles + AK45-10 hip pitch = final() (ladder steps 11-13)**", [f"**{f(total_kg(n)[0])}-{f(total_kg(n)[1])}**" for n in SIZES])
     row("Sim total minus the generic total, kg", [f"{f(total_kg(n)[0] - old_sim_kg(n)[0])} to {f(total_kg(n)[1] - old_sim_kg(n)[1])}" for n in SIZES])
     row(f"Margin to the {CAP_KG:.2f} kg cap at the high end, kg", [f(CAP_KG - total_kg(n)[1]) for n in SIZES])
     row("High end as a share of the cap, %", [f(100 * total_kg(n)[1] / CAP_KG, 1) for n in SIZES])

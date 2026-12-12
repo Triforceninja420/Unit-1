@@ -3232,3 +3232,21 @@ Write-up: `docs/sim/L_STANDING_ANALYSIS.md` section 9.
 **Needs Craig:** keep the round-5 refinement [recommended] or plain lean 2.9.
 
 No approved spec, servo, pick or joint stop changed with this entry.
+
+## 2026-12-11, about 11:30 PM PT — AK45-10 hip pitch follow-ups (OPEN_FLAGS E114): CAN driver, +254 g, 6S budget, practice-only re-tune (Jade; branch hip-flags-2026-12-11, not merged)
+
+**What changed.**
+- Firmware: `firmware/include/hip_pitch_ak45.h` and `firmware/src/hip_pitch_ak45.cpp` drive hip pitch (IDs 3 and 9) on the knee CAN bus, reusing the knee MIT and thermal code; `main.cpp` now sends hip pitch goals. Host tests in `test/firmware/test_hip_pitch_ak45.py`. Not bench-tested.
+- Mass: +254 g per robot, 2 x (262 − 135) g (ESTIMATE), in `sim/sim_mass.py` hip_pitch_net_g, `bom/mass_budget.py` final() step 13 and `sim/mujoco/build_model.py`. Sim totals (kg, low–high): S 12.50–14.49, HD-S 13.94–16.09, M 13.56–15.72, HD-M 15.58–17.96, L 15.01–17.37, HD 16.23–18.73 (each +0.254). Generated docs re-run; S CoM record re-run (`sim/mujoco/results/mass_com.json`).
+- 6S budget (`bom/power_6s.py`, ESTIMATES): the two hip pitch joints leave the 12 V hip converters (hip branches 10.8 -> 6.7 A) and run from the pack. Repo bound 91.2 -> 105.3 A (81.2 -> 85.3 A at the 5 A peak); with logic 91.6 -> 105.8 A; worst real case 51.6 -> 53.7 A at 18.0 V (43.0 -> 44.7 A at 21.6 V, 36.8 -> 38.3 A at 25.2 V); quiet standing 26.2 -> 27.0 A; HD-S 10 s RMS 35.8 -> 37.6 A, peak headroom on the 60 A P50B 1.16x -> 1.12x; sustained 66.7 A unchanged. Reserve-bank inputs not re-derived.
+- Practice-only re-tune (`sim/mujoco/hip_ak45_retune.py`, results `sim/mujoco/results/hip_ak45_retune_practice.json`): practice sets only (ROBUST + TUNE level, FLOOR_TUNE seed 0; 30 runs per size). Pass-8 on the AK45-10 hip models: 0/30 at every size (147/180 on the MX-64AT models). Best re-tuned candidate: S 1/30, HD 3/30, others 0/30. Practice-only sim estimates, not pass counts of record. No held-out set (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, stair held-out) was run or tuned on.
+- `test/sim/test_stair_test.py::test_one_flight_runs_end_to_end`: skips when `import mujoco` resolves to the sim/mujoco folder instead of the real package (same guard as test_walk8_runner.py).
+
+**For Craig's review (recommendation in brackets).**
+1. Hip fault behaviour: any hip fault puts both hips in damping and asks the knees for the planned lowering (the knees keep their planned-stop caps). [Keep.]
+2. The 2P packs (HD-M, L, HD) are now 1.13x against the 10 A-per-drive bound, under the 1.2x rule (1.40x at the 5 A peak; real cases 2.24x). [Accept the 5 A peak as the hip bound or cap the hip drives at 8 A in firmware; no pack change.]
+3. The walk does not carry over to the AK45-10 hip pitch with gain-only changes. [Run a gait-level re-tune on practice sets before any validation.]
+
+**For the fabricator.** The confirm-before-cutting list of the AK45-10 hip block (docs/mechanical/HIP_BLOCK_AK45.md section 4); CAN extension to IDs 3 and 9 and the bus terminators; two 6S hip feeds and fuses; bench B32 for IDs 3 and 9 (direction, zero, gains).
+
+No approved spec changed with this entry.

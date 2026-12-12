@@ -152,7 +152,8 @@ def test_literal_ankle_matches_the_parallel_ankle_study():
         assert abs(e["new"][1.4]["ankle_roll"]["T"] - r["roll"]) < 1e-6, n
 
 
-KNEE_1P4 = {"S": 2.70, "HD-S": 2.81, "M": 2.78, "HD-M": 2.99, "L": 2.87, "HD": 3.07}   # AK45-10 knee shortfall at 1.4 m/s
+# before the AK45-10 hip pitch mass (+254 g per robot, OPEN_FLAGS E114, ESTIMATE): S 2.70, HD-S 2.81, M 2.78, HD-M 2.99, L 2.87, HD 3.07
+KNEE_1P4 = {"S": 2.74, "HD-S": 2.85, "M": 2.81, "HD-M": 3.02, "L": 2.90, "HD": 3.10}   # AK45-10 knee shortfall at 1.4 m/s
 
 
 def test_literal_shortfalls_pinned():

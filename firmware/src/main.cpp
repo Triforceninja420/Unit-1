@@ -5,6 +5,9 @@
 // Knees (Craig 2026-12-09 11:37 PM PT): two CubeMars AK45-10 V3.0 on the CAN bus (TWAI, GPIO 13 / 14),
 // driven by KneeAk45 (knee_ak45.h); they no longer get STS frames. The knees refuse to enable until a
 // bench calibration is loaded (docs/BENCH_PROCEDURES.md B32).
+// Hip pitch (2026-12-11, OPEN_FLAGS E114 item 1): two AK45-10 on the same CAN bus (IDs 3 / 9), driven by HipPitchAk45
+// (hip_pitch_ak45.h); AkCanSplit routes the bus feedback to the knees and the hips. They refuse to enable until a bench
+// calibration is loaded, as the knees.
 #include <Arduino.h>
 #include <math.h>
 #include "config.h"
@@ -12,15 +15,22 @@
 #include "knee_ak45.h"
 #include "knee_ak45_config.h"
 #include "knee_can_twai.h"
+#include "hip_pitch_ak45.h"
+#include "hip_pitch_ak45_config.h"
 
 uint32_t last_loop_time = 0;
 bool imu_ok = false;
 bool servos_enabled = false;
 
 static KneeCanTwai knee_can;
-static KneeAk45 knees(knee_can);
+static AkCanSplit can_split(knee_can);             // one TWAI bus: knee IDs 4 / 10, hip pitch IDs 3 / 9
+static KneeAk45 knees(can_split.knees());
+// The stand pose is the size-S stance (config.h STANCE_X_MM / STANCE_Y_MM), so the hip pitch soft range is the S row.
+static HipPitchAk45 hips(can_split.hips(), JointLimits::SZ_S);
 static bool knee_enable_logged = false;
+static bool hip_enable_logged = false;
 static float knee_cmd_deg = 0.0f;
+static float hip_cmd_deg[2] = {0.0f, 0.0f};        // sim convention (JOINT_STOPS.md 3.4): flexion negative
 
 // Kill-switch and power-loss sense inputs to the knee lowering (knee_ak45_config.h; docs/electrical/pinout.md).
 // Fail-safe: HIGH = healthy; a LOW read (or a broken wire, internal pull-down) for SENSE_DEBOUNCE_LOOPS
@@ -132,7 +142,7 @@ void setup() {
     if (!knee_can.begin()) {
         Serial.println("[ERROR] Knee CAN (TWAI) start failed. Knees stay off.");
     }
-    // No bench calibration exists yet (B32): KneeAk45::enable() refuses until setCalibration() gets one.
+    // No bench calibration exists yet (B32): KneeAk45::enable() and HipPitchAk45::enable() refuse until setCalibration() gets one.
 
     imu_ok = initIMU();
     if (!imu_ok) {
@@ -194,6 +204,29 @@ void loop() {
     // Leg-branch cut: HIGH (latched state KNEE_CUT) opens the leg contactor K3; LOW = run (pull-down at the pin).
     digitalWrite(KneeAk45Config::PIN_LEG_CUT, knees.cutRequested() ? HIGH : LOW);
 
+    // Hip pitch goals: the IK's hip angle is flexion-positive; the driver takes the sim convention (flexion negative), so the
+    // sign flips here. The pitch trim term is the same as before the swap. The bench direction check (B32) sets cal.dir.
+    if (ik_ok) {
+        hip_cmd_deg[0] = -(left_leg.hip_pitch_deg - (trim.pitch_trim_deg * 0.5f));
+        hip_cmd_deg[1] = hip_cmd_deg[0];               // right_leg = left_leg below: the stand is symmetric
+    }
+    HipInputs hin;
+    hin.cmd_deg[0] = hip_cmd_deg[0];
+    hin.cmd_deg[1] = hip_cmd_deg[1];
+    hin.tff_nm[0] = hin.tff_nm[1] = 0.0f;           // gravity feed-forward: TBD (sim)
+    hin.shed_level = kin.shed_level;
+    hin.kill_switch = kin.kill_switch;
+    hin.knee_lowering = (knees.state() == KNEE_LOWERING) || knees.singleKneeLowering(0) || knees.singleKneeLowering(1);
+    hin.leg_cut = knees.cutRequested();
+    if (servos_enabled && hips.state() == HIP_OFF && hips.faults() == 0) {
+        if (!hips.enable(now) && !hip_enable_logged) {
+            Serial.println("[WARN] Hip pitch not enabled: calibration missing or no CAN feedback.");
+            hip_enable_logged = true;
+        }
+    }
+    hips.update(now, hin);
+    if (hips.lowerRequested()) knees.operatorLower(now);   // a hip pitch fault while driving: lower the knees (planned-stop caps)
+
     if (!servos_enabled || !ik_ok) {
         return;
     }
@@ -210,7 +243,7 @@ void loop() {
     float r_hip_r   = -trim.roll_trim_deg * 0.5f;
 
     // Hip pitch (IDs 3 / 9) is a CubeMars AK45-10 on CAN since 2026-12-11 9:59 PM PT (hip_pitch_ak45_config.h): no STS / Dynamixel
-    // frame goes to it. The CAN hip pitch driver is not written yet (OPEN_FLAGS E114); until then the hip pitch goals are computed only.
+    // frame goes to it; HipPitchAk45 drives it above (hips.update). l_hip_p / r_hip_p are kept for the log only.
     (void)l_hip_p;
     (void)r_hip_p;
     sendBusServoPosition(Serial1, LEFT_LEG.ankle_pitch, degToCounts(l_ankle_p), 10);

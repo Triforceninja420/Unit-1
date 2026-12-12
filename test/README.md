@@ -30,6 +30,8 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/firmware/harness_torso.cpp` | C ABI over torso_session for test/firmware/test_torso_session.py. |
 | `test/firmware/harness_zero.cpp` | C ABI over joint_zero (zero table, mirroring, blob) for test/firmware/test_joint_zero.py. |
 | `test/firmware/knee_harness.cpp` | Host harness for the AK45-10 knee firmware (ak_can.cpp, knee_thermal.cpp, knee_ak45.cpp), driven from |
+| `test/firmware/hip_harness.cpp` | Host harness for the AK45-10 hip pitch driver (hip_pitch_ak45.cpp with ak_can.cpp and knee_thermal.cpp) on a simulated shared CAN bus (hip IDs 3/9, knee IDs 4/10), driven from `test_hip_pitch_ak45.py` |
+| `test/firmware/test_hip_pitch_ak45.py` | AK45-10 hip pitch driver (OPEN_FLAGS E114): constants, bus split, enable gating, per-size soft range, MIT frames to IDs 3/9, slew and torque bound, CAN loss / motor / overtemp / ROM / TX faults to damping and the knee lowering request, kill and leg cut, and the main.cpp wiring |
 | `test/firmware/test_arm_head.py` | Arm and head planner (soft limits, coupled limits, calibration refusal, approach zone), the lip-sync hook and the knee arm-lift interlock call (arm_head.*). |
 | `test/firmware/test_dxl2.py` | Dynamixel Protocol 2.0 packet layer (firmware/src/dxl2.cpp) on the host: CRC against ROBOTIS's published example packets, byte stuffing both ways, the sync ... |
 | `test/firmware/test_hand.py` | Hand module (basic grips, stop-on-contact torque cap, human-like finger motion) |

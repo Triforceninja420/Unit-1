@@ -40,13 +40,15 @@ CLEAR_MM = 20.0
 LABEL_2030 = "HYPOTHETICAL 2030-class actuators (sim ESTIMATE; set to the 1.4 m/s requirement, not a part)"
 
 # docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md section 6, 1.4 m/s column: (peak N m, speed rad/s, power W), paper ESTIMATES
+# Re-read from docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md after the AK45-10 hip pitch mass (+254 g per robot, OPEN_FLAGS E114,
+# ESTIMATE): +0.1-0.2 N.m and +0-1 W per row; the earlier rows were S hip_pitch (9.0, 15.4, 35) ... HD knee (16.2, 19.3, 78)
 REQ_1P4 = {
-    "S":    dict(hip_pitch=(9.0, 15.4, 35), hip_roll=(8.7, 3.7, 8), knee=(11.8, 23.2, 69)),
-    "HD-S": dict(hip_pitch=(10.2, 14.8, 38), hip_roll=(9.8, 3.5, 8), knee=(13.0, 22.0, 71)),
-    "M":    dict(hip_pitch=(10.7, 14.3, 38), hip_roll=(10.4, 3.3, 8), knee=(13.4, 21.0, 71)),
-    "HD-M": dict(hip_pitch=(12.4, 13.8, 43), hip_roll=(12.0, 3.1, 9), knee=(15.1, 20.1, 76)),
-    "L":    dict(hip_pitch=(12.7, 13.4, 42), hip_roll=(12.3, 3.0, 9), knee=(15.1, 19.3, 73)),
-    "HD":   dict(hip_pitch=(13.6, 13.4, 46), hip_roll=(13.2, 3.0, 10), knee=(16.2, 19.3, 78)),
+    "S":    dict(hip_pitch=(9.1, 15.4, 35), hip_roll=(8.8, 3.7, 8), knee=(12.0, 23.2, 70)),
+    "HD-S": dict(hip_pitch=(10.3, 14.8, 38), hip_roll=(9.9, 3.5, 9), knee=(13.1, 22.0, 72)),
+    "M":    dict(hip_pitch=(10.8, 14.3, 39), hip_roll=(10.5, 3.3, 9), knee=(13.6, 21.0, 71)),
+    "HD-M": dict(hip_pitch=(12.6, 13.8, 43), hip_roll=(12.1, 3.1, 9), knee=(15.3, 20.1, 77)),
+    "L":    dict(hip_pitch=(12.8, 13.4, 43), hip_roll=(12.5, 3.0, 9), knee=(15.3, 19.3, 74)),
+    "HD":   dict(hip_pitch=(13.8, 13.4, 46), hip_roll=(13.3, 3.0, 10), knee=(16.3, 19.3, 79)),
 }
 # Same doc, "2 x DM-J6248P RSU (target)" rows: pitch peak N m, pitch speed rad/s, roll peak N m (roll speed not given: pitch speed used)
 RSU_ANKLE = {"S": (39.4, 15.8, 34.3), "HD-S": (43.5, 14.9, 36.8), "M": (47.5, 14.1, 39.3),
