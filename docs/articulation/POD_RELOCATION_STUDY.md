@@ -35,7 +35,7 @@ Placement is greedy: bay, then band, then pod. Where it goes changes the CoM hei
 | Size | Demand: screen / shell basis | Pelvis bay inner volume | Bay contents (core set) | R1 bay free, usable | Lower band, gross | PCM brick in it | Waist stack (ESTIMATE) | R2 band free, usable | R4 head box, gross |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | S | 190 / 266 | 636 | 413 | 64 | 698 | 466 | 57 | 1 | 108 |
-| HD-S | 266 / 424 | 855 | 641 | 0 | 609 | 466 | 44 | 0 | 139 |
+| HD-S | 266 / 424 | 855 | 641 | 0 | 609 | 466 | 59 | 0 | 139 |
 | M | 266 / 424 | 841 | 413 | 218 | 741 | 466 | 50 | 40 | 174 |
 | HD-M | 266 / 424 | 1306 | 893 | 86 | 774 | 466 | 57 | 58 | 215 |
 | L | 266 / 424 | 1472 | 893 | 211 | 926 | 466 | 64 | 165 | 262 |
@@ -68,7 +68,7 @@ Placement is greedy: bay, then band, then pod. Where it goes changes the CoM hei
 | Size | Built today, screen / shell % | Screen basis, S1 / S2 / S3 %, pod in chest | Screen basis, pod out | Shell basis, pod in chest | Shell basis, pod out |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | S | 85 / 105 | 105 / 170 / 219 | 91 / 145 / 194 | 120 / 147 / 183 | 104 / 121 / 158 |
-| HD-S | 89 / 111 | 142 / 233 / 298 | 114 / 187 / 252 | 144 / 189 / 230 | 117 / 142 / 184 |
+| HD-S | 89 / 111 | 125 / 203 / 259 | 101 / 163 / 220 | 144 / 190 / 232 | 117 / 144 / 185 |
 | M | 98 / 108 | 120 / 194 / 248 | 97 / 157 / 210 | 122 / 154 / 188 | 101 / 116 / 150 |
 | HD-M | 94 / 112 | 102 / 164 / 208 | 84 / 133 / 177 | 118 / 148 / 181 | 99 / 111 / 144 |
 | L | 89 / 102 | 89 / 140 / 177 | 73 / 114 / 151 | 102 / 127 / 154 | 91 / 96 / 124 |
@@ -79,7 +79,7 @@ Placement is greedy: bay, then band, then pod. Where it goes changes the CoM hei
 | Size | Pod in chest, S1 / S2 / S3 % | Pod out (placement above), S1 / S2 / S3 % |
 | :--- | ---: | ---: |
 | S | 104 / 124 / 160 | 88 / 98 / 134 |
-| HD-S | 127 / 163 / 204 | 99 / 116 / 158 |
+| HD-S | 127 / 164 / 206 | 99 / 118 / 159 |
 | M | 107 / 132 / 166 | 86 / 93 / 127 |
 | HD-M | 103 / 127 / 159 | 84 / 90 / 123 |
 | L | 89 / 108 / 136 | 77 / 78 / 105 |
@@ -90,7 +90,7 @@ Placement is greedy: bay, then band, then pod. Where it goes changes the CoM hei
 | Size | Pod in chest | Pod out | Pod out + levers 2, 3 |
 | :--- | ---: | ---: | ---: |
 | S | k 0.34: after 2032 / after 2032 / after 2032 | k 0.54: after 2032 / after 2032 / 2032 | k 0.68: after 2032 / after 2032 / 2030 |
-| HD-S | k 0.10: after 2032 / after 2032 / after 2032 | k 0.42: after 2032 / after 2032 / after 2032 | k 0.54: after 2032 / after 2032 / 2032 |
+| HD-S | k 0.09: after 2032 / after 2032 / after 2032 | k 0.41: after 2032 / after 2032 / after 2032 | k 0.52: after 2032 / after 2032 / 2032 |
 | M | k 0.26: after 2032 / after 2032 / after 2032 | k 0.58: after 2032 / after 2032 / 2031 | k 0.73: after 2032 / 2032 / 2029 |
 | HD-M | k 0.29: after 2032 / after 2032 / after 2032 | k 0.61: after 2032 / after 2032 / 2031 | k 0.77: after 2032 / 2031 / 2029 |
 | L | k 0.43: after 2032 / after 2032 / after 2032 | k 0.75: after 2032 / 2032 / 2029 | k 0.94: 2028 / 2028 / 2027 |
@@ -101,7 +101,7 @@ Placement is greedy: bay, then band, then pod. Where it goes changes the CoM hei
 | Size | Shell W × H × D mm | Whole torso | Chest (0.60) | Screen D × W × H mm | Whole torso | Chest (0.60) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | S | 116.3 × 129.3 × 116.0 | 1744 | 1047 | 116.0 × 85.8 × 129.3 | 1286 | 772 |
-| HD-S | 125.1 × 139.1 × 87.5 | 1523 | 914 | 75.2 × 92.2 × 139.1 | 966 | 579 |
+| HD-S | 125.1 × 139.1 × 87.5 | 1523 | 914 | 87.5 × 92.2 × 139.1 | 1123 | 674 |
 | M | 133.6 × 148.6 × 93.3 | 1853 | 1112 | 80.5 × 98.6 × 148.6 | 1179 | 707 |
 | HD-M | 142.5 × 158.4 × 85.8 | 1935 | 1161 | 85.8 × 105.0 × 158.4 | 1427 | 856 |
 | L | 151.3 × 168.2 × 91.0 | 2315 | 1389 | 91.0 × 111.5 × 168.2 | 1707 | 1024 |
