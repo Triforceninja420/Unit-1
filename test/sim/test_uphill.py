@@ -87,3 +87,18 @@ def test_per_size_pick_only_changes_the_lean():
     assert lean == {"S": 0.75, "HD-S": 0.5, "M": 0.5, "HD-M": 0.75, "L": 0.5, "HD": 0.5}
     for o in U.UP_PICK_BY_SIZE.values():
         assert {k: v for k, v in o.items() if k != "up_lean"} == {k: v for k, v in U.UP_PICK.items() if k != "up_lean"}
+
+
+def test_plan_is_off_by_default_and_defaults_are_zero():
+    """Craig 6:42 PM PT pick 2: opt-in, off by default."""
+    assert U.UP_DEFAULT["up_lean"] == 0.0 and U.UP_DEFAULT["up_trunk"] == 0.0 and U.UP_DEFAULT["up_step"] == 0.0
+    import inspect
+    import uphill_run
+    assert inspect.signature(uphill_run.walk).parameters["opts"].default is None
+
+
+def test_per_size_gains_are_the_default_gain_set_when_enabled():
+    """Craig 6:42 PM PT pick 1."""
+    import inspect
+    src = inspect.getsource(U.slope_aware_plan)
+    assert "UP_PICK_BY_SIZE" in src
