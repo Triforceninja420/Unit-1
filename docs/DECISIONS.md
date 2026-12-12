@@ -2648,6 +2648,7 @@ No approved spec changed with this entry.
 
 No approved spec changed with this entry.
 
+<<<<<<< Updated upstream
 
 ## 2026-12-11, 5:00 PM PT — Hip interpretation approved (Craig approved)
 
@@ -2656,3 +2657,15 @@ Craig approved the hip interpretation on the voice call at 5:00 PM PT. **Craig a
 - Recorded in `docs/MASTER_SPEC.md` section 9 item 2, `docs/articulation/LEGS.md` section 7 and `docs/OPEN_FLAGS.md` E87 (marked resolved).
 - The fabricator notes stay as conditional: only if a fabricator later swaps the hips for AK45-10 would the robot gain +0.448 kg, the hip block (`cad/hip_block.scad`) need a redraw, and the drive move from the 12 V Dynamixel branch to the 6S CAN bus.
 - No drawn part, BOM row, mass number, controller or sim parameter changed.
+=======
+## 2026-12-11, 5:25 PM PT — In-gait stabilizer search: no in-gait gain kept at any size
+
+**Craig, Dec 11, 2026, 4:26 PM PT** approved the in-gait stabilizer search (OPEN_FLAGS B23 h) on practice conditions only, after the frozen FLOOR_EVAL10 set (sha256 2167a28fa986d0f0badc72422f4073286882eda2024052e119e1ff44c63c509a, commit 20554f8, recorded in the 4:31 PM PT entry above).
+
+- **What ran:** `stab_gait` 0.03 to 1.0 and a ramp variant, per size, on the 19 ROBUST + TUNE level walks and the 11 FLOOR_TUNE floors (N = 30 each), strict pass-8 rule. HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9 and FLOOR_EVAL10 were never run.
+- **Result (sim ESTIMATE, serial ankle model):** no candidate met the keep rule at any size. `stab_gait` ≥ 0.15 drops S, M, L and HD level walks to 0/19 (HD-S 13/19 at 0.15; HD-M 19/19 at 0.15 and 10/19 at 0.3). Before (pass-8 pick, `stab_gait` 0), walks + floors: S 19/19 + 9/11, HD-S 17/19 + 5/11, M 19/19 + 5/11, HD-M 19/19 + 7/11, L 17/19 + 3/11, HD 19/19 + 8/11.
+- **Jade's call for Craig's review:** keep every pass-8 variant-A pick unchanged (`stab_gait` = 0). HD-M at 0.075 ties on passes (+7 % mean speed) and is not adopted.
+- **To re-check:** the same search on the RSU parallel-ankle model once its option lands in `sim/mujoco/build_model.py`. B23(h) updated; details in `docs/sim/STABILIZER_IN_GAIT.md` and `sim/mujoco/results/stabilizer_in_gait.json`.
+
+No approved spec, pick or joint stop changed with this entry.
+>>>>>>> Stashed changes
