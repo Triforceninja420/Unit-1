@@ -117,6 +117,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/sim/test_walk_variation6.py` | Walk pass 6 variation definitions (`sim/mujoco/walk_variation6.py`): family coverage, hip–knee product identity, timing and arm apply, arm-lag delay of position and velocity (stub robot, no MuJoCo) |
 | `test/sim/test_timing7.py` | Walk pass 7 timing search helpers (`sim/mujoco/timing7.py`): gene round trip and clipping, mutation stays in range, robust-first score with the 20 mm rule (no MuJoCo) |
 | `test/sim/test_eval_sets8.py` | Walk pass 8 / HD turn fix evaluation sets (`sim/mujoco/eval_sets8.py`): tuning and validation sets never overlap (runs and seeds), FRESH matches its RNG draw, set sizes and unique names |
+| `test/sim/test_eval_sets9.py` | Standing-stability pass fresh one-shot sets (`sim/mujoco/eval_sets9.py`): RUNS9 / PUSHES9 match their RNG draws, runs and seeds disjoint from every pass-8 set, FLOOR_EVAL9 = the nine FLOOR_EVAL levels x 9 new runs, STAND_EVAL9 push ranges, digest |
 | `test/sim/test_floor_generalization8.py` | Floor generalization helpers (`sim/mujoco/floor_generalization8.py`): gravity tilt magnitude and direction, floor apply on a stub model, run summary with falls as 0 m/s, graceful / cliff classification and the 50 % flag (no MuJoCo) |
 | `test/sim/test_walking_controller.py` | DCM walking controller (docs/sim/WALKING_CONTROLLER.md): saved results and the planner math |
 
