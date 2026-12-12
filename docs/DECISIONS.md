@@ -3051,27 +3051,3 @@ Per Craig's 6:56 PM PT picks (entry above). Details: `docs/sim/RSU_ANKLE_TUNING.
 - **Picks for Craig:** a stance-width lever in the RSU re-tune (practice sets) [yes]; keep the 20 mm margin at every size [yes]. **For the fabricator:** S and HD-S leg spacing against the RSU bays in CAD.
 
 The serial ankle stays sim of record. Not merged to main, no PR, without Craig's explicit go. No approved spec changed with this entry.
-
-## 2026-12-11, 7:20 PM PT — Kneel pad option 1: the whole front stack up the shank, tested in sim (Craig's pick; analysis by Jade)
-
-**Decided (Craig):** 5:50 PM PT kneel pad at S and HD-S; 6:14 PM PT raise the lower bay and give the controller the real torque caps (hip pitch 2.75 N·m, hip roll 8.33 N·m) with a practice-only re-tune; 7:20 PM PT kneel pad option 1: move the whole front ankle stack (both bays) up the shank by about 40 mm and test it in sim.
-
-**Result (sim ESTIMATES, practice sets only, no held-out set run; docs/sim/SIM_FIDELITY_UPGRADES.md section 2c):** +40 mm does not clear the pads. Pad-on walks pass 8/180 (51/180 pad-off with the real caps and the wide re-tune), a pad touches the floor in 172 of 180 runs, and at S and HD-S the lower bay hits the thigh above 42° and 38° of knee flexion. The raise that clears both pads by 5 mm is S 94, HD-S 94, M 132, HD-M 64, L 56, HD 56 mm (Jade's call; HD-S taken from S and L from HD, which have no walk that holds up). At those amounts pad-on walks pass 49/180, no walk that held up touches the floor with a pad except one HD-S run, the linkage reaches 121 of 121 poses, keep-outs K1-K4 hold at 0-135° of knee flexion, the CoM rises 10-28 mm and the rods are 129-277 mm long, but the upper bay ends 113-193 mm above the knee axis. The knee-to-ankle length is unchanged. The sim walks also put the 76.5 mm wide stacks 23-59 mm into the other leg (shank spacing 45-56 mm), with or without the raise.
-
-**Picks for Craig (open):** (1) how to get the stack off the floor: per-size raise, +40 mm as picked, or keep the stack and cap the swing knee flexion, with the raise at HD-M, L and HD as fallback [the cap]; (2) step width against stack width [make the walker keep the shank spacing above about 80 mm]; (3) a higher-torque hip pitch actuator at HD-S, L and HD [yes]; (4) more search at those sizes [wait for 3].
-
-**For the fabricator:** measure the stack and pad clearance at 90-120° of knee flexion with the foot lifted, the bay-to-thigh gap at the raise used, the rod lengths and buckling, and the bay moment about the knee. No ordering questions for Craig.
-
-No approved spec changed with this entry. No OPEN_FLAGS entry added. Branch front-stack-raise-2026-12-11 (not merged).
-
-## 2026-12-11, 7:55 PM PT — Craig's 7:55 PM picks: stack as drawn at S, HD-S and M, raise HD-M 64 / L 56 / HD 56 mm, swing-knee cap, shank spacing above 80 mm (Craig's picks; analysis by Jade)
-
-**Decided (Craig), 7:55 PM PT:** (1) kneel pad, Jade's option 3: keep the stack as drawn at S, HD-S and M; raise only HD-M 64, L 56 and HD 56 mm; cap the swing knee flexion; re-tune on practice sets only; re-check the pad clearance (5 mm in swing) at every size. (2) Stack width, Jade's option 1: make the walker keep the shank-axis spacing above about 80 mm (76.5 mm stacks plus margin) and re-tune. (3) Add a bay-to-other-leg clearance check to the eval so leg overlap is caught.
-
-**Result (sim ESTIMATES, practice sets only, no held-out set run; real torque caps 2.75 / 8.33 N·m; docs/sim/SIM_FIDELITY_UPGRADES.md section 2d):** no gait found, 0/180 passes pad-on against the 51/180 pad-off baseline. The eval now checks the bay-to-other-leg distance and the shank-axis spacing (sim/mujoco/stack_raise_sim.py legs_ok, strict_stack). A 468-walk practice-only search (swing-knee cap 55 / 70 deg, stance knee 14 / 20 deg, width floor and lateral guard) fell every time. Separation test, 3 ROBUST seeds: pad off, the baseline pick holds 3/3 at S, M and HD-M, and adding only the 80 mm spacing guard makes it fall 0/3 at all three, so the spacing rule itself is not walkable by this controller. Pad on, the as-drawn stack already falls at S and M (the pad touches the floor in 143-253 steps per run). At HD-M with the 64 mm raise the pick holds 1/3 and clears the pad by 6.6-17.0 mm in swing, but the shank spacing is 15.6-23.5 mm and the bays overlap the other leg by 48-51 mm. The raise amounts keep K1-K4 at 0-135 deg and reach 121/121 poses; CoM rises 11.8 / 10.7 / 9.9 mm (HD-M / L / HD, bays only). A stale lateral-guard setting found in the walker patch was fixed and the search re-run.
-
-**Picks for Craig (open):** (5) the kneel pad at S, HD-S and M [put the pad on the shin above the stack, option 2]; (6) the 80 mm spacing rule [put the stacks on the outboard side of each shank, option 1]; (7) the hip actuator is unchanged, since none was picked.
-
-**For the fabricator:** measure the bay-to-other-shank gap and the shank-to-shank distance in a walking pose, the stack width as built, and the pad and bay clearance in swing at HD-M, L and HD. No ordering questions for Craig.
-
-No approved spec changed with this entry. No OPEN_FLAGS entry added. Branch front-stack-raise-2026-12-11 (not merged).
