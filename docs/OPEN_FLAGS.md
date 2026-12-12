@@ -190,3 +190,15 @@ These are open items of the full-articulation design (`docs/articulation/ARTICUL
 | HD-M | DM-J6248P-2EC | 82 | 56.2 | +25.8 | front stack | 109.1 mm beyond the toes; 59.8 mm above the knee axis; kneeling |
 | L | DM-J6248P-2EC | 82 | 65.3 | +16.7 | front stack | 73.0 mm beyond the toes; 56.7 mm above the knee axis; width +0.6 mm; kneeling |
 | HD | DM-J6248P-2EC | 82 | 63.1 | +18.9 | front stack | 77.0 mm beyond the toes; 58.7 mm above the knee axis; kneeling |
+
+## Hand design open items HN1–HN7 (Craig's brief of 2026-12-11, 3:57 PM PT; `docs/mechanical/HAND_DESIGN.md`)
+
+| # | Item | What is open | Who |
+| :--- | :--- | :--- | :--- |
+| HN1 | Chest-pack volume for the MCP power flexors | Four STS3215-class bodies per hand (39.1 cm³ each, against 8.0 cm³ for the STS3032): +249 cm³ per robot in the chest pack, which is already the E61 re-check | fabricator (brackets); Craig's pick 3 decides whether it applies |
+| HN2 | Line and pulleys | A line rated above 179 N at the actuator (the 0.536 N·m cap on a 3 mm spool) with margin; terminations; 4.0 s / 3.5 s mm MCP / PIP pulleys printed and tested on the 13 RW pins | fabricator |
+| HN3 | Pad friction μ | The study uses μ 0.5 (not sourced) for the silicone pad on wood, plastic, fabric and a comb; every grip need scales with 1 / μ | fabricator (bench) |
+| HN4 | Leash release | The hook must open at the release load (38–47 N); bench it with a leash tension meter. The published walk peaks (at least 125 N for half of walks) are above the robot's slide load (77–95 N) | fabricator (bench); Craig's pick 5 |
+| HN5 | Flexor current feedback | STS3032 current feedback is unverified (B20); the power flexor's current-to-force map is needed for force control | fabricator (bench) |
+| HN6 | Comb force sensor (2040) | Measured comb force (in the comb handle or at the wrist), comb tooth-tip radius and contact area, for the caps of HAND_DESIGN section 10 | fabricator; Craig's pick 7 |
+| HN7 | Wrist payload limits the tasks | 57–135 g at the wrist-flex rating with the recommendation: limits the knife and the lifted laundry at most sizes | Craig's pick 6 (design); the wrist stage parts are the fabricator's |
