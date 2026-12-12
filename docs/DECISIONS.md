@@ -2762,3 +2762,16 @@ The serial ankle stays sim of record. Not merged to main, no PR, without Craig's
 3. **Hold the one-shot held-out push check (STAND_EVAL9) until the RSU ankle can pass.** It is not run, and no other held-out set is run either (HOLD, FRESH, FLOOR_EVAL*, STAND_EVAL9, eval_sets9, the stair held-out set).
 
 Work stays on branch `rsu-ankle-tuning-2026-12-11`; not pushed to main, not merged, no PR, without Craig's explicit go. The serial STS3250 ankle stays the sim of record. No approved spec changed with this entry.
+
+## 2026-12-11, 7:20 PM PT — RSU clearance check and walking-speed rule: implemented and re-scored (branch only)
+
+Per Craig's 6:56 PM PT picks (entry above). Details: `docs/sim/RSU_ANKLE_TUNING.md` section 12; code `sim/mujoco/rsu_ankle.py` (`clearance_shapes`, `strict_rsu`), `sim/mujoco/rsu_tune.py --rescore`; tests `test/sim/test_rsu_ankle.py`; data `sim/mujoco/results/rsu_ankle_tuning.json` (`rescore`). MuJoCo sim ESTIMATES, practice sets only; no new tuning; STAND_EVAL9 and every held-out set not run.
+
+- **Flag renumbering:** the flag added in the 6:55 PM PT entry as E108 (RSU model has no clearance geometry) collided with E108-E110 on branch uphill-diagnosis-2026-12-11 and E111 on s-knee-block-2026-12-11. It is renumbered on this branch to **E112**, and rewritten: the clearance is now measured. The 6:55 PM PT entry above is append-only and still says E108; read it as E112.
+- **Rule:** RSU strict = no fall, end tilt 10 deg or less, RSU leg clearance 20 mm or more (motor cradles, cranks and rods against the other leg), walked speed at least 50 % of planned. The serial rule is unchanged.
+- **Strict / upright under the new rule, pick of record:** stand /19: S 0/0, HD-S 0/0, M 0/0, HD-M 0/9, L 0/2, HD 0/18. Floors /11: S 0/2, HD-S 0/0, M 0/1, HD-M 0/6, L 0/1, HD 0/7. Uphill /12: S 0/12, HD-S 0/0, M 0/4, HD-M 0/11, L 0/0, HD 0/11. The upright counts moved by 0 to 2 runs from the 6:55 PM PT entry because the converted models were regenerated (0.1 g of total mass) and the walks are sensitive.
+- **Why strict stays 0:** no upright run reaches 20 mm clearance (worst 35-78 mm inside the other leg's envelope; the legs swing together), and the best upright run walks at 37 % of the planned speed (HD-M). The standing envelope gap at neutral is S 8.3, HD-S 14.3, M 21.1, HD-M 27.5, L 34.0, HD 34.0 mm, so S and HD-S are under 20 mm before any step.
+- **Jade's calls for Craig's review:** the envelope is conservative (rod diameters and plate corners rounded up), so a small shortfall may be CAD margin; the cranks and rods follow the ankle pose; the 20 mm margin and 50 % speed are exactly Craig's numbers.
+- **Picks for Craig:** a stance-width lever in the RSU re-tune (practice sets) [yes]; keep the 20 mm margin at every size [yes]. **For the fabricator:** S and HD-S leg spacing against the RSU bays in CAD.
+
+The serial ankle stays sim of record. Not merged to main, no PR, without Craig's explicit go. No approved spec changed with this entry.

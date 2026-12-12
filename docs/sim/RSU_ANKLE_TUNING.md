@@ -6,7 +6,7 @@ Written 2026-12-11 (PT) by Jade. Craig approved the pass at 5:28 PM PT (OPEN_FLA
 
 - **The tuning pass did not make the RSU robot pass at any size.** After three rounds of gait search, strict stand is 0 of 19, practice floors 0 of 11 and 1 deg uphill 0 of 12 at every size. The strict rule is no fall, end tilt 10 deg or less, and clearance 20 mm or more.
 - **There is partial progress.** The robot stays upright (does not fall) in 11 of 19 stand runs at HD-M and 7 of 19 at HD, up from 0 of 19 before. HD-M also stays upright in all 12 uphill runs. But the upright runs barely step (seed 0 speed 0.077 m/s at HD-M, 0 at the other sizes), so they fail on clearance.
-- **Correction (6:55 PM PT, round 4):** the upright runs do not fail on measured clearance. The clearance probe measures the serial ankle's stage geoms against the other leg, and the RSU model has no stage geoms, so clearance is never measured on the RSU model (None in every run) and the strict rule cannot pass there. See section 11 and OPEN_FLAGS E108. The upright runs also move far slower than planned (0.00-0.09 m/s against 0.18-0.38 m/s planned), so they are not walking.
+- **Correction (6:55 PM PT, round 4; measured at 7:20 PM PT, section 12):** the upright runs do not fail on measured clearance. The clearance probe measures the serial ankle's stage geoms against the other leg, and the RSU model has no stage geoms, so clearance is never measured on the RSU model (None in every run) and the strict rule cannot pass there. See section 11 and OPEN_FLAGS E112. The upright runs also move far slower than planned (0.00-0.09 m/s against 0.18-0.38 m/s planned), so they are not walking.
 - **The driver is still the AK45-10 knee under the RSU shank mass.** At L the knee is saturated for 0.134 s at a time on the RSU model, against 0.006 s serial. Step length, timing, lift, knee flexion, heel strategy, ankle gain, CoM offset and trunk lean (the gait levers) do not fix this (new flag E107).
 - **The in-gait stabilizer does not help.** stab_gait 0.03 and 0.075 give fewer upright runs than 0 at every size that has any. Serial picks stay at stab_gait 0.
 - **The +17 mm longer heel does not change the result.** Practice floors stay strict 0 of 11 at every size with either heel. With the CoM 5 mm back, it adds 1 upright floor at HD and HD-M (6 -> 7 of 11) over the current heel (section 5).
@@ -95,6 +95,7 @@ Both answered by Craig at 6:30 PM PT as recommended (yes, yes).
 
 ## 10. Open items
 
+- E112 (6:55 PM PT, renumbered from E108): the RSU envelope clearance; measured in section 12.
 - E107 (new): the AK45-10 knee saturates under the RSU shank mass, and gait-only levers do not fix it.
 - E89 and E90: updated with these results. E95 (heel length): RSU +17 mm result added.
 
@@ -124,17 +125,52 @@ Selection used 6 runs per candidate (4 stand, 1 floor, 1 uphill). The key is: st
 
 **What it means:**
 - **Upright counts rose at five sizes.** HD now stays upright in all 19 stand runs (from 7). S and M stay upright uphill (12 and 7 of 12). HD-M trades its 12 uphill for 15 stand.
-- **Nothing passes strict, and that part is a measurement gap** (E108): the clearance probe has no geometry to measure on the RSU model. Every upright run has end tilt of 10 deg or less.
+- **Nothing passes strict, and that part is a measurement gap** (E112): the clearance probe has no geometry to measure on the RSU model. Every upright run has end tilt of 10 deg or less.
 - **The robot is not walking.** Upright runs move at 0.00-0.09 m/s against 0.18-0.38 m/s planned. A strict pass from a fixed clearance probe would not show the RSU robot walks.
 - **The knee is still the limit at L.** Knee saturation fell at S, HD-S, HD-M and HD. At L it got worse: longest 0.231 -> 0.298 s, mean unchanged. Controller knobs do not fix the L knee (E107).
 - Upright stance still sits at the 25 deg stop (25.1-25.8 deg). No size reached the 22 deg target.
 
 **Jade's calls for Craig's review:**
 - The round-4 pick becomes the RSU pick of record at S, HD-S, M, L and HD. HD-M keeps its round-2 pick, because the round-4 pick loses all 12 uphill runs (27 upright runs in total before, 21 after).
-- No new clearance geometry was invented for the RSU model. Strict counts on the RSU model stay "not measurable" until E108 is decided.
+- No new clearance geometry was invented for the RSU model. Strict counts on the RSU model stay "not measurable" until E112 is decided.
 
 **Picks for Craig:**
-- [ ] **How to check leg clearance on the RSU ankle** (E108): the distance from the front-stacked motor bays, cranks and rods to the other leg, with the same 20 mm margin as the serial stage. Jade's pick: [yes, bay envelope vs the other leg, 20 mm].
+- [ ] **How to check leg clearance on the RSU ankle** (E112): the distance from the front-stacked motor bays, cranks and rods to the other leg, with the same 20 mm margin as the serial stage. Jade's pick: [yes, bay envelope vs the other leg, 20 mm].
 - [ ] **Add a walking-speed floor to the RSU pass rule** (for example at least 50 % of the planned speed), so standing still does not count as a walk. Jade's pick: [yes, 50 %].
 
 **For the fabricator:** the L-size knee saturates with any controller setting tried. Whether L can use a higher-torque knee option or carry less shank mass is a fabricator question, not one for Craig.
+
+
+## 12. Clearance check and walking-speed rule, re-scored (Craig, 6:56 PM PT)
+
+Craig picked all three at 6:56 PM PT. (1) **RSU leg clearance** is the minimum distance from the RSU motor bays, cranks and rods to the other leg, with the same 20 mm margin as the serial stage. (2) The **RSU pass rule adds a minimum walking speed**: at least 50 % of the planned speed, so standing still does not pass. (3) The one-shot held-out push check (STAND_EVAL9) is **held** until the RSU ankle can pass; it and every other held-out set were not run. All numbers are MuJoCo sim ESTIMATES.
+
+**The clearance envelope** (`rsu_ankle.clearance_shapes`, from the same chains as `docs/mechanical/PARALLEL_ANKLE_RSU.md`): per leg, the two motor cradles (cylinders, radius 41 mm, length 68.5 mm), the two crank plates (18 mm wide, 4 mm thick boxes) and the two rods (capsules at the rod diameter). The cranks and rods follow the actual ankle pitch and roll at every probe tick (every 4th control tick, while upright); the right leg is the mirror image. The shapes have no mass and no contact, so the dynamics do not change. The probe measures them against the other leg's foot, toes, shank and ankle, and against the other leg's envelope. The envelope is conservative (the rod ends and the plate corners are rounded up), so a small shortfall may be CAD margin; a large one is not.
+
+**The rule** (`rsu_ankle.strict_rsu`): no fall, end tilt 10 deg or less, clearance 20 mm or more, and measured speed at least 50 % of the planned speed. The serial rule (`strict`) is unchanged. The tuning scores in `sim/mujoco/rsu_tune.py` now use `strict_rsu`. Eight new tests pin it (`test/sim/test_rsu_ankle.py`).
+
+**Re-score, no new tuning** (`sim/mujoco/rsu_tune.py --rescore`): the pick of record of each size and the other round's pick were rerun on the practice sets only (ROBUST + TUNE 19, FLOOR_TUNE x seed 0 11, PRACTICE_UP1 12), 2 worker processes, about 12 min wall. The converted models were regenerated with the envelope and differ from the first set by 0.1 g of total mass, and these walks are sensitive, so the upright counts moved by 0 to 2 runs from section 11.
+
+Pick of record, strict under the new rule / upright (stand /19, floors /11, uphill /12):
+
+| Size | Pick | Stand | Floors | Uphill | Worst clearance (mm) | Best speed, share of planned |
+|---|---|---|---|---|---|---|
+| S | round 4 | 0 / 0 | 0 / 2 | 0 / 12 | -35.5 | 32 % |
+| HD-S | round 4 | 0 / 0 | 0 / 0 | 0 / 0 | -56.0 | 0 % |
+| M | round 4 | 0 / 0 | 0 / 1 | 0 / 4 | -78.1 | 10 % |
+| HD-M | round 2 | 0 / 9 | 0 / 6 | 0 / 11 | -56.9 | 37 % |
+| L | round 4 | 0 / 2 | 0 / 1 | 0 / 0 | -75.6 | 9 % |
+| HD | round 4 | 0 / 18 | 0 / 7 | 0 / 11 | -76.0 | 34 % |
+
+The other round's pick (before the round-4 re-tune at all sizes but HD-M, where it is the round-4 pick) is also 0 strict everywhere: upright S 1 / 0 / 1, HD-S 0 / 0 / 0, M 0 / 0 / 0, HD-M 16 / 4 / 0, L 0 / 0 / 0, HD 6 / 2 / 7.
+
+**Both new parts of the rule fail on their own.**
+- **Clearance:** no upright run reaches 20 mm. The worst runs are 35-78 mm inside the envelope of the other leg. The legs swing together (hip roll about 0.27 rad, stance width down from 112 mm to 61 mm at HD in one run), so this is mostly the wobble of the walk, not the drawing alone.
+- **Standing envelope gap, both legs at neutral (no walk):** S 8.3 mm, HD-S 14.3 mm, M 21.1 mm, HD-M 27.5 mm, L 34.0 mm, HD 34.0 mm. **S and HD-S are under the 20 mm margin before any step**, because the leg spacing there is 86 and 92 mm and each leg's stack is 68.5 mm wide plus the crank plates (E112).
+- **Speed:** the best upright run reaches 37 % of the planned speed (HD-M), so no run passes the 50 % rule. Upright runs mostly shuffle.
+
+**Jade's recommendation and picks for Craig:**
+- [ ] **Add a stance-width lever to the RSU re-tune** (hip-roll offset that widens the feet, practice sets only, 2 processes), so the walk keeps the legs apart. This is the next lever that matters for clearance at M to HD. Jade's pick: [yes].
+- [ ] **Keep the 20 mm clearance margin at every size**, including S and HD-S, where the standing gap is already under it. A looser margin at the small sizes would hide a real leg-spacing problem. Jade's pick: [yes, keep 20 mm].
+
+**For the fabricator:** check the S and HD-S leg spacing against the RSU bays in CAD (standing envelope gap 8.3 mm and 14.3 mm against 20 mm), and whether a narrower cradle or crank plane is possible.
