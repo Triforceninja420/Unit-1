@@ -22,11 +22,11 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Generic sim/variants.py total (old sim mass of the planar sim) | 7.25-8.60 | 8.26-9.81 | 7.97-9.48 | 9.27-11.05 | 8.81-10.51 | 9.84-11.75 |
 | Design budget bom/mass_budget.py budget_final() (ladder steps 1-10: 6S, pod; XH540-era knees) | 11.18-13.21 | 12.47-14.72 | 12.20-14.44 | 14.07-16.61 | 13.62-16.10 | 14.70-17.40 |
-| Knee adoption on top, g (AK45-10 block net of the XH540, springs and CAN GUESS) | 448 to 498 | 532 to 582 | 479 to 529 | 558 to 608 | 498 to 548 | 575 to 625 |
+| Knee adoption on top, g (AK45-10 block net of the XH540, springs and CAN GUESS) | 455 to 505 | 532 to 582 | 479 to 529 | 558 to 608 | 498 to 548 | 575 to 625 |
 | Drawn ankle joints on top, g (2 x (drawn parts - the replaced 40 % feet share of the undrawn guess); low end carries the low share) | 607 to 529 | 678 to 533 | 623 to 504 | 696 to 481 | 639 to 467 | 705 to 448 |
-| **Sim total = budget_final() + knee adoption + drawn ankles = final() (ladder steps 11, 12)** | **12.23-14.23** | **13.68-15.83** | **13.30-15.47** | **15.32-17.70** | **14.75-17.12** | **15.98-18.47** |
-| Sim total minus the generic total, kg | 4.98 to 5.63 | 5.42 to 6.02 | 5.33 to 5.99 | 6.05 to 6.65 | 5.94 to 6.61 | 6.14 to 6.72 |
-| Margin to the 40.82 kg cap at the high end, kg | 26.59 | 24.99 | 25.35 | 23.12 | 23.70 | 22.35 |
+| **Sim total = budget_final() + knee adoption + drawn ankles = final() (ladder steps 11, 12)** | **12.24-14.24** | **13.68-15.83** | **13.30-15.47** | **15.32-17.70** | **14.75-17.12** | **15.98-18.47** |
+| Sim total minus the generic total, kg | 4.99 to 5.64 | 5.42 to 6.02 | 5.33 to 5.99 | 6.05 to 6.65 | 5.94 to 6.61 | 6.14 to 6.72 |
+| Margin to the 40.82 kg cap at the high end, kg | 26.58 | 24.99 | 25.35 | 23.12 | 23.70 | 22.35 |
 | High end as a share of the cap, % | 34.9 | 38.8 | 37.9 | 43.4 | 41.9 | 45.3 |
 
 **B. Why the generic total is light: the budget corrections, line by line (g, low to high, summing to final() - generic)**
@@ -50,10 +50,10 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2 x AK45-10 motor 262 g less 2 x XH540 165 g | 194.0 | 194.0 | 194.0 | 194.0 | 194.0 | 194.0 |
 | 2 x femur gain over the XH540-era femur (cup, neck, bay) | 64.2 | 68.9 | 50.6 | 52.3 | 36.7 | 43.0 |
-| 2 x floor plate, tube, drum 2, yoke, drum 1 | 159.9 | 239.2 | 204.8 | 281.7 | 237.5 | 307.7 |
+| 2 x floor plate, tube, drum 2, yoke, drum 1 | 166.6 | 239.2 | 204.8 | 281.7 | 237.5 | 307.7 |
 | Heavier stage-1 springs and anchors (GUESS, bom/ak45_study.py) | 20.0 to 50.0 | 20.0 to 50.0 | 20.0 to 50.0 | 20.0 to 50.0 | 20.0 to 50.0 | 20.0 to 50.0 |
 | CAN transceiver, cable, wire (GUESS, bom/ak45_study.py) | 10.0 to 30.0 | 10.0 to 30.0 | 10.0 to 30.0 | 10.0 to 30.0 | 10.0 to 30.0 | 10.0 to 30.0 |
-| **Total per robot, g** | **448.1 to 498.1** | **532.2 to 582.2** | **479.4 to 529.4** | **558.0 to 608.0** | **498.2 to 548.2** | **574.6 to 624.6** |
+| **Total per robot, g** | **454.9 to 504.9** | **532.2 to 582.2** | **479.4 to 529.4** | **558.0 to 608.0** | **498.2 to 548.2** | **574.6 to 624.6** |
 
 **C2. The drawn-ankle lines on top of final() (g per robot, low to high; bom/ankle_joint.py)**
 
@@ -74,7 +74,7 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Pod centroid height above the hip axis, mm | -10.1 | 8.0 | 3.3 | 13.5 | 25.7 | 25.7 |
 | Whole-robot CoM shift aft from the pod alone, mm (high end) | 8.2 | 8.5 | 8.4 | 7.4 | 7.9 | 7.3 |
 | Thigh CoM toward the knee, mm (knee job, sim/ak45_knee.py) | +45.9 | +44.3 | +51.1 | +46.8 | +54.5 | +47.5 |
-| Shank CoM below the knee, mm: before -> after | 55.0 -> 51.6 | 59.1 -> 53.5 | 63.2 -> 58.0 | 67.4 -> 59.2 | 71.5 -> 64.2 | 71.5 -> 61.7 |
+| Shank CoM below the knee, mm: before -> after | 55.0 -> 51.4 | 59.1 -> 53.5 | 63.2 -> 58.0 | 67.4 -> 59.2 | 71.5 -> 64.2 | 71.5 -> 61.7 |
 
 <!-- sim_mass.py END -->
 
