@@ -94,10 +94,9 @@ def test_frame_plan_follows_craigs_call():
         assert sw["reached"] == sw["poses"] == 121
         assert sw["kp"] >= fs["req"]["pitch"] and sw["kr"] >= fs["req"]["roll"] and sw["vp"] >= fs["req"]["w_need"] - 1e-9
         assert p["t"]["short"] > 0                                 # the bay never fits the old on-axis band
-        if n in ("S", "HD-S"):
-            assert p["fs"] is None and p["motor"] == "DM-J8006-2EC V1.1"   # conditional: the smaller motor has no package
-        else:
-            assert p["fs"] is not None and p["motor"] == "DAMIAO DM-J6248P-2EC"
+        assert p["fs"] is not None and p["motor"] == "DAMIAO DM-J6248P-2EC"   # Craig 4:21 PM PT, pick B option 1: J6248P at all six
+    assert F["CRANK_T"] == 4.0                                             # Craig 4:21 PM PT, pick C option 1
+    assert "fall-back" not in open(os.path.join(ROOT, "cad", "rsu_shank_frame_data.scad"), encoding="utf-8").read()
 
 
 def test_serial_fails_s_and_hd_s_and_the_doc_says_so():
