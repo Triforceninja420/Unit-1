@@ -69,7 +69,7 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/` 
 | `sim/mujoco/w4.py` | Pass 4 walk runner underneath walk8: footsteps from `gait4.py`, steady-state speed, `half_width` and `SCALE` |
 | `sim/mujoco/stack.py` | Walk search helpers used by the pass-8 chain: knee spring scaling (`set_knee`), lost-support fall rule (feet carry < 30 % of the weight for > 0.1 s) and whole-walk speed |
 | `sim/mujoco/try1.py` | Earliest walk helper used by `stack.py`: robot build and straight-walk footsteps |
-| `sim/mujoco/picks8.json` | Frozen pass-8 picks (frozen 2026-12-11 14:58 PST): walk A / B per size, ablations and turns. Same walk and turn values as `results/walk_mode_pass8_results.json` `picks`, plus `tune_min_flat_speed` per walk pick |
+| `sim/mujoco/picks8.json` | Frozen pass-8 picks (frozen 2026-12-11 14:58 PST): walk A / B per size, ablations and turns. Same walk and turn values as `sim/mujoco/results/walk_mode_pass8_results.json` `picks`, plus `tune_min_flat_speed` per walk pick |
 | `sim/mujoco/floor_generalization8.py` | Floor generalization test (pass 8): unseen floor families (absolute friction, uphill / downhill slope, lateral tilt, softer floor contact), floor apply, run summary (falls count 0 m/s), graceful-vs-cliff classification and the 50 % overfitting-risk flag; docs/sim/FLOOR_GENERALIZATION.md |
 | `sim/mujoco/forearm_effect.py` | Effect of the lengthened forearm on the standing arm swing and the forward reach (docs/mechanical/ARM_WRIST.md section 5) |
 | `sim/mujoco/gain_study.py` | Standing gain study: servo-only standing hold (stand_test.run) vs the global stiffness setting kp = stall / kp_rad, for each knee servo, and the knee-ankle ... |

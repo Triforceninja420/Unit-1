@@ -87,3 +87,19 @@ All SHAs are as of 9:13 PM PT, Dec 11, 2026.
 **Active, not retired:** `front-stack-raise-2026-12-11` (kneel re-tune in progress). Left alone. **Update 2026-12-11 (later):** branch deleted; content on main. Its tip `cfdc23b841d9ed05435787e6c37b10532491fd4c` is a merge of main into the branch, and every other commit of the branch is already on main (checked with git log origin/main..cfdc23b on 2026-12-11).
 
 Deleting any branch listed here needed Craig's okay; he gave it on 2026-12-11 and the branches are deleted.
+
+## Audit of 2026-12-12: retired material checked, nothing moved
+
+Written 2026-12-12, about 1:00 AM PT, by Jade at Craig's request (voice call: audit the repo and move retired designs, deprecated motors, old layouts and superseded decisions here; then three complete audit passes). Full results: `docs/AUDIT_2026-12-12.md`.
+
+**No file was moved on 2026-12-12.** Every file the audit found with an explicit retired or superseded marker is still read by code, tests or CI by its path, so moving it would break the build or the tests. Each is listed below as **retired but referenced, left in place**, so this folder stays the one index of retired material. Superseded decisions stay in `docs/DECISIONS.md` (append-only); the entries below point at them by heading date and time.
+
+| Item (left in place) | What superseded it | DECISIONS reference | Why it was not moved |
+| :--- | :--- | :--- | :--- |
+| `cad/knee_block_ak45.scad` (AK45-10 knee study sketch) | the applied knee CAD, `cad/ak45_knee.scad` with `cad/ak45_knee_lib.scad` (its own header: SUPERSEDED STUDY SKETCH) | 2026-12-10, about 12:40 AM PT, AK45-10 knee block applied, items 2 and 3 | rendered by `bom/ak45_study.py`; read by `test/mechanical/test_ak45_knee.py` and `test/mechanical/test_ak45_study.py` |
+| `cad/tendon_takeup.scad` (tendon take-up spring carrier) | 40 stepped spools (CAD not drawn yet); `docs/parts/PRINT_MANIFEST.md` calls the carrier superseded | no dated entry found; the BOM tendon take-up row (40 stepped spools replace the 40 springs and carriers) | read by `sim/run_sim.py`, `sim/unit1_sim.py`, `bom/build_bom.py` and `test/mechanical/test_fab.py` |
+| `docs/mechanical/AK45_DEEP_KNEE_PROPOSAL.md` sections 1 and 5 and the recommendation list | the applied stage-1 springs (its own banner) | 2026-12-10, about 1:03 AM PT, deep-knee proposal: 1.25 N·m stage-1 spring marked superseded; 12:47 AM PT, knee stage-1 springs switch | read by `sim/ak45_knee.py`, `bom/ak45_study.py` and tests; the rest of the doc is active |
+| `docs/mechanical/GAIT_GAP_PROPOSAL.md` header (option I: XH540-W150-T knees) and its withdrawn AK60-6 recommendation | the CubeMars AK45-10 knee at all six sizes | 2026-12-09, 10:17 PM PT (option I) superseded by 2026-12-09, 11:37 PM PT (AK45-10 approved) | cited by firmware, sim and about 50 files; the doc still holds active decisions (speed bar, knee lowering) |
+| `README.md` size-variant table (MX-64AT knee, four sizes; marked historical) | six sizes, AK45-10 knees on 6S | 2026-12-09, 11:37 PM PT | `test/repo/test_sweep.py` asserts its values are in `README.md` |
+
+Unclear (no supersession marker in the repo, so left in place, not counted as retired): `docs/sim/WALK_MODE_PASS2.md` to `docs/sim/WALK_MODE_PASS7.md` (earlier walk passes; pass 8 is the latest walk of record) and `docs/sim/UPHILL_DIAGNOSIS.md` (the diagnosis behind `docs/sim/UPHILL_FIX.md`). If Craig wants any of these retired, the referencing code and tests have to be updated in the same change, which is a code change, not a documentation move.

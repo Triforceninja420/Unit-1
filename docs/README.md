@@ -6,6 +6,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 
 | File | What it is |
 | :--- | :--- |
+| `docs/AUDIT_2026-12-12.md` | repository completeness audit and retired-material check, three passes (2026-12-12): every gap flagged with its location, what is retired, what was left in place and why |
 | `docs/BENCH_PROCEDURES.md` | measurements that close the open items in POLISH_NOTES |
 | `docs/DECISIONS.md` | decisions made for Craig (2026-12-09) |
 | `docs/MOVED_FILES.md` | where every file went in the repository reorganisation |
