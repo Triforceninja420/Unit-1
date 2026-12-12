@@ -76,3 +76,35 @@ def test_hands_continuous_below_knife_squeeze_holds():
         assert abs(h["squeeze"][0] - h["pin"]) < 1e-6                   # the 78 N squeeze stays pin-capped
         assert 0.3 < h["eta"][0] < h["eta"][1] < 0.7
         assert h["dl"][0] > h["dl"][1] and h["spool_deg"][1] > 100     # 30 GPa stretches more than 60 GPa
+
+
+def test_picks_approved_549_pm():
+    """Craig approved 5:49 PM PT: picks 1-5. Speed under load and the rotor term are the base method (picks 1, 2)."""
+    doc = open(os.path.join(ROOT, "docs", "optimization", "TORQUE_BUDGET_REALISTIC_2026-12-11.md"), encoding="utf-8").read()
+    assert doc.count("**APPROVED (a), Craig 5:49 PM PT.**") == 5
+    an = TB.ankle_2030(O)                                   # pick 3: 2030 ankle pitch requirement
+    assert list(an) == list(TB.SIZES)
+    assert [round(a["w"], 1) for a in an.values()] == [15.7, 14.8, 14.1, 13.4, 12.8, 12.8]
+    tc = [a["T_corner"] for a in an.values()]
+    assert 8.5 <= min(tc) and max(tc) <= 10.65
+    pk = [a["T_peak"] for a in an.values()]
+    assert 34.0 <= min(pk) and max(pk) <= 42.6
+    for a in an.values():
+        assert a["short"] > 1.0 >= a["old"] - 0.011
+    assert TB.STRETCH_LIMIT_MM == 5.0                        # pick 5
+    for n, h in O["hands"].items():
+        assert h["knife_squeeze"], n                        # pick 4: the knife grip as a short squeeze
+        assert 14.5 < h["ea_need_kN"] < 18.0, n
+        assert h["ea_need_kN"] * 1000 * TB.STRETCH_LIMIT_MM / 1000 == pytest_approx(h["t_line"] * h["L"])
+
+
+def pytest_approx(x):
+    return _Approx(x)
+
+
+class _Approx:
+    def __init__(self, x):
+        self.x = x
+
+    def __eq__(self, y):
+        return abs(y - self.x) < 1e-6 * max(1.0, abs(self.x))

@@ -4,10 +4,12 @@ Written 2026-12-11, about 5:40 PM PT (Jade), for Craig's request on the call at 
 
 **Labels.** Every number is **D** (datasheet or maker page, URL in section 2), **C** (calculated here from D numbers or from the repo's sizing model) or **E** (estimate, with the reasoning given). No datasheet value is invented. When a maker does not publish a value, the doc says so and uses a labeled E.
 
+**Update, 2026-12-11, about 5:55 PM PT (branch `torque-picks-2026-12-11`): Craig approved all five picks of section 6 at 5:49 PM PT.** The approved method (speed under load, the rotor term added straight onto the peak for screening) is the one the tables below already use, so no ratio changes. What changes: the 2030 ankle pitch requirement is recorded (table R9, E100), the knife grip is scored as a short-duty squeeze (R6, E101), and the hand spec gets a tendon stretch limit of 5 mm or less (R6, E103). Nothing is merged to main without Craig's go.
+
 ## 1. Verdict
 
 1. **Ankle pitch, the 2 × DM-J6248P RSU: flips from pass to FAIL at every size.** Ideal ×0.99–1.00 becomes realistic **×1.30–1.37** at 1.4 m/s, and ×1.17–1.20 at 1.2 m/s (C). The crank was sized so the pair's **no-load** speed exactly meets the 1.4 m/s speed corner, so it has no speed left once the motor carries any torque at that speed. On the DAMIAO curve (E, built from the published rated point), the speed under load sets the ratio. The reflected rotor inertia adds to that: 48:1 through a 2.2–2.7× speed-up crank puts 0.041–0.063 kg·m² at the joint, which takes 21–22 N·m at the gait's peak acceleration (C, from an E rotor inertia). That is more than the 13–20 N·m sizing torque. The verdict holds with the rotor term off (×1.11–1.13) and with half the rotor inertia (×1.20–1.23). It passes (×0.99–1.00) only if the ankle carries **no** torque at its peak speed (table R4). Continuous duty also flips: ×0.53–0.61 → **×1.14–1.31** (rotor RMS plus derating; without the rotor term it stays a pass, ×0.76–0.88).
-2. **Hands: the continuous power grip drops below the knife need (pass → FAIL at every size).** HAND_DESIGN's 41–57 N becomes **19–34 N** (C). The losses: sheath capstan over 410–515° (E), the palm channel, MCP pin friction, the extensor preload, and the STS3215 derated to ×0.72 in the over-full chest pack. The knife needs 42.8 N. The **78 N short squeeze still holds** at every size, because it is capped by the MCP pin, not by the line. The tendon line stretches 7–18 mm at the continuous line tension of 131 N (E modulus), which takes 137–335° of spool turn.
+2. **Hands: the continuous power grip drops below the knife need (pass → FAIL at every size).** HAND_DESIGN's 41–57 N becomes **19–34 N** (C). The losses: sheath capstan over 410–515° (E), the palm channel, MCP pin friction, the extensor preload, and the STS3215 derated to ×0.72 in the over-full chest pack. The knife needs 42.8 N. The **78 N short squeeze still holds** at every size, because it is capped by the MCP pin, not by the line. **Pick 4 (Craig approved 5:49 PM PT): the knife grip is a short-duty squeeze,** so the knife grip passes at every size as a squeeze, and the continuous target stays at the new 19–34 N. The tendon line stretches 7–18 mm at the continuous line tension of 131 N (E modulus), which takes 137–335° of spool turn.
 3. **Hip roll, XM540-W270-T: at 1.2 m/s it flips from pass to FAIL at M (0.98 → 1.24) and HD-M (1.00 → 1.28).** At 1.4 m/s the hip roll was already failing at every size, and it gets worse: ×1.09–1.28 → **×1.43–1.63**. The ROBOTIS performance graph tops out at 8.6 N·m measured at 12 V (8.33 N·m at 11.5 V, C), not the 10.6 N·m stall rating. Near that torque the speed is close to zero.
 4. **Hip pitch, MX-64AT: already failing, now much worse.** Its performance graph tops out at **2.88 N·m** at 12 V (2.75 N·m at 11.5 V), against the 6.0 N·m stall rating. ROBOTIS's own note says real-world performance is closer to the graph than to the stall figure. At 1.4 m/s the ratio is ×5.77 at S. At HD-S and up, the torque the joint carries at peak speed is already above the curve's maximum, so the hip has no speed left at all (">9.99"). The AK45-10 screening minimum moves slightly: hip pitch ×1.35–2.00 (was ×1.36–1.95), hip roll ×1.26–1.89 (was ×1.24–1.88).
 5. **Knee, AK45-10: the peak ratio improves, but continuous duty gets worse.** The peak ratio goes from ×2.70–3.07 to **×2.29–2.47**, now set by speed under load. CubeMars's measured load points give the AK45-10 more real power (33 W, C) than the ideal stall × no-load / 4 (25 W). Continuous duty goes from ×2.35–3.35 to **×3.10–4.40**, because the sleeve derating and the rotor term are now counted. Section 5 has the revised 2030 knee requirement (E86).
@@ -69,23 +71,30 @@ Pass and fail: the shortfall is the largest of the four factors (peak torque, no
 
 All values are C. The rotor term uses the AK45-10's reflected 0.0157 kg·m² (D × 10²). A 2030 knee motor with less reflected inertia needs proportionally less of it. The continuous column is new: it was not in E86 before, and against the AK45-10's 2.5 N·m rating it is ×3.1–4.4 (derated). The speed has to be met under load, not at no-load. On the AK45-10 curve that is 9.4–10.0 rad/s at the 3.2–4.2 N·m swing torque, against the 19–23 rad/s needed.
 
-## 6. Picks for Craig (numbered, [recommended])
+### 5a. 2030 ankle pitch requirement (E100), recorded by pick 3 (Craig approved 5:49 PM PT)
 
-1. **Speed rule for the sizing.** Should a joint's peak speed be met **under load** (at 25 % of its peak torque, the swing torque) instead of at no-load? This rule is what flips the ankle. (a) Yes, adopt it for sizing and for the daily parts scan **[recommended]**; (b) keep the no-load rule.
-2. **How the rotor inertia counts.** (a) Add the reflected-rotor torque straight onto the peak, as in these tables (conservative, since the two peaks may not coincide) **[recommended for screening]**; (b) combine them as a root-sum-square, which is less conservative.
-3. **The ankle pitch speed gap (E100).** With realistic numbers, the approved J6248P RSU is short at 1.4 m/s (×1.30–1.37) and at 1.2 m/s (×1.17–1.20). The crank cannot close it: it trades torque for speed, and the torque factor is already 0.84–0.94. (a) Keep the J6248P RSU for now and record the gap beside the knee as a **2030 ankle requirement**: pitch speed 12.8–15.7 rad/s at the joint while carrying 8.5–10.6 N·m (25 % of peak), and 34–43 N·m peak including the actuator's own rotor term. Lower reflected inertia lowers both **[recommended]**; (b) reopen the ankle actuator class now (a lower-ratio, faster class; the part pick would be for the fabricator).
-4. **Knife grip vs continuous grip (E101).** (a) Treat the knife grip as a **short-duty squeeze** (the 78 N squeeze holds at every size) with a duty limit in the hand firmware, and keep the continuous target at the new 19–34 N **[recommended]**; (b) require 42.8 N continuous. That needs a stronger power-flexor class or less sheath bend, and the chest volume is already over budget (HN8).
-5. **Tendon line stretch (E103).** (a) Add a **stretch limit to the hand spec**: 5 mm or less at the 131 N continuous line tension, which is line stiffness EA ≥ 15–18 kN over the 0.56–0.67 m run, with the line material left to the fabricator **[recommended]**; (b) keep the generic line and compensate in firmware, giving up 137–335° of spool travel to stretch and taking ×3–9 sheath hysteresis.
+The J6248P RSU stays. The gap is recorded beside the knee as the **2030 ankle pitch requirement** at the joint, 1.4 m/s (C, table R9): pitch speed 15.7 / 14.8 / 14.1 / 13.4 / 12.8 / 12.8 rad/s (S / HD-S / M / HD-M / L / HD) while carrying 8.5 / 9.0 / 9.4 / 10.1 / 10.3 / 10.6 N·m (25 % of peak), peak 34.1 / 36.1 / 37.6 / 40.5 / 41.2 / 42.5 N·m including the actuator's own rotor term, power 115–132 W, continuous rating 14.7–18.6 N·m. The peak and the rotor term scale with the actuator's reflected inertia (0.041–0.063 kg·m² at the joint with the J6248P, E).
+
+## 6. Picks for Craig (numbered, [recommended]) — all five approved by Craig, 5:49 PM PT
+
+1. **Speed rule for the sizing.** Should a joint's peak speed be met **under load** (at 25 % of its peak torque, the swing torque) instead of at no-load? This rule is what flips the ankle. (a) Yes, adopt it for sizing and for the daily parts scan **[recommended]**; (b) keep the no-load rule. **APPROVED (a), Craig 5:49 PM PT.**
+2. **How the rotor inertia counts.** (a) Add the reflected-rotor torque straight onto the peak, as in these tables (conservative, since the two peaks may not coincide) **[recommended for screening]**; (b) combine them as a root-sum-square, which is less conservative. **APPROVED (a), Craig 5:49 PM PT.**
+3. **The ankle pitch speed gap (E100).** With realistic numbers, the approved J6248P RSU is short at 1.4 m/s (×1.30–1.37) and at 1.2 m/s (×1.17–1.20). The crank cannot close it: it trades torque for speed, and the torque factor is already 0.84–0.94. (a) Keep the J6248P RSU for now and record the gap beside the knee as a **2030 ankle requirement**: pitch speed 12.8–15.7 rad/s at the joint while carrying 8.5–10.6 N·m (25 % of peak), and 34–43 N·m peak including the actuator's own rotor term. Lower reflected inertia lowers both **[recommended]**; (b) reopen the ankle actuator class now (a lower-ratio, faster class; the part pick would be for the fabricator). **APPROVED (a), Craig 5:49 PM PT.**
+4. **Knife grip vs continuous grip (E101).** (a) Treat the knife grip as a **short-duty squeeze** (the 78 N squeeze holds at every size) with a duty limit in the hand firmware, and keep the continuous target at the new 19–34 N **[recommended]**; (b) require 42.8 N continuous. That needs a stronger power-flexor class or less sheath bend, and the chest volume is already over budget (HN8). **APPROVED (a), Craig 5:49 PM PT.**
+5. **Tendon line stretch (E103).** (a) Add a **stretch limit to the hand spec**: 5 mm or less at the 131 N continuous line tension, which is line stiffness EA ≥ 15–18 kN over the 0.56–0.67 m run, with the line material left to the fabricator **[recommended]**; (b) keep the generic line and compensate in firmware, giving up 137–335° of spool travel to stretch and taking ×3–9 sheath hysteresis. **APPROVED (a), Craig 5:49 PM PT.**
 
 **Jade's calls for Craig's review (made in this pass):** the 25 % torque at peak speed, the 35 °C ambient, the ×1.5 sleeve thermal resistance, the 0.92 RSU linkage efficiency, the 12 V reading of the ROBOTIS graphs, the arm-pose wrap angles for the hand, and keeping the ROBOTIS 20 %-of-stall continuous figure.
 
 ## 7. For the fabricator (not Craig's items)
 
 - **Bench checks the numbers need, on one unit each:** the J6248P torque-speed curve at 22.2 V (above all, the speed at 5–15 N·m), and its rotor inertia (spin-down or the maker's figure). The MX-64AT and XM540 graph voltage and their continuous torque at 35 °C. The AK45-10 peak torque against its 5 A peak current. A sheath friction test of the chosen line in the PTFE tube at 410° and 515°. A line stretch test at 131 N.
-- Screening specs for the daily parts scan follow from section 5 (knee) and pick 3 (ankle), once Craig decides those picks.
+- Screening specs for the daily parts scan follow from section 5 (knee) and table R9 (the 2030 ankle pitch requirement, pick 3, approved 5:49 PM PT). The line for pick 5 needs EA of at least 14.6–17.9 kN over the 0.56–0.68 m run (R6); the line material is for the fabricator.
 - No supplier, price, stock or lead time is stated here.
 
 ## 8. Follow-up edits other docs need (not made here: those files are owned elsewhere)
+
+**Update (branch `torque-picks-2026-12-11`, picks approved 5:49 PM PT):** the first three items are applied on this branch only, where they record the picks: `docs/MASTER_SPEC.md` section 9 (new item 5), `docs/mechanical/PARALLEL_ANKLE_RSU.md` section 5 (note under the crank sizing) and `docs/mechanical/HAND_DESIGN.md` sections 1 and 5 plus a note under section 12 (its Table 2 is generated by `bom/hands.py` and is not edited by hand). The other items stay open for their owners.
+
 
 - `docs/MASTER_SPEC.md` section 9: add the realistic ratios and the revised E86 numbers once Craig approves picks 1–3. Note the ankle pitch flip (E100).
 - `docs/mechanical/PARALLEL_ANKLE_RSU.md` section 4 (crank sizing): the "meets 1.4 m/s at ×0.99–1.00" statement holds only at no-load. Add the speed-under-load ratio ×1.30–1.37, the rotor inertia at the joint of 0.041–0.063 kg·m², and the linkage efficiency.
@@ -220,14 +229,14 @@ All values are C. The rotor term uses the AK45-10's reflected 0.0157 kg·m² (D 
 
 **R6. Hands: net power grip per hand with the tendon losses (STS3215-class power flexor, 3 mm spool, 4.0 s mm MCP pulley).** Line efficiency (C from E) = sheath capstan exp(-mu theta) (mu 0.05-0.10; 410 deg neutral arm, 515 deg worst pose) x palm channel (mu 0.20 over 30 deg) x MCP pin friction (mu 0.15, pin r 1.21 mm on the 4.0 s mm pulley); minus the four extensor preloads (2 N each, E). Continuous also x the chest-pack derating k = 0.72 (C from E: 70 C protection, 35 C ambient, x1.5). Old = HAND_DESIGN (sheath 0.5-0.7 only, no derating). Knife need 42.8 N (HAND_DESIGN Table 1).
 
-| Size | Line efficiency (worst, best) | Old continuous N | New continuous N | Knife grip at continuous | Short squeeze N (pin cap 78 N) | Line stretch at 131 N, mm (E 60 / 30 GPa) | Spool turn taken by stretch, deg | Sheath hysteresis (back-driven / driven force) |
-|---|---|---|---|---|---|---|---|---|
-| S | 0.33, 0.57 | 41-57 | 19-33 | **FAIL**, **FLAG: pass -> fail** (was pass, marginal at the worst line) | 78-78 | 7.2-14.4 | 137-275 | x3.0-9.0 |
-| HD-S | 0.34, 0.58 | 41-57 | 19-33 | **FAIL**, **FLAG: pass -> fail** (was pass, marginal at the worst line) | 78-78 | 7.6-15.2 | 145-290 | x3.0-8.9 |
-| M | 0.34, 0.58 | 41-57 | 19-33 | **FAIL**, **FLAG: pass -> fail** (was pass, marginal at the worst line) | 78-78 | 8.0-16.0 | 152-305 | x3.0-8.8 |
-| HD-M | 0.34, 0.58 | 41-57 | 19-34 | **FAIL**, **FLAG: pass -> fail** (was pass, marginal at the worst line) | 78-78 | 8.4-16.8 | 160-320 | x2.9-8.7 |
-| L | 0.34, 0.59 | 41-57 | 19-34 | **FAIL**, **FLAG: pass -> fail** (was pass, marginal at the worst line) | 78-78 | 8.8-17.5 | 168-335 | x2.9-8.6 |
-| HD | 0.34, 0.59 | 41-57 | 19-34 | **FAIL**, **FLAG: pass -> fail** (was pass, marginal at the worst line) | 78-78 | 8.8-17.5 | 168-335 | x2.9-8.6 |
+| Size | Line efficiency (worst, best) | Old continuous N | New continuous N | Knife grip at continuous (before pick 4) | Short squeeze N (pin cap 78 N); knife as a short squeeze (pick 4) | Line stretch at 131 N, mm (E 60 / 30 GPa) | Spool turn taken by stretch, deg | Sheath hysteresis (back-driven / driven force) | Line EA needed for the 5 mm stretch limit, kN (pick 5) |
+|---|---|---|---|---|---|---|---|---|---|
+| S | 0.33, 0.57 | 41-57 | 19-33 | **FAIL**, **FLAG: pass -> fail** (was pass, marginal at the worst line) | 78-78; knife PASS | 7.2-14.4 | 137-275 | x3.0-9.0 | 14.6 |
+| HD-S | 0.34, 0.58 | 41-57 | 19-33 | **FAIL**, **FLAG: pass -> fail** (was pass, marginal at the worst line) | 78-78; knife PASS | 7.6-15.2 | 145-290 | x3.0-8.9 | 15.4 |
+| M | 0.34, 0.58 | 41-57 | 19-33 | **FAIL**, **FLAG: pass -> fail** (was pass, marginal at the worst line) | 78-78; knife PASS | 8.0-16.0 | 152-305 | x3.0-8.8 | 16.3 |
+| HD-M | 0.34, 0.58 | 41-57 | 19-34 | **FAIL**, **FLAG: pass -> fail** (was pass, marginal at the worst line) | 78-78; knife PASS | 8.4-16.8 | 160-320 | x2.9-8.7 | 17.1 |
+| L | 0.34, 0.59 | 41-57 | 19-34 | **FAIL**, **FLAG: pass -> fail** (was pass, marginal at the worst line) | 78-78; knife PASS | 8.8-17.5 | 168-335 | x2.9-8.6 | 17.9 |
+| HD | 0.34, 0.59 | 41-57 | 19-34 | **FAIL**, **FLAG: pass -> fail** (was pass, marginal at the worst line) | 78-78; knife PASS | 8.8-17.5 | 168-335 | x2.9-8.6 | 17.9 |
 
 **R7. Revised 2030 knee requirement at the motor output, 1.4 m/s (E86; C).** Peak = sizing torque + the rotor term at the AK45-10's reflected inertia (0.0157 kg m^2: a 2030 knee motor with less reflected inertia needs less); continuous = the rating needed at 25 C for the RMS torque under the sleeve at 35 C (RMS / k, k = 0.76); speed = peak joint speed with the 1.25 headroom, to be met **under load** at 25 % of the peak torque, not at no-load; power = the sizing script's power capability.
 
@@ -250,6 +259,17 @@ All values are C. The rotor term uses the AK45-10's reflected 0.0157 kg·m² (D 
 | DAMIAO DM-J6248P-2EC | 22.2 | 97.00 -> 97.00 | 5.81 | 141 -> 181 | 3.72 / 1.77 | 30.00 (k 0.76) | 75 % |
 | DAMIAO DM-J8006-2EC V1.1 | 22.2 | 20.00 -> 20.00 | 18.40 | 92 -> 102 | 11.07 / 3.32 | 8.00 (k 0.76) | - |
 | Feetech STS3215 (6 V) | 6.0 | 1.62 -> 1.62 | 4.40 | 2 -> 2 | 3.33 / 0.00 | 0.39 (k 0.72) | 44 % |
+
+**R9. 2030 ankle pitch requirement at the joint, 1.4 m/s (E100; C; pick 3, Craig approved 2026-12-11 5:49 PM PT: keep the J6248P RSU and record the gap).** Peak = the sizing torque + the reflected-rotor torque at the joint (E rotor inertia of the J6248P: a 2030 ankle actuator with less reflected inertia needs less); speed = the required joint speed (peak joint speed x 1.25), to be met **under load** while carrying 25 % of that peak; power = the sizing script's power capability; continuous = the rating needed at 25 C for the ankle RMS under the sleeve at 35 C (RMS / k, k = 0.76). J6248P pair realistic shortfall from R1, for comparison.
+
+| Size | Peak N m (sizing + rotor = total) | Speed rad/s at 25 % of peak | Power W | Continuous rating N m (RMS) | Joint rotor inertia kg m^2 | J6248P pair realistic shortfall (was ideal) |
+|---|---|---|---|---|---|---|
+| S | 13.1 + 21.0 = 34.1 | 15.7 at 8.5 N m | 115 | 14.7 (11.2) | 0.041 | x1.37 (x0.99) |
+| HD-S | 14.8 + 21.4 = 36.1 | 14.8 at 9.0 N m | 120 | 15.6 (11.8) | 0.046 | x1.35 (x0.99) |
+| M | 15.8 + 21.8 = 37.6 | 14.1 at 9.4 N m | 119 | 16.2 (12.3) | 0.052 | x1.33 (x1.00) |
+| HD-M | 18.4 + 22.2 = 40.5 | 13.4 at 10.1 N m | 129 | 17.6 (13.4) | 0.058 | x1.33 (x1.00) |
+| L | 19.0 + 22.2 = 41.2 | 12.8 at 10.3 N m | 124 | 17.9 (13.6) | 0.063 | x1.30 (x0.99) |
+| HD | 20.2 + 22.2 = 42.5 | 12.8 at 10.6 N m | 132 | 18.6 (14.1) | 0.063 | x1.31 (x0.99) |
 
 <!-- END GENERATED -->
 
