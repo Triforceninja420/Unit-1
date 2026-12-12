@@ -10,7 +10,7 @@ Unit-1 with a custom 2035-spec motor at every leg joint: the knee, the ankle act
 
 ## Values and sources
 
-All per size S / HD-S / M / HD-M / L / HD. The numbers match the 2035-spec definition used in the 2035-spec simulation (`/workspace/unit1_ideal_hw/work/ihw.py`, read only). Estimates.
+All per size S / HD-S / M / HD-M / L / HD. The numbers match the 2035-spec definition used in the 2035-spec simulation (the file ihw.py in the idealized-hardware job folder on the box, unit1_ideal_hw/work, read only). Estimates.
 
 | Joint | Peak N·m | Speed under load, rad/s | Source |
 | :--- | :--- | :--- | :--- |
