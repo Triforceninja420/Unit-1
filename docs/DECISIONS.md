@@ -3174,27 +3174,6 @@ Craig asked for a dedicated 2035 roadmap file. New top-level `ROADMAP.md` pulls 
 
 Root README layout row added for `ROADMAP.md`. No source doc, spec, flag or number changed. Branch roadmap-2026-12-11, based on `hip-picks-2026-12-11` (0d49fa4), not merged.
 
-## 2026-12-11, 11:40 PM PT — L re-tune finished: practice targets not met, best setting kept on the branch (Jade; sim ESTIMATES)
-
-The L re-tune search (`sim/mujoco/l_retune.py`, practice sets only) finished at 8:51 PM PT. It made 101 evaluations (8,468 sim runs).
-
-- **No setting met all four practice targets.** The `meets` flag was False in all 21 full evaluations.
-- **Best setting (round 5) vs target:** flat 18/19 (target 18, met); 0.2 m/s pushes 14/36 (target 20); FLOOR_TUNE 48/99 (target 70); ±1° slopes 5/19 (target 10).
-- **Before (pass-8 A pick):** 17, 14, 25 and 2.
-- **Approved lean 2.9 alone:** 17, 15, 52 and 4.
-
-**Jade's call for Craig's review:** the branch setting is the round-5 refinement, in `sim/mujoco/results/l_retune_picks.json`:
-- lean 2.519°/(m/s), 3 stop steps, recovery gain 0.936
-- k_ank (6.955, 0), ankle limits (9.81°, 6.0°), IMU weight 0.612
-- the lean-2.9 setting is kept in the same file
-
-Write-up: `docs/sim/L_STANDING_ANALYSIS.md` section 9.
-
-**Per Craig's standing decision (5:44 PM PT):** the targets are missed, so no one-shot check (eval_sets9) is run. It waits for the heel-length study. No held-out set was run.
-
-**Needs Craig:** keep the round-5 refinement [recommended] or plain lean 2.9.
-
-No approved spec, servo, pick or joint stop changed with this entry.
 
 ## 2026-12-11, 11:13 PM PT — Hip block redrawn for the AK45-10 hip pitch at all six sizes (E114 item 2; Jade's calls for Craig's review)
 
@@ -3231,3 +3210,25 @@ Craig asked on the call for the hip block redraw that PR #24 left for the fabric
 - The bench tests.
 
 No approved spec changed with this entry.
+
+## 2026-12-11, 11:40 PM PT — L re-tune finished: practice targets not met, best setting kept on the branch (Jade; sim ESTIMATES)
+
+The L re-tune search (`sim/mujoco/l_retune.py`, practice sets only) finished at 8:51 PM PT. It made 101 evaluations (8,468 sim runs).
+
+- **No setting met all four practice targets.** The `meets` flag was False in all 21 full evaluations.
+- **Best setting (round 5) vs target:** flat 18/19 (target 18, met); 0.2 m/s pushes 14/36 (target 20); FLOOR_TUNE 48/99 (target 70); ±1° slopes 5/19 (target 10).
+- **Before (pass-8 A pick):** 17, 14, 25 and 2.
+- **Approved lean 2.9 alone:** 17, 15, 52 and 4.
+
+**Jade's call for Craig's review:** the branch setting is the round-5 refinement, in `sim/mujoco/results/l_retune_picks.json`:
+- lean 2.519°/(m/s), 3 stop steps, recovery gain 0.936
+- k_ank (6.955, 0), ankle limits (9.81°, 6.0°), IMU weight 0.612
+- the lean-2.9 setting is kept in the same file
+
+Write-up: `docs/sim/L_STANDING_ANALYSIS.md` section 9.
+
+**Per Craig's standing decision (5:44 PM PT):** the targets are missed, so no one-shot check (eval_sets9) is run. It waits for the heel-length study. No held-out set was run.
+
+**Needs Craig:** keep the round-5 refinement [recommended] or plain lean 2.9.
+
+No approved spec, servo, pick or joint stop changed with this entry.
