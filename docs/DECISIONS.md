@@ -3349,3 +3349,16 @@ No approved spec of the small-scale sizes changed with this entry.
 - Ankle clip (RSU envelope against the other leg): not fixed by gait trajectory changes; open.
 
 No approved spec changed with this entry.
+
+## 2026-12-12, about 5:45 AM PT — RSU ankle re-tune with a stance-width lever, early daily run (Craig, 3:24 AM PT; Jade, branch auto-opt-ankle-2026-12-12)
+
+Craig asked at 3:24 AM PT for step 5 of the daily routine (the RSU ankle re-tune) to run early. The lever was the stance-width / hip-roll offset Craig picked at 6:56 PM PT on Dec 11. Practice sets only, one process; the sim run started at 3:46 AM PT and finished at 5:34 AM PT, after waiting for a free heavy slot. All numbers are MuJoCo sim ESTIMATES. Write-up: `docs/sim/ANKLE_RETUNE_2026-12-12.md`; results `sim/mujoco/results/ankle_retune_2026-12-12.json`; code `sim/mujoco/rsu_tune.py --stance`.
+
+- Strict stays 0 at every size (strict = no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged at every size.
+- The lever (dw per side, grid 0 / 5 / 10 / 15 / 20 / 30 mm, with k_ank 1 and 2) helps only at L: 30 mm per side (feet 60 mm wider, hip-roll offset about 6.0 deg) with k_ank 2 takes upright runs over stand + floors + uphill from 3 to 19 of 42 and the worst upright clearance on the stand set from -75.6 to -33.0 mm. It is not adopted at S, HD-S, M, HD-M or HD (no gain, or fewer upright runs); those keep the round-4 picks.
+- The randomization range widened one step (practice set WIDE1, 6 runs: friction x0.50, pelvis mass +7 %, knee x0.975 / x1.025), because the previous pass was stable (strict 0 held and upright counts moved by 2 runs or fewer). Push, terrain and latency are not perturbations the runner supports and were not widened.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: adopt the L lever as the RSU pick of record at L only. Open pick for Craig: try 40 and 50 mm at L (the pick sits at the top of the grid), practice sets only.
+- For the fabricator: the S and HD-S standing envelope gap (8.3 mm and 14.3 mm against 20 mm) and the AK45-10 knee saturation under the RSU shank mass (E107) cannot move with the controller.
+
+No approved spec changed with this entry.
