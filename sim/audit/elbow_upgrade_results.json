@@ -47,8 +47,8 @@
      "shoulder_hold_over_cont": 1.157435740102194,
      "shoulder_hold_over_cont_before": 1.157435740102194,
      "dm_robot_g": 0.0,
-     "mass_high_kg": 16.568044762774928,
-     "cap_margin_kg": 24.251955237225072,
+     "mass_high_kg": 16.62244476277493,
+     "cap_margin_kg": 24.19755523722507,
      "com_dx_mm": 0.0,
      "com_dz_mm": 0.0
     },
@@ -182,10 +182,10 @@
      "shoulder_hold_over_cont": 1.1772013424080194,
      "shoulder_hold_over_cont_before": 1.157435740102194,
      "dm_robot_g": 39.0,
-     "mass_high_kg": 16.60704476277493,
-     "cap_margin_kg": 24.21295523722507,
-     "com_dx_mm": 0.026429898504699345,
-     "com_dz_mm": 0.0493521318679484
+     "mass_high_kg": 16.66144476277493,
+     "cap_margin_kg": 24.15855523722507,
+     "com_dx_mm": 0.028201131327907802,
+     "com_dz_mm": 0.048656960143176775
     },
     {
      "size": "M",
@@ -317,10 +317,10 @@
      "shoulder_hold_over_cont": 1.184803497141029,
      "shoulder_hold_over_cont_before": 1.157435740102194,
      "dm_robot_g": 54.0,
-     "mass_high_kg": 16.622044762774927,
-     "cap_margin_kg": 24.197955237225074,
-     "com_dx_mm": 0.03656221994776754,
-     "com_dz_mm": 0.06827205560125549
+     "mass_high_kg": 16.676444762774928,
+     "cap_margin_kg": 24.143555237225073,
+     "com_dx_mm": 0.039012597957690076,
+     "com_dz_mm": 0.06731057707719401
     },
     {
      "size": "M",
@@ -452,10 +452,10 @@
      "shoulder_hold_over_cont": 1.2385253905876308,
      "shoulder_hold_over_cont_before": 1.157435740102194,
      "dm_robot_g": 160.0,
-     "mass_high_kg": 16.72804476277493,
-     "cap_margin_kg": 24.091955237225072,
-     "com_dx_mm": 0.10764603686744412,
-     "com_dz_mm": 0.2010057437640853
+     "mass_high_kg": 16.78244476277493,
+     "cap_margin_kg": 24.03755523722507,
+     "com_dx_mm": 0.11486278387085314,
+     "com_dz_mm": 0.19817906706498434
     },
     {
      "size": "M",
@@ -587,10 +587,10 @@
      "shoulder_hold_over_cont": 1.2689340095196697,
      "shoulder_hold_over_cont_before": 1.157435740102194,
      "dm_robot_g": 220.0,
-     "mass_high_kg": 16.788044762774927,
-     "cap_margin_kg": 24.031955237225073,
-     "com_dx_mm": 0.14748430531733359,
-     "com_dz_mm": 0.2753951129695906
+     "mass_high_kg": 16.842444762774928,
+     "cap_margin_kg": 23.977555237225072,
+     "com_dx_mm": 0.1573736909960708,
+     "com_dz_mm": 0.27152546900865104
     },
     {
      "size": "M",

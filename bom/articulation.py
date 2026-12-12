@@ -60,7 +60,7 @@ SNAP = {
                  head=253.7, neck=28.0, head_env=(64.24, 50.22, 81.29), hand_env=(13.0, 66.3, 113.1), neck_z=193.19,
                  pelvis=None, pelvis_skin=235.2, complete=(16.459, 19.290)),
 }
-TORSO_D_OVERRIDE = {"S": 116.0}   # accepted S torso depth with the second series contactor (bom/mass_gaps.py TORSO_D)
+TORSO_D_OVERRIDE = {"S": 116.0, "HD-S": 75.25 + 11.6}   # accepted S torso depth with the second series contactor (bom/mass_gaps.py TORSO_D)
 CLASS_T_MM = {"S": 3.4, "M": 3.4, "L": 3.4, "HD-S": 5.0, "HD-M": 5.0, "HD": 5.0}   # sim/mujoco/walk_mode_model.py skin classes
 # full silicone body (primary configuration, Craig 3:29 PM PT): human soft-tissue layer per segment at 1740 mm, scaled by H
 # (sim/mujoco/walk_mode_model.py HUMAN_LAYER_MM, ESTIMATE) and its sleeve model: E 0.2 MPa, half the fill stretches,
@@ -107,6 +107,14 @@ CHEST_ITEMS = ("2 hands and wrists", "6 spine bending", "1 spine rotation", "5 s
 # the docs/overview/SCALE.md 50 % fill), other servos 1.3 x (brackets, horns); structure and wiring 20 % of the space; the upper pod
 # contents (SBC 166 cm3, 90 at S, plus three boards 30 + 40 + 30 cm3)
 PACK_HAND, PACK_OTHER, STRUCT_WIRING = 2.0, 1.3, 0.20
+# Craig 5:35 PM PT 2026-12-11, chest-packing picks 1 and 2 (docs/OPEN_FLAGS.md HN8): the hand-baseline chest (pick 3a power flexors) is re-checked at tighter
+# packing levers with a staggered layout by size. BOTH LEVERS ARE UNMEASURED ESTIMATES: a bench pack (B71) and a 3D layout (E72) check them, for the fabricator.
+PACK_HAND_LEVER, STRUCT_LEVER = 1.5, 0.15      # chest hand servos x 1.5 (was 2.0), structure and wiring 15 % of the space (was 20 %)
+PACK_ARM = 2.0                                 # arm compartments keep the screen's 2.0 x (same spool and sheath exits; no bench for a tighter number)
+HDS_TORSO_EXTRA_MM = 11.6                      # pick 2, option 1: HD-S torso 75.25 -> 86.85 mm deep, levers on (docs/mechanical/TORSO_SHELL.md td_rule says 87.5: flag HN9)
+# staggered layout by size (pick 1): STS3032 hand servos moved to each upper arm, and MCP power flexors moved to the pelvis bay (M). No forearm slots.
+STAGGER = {"S": dict(upper=0, pelvis=0), "HD-S": dict(upper=0, pelvis=0), "M": dict(upper=0, pelvis=4),
+           "HD-M": dict(upper=2, pelvis=0), "L": dict(upper=3, pelvis=0), "HD": dict(upper=2, pelvis=0)}
 POD_UPPER_CM3 = {n: (90.0 if n == "S" else 166.0) + 30.0 + 40.0 + 30.0 for n in ["S", "HD-S", "M", "HD-M", "L", "HD"]}
 # pick 10: HD-S pack against the rear wall (cad/pelvis_bay.scad hds_pack_back = 1); hip flexion from sim/joint_stops.py design_relief()
 # with the pack moved (the TinyBMS and decks taken as moved by Craig's earlier concept); 120 deg needs the pack 23.7 mm back
@@ -761,11 +769,14 @@ def arm_pack(n):
                 tau_out=tau_out, d_tau=d_tau, d_tau_frac=d_tau / tau_out, I_swing=I_sw, d_I_frac=d_I / I_sw)
 
 
-def packing(n, built, hand_parts="full", move_hands=False, pitch="AK45-10"):
+def packing(n, built, hand_parts="full", move_hands=False, pitch="AK45-10", pack_hand=None, struct=None, depth=None):
     """Pick 1 re-check (cm3): servo envelopes (hand servos x PACK_HAND, others x PACK_OTHER) + the upper pod contents + the hand
     nodes + STRUCT_WIRING of the space, against the whole torso, or against the chest above the waist (0.60 of the torso height)
     once the waist rotation splits the torso. ESTIMATE volume screen; a 3D layout re-check is open (docs/OPEN_FLAGS.md E72)."""
     d, w, h = torso_dims(n)
+    d = d if depth is None else depth
+    ph = PACK_HAND if pack_hand is None else pack_hand
+    sw = STRUCT_WIRING if struct is None else struct
     split = "1 spine rotation" in built
     space = d * w * h / 1000 * ((1 - D["waist_frac"]) if split else 1.0)
     c = {}
@@ -773,12 +784,12 @@ def packing(n, built, hand_parts="full", move_hands=False, pitch="AK45-10"):
     hb = "2 hands and wrists" in built
     cpl = hb and n in COUPLED and hand_parts != "sensors"
     if not move_hands:
-        c["hand servos today (32 STS3032)" if not cpl else "hand servos, DIP coupled (24 STS3032)"] = (24 if cpl else 32) * _box(STS3032) * PACK_HAND
+        c["hand servos today (32 STS3032)" if not cpl else "hand servos, DIP coupled (24 STS3032)"] = (24 if cpl else 32) * _box(STS3032) * ph
     if hb:
         if hand_parts == "full" and not move_hands and n not in COUPLED:
-            c["8 splay STS3032"] = 8 * _box(STS3032) * PACK_HAND
+            c["8 splay STS3032"] = 8 * _box(STS3032) * ph
         if hand_parts in ("full", "no splay") and not move_hands:
-            c["2 key-pinch STS3215 swaps"] = 2 * (_box(STS3215) - _box(STS3032)) * PACK_HAND
+            c["2 key-pinch STS3215 swaps"] = 2 * (_box(STS3215) - _box(STS3032)) * ph
         if hand_parts in ("full", "no swap"):
             c["2 hand nodes"] = 2 * HAND_NODE["cm3"]
     if "6 spine bending" in built:
@@ -788,9 +799,15 @@ def packing(n, built, hand_parts="full", move_hands=False, pitch="AK45-10"):
     if "5 shoulder girdle" in built:
         c["girdle 2 MX-64AT + 2 XM430"] = 2 * (_box(MX64) + _box(XM430)) * PACK_OTHER
     c["upper pod contents"] = POD_UPPER_CM3[n]
-    c["structure and wiring"] = STRUCT_WIRING * space
+    c["structure and wiring"] = sw * space
     tot = sum(c.values())
     return dict(space=space, split=split, parts=c, total=tot, frac=tot / space)
+
+
+def _rank_depth(n):
+    """The pick 1 build ranking is a screen decision Craig approved at the torso depth of that day; the HD-S pick 2 deepening (+11.6 mm) is not fed back into it."""
+    d = torso_dims(n)[0]
+    return d - HDS_TORSO_EXTRA_MM if n == "HD-S" else d
 
 
 def build(n):
@@ -804,14 +821,14 @@ def build(n):
         if stopped:
             steps.append((k, None, "waits"))
             continue
-        trial = packing(n, built + [k])
+        trial = packing(n, built + [k], depth=_rank_depth(n))
         if trial["frac"] <= 1.0:
             built.append(k)
             steps.append((k, trial["frac"], "built"))
             continue
         if k == "2 hands and wrists":
             for hp in (("no swap", "sensors") if n in COUPLED else ("no splay", "sensors")):
-                tr = packing(n, built + [k], hand_parts=hp)
+                tr = packing(n, built + [k], hand_parts=hp, depth=_rank_depth(n))
                 if tr["frac"] <= 1.0 or hp == "sensors":
                     built.append(k)
                     parts = hp
@@ -820,8 +837,8 @@ def build(n):
         else:
             steps.append((k, trial["frac"], "fails, waits"))
         stopped = k
-    today = packing(n, [k for k in RANKING if k not in CHEST_ITEMS])
-    return dict(built=built, hand_parts=parts, steps=steps, today=today, final=packing(n, built, hand_parts=parts), stopped=stopped)
+    today = packing(n, [k for k in RANKING if k not in CHEST_ITEMS], depth=_rank_depth(n))
+    return dict(built=built, hand_parts=parts, steps=steps, today=today, final=packing(n, built, hand_parts=parts, depth=_rank_depth(n)), stopped=stopped)
 
 
 def power_flexor_cm3(packed=True):
@@ -832,28 +849,120 @@ def power_flexor_cm3(packed=True):
 
 
 def chest_with_flexors(n):
-    """The as-built chest (build(n)) plus the pick 3a power flexors, on the re-check screen basis. The build ranking of pick 1 is left
-    as Craig approved it; this reports the fill the baseline hand gives on top of it."""
+    """The as-built chest (build(n)) plus the pick 3a power flexors, on the re-check screen basis (hand servos 2.0 x, structure 20 %) at the real torso depth
+    (HD-S: the pick 2 torso), and again at the packing levers (1.5 x, 15 %; Craig 5:35 PM PT, UNMEASURED). The build ranking of pick 1 is left as approved."""
     b = build(n)
-    fin = b["final"]
+    fin = packing(n, b["built"], hand_parts=b["hand_parts"])
     tot = fin["total"] + power_flexor_cm3(True)
+    lev = packing(n, b["built"], hand_parts=b["hand_parts"], pack_hand=PACK_HAND_LEVER, struct=STRUCT_LEVER)
+    lev_tot = lev["total"] + power_flexor_cm3(False) * PACK_HAND_LEVER
     return dict(space=fin["space"], before=fin["frac"], packed_cm3=power_flexor_cm3(True), body_cm3=power_flexor_cm3(False),
-                after=tot / fin["space"], over_cm3=max(0.0, tot - fin["space"]), mass_g=POWER_FLEXORS * (STS3215["mass_g"] - STS3032["mass_g"]))
+                after=tot / fin["space"], over_cm3=max(0.0, tot - fin["space"]), mass_g=POWER_FLEXORS * (STS3215["mass_g"] - STS3032["mass_g"]),
+                lever_after=lev_tot / lev["space"], lever_over_cm3=max(0.0, lev_tot - lev["space"]))
+
+
+def _abreast(w, d):
+    """STS3032 per cross-section slice, orientation search, 1 mm gaps."""
+    sv = STS3032["dims_mm"]
+    return max(int((w + 1) // (a + 1)) * int((d + 1) // (b + 1)) for a, b in ((sv[0], sv[1]), (sv[1], sv[0])))
+
+
+def upper_arm_slots(n):
+    """STS3032 slots per upper arm: geometry (abreast x in line, 1 mm gaps) against the PACK_ARM fill rule, less the coupled-splay fan servo at S, HD-S, M.
+    The STS3215 (24.7 x 35.0 x 45.2 mm) fits no arm bar, so only STS3032 servos can move."""
+    a = arm_pack(n)
+    w, d = a["inner"]
+    gross = w * d * a["free_mm"] / 1000.0
+    geo = int(a["free_mm"] // (STS3032["dims_mm"][2] + 1.0)) * _abreast(w, d)
+    fill = int(gross // (PACK_ARM * _box(STS3032)))
+    used = 1 if n in COUPLED else 0
+    return dict(gross=gross, geo=geo, fill=fill, used=used, free=max(0, min(geo, fill) - used))
+
+
+def stagger_layout(n):
+    """Picks 1 and 2 (Craig 5:35 PM PT 2026-12-11): the as-built chest of the pick 1 ranking plus the pick 3a power flexors at the packing levers, then the
+    staggered layout of STAGGER (flexors to the pelvis bay at M, STS3032 servos to the upper arms at HD-M, L, HD). Returns the fill of every compartment, the
+    arm inertia change per arm and the CoM change. ESTIMATES (volume screen; levers unmeasured, 3D layout E72)."""
+    import arm_wrist as W
+    import full_articulation_timeline as T
+    st = STAGGER[n]
+    b = build(n)
+    ph = PACK_HAND_LEVER
+    lev = packing(n, b["built"], hand_parts=b["hand_parts"], pack_hand=ph, struct=STRUCT_LEVER)
+    scr = packing(n, b["built"], hand_parts=b["hand_parts"])
+    b3, b15 = _box(STS3032), _box(STS3215)
+    k_up, k_pel = st["upper"], st["pelvis"]
+    chest_lever = lev["total"] + POWER_FLEXORS * (b15 - b3) * ph
+    chest = chest_lever - k_pel * b15 * ph - 2 * k_up * b3 * ph          # a flexor moved out takes its body and the STS3032 slot it replaced
+    pel_free = T.bay_free(n)[0] + T.band_free(n)["free"]
+    ua = upper_arm_slots(n)
+    r = W.row(n)
+    fa = W.forearm(n)
+    fa_gross = r["in_w"] * r["in_d"] / 1000.0 * fa["free"]
+    s = SNAP[n]["s"]
+    th = SNAP[n]["torso_h"]
+    m_servo = STS3032["mass_g"] + 1.75 * s                                 # arm_pack(): servo plus spool and bracket
+    ap = arm_pack(n)
+    r_mm = 10 * s + XM430["dims_mm"][1] + ap["free_mm"] / 2.0               # centre of the free zone below the shoulder axis
+    m_arm = k_up * m_servo
+    d_I = m_arm * 1e-3 * ((r_mm * 1e-3) ** 2 + (ap["free_mm"] * 1e-3) ** 2 / 12.0)
+    d_mr = m_arm * 1e-3 * r_mm * 1e-3
+    mg = SNAP[n]["complete"][1] * 1000.0
+    dz_arm = 2 * m_arm * (r_mm - 0.3 * th)                                  # g mm down: from the chest centroid (0.3 of the torso height below the top) to the slot
+    dz_pel = k_pel * STS3215["mass_g"] * 0.6 * th                           # chest centroid to the pelvis bay: 0.6 of the torso height (ESTIMATE)
+    return dict(n=n, k_up=k_up, k_pel=k_pel, space=lev["space"], space_screen=scr["space"],
+                chest_screen=(scr["total"] + power_flexor_cm3(True)) / scr["space"], chest_lever=chest_lever / lev["space"], chest=chest / lev["space"],
+                pel_free=pel_free, pel_cm3=k_pel * b15 * ph, pel_fill=(k_pel * b15 * ph / pel_free if k_pel else 0.0),
+                ua_gross=ua["gross"], ua_slots=ua, ua_fill=(ua["used"] + k_up) * PACK_ARM * b3 / ua["gross"], ua_ok=k_up <= ua["free"],
+                fa_gross=fa_gross, fa_fill=3 * b3 * PACK_OTHER / fa_gross,
+                m_arm_g=m_arm, d_I=d_I, I_arm=ap["I_swing"], d_I_frac=d_I / ap["I_swing"], d_mr=d_mr, mr_arm=ap["tau_out"] / G, r_mm=r_mm,
+                d_com_mm=-(dz_arm + dz_pel) / mg, sheath_g=2 * k_pel * th * 5.2 / 1000.0,
+                over_cm3=max(0.0, chest - lev["space"]))
+
+
+def hds_torso():
+    """Pick 2 (option 1): the HD-S torso depth and the shell and skin it adds (ESTIMATE, +-30 %; the S method of bom/torso_shell.py delta_s())."""
+    sys.path.insert(0, HERE)
+    import torso_shell as TS
+    g = TS.geo("HD-S")
+    old = SNAP["HD-S"]["torso_env"][0]
+    dd = HDS_TORSO_EXTRA_MM
+    area = 2 * g["Ht"] * dd + g["W"] * dd
+    shell_g = area * TS.WALL_MM * g["k"] / 1000.0 * TS.RESIN
+    skin_g = area * g["skin"] / 1000.0 * TS.SKIN_G_CM3
+    return dict(old=old, new=old + dd, dd=dd, area=area, shell_g=shell_g, skin_g=skin_g, tot_g=shell_g + skin_g, rule=TS.td_rule("HD-S"))
 
 
 def block_flexors():
-    L = ["\n**Chest pack with the hand baseline (Craig's hand picks, 2026-12-11 4:30 PM PT).** Pick 3a puts a power-flexor class (STS3215 class; the part is for the fabricator) "
+    L = ["\n**Chest pack with the hand baseline (Craig's hand picks, 2026-12-11 4:30 PM PT; packing picks 5:35 PM PT).** Pick 3a puts a power-flexor class (STS3215 class; the part is for the fabricator) "
          f"on each long finger's MCP: {POWER_FLEXORS} servos per robot, +{POWER_FLEXORS * (STS3215['mass_g'] - STS3032['mass_g']):.0f} g and "
          f"+{power_flexor_cm3(False):.0f} cm³ of servo body (+{power_flexor_cm3(True):.0f} cm³ packed at the re-check's 2 × hand-servo factor). "
-         "Fill below is the as-built chest of the table above plus that packed volume; the pick 1 build ranking is left as approved.\n"]
+         "Fill below is the as-built chest of the table above plus that packed volume; the pick 1 build ranking is left as approved (it is run at the torso depth Craig approved before the HD-S pick 2 deepening).\n"]
     rows = []
     for n in SIZES:
         c = chest_with_flexors(n)
         tb = totals_built(n)
         rows.append([n, f(c["space"], 0), f"{100 * c['before']:.0f} %", f"{100 * c['after']:.0f} %", f(c["over_cm3"], 0),
                      f"{tb['new'][1]:.2f}", f(tb["cap_margin"]), "over 100 %" if c["after"] > 1.0 else "fits"])
-    L.append(tbl(["Size", "Space cm³", "Built fill before pick 3a", "Built fill with pick 3a", "Over the space, cm³", "New kg high (with picks 3a, 4a)",
-                  "Margin to 40.82 kg", "Chest volume budget"], rows))
+    L.append(tbl(["Size", "Space cm³ (HD-S at the pick 2 torso)", "Built fill before pick 3a", "Built fill with pick 3a (screen: hand servos 2.0 ×, structure 20 %)", "Over the space, cm³", "New kg high (with picks 3a, 4a)",
+                  "Margin to 40.82 kg", "Chest volume budget, screen basis"], rows))
+    L.append(f"\n**Packing levers and staggered layout (Craig 5:35 PM PT, picks 1 and 2; HN8 resolved pending merge).** Hand servos packed at {PACK_HAND_LEVER} × (was {PACK_HAND}) and structure and wiring "
+             f"{100 * STRUCT_LEVER:.0f} % of the space (was {100 * STRUCT_WIRING:.0f} %): **UNMEASURED ESTIMATES**, to be checked by a bench pack (B71) and a 3D layout (E72), for the fabricator. "
+             f"Layout by size: S levers only; HD-S levers and the +{HDS_TORSO_EXTRA_MM} mm torso; M four power flexors in the pelvis bay; HD-M, L and HD two, three and two STS3032 per upper arm; "
+             f"no forearm slots. Arm compartments keep the screen's {PACK_ARM} ×; the forearm column is the three wrist and roll servos at 1.3 ×, unchanged.\n")
+    rows = []
+    for n in SIZES:
+        s = stagger_layout(n)
+        rows.append([n, f(s["space"], 0), f"{100 * s['chest_screen']:.1f} %", f"{100 * s['chest_lever']:.1f} %", f"{s['k_pel']} flexors / {s['k_up']} per arm",
+                     f"{100 * s['chest']:.1f} %", (f"{100 * s['pel_fill']:.0f} % of {s['pel_free']:.0f} cm³" if s["k_pel"] else "-"),
+                     f"{100 * s['ua_fill']:.0f} % of {s['ua_gross']:.1f} cm³", f"{100 * s['fa_fill']:.0f} % of {s['fa_gross']:.1f} cm³",
+                     (f"+{s['m_arm_g']:.0f} g, +{s['d_I'] * 1e3:.2f}e-3 kg·m² (+{100 * s['d_I_frac']:.1f} %)" if s["k_up"] else "none"),
+                     f"{s['d_com_mm']:+.2f} mm" + (f", +{s['sheath_g']:.1f} g sheath" if s["k_pel"] else "")])
+    L.append(tbl(["Size", "Chest space cm³", "Chest, screen 2.0 ×", "Chest, levers", "Moved out of the chest", "Chest, staggered", "Pelvis bay", "Upper arm", "Forearm",
+                  "Added per arm, shoulder inertia", "CoM height change (ESTIMATE)"], rows))
+    h = hds_torso()
+    L.append(f"\n**HD-S torso (pick 2).** Depth {h['old']:.2f} → {h['new']:.2f} mm (+{h['dd']:.1f}); shell +{h['shell_g']:.0f} g and skin +{h['skin_g']:.0f} g = **+{h['tot_g']:.0f} g** (±30 %, the S method of "
+             f"`bom/torso_shell.py`). The pod rule of `docs/mechanical/TORSO_SHELL.md` (torso depth ≥ pod depth) gives {h['rule']:.1f} mm, {h['rule'] - h['new']:.2f} mm deeper than the picked depth (flag HN9).")
     return "\n".join(L)
 
 

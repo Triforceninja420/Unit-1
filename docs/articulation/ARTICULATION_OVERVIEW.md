@@ -26,23 +26,23 @@ Added mass per item, g per robot (ESTIMATES; servo masses from `sim/mujoco/servo
 
 | Item | S | HD-S | M | HD-M | L | HD |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 spine rotation | 565 | 392 | 433 | 502 | 553 | 567 |
+| 1 spine rotation | 565 | 435 | 433 | 502 | 553 | 567 |
 | 2 hands and wrists | 298 | 300 | 303 | 670 | 680 | 680 |
 | 3 subtalar ankle | 48 | 70 | 73 | 103 | 105 | 123 |
 | 4 neck side bend | 34 | 42 | 39 | 50 | 46 | 55 |
 | 5 shoulder girdle | 604 | 675 | 668 | 762 | 747 | 813 |
-| 6 spine bending | 502 | 439 | 453 | 520 | 534 | 568 |
+| 6 spine bending | 502 | 460 | 453 | 520 | 534 | 568 |
 | 7 knee twist | 29 | 39 | 37 | 51 | 47 | 58 |
 | 8 hip flexion 120 | 4 | 16 | 7 | 44 | 45 | 50 |
 | 9 head turn 80 | 6 | 8 | 8 | 10 | 10 | 12 |
-| **All nine** | **2089** | **1980** | **2021** | **2712** | **2767** | **2926** |
+| **All nine** | **2089** | **2044** | **2021** | **2712** | **2767** | **2926** |
 
 New totals against Craig's 40.82 kg (90 lb) cap and his 68.04 kg (150 lb) ceiling. Base = `bom/mass_gaps.py` complete low / high at main c41ccce (snapshot).
 
 | Size | Base kg (low / high) | Added kg | New kg (low / high) | Margin to 40.82 kg | Margin to 68.04 kg | Spine side-bend option, +kg |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | S | 12.93 / 15.66 | 2.09 | 15.02 / 17.75 | 23.07 | 50.29 | 0.163 |
-| HD-S | 14.13 / 16.61 | 1.98 | 16.11 / 18.59 | 22.23 | 49.45 | 0.181 |
+| HD-S | 14.13 / 16.61 | 2.04 | 16.18 / 18.65 | 22.17 | 49.39 | 0.181 |
 | M | 13.96 / 16.81 | 2.02 | 15.98 / 18.83 | 21.99 | 49.21 | 0.175 |
 | HD-M | 15.79 / 18.50 | 2.71 | 18.51 / 21.22 | 19.60 | 46.82 | 0.200 |
 | L | 15.23 / 17.94 | 2.77 | 18.00 / 20.70 | 20.12 | 47.34 | 0.189 |
@@ -50,12 +50,12 @@ New totals against Craig's 40.82 kg (90 lb) cap and his 68.04 kg (150 lb) ceilin
 
 Where each item's grams come from (g per robot; component names as in `bom/articulation.py` `added_g()`):
 
-- **1 spine rotation:** servo 82 / 82 / 82 / 82 / 82 / 82; bearing ring 50 / 58 / 66 / 75 / 85 / 85; resin 34 / 38 / 36 / 56 / 52 / 67; harness loop 15 / 16 / 17 / 18 / 20 / 20; fasteners 8 / 9 / 9 / 10 / 10 / 10; skin pleat 336 / 149 / 182 / 221 / 264 / 264; pod split 40 / 40 / 40 / 40 / 40 / 40 (S / HD-S / M / HD-M / L / HD)
+- **1 spine rotation:** servo 82 / 82 / 82 / 82 / 82 / 82; bearing ring 50 / 58 / 66 / 75 / 85 / 85; resin 34 / 38 / 36 / 56 / 52 / 67; harness loop 15 / 16 / 17 / 18 / 20 / 20; fasteners 8 / 9 / 9 / 10 / 10 / 10; skin pleat 336 / 192 / 182 / 221 / 264 / 264; pod split 40 / 40 / 40 / 40 / 40 / 40 (S / HD-S / M / HD-M / L / HD)
 - **2 hands and wrists:** splay servos 40 / 40 / 40 / 160 / 160 / 160; key pinch servo swap 70 / 70 / 70 / 70 / 70 / 70; sheaths lines 19 / 19 / 20 / 52 / 55 / 55; dip coupling -195 / -198 / -201 / 0 / 0 / 0; splay yokes 19 / 23 / 28 / 34 / 41 / 41; touch sensing 34 / 34 / 34 / 34 / 34 / 34; hand nodes 20 / 20 / 20 / 20 / 20 / 20; wrist stage 0 / 0 / 0 / 7 / 7 / 7; skin web 1 / 1 / 1 / 2 / 2 / 2; mcp power flexor swap 280 / 280 / 280 / 280 / 280 / 280; larger mcp pip pulleys 10 / 10 / 10 / 10 / 10 / 10 (S / HD-S / M / HD-M / L / HD)
 - **3 subtalar ankle:** hinge linkage 36 / 55 / 55 / 81 / 79 / 97; heel base change 12 / 15 / 18 / 22 / 26 / 26 (S / HD-S / M / HD-M / L / HD)
 - **4 neck side bend:** servo 20 / 20 / 20 / 20 / 20 / 20; bracket 6 / 11 / 9 / 17 / 13 / 20; cable 3 / 3 / 3 / 3 / 3 / 3; skin pleat 5 / 8 / 7 / 10 / 10 / 12 (S / HD-S / M / HD-M / L / HD)
 - **5 shoulder girdle:** servos 434 / 434 / 434 / 434 / 434 / 434; clavicle links 60 / 112 / 91 / 165 / 132 / 198; bearings stage 36 / 42 / 48 / 54 / 61 / 61; spring 20 / 23 / 26 / 30 / 34 / 34; cable ext 20 / 22 / 23 / 24 / 26 / 26; skin pleat 34 / 43 / 46 / 54 / 61 / 61 (S / HD-S / M / HD-M / L / HD)
-- **6 spine bending:** ak45 262 / 262 / 262 / 262 / 262 / 262; yoke resin 35 / 58 / 48 / 87 / 69 / 104; spring assist 25 / 31 / 38 / 46 / 55 / 55; feed can 12 / 13 / 14 / 15 / 16 / 16; skin pleat 168 / 75 / 91 / 110 / 132 / 132 (S / HD-S / M / HD-M / L / HD)
+- **6 spine bending:** ak45 262 / 262 / 262 / 262 / 262 / 262; yoke resin 35 / 58 / 48 / 87 / 69 / 104; spring assist 25 / 31 / 38 / 46 / 55 / 55; feed can 12 / 13 / 14 / 15 / 16 / 16; skin pleat 168 / 96 / 91 / 110 / 132 / 132 (S / HD-S / M / HD-M / L / HD)
 - **7 knee twist:** discs 8 / 15 / 12 / 22 / 18 / 27; elastomer 1 / 1 / 1 / 1 / 1 / 1; pin bearing 16 / 17 / 18 / 20 / 21 / 21; skin pleat 4 / 6 / 5 / 8 / 7 / 9 (S / HD-S / M / HD-M / L / HD)
 - **8 hip flexion 120:** relief resin -2 / -2 / -3 / -4 / -4 / -4; relocation cable 0 / 0 / 0 / 31 / 32 / 32; deck tray 0 / 8 / 0 / 0 / 0 / 0; skin pleat 6 / 10 / 10 / 17 / 16 / 22 (S / HD-S / M / HD-M / L / HD)
 - **9 head turn 80:** cable loop 2 / 2 / 2 / 2 / 2 / 2; skin slack 4 / 6 / 6 / 8 / 8 / 10 (S / HD-S / M / HD-M / L / HD)
@@ -65,22 +65,35 @@ Where each item's grams come from (g per robot; component names as in `bom/artic
 | Size | Chest volume | AK45-10 | Girdle (2 MX-64AT + 2 XM430) | 8 splay STS3032 | 2 STS3215 swaps | Today's 32 hand STS3032 | Servo bodies / chest |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | S | 772 | 95 | 292 | 64 | 62 | 256 | 100 % |
-| HD-S | 579 | 95 | 292 | 64 | 62 | 256 | 133 % |
+| HD-S | 669 | 95 | 292 | 64 | 62 | 256 | 115 % |
 | M | 707 | 95 | 292 | 64 | 62 | 256 | 109 % |
 | HD-M | 856 | 95 | 292 | 64 | 62 | 256 | 90 % |
 | L | 1024 | 95 | 292 | 64 | 62 | 256 | 75 % |
 | HD | 1024 | 95 | 292 | 64 | 62 | 256 | 75 % |
 
-**Chest pack with the hand baseline (Craig's hand picks, 2026-12-11 4:30 PM PT).** Pick 3a puts a power-flexor class (STS3215 class; the part is for the fabricator) on each long finger's MCP: 8 servos per robot, +280 g and +249 cm³ of servo body (+497 cm³ packed at the re-check's 2 × hand-servo factor). Fill below is the as-built chest of the table above plus that packed volume; the pick 1 build ranking is left as approved.
+**Chest pack with the hand baseline (Craig's hand picks, 2026-12-11 4:30 PM PT; packing picks 5:35 PM PT).** Pick 3a puts a power-flexor class (STS3215 class; the part is for the fabricator) on each long finger's MCP: 8 servos per robot, +280 g and +249 cm³ of servo body (+497 cm³ packed at the re-check's 2 × hand-servo factor). Fill below is the as-built chest of the table above plus that packed volume; the pick 1 build ranking is left as approved (it is run at the torso depth Craig approved before the HD-S pick 2 deepening).
 
-| Size | Space cm³ | Built fill before pick 3a | Built fill with pick 3a | Over the space, cm³ | New kg high (with picks 3a, 4a) | Margin to 40.82 kg | Chest volume budget |
+| Size | Space cm³ (HD-S at the pick 2 torso) | Built fill before pick 3a | Built fill with pick 3a (screen: hand servos 2.0 ×, structure 20 %) | Over the space, cm³ | New kg high (with picks 3a, 4a) | Margin to 40.82 kg | Chest volume budget, screen basis |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | S | 1286 | 85 % | 124 % | 310 | 16.59 | 24.23 | over 100 % |
-| HD-S | 966 | 89 % | 141 % | 395 | 17.01 | 23.81 | over 100 % |
+| HD-S | 1114 | 80 % | 125 % | 276 | 17.01 | 23.81 | over 100 % |
 | M | 1179 | 98 % | 140 % | 472 | 17.73 | 23.09 | over 100 % |
 | HD-M | 1427 | 94 % | 128 % | 406 | 19.43 | 21.39 | over 100 % |
 | L | 1707 | 89 % | 118 % | 305 | 19.40 | 21.42 | over 100 % |
 | HD | 1707 | 89 % | 118 % | 305 | 20.84 | 19.98 | over 100 % |
+
+**Packing levers and staggered layout (Craig 5:35 PM PT, picks 1 and 2; HN8 resolved pending merge).** Hand servos packed at 1.5 × (was 2.0) and structure and wiring 15 % of the space (was 20 %): **UNMEASURED ESTIMATES**, to be checked by a bench pack (B71) and a 3D layout (E72), for the fabricator. Layout by size: S levers only; HD-S levers and the +11.6 mm torso; M four power flexors in the pelvis bay; HD-M, L and HD two, three and two STS3032 per upper arm; no forearm slots. Arm compartments keep the screen's 2.0 ×; the forearm column is the three wrist and roll servos at 1.3 ×, unchanged.
+
+| Size | Chest space cm³ | Chest, screen 2.0 × | Chest, levers | Moved out of the chest | Chest, staggered | Pelvis bay | Upper arm | Forearm | Added per arm, shoulder inertia | CoM height change (ESTIMATE) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S | 1286 | 124.1 % | 99.5 % | 0 flexors / 0 per arm | 99.5 % | - | 76 % of 21.1 cm³ | 72 % of 43.5 cm³ | none | -0.00 mm |
+| HD-S | 1114 | 124.7 % | 100.0 % | 0 flexors / 0 per arm | 100.0 % | - | 66 % of 24.2 cm³ | 72 % of 43.2 cm³ | none | -0.00 mm |
+| M | 1179 | 140.0 % | 113.7 % | 4 flexors / 0 per arm | 93.8 % | 91 % of 258 cm³ | 42 % of 38.4 cm³ | 52 % of 60.3 cm³ | none | -1.17 mm, +6.2 g sheath |
+| HD-M | 1427 | 128.5 % | 101.4 % | 0 flexors / 2 per arm | 98.0 % | - | 75 % of 42.7 cm³ | 52 % of 60.0 cm³ | +44 g, +0.38e-3 kg·m² (+0.8 %) | -0.21 mm |
+| L | 1707 | 117.9 % | 94.4 % | 0 flexors / 3 per arm | 90.2 % | - | 76 % of 63.0 cm³ | 39 % of 79.9 cm³ | +67 g, +0.63e-3 kg·m² (+1.3 %) | -0.33 mm |
+| HD | 1707 | 117.9 % | 94.4 % | 0 flexors / 2 per arm | 91.6 % | - | 59 % of 54.7 cm³ | 45 % of 69.4 cm³ | +45 g, +0.42e-3 kg·m² (+0.7 %) | -0.20 mm |
+
+**HD-S torso (pick 2).** Depth 75.25 → 86.85 mm (+11.6); shell +17 g and skin +25 g = **+42 g** (±30 %, the S method of `bom/torso_shell.py`). The pod rule of `docs/mechanical/TORSO_SHELL.md` (torso depth ≥ pod depth) gives 87.5 mm, 0.65 mm deeper than the picked depth (flag HN9).
 
 <!-- articulation.py END ARTICULATION_OVERVIEW.md -->
 
