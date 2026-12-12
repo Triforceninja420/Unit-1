@@ -172,7 +172,7 @@ The pass-7 turn is n = 2 (90° on the first step), t_ss 0.282 s, t_ds 0.021 s. P
 
 ## 6. Normal-walk target change (flag E78)
 
-`sim/walk_speed_requirements.py` `targets()` now returns the normal-walk target **1.2–1.4 m/s at every size**. The E43 leg-length-scaled values stay as `normal_scaled_*` for the record. The pinned test checks 1.2–1.4 m/s, and the milestone-1 slow-walk bars (0.95 √(H/1740)) are unchanged (commit d323d2f). The paper actuator-sizing tables in the same study still size the "normal walk" gait by leg-length scaling; re-sizing them for a literal 1.4 m/s is open (B23). Against 1.2 m/s, the pass-8 A minimum speeds are 16 % (HD), 20 % (L), 21 % (HD-M), 34 % (S) and 29 % (M) (sim ESTIMATE).
+`sim/walk_speed_requirements.py` `targets()` now returns the normal-walk target **1.2–1.4 m/s at every size**. The E43 leg-length-scaled values stay as `normal_scaled_*` for the record. The pinned test checks 1.2–1.4 m/s, and the milestone-1 slow-walk bars (0.95 √(H/1740)) are unchanged (commit d323d2f). The paper actuator-sizing tables in the same study still size the "normal walk" gait by leg-length scaling (kept as the E43 history column); the re-run at a literal 1.2 and 1.4 m/s is `docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md` (2026-12-11 4:06 PM PT approval; gaps E86–E88, B23(g) closed). Against 1.2 m/s, the pass-8 A minimum speeds are 16 % (HD), 20 % (L), 21 % (HD-M), 34 % (S) and 29 % (M) (sim ESTIMATE).
 
 ## 7. Calls and open items
 
@@ -182,7 +182,7 @@ The pass-7 turn is n = 2 (90° on the first step), t_ss 0.282 s, t_ds 0.021 s. P
   - flat tuning (A) is kept over randomized-slope tuning (B).
 - **Needs Craig's OK (conservative option taken):**
   - the HD turn stays not passed (3/23), no turn of record is changed, and the pass-7 turn is recorded as failing at 3 s;
-  - the actuator-sizing study is not re-run at a literal 1.4 m/s.
+  - the actuator-sizing study is not re-run at a literal 1.4 m/s (done 2026-12-11, 4:06 PM PT approval: `docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md`).
 - **Open (OPEN_FLAGS B23):**
   - HD turn yaw;
   - uphill 1° at every size;
@@ -191,7 +191,7 @@ The pass-7 turn is n = 2 (90° on the first step), t_ss 0.282 s, t_ds 0.021 s. P
   - ±2° slopes;
   - tracking gap;
   - search scripts not in the repo;
-  - actuator sizing at 1.4 m/s.
+  - actuator sizing at 1.4 m/s (closed; the gaps are OPEN_FLAGS E86–E88).
 
 ## 8. Foundational fall-recovery / get-up skills (spec only, Craig 4:06 PM PT)
 

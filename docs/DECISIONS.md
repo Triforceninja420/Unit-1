@@ -2528,3 +2528,25 @@ No approved spec, servo, pick or joint stop changed with this entry.
 - **Follow-up, not done in this entry:** applying the 4 mm cranks and the S/HD-S status change in the generated data (`cad/rsu_shank_frame_data.scad`, `bom/rsu_shank_frame.py`, and the tables and flags that quote them). This entry only records the decisions: no geometry, CAD data or script changed.
 
 `docs/mechanical/PARALLEL_ANKLE_RSU.md` section 18 marks A, B and C resolved. No other approved spec changed with this entry.
+
+
+## 2026-12-11, 4:35 PM PT — Actuator sizing re-run at a literal 1.2 and 1.4 m/s; HD turn stays not passed (Craig's two approved picks; analysis by Jade)
+
+Craig approved two picks at 4:06 PM PT. Paper study only: every number is an ESTIMATE; no part, locked decision, controller or sim parameter changed, and the walking sim was not re-run. Report: `docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md`; script `sim/actuator_sizing_literal.py` (`--check` is pinned in `test/sim/test_walk_speed_requirements.py`).
+
+1. **Pick 1: re-run the actuator sizing at a literal 1.4 m/s (and 1.2 m/s).** The old tables sized the E43 speed (human 1.40 m/s scaled by the leg length, 0.71–0.81 m/s, Froude 0.22). The literal 1.4 m/s is Froude 0.65–0.84 and a human-equivalent 2.42–2.76 m/s, between the human fast walk and run; the gait is a linear bridge between those two entries (ESTIMATE; bracketed in report section 6b). Commits [a3bc9d0](https://github.com/Triforceninja420/Unit-1/commit/a3bc9d07a5114c50460d45ddba457bba824da317) (script, report, README rows) and [11cd3be](https://github.com/Triforceninja420/Unit-1/commit/11cd3be3418bb302d2c681e33053fb309e3a0e00) (sim README row, table 8, pinned tests); this entry, OPEN_FLAGS E86–E88 and the MASTER_SPEC and WALK_MODE_PASS8 notes are the third commit.
+   - **Required, 1.4 m/s over the old walk (all sizes):** peak torque x1.40–1.61 (hip pitch), x1.40–1.61 (hip roll), x2.15–2.75 (knee), x1.19–1.34 (ankle pitch); power x1.70–1.97, x1.84–2.30, x2.83–3.80, x2.66–3.51.
+   - **Shortfall at 1.4 m/s (the largest of peak-torque, speed and power factors):** AK45-10 knee x2.70 (S), 2.80, 2.78, 2.99, 2.87, 3.07 (HD); at 1.2 m/s x1.91–2.11. MX-64AT hip pitch x3.83–5.05; XM540-W270-T hip roll x1.09–1.28; the AK45-10 at the hip x1.36–1.95 (pitch) and x1.24–1.88 (roll). Serial STS3250 + 2.5:1 ankle pitch x12.5–14.4 (power), STS3250 roll x1.13–1.26 at HD-M, L and HD. Two-DM-J6248P RSU ankle pitch x0.99–1.00 (crank sized to the 1.4 m/s speed corner, no spare speed; x0.91–0.92 at 1.2 m/s), roll x0.10–0.14.
+   - **Mass budget:** closing the requirement with the actuator classes of record converges at 29.02 kg (S) to 37.14 kg (HD) against 17.88–23.79 kg today, under the 40.82 kg cap by 11.80 to 3.68 kg; HD is 0.40 kg over the 90 % sizing guide. Design-of-record masses and the BOM are unchanged.
+   - **Specs updated:** `docs/MASTER_SPEC.md` section 2 note, `docs/sim/WALK_MODE_PASS8.md` sections 6 and 7, OPEN_FLAGS B23(g) closed, new E86 (knee), E87 (hips), E88 (no human gait data between 1.75 and 3.50 m/s).
+2. **Companion pick: the HD turn stays recorded as not passed until a turn fix lands.** Already recorded in [ec78a4e](https://github.com/Triforceninja420/Unit-1/commit/ec78a4e) (3 of 23 runs pass the strict 3 s rule; OPEN_FLAGS B23(a)); nothing re-done here.
+3. **Picks for Craig from the report (conservative option taken for each, none applied):**
+   1. The AK45-10 knee misses the target at every size. (a) Keep it and the target; record the gap as the 2030 actuator requirement **[recommended]**; (b) lower the small-size target; (c) have the daily parts scan screen against the knee row.
+   2. The hips of record fall short. Move the hip class to the AK45-10 class in the spec, with the part pick for the fabricator? **[recommended: yes]**
+   3. Gait basis: use the linear bridge for sizing and the fast-walk-moment bound as the pass/fail floor for part screening **[recommended: yes]**.
+   4. HD mass 37.14 kg converged at 1.4 m/s: accept (under the cap by 3.68 kg) **[recommended]**, or hold HD to the 90 % guide.
+4. **Jade's calls for Craig's review:** RMS torque is estimated as peak x sqrt(stance duty / 2) (peak / sqrt(2) at the hip pitch) and is reported beside, not inside, the shortfall factor; the MX-64AT and XM540 continuous torque stays the repo's 20 %-of-stall ESTIMATE.
+
+For the fabricator: the per-joint required peak torque, no-load speed and power are report tables 2–4 and 8 (needed per-motor torque x speed for the ankle, 270–305 N·m·rad/s); no supplier, price or lead time is stated.
+
+Flags: OPEN_FLAGS E86, E87, E88; B23(g) closed. No approved spec changed with this entry.
