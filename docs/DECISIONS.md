@@ -2796,3 +2796,23 @@ Arm compartments keep the screen's 2.0 ×; the forearm is unchanged (3 wrist and
 - Chest fill, S / HD-S / M / HD-M / L / HD: 99.5 / **99.3** / 93.8 / 98.0 / 90.2 / 91.6 % (HD-S was 99.97 %). Pelvis bay (M) 91 %, upper arm 76 / 66 / 42 / 75 / 76 / 59 %, forearm 72 / 72 / 52 / 52 / 39 / 45 %, unchanged.
 - Pins: the walk-speed HD-S knee pin (2.81) and `sim/mujoco/walk_speed_2030.py` `REQ_1P4` HD-S did not move.
 - HN9 resolved. HN10 (unmeasured packing levers) stays open: the HD-S chest is still close to 100 %.
+## 2026-12-11, 5:45 PM PT — L standing: Craig's picks, trunk-lean fix approved, L re-tune on a branch (Craig's approved picks)
+
+**Craig, Dec 11, 2026, 5:44 PM PT,** on the picks in `docs/sim/L_STANDING_ANALYSIS.md`:
+
+1. **Approved:** run the full L re-tune pass, on branch `l-retune-2026-12-11` only. Nothing goes to main without Craig's go.
+2. **No ankle torque call now.** The parallel DAMIAO ankle stays the locked requirement.
+3. **Heel margin: fix it in control first.** The heel-length study runs in a separate job as the backup.
+
+**Craig approved 5:45 PM PT: trunk lean 2.9°/m/s as the L fix; full re-tune refines it.**
+- Setting of record on the branch: `sim/mujoco/results/l_retune_picks.json` (the pass-8 A pick with `lean_per_mps` 0 -> 2.9, nothing else changed).
+- Practice screen, N = 209: 91 -> 117. Flat 17/19 both; FLOOR_TUNE 25 -> 52 of 99.
+- The re-tune starts from this setting and may refine the lean within 1.5–4.5.
+- Sim ESTIMATES, practice conditions only.
+
+**Jade's call for Craig's review:**
+- L's one-shot check uses eval_sets9: FLOOR_EVAL9 plus STAND_EVAL9 (commit 9fa2ae9, frozen before any tuning).
+- FLOOR_EVAL10 is reserved for the general gait check.
+- No one-shot set, HOLD, FRESH or FLOOR_EVAL* run is made without Craig's say-so.
+
+No approved spec, servo, pick or joint stop changed with this entry.
