@@ -2701,3 +2701,12 @@ Brief (voice, 4:45 PM PT): widen the walk-pass-8 continuous stabilizer so it hol
 3. A practice sim study of a longer heel contact before any drawing change [recommended].
 
 No approved spec changed with this entry.
+
+## 2026-12-11, 5:28 PM PT — Parallel ankle tuning: Craig approved both picks (voice call)
+
+**Craig, Dec 11, 2026, 5:28 PM PT, voice call:** he approved both picks of the parallel-ankle sim entry (`docs/sim/PARALLEL_ANKLE_SIM.md`).
+
+1. **Approved: an RSU-specific tuning pass on practice sets only** (OPEN_FLAGS E89). The reason: with today's pass-8 settings no size can stand on the parallel DM-J6248P ankle (0 of 19 at every size), mainly because of the +1.5 kg on each shank, ahead of the toes. Selection and scoring use ROBUST + TUNE and FLOOR_TUNE only; HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9 and FLOOR_EVAL10 are not run.
+2. **Approved: keep the +-25 deg pitch stop and change the gait to stay inside it** (E90; step length, stance knee flexion, pelvis drop, trailing-heel and toe-off strategy). Rejected: extending the pitch stop past 25 deg.
+
+The work is on branch `rsu-ankle-tuning-2026-12-11`, off main at this entry. It is not merged to main without Craig's explicit go. No approved spec changed with this entry.
