@@ -2898,3 +2898,23 @@ No approved spec changed with this entry. E92 untouched.
 - Pre-existing at the other sizes, forearm overlap at the tube end: HD-S 6.46, M 5.71, HD-M 3.47, L 2.17, HD 1.98 mm.
 
 **Recorded as:** OPEN_FLAGS E111 (next free E-number: E107–E108 are used on rsu-ankle-tuning-2026-12-11 and E108–E110 on uphill-diagnosis-2026-12-11). **For the fabricator:** BENCH_PROCEDURES B47 (fit check of the hanging arm against the knee block at all six sizes on the built robot, plus the 4 mm crank plate and the longer S knee tube).
+## 2026-12-11, 5:45 PM PT — L standing: Craig's picks, trunk-lean fix approved, L re-tune on a branch (Craig's approved picks)
+
+**Craig, Dec 11, 2026, 5:44 PM PT,** on the picks in `docs/sim/L_STANDING_ANALYSIS.md`:
+
+1. **Approved:** run the full L re-tune pass, on branch `l-retune-2026-12-11` only. Nothing goes to main without Craig's go.
+2. **No ankle torque call now.** The parallel DAMIAO ankle stays the locked requirement.
+3. **Heel margin: fix it in control first.** The heel-length study runs in a separate job as the backup.
+
+**Craig approved 5:45 PM PT: trunk lean 2.9°/m/s as the L fix; full re-tune refines it.**
+- Setting of record on the branch: `sim/mujoco/results/l_retune_picks.json` (the pass-8 A pick with `lean_per_mps` 0 -> 2.9, nothing else changed).
+- Practice screen, N = 209: 91 -> 117. Flat 17/19 both; FLOOR_TUNE 25 -> 52 of 99.
+- The re-tune starts from this setting and may refine the lean within 1.5–4.5.
+- Sim ESTIMATES, practice conditions only.
+
+**Jade's call for Craig's review:**
+- L's one-shot check uses eval_sets9: FLOOR_EVAL9 plus STAND_EVAL9 (commit 9fa2ae9, frozen before any tuning).
+- FLOOR_EVAL10 is reserved for the general gait check.
+- No one-shot set, HOLD, FRESH or FLOOR_EVAL* run is made without Craig's say-so.
+
+No approved spec, servo, pick or joint stop changed with this entry.
