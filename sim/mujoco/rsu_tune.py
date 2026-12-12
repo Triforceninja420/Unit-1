@@ -57,6 +57,28 @@ def candidate(n, c):
         e["p"]["trunk_pitch"] = float(e["p"].get("trunk_pitch") or 0.0) + c["trunk"]
     if "stab_gait" in c:              # in-gait stabilizer gain (Craig 5:44 PM PT); the pass-8 picks run at 0
         e["p"]["stab_gait"] = c["stab_gait"]
+    # round 4 (Craig 6:30 PM PT, E107): torque layer, admittance and knee load, all multipliers on the size's pick
+    if any(k in c for k in ("tac_ef", "tac_kg", "knee_ef", "knee_vf")):
+        tac = dict(e["p"].get("tac") or {})
+        base = {k: tac.get(k, v) for k, v in (("vf", 0.8), ("ef", 1.5), ("vs", 0.8), ("kg", 4.0))}
+        tac["ef"] = base["ef"] * c.get("tac_ef", 1.0)
+        tac["kg"] = base["kg"] * c.get("tac_kg", 1.0)
+        tac["knee"] = dict(ef=tac["ef"] * c.get("knee_ef", 1.0), vf=base["vf"] * c.get("knee_vf", 1.0), vs=base["vs"], kg=tac["kg"])
+        e["p"]["tac"] = tac
+    if "adm_k" in c:
+        k_ = e["p"].get("k_adm") or 0.0
+        e["p"]["k_adm"] = [x * c["adm_k"] for x in k_] if isinstance(k_, (list, tuple)) else k_ * c["adm_k"]
+    if "adm_lim_s" in c:
+        e["p"]["adm_lim"] = e["p"]["adm_lim"] * c["adm_lim_s"]
+    if "adm_tau_s" in c:
+        e["p"]["adm_tau"] = e["p"]["adm_tau"] * c["adm_tau_s"]
+    if "knee_kp" in c:
+        e["p"]["kp_mult"] = dict(e["p"].get("kp_mult") or {}, knee=(e["p"].get("kp_mult") or {}).get("knee", 1.0) * c["knee_kp"])
+    if "knee_kv" in c:
+        kv = dict(e["p"].get("kv") or {})
+        if "knee" in kv:
+            kv["knee"] = kv["knee"] * c["knee_kv"]
+        e["p"]["kv"] = kv
     return e
 
 
@@ -99,6 +121,7 @@ def _job(a):
             for s in "LR":
                 q = float(self.d.qpos[self.qadr[self.idx[s + "_ankle_pitch"]]])
                 _PEAK["dorsi"] = min(_PEAK.get("dorsi", 0.0), q)
+                _PEAK["knee_sat"] = max(_PEAK.get("knee_sat", 0.0), float(self.sat_time[self.idx[s + "_knee"]]))
             return out
         harness.Robot.step = step
     w3.MODELS = os.path.join(RA.RSU_MODELS, "rsu")
@@ -111,12 +134,14 @@ def _job(a):
         RA.install(r)
     w3.install_servo = inst
     _PEAK["dorsi"] = 0.0
+    _PEAK["knee_sat"] = 0.0
     fn = lambda r, e: feas8.plan(float(r.com()[2]), w4.half_width(r), e["g"], w4.SCALE[n])
     hm = c.get("heel_mm", 0)
     pre = (lambda r, e: extend_heel(r, hm)) if hm else None
     res = walk8.safe(n, candidate(n, c), dict(pv), t_end=3.0, steps_fn=fn, pre=pre, floor=fl if isinstance(fl, list) else (tuple(fl) if fl else None))
     out = {k_: res.get(k_) for k_ in ("fell", "sp", "v_plan", "clear_mm", "end_tilt_deg", "err")}
     out["peak_dorsi_deg"] = round(-float(np.degrees(_PEAK["dorsi"])), 2)
+    out["knee_sat_s"] = round(_PEAK["knee_sat"], 4)   # longest continuous knee saturation (|tau| >= 0.99 stall), either knee
     rec = dict(size=n, cid=cid, cand=c, group=grp, run=name, **out)
     with open(LOG, "a") as f:
         f.write(json.dumps(rec) + "\n")
@@ -207,7 +232,7 @@ def posture(N=10):
             def sc(i):
                 Ri = [r for r in R if r["cid"] == 200 + i]
                 up = [r for r in Ri if not r["fell"]]
-                ok = all(r["peak_dorsi_deg"] <= DORSI_MAX for r in up) if up else True
+                ok = bool(up) and all(r["peak_dorsi_deg"] <= DORSI_MAX for r in up)   # fixed 6:30 PM PT: all-fall no longer passes
                 return (ok,) + score(Ri)
             ranked = sorted(range(len(cands)), key=sc, reverse=True)
             b = ranked[0]
@@ -324,8 +349,98 @@ def heel():
             print(n, "cur", s["heel17"]["current_heel"], "| +17", [(r["floor_strict"], r["floor_upright"], r["peak_dorsi_deg"]) for r in res], "best", best, flush=True)
 
 
+R4 = dict(tac_ef=(0.6, 1.0, 1.5), tac_kg=(0.5, 1.0, 2.0), knee_ef=(0.5, 0.75, 1.0), knee_vf=(0.2, 0.5, 1.0),
+          adm_k=(0.5, 1.0, 1.5), adm_lim_s=(0.5, 1.0, 2.0), adm_tau_s=(0.5, 1.0, 2.0),
+          knee_kp=(0.7, 1.0, 1.3), knee_kv=(0.5, 1.0, 2.0), knee_nom=(0.5, 0.7, 1.0))
+
+
+def score4(R):
+    """Round-4 key: strict passes, upright runs, upright runs with peak dorsiflexion <= DORSI_MAX (a run that fell never
+    counts here), then shorter knee saturation, then lower end tilt."""
+    up = [r for r in R if not r["fell"]]
+    return (sum(map(RA.strict, R)), len(up), sum(r["peak_dorsi_deg"] <= DORSI_MAX for r in up),
+            -round(sum(r.get("knee_sat_s") or 0.0 for r in R) / max(len(R), 1), 4),
+            -sum(min(r["end_tilt_deg"] or 99, 99) for r in R))
+
+
+def retune(N=16):
+    """Round 4 (Craig 6:30 PM PT, E107): torque layer (tac ef, kg; knee ef and rate limit), admittance (k_adm, adm_lim,
+    adm_tau) and knee load (stance knee, knee kp and kv) around each size's pick of record. Practice sets only. Selection
+    on SEL[:4] stand + FLOOR_TUNE[0] + PRACTICE_UP1[0] with score4; the pick is scored on ROBUST + TUNE (19), FLOOR_TUNE x
+    seed 0 (11) and PRACTICE_UP1 (12). The pick of record is also rerun on the 19 stand runs for its knee saturation."""
+    import eval_sets8 as E
+    from multiprocessing import Pool
+    out = json.load(open(OUT))
+    UP, udig = _uphill()
+    procs = int(sys.argv[sys.argv.index("--procs") + 1]) if "--procs" in sys.argv else 2
+    allsets = dict(E.ROBUST + E.TUNE)
+    f0n, f0 = E.FLOOR_TUNE[0]
+    with Pool(procs) as pool:
+        for n in ["HD-M", "HD", "S", "L", "M", "HD-S"]:
+            s = out["sizes"][n]
+            if "retune" in s:
+                continue
+            t0 = time.time()
+            rng = random.Random(20261800 + RA.SIZES.index(n))
+            b = dict(s["record"]["pick"])
+            cands = [dict(b)]
+            while len(cands) < N:
+                c = dict(b, **{k: rng.choice(v) for k, v in R4.items()})
+                if c not in cands:
+                    cands.append(c)
+            jobs = [(n, 700 + i, c, "sel", nm, allsets[nm], None) for i, c in enumerate(cands) for nm in SEL[:4]]
+            jobs += [(n, 700 + i, c, "sel_floor", "seed0", dict(seed=0), f0) for i, c in enumerate(cands)]
+            jobs += [(n, 700 + i, c, "sel_up", UP[0][0], UP[0][1], UP[0][2]) for i, c in enumerate(cands)]
+            R = list(pool.imap_unordered(_job, jobs))
+            keys = {i: score4([r for r in R if r["cid"] == 700 + i]) for i in range(len(cands))}
+            ranked = sorted(keys, key=lambda i: keys[i], reverse=True)
+            bi = ranked[0]
+            fj = [(n, 800, cands[bi], g, nm, pv, None) for g, S_ in (("robust", E.ROBUST), ("tune", E.TUNE)) for nm, pv in S_]
+            fj += [(n, 800, cands[bi], "floor:" + f_, "seed0", dict(seed=0), fl) for f_, fl in E.FLOOR_TUNE]
+            fj += [(n, 800, cands[bi], "up1:" + nm, nm, pv, fl) for nm, pv, fl in UP]
+            fj += [(n, 801, b, g + "_before", nm, pv, None) for g, S_ in (("robust", E.ROBUST), ("tune", E.TUNE)) for nm, pv in S_]
+            F = list(pool.imap_unordered(_job, fj))
+            def summ(rs):
+                up = [r for r in rs if not r["fell"]]
+                ks = [r.get("knee_sat_s") or 0.0 for r in rs]
+                return dict(strict=sum(map(RA.strict, rs)), upright=len(up), n=len(rs),
+                            upright_dorsi_ok=sum(r["peak_dorsi_deg"] <= DORSI_MAX for r in up),
+                            peak_dorsi_upright_deg=max([r["peak_dorsi_deg"] for r in up] or [None]),
+                            knee_sat_max_s=round(max(ks), 4) if ks else None, knee_sat_mean_s=round(sum(ks) / len(ks), 4) if ks else None,
+                            seed0_speed_m_s=next((r["sp"] for r in rs if r["run"] == "seed0" and r["group"] in ("robust", "tune")), None))
+            st = [r for r in F if r["cid"] == 800 and r["group"] in ("robust", "tune")]
+            s["retune"] = dict(selection=[dict(cand=cands[i], key=list(keys[i])) for i in ranked], pick=cands[bi],
+                               before_stand=summ([r for r in F if r["cid"] == 801]),
+                               stand=summ(st), floors=summ([r for r in F if r["group"].startswith("floor:")]),
+                               uphill=summ([r for r in F if r["group"].startswith("up1:")]),
+                               wall_s=round(time.time() - t0, 1), runs=F, sel_runs=R)
+            json.dump(out, open(OUT, "w"), indent=1, sort_keys=True, default=float)
+            print(n, "pick", bi, {k: s["retune"][k] for k in ("before_stand", "stand", "floors", "uphill", "wall_s")}, flush=True)
+
+
+def record4():
+    """Round-4 pick of record (Jade's call, 6:55 PM PT): the round-4 pick replaces the earlier pick unless the total of
+    upright runs over stand (19), floors (11) and uphill (12) goes down. No simulation."""
+    out = json.load(open(OUT))
+    for n, s in out["sizes"].items():
+        R = s["retune"]
+        b_st = [r for r in s["runs"] if r["group"] in ("robust", "tune")]
+        b_fl = [r for r in s["runs"] if r["group"].startswith("floor")]
+        before = sum(not r["fell"] for r in b_st + b_fl + s["record"]["up1_runs"])
+        after = R["stand"]["upright"] + R["floors"]["upright"] + R["uphill"]["upright"]
+        keep_new = after >= before
+        s["record4"] = dict(source="round4" if keep_new else s["record"]["source"], pick=R["pick"] if keep_new else s["record"]["pick"],
+                            upright_total_before=before, upright_total_after=after)
+        print(n, s["record4"]["source"], before, after)
+    json.dump(out, open(OUT, "w"), indent=1, sort_keys=True, default=float)
+
+
 if __name__ == "__main__":
-    if "--heel" in sys.argv:
+    if "--record4" in sys.argv:
+        record4()
+    elif "--retune" in sys.argv:
+        retune()
+    elif "--heel" in sys.argv:
         heel()
     elif "--finalize" in sys.argv:
         finalize()

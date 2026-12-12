@@ -1,11 +1,12 @@
 # RSU_ANKLE_TUNING.md — RSU ankle tuning pass on practice sets (branch only)
 
-Written 2026-12-11 (PT) by Jade. Craig approved the pass at 5:28 PM PT (OPEN_FLAGS E89, E90), the stab_gait grid at 5:44 PM PT and the uphill and posture picks at 5:50 PM PT, and the +17 mm heel variant at 6:13 PM PT. This work is on branch `rsu-ankle-tuning-2026-12-11` only. It is not merged to main without Craig's explicit go. All numbers are MuJoCo sim ESTIMATES on the full RSU model (stops, coupled limits, armature and motor mass), from `sim/mujoco/rsu_tune.py`, written to `sim/mujoco/results/rsu_ankle_tuning.json`.
+Written 2026-12-11 (PT) by Jade. Craig approved the pass at 5:28 PM PT (OPEN_FLAGS E89, E90), the stab_gait grid at 5:44 PM PT and the uphill and posture picks at 5:50 PM PT, and the +17 mm heel variant at 6:13 PM PT. At 6:30 PM PT Craig approved a deeper controller re-tune (round 4, section 11) and kept the serial ankle as the sim of record until the RSU robot walks. This work is on branch `rsu-ankle-tuning-2026-12-11` only. It is not merged to main without Craig's explicit go. All numbers are MuJoCo sim ESTIMATES on the full RSU model (stops, coupled limits, armature and motor mass), from `sim/mujoco/rsu_tune.py`, written to `sim/mujoco/results/rsu_ankle_tuning.json`.
 
 ## 1. Verdict
 
 - **The tuning pass did not make the RSU robot pass at any size.** After three rounds of gait search, strict stand is 0 of 19, practice floors 0 of 11 and 1 deg uphill 0 of 12 at every size. The strict rule is no fall, end tilt 10 deg or less, and clearance 20 mm or more.
 - **There is partial progress.** The robot stays upright (does not fall) in 11 of 19 stand runs at HD-M and 7 of 19 at HD, up from 0 of 19 before. HD-M also stays upright in all 12 uphill runs. But the upright runs barely step (seed 0 speed 0.077 m/s at HD-M, 0 at the other sizes), so they fail on clearance.
+- **Correction (6:55 PM PT, round 4):** the upright runs do not fail on measured clearance. The clearance probe measures the serial ankle's stage geoms against the other leg, and the RSU model has no stage geoms, so clearance is never measured on the RSU model (None in every run) and the strict rule cannot pass there. See section 11 and OPEN_FLAGS E108. The upright runs also move far slower than planned (0.00-0.09 m/s against 0.18-0.38 m/s planned), so they are not walking.
 - **The driver is still the AK45-10 knee under the RSU shank mass.** At L the knee is saturated for 0.134 s at a time on the RSU model, against 0.006 s serial. Step length, timing, lift, knee flexion, heel strategy, ankle gain, CoM offset and trunk lean (the gait levers) do not fix this (new flag E107).
 - **The in-gait stabilizer does not help.** stab_gait 0.03 and 0.075 give fewer upright runs than 0 at every size that has any. Serial picks stay at stab_gait 0.
 - **The +17 mm longer heel does not change the result.** Practice floors stay strict 0 of 11 at every size with either heel. With the CoM 5 mm back, it adds 1 upright floor at HD and HD-M (6 -> 7 of 11) over the current heel (section 5).
@@ -83,8 +84,10 @@ Only ROBUST + TUNE, FLOOR_TUNE and PRACTICE_UP1 were run. HOLD, FRESH, FLOOR_EVA
 
 ## 8. Picks for Craig
 
-- [ ] **A deeper RSU controller re-tune that includes the torque layer, admittance and knee load, on practice sets.** Jade's pick: [yes]. The gait levers alone did not get any size to pass.
-- [ ] **Keep the serial STS3250 ankle as the sim of record until the RSU robot walks.** Jade's pick: [yes].
+Both answered by Craig at 6:30 PM PT as recommended (yes, yes).
+
+- [x] **A deeper RSU controller re-tune that includes the torque layer, admittance and knee load, on practice sets.** Jade's pick: [yes]. The gait levers alone did not get any size to pass.
+- [x] **Keep the serial STS3250 ankle as the sim of record until the RSU robot walks.** Jade's pick: [yes].
 
 ## 9. For the fabricator
 
@@ -94,3 +97,44 @@ Only ROBUST + TUNE, FLOOR_TUNE and PRACTICE_UP1 were run. HOLD, FRESH, FLOOR_EVA
 
 - E107 (new): the AK45-10 knee saturates under the RSU shank mass, and gait-only levers do not fix it.
 - E89 and E90: updated with these results. E95 (heel length): RSU +17 mm result added.
+
+## 11. Round 4: controller re-tune (Craig, 6:30 PM PT)
+
+Craig approved a deeper re-tune that includes the torque layer, admittance and knee load (E107). The serial STS3250 ankle stays the sim of record until the RSU robot walks. Practice and tuning sets only. All numbers are MuJoCo sim ESTIMATES.
+
+**Search** (`rsu_tune.py --retune`): 16 candidates per size around the pick of record (candidate 0 is the pick itself). Every knob is a multiplier on the pick's value:
+- torque layer: error clamp ef 0.6 / 1 / 1.5, speed governor kg 0.5 / 1 / 2, knee-only ef 0.5 / 0.75 / 1 and knee rate limit vf 0.2 / 0.5 / 1;
+- admittance: k_adm 0.5 / 1 / 1.5, adm_lim 0.5 / 1 / 2, adm_tau 0.5 / 1 / 2;
+- knee load: stance knee 0.5 / 0.7 / 1, knee kp 0.7 / 1 / 1.3, knee kv 0.5 / 1 / 2.
+
+Selection used 6 runs per candidate (4 stand, 1 floor, 1 uphill). The key is: strict, then upright, then upright runs at 22 deg dorsiflexion or less, then shorter knee saturation. A run that fell never counts in the dorsiflexion term. The posture-round bug is fixed the same way: a candidate with no upright runs no longer passes the 22 deg check. The pick was then run on all 19 stand runs, 11 floors and 12 uphill runs, and the old pick was rerun on the 19 stand runs to measure its knee saturation. Wall time was 13.6 min at 2 worker processes, on a box with load about 8-12 on 8 cores.
+
+**Results, strict / upright, before (pick of record) -> after (round-4 pick):**
+
+| Size | Stand /19 | Floors /11 | Uphill /12 | Knee saturation on stand, longest / mean (s) | Speed of upright runs (m/s) / planned |
+|---|---|---|---|---|---|
+| S | 0/1 -> 0/0 | 0/0 -> 0/2 | 0/0 -> 0/12 | 0.093 / 0.009 -> 0.045 / 0.007 | 0.01-0.06 / 0.23 |
+| HD-S | 0/0 -> 0/0 | 0/0 -> 0/0 | 0/0 -> 0/0 | 0.032 / 0.016 -> 0.015 / 0.007 | none upright / 0.38 |
+| M | 0/0 -> 0/0 | 0/0 -> 0/1 | 0/0 -> 0/7 | 0.024 / 0.013 -> 0.017 / 0.013 | 0.03-0.04 / 0.36 |
+| HD-M | 0/11 -> 0/15 | 0/4 -> 0/6 | 0/12 -> 0/0 | 0.063 / 0.031 -> 0.053 / 0.012 | 0.04-0.08 / 0.22 |
+| L | 0/0 -> 0/3 | 0/0 -> 0/2 | 0/0 -> 0/0 | 0.231 / 0.169 -> 0.298 / 0.168 | 0.00-0.03 / 0.30 |
+| HD | 0/7 -> 0/19 | 0/3 -> 0/7 | 0/4 -> 0/7 | 0.102 / 0.053 -> 0.074 / 0.070 | 0.02-0.05 / 0.18 |
+
+"Knee saturation" is the longest continuous time either knee spends at 99 % of stall or more, taken from the harness. The 0.134 s figure in E107 came from an earlier single-run diagnosis. This instrument reads 0.231 s at L on the old pick.
+
+**What it means:**
+- **Upright counts rose at five sizes.** HD now stays upright in all 19 stand runs (from 7). S and M stay upright uphill (12 and 7 of 12). HD-M trades its 12 uphill for 15 stand.
+- **Nothing passes strict, and that part is a measurement gap** (E108): the clearance probe has no geometry to measure on the RSU model. Every upright run has end tilt of 10 deg or less.
+- **The robot is not walking.** Upright runs move at 0.00-0.09 m/s against 0.18-0.38 m/s planned. A strict pass from a fixed clearance probe would not show the RSU robot walks.
+- **The knee is still the limit at L.** Knee saturation fell at S, HD-S, HD-M and HD. At L it got worse: longest 0.231 -> 0.298 s, mean unchanged. Controller knobs do not fix the L knee (E107).
+- Upright stance still sits at the 25 deg stop (25.1-25.8 deg). No size reached the 22 deg target.
+
+**Jade's calls for Craig's review:**
+- The round-4 pick becomes the RSU pick of record at S, HD-S, M, L and HD. HD-M keeps its round-2 pick, because the round-4 pick loses all 12 uphill runs (27 upright runs in total before, 21 after).
+- No new clearance geometry was invented for the RSU model. Strict counts on the RSU model stay "not measurable" until E108 is decided.
+
+**Picks for Craig:**
+- [ ] **How to check leg clearance on the RSU ankle** (E108): the distance from the front-stacked motor bays, cranks and rods to the other leg, with the same 20 mm margin as the serial stage. Jade's pick: [yes, bay envelope vs the other leg, 20 mm].
+- [ ] **Add a walking-speed floor to the RSU pass rule** (for example at least 50 % of the planned speed), so standing still does not count as a walk. Jade's pick: [yes, 50 %].
+
+**For the fabricator:** the L-size knee saturates with any controller setting tried. Whether L can use a higher-torque knee option or carry less shank mass is a fabricator question, not one for Craig.
