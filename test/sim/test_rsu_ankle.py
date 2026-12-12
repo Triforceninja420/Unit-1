@@ -14,6 +14,15 @@ DOC = {"S": (40.7, 27.0), "HD-S": (44.7, 28.9), "M": (51.2, 29.3), "HD-M": (56.7
 DOC_SPEED = {"S": 16.0, "HD-S": 14.9, "M": 14.2, "HD-M": 13.4, "L": 12.9, "HD": 12.9}
 
 
+def _real_mujoco():
+    """Skip unless the real MuJoCo package is installed (same guard as test_walk8_runner.py, #12). CI installs only
+    pytest and numpy, and once sim/mujoco is on sys.path, `import mujoco` finds the sim/mujoco folder, not the package."""
+    mj = pytest.importorskip("mujoco")
+    if not hasattr(mj, "mj_rne") or not hasattr(mj, "MjModel"):
+        pytest.skip("real MuJoCo not installed (sim/mujoco folder shadowing the package)")
+    return mj
+
+
 @pytest.mark.parametrize("n", RA.SIZES)
 def test_worst_pose_limits_match_the_doc(n):
     w6 = RA.grid_worst(n, crank_t=6.0)
@@ -57,6 +66,7 @@ def test_armature_and_mass():
 
 
 def test_built_model_has_the_rsu_ankle():
+    _real_mujoco()
     with tempfile.TemporaryDirectory() as d:
         subprocess.run([sys.executable, os.path.join(ROOT, "sim", "mujoco", "build_model.py"), "--size", "S", "--ankle", "serial_sts3250", "--out", d],
                        check=True, capture_output=True)
@@ -117,6 +127,7 @@ def test_clearance_envelope_geometry(n):
 
 
 def test_converted_model_has_the_clearance_envelope():
+    _real_mujoco()
     import mujoco
     with tempfile.TemporaryDirectory() as d:
         subprocess.run([sys.executable, os.path.join(ROOT, "sim", "mujoco", "build_model.py"), "--size", "S", "--ankle", "serial_sts3250", "--out", d],
