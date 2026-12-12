@@ -2781,3 +2781,18 @@ Arm compartments keep the screen's 2.0 ×; the forearm is unchanged (3 wrist and
 **Flags:** HN8 resolved pending merge. **HN9** HD-S fills to 99.97 % with no margin and the pod stands 0.61 mm proud of the picked torso; 87.5 mm (+0.65 mm, +2.3 g) gives 99.3 % and a flush pod [recommended; Craig's number]. **HN10** the levers are unmeasured; +0.1 × on the hand packing adds 2.9-4.2 points (1.6 × puts S, HD-S and HD-M over 100 %); structure at 20 % adds 5 points; and re-running the build ranking at the levers would build spine bending at HD-S and HD-M and the key-pinch swaps at HD-S, which the chest cannot hold with the flexors. **HN11** M pelvis-bay layout and sheath path, upper-arm layout (L has 1.4 mm to spare; the elbow servo pocket is not subtracted from the upper-arm free length). Stale elsewhere (not edited): `bom/build_bom.py` `FRX_TORSO` and the skin kit for the HD-S torso (+42 g); the TORSO_SHELL HD-S 87.5 mm rule text.
 
 **For the fabricator (never Craig):** the exact power-flexor part; the M pelvis-bay layout; the bench pack that checks the 1.5 × and 15 % levers (B71, E72); line bend ratio and fatigue (0.80 mm line on the 3 mm radius spool, 7.5 × its diameter); sheath friction per path.
+
+## 2026-12-11, 6:08 PM PT — Craig approved 6:08 PM PT: HD-S torso 87.5 mm (pod flush) (HN9; applied by Jade on branch `hand-packing-2026-12-11`, not merged)
+
+**Craig approved 6:08 PM PT: HD-S torso 87.5 mm (pod flush).** This replaces the +11.6 mm (86.85 mm) of the 5:35 PM PT pick 2. The pod rule of `docs/mechanical/TORSO_SHELL.md` (torso depth at least the pod depth) gives 87.5 mm, and the pod with the second series contactor is 87.46 mm deep, so the torso is 0.04 mm deeper than the pod: flush.
+
+**Applied (branch only; main untouched until Craig says go):** `bom/articulation.py` (HD-S `TORSO_D_OVERRIDE` 87.5, `HDS_TORSO_EXTRA_MM` 12.25, the generated HD-S torso note), `bom/mass_gaps.py` (HD-S torso depth 87.5 and the HD-S gap line), `bom/build_bom.py` (HD-S shell +17.8 g in `FRX_TORSO`, HD-S skin 752 -> 778 g in `SK`; HD-S pro-rata total $10,738.19 -> $10,742.34), `docs/mechanical/TORSO_SHELL.md` (the mass-delta note now names the HD-S line), HAND_DESIGN section 11, OPEN_FLAGS HN9 resolved, tests, and the generated docs and JSON downstream of the HD-S mass. The approved hand picks are unchanged. No part, price or approved servo changed.
+
+**Result (ESTIMATES):**
+- HD-S torso depth 86.85 -> **87.5 mm** (+0.65 mm; +12.25 mm over 75.25 mm).
+- Shell +17.8 g and skin +26.4 g = **+44.2 g** (30.9-57.5 g at ±30 %), against +41.9 g at 86.85 mm (+2.3 g).
+- Complete high mass 16.661 -> **16.665 kg** (+0.003 kg; 16.607 kg before any deepening).
+- CoM from the ankle (high mass): x 4.105 -> **4.061 mm** in the torso job's symmetric-growth convention (0.04 mm further aft) or 4.934 -> 4.936 mm with the pod fixed at the bay back wall; z 232.416 -> 232.429 mm (+0.01 mm).
+- Chest fill, S / HD-S / M / HD-M / L / HD: 99.5 / **99.3** / 93.8 / 98.0 / 90.2 / 91.6 % (HD-S was 99.97 %). Pelvis bay (M) 91 %, upper arm 76 / 66 / 42 / 75 / 76 / 59 %, forearm 72 / 72 / 52 / 52 / 39 / 45 %, unchanged.
+- Pins: the walk-speed HD-S knee pin (2.81) and `sim/mujoco/walk_speed_2030.py` `REQ_1P4` HD-S did not move.
+- HN9 resolved. HN10 (unmeasured packing levers) stays open: the HD-S chest is still close to 100 %.
