@@ -24,7 +24,9 @@ def test_final_is_unchanged_and_gaps_are_additive():
     # sim/sim_mass.py d9_net_g; Craig 7:53 AM PT 2026-12-10, D9); before it: S 12.18-14.17, HD-S 13.60-15.76, M 13.24-15.41, HD-M 15.24-17.62,
     # L 14.69-17.06, HD 15.90-18.39.
     # S 12.23-14.23 before the S knee block was widened 73.20 -> 78.50 mm (+6.7 g per robot, Craig 2026-12-11 5:42 PM PT)
-    want = {"S": (12.24, 14.24), "HD-S": (13.68, 15.83), "M": (13.30, 15.47), "HD-M": (15.32, 17.70), "L": (14.75, 17.12), "HD": (15.98, 18.47)}
+    # Now also includes the AK45-10 hip pitch over the MX-64AT (+254 g per robot, sim/sim_mass.py hip_pitch_net_g; OPEN_FLAGS E114, ESTIMATE);
+    # before it: S 12.24-14.24, HD-S 13.68-15.83, M 13.30-15.47, HD-M 15.32-17.70, L 14.75-17.12, HD 15.98-18.47.
+    want = {"S": (12.50, 14.49), "HD-S": (13.94, 16.09), "M": (13.56, 15.72), "HD-M": (15.58, 17.96), "L": (15.01, 17.37), "HD": (16.23, 18.73)}
     for n, w in want.items():
         lo, hi = M.final(n)
         assert abs(lo - w[0]) < 0.006 and abs(hi - w[1]) < 0.006, n               # final() is not touched by this layer
@@ -69,7 +71,8 @@ def test_com_moves_aft_and_s_goes_behind_the_ankle():
     # The symmetric-growth convention com(S, True) is -4.0 mm, behind the ankle.
     # With the 2.5:1 ankle pitch stage (Craig 6:31 AM PT 2026-12-10, A1) the dock-convention case is +0.48 mm (was +0.13 mm), still about 0 over the axis.
     # With the stage drawn beside the ankle (Craig 7:53 AM PT, D9) it is +0.61 mm.
-    assert G.com("S")["complete"][0] < 0.0 and abs(G.com("S", False)["complete"][0]) < 0.8
+    # With the AK45-10 hip pitch over the MX-64AT (+254 g per robot, OPEN_FLAGS E114, ESTIMATE) it is +0.92 mm.
+    assert G.com("S")["complete"][0] < 0.0 and abs(G.com("S", False)["complete"][0]) < 1.2
 
 
 def test_s_torso_deepening_is_in_the_gaps():

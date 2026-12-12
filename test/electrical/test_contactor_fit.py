@@ -61,13 +61,14 @@ def test_s_com_cases():
     # +34 g of torso shell and skin against the 100.1 mm torso; fix0 -1.05 and torso_d +2.26 stay inside their bounds
     # sym -5.2 -> -4.7: the 2.5:1 ankle pitch stage (Craig 6:31 AM PT 2026-12-10, A1; +187 g per ankle at the pitch axis, sim/sim_mass.py)
     # adds mass low and near the ankle axis, which moves the S CoM about 0.4-0.5 mm toward it (fix0 -1.05 -> -0.67; torso_d 2.26 -> 2.55, bound 2.5 -> 3.0)
-    assert -5.0 < c["sym"] < -4.4 and -1.0 < c["fix0"] < -0.4 and 1.5 < c["torso_d"] < 3.0      # the earlier cases, before the layout move
+    # sym -4.7 -> -4.2, fix0 -0.67 -> -0.20, need 2.93 -> 1.35, fix +0.61 -> +0.92 mm: the AK45-10 hip pitch over the MX-64AT (+254 g per robot, OPEN_FLAGS E114, ESTIMATE) sits at the hip, ahead of the S ankle axis
+    assert -4.6 < c["sym"] < -3.8 and -0.6 < c["fix0"] < 0.0 and 1.5 < c["torso_d"] < 3.2      # the earlier cases, before the layout move
     # need 4.37 -> 3.47 mm, fix +0.48 -> +0.61 mm: the stage drawn beside the ankle (Craig 7:53 AM PT, D9) puts the cradle-side stage parts 17 mm ahead
     # of the pitch axis and adds +59.5 g at S (sim/sim_mass.py d9_net_g)
     # 3.47 -> 2.93 mm: the S knee block widened 73.20 -> 78.50 mm (Craig 2026-12-11 5:42 PM PT, +6.7 g per robot at the knees) moves the S CoM slightly forward
-    assert 2.8 < c["need"] < 5.0       # 6.0-9.0 before the ankle pitch stage (A1, +374 g low in the legs): the pod move needed to reach CoM 0 is 3.47 mm; lower bound 3.0 -> 2.8 after the S knee widening
+    assert 1.0 < c["need"] < 5.0       # 6.0-9.0 before the ankle pitch stage (A1, +374 g low in the legs): the pod move needed to reach CoM 0 is 3.47 mm; lower bound 3.0 -> 2.8 after the S knee widening
     # abs(fix) < 0.2 -> < 0.6 with the ankle pitch stage (A1; +0.48 mm, still about 0 over the axis); abs(fix) < 0.1 -> < 0.2 earlier: with the accepted 116.0 mm S torso inputs (+97 g shell and skin against the 70 mm torso) fix is +0.13 mm (it was +0.08 mm at 100.1 mm)
-    assert c["fwd"] == 7.5 and abs(c["fix"]) < 0.8                                                  # Craig 3:27 AM PT: S CoM at about 0 over the ankle axis with the 7.5 mm layout shift
+    assert c["fwd"] == 7.5 and abs(c["fix"]) < 1.2                                                  # Craig 3:27 AM PT: S CoM at about 0 over the ankle axis with the 7.5 mm layout shift
 
 
 def test_dock_pod_x_is_one_source_of_truth():
