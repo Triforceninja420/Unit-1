@@ -106,7 +106,7 @@ All values are C. The rotor term uses the AK45-10's reflected 0.0157 kg·m² (D 
 
 | Joint / actuator | S | HD-S | M | HD-M | L | HD |
 |---|---|---|---|---|---|---|
-| Hip pitch: MX-64AT (drawn) | 3.83 -> 5.77 | 4.16 -> >9.99 (over) | 4.24 -> >9.99 (over) | 4.76 -> >9.99 (over) | 4.71 -> >9.99 (over) | 5.05 -> >9.99 (over) |
+| Hip pitch: MX-64AT (drawn) | 3.83 -> 5.77 | 4.17 -> >9.99 (over) | 4.24 -> >9.99 (over) | 4.76 -> >9.99 (over) | 4.71 -> >9.99 (over) | 5.05 -> >9.99 (over) |
 | Hip pitch: AK45-10 (screening minimum) | 1.36 -> 1.35 | 1.48 -> 1.52 | 1.53 -> 1.59 | 1.78 -> 1.83 | 1.81 -> 1.87 | 1.95 -> 2.00 |
 | Hip roll: XM540-W270-T (drawn) | 1.22 -> 1.54 | 1.14 -> 1.49 | 1.09 -> 1.43 | 1.20 -> 1.50 | 1.20 -> 1.53 | 1.28 -> 1.63 |
 | Hip roll: AK45-10 (screening minimum) | 1.24 -> 1.26 | 1.40 -> 1.42 | 1.48 -> 1.50 | 1.71 -> 1.73 | 1.76 -> 1.77 | 1.88 -> 1.89 |
@@ -123,7 +123,7 @@ All values are C. The rotor term uses the AK45-10's reflected 0.0157 kg·m² (D 
 | S | Knee | AK45-10 | 11.8 + 0.9 = 12.7 | 7.0 | 23.2 / 14.5 | 69 / 33 | x2.33 (speed under load) | **FAIL** | x2.70 | unchanged (fail) |
 | S | Ankle pitch | 2 x J6248P RSU | 13.1 + 21.0 = 34.1 | 36.3 | 15.7 / 15.8 | 115 / 185 | x1.37 (speed under load) | **FAIL** | x0.99 | **FLAG: pass -> fail** |
 | S | Ankle roll | 2 x J6248P RSU | 3.5 + 0.0 = 3.5 | 31.5 | - | - | x0.11 (peak torque) | PASS | x0.10 | unchanged (pass) |
-| HD-S | Hip pitch | MX-64AT (drawn) | 10.2 + 1.2 = 11.3 | 2.7 | 14.8 / 6.6 | 38 / 7 | x>9.99 (over) (speed under load) | **FAIL** | x4.16 | unchanged (fail) |
+| HD-S | Hip pitch | MX-64AT (drawn) | 10.2 + 1.2 = 11.3 | 2.7 | 14.8 / 6.6 | 38 / 7 | x>9.99 (over) (speed under load) | **FAIL** | x4.17 | unchanged (fail) |
 | HD-S | Hip roll | XM540-W270-T (drawn) | 9.8 + 0.6 = 10.4 | 8.3 | 3.5 / 3.0 | 8 / 8 | x1.49 (speed under load) | **FAIL** | x1.14 | unchanged (fail) |
 | HD-S | Knee | AK45-10 | 13.0 + 0.8 = 13.8 | 7.0 | 22.0 / 14.5 | 71 / 33 | x2.34 (speed under load) | **FAIL** | x2.81 | unchanged (fail) |
 | HD-S | Ankle pitch | 2 x J6248P RSU | 14.8 + 21.4 = 36.2 | 40.0 | 14.8 / 14.9 | 120 / 192 | x1.35 (speed under load) | **FAIL** | x0.99 | **FLAG: pass -> fail** |

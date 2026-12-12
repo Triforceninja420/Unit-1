@@ -52,26 +52,26 @@
   },
   "HD-S": {
    "added_g": {
-    "1 spine rotation": 434.5,
+    "1 spine rotation": 437.3,
     "2 hands and wrists": 300.0,
     "3 subtalar ankle": 69.7,
     "4 neck side bend": 41.8,
     "5 shoulder girdle": 675.3,
-    "6 spine bending": 460.3,
+    "6 spine bending": 461.7,
     "7 knee twist": 38.8,
     "8 hip flexion 120": 15.7,
     "9 head turn 80": 8.1
    },
-   "added_kg": 2.044,
+   "added_kg": 2.048,
    "new_kg": [
-    16.176,
-    18.651
+    16.18,
+    18.655
    ],
-   "cap_margin_kg": 22.169,
-   "ceiling_margin_kg": 49.389,
+   "cap_margin_kg": 22.165,
+   "ceiling_margin_kg": 49.385,
    "side_bend_option_kg": 0.181,
    "neck_roll_servo": "STS3032",
-   "chest_servo_fill": 1.149,
+   "chest_servo_fill": 1.141,
    "built": [
     "8 hip flexion 120",
     "9 head turn 80",
@@ -94,7 +94,7 @@
    "hand_bus_ms": 1.12,
    "wrist_ratio": 1.0,
    "wrist_frac": 0.558,
-   "waist_margin_cont": 1.56
+   "waist_margin_cont": 1.538
   },
   "M": {
    "added_g": {

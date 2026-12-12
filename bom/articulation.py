@@ -60,7 +60,7 @@ SNAP = {
                  head=253.7, neck=28.0, head_env=(64.24, 50.22, 81.29), hand_env=(13.0, 66.3, 113.1), neck_z=193.19,
                  pelvis=None, pelvis_skin=235.2, complete=(16.459, 19.290)),
 }
-TORSO_D_OVERRIDE = {"S": 116.0, "HD-S": 75.25 + 11.6}   # accepted S torso depth with the second series contactor (bom/mass_gaps.py TORSO_D)
+TORSO_D_OVERRIDE = {"S": 116.0, "HD-S": 87.5}   # accepted S torso depth with the second series contactor (bom/mass_gaps.py TORSO_D)
 CLASS_T_MM = {"S": 3.4, "M": 3.4, "L": 3.4, "HD-S": 5.0, "HD-M": 5.0, "HD": 5.0}   # sim/mujoco/walk_mode_model.py skin classes
 # full silicone body (primary configuration, Craig 3:29 PM PT): human soft-tissue layer per segment at 1740 mm, scaled by H
 # (sim/mujoco/walk_mode_model.py HUMAN_LAYER_MM, ESTIMATE) and its sleeve model: E 0.2 MPa, half the fill stretches,
@@ -111,7 +111,7 @@ PACK_HAND, PACK_OTHER, STRUCT_WIRING = 2.0, 1.3, 0.20
 # packing levers with a staggered layout by size. BOTH LEVERS ARE UNMEASURED ESTIMATES: a bench pack (B71) and a 3D layout (E72) check them, for the fabricator.
 PACK_HAND_LEVER, STRUCT_LEVER = 1.5, 0.15      # chest hand servos x 1.5 (was 2.0), structure and wiring 15 % of the space (was 20 %)
 PACK_ARM = 2.0                                 # arm compartments keep the screen's 2.0 x (same spool and sheath exits; no bench for a tighter number)
-HDS_TORSO_EXTRA_MM = 11.6                      # pick 2, option 1: HD-S torso 75.25 -> 86.85 mm deep, levers on (docs/mechanical/TORSO_SHELL.md td_rule says 87.5: flag HN9)
+HDS_TORSO_EXTRA_MM = 12.25                     # pick 2 then HN9: HD-S torso 75.25 -> 87.5 mm deep (+11.6 mm at 5:35 PM PT = 86.85 mm; Craig approved 6:08 PM PT 87.5 mm, pod flush = the pod rule of docs/mechanical/TORSO_SHELL.md td_rule), levers on
 # staggered layout by size (pick 1): STS3032 hand servos moved to each upper arm, and MCP power flexors moved to the pelvis bay (M). No forearm slots.
 STAGGER = {"S": dict(upper=0, pelvis=0), "HD-S": dict(upper=0, pelvis=0), "M": dict(upper=0, pelvis=4),
            "HD-M": dict(upper=2, pelvis=0), "L": dict(upper=3, pelvis=0), "HD": dict(upper=2, pelvis=0)}
@@ -806,7 +806,7 @@ def packing(n, built, hand_parts="full", move_hands=False, pitch="AK45-10", pack
 
 
 def _rank_depth(n):
-    """The pick 1 build ranking is a screen decision Craig approved at the torso depth of that day; the HD-S pick 2 deepening (+11.6 mm) is not fed back into it."""
+    """The pick 1 build ranking is a screen decision Craig approved at the torso depth of that day; the HD-S deepening (pick 2 and HN9) is not fed back into it."""
     d = torso_dims(n)[0]
     return d - HDS_TORSO_EXTRA_MM if n == "HD-S" else d
 
@@ -962,8 +962,8 @@ def block_flexors():
     L.append(tbl(["Size", "Chest space cm³", "Chest, screen 2.0 ×", "Chest, levers", "Moved out of the chest", "Chest, staggered", "Pelvis bay", "Upper arm", "Forearm",
                   "Added per arm, shoulder inertia", "CoM height change (ESTIMATE)"], rows))
     h = hds_torso()
-    L.append(f"\n**HD-S torso (pick 2).** Depth {h['old']:.2f} → {h['new']:.2f} mm (+{h['dd']:.1f}); shell +{h['shell_g']:.0f} g and skin +{h['skin_g']:.0f} g = **+{h['tot_g']:.0f} g** (±30 %, the S method of "
-             f"`bom/torso_shell.py`). The pod rule of `docs/mechanical/TORSO_SHELL.md` (torso depth ≥ pod depth) gives {h['rule']:.1f} mm, {h['rule'] - h['new']:.2f} mm deeper than the picked depth (flag HN9).")
+    L.append(f"\n**HD-S torso (pick 2, then HN9).** Craig approved 87.5 mm, pod flush, at 6:08 PM PT (it was +11.6 mm, 86.85 mm, at 5:35 PM PT). Depth {h['old']:.2f} → {h['new']:.2f} mm (+{h['dd']:.2f}); shell +{h['shell_g']:.0f} g and skin +{h['skin_g']:.0f} g = **+{h['tot_g']:.0f} g** (±30 %, the S method of "
+             f"`bom/torso_shell.py`). The pod rule of `docs/mechanical/TORSO_SHELL.md` (torso depth ≥ pod depth) gives {h['rule']:.1f} mm: the picked depth meets it ({h['new'] - h['rule']:+.2f} mm).")
     return "\n".join(L)
 
 

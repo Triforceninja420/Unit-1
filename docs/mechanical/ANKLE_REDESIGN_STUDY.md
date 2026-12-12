@@ -33,7 +33,7 @@ The skeletal foot is a **hybrid**: a curved carbon leaf-spring keel, a wide fore
 | Complete design mass, high, plus both feet's silicone skin, kg | 15.33 | 16.34 | 16.49 | 18.20 | 17.65 | 19.00 |
 | Heel-rise torque, N·m (high mass) | 6.11 | 7.00 | 7.54 | 8.87 | 9.14 | 9.84 |
 | Heel-rise torque, N·m (sim mid mass, as the walking job) | 5.10 | 6.13 | 6.38 | 7.83 | 8.03 | 8.69 |
-| Target stall (1.20 × heel rise), N·m | 7.33 | 8.40 | 9.05 | 10.65 | 10.97 | 11.81 |
+| Target stall (1.20 × heel rise), N·m | 7.33 | 8.41 | 9.05 | 10.65 | 10.97 | 11.81 |
 | Human-scaled walking push-off (1.6 N·m/kg × M × k), N·m, information | 6.33 | 7.26 | 7.83 | 9.20 | 9.48 | 10.20 |
 | Stock STS3250 stall 4.90 N·m ÷ heel rise | 0.80 | 0.70 | 0.65 | 0.55 | 0.54 | 0.50 |
 
@@ -106,7 +106,7 @@ A spring engaged from 0° dorsiflexion adds plantarflexion torque in late stance
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Spring torque needed at 10° heel-off, N·m | 2.42 | 3.50 | 4.15 | 5.75 | 6.07 | 6.91 |
 | Rate, N·m per degree | 0.242 | 0.350 | 0.415 | 0.575 | 0.607 | 0.691 |
-| Spring torque at a 30° stop, N·m (motor stall 4.90) | 7.27 | 10.50 | 12.44 | 17.24 | 18.20 | 20.72 |
+| Spring torque at a 30° stop, N·m (motor stall 4.90) | 7.27 | 10.51 | 12.44 | 17.24 | 18.20 | 20.72 |
 | Motor can hold the 30° stop against it | no | no | no | no | no | no |
 
 **G does not work alone:** the spring torque falls to zero as the heel rises (the ankle plantarflexes back through 0°), exactly when the push-off needs it, and a spring stiff enough for heel-off overpowers the motor at a deeper dorsiflexion stop at every size. It would need a clutch or latch (parts TBD, not in the repo data). The existing toe spring adds only 7.5 mN·m of plantar moment per degree (`docs/mechanical/ANKLE_JOINT.md` 13.1). Spring part selection would be for the fabricator.
