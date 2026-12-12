@@ -86,7 +86,7 @@ two-leg bend.
 | Hip-knee and knee-ankle link, mm (unchanged, 110 s) | 110.0 | 118.2 | 126.5 | 134.8 | 143.0 | 143.0 |
 | Leg length hip to ankle, mm (unchanged) | 220.0 | 236.5 | 253.0 | 269.5 | 286.0 | 286.0 |
 | Block depth front-back, mm (target 60-66) | 60.30 | 64.47 | 61.32 | 66.00 | 62.34 | 66.76 |
-| Knee width along the axis, cheek A to cheek B, mm | 73.20 | 84.35 | 80.65 | 86.15 | 81.85 | 87.05 |
+| Knee width along the axis, cheek A to cheek B, mm | 78.50 | 84.35 | 80.65 | 86.15 | 81.85 | 87.05 |
 | Knee tube 304, OD x ID mm | 7.938 x 4.636 | 9.525 x 6.223 | 7.938 x 4.636 | 9.525 x 6.223 | 9.525 x 6.223 | 9.525 x 6.223 |
 | Drum radius (0.5 x bar depth), mm | 11.000 | 14.781 | 12.650 | 16.844 | 14.300 | 17.875 |
 | Stage-2 engagement, deg (unchanged) | none | 60 | 60 | 56 | 56 | 52 |
@@ -94,19 +94,19 @@ two-leg bend.
 | Femur (printed, with cup, neck, bay) | 89.3 | 159.7 | 122.8 | 212.9 | 162.9 | 243.0 |
 | AK45-10 (vendor) | 262.0 | 262.0 | 262.0 | 262.0 | 262.0 | 262.0 |
 | Floor plate + hub (6061) | 29.4 | 30.0 | 30.0 | 30.0 | 30.0 | 30.0 |
-| Knee tube (304) | 6.1 | 10.4 | 7.8 | 10.7 | 10.0 | 10.9 |
-| Yoke, two cheeks + bridge (printed) | 42.4 | 66.6 | 55.5 | 82.8 | 67.1 | 93.1 |
+| Knee tube (304) | 7.4 | 10.4 | 7.8 | 10.7 | 10.0 | 10.9 |
+| Yoke, two cheeks + bridge (printed) | 44.4 | 66.6 | 55.5 | 82.8 | 67.1 | 93.1 |
 | Drum 1 (printed) | 2.1 | 4.2 | 3.0 | 5.6 | 3.8 | 6.4 |
 | Drum 2 (aluminium assumed; material TBD) | 0.0 | 8.5 | 6.1 | 11.7 | 7.8 | 13.5 |
 | Old femur (XH540 era), g | 57.2 | 125.2 | 97.5 | 186.7 | 144.5 | 221.5 |
-| **Knee block mass per knee, g** (motor, plate, tube, yoke, drums, femur gain) | **374.1** | **416.1** | **389.7** | **429.0** | **399.1** | **437.3** |
-| Change vs the XH540 knee per robot, g (2 x (block - 165 g XH540)); springs, cable, pack not included | 418.1 | 502.2 | 449.4 | 528.0 | 468.2 | 544.6 |
+| **Knee block mass per knee, g** (motor, plate, tube, yoke, drums, femur gain) | **377.4** | **416.1** | **389.7** | **429.0** | **399.1** | **437.3** |
+| Change vs the XH540 knee per robot, g (2 x (block - 165 g XH540)); springs, cable, pack not included | 424.9 | 502.2 | 449.4 | 528.0 | 468.2 | 544.6 |
 | **Centre of mass** |  |  |  |  |  |  |
-| Thigh (femur + knee actuator) mass old -> new, g | 222.2 -> 386.7 | 290.2 -> 470.6 | 262.5 -> 428.7 | 351.7 -> 527.3 | 309.5 -> 472.7 | 386.5 -> 559.3 |
+| Thigh (femur + knee actuator) mass old -> new, g | 222.2 -> 388.1 | 290.2 -> 470.6 | 262.5 -> 428.7 | 351.7 -> 527.3 | 309.5 -> 472.7 | 386.5 -> 559.3 |
 | Thigh CoM from the hip end old -> new, mm | 45.8 -> 91.7 | 49.0 -> 93.3 | 51.0 -> 102.0 | 55.1 -> 102.0 | 56.8 -> 111.2 | 58.4 -> 106.0 |
 | **Thigh CoM change, mm toward the knee** | **+45.9** | **+44.3** | **+51.1** | **+46.8** | **+54.5** | **+47.5** |
-| Shank-side knee parts added (yoke + drum 1), g at mm below the axis | 44.5 at 26.9 | 70.7 at 28.1 | 58.5 at 29.3 | 88.4 at 29.8 | 71.0 at 31.2 | 99.5 at 30.1 |
-| **Shank CoM from the knee, mm (0.319 kg at L/2 assumed -> with the parts)** | 55.0 -> **51.6** | 59.1 -> **53.5** | 63.2 -> **58.0** | 67.4 -> **59.2** | 71.5 -> **64.2** | 71.5 -> **61.7** |
+| Shank-side knee parts added (yoke + drum 1), g at mm below the axis | 46.5 at 27.5 | 70.7 at 28.1 | 58.5 at 29.3 | 88.4 at 29.8 | 71.0 at 31.2 | 99.5 at 30.1 |
+| **Shank CoM from the knee, mm (0.319 kg at L/2 assumed -> with the parts)** | 55.0 -> **51.5** | 59.1 -> **53.5** | 63.2 -> **58.0** | 67.4 -> **59.2** | 71.5 -> **64.2** | 71.5 -> **61.7** |
 
 **B. Stage-1 assist spring (stiffer), holds and swing-speed cost**
 
@@ -124,14 +124,14 @@ two-leg bend.
 | One-leg walking-stance hold, N.m (rated 2.5) (applied) | 1.97 (1.27x) | 1.88 (1.33x) | 1.82 (1.38x) | 1.79 (1.40x) | 1.77 (1.41x) | 1.82 (1.37x) |
 | Swing at 18.0 V / raised bar: old 0.355 | applied (rotor + yoke in) | 0.803 / 0.757 | 0.829 / 0.781 | 0.856 / 0.789 | 0.878 / 0.809 | 0.904 / 0.833 | 0.901 / 0.830 |
 | Swing at 21.0 V / raised bar: old 0.355 | applied (rotor + yoke in) | 0.950 / 0.903 | 0.981 / 0.932 | 1.012 / 0.946 | 1.040 / 0.971 | 1.070 / 1.000 | 1.068 / 0.997 |
-| Swing at 21.6 V / raised bar: old 0.355 | applied (rotor + yoke in) | 0.979 / 0.933 | 1.011 / 0.963 | 1.044 / 0.977 | 1.072 / 1.003 | 1.104 / 1.033 | 1.101 / 1.030 |
+| Swing at 21.6 V / raised bar: old 0.355 | applied (rotor + yoke in) | 0.979 / 0.932 | 1.011 / 0.963 | 1.044 / 0.977 | 1.072 / 1.003 | 1.104 / 1.033 | 1.101 / 1.030 |
 | Swing at 22.2 V / raised bar: old 0.355 | applied (rotor + yoke in) | 1.008 / 0.962 | 1.041 / 0.993 | 1.075 / 1.009 | 1.104 / 1.036 | 1.137 / 1.066 | 1.134 / 1.064 |
 | Swing at 25.2 V / raised bar: old 0.355 | applied (rotor + yoke in) | 1.154 / 1.108 | 1.193 / 1.145 | 1.232 / 1.165 | 1.266 / 1.198 | 1.304 / 1.233 | 1.301 / 1.230 |
 | Swing at 22.2 V / raised bar, study 1.25 (rotor + yoke in) | 0.938 | 0.969 | 1.000 | 1.027 | 1.058 | 1.053 |
 | Swing at 18.0 V / old toe-off bar (576 ... 505), applied (study method, no rotor) | 1.046 | 1.080 | 1.093 | 1.122 | 1.155 | 1.153 |
 | **Swing-speed cost of the stiffer spring at 22.2 V, deg/s lost (applied vs 0.355)** | **35.7** | **35.7** | **47.7** | **47.7** | **47.7** | **47.7** |
 | B29 release, supported postures only (Craig 12:30 AM PT): free two-leg net at 135 deg, stage 2 released, N.m = 7 N.m peak / net | 5.16 = 1.36x | 6.41 = 1.09x | 6.59 = 1.06x | 8.39 = 0.83x | 8.68 = 0.81x | 9.49 = 0.74x |
-| Rotor + yoke + drum 1 share of the swing load at the raised bar, N.m | 0.227 | 0.230 | 0.220 | 0.226 | 0.215 | 0.225 |
+| Rotor + yoke + drum 1 share of the swing load at the raised bar, N.m | 0.229 | 0.230 | 0.220 | 0.226 | 0.215 | 0.225 |
 
 **C. Spring requirements (for the fabricator; part TBD)**
 
@@ -157,8 +157,8 @@ two-leg bend.
 | Stops: femur-yoke overlap-free from / to, deg (sweep; soft 0 / 135, hard -5 / 140) | -4.5 / 139.5 | -4.5 / 139.5 | -4.5 / 139.5 | -4.5 / 139.5 | -4.5 / 139.5 | -4.5 / 139.5 |
 | Stops: overlap 1 deg past the hard stop (-6 / 141 deg), cm3 (contact made) | 0.158 / 0.173 | 0.182 / 0.199 | 0.189 / 0.204 | 0.217 / 0.391 | 0.221 / 0.238 | 0.235 / 0.512 |
 | Tube: load to cheek B (half of 3 x weight), N | 187 | 209 | 205 | 237 | 230 | 249 |
-| Tube: lever from the hub end, mm | 8.5 | 12.0 | 11.0 | 12.4 | 11.3 | 12.7 |
-| Tube: bending stress, MPa / margin to 234 MPa yield | 36.6 / 6.4x | 36.1 / 6.5x | 52.2 / 4.5x | 42.5 / 5.5x | 37.6 / 6.2x | 45.5 / 5.1x |
+| Tube: lever from the hub end, mm | 13.8 | 12.0 | 11.0 | 12.4 | 11.3 | 12.7 |
+| Tube: bending stress, MPa / margin to 234 MPa yield | 59.3 / 3.9x | 36.1 / 6.5x | 52.2 / 4.5x | 42.5 / 5.5x | 37.6 / 6.2x | 45.5 / 5.1x |
 | Motor bearing radial share (half of 3 x weight), N / static rating C0 2760 N | 187 / 14.8x | 209 / 13.2x | 205 / 13.5x | 237 / 11.6x | 230 / 12.0x | 249 / 11.1x |
 
 - Screw loads at the 7 N.m peak (all sizes): rotor 3 x M2.5 on the 27 PCD 172.8 N each in shear; rear 4 x M2.5 on the 47 PCD 74.5 N each; cup radial 3 x M2.5 at r 26.75 87.2 N each.
@@ -191,7 +191,7 @@ two-leg bend.
 | Stage-1 torque at the stance, N.m (applied) / previous 12:30 AM PT | **0.95** / 1.25 | **0.95** / 0.85 | **1.15** / 1.25 | **1.15** / 1.25 | **1.15** / 1.25 | **1.15** / 1.25 |
 | Raised swing bar (Craig 12:10 AM PT), deg/s | 770 | 742 | 718 | 695 | 675 | 675 |
 | Loaded swing speed at 22.2 V, deg/s = **% of the swing bar** | 740 = **96.2 %** | 737 = **99.3 %** | 724 = **100.9 %** | 720 = **103.6 %** | 720 = **106.6 %** | 718 = **106.4 %** |
-| Loaded swing speed at 25.2 V (full) / 21.6 V / 18.0 V cut, % of the bar | 110.8 / 93.3 / 75.7 % | 114.5 / 96.3 / 78.1 % | 116.5 / 97.7 / 78.9 % | 119.8 / 100.3 / 80.9 % | 123.3 / 103.3 / 83.3 % | 123.0 / 103.0 / 83.0 % |
+| Loaded swing speed at 25.2 V (full) / 21.6 V / 18.0 V cut, % of the bar | 110.8 / 93.2 / 75.7 % | 114.5 / 96.3 / 78.1 % | 116.5 / 97.7 / 78.9 % | 119.8 / 100.3 / 80.9 % | 123.3 / 103.3 / 83.3 % | 123.0 / 103.0 / 83.0 % |
 | Bus voltage at which the loaded knee reaches the bar, V | 23.0 | 22.3 | 22.0 | 21.5 | 21.0 | 21.1 |
 | One-leg walking-stance net, N.m = **stance margin** (rated 2.5) | 1.97 = **1.27x** | 1.88 = **1.33x** | 1.82 = **1.38x** | 1.79 = **1.40x** | 1.77 = **1.41x** | 1.82 = **1.37x** |
 | Two-leg stance net, N.m = rated / net | 0.49 = 5.1x | 0.45 = 5.6x | 0.32 = 7.9x | 0.30 = 8.2x | 0.30 = 8.4x | 0.32 = 7.8x |
@@ -209,7 +209,7 @@ Stance margin = 2.5 N.m rating / one-leg walking-stance net. Heat: `docs/thermal
 
 | Size | Stage 1 (N.m) | Swing / raised bar at 22.2 V | One-leg stance net (N.m) = stance margin | Two-leg stance net (N.m): heat (W) = heat margin | One-leg hold heat (W) = heat margin | Status |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| S | 0.85 | 97.0 % | 2.07 = 1.21x | 0.59: 1.72 = 12 % | 9.82 = -404 % |  |
+| S | 0.85 | 96.9 % | 2.07 = 1.21x | 0.59: 1.72 = 12 % | 9.82 = -404 % |  |
 | S | 0.95 | 96.2 % | 1.97 = 1.27x | 0.49: 1.50 = 23 % | 8.99 = -361 % | **applied**, study compromise |
 | S | 1.05 | 95.4 % | 1.87 = 1.33x | 0.39: 1.32 = 32 % | 8.20 = -321 % |  |
 | S | 1.15 | 94.6 % | 1.77 = 1.41x | 0.29: 1.18 = 40 % | 7.45 = -282 % |  |

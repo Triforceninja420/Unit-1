@@ -237,7 +237,7 @@ def ak45_knee(s, k, size):
     st2 = size != "S"
     hub_l = 10.5 if st2 else 6.5
     xd2 = xmed + 4.25
-    xd1 = xd2 + 9.0 if st2 else xmed + hub_l + 0.5
+    xd1 = (xd2 + 9.0 if st2 else xmed + hub_l + 0.5) + (5.3 if size == "S" else 0.0)   # S +5.3 mm lateral (Craig 5:42 PM PT)
     xcb = xd1 + 6.0
     tc = 4.0 * s * k
     tube_x1 = xcb + tc + 2.0
