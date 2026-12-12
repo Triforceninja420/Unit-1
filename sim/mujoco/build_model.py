@@ -581,11 +581,20 @@ def build(size, mass_case):
     if mb is not None:
         b_lo, b_hi = mb.budget_final(size)
         lo, hi = SM.total_kg(size) if AK45_MASS else (b_lo, b_hi)
+        # AK45-10 hip pitch (OPEN_FLAGS E114): sim_mass.total_kg() carries the +254 g per robot (2 x (262 - 135) g, ESTIMATE); the 262 g
+        # servo item already sits in the hip_pitch joint geom. With --hip-pitch-servo MX-64AT (or no AK45 mass) the net is taken back out.
+        hp = SM.hip_pitch_net_g(size)
+        if AK45_MASS and HIP_PITCH_SERVO != "AK45-10":
+            lo, hi = lo - hp[0] / 1000.0, hi - hp[1] / 1000.0
+        if AK45_MASS and HIP_PITCH_SERVO == "AK45-10":
+            est("alloc.hip_pitch_ak45", f"AK45-10 hip pitch (262 g each, vendor) replaces the 135 g MX-64AT: +{hp[0]:.0f} g per robot in the total "
+                "(sim/sim_mass.py hip_pitch_net_g; ESTIMATE until the hip block is redrawn for the actuator, for the fabricator)")
         target_g = 1000 * {"low": lo, "high": hi, "mid": 0.5 * (lo + hi)}[mass_case]
         have_g = sum(b.struct_g + sum(i[1] for i in b.items) for b in bodies)
         pelvis.items.append(("budget reconciliation to bom/mass_budget.py final() (torso electrical hardware, pack, dev kit)",
                              target_g - have_g, (0, 0, torso_h * 0.5), None))
         budget = dict(final_kg=[lo, hi], budget_final_kg=[b_lo, b_hi], knee_net_g=list(SM.knee_net_g(size)) if AK45_MASS else None,
+                      hip_pitch_net_g=list(SM.hip_pitch_net_g(size)) if (AK45_MASS and HIP_PITCH_SERVO == "AK45-10") else None,
                       target_g=target_g, before_g=have_g, delta_g=target_g - have_g)
         drop = SL.COM_DROP_MM.get(size, 0.0)
         if drop:   # core set in the pelvis: lower the torso electrical lump so the whole-robot CoM drops by `drop` mm
@@ -595,7 +604,7 @@ def build(size, mass_case):
             it[k_] = (nm, g_, (pos_[0], pos_[1], pos_[2] - drop * target_g / g_), env_)
             est("alloc.pelvis_core", f"{size}: core set in the pelvis (Craig 2026-12-09 11:09 PM PT), torso electrical lump lowered "
                 f"{drop * target_g / g_:.1f} mm for the {drop} mm whole-robot CoM drop of docs/overview/SIZE_LADDER_PROPOSAL.md section 10.1")
-        est("alloc.budget", f"total reconciled to the sim total (bom/mass_budget.py final({size}) {b_lo:.2f}-{b_hi:.2f} kg + AK45-10 knee block) = {lo:.2f}-{hi:.2f} kg ({mass_case}); "
+        est("alloc.budget", f"total reconciled to the sim total (bom/mass_budget.py final({size}) {b_lo:.2f}-{b_hi:.2f} kg + AK45-10 knee block, drawn ankles and AK45-10 hip pitch) = {lo:.2f}-{hi:.2f} kg ({mass_case}); "
             f"the {target_g - have_g:+.0f} g difference is placed as a torso lump at mid torso height: ESTIMATE placement")
     if ANKLE == "geared":   # pitch AND roll stages: the pitch stage is in the sim total since Craig's 6:31 AM PT pick A1 (sim/sim_mass.py
         # PITCH_STAGE_G), so only the roll stage is added on top here (before: both, which double-counted the pitch stage)

@@ -26,8 +26,8 @@
      "shoulder_hold_over_cont": 0.7631587226702184,
      "shoulder_hold_over_cont_before": 0.7631587226702184,
      "dm_robot_g": 0.0,
-     "mass_high_kg": 15.626215965012003,
-     "cap_margin_kg": 25.193784034988,
+     "mass_high_kg": 15.886927965012001,
+     "cap_margin_kg": 24.933072034988,
      "com_dx_mm": 0.0,
      "com_dz_mm": 0.0
     },
@@ -47,8 +47,8 @@
      "shoulder_hold_over_cont": 1.157435740102194,
      "shoulder_hold_over_cont_before": 1.157435740102194,
      "dm_robot_g": 0.0,
-     "mass_high_kg": 16.62554476277493,
-     "cap_margin_kg": 24.19445523722507,
+     "mass_high_kg": 16.879544762774927,
+     "cap_margin_kg": 23.940455237225073,
      "com_dx_mm": 0.0,
      "com_dz_mm": 0.0
     },
@@ -68,8 +68,8 @@
      "shoulder_hold_over_cont": 1.1274700823435098,
      "shoulder_hold_over_cont_before": 1.1274700823435098,
      "dm_robot_g": 0.0,
-     "mass_high_kg": 16.770353449778476,
-     "cap_margin_kg": 24.049646550221524,
+     "mass_high_kg": 17.024353449778477,
+     "cap_margin_kg": 23.795646550221523,
      "com_dx_mm": 0.0,
      "com_dz_mm": 0.0
     },
@@ -89,8 +89,8 @@
      "shoulder_hold_over_cont": 1.6607764303195085,
      "shoulder_hold_over_cont_before": 1.6607764303195085,
      "dm_robot_g": 0.0,
-     "mass_high_kg": 18.46427576307575,
-     "cap_margin_kg": 22.35572423692425,
+     "mass_high_kg": 18.71827576307575,
+     "cap_margin_kg": 22.10172423692425,
      "com_dx_mm": 0.0,
      "com_dz_mm": 0.0
     },
@@ -110,8 +110,8 @@
      "shoulder_hold_over_cont": 1.5961678199278686,
      "shoulder_hold_over_cont_before": 1.5961678199278686,
      "dm_robot_g": 0.0,
-     "mass_high_kg": 17.897609823276603,
-     "cap_margin_kg": 22.922390176723397,
+     "mass_high_kg": 18.151609823276605,
+     "cap_margin_kg": 22.668390176723396,
      "com_dx_mm": 0.0,
      "com_dz_mm": 0.0
     },
@@ -131,8 +131,8 @@
      "shoulder_hold_over_cont": 1.9565146989599853,
      "shoulder_hold_over_cont_before": 1.9565146989599853,
      "dm_robot_g": 0.0,
-     "mass_high_kg": 19.251389084332732,
-     "cap_margin_kg": 21.568610915667268,
+     "mass_high_kg": 19.505389084332734,
+     "cap_margin_kg": 21.314610915667267,
      "com_dx_mm": 0.0,
      "com_dz_mm": 0.0
     }
@@ -161,10 +161,10 @@
      "shoulder_hold_over_cont": 0.781545329466335,
      "shoulder_hold_over_cont_before": 0.7631587226702184,
      "dm_robot_g": 39.0,
-     "mass_high_kg": 15.665215965012003,
-     "cap_margin_kg": 25.154784034987998,
-     "com_dx_mm": 0.045772011807724944,
-     "com_dz_mm": 0.03324476490422512
+     "mass_high_kg": 15.925927965012,
+     "cap_margin_kg": 24.894072034988,
+     "com_dx_mm": 0.04428274295436596,
+     "com_dz_mm": 0.03359561500352015
     },
     {
      "size": "HD-S",
@@ -182,10 +182,10 @@
      "shoulder_hold_over_cont": 1.1772013424080194,
      "shoulder_hold_over_cont_before": 1.157435740102194,
      "dm_robot_g": 39.0,
-     "mass_high_kg": 16.66454476277493,
-     "cap_margin_kg": 24.15545523722507,
-     "com_dx_mm": 0.028299503817859062,
-     "com_dz_mm": 0.04861758749663636
+     "mass_high_kg": 16.91854476277493,
+     "cap_margin_kg": 23.901455237225072,
+     "com_dx_mm": 0.027458521591519514,
+     "com_dz_mm": 0.04825043400344953
     },
     {
      "size": "M",
@@ -203,10 +203,10 @@
      "shoulder_hold_over_cont": 1.1486146801590438,
      "shoulder_hold_over_cont_before": 1.1274700823435098,
      "dm_robot_g": 39.0,
-     "mass_high_kg": 16.809353449778477,
-     "cap_margin_kg": 24.010646550221523,
-     "com_dx_mm": 0.032270872524761796,
-     "com_dz_mm": 0.04189269214910496
+     "mass_high_kg": 17.06335344977848,
+     "cap_margin_kg": 23.75664655022152,
+     "com_dx_mm": 0.0313196520516823,
+     "com_dz_mm": 0.041839563106975675
     },
     {
      "size": "HD-M",
@@ -224,10 +224,10 @@
      "shoulder_hold_over_cont": 1.6833000236447513,
      "shoulder_hold_over_cont_before": 1.6607764303195085,
      "dm_robot_g": 39.0,
-     "mass_high_kg": 18.503275763075752,
-     "cap_margin_kg": 22.316724236924248,
-     "com_dx_mm": 0.02126633569801406,
-     "com_dz_mm": 0.0588792979924051
+     "mass_high_kg": 18.75727576307575,
+     "cap_margin_kg": 22.06272423692425,
+     "com_dx_mm": 0.020692654958658352,
+     "com_dz_mm": 0.05823862984260586
     },
     {
      "size": "L",
@@ -245,10 +245,10 @@
      "shoulder_hold_over_cont": 1.6200704087628202,
      "shoulder_hold_over_cont_before": 1.5961678199278686,
      "dm_robot_g": 39.0,
-     "mass_high_kg": 17.936609823276605,
-     "cap_margin_kg": 22.883390176723395,
-     "com_dx_mm": 0.02366069075863564,
-     "com_dz_mm": 0.048992936801653286
+     "mass_high_kg": 18.190609823276606,
+     "cap_margin_kg": 22.629390176723394,
+     "com_dx_mm": 0.023001938755893292,
+     "com_dz_mm": 0.04872587519588478
     },
     {
      "size": "HD",
@@ -266,10 +266,10 @@
      "shoulder_hold_over_cont": 1.9804172877949366,
      "shoulder_hold_over_cont_before": 1.9565146989599853,
      "dm_robot_g": 39.0,
-     "mass_high_kg": 19.290389084332734,
-     "cap_margin_kg": 21.529610915667266,
-     "com_dx_mm": 0.020722467968450786,
-     "com_dz_mm": 0.056939470361839994
+     "mass_high_kg": 19.544389084332735,
+     "cap_margin_kg": 21.275610915667265,
+     "com_dx_mm": 0.02018422005993159,
+     "com_dz_mm": 0.05631636785358296
     }
    ]
   },
@@ -296,10 +296,10 @@
      "shoulder_hold_over_cont": 0.7886171013109952,
      "shoulder_hold_over_cont_before": 0.7631587226702184,
      "dm_robot_g": 54.0,
-     "mass_high_kg": 15.680215965012003,
-     "cap_margin_kg": 25.139784034987997,
-     "com_dx_mm": 0.06331600441345264,
-     "com_dz_mm": 0.04598717858942791
+     "mass_high_kg": 15.940927965012001,
+     "cap_margin_kg": 24.879072034988,
+     "com_dx_mm": 0.06125687174925387,
+     "com_dz_mm": 0.04647323409321302
     },
     {
      "size": "HD-S",
@@ -317,10 +317,10 @@
      "shoulder_hold_over_cont": 1.184803497141029,
      "shoulder_hold_over_cont_before": 1.157435740102194,
      "dm_robot_g": 54.0,
-     "mass_high_kg": 16.679544762774928,
-     "cap_margin_kg": 24.140455237225073,
-     "com_dx_mm": 0.039148690055801794,
-     "com_dz_mm": 0.06725612139419468
+     "mass_high_kg": 16.933544762774925,
+     "cap_margin_kg": 23.886455237225075,
+     "com_dx_mm": 0.03798581317156202,
+     "com_dz_mm": 0.06674911339982259
     },
     {
      "size": "M",
@@ -338,10 +338,10 @@
      "shoulder_hold_over_cont": 1.1567472177804028,
      "shoulder_hold_over_cont_before": 1.1274700823435098,
      "dm_robot_g": 54.0,
-     "mass_high_kg": 16.824353449778474,
-     "cap_margin_kg": 23.995646550221526,
-     "com_dx_mm": 0.04464290901223844,
-     "com_dz_mm": 0.057953550603798476
+     "mass_high_kg": 17.078353449778476,
+     "cap_margin_kg": 23.741646550221525,
+     "com_dx_mm": 0.04332758379314505,
+     "com_dz_mm": 0.057880821070341426
     },
     {
      "size": "HD-M",
@@ -359,10 +359,10 @@
      "shoulder_hold_over_cont": 1.6919629441544601,
      "shoulder_hold_over_cont_before": 1.6607764303195085,
      "dm_robot_g": 54.0,
-     "mass_high_kg": 18.51827576307575,
-     "cap_margin_kg": 22.30172423692425,
-     "com_dx_mm": 0.029421844255784535,
-     "com_dz_mm": 0.08145914557275091
+     "mass_high_kg": 18.772275763075747,
+     "cap_margin_kg": 22.047724236924253,
+     "com_dx_mm": 0.02862847450845507,
+     "com_dz_mm": 0.08057366892688833
     },
     {
      "size": "L",
@@ -380,10 +380,10 @@
      "shoulder_hold_over_cont": 1.6292637121608784,
      "shoulder_hold_over_cont_before": 1.5961678199278686,
      "dm_robot_g": 54.0,
-     "mass_high_kg": 17.951609823276602,
-     "cap_margin_kg": 22.8683901767234,
-     "com_dx_mm": 0.032733582046255094,
-     "com_dz_mm": 0.06777969133889883
+     "mass_high_kg": 18.205609823276603,
+     "cap_margin_kg": 22.614390176723397,
+     "com_dx_mm": 0.03182259732315984,
+     "com_dz_mm": 0.06741100922118903
     },
     {
      "size": "HD",
@@ -401,10 +401,10 @@
      "shoulder_hold_over_cont": 1.989610591192995,
      "shoulder_hold_over_cont_before": 1.9565146989599853,
      "dm_robot_g": 54.0,
-     "mass_high_kg": 19.30538908433273,
-     "cap_margin_kg": 21.51461091566727,
-     "com_dx_mm": 0.028670354195881487,
-     "com_dz_mm": 0.07877800971806437
+     "mass_high_kg": 19.559389084332732,
+     "cap_margin_kg": 21.260610915667268,
+     "com_dx_mm": 0.027925948910917597,
+     "com_dz_mm": 0.07791670953145058
     }
    ]
   },
@@ -431,10 +431,10 @@
      "shoulder_hold_over_cont": 0.8385909556799271,
      "shoulder_hold_over_cont_before": 0.7631587226702184,
      "dm_robot_g": 160.0,
-     "mass_high_kg": 15.786215965012003,
-     "cap_margin_kg": 25.033784034987995,
-     "com_dx_mm": 0.18634327482303137,
-     "com_dz_mm": 0.13534337072604785
+     "mass_high_kg": 16.046927965012,
+     "cap_margin_kg": 24.773072034988,
+     "com_dx_mm": 0.18030290898386214,
+     "com_dz_mm": 0.13678888682383672
     },
     {
      "size": "HD-S",
@@ -452,10 +452,10 @@
      "shoulder_hold_over_cont": 1.2385253905876308,
      "shoulder_hold_over_cont_before": 1.157435740102194,
      "dm_robot_g": 160.0,
-     "mass_high_kg": 16.78554476277493,
-     "cap_margin_kg": 24.03445523722507,
-     "com_dx_mm": 0.11526360813658165,
-     "com_dz_mm": 0.19801896845368105
+     "mass_high_kg": 17.039544762774927,
+     "cap_margin_kg": 23.780455237225073,
+     "com_dx_mm": 0.11185040039528538,
+     "com_dz_mm": 0.19654482651398553
     },
     {
      "size": "M",
@@ -473,10 +473,10 @@
      "shoulder_hold_over_cont": 1.2142171503046748,
      "shoulder_hold_over_cont_before": 1.1274700823435098,
      "dm_robot_g": 160.0,
-     "mass_high_kg": 16.930353449778476,
-     "cap_margin_kg": 23.889646550221524,
-     "com_dx_mm": 0.13144711776395068,
-     "com_dz_mm": 0.1706391308184152
+     "mass_high_kg": 17.184353449778477,
+     "cap_margin_kg": 23.635646550221523,
+     "com_dx_mm": 0.1275861387825028,
+     "com_dz_mm": 0.17044085599559367
     },
     {
      "size": "HD-M",
@@ -494,10 +494,10 @@
      "shoulder_hold_over_cont": 1.753180915756402,
      "shoulder_hold_over_cont_before": 1.6607764303195085,
      "dm_robot_g": 160.0,
-     "mass_high_kg": 18.62427576307575,
-     "cap_margin_kg": 22.19572423692425,
-     "com_dx_mm": 0.08667967387462028,
-     "com_dz_mm": 0.23998672928058795
+     "mass_high_kg": 18.87827576307575,
+     "cap_margin_kg": 21.94172423692425,
+     "com_dx_mm": 0.08434882348658412,
+     "com_dz_mm": 0.23739630890810304
     },
     {
      "size": "L",
@@ -515,10 +515,10 @@
      "shoulder_hold_over_cont": 1.69422972284049,
      "shoulder_hold_over_cont_before": 1.5961678199278686,
      "dm_robot_g": 160.0,
-     "mass_high_kg": 18.057609823276604,
-     "cap_margin_kg": 22.762390176723397,
-     "com_dx_mm": 0.09641905956069508,
-     "com_dz_mm": 0.19964983016444648
+     "mass_high_kg": 18.311609823276605,
+     "cap_margin_kg": 22.508390176723395,
+     "com_dx_mm": 0.09374336763436908,
+     "com_dz_mm": 0.1985801144968491
     },
     {
      "size": "HD",
@@ -536,10 +536,10 @@
      "shoulder_hold_over_cont": 2.054576601872607,
      "shoulder_hold_over_cont_before": 1.9565146989599853,
      "dm_robot_g": 160.0,
-     "mass_high_kg": 19.411389084332733,
-     "cap_margin_kg": 21.408610915667268,
-     "com_dx_mm": 0.08448531453784192,
-     "com_dz_mm": 0.23214170582701854
+     "mass_high_kg": 19.665389084332734,
+     "cap_margin_kg": 21.154610915667266,
+     "com_dx_mm": 0.08229754963277713,
+     "com_dz_mm": 0.22961992411939036
     }
    ]
   },
@@ -566,10 +566,10 @@
      "shoulder_hold_over_cont": 0.866878043058568,
      "shoulder_hold_over_cont_before": 0.7631587226702184,
      "dm_robot_g": 220.0,
-     "mass_high_kg": 15.846215965012004,
-     "cap_margin_kg": 24.973784034987997,
-     "com_dx_mm": 0.25525184570301773,
-     "com_dz_mm": 0.1853924978741759
+     "mass_high_kg": 16.106927965012,
+     "cap_margin_kg": 24.713072034988,
+     "com_dx_mm": 0.2469929848272594,
+     "com_dz_mm": 0.1873840840295884
     },
     {
      "size": "HD-S",
@@ -587,10 +587,10 @@
      "shoulder_hold_over_cont": 1.2689340095196697,
      "shoulder_hold_over_cont_before": 1.157435740102194,
      "dm_robot_g": 220.0,
-     "mass_high_kg": 16.845544762774928,
-     "cap_margin_kg": 23.974455237225072,
-     "com_dx_mm": 0.15792296488891644,
-     "com_dz_mm": 0.2713062961329342
+     "mass_high_kg": 17.099544762774926,
+     "cap_margin_kg": 23.720455237225075,
+     "com_dx_mm": 0.15325465705238273,
+     "com_dz_mm": 0.2693008686277949
     },
     {
      "size": "M",
@@ -608,10 +608,10 @@
      "shoulder_hold_over_cont": 1.2467473007901118,
      "shoulder_hold_over_cont_before": 1.1274700823435098,
      "dm_robot_g": 220.0,
-     "mass_high_kg": 16.990353449778475,
-     "cap_margin_kg": 23.829646550221526,
-     "com_dx_mm": 0.18010151961406828,
-     "com_dz_mm": 0.23380023304284236
+     "mass_high_kg": 17.244353449778476,
+     "cap_margin_kg": 23.575646550221524,
+     "com_dx_mm": 0.17482054644495104,
+     "com_dz_mm": 0.2335407581578579
     },
     {
      "size": "HD-M",
@@ -629,10 +629,10 @@
      "shoulder_hold_over_cont": 1.787832597795237,
      "shoulder_hold_over_cont_before": 1.6607764303195085,
      "dm_robot_g": 220.0,
-     "mass_high_kg": 18.68427576307575,
-     "cap_margin_kg": 22.13572423692425,
-     "com_dx_mm": 0.11880181942435719,
-     "com_dz_mm": 0.32892209674753303
+     "mass_high_kg": 18.938275763075747,
+     "cap_margin_kg": 21.881724236924253,
+     "com_dx_mm": 0.11561218712509103,
+     "com_dz_mm": 0.32538576537052677
     },
     {
      "size": "L",
@@ -650,10 +650,10 @@
      "shoulder_hold_over_cont": 1.731002936432723,
      "shoulder_hold_over_cont_before": 1.5961678199278686,
      "dm_robot_g": 220.0,
-     "mass_high_kg": 18.117609823276602,
-     "cap_margin_kg": 22.702390176723398,
-     "com_dx_mm": 0.13213715491882638,
-     "com_dz_mm": 0.27360939484537994
+     "mass_high_kg": 18.371609823276604,
+     "cap_margin_kg": 22.448390176723397,
+     "com_dx_mm": 0.1284761642398511,
+     "com_dz_mm": 0.27215590871855966
     },
     {
      "size": "HD",
@@ -671,10 +671,10 @@
      "shoulder_hold_over_cont": 2.0913498154648393,
      "shoulder_hold_over_cont_before": 1.9565146989599853,
      "dm_robot_g": 220.0,
-     "mass_high_kg": 19.47138908433273,
-     "cap_margin_kg": 21.34861091566727,
-     "com_dx_mm": 0.11580934440743462,
-     "com_dz_mm": 0.31821126438973124
+     "mass_high_kg": 19.725389084332733,
+     "cap_margin_kg": 21.094610915667268,
+     "com_dx_mm": 0.11281492725099795,
+     "com_dz_mm": 0.3147670270925573
     }
    ]
   }

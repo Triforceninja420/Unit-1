@@ -31,7 +31,9 @@ def test_six_sizes_under_the_cap_with_margin():
 def test_total_is_budget_plus_knee_block_plus_ankle_exactly():
     for n in SM.SIZES:
         b, k, a, t = M.budget_final(n), SM.knee_net_g(n), SM.ankle_net_g(n), SM.total_kg(n)
-        assert abs(t[0] - (b[0] + (k[0] + a[0]) / 1000)) < 1e-12 and abs(t[1] - (b[1] + (k[1] + a[1]) / 1000)) < 1e-12
+        h = SM.hip_pitch_net_g(n)                               # AK45-10 hip pitch over the MX-64AT, 2 x (262 - 135) g (OPEN_FLAGS E114; ESTIMATE)
+        assert h == (254.0, 254.0), n
+        assert abs(t[0] - (b[0] + (k[0] + a[0] + h[0]) / 1000)) < 1e-12 and abs(t[1] - (b[1] + (k[1] + a[1] + h[1]) / 1000)) < 1e-12
         assert 0.40 < k[0] / 1000 < k[1] / 1000 < 0.70, n       # AK45-10 block net of the XH540: 0.45-0.62 kg per robot
         # drawn ankles net of the replaced undrawn share (-8 to +249 g) plus the two 187 g pitch stages (A1) plus the stage drawn beside the
         # ankle (Craig 7:53 AM PT D9: +59.5 to +82.2 g per robot, bom/ankle_joint.py d9_delta_g)
@@ -140,8 +142,8 @@ def test_s_widened_yoke_centroid_reaches_the_shank_model():
 def test_com_record_is_consistent():
     rec = json.load(open(os.path.join(ROOT, "sim", "mujoco", "results", "mass_com.json")))
     assert rec["case"] == "high"
-    assert abs(rec["sizes"]["S"]["after"]["com_x_from_ankle_mm"] - 7.760393) < 1e-6
-    assert abs(rec["sizes"]["S"]["after"]["com_z_from_ankle_mm"] - 217.792775) < 1e-6
+    assert abs(rec["sizes"]["S"]["after"]["com_x_from_ankle_mm"] - 7.883421) < 1e-6
+    assert abs(rec["sizes"]["S"]["after"]["com_z_from_ankle_mm"] - 217.499057) < 1e-6
     for n, v in rec["sizes"].items():
         assert abs(v["after"]["mass_kg"] - SM.total_kg(n)[1]) < 5e-3, n
         assert -10.0 < v["d_com_x_mm"] < -6.0 and v["d_com_z_mm"] < -10.0, n

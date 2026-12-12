@@ -24,10 +24,11 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Design budget bom/mass_budget.py budget_final() (ladder steps 1-10: 6S, pod; XH540-era knees) | 11.18-13.21 | 12.47-14.72 | 12.20-14.44 | 14.07-16.61 | 13.62-16.10 | 14.70-17.40 |
 | Knee adoption on top, g (AK45-10 block net of the XH540, springs and CAN GUESS) | 455 to 505 | 532 to 582 | 479 to 529 | 558 to 608 | 498 to 548 | 575 to 625 |
 | Drawn ankle joints on top, g (2 x (drawn parts - the replaced 40 % feet share of the undrawn guess); low end carries the low share) | 607 to 529 | 678 to 533 | 623 to 504 | 696 to 481 | 639 to 467 | 705 to 448 |
-| **Sim total = budget_final() + knee adoption + drawn ankles = final() (ladder steps 11, 12)** | **12.24-14.24** | **13.68-15.83** | **13.30-15.47** | **15.32-17.70** | **14.75-17.12** | **15.98-18.47** |
-| Sim total minus the generic total, kg | 4.99 to 5.64 | 5.42 to 6.02 | 5.33 to 5.99 | 6.05 to 6.65 | 5.94 to 6.61 | 6.14 to 6.72 |
-| Margin to the 40.82 kg cap at the high end, kg | 26.58 | 24.99 | 25.35 | 23.12 | 23.70 | 22.35 |
-| High end as a share of the cap, % | 34.9 | 38.8 | 37.9 | 43.4 | 41.9 | 45.3 |
+| AK45-10 hip pitch on top, g (2 x (262 - 135) g over the MX-64AT; ESTIMATE until the hip block redraw) | 254 | 254 | 254 | 254 | 254 | 254 |
+| **Sim total = budget_final() + knee adoption + drawn ankles + AK45-10 hip pitch = final() (ladder steps 11-13)** | **12.50-14.49** | **13.94-16.09** | **13.56-15.72** | **15.58-17.96** | **15.01-17.37** | **16.23-18.73** |
+| Sim total minus the generic total, kg | 5.24 to 5.89 | 5.67 to 6.28 | 5.58 to 6.24 | 6.30 to 6.90 | 6.20 to 6.87 | 6.39 to 6.98 |
+| Margin to the 40.82 kg cap at the high end, kg | 26.33 | 24.73 | 25.10 | 22.86 | 23.45 | 22.09 |
+| High end as a share of the cap, % | 35.5 | 39.4 | 38.5 | 44.0 | 42.6 | 45.9 |
 
 **B. Why the generic total is light: the budget corrections, line by line (g, low to high, summing to final() - generic)**
 
@@ -72,7 +73,7 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 | Rear pod mass in the model, g (budget POD rows + the GV200) | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 | 1,541 to 1,891 |
 | Pod centroid aft of the torso mid-depth, mm (0.5 x torso depth + 0.5 x pod depth, less the contents' forward layout shift: S 7.5 mm, Craig 3:27 AM PT) | 61.7 | 71.4 | 68.8 | 69.7 | 71.2 | 71.2 |
 | Pod centroid height above the hip axis, mm | -10.1 | 8.0 | 3.3 | 13.5 | 25.7 | 25.7 |
-| Whole-robot CoM shift aft from the pod alone, mm (high end) | 8.2 | 8.5 | 8.4 | 7.4 | 7.9 | 7.3 |
+| Whole-robot CoM shift aft from the pod alone, mm (high end) | 8.1 | 8.4 | 8.3 | 7.3 | 7.8 | 7.2 |
 | Thigh CoM toward the knee, mm (knee job, sim/ak45_knee.py) | +45.9 | +44.3 | +51.1 | +46.8 | +54.5 | +47.5 |
 | Shank CoM below the knee, mm: before -> after | 55.0 -> 51.5 | 59.1 -> 53.5 | 63.2 -> 58.0 | 67.4 -> 59.2 | 71.5 -> 64.2 | 71.5 -> 61.7 |
 
@@ -80,7 +81,7 @@ The sim's "3.7 kg too light" is three stacked layers, not one wrong number:
 
 ## Margin to the 40.82 kg cap
 
-Every size is under the cap at the high end with the knee block (table A): the thinnest margin is HD at 22.35 kg (45.3 % of the cap used). Nothing needs trimming.
+Every size is under the cap at the high end with the knee block (table A): the thinnest margin is HD at 22.09 kg (45.9 % of the cap used). Nothing needs trimming.
 
 ## What the light masses touched (not re-run)
 
