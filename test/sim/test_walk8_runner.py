@@ -15,6 +15,16 @@ MJ = os.path.join(ROOT, "sim", "mujoco")
 RUNNER = ("walk8", "w3", "w4", "stack", "try1")
 
 
+def _real_mujoco():
+    """Skip unless the real MuJoCo package is installed. CI installs only pytest and numpy, and once an earlier
+    test puts sim/ on sys.path, `import mujoco` finds the sim/mujoco folder as a namespace package, so importorskip
+    alone would not skip."""
+    mj = pytest.importorskip("mujoco")
+    if not hasattr(mj, "mj_rne") or not hasattr(mj, "MjModel"):
+        pytest.skip("real MuJoCo not installed (sim/mujoco folder shadowing the package)")
+    return mj
+
+
 def _imp():
     if MJ not in sys.path:
         sys.path.insert(0, MJ)
@@ -23,7 +33,7 @@ def _imp():
 
 
 def test_runner_files_present_and_import_from_repo():
-    pytest.importorskip("mujoco")
+    _real_mujoco()
     mods = _imp()
     for name in RUNNER:
         assert os.path.dirname(os.path.abspath(mods[name].__file__)) == MJ, (name, mods[name].__file__)
@@ -50,7 +60,7 @@ def _models_dir():
 
 
 def test_short_practice_walk_runs():
-    pytest.importorskip("mujoco")
+    _real_mujoco()
     mods = _imp()
     walk8, w4 = mods["walk8"], mods["w4"]
     import feas8
