@@ -75,6 +75,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 | `docs/mechanical/KNEE_PAD.md` | the 135° seated-crouch knee pad (JAD-65, checklist item 45) |
 | `docs/mechanical/KNEE_ROM_155_STUDY.md` | can the knee flex to about 155° (human deep squat 154–157°)? |
 | `docs/mechanical/PELVIS_HOUSING.md` | the pelvis electronics bay (backlog item 39) |
+| `docs/mechanical/SLOT_MAP_6FT_L.md` | six-foot L (1830 mm) slot map: every component mounting position and interface (joint actuators, sensors, eye camera, compute, battery/BMS, power distribution, audio, harness), with the scaled requirement and whether the locked $18,010 actuator baseline covers it (Craig, 2026-12-12 5:34 AM PT; specification only) |
 | `docs/mechanical/SPINE_OPENING.md` | the passage between the pelvis bay and the torso (and the dock window in the skin) |
 | `docs/mechanical/TOE_TENDON_REDESIGN.md` | A tendon that reacts on the shank and unloads the ankle |
 | `docs/mechanical/TORSO_SHELL.md` | torso shell (checklist item 37) |
