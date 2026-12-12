@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           prs=$(gh api "repos/$REPO/commits/$SHA/pulls" \
             --jq ".[] | select(.merged_at != null and .base.ref == \"main\" and .merge_commit_sha == \"$SHA\" and .head.repo.full_name == \"$REPO\") | \"\(.number) \(.head.ref)\"")
-          if [ "$EVENT" = "workflow_dispatch" ]; then
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$EVENT" = "main_ci" ]; then
             # Dispatched main CI (after an auto-merge): also sweep merged head branches left from earlier auto-merges,
             # which never got main CI. Same safety checks below: tip fully contained in main, never main, never auto-opt-*.
             old=$(gh api --paginate "repos/$REPO/pulls?state=closed&base=main&per_page=100" \
@@ -49,6 +49,11 @@ jobs:
               echo "PR #$num: head branch is main; skipping."
               continue
             fi
+                      open_prs=$(gh pr list --repo "$REPO" --head "$branch" --state open --json number --jq 'length')
+                      if [ "$open_prs" != "0" ]; then
+                        echo "PR #$num: branch $branch has an open PR; keeping it."
+                        continue
+                      fi
             enc_branch=$(jq -rn --arg b "$branch" '$b|@uri')
             if ! cmp=$(gh api "repos/$REPO/compare/main...$enc_branch" --jq '"\(.status) \(.ahead_by)"' 2>/dev/null); then
               echo "PR #$num: branch $branch no longer exists; skipping."

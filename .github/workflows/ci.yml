@@ -47,3 +47,70 @@ jobs:
         run: |
           pip install "platformio==6.2.0"
           pio run -d firmware
+
+  cleanup-merged-branches:
+    # Runs inside main's own CI (push or the dispatch made by Auto PR). A CI run started with GITHUB_TOKEN does not
+    # start workflow_run workflows when it completes, so auto-branch-cleanup.yml never ran for dispatched main CI.
+    needs: build-and-test
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      SHA: ${{ github.sha }}
+      EVENT: main_ci
+    steps:
+      - name: Delete head branches of merged PRs (tip contained in main; never main, auto-opt-* or a branch with an open PR)
+        run: |
+          set -euo pipefail
+          prs=$(gh api "repos/$REPO/commits/$SHA/pulls" \
+            --jq ".[] | select(.merged_at != null and .base.ref == \"main\" and .merge_commit_sha == \"$SHA\" and .head.repo.full_name == \"$REPO\") | \"\(.number) \(.head.ref)\"")
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$EVENT" = "main_ci" ]; then
+            # Dispatched main CI (after an auto-merge): also sweep merged head branches left from earlier auto-merges,
+            # which never got main CI. Same safety checks below: tip fully contained in main, never main, never auto-opt-*.
+            old=$(gh api --paginate "repos/$REPO/pulls?state=closed&base=main&per_page=100" \
+              --jq '.[] | select(.merged_at != null and .head.repo.full_name == $ENV.REPO) | "\(.number) \(.head.ref)"')
+            prs=$(printf '%s\n%s\n' "$prs" "$old" | sed '/^$/d' | sort -u -k2,2)
+          fi
+          if [ -z "$prs" ]; then
+            echo "No merged PR to clean up; nothing to delete."
+            exit 0
+          fi
+          fail=0
+          while read -r num branch; do
+            [ -z "$branch" ] && continue
+            case "$branch" in auto-opt-*) echo "PR #$num: branch $branch is auto-opt-*; skipping."; continue ;; esac
+            if [ "$branch" = "main" ]; then
+              echo "PR #$num: head branch is main; skipping."
+              continue
+            fi
+                      open_prs=$(gh pr list --repo "$REPO" --head "$branch" --state open --json number --jq 'length')
+                      if [ "$open_prs" != "0" ]; then
+                        echo "PR #$num: branch $branch has an open PR; keeping it."
+                        continue
+                      fi
+            enc_branch=$(jq -rn --arg b "$branch" '$b|@uri')
+            if ! cmp=$(gh api "repos/$REPO/compare/main...$enc_branch" --jq '"\(.status) \(.ahead_by)"' 2>/dev/null); then
+              echo "PR #$num: branch $branch no longer exists; skipping."
+              continue
+            fi
+            status=${cmp% *}
+            ahead=${cmp#* }
+            if { [ "$status" = "behind" ] || [ "$status" = "identical" ]; } && [ "$ahead" -eq 0 ]; then
+              if gh api -X DELETE "repos/$REPO/git/refs/heads/$enc_branch"; then
+                echo "PR #$num: deleted merged branch $branch (status $status, ahead_by $ahead)."
+              else
+                echo "PR #$num: could not delete branch $branch."
+                fail=1
+              fi
+            else
+              echo "PR #$num: branch $branch is not fully contained in main (status $status, ahead_by $ahead); keeping it."
+            fi
+          done <<< "$prs"
+          exit $fail
