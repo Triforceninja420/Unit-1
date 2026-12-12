@@ -2635,3 +2635,15 @@ Open items: OPEN_FLAGS B24. No approved spec changed with this entry.
 3. **GO on the 1.2–1.4 m/s walking work**, which had been parked earlier today. Work is starting. OPEN_FLAGS B23 (i) records the GO; the tracking gap (B23 (e)) stays open.
 
 No approved spec changed with this entry.
+
+## 2026-12-11, about 5:30 PM PT — Parallel ankle in the sim: the DM-J6248P RSU ankle is a selectable model; the pass-8 picks do not stand on it (Craig 4:23 PM PT)
+
+**Craig, Dec 11, 2026, 4:23 PM PT (added scope 4:26 PM PT):** model the approved front-stacked DM-J6248P RSU ankle in the MuJoCo sim, keep the serial model available, run a practice-only stand / walk / floor sanity check with the pass-8 picks unchanged, no retuning, no held-out sets.
+
+- **Built:** `sim/mujoco/rsu_ankle.py` and `build_model.py --ankle rsu_j6248p` (`serial_sts3250` = the pass-8 ankle, default unchanged). Coupled J^-T motor limits (97 N m peak, 5.81 rad/s no-load per motor), +-25 deg stops, reflected rotor armature, motor mass on the shank (660 g each, manual V1.4; the product page says 628 g), 4 mm cranks (pick C). Worst-pose roll 27.1-39.2 N m against the serial 4.90; pitch 40.8-56.9 N m against 11.6. Doc `docs/sim/PARALLEL_ANKLE_SIM.md`; tests `test/sim/test_rsu_ankle.py`; results `sim/mujoco/results/parallel_ankle_sim.json`.
+- **Result (MuJoCo ESTIMATES, practice sets only, 19 stand runs + 11 floors per size):** serial reproduces pass 8 (stand 19 / 17 / 19 / 19 / 17 / 19 at S / HD-S / M / HD-M / L / HD). The full RSU model stands 0 of 19 and passes 0 of 11 floors at every size. Attribution runs are in the doc. OPEN_FLAGS E85 updated, E89 (the picks do not carry over; an RSU tuning pass is needed) and E90 (dorsiflexion 29-30 deg against the +-25 deg stop) added.
+- **Jade's calls for Craig's review:** keep the serial pitch servo mass on the shank (about 0.1 kg heavier than the net figure of PARALLEL_ANKLE_RSU.md section 6, the conservative side); diagonal armature at neutral only; the controller keeps the serial ratings in the model of record so nothing is retuned; U-joint at the sim's ankle point; kneel pad mass not included (not sized).
+- **Not run (by instruction):** HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, any retuning, the 0.5 and 1 deg floor levels (they are FLOOR_EVAL levels; the practice neighbours were run instead).
+- **Pick for Craig:** start an RSU-specific tuning pass on practice sets only? [yes]
+
+No approved spec changed with this entry.
