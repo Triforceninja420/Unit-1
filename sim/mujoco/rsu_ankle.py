@@ -203,8 +203,62 @@ def summary(n, crank_t=CRANK_T):
                 worst=w, armature=armature(n, crank_t), shank_g=sum(x[1] for x in shank_lumps(n, crank_t)), serial_ankle_g=serial_g)
 
 
+# ---- RSU leg-clearance envelope (Craig 6:56 PM PT Dec 11, pick 1) ------------------------------------------------------------
+CLR_MARGIN_MM = 20.0                              # the same margin as the serial stage (strict rule)
+CRANK_W = 18.0                                    # mm, crank plate width (as bom/parallel_ankle_rsu.rsu_lumps)
+CLR_PREFIX = "rsu_clr"
+
+
+def clearance_shapes(n, th=0.0, ph=0.0, mirror=False, crank_t=CRANK_T):
+    """The RSU envelope of one shank at the ankle pose (pitch th, roll ph, rad), for the leg clearance check, in the U frame, mm:
+    the two motor cradles (cylinders, axis y, R 41 x half-length 34.25 mm, as bom/rsu_shank_frame.py), the two crank plates
+    (boxes CRANK_W wide and crank_t thick, from 9 mm behind the motor axis to 9 mm past the pin) and the two rods (capsules from the foot-side lug to the pin; rod diameter
+    from bom/parallel_ankle_rsu.rod_size). The right leg is the mirror image (y -> -y, roll -> -roll).
+    Returns [(label, kind, p0, p1, radius_mm)], 6 shapes, always in the same order. For a "box" shape p0 / p1 are the ends of
+    the plate's centre line and radius_mm is its half thickness along y."""
+    P = _bom()
+    M = P["ACT"]["J6248P"]
+    R_env, W_env = M["od"] / 2 + 3.0, M["h"] / 2 + 3.0
+    C = chains(n, 1, crank_t)
+    ph_ = -ph if mirror else ph
+    al = crank_angles(C, th, ph_)
+    if al is None:                                # outside the linkage workspace: hold the neutral pose
+        th, ph_ = 0.0, 0.0
+        al = crank_angles(C, 0.0, 0.0)
+    R = _rot(th, ph_)
+    out = []
+    for k, ch in enumerate(C):
+        out.append((f"cradle{k}", "cylinder", (ch["xc"], -W_env, ch["zc"]), (ch["xc"], W_env, ch["zc"]), R_env))
+    for k, (ch, a) in enumerate(zip(C, al)):
+        pin = (ch["xc"] + ch["d"] * ch["rc"] * math.cos(a), ch["yp"], ch["zc"] + ch["rc"] * math.sin(a))
+        lug = tuple(float(v) for v in R @ np.array((ch["a"], ch["yl"], -ch["c"])))
+        d_rod = P["rod_size"](PEAK_NM / (ch["rc"] / 1000), ch["L"])
+        out.append((f"crank{k}", "box", (ch["xc"], ch["yp"], ch["zc"]), pin, crank_t / 2.0))
+        out.append((f"rod{k}", "capsule", lug, pin, d_rod / 2.0))
+    if mirror:
+        out = [(lab, kd, (p0[0], -p0[1], p0[2]), (p1[0], -p1[1], p1[2]), r_) for lab, kd, p0, p1, r_ in out]
+    return out
+
+
+def _pose(kind, p0, p1, rad, u):
+    """(pos, quat wxyz, size) in the shank frame, m, of a clearance shape (U frame points p0, p1 in mm; u = U in the shank frame)."""
+    a, b = np.array(p0, float) / 1000.0, np.array(p1, float) / 1000.0
+    if kind == "cylinder":
+        return 0.5 * (a + b) + u, np.array([0.70710678, 0.70710678, 0.0, 0.0]), np.array([rad / 1000.0, 0.5 * float(np.linalg.norm(b - a)), 0.0])
+    v = b - a
+    L = float(np.linalg.norm(v))
+    if kind == "box":                                  # local x along the crank, local y = world y, local z = the in-plane normal
+        beta = math.atan2(-v[2], v[0])                  # rotation about +y taking x to (cos b, 0, -sin b)
+        half = np.array([0.5 * L + CRANK_W / 2000.0, rad / 1000.0, CRANK_W / 2000.0])
+        return 0.5 * (a + b) + u, np.array([math.cos(beta / 2), 0.0, math.sin(beta / 2), 0.0]), half
+    q = np.zeros(4)
+    import mujoco
+    mujoco.mju_quatZ2Vec(q, v / max(L, 1e-9))
+    return 0.5 * (a + b) + u, q, np.array([rad / 1000.0, 0.5 * L, 0.0])
+
+
 # ---- model conversion -----------------------------------------------------------------------------------------------------
-def convert(xml_in, n, xml_out, stops=True, ratings="serial", mass=True):
+def convert(xml_in, n, xml_out, stops=True, ratings="serial", mass=True, clearance=True):
     """Write the RSU version of a built model (two-hinge pitch-over-roll ankle) and its .meta.json. Kp / kv unchanged.
     stops: +-25 deg (False keeps the built stops: attribution runs only). ratings: the per-axis stall / no-load speed the
     CONTROLLER reads from the meta ("serial" = unchanged firmware, the pass-8 picks see the ratings they were tuned with;
@@ -241,6 +295,14 @@ def convert(xml_in, n, xml_out, stops=True, ratings="serial", mass=True):
                                         pos=f"{x / 1000:.6g} 0 {-L_m + z / 1000:.6g}", mass=f"{g / 1000:.6g}", contype="0",
                                         conaffinity="0", group="3", rgba="0.2 0.6 0.3 0.3"))
             shank.insert(1, e)
+        if clearance and mass:           # zero-mass, contact-free envelope geoms for the leg clearance check (group 4)
+            u = np.array((0.0, 0.0, -L_m))
+            for k, (lab, kind, p0, p1, rad) in enumerate(clearance_shapes(n, mirror=(side == "R"))):
+                pos, quat, size = _pose(kind, p0, p1, rad, u)
+                at = dict(name=f"{side}_{CLR_PREFIX}{k}", type="cylinder" if kind == "cylinder" else kind, contype="0", conaffinity="0",
+                          group="4", density="0", rgba="0.9 0.4 0.1 0.2", pos=" ".join(f"{v:.6g}" for v in pos),
+                          quat=" ".join(f"{v:.8g}" for v in quat), size=" ".join(f"{v:.6g}" for v in size[:{"cylinder": 2, "capsule": 2, "box": 3}[kind]]))
+                shank.insert(1, ET.Element("geom", at))
     for a in rootx.iter("motor"):
         if a.get("joint", "").endswith(("ankle_pitch", "ankle_roll")):
             a.set("ctrlrange", "-200 200")
@@ -325,6 +387,77 @@ def _job(a):
 
 def strict(r):
     return (not r["fell"]) and r.get("clear_mm") is not None and r["clear_mm"] >= 20 and (r.get("end_tilt_deg") or 99) <= 10
+
+
+MIN_SPEED_FRAC = 0.5                             # Craig 6:56 PM PT, pick 2: walked at least 50 % of the planned speed
+
+
+def strict_rsu(r):
+    """The strict rule on the RSU model (Craig 6:56 PM PT): the serial rule (no fall, end tilt 10 deg or less, clearance 20 mm or
+    more) with the clearance measured on the RSU envelope (motor cradles, cranks, rods against the other leg), plus a minimum
+    walking speed: the measured speed is at least 50 % of the planned speed, so standing still does not pass."""
+    return bool(strict(r) and r.get("v_plan") and (r.get("sp") or 0.0) >= MIN_SPEED_FRAC * r["v_plan"])
+
+
+def build_clearance_models(sizes=SIZES, name="rsu_clr"):
+    """The pass-8 models converted with the RSU model of record plus the clearance envelope: RSU_MODELS/<name>/clrfull_<n>."""
+    for n in sizes:
+        d = os.path.join(RSU_MODELS, name, f"clrfull_{n}")
+        os.makedirs(d, exist_ok=True)
+        convert(os.path.join(PASS8_MODELS, f"clrfull_{n}", f"unit1_{n}.xml"), n, os.path.join(d, f"unit1_{n}.xml"), **VARIANTS["rsu"])
+
+
+def clearance_update(m, d, size, ids):
+    """Move the crank and rod shapes of both legs to the current ankle pose (geom_pos / quat / size only; the geoms have no
+    contact and no mass, so the dynamics do not change), then refresh the kinematics. ids[side] = dict(g=[6 geom ids], qp, qr, u)."""
+    import mujoco
+    for s_, I in ids.items():
+        th, ph = float(d.qpos[I["qp"]]), float(d.qpos[I["qr"]])
+        for g, (lab, kind, p0, p1, rad) in zip(I["g"], clearance_shapes(size, th, ph, mirror=(s_ == "R"))):
+            if kind == "cylinder":
+                continue
+            pos, quat, sz = _pose(kind, p0, p1, rad, I["u"])
+            m.geom_pos[g], m.geom_quat[g] = pos, quat
+            n_ = 3 if kind == "box" else 2
+            m.geom_size[g][:n_] = sz[:n_]
+            m.geom_rbound[g] = float(np.linalg.norm(sz[:n_]))
+    mujoco.mj_kinematics(m, d)
+
+
+def patch_probe(w3, size):
+    """Make the pass-8 clearance probe (w3.Probe) measure the RSU envelope: its own geoms are the clearance geoms of the leg (the
+    cranks and rods follow the ankle pose at every probe tick), the other leg is the serial set (foot, toe, shank, ankle) plus the
+    other leg's clearance geoms. size = the walk size. Idempotent per process."""
+    import mujoco
+    w3._rsu_clr_size = size
+    if getattr(w3.Probe, "_rsu_clr", False):
+        return
+    init, tick = w3.Probe.__init__, w3.Probe.tick
+    def new_init(self, r):
+        init(self, r)
+        m = r.m
+        gname = lambda g: mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, g) or ""
+        mine = {s: sorted((g for g in range(m.ngeom) if gname(g).startswith(f"{s}_{CLR_PREFIX}")), key=lambda g: int(gname(g)[len(f"{s}_{CLR_PREFIX}"):]))
+                for s in "LR"}      # in clearance_shapes order (the converter inserts them in reverse)
+        self._clr = None
+        if not mine["L"]:
+            return
+        skip = lambda g: any(t in gname(g) for t in ("_shank_rsu", "_ankle_ucross"))
+        self.st = mine
+        self.oth = {s: [g for g in self.oth[s] if not skip(g)] + mine["R" if s == "L" else "L"] for s in "LR"}
+        self._clr = {}
+        for s in "LR":
+            ab = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, f"{s}_ankle")
+            self._clr[s] = dict(g=mine[s], u=np.array(m.body_pos[ab], float),
+                                qp=int(m.jnt_qposadr[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, f"{s}_ankle_pitch")]),
+                                qr=int(m.jnt_qposadr[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, f"{s}_ankle_roll")]))
+    def new_tick(self, t):
+        if getattr(self, "_clr", None) and (self.n + 1) % 4 == 0 and self.up:
+            clearance_update(self.r.m, self.r.d, w3._rsu_clr_size, self._clr)
+        tick(self, t)
+    w3.Probe.__init__ = new_init
+    w3.Probe.tick = new_tick
+    w3.Probe._rsu_clr = True
 
 
 def check(sizes=SIZES, floors=True, procs=6):
