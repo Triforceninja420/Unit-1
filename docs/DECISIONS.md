@@ -3383,3 +3383,15 @@ No approved spec of the small-scale sizes changed with this entry.
 - B-lite flat practice (ROBUST + TUNE): 19/19 (was 13/19; seed3, seed7, knee_x0.99, knee_x0.985, mass_+6pct and friction_x0.65 now pass); end tilt 0.5-2.6 deg. Neighbouring settings score 18-19/19. 628.5 kg RETUNE6 19/19 and small L 18/19 re-run unchanged. MuJoCo ESTIMATES; no held-out set.
 
 No approved spec changed with this entry.
+
+## 2026-12-12, 8:10 AM PT — Six-foot L mass-reduction pass (stock swaps, Craig's standing auto-pick rule)
+
+- **Goal:** the all-slots-filled six-foot L budgeted 112.42 kg (ESTIMATE), over Craig's 80-100 kg target. Rule: stock first; every swap meets its slot's scaled requirement, re-checked at a 100 kg basis (Jade's call, for margin).
+- **Applied (recommended stock picks):** torso pitch X15-450 → MyActuator X12-320; torso roll, ankle roll x2 and girdle elevation x2 RS04 → CubeMars AK80-64; shoulder roll x2 and neck tilt RS03 → RobStride RS06; neck roll RS03 → RobStride RS00; cover shell 1.5 → 1.0 mm (Jade's call for Craig's review). Swaps -7.05 kg, +$3,104.50.
+- **Correction:** Victron Orion-Tr 48/12-30 is 1.8 kg each per datasheet (was ESTIMATE 1.3 kg): +1.06 kg. Shank tube wall 2.0 → 2.25 mm at the 100 kg basis: +0.09 kg.
+- **Result:** 106.53 kg (ESTIMATE), 6.53 kg over the ceiling. Priced list $34,889.17 ($32,449.17 stock + $2,440.00 custom ESTIMATE), from $31,784.67. At this mass B-lite falls short at: ankle pitch X15-450 (need 283.7 / 146.9 N·m vs 450 / 145); shoulder pitch RS03 (need 63.4 / 14.7 N·m vs 60 / 20).
+- **Sim (practice sets only, torque cap at ref stall x mass ratio):** 106.53 kg: 5/5 verify, stand 19/19, flat 0/19, push 0/72 with the unchanged controller; flat 6/19 with the PR #51 RETUNE_BLITE controller (13/19 at 97.15 kg, 6/19 at 112.42 kg) and 18/19 with the PR #54 per-joint gains (19/19 at 97.15 kg). Controller files not touched.
+- **Needs Craig (design choice, not decided here):** to reach 100 kg, defer the later-phase shoulder girdle (4 joints) and neck roll (101.43 kg) and hold out the PCM until a measured thermal need sizes it (98.74 kg, flat 14/19 PR #51, 18/19 PR #54). Recommended: both. Alternative: 13S6P instead of the PCM step (99.12 kg, about 57 min walking).
+- **For the fabricator:** AK80-64 input window vs 54.6 V (fallback RS04); mounting and CAN mix for X12-320, AK80-64, RS06, RS00; 1.0 mm shell stiffness; harness gauges; end fittings to the actuator flanges. Details: `docs/overview/FULLSIZE_MASS_BUDGET.md` section 9.
+
+No approved spec of the small-scale sizes changed with this entry.
