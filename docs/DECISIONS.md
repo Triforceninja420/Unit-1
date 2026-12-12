@@ -3250,3 +3250,9 @@ No approved spec, servo, pick or joint stop changed with this entry.
 **For the fabricator.** The confirm-before-cutting list of the AK45-10 hip block (docs/mechanical/HIP_BLOCK_AK45.md section 4); CAN extension to IDs 3 and 9 and the bus terminators; two 6S hip feeds and fuses; bench B32 for IDs 3 and 9 (direction, zero, gains).
 
 No approved spec changed with this entry.
+
+## 2026-12-12, about 1:10 AM PT — Old walk docs retired, GAIT_GAP_PROPOSAL superseded banner (Craig approved at about 12:45 AM PT; Jade, branch retire-walk-docs-2026-12-12)
+
+Craig approved both open items of the 2026-12-12 repo audit (`docs/AUDIT_2026-12-12.md`). (1) `docs/sim/WALK_MODE_PASS2.md` to `WALK_MODE_PASS7.md` and `docs/sim/UPHILL_DIAGNOSIS.md` were moved to `retired/docs/sim/` (same file names; content unchanged except path references). Every doc, code comment, test docstring and result-note reference was updated to the new paths, and `docs/MOVED_FILES.md` now maps the old paths, which is how the older entries in this file still resolve. Walk pass 8 (`docs/sim/WALK_MODE_PASS8.md`) is the walk of record. (2) A superseded banner was added at the top of `docs/mechanical/GAIT_GAP_PROPOSAL.md`: the XH540-W150-T knee approval is superseded by the AK45-10 decision of 2026-12-09, 11:37 PM PT. No design value, threshold or logic changed.
+
+No approved spec changed with this entry.
