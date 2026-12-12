@@ -24,6 +24,7 @@
 | `bom/current_study.py` | Peak-load battery-current study (Jade, 2026-12-09; Craig's 10:40 PM PT request) |
 | `bom/dock_study.py` | Charging dock for the 6S system: charge current per pack, dock supply, contacts moved to the pod's rear face, alignment, charge fuse (Jade, 2026-12-10, Craig's 1:21 ... |
 | `bom/elbow_upgrade_study.py` | Elbow upgrade study, all six sizes (Craig 2026-12-10 5:42 AM PT, audit pick 4: "Upgrade" the elbow to a stronger actuator class) |
+| `bom/hands.py` | Hand design study (Craig 2026-12-11 3:57 PM PT): grip targets, tendon vs direct-drive finger force, per-finger mass, arm inertia about the shoulder; block in docs/mechanical/HAND_DESIGN.md |
 | `bom/harness_bundle.py` | Conductor bundle cross-sections for the pelvis and torso openings (docs/mechanical/SPINE_OPENING.md, docs/mechanical/PELVIS_HOUSING.md) |
 | `bom/head_design.py` | Head design (checklist item 38): head shell envelope, eye / jaw / camera fit and fill per size |
 | `bom/human_gait_reference.py` | Human gait reference values derived from the public Rehazenter adult walking dataset (not run in CI) |
