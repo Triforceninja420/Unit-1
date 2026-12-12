@@ -2,6 +2,8 @@
 
 Written 2026-12-09 (Jade, for Craig). **Status: the firmware module and its host tests exist; nothing has run on a servo.** Every number is tagged like `docs/BENCH_PROCEDURES.md`: `[doc]` quoted from a document or datasheet named on the line, `[derived]` computed from numbers in this repository (the computation is shown), `[none]` no source exists, so the value is a design proposal that a bench procedure (B19 to B23) replaces. A `[none]` value is not a claim.
 
+> **Hand baseline update (Craig's hand picks, 2026-12-11, 4:30 PM PT; `docs/mechanical/HAND_DESIGN.md` section 11).** The mechanical baseline is now tendon drive with 3 mm spools and 4.0 s / 3.5 s mm MCP / PIP tendon pulleys on the long fingers (pick 4a), and a power-flexor class (STS3215 class; the exact part is for the fabricator) on each long finger's MCP, 4 per hand, torque-capped at 0.536 N·m (pick 3a). This page describes the V1 firmware module as written for the hand as drawn (STS3032 on every finger joint, 5 mm spool, `k` from the 5 mm spool). Its firmware constants (`k_j`, the sheath lost motion in spool degrees, the speed limits) assume that hardware and must be recalibrated for the baseline (B19) before it is driven; the firmware itself is not changed here.
+
 **Scope (Craig's rule for this pass):** the existing 30 Feetech STS3032 finger servos (15 per hand, thumbs included), the tendons and the stepped spools stay as designed. No gripper, sensor or servo is added or swapped. The module only commands what exists: goal position, speed, acceleration and torque limit of each STS3032, and reads back what the servo already reports.
 
 ## 1. What the hand is (as designed)
