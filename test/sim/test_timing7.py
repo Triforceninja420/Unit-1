@@ -1,4 +1,4 @@
-"""Walk pass 7 timing search helpers (sim/mujoco/timing7.py, docs/sim/WALK_MODE_PASS7.md). No MuJoCo."""
+"""Walk pass 7 timing search helpers (sim/mujoco/timing7.py, retired/docs/sim/WALK_MODE_PASS7.md). No MuJoCo."""
 import os
 import random
 import sys

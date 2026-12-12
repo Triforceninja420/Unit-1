@@ -1,4 +1,4 @@
-"""Walk pass 5 torque-aware joint layer (sim/mujoco/torque5.py, docs/sim/WALK_MODE_PASS5.md): reference rate limit,
+"""Walk pass 5 torque-aware joint layer (sim/mujoco/torque5.py, retired/docs/sim/WALK_MODE_PASS5.md): reference rate limit,
 error clamp and speed governor on a stub robot. No MuJoCo."""
 import os
 import sys

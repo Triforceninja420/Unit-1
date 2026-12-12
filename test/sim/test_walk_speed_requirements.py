@@ -1,4 +1,4 @@
-"""Walk pass 3 (docs/sim/WALK_MODE_PASS3.md): stretch speed targets and the paper actuator-requirements study
+"""Walk pass 3 (retired/docs/sim/WALK_MODE_PASS3.md): stretch speed targets and the paper actuator-requirements study
 (sim/walk_speed_requirements.py, sim/mujoco/results/walk_speed_requirements.json), the slow-walk bars kept (Craig 2:51 PM PT
 pick 3), the 40.82 kg cap used (Craig 3:02 PM PT) and the swing-profile option in sim/mujoco/dcm_walk.py."""
 import math
