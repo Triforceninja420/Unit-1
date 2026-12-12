@@ -30,7 +30,7 @@ The skeletal foot is a **hybrid**: a curved carbon leaf-spring keel, a wide fore
 | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | MTP axis ahead of the ankle pitch axis, mm (sim model) | 40.6 | 43.7 | 46.6 | 49.7 | 52.8 | 52.8 |
-| Complete design mass, high, plus both feet's silicone skin, kg | 15.33 | 16.28 | 16.49 | 18.20 | 17.65 | 19.00 |
+| Complete design mass, high, plus both feet's silicone skin, kg | 15.34 | 16.28 | 16.49 | 18.20 | 17.65 | 19.00 |
 | Heel-rise torque, N·m (high mass) | 6.11 | 6.98 | 7.54 | 8.87 | 9.14 | 9.84 |
 | Heel-rise torque, N·m (sim mid mass, as the walking job) | 5.10 | 6.13 | 6.38 | 7.83 | 8.03 | 8.69 |
 | Target stall (1.20 × heel rise), N·m | 7.33 | 8.38 | 9.05 | 10.65 | 10.97 | 11.81 |
@@ -71,7 +71,7 @@ A series elastic element is not listed as a torque option: in series it stores a
 | B. 2.5:1 spur stage on the pitch STS3250 (roll stays direct) | 1.80 | 1.57 | 1.45 | 1.24 | 1.20 | 1.12 |
 | C. XM540-W270-T class direct on pitch | 1.60 | 1.40 | 1.30 | 1.10 | 1.07 | 1.00 |
 | D. MX-64AT direct on pitch | 0.90 | 0.79 | 0.73 | 0.62 | 0.60 | 0.56 |
-| E. XH540-W150-T direct on pitch | 1.07 | 0.93 | 0.86 | 0.73 | 0.71 | 0.66 |
+| E. XH540-W150-T direct on pitch | 1.06 | 0.93 | 0.86 | 0.73 | 0.71 | 0.66 |
 | F. AK45-10 on pitch | 1.08 | 0.95 | 0.87 | 0.75 | 0.72 | 0.67 |
 
 **Mass and centre of mass against the 40.82 kg cap (both ankles; added mass placed at the ankle axis, ESTIMATE)**
@@ -79,16 +79,16 @@ A series elastic element is not listed as a torque option: in series it stores a
 | Option | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | B. 2.5:1 spur stage on the pitch STS3250 (roll stays direct) | mass added, g | 374 | 374 | 374 | 374 | 374 | 374 |
-|  | complete high mass, kg (margin to 40.82) | 15.70 (25.12) | 16.66 (24.16) | 16.87 (23.95) | 18.57 (22.25) | 18.02 (22.80) | 19.38 (21.44) |
+|  | complete high mass, kg (margin to 40.82) | 15.71 (25.11) | 16.66 (24.16) | 16.87 (23.95) | 18.57 (22.25) | 18.02 (22.80) | 19.38 (21.44) |
 |  | CoM shift from the ankle axis, x / z mm | +0.08 / -5.3 | -0.11 / -5.3 | -0.08 / -5.7 | -0.17 / -5.3 | -0.18 / -6.0 | -0.18 / -5.5 |
 | C. XM540-W270-T class direct on pitch | mass added, g | 181 | 181 | 181 | 181 | 181 | 181 |
-|  | complete high mass, kg (margin to 40.82) | 15.51 (25.31) | 16.46 (24.36) | 16.68 (24.14) | 18.38 (22.44) | 17.83 (22.99) | 19.18 (21.64) |
+|  | complete high mass, kg (margin to 40.82) | 15.52 (25.30) | 16.46 (24.36) | 16.68 (24.14) | 18.38 (22.44) | 17.83 (22.99) | 19.18 (21.64) |
 |  | CoM shift from the ankle axis, x / z mm | +0.04 / -2.6 | -0.05 / -2.6 | -0.04 / -2.8 | -0.08 / -2.6 | -0.09 / -2.9 | -0.09 / -2.7 |
 | D. MX-64AT direct on pitch | mass added, g | 121 | 121 | 121 | 121 | 121 | 121 |
-|  | complete high mass, kg (margin to 40.82) | 15.45 (25.37) | 16.40 (24.42) | 16.62 (24.20) | 18.32 (22.50) | 17.77 (23.05) | 19.12 (21.70) |
+|  | complete high mass, kg (margin to 40.82) | 15.46 (25.36) | 16.40 (24.42) | 16.62 (24.20) | 18.32 (22.50) | 17.77 (23.05) | 19.12 (21.70) |
 |  | CoM shift from the ankle axis, x / z mm | +0.03 / -1.8 | -0.04 / -1.7 | -0.03 / -1.9 | -0.06 / -1.8 | -0.06 / -2.0 | -0.06 / -1.8 |
 | E. XH540-W150-T direct on pitch | mass added, g | 181 | 181 | 181 | 181 | 181 | 181 |
-|  | complete high mass, kg (margin to 40.82) | 15.51 (25.31) | 16.46 (24.36) | 16.68 (24.14) | 18.38 (22.44) | 17.83 (22.99) | 19.18 (21.64) |
+|  | complete high mass, kg (margin to 40.82) | 15.52 (25.30) | 16.46 (24.36) | 16.68 (24.14) | 18.38 (22.44) | 17.83 (22.99) | 19.18 (21.64) |
 |  | CoM shift from the ankle axis, x / z mm | +0.04 / -2.6 | -0.05 / -2.6 | -0.04 / -2.8 | -0.08 / -2.6 | -0.09 / -2.9 | -0.09 / -2.7 |
 | F. AK45-10 on pitch | mass added, g | 375 | 375 | 375 | 375 | 375 | 375 |
 |  | complete high mass, kg (margin to 40.82) | 15.71 (25.11) | 16.66 (24.16) | 16.87 (23.95) | 18.58 (22.24) | 18.02 (22.80) | 19.38 (21.44) |
@@ -104,9 +104,9 @@ A spring engaged from 0° dorsiflexion adds plantarflexion torque in late stance
 
 | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Spring torque needed at 10° heel-off, N·m | 2.42 | 3.47 | 4.15 | 5.75 | 6.07 | 6.91 |
-| Rate, N·m per degree | 0.242 | 0.347 | 0.415 | 0.575 | 0.607 | 0.691 |
-| Spring torque at a 30° stop, N·m (motor stall 4.90) | 7.27 | 10.42 | 12.44 | 17.24 | 18.20 | 20.72 |
+| Spring torque needed at 10° heel-off, N·m | 2.43 | 3.47 | 4.15 | 5.75 | 6.07 | 6.91 |
+| Rate, N·m per degree | 0.243 | 0.347 | 0.415 | 0.575 | 0.607 | 0.691 |
+| Spring torque at a 30° stop, N·m (motor stall 4.90) | 7.28 | 10.42 | 12.44 | 17.24 | 18.20 | 20.72 |
 | Motor can hold the 30° stop against it | no | no | no | no | no | no |
 
 **G does not work alone:** the spring torque falls to zero as the heel rises (the ankle plantarflexes back through 0°), exactly when the push-off needs it, and a spring stiff enough for heel-off overpowers the motor at a deeper dorsiflexion stop at every size. It would need a clutch or latch (parts TBD, not in the repo data). The existing toe spring adds only 7.5 mN·m of plantar moment per degree (`docs/mechanical/ANKLE_JOINT.md` 13.1). Spring part selection would be for the fabricator.

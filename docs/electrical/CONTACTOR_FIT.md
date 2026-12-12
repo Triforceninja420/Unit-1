@@ -42,11 +42,11 @@
 | Case | x (mm) |
 | :--- | ---: |
 | Torso grown symmetric about the spine, the pod follows the torso back face 15.05 mm aft (the first torso-job convention; before the layout move) | -4.5 |
-| Pod envelope at the pelvis-bay back wall (the dock's convention); the torso deepens forward; contactor in the pod (the 2:50 AM PT pick, before the layout move) | -0.5 |
+| Pod envelope at the pelvis-bay back wall (the dock's convention); the torso deepens forward; contactor in the pod (the 2:50 AM PT pick, before the layout move) | -0.4 |
 | **Same, with the S pod's contents centroid 7.5 mm forward of the envelope centre by layout (Craig 3:27 AM PT; the sim, mass_gaps and the docs read `bom/power_dist_study.py` `POD_FWD_MM`)** | **+0.7** |
-| (d) contactor in the torso at the spine axis, pod 100.03 mm deep, torso depth 102.1 mm (before the layout move) | +2.7 |
-| Forward move of the pod's mass needed to reach 0 (mm); the CoM moves 0.152 mm per mm of the pod and its gaps | 3.0 |
-| Torso volume a rigid move of the whole envelope would take, nested into the torso rear (cm³ of the 297–347 free); not done, section E | 45 |
+| (d) contactor in the torso at the spine axis, pod 100.03 mm deep, torso depth 102.1 mm (before the layout move) | +2.8 |
+| Forward move of the pod's mass needed to reach 0 (mm); the CoM moves 0.152 mm per mm of the pod and its gaps | 2.9 |
+| Torso volume a rigid move of the whole envelope would take, nested into the torso rear (cm³ of the 297–347 free); not done, section E | 44 |
 
 **C2. Why the move is a layout, not a rigid shift of the S pod (mm, S; ESTIMATES; no pod CAD)**
 
