@@ -1,4 +1,4 @@
-# Stair test: geometry, harness, frozen split and baseline (all six sizes)
+# STAIR_TEST.md — Stair test for all six sizes: geometry, harness, frozen split and baseline
 
 *Jade, Dec 11 2026, written after Craig's 4:23 PM PT brief (third priority, start today). Every number is a MuJoCo sim ESTIMATE of the pass-8 walk controller of record; nothing here is hardware data. Script: `sim/mujoco/stair_test.py`; tests: `test/sim/test_stair_test.py`; results: `sim/mujoco/results/stair_baseline_practice.json`.*
 
@@ -87,7 +87,7 @@ Each variant is (rise multiplier of the size's riser, tread margin over the sole
 | p11_rise1.25_margin30_mu0.7 | 1.25 | 30.0 | 0.7 |
 | p12_rise0.5_margin10_mu0.5 | 0.5 | 10.0 | 0.5 |
 
-- **HELDOUT (12 variants; frozen, NOT RUN, NOT TUNED ON).** Drawn once from `random.Random(20261211)` (rise multiplier 0.4 to 1.5, margin 8 to 45 mm, mu 0.4 to 1.0), written out as constants in `stair_test.py` (`HELDOUT`), none equal to a practice variant, and hashed together with both directions, the geometry constants (heights, soles, legs, IRC numbers, risers, landing, tolerances) and the source of the pass rule:
+- **HELDOUT (12 variants; frozen, NOT RUN, NOT TUNED ON).** Drawn once from `random.Random(20261211)` (rise multiplier 0.4 to 1.5, margin 8 to 45 mm, mu 0.4 to 1.0), written out as constants in `sim/mujoco/stair_test.py` (`HELDOUT`), none equal to a practice variant, and hashed together with both directions, the geometry constants (heights, soles, legs, IRC numbers, risers, landing, tolerances) and the source of the pass rule:
   `HELDOUT_SHA256 = 98832c32a4bc08a51bca4b96048a6b49e95ca248ec9491d83e68375f5f95a263`
   Enforced three ways: `run_set("heldout", ...)` exits unless `STAIR_HELDOUT_ONE_SHOT=1` is set and the digest still matches; a test fails if the constants no longer match the draw or the hash; a test fails if the results file holds any held-out variant. It is for the one-shot check after a stair-capable controller is frozen, on practice sets only until then. The next check needs the held-out set untouched, as with FLOOR_EVAL (already used once, so it needs a fresh frozen set, see `sim/mujoco/eval_sets9.py`).
 - Seeds: controller seed 0 for every flight. The variants carry the spread (rise, tread, friction); seed and mass spreads can be added the same way when a controller exists.
@@ -153,7 +153,7 @@ Reached level = the highest level any foot was loaded on (0 = never left the sta
 
 - **A stair-capable controller** (pick 2). Nothing in the walker uses terrain height today; this is the whole gap in the baseline.
 - **The one-shot held-out check** after a controller is frozen (`STAIR_HELDOUT_ONE_SHOT=1`).
-- **Parallel-ankle model.** This baseline uses the pass-8 ankle (two hinges); the other job's `build_model.py` option changes the ankle's limits, mass and inertia, so the baseline should be rerun on it before any stair result is used for the RSU ankle decision.
+- **Parallel-ankle model.** This baseline uses the pass-8 ankle (two hinges); the other job's `sim/mujoco/build_model.py` option changes the ankle's limits, mass and inertia, so the baseline should be rerun on it before any stair result is used for the RSU ankle decision.
 - **Stair torque in the sim** (knee, ankle pitch and roll peak torque on the flight) once a flight completes; BODY_AUDIT's analytic numbers are the only torque numbers so far.
 - **Step-to gait** (literal both feet on each tread) needs a controller that can march in place on the plain floor first.
 - **Reproducibility:** the walk-mode model generation (stage-clearance envelope, full silicone body) is outside the repo; the harness takes `--models-dir`.
