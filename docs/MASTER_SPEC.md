@@ -47,13 +47,17 @@ All sim ESTIMATES on the rated-torque servo model with the torque-aware layer on
 
 - **Spec (Craig, 2026-12-11):** each ankle is **3-DOF: plantarflexion, dorsiflexion and inversion-eversion**. It is no longer described as a single STS3250 servo.
 - **Today's design, for comparison:** the drawn ankle has pitch (plantarflexion and dorsiflexion, with the 2.5:1 pitch stage of Craig's 6:31 AM PT pick A1, drawn beside the ankle, D9) and roll (`cad/ankle_joint.scad`, two STS3250 in direct drive), plus the swiveling subtalar roll re-clock of the full-articulation design (`docs/articulation/LEGS.md`). The parallel RSU ankle study (1:05 PM PT, `docs/mechanical/PARALLEL_ANKLE_RSU.md`) maps the three motions on paper: plantarflexion and dorsiflexion are pitch, inversion-eversion is roll.
-- **Parallel RSU ankle study** (`docs/mechanical/PARALLEL_ANKLE_RSU.md`): the drawn serial STS3250 ankle stays the design of record until a fitting motor exists; the RSU chain is the target 3-DOF layout (Craig, 1:19 PM PT); neither DAMIAO motor (J6248P, J10010) fits the shank (E82).
+- **Parallel RSU ankle study** (`docs/mechanical/PARALLEL_ANKLE_RSU.md`): the RSU chain was the target 3-DOF layout at 1:19 PM PT and became a hard requirement at 3:04 PM PT (status below). No DAMIAO bay fits the old 38–65 mm on-axis shank band at any size (E82 per-size table).
 - **Locked ankle decisions (Craig confirmed 2026-12-11, 1:19 PM PT; `docs/DECISIONS.md`):**
   1. The RSU parallel linkage is the target 3-DOF ankle layout. The serial STS3250 ankle stays the design of record until a fitting motor exists.
   2. The knee-to-ankle distance is **not** lengthened.
   3. ±25° roll is a parallel-ankle-only target. The serial ankle keeps its −35°/+15° roll stops.
   4. "3-DOF" means plantarflexion, dorsiflexion and inversion-eversion on two axes (pitch and roll), with no ankle twist.
-- **Status: target layout chosen, no production motor yet, open until 2030-class parts arrive.**
+- **Status (Craig, 3:04 PM PT): the parallel DAMIAO layout is a HARD requirement, and the shank frame is reserved for the DAMIAO motors. The STS3250 is the interim placeholder on all six frames. The production motor is open until 2030-class parts arrive.** This supersedes the "target layout" status of decision 1 above; decisions 2–4 stand.
+- **Per-size motors and layout (Craig, 3:55 PM PT; `docs/mechanical/PARALLEL_ANKLE_RSU.md` section 16):**
+  - **M, HD-M, L, HD:** front-stacked DM-J6248P-2EC pair, both bays ahead of the shin. It fits and meets the requirement.
+  - **S, HD-S:** the smaller DM-J8006-2EC V1.1. This is **conditional**, pending a package that clears the S and HD-S shank (Ø96 mm bay; E82, pick B). The J6248P front stack is reserved there meanwhile.
+  - The serial STS3250 fails pitch torque and speed at S and HD-S (Craig's 3:37 PM PT check).
 - **Open question (flag E79):** the shared rules file on the box (`/workspace/unit1_common_rules.md`) said "stock STS3250 ankle", while the walk specs use the AK45-10 at every leg joint. Which actuator drives the ankle is **unresolved**. Actuator selection is parked **for the fabricator**; the DOF spec itself is Craig's.
 - **Mass and volume:** 3-DOF ankles add mass and volume that are **not yet budgeted** anywhere (later quantified for one candidate, the DAMIAO pairs of the RSU study: +2.19–2.29 kg or +5.70–5.81 kg per robot, ESTIMATE, E79 update; neither pair fits the shank, E82). Any added mass is re-checked against the 40.82 kg cap (B16).
 
