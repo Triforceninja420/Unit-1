@@ -69,7 +69,7 @@ Old path to new path. docs/DECISIONS.md is append-only, so its older entries sti
 | `docs/TORSO_VENTS.md` | `docs/mechanical/TORSO_VENTS.md` |
 | `docs/WALKING_CONTROLLER.md` | `docs/sim/WALKING_CONTROLLER.md` |
 | `docs/WALK_MODE_FOOT_SKIN.md` | `docs/sim/WALK_MODE_FOOT_SKIN.md` |
-| `docs/WALK_MODE_PASS2.md` | `docs/sim/WALK_MODE_PASS2.md` |
+| `docs/WALK_MODE_PASS2.md` | `retired/docs/sim/WALK_MODE_PASS2.md` |
 | `docs/joint_stops_HD-M.json` | `docs/mechanical/joint_stops/joint_stops_HD-M.json` |
 | `docs/joint_stops_HD-S.json` | `docs/mechanical/joint_stops/joint_stops_HD-S.json` |
 | `docs/joint_stops_HD.json` | `docs/mechanical/joint_stops/joint_stops_HD.json` |
@@ -230,3 +230,10 @@ Old path to new path. docs/DECISIONS.md is append-only, so its older entries sti
 | `docs/archive/TORQUE.md` | `retired/superseded/docs/TORQUE.md` |
 | `docs/archive/UBHP-1.md` | `retired/superseded/docs/UBHP-1.md` |
 | `docs/archive/VISION.md` | `retired/superseded/docs/VISION.md` |
+| `docs/sim/WALK_MODE_PASS2.md` | `retired/docs/sim/WALK_MODE_PASS2.md` |
+| `docs/sim/WALK_MODE_PASS3.md` | `retired/docs/sim/WALK_MODE_PASS3.md` |
+| `docs/sim/WALK_MODE_PASS4.md` | `retired/docs/sim/WALK_MODE_PASS4.md` |
+| `docs/sim/WALK_MODE_PASS5.md` | `retired/docs/sim/WALK_MODE_PASS5.md` |
+| `docs/sim/WALK_MODE_PASS6.md` | `retired/docs/sim/WALK_MODE_PASS6.md` |
+| `docs/sim/WALK_MODE_PASS7.md` | `retired/docs/sim/WALK_MODE_PASS7.md` |
+| `docs/sim/UPHILL_DIAGNOSIS.md` | `retired/docs/sim/UPHILL_DIAGNOSIS.md` |

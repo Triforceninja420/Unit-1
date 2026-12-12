@@ -102,4 +102,18 @@ Written 2026-12-12, about 1:00 AM PT, by Jade at Craig's request (voice call: au
 | `docs/mechanical/GAIT_GAP_PROPOSAL.md` header (option I: XH540-W150-T knees) and its withdrawn AK60-6 recommendation | the CubeMars AK45-10 knee at all six sizes | 2026-12-09, 10:17 PM PT (option I) superseded by 2026-12-09, 11:37 PM PT (AK45-10 approved) | cited by firmware, sim and about 50 files; the doc still holds active decisions (speed bar, knee lowering) |
 | `README.md` size-variant table (MX-64AT knee, four sizes; marked historical) | six sizes, AK45-10 knees on 6S | 2026-12-09, 11:37 PM PT | `test/repo/test_sweep.py` asserts its values are in `README.md` |
 
-Unclear (no supersession marker in the repo, so left in place, not counted as retired): `docs/sim/WALK_MODE_PASS2.md` to `docs/sim/WALK_MODE_PASS7.md` (earlier walk passes; pass 8 is the latest walk of record) and `docs/sim/UPHILL_DIAGNOSIS.md` (the diagnosis behind `docs/sim/UPHILL_FIX.md`). If Craig wants any of these retired, the referencing code and tests have to be updated in the same change, which is a code change, not a documentation move.
+## Walk docs retired on 2026-12-12 (Craig approved)
+
+Moved with `git mv` semantics (new path created, old path deleted), content unchanged except the path references inside them. Every code, test, doc and data-note reference was updated to the new path (path only: no value, threshold or logic changed). Old paths still resolve for the append-only `docs/DECISIONS.md` through `docs/MOVED_FILES.md`.
+
+| Old path | New path | What superseded it | DECISIONS reference |
+| :--- | :--- | :--- | :--- |
+| `docs/sim/WALK_MODE_PASS2.md` | `retired/docs/sim/WALK_MODE_PASS2.md` | walk pass 3 and later (pass 8 is the walk of record) | 2026-12-10 entry, the three bracketed picks of `docs/sim/WALK_MODE_PASS2.md`; results of walk pass 3 |
+| `docs/sim/WALK_MODE_PASS3.md` | `retired/docs/sim/WALK_MODE_PASS3.md` | walk pass 4 and later | 2026-12-10 PASS3 entries (results, full silicone body headline) |
+| `docs/sim/WALK_MODE_PASS4.md` | `retired/docs/sim/WALK_MODE_PASS4.md` | walk pass 5 and later | 2026-12-10 / 2026-12-11 walk pass 4 entry (results of the 5:00 PM PT brief) |
+| `docs/sim/WALK_MODE_PASS5.md` | `retired/docs/sim/WALK_MODE_PASS5.md` | walk pass 6 and later | walk pass 5 entry (write-up) |
+| `docs/sim/WALK_MODE_PASS6.md` | `retired/docs/sim/WALK_MODE_PASS6.md` | walk pass 7 and later | walk pass 6 entry (write-up) |
+| `docs/sim/WALK_MODE_PASS7.md` | `retired/docs/sim/WALK_MODE_PASS7.md` | walk pass 8 (`docs/sim/WALK_MODE_PASS8.md`) | walk pass 7 entry; 2026-12-11, 3:50 PM PT, walk pass 8 supersedes it as the walk of record |
+| `docs/sim/UPHILL_DIAGNOSIS.md` | `retired/docs/sim/UPHILL_DIAGNOSIS.md` | the fix write-up `docs/sim/UPHILL_FIX.md` (slope-aware step plan) and walk pass 8 | 2026-12-11, 5:50 PM PT, uphill 1° diagnosis and fix 1 (Craig approved the sequence) |
+
+The earlier note that these files were unclear and left in place no longer applies; the six results files `sim/mujoco/results/walk_mode_pass3_results.json` to `walk_mode_pass7_results.json` stay where they are (code and tests read them) and their note strings now cite the new doc paths.
