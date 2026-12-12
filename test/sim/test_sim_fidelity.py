@@ -89,7 +89,7 @@ def test_kneel_pad_at_all_six_sizes_on_the_raised_front_stack(tmp_path):
         up, lo = RA.chains(n, 1)
         pads = F.kneel_pads(n)
         s = SR.STACK_RAISE_MM[n]
-        assert s > 0 and abs(pads[0][1] - (up["zc"] + s)) < 1e-9 and abs(pads[1][1] - (lo["zc"] + s)) < 1e-9
+        assert s >= 0 and abs(pads[0][1] - (up["zc"] + s)) < 1e-9 and abs(pads[1][1] - (lo["zc"] + s)) < 1e-9
         assert F.kneel_pads(n, stack_mm=0.0)[1][1] == lo["zc"]
     src = _mini_model(tmp_path)
     out = str(tmp_path / "s.xml")

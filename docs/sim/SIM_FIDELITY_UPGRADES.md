@@ -12,6 +12,7 @@ Code: `sim/mujoco/fidelity.py` (upgrades 1–7 and the practice runner), `sim/mu
 | 2 | Kneel pad and soft contact | Done; walks do not hold up with the pad on | A silicone kneel pad over the two front RSU bays at all six sizes (S and HD-S added, approved 5:50 PM PT); the whole front stack is raised (sections 2b, 2c). Soft contact (solref / solimp from the skin modulus and thickness) on shins, forearms and the pad. |
 | 2b | Lower-bay raise (6:14 PM PT) | Superseded by 2c | The lower bay alone could rise 6.5-11.5 mm (bay gap 2 mm); the clearance asks for much more. Retired. |
 | 2c | Front-stack raise (7:20 PM PT) | Done in sim; **+40 mm does not clear** | Both bays up the shank. +40 mm: pad-on walks 8/180, pad-floor contact in 172 of 180 runs, S and HD-S lower bay hits the thigh. Clearing raise S 94, HD-S 94, M 132, HD-M 64, L 56, HD 56 mm: 49/180 pad-on (51/180 pad-off), no floor contact in the walks that hold up; the stack gets 113-193 mm above the knee axis (picks 1-2). |
+| 2d | Craig's 7:55 PM PT picks (stack as drawn at S, HD-S, M; raise HD-M 64, L 56, HD 56; swing-knee cap; shank spacing > 80 mm) | Done in sim; **no gait found, 0/180** | Cap, width floor, lateral guard and a leg-overlap check (bay to other leg, shank spacing) are built; a 468-walk practice-only search fell every time. The 80 mm spacing rule alone makes the pad-off walks fall at S, M and HD-M (3/3 to 0/3); with the pad on the as-drawn stack falls at S and M before any rule is added (picks 5-7). |
 | 3 | Motor model | Done, wired to JAD-101 | Torque at speed from JAD-101's published curves (`sim/torque_budget_realistic.py`), efficiency, continuous rating and winding temperature with derating, hip rotor inertia as armature. |
 | 3b | Controller caps and capped re-tune | Done, practice only | The controller now sees hip pitch 2.75 N·m and hip roll 8.33 N·m. Pass-8 picks 3/180; wide re-tune 51/180 (S 28, HD-S 1, M 14, HD-M 8, L 0, HD 0 of 30). |
 | 4 | Backlash and joint friction | Done | Datasheet backlash plus Coulomb frictionloss and viscous loss on knees and hips, and on the RSU ankle when the model has it. |
@@ -141,6 +142,72 @@ The upper bay's top edge ends up 113-193 mm above the knee axis at the clearing 
 
 **Not covered:** the kneel posture itself (the pad moves up the shank toward the knee by the raise; kneeling is not simulated here), stairs and the get-up, and the real bay mass in the walks (the sim ankle is the serial one).
 
+## 2d. Craig's 7:55 PM PT picks: stack as drawn at S, HD-S and M, raise HD-M 64, L 56, HD 56 mm, swing-knee cap, shank spacing above 80 mm
+
+**Result (sim ESTIMATES, practice sets only; pad on, real caps 2.75 / 8.33 N·m, 30 runs per size): no gait was found. 0/180 (51/180 pad-off baseline).** Nothing held-out was run.
+
+What was built (`sim/mujoco/stack_raise_sim.py`, `sim/mujoco/stack_raise.py`, `sim/mujoco/fidelity.py`):
+
+- `STACK_RAISE_MM` is now S 0, HD-S 0, M 0, HD-M 64, L 56, HD 56 mm (the 7:20 PM PT clearing amounts stay in `STACK_RAISE_CLEAR_MM`).
+- A swing-knee flexion cap (servo wrapper on the knee target), a planned stance-width floor (95 mm) and a capture-step lateral guard (90 mm, `Walker._shift_plan`).
+- The eval's leg-overlap check (`legs_ok`, `strict_stack`): the bay envelope must stay >= 2 mm from the other leg and its bays (`bay_other_leg_min_mm`) and the shank axes >= 80 mm apart (`shank_axis_min_mm`), on top of the pass-8 strict rule and no pad-floor contact. The sim legs do not collide, so this is measured by distance, not by contact.
+- `--search` screens 16 candidates per size (cap 55 / 70 deg, stance knee 14 / 20 deg, perturbed picks) on 3 ROBUST seeds, then runs the best on the 30-run practice set. Results: `sim/mujoco/results/stack_raise_retune.json`. A bug found on the way (the lateral guard was a class attribute that stayed set in reused workers) is fixed (`_stk_lat` is reset every walk), and the search was re-run after the fix: 468 of 468 walks fell, the same as before the fix.
+
+Per size, the best candidate of the search (all 30 runs fell, so pad and spacing values are from walks that did not hold up; min / median / max over the 30 runs; pads: lower bay / upper bay, lowest point in swing, mm, the requirement is >= 5 mm):
+
+| Size | Raise (mm) | Swing knee cap, deg | Pad swing clearance (lower / upper), min | Passes | Shank spacing min / median / max (mm) | Bay to other leg min / median / max (mm) | CoM rise, bays / with pads (mm) |
+| :--- | ---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| S | 0 | 70 (stance knee 20) | -1.1 / -3.9 | 0/30 | 50.2 / 74.2 / 83.2 | -34.5 / -3.0 / 6.8 | 0 / 0 |
+| HD-S | 0 | 70 (stance knee 20) | -0.3 / -4.6 | 0/30 | 33.9 / 68.8 / 79.1 | -34.2 / -16.6 / -6.0 | 0 / 0 |
+| M | 0 | 55 (stance knee 20) | -1.6 / 34.8 | 0/30 | 33.5 / 53.5 / 87.6 | -38.6 / -26.2 / -7.9 | 0 / 0 |
+| HD-M | 64 | 55 (stance knee 14) | 47.5 / 88.8 | 0/30 | 0.3 / 30.6 / 58.9 | -46.1 / -39.3 / -23.0 | 11.8 / 12.7 |
+| L | 56 | 55 (stance knee 20) | -2.6 / 50.1 | 0/30 | 14.4 / 35.4 / 54.4 | -35.7 / -29.8 / -27.5 | 10.7 / 11.5 |
+| HD | 56 | 55 (stance knee 14) | 26.6 / 98.4 | 0/30 | 0.3 / 35.0 / 42.4 | -50.7 / -38.0 / -36.3 | 9.9 / 10.7 |
+
+Pass total pad-on: **0/180** against the pad-off baseline of 51/180 (S 28, HD-S 1, M 14, HD-M 8, L 0, HD 0). The 7:20 PM PT clearing raises gave 49/180.
+
+**Which constraint breaks the walk.** Three ROBUST seeds, same pick otherwise, held up / 3 (`sim/mujoco/results/stack_raise_separation.json`). Pad-off (no stack, the baseline pick) holds 3/3 at S, M and HD-M with the shank axes only 48.1-48.5 (S), 36.2-41.6 (M) and 29.7-34.0 (HD-M) mm apart. Adding only the capture-step lateral guard (90 mm) makes it fall 0/3 at all three sizes, with no pad in the model, so the spacing rule itself is not walkable by this controller. Adding the cap with the width rule falls too. With the pad on and the stack as drawn the pick already falls at S and M (0/3 with no cap and no width rule, pad touches the floor in 143-149 and 237-253 steps, lowest swing pad point -0.3 to -1.9 mm): the pad-off picks need a pad-aware gait, and the cap, the stance knee and the width floor did not give one. At HD-M (raised 64 mm) the pick holds 1/3 and clears the pad by 6.6-17.0 mm in swing, but the shank spacing is 15.6-23.5 mm and the bays overlap the other leg by 48-51 mm.
+
+| Size | Pad | Config | Held up | Shank spacing (mm) | Bay to other leg (mm) | Pad-floor steps | Peak knee flexion (deg) | Pad swing, lower / upper (mm) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| S | pad off | base | 3/3 | 48.1 to 48.5 | - | 0 | 86 to 86 | - / - |
+| S | pad off | lat | 0/3 | 57.2 to 77.9 | - | 0 | 86 to 91 | - / - |
+| S | pad off | cap65w | 0/3 | 54.8 to 78.8 | - | 0 | 69 to 69 | - / - |
+| S | pad off | cap55w | 0/3 | 55.5 to 60.0 | - | 0 | 59 | - / - |
+| M | pad off | base | 3/3 | 36.2 to 41.6 | - | 0 | 108 to 109 | - / - |
+| M | pad off | lat | 0/3 | 47.0 to 48.9 | - | 0 | 108 to 108 | - / - |
+| M | pad off | cap65w | 0/3 | 49.3 to 62.9 | - | 0 | 71 | - / - |
+| M | pad off | cap55w | 0/3 | 73.9 to 78.7 | - | 0 | 61 to 61 | - / - |
+| HD-M | pad off | base | 3/3 | 29.7 to 34.0 | - | 0 | 97 to 100 | - / - |
+| HD-M | pad off | lat | 0/3 | 25.2 to 41.6 | - | 0 | 97 to 98 | - / - |
+| HD-M | pad off | cap65w | 0/3 | 55.1 to 55.6 | - | 0 | 72 | - / - |
+| HD-M | pad off | cap55w | 0/3 | 58.9 to 59.4 | - | 0 | 63 | - / - |
+| S | pad on | base | 0/3 | 37.8 to 45.4 | -39.3 to -34.7 | 143 to 149 | 88 to 89 | -0.3 / -1.9 to -1.7 |
+| S | pad on | cap65 | 0/3 | 36.7 to 38.2 | -41.5 to -40.5 | 123 to 126 | 69 | -0.3 / -1.3 |
+| S | pad on | cap80 | 0/3 | 36.4 to 37.9 | -42.2 to -40.7 | 135 to 142 | 81 to 82 | -0.3 / -2.1 to -1.9 |
+| S | pad on | width | 0/3 | 56.1 to 57.5 | -25.0 to -23.2 | 134 to 139 | 89 to 90 | -0.4 to -0.3 / -2.3 to -1.7 |
+| S | pad on | lat | 0/3 | 82.0 to 82.1 | 5.4 to 6.6 | 137 to 140 | 88 to 90 | -0.5 / -2.2 to -2.0 |
+| S | pad on | kn20 | 0/3 | 36.0 to 38.9 | -41.8 to -33.5 | 108 to 184 | 70 to 71 | -0.2 to 0.2 / -2.1 |
+| S | pad on | cap65w | 0/3 | 67.7 to 73.6 | -8.8 to -4.9 | 120 | 69 to 69 | -0.7 to -0.5 / -1.3 to -1.1 |
+| M | pad on | base | 0/3 | 48.3 to 60.1 | -38.2 to -35.4 | 237 to 253 | 107 to 108 | -1.9 to -1.2 / 18.4 to 21.8 |
+| M | pad on | cap65 | 0/3 | 73.6 to 74.8 | -26.6 | 138 to 140 | 70 to 70 | -0.7 to -0.6 / 34.3 to 35.4 |
+| M | pad on | cap80 | 0/3 | 68.4 to 70.3 | -28.1 to -26.6 | 194 to 199 | 85 to 85 | -1.4 to -1.2 / 27.4 to 28.8 |
+| M | pad on | width | 0/3 | 48.3 to 60.1 | -38.2 to -35.4 | 237 to 253 | 107 to 108 | -1.9 to -1.2 / 18.4 to 21.8 |
+| M | pad on | lat | 0/3 | 71.4 to 75.6 | -16.8 to -15.1 | 286 to 305 | 108 to 108 | -2.6 to -1.9 / 16.3 to 18.3 |
+| M | pad on | kn20 | 0/3 | 0.6 to 30.7 | -76.6 to -63.7 | 233 to 284 | 98 to 100 | -1.7 to -1.5 / 17.2 to 27.5 |
+| M | pad on | cap65w | 0/3 | 86.9 to 87.9 | -6.0 to -5.2 | 137 to 140 | 70 to 70 | -0.4 / 34.9 to 36.6 |
+| HD-M | pad on | base | 1/3 | 15.6 to 23.5 | -51.2 to -48.3 | 0 | 98 to 98 | 6.6 to 10.0 / 11.1 to 17.0 |
+| HD-M | pad on | cap65 | 0/3 | 40.3 to 42.3 | -45.8 to -40.0 | 206 to 209 | 72 | -4.2 to -3.2 / 10.5 to 11.3 |
+| HD-M | pad on | cap80 | 2/3 | 14.7 to 20.4 | -58.4 to -52.9 | 0 | 84 to 84 | 3.4 to 17.7 / 15.4 to 32.0 |
+| HD-M | pad on | width | 1/3 | 15.6 to 23.5 | -51.2 to -48.3 | 0 | 98 to 98 | 6.6 to 10.0 / 11.1 to 17.0 |
+| HD-M | pad on | lat | 0/3 | 32.3 to 33.5 | -39.9 to -37.7 | 82 to 111 | 98 to 98 | -2.3 to 7.7 / 9.7 to 20.8 |
+| HD-M | pad on | kn20 | 0/3 | 25.7 to 27.1 | -58.9 to -46.1 | 270 to 290 | 84 to 84 | -4.6 to -2.4 / 0.1 to 5.5 |
+| HD-M | pad on | cap65w | 0/3 | 56.4 to 56.7 | -24.7 to -24.1 | 241 to 343 | 74 to 83 | -4.3 to -3.9 / 5.7 to 12.2 |
+
+Geometry that explains it (ESTIMATES): at S, HD-S and M the stack as drawn sits low enough that any pad pitch or crouch puts it on the floor; the static foot spacing is 86-112 mm, but the walks lean and sway so the shank axes close to 30-48 mm (pad-off, baseline pick); and the bays are 76.5 mm wide, so keeping them clear of the other leg needs the shank axes about 80 mm apart at the moment the legs pass, which the lateral capture step did not produce in any run (a roll-torque limit is a possible cause, not shown).
+
+Knock-on at the 7:55 PM PT raises (`stack_raise.knock_on`, ESTIMATES): HD-M 64 mm: rods 152.9 -> 216.6 (upper) and 75.8 -> 139.0 (lower) mm, worst-pose pitch 60.3 and roll 34.2 N·m, 121/121 poses, K1-K4 hold at 0-135 deg (lowest margins: lower bay K1 13.8 mm, K2 11.3 mm); L 56 mm: rods 158.8 -> 214.6 and 73.6 -> 128.9 mm, pitch 62.3 and roll 42.9 N·m, 121/121, lowest margins 18.1 mm (K1) and 14.4 mm (K2); HD 56 mm: rods 160.7 -> 216.6 and 75.6 -> 130.9 mm, pitch 62.9 and roll 41.5 N·m, 121/121, lowest margins 17.6 mm (K1) and 13.2 mm (K2). The bay gap stays 8.3 / 11.9 / 11.5 mm (bare, HD-M / L / HD).
+
 ## 3. Motor model (wired to JAD-101)
 
 JAD-101 landed on main (e3c796b, 27a7f22, e1f12db: `docs/optimization/TORQUE_BUDGET_REALISTIC_2026-12-11.md`, `sim/torque_budget_realistic.py`). `fidelity.MotorModel` reads its `MOT` table and functions directly, with no copied numbers:
@@ -268,12 +335,18 @@ Adopted picks (practice only, in-sample): S `r0c7` (28/30 at 0.345 m/s), M `r3c1
 
 ## Picks for Craig (design choices)
 
-Decided: **kneel pad at S and HD-S** (5:50 PM PT, built); **lower-bay raise** and **real caps plus practice-only re-tune** (6:14 PM PT, built); **kneel pad option 1, the whole front stack up the shank by about 40 mm** (7:20 PM PT, tested in sim, section 2c). PR #9 and PR #11 were merged at 7:30 PM PT (main a4a2621, the sim-fidelity head); this work is on branch front-stack-raise-2026-12-11 and is not merged. Recorded in DECISIONS.md.
+Decided: **kneel pad at S and HD-S** (5:50 PM PT, built); **lower-bay raise** and **real caps plus practice-only re-tune** (6:14 PM PT, built); **kneel pad option 1, the whole front stack up the shank by about 40 mm** (7:20 PM PT, tested in sim, section 2c). **7:55 PM PT: kneel pad option 3 (stack as drawn at S, HD-S, M; raise HD-M 64, L 56, HD 56 mm; swing-knee cap; practice-only re-tune) and stack width option 1 (shank spacing above about 80 mm), plus a bay-to-other-leg check in the eval** (built and tested in sim, section 2d: no gait found). PR #9 and PR #11 were merged at 7:30 PM PT (main a4a2621, the sim-fidelity head); this work is on branch front-stack-raise-2026-12-11 and is not merged. Recorded in DECISIONS.md.
 
 1. **How to get the stack off the floor.** 40 mm clears nothing (section 2c), and at S and HD-S it also drives the lower bay into the thigh. (1) Raise per size by the amounts that clear in sim (S 94, HD-S 94, M 132, HD-M 64, L 56, HD 56 mm): no pad-floor contact in the walks that hold up, but the upper bay sits 113-193 mm above the knee axis (above the thigh at S, HD-S and M), the CoM rises 10-28 mm and the rods are 129-277 mm long. (2) Keep +40 mm as picked: not recommended, it clears nothing. (3) Keep the stack as drawn (or raise only HD-M, L and HD by 56-64 mm) and change the swing instead: the gaits fold the knee to 87-122° in swing, which turns the stack toward the floor; cap the swing knee flexion, re-tune on practice sets only and re-check the pad clearance. **[3]**, with (1) at HD-M, L and HD as the fallback: 94-132 mm at S, HD-S and M is not a credible stack, and I can run (3) next in sim.
 2. **Stack width against step width.** The 76.5 mm wide stacks overlap the other leg by 23-59 mm in the sim walks (shank spacing 45-56 mm), raise or no raise. (1) Make the walker keep the shank spacing above about 80 mm and re-tune. (2) Narrow the stack (shorter bays or cranks). (3) Leave it, since the sim legs do not collide. **[1]**: the real legs cannot pass through each other.
 3. **Real torque caps leave HD-S, L and HD without a walking gait (HD-S 1/30, L 0/30, HD 0/30, pad off).** (1) Put the hip pitch on a higher-torque actuator at those sizes (the 2030-class option in `docs/sim/WALK_SPEED_1P2_1P4.md` is the stand-in). (2) Keep the MX-64AT and accept walking at S, M and HD-M only. **[1]**.
 4. **More search at L, HD and HD-S?** (1) Run a larger practice-only search. (2) Wait for pick 3. **[2]**.
+
+**Open after the 7:55 PM PT picks (section 2d):**
+
+5. **The kneel pad at S, HD-S and M, stack as drawn, does not walk with the pad on.** The pass-8 gaits put the pad on the floor in 143-253 steps per run at S and M with no other rule applied, and the cap and the stance knee did not help. (1) Go back to the clearing raise (S 94, HD-S 94, M 132 mm; 24/30 at S, 15/30 at M, 1/30 at HD-S, but the upper bay ends up to 193 mm above the knee axis). (2) Put the kneel pad on the shin above the stack instead of over the bays, so nothing the walker lowers is soft. (3) Drop the kneel pad at S, HD-S and M and kneel on the shin shell. **[2]**: it is the one option that does not make the stack taller or lose the pad; I can test it in sim next (the pad box moves up the shank, a small change in `kneel_pads`).
+6. **The 80 mm shank spacing rule is not walkable by this controller (pad off, 0/3 at S, M and HD-M).** (1) Put the stacks on the outboard side of each shank (and shift the pad to match) so that the other leg passes the bare shank, then measure the bay to other leg distance again. (2) Narrow the stack from 76.5 mm (shorter cranks, smaller bay OD) to about 60 mm so the rule becomes about 64 mm. (3) Widen the hips so the static foot spacing is larger; this costs hip roll torque, which is capped at 8.33 N·m. **[1]**: it removes the conflict instead of fighting the lateral dynamics, and I can add an outboard bay offset to the sim and re-run the same check.
+7. **Torque or actuator at the hip.** Unchanged: no hip actuator change is made (not picked). The lateral guard may need more roll authority than the 8.33 N·m cap gives (not shown: I did not test a higher cap); a higher-torque hip roll would be one way to test it, but only if you pick it.
 
 ## For the fabricator
 
@@ -286,6 +359,9 @@ Decided: **kneel pad at S and HD-S** (5:50 PM PT, built); **lower-bay raise** an
 - **Hip pitch and roll torque (for pick 2):** run the MX-64AT hip pitch and XM540 hip roll on a dyno at stall and at walking speed, at 35 C with the sleeve, to confirm the 2.75 N·m and 8.33 N·m curves the controller now uses. Any actuator ordering or stock check is for the fabricator.
 - **HIL bring-up:** fill the AK45-10 and DM-J6248P MIT ranges from the maker manuals and the Dynamixel current-per-torque map, write the bus transports, and run with the robot on a stand and the e-stop in hand. Nothing here buys or connects anything.
 
+- **Leg clearance (picks 6, 2d):** with the real legs in a walking pose (feet passing, knees 60-100 deg), measure the gap between a bay and the other shank, and the smallest shank-to-shank distance. Report the stack width as built (the sim uses 76.5 mm over cranks). This replaces the sim estimate; nothing here is for Craig.
+- **Pad clearance in swing:** measure the lowest point of the pad and of both bays with the knee at 60-90 deg and the foot lifted 20 mm, at HD-M, L and HD with the raise used (64 / 56 / 56 mm).
+
 ## How to run
 
     python3 sim/mujoco/fidelity.py --convert IN.xml SIZE OUT.xml
@@ -296,6 +372,7 @@ Decided: **kneel pad at S and HD-S** (5:50 PM PT, built); **lower-bay raise** an
 
     FID_MODELS=... FID_RESULTS=... python3 sim/mujoco/stack_raise_sim.py --measure            # virtual pads at raises 0-90 mm, practice sets only
     FID_MODELS=... FID_RESULTS=... python3 sim/mujoco/stack_raise_sim.py --walk --raise-json '{"S": 94, ...}'   # pad-on walks, real caps
+    FID_MODELS=... FID_RESULTS=... python3 sim/mujoco/stack_raise_sim.py --search --procs 1   # 7:55 PM PT picks: cap + width floor search, practice sets only
 
 ## Open items
 
