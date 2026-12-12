@@ -3,6 +3,10 @@ from ideal transmission efficiency to realistic numbers".
 
 Report: docs/optimization/TORQUE_BUDGET_REALISTIC_2026-12-11.md (its tables sit between the GENERATED markers and are written by this script).
 
+Craig approved all five picks of the report at 2026-12-11, 5:49 PM PT (branch torque-picks-2026-12-11): speed under load as the sizing rule, the rotor term added
+straight onto the peak for screening, the J6248P RSU kept with a 2030 ankle pitch requirement (R9), the knife grip as a short-duty squeeze, and a
+tendon stretch limit of 5 mm or less (R6).
+
 Baseline: sim/actuator_sizing_literal.py (the 1.4 m/s requirement per size and joint, unchanged here) compared each part against ideal
 figures: datasheet stall torque, a straight torque-speed line from stall to no-load and power = stall x no-load / 4. This pass replaces the
 available side with the makers' measured or published curves, and adds two terms to the required side:
@@ -313,6 +317,10 @@ CHEST_RUN_M, HAND_RUN_M = 0.15, 0.08    # line outside the arm sheath: chest-pac
 KNIFE_N = 42.8              # HAND_DESIGN Table 1, the knife power-grip need (cucumber high end, x2 safety, mu 0.5)
 
 
+# Craig approved 2026-12-11, 5:49 PM PT: pick 4 (the knife grip is a short-duty squeeze) and pick 5 (tendon stretch limit).
+STRETCH_LIMIT_MM = 5.0
+
+
 def hand(n):
     g = HANDS["geo"](n)
     s = g["s"]
@@ -344,7 +352,9 @@ def hand(n):
     hyst = (1 / eta_hi ** 2, 1 / eta_lo ** 2)                                # back-driven / driven force ratio through the sheath (C)
     return dict(s=s, eta=(eta_lo, eta_hi), eta_repo=eta_repo, eta_pin=eta_pin, k_th=k_th, cont=cont, old_cont=old_cont, stall=stall,
                 squeeze=squeeze, pin=pin, t_line=t_line, L=L, dl=dl, spool_deg=spool_deg, hyst=hyst, pre=pre,
-                knife_old=old_cont[1] >= KNIFE_N, knife_new=cont[0] >= KNIFE_N, knife_new_hi=cont[1] >= KNIFE_N)
+                knife_old=old_cont[1] >= KNIFE_N, knife_new=cont[0] >= KNIFE_N, knife_new_hi=cont[1] >= KNIFE_N,
+                ea_need_kN=t_line * L / (STRETCH_LIMIT_MM / 1000) / 1000,  # line stiffness EA for the 5 mm stretch limit (pick 5)
+                knife_squeeze=squeeze[0] >= KNIFE_N)
 
 
 # ---- report -------------------------------------------------------------------------------------------------------------------------
@@ -386,6 +396,19 @@ def knee_e86(o):
         out[r["n"]] = dict(T_load=r["T_req"], T_peak=r["T_tot"], rated=r["rms"] / derate(100.0), rms=r["rms"], w=r["w_req"],
                            P=r["P_req"], w_corner=r["w_req"], T_corner=CORNER * r["T_tot"], J=r["J"], short=r["short"], gov=r["gov"],
                            old=r["old_short"], f=r["f"])
+    return out
+
+
+def ankle_2030(o):
+    """2030 ankle pitch requirement at the joint, 1.4 m/s (C; pick 3, Craig approved 2026-12-11 5:49 PM PT): the J6248P RSU stays.
+    Peak = sizing torque + the reflected-rotor torque at the joint (E rotor inertia); speed = required joint speed, to be met while
+    carrying 25 % of that peak; power = the sizing script's power capability; continuous = the derated rating the ankle RMS needs."""
+    out = {}
+    for r in o["rows"][1.4]:
+        if r["j"] == "ankle_pitch" and r["key"] == "J6248P":
+            k = derate(MOT["J6248P"]["t_limit"])
+            out[r["n"]] = dict(T_load=r["T_req"], T_in=r["T_in"], T_peak=r["T_tot"], w=r["w_req"], T_corner=CORNER * r["T_tot"],
+                               P=r["P_req"], rms=r["rms"], rated=r["rms"] / k, J=r["J"], short=r["short"], old=r["old_short"])
     return out
 
 
@@ -495,18 +518,19 @@ def md(o):
            MU_SHEATH[0], MU_SHEATH[1], WRAP_NOM, WRAP_WORST, MU_CHANNEL, WRAP_CHANNEL, MU_PIN, HANDS["PIN_OD"] / 2, HANDS["R_MCP_NEW"],
            PRELOAD_N, derate(70.0), T_AMB, SLEEVE_RTH, KNIFE_N))
     A_("")
-    A_("| Size | Line efficiency (worst, best) | Old continuous N | New continuous N | Knife grip at continuous | Short squeeze N (pin cap %.0f N) | Line stretch at %.0f N, mm (E 60 / 30 GPa) | Spool turn taken by stretch, deg | Sheath hysteresis (back-driven / driven force) |" % (
-        o["hands"]["S"]["pin"], o["hands"]["S"]["t_line"]))
-    A_("|---|---|---|---|---|---|---|---|---|")
+    A_("| Size | Line efficiency (worst, best) | Old continuous N | New continuous N | Knife grip at continuous (before pick 4) | Short squeeze N (pin cap %.0f N); knife as a short squeeze (pick 4) | Line stretch at %.0f N, mm (E 60 / 30 GPa) | Spool turn taken by stretch, deg | Sheath hysteresis (back-driven / driven force) | Line EA needed for the %.0f mm stretch limit, kN (pick 5) |" % (
+        o["hands"]["S"]["pin"], o["hands"]["S"]["t_line"], STRETCH_LIMIT_MM))
+    A_("|---|---|---|---|---|---|---|---|---|---|")
     for n in SIZES:
         h = o["hands"][n]
         kn = "PASS" if h["knife_new"] else ("**FAIL** (passes only at the best line, %.0f N)" % h["cont"][1] if h["knife_new_hi"] else "**FAIL**")
         if h["knife_old"] and not h["knife_new"]:
             kn += ", **FLAG: pass -> fail**"
-        A_("| %s | %.2f, %.2f | %.0f-%.0f | %.0f-%.0f | %s (was %s) | %.0f-%.0f | %.1f-%.1f | %.0f-%.0f | x%.1f-%.1f |" % (
+        A_("| %s | %.2f, %.2f | %.0f-%.0f | %.0f-%.0f | %s (was %s) | %.0f-%.0f; knife %s | %.1f-%.1f | %.0f-%.0f | x%.1f-%.1f | %.1f |" % (
             n, h["eta"][0], h["eta"][1], h["old_cont"][0], h["old_cont"][1], h["cont"][0], h["cont"][1], kn,
-            "pass, marginal at the worst line" if h["knife_old"] else "fail", h["squeeze"][0], h["squeeze"][1], h["dl"][1], h["dl"][0], h["spool_deg"][1], h["spool_deg"][0],
-            h["hyst"][0], h["hyst"][1]))
+            "pass, marginal at the worst line" if h["knife_old"] else "fail", h["squeeze"][0], h["squeeze"][1], "PASS" if h["knife_squeeze"] else "**FAIL**",
+            h["dl"][1], h["dl"][0], h["spool_deg"][1], h["spool_deg"][0],
+            h["hyst"][0], h["hyst"][1], h["ea_need_kN"]))
     A_("")
     e86 = knee_e86(o)
     A_("**R7. Revised 2030 knee requirement at the motor output, 1.4 m/s (E86; C).** Peak = sizing torque + the rotor term at the AK45-10's "
@@ -537,6 +561,19 @@ def md(o):
         A_("| %s | %.1f | %.2f -> %.2f | %.2f | %.0f -> %.0f | %.2f / %.2f | %.2f (k %.2f) | %s |" % (
             m["name"], vb[key], ti, m["t_max"], w_nl(key), ti * wi / 4, p_max(key), max(0.0, rpm_at(key, tr_)) * RPM,
             max(0.0, rpm_at(key, m["t_max"])) * RPM, m["cont"], derate(m["t_limit"]), "-" if e is None else "%.0f %%" % (100 * e)))
+    A_("")
+    an = ankle_2030(o)
+    A_("**R9. 2030 ankle pitch requirement at the joint, 1.4 m/s (E100; C; pick 3, Craig approved 2026-12-11 5:49 PM PT: keep the J6248P RSU and "
+       "record the gap).** Peak = the sizing torque + the reflected-rotor torque at the joint (E rotor inertia of the J6248P: a 2030 ankle actuator "
+       "with less reflected inertia needs less); speed = the required joint speed (peak joint speed x 1.25), to be met **under load** while carrying "
+       "%d %% of that peak; power = the sizing script's power capability; continuous = the rating needed at 25 C for the ankle RMS under the sleeve "
+       "at 35 C (RMS / k, k = %.2f). J6248P pair realistic shortfall from R1, for comparison." % (round(100 * CORNER), derate(MOT["J6248P"]["t_limit"])))
+    A_("")
+    A_("| Size | Peak N m (sizing + rotor = total) | Speed rad/s at %.0f %% of peak | Power W | Continuous rating N m (RMS) | Joint rotor inertia kg m^2 | J6248P pair realistic shortfall (was ideal) |" % (100 * CORNER))
+    A_("|---|---|---|---|---|---|---|")
+    for n, a in an.items():
+        A_("| %s | %.1f + %.1f = %.1f | %.1f at %.1f N m | %.0f | %.1f (%.1f) | %.3f | x%.2f (x%.2f) |" % (
+            n, a["T_load"], a["T_in"], a["T_peak"], a["w"], a["T_corner"], a["P"], a["rated"], a["rms"], a["J"], a["short"], a["old"]))
     return "\n".join(L)
 
 
