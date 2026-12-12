@@ -2592,3 +2592,27 @@ Craig's brief of 4:23 PM PT (third priority): set up stair testing for S, HD-S, 
 Flags: OPEN_FLAGS B25 (new), A13 (pointer added). No approved spec changed with this entry: the sizes, the mass cap, the AK45-10 knees, 6S, the pod, the joint stops and the 3-DOF ankle spec are unchanged.
 
 Commits: [04c2711](https://github.com/Triforceninja420/Unit-1/commit/04c2711) (script, test, doc, results, docs README row) and [a24b6e6](https://github.com/Triforceninja420/Unit-1/commit/a24b6e6) (folder README rows, OPEN_FLAGS B25 and A13).
+## 2026-12-11, 4:30 PM PT: hand design picks, Craig approved all eight (recorded by Jade)
+
+Craig approved all eight bracketed picks of `docs/mechanical/HAND_DESIGN.md` section 11 at 4:30 PM PT: **1c, 2a, 3a, 4a, 5a, 6b, 7a, 8a**. The recommended hand design is now the hand baseline. Paper ESTIMATES; nothing built, measured or ordered.
+
+1. **Grip-force target, 1c:** task-derived continuous targets (knife 42.8 N, leash hook to the 38–47 N release, pinch 2.5 N), with the robot-mass-scaled human grip (100–123 N, men) as a short-squeeze goal.
+2. **Finger actuator approach, 2a:** tendon drive with the actuators in the chest pack, as today.
+3. **MCP power flexor, 3a:** a stronger actuator class on each long finger's MCP (STS3215 class meets it; **the exact part stays for the fabricator**), torque-capped at 0.536 N·m. +280 g and +249 cm³ of servo body in the chest pack per robot.
+4. **Spool and pulley, 4a:** 3 mm spools with the 4.0 s / 3.5 s mm MCP / PIP pulleys.
+5. **Leash, 5a:** hook grip with a torque-capped release at half the robot's slide load (38–47 N).
+6. **Wrist payload, 6b:** keep wrist pick 6 as approved (1.5:1 stage at HD-M, L and HD only) and cap hand loads at the payload.
+7. **Comb caps for 2040, 7a:** the caps in HAND_DESIGN section 10 (5 N, 20 N/cm², 1.0 N pull, 4 N comb grip, 50 mm/s, face excluded).
+8. **Knife scope for 2030, 8a:** soft foods (cucumber class) with a light knife within the wrist payload.
+
+**Applied:**
+- `docs/mechanical/HAND_DESIGN.md`: section 11 marks the eight picks decided; the recommendation is written as the baseline; a chest-pack budget paragraph is added.
+- `bom/articulation.py`: `hands()` carries the 3 mm spool, the 4.0 s / 3.5 s mm pulleys and the larger-pulley mass (+5 g per hand, so the hand is 142–293 g and the wrist payload 57–135 g). The hand mass adds the power-flexor swap (+280 g) and the pulleys (+10 g) per robot. A chest-pack table for the baseline is generated into `docs/articulation/CHEST_AND_ARMS.md` and `docs/articulation/ARTICULATION_OVERVIEW.md`; `docs/articulation/HANDS_WRISTS.md` wrist table and `docs/articulation/articulation.json` regenerated; `docs/articulation/POD_RELOCATION_STUDY.md` regenerated (CoM drop shifts by 0.1 mm or less).
+- `docs/parts/BOM.md` / `BOM.csv` (via `bom/build_bom.py`): two TBD rows, the MCP power flexors (part for the fabricator) and the baseline spools and pulleys. The 50 STS3032 row is left as the priced interim; totals unchanged.
+- `docs/mechanical/HANDS.md`: a note that the firmware constants assume the V1 hardware (STS3032, 5 mm spool) and need recalibration (B19) for the baseline. Firmware unchanged.
+- `docs/OPEN_FLAGS.md`: HN1, HN4, HN6, HN7 updated; HN8 added.
+
+**Budgets.** Chest volume: **broken at every size.** As-built fill on the pick 1 re-check goes from 85 / 89 / 98 / 94 / 89 / 89 % to 124 / 141 / 140 / 128 / 118 / 118 % (S / HD-S / M / HD-M / L / HD), 305–472 cm³ over the space, with the +497 cm³ packed volume (2 × the 249 cm³ body). It is over 100 % even on body volume alone (103–119 %). Mass: not broken; complete high mass as built 16.59–20.84 kg, 19.98–24.23 kg under the 40.82 kg cap. The pick 1 build ranking is left as approved. HN8.
+
+No approved spec changed beyond these eight picks.
+
