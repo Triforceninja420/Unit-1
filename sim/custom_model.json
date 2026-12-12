@@ -1,0 +1,310 @@
+{
+  "name": "custom model",
+  "file_version": 1,
+  "created": "2026-12-12 (Jade, for Craig Ralls; Craig asked at 4:37 AM PT, placement and cost-note picks at 4:38 AM PT)",
+  "status": "PAPER MODEL / SIM-SPEC ONLY. Nothing is built, quoted or measured; every number is a requirement line or a rough guess, not a part rating. Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today. No real vendor quote exists.",
+  "buildability": {
+    "ruling": "Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today.",
+    "ruling_time": "Craig, 2026-12-12 4:48 AM PT; the latest information wins",
+    "supersedes": "Craig's 4:38 AM pick wording \"buildable once vendor quotes confirm the custom motors\"",
+    "caveat": "It is Craig's ruling, not a vendor statement. No real vendor quote exists and none was requested; the cost stays a ROUGH GUESS from authored example prices."
+  },
+  "purpose": "Unit-1 with every leg joint (knee, ankle, hip pitch, hip roll) on a custom 2035-spec motor. A separate model entry alongside the six size models; it is NOT a size, NOT a branch, and is not in sim/variants.py VARIANTS.",
+  "same_as_main": {
+    "sizes": "S, HD-S, M, HD-M, L, HD with the scales, heights, wall factors and femur volumes in sim/variants.py VARIANTS (referenced, not copied)",
+    "morphology": "unchanged: cad/unit1_master.scad, docs/overview/SCALE.md",
+    "skin": "unchanged: full silicone skin, Dragon Skin 10, the main walking configuration (docs/overview/SYSTEMS_SPEC.md, sim/budget.py)",
+    "controller": "unchanged: the walking controller of record in sim/mujoco/ (no gain, gait or plan retuned for this model, same as the idealized-hardware what-if)",
+    "hip_yaw_and_other_joints": "unchanged: the model of record (the 2035 what-if does not lift hip yaw or the arms)",
+    "power": "6S, 18.0-25.2 V (see the 18 V minimum pick in docs/DECISIONS.md)",
+    "other_models": "no other model entry or file was changed"
+  },
+  "base_sizes_reference": {
+    "module": "sim/variants.py",
+    "symbol": "VARIANTS",
+    "order": [
+      "S",
+      "HD-S",
+      "M",
+      "HD-M",
+      "L",
+      "HD"
+    ]
+  },
+  "interpretation_notes": [
+    "Craig said \"AK45-10-class knee\". The AK45-10 is the CURRENT knee (7.0 N.m peak, 2.5 N.m rated, 14.5 rad/s no-load; ROADMAP.md \"Parts upgrades required for the 2035 goal\"). Jade read it as the 2035-SPEC knee (E86), because the custom model is the all-custom 2035-spec build. If Craig meant a custom motor of AK45-10 size, the torque lines below are still the requirement to meet.",
+    "Craig said hip roll \"1.4x spec\". The repo gap for hip roll is x1.09-1.28 on the bridge (E102, E105; x1.43-1.63 with realistic curves). No multiplier was applied. The hip roll values below are the 1.4 m/s requirement lines (ACTUATOR_SIZING_1P4 section 6 table 2), the same ones the idealized-hardware what-if uses, so this model matches that sim. \"1.4x\" is most plausibly the 1.4 m/s walking speed.",
+    "Hip pitch \"closing up to x1.40\": the repo gap for the AK45-10 hip pitch is x1.02-1.40 against the fast-walk floor (E114; x1.40 at HD). The values are the 1.4 m/s requirement lines, not 1.4 times anything.",
+    "Peak torque values are requirement lines the motors must reach, not catalog ratings of any real part. No custom motor has a quote, a name or a datasheet (cost caveat below).",
+    "no_load_speed_rad_s is DERIVED with the idealized-hardware what-if formula (a linear torque-speed line through the requirement point), not read from a source; the speed-under-load numbers are the sourced ones."
+  ],
+  "joint_specs_2035": {
+    "units": "peak torque N.m at the motor output (knee) or the joint (others); speeds rad/s; power W; per size S, HD-S, M, HD-M, L, HD; all sim/paper ESTIMATES",
+    "count_per_robot": {
+      "knee": 2,
+      "ankle_pitch": 4,
+      "ankle_roll": "within the ankle pitch pair (3-DOF ankle; no separate count in the repo)",
+      "hip_pitch": 2,
+      "hip_roll": 2,
+      "total_custom_motors_costed": 10
+    },
+    "knee": {
+      "source": "ROADMAP.md \"Parts upgrades required for the 2035 goal\" (Knee motor row), E86 revised (approved 5:49 PM PT Dec 11) in docs/OPEN_FLAGS.md; numbers read from /workspace/unit1_ideal_hw/work/ihw.py KNEE_PEAK, KNEE_W (read-only)",
+      "gap_vs_AK45_10": "x2.29-2.47 on peak (speed under load), x3.10-4.40 on continuous duty (ROADMAP)",
+      "peak_Nm": {
+        "S": 12.7,
+        "HD-S": 13.8,
+        "M": 14.2,
+        "HD-M": 15.8,
+        "L": 15.8,
+        "HD": 16.8
+      },
+      "speed_under_load_rad_s": {
+        "S": 23.2,
+        "HD-S": 22.0,
+        "M": 21.0,
+        "HD-M": 20.1,
+        "L": 19.3,
+        "HD": 19.3
+      },
+      "speed_load_torque_rule": "speed is met under load at 25 % of peak (ihw.py)",
+      "continuous_rating_Nm": {
+        "S": 7.8,
+        "HD-S": 8.6,
+        "M": 9.0,
+        "HD-M": 10.2,
+        "L": 10.3,
+        "HD": 11.0
+      },
+      "continuous_rating_source": "ROADMAP.md knee row (not used by ihw.py)",
+      "no_load_speed_rad_s_derived": {
+        "S": 30.933333,
+        "HD-S": 29.333333,
+        "M": 28.0,
+        "HD-M": 26.8,
+        "L": 25.733333,
+        "HD": 25.733333
+      }
+    },
+    "ankle_pitch": {
+      "source": "ROADMAP.md Ankle actuator row, E100 (approved pick 3a) in docs/OPEN_FLAGS.md; numbers read from ihw.py ANKP_PEAK, ANKP_W, ANKP_TL (read-only)",
+      "gap_vs_DM_J6248P_pair": "x1.30-1.37 at 1.4 m/s (x1.17-1.20 at 1.2 m/s), set by speed under load",
+      "peak_Nm_incl_rotor_term": {
+        "S": 34.1,
+        "HD-S": 36.1,
+        "M": 37.6,
+        "HD-M": 40.5,
+        "L": 41.2,
+        "HD": 42.5
+      },
+      "speed_under_load_rad_s": {
+        "S": 15.7,
+        "HD-S": 14.8,
+        "M": 14.1,
+        "HD-M": 13.4,
+        "L": 12.8,
+        "HD": 12.8
+      },
+      "load_torque_for_speed_Nm": {
+        "S": 8.5,
+        "HD-S": 9.0,
+        "M": 9.4,
+        "HD-M": 10.1,
+        "L": 10.3,
+        "HD": 10.6
+      },
+      "continuous_rating_Nm": "14.7-18.6 (range only, ROADMAP.md; per-size values not in ihw.py)",
+      "no_load_speed_rad_s_derived": {
+        "S": 20.912891,
+        "HD-S": 19.715129,
+        "M": 18.8,
+        "HD-M": 17.851974,
+        "L": 17.066667,
+        "HD": 17.053292
+      },
+      "minimum_supply_voltage_V": 18.0,
+      "minimum_supply_voltage_source": "Craig pick at 4:10 AM PT Dec 12: an 18 V minimum in the custom ankle spec, with firmware derating (E83; the J6248P needs 20.0 V against the 18.0 V BMS cut)",
+      "count_per_robot": 4
+    },
+    "ankle_roll": {
+      "source": "ACTUATOR_SIZING_1P4 table 2 peak, read from ihw.py ANKR_PEAK (read-only); the repo has no ankle roll speed requirement, so TBD",
+      "peak_Nm": {
+        "S": 3.5,
+        "HD-S": 4.3,
+        "M": 4.6,
+        "HD-M": 5.5,
+        "L": 5.7,
+        "HD": 6.2
+      },
+      "speed_requirement": "TBD (no repo number); the what-if keeps the baseline speed"
+    },
+    "hip_pitch": {
+      "source": "ACTUATOR_SIZING_1P4 section 6 table 2, 1.4 m/s column (docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md); numbers read from ihw.py HIPP (read-only). ROADMAP rounds 0.1-0.2 N.m lower; source docs win. E114.",
+      "gap_vs_AK45_10": "x1.06 / 1.02 / 1.03 / 1.24 / 1.30 / 1.40 against the fast-walk floor (ROADMAP)",
+      "peak_Nm": {
+        "S": 9.1,
+        "HD-S": 10.3,
+        "M": 10.8,
+        "HD-M": 12.6,
+        "L": 12.8,
+        "HD": 13.8
+      },
+      "speed_rad_s": {
+        "S": 15.4,
+        "HD-S": 14.8,
+        "M": 14.3,
+        "HD-M": 13.8,
+        "L": 13.4,
+        "HD": 13.4
+      },
+      "power_W": {
+        "S": 35,
+        "HD-S": 38,
+        "M": 39,
+        "HD-M": 43,
+        "L": 43,
+        "HD": 46
+      },
+      "no_load_speed_rad_s_derived": {
+        "S": 20.526498,
+        "HD-S": 19.714366,
+        "M": 19.131081,
+        "HD-M": 18.333924,
+        "L": 17.883349,
+        "HD": 17.837086
+      }
+    },
+    "hip_roll": {
+      "source": "ACTUATOR_SIZING_1P4 section 6 table 2, 1.4 m/s column; numbers read from ihw.py HIPR (read-only). E102, E105.",
+      "gap_vs_XM540_W270_T": "x1.09-1.28 on the bridge, x1.43-1.63 with realistic curves (ROADMAP)",
+      "peak_Nm": {
+        "S": 8.8,
+        "HD-S": 9.9,
+        "M": 10.5,
+        "HD-M": 12.1,
+        "L": 12.5,
+        "HD": 13.3
+      },
+      "speed_rad_s": {
+        "S": 3.7,
+        "HD-S": 3.5,
+        "M": 3.3,
+        "HD-M": 3.1,
+        "L": 3.0,
+        "HD": 3.0
+      },
+      "power_W": {
+        "S": 8,
+        "HD-S": 9,
+        "M": 9,
+        "HD-M": 9,
+        "L": 9,
+        "HD": 10
+      },
+      "no_load_speed_rad_s_derived": {
+        "S": 4.905212,
+        "HD-S": 4.72807,
+        "M": 4.457895,
+        "HD-M": 4.078604,
+        "L": 3.947368,
+        "HD": 4.003344
+      }
+    }
+  },
+  "design_picks_that_apply": {
+    "hip_spacing": "widen hip spacing at S and HD-S (E112) (Craig 4:10 AM PT Dec 12, recommended pick)",
+    "L_heel": "re-tune with the +17 mm heel first; draw the heel only if it works (Craig 4:10 AM PT Dec 12, recommended pick)",
+    "ankle_supply": "18 V minimum in the custom ankle spec, with firmware derating (E83) (Craig 4:10 AM PT Dec 12, recommended pick)"
+  },
+  "build_cost": {
+    "label": "ROUGH GUESS, NOT A QUOTE",
+    "value_usd_per_robot": 30000,
+    "display": "$30,000 per robot (ROUGH GUESS; no vendor quote exists)",
+    "provenance": "Craig ruling 2026-12-12 4:51 AM: $30,000 reference price.",
+    "note": "Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today. Cost: $30,000 per robot reference price (ROUGH GUESS). Craig ruling 2026-12-12 4:51 AM: $30,000 reference price. Not a supplier quote and not computed from a vendor page; no real vendor quote exists. 10 motors per robot (2 knee, 2 hip pitch, 2 hip roll, 4 ankle).",
+    "motors_per_robot": {
+      "knee": 2,
+      "hip_pitch": 2,
+      "hip_roll": 2,
+      "ankle": 4,
+      "total": 10
+    },
+    "budget_bands": {
+      "under_usd": 15000,
+      "meaning_under": "fine",
+      "between_usd": "15,000-20,000",
+      "meaning_between": "sweating it, but possibly proceeding",
+      "over_usd": 20000,
+      "meaning_over": "walk away from custom parts entirely and stick with stock motors plus better software",
+      "source": "Craig, Dec 12, 2026, voice call (corrected bands; the baseline Unit-1 cost is already over $10,000)",
+      "estimate_lands_in": "over $20,000 (the $30,000 reference price is a rough guess, so unconfirmed)"
+    },
+    "procurement": "Vendor quotes, prototype fees and the engineering fee are for the fabricator; nobody was contacted.",
+    "source_estimate_note": {
+      "label": "SOURCE ESTIMATE, NOT THE DISPLAYED COST: computed from the authored example page of customhumanoidactuator.com (not supplier data). Kept only so the record stays honest; Craig's $30,000 reference price (4:51 AM PT) replaced it as the cost of this model.",
+      "about_per_robot_usd": "about 33,000 (rough guess; range 32,376-33,204 on the recompute below; the exact figures are in the fields below)",
+      "per_robot_range_usd": {
+        "low": 32376,
+        "high": 33204
+      },
+      "per_robot_5_robot_batch_usd": {
+        "page_rounded_unit_prices": 33204,
+        "unrounded_arithmetic": 33206.4
+      },
+      "per_robot_10_robot_batch_usd": {
+        "page_rounded_unit_prices": 32376,
+        "unrounded_arithmetic": 32376.96
+      },
+      "single_robot_prototype_set_usd": {
+        "page_rounded_unit_prices": 39844,
+        "unrounded_arithmetic": 39841.92
+      },
+      "prototype_round_incl_knee_and_ankle_redo_usd": "about 63,000 (from the cost card; NOT recomputed here; rough guess)",
+      "recompute_method": {
+        "source_page": "https://customhumanoidactuator.com/best/custom-humanoid-actuator-custom-sample (page says: reviewed 6 Nov 2026; illustrative assumptions, not a quote or validated design; all coefficients are authored examples, not market observations or supplier data)",
+        "page_formula": "unit total = round((direct unit assumption + base lot NRE / quantity) x 1.28); lot total = rounded unit total x quantity (the 28 percent is an illustrative uplift)",
+        "page_inputs": {
+          "direct_unit_assumption_usd": 2464.65,
+          "base_lot_NRE_usd": 1620.0,
+          "uplift": 1.28,
+          "direct_breakdown_usd": "housing 329, stator and winding 149, reducer and bearings 697, electronics and sensing 390, assembly 520, acceptance testing 380 (displayed rounded; arithmetic uses unrounded inputs)"
+        },
+        "page_checks": "page shows 2 units = 4,192 each (lot 8,384); the formula gives 4,192 at 2 units, 5,228 at 1 unit, 3,362 at 10, 3,258 at 20 and 3,207 at 40 (rounded)",
+        "robot_batch_rule": "for a batch of N robots each motor type is its own lot: knee, hip pitch and hip roll are 2N units each, ankle is 4N units; per robot = (2 x unit(2N) + 2 x unit(2N) + 2 x unit(2N) + 4 x unit(4N)); the NRE is charged once per motor type lot (a modeling choice)",
+        "unit_prices_usd_rounded": {
+          "2": 4192,
+          "4": 3673,
+          "10": 3362,
+          "20": 3258,
+          "40": 3207
+        },
+        "unit_prices_usd_unrounded": {
+          "2": 4191.552,
+          "4": 3673.152,
+          "10": 3362.112,
+          "20": 3258.432,
+          "40": 3206.592
+        },
+        "why_not_one_exact_number": "The page cannot give one exact per-robot number. (1) It prices one motor type at its default ankle target (peak 120 Nm, continuous 42 Nm) with default options; its torque scaling is not published and the page does not size a knee or hip motor, so the same direct unit assumption of 2,464.65 is applied to all four motor types (knee and hip motors would differ). (2) Its planner only covers 1-12 units and it says it does not forecast series savings and that volume pricing needs a separate RFQ; the 10-, 20- and 40-unit prices are the page formula extended past that range. (3) How the NRE splits across motor types is not defined. So the exact endpoints of the range are stored, not a single value.",
+        "difference_from_earlier_cost_card": "The cost card reported about 32.6k-33.2k per robot at 5-10 robots. The 5-robot figure reproduces (33,204 is about 33.2k). The 10-robot figure here is 32,376, not 32.6k: 32,580 is what you get by pricing all 10 motors at the 20-unit price of 3,258, which is not the per-motor-type rule. This file uses the per-motor-type rule."
+      },
+      "earlier_note_superseded": "buildable once vendor quotes confirm the custom motors (Craig, 4:38 AM PT pick); replaced by the 4:48 AM ruling above. The budget bands and the cost figures are unchanged."
+    }
+  },
+  "sources": [
+    "ROADMAP.md \"Parts upgrades required for the 2035 goal\"",
+    "docs/OPEN_FLAGS.md E83, E86, E100, E102, E105, E112, E114",
+    "docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md section 6 table 2",
+    "/workspace/unit1_ideal_hw/work/ihw.py (read-only; the spec2035 definition used in the 2035-spec simulation of 2026-12-12)",
+    "https://customhumanoidactuator.com/best/custom-humanoid-actuator-custom-sample (read 2026-12-12; source estimate only, not the cost shown)",
+    "docs/DECISIONS.md entry of 2026-12-12 (custom model)",
+    "docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md (companion software track)"
+  ],
+  "companion_software_track": {
+    "file": "docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md",
+    "what": "the software improvement plan (speed, slopes, HD turn, stairs, L standing), the companion track to this model",
+    "status": "CONTINGENT; no implementation has been done",
+    "relation": "a parallel workstream, not a blocker for the custom model (Craig, 4:48 AM PT)",
+    "source": "the plan card posted at 4:28 AM PT (/workspace/sw-plan/card.md)"
+  }
+}
