@@ -30,6 +30,7 @@ Every result file written by the scripts in `sim/mujoco/` (CI has no MuJoCo, so 
 | `sim/mujoco/results/gain_study.json` | saved result (JSON, sim ESTIMATE); named in `sim/mujoco/gain_study.py` |
 | `sim/mujoco/results/geared_ankle_results.json` | saved result (JSON, sim ESTIMATE); named in `sim/mujoco/geared_ankle_study.py` |
 | `sim/mujoco/results/heel_lift_results.json` | saved result (JSON, sim ESTIMATE); read by `test/sim/test_walking_controller.py` |
+| `sim/mujoco/results/hip_ak45_retune_practice.json` | saved result (JSON, PRACTICE-ONLY sim ESTIMATE); named in `sim/mujoco/hip_ak45_retune.py` |
 | `sim/mujoco/results/hip_lean_reach.json` | saved result (JSON, sim ESTIMATE); named in `sim/mujoco/reach_bound.py` |
 | `sim/mujoco/results/intermediate_results_HD-M.md` | Intermediate tier, size HD-M (mid mass, 16.65 kg model) |
 | `sim/mujoco/results/intermediate_results_HD-S.md` | Intermediate tier, size HD-S (mid mass, 14.89 kg model) |

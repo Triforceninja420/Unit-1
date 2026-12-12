@@ -162,6 +162,10 @@ def test_committed_baseline_is_practice_only_and_consistent():
 
 @pytest.mark.skipif(not os.path.isdir("/workspace/walkctl/models8"), reason="walk-mode models not on this machine")
 def test_one_flight_runs_end_to_end():
-    pytest.importorskip("mujoco")
+    # Without real MuJoCo, "import mujoco" can resolve to the sim/mujoco folder itself (a namespace package once sim/ is on sys.path),
+    # so importorskip alone passes and harness.Robot then fails on mujoco.MjModel (same guard as test_walk8_runner.py).
+    mj = pytest.importorskip("mujoco")
+    if not hasattr(mj, "mj_rne") or not hasattr(mj, "MjModel"):
+        pytest.skip("real MuJoCo not installed (sim/mujoco folder shadowing the package)")
     r = S.run_one("S", "up", dict(rise_x=1.0, margin_mm=20.0, mu=1.0), "/workspace/walkctl/models8")
     assert r["size"] == "S" and "strict" in r and r["rise_mm"] == pytest.approx(50.8, abs=0.05)
