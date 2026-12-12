@@ -190,3 +190,8 @@ The pass-7 turn is n = 2 (90° on the first step), t_ss 0.282 s, t_ds 0.021 s. P
   - tracking gap;
   - search scripts not in the repo;
   - actuator sizing at 1.4 m/s.
+
+## 8. Foundational fall-recovery / get-up skills (spec only, Craig 4:06 PM PT)
+
+Specified in `docs/sim/FALL_RECOVERY.md`: three reusable primitives, **fall cushioning**, **roll-over (supine to prone)** and **self-rise** (knees → squat → stand), chained as cushion → (roll-over if supine) → knees → squat → stand → hand-off to the 3 s stand check and the continuous stabilizer of §2.1. They reuse the stabilizer's measured-state estimates (IMU-fused attitude, measured DCM) for fall detection. **These primitives are prerequisites for any future sparring or dynamic-movement work and are trained as foundational skills before any dynamic movement.** Nothing is trained or tuned yet; the torque estimates flag a squat-to-stand knee shortfall against the AK45-10 at every size except S (doc §5.3, OPEN_FLAGS B24).
+
