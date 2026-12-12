@@ -8,7 +8,7 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/` 
 | :--- | :--- |
 | `sim/ak45_knee.py` | Applied AK45-10 knee block (cad/ak45_knee.scad, cad/ak45_knee_lib.scad): per-size geometry, rendered masses, thigh and shank CoM changes, the stiffer stage-1 assist ... |
 | `sim/budget.py` | Unit-1 mass budget (base size), the single source for the sim |
-| `sim/custom_model.json` | the "custom model" entry: Unit-1 with custom 2035-spec leg motors (knee, ankle pair, hip pitch, hip roll), build-cost rough guess and Craig's budget bands; a separate model entry, not a size, not in `variants.py` (paper model, see docs/sim/CUSTOM_MODEL.md) |
+| `sim/custom_model.json` | the "custom model" entry: Unit-1 with custom 2035-spec leg motors (knee, ankle pair, hip pitch, hip roll), build cost ($30,000 per robot reference price, ROUGH GUESS, Craig 4:51 AM PT) and Craig's budget bands; a separate model entry, not a size, not in `variants.py` (paper model, see docs/sim/CUSTOM_MODEL.md) |
 | `sim/hip_yaw_clearance.py` | Hip-yaw clearance between the two legs: why the full swept circle is not reachable, the reachable-range gap per size, and the toe-in limit with the hips flexed (writes the generated block of docs/mechanical/HIP_YAW_CLEARANCE.md); `--firmware` writes the per-leg hip-yaw band table (E113, skin rule) into `firmware/include/joint_limits.h` |
 | `sim/joint_stops.py` | Unit-1 joint stops: hard (physical) and soft (firmware) stops for the joints that used AAOS stand-in ranges |
 | `sim/run_sim.py` | Run the Unit-1 Phase 3 sim at the base size and write docs/sim/SIM_RESULTS.md |
