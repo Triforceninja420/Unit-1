@@ -2796,25 +2796,63 @@ Arm compartments keep the screen's 2.0 ×; the forearm is unchanged (3 wrist and
 - Chest fill, S / HD-S / M / HD-M / L / HD: 99.5 / **99.3** / 93.8 / 98.0 / 90.2 / 91.6 % (HD-S was 99.97 %). Pelvis bay (M) 91 %, upper arm 76 / 66 / 42 / 75 / 76 / 59 %, forearm 72 / 72 / 52 / 52 / 39 / 45 %, unchanged.
 - Pins: the walk-speed HD-S knee pin (2.81) and `sim/mujoco/walk_speed_2030.py` `REQ_1P4` HD-S did not move.
 - HN9 resolved. HN10 (unmeasured packing levers) stays open: the HD-S chest is still close to 100 %.
+## 2026-12-11, 5:37 PM PT — Stabilizer envelope: Craig approved all three picks; heel-length study approved on practice floors (Craig; logged by Jade)
 
-## 2026-12-11, 5:50 PM PT — Uphill 1° diagnosis and fix 1: Craig approved the sequence (JAD-99; logged by Jade; branch uphill-diagnosis-2026-12-11, nothing on main)
+Craig approved the three picks of `docs/sim/STABILIZER_ENVELOPE.md` section 9 on the voice call at 5:37 PM PT, Dec 11 2026, each as recommended:
+1. **Pick 1a.** Hands-assisted chair rise and deep squat-to-stand are the default at every size (arms take 25–40 % through straight-arm struts), with hands-free as a 2030 goal.
+2. **Pick 2a.** Hands-free rises and yoga-style single-leg holds are 2030-motor goals. Only short (≤ 2–3 s) leaned-trunk single-leg holds at S are a near-term skill.
+3. **Pick 3a.** Run the heel-length study (sole +0, +17 and +21 mm, +10 mm if cheap, at all six sizes) on PRACTICE floors only, before any drawing change. No held-out set (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10) is run. Serial-ankle model of record; the RSU caveat (OPEN_FLAGS E89) applies.
+4. **E92 (uphill 1°) stays an open gap.** The uphill fix is a separate running job and is not touched here.
 
-**Craig approved at 5:50 PM PT, as a sequence:** (1) the slope-aware step plan first; (2) the ankle stop stays at ±25°; (3) change the walking posture; (4) fix 2, the parallel-ankle (RSU) tuning, is applied after fix 1; fix 3, the paper check on moving the ankle motors up or back on the shank, comes after fix 2. Fix 2 is folded into the separate RSU tuning job.
+**Applied:** `docs/sim/STABILIZER_ENVELOPE.md` (section 9 marked approved, section 7 items 5, 7, 8 and 9, new section 13) and OPEN_FLAGS E92, E94 and E95. The work is on branch `envelope-picks-2026-12-11`, not on main; it is not merged without Craig's go.
 
-**Diagnosis (docs/sim/UPHILL_DIAGNOSIS.md, sim ESTIMATES, practice floors only).** The 1° uphill failure is a backward fall during the walk (median 3–11 of 14 landings), not a collapse after the stop. The DCM runs 26–33 mm behind its reference and the stance ankle sits on its dorsiflexion stop. The gait reference is not slope-aware; ankle torque, slip and heel length are ruled out. On the RSU model the +1.5 kg per shank is the main contributor (0 vs 11 of 72 with the serial shank mass).
+**Jade's call for Craig's review:** while preparing the study the model showed that the flat rear contact of the sole is the heelmid box, 7.5 mm behind the ankle axis at HD. The 12–16 mm of the envelope doc was the raised heel-pad corner. The study therefore measures the +10 / +17 / +21 mm extension from the real contact. Both figures are recorded in the doc and in E95.
 
-**Fix 1 (docs/sim/UPHILL_FIX.md, sim/mujoco/uphill.py, an opt-in option, off by default).** The slope estimate drives trunk lean, CoM (hip) shift and step shortening, uphill only. Strict passes on the serial pass-8 model: tuning floors 5 → 54 of 72, never-searched check floors 1 → 54 of 72, level ROBUST + TUNE 110 → 110 of 114 (no change in any run). L stays 0 of 24. HD-M is knife-edge (lean 0.5: 1 of 12; lean 0.75: 12 of 12), and the result depends on the pre-walk start state. Assumption: the IMU's static bias is calibrated out on a level floor at bring-up (±0.25° left). No held-out set was run (HOLD, FRESH, FLOOR_EVAL*, FLOOR_EVAL10, stair held-out).
+No approved spec changed with this entry.
 
-**Updated on the branch:** OPEN_FLAGS E90 (decided: keep ±25° and change the posture) and E92 (corrected failure description); new flags E107–E109. Nothing changed in main, MASTER_SPEC, the approved specs or any controller default. **Picks still open for Craig (UPHILL_FIX section 8):** per-size or shared lean [per-size for now]; keep the plan opt-in until the RSU retune and an L fix [yes]; the IMU bring-up calibration as a requirement [yes].
+## 2026-12-11, about 6:15 PM PT — Heel-length study result: a longer heel trades downhill and walks for uphill; no drawing change (Craig's pick 3a of 5:37 PM PT; logged by Jade)
 
+Study `docs/sim/HEEL_STUDY.md`, code `sim/mujoco/heel_study.py`, results `sim/mujoco/results/heel_study.json`, on branch `envelope-picks-2026-12-11` (not main). PRACTICE episodes only (the 30 of the in-gait search: 19 level walks with a 3 s stand + 11 FLOOR_TUNE floors); HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9 and FLOOR_EVAL10 were not run. Serial ankle, pass-8 picks unchanged, RSU caveat E89. 720 episodes, about 41 CPU-minutes on 2 processes. All numbers are MuJoCo sim ESTIMATES.
 
-## 2026-12-11, 6:42 PM PT — Uphill fix 1 picks: Craig picked all three recommendations (JAD-99; logged by Jade; branch uphill-diagnosis-2026-12-11, nothing on main)
+**Results (sole extended rearward by +0 / +10 / +17 / +21 mm; the flat rear contact is 6.0–7.5 mm behind the axis at +0):**
+- Total passes of 180: 147 / 135 / 147 / 145. The +0 control equals the in-gait search baseline exactly.
+- Uphill practice floors of 18: 7 / 12 / 16 / 15 (1.5° uphill: 0 / 2 / 4 / 4 of 6).
+- Downhill of 18: 13 / 10 / 7 / 6. Lateral tilt of 18: 10 / 11 / 11 / 13. Low friction of 12: 7 / 9 / 7 / 8.
+- Level walks of 114: 110 / 93 / 106 / 103 (L 17 / 14 / 15 / 14 of 19, HD 19 / 17 / 17 / 15 of 19).
+- Backward-push recovery was not measured (no practice push harness; STAND_EVAL9 is held out).
 
-**Craig picked at 6:42 PM PT:**
-1. **Per-size lean for now:** UP_PICK_BY_SIZE is the gain set used when the slope plan is enabled (lean 0.75 at S and HD-M, 0.5 elsewhere). Revisit after the parallel-ankle re-tune.
-2. **The slope plan stays opt-in and off by default** until the parallel-ankle re-tune and an L fix are in. The controller defaults are unchanged (UP_DEFAULT is all zeros; the runner applies the plan only when a config passes opts).
-3. **Startup level-floor IMU calibration becomes a hard requirement** (spec / bring-up requirement), residual ±0.25° (estimate). Recorded in docs/BENCH_PROCEDURES.md section 4. The physical calibration procedure and the bench ramp test stay under "For the fabricator".
+**Recommendation:** no sole drawing change yet. Keep +17 mm as the candidate and run a practice-only retune with the longer heel in the loop, with the RSU tuning pass (E89). The uphill job (E92, separate) can use the heel result as an input; E92 stays open and was not touched.
 
-**Flag renumbering:** the uphill flags added in the 5:50 PM PT entry as E107–E109 collided with E107 on branch rsu-ankle-tuning-2026-12-11 (AK45-10 knee saturation under the RSU shank). They are renumbered on this branch to **E108** (IMU calibration requirement), **E109** (plan knife-edge at HD-M, fails at L) and **E110** (toe stubs and real ramps not modelled). The earlier entry's "new flags E107–E109" now means E108–E110. DECISIONS is append-only, so that earlier line was not edited.
+**Jade's calls for Craig's review:** the extension was applied from the measured flat contact, not from the 12–16 mm of the envelope doc; +10 mm was added because it was cheap; no retune, no push test, no RSU run.
 
-**Updated on the branch:** docs/OPEN_FLAGS.md (renumbered; E108 marked as the hard requirement), docs/BENCH_PROCEDURES.md (requirement appended), docs/sim/UPHILL_FIX.md section 8 (picks decided), comments in sim/mujoco/uphill.py, tests pinning picks 1 and 2. No approved spec, controller default or main-branch file changed. No held-out set was run.
+**Picks for Craig (open):**
+1. What next for the heel: (a) no drawing change, retune with +17 mm on practice floors [recommended]; (b) draw +17–21 mm now; (c) drop the heel lever.
+2. Backward-push recovery: (a) build a practice-only push harness and run +0 and +17 [recommended]; (b) skip it.
+
+**For the fabricator:** heel drawing, skin and clearance checks, and bench friction and push tests are not started.
+
+No approved spec changed with this entry.
+
+## 2026-12-11, 6:13 PM PT — Craig approved the heel-study picks: no heel drawing change yet, retune with +17 mm alongside the RSU ankle tuning, and a practice-only backward-push test
+
+Both open picks of `docs/sim/HEEL_STUDY.md` (branch `envelope-picks-2026-12-11`, not main) were answered on the voice call at 6:13 PM PT:
+1. **Pick 1a approved: no heel drawing change yet.** The longer heel (+17 mm candidate) is retuned on practice floors together with the RSU ankle tuning (OPEN_FLAGS E89). The RSU tuning job has been told to include the +17 mm heel variant, so this job does not run that retune. Heel drawing and parts stay with the fabricator and wait for the retune.
+2. **Pick 2a approved: build a practice-only backward-push test on NEW seeds and run it at +0 and +17 mm at all six sizes (serial ankle model).** STAND_EVAL9 and every other held-out set stay unrun. The new seed list is frozen and its sha256 recorded before the first run. The set is `sim/mujoco/eval_sets_push.py`: 10 new runs (seeds 400-499, disjoint from every earlier set) x straight-back pushes of 0 (control), 0.10, 0.15 and 0.20 m/s, 0.1 s long, 0.8 s after the last landing = 40 episodes per size and heel length. Frozen in commit ef0d3f5 before any run. Seed-list sha256 69eaea244444c0468d3c6fffd29268b54a67dfb226869142979126f5803cf330, set sha256 17f68191f075d1109bce8beddd650e259388e4c2df1f0d766bb5e03d1dca4f4c.
+
+E92 (1° uphill failure) stays open and is not touched by this job. The result of the push test is logged in a later entry. No approved spec changed with this entry.
+
+## 2026-12-11, 6:40 PM PT — Backward-push test result: the +17 mm heel helps at 0.15 and 0.20 m/s pushes, not at 0.10 m/s, and costs level walks (Craig's pick 2a of 6:13 PM PT; logged by Jade)
+
+Study `docs/sim/PUSH_STUDY.md`, code `sim/mujoco/push_study.py`, frozen set `sim/mujoco/eval_sets_push.py` (commit ef0d3f5, before the first run), results `sim/mujoco/results/push_study.json`, on branch `envelope-picks-2026-12-11` (not main). PRACTICE only: 10 new runs (seeds 400-499; seed-list sha256 69eaea244444c0468d3c6fffd29268b54a67dfb226869142979126f5803cf330, set sha256 17f68191f075d1109bce8beddd650e259388e4c2df1f0d766bb5e03d1dca4f4c) x straight-back pushes of 0 (control) / 0.10 / 0.15 / 0.20 m/s, 480 episodes, serial ankle, pass-8 picks unchanged. STAND_EVAL9 and every held-out set were not run. All numbers are MuJoCo sim ESTIMATES.
+
+**Passes of 60 (six sizes x 10 runs), +0 → +17 mm:** control 49 → 44; 0.10 m/s 42 → 41; 0.15 m/s 17 → 29; 0.20 m/s 3 → 8. On the 36 runs that pass their control at both lengths: 30 → 33, 11 → 21, 2 → 7 of 36. By size, the pushes passed of 30 are S 15 → 18, HD-S 8 → 21, M 9 → 17, HD-M 14 → 7, L 8 → 5, HD 8 → 10. A 0.20 m/s backward push is still mostly a fall.
+
+**Reading:** the longer heel moves the 0.15 m/s case (the E92 failure class), at the price of level walks (control 49 → 44, HD 10 → 5). Mixed by size: better at S, HD-S, M, HD; worse at HD-M and L. Small numbers (10 runs per cell, read as ±2); no retune; RSU not run (E89). Supports pick 1a: keep +17 mm in the retune inside the RSU tuning job, no drawing change.
+
+**Jade's calls for Craig's review:** backward only, levels 0.10 / 0.15 / 0.20 m/s, a no-push control and a paired table added, +10 and +21 mm not run.
+
+**Pick for Craig (open):** when to spend a held-out push check (STAND_EVAL9, one-shot): (a) after the retune has frozen its picks, on the retuned robot and the +0 baseline [recommended]; (b) now on the pass-8 picks (not recommended).
+
+**For the fabricator:** unchanged; heel drawing and parts wait for the retune; bench-test backward push on a real foot at +0 and +17 mm.
+
+No approved spec changed with this entry. E92 untouched.
