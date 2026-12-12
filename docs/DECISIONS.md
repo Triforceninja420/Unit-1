@@ -3395,3 +3395,14 @@ No approved spec changed with this entry.
 - **For the fabricator:** AK80-64 input window vs 54.6 V (fallback RS04); mounting and CAN mix for X12-320, AK80-64, RS06, RS00; 1.0 mm shell stiffness; harness gauges; end fittings to the actuator flanges. Details: `docs/overview/FULLSIZE_MASS_BUDGET.md` section 9.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-12, 8:55 AM PT — Six-foot L: scenario C adopted; 18 V rail question settled (Craig's standing rule: always the recommended option)
+
+- **Adopted (recommended option, section 9.3 of `docs/overview/FULLSIZE_MASS_BUDGET.md`):** scenario C. The later-phase shoulder girdle (S31 elevation x2, S32 protraction x2) and neck roll (S25) are deferred to later phase, and the PCM brick (S75) is left out until a measured thermal need sizes it. The slots stay in the slot map, marked "deferred to later phase", not deleted.
+- **Mass:** 98.74 kg (ESTIMATE), 1.26 kg under the 100 kg ceiling of the 80-100 kg target (was 106.53 kg after the mass pass, 112.42 kg with all slots filled).
+- **Priced parts list:** $31,565.37 = $29,705.37 stock list + $1,860.00 custom ESTIMATE; -$3,323.80 from $34,889.17. Slot counts: 193 total = 170 stock, 7 custom placeholders, 10 n/a under 13S, 6 deferred to later phase, 0 open.
+- **Sim at 98.74 kg (practice sets only):** 5/5 verify, stand 19/19, flat 0/19 and push 0/72 with the unchanged controller; flat 14/19 with the PR #51 RETUNE_BLITE controller, 18/19 with the PR #54 per-joint gains. Controller files not touched.
+- **18 V decision (recommended option, same rule):** keep the STS3215 finger and splay servos on the stepped-down 12 V rails and the STS3032 eye servos on the 6 V buck. The 18 V minimum is met at the 54.6 V pack.
+- **For the fabricator:** the scenario C build drops the girdle and neck-roll actuators and the PCM; harness node counts drop by 5 CAN nodes (prices not reduced). Earlier fabricator items in section 9.5 stand, except the RS00 neck-roll mount (deferred).
+
+No approved spec of the small-scale sizes changed with this entry.

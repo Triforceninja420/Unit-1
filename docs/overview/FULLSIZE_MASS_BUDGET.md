@@ -8,6 +8,8 @@ Date: 2026-12-12, about 6:20 AM PT. Craig's target (5:52 AM PT): **80-100 kg tot
 
 **Update (2026-12-12, 8:10 AM PT): mass-reduction pass.** 7 stock actuator swaps and a 1.0 mm cover shell, less a datasheet correction (+1.06 kg for the Orion-Tr converters), bring the budget to **106.53 kg (ESTIMATE), 6.53 kg over the 100 kg ceiling**; stock swaps alone cannot reach 100 kg. Priced list $34,889.17 (+$3,104.50). Sim at 106.53 kg (capped): 5/5 verify, stand 19/19, flat 0/19 and push 0/72 with the unchanged controller; flat 6/19 with the PR #51 RETUNE_BLITE and 18/19 with the PR #54 per-joint gains. Recommended for Craig: defer the later-phase girdle and neck roll and hold out the PCM, 98.74 kg (flat 14/19 PR #51, 18/19 PR #54). Section 9.
 
+**Update (2026-12-12, 8:55 AM PT): scenario C adopted.** The later-phase shoulder girdle (4 joints) and neck roll are deferred to later phase, and the PCM brick is left out until a measured thermal need sizes it (recommended option, Craig's standing rule). **Six-foot L design mass: 98.74 kg (ESTIMATE)**, 1.26 kg under the 100 kg ceiling. Priced list $31,565.37 ($29,705.37 stock + $1,860.00 custom ESTIMATE). Section 10.
+
 Scale k = 1830/584 = 3.1336. The scaled sim model is 628.5 kg and the earlier budget estimate 694.5 kg; both come from mass x k^3 at the small model's density, not from real parts.
 
 ## 1. Answer
@@ -326,5 +328,46 @@ Reference at 97.15 kg: PR #51 RETUNE_BLITE flat 13/19; PR #54 RETUNE_BLITE flat 
 - Shell 1.0 mm PETG-class: check panel stiffness and attachment under the 2 mm skin.
 - Harness: the priced quantities (12 ft of 2/0 AWG main feed, 20 x 25 ft spools of 12 AWG node leads) imply more copper than this budget's 3.33 kg wiring line. Size gauges to the branch currents (the 150 A main fuse does not need 2/0) and re-weigh.
 - 7075 end fittings: size them to the actuator flanges (0.18 kg each is an ESTIMATE).
+
+## 10. Scenario C adopted: six-foot L design (2026-12-12, 8:55 AM PT)
+
+Under Craig's standing rule that he always takes the recommended option (and his standing auto-pick go-ahead), **scenario C of section 9.3 is now the six-foot L design**: the later-phase shoulder girdle (S31 elevation x2, S32 protraction x2) and neck roll (S25) are **deferred to later phase**, and the PCM brick (S75) is left out until a measured thermal need sizes it. The slots stay in the slot map, marked deferred. 13S8P battery and 2 mm skin are unchanged. Nothing is ordered and nobody is contacted. Practice sim sets only.
+
+**Mass: 98.74 kg (ESTIMATE), 1.26 kg under the 100 kg ceiling** of the 80-100 kg target, and 3.74 kg above the B-lite budget before the slot fill (97.15 kg). Change from the mass-pass budget (106.53 kg): -7.79 kg.
+
+| segment | mass pass (106.53 kg) | scenario C (98.74 kg) | change kg |
+|---|---:|---:|---:|
+| Head + neck | 2.42 | 2.09 | -0.33 |
+| Torso + pelvis | 39.88 | 36.83 | -3.05 |
+| Shoulder (x2) | 6.98 | 2.57 | -4.41 |
+| Upper arm (x2) | 4.20 | 4.20 | +0.00 |
+| Forearm + wrist (x2) | 3.55 | 3.55 | +0.00 |
+| Hand (x2) | 3.28 | 3.28 | +0.00 |
+| Hip (x2) | 16.75 | 16.75 | +0.00 |
+| Thigh (x2) | 10.62 | 10.62 | +0.00 |
+| Shank (x2) | 13.75 | 13.75 | +0.00 |
+| Foot + ankle (x2) | 5.09 | 5.09 | +0.00 |
+| **Total** | **106.53** | **98.74** | **-7.79** |
+
+| category | mass pass kg | scenario C kg |
+|---|---:|---:|
+| actuator | 51.75 | 47.28 |
+| frame | 15.98 | 15.98 |
+| battery | 8.74 | 8.74 |
+| electronics | 9.40 | 9.40 |
+| thermal | 2.54 | 0.00 |
+| wiring | 5.00 | 4.66 |
+| cover | 7.09 | 7.09 |
+| fasteners | 6.03 | 5.59 |
+
+Removed: girdle elevation 2 x (AK80-64 0.85 kg + stage and spring 0.35 kg), girdle protraction 2 x RS03 0.88 kg, neck roll RS00 0.31 kg, PCM 2.04 kg + enclosure 0.5 kg, 5 CAN nodes of wiring (0.34 kg), and the 6 % fasteners on those items.
+
+**Priced parts list:** $31,565.37 ($29,705.37 stock list + $1,860.00 custom ESTIMATE), -$3,323.80 from $34,889.17 (slot map section 8). Node wiring prices are not reduced for the 5 fewer CAN nodes.
+
+**Joint check:** at 98.74 kg every joint meets its scaled requirement (section 9.3, scenario C). The RS05 wrist, forearm roll and head yaw picks stay below their 6.1 N·m drawn-part figure (5.5 N·m; pre-existing, a capability figure, not a load).
+
+**Sim at 98.74 kg** (section 9.4, capMRC): 5/5 verify checks, stand 19/19, flat 0/19 and push 0/72 with the unchanged controller; flat 14/19 with the PR #51 RETUNE_BLITE controller and **18/19 with the PR #54 per-joint gains** (19/19 for B-lite at 97.15 kg). Controller files not touched.
+
+**18 V question, settled under the same rule:** keep the STS3215 finger and splay servos on the stepped-down 12 V rails and the STS3032 eye servos on the 6 V buck (the recommended option).
 
 Scratch scripts and raw results (not in the repo) are in the box folder `/workspace/unit1_massbudget/`. Slot-fill scratch: `/workspace/slotfill88/sim/`. Mass-pass scratch: `/workspace/unit1_massred/`.
