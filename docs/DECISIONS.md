@@ -2924,14 +2924,12 @@ No approved spec changed with this entry. E92 untouched.
 
 No approved spec changed with this entry. Flag number E113 is the next free one (E107 and E112 are used on the unmerged ankle branch).
 
-## 2026-12-11, about 5:55 PM PT — Realistic torque budget picks applied on branch torque-picks-2026-12-11 (Jade)
+## 2026-12-11, 5:50 PM PT — Get-up picks approved: palm weight-bearing requirement, kneel pad at S and HD-S, assisted and half-kneel rises at HD-M, L and HD (branch getup-picks-2026-12-11)
 
-**Craig approved 5:49 PM PT** all five picks of `docs/optimization/TORQUE_BUDGET_REALISTIC_2026-12-11.md` (section 6):
+**Craig approved 5:50 PM PT** all three picks of `docs/sim/GETUP_SKILLS.md` section 12, as recommended. Applied on the branch `getup-picks-2026-12-11`, off origin/main cec9048; **not on main** (main changes only with Craig's explicit go).
 
-1. **Speed under load:** a joint's peak speed is met under load (at 25 % of its peak torque), not at no-load, for sizing and the daily parts scan.
-2. **Rotor inertia:** the reflected-rotor torque is added straight onto the peak torque for screening.
-3. **Ankle pitch:** keep the J6248P RSU and record the gap as a **2030 ankle pitch requirement**: 12.8–15.7 rad/s at 8.5–10.6 N·m (25 % of peak), 34–43 N·m peak including the rotor term.
-4. **Knife grip:** the knife grip is a short-duty squeeze (the 78 N squeeze holds at every size); the continuous target stays at 19–34 N.
-5. **Tendon stretch:** the hand spec gets a stretch limit of 5 mm or less at the 131 N continuous line tension, line stiffness EA 14.6–17.9 kN; the line material is for the fabricator.
+1. **Palm weight-bearing (pick 1a, B27):** palm-heel weight-bearing becomes a hand requirement. **Palm load target 34–59 N per palm**, the palm stage loads of the get-up skills at the sim masses (bear stance 34–48 N, knee push-up 42–59 N). The load goes through the wrist's extension stop and the palm structure, not the wrist servo. The wrist stop and palm structure ratings, and the palm pad overpressure rating, stay **for the fabricator**. Recorded in GETUP_SKILLS.md section 10, HAND_DESIGN.md section 11, MASTER_SPEC.md section 8 and OPEN_FLAGS B27.
+2. **Kneel pad at S and HD-S (pick 2a):** the kneel pad over the front motor bays is added at S and HD-S too, so all six sizes have it (M through HD were approved at 4:21 PM PT). Pad geometry is for the fabricator. Recorded in GETUP_SKILLS.md, OPEN_FLAGS B29 and MASTER_SPEC.md.
+3. **Floor rises at HD-M, L and HD (pick 3a, B26):** assisted rises (skill 11) and the half-kneel route only at those sizes, with no hardware change, until the sim shows otherwise. Recorded in GETUP_SKILLS.md, OPEN_FLAGS B26 and MASTER_SPEC.md.
 
-Applied on the branch only (no main push without Craig's go): the report (picks marked approved, section 5a and table R9 for the 2030 ankle requirement, R6 with the knife-as-squeeze and EA columns), `sim/torque_budget_realistic.py` and the torque-budget test; OPEN_FLAGS E86 (revised knee requirement approved), E100, E101 and E103 resolved as decisions; the section 8 follow-up notes in MASTER_SPEC section 9 (item 5), PARALLEL_ANKLE_RSU section 5 and HAND_DESIGN sections 1, 5 and 12. No part, drawn design, BOM row, controller or sim parameter changed.
+Commit a5f1539 on the branch holds the four doc edits. Paper estimates only; nothing simulated, drawn or measured. No other approved spec changed.
