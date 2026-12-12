@@ -1,6 +1,6 @@
 # CUSTOM_MODEL.md — Unit-1 custom model (custom 2035-spec leg motors)
 
-*Jade, 2026-12-12. Asked by Craig Ralls at about 4:37 AM PT; placement and cost-note picks at about 4:38 AM PT. PAPER MODEL: nothing is built, quoted or measured, and no simulation was run for it. Every number is a requirement line or a rough guess.*
+*Jade, 2026-12-12. Asked by Craig Ralls at about 4:37 AM PT; placement and cost-note picks at about 4:38 AM PT. PAPER MODEL: nothing is built, quoted or measured, and no simulation was run for it. Every number is a requirement line or a rough guess. **Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today.***
 
 The "custom model" is its own model entry, not a size and not a branch. Its data is in `sim/custom_model.json` and its check is `test/sim/test_custom_model.py`. It is deliberately **not** in `sim/variants.py` `VARIANTS`, so nothing that loops over the six sizes picks it up.
 
@@ -29,7 +29,7 @@ The no-load speeds in the JSON are derived with the what-if formula and labeled 
 
 ## Build cost (ROUGH GUESS, NOT A QUOTE)
 
-Buildable once vendor quotes confirm the custom motors. The cost is a rough guess from authored example prices (customhumanoidactuator.com), not supplier quotes; about $63k for a prototype round including a knee and ankle redo (from the cost card, not recomputed here); 10 motors per robot (2 knee, 2 hip pitch, 2 hip roll, 4 ankle).
+**Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today.** This replaces Craig's 4:38 AM pick wording ("buildable once vendor quotes confirm the custom motors"). It is his ruling, not a vendor statement: no real vendor quote exists. The cost is a rough guess from authored example prices (customhumanoidactuator.com), not supplier quotes; about $63k for a prototype round including a knee and ankle redo (from the cost card, not recomputed here); 10 motors per robot (2 knee, 2 hip pitch, 2 hip roll, 4 ankle).
 
 Recomputed with the page's own formula (unit total = round((direct unit assumption + base lot NRE ÷ quantity) × 1.28), direct 2,464.65, NRE 1,620; the page shows 4,192 each at 2 units, which the formula reproduces). Each motor type is its own lot: 2N units for knee, hip pitch and hip roll, 4N for the ankle, for N robots.
 
@@ -44,3 +44,7 @@ The page cannot give one exact number: it prices only its default ankle target (
 **Craig's budget bands (total custom-parts cost):** under $15,000 is fine; $15,000–20,000 means sweating it but possibly proceeding; over $20,000 means walking away from custom parts and sticking with stock motors plus better software. The rough guess is over $20,000, unconfirmed.
 
 Vendor quotes, prototype fees and the engineering fee are for the fabricator.
+
+## Companion software track
+
+Better software is a parallel workstream, not a blocker (Craig, 4:48 AM PT). The plan is in `docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md`, marked CONTINGENT; no implementation has been done. The custom model's morphology, skin and controller stay the same as main, and no other model was changed.
