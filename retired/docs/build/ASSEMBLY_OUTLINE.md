@@ -1,5 +1,7 @@
 # ASSEMBLY_OUTLINE.md — Unit-1 assembly outline, module by module (backlog item 141)
 
+> **RETIRED 2026-12-12 (Craig, 5:36 AM PT; moved from `docs/build/ASSEMBLY_OUTLINE.md`).** This is the assembly outline of the small-scale build (the six sizes S to HD, 449–584 mm era). It is superseded as the target by the full-size ladder (`docs/overview/FULLSIZE_SIZE_LADDER.md`, six-foot L 1830 mm); no full-size assembly outline exists yet. Content below is unchanged. The small-scale models stay active.
+
 Status: outline by Jade (2026-12-10, about 4:10 AM PT; Craig approved closing this item at 3:45 AM PT). It is a **map**, not a procedure: it names each module, what goes in it, the order, the document that holds the numbers, and the gate that closes it. It repeats no numbers that live elsewhere. Nothing is built; every pass value is a design value until `docs/BENCH_PROCEDURES.md` section 3 is filled in. The step-by-step order of the builder is `docs/build/FAB_GUIDE.md` section 5 and the gates are `docs/build/BUILDERS_GUIDE.md` section 7; this file does not change either.
 
 ## Order

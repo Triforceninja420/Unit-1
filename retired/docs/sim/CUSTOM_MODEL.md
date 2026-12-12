@@ -1,5 +1,7 @@
 # CUSTOM_MODEL.md — Unit-1 custom model (custom 2035-spec leg motors)
 
+> **RETIRED 2026-12-12 (Craig, 5:36 AM PT; moved from `docs/sim/CUSTOM_MODEL.md`).** This is the small-scale custom model (449–584 mm era). Its $15,000 / $20,000 budget bands and the $30,000 reference cost were for that small model; the full-size project uses the two-phase cost philosophy and the $18,010 trimmed actuator config B (`docs/overview/FULLSIZE_SIZE_LADDER.md`). Content below is unchanged. `sim/custom_model.json`, its test and `docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md` stay in place (see retired/README.md, retire-when table).
+
 *Jade, 2026-12-12. Asked by Craig Ralls at about 4:37 AM PT; placement and cost-note picks at about 4:38 AM PT. PAPER MODEL: nothing is built, quoted or measured, and no simulation was run for it. Every number is a requirement line or a rough guess. **Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today.***
 
 The "custom model" is its own model entry, not a size and not a branch. Its data is in `sim/custom_model.json` and its check is `test/sim/test_custom_model.py`. It is deliberately **not** in `sim/variants.py` `VARIANTS`, so nothing that loops over the six sizes picks it up.

@@ -16,7 +16,7 @@ Old path to new path. docs/DECISIONS.md is append-only, so its older entries sti
 | `docs/ANKLE_REDESIGN_STUDY.md` | `docs/mechanical/ANKLE_REDESIGN_STUDY.md` |
 | `docs/ANKLE_STAGE.md` | `docs/mechanical/ANKLE_STAGE.md` |
 | `docs/ARM_WRIST.md` | `docs/mechanical/ARM_WRIST.md` |
-| `docs/ASSEMBLY_OUTLINE.md` | `docs/build/ASSEMBLY_OUTLINE.md` |
+| `docs/ASSEMBLY_OUTLINE.md` | `retired/docs/build/ASSEMBLY_OUTLINE.md` |
 | `docs/BMS_FIT_OPTIONS.md` | `docs/electrical/BMS_FIT_OPTIONS.md` |
 | `docs/BODY_AUDIT.md` | `docs/sim/BODY_AUDIT.md` |
 | `docs/BOM.csv` | `docs/parts/BOM.csv` |
@@ -237,3 +237,5 @@ Old path to new path. docs/DECISIONS.md is append-only, so its older entries sti
 | `docs/sim/WALK_MODE_PASS6.md` | `retired/docs/sim/WALK_MODE_PASS6.md` |
 | `docs/sim/WALK_MODE_PASS7.md` | `retired/docs/sim/WALK_MODE_PASS7.md` |
 | `docs/sim/UPHILL_DIAGNOSIS.md` | `retired/docs/sim/UPHILL_DIAGNOSIS.md` |
+| `docs/build/ASSEMBLY_OUTLINE.md` | `retired/docs/build/ASSEMBLY_OUTLINE.md` |
+| `docs/sim/CUSTOM_MODEL.md` | `retired/docs/sim/CUSTOM_MODEL.md` |
