@@ -58,17 +58,17 @@ def _robots(n, rounded):
     return 6 * f(_unit(2 * n)) + 4 * f(_unit(4 * n))
 
 
-def test_build_cost_recompute(model):
-    bc = model["build_cost"]
-    m = bc["recompute_method"]["page_inputs"]
+def test_source_estimate_recompute(model):
+    est = model["build_cost"]["source_estimate_note"]
+    assert "NOT THE DISPLAYED COST" in est["label"]
+    m = est["recompute_method"]["page_inputs"]
     assert (m["direct_unit_assumption_usd"], m["base_lot_NRE_usd"], m["uplift"]) == (2464.65, 1620.0, 1.28)
     # the page's own shown values: 2 units = 4,192 each
     assert round(_unit(2)) == 4192
     for key, n in [("per_robot_5_robot_batch_usd", 5), ("per_robot_10_robot_batch_usd", 10), ("single_robot_prototype_set_usd", 1)]:
-        assert bc[key]["page_rounded_unit_prices"] == _robots(n, True)
-        assert bc[key]["unrounded_arithmetic"] == pytest.approx(_robots(n, False), abs=1e-5)
-    assert bc["per_robot_range_usd"] == {"low": bc["per_robot_10_robot_batch_usd"]["page_rounded_unit_prices"],
-                                         "high": bc["per_robot_5_robot_batch_usd"]["page_rounded_unit_prices"]}
+        assert est[key]["page_rounded_unit_prices"] == _robots(n, True)
+        assert est[key]["unrounded_arithmetic"] == pytest.approx(_robots(n, False), abs=1e-5)
+    bc = model["build_cost"]
     assert sum(v for k, v in bc["motors_per_robot"].items() if k != "total") == bc["motors_per_robot"]["total"] == 10
 
 
@@ -82,14 +82,27 @@ def test_companion_software_track(model):
     assert "CONTINGENT" in text and "no implementation" in text.lower()
 
 
-def test_build_cost_note_and_bands(model):
+def test_build_cost_is_the_30k_reference_price(model):
     bc = model["build_cost"]
     assert bc["label"] == "ROUGH GUESS, NOT A QUOTE"
+    assert bc["value_usd_per_robot"] == 30000
+    assert bc["display"] == "$30,000 per robot (ROUGH GUESS; no vendor quote exists)"
+    assert bc["provenance"] == "Craig ruling 2026-12-12 4:51 AM: $30,000 reference price."
     ruling = "Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today."
     assert bc["note"].startswith(ruling) and model["buildability"]["ruling"] == ruling
-    assert "no real vendor quote exists" in bc["note"] and "not supplier quotes" in bc["note"]
+    assert "$30,000 per robot reference price (ROUGH GUESS)" in bc["note"]
+    assert "no real vendor quote exists" in bc["note"] and "not computed from a vendor page" in bc["note"]
     assert "No real vendor quote exists" in model["buildability"]["caveat"]
-    b = bc["budget_bands"]
+    # the computed page estimates live only in the labeled provenance field, never in the displayed cost
+    shown = json.dumps({k: v for k, v in bc.items() if k != "source_estimate_note"})
+    for figure in ("33,204", "32,376", "39,844", "33,206", "32,376.96", "about 33", "63k"):
+        assert figure not in shown, figure
+    est = bc["source_estimate_note"]
+    assert est["per_robot_range_usd"]["low"] != bc["value_usd_per_robot"]
+
+
+def test_budget_bands(model):
+    b = model["build_cost"]["budget_bands"]
     assert (b["under_usd"], b["over_usd"]) == (15000, 20000)
     assert "over $20,000" in b["estimate_lands_in"]
-    assert bc["per_robot_range_usd"]["low"] > 20000          # over the walk-away line on the rough guess
+    assert model["build_cost"]["value_usd_per_robot"] > b["over_usd"]

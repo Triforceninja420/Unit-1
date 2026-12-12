@@ -29,9 +29,17 @@ The no-load speeds in the JSON are derived with the what-if formula and labeled 
 
 ## Build cost (ROUGH GUESS, NOT A QUOTE)
 
-**Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today.** This replaces Craig's 4:38 AM pick wording ("buildable once vendor quotes confirm the custom motors"). It is his ruling, not a vendor statement: no real vendor quote exists. The cost is a rough guess from authored example prices (customhumanoidactuator.com), not supplier quotes; about $63k for a prototype round including a knee and ankle redo (from the cost card, not recomputed here); 10 motors per robot (2 knee, 2 hip pitch, 2 hip roll, 4 ankle).
+**$30,000 per robot (ROUGH GUESS; no vendor quote exists).** Provenance: Craig ruling 2026-12-12 4:51 AM: $30,000 reference price. It is Craig's reference price, not a supplier quote and not computed from a vendor page.
 
-Recomputed with the page's own formula (unit total = round((direct unit assumption + base lot NRE ÷ quantity) × 1.28), direct 2,464.65, NRE 1,620; the page shows 4,192 each at 2 units, which the formula reproduces). Each motor type is its own lot: 2N units for knee, hip pitch and hip roll, 4N for the ankle, for N robots.
+**Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today.** This replaces Craig's 4:38 AM pick wording ("buildable once vendor quotes confirm the custom motors"). It is his ruling, not a vendor statement: no real vendor quote exists. 10 motors per robot (2 knee, 2 hip pitch, 2 hip roll, 4 ankle).
+
+**Craig's budget bands (total custom-parts cost):** under $15,000 is fine; $15,000–20,000 means sweating it but possibly proceeding; over $20,000 means walking away from custom parts and sticking with stock motors plus better software. The $30,000 reference price is over $20,000 (a rough guess, so unconfirmed).
+
+Vendor quotes, prototype fees and the engineering fee are for the fabricator.
+
+### Source estimate (provenance only; NOT the displayed cost)
+
+Before Craig's 4:51 AM ruling the cost was estimated from the authored example page of customhumanoidactuator.com (its prices are authored examples, not supplier data). That estimate is kept in the JSON field `build_cost.source_estimate_note` so the record stays honest. It is not the cost of this model. The page's formula: unit total = round((direct unit assumption + base lot NRE ÷ quantity) × 1.28), direct 2,464.65, NRE 1,620; each motor type is its own lot (2N units for knee, hip pitch and hip roll, 4N for the ankle, for N robots).
 
 | Case | Page-rounded unit prices | Unrounded arithmetic |
 | :--- | :--- | :--- |
@@ -39,11 +47,7 @@ Recomputed with the page's own formula (unit total = round((direct unit assumpti
 | Per robot, 5-robot batch | $33,204 | $33,206.40 |
 | Per robot, 10-robot batch | $32,376 | $32,376.96 |
 
-The page cannot give one exact number: it prices only its default ankle target (peak 120 N·m), so the same direct cost is applied to all four motor types; its planner covers 1–12 units and says it does not forecast volume savings, so the 10-, 20- and 40-unit prices extend the formula past that range; and it does not say how setup is split across motor types. The range endpoints are stored instead. The earlier cost card's 10-robot figure of about 32.6k does not reproduce under the per-motor-type rule (it gives $32,376); $32,580 comes from pricing all ten motors at the 20-unit price, which is not that rule.
-
-**Craig's budget bands (total custom-parts cost):** under $15,000 is fine; $15,000–20,000 means sweating it but possibly proceeding; over $20,000 means walking away from custom parts and sticking with stock motors plus better software. The rough guess is over $20,000, unconfirmed.
-
-Vendor quotes, prototype fees and the engineering fee are for the fabricator.
+The page cannot give one exact number (it prices only its default ankle target, covers 1–12 units and does not forecast volume savings), so the range endpoints are stored there with the reasons.
 
 ## Companion software track
 
