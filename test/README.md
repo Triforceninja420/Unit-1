@@ -105,6 +105,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/sim/test_audit_picks.py` | Craig's 5:42 AM PT answers to the whole-body audit picks: the Basic reach bar (pick 5), the ankle redesign study (pick 1), the elbow upgrade study and its mass-gap ... |
 | `test/sim/test_body_audit.py` | Checks for the whole-body audit (sim/audit, docs/sim/BODY_AUDIT.md) |
 | `test/sim/test_custom_model.py` | Checks for the custom model entry (sim/custom_model.json): its fields and sources, the six sizes by reference, the $30,000 reference cost and its ROUGH GUESS label, the labeled source estimate, the buildable-today ruling |
+| `test/sim/test_unit1_L_fullsize_6ft.py` | Checks for the six-foot full-size L paper model (sim/unit1_L_fullsize_6ft.json): it loads, carries the 1830/584 scale factor and scaled clearance, assigns no motor, and the small L in sim/variants.py is unchanged |
 | `test/sim/test_geared_ankle_study.py` | Geared-ankle study and tier revalidation runner (sim/mujoco/geared_ankle_study.py, tier_revalidation.py, docs/mechanical/GEARED_ANKLE_STUDY.md) |
 | `test/sim/test_human_reference.py` | Human reference values of docs/mechanical/GAIT_GAP_PROPOSAL.md section 2.1 / 2.1.1: the three TBDs are replaced by sourced or labeled derived values, the scaled table ... |
 | `test/sim/test_human_reference_values.py` | bom/human_reference_values.py: the medians, unit conversions and Froude scaling quoted in docs/mechanical/GAIT_GAP_PROPOSAL.md section 2.1.3 and ... |

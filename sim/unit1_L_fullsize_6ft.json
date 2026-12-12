@@ -1,0 +1,156 @@
+{
+ "name": "unit1_L_fullsize_6ft",
+ "label": "six-foot target (1830 mm), full-size L",
+ "file_version": 1,
+ "created": "2026-12-12, Craig ruling 4:55-5:00 AM PT (voice): rescale L from H 584 mm to 1830 mm; geometry first, motors not pre-assigned",
+ "status": "PAPER MODEL ONLY. Not an official size; S, HD-S, M, HD-M, L and HD in sim/variants.py are unchanged. Nothing built, quoted or simulated; every number is a scaled repo value or an ESTIMATE.",
+ "base_model": {
+  "module": "sim/variants.py",
+  "symbol": "VARIANTS",
+  "size": "L",
+  "H_mm": 584,
+  "s": 1.3,
+  "standing_mm": 587.5
+ },
+ "scale_factor": 3.1335616438356166,
+ "scale_factor_expr": "1830/584",
+ "scale_powers": {
+  "k2_area": 9.819208575717772,
+  "k3_mass": 30.769095365690966,
+  "k4_static_torque": 96.41685705344943,
+  "k0.5_speed": 1.7701868951711333
+ },
+ "geometry_mm": {
+  "H": 1830,
+  "standing_height": 1840.97,
+  "link": 448.1,
+  "leg_hip_to_floor": 969.9,
+  "hip_width": 349.53,
+  "shoulder_width": 473.97,
+  "torso_height": 527.04,
+  "spar_wall": 13.85,
+  "knee_pin_od_id": [
+   29.85,
+   19.5
+  ],
+  "femur_cm3": 3713.2
+ },
+ "clearance": {
+  "rule_small_mm": 20.0,
+  "scaled_mm": 62.67123287671233,
+  "note": "Gaps scale with geometry: 20 x 1830/584 = 62.67 mm. The plain 20 mm rule still holds (62.67 >= 20). Parts that do not scale (catalog actuators, bearings, connectors, fasteners) are not placed yet; their clearances are re-checked once selected (TBD)."
+ },
+ "skin": {
+  "material": "Dragon Skin 10, 1.07 g/cm3 (sim/variants.py)",
+  "thickness_scaled_mm": 10.65,
+  "mass_scaled_kg": 22.99,
+  "alt_keep_3p4mm_kg": 7.34,
+  "basis": "sim/variants.py skin_g: area 0.122 m2 at H 450 x (H/450)^2 x thickness; scaled case x k^3"
+ },
+ "mass_kg": {
+  "total_with_full_skin": 694.48,
+  "basis": "W.mass0('L','full') = 22.5706 kg x k^3 (constant geometry and density)",
+  "printed_frame_as_drawn": 59.33,
+  "undrawn_structure_guess": [
+   8.31,
+   21.5
+  ],
+  "cap_check": "694.48 kg vs the approved 40.82 kg cap (68.04 kg ceiling): x17.0 over the cap. Cap unchanged; needs Craig."
+ },
+ "walk": {
+  "speed_m_s": 2.478,
+  "rule": "1.4 m/s x sqrt(k) (dynamic similarity; same human-equivalent gait 'bridge 2.42 m/s human')"
+ },
+ "actuators_assigned": null,
+ "actuator_requirements": {
+  "method": "sim/actuator_sizing_literal.py req() run on L with leg_mm x k and mass x k^3 at v = 1.4 x sqrt(k); sleeve term x k^3 and the RSU sim balance peaks x k^4 added (ESTIMATE). Peak includes the 1.2 margin; speed includes the 1.25 swing headroom.",
+  "per_joint": {
+   "hip_pitch": {
+    "peak_Nm": 1211.6,
+    "cont_rms_Nm": 856.8,
+    "speed_rad_s": 7.56,
+    "speed_out_rpm": 72.2,
+    "power_W": 2291
+   },
+   "hip_roll": {
+    "peak_Nm": 1196.2,
+    "cont_rms_Nm": 619.4,
+    "speed_rad_s": 1.67,
+    "speed_out_rpm": 15.9,
+    "power_W": 499
+   },
+   "knee": {
+    "peak_Nm": 1460.0,
+    "cont_rms_Nm": 756.0,
+    "speed_rad_s": 10.91,
+    "speed_out_rpm": 104.2,
+    "power_W": 3982
+   },
+   "ankle_pitch": {
+    "peak_Nm": 1849.7,
+    "cont_rms_Nm": 957.8,
+    "speed_rad_s": 7.22,
+    "speed_out_rpm": 69.0,
+    "power_W": 6825
+   },
+   "ankle_roll": {
+    "peak_Nm": 546.6,
+    "cont_rms_Nm": 283.0,
+    "speed_rad_s": null,
+    "speed_out_rpm": null,
+    "power_W": null
+   }
+  },
+  "small_L_peak_Nm": {
+   "hip_pitch": 12.8,
+   "hip_roll": 12.5,
+   "knee": 15.3,
+   "ankle_pitch": 19.2,
+   "ankle_roll": 5.7
+  }
+ },
+ "power_battery": {
+  "pack_scaled_Wh": 6646.1,
+  "pack_scaled_kg": 27.69,
+  "basis": "L pack Nexus 6S2P P50B 216 Wh, 900 g (bom/power_6s.py) x k^3",
+  "power_scale": "x k^3.5 = 54.47",
+  "standing_runtime_min": [
+   93.8,
+   109.0
+  ],
+  "runtime_basis": "L 166-193 min x k^-0.5 (ESTIMATE)"
+ },
+ "structure": {
+  "stress_scale": "x k = 3.134 at constant geometry (self-weight and gait loads)",
+  "note": "Printed Tough 2000 and 304 tube parts see 3.13x the small-L stress; material class change to metal or composite (ESTIMATE). For the fabricator: stock sizes and processes."
+ },
+ "cost_rough_guess_usd": {
+  "label": "ROUGH GUESS, NOT A QUOTE",
+  "total": [
+   52526,
+   97691
+  ],
+  "catalog": [
+   43754,
+   71754
+  ],
+  "custom": [
+   8772,
+   25937
+  ],
+  "vs_30000_anchor": [
+   1.75,
+   3.26
+  ],
+  "band_vs_100k": "under $100k (both ends); servo drives, machining labor and engineering not included",
+  "sources": [
+   "Yaskawa SGM7A-20A7A61 2 kW listing $1,300 (hkhcelectronic.com)",
+   "Harmonic Drive CSG series listing $1,300 (torquemicro.com)",
+   "Nabtesco RV-110E listing from $1,400 (imssupply.com)",
+   "Formlabs Tough 2000 from $149 (formlabs.com)",
+   "Dragon Skin 10 gallon $205.70 (nmclay.com)",
+   "L pack $252 (bom/power_6s.py)"
+  ]
+ },
+ "same_as_main": "controller, skin material and morphology proportions are main's L, scaled; no other model changed"
+}
