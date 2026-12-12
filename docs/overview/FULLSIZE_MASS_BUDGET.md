@@ -4,6 +4,8 @@ Date: 2026-12-12, about 6:20 AM PT. Craig's target (5:52 AM PT): **80-100 kg tot
 
 **Adopted (2026-12-12, 6:42 AM PT):** the three recommended picks in section 6 are applied under Craig's standing rule (he always takes the recommended option; auto-pick go-ahead 5:58 AM PT): (1) **B-lite** is the six-foot L design, 97.15 kg (ESTIMATE); config B stays recorded as the 628.5 kg baseline and is not edited. (2) Battery **13S8P** (104 Molicel P42A cells, 1,572 Wh nominal, 8.74 kg with overhead). (3) Skin **2 mm**. Slot map updated: `docs/mechanical/SLOT_MAP_6FT_L.md`. B-lite actuator cost (priced parts): $16,360 for the ten config-B joint groups; $18,455 including toes, forearm roll, wrists, head yaw and neck; $21,593.66 for all actuators and servos (plus waist, fingers, eyes, jaw). Unpriced: ankle transmissions, hand and jaw linkages, frame stock. Sim: B-lite still walks 0/19 with the unchanged controller (section 4).
 
+**Update (2026-12-12, 7:40 AM PT): all 193 slots filled.** With every open slot picked (recommended, stock first) the budget is **112.42 kg (ESTIMATE), 12.42 kg over the 100 kg ceiling**; section 8. The sim at 112.42 kg: 5/5 verify checks pass, stand 19/19, flat 0/19, push 0/72 with the unchanged controller (same as B-lite at 97.15 kg); with the PR #51 re-tuned controller (RETUNE_BLITE) flat is 6/19, against 13/19 at 97.15 kg. Priced parts list: $31,784.67 ($29,344.67 stock list + $2,440.00 custom ESTIMATE), `docs/mechanical/SLOT_MAP_6FT_L.md` section 8.
+
 Scale k = 1830/584 = 3.1336. The scaled sim model is 628.5 kg and the earlier budget estimate 694.5 kg; both come from mass x k^3 at the small model's density, not from real parts.
 
 ## 1. Answer
@@ -199,4 +201,67 @@ Other B-lite parts carried in the budget (picks from the parts job, 6:06 AM PT):
 - Confirm masses not read: Orion-Tr 48/12-30, PC83-8 and TPA3116 board, Jetson heatsink, contactors. Confirm carbon tube allowables, end-fitting bonding, and firmware torque caps at the frame design moments.
 - Packaging: X15-450 and Encos are about 3.2-3.5 kg large-diameter units; check clearance against the 62.67 mm rule at the hip and knee.
 
-Scratch scripts and raw results (not in the repo) are in the box folder `/workspace/unit1_massbudget/`.
+## 8. All slots filled (2026-12-12, 7:40 AM PT)
+
+The 88 open slots of `docs/mechanical/SLOT_MAP_6FT_L.md` are filled under Craig's standing auto-pick rule (recommended, stock first). Their masses are added to the B-lite budget below; segments that changed get 6 % fasteners on the new total. Frame tubes are not re-sized (ESTIMATE). Practice sim sets only; no held-out set was used.
+
+| segment | B-lite kg | all slots filled kg | added kg |
+|---|---:|---:|---:|
+| Head + neck | 2.18 | 3.12 | 0.95 |
+| Torso + pelvis | 35.37 | 41.39 | 6.02 |
+| Shoulder (x2) | 3.12 | 8.74 | 5.62 |
+| Upper arm (x2) | 3.57 | 4.31 | 0.74 |
+| Forearm + wrist (x2) | 2.90 | 3.64 | 0.74 |
+| Hand (x2) | 2.84 | 3.35 | 0.51 |
+| Hip (x2) | 16.75 | 16.75 | 0.00 |
+| Thigh (x2) | 10.48 | 10.89 | 0.40 |
+| Shank (x2) | 14.76 | 15.05 | 0.29 |
+| Foot + ankle (x2) | 5.19 | 5.19 | 0.00 |
+| **Total** | **97.15** | **112.42** | **15.27** |
+
+| category | B-lite kg | all slots filled kg |
+|---|---:|---:|
+| actuator | 50.08 | 57.08 |
+| frame | 15.89 | 15.89 |
+| battery | 8.74 | 8.74 |
+| electronics | 5.81 | 8.40 |
+| thermal | 0.00 | 2.54 |
+| wiring | 2.72 | 5.00 |
+| cover | 8.41 | 8.41 |
+| fasteners | 5.50 | 6.36 |
+
+Added line items (per side for the x2 segments):
+
+| segment | item | kg | basis |
+|---|---|---:|---|
+| head | actuator neck roll: 1x RS03 1:1 (stock) | 0.880 | datasheet 0.88 kg |
+| head | electronics: brow camera Arducam IMX219 175 deg + eye NeoPixel LEDs | 0.012 | ESTIMATE (masses not read) |
+| torso | electronics: 2nd GV200MAB-1, ABB 3-pole disconnect, DDR-15L-5, D36V28F6, 5 OVC, reserve bank, regen clamp, safety board, bus bar, dock contacts, INA228 + shunt, ESP32-S3, ISO1050, IR, TMP117 x2 | 2.339 | ESTIMATE (most masses not read) |
+| torso | thermal: PCM 2.04 kg PureTemp 37X + enclosure/spreaders 0.5 kg | 2.540 | ESTIMATE: small-L 0.429 kg x 97.15/20.43 |
+| torso | electronics: torso fan NF-A12x25 + 2 chest speakers + 2 MAX98357A | 0.194 | ESTIMATE (masses not read) |
+| torso | wiring: 9 added CAN nodes (neck roll, 4 girdle, 2 knee release, ... ) node power/CAN | 0.610 | ESTIMATE 2.72 kg / 40 nodes x 9 |
+| shoulder | actuator girdle elevation: 1x RS04 + custom 3:1 stage + spring | 1.770 | RS04 1.42 kg datasheet; stage + spring 0.35 kg ESTIMATE |
+| shoulder | actuator girdle protraction: 1x RS03 1:1 (stock) | 0.880 | datasheet 0.88 kg |
+| upper_arm | wiring: Bowden sheaths PTFE 2x4 mm (hand tendons) | 0.350 | ESTIMATE 20.7 g/m |
+| forearm | wiring: Bowden sheaths PTFE 2x4 mm (hand tendons) | 0.350 | ESTIMATE 20.7 g/m |
+| hand | actuator finger splay: 4x STS3215-C018 (12 V rail) | 0.220 | 55 g each (repo) |
+| hand | electronics: palm hub + hand node (2x XIAO ESP32S3) + 6 BMP585 pads | 0.020 | ESTIMATE |
+| thigh | actuator knee stage-2 release: 1x RS05 (stock) | 0.191 | datasheet 0.191 kg |
+| shank | wiring: Bowden sheaths PTFE 2x4 mm (toe tendons) | 0.135 | ESTIMATE 20.7 g/m |
+
+Sim (same method as section 4: per-body masses from this budget, inertia and gains scaled by mass, B-lite limits, controller unchanged, swing offset 0, 19 flat seeds, 72 practice pushes):
+
+| variant | mass kg | verify (5 checks) | stand | flat (strict) | push (strict) | median saturation % (hip roll / hip pitch / knee / ankle pitch / ankle roll) |
+|---|---:|---|---|---|---|---|
+| lightBL (B-lite) | 97.15 | 5/5 | 19/19 strict (fell 0) | 0/19 strict (fell 19) | 0/72 strict (fell 72) | 0.6 / 1.1 / 3.4 / 3.4 / 12.4 |
+| lightBLF (all slots filled) | 112.42 | 5/5 | 19/19 strict (fell 0) | 0/19 strict (fell 19) | 0/72 strict (fell 72) | 1.9 / 2.7 / 5.6 / 2.7 / 15.4 |
+| capBLF (all slots filled, torque cap at ref stall x rho) with the PR #51 re-tuned controller (RETUNE_BLITE, tuned at 97.15 kg) | 112.42 | not run | not run | 6/19 strict (fell 13) | not run | - |
+
+For comparison, PR #51 reports 13/19 flat for B-lite at 97.15 kg with the same controller settings; the extra 15.27 kg drops that to 6/19 (practice seeds, ESTIMATE). Run with `sim/mujoco/six_foot_retune.py battery` on the capped 112.42 kg model.
+
+- **112.42 kg is 12.42 kg over the 100 kg ceiling** of the 80-100 kg target (ESTIMATE). The largest additions are the shoulder girdle (5.30 kg of actuators and stages), the PCM brick and enclosure (2.54 kg), pod electronics (2.34 kg), Bowden sheaths (1.67 kg) and neck roll (0.88 kg).
+- Torque is still not the limit (median leg saturation 1.9-15.4 %); walking still needs the controller re-tune for the light-frame distribution.
+- Needs Craig (design choice, not decided here): whether the six-foot L keeps the later-phase girdle and neck-roll joints (about 6.55 kg with fasteners), and whether the PCM is sized to a measured thermal need instead of the mass ratio.
+
+
+Scratch scripts and raw results (not in the repo) are in the box folder `/workspace/unit1_massbudget/`. Slot-fill scratch: `/workspace/slotfill88/sim/`.
