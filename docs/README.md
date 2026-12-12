@@ -17,6 +17,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 | File | What it is |
 | :--- | :--- |
 | `docs/MASTER_SPEC.md` | Unit-1 master spec: Craig's current specs and targets in one place (single source of truth; 2026-12-11, 12:22 PM PT) |
+| `docs/overview/FULLSIZE_SIZE_LADDER.md` | full-size Unit-1 target size ladder: FS-S 5 ft (1524 mm), FS-M 5 ft 6 in (1676 mm), FS-L 6 ft (1830 mm design value) (Craig, 2026-12-12 5:04 AM PT, Medium corrected 5:05 AM PT; sizing spec only, existing small-scale models untouched and active) |
 | `docs/overview/DESIGN.md` | Unit-1 design baseline |
 | `docs/overview/DIMENSION_SHEET.md` | Unit‑1 companion module dimension sheet |
 | `docs/overview/LOCKS.md` | Unit-1 paper locks — 2026-09-15 |
