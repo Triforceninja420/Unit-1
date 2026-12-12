@@ -2898,23 +2898,12 @@ No approved spec changed with this entry. E92 untouched.
 - Pre-existing at the other sizes, forearm overlap at the tube end: HD-S 6.46, M 5.71, HD-M 3.47, L 2.17, HD 1.98 mm.
 
 **Recorded as:** OPEN_FLAGS E111 (next free E-number: E107–E108 are used on rsu-ankle-tuning-2026-12-11 and E108–E110 on uphill-diagnosis-2026-12-11). **For the fabricator:** BENCH_PROCEDURES B47 (fit check of the hanging arm against the knee block at all six sizes on the built robot, plus the 4 mm crank plate and the longer S knee tube).
-## 2026-12-11, 5:45 PM PT — L standing: Craig's picks, trunk-lean fix approved, L re-tune on a branch (Craig's approved picks)
+## 2026-12-11, 5:58 PM PT — Walk speed picks 1–3 approved (Craig; logged by Jade on branch `speed-picks-2026-12-11`, not on main)
 
-**Craig, Dec 11, 2026, 5:44 PM PT,** on the picks in `docs/sim/L_STANDING_ANALYSIS.md`:
+**Decision.** Craig approved all three picks of `docs/sim/WALK_SPEED_1P2_1P4.md` section 6 at 5:58 PM PT, as recommended:
 
-1. **Approved:** run the full L re-tune pass, on branch `l-retune-2026-12-11` only. Nothing goes to main without Craig's go.
-2. **No ankle torque call now.** The parallel DAMIAO ankle stays the locked requirement.
-3. **Heel margin: fix it in control first.** The heel-length study runs in a separate job as the backup.
+1. **Gait above Fr ≈ 0.5:** a jog or grounded-run gait (brief flight or compliant bent-knee stance) is allowed above about Fr 0.5 on the leg-length scale (Fr = v² / (g × leg)). That covers 1.4 m/s at every size and 1.2 m/s at S–HD-M (Fr 0.47–0.62 at 1.2 m/s, 0.65–0.84 at 1.4 m/s; paper ESTIMATES from the sizing doc). The 1.2–1.4 m/s target itself is unchanged. OPEN_FLAGS E106 resolved.
+2. **Speed controller:** a new speed controller is started against the hypothetical 2030-class actuator variant, on practice floors only. The pass-8 walker stays the controller of record for slow walking and standing. Jade picks the method (whole-body MPC or a learned policy), logged as Jade's call for Craig's review in the controller doc.
+3. **2030 hip-roll requirement:** marked **under review from sim** (OPEN_FLAGS E105). Hip roll binds on the 2030 numbers at every size that walked (19–43 % of the steady window at its torque limit, sim ESTIMATE), and the paper figure (8.7–13.2 N·m) is below the drawn XM540-W270-T stall (10.27 N·m) at S and HD-S. The paper number stays in the sizing doc as the paper requirement until the speed controller gives a sim-based one.
 
-**Craig approved 5:45 PM PT: trunk lean 2.9°/m/s as the L fix; full re-tune refines it.**
-- Setting of record on the branch: `sim/mujoco/results/l_retune_picks.json` (the pass-8 A pick with `lean_per_mps` 0 -> 2.9, nothing else changed).
-- Practice screen, N = 209: 91 -> 117. Flat 17/19 both; FLOOR_TUNE 25 -> 52 of 99.
-- The re-tune starts from this setting and may refine the lean within 1.5–4.5.
-- Sim ESTIMATES, practice conditions only.
-
-**Jade's call for Craig's review:**
-- L's one-shot check uses eval_sets9: FLOOR_EVAL9 plus STAND_EVAL9 (commit 9fa2ae9, frozen before any tuning).
-- FLOOR_EVAL10 is reserved for the general gait check.
-- No one-shot set, HOLD, FRESH or FLOOR_EVAL* run is made without Craig's say-so.
-
-No approved spec, servo, pick or joint stop changed with this entry.
+**Where.** Recorded on branch `speed-picks-2026-12-11` only; main needs Craig's explicit go. Updated on the branch: OPEN_FLAGS B30 (g), E105 status, E106 resolved; WALK_SPEED_1P2_1P4.md section 6 approval note. No approved spec (sizes, mass cap, AK45-10, 6S, pod, joint stops, 3-DOF ankle, targets) changed. Held-out sets (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9 / 10, eval_sets9, stair held-out, the frozen floor set) are not run or tuned on.
