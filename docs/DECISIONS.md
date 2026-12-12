@@ -3168,6 +3168,12 @@ Both were the recommendations in `docs/mechanical/HIP_YAW_CLEARANCE.md` section 
 
 No approved spec changed with this entry beyond the delegated limit form and gap rule.
 
+## 2026-12-11, about 10:30 PM PT — ROADMAP.md: the roadmap targets in one timeline (Craig's request, 10:25 PM PT; summary by Jade)
+
+Craig asked for a dedicated 2035 roadmap file. New top-level `ROADMAP.md` pulls together the roadmap targets and paper estimates from `docs/MASTER_SPEC.md` section 1 row 3 and section 5, `docs/mechanical/HAND_DESIGN.md` section 9 (hand stages 2030 / 2035 / 2040), `docs/articulation/CHEST_AND_ARMS.md` section 7.1, `docs/articulation/POD_RELOCATION_STUDY.md` section 4 and `docs/OPEN_FLAGS.md` E80, plus MASTER_SPEC section 8 (fall recovery before dynamic movement) and the chore roadmap picks E29–E35. Each row is labeled Craig's target or paper estimate and links its source. The page states that the estimates stop at 2032 or are open-ended and that 2035 is after every dated estimate. ROADMAP.md is a summary; the source docs remain the reference.
+
+Root README layout row added for `ROADMAP.md`. No source doc, spec, flag or number changed. Branch roadmap-2026-12-11, based on `hip-picks-2026-12-11` (0d49fa4), not merged.
+
 
 ## 2026-12-11, 11:13 PM PT — Hip block redrawn for the AK45-10 hip pitch at all six sizes (E114 item 2; Jade's calls for Craig's review)
 
