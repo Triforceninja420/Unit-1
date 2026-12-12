@@ -92,9 +92,16 @@ def test_per_size_pick_only_changes_the_lean():
 def test_plan_is_off_by_default_and_defaults_are_zero():
     """Craig 6:42 PM PT pick 2: opt-in, off by default."""
     assert U.UP_DEFAULT["up_lean"] == 0.0 and U.UP_DEFAULT["up_trunk"] == 0.0 and U.UP_DEFAULT["up_step"] == 0.0
-    import inspect
-    import uphill_run
-    assert inspect.signature(uphill_run.walk).parameters["opts"].default is None
+    # Read the runner's source instead of importing it: uphill_run imports the pass-8 runner chain and loads picks8.json
+    # from PASS8_WORK at import time, which neither CI nor a fresh clone has (OPEN_FLAGS E96).
+    import ast
+    src = open(os.path.join(HERE, "uphill_run.py")).read()
+    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "walk")
+    names = [a.arg for a in fn.args.args + fn.args.kwonlyargs]
+    pos = fn.args.args
+    dmap = {a.arg: d for a, d in zip(pos[len(pos) - len(fn.args.defaults):], fn.args.defaults)}
+    dmap.update({a.arg: d for a, d in zip(fn.args.kwonlyargs, fn.args.kw_defaults) if d is not None})
+    assert "opts" in names and isinstance(dmap["opts"], ast.Constant) and dmap["opts"].value is None
 
 
 def test_per_size_gains_are_the_default_gain_set_when_enabled():
