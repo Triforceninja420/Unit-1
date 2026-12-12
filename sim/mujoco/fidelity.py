@@ -618,7 +618,7 @@ def _job(a):
 
     def pre(r, e):
         if hook is not None:
-            hook.attach(r)
+            hook.attach(r, e)
         gname = lambda g: mujoco.mj_id2name(r.m, mujoco.mjtObj.mjOBJ_GEOM, g) or ""
         pads = [g for g in range(r.m.ngeom) if "kneel_pad" in gname(g)]
         if dr:
@@ -643,7 +643,16 @@ def _job(a):
                 _PAD_HITS[0] += hit
                 _PAD_HITS[1] += fl
             r.step = step
-    fn = lambda r, e: feas8.plan(float(r.com()[2]), w4.half_width(r), e["g"], w4.SCALE[n])
+    def hw_for(r, e):
+        """Planned stance width: the model's, or at least e["stk"]["width_min_m"] after the w_s factor (Craig 7:55 PM PT, stack width)."""
+        hw = w4.half_width(r)
+        wmin = (e.get("stk") or {}).get("width_min_m")
+        if wmin:
+            lo, hi = getattr(feas8, "W_S_RANGE", (0.75, 1.1))
+            ws = min(max(float(e["g"].get("w_s", 1.0)), lo), hi)
+            hw = max(hw, float(wmin) / ws)
+        return hw
+    fn = lambda r, e: feas8.plan(float(r.com()[2]), hw_for(r, e), e["g"], w4.SCALE[n])
     res = walk8.safe(n, pick or _pick(n), dict(pv), t_end=3.0, steps_fn=fn, floor=tuple(fl) if fl else None, pre=pre)
     out = {k: res.get(k) for k in ("fell", "sp", "v_plan", "clear_mm", "end_tilt_deg", "lim_pct", "err")}
     out["pad_contact_steps"] = _PAD_HITS[0]               # steps with any pad contact (floor, other leg, own body)

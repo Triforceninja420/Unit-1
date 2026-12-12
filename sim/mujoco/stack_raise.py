@@ -28,7 +28,10 @@ OD_MM = 76.0                                         # DM-J6248P-2EC housing OD
 # Per-size raise of BOTH bays, mm up the shank (Jade's call for Craig's review, ESTIMATES): the amount at which both kneel pads keep >= 5 mm
 # over the floor through the walks that hold up, from the virtual-pad measurement (results/stack_raise_clearance.json); L takes HD's value and
 # HD-S takes S's (no held-up gait to measure at HD-S and L). Craig's "about 40 mm" is STACK_RAISE_40_MM; it does not clear (doc, section 2c).
-STACK_RAISE_MM = {"S": 94.0, "HD-S": 94.0, "M": 132.0, "HD-M": 64.0, "L": 56.0, "HD": 56.0}
+STACK_RAISE_CLEAR_MM = {"S": 94.0, "HD-S": 94.0, "M": 132.0, "HD-M": 64.0, "L": 56.0, "HD": 56.0}   # 7:20 PM PT study (doc 2c)
+# Craig 7:55 PM PT (kneel pad option 3): stack as drawn at S, HD-S and M; HD-M, L and HD raised by their clearing amounts;
+# the swing knee is capped instead (stack_raise_sim.retune).
+STACK_RAISE_MM = {"S": 0.0, "HD-S": 0.0, "M": 0.0, "HD-M": 64.0, "L": 56.0, "HD": 56.0}
 STACK_RAISE_40_MM = {n: 40.0 for n in SIZES}
 _NS = []
 
