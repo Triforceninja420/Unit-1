@@ -190,7 +190,7 @@ These are open items of the full-articulation design (`docs/articulation/ARTICUL
 
 | Size | Motor (Craig 4:21 PM PT, pick B) | Bay needed (mm) | Band available (mm) | Conflict in the band (mm) | Packaged how | Width vs the knee block (mm) | Remaining conflict |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| S | DM-J6248P-2EC (pick B **resolved**) | 82 | 38.0 | +44.0 | front stack, out of the band | **+5.3** (knee block 73.20) | 135.4 mm beyond the toes; upper bay 60.5 mm above the knee axis; width +5.3 mm (**new issue**) |
+| S | DM-J6248P-2EC (pick B **resolved**) | 82 | 38.0 | +44.0 | front stack, out of the band | 0.0 (knee block **78.50**, widened from 73.20; Craig 5:42 PM PT) | 135.4 mm beyond the toes; upper bay 60.5 mm above the knee axis; width resolved by the wider S knee block (branch `s-knee-block-2026-12-11`) |
 | HD-S | DM-J6248P-2EC (pick B **resolved**) | 82 | 43.1 | +38.9 | front stack, out of the band | −5.9 | 135.3 mm beyond the toes; 59.4 mm above the knee axis |
 | M | DM-J6248P-2EC | 82 | 51.4 | +30.6 | front stack, out of the band | −2.1 (pick C resolved) | 113.3 mm beyond the toes; 60.9 mm above the knee axis; kneel pad (pick A resolved) |
 | HD-M | DM-J6248P-2EC | 82 | 56.2 | +25.8 | front stack | −7.6 | 109.1 mm beyond the toes; 59.8 mm above the knee axis; kneel pad |
