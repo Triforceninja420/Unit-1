@@ -209,6 +209,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 | File | What it is |
 | :--- | :--- |
 | `docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md` | actuator sizing re-run at a literal 1.2 and 1.4 m/s: per-size, per-joint required vs available (AK45-10, MX-64AT, XM540, STS3250, DM-J6248P), shortfall factors, torque density, mass budget, picks (2026-12-11) |
+| `docs/optimization/TORQUE_BUDGET_REALISTIC_2026-12-11.md` | realistic torque budget at a literal 1.4 and 1.2 m/s (Craig 5:14 PM PT): makers' torque-speed curves, efficiency at the operating point, reflected rotor inertia, thermal derating and the hand tendon losses per size and joint; ideal vs realistic status, flagged pass-to-fail changes, revised 2030 knee requirement (E86); tables written by `sim/torque_budget_realistic.py` `--write`; paper ESTIMATES with datasheet / calculated / estimate labels |
 
 ## archive/ — older notes (superseded numbers possible)
 
