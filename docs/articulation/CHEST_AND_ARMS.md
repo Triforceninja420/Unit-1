@@ -32,7 +32,7 @@ It is a volume screen, not a layout: a 3D layout re-check of the chest is open (
 | Size | Torso volume | Today | + hands (full; S, HD-S, M with pick 11) | + spine bend: AK45-10 / MX-64AT 3:1 | All nine (chest above the waist) | All nine, 40 hand servos moved out |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | S | 1286 | 75 % | 76 % | 85 % / 86 % | 186 % | 120 % |
-| HD-S | 966 | 101 % | 102 % | 115 % / 116 % | 254 % | 166 % |
+| HD-S | 1123 | 89 % | 91 % | 102 % / 102 % | 221 % | 146 % |
 | M | 1179 | 86 % | 87 % | 98 % / 98 % | 212 % | 140 % |
 | HD-M | 1427 | 75 % | 94 % | 102 % / 103 % | 208 % | 119 % |
 | L | 1707 | 66 % | 82 % | 89 % / 89 % | 177 % | 103 % |
@@ -54,22 +54,35 @@ It is a volume screen, not a layout: a 3D layout re-check of the chest is open (
 | Size | Added as built kg | New kg (low / high) | Margin to 40.82 kg | Margin to 68.04 kg | All nine: added kg | All nine: high kg | All nine: margin to 40.82 kg |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | S | 0.92 | 13.85 / 16.59 | 24.23 | 51.45 | 2.09 | 17.75 | 23.07 |
-| HD-S | 0.40 | 14.54 / 17.01 | 23.81 | 51.03 | 1.98 | 18.59 | 22.23 |
+| HD-S | 0.40 | 14.54 / 17.01 | 23.81 | 51.03 | 2.05 | 18.66 | 22.16 |
 | M | 0.92 | 14.88 / 17.73 | 23.09 | 50.31 | 2.02 | 18.83 | 21.99 |
 | HD-M | 0.93 | 16.72 / 19.43 | 21.39 | 48.61 | 2.71 | 21.22 | 19.60 |
 | L | 1.47 | 16.70 / 19.40 | 21.42 | 48.64 | 2.77 | 20.70 | 20.12 |
 | HD | 1.55 | 18.00 / 20.84 | 19.98 | 47.20 | 2.93 | 22.22 | 18.60 |
 
-**Chest pack with the hand baseline (Craig's hand picks, 2026-12-11 4:30 PM PT).** Pick 3a puts a power-flexor class (STS3215 class; the part is for the fabricator) on each long finger's MCP: 8 servos per robot, +280 g and +249 cm³ of servo body (+497 cm³ packed at the re-check's 2 × hand-servo factor). Fill below is the as-built chest of the table above plus that packed volume; the pick 1 build ranking is left as approved.
+**Chest pack with the hand baseline (Craig's hand picks, 2026-12-11 4:30 PM PT; packing picks 5:35 PM PT).** Pick 3a puts a power-flexor class (STS3215 class; the part is for the fabricator) on each long finger's MCP: 8 servos per robot, +280 g and +249 cm³ of servo body (+497 cm³ packed at the re-check's 2 × hand-servo factor). Fill below is the as-built chest of the table above plus that packed volume; the pick 1 build ranking is left as approved (it is run at the torso depth Craig approved before the HD-S pick 2 deepening).
 
-| Size | Space cm³ | Built fill before pick 3a | Built fill with pick 3a | Over the space, cm³ | New kg high (with picks 3a, 4a) | Margin to 40.82 kg | Chest volume budget |
+| Size | Space cm³ (HD-S at the pick 2 torso) | Built fill before pick 3a | Built fill with pick 3a (screen: hand servos 2.0 ×, structure 20 %) | Over the space, cm³ | New kg high (with picks 3a, 4a) | Margin to 40.82 kg | Chest volume budget, screen basis |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | S | 1286 | 85 % | 124 % | 310 | 16.59 | 24.23 | over 100 % |
-| HD-S | 966 | 89 % | 141 % | 395 | 17.01 | 23.81 | over 100 % |
+| HD-S | 1123 | 80 % | 124 % | 269 | 17.01 | 23.81 | over 100 % |
 | M | 1179 | 98 % | 140 % | 472 | 17.73 | 23.09 | over 100 % |
 | HD-M | 1427 | 94 % | 128 % | 406 | 19.43 | 21.39 | over 100 % |
 | L | 1707 | 89 % | 118 % | 305 | 19.40 | 21.42 | over 100 % |
 | HD | 1707 | 89 % | 118 % | 305 | 20.84 | 19.98 | over 100 % |
+
+**Packing levers and staggered layout (Craig 5:35 PM PT, picks 1 and 2; HN8 resolved pending merge).** Hand servos packed at 1.5 × (was 2.0) and structure and wiring 15 % of the space (was 20 %): **UNMEASURED ESTIMATES**, to be checked by a bench pack (B71) and a 3D layout (E72), for the fabricator. Layout by size: S levers only; HD-S levers and the +12.25 mm torso; M four power flexors in the pelvis bay; HD-M, L and HD two, three and two STS3032 per upper arm; no forearm slots. Arm compartments keep the screen's 2.0 ×; the forearm column is the three wrist and roll servos at 1.3 ×, unchanged.
+
+| Size | Chest space cm³ | Chest, screen 2.0 × | Chest, levers | Moved out of the chest | Chest, staggered | Pelvis bay | Upper arm | Forearm | Added per arm, shoulder inertia | CoM height change (ESTIMATE) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S | 1286 | 124.1 % | 99.5 % | 0 flexors / 0 per arm | 99.5 % | - | 76 % of 21.1 cm³ | 72 % of 43.5 cm³ | none | -0.00 mm |
+| HD-S | 1123 | 124.0 % | 99.3 % | 0 flexors / 0 per arm | 99.3 % | - | 66 % of 24.2 cm³ | 72 % of 43.2 cm³ | none | -0.00 mm |
+| M | 1179 | 140.0 % | 113.7 % | 4 flexors / 0 per arm | 93.8 % | 91 % of 258 cm³ | 42 % of 38.4 cm³ | 52 % of 60.3 cm³ | none | -1.17 mm, +6.2 g sheath |
+| HD-M | 1427 | 128.5 % | 101.4 % | 0 flexors / 2 per arm | 98.0 % | - | 75 % of 42.7 cm³ | 52 % of 60.0 cm³ | +44 g, +0.38e-3 kg·m² (+0.8 %) | -0.21 mm |
+| L | 1707 | 117.9 % | 94.4 % | 0 flexors / 3 per arm | 90.2 % | - | 76 % of 63.0 cm³ | 39 % of 79.9 cm³ | +67 g, +0.63e-3 kg·m² (+1.3 %) | -0.33 mm |
+| HD | 1707 | 117.9 % | 94.4 % | 0 flexors / 2 per arm | 91.6 % | - | 59 % of 54.7 cm³ | 45 % of 69.4 cm³ | +45 g, +0.42e-3 kg·m² (+0.7 %) | -0.20 mm |
+
+**HD-S torso (pick 2, then HN9).** Craig approved 87.5 mm, pod flush, at 6:08 PM PT (it was +11.6 mm, 86.85 mm, at 5:35 PM PT). Depth 75.25 → 87.50 mm (+12.25); shell +18 g and skin +26 g = **+44 g** (±30 %, the S method of `bom/torso_shell.py`). The pod rule of `docs/mechanical/TORSO_SHELL.md` (torso depth ≥ pod depth) gives 87.5 mm: the picked depth meets it (+0.00 mm).
 
 **Upper-arm pack (pick 1 study): STS3032 that fit inside the upper-arm bar** (`cad/arm_articulation.scad` part `upper_arm_pack`; bar 31 s × 22 s, wall 2 × wall factor, free length = upper arm − 2 × 10 s pivot zones − the 46.5 mm shoulder-yaw XM430). A full move needs 20 per arm.
 
@@ -94,6 +107,8 @@ It is a volume screen, not a layout: a 3D layout re-check of the chest is open (
 | HD | 40 | 8 (chest, 4 per hand) | 40 | 20 servos, 168 bytes, 1.68 ms | none |
 
 **HD-S pack (pick 10).** Against the rear wall the 6S1P pack moves back 13.575 mm and the converter stack on it 4.725 mm (1 mm to the rear top bosses; it overhangs the pack front by 8.85 mm, deck tray 8 g). Robot CoM moves back 0.42 mm at the high HD-S mass. Hip flexion reaches 105° (today 96°); 120° needs the pack 23.7 mm back, 10.1 mm more than the bay has. Craig accepted 105° at HD-S only (5:23 PM PT, pick 12; revisit flag E74).
+
+**Hand actuator placement (Craig 5:35 PM PT, picks 1 and 2; tables in CHEST_AND_ARMS.md).** Hand servos and power flexors stay in the chest pack except: M four power flexors in the pelvis bay; HD-M, L, HD 2 / 3 / 2 STS3032 per upper arm (no forearm slots). Chest fill after the placement, S / HD-S / M / HD-M / L / HD: 99.5 % / 99.3 % / 93.8 % / 98.0 % / 90.2 % / 91.6 % (ESTIMATES; packing levers 1.5 × and 15 % unmeasured, for the fabricator to bench).
 
 <!-- articulation.py END CHEST_AND_ARMS.md -->
 
@@ -179,7 +194,7 @@ Torque-density growth per year from the small-servo rows: **slow 4.2 %** (STS303
 | Size | Built today | S1: 40 hand servos and spine bend | S2: + spine rotation | S3: + shoulder girdle (fully articulated) |
 | :--- | ---: | ---: | ---: | ---: |
 | S | 85 % | 105 % | 170 % | 219 % |
-| HD-S | 89 % | 142 % | 233 % | 298 % |
+| HD-S | 89 % | 125 % | 203 % | 259 % |
 | M | 98 % | 120 % | 194 % | 248 % |
 | HD-M | 94 % | 102 % | 164 % | 208 % |
 | L | 89 % | 89 % | 140 % | 177 % |
@@ -190,7 +205,7 @@ Torque-density growth per year from the small-servo rows: **slow 4.2 %** (STS303
 | Size | S1 | S2 | S3 | STS3032 body at S3 (cm³) |
 | :--- | ---: | ---: | ---: | ---: |
 | S | 0.92 (linear 0.97) | 0.43 (linear 0.76) | 0.31 (linear 0.67) | 8.0 to 2.5 cm³ |
-| HD-S | 0.55 (linear 0.82) | 0.19 (linear 0.57) | 0.13 (linear 0.51) | 8.0 to 1.1 cm³ |
+| HD-S | 0.69 (linear 0.88) | 0.27 (linear 0.64) | 0.19 (linear 0.58) | 8.0 to 1.5 cm³ |
 | M | 0.74 (linear 0.90) | 0.30 (linear 0.67) | 0.21 (linear 0.60) | 8.0 to 1.7 cm³ |
 | HD-M | 0.96 (linear 0.99) | 0.42 (linear 0.75) | 0.30 (linear 0.67) | 8.0 to 2.4 cm³ |
 | L | fits | 0.56 (linear 0.83) | 0.40 (linear 0.74) | 8.0 to 3.2 cm³ |
@@ -201,7 +216,7 @@ Torque-density growth per year from the small-servo rows: **slow 4.2 %** (STS303
 | Size | today's parts, today's packing | + hand pack 1.5 x (bench B71; Jade's call) | + structure and wiring 15 % (after the 3D layout, E72) | + pod contents out of the chest (pick 2) |
 | :--- | ---: | ---: | ---: | ---: |
 | S | 219 % / 0.31 | 194 % / 0.36 | 189 % / 0.39 | 165 % / 0.56 |
-| HD-S | 298 % / 0.13 | 265 % / 0.16 | 260 % / 0.18 | 214 % / 0.42 |
+| HD-S | 259 % / 0.19 | 231 % / 0.22 | 226 % / 0.25 | 186 % / 0.49 |
 | M | 248 % / 0.21 | 221 % / 0.25 | 216 % / 0.28 | 178 % / 0.51 |
 | HD-M | 208 % / 0.30 | 186 % / 0.35 | 181 % / 0.39 | 150 % / 0.62 |
 | L | 177 % / 0.40 | 159 % / 0.47 | 154 % / 0.52 | 128 % / 0.75 |
@@ -212,7 +227,7 @@ Torque-density growth per year from the small-servo rows: **slow 4.2 %** (STS303
 | Size | S1 fill: levers 1 / 2 / 3 / 4 | S2 fill: levers 1 / 2 / 3 / 4 |
 | :--- | ---: | ---: |
 | S | 105 % / 90 % / 85 % / 71 % | 170 % / 145 % / 140 % / 115 % |
-| HD-S | 142 % / 122 % / 117 % / 89 % | 233 % / 200 % / 195 % / 149 % |
+| HD-S | 125 % / 108 % / 103 % / 79 % | 203 % / 175 % / 170 % / 130 % |
 | M | 120 % / 103 % / 98 % / 76 % | 194 % / 167 % / 162 % / 125 % |
 | HD-M | 102 % / 89 % / 84 % / 65 % | 164 % / 142 % / 137 % / 106 % |
 | L | 89 % / 78 % / 73 % / 57 % | 140 % / 122 % / 117 % / 91 % |
@@ -223,7 +238,7 @@ Torque-density growth per year from the small-servo rows: **slow 4.2 %** (STS303
 | Size | Today's parts and packing (slow / mid / fast) | Levers 2 and 3 (slow / mid / fast) | Levers 2, 3 and 4, pod out (slow / mid / fast) | Fast-case model year, levers 2 to 4 |
 | :--- | ---: | ---: | ---: | ---: |
 | S | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2031 | 2031 |
-| HD-S | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 | 2034 |
+| HD-S | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 | 2033 |
 | M | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2032 | 2032 |
 | HD-M | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2030 | 2030 |
 | L | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2032 | after 2032 / 2032 / 2029 | 2029 |
@@ -234,7 +249,7 @@ Torque-density growth per year from the small-servo rows: **slow 4.2 %** (STS303
 | Size | S1 today's packing (slow / mid / fast) | S1 levers 2, 3 | S2 today's packing | S2 levers 2, 3 |
 | :--- | ---: | ---: | ---: | ---: |
 | S | 2028 / 2028 / 2027 | 2027 / 2027 / 2027 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2031 |
-| HD-S | after 2032 / after 2032 / 2032 | after 2032 / 2031 / 2029 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 |
+| HD-S | after 2032 / after 2032 / 2030 | 2028 / 2027 / 2027 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 |
 | M | after 2032 / 2032 / 2029 | 2027 / 2027 / 2027 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / after 2032 |
 | HD-M | 2027 / 2027 / 2027 | 2027 / 2027 / 2027 | after 2032 / after 2032 / after 2032 | after 2032 / after 2032 / 2031 |
 | L | now / now / now | 2027 / 2027 / 2027 | after 2032 / after 2032 / 2031 | after 2032 / 2031 / 2029 |
@@ -245,8 +260,8 @@ Torque-density growth per year from the small-servo rows: **slow 4.2 %** (STS303
 | Year | S | HD-S | M | HD-M | L | HD |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2026 | S0 | S0 | S0 | S0 | S1 | S1 |
-| 2027 | S1 | S0 | S1 | S1 | S1 | S1 |
-| 2028 | S1 | S0 | S1 | S1 | S1 | S1 |
+| 2027 | S1 | S1 | S1 | S1 | S1 | S1 |
+| 2028 | S1 | S1 | S1 | S1 | S1 | S1 |
 | 2029 | S1 | S1 | S1 | S1 | S2 | S2 |
 | 2030 | S1 | S1 | S1 | S1 | S2 | S2 |
 | 2031 | S2 | S1 | S1 | S2 | S2 | S2 |
@@ -259,7 +274,7 @@ Torque-density growth per year from the small-servo rows: **slow 4.2 %** (STS303
 | 2026 | S0 | S0 | S0 | S0 | S1 | S1 |
 | 2027 | S1 | S1 | S1 | S2 | S2 | S2 |
 | 2028 | S2 | S1 | S1 | S2 | S2 | S2 |
-| 2029 | S2 | S1 | S2 | S2 | S3 | S3 |
+| 2029 | S2 | S2 | S2 | S2 | S3 | S3 |
 | 2030 | S2 | S2 | S2 | S3 | S3 | S3 |
 | 2031 | S3 | S2 | S2 | S3 | S3 | S3 |
 | 2032 | S3 | S2 | S3 | S3 | S3 | S3 |
