@@ -2667,3 +2667,37 @@ Craig approved the hip interpretation on the voice call at 5:00 PM PT. **Craig a
 - **To re-check:** the same search on the RSU parallel-ankle model once its option lands in `sim/mujoco/build_model.py`. B23(h) updated; details in `docs/sim/STABILIZER_IN_GAIT.md` and `sim/mujoco/results/stabilizer_in_gait.json`.
 
 No approved spec, pick or joint stop changed with this entry.
+
+## 2026-12-11, about 5:30 PM PT — Stabilizer envelope: rise-mode transitions, slow CoM mode, practice tilt stress test (Craig 4:45 PM PT; logged by Jade)
+
+Brief (voice, 4:45 PM PT): widen the walk-pass-8 continuous stabilizer so it holds balance through transitions between rise modes and, later, yoga-like holds. Add a slow centre-of-mass mode, stress-test on 0.5° and 1° tilt floors, and say what is feasible now and what needs the 2030 motor class. Write-up `docs/sim/STABILIZER_ENVELOPE.md`, code `sim/mujoco/stabilizer_envelope.py`, results `sim/mujoco/results/stabilizer_envelope.json`. Commits e8f2350 (script, JSON, sim and results README rows) and 10355e0 (doc, docs and root README rows, OPEN_FLAGS E91–E96). All numbers are sim or paper ESTIMATES.
+
+**Data hygiene.** No held-out or frozen set was run or tuned on (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10). Practice-only tilt episodes were generated: 8 levels (tilt L / R, up, down at 0.5° and 1°) × 3 runs, seed 20261298, walk seeds 500–599, disjoint from every held-out seed range; the script checks this from the set definitions.
+
+**Results (practice, 672 episodes).** The pass-8 picks pass 56/144 (S 16, HD-S 8, M 8, HD-M 11, L 2, HD 11 of 24). With ankle roll at 27 N·m (stall-only RSU approximation) they pass 74/144; lateral tilt 1° goes from 9/36 to 23/36, but HD-S falls from 8 to 2/24. Roll 27 + pitch 40.7 N·m: 61/144. `stab_gait` 0.3: 14/144; 0.1: 11/48. Uphill 1°: 0/72 in the four main variants. The full RSU model landed after these runs and does not stand with the pass-8 picks (E89), so the stall-only numbers are optimistic.
+
+**Feasible now vs 2030 (paper, 1.3 reserve).**
+- Feasible now: two-foot CoM sway, half-squat transitions, quadruped / bear with straight arms, a deep squat with the hands taking 40 %, and an arm-assisted chair rise at S, HD-S and M.
+- Hip pitch limits the hands-free chair rise and deep squat (×1.02–1.91).
+- Hip roll limits the leaned single-leg hold (×1.00–1.67 against the AK45-10 class; 0.68–1.14 against the drawn XM540).
+- The knee limits the bent-knee single-leg hold (×1.44–2.39).
+- The pistol squat and a quasi-static half-kneel rise are over even the 2030 class.
+- Long holds are over rated torque even with the 2030 class.
+
+**Jade's calls for Craig's review:**
+1. Practice tilt episodes generated at the 0.5° / 1° levels with new seeds.
+2. RSU approximated by stall torque only (S worst-pose values).
+3. No tuning beyond two 1-run probes; the in-gait search stays JAD-96's.
+4. Feasibility rule: 1.3 reserve on peak torque for transitions, rated torque for holds over 5 s, and the 2030 class taken as the MASTER_SPEC section 9 requirement.
+5. The 25° RSU dorsiflexion cap is used for the poses (E90 open).
+6. No test file this pass.
+7. The doc landed one commit after its script, because doc + script + three README rows + JSON would have exceeded 4 hand-edited files. Each commit leaves no dangling reference.
+
+**Update after writing.** Craig's 5:03 PM PT GO on the 1° uphill fix supersedes "parked" in doc section 7 item 9 and in E92. The uphill job should take E92 and E95 (short heel) as inputs.
+
+**Picks for Craig (open):**
+1. Rise style on current actuators: hands-assisted chair rise and deep squat as the default at every size, hands-free as the 2030 goal [recommended].
+2. Yoga-like single-leg holds as a 2030-class goal, with only short leaned holds at S near-term [recommended].
+3. A practice sim study of a longer heel contact before any drawing change [recommended].
+
+No approved spec changed with this entry.
