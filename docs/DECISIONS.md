@@ -3195,3 +3195,39 @@ Write-up: `docs/sim/L_STANDING_ANALYSIS.md` section 9.
 **Needs Craig:** keep the round-5 refinement [recommended] or plain lean 2.9.
 
 No approved spec, servo, pick or joint stop changed with this entry.
+
+## 2026-12-11, 11:13 PM PT — Hip block redrawn for the AK45-10 hip pitch at all six sizes (E114 item 2; Jade's calls for Craig's review)
+
+Craig asked on the call for the hip block redraw that PR #24 left for the fabricator. Branch `hip-block-ak45-v2` (off main f453822), not merged; Craig merges. Details: `docs/mechanical/HIP_BLOCK_AK45.md`.
+
+**What changed.** `cad/hip_block.scad` replaces the MX-64AT pocket with a bored cup for the CubeMars AK45-10, stacked above the unchanged XM430 yaw and XM540 roll pockets (same Z and Y positions). Every motor number comes from `cad/ak45_knee_lib.scad` (CubeMars drawing Rev A and spec table, https://www.cubemars.com/product/ak45-10-v3-0-kv75-robotic-actuator.html), reused with the knee block's bore, wall, plate and window rules. Nothing new was invented, and the unknowns are TBD for the fabricator. Parts: `block` (Tough 2000), `plate` (6061-T6 floor plate with a pivot hub, 29.6 g each, ESTIMATE) and `assembly`.
+
+- The block was 47.2 x 65.1 x 132.5 mm, 140.581 cm³, at one size.
+- Now (W x L x D, cm³) at S / HD-S / M / HD-M / L / HD: 48.7 x 62.5 x 144.9, 152.475; 48.7 x 64.465 x 146.983, 170.831; 48.7 x 62.5 x 145.41, 156.075; 48.7 x 65.995 x 147.748, 179.141; 48.7 x 62.5 x 145.92, 159.715; 48.7 x 66.76 x 148.13, 183.328.
+- Cup wall: 3.40 / 5.4825 / 3.91 / 6.2475 / 4.42 / 6.63 mm.
+- Pitch axis to the pitch-end face: 30.15–33.38 mm, was 23.6.
+- Printed mass: +28.5 / +72.6 / +37.2 / +92.5 / +45.9 / +102.6 g per robot (ESTIMATE). The plates add +59.2 g per robot. Both come on top of the motor's +254 g.
+
+**Toe-in table.** The per-leg table (pick B) does not use the hip block, and the redraw keeps its layout, so the table is unchanged. The thigh stays centred on the hip joint, with the yoke straddling the cup. The two blocks clear each other by 6.53 / 11.46 / 19.32 / 23.03 / 32.31 / 28.91 mm at any yaw (plan-view ESTIMATE, yaw axis at the block centre). That is more than the skin rule at every size.
+
+**Also on this branch.**
+- Regenerated print manifest. It also picks up the S knee yoke at 76.5 mm, which the manifest had not yet measured.
+- BOM resin row `FRX_HIP`. Pro-rata totals: S $10,250.33 / M $10,295.36 / L $10,590.66 / HD $10,728.38 / HD-S $10,325.52 / HD-M $10,651.63.
+- CAD tests, OPEN_FLAGS E114 (the hip block part is drawn; the bench tests remain) and LEGS section 7.
+
+**Not changed.** `cad/unit1_master.scad` part hip_block, `bom/mass_budget.py` 140.58 cm³ and the `sim/joint_stops.py` hip drop. These belong to the sim and mass owner. Firmware is not touched.
+
+**Jade's calls for Craig's review** (HIP_BLOCK_AK45 section 6):
+1. The cup wall scales with the size (knee rule).
+2. The cup is stacked above the roll pocket.
+3. The thigh yoke straddles the cup, with the rotor on the lateral side.
+4. The plug window faces +Y.
+
+**For the fabricator** (HIP_BLOCK_AK45 section 4; none go to Craig):
+- Confirm the motor dimensions, the rear bolt clocking and the extra holes.
+- Confirm the XT30 position (scaled ESTIMATE), plug protrusion and UART connector.
+- Confirm the pivot, bushing, fasteners and material.
+- Print HD-S and up diagonally.
+- The bench tests.
+
+No approved spec changed with this entry.

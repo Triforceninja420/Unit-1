@@ -122,7 +122,7 @@ def test_stale_measurements_are_reported_not_failed():
 def test_stable_parts_re_measure_to_the_saved_volumes():
     import tempfile
     by = {r["name"]: r for r in rows()}
-    cases = [("Hip block (yaw XM430, roll XM540, pitch MX-64)", "S"), ("Shoulder block (pitch MX-64, roll MX-64, yaw XM430)", "S"),
+    cases = [("Hip block (yaw XM430, roll XM540, pitch AK45-10)", "S"), ("Shoulder block (pitch MX-64, roll MX-64, yaw XM430)", "S"),
              ("Toe spring line: idler pulley", "S")]
     for name, sz in cases:
         r = by[name]

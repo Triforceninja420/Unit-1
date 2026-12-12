@@ -21,8 +21,9 @@ Supports, rafts and failed prints are not included. Print times are ESTIMATES fr
 assumptions (see the doc, section 3); no printer speed is sourced in the repo.
 
 Parts drawn only at S (hands, toes, forefeet, thumb turret) are scaled x s^3, the rule of
-docs/overview/SCALE.md ("Mass scaling"). Hip and shoulder blocks are drawn at one size for all sizes
-(servo pockets do not scale, docs/overview/SCALE.md).
+docs/overview/SCALE.md ("Mass scaling"). The shoulder block is drawn at one size for all sizes
+(servo pockets do not scale, docs/overview/SCALE.md); the hip block is drawn per size since the AK45-10 hip pitch
+redraw (its motor cup wall follows the knee block's 3.4 x s x k rule, docs/mechanical/HIP_BLOCK_AK45.md).
 """
 import json
 import os
@@ -175,8 +176,8 @@ def catalogue():
     ]:
         add(group="Ankle joint", name=label, file="ankle_joint.scad", defs={"part": part},
             sizevar="variant", kind="size", qty=2, material="Tough 2000", process="SLA", orient=orient)
-    add(group="Hip and shoulder", name="Hip block (yaw XM430, roll XM540, pitch MX-64)", file="hip_block.scad",
-        defs={}, sizevar=None, kind="fixed", qty=2, material="Tough 2000", process="SLA",
+    add(group="Hip and shoulder", name="Hip block (yaw XM430, roll XM540, pitch AK45-10)", file="hip_block.scad",
+        defs={"part": "block"}, sizevar="variant", kind="size", qty=2, material="Tough 2000", process="SLA",
         orient="laid flat (shortest side up)")
     add(group="Hip and shoulder", name="Shoulder block (pitch MX-64, roll MX-64, yaw XM430)", file="shoulder_block.scad",
         defs={}, sizevar=None, kind="fixed", qty=2, material="Tough 2000", process="SLA",
