@@ -95,7 +95,7 @@ def mpc_steps(m, leg, w, size_scale=1.0, v_swing=None):
         J = np.where(feas, J1 + 0.5 * J2, np.inf)
         i, j = np.unravel_index(np.argmin(J), J.shape)
         if not np.isfinite(J[i, j]):
-            i, j = int(np.argmin(np.abs(Ls - Lp))), len(Ts) - 1
+            raise ValueError("No feasible MPC step satisfies the configured limits")
         Lp, Tp = float(Ls[i]), float(Ts[j])
         out.append((Lp, Tp, tds, v))
     return out, n_up
