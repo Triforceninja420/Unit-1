@@ -1,0 +1,92 @@
+# Auto-PR + auto-merge.
+# Needs the repo setting "Allow GitHub Actions to create and approve pull requests" turned on
+# (Settings > Actions > General > Workflow permissions), and "Allow merge commits" enabled for the repo.
+# The workflow token also needs write access to contents (granted below) to make the merge commit.
+# PRs opened with GITHUB_TOKEN don't re-trigger CI on pull_request, but the push CI result already shows on the head commit.
+#
+# When the CI workflow finishes successfully on a push to a non-main branch (branches named auto-opt-* are excluded:
+# the daily optimizer's branches never go to main), this opens a PR to main if none is open and merges it with a real
+# merge commit (never squash or rebase). It merges only if the PR head is exactly the commit CI passed on.
+# If the merge fails (for example a conflict), the PR stays open, a comment explains why, and this job fails (red).
+name: Auto PR
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-pr-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  open-and-merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch != 'main' &&
+      !startsWith(github.event.workflow_run.head_branch, 'auto-opt-')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+    steps:
+      - name: Open the PR if needed, then merge it
+        run: |
+          set -euo pipefail
+          enc_branch=$(jq -rn --arg b "$BRANCH" '$b|@uri')
+
+          # The branch must still exist (same-repo branches only).
+          if ! tip=$(gh api "repos/$REPO/git/ref/heads/$enc_branch" --jq .object.sha 2>/dev/null); then
+            echo "Branch $BRANCH no longer exists (or is not in this repo); nothing to do."
+            exit 0
+          fi
+
+          # The branch must be ahead of main.
+          ahead=$(gh api "repos/$REPO/compare/main...$enc_branch" --jq .ahead_by)
+          if [ "$ahead" -eq 0 ]; then
+            echo "Branch $BRANCH has 0 commits ahead of main; nothing to do."
+            exit 0
+          fi
+
+          # Open a PR unless one is already open for this branch.
+          pr=$(gh pr list --repo "$REPO" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then
+            title=$(gh api "repos/$REPO/commits/$tip" --jq '.commit.message | split("\n")[0]')
+            commits=$(gh api "repos/$REPO/compare/main...$enc_branch" --jq '.commits[] | "- \(.sha[0:7]) \(.commit.message | split("\n")[0])"')
+            body=$(printf 'Opened automatically by the Auto PR workflow after CI passed on `%s` (push).\n\nCI run: %s\n\nCommits ahead of main:\n%s\n' "$BRANCH" "$RUN_URL" "$commits")
+            url=$(gh pr create --repo "$REPO" --base main --head "$BRANCH" --title "$title" --body "$body")
+            pr=$(basename "$url")
+            echo "Opened PR #$pr: $url"
+          else
+            echo "PR #$pr is already open for $BRANCH."
+          fi
+
+          # Only merge if the PR head is exactly the commit that passed CI.
+          pr_head=$(gh pr view "$pr" --repo "$REPO" --json headRefOid --jq .headRefOid)
+          if [ "$pr_head" != "$HEAD_SHA" ]; then
+            echo "PR #$pr head $pr_head is not the CI-tested commit $HEAD_SHA; skipping merge (a newer push gets its own run)."
+            exit 0
+          fi
+          base=$(gh pr view "$pr" --repo "$REPO" --json baseRefName --jq .baseRefName)
+          if [ "$base" != "main" ]; then
+            echo "PR #$pr targets $base, not main; not merging."
+            exit 0
+          fi
+
+          if out=$(gh pr merge "$pr" --repo "$REPO" --merge --match-head-commit "$HEAD_SHA" 2>&1); then
+            echo "Merged PR #$pr with a merge commit."
+            echo "$out"
+          else
+            echo "$out"
+            gh pr comment "$pr" --repo "$REPO" --body "$(printf 'Automatic merge failed, so this PR is left open for review.\n\nAttempted merge of head `%s` (CI passed: %s) with a merge commit.\n\nReason reported by GitHub:\n```\n%s\n```' "$HEAD_SHA" "$RUN_URL" "$out")" || true
+            echo "Merge of PR #$pr failed; PR left open."
+            exit 1
+          fi
