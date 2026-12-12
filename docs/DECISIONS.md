@@ -2745,12 +2745,54 @@ No approved spec, servo, pick or joint stop changed with this entry.
 
 **Picks for Craig (report section 6, none decided yet):** 1 speed under load as the sizing rule [yes]; 2 rotor torque added straight onto the peak [yes, for screening]; 3 ankle speed gap recorded as a 2030 ankle requirement [yes]; 4 knife grip as a short-duty squeeze [yes]; 5 a tendon stretch limit of 5 mm or less at continuous tension [yes]. Jade's calls for Craig's review: 25 % torque at peak speed, 35 °C ambient, x1.5 sleeve thermal resistance, 0.92 RSU linkage efficiency, the 12 V reading of the ROBOTIS graphs, the arm-pose wrap angles. No part, approved spec, controller or sim parameter changed.
 
-## 2026-12-11, 5:58 PM PT — Walk speed picks 1–3 approved (Craig; logged by Jade on branch `speed-picks-2026-12-11`, not on main)
+## 2026-12-11, 5:35 PM PT — Chest packing picks for the hand baseline (HN8): packing levers, staggered layout by size, HD-S torso +11.6 mm; 3 mm spool = radius (Craig on the call, 5:35 PM PT; applied by Jade on branch `hand-packing-2026-12-11`, not merged)
 
-**Decision.** Craig approved all three picks of `docs/sim/WALK_SPEED_1P2_1P4.md` section 6 at 5:58 PM PT, as recommended:
+**Craig approved (5:35 PM PT):**
+- **Pick 1, YES, option 2:** tighter packing levers (hand servos 1.5 ×, structure and wiring 15 %) plus the staggered layout by size: S levers only; M levers plus four power flexors in the pelvis bay; HD-M, L and HD levers plus upper-arm STS3032 servos (2, 3 and 2 per arm); no forearm slots. This approves actuators leaving the chest (the reading of hand pick 2a).
+- **Pick 2, option 1:** HD-S torso depth +11.6 mm, with the levers on.
+- **Pick 3:** the 3 mm spool is a radius (6 mm diameter). **Craig approved (5:35 PM PT, confirmed 5:37 PM PT): 3 mm spool = radius, as the repo already has it.** (The 5:35 PM PT relay did not state this pick clearly and a first reading logged it as a Jade's call; Craig's 5:37 PM PT confirmation replaces that. The Jade's-call wording was never pushed.) No change to pick 4a.
 
-1. **Gait above Fr ≈ 0.5:** a jog or grounded-run gait (brief flight or compliant bent-knee stance) is allowed above about Fr 0.5 on the leg-length scale (Fr = v² / (g × leg)). That covers 1.4 m/s at every size and 1.2 m/s at S–HD-M (Fr 0.47–0.62 at 1.2 m/s, 0.65–0.84 at 1.4 m/s; paper ESTIMATES from the sizing doc). The 1.2–1.4 m/s target itself is unchanged. OPEN_FLAGS E106 resolved.
-2. **Speed controller:** a new speed controller is started against the hypothetical 2030-class actuator variant, on practice floors only. The pass-8 walker stays the controller of record for slow walking and standing. Jade picks the method (whole-body MPC or a learned policy), logged as Jade's call for Craig's review in the controller doc.
-3. **2030 hip-roll requirement:** marked **under review from sim** (OPEN_FLAGS E105). Hip roll binds on the 2030 numbers at every size that walked (19–43 % of the steady window at its torque limit, sim ESTIMATE), and the paper figure (8.7–13.2 N·m) is below the drawn XM540-W270-T stall (10.27 N·m) at S and HD-S. The paper number stays in the sizing doc as the paper requirement until the speed controller gives a sim-based one.
+**Applied (branch only; main untouched until Craig says go):** `bom/articulation.py` (levers `PACK_HAND_LEVER` 1.5 and `STRUCT_LEVER` 0.15, `STAGGER`, `stagger_layout()`, `upper_arm_slots()`, `hds_torso()`, HD-S `TORSO_D_OVERRIDE` 86.85 mm), `bom/mass_gaps.py` (HD-S torso depth and gap line), `bom/hands.py` (Table 7), HAND_DESIGN section 11 and section 14, OPEN_FLAGS HN8 resolved pending merge and new HN9-HN11, and the generators downstream of the HD-S mass (articulation docs and JSON, MASS_GAPS, elbow and ankle studies, walk-speed requirements, the 1.4 m/s sizing report, the realistic torque budget). Pins moved with the HD-S mass: walk-speed HD-S knee shortfall 2.80 -> 2.81, `sim/mujoco/walk_speed_2030.py` `REQ_1P4` HD-S hip pitch 10.1 / 14.8 / 37 -> 10.2 / 14.8 / 38 and knee 12.9 -> 13.0. The approved hand picks (1c, 2a, 3a, 4a, 5a, 6b, 7a, 8a) are unchanged. **No part, price or approved servo changed.**
 
-**Where.** Recorded on branch `speed-picks-2026-12-11` only; main needs Craig's explicit go. Updated on the branch: OPEN_FLAGS B30 (g), E105 status, E106 resolved; WALK_SPEED_1P2_1P4.md section 6 approval note. No approved spec (sizes, mass cap, AK45-10, 6S, pod, joint stops, 3-DOF ankle, targets) changed. Held-out sets (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9 / 10, eval_sets9, stair held-out, the frozen floor set) are not run or tuned on.
+**Result (screen, ESTIMATES; every compartment under 100 %):**
+
+| Size | Chest, screen 2.0 × / 20 % | Chest, levers | Chest, staggered | Pelvis bay | Upper arm | Forearm |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| S | 124.1 % | 99.5 % | 99.5 % | - | 76 % | 72 % |
+| HD-S | 124.7 % (at 86.85 mm) | 100.0 % | 99.97 % | - | 66 % | 72 % |
+| M | 140.0 % | 113.7 % | 93.8 % | 91 % of 257.8 cm³ | 42 % | 52 % |
+| HD-M | 128.5 % | 101.4 % | 98.0 % | - | 75 % | 52 % |
+| L | 117.9 % | 94.4 % | 90.2 % | - | 76 % | 39 % |
+| HD | 117.9 % | 94.4 % | 91.6 % | - | 59 % | 45 % |
+
+Arm compartments keep the screen's 2.0 ×; the forearm is unchanged (3 wrist and roll servos at 1.3 ×). The pick 1 build ranking is left as approved (run at the torso depth of the day, HD-S 75.25 mm).
+
+**HD-S torso, mass and CoM (ESTIMATES):** 75.25 -> 86.85 mm; shell +17 g, skin +25 g = **+41.9 g** (29.3-54.4 g at ±30 %, the S method of `bom/torso_shell.py`). Complete high mass 16.607 -> 16.661 kg (+0.054 kg). CoM from the ankle (high mass): x 4.90 -> 4.11 mm in the torso job's symmetric-growth convention (0.79 mm further aft) or 4.93 mm with the pod fixed at the bay back wall (+0.04 mm); z 232.19 -> 232.42 mm (+0.23 mm).
+
+**Other mass and CoM:** the upper-arm servos move mass, they add none (CoM 0.21 / 0.33 / 0.20 mm lower at HD-M / L / HD); M four flexors to the pelvis: CoM 1.17 mm lower, +6.2 g of sheath. Upper-arm effect per arm (Table 7 of HAND_DESIGN): shoulder inertia +0.67 / +1.06 / +0.60 % (+0.38e-3 / +0.63e-3 / +0.42e-3 kg·m²), 1.4 m/s shoulder swing peak 2.59 -> 2.62, 2.64 -> 2.69, 3.18 -> 3.21 N·m (46-56 % of the MX-64AT stall, ESTIMATE; the 1.4 m/s swing is the standing-sim swing x1.25 amplitude and x1.12 frequency, not simulated), arm angular momentum +1.7 / +3.0 / +1.7 %, nothing at the elbow, so the half-kneel push at the hand is unchanged.
+
+**Jade's calls for Craig's review:**
+- arm compartments kept at 2.0 × (the levers apply to the chest only);
+- the HD-S depth applied is Craig's 11.6 mm (86.85 mm), not the pod rule's 87.5 mm (HN9);
+- the M pelvis grip estimate (rated hand grip about 4-7 % lower, from an extra 90° of sheath wrap; the sheath split is unsourced);
+- the CoM heights (chest centroid 0.3 of the torso height below the top, pelvis bay 0.6 of it below that);
+- the build ranking is frozen at its approved depth (HN10).
+
+**Flags:** HN8 resolved pending merge. **HN9** HD-S fills to 99.97 % with no margin and the pod stands 0.61 mm proud of the picked torso; 87.5 mm (+0.65 mm, +2.3 g) gives 99.3 % and a flush pod [recommended; Craig's number]. **HN10** the levers are unmeasured; +0.1 × on the hand packing adds 2.9-4.2 points (1.6 × puts S, HD-S and HD-M over 100 %); structure at 20 % adds 5 points; and re-running the build ranking at the levers would build spine bending at HD-S and HD-M and the key-pinch swaps at HD-S, which the chest cannot hold with the flexors. **HN11** M pelvis-bay layout and sheath path, upper-arm layout (L has 1.4 mm to spare; the elbow servo pocket is not subtracted from the upper-arm free length). Stale elsewhere (not edited): `bom/build_bom.py` `FRX_TORSO` and the skin kit for the HD-S torso (+42 g); the TORSO_SHELL HD-S 87.5 mm rule text.
+
+**For the fabricator (never Craig):** the exact power-flexor part; the M pelvis-bay layout; the bench pack that checks the 1.5 × and 15 % levers (B71, E72); line bend ratio and fatigue (0.80 mm line on the 3 mm radius spool, 7.5 × its diameter); sheath friction per path.
+
+## 2026-12-11, 6:08 PM PT — Craig approved 6:08 PM PT: HD-S torso 87.5 mm (pod flush) (HN9; applied by Jade on branch `hand-packing-2026-12-11`, not merged)
+
+**Craig approved 6:08 PM PT: HD-S torso 87.5 mm (pod flush).** This replaces the +11.6 mm (86.85 mm) of the 5:35 PM PT pick 2. The pod rule of `docs/mechanical/TORSO_SHELL.md` (torso depth at least the pod depth) gives 87.5 mm, and the pod with the second series contactor is 87.46 mm deep, so the torso is 0.04 mm deeper than the pod: flush.
+
+**Applied (branch only; main untouched until Craig says go):** `bom/articulation.py` (HD-S `TORSO_D_OVERRIDE` 87.5, `HDS_TORSO_EXTRA_MM` 12.25, the generated HD-S torso note), `bom/mass_gaps.py` (HD-S torso depth 87.5 and the HD-S gap line), `bom/build_bom.py` (HD-S shell +17.8 g in `FRX_TORSO`, HD-S skin 752 -> 778 g in `SK`; HD-S pro-rata total $10,738.19 -> $10,742.34), `docs/mechanical/TORSO_SHELL.md` (the mass-delta note now names the HD-S line), HAND_DESIGN section 11, OPEN_FLAGS HN9 resolved, tests, and the generated docs and JSON downstream of the HD-S mass. The approved hand picks are unchanged. No part, price or approved servo changed.
+
+**Result (ESTIMATES):**
+- HD-S torso depth 86.85 -> **87.5 mm** (+0.65 mm; +12.25 mm over 75.25 mm).
+- Shell +17.8 g and skin +26.4 g = **+44.2 g** (30.9-57.5 g at ±30 %), against +41.9 g at 86.85 mm (+2.3 g).
+- Complete high mass 16.661 -> **16.665 kg** (+0.003 kg; 16.607 kg before any deepening).
+- CoM from the ankle (high mass): x 4.105 -> **4.061 mm** in the torso job's symmetric-growth convention (0.04 mm further aft) or 4.934 -> 4.936 mm with the pod fixed at the bay back wall; z 232.416 -> 232.429 mm (+0.01 mm).
+- Chest fill, S / HD-S / M / HD-M / L / HD: 99.5 / **99.3** / 93.8 / 98.0 / 90.2 / 91.6 % (HD-S was 99.97 %). Pelvis bay (M) 91 %, upper arm 76 / 66 / 42 / 75 / 76 / 59 %, forearm 72 / 72 / 52 / 52 / 39 / 45 %, unchanged.
+- Pins: the walk-speed HD-S knee pin (2.81) and `sim/mujoco/walk_speed_2030.py` `REQ_1P4` HD-S did not move.
+- HN9 resolved. HN10 (unmeasured packing levers) stays open: the HD-S chest is still close to 100 %.
