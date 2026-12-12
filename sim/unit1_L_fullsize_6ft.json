@@ -174,5 +174,37 @@
   "Mass 694.48 kg at constant density vs the approved 40.82 kg cap (68.04 kg ceiling): x17.0 over; cap unchanged; needs Craig.",
   "Actuator speed: industrial strain-wave/cycloidal reducers at ratios >= 80 with <= 4000 rpm input reach about 50 rpm output, below the scaled 69-104 rpm hip pitch, knee and ankle pitch needs; custom actuators need a lower ratio (ESTIMATE).",
   "Clearances of any part that does not scale (bearings, connectors, fasteners) are re-checked once the part is chosen (TBD)."
- ]
+ ],
+ "known_issues_open_items": {
+  "rule": "Clearance rule scaled to 20 x 1830/584 = 62.67 mm (Craig 5:08 AM PT). Every gap scales by k, so a small-L pair that meets 20 mm meets 62.67 mm, and a small-L shortfall grows by k. Shortfalls are known issues, never a morphology change; no fix applied.",
+  "items": [
+   {
+    "part_pair": "RSU ankle bays, cranks and rods vs the other leg, practice walks (docs/OPEN_FLAGS.md E112; small-L figure is the all-size range 35-78 mm inside the other leg's envelope, sim ESTIMATE)",
+    "required_mm": 62.67,
+    "measured_mm": [
+     -244.42,
+     -109.67
+    ],
+    "shortfall_mm": [
+     172.34,
+     307.09
+    ],
+    "status": "solve later: custom part geometry or adjusted joint layout (later phase)"
+   },
+   {
+    "part_pair": "RSU ankle vs the other leg, standing envelope (E112: L 34.0 mm)",
+    "required_mm": 62.67,
+    "measured_mm": 106.54,
+    "shortfall_mm": 0,
+    "status": "meets the scaled rule"
+   },
+   {
+    "part_pair": "Parts that do not scale (bearings, connectors, fasteners) vs neighbours",
+    "required_mm": 62.67,
+    "measured_mm": null,
+    "shortfall_mm": null,
+    "status": "TBD until parts are chosen; solve later: custom part geometry or adjusted joint layout (later phase)"
+   }
+  ]
+ }
 }
