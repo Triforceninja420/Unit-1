@@ -31,7 +31,8 @@ def test_gitignore_and_no_tracked_caches():
 def test_archived_docs_are_not_in_docs_root():
     for name in ARCHIVED:
         assert not os.path.exists(os.path.join(ROOT, "docs", name + ".md")), name
-        assert os.path.exists(os.path.join(ROOT, "docs", "archive", name + ".md")), name
+        assert os.path.exists(os.path.join(ROOT, "retired", "superseded", "docs", name + ".md")), name
+        assert not os.path.exists(os.path.join(ROOT, "docs", "archive", name + ".md")), name
 
 
 def test_live_doc_headers_follow_one_pattern():
