@@ -3314,6 +3314,18 @@ Cause: the Auto PR workflow merges with GITHUB_TOKEN, and GitHub does not start 
 
 No approved spec changed with this entry.
 
+
+## 2026-12-12, about 6:35 AM PT — Merged-branch cleanup runs inside main CI (automation rule: main CI green, merged branches deleted)
+
+Cause: main CI after an auto-merge is started by `gh workflow run` with GITHUB_TOKEN. GitHub does not start `workflow_run` workflows for runs created with GITHUB_TOKEN, except for `workflow_dispatch` itself, so `.github/workflows/auto-branch-cleanup.yml` never ran for the dispatched main CI (run 48984965804 and earlier). The skipped cleanup runs were triggered by CI completions on other branches and correctly skipped by the `head_branch == 'main'` condition. Cleanup is not gated on Auto PR. Separately, the Auto PR dispatch step printed `PR #$pr`, but `pr` is set in the previous step and step shells do not share variables, so `set -u` failed the step with `pr: unbound variable` after the dispatch had succeeded.
+
+- `.github/workflows/ci.yml`: new job `cleanup-merged-branches` (`needs: build-and-test`, only on `refs/heads/main` for push or workflow_dispatch) that sweeps head branches of merged PRs into main.
+- `.github/workflows/auto-branch-cleanup.yml`: adds the open-PR guard (kept as a fallback).
+- `.github/workflows/auto-pr.yml`: dispatch step no longer references `$pr`.
+- Safety rules: delete only when the branch tip is fully contained in main (status behind or identical, ahead_by 0); never main; never `auto-opt-*`; never a branch with an open PR.
+
+No approved spec changed with this entry.
+
 ## 2026-12-12, about 5:45 AM PT — RSU ankle re-tune with a stance-width lever, early daily run (Craig, 3:24 AM PT; Jade, branch auto-opt-ankle-2026-12-12)
 
 Craig asked at 3:24 AM PT for step 5 of the daily routine (the RSU ankle re-tune) to run early. The lever was the stance-width / hip-roll offset Craig picked at 6:56 PM PT on Dec 11. Practice sets only, one process; the sim run started at 3:46 AM PT and finished at 5:34 AM PT, after waiting for a free heavy slot. All numbers are MuJoCo sim ESTIMATES. Write-up: `docs/sim/ANKLE_RETUNE_2026-12-12.md`; results `sim/mujoco/results/ankle_retune_2026-12-12.json`; code `sim/mujoco/rsu_tune.py --stance`.
