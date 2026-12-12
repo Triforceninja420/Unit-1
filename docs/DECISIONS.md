@@ -2857,6 +2857,201 @@ Study `docs/sim/PUSH_STUDY.md`, code `sim/mujoco/push_study.py`, frozen set `sim
 
 No approved spec changed with this entry. E92 untouched.
 
+## 2026-12-11, 5:50 PM PT — Uphill 1° diagnosis and fix 1: Craig approved the sequence (JAD-99; logged by Jade; branch uphill-diagnosis-2026-12-11, nothing on main)
+
+**Craig approved at 5:50 PM PT, as a sequence:** (1) the slope-aware step plan first; (2) the ankle stop stays at ±25°; (3) change the walking posture; (4) fix 2, the parallel-ankle (RSU) tuning, is applied after fix 1; fix 3, the paper check on moving the ankle motors up or back on the shank, comes after fix 2. Fix 2 is folded into the separate RSU tuning job.
+
+**Diagnosis (docs/sim/UPHILL_DIAGNOSIS.md, sim ESTIMATES, practice floors only).** The 1° uphill failure is a backward fall during the walk (median 3–11 of 14 landings), not a collapse after the stop. The DCM runs 26–33 mm behind its reference and the stance ankle sits on its dorsiflexion stop. The gait reference is not slope-aware; ankle torque, slip and heel length are ruled out. On the RSU model the +1.5 kg per shank is the main contributor (0 vs 11 of 72 with the serial shank mass).
+
+**Fix 1 (docs/sim/UPHILL_FIX.md, sim/mujoco/uphill.py, an opt-in option, off by default).** The slope estimate drives trunk lean, CoM (hip) shift and step shortening, uphill only. Strict passes on the serial pass-8 model: tuning floors 5 → 54 of 72, never-searched check floors 1 → 54 of 72, level ROBUST + TUNE 110 → 110 of 114 (no change in any run). L stays 0 of 24. HD-M is knife-edge (lean 0.5: 1 of 12; lean 0.75: 12 of 12), and the result depends on the pre-walk start state. Assumption: the IMU's static bias is calibrated out on a level floor at bring-up (±0.25° left). No held-out set was run (HOLD, FRESH, FLOOR_EVAL*, FLOOR_EVAL10, stair held-out).
+
+**Updated on the branch:** OPEN_FLAGS E90 (decided: keep ±25° and change the posture) and E92 (corrected failure description); new flags E107–E109. Nothing changed in main, MASTER_SPEC, the approved specs or any controller default. **Picks still open for Craig (UPHILL_FIX section 8):** per-size or shared lean [per-size for now]; keep the plan opt-in until the RSU retune and an L fix [yes]; the IMU bring-up calibration as a requirement [yes].
+
+
+## 2026-12-11, 6:42 PM PT — Uphill fix 1 picks: Craig picked all three recommendations (JAD-99; logged by Jade; branch uphill-diagnosis-2026-12-11, nothing on main)
+
+**Craig picked at 6:42 PM PT:**
+1. **Per-size lean for now:** UP_PICK_BY_SIZE is the gain set used when the slope plan is enabled (lean 0.75 at S and HD-M, 0.5 elsewhere). Revisit after the parallel-ankle re-tune.
+2. **The slope plan stays opt-in and off by default** until the parallel-ankle re-tune and an L fix are in. The controller defaults are unchanged (UP_DEFAULT is all zeros; the runner applies the plan only when a config passes opts).
+3. **Startup level-floor IMU calibration becomes a hard requirement** (spec / bring-up requirement), residual ±0.25° (estimate). Recorded in docs/BENCH_PROCEDURES.md section 4. The physical calibration procedure and the bench ramp test stay under "For the fabricator".
+
+**Flag renumbering:** the uphill flags added in the 5:50 PM PT entry as E107–E109 collided with E107 on branch rsu-ankle-tuning-2026-12-11 (AK45-10 knee saturation under the RSU shank). They are renumbered on this branch to **E108** (IMU calibration requirement), **E109** (plan knife-edge at HD-M, fails at L) and **E110** (toe stubs and real ramps not modelled). The earlier entry's "new flags E107–E109" now means E108–E110. DECISIONS is append-only, so that earlier line was not edited.
+
+**Updated on the branch:** docs/OPEN_FLAGS.md (renumbered; E108 marked as the hard requirement), docs/BENCH_PROCEDURES.md (requirement appended), docs/sim/UPHILL_FIX.md section 8 (picks decided), comments in sim/mujoco/uphill.py, tests pinning picks 1 and 2. No approved spec, controller default or main-branch file changed. No held-out set was run.
+## 2026-12-11, 5:42 PM PT — S knee block widened by 5.3 mm (73.20 to 78.50 mm) so the 78.5 mm crank width fits (Craig approved 5:42 PM PT; applied by Jade on branch `s-knee-block-2026-12-11`)
+
+**Craig approved 5:42 PM PT: widen S knee block +5.3 mm.** The S knee block width (cheek A outer face to cheek B outer face) goes from 73.20 to 78.50 mm, all on the lateral side (drum 1 and cheek B move 5.3 mm lateral), so the 78.5 mm width over the 4 mm cranks of the J6248P front stack fits at S with 0.0 mm to spare. HD-S, M, HD-M, L and HD are unchanged (84.35 / 80.65 / 86.15 / 81.85 / 87.05 mm). Applied on branch `s-knee-block-2026-12-11` off main cec9048; not merged to main until Craig's explicit go.
+
+**Changed:** `cad/ak45_knee_lib.scad` (ak_wide_s = 5.3 at S), `sim/joint_stops.py` (same offset), `sim/ak45_knee.py` (re-rendered S tube 0.758 -> 0.930 cm3, yoke 35.335 -> 36.985 cm3), and the generated blocks and records that follow from them (AK45_KNEE_BLOCK, JOINT_STOPS and joint_stops_S.json, SIM_MASS, MASS_GAPS, SYSTEMS_SPEC mass block, mass_com.json and the downstream generated docs). PARALLEL_ANKLE_RSU section 16 and 18, OPEN_FLAGS E82 and the MASTER_SPEC per-size ankle line now show the S width resolved.
+
+**Mass (CAD render, ESTIMATE):** +3.36 g per S knee (yoke +2.06 g printed, tube +1.38 g steel), +6.71 g per S robot. S skin-on final() 12.23-14.23 -> 12.24-14.24 kg.
+
+**Jade's calls for Craig's review:** the widening is on the lateral side only, so the medial reach, the knee-to-knee gap and the foot-to-foot gap are unchanged; the pinned test values that quote the S mass or shank CoM were updated to the new numbers.
+
+## 2026-12-11, 6:50 PM PT — Hanging-forearm overlap with the lateral side of the knee block accepted for now; fabricator fit check (Craig picked option 1 at 6:50 PM PT; recorded by Jade on branch `s-knee-block-2026-12-11`)
+
+**Craig picked option 1 at 6:50 PM PT:** accept the hanging-forearm overlap with the knee block lateral side for now, and have the fabricator check it on the built robot. Recorded only on branch `s-knee-block-2026-12-11`; not merged to main until Craig's explicit go.
+
+**The overlap (layout geometry from `sim/joint_stops.py` plus the knee STL, ESTIMATE):** with the arm hanging, the forearm's outer face is inboard of the lateral face of the knee block at knee height.
+- S, after the 5:42 PM PT widening (73.20 -> 78.50 mm): forearm overlap 8.30 mm at the knee tube end and 6.30 mm at the yoke cheeks. Before the widening it was 3.00 / 1.00 mm.
+- S hanging hand still clears: 1.70 mm to the tube end (was 7.00) and 3.70 mm to the cheeks (was 9.00).
+- Pre-existing at the other sizes, forearm overlap at the tube end: HD-S 6.46, M 5.71, HD-M 3.47, L 2.17, HD 1.98 mm.
+
+**Recorded as:** OPEN_FLAGS E111 (next free E-number: E107–E108 are used on rsu-ankle-tuning-2026-12-11 and E108–E110 on uphill-diagnosis-2026-12-11). **For the fabricator:** BENCH_PROCEDURES B47 (fit check of the hanging arm against the knee block at all six sizes on the built robot, plus the 4 mm crank plate and the longer S knee tube).
+## 2026-12-11, 5:58 PM PT — Walk speed picks 1–3 approved (Craig; logged by Jade on branch `speed-picks-2026-12-11`, not on main)
+
+**Decision.** Craig approved all three picks of `docs/sim/WALK_SPEED_1P2_1P4.md` section 6 at 5:58 PM PT, as recommended:
+
+1. **Gait above Fr ≈ 0.5:** a jog or grounded-run gait (brief flight or compliant bent-knee stance) is allowed above about Fr 0.5 on the leg-length scale (Fr = v² / (g × leg)). That covers 1.4 m/s at every size and 1.2 m/s at S–HD-M (Fr 0.47–0.62 at 1.2 m/s, 0.65–0.84 at 1.4 m/s; paper ESTIMATES from the sizing doc). The 1.2–1.4 m/s target itself is unchanged. OPEN_FLAGS E106 resolved.
+2. **Speed controller:** a new speed controller is started against the hypothetical 2030-class actuator variant, on practice floors only. The pass-8 walker stays the controller of record for slow walking and standing. Jade picks the method (whole-body MPC or a learned policy), logged as Jade's call for Craig's review in the controller doc.
+3. **2030 hip-roll requirement:** marked **under review from sim** (OPEN_FLAGS E105). Hip roll binds on the 2030 numbers at every size that walked (19–43 % of the steady window at its torque limit, sim ESTIMATE), and the paper figure (8.7–13.2 N·m) is below the drawn XM540-W270-T stall (10.27 N·m) at S and HD-S. The paper number stays in the sizing doc as the paper requirement until the speed controller gives a sim-based one.
+
+**Where.** Recorded on branch `speed-picks-2026-12-11` only; main needs Craig's explicit go. Updated on the branch: OPEN_FLAGS B30 (g), E105 status, E106 resolved; WALK_SPEED_1P2_1P4.md section 6 approval note. No approved spec (sizes, mass cap, AK45-10, 6S, pod, joint stops, 3-DOF ankle, targets) changed. Held-out sets (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9 / 10, eval_sets9, stair held-out, the frozen floor set) are not run or tuned on.
+
+## 2026-12-11, 7:55 PM PT — S hip-yaw clearance: the full swept circle is not reachable; a flexed-hip gap is open (Craig's request 6:55 PM PT; branch `s-hipyaw-clearance-2026-12-11`, not merged)
+
+**Request (written at main 889d471).** At size S the conservative full-swept-circle hip-yaw check was negative (-4.20 mm at main cec9048, swept radius 44.98 mm; -13.96 mm, radius 49.86 mm, since the 78.50 mm S knee block was merged, main 889d471) while the coupled check (both legs at the hard stop) passed at 7.81 mm. Find out whether the collision is reachable and fix it the cheapest correct way. All figures are ESTIMATES from the `sim/joint_stops.py` layout.
+
+**Reachability: no.** The circle's farthest point is the block's lateral-front corner (21.8 deg off the lateral axis now, 24.3 deg before the widening). It meets the midline only after 158.2 deg of yaw (155.7 deg before the widening); the hard stops are at 50 deg (soft 45). Rotating the real footprint through the real range with both legs at the worst yaw leaves **7.81 mm at S**, the same before and after the widening (the widening is all lateral; medial reach 38.97 mm), against 0.5 mm bare and 3.0 mm skin. Other sizes, reachable gap (mm) / full-circle gap (mm): HD-S 13.79 / -17.72, M 20.48 / -5.00, HD-M 26.40 / -8.29, L 33.35 / +5.91, HD 32.80 / -4.06; all clear the skin rule (3.0 / 5.0 mm); the circle needs 158.2-160.6 deg of yaw at every size (155.7 deg at S before the widening).
+
+**Fix (the check, not the design).** The circle number was an over-conservative bound, so the correct fix is to say so and pin the reachable check: new `sim/hip_yaw_clearance.py` (numpy only) recomputes both per size and the yaw the circle would need; new `docs/mechanical/HIP_YAW_CLEARANCE.md` (generated tables); new `test/mechanical/test_hip_yaw_clearance.py` (34 tests: matches the committed JSON, circle needs more than 150 deg, reachable gap above the skin rule at every size, S numbers pinned, doc block current); the two hip-yaw rows in the generated table of JOINT_STOPS.md are relabelled (no value changed, no JSON regenerated) and the sentence there that said hip yaw needs no coupled limit now says "with the hips at 0 deg" and points to the new document. No firmware, CAD, spec or sim parameter changed. The fix is valid with the widened S knee block, which is in main now (PR #1): only the unreachable circle radius changed (44.98 to 49.86 mm); every reachable number is identical before and after (checked by running the new module on both versions).
+
+**Found while checking: a flexed-hip gap (OPEN_FLAGS E113).** The planar check assumes the knee is below the yaw axis. Yaw is the outermost hip axis, so with both hips flexed and both legs turned in equally the thighs touch at a small yaw. At S (thigh bar plus knee block, bare 0.5 mm / skin rule): 20.8 / 18.2 deg at 10 deg of flexion, 9.0 / 8.0 at 30, 6.8 / 6.2 at 45, 5.8 / 5.2 at 60, 5.5 / 5.0 at 75-90 deg; L 36.8 / 15.8 / 9.0 deg (bare) at 10 / 30 / 90 deg. Against the 45 deg soft limit. The same numbers hold for external yaw with the hips extended 10 / 20 / 30 deg. The thigh bar limits it at every size; pelvis, shank and feet are not modelled, so the true limits are smaller. `firmware/include/joint_limits.h` has no hip-yaw coupled limit, and I did not add one.
+
+**Pick for Craig (open): hip-yaw coupled limit with the hips flexed.** (a) A per-leg toe-in table by the leg's own hip pitch, assuming the other leg is at the same flexion (S about 5 deg in deep flexion): simple, safe [recommended]; (b) a live pair check in the driver, more range, needs the pelvis and shank modelled first; (c) widen the hip spacing (geometry change, not made); (d) accept and rely on the bench check. Second pick: bare rule (0.5 mm) or skin rule (one skin thickness) for the limit [skin, as for hip adduction].
+
+**Jade's calls for Craig's review:** the symmetric equal-flexion worst case is the limiting convention; the knee block is modelled as boxes (conservative at corners); the shank is a bar in the femur bar's lateral plane (ESTIMATE); hip roll held at 0; the skin column is used. **For the fabricator:** with a built S leg pair, flex both hips to 30 / 60 / 90 deg, turn both in until the thighs or knee blocks touch and record the yaw (compare with the table, soft limit 45 deg); repeat with the hips extended 10 / 20 / 30 deg and both legs turned out; check the shank and feet too.
+
+No approved spec changed with this entry. Flag number E113 is the next free one (E107 and E112 are used on the unmerged ankle branch).
+
+## 2026-12-11, 5:50 PM PT — Get-up picks approved: palm weight-bearing requirement, kneel pad at S and HD-S, assisted and half-kneel rises at HD-M, L and HD (branch getup-picks-2026-12-11)
+
+**Craig approved 5:50 PM PT** all three picks of `docs/sim/GETUP_SKILLS.md` section 12, as recommended. Applied on the branch `getup-picks-2026-12-11`, off origin/main cec9048; **not on main** (main changes only with Craig's explicit go).
+
+1. **Palm weight-bearing (pick 1a, B27):** palm-heel weight-bearing becomes a hand requirement. **Palm load target 34–59 N per palm**, the palm stage loads of the get-up skills at the sim masses (bear stance 34–48 N, knee push-up 42–59 N). The load goes through the wrist's extension stop and the palm structure, not the wrist servo. The wrist stop and palm structure ratings, and the palm pad overpressure rating, stay **for the fabricator**. Recorded in GETUP_SKILLS.md section 10, HAND_DESIGN.md section 11, MASTER_SPEC.md section 8 and OPEN_FLAGS B27.
+2. **Kneel pad at S and HD-S (pick 2a):** the kneel pad over the front motor bays is added at S and HD-S too, so all six sizes have it (M through HD were approved at 4:21 PM PT). Pad geometry is for the fabricator. Recorded in GETUP_SKILLS.md, OPEN_FLAGS B29 and MASTER_SPEC.md.
+3. **Floor rises at HD-M, L and HD (pick 3a, B26):** assisted rises (skill 11) and the half-kneel route only at those sizes, with no hardware change, until the sim shows otherwise. Recorded in GETUP_SKILLS.md, OPEN_FLAGS B26 and MASTER_SPEC.md.
+
+Commit a5f1539 on the branch holds the four doc edits. Paper estimates only; nothing simulated, drawn or measured. No other approved spec changed.
+## 2026-12-11, 5:45 PM PT — L standing: Craig's picks, trunk-lean fix approved, L re-tune on a branch (Craig's approved picks)
+
+**Craig, Dec 11, 2026, 5:44 PM PT,** on the picks in `docs/sim/L_STANDING_ANALYSIS.md`:
+
+1. **Approved:** run the full L re-tune pass, on branch `l-retune-2026-12-11` only. Nothing goes to main without Craig's go.
+2. **No ankle torque call now.** The parallel DAMIAO ankle stays the locked requirement.
+3. **Heel margin: fix it in control first.** The heel-length study runs in a separate job as the backup.
+
+**Craig approved 5:45 PM PT: trunk lean 2.9°/m/s as the L fix; full re-tune refines it.**
+- Setting of record on the branch: `sim/mujoco/results/l_retune_picks.json` (the pass-8 A pick with `lean_per_mps` 0 -> 2.9, nothing else changed).
+- Practice screen, N = 209: 91 -> 117. Flat 17/19 both; FLOOR_TUNE 25 -> 52 of 99.
+- The re-tune starts from this setting and may refine the lean within 1.5–4.5.
+- Sim ESTIMATES, practice conditions only.
+
+**Jade's call for Craig's review:**
+- L's one-shot check uses eval_sets9: FLOOR_EVAL9 plus STAND_EVAL9 (commit 9fa2ae9, frozen before any tuning).
+- FLOOR_EVAL10 is reserved for the general gait check.
+- No one-shot set, HOLD, FRESH or FLOOR_EVAL* run is made without Craig's say-so.
+
+No approved spec, servo, pick or joint stop changed with this entry.
+
+## 2026-12-11, 5:31 PM PT — Stair picks approved: scaled stairs, and a stair controller after the RSU tuning (Craig approved; recorded by Jade)
+
+**Craig approved both stair picks on the voice call at 5:31 PM PT, Dec 11 2026.** Recorded on branch `stair-picks-2026-12-11`; not merged to main without Craig's explicit go.
+
+1. **Pick 1 = scaled stairs** (option 1): the 2021 IRC residential stair scaled by H / 1740, tread = sole + 20 mm, for all six sizes. Approved.
+2. **Pick 2 = yes, stair controller after RSU tuning lands** (option 1): start the stair-capable controller after the parallel-ankle (RSU) tuning on branch `rsu-ankle-tuning-2026-12-11` lands. Approved. The controller is not started with this entry.
+3. **Jade's calls confirmed by Craig at the same time:** the scaled IRC geometry, and the alternating gait with every tread loaded and both feet together on the landings.
+4. **Finding:** pass-8 walk fails 0/144 practice stair runs because swing lift (27.8–52.0 mm) is below the riser height (50.8–66.1 mm) and the walker has no terrain height in its foot targets. Sim ESTIMATE, practice set only; the plain-floor control passes 6 of 6. The HELDOUT set (sha256 `98832c32a4bc08a51bca4b96048a6b49e95ca248ec9491d83e68375f5f95a263`) stays frozen and was not run.
+5. **Docs:** `docs/sim/STAIR_TEST.md` sections 6 to 8 and OPEN_FLAGS B25 updated to match.
+6. **For the fabricator:** unchanged from the 4:23 PM PT entry (a physical stair at the scaled riser and tread for the first bench test).
+
+No approved spec changed with this entry beyond these two picks.
+
+## 2026-12-11, about 5:55 PM PT — Realistic torque budget picks applied on branch torque-picks-2026-12-11 (Jade)
+
+**Craig approved 5:49 PM PT** all five picks of `docs/optimization/TORQUE_BUDGET_REALISTIC_2026-12-11.md` (section 6):
+
+1. **Speed under load:** a joint's peak speed is met under load (at 25 % of its peak torque), not at no-load, for sizing and the daily parts scan.
+2. **Rotor inertia:** the reflected-rotor torque is added straight onto the peak torque for screening.
+3. **Ankle pitch:** keep the J6248P RSU and record the gap as a **2030 ankle pitch requirement**: 12.8–15.7 rad/s at 8.5–10.6 N·m (25 % of peak), 34–43 N·m peak including the rotor term.
+4. **Knife grip:** the knife grip is a short-duty squeeze (the 78 N squeeze holds at every size); the continuous target stays at 19–34 N.
+5. **Tendon stretch:** the hand spec gets a stretch limit of 5 mm or less at the 131 N continuous line tension, line stiffness EA 14.6–17.9 kN; the line material is for the fabricator.
+
+Applied on the branch only (no main push without Craig's go): the report (picks marked approved, section 5a and table R9 for the 2030 ankle requirement, R6 with the knife-as-squeeze and EA columns), `sim/torque_budget_realistic.py` and the torque-budget test; OPEN_FLAGS E86 (revised knee requirement approved), E100, E101 and E103 resolved as decisions; the section 8 follow-up notes in MASTER_SPEC section 9 (item 5), PARALLEL_ANKLE_RSU section 5 and HAND_DESIGN sections 1, 5 and 12. No part, drawn design, BOM row, controller or sim parameter changed.
+## 2026-12-11, 5:28 PM PT — Parallel ankle tuning: Craig approved both picks (voice call)
+
+**Craig, Dec 11, 2026, 5:28 PM PT, voice call:** he approved both picks of the parallel-ankle sim entry (`docs/sim/PARALLEL_ANKLE_SIM.md`).
+
+1. **Approved: an RSU-specific tuning pass on practice sets only** (OPEN_FLAGS E89). The reason: with today's pass-8 settings no size can stand on the parallel DM-J6248P ankle (0 of 19 at every size), mainly because of the +1.5 kg on each shank, ahead of the toes. Selection and scoring use ROBUST + TUNE and FLOOR_TUNE only; HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9 and FLOOR_EVAL10 are not run.
+2. **Approved: keep the +-25 deg pitch stop and change the gait to stay inside it** (E90; step length, stance knee flexion, pelvis drop, trailing-heel and toe-off strategy). Rejected: extending the pitch stop past 25 deg.
+
+The work is on branch `rsu-ankle-tuning-2026-12-11`, off main at this entry. It is not merged to main without Craig's explicit go. No approved spec changed with this entry.
+
+## 2026-12-11, 6:15 PM PT — RSU ankle tuning pass: results (branch only)
+
+Craig approved 5:44 PM PT: in-gait stabilizer searched inside the RSU tuning pass; serial picks stay at stab_gait 0.
+
+**Craig, Dec 11, 2026, 5:50 PM PT (approved):** (a) keep +-25 deg and change the walking posture so stance keeps the ankle 3-5 deg inside the stop; (b) include the 1 deg uphill PRACTICE floors (PRACTICE_UP1, seeds 700-799, generator seed 20261219) in the RSU tuning score; (c) use the slope-aware step plan once the uphill job lands it.
+
+Results (`docs/sim/RSU_ANKLE_TUNING.md`, `sim/mujoco/results/rsu_ankle_tuning.json`; MuJoCo ESTIMATES, practice sets only):
+
+- Strict pass after tuning: 0/19 stand, 0/11 FLOOR_TUNE floors and 0/12 PRACTICE_UP1 at all six sizes (before: 0/19 and 0/11 at all sizes). Upright (no fall) stand runs: S 1, HD-S 0, M 0, HD-M 11, L 0, HD 7 of 19. Upright uphill runs: HD-M 12, HD 4, others 0 of 12.
+- stab_gait 0 / 0.03 / 0.075, upright of 19: HD-M 11 / 4 / 1, HD 7 / 1 / 3, S 1 / 1 / 0, HD-S, M and L 0 at every gain. Strict 0 everywhere. stab_gait stays 0.
+- Peak dorsiflexion: upright runs 25.0-25.7 deg (at the stop). Item (a) was not reached: no candidate stayed upright at 22 deg or less.
+- **Craig, 6:13 PM PT (added scope):** a +17 mm longer-heel variant next to the current heel, practice floors only, sole drawing unchanged. Result, floors strict / upright of 11, current heel -> +17 mm best: S 0/0 -> 0/1, HD-S 0/0 -> 0/0, M 0/0 -> 0/0, HD-M 0/4 -> 0/7, L 0/0 -> 0/1, HD 0/3 -> 0/7. The CoM-back control on the current heel gives HD 0/6, HD-M 0/6, S 0/2, L 0/0, so most of that gain is the CoM shift. Neither heel passes a floor.
+- Item (c) not integrated yet; it waits until the RSU robot walks on flat floor.
+- Jade's calls for Craig's review: the round-2 picks stay the RSU picks of record (the round-3 posture picks fell more); the optional stab_gait variants were not run; the new flag is E107.
+- New flag E107 (AK45-10 knee saturates under the RSU shank mass; gait-only levers do not fix it).
+- Picks for Craig: a deeper RSU controller re-tune including the torque layer, admittance and knee load [yes]; keep the serial ankle as the sim of record until the RSU robot walks [yes].
+
+Not merged to main without Craig's explicit go. No approved spec changed with this entry.
+
+## 2026-12-11, 6:30 PM PT — RSU ankle: Craig answered both picks (deeper re-tune; serial stays sim of record)
+
+**Craig, Dec 11, 2026, 6:30 PM PT:** he answered both picks of `docs/sim/RSU_ANKLE_TUNING.md` as recommended.
+
+1. **YES: run the deeper RSU controller re-tune, including the torque layer, admittance and knee load** (OPEN_FLAGS E107, AK45-10 knee saturation under the RSU shank mass). Practice and tuning sets only (ROBUST + TUNE, FLOOR_TUNE, PRACTICE_UP1). HOLD, FRESH, FLOOR_EVAL*, STAND_EVAL9, eval_sets9 and the stair held-out set are not run. The posture-round scoring bug (a run that fell could pass the 22 deg dorsiflexion check) is fixed before that scoring is used again. Max 2 worker processes.
+2. **Keep the serial STS3250 ankle as the sim of record until the RSU robot walks.** Serial picks and serial results stay the reference for every other sim job. The RSU model is a study model on this branch.
+
+The work stays on branch `rsu-ankle-tuning-2026-12-11`: not pushed to main, not merged, no PR, without Craig's explicit go. Compute estimate for the re-tune (ESTIMATE): about 35-45 min wall at 2 worker processes, with the box loaded (load average about 11-13 on 8 cores). No approved spec changed with this entry.
+
+## 2026-12-11, 6:55 PM PT — RSU controller re-tune (round 4): results (branch only)
+
+Per Craig's 6:30 PM PT picks: a deeper RSU re-tune (torque layer, admittance, knee load), with the serial STS3250 ankle as sim of record. Practice and tuning sets only. MuJoCo sim ESTIMATES. Details: `docs/sim/RSU_ANKLE_TUNING.md` section 11, data `sim/mujoco/results/rsu_ankle_tuning.json` (`retune`, `record4`).
+
+- Strict / upright, before -> after. Stand /19: S 0/1 -> 0/0, HD-S 0/0 -> 0/0, M 0/0 -> 0/0, HD-M 0/11 -> 0/15, L 0/0 -> 0/3, HD 0/7 -> 0/19. Floors /11: S 0/0 -> 0/2, HD-S 0/0 -> 0/0, M 0/0 -> 0/1, HD-M 0/4 -> 0/6, L 0/0 -> 0/2, HD 0/3 -> 0/7. Uphill /12: S 0/0 -> 0/12, HD-S 0/0 -> 0/0, M 0/0 -> 0/7, HD-M 0/12 -> 0/0, L 0/0 -> 0/0, HD 0/4 -> 0/7.
+- Knee saturation on stand runs (longest continuous, s): S 0.093 -> 0.045, HD-S 0.032 -> 0.015, M 0.024 -> 0.017, HD-M 0.063 -> 0.053, L 0.231 -> 0.298, HD 0.102 -> 0.074. L is not fixed by controller knobs (E107).
+- Finding (E108): strict cannot pass on the RSU model. The clearance probe measures the serial stage geoms, which the RSU model does not have, so clearance is None in every RSU run. The earlier statement that upright runs "fail on clearance" is corrected in the doc. The upright runs also move at 0.00-0.09 m/s against 0.18-0.38 m/s planned: the RSU robot stays up but does not walk.
+- Posture-round scoring bug fixed: a candidate whose runs all fell no longer passes the 22 deg dorsiflexion check, and round 4 counts the 22 deg check only on upright runs. Upright stance still sits at the 25 deg stop (25.1-25.8 deg).
+- Jade's calls for Craig's review: the round-4 pick is the RSU pick of record at S, HD-S, M, L and HD. HD-M keeps its round-2 pick, because round 4 loses all 12 uphill runs there. No new clearance geometry was invented.
+- Compute: round 4 took 13.6 min wall at 2 worker processes (estimate given before the run: 35-45 min); the box load was about 8-12 on 8 cores.
+- New picks for Craig: [yes] check RSU leg clearance as the motor bay, crank and rod envelope against the other leg, with the 20 mm margin (E108); [yes] add a walking-speed floor (at least 50 % of the planned speed) to the RSU pass rule. For the fabricator: a higher-torque knee option or less shank mass at L.
+
+The serial ankle stays sim of record. Not merged to main, no PR, without Craig's explicit go. No approved spec changed with this entry.
+
+## 2026-12-11, 6:56 PM PT — RSU ankle: Craig picked all three (clearance check, walking-speed rule, hold STAND_EVAL9)
+
+**Craig, Dec 11, 2026, 6:56 PM PT:** he answered the three picks of `docs/sim/RSU_ANKLE_TUNING.md` section 11 (OPEN_FLAGS E108 on this branch, renumbered below).
+
+1. **RSU leg clearance check = the minimum distance from the RSU motor bays, cranks and rods to the other leg, with the same 20 mm margin as the serial stage.** It replaces the serial stage-geometry probe, which the RSU model cannot use.
+2. **The RSU pass rule adds a minimum walking speed: at least 50 % of the planned speed**, so standing still does not pass.
+3. **Hold the one-shot held-out push check (STAND_EVAL9) until the RSU ankle can pass.** It is not run, and no other held-out set is run either (HOLD, FRESH, FLOOR_EVAL*, STAND_EVAL9, eval_sets9, the stair held-out set).
+
+Work stays on branch `rsu-ankle-tuning-2026-12-11`; not pushed to main, not merged, no PR, without Craig's explicit go. The serial STS3250 ankle stays the sim of record. No approved spec changed with this entry.
+
+## 2026-12-11, 7:20 PM PT — RSU clearance check and walking-speed rule: implemented and re-scored (branch only)
+
+Per Craig's 6:56 PM PT picks (entry above). Details: `docs/sim/RSU_ANKLE_TUNING.md` section 12; code `sim/mujoco/rsu_ankle.py` (`clearance_shapes`, `strict_rsu`), `sim/mujoco/rsu_tune.py --rescore`; tests `test/sim/test_rsu_ankle.py`; data `sim/mujoco/results/rsu_ankle_tuning.json` (`rescore`). MuJoCo sim ESTIMATES, practice sets only; no new tuning; STAND_EVAL9 and every held-out set not run.
+
+- **Flag renumbering:** the flag added in the 6:55 PM PT entry as E108 (RSU model has no clearance geometry) collided with E108-E110 on branch uphill-diagnosis-2026-12-11 and E111 on s-knee-block-2026-12-11. It is renumbered on this branch to **E112**, and rewritten: the clearance is now measured. The 6:55 PM PT entry above is append-only and still says E108; read it as E112.
+- **Rule:** RSU strict = no fall, end tilt 10 deg or less, RSU leg clearance 20 mm or more (motor cradles, cranks and rods against the other leg), walked speed at least 50 % of planned. The serial rule is unchanged.
+- **Strict / upright under the new rule, pick of record:** stand /19: S 0/0, HD-S 0/0, M 0/0, HD-M 0/9, L 0/2, HD 0/18. Floors /11: S 0/2, HD-S 0/0, M 0/1, HD-M 0/6, L 0/1, HD 0/7. Uphill /12: S 0/12, HD-S 0/0, M 0/4, HD-M 0/11, L 0/0, HD 0/11. The upright counts moved by 0 to 2 runs from the 6:55 PM PT entry because the converted models were regenerated (0.1 g of total mass) and the walks are sensitive.
+- **Why strict stays 0:** no upright run reaches 20 mm clearance (worst 35-78 mm inside the other leg's envelope; the legs swing together), and the best upright run walks at 37 % of the planned speed (HD-M). The standing envelope gap at neutral is S 8.3, HD-S 14.3, M 21.1, HD-M 27.5, L 34.0, HD 34.0 mm, so S and HD-S are under 20 mm before any step.
+- **Jade's calls for Craig's review:** the envelope is conservative (rod diameters and plate corners rounded up), so a small shortfall may be CAD margin; the cranks and rods follow the ankle pose; the 20 mm margin and 50 % speed are exactly Craig's numbers.
+- **Picks for Craig:** a stance-width lever in the RSU re-tune (practice sets) [yes]; keep the 20 mm margin at every size [yes]. **For the fabricator:** S and HD-S leg spacing against the RSU bays in CAD.
+
+The serial ankle stays sim of record. Not merged to main, no PR, without Craig's explicit go. No approved spec changed with this entry.
+
 ## 2026-12-11, 7:20 PM PT — Kneel pad option 1: the whole front stack up the shank, tested in sim (Craig's pick; analysis by Jade)
 
 **Decided (Craig):** 5:50 PM PT kneel pad at S and HD-S; 6:14 PM PT raise the lower bay and give the controller the real torque caps (hip pitch 2.75 N·m, hip roll 8.33 N·m) with a practice-only re-tune; 7:20 PM PT kneel pad option 1: move the whole front ankle stack (both bays) up the shank by about 40 mm and test it in sim.
@@ -2866,5 +3061,17 @@ No approved spec changed with this entry. E92 untouched.
 **Picks for Craig (open):** (1) how to get the stack off the floor: per-size raise, +40 mm as picked, or keep the stack and cap the swing knee flexion, with the raise at HD-M, L and HD as fallback [the cap]; (2) step width against stack width [make the walker keep the shank spacing above about 80 mm]; (3) a higher-torque hip pitch actuator at HD-S, L and HD [yes]; (4) more search at those sizes [wait for 3].
 
 **For the fabricator:** measure the stack and pad clearance at 90-120° of knee flexion with the foot lifted, the bay-to-thigh gap at the raise used, the rod lengths and buckling, and the bay moment about the knee. No ordering questions for Craig.
+
+No approved spec changed with this entry. No OPEN_FLAGS entry added. Branch front-stack-raise-2026-12-11 (not merged).
+
+## 2026-12-11, 7:55 PM PT — Craig's 7:55 PM picks: stack as drawn at S, HD-S and M, raise HD-M 64 / L 56 / HD 56 mm, swing-knee cap, shank spacing above 80 mm (Craig's picks; analysis by Jade)
+
+**Decided (Craig), 7:55 PM PT:** (1) kneel pad, Jade's option 3: keep the stack as drawn at S, HD-S and M; raise only HD-M 64, L 56 and HD 56 mm; cap the swing knee flexion; re-tune on practice sets only; re-check the pad clearance (5 mm in swing) at every size. (2) Stack width, Jade's option 1: make the walker keep the shank-axis spacing above about 80 mm (76.5 mm stacks plus margin) and re-tune. (3) Add a bay-to-other-leg clearance check to the eval so leg overlap is caught.
+
+**Result (sim ESTIMATES, practice sets only, no held-out set run; real torque caps 2.75 / 8.33 N·m; docs/sim/SIM_FIDELITY_UPGRADES.md section 2d):** no gait found, 0/180 passes pad-on against the 51/180 pad-off baseline. The eval now checks the bay-to-other-leg distance and the shank-axis spacing (sim/mujoco/stack_raise_sim.py legs_ok, strict_stack). A 468-walk practice-only search (swing-knee cap 55 / 70 deg, stance knee 14 / 20 deg, width floor and lateral guard) fell every time. Separation test, 3 ROBUST seeds: pad off, the baseline pick holds 3/3 at S, M and HD-M, and adding only the 80 mm spacing guard makes it fall 0/3 at all three, so the spacing rule itself is not walkable by this controller. Pad on, the as-drawn stack already falls at S and M (the pad touches the floor in 143-253 steps per run). At HD-M with the 64 mm raise the pick holds 1/3 and clears the pad by 6.6-17.0 mm in swing, but the shank spacing is 15.6-23.5 mm and the bays overlap the other leg by 48-51 mm. The raise amounts keep K1-K4 at 0-135 deg and reach 121/121 poses; CoM rises 11.8 / 10.7 / 9.9 mm (HD-M / L / HD, bays only). A stale lateral-guard setting found in the walker patch was fixed and the search re-run.
+
+**Picks for Craig (open):** (5) the kneel pad at S, HD-S and M [put the pad on the shin above the stack, option 2]; (6) the 80 mm spacing rule [put the stacks on the outboard side of each shank, option 1]; (7) the hip actuator is unchanged, since none was picked.
+
+**For the fabricator:** measure the bay-to-other-shank gap and the shank-to-shank distance in a walking pose, the stack width as built, and the pad and bay clearance in swing at HD-M, L and HD. No ordering questions for Craig.
 
 No approved spec changed with this entry. No OPEN_FLAGS entry added. Branch front-stack-raise-2026-12-11 (not merged).
