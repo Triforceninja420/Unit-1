@@ -10,28 +10,33 @@
  ],
  "cad_sha256_16": {
   "ak45_knee.scad": "781c9de65bb20354",
-  "ak45_knee_lib.scad": "1a0c08a1db8952a9",
+  "ak45_knee_lib.scad": "ec5eb0551b3e1267",
   "ankle_joint.scad": "c6159c7a4a817487",
   "ankle_linkage.scad": "e0c853f8d1ae751d",
   "ankle_stage.scad": "ca162af9f82f7569",
+  "arm_articulation.scad": "cf54c4c5f2438e6e",
   "cf_spar.scad": "064504cf4a27b65f",
   "dock.scad": "b4d410f7f2e7f9c8",
   "dxl_servos.scad": "a7b2dd99c7cef34f",
   "femur_knee.scad": "756fb33689336c5b",
   "finger_joint.scad": "68d455818d1907a0",
+  "finger_splay.scad": "5e1482a69d3a4bff",
   "forearm.scad": "bca47ce497240941",
   "forefoot.scad": "c565b8e499c18dad",
   "head_shell.scad": "0c5cf00c96f43d8f",
-  "hip_block.scad": "534dd6b590664268",
+  "hip_block.scad": "6653a62d2ae06297",
   "joint_stops.scad": "0f3e0365a7cff709",
   "joint_stops_data.scad": "21560f1ffe8f8e34",
   "knee_assist.scad": "e428d178890ae113",
   "knee_block_ak45.scad": "a0415e16177e9ab6",
   "knee_pad.scad": "c7d5cf3be2b97b7d",
+  "leg_articulation.scad": "bd640ae011a478fb",
   "palm.scad": "2ca609ce2a2cf20c",
-  "pelvis_bay.scad": "0915ec2ce3af1d37",
+  "pelvis_bay.scad": "15f42dd3f570b791",
+  "rsu_shank_frame_data.scad": "1f882f91894affab",
   "servo_cluster.scad": "7f444be6d5f219c1",
   "shoulder_block.scad": "66b27d96ab6216d5",
+  "spine.scad": "82850d0ba8fd5f0f",
   "spine_opening.scad": "c478c251b2fc842a",
   "tendon_takeup.scad": "6f5a78892ef9b367",
   "thumb_opposition.scad": "d265c8edf00adcd2",
@@ -39,7 +44,8 @@
   "toe_tendon_spring.scad": "b5859ed7b70b2e04",
   "torso_shell.scad": "b2f614cf4bd6e79b",
   "torso_vents.scad": "6d55c690e3f4bc84",
-  "unit1_master.scad": "a96c2f3ce63f5d94"
+  "unit1_master.scad": "a96c2f3ce63f5d94",
+  "upper_articulation.scad": "5967548c4c896110"
  },
  "parts": [
   {
@@ -103,9 +109,9 @@
    "qty": 2,
    "per_size": {
     "S": {
-     "vol": 35.2723,
+     "vol": 36.9849,
      "bbox": [
-      71.2,
+      76.5,
       65.65,
       37.0
      ]
@@ -373,56 +379,56 @@
    }
   },
   {
-   "name": "Hip block (yaw XM430, roll XM540, pitch MX-64)",
+   "name": "Hip block (yaw XM430, roll XM540, pitch AK45-10)",
    "file": "hip_block.scad",
    "qty": 2,
    "per_size": {
     "S": {
-     "vol": 140.5807,
+     "vol": 152.475,
      "bbox": [
-      47.2,
-      65.1,
-      132.5
+      48.7,
+      62.5,
+      144.9
      ]
     },
     "HD-S": {
-     "vol": 140.5807,
+     "vol": 170.831,
      "bbox": [
-      47.2,
-      65.1,
-      132.5
+      48.7,
+      64.47,
+      146.98
      ]
     },
     "M": {
-     "vol": 140.5807,
+     "vol": 156.075,
      "bbox": [
-      47.2,
-      65.1,
-      132.5
+      48.7,
+      62.5,
+      145.41
      ]
     },
     "HD-M": {
-     "vol": 140.5807,
+     "vol": 179.1409,
      "bbox": [
-      47.2,
-      65.1,
-      132.5
+      48.7,
+      66.0,
+      147.75
      ]
     },
     "L": {
-     "vol": 140.5807,
+     "vol": 159.7152,
      "bbox": [
-      47.2,
-      65.1,
-      132.5
+      48.7,
+      62.5,
+      145.92
      ]
     },
     "HD": {
-     "vol": 140.5807,
+     "vol": 183.3285,
      "bbox": [
-      47.2,
-      65.1,
-      132.5
+      48.7,
+      66.76,
+      148.13
      ]
     }
    }
