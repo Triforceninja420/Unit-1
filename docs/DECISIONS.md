@@ -2734,3 +2734,13 @@ Craig's direction (4:11 PM PT): L's standing stability is the top remaining item
 - Heel-side margin: control first [recommended]; heel extension and torso mass shift come after the re-tune.
 
 No approved spec, servo, pick or joint stop changed with this entry.
+
+## 2026-12-11, 5:45 PM PT — Realistic torque budget: makers' curves, efficiency, reflected inertia, thermal derating and tendon losses (Craig's request of 5:14 PM PT; analysis by Jade)
+
+**Request.** Craig asked on the call at 5:14 PM PT to upgrade the Unit-1 torque math from ideal transmission efficiency to realistic numbers. **Produced:** `docs/optimization/TORQUE_BUDGET_REALISTIC_2026-12-11.md`, `sim/torque_budget_realistic.py` and `test/sim/test_torque_budget_realistic.py`. The requirement side is the approved 1.4 m/s sizing, unchanged. The available side now uses the ROBOTIS performance graphs, the CubeMars AK45-10 load points, the DAMIAO rated point and the Feetech STS3215 spec, with the reflected rotor inertia, the 6S / 11.5 V / 6 V bus speeds, the RSU linkage efficiency, thermal derating (35 °C, silicone sleeve) and, for the hands, the capstan losses of the tendon line. Every number is labeled datasheet, calculated or estimate.
+
+**Status changes (pass -> fail, flagged):** ankle pitch (2 x J6248P RSU) at every size, x0.99–1.00 -> x1.30–1.37 at 1.4 m/s and x0.91–0.92 -> x1.17–1.20 at 1.2 m/s, plus continuous x1.14–1.31 (E100); the hand continuous grip, 41–57 N -> 19–34 N against the 42.8 N knife need, with the 78 N squeeze still holding (E101); the hip roll XM540-W270-T at 1.2 m/s at M and HD-M (E102). **No fail -> pass.** The hips (already failing) get worse; the knee peak ratio improves to x2.29–2.47 while its continuous ratio worsens to x3.10–4.40; the ankle roll stays a large pass.
+
+**Updated:** OPEN_FLAGS E86 (revised 2030 knee requirement: peak 12.7–16.8 N·m, continuous rating 7.8–11.0 N·m, 19.3–23.2 rad/s under load at 3.2–4.2 N·m, 69–78 W); new flags E100–E104. **Not edited (owned elsewhere):** MASTER_SPEC, HAND_DESIGN, PARALLEL_ANKLE_RSU and the running jobs' docs; the follow-up edits they need are listed in the report section 8.
+
+**Picks for Craig (report section 6, none decided yet):** 1 speed under load as the sizing rule [yes]; 2 rotor torque added straight onto the peak [yes, for screening]; 3 ankle speed gap recorded as a 2030 ankle requirement [yes]; 4 knife grip as a short-duty squeeze [yes]; 5 a tendon stretch limit of 5 mm or less at continuous tension [yes]. Jade's calls for Craig's review: 25 % torque at peak speed, 35 °C ambient, x1.5 sleeve thermal resistance, 0.92 RSU linkage efficiency, the 12 V reading of the ROBOTIS graphs, the arm-pose wrap angles. No part, approved spec, controller or sim parameter changed.
