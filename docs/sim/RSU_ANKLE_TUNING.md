@@ -1,6 +1,6 @@
 # RSU_ANKLE_TUNING.md — RSU ankle tuning pass on practice sets (branch only)
 
-Written 2026-12-11 (PT) by Jade. Craig approved the pass at 5:28 PM PT (OPEN_FLAGS E89, E90), the stab_gait grid at 5:44 PM PT and the uphill and posture picks at 5:50 PM PT, and the +17 mm heel variant at 6:13 PM PT. At 6:30 PM PT Craig approved a deeper controller re-tune (round 4, section 11) and kept the serial ankle as the sim of record until the RSU robot walks. This work is on branch `rsu-ankle-tuning-2026-12-11` only. It is not merged to main without Craig's explicit go. All numbers are MuJoCo sim ESTIMATES on the full RSU model (stops, coupled limits, armature and motor mass), from `sim/mujoco/rsu_tune.py`, written to `sim/mujoco/results/rsu_ankle_tuning.json`.
+Written 2026-12-11 (PT) by Jade. Craig approved the pass at 5:28 PM PT (OPEN_FLAGS E89, E90), the stab_gait grid at 5:44 PM PT and the uphill and posture picks at 5:50 PM PT, and the +17 mm heel variant at 6:13 PM PT. At 6:30 PM PT Craig approved a deeper controller re-tune (round 4, section 11) and kept the serial ankle as the sim of record until the RSU robot walks. This work was on branch `rsu-ankle-tuning-2026-12-11` (branch deleted 2026-12-11; content on main). All numbers are MuJoCo sim ESTIMATES on the full RSU model (stops, coupled limits, armature and motor mass), from `sim/mujoco/rsu_tune.py`, written to `sim/mujoco/results/rsu_ankle_tuning.json`.
 
 ## 1. Verdict
 
