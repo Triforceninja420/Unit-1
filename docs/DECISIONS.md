@@ -3325,3 +3325,19 @@ Cause: main CI after an auto-merge is started by `gh workflow run` with GITHUB_T
 - Safety rules: delete only when the branch tip is fully contained in main (status behind or identical, ahead_by 0); never main; never `auto-opt-*`; never a branch with an open PR.
 
 No approved spec changed with this entry.
+
+
+## 2026-12-12, 6:42 AM PT — Six-foot L: B-lite adopted, 13S8P battery, 2 mm skin (recommended picks, Craig's standing rule)
+
+Craig's standing rule: on design picks he always takes the recommended option; he gave a go-ahead for today to auto-pick (5:58 AM PT). Applied, docs only:
+
+- **B-lite is the six-foot L design:** 97.15 kg total (ESTIMATE), within the 80-100 kg target (Craig, 5:52 AM PT). Single stock actuators, 1:1, no gear stages: hip pitch, hip roll and ankle pitch MyActuator RMD-X15-450; knee Encos EC-A13720; ankle roll RS04; hip yaw, shoulder pitch, shoulder roll and elbow RS03; shoulder yaw RS05. Wrists (wrist flexion, wrist deviation) plus forearm roll, toes and head yaw: RS05 1:1. Neck tilt: RS03 1:1. Waist stays the 5:58 AM PT picks (X15-450, RS04, RS03).
+- **Config B ($18,010) stays recorded as the 628.5 kg baseline** and is not edited.
+- **Battery: 13S8P** Molicel P42A, 104 cells, 1,572 Wh nominal, 8.74 kg with pack overhead (ESTIMATE), replacing 2 x 13S8P (13S16P).
+- **Skin: 2 mm** Dragon Skin 10, as budgeted.
+- Cost (priced parts): B-lite $16,360 for the ten config-B joint groups (config B $18,010); $18,455 with toes, forearm roll, wrists, head yaw and neck; $21,593.66 for all actuators and servos. Re-based parts total about $29,198.84 against the $69,338.19 table (config B, its steel stages, model-basis small joints and waist stages, 13S16P cells), with the BMS count kept at 2.
+- Slot counts: covered 0, filled 105, open 88 (was 20 / 67 / 106).
+- Sim status unchanged: the light-frame variants walk 0/19 flat with the unchanged controller (torque is not the limit; the controller needs re-tuning for the light mass distribution). Controller files not touched.
+- For the fabricator: X15-450 speed at 54.6 V, Encos rated voltage, ankle transmissions, packaging vs the 62.67 mm rule, 13S8P pack build.
+
+No approved spec of the small-scale sizes changed with this entry.
