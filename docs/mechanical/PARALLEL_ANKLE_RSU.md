@@ -64,7 +64,7 @@ Method (ESTIMATE): the repo's dynamic-similarity method from `sim/walk_speed_req
 | Size | Skin-on mass today (kg) | Leg length (mm) | Froude number at 1.4 m/s | Human-equivalent speed (m/s) | Pitch: 1.4 m/s walk (N m) | Pitch: stairs (N m) | Pitch: sim balance peak x 1.2 (N m) | **Pitch requirement (N m)** | **Roll requirement (N m)** | Peak joint speed x 1.25 (rad/s) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | S | 17.88 | 238.0 | 0.84 | 2.76 | 13.1 | 9.8 | 5.16 | **13.1** | **3.54** | 15.7 |
-| HD-S | 19.34 | 256.0 | 0.78 | 2.66 | 14.8 | 11.4 | 5.93 | **14.8** | **4.32** | 14.8 |
+| HD-S | 19.39 | 256.0 | 0.78 | 2.66 | 14.8 | 11.4 | 5.93 | **14.8** | **4.32** | 14.8 |
 | M | 19.97 | 273.5 | 0.73 | 2.57 | 15.8 | 12.6 | 6.23 | **15.8** | **4.60** | 14.1 |
 | HD-M | 22.34 | 291.5 | 0.69 | 2.49 | 18.4 | 15.0 | 6.79 | **18.4** | **5.55** | 13.4 |
 | L | 22.32 | 309.5 | 0.65 | 2.42 | 19.0 | 15.9 | 7.18 | **19.0** | **5.67** | 12.8 |
@@ -137,9 +137,9 @@ At every size the 1.4 m/s walk sets pitch, not the stairs. The robot mass in the
 | S | serial STS3250 (drawn + 2.5:1 stage) | 468 | 64 (pitch axis) | 258 | 0 | 17.88 | 22.94 | 0 |
 | S | RSU, 2 x J6248P | 1614 | 79 | 90 | +2.29 | 20.17 | 20.65 | +81 |
 | S | RSU, 2 x J10010 | 3370 | 101 | 96 | +5.81 | 23.69 | 17.13 | +151 |
-| HD-S | serial STS3250 (drawn + 2.5:1 stage) | 516 | 68 (pitch axis) | 285 | 0 | 19.34 | 21.48 | 0 |
-| HD-S | RSU, 2 x J6248P | 1632 | 80 | 103 | +2.23 | 21.57 | 19.25 | +69 |
-| HD-S | RSU, 2 x J10010 | 3389 | 102 | 109 | +5.74 | 25.08 | 15.74 | +134 |
+| HD-S | serial STS3250 (drawn + 2.5:1 stage) | 516 | 68 (pitch axis) | 285 | 0 | 19.39 | 21.43 | 0 |
+| HD-S | RSU, 2 x J6248P | 1632 | 80 | 103 | +2.23 | 21.63 | 19.19 | +69 |
+| HD-S | RSU, 2 x J10010 | 3389 | 102 | 109 | +5.74 | 25.14 | 15.68 | +134 |
 | M | serial STS3250 (drawn + 2.5:1 stage) | 487 | 67 (pitch axis) | 271 | 0 | 19.97 | 20.85 | 0 |
 | M | RSU, 2 x J6248P | 1626 | 82 | 101 | +2.28 | 22.25 | 18.57 | +77 |
 | M | RSU, 2 x J10010 | 3382 | 104 | 107 | +5.79 | 25.76 | 15.06 | +152 |
@@ -204,8 +204,8 @@ Reflected rotor inertia dominates: 0.153 kg·m² at the J6248P output (665 g·cm
 |---|---|---|---|
 | S | J6248P | 12.4 / 13.8 | 69 / 77 |
 | S | J10010 | 13.8 / 15.4 | 321 / 321 |
-| HD-S | J6248P | 12.7 / 14.1 | 69 / 77 |
-| HD-S | J10010 | 14.0 / 15.5 | 321 / 321 |
+| HD-S | J6248P | 12.8 / 14.2 | 69 / 77 |
+| HD-S | J10010 | 14.0 / 15.6 | 321 / 321 |
 | M | J6248P | 12.5 / 13.9 | 69 / 77 |
 | M | J10010 | 13.6 / 15.1 | 321 / 321 |
 | HD-M | J6248P | 13.5 / 15.0 | 69 / 77 |
@@ -324,7 +324,7 @@ Before any custom motor is specified for S and HD-S, does the drawn serial STS32
 | Size | Pitch: STS3250 + 2.5:1 vs need (N m) | Pitch speed vs need (rad/s) | Roll: STS3250 direct vs need (N m) | Pitch power product, have / need (N m rad/s) | Verdict |
 |---|---|---|---|---|---|
 | S | 11.6 vs 13.1 | 3.14 vs 15.7 | 4.90 vs 3.54 | 36.6 / 206.7 | **fails pitch torque and speed**; roll passes |
-| HD-S | 11.6 vs 14.8 | 3.14 vs 14.8 | 4.90 vs 4.32 | 36.6 / 219.5 | **fails pitch torque and speed**; roll passes |
+| HD-S | 11.6 vs 14.8 | 3.14 vs 14.8 | 4.90 vs 4.32 | 36.6 / 220.1 | **fails pitch torque and speed**; roll passes |
 
 - **The serial ankle fails at S and HD-S on pitch torque and pitch speed. Roll passes.** The parallel ankle is therefore needed at S and HD-S.
 - **More reduction cannot fix both together.** A gear stage trades speed for torque at a constant product. The STS3250 pitch product is 11.6 N·m × 3.14 rad/s = 36.6 N·m·rad/s, against 206.7 (S) and 219.5 (HD-S) needed: 5.6–6.0× short. Even direct drive (4.90 N·m at 7.85 rad/s) misses the speed by half.
