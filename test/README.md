@@ -59,6 +59,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/mechanical/test_cad_consistency.py` | CAD parameter consistency: constants repeated across cad/*.scad must agree |
 | `test/mechanical/test_cf_spar.py` | Optional CF spar inserts in the HD-family femur bar (JAD-65, checklist item 46): the generated doc block is current, the slots clear the bay, the wire tunnel and the ... |
 | `test/mechanical/test_fab.py` | Phase 5: FAB_GUIDE present with the dock, dock SCAD table matches the variants, variant sim sane. |
+| `test/mechanical/test_hands.py` | Hand design study: generated block current, catalog numbers, swinging finger mass under 100 g, grip and leash claims, comb caps under ISO/TS 15066. |
 | `test/mechanical/test_head_arm.py` | Head design (item 38) and arm / wrist fit (item 40): generated blocks, fit checks, CAD table and bookkeeping. |
 | `test/mechanical/test_joint_stops.py` | Joint stops (docs/mechanical/JOINT_STOPS.md): generated files are current and the stop rule holds |
 | `test/mechanical/test_knee.py` | XH540-W150-T knee change (Craig-approved 2026-12-09 10:17 PM PT) and the 27.2 kg limit (10:22 PM PT): the power bounds re-derive from the stall currents, the BOM ... |

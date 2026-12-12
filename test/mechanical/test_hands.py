@@ -1,0 +1,59 @@
+"""Hand design study (docs/mechanical/HAND_DESIGN.md, bom/hands.py): generated block, sourced catalog numbers and the study's claims."""
+import os
+import subprocess
+import sys
+
+ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
+sys.path.insert(0, os.path.join(ROOT, "bom"))
+import hands as H  # noqa: E402
+
+
+def test_generated_block_is_current():
+    assert subprocess.run([sys.executable, os.path.join(ROOT, "bom", "hands.py"), "--check"]).returncode == 0
+
+
+def test_catalog_numbers_match_the_datasheets():
+    x = H.ACT["XL330-M288-T"]
+    assert (x["mass_g"], x["stall"], x["rpm"], x["dims"]) == (18.0, 0.60, 123.0, (20.0, 34.0, 26.0))
+    p = H.ACT["Pololu 3070"]
+    assert (p["mass_g"], p["rpm"], p["dims"]) == (10.5, 33.0, (10.0, 12.0, 28.5))
+    assert abs(p["stall"] - 11.0 * 0.0980665) < 1e-9 and abs(p["cont"] - 2.2 * 0.0980665) < 1e-9
+    q = H.ACT["Pololu 2358"]
+    assert (q["mass_g"], q["rpm"]) == (1.25, 500.0) and abs(q["stall"] - 8 * 0.00706155) < 1e-9
+
+
+def test_swinging_finger_mass_is_under_100_g():
+    for n in H.SIZES:
+        for scheme in ("today", "rec", "dd"):
+            assert H.per_finger(n, scheme)["swing"] < 100.0, (n, scheme)
+
+
+def test_recommended_grip_against_the_targets():
+    for n in H.SIZES:
+        t = H.targets(n)
+        o = H.option(n, "T2")
+        assert 4 * o["cont"][1] >= t["knife"]                   # knife grip met at the rated torque, high sheath efficiency
+        assert H.pin_limited(n)["hand_n"] < t["ms_m"]           # mass-scaled men's grip not reached under the pin limit
+        assert 4 * H.option(n, "T4")["stall"][1] < 1.5 * t["lit_m"]
+        assert H.option(n, "T4")["line_n"] > H.pin_double_shear_n()   # the literal-grip actuator overloads the pin
+
+
+def test_leash_release_is_below_slip_and_tip():
+    for n in H.SIZES:
+        t = H.targets(n)
+        assert t["release"] < t["slip"] < H.LEASH_N["median_at_least"] and t["release"] < t["tip"]
+
+
+def test_direct_drive_costs_wrist_payload_and_inertia():
+    for n in H.SIZES:
+        dd = H.hand_delta_g(n, "dd")
+        assert dd > 80.0
+        assert H.arm(n, dd)["I"] > 1.15 * H.arm(n)["I"]
+        assert H.wrist_payload(n, dd) < H.wrist_payload(n, 5 * H.PULLEY_G)
+    assert not any(H.dd_fit(n)["dip_in_middle"] for n in H.SIZES)
+
+
+def test_comb_caps_are_far_below_iso_ts_15066():
+    assert H.SCALP_FORCE_CAP_N <= 0.05 * H.ISO["forehead_fs"]
+    assert H.SCALP_FORCE_CAP_N / H.COMB_CONTACT_CM2 <= 0.2 * H.ISO["temple_ps"]
+    assert H.COMB_PULL_CAP_N >= H.COMB_GF["wet"][0] * 9.80665 / 1000 * 0.9
