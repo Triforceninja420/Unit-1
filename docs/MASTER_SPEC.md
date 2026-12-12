@@ -112,6 +112,8 @@ It reports new releases, price drops, spec improvements and shipping-date change
 
 The foundational fall-recovery / get-up skills (fall cushioning, roll-over supine to prone, self-rise) are specified in `docs/sim/FALL_RECOVERY.md` (walk pass 8; spec only, nothing trained). They are **prerequisites for any future sparring or dynamic-movement work** and are trained as foundational skills before any dynamic movement. Open torque shortfalls: `docs/OPEN_FLAGS.md` B24. The expanded get-up skill set (Craig 4:44 PM PT) is in `docs/sim/GETUP_SKILLS.md`; open items: `docs/OPEN_FLAGS.md` B26-B29.
 
+**Get-up picks (Craig, 2026-12-11 5:50 PM PT, approved on the branch `getup-picks-2026-12-11`):** (1) **palm-heel weight-bearing is a hand requirement**, palm load target **34–59 N per palm** (the palm stage loads of `docs/sim/GETUP_SKILLS.md` at the sim masses); the wrist extension stop and palm structure ratings are for the fabricator; (2) **the kneel pad over the front motor bays is added at S and HD-S too**, so all six sizes have it (M through HD: 4:21 PM PT); (3) **HD-M, L and HD use assisted rises and the half-kneel route only**, with no hardware change, until the sim shows otherwise.
+
 ## 9. Actuator sizing calls (Craig, 2026-12-11 4:41 PM PT; `docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md`)
 
 Craig approved all four picks of the literal-1.4 m/s actuator sizing report at 4:41 PM PT. Paper ESTIMATES; the drawn parts, the BOM rows and the sim are unchanged.

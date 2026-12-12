@@ -193,6 +193,8 @@ Logged in `docs/DECISIONS.md`, 2026-12-11. Flags HN1–HN7 in `docs/OPEN_FLAGS.m
 7. **Comb caps for 2040.** (a) the caps in section 10 (5 N, 20 N/cm², 1.0 N pull, 4 N comb grip, 50 mm/s, face excluded); (b) other numbers. **[a] DECIDED**
 8. **Knife scope for 2030.** (a) soft foods (cucumber class) with a light knife within the wrist payload; (b) a chef's-knife class with harder foods (needs elbow and wrist upgrades first). **[a] DECIDED**
 
+**Palm weight-bearing requirement (Craig approved, 5:50 PM PT, Dec 11 2026; get-up pick 1a, `docs/sim/GETUP_SKILLS.md` section 10, OPEN_FLAGS B27):** the palm heel and the flat of the palm must carry a static push load with the fingers extended and unloaded and the wrist in extension. **Palm load target: 34–59 N per palm** (the palm stage loads of the get-up skills at the sim masses: bear stance 34–48 N, knee push-up 42–59 N). The load must go through the wrist's extension stop and the palm structure, not through the wrist-flex STS3032 (cap 39–51 N at stall, 13–17 N rated). This is separate from the wrist payload cap of 57–135 g, which is a lifting payload. The stop and palm structure ratings and the palm pad overpressure rating are **for the fabricator**; nothing is drawn or measured.
+
 **Jade's calls for Craig's review:**
 - the new file name;
 - reading "sub-100-gram fingers" as the mass that swings with the arm (the total with the chest actuators is also given);
