@@ -1,0 +1,271 @@
+{
+ "what": "L re-tune search checkpoint (branch l-retune-2026-12-11; sim ESTIMATES; PRACTICE SETS ONLY: flat ROBUST+TUNE 19, FLOOR_TUNE x ROBUST 99, slope_episodes(2.0) 19, slope_episodes(1.0, seed=909) 19, pushes 0.1/0.2 m/s x 4 dirs x ROBUST 72). No HOLD / FRESH / FLOOR_EVAL* / eval_sets9 / FLOOR_EVAL10 run.",
+ "script": "sim/mujoco/l_retune.py",
+ "targets": {
+  "flat": ">=18/19",
+  "push02": ">=20/36",
+  "ftune": ">=70/99",
+  "slope1": ">=10/19"
+ },
+ "before": {
+  "note": "pass-8 A pick, lean 0 (docs/sim/L_STANDING_ANALYSIS.md; slope1 from the 338-run diagnosis)",
+  "flat": [
+   17,
+   19
+  ],
+  "ftune": [
+   25,
+   99
+  ],
+  "slope2": [
+   1,
+   19
+  ],
+  "slope1": [
+   2,
+   19
+  ],
+  "push01": [
+   34,
+   36
+  ],
+  "push02": [
+   14,
+   36
+  ]
+ },
+ "snapshot_at": "2026-12-11 18:15 PT",
+ "n_evaluations": 5,
+ "evaluations": [
+  {
+   "stage": "lean",
+   "set": "full",
+   "x": {
+    "lean_per_mps": 2.9,
+    "v_cap": null,
+    "stop_n": 2,
+    "rec_gain": 1.0,
+    "k_ank_x": 6.464211852574993,
+    "k_ank_y": -0.14836453818265274,
+    "lim_x": 10.0,
+    "lim_y": 6.0,
+    "stab_imu": 0.6038478017584448,
+    "k_hip_x": 0.0
+   },
+   "c": {
+    "flat": [
+     17,
+     19
+    ],
+    "ftune": [
+     52,
+     99
+    ],
+    "slope2": [
+     1,
+     19
+    ],
+    "slope1": [
+     4,
+     19
+    ],
+    "push01": [
+     32,
+     36
+    ],
+    "push02": [
+     15,
+     36
+    ]
+   },
+   "score": 3.0727,
+   "meets": false,
+   "t": 293,
+   "at": "17:51"
+  },
+  {
+   "stage": "lean",
+   "set": "full",
+   "x": {
+    "lean_per_mps": 1.5,
+    "v_cap": null,
+    "stop_n": 2,
+    "rec_gain": 1.0,
+    "k_ank_x": 6.464211852574993,
+    "k_ank_y": -0.14836453818265274,
+    "lim_x": 10.0,
+    "lim_y": 6.0,
+    "stab_imu": 0.6038478017584448,
+    "k_hip_x": 0.0
+   },
+   "c": {
+    "flat": [
+     16,
+     19
+    ],
+    "ftune": [
+     34,
+     99
+    ],
+    "slope2": [
+     2,
+     19
+    ],
+    "slope1": [
+     3,
+     19
+    ],
+    "push01": [
+     28,
+     36
+    ],
+    "push02": [
+     12,
+     36
+    ]
+   },
+   "score": 0.4954,
+   "meets": false,
+   "t": 425,
+   "at": "17:59"
+  },
+  {
+   "stage": "lean",
+   "set": "full",
+   "x": {
+    "lean_per_mps": 2.2,
+    "v_cap": null,
+    "stop_n": 2,
+    "rec_gain": 1.0,
+    "k_ank_x": 6.464211852574993,
+    "k_ank_y": -0.14836453818265274,
+    "lim_x": 10.0,
+    "lim_y": 6.0,
+    "stab_imu": 0.6038478017584448,
+    "k_hip_x": 0.0
+   },
+   "c": {
+    "flat": [
+     14,
+     19
+    ],
+    "ftune": [
+     39,
+     99
+    ],
+    "slope2": [
+     2,
+     19
+    ],
+    "slope1": [
+     4,
+     19
+    ],
+    "push01": [
+     32,
+     36
+    ],
+    "push02": [
+     13,
+     36
+    ]
+   },
+   "score": 0.6335,
+   "meets": false,
+   "t": 371,
+   "at": "18:05"
+  },
+  {
+   "stage": "lean",
+   "set": "full",
+   "x": {
+    "lean_per_mps": 3.6,
+    "v_cap": null,
+    "stop_n": 2,
+    "rec_gain": 1.0,
+    "k_ank_x": 6.464211852574993,
+    "k_ank_y": -0.14836453818265274,
+    "lim_x": 10.0,
+    "lim_y": 6.0,
+    "stab_imu": 0.6038478017584448,
+    "k_hip_x": 0.0
+   },
+   "c": {
+    "flat": [
+     15,
+     19
+    ],
+    "ftune": [
+     55,
+     99
+    ],
+    "slope2": [
+     2,
+     19
+    ],
+    "slope1": [
+     4,
+     19
+    ],
+    "push01": [
+     28,
+     36
+    ],
+    "push02": [
+     12,
+     36
+    ]
+   },
+   "score": 0.8398,
+   "meets": false,
+   "t": 308,
+   "at": "18:10"
+  },
+  {
+   "stage": "lean",
+   "set": "full",
+   "x": {
+    "lean_per_mps": 4.5,
+    "v_cap": null,
+    "stop_n": 2,
+    "rec_gain": 1.0,
+    "k_ank_x": 6.464211852574993,
+    "k_ank_y": -0.14836453818265274,
+    "lim_x": 10.0,
+    "lim_y": 6.0,
+    "stab_imu": 0.6038478017584448,
+    "k_hip_x": 0.0
+   },
+   "c": {
+    "flat": [
+     13,
+     19
+    ],
+    "ftune": [
+     48,
+     99
+    ],
+    "slope2": [
+     3,
+     19
+    ],
+    "slope1": [
+     1,
+     19
+    ],
+    "push01": [
+     25,
+     36
+    ],
+    "push02": [
+     11,
+     36
+    ]
+   },
+   "score": 0.271,
+   "meets": false,
+   "t": 287,
+   "at": "18:15"
+  }
+ ]
+}
