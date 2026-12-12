@@ -127,6 +127,7 @@ Every folder has a README that lists each of its files: `docs/README.md` (the do
 | `hardware/schematics/` | `hardware/schematics/gen_interconnect.py` writes the KiCad-format system netlist `hardware/schematics/unit1_interconnect.net`, the per-size wire list `hardware/schematics/harness_wirelist.csv` and the generated tables of `docs/electrical/ELECTRONICS.md` (`--check` for CI) |
 | `hardware/fuse_pcb/`, `hardware/reserve_bank/` | KiCad files of the two fuse boards (`docs/electrical/FUSE_PCB.md`) and of the reserve-bank electronics schematic (`docs/electrical/RESERVE_BANK_ELECTRONICS.md`), with their generator scripts |
 | `docs/archive/` | Older design notes, moved here (only their file links were repointed; superseded numbers possible): `BUILD`, `FRAME`, `MASTER_DESIGN`, `OPTIMUS_MAP`, `UBHP-1`, `INDUSTRIAL`, `PIPELINE`, `TORQUE`, `MIN_PARTS`, `OPTIONAL_SHELL`, `VISION`, `CONSTITUTION`, `FAILURES` |
+| `retired/` | Records of retired branches from the 2026-12-11 cleanup (Jade's call for Craig's review): `retired/README.md` lists the four superseded branches with their tip SHAs and restore commands, and `retired/branches/` keeps each branch's commits as an inert `.patch` file. Their content is already on main; nothing here is moved from the decision log |
 | `.github/` | `.github/workflows/ci.yml` (pytest and the SCAD parameter check) and issue templates |
 | `docs/img/concept/` | `Unit-1_*_Render.jpg` (Craig's concept renders, moved from the repo root) |
 | repo root | `README.md`, `.gitignore` (Python caches, STL exports, virtualenvs) |

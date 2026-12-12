@@ -1,0 +1,104 @@
+From d97fedf782bda881f30600f16b45711cef409bb1 Mon Sep 17 00:00:00 2001
+From: Triforceninja420 <craigralls3@gmail.com>
+Date: Fri, 11 Dec 2026 19:58:39 -0800
+Subject: [PATCH] Resolve main merge (3/3, PR #1; branch only): generated data
+ written by bom/ankle_redesign_study.py --write on the merged code.
+ Hand-edited/generated: 1 files. (Jade)
+
+---
+ sim/audit/ankle_redesign_results.json | 44 +++++++++++++--------------
+ 1 file changed, 22 insertions(+), 22 deletions(-)
+
+diff --git a/sim/audit/ankle_redesign_results.json b/sim/audit/ankle_redesign_results.json
+index a5edf84..29e13af 100644
+--- a/sim/audit/ankle_redesign_results.json
++++ b/sim/audit/ankle_redesign_results.json
+@@ -35,8 +35,8 @@
+      "meets_target": false,
+      "com_dx_mm": 0.0,
+      "com_dz_mm": 0.0,
+-     "com_x_mm": -3.3995113440126516,
+-     "com_z_mm": 223.86756569685798
++     "com_x_mm": -3.400396715255198,
++     "com_z_mm": 223.8645684076496
+     },
+     {
+      "size": "HD-S",
+@@ -153,10 +153,10 @@
+      "stall_over_human": 1.795305017865623,
+      "cont_over_heel_rise": 0.5955390687415868,
+      "meets_target": true,
+-     "com_dx_mm": 0.0809261953771836,
+-     "com_dz_mm": -5.3292219165870165,
+-     "com_x_mm": -3.318585148635468,
+-     "com_z_mm": 218.53834378027096
++     "com_dx_mm": 0.08094727185521355,
++     "com_dz_mm": -5.329150565387522,
++     "com_x_mm": -3.3194494433999844,
++     "com_z_mm": 218.5354178422621
+     },
+     {
+      "size": "HD-S",
+@@ -273,10 +273,10 @@
+      "stall_over_human": 1.6024391766813768,
+      "cont_over_heel_rise": 0.3322259746600104,
+      "meets_target": true,
+-     "com_dx_mm": 0.03965192146256502,
+-     "com_dz_mm": -2.611192678812955,
+-     "com_x_mm": -3.3598594225500866,
+-     "com_z_mm": 221.25637301804502
++     "com_dx_mm": 0.039662248438245395,
++     "com_dz_mm": -2.611157718412983,
++     "com_x_mm": -3.3607344668169525,
++     "com_z_mm": 221.25341068923663
+     },
+     {
+      "size": "HD-S",
+@@ -393,10 +393,10 @@
+      "stall_over_human": 0.896601117005818,
+      "cont_over_heel_rise": 0.1858879789717848,
+      "meets_target": false,
+-     "com_dx_mm": 0.026610528281849177,
+-     "com_dz_mm": -1.7523795585671849,
+-     "com_x_mm": -3.3729008157308025,
+-     "com_z_mm": 222.1151861382908
++     "com_dx_mm": 0.026617458747467904,
++     "com_dz_mm": -1.7523560965336173,
++     "com_x_mm": -3.37377925650773,
++     "com_z_mm": 222.112212311116
+     },
+     {
+      "size": "HD-S",
+@@ -513,10 +513,10 @@
+      "stall_over_human": 1.0648243013878411,
+      "cont_over_heel_rise": 0.22076487926541816,
+      "meets_target": false,
+-     "com_dx_mm": 0.03965192146256502,
+-     "com_dz_mm": -2.611192678812955,
+-     "com_x_mm": -3.3598594225500866,
+-     "com_z_mm": 221.25637301804502
++     "com_dx_mm": 0.039662248438245395,
++     "com_dz_mm": -2.611157718412983,
++     "com_x_mm": -3.3607344668169525,
++     "com_z_mm": 221.25341068923663
+     },
+     {
+      "size": "HD-S",
+@@ -633,10 +633,10 @@
+      "stall_over_human": 1.079081752891925,
+      "cont_over_heel_rise": 0.3995014425388111,
+      "meets_target": false,
+-     "com_dx_mm": 0.08113741115137207,
+-     "com_dz_mm": -5.343131080704865,
+-     "com_x_mm": -3.3183739328612796,
+-     "com_z_mm": 218.52443461615312
++     "com_dx_mm": 0.0811585426385939,
++     "com_dz_mm": -5.343059543280134,
++     "com_x_mm": -3.319238172616604,
++     "com_z_mm": 218.52150886436948
+     },
+     {
+      "size": "HD-S",
+-- 
+2.47.3
+

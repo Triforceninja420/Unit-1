@@ -1,0 +1,89 @@
+From 433b91c173a7237ab6290546e5c7ff7384f60015 Mon Sep 17 00:00:00 2001
+From: Triforceninja420 <craigralls3@gmail.com>
+Date: Fri, 11 Dec 2026 17:33:22 -0800
+Subject: [PATCH] Stair picks approved (branch only, Craig 5:31 PM PT Dec 11):
+ Pick 1 = scaled stairs; Pick 2 = yes, stair controller after RSU tuning
+ lands. DECISIONS append (approval, Jade's calls confirmed, finding: pass-8
+ walk fails 0/144 practice stair runs because swing lift 27.8-52.0 mm is below
+ the riser 50.8-66.1 mm and the walker has no terrain height in its foot
+ targets); STAIR_TEST.md sections 6-8 and OPEN_FLAGS B25 updated. Controller
+ not started. Hand-edited: 3 files. (Jade)
+
+---
+ docs/DECISIONS.md      | 13 +++++++++++++
+ docs/OPEN_FLAGS.md     |  2 +-
+ docs/sim/STAIR_TEST.md | 12 ++++++++----
+ 3 files changed, 22 insertions(+), 5 deletions(-)
+
+diff --git a/docs/DECISIONS.md b/docs/DECISIONS.md
+index 9901ffe..ed6028f 100644
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -2717,3 +2717,16 @@ No approved spec changed with this entry.
+ - **For the fabricator (not Craig):** the wrist extension stop and palm structure rating, the elbow extension stop rating, the physical padding thickness check for all contacts, the seat, step and rail test fixtures, bay-to-hand clearance in the bear stance. Follow-up for the walk sim job: new initial-pose scenarios on practice seeds only; cross-reference from FALL_RECOVERY.md once JAD-74's edit has landed.
+ 
+ No approved spec changed with this entry.
++
++## 2026-12-11, 5:31 PM PT — Stair picks approved: scaled stairs, and a stair controller after the RSU tuning (Craig approved; recorded by Jade)
++
++**Craig approved both stair picks on the voice call at 5:31 PM PT, Dec 11 2026.** Recorded on branch `stair-picks-2026-12-11`; not merged to main without Craig's explicit go.
++
++1. **Pick 1 = scaled stairs** (option 1): the 2021 IRC residential stair scaled by H / 1740, tread = sole + 20 mm, for all six sizes. Approved.
++2. **Pick 2 = yes, stair controller after RSU tuning lands** (option 1): start the stair-capable controller after the parallel-ankle (RSU) tuning on branch `rsu-ankle-tuning-2026-12-11` lands. Approved. The controller is not started with this entry.
++3. **Jade's calls confirmed by Craig at the same time:** the scaled IRC geometry, and the alternating gait with every tread loaded and both feet together on the landings.
++4. **Finding:** pass-8 walk fails 0/144 practice stair runs because swing lift (27.8–52.0 mm) is below the riser height (50.8–66.1 mm) and the walker has no terrain height in its foot targets. Sim ESTIMATE, practice set only; the plain-floor control passes 6 of 6. The HELDOUT set (sha256 `98832c32a4bc08a51bca4b96048a6b49e95ca248ec9491d83e68375f5f95a263`) stays frozen and was not run.
++5. **Docs:** `docs/sim/STAIR_TEST.md` sections 6 to 8 and OPEN_FLAGS B25 updated to match.
++6. **For the fabricator:** unchanged from the 4:23 PM PT entry (a physical stair at the scaled riser and tread for the first bench test).
++
++No approved spec changed with this entry beyond these two picks.
+diff --git a/docs/OPEN_FLAGS.md b/docs/OPEN_FLAGS.md
+index 388c000..6ff170f 100644
+--- a/docs/OPEN_FLAGS.md
++++ b/docs/OPEN_FLAGS.md
+@@ -53,7 +53,7 @@ Five tables:
+ | B22 | **Floor generalization (docs/sim/FLOOR_GENERALIZATION.md), OVERFITTING RISK at HD-M, L, HD-S and S:** (a) without fixes (pass-7 picks) every size falls on most runs by 1° uphill (0/9 pass at all four; S holds 0.5° uphill 9/9). No size passes a 2° uphill or downhill run, and only S passes 2° tilt (8/9). Slick floors are graceful only at HD-M; L and HD-S pass 0/9 at μ 0.4. Each size is below 50 % of its baseline at 13–19 of 23 unseen levels; (b) the add-on fixes (wider stance x1.3, IMU-style lean, +4° crouch with the ankle-roll clip at 10°) do not remove the cliff. Lean alone helps uphill at HD-M and downhill at L but costs other directions. Width and crouch break level walking at L and HD-S, and all three combined break it at every size; (c) every size still falls at 0.5° or 1° under every fix; (d) next: a search with the unseen floors and the lean inside the loop (could be folded into walk pass 8, approved 1:12 PM PT), plus a walking slope estimate that survives gait accelerations; (e) the ankle-roll actuator limits used (4.90 N·m, 7.85 rad/s) are the sim model's assumption; the real 3-DOF ankle is E79 | walk sim job |
+ | B23 | **Walk pass 8 open items (docs/sim/WALK_MODE_PASS8.md; sim ESTIMATES):** (a) the HD turn passes the strict 3 s rule in only 3/23 runs: the stabilizer makes it stand (14/23) but the feet under-rotate (19–87°, needs ≥ 85°); needs a turn-specific fix (measured-yaw closing step, 3–4 step turn, stance-foot anti-pivot); (b) uphill 1° fails at every size (best HD 1/9 with variant A, 4/9 with B) — **GO from Craig, 5:03 PM PT Dec 11: the 1° uphill fix, parked earlier today, is unparked and work is starting** (not yet fixed); (c) L floors 11/81 and HD-S held-out 6/14 stay weak; (d) randomized-slope tuning at ±2° found nothing stable (2/20 tuning episodes), so no randomization range is stable and ±3° / ±4° were not reached; (e) the tracking gap is unchanged (HD 54 %, L 64 %, HD-M 75 %): stance-leg torque / speed saturation, not balance; (f) the pass-8 search and validation scripts are Jade's work files, not in the repo (picks and results are in `sim/mujoco/results/walk_mode_pass8_results.json`); (g) closed 2026-12-11 (Craig 4:06 PM PT): the sizing is re-run at a literal 1.2 and 1.4 m/s in `docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md` (the gaps are flags E86–E88; the old tables stay as the E43 history column); (h) most stabilizer picks use gait gain 0 (`stab_gait`), so the loop acts in the stands and the stop, not during steps — **searched 2026-12-11 (`docs/sim/STABILIZER_IN_GAIT.md`, sim ESTIMATES, serial ankle model, practice episodes only): no in-gait gain kept at any size; `stab_gait` ≥ 0.15 makes S, M, L and HD walks fall (0/19) and 0.03–0.075 does not beat the baseline under the keep rule; picks stay at 0. Open: re-check on the RSU parallel-ankle model, a different in-gait scheme (ankle feed-forward, roll-only, double-support-only)** (i) the 1.2–1.4 m/s walking work was parked earlier today; **GO from Craig, 5:03 PM PT Dec 11: unparked, work is starting** (the tracking gap (e) is still open) | walk sim job |
+ | B24 | **Fall-recovery / get-up skills, spec only (docs/sim/FALL_RECOVERY.md; hand-calculation ESTIMATES, nothing trained):** (a) squat-to-stand knee torque over the AK45-10 peak at every size except S at 90° flexion and at all sizes at 120°; HD-M, L and HD need 1.4–1.9 × peak; hip pitch in the deep squat is of the same order; (b) a bent-arm push-up from prone is over the shoulder stall, so strut postures are specified; (c) whether the bus servos can yield (back-drive) fast enough at impact is unverified; (d) impact limits (≤ 4 × body weight per contact, ≤ 8 × total) adopted as provisional sim limits (Craig 4:28 PM PT); the forearm / buttock / hip-side silicone thickness check for impact is a required step before sim contact tuning, for the fabricator; (e) these skills are prerequisites for any future sparring or dynamic-movement work (Craig 4:06 PM PT) — **Craig approved all five picks, 4:28 PM PT:** (f) rise = momentum rise from a half-kneeling lunge with arm support on the thighs at HD-S, M, HD-M, L and HD (HD-S included: **Craig approved extending the momentum rise to HD-S (Jade's call confirmed), approved 5:03 PM PT, size name confirmed 5:05 PM PT; resolved.**), squat-to-stand allowed at S; whether the momentum rise keeps knee and hip pitch within peak is not yet simulated; (g) ankle = parallel DAMIAO RSU ankle, front-stacked DM-J6248P at all six sizes, 4 mm cranks, kneel pad over the front bays at M–HD; the STS3250 is the interim placeholder only; the walk sim still uses the serial ankle model, so a recovery sim needs an RSU ankle model or torque-limit stand-in; whether S and HD-S need a kneel pad is open; (h) ordering confirmed: no dynamic-movement or sparring training before the full recovery chain passes one-shot validation | walk sim job |
+-| B25 | **Stair test (docs/sim/STAIR_TEST.md; sim ESTIMATES, Craig 4:23 PM PT Dec 11):** (a) the practice-only baseline of the pass-8 picks is 0 of 144 strict flights (0 of 72 up, 0 of 72 down; none stays up), while the same footsteps on the plain floor pass 6 of 6: the pass-8 swing lift (27.8 to 52.0 mm) is under the scaled riser (50.8 to 66.1 mm) and the foot targets carry no terrain height, so a stair-capable controller is needed (pick 2 for Craig); (b) the HELDOUT stair set (12 variants, sha256 98832c32a4bc08a51bca4b96048a6b49e95ca248ec9491d83e68375f5f95a263) is frozen and NOT run: one-shot only after a controller is frozen, tuning on the practice set only; (c) the baseline uses the pass-8 two-hinge ankle, so rerun it on the parallel-ankle model (E85) before a stair result informs the RSU decision; (d) the walk-mode model folder (clrfull_<size>) is not in the repo, so the runs are not reproducible from the repo alone (the harness takes --models-dir); (e) the literal both-feet-on-each-tread (step-to) gait falls on the plain floor, so it is not scoreable yet; (f) picks for Craig: which stairs Unit-1 must climb (scaled, full-size 196.85 mm riser = 69 to 89 % of the leg, or scaled now) and whether to start the stair-capable controller | walk sim job |
++| B25 | **Stair test (docs/sim/STAIR_TEST.md; sim ESTIMATES, Craig 4:23 PM PT Dec 11):** (a) the practice-only baseline of the pass-8 picks is 0 of 144 strict flights (0 of 72 up, 0 of 72 down; none stays up), while the same footsteps on the plain floor pass 6 of 6: the pass-8 swing lift (27.8 to 52.0 mm) is under the scaled riser (50.8 to 66.1 mm) and the foot targets carry no terrain height, so a stair-capable controller is needed (pick 2 for Craig); (b) the HELDOUT stair set (12 variants, sha256 98832c32a4bc08a51bca4b96048a6b49e95ca248ec9491d83e68375f5f95a263) is frozen and NOT run: one-shot only after a controller is frozen, tuning on the practice set only; (c) the baseline uses the pass-8 two-hinge ankle, so rerun it on the parallel-ankle model (E85) before a stair result informs the RSU decision; (d) the walk-mode model folder (clrfull_<size>) is not in the repo, so the runs are not reproducible from the repo alone (the harness takes --models-dir); (e) the literal both-feet-on-each-tread (step-to) gait falls on the plain floor, so it is not scoreable yet; (f) picks for Craig: which stairs Unit-1 must climb (scaled, full-size 196.85 mm riser = 69 to 89 % of the leg, or scaled now) and whether to start the stair-capable controller. Update 2026-12-11 (Craig, voice call, 5:31 PM PT): both picks decided: Pick 1 = scaled stairs; Pick 2 = yes, stair controller after RSU tuning lands (branch `rsu-ankle-tuning-2026-12-11`, still running; the controller is not started). Craig also confirmed the two Jade's calls: the scaled IRC geometry and the alternating gait with every tread loaded and both feet together on the landings. Still open: (a) to (e) | walk sim job |
+ | B26 | **Get-up skill set expansion (docs/sim/GETUP_SKILLS.md, paper ESTIMATES, Craig 4:44 PM PT Dec 11):** get-up skill set torque and work shortfalls (ESTIMATES): skills 2, 4 (squat stage) and 9 are over the knee peak at HD-S and up and pass only on the rise-work check, thin at L and HD (HD-S is marginal at 7.2 against 7.0 N·m); S has no momentum route and uses the pike rise; the floor rises 5, 6 and 7 are limited by the shoulder and the **elbow** (STS3250) at HD-S and up; the holds are above the rated torques; the ankle pitch speed margin is zero at HD-M for the walk. | walk sim job |
+ | B27 | **Get-up skill set expansion (docs/sim/GETUP_SKILLS.md, paper ESTIMATES, Craig 4:44 PM PT Dec 11):** palm weight-bearing is not supported by the current hand design (no load case, no stop, wrist STS3032 cap 39–51 N at stall, 13–17 N rated). | walk sim job |
+ | B28 | **Get-up skill set expansion (docs/sim/GETUP_SKILLS.md, paper ESTIMATES, Craig 4:44 PM PT Dec 11):** the padding check of FALL_RECOVERY §3.3 does not cover the new contacts (palm heel, thigh top for hands-on-thigh, seat contact, shin and kneel pad at S and HD-S); the pod must not be a seat contact. | walk sim job |
+diff --git a/docs/sim/STAIR_TEST.md b/docs/sim/STAIR_TEST.md
+index ffba3c2..73feb90 100644
+--- a/docs/sim/STAIR_TEST.md
++++ b/docs/sim/STAIR_TEST.md
+@@ -133,14 +133,18 @@ Reached level = the highest level any foot was loaded on (0 = never left the sta
+ 
+ ## 6. Jade's calls for Craig's review
+ 
+-1. **Stair scale: IRC x H / 1740, tread = sole + 20 mm** (section 2). Reason: the Froude factor already in use, a riser over leg ratio of 0.231 (person 0.213), and the sole longer than the scaled IRC tread.
++*Calls 1 and 3 were confirmed by Craig on the voice call at 5:31 PM PT, Dec 11 2026 (section 7). Calls 2, 4, 5 and 6 stay Jade's calls for Craig's review.*
++
++1. **Stair scale: IRC x H / 1740, tread = sole + 20 mm** (section 2; **confirmed by Craig, 5:31 PM PT Dec 11**). Reason: the Froude factor already in use, a riser over leg ratio of 0.231 (person 0.213), and the sole longer than the scaled IRC tread.
+ 2. **4 risers up and 4 down**, square nosing, solid blocks, 1.0 m wide. A longer flight needs a longer plan; 4 risers is 203 to 264 mm of rise, enough to expose the climb without a long run.
+-3. **Alternating gait, not step-to**, with the rule of section 3 (every tread loaded, sole wholly on one tread, both feet together on the landing). Step-to fails on the plain floor today.
++3. **Alternating gait, not step-to** (**confirmed by Craig, 5:31 PM PT Dec 11**), with the rule of section 3 (every tread loaded, sole wholly on one tread, both feet together on the landing). Step-to fails on the plain floor today.
+ 4. **Strict rule mirrors pass 8** (no fall, 3.0 s stand, tilt 10 deg, clearance 20 mm) plus the tread-fit part.
+ 5. **Held-out = 12 hashed variants, never run**; variants span rise 0.4 to 1.5 x, margin 8 to 45 mm, mu 0.4 to 1.0.
+ 6. **Baseline controller = pass-8 picks unmodified**, so the result is what the controller of record does today.
+ 
+-## 7. Picks for Craig
++## 7. Picks for Craig (both decided)
++
++**Decided by Craig on the voice call at 5:31 PM PT, Dec 11 2026:** Pick 1 = scaled stairs (option 1); Pick 2 = yes, stair controller after RSU tuning lands (option 1). The options below are kept as the record of what was offered.
+ 
+ **1. What stairs must Unit-1 climb?** (the real design choice behind the geometry)
+ 1. Scaled stairs (riser 50.8 to 66.1 mm by size), the target for all six sizes [recommended: 449 to 584 mm robots, and the only version that is in range for the legs].
+@@ -151,7 +155,7 @@ Reached level = the highest level any foot was loaded on (0 = never left the sta
+ 
+ ## 8. What is left
+ 
+-- **A stair-capable controller** (pick 2). Nothing in the walker uses terrain height today; this is the whole gap in the baseline.
++- **A stair-capable controller** (pick 2: Craig said yes at 5:31 PM PT Dec 11, to start after the RSU ankle tuning on branch `rsu-ankle-tuning-2026-12-11` lands; not started yet). Nothing in the walker uses terrain height today; this is the whole gap in the baseline.
+ - **The one-shot held-out check** after a controller is frozen (`STAIR_HELDOUT_ONE_SHOT=1`).
+ - **Parallel-ankle model.** This baseline uses the pass-8 ankle (two hinges); the other job's `sim/mujoco/build_model.py` option changes the ankle's limits, mass and inertia, so the baseline should be rerun on it before any stair result is used for the RSU ankle decision.
+ - **Stair torque in the sim** (knee, ankle pitch and roll peak torque on the flight) once a flight completes; BODY_AUDIT's analytic numbers are the only torque numbers so far.
+-- 
+2.47.3
+
