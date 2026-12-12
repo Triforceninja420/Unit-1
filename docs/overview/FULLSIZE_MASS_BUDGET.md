@@ -6,6 +6,8 @@ Date: 2026-12-12, about 6:20 AM PT. Craig's target (5:52 AM PT): **80-100 kg tot
 
 **Update (2026-12-12, 7:40 AM PT): all 193 slots filled.** With every open slot picked (recommended, stock first) the budget is **112.42 kg (ESTIMATE), 12.42 kg over the 100 kg ceiling**; section 8. The sim at 112.42 kg: 5/5 verify checks pass, stand 19/19, flat 0/19, push 0/72 with the unchanged controller (same as B-lite at 97.15 kg); with the PR #51 re-tuned controller (RETUNE_BLITE) flat is 6/19, against 13/19 at 97.15 kg. Priced parts list: $31,784.67 ($29,344.67 stock list + $2,440.00 custom ESTIMATE), `docs/mechanical/SLOT_MAP_6FT_L.md` section 8.
 
+**Update (2026-12-12, 8:10 AM PT): mass-reduction pass.** 7 stock actuator swaps and a 1.0 mm cover shell, less a datasheet correction (+1.06 kg for the Orion-Tr converters), bring the budget to **106.53 kg (ESTIMATE), 6.53 kg over the 100 kg ceiling**; stock swaps alone cannot reach 100 kg. Priced list $34,889.17 (+$3,104.50). Sim at 106.53 kg (capped): 5/5 verify, stand 19/19, flat 0/19 and push 0/72 with the unchanged controller; flat 6/19 with RETUNE_BLITE. Recommended for Craig: defer the later-phase girdle and neck roll and hold out the PCM, 98.74 kg (flat 14/19 with RETUNE_BLITE). Section 9.
+
 Scale k = 1830/584 = 3.1336. The scaled sim model is 628.5 kg and the earlier budget estimate 694.5 kg; both come from mass x k^3 at the small model's density, not from real parts.
 
 ## 1. Answer
@@ -264,4 +266,65 @@ For comparison, PR #51 reports 13/19 flat for B-lite at 97.15 kg with the same c
 - Needs Craig (design choice, not decided here): whether the six-foot L keeps the later-phase girdle and neck-roll joints (about 6.55 kg with fasteners), and whether the PCM is sized to a measured thermal need instead of the mass ratio.
 
 
-Scratch scripts and raw results (not in the repo) are in the box folder `/workspace/unit1_massbudget/`. Slot-fill scratch: `/workspace/slotfill88/sim/`.
+## 9. Mass-reduction pass (2026-12-12, 8:10 AM PT)
+
+Goal: bring the all-slots-filled six-foot L (112.42 kg, ESTIMATE) to 100 kg or less, about 95 kg for margin. Rule: stock first (custom only when nothing stock fits); every swap meets its slot's scaled requirement, re-checked at a **100 kg sizing basis** (the target ceiling; Jade's call, for margin). Craig's standing auto-pick rule covers the part swaps; nothing is ordered and nobody is contacted. Practice sim sets only; no held-out set was used. Prices are list prices read today: torquemicro.com (MyActuator, CubeMars), robstride.com list (RS06) and Seeed Studio (RS00).
+
+**Result: 106.53 kg (ESTIMATE), 6.53 kg over the 100 kg ceiling (-5.89 kg from 112.42 kg).** Every slot with a lighter stock part that meets its requirement was swapped. The remaining mass sits in parts with no lighter stock fit (X15-450 hip pitch, hip roll and ankle pitch; Encos knee; RS03 hip yaw, shoulder pitch, elbow, waist yaw and girdle protraction; RS05 small joints; the 13S8P pack). **Stock part swaps alone cannot reach 100 kg; that needs one of Craig's design choices in 9.3.**
+
+### 9.1 Swaps applied (Δkg per robot incl. 6 % fasteners; Δ$ against the $31,784.67 list)
+
+| slot (count) | before | after | Δkg | Δ$ | requirement at 100 kg (peak / cont) |
+|---|---|---|---:|---:|---|
+| S29 torso pitch (1) | MyActuator RMD-X15-450, 3.50 kg, $1,515.00 | MyActuator RMD-X12-320, 2.37 kg, $1,090.00 (320 / 85 N·m, 125 rpm, 20-70 V input) | -1.20 | -$425.00 | 98.9 / 60.0 N·m, 14.3 rpm |
+| S30 torso roll (1) | RobStride RS04, 1.42 kg, $255.00 | CubeMars AK80-64 (motor + driver board), 0.85 kg, $989.90 (120 / 48 N·m, 75 rpm) | -0.60 | +$734.90 | 62.2 / 36.7 N·m, 9.5 rpm |
+| S06 ankle roll (2) | RobStride RS04, 1.42 kg, $255.00 each | CubeMars AK80-64, 0.85 kg, $989.90 each | -1.21 | +$1,469.80 | 78.2 / 41.2 N·m (RS04 40 N·m cont is short above 97.15 kg) |
+| S31 girdle elevation (2) | RobStride RS04 at the servo, 1.42 kg, $255.00 each (+ custom 3:1 stage, unchanged) | CubeMars AK80-64 at the servo, 0.85 kg, $989.90 each (+ same custom 3:1 stage) | -1.21 | +$1,469.80 | 79.5 / 15.9 N·m at the servo, 34 rpm |
+| S08 shoulder roll (2) | RobStride RS03, 0.88 kg, $225.00 each | RobStride RS06, 0.621 kg, $210.00 each (36 / 11 N·m, 480 rpm, 15-60 V) | -0.55 | -$30.00 | 18.5 / 5.1 N·m, 40 rpm |
+| S23 neck tilt (1) | RobStride RS03, 0.88 kg, $225.00 | RobStride RS06, 0.621 kg, $210.00 | -0.27 | -$15.00 | 22.5 / 5.4 N·m, 23.7 rpm |
+| S25 neck roll (1) | RobStride RS03, 0.88 kg, $225.00 | RobStride RS00, 0.31 kg, $125.00 (14 / 5 N·m, 315 rpm, 24-60 V) | -0.60 | -$100.00 | 6.1 / 2.0 N·m, 62.7 rpm |
+| Covers, whole body (custom) | PETG-class shell 1.5 mm, 3.96 kg | PETG-class shell 1.0 mm, 2.64 kg (cover only; 2 mm skin unchanged; Jade's call for Craig's review) | -1.40 | unpriced (covers are unpriced) | cover, not structure; the frame carries the loads |
+| **swaps subtotal** | | | **-7.05** | **+$3,104.50** | |
+
+Corrections, not swaps: the two Victron Orion-Tr 48/12-30 hand-rail converters weigh **1.8 kg each** per Victron's isolated Orion-Tr datasheet (360-400 W class, 12 V output models), not the 1.3 kg ESTIMATE: **+1.06 kg**. Frame tubes re-sized at the 100 kg basis (shank wall 2.0 → 2.25 mm; thigh, arm and torso tubes unchanged): **+0.09 kg**. Net: -7.05 +1.06 +0.09 = **-5.89 kg**.
+
+Priced parts list: **$34,889.17** ($32,449.17 stock list + $2,440.00 custom ESTIMATE), **+$3,104.50** from $31,784.67. The five AK80-64 swaps carry the cost (+$3,674.50 for -3.02 kg).
+
+Checked and not swapped: hip roll X15-450 → X12-320 (85 N·m continuous is short of 89.6 N·m at 100 kg; it fits only at 94.9 kg or less); hip roll → Encos EC-A13720 (-0.68 kg for +$1,710.00; not applied, poor $/kg); toes RS05 → a 12 V STS-class servo (adds 12 V parts against the open 18 V flag); 7075 end fittings (0.18 kg each ESTIMATE; their size follows the actuator flange, not the tube, so no defensible trim without CAD); PCM, battery and later-phase joints (Craig's choices, 9.3).
+
+### 9.2 Joint check at the new mass (requirements scale with mass)
+
+At 106.53 kg these B-lite picks fall short: ankle pitch X15-450 (need 283.7 / 146.9 N·m vs 450 / 145); shoulder pitch RS03 (need 63.4 / 14.7 N·m vs 60 / 20). The B-lite set holds up to about 100.8 kg (shoulder pitch RS03, 60 N·m peak) and 105.2 kg (ankle pitch X15-450, 145 N·m continuous). The RS05 wrist, forearm roll and head yaw picks are already below their 6.1 N·m drawn-part figure at 100 kg (5.5 N·m; pre-existing; the drawn-part figure is a capability, not a load).
+
+### 9.3 Reaching 100 kg: Craig's design choices (not decided here)
+
+| scenario | mass kg (ESTIMATE) | Δ$ vs $34,889.17 | B-lite joints short at that mass |
+|---|---:|---:|---|
+| A: swaps applied (this pass) | 106.53 | 0 | ankle pitch X15-450 (need 283.7 / 146.9 N·m vs 450 / 145); shoulder pitch RS03 (need 63.4 / 14.7 N·m vs 60 / 20) |
+| B: A without the later-phase shoulder girdle (4 joints) and neck roll, which are not in the six-foot sim model | 101.43 | -$3,054.80 | shoulder pitch RS03 (need 60.3 / 14.0 N·m vs 60 / 20) |
+| C: B, and the PCM brick held out until a measured thermal need sizes it | 98.74 | -$3,323.80 | none |
+| B with 13S6P instead of 13S8P (about 57 min walking instead of 76, ESTIMATE) | 99.12 | not priced | none |
+
+Recommended: **C** (98.74 kg, 1.26 kg under the ceiling, keeps 13S8P). It needs Craig's OK because it defers joints from the full-articulation design and holds out the PCM.
+
+### 9.4 Sim at the new mass
+
+Same method as section 8: per-body masses from this budget, inertia and gains scaled by mass, torque cap at the 628.5 kg reference stall x mass ratio, controller unchanged, swing offset 0, 19 flat seeds, 72 practice pushes; plus flat with the PR #51 re-tuned controller (`sim/mujoco/six_foot_retune.py`, RETUNE_BLITE, tuned at 97.15 kg). Practice sets only.
+
+| variant | mass kg | verify (5 checks) | stand | flat, unchanged controller | flat, RETUNE_BLITE | push, unchanged controller | median flat saturation % (hip roll / hip pitch / knee / ankle pitch / ankle roll) |
+|---|---:|---|---|---|---|---|---|
+| lightBLF / capBLF (all slots filled, section 8; its unchanged-controller runs were uncapped) | 112.42 | 5/5 | 19/19 | 0/19 | 6/19 strict (fell 13) | 0/72 | - |
+| capMRA (this pass, applied) | 106.53 | 5/5 | 19/19 strict (fell 0) | 0/19 strict (fell 19) | 6/19 strict (fell 13) | 0/72 strict (fell 72) | 3.5 / 2.6 / 2.7 / 1.1 / 15.8 |
+| capMRC (scenario C, not applied) | 98.74 | 5/5 | 19/19 strict (fell 0) | 0/19 strict (fell 19) | 14/19 strict (fell 5) | 0/72 strict (fell 72) | 5.6 / 3.2 / 4.3 / 1.8 / 15.1 |
+
+Reference: PR #51, B-lite at 97.15 kg, RETUNE_BLITE flat 13/19. The unchanged controller falls on every walk at any light-frame mass (section 4); the re-tuned controller is the one that tracks mass.
+
+### 9.5 For the fabricator
+
+- CubeMars AK80-64: confirm the input window covers the 13S pack (39.0-54.6 V). CubeMars lists the rated voltage as 24/48 V and no maximum. If it does not, the fallback is RS04 (+0.57 kg per joint).
+- MyActuator X12-320 (20-70 V listed), RobStride RS06 (15-60 V) and RS00 (24-60 V): confirm the mounting interfaces at the waist, shoulder and neck, and the CAN protocol mix (MyActuator, CubeMars and RobStride on shared buses).
+- Shell 1.0 mm PETG-class: check panel stiffness and attachment under the 2 mm skin.
+- Harness: the priced quantities (12 ft of 2/0 AWG main feed, 20 x 25 ft spools of 12 AWG node leads) imply more copper than this budget's 3.33 kg wiring line. Size gauges to the branch currents (the 150 A main fuse does not need 2/0) and re-weigh.
+- 7075 end fittings: size them to the actuator flanges (0.18 kg each is an ESTIMATE).
+
+Scratch scripts and raw results (not in the repo) are in the box folder `/workspace/unit1_massbudget/`. Slot-fill scratch: `/workspace/slotfill88/sim/`. Mass-pass scratch: `/workspace/unit1_massred/`.
