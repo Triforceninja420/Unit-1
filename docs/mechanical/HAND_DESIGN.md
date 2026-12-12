@@ -197,7 +197,15 @@ Logged in `docs/DECISIONS.md`, 2026-12-11. Flags HN1–HN7 in `docs/OPEN_FLAGS.m
 - the 3 mm spool and the 4.0 s / 3.5 s mm pulleys (approved as pick 4a);
 - until 4:30 PM PT, no approved spec, servo, pick or joint stop was changed by this page; the picks above then made the design the baseline.
 
-**Chest-pack effect of the baseline (picks 3a and 4a).** Per robot the power flexors add 280 g and 249 cm³ of servo body to the chest pack (497 cm³ packed at the re-check's 2 × hand-servo factor), and the larger pulleys add 10 g at the hands. `bom/articulation.py` now carries both in the hand mass and the mass as built, and adds a chest-pack table to `docs/articulation/CHEST_AND_ARMS.md` and `docs/articulation/ARTICULATION_OVERVIEW.md`. On the pick 1 packaging re-check the as-built chest fill goes from 85 / 89 / 98 / 94 / 89 / 89 % to **124 / 141 / 140 / 128 / 118 / 118 %** (S / HD-S / M / HD-M / L / HD), 305–472 cm³ over the space. **The chest volume budget is broken at every size**, even counting the 249 cm³ of body alone (103–119 %). The mass budget is not: the complete high mass is 16.59–20.84 kg, 19.98–24.23 kg under the 40.82 kg cap. The pick 1 build ranking is left as Craig approved it; where the extra chest volume comes from is open (HN1, HN8).
+**Chest-pack effect of the baseline (picks 3a and 4a).** Per robot the power flexors add 280 g and 249 cm³ of servo body to the chest pack (497 cm³ packed at the re-check's 2 × hand-servo factor), and the larger pulleys add 10 g at the hands. `bom/articulation.py` now carries both in the hand mass and the mass as built, and adds a chest-pack table to `docs/articulation/CHEST_AND_ARMS.md` and `docs/articulation/ARTICULATION_OVERVIEW.md`. On the pick 1 packaging re-check the as-built chest fill goes from 85 / 89 / 98 / 94 / 89 / 89 % to **124 / 141 / 140 / 128 / 118 / 118 %** (S / HD-S / M / HD-M / L / HD), 305–472 cm³ over the space. **The chest volume budget is broken at every size**, even counting the 249 cm³ of body alone (103–119 %). The mass budget is not: the complete high mass is 16.59–20.84 kg, 19.98–24.23 kg under the 40.82 kg cap. The pick 1 build ranking is left as Craig approved it; the 5:35 PM PT packing picks below resolve the volume (HN1, HN8).
+
+**Chest packing picks (Craig, 2026-12-11 5:35 PM PT; HN8 resolved, pending the merge of branch `hand-packing-2026-12-11`).**
+
+1. **Pick 1, YES, option 2.** Tighter packing levers and a staggered layout by size. The levers are hand servos packed at **1.5 ×** (the screen's 2.0 ×) and structure and wiring **15 %** of the space (20 %): **UNMEASURED ESTIMATES**, checked by a bench pack (B71) and a 3D layout (E72), for the fabricator. The layout: **S** levers only; **HD-S** levers (and pick 2); **M** four power flexors in the pelvis bay; **HD-M, L, HD** two, three and two STS3032 servos per upper arm; **no forearm slots**. This approves actuators leaving the chest: the reading of pick 2a is now "the tendon-drive actuators sit in the chest pack, except these".
+2. **Pick 2, option 1.** HD-S torso depth +11.6 mm (75.25 → 86.85 mm), levers on.
+3. **Pick 3.** The 3 mm spool is a **radius** (6 mm diameter), as the repo already has it. **Craig approved (5:35 PM PT, confirmed 5:37 PM PT): 3 mm spool = radius.** No change to pick 4a.
+
+Result on the screen (generated in `docs/articulation/CHEST_AND_ARMS.md` and Table 7 below; ESTIMATES): chest fill **99.5 / 100.0 / 93.8 / 98.0 / 90.2 / 91.6 %** (S / HD-S / M / HD-M / L / HD; it was 124 / 141 / 140 / 128 / 118 / 118 %). The M pelvis bay holds the four flexors at 91 % of 258 cm³. Upper arm 76 / 66 / 42 / 75 / 76 / 59 % and forearm 72 / 72 / 52 / 52 / 39 / 45 % (arm compartments at the screen's 2.0 ×; the forearm is unchanged). **HD-S sits at 99.97 %: 0.4 cm³ to spare, no margin**, and the pod rule (torso depth at least the pod depth, `docs/mechanical/TORSO_SHELL.md`) asks for 87.5 mm, 0.65 mm deeper than the picked 86.85 mm (flag HN9). The HD-S torso adds about 42 g of shell and skin (ESTIMATE, ±30 %). The upper-arm servos move mass, not add it: +0.6 to +1.1 % shoulder inertia per arm, none at the elbow, the 1.4 m/s shoulder swing stays at 45–56 % of stall (Table 7). At M the four flexors' lines run 90° further than the chest case (sheath friction is unsourced; the rated hand grip at M is about 4–7 % lower, ESTIMATE) and the CoM moves 1.2 mm lower.
 
 ## 12. Numbers (ESTIMATES, generated)
 
@@ -341,6 +349,18 @@ The 3070 needs the palm 1.20 x the S depth; the 2358 in the middle phalanx needs
 | L | 277 | 361 | 593.60 | 131.2 | 1.190 | 2.049 | 100 | 22 | 1.455 | 2.405 | 67 / 64 / 0 |
 | HD | 288 | 366 | 698.84 | 134.7 | 1.437 | 2.464 | 100 | 19 | 1.715 | 2.825 | 60 / 57 / 0 |
 
+
+**Table 7. Staggered layout, upper-arm STS3032 servos (pick 1, Craig 5:35 PM PT), one arm.** Shoulder swing peak at 1.4 m/s (inertial + gravity; the standing-sim swing x1.25 amplitude, x1.12 frequency, ESTIMATE, not simulated) against the MX-64AT rating; angular momentum change = the added first moment over the arm's.
+
+| Size | Servos per upper arm | Added per arm, g | Shoulder inertia change, kg.m2 | Shoulder swing peak at 1.4 m/s, N.m | Arm angular momentum | Elbow inertia and hold change | Half-kneel push at the hand, rated / stall |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S | 0 | 0 | none | unchanged | 0 | 0 | 8.1 / 30.9 N, unchanged |
+| HD-S | 0 | 0 | none | unchanged | 0 | 0 | 6.4 / 28.0 N, unchanged |
+| M | 0 | 0 | none | unchanged | 0 | 0 | 6.6 / 28.3 N, unchanged |
+| HD-M | 2 | 44 | 0.38e-3 (+0.7 %) | 2.59 -> 2.62 (46 % of stall, 2.3 x rated) | +1.9 % | 0 (above the elbow) | 4.8 / 25.3 N, unchanged |
+| L | 3 | 67 | 0.63e-3 (+1.1 %) | 2.64 -> 2.69 (47 % of stall, 2.3 x rated) | +3.0 % | 0 (above the elbow) | 4.9 / 25.6 N, unchanged |
+| HD | 2 | 45 | 0.42e-3 (+0.6 %) | 3.18 -> 3.21 (56 % of stall, 2.8 x rated) | +1.7 % | 0 (above the elbow) | 3.9 / 24.0 N, unchanged |
+
 **Pin limit.** One 13 RW pin in double shear yields at about 500 N (ESTIMATE, 304 at 215 MPa). With the line wrapped 180 deg on the MCP pulley (pin load 2 T) and the pin kept at half its yield, the line at the finger stays at or under 125 N: 19.6 N per finger, **78 N per hand at every size** (the moment arm and the lever both scale with s). The power-flexor torque cap that holds it is 0.536 N.m at the actuator (33 % of the STS3215 stall). The literal human grip would need 857 N in each finger's line and 1714 N on its pin.
 
 Per robot, the baseline power flexors (pick 3a) add 280 g in the chest pack (8 x (55 - 20) g), none of it in the arm.
@@ -366,6 +386,11 @@ Per robot, the baseline power flexors (pick 3a) add 280 g in the chest pack (8 x
 
 - **Power-flexor actuator pick** to the requirement in section 9 (the STS3215 class is one part that meets it). If another part is chosen, rerun `python3 bom/hands.py --write`.
 - **Chest-pack brackets** for the larger bodies (HN1).
+- **Packing levers (bench check):** pack real servos with spools and sheath exits at the 1.5 × and 15 % levers (B71, E72); the numbers above are unmeasured. Chest fill at HD-S has no margin.
+- **M pelvis-bay layout:** four power flexors in the pelvis bay (258 cm³ usable on the screen, 91 % full), their brackets, and the eight sheaths routed up the torso.
+- **Upper-arm servo layout** at HD-M, L and HD (two, three and two STS3032 per arm): in-line and abreast placement in the bar (1.4 mm to spare at L), spools and line exits.
+- **Line bend ratio and fatigue:** the 0.80 mm 1×7 line on the 3 mm radius spool (6 mm diameter, 7.5 × the line diameter): bend life at the 179 N pin cap.
+- **Sheath friction** per path (torso to palm, pelvis to palm at M, upper arm to palm) on a tension meter, replacing the unsourced 410° split used for the M grip estimate.
 - **Line and pulleys:** a line rated for the 0.536 N·m cap on a 3 mm spool (179 N at the actuator) with margin, and its terminations. Print and test the 4.0 s / 3.5 s mm MCP and PIP pulleys on the 13 RW pins (HN2).
 - **Bench measurements:**
   - pad friction on wood, plastic, fabric and a comb (μ, HN3);
