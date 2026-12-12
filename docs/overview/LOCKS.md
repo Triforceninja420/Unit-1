@@ -9,9 +9,9 @@ This file stamps process. It does **not** change DittoBot geometry. It does **no
 | Stack | What it is | Where |
 | :--- | :--- | :--- |
 | DittoBot Phase 0 / 25 mm | Voxel latch coupons | `DittoBot/` |
-| Unit-1 Frame | Public exposed-frame endoskeleton biped. Hobby servos. Open-loop gait | `docs/archive/FRAME.md`, `docs/archive/BUILD.md` |
-| Unit-1 Voice | Optional local TTS | `docs/archive/CONSTITUTION.md`, `docs/build/PHASE0.md` |
-| Optional shell | Later cover / adult hang. Does not walk | `docs/archive/OPTIONAL_SHELL.md` |
+| Unit-1 Frame | Public exposed-frame endoskeleton biped. Hobby servos. Open-loop gait | `retired/superseded/docs/FRAME.md`, `retired/superseded/docs/BUILD.md` |
+| Unit-1 Voice | Optional local TTS | `retired/superseded/docs/CONSTITUTION.md`, `docs/build/PHASE0.md` |
+| Optional shell | Later cover / adult hang. Does not walk | `retired/superseded/docs/OPTIONAL_SHELL.md` |
 
 Do not paste DittoBot coil / EPM / 28.8 N / 40 N into a hip.
 Do not paste 32 kg soft-shell mass into the Frame torque box.
@@ -20,7 +20,7 @@ Do not paste 32 kg soft-shell mass into the Frame torque box.
 ## Already frozen (8) — public kit
 
 1. **Frame first.** Tube + hobby servos + gait table. That is the robot.
-2. **Open-loop only on this coupon, the archived 160 cm Frame** (`docs/archive/FRAME.md`, `docs/archive/BUILD.md`): hobby servos, gait table. C-3PO wobble is the bar. This item governs that coupon only. The active 450–600 mm scale is **closed-loop** under the active-scale locks below (the sim balance controller, the AK45-10 knees over CAN, the IMU), and this item does not apply to it.
+2. **Open-loop only on this coupon, the archived 160 cm Frame** (`retired/superseded/docs/FRAME.md`, `retired/superseded/docs/BUILD.md`): hobby servos, gait table. C-3PO wobble is the bar. This item governs that coupon only. The active 450–600 mm scale is **closed-loop** under the active-scale locks below (the sim balance controller, the AK45-10 knees over CAN, the IMU), and this item does not apply to it.
 3. **Bare mass 8–14 kg.** Flag >16 kg. Light plates < 2 kg after the card.
 4. **Ten steps or boom-on.** Boom-on is not a walk claim.
 5. **E-stop cuts servo enable.** Software halt is extra.
@@ -46,7 +46,7 @@ These apply to the 450–600 mm frame in `docs/overview/SCALE.md`. They do not c
 ## Gates (8)
 
 1. No walk claim on a blank Frame table.
-2. No companion claim on this kit. That language lives only in `docs/archive/OPTIONAL_SHELL.md`.
+2. No companion claim on this kit. That language lives only in `retired/superseded/docs/OPTIONAL_SHELL.md`.
 3. Childlike sculpt/voice is not a variant of either stack.
 4. Gait loop must not wait on a cloud API.
 5. Skills / voice packs cannot override E-stop.

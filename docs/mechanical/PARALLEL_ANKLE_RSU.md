@@ -216,7 +216,7 @@ Reflected rotor inertia dominates: 0.153 kg·m² at the J6248P output (665 g·cm
 | HD | J6248P | 13.9 / 15.5 | 69 / 77 |
 | HD | J10010 | 14.6 / 16.2 | 321 / 321 |
 
-- **Ankle-mounted foot sensors:** no foot sensor is specified in the current docs; the archived design had a 4-zone FSR matrix in each sole (`docs/archive/VISION.md`). With the RSU, the foot carries only the U-joint, the two lugs and the lower rod ends, so a sole sensor and its harness have the foot to themselves. The harness, and the toe-tendon sheaths of `docs/mechanical/TOE_TENDON_REDESIGN.md`, must pass the lugs and the U-joint and flex through ±25°. Each DAMIAO motor reports position, speed, torque and temperature over CAN (m1), which gives an ankle torque estimate without an ankle sensor (ESTIMATE through J⁻ᵀ; accuracy TBD, bench).
+- **Ankle-mounted foot sensors:** no foot sensor is specified in the current docs; the archived design had a 4-zone FSR matrix in each sole (`retired/superseded/docs/VISION.md`). With the RSU, the foot carries only the U-joint, the two lugs and the lower rod ends, so a sole sensor and its harness have the foot to themselves. The harness, and the toe-tendon sheaths of `docs/mechanical/TOE_TENDON_REDESIGN.md`, must pass the lugs and the U-joint and flex through ±25°. Each DAMIAO motor reports position, speed, torque and temperature over CAN (m1), which gives an ankle torque estimate without an ankle sensor (ESTIMATE through J⁻ᵀ; accuracy TBD, bench).
 - **Bus:** four more CAN nodes per robot on the leg bus, beside the AK45-10 knees.
 
 ## 8. What the requirement says about the actuator
