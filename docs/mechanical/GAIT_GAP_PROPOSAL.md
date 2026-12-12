@@ -111,7 +111,7 @@ The toe-off figure is a floor, not the peak: the 2018 paper reports the largest 
 | Froude factor sqrt(H / 1740) | 0.508 | 0.527 | 0.545 | 0.562 | 0.579 | 0.579 |
 | Old bar, toe-off 292.7 / factor (deg/s) | 576 | 556 | 537 | 521 | 505 | 505 |
 | **New bar, peak 390.9 / factor (deg/s)** | **770** | **742** | **718** | **695** | **675** | **675** |
-| Swing load at 68 deg: shank + inertia to the new bar in 0.1 s + 0.355 N.m assist (N.m) | 0.946 | 1.000 | 1.013 | 1.078 | 1.087 | 1.120 |
+| Swing load at 68 deg: shank + inertia to the new bar in 0.1 s + 0.355 N.m assist (N.m) | 0.947 | 1.000 | 1.013 | 1.078 | 1.087 | 1.120 |
 | AK45-10 loaded at 18.0 V (6S cut, 3.0 V/cell): deg/s = ratio to the new bar | 618 = **0.803** | 615 = **0.829** | 614 = **0.856** | 610 = **0.878** | 610 = **0.904** | 608 = **0.901** |
 | AK45-10 loaded at 21.0 V: deg/s = ratio to the new bar | 731 = **0.950** | 728 = **0.981** | 727 = **1.012** | 723 = **1.040** | 722 = **1.070** | 720 = **1.068** |
 | AK45-10 loaded at 21.6 V (3.6 V/cell nominal): deg/s = ratio to the new bar | 753 = **0.979** | 750 = **1.011** | 749 = **1.044** | 745 = **1.072** | 745 = **1.104** | 743 = **1.101** |
