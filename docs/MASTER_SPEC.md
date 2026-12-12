@@ -127,7 +127,7 @@ Craig approved all four picks of the literal-1.4 m/s actuator sizing report at 4
 | L | 15.1 / 19.3 / 73 | 7.8 | x2.87 | 10.9 / 18.4 / 50 | x1.98 |
 | HD | 16.2 / 19.3 / 78 | 8.4 | x3.07 | 11.7 / 18.4 / 54 | x2.11 |
 
-2. **Hips (pick 2): the hip class of record moves to the AK45-10 class as a minimum class.** It is still short at 1.4 m/s: hip pitch x1.36 (S), 1.47, 1.53, 1.78, 1.81, 1.95 (HD); hip roll x1.24, 1.40, 1.48, 1.71, 1.76, 1.88. So it is a floor for screening, not an answer. The drawn and BOM hip parts stay the MX-64AT (hip pitch) and XM540-W270-T (hip roll); which part meets the floor is for the fabricator.
+2. **Hips (pick 2, approved by Craig at 4:41 PM PT; interpretation approved by Craig at 5:00 PM PT):** the hip class of record moves to the AK45-10 class as a minimum class. It is still short at 1.4 m/s: hip pitch x1.36 (S), 1.47, 1.53, 1.78, 1.81, 1.95 (HD); hip roll x1.24, 1.40, 1.48, 1.71, 1.76, 1.88. So it is a floor for screening, not an answer. **Craig approved at 5:00 PM PT: the drawn hip motors (MX-64AT for hip pitch, XM540-W270-T for hip roll) are fine for both hips, and the AK45-10 class is a minimum standard for screening parts only, with no changes to the drawn hip motors.** The BOM rows are unchanged. The knock-on notes (+0.448 kg, the hip block redraw, the CAN bus) apply only if a fabricator later swaps the hip motors.
 
 | Size | Hip pitch required at 1.4 m/s: peak N·m / rad/s / W | Hip roll required at 1.4 m/s: peak N·m / rad/s / W |
 | :--- | :--- | :--- |

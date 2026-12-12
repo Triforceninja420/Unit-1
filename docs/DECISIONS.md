@@ -2647,3 +2647,12 @@ No approved spec changed with this entry.
 - **Pick for Craig:** start an RSU-specific tuning pass on practice sets only? [yes]
 
 No approved spec changed with this entry.
+
+
+## 2026-12-11, 5:00 PM PT — Hip interpretation approved (Craig approved)
+
+Craig approved the hip interpretation on the voice call at 5:00 PM PT. **Craig approved:** the drawn hip motors (MX-64AT for hip pitch, XM540-W270-T for hip roll) are fine for both hips. The AK45-10 class hip pick of 4:41 PM PT is a **minimum standard for screening parts only**, with no changes to the drawn hip motors.
+
+- Recorded in `docs/MASTER_SPEC.md` section 9 item 2, `docs/articulation/LEGS.md` section 7 and `docs/OPEN_FLAGS.md` E87 (marked resolved).
+- The fabricator notes stay as conditional: only if a fabricator later swaps the hips for AK45-10 would the robot gain +0.448 kg, the hip block (`cad/hip_block.scad`) need a redraw, and the drive move from the 12 V Dynamixel branch to the 6S CAN bus.
+- No drawn part, BOM row, mass number, controller or sim parameter changed.
