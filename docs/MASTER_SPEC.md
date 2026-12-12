@@ -110,7 +110,7 @@ It reports new releases, price drops, spec improvements and shipping-date change
 
 ## 8. Roadmap note: fall recovery before dynamic movement (Craig, 2026-12-11 4:06 PM PT)
 
-The foundational fall-recovery / get-up skills (fall cushioning, roll-over supine to prone, self-rise) are specified in `docs/sim/FALL_RECOVERY.md` (walk pass 8; spec only, nothing trained). They are **prerequisites for any future sparring or dynamic-movement work** and are trained as foundational skills before any dynamic movement. Open torque shortfalls: `docs/OPEN_FLAGS.md` B24.
+The foundational fall-recovery / get-up skills (fall cushioning, roll-over supine to prone, self-rise) are specified in `docs/sim/FALL_RECOVERY.md` (walk pass 8; spec only, nothing trained). They are **prerequisites for any future sparring or dynamic-movement work** and are trained as foundational skills before any dynamic movement. Open torque shortfalls: `docs/OPEN_FLAGS.md` B24. The expanded get-up skill set (Craig 4:44 PM PT) is in `docs/sim/GETUP_SKILLS.md`; open items: `docs/OPEN_FLAGS.md` B26-B29.
 
 ## 9. Actuator sizing calls (Craig, 2026-12-11 4:41 PM PT; `docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md`)
 
