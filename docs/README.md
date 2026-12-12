@@ -197,6 +197,12 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 | `docs/img/joint_stops/shoulder_context_M.png` | PNG render of the CAD (written by `.github/workflows/render-images.yml`) |
 | `docs/img/joint_stops/shoulder_context_S.png` | PNG render of the CAD (written by `.github/workflows/render-images.yml`) |
 
+## optimization/ — dated before/after re-sizing and optimization reports
+
+| File | What it is |
+| :--- | :--- |
+| `docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md` | actuator sizing re-run at a literal 1.2 and 1.4 m/s: per-size, per-joint required vs available (AK45-10, MX-64AT, XM540, STS3250, DM-J6248P), shortfall factors, torque density, mass budget, picks (2026-12-11) |
+
 ## archive/ — older notes (superseded numbers possible)
 
 | File | What it is |
