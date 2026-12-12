@@ -57,3 +57,34 @@ def test_comb_caps_are_far_below_iso_ts_15066():
     assert H.SCALP_FORCE_CAP_N <= 0.05 * H.ISO["forehead_fs"]
     assert H.SCALP_FORCE_CAP_N / H.COMB_CONTACT_CM2 <= 0.2 * H.ISO["temple_ps"]
     assert H.COMB_PULL_CAP_N >= H.COMB_GF["wet"][0] * 9.80665 / 1000 * 0.9
+
+
+import articulation as AR  # noqa: E402
+
+
+def test_picks_are_marked_decided_in_the_doc():
+    doc = open(os.path.join(ROOT, "docs", "mechanical", "HAND_DESIGN.md"), encoding="utf-8").read()
+    assert "**Decided: 1c, 2a, 3a, 4a, 5a, 6b, 7a, 8a.**" in doc
+    assert doc.count("DECIDED") == 9          # the summary line plus one mark per pick
+
+
+def test_baseline_is_in_articulation_hands():
+    assert (AR.HAND_SPOOL_MM, AR.HAND_MCP_PULLEY_S_MM, AR.HAND_PIP_PULLEY_S_MM) == (H.SPOOL_NEW, H.R_MCP_NEW, H.R_PIP_NEW)
+    for n in H.SIZES:
+        h = AR.hands(n)
+        assert h["spool_mm"] == 3.0
+        assert abs(h["hand_g"] - h["hand_prev_g"] - 5.0) < 1e-9
+        assert abs(h["payload_g"] - H.wrist_payload(n, 5 * H.PULLEY_G)) < 1e-6, n
+        a = AR.added_g(n)[0]["2 hands and wrists"]
+        assert a["mcp_power_flexor_swap"] == 280.0 and a["larger_mcp_pip_pulleys"] == 10.0
+
+
+def test_chest_pack_budget_with_the_power_flexors():
+    assert abs(AR.power_flexor_cm3(False) - 249.0) < 0.5
+    assert abs(AR.power_flexor_cm3(True) - 2 * AR.power_flexor_cm3(False)) < 1e-9
+    assert H.chest_delta_g("S") == 280.0
+    for n in AR.SIZES:
+        c = AR.chest_with_flexors(n)
+        assert c["after"] > 1.0, n                      # the chest volume budget is broken at every size (HN8)
+        assert c["before"] <= 1.0, n                    # it held before pick 3a
+        assert AR.totals_built(n)["new"][1] < AR.CAP_KG  # the mass cap is not broken

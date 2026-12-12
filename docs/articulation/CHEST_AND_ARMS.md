@@ -53,12 +53,23 @@ It is a volume screen, not a layout: a 3D layout re-check of the chest is open (
 
 | Size | Added as built kg | New kg (low / high) | Margin to 40.82 kg | Margin to 68.04 kg | All nine: added kg | All nine: high kg | All nine: margin to 40.82 kg |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| S | 0.63 | 13.56 / 16.30 | 24.52 | 51.74 | 1.80 | 17.46 | 23.36 |
-| HD-S | 0.11 | 14.25 / 16.72 | 24.10 | 51.32 | 1.69 | 18.30 | 22.52 |
-| M | 0.63 | 14.59 / 17.44 | 23.38 | 50.60 | 1.73 | 18.54 | 22.28 |
-| HD-M | 0.64 | 16.43 / 19.14 | 21.68 | 48.90 | 2.42 | 20.93 | 19.89 |
-| L | 1.18 | 16.41 / 19.11 | 21.71 | 48.93 | 2.48 | 20.41 | 20.41 |
-| HD | 1.26 | 17.71 / 20.55 | 20.27 | 47.49 | 2.64 | 21.93 | 18.89 |
+| S | 0.92 | 13.85 / 16.59 | 24.23 | 51.45 | 2.09 | 17.75 | 23.07 |
+| HD-S | 0.40 | 14.54 / 17.01 | 23.81 | 51.03 | 1.98 | 18.59 | 22.23 |
+| M | 0.92 | 14.88 / 17.73 | 23.09 | 50.31 | 2.02 | 18.83 | 21.99 |
+| HD-M | 0.93 | 16.72 / 19.43 | 21.39 | 48.61 | 2.71 | 21.22 | 19.60 |
+| L | 1.47 | 16.70 / 19.40 | 21.42 | 48.64 | 2.77 | 20.70 | 20.12 |
+| HD | 1.55 | 18.00 / 20.84 | 19.98 | 47.20 | 2.93 | 22.22 | 18.60 |
+
+**Chest pack with the hand baseline (Craig's hand picks, 2026-12-11 4:30 PM PT).** Pick 3a puts a power-flexor class (STS3215 class; the part is for the fabricator) on each long finger's MCP: 8 servos per robot, +280 g and +249 cm³ of servo body (+497 cm³ packed at the re-check's 2 × hand-servo factor). Fill below is the as-built chest of the table above plus that packed volume; the pick 1 build ranking is left as approved.
+
+| Size | Space cm³ | Built fill before pick 3a | Built fill with pick 3a | Over the space, cm³ | New kg high (with picks 3a, 4a) | Margin to 40.82 kg | Chest volume budget |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S | 1286 | 85 % | 124 % | 310 | 16.59 | 24.23 | over 100 % |
+| HD-S | 966 | 89 % | 141 % | 395 | 17.01 | 23.81 | over 100 % |
+| M | 1179 | 98 % | 140 % | 472 | 17.73 | 23.09 | over 100 % |
+| HD-M | 1427 | 94 % | 128 % | 406 | 19.43 | 21.39 | over 100 % |
+| L | 1707 | 89 % | 118 % | 305 | 19.40 | 21.42 | over 100 % |
+| HD | 1707 | 89 % | 118 % | 305 | 20.84 | 19.98 | over 100 % |
 
 **Upper-arm pack (pick 1 study): STS3032 that fit inside the upper-arm bar** (`cad/arm_articulation.scad` part `upper_arm_pack`; bar 31 s × 22 s, wall 2 × wall factor, free length = upper arm − 2 × 10 s pivot zones − the 46.5 mm shoulder-yaw XM430). A full move needs 20 per arm.
 

@@ -1,16 +1,16 @@
 # HAND_DESIGN.md — Unit-1 hands: grip force, fingers and DOF, tendon vs direct drive, mass and arm inertia (design study)
 
-Written 2026-12-11, about 4:15 PM PT, by Jade for Craig's brief of 3:57 PM PT ("Design the hands for Unit One ..."). **Status: paper design and catalog screen. Nothing is built, measured or ordered.** Every robot number is an ESTIMATE from `bom/hands.py` (generated block in section 12) unless a source is named. Catalog numbers are typed from the datasheet pages listed in section 13.
+Written 2026-12-11, about 4:15 PM PT, by Jade for Craig's brief of 3:57 PM PT ("Design the hands for Unit One ..."). **Status: paper design and catalog screen. Nothing is built, measured or ordered.** **Craig approved all eight picks in section 11 on 2026-12-11 at 4:30 PM PT (1c, 2a, 3a, 4a, 5a, 6b, 7a, 8a). The recommended design is now the hand baseline.** Every robot number is an ESTIMATE from `bom/hands.py` (generated block in section 12) unless a source is named. Catalog numbers are typed from the datasheet pages listed in section 13.
 
 **How this page relates to the other hand pages.** `docs/mechanical/HANDS.md` is the firmware module for the hand as drawn (grips, torque caps, contact rule). `docs/articulation/HANDS_WRISTS.md` and `docs/articulation/CHEST_AND_ARMS.md` hold the approved full-articulation hand: opposition, key pinch, splay, pad sensors, a bus per hand, the coupled DIP at S, HD-S and M, and the 1.5:1 wrist stage at HD-M, L and HD. This page adds grip force, the actuator approach, mass and inertia, task requirements, safety caps and a staged roadmap. It changes none of those approved items. The brief named the file `docs/mechanical/HANDS.md`, which already exists as the firmware doc, so this study is a new file (Jade's call for Craig's review).
 
 ## 1. Summary
 
 - **Configuration (unchanged, Craig's earlier picks):** five digits per hand. Each long finger has MCP flexion, MCP splay, PIP and DIP. The thumb has CMC flexion, CMC opposition (the axis normal to the palm), MCP and IP. That is 20 DOF per hand at HD-M, L and HD. At S, HD-S and M the DIP is coupled to the PIP at 0.9 and one fan servo per arm drives all four splays, so 13 actuators per hand.
-- **Actuator approach (recommended): tendon drive with every actuator in the chest pack, as today.** Nothing that drives a finger rides in the arm except printed parts, lines and sheaths. Each long finger's swinging mass is 18–38 g. Two changes for force:
+- **Actuator approach (baseline, picks 2a, 3a, 4a): tendon drive with every actuator in the chest pack, as today.** Nothing that drives a finger rides in the arm except printed parts, lines and sheaths. Each long finger's swinging mass is 18–38 g. Two changes for force:
   - (a) a 3 mm spool and a larger MCP pulley (4.0 s mm) and PIP pulley (3.5 s mm), in place of the 5 mm spool on the 2.4–3.0 mm channel offsets;
   - (b) a stronger "power flexor" actuator class on each long finger's MCP. The STS3215 class meets the requirement; picking the part is for the fabricator.
-- **Grip force with the recommendation, at every size:**
+- **Grip force with the baseline, at every size:**
   - **41–57 N** power grip at the actuators' continuous rating;
   - **78 N** as a short squeeze, capped there by the stock 13 RW MCP pin;
   - stall would reach 169–237 N, but the pin cannot take it.
@@ -24,7 +24,7 @@ Written 2026-12-11, about 4:15 PM PT, by Jade for Craig's brief of 3:57 PM PT ("
   - It is 2.8–3.5 × the robot's own weight.
   - It would need 857 N in each finger's line and 1714 N on a pin that yields at about 500 N.
 - **What binds the tasks is not the fingers:**
-  - the **wrist** payload (57–135 g with the recommendation) limits the knife and the laundry;
+  - the **wrist** payload (57–135 g with the baseline) limits the knife and the laundry;
   - the **elbow** limits how hard the robot can cut (3.9–8.1 N rated push at the hand);
   - the **robot's own grip on the floor** limits the leash (it slides at 77–95 N).
 
@@ -75,7 +75,7 @@ Force needs are ESTIMATES built from the sourced loads with a silicone-pad frict
 
 Per long finger unless stated. The direct-drive column uses the smallest catalog motors found that could fit a 12 s mm finger: the Pololu #3070 at the MCP in the palm, and the Pololu #2358 in the phalanges and for splay. A Dynamixel XL330 (20.0 × 34.0 × 26.0 mm) fits the palm at no size. The LEAP Hand puts 16 XC330-class motors at its joints and weighs 595 g for four fingers. It is a direct-drive reference at a far larger scale than Unit-1's hand.
 
-| Row | Tendon, actuators in the chest pack (recommended: T1 geometry + T2 power flexor) | Direct drive in the hand (D1 MCP + D2 phalanx) |
+| Row | Tendon, actuators in the chest pack (baseline, picks 3a + 4a: T1 geometry + T2 power flexor) | Direct drive in the hand (D1 MCP + D2 phalanx) |
 | :--- | :--- | :--- |
 | Distal mass per finger | finger (distal of the MCP) 10.6–20.3 g; swings with the arm 18–38 g; the actuators sit in the chest and do not swing | finger 12–24 g; swings 24–38 g; plus the thumb motors: +85 g (13-actuator hand) to +100 g (20-actuator hand) at the wrist |
 | Grip force, per hand | continuous 41–57 N; short squeeze to the pin limit 78 N; stall would be 169–237 N (pin-limited) | 3070: 26–34 N at its maximum-efficiency point (2.2 kg·cm), 130–169 N at the extrapolated 11 kg·cm stall ("stalls could damage the motor or gearbox", Pololu) |
@@ -84,7 +84,7 @@ Per long finger unless stated. The direct-drive column uses the smallest catalog
 | Sensing | position, load (duty), temperature; the STS3215 reports current; STS3032 current is unverified (B20); MEMS-barometer pads in the five fingertips and the palm heel (approved, pick 5); fingertip force through the sheath is not observable, so the pads are the primary force signal | #3070 and #2358 have no encoder and no feedback; each needs an encoder and a current-sensing driver (parts TBD, ESTIMATE 1.0 g each) |
 | Wear and maintenance | lines creep and sheaths wear (re-tension and recalibrate, B19); lines are replaceable without opening the finger | brushed motors (the 3070 has carbon brushes), plastic planetary on the 2358; a failed motor means opening the finger |
 | Packaging | chest-pack volume: each STS3215-class power flexor is 39.1 cm³ against 8.0 cm³, +249 cm³ per robot (flag HN1; the chest pack is already the E61 re-check); 40 lines across the wrist | the 3070 needs palm depth ≥ 12 mm (S × 1.20): fits HD-M, L, HD only; the 2358 (19 mm long) does not fit any middle phalanx (needs scale 1.40); wires cross every joint |
-| Cost (catalog, per hand, actuators only) | 20-actuator hand: today 19 × STS3032 ($36.99) + 1 × STS3215 ($26.99) = $729.80; recommended 15 × STS3032 + 5 × STS3215 = $689.80. 13-actuator hand: $470.87 → $430.87 (`docs/parts/BOM.md`) | 6 × #3070 ($37.95) + 14 × #2358 ($19.95) = $507.00 per 20-actuator hand, plus encoders and drivers (TBD) |
+| Cost (catalog, per hand, actuators only) | 20-actuator hand: today 19 × STS3032 ($36.99) + 1 × STS3215 ($26.99) = $729.80; baseline 15 × STS3032 + 5 × STS3215 = $689.80. 13-actuator hand: $470.87 → $430.87 (`docs/parts/BOM.md`) | 6 × #3070 ($37.95) + 14 × #2358 ($19.95) = $507.00 per 20-actuator hand, plus encoders and drivers (TBD) |
 
 **Verdict.** Tendon drive with the actuators in the chest follows the ankle logic of `docs/mechanical/PARALLEL_ANKLE_RSU.md`: keep the mass close to the body, where it does not swing. It also gives the most force per hand at this scale and sizes the joint force with a torque cap. Direct drive loses on every row that matters here: wrist payload, arm inertia, fit at the three smaller sizes, sensing and compliance.
 
@@ -92,8 +92,8 @@ Per long finger unless stated. The direct-drive column uses the smallest catalog
 
 Table 4 in section 12. "Finger" is the printed finger distal of the MCP, plus its skin and pad sensor. "Swings" adds everything that moves with the arm for that finger (the sheaths). "Total" adds its share of the chest-pack actuators.
 
-- **Swinging mass, recommended: 18.3 (S) to 38.1 g (L, HD)**, against Craig's 100 g. It meets the target at every size and at every grip the tendon can make, because a stronger actuator in the chest adds no swinging mass.
-- **Total with the chest actuators, recommended:** 98.3 g at S and 100.9 g at HD-S (at the line). M is 103.7 g. HD-M, L and HD are 149–153 g, because each finger there has four actuators (MCP, PIP, DIP, splay).
+- **Swinging mass, baseline: 18.3 (S) to 38.1 g (L, HD)**, against Craig's 100 g. It meets the target at every size and at every grip the tendon can make, because a stronger actuator in the chest adds no swinging mass.
+- **Total with the chest actuators, baseline:** 98.3 g at S and 100.9 g at HD-S (at the line). M is 103.7 g. HD-M, L and HD are 149–153 g, because each finger there has four actuators (MCP, PIP, DIP, splay).
 - **Direct drive:** 24–38 g per finger, all of which swings, plus the thumb motors at the hand.
 - **At what grip:**
   - Tendon: 10.3–14.4 N per finger continuous, 19.6 N per finger as a short squeeze (the pin limit).
@@ -114,13 +114,13 @@ Table 6 in section 12. One arm about the shoulder pitch axis: the upper arm, the
 
 - **Every gram at the hand adds 90.5 (S) to 134.7 g·cm² (HD)** to the arm's inertia about the shoulder (the hand centre sits 300–366 mm out). It also adds 2.9–3.6 mN·m of static torque with the arm held out (g × r).
 - **Today:** arm inertia 229–699 kg·cm². The peak inertial torque of the swing is 0.45–1.44 N·m, and gravity on the arm at the end of the swing is 0.27–0.75 N·m. Holding the arm horizontal takes 0.97–2.46 N·m (MX-64AT shoulder pitch: 1.14 N·m rated, 5.72 N·m stall).
-- **Recommended tendon hand:** +5 g at the hand (larger pulleys). Inertia +0.2 % or less, and 3–4 g of wrist payload lost.
+- **Baseline tendon hand:** +5 g at the hand (larger pulleys). Inertia +0.2 % or less, and 3–4 g of wrist payload lost.
 - **Direct drive:** +85–100 g at the hand. Arm inertia +19 % (HD) to +34 % (S). The swing's peak inertial torque rises by 0.15–0.28 N·m and the horizontal hold by 0.25–0.36 N·m. The wrist payload falls to 82 / 41 / 11 / 37 / 0 / 0 g.
 - **Gait:** the arms swing against the legs' yaw. A heavier hand raises the shoulder torque the swing needs, and the yaw reaction it puts into the torso, in step with the inertia. The walk sims (`docs/sim/WALK_MODE_PASS8.md`) do not model the hand separately, so the direct-drive effect on walking is not simulated (TBD). The tendon recommendation leaves the sim's arm unchanged.
 
 ## 9. Recommendation and staged roadmap
 
-**Recommendation (for Craig's picks, section 11):**
+**Baseline (Craig's picks of 2026-12-11 4:30 PM PT, section 11):**
 - tendon drive, actuators in the chest pack;
 - 3 mm spools, a 4.0 s mm MCP pulley and a 3.5 s mm PIP pulley;
 - one power-flexor actuator per long finger at the MCP, meeting about 0.39 N·m continuous and 1.6 N·m stall at 6 V (the STS3215 class meets it), with a torque cap of 0.536 N·m that holds the MCP pin at half its yield;
@@ -130,7 +130,7 @@ Table 6 in section 12. One arm about the shoulder pitch axis: the upper arm, the
 
 | Stage | Year (Craig's roadmap) | Hand capability | What it needs |
 | :--- | :--- | :--- | :--- |
-| 1. Basic grip | 2030 (walking) | power grip 41–57 N continuous; hook to the leash release load; key pinch; light laundry within the wrist payload; soft foods with a light knife | the recommended geometry and power flexors; the torque caps of section 10; pad sensors as the contact signal |
+| 1. Basic grip | 2030 (walking) | power grip 41–57 N continuous; hook to the leash release load; key pinch; light laundry within the wrist payload; soft foods with a light knife | the baseline geometry and power flexors; the torque caps of section 10; pad sensors as the contact signal |
 | 2. Dexterous | 2035 (full articulation; small sizes 2032) | all 20 DOF at HD-M, L and HD and the 13-actuator hand at S, HD-S and M; regrasp, folding with both hands, spreading a garment | pad force in the grip loop; flexor current feedback; sheath friction mapped per pose (B19, B4) |
 | 3. Hair combing | 2040 | slow, force-limited comb strokes on a person's head | a measured comb force (a load sensor in the comb handle or at the wrist: TBD), the caps of section 10, and a head-region speed limit; tendon hysteresis means joint-side estimates alone are not enough |
 
@@ -175,25 +175,29 @@ The design caps sit far below them (Jade's call for Craig's review, pick 7):
 | Approach speed near the head | 50 mm/s (ESTIMATE) | no transient contact is allowed to the head |
 | Face | excluded from the comb path, with a margin | 65 N face limit; eyes |
 
-## 11. Open questions (numbered picks for Craig, my recommendation in [brackets])
+## 11. Picks (decided by Craig, 2026-12-11, 4:30 PM PT)
+
+**Decided: 1c, 2a, 3a, 4a, 5a, 6b, 7a, 8a.** Each chosen option is marked **DECIDED**. The picks below are kept as they were put to Craig; the bracketed recommendation was approved in every case. The approved design is the baseline in `bom/articulation.py` `hands()` and the hand mass (larger MCP / PIP pulleys, +10 g per robot) and chest-pack budgets (power flexors, +280 g and +249 cm³ of servo body per robot). The power-flexor part itself stays for the fabricator.
 
 Logged in `docs/DECISIONS.md`, 2026-12-11. Flags HN1–HN7 in `docs/OPEN_FLAGS.md`.
 
-1. **Grip-force target.** (a) literal human 538 / 322 N; (b) robot-mass-scaled human, 100–123 N (men), as a continuous target; (c) task-derived continuous targets (knife 42.8 N, leash hook to the 38–47 N release, pinch 2.5 N), with the mass-scaled grip as a short-squeeze goal. **[c]**
-2. **Finger actuator approach.** (a) tendon, actuators in the chest pack, as today; (b) direct drive in the hand (fits only HD-M, L, HD palms; +85–100 g per hand); (c) hybrid, direct drive at the MCP at HD-M, L and HD only. **[a]**
-3. **MCP power flexor.** (a) a stronger actuator class on each long finger's MCP (STS3215 class: +280 g and +249 cm³ in the chest pack per robot, $40 less per hand), torque-capped at 0.536 N·m; (b) keep the STS3032 with the new geometry only (knife grip at stall only); (c) keep today's hand (5.5–9.7 N). **[a]**
-4. **Finger force vs speed (spool and pulley).** (a) 3 mm spools with the 4.0 s / 3.5 s mm MCP / PIP pulleys: about 2.4 × the force at about 0.4 × the speed; (b) keep the 5 mm spools (949–1233 deg/s, 1.4–2.4 N per finger rated). **[a]**
-5. **Leash.** (a) hook grip with a torque-capped release at half the robot's slide load (38–47 N); (b) a pelvis-mounted leash point with a quick release, hands free; (c) hold with no release (not recommended: the robot is dragged or pulled over). **[a]**
-6. **Wrist payload (it limits the knife and the laundry).** (a) extend the approved 1.5:1 wrist-flex stage (pick 6) to S, HD-S and M; (b) keep pick 6 as approved and cap hand loads at the payload (57–135 g). **[b]**, the conservative option. (a) changes an approved pick.
-7. **Comb caps for 2040.** (a) the caps in section 10 (5 N, 20 N/cm², 1.0 N pull, 4 N comb grip, 50 mm/s, face excluded); (b) other numbers. **[a]**
-8. **Knife scope for 2030.** (a) soft foods (cucumber class) with a light knife within the wrist payload; (b) a chef's-knife class with harder foods (needs elbow and wrist upgrades first). **[a]**
+1. **Grip-force target.** (a) literal human 538 / 322 N; (b) robot-mass-scaled human, 100–123 N (men), as a continuous target; (c) task-derived continuous targets (knife 42.8 N, leash hook to the 38–47 N release, pinch 2.5 N), with the mass-scaled grip as a short-squeeze goal. **[c] DECIDED**
+2. **Finger actuator approach.** (a) tendon, actuators in the chest pack, as today; (b) direct drive in the hand (fits only HD-M, L, HD palms; +85–100 g per hand); (c) hybrid, direct drive at the MCP at HD-M, L and HD only. **[a] DECIDED**
+3. **MCP power flexor.** (a) a stronger actuator class on each long finger's MCP (STS3215 class: +280 g and +249 cm³ in the chest pack per robot, $40 less per hand), torque-capped at 0.536 N·m; (b) keep the STS3032 with the new geometry only (knife grip at stall only); (c) keep today's hand (5.5–9.7 N). **[a] DECIDED**
+4. **Finger force vs speed (spool and pulley).** (a) 3 mm spools with the 4.0 s / 3.5 s mm MCP / PIP pulleys: about 2.4 × the force at about 0.4 × the speed; (b) keep the 5 mm spools (949–1233 deg/s, 1.4–2.4 N per finger rated). **[a] DECIDED**
+5. **Leash.** (a) hook grip with a torque-capped release at half the robot's slide load (38–47 N); (b) a pelvis-mounted leash point with a quick release, hands free; (c) hold with no release (not recommended: the robot is dragged or pulled over). **[a] DECIDED**
+6. **Wrist payload (it limits the knife and the laundry).** (a) extend the approved 1.5:1 wrist-flex stage (pick 6) to S, HD-S and M; (b) keep pick 6 as approved and cap hand loads at the payload (57–135 g). **[b]**, the conservative option. (a) changes an approved pick. **(b) DECIDED**
+7. **Comb caps for 2040.** (a) the caps in section 10 (5 N, 20 N/cm², 1.0 N pull, 4 N comb grip, 50 mm/s, face excluded); (b) other numbers. **[a] DECIDED**
+8. **Knife scope for 2030.** (a) soft foods (cucumber class) with a light knife within the wrist payload; (b) a chef's-knife class with harder foods (needs elbow and wrist upgrades first). **[a] DECIDED**
 
 **Jade's calls for Craig's review:**
 - the new file name;
 - reading "sub-100-gram fingers" as the mass that swings with the arm (the total with the chest actuators is also given);
 - the model constants: μ 0.5, safety factor 2, the power-grip resultant at half the finger length, the hook load at half of middle plus distal, the release at half the slide load, the pin kept at half its yield with a 180° wrap, and the 1.0 g per direct-drive motor for its electronics;
-- the 3 mm spool and the 4.0 s / 3.5 s mm pulleys;
-- no approved spec, servo, pick or joint stop is changed by this page.
+- the 3 mm spool and the 4.0 s / 3.5 s mm pulleys (approved as pick 4a);
+- until 4:30 PM PT, no approved spec, servo, pick or joint stop was changed by this page; the picks above then made the design the baseline.
+
+**Chest-pack effect of the baseline (picks 3a and 4a).** Per robot the power flexors add 280 g and 249 cm³ of servo body to the chest pack (497 cm³ packed at the re-check's 2 × hand-servo factor), and the larger pulleys add 10 g at the hands. `bom/articulation.py` now carries both in the hand mass and the mass as built, and adds a chest-pack table to `docs/articulation/CHEST_AND_ARMS.md` and `docs/articulation/ARTICULATION_OVERVIEW.md`. On the pick 1 packaging re-check the as-built chest fill goes from 85 / 89 / 98 / 94 / 89 / 89 % to **124 / 141 / 140 / 128 / 118 / 118 %** (S / HD-S / M / HD-M / L / HD), 305–472 cm³ over the space. **The chest volume budget is broken at every size**, even counting the 249 cm³ of body alone (103–119 %). The mass budget is not: the complete high mass is 16.59–20.84 kg, 19.98–24.23 kg under the 40.82 kg cap. The pick 1 build ranking is left as Craig approved it; where the extra chest volume comes from is open (HN1, HN8).
 
 ## 12. Numbers (ESTIMATES, generated)
 
@@ -236,7 +240,7 @@ Logged in `docs/DECISIONS.md`, 2026-12-11. Flags HN1–HN7 in `docs/OPEN_FLAGS.m
 | L | 3.8-5.4 | 11.5-16.2 | 384 | 147 |
 | HD | 3.8-5.4 | 11.5-16.2 | 384 | 147 |
 
-*T2: Tendon, power flexor: STS3215 class, 3 mm spool, 4.0 s mm pulley*
+*T2: Tendon, power flexor (baseline, picks 3a + 4a): STS3215 class, 3 mm spool, 4.0 s mm pulley*
 
 | Size | Rated | Stall | Joint no-load deg/s | Line tension at stall, N |
 | :--- | ---: | ---: | ---: | ---: |
@@ -304,7 +308,7 @@ Logged in `docs/DECISIONS.md`, 2026-12-11. Flags HN1–HN7 in `docs/OPEN_FLAGS.m
 
 **Table 4. Mass per long finger, g** (finger = distal of the MCP; swings = everything that moves with the arm; total adds the chest-pack actuators).
 
-| Size | Finger (today) | Swings, today | Total, today | Swings, recommended | Total, recommended | Finger, direct drive | Swings (= total), direct drive |
+| Size | Finger (today) | Swings, today | Total, today | Swings, baseline | Total, baseline | Finger, direct drive | Swings (= total), direct drive |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | S | 9.6 | 17.3 | 62.3 | 18.3 | 98.3 | 11.8 | 23.9 |
 | HD-S | 11.6 | 19.9 | 64.9 | 20.9 | 100.9 | 13.8 | 25.9 |
@@ -328,7 +332,7 @@ The 3070 needs the palm 1.20 x the S depth; the 2358 in the middle phalanx needs
 
 **Table 6. Arm about the shoulder pitch axis, one arm** (point masses plus slender-rod terms; swing from the standing sim; MX-64AT rated 1.14 N.m, stall 5.72 N.m).
 
-| Size | Hand g (today) | Hand centre from shoulder, mm | Arm inertia, today, kg.cm2 | Per gram at the hand, g.cm2 | Swing inertial torque peak, today, N.m | Arm horizontal static, today, N.m | Direct drive adds at the hand, g | Arm inertia change, direct drive, % | Swing inertial peak, direct drive, N.m | Static, direct drive, N.m | Wrist payload g: today / recommended / direct drive |
+| Size | Hand g (today) | Hand centre from shoulder, mm | Arm inertia, today, kg.cm2 | Per gram at the hand, g.cm2 | Swing inertial torque peak, today, N.m | Arm horizontal static, today, N.m | Direct drive adds at the hand, g | Arm inertia change, direct drive, % | Swing inertial peak, direct drive, N.m | Static, direct drive, N.m | Wrist payload g: before the picks / baseline / direct drive |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | S | 137 | 300 | 228.83 | 90.5 | 0.445 | 0.970 | 85 | 34 | 0.594 | 1.219 | 139 / 135 / 82 |
 | HD-S | 174 | 320 | 354.54 | 103.0 | 0.718 | 1.448 | 85 | 25 | 0.895 | 1.714 | 98 / 95 / 41 |
@@ -339,7 +343,7 @@ The 3070 needs the palm 1.20 x the S depth; the 2358 in the middle phalanx needs
 
 **Pin limit.** One 13 RW pin in double shear yields at about 500 N (ESTIMATE, 304 at 215 MPa). With the line wrapped 180 deg on the MCP pulley (pin load 2 T) and the pin kept at half its yield, the line at the finger stays at or under 125 N: 19.6 N per finger, **78 N per hand at every size** (the moment arm and the lever both scale with s). The power-flexor torque cap that holds it is 0.536 N.m at the actuator (33 % of the STS3215 stall). The literal human grip would need 857 N in each finger's line and 1714 N on its pin.
 
-Per robot, the recommended power flexors add 280 g in the chest pack (8 x (55 - 20) g), none of it in the arm.
+Per robot, the baseline power flexors (pick 3a) add 280 g in the chest pack (8 x (55 - 20) g), none of it in the arm.
 
 <!-- hands.py END -->
 

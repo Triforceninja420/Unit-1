@@ -87,6 +87,12 @@ WRIST_STAGE_HW_G = 3.0   # per wrist: two MR63 bearings, 2 mm shaft, screws (EST
 # AAOS 90 / 100 deg together; Jade's call), 4 servos fewer per hand; the splay servos into the upper arm. Only one STS3032 fits per upper
 # arm at these sizes (arm_pack), so the four splay servos become one per arm driving all four fingers through a fan linkage (coupled
 # splay; Craig approved 5:40 PM PT, pick 13). HD-M, L and HD keep the full count (20 per hand) in the chest.
+# Hand baseline (Craig 2026-12-11 4:30 PM PT, hand picks 1c, 2a, 3a, 4a, 5a, 6b, 7a, 8a; docs/mechanical/HAND_DESIGN.md section 11):
+# tendon drive with the actuators in the chest pack; 3 mm spools with 4.0 s / 3.5 s mm MCP / PIP pulleys (pick 4a); a power-flexor class
+# (STS3215 class meets it; the part is for the fabricator) on each long finger's MCP, 4 per hand (pick 3a).
+HAND_SPOOL_MM, HAND_MCP_PULLEY_S_MM, HAND_PIP_PULLEY_S_MM = 3.0, 4.0, 3.5
+HAND_PULLEY_G = 5 * 1.0                   # larger MCP / PIP pulleys, 1.0 g extra print per finger, 5 fingers per hand (ESTIMATE, bom/hands.py PULLEY_G)
+POWER_FLEXORS = 8                        # 4 long fingers x 2 hands
 COUPLED = ("S", "HD-S", "M")
 DIP_PIP_RATIO = 0.9
 COUPLER_G = 1.0          # per finger: printed coupler link / crossed tendon and pin (ESTIMATE)
@@ -320,14 +326,17 @@ def hands(n):
     hd, hw, hl = v["hand_env"]
     t_h = HUMAN_LAYER_MM["hand"] * v["H"] / 1740.0
     fill_g = 2 * (hd * hw + hw * hl + hd * hl) * t_h / 1000 * SILICONE
-    m_hand = v["arm"][6] + fill_g + 6 * 1.5 + 5 + 3 + 4 * CAD_CM3["splay_finger_hs1"] * RESIN * s ** 3
+    m_hand_prev = v["arm"][6] + fill_g + 6 * 1.5 + 5 + 3 + 4 * CAD_CM3["splay_finger_hs1"] * RESIN * s ** 3
+    m_hand = m_hand_prev + HAND_PULLEY_G     # baseline since 2026-12-11 4:30 PM PT: the larger MCP / PIP pulleys (pick 4a)
     tau_w = m_hand / 1000 * G * hl / 2 / 1000
     ratio = WRIST_STAGE.get(n, 1.0)
     cont = STS3032["cont_nm"] * (ratio * 0.95 if ratio > 1 else 1.0)
     payload = max(0.0, (cont - tau_w) / (G * 0.75 * hl / 1000)) * 1000
+    payload_prev = max(0.0, (cont - m_hand_prev / 1000 * G * hl / 2 / 1000) / (G * 0.75 * hl / 1000)) * 1000
     # splay: adjacent-finger web skin stretch at 20 deg (bend sleeve over a finger, hand layer)
     gap = 1.0
-    return dict(pinch=out, target_n=target, hand_g=m_hand, fill_g=fill_g, wrist_tau=tau_w, wrist_frac=tau_w / cont, wrist_ratio=ratio,
+    return dict(pinch=out, target_n=target, hand_g=m_hand, hand_prev_g=m_hand_prev, payload_prev_g=payload_prev,
+                spool_mm=HAND_SPOOL_MM, mcp_pulley_mm=HAND_MCP_PULLEY_S_MM * s, pip_pulley_mm=HAND_PIP_PULLEY_S_MM * s, fill_g=fill_g, wrist_tau=tau_w, wrist_frac=tau_w / cont, wrist_ratio=ratio,
                 wrist_frac_unstaged=tau_w / STS3032["cont_nm"], wrist_noload=STS3032["noload_rpm"] * 6.0 / ratio,
                 payload_g=payload, splay_tip_open_mm=(sum([24.0, 15.0, 12.0]) * s) * math.sin(math.radians(D["splay"])),
                 gap_mm=gap)
@@ -517,7 +526,9 @@ def added_g(n):
                                      dip_coupling=(8 * (COUPLER_G - STS3032["mass_g"] - (2.58 + 2.75) * s) if n in COUPLED else 0.0), splay_yokes=8 * CAD_CM3["splay_finger_hs1"] * RESIN * s ** 3, touch_sensing=2 * (6 * 1.5 + 5 + 3),
                                      hand_nodes=2 * HAND_NODE["g"],
                                      wrist_stage=(2 * (CAD_CM3["wrist_stage"][n] * RESIN + WRIST_STAGE_HW_G) if n in WRIST_STAGE else 0.0),
-                                     skin_web=2 * 4 * pleat_g(2 * 10 * s, hn["splay_tip_open_mm"] * 0.3, HUMAN_LAYER_MM["hand"] * v["H"] / 1740))
+                                     skin_web=2 * 4 * pleat_g(2 * 10 * s, hn["splay_tip_open_mm"] * 0.3, HUMAN_LAYER_MM["hand"] * v["H"] / 1740),
+                                     mcp_power_flexor_swap=POWER_FLEXORS * (STS3215["mass_g"] - STS3032["mass_g"]),   # hand pick 3a, +280 g per robot
+                                     larger_mcp_pip_pulleys=2 * HAND_PULLEY_G)                                          # hand pick 4a, +10 g per robot
     out["3 subtalar ankle"] = dict(hinge_linkage=2 * 18.0 * s ** 3 * wk ** 0.5, heel_base_change=2 * 6.0 * s ** 3)
     out["4 neck side bend"] = dict(servo=STS3032["mass_g"] if nk["pick"] == "STS3032" else STS3215["mass_g"], bracket=6.0 * s ** 3 * wk,
                                    cable=3.0, skin_pleat=pleat_g(nk["sleeve"]["perim_mm"], nk["roll_pleat_mm"] * 0.5, nk["sleeve"]["t_mm"]))
@@ -813,6 +824,39 @@ def build(n):
     return dict(built=built, hand_parts=parts, steps=steps, today=today, final=packing(n, built, hand_parts=parts), stopped=stopped)
 
 
+def power_flexor_cm3(packed=True):
+    """Hand pick 3a: 8 long-finger MCP servos go from the STS3032 body to the STS3215-class body, cm3 per robot (249 cm3 of body;
+    x PACK_HAND = 2.0 for the packed envelope the re-check uses for hand servos)."""
+    v = POWER_FLEXORS * (_box(STS3215) - _box(STS3032))
+    return v * PACK_HAND if packed else v
+
+
+def chest_with_flexors(n):
+    """The as-built chest (build(n)) plus the pick 3a power flexors, on the re-check screen basis. The build ranking of pick 1 is left
+    as Craig approved it; this reports the fill the baseline hand gives on top of it."""
+    b = build(n)
+    fin = b["final"]
+    tot = fin["total"] + power_flexor_cm3(True)
+    return dict(space=fin["space"], before=fin["frac"], packed_cm3=power_flexor_cm3(True), body_cm3=power_flexor_cm3(False),
+                after=tot / fin["space"], over_cm3=max(0.0, tot - fin["space"]), mass_g=POWER_FLEXORS * (STS3215["mass_g"] - STS3032["mass_g"]))
+
+
+def block_flexors():
+    L = ["\n**Chest pack with the hand baseline (Craig's hand picks, 2026-12-11 4:30 PM PT).** Pick 3a puts a power-flexor class (STS3215 class; the part is for the fabricator) "
+         f"on each long finger's MCP: {POWER_FLEXORS} servos per robot, +{POWER_FLEXORS * (STS3215['mass_g'] - STS3032['mass_g']):.0f} g and "
+         f"+{power_flexor_cm3(False):.0f} cm³ of servo body (+{power_flexor_cm3(True):.0f} cm³ packed at the re-check's 2 × hand-servo factor). "
+         "Fill below is the as-built chest of the table above plus that packed volume; the pick 1 build ranking is left as approved.\n"]
+    rows = []
+    for n in SIZES:
+        c = chest_with_flexors(n)
+        tb = totals_built(n)
+        rows.append([n, f(c["space"], 0), f"{100 * c['before']:.0f} %", f"{100 * c['after']:.0f} %", f(c["over_cm3"], 0),
+                     f"{tb['new'][1]:.2f}", f(tb["cap_margin"]), "over 100 %" if c["after"] > 1.0 else "fits"])
+    L.append(tbl(["Size", "Space cm³", "Built fill before pick 3a", "Built fill with pick 3a", "Over the space, cm³", "New kg high (with picks 3a, 4a)",
+                  "Margin to 40.82 kg", "Chest volume budget"], rows))
+    return "\n".join(L)
+
+
 def hand_parts_g(a2, parts):
     keep = dict(full=list(a2), **{"no splay": ["key_pinch_servo_swap", "touch_sensing", "wrist_stage"], "sensors": ["touch_sensing", "wrist_stage"],
                                   "no swap": [k for k in a2 if k != "key_pinch_servo_swap"]})[parts]
@@ -903,8 +947,8 @@ def block_chest():
 
 
 BLOCKS = {
-    "ARTICULATION_OVERVIEW.md": lambda: block_overview() + "\n\n" + block_breakdown() + "\n\n" + block_chest(),
-    "CHEST_AND_ARMS.md": lambda: block_chest2() + "\n\n" + block_arms(),
+    "ARTICULATION_OVERVIEW.md": lambda: block_overview() + "\n\n" + block_breakdown() + "\n\n" + block_chest() + "\n" + block_flexors(),
+    "CHEST_AND_ARMS.md": lambda: block_chest2() + "\n" + block_flexors() + "\n\n" + block_arms(),
     "SPINE.md": block_spine,
     "HANDS_WRISTS.md": block_hands,
     "LEGS.md": block_legs,

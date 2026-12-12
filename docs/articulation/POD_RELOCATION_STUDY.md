@@ -56,11 +56,11 @@ Placement is greedy: bay, then band, then pod. Where it goes changes the CoM hei
 
 | Size | In bay / band / pod (cm³) | CoM height lowered by (ESTIMATE, upper bound) | Mass cost | Fits? |
 | :--- | ---: | ---: | ---: | ---: |
-| S | 64 / 1 / 201 | 1.9 mm (0.42 % of H) | 2.0 g harness, 20 g shell and skin | needs the torso 9.8 mm deeper |
-| HD-S | 0 / 0 / 424 | 1.8 mm (0.38 % of H) | 2.0 g harness, 62 g shell and skin | needs the torso 17.2 mm deeper |
-| M | 218 / 40 / 167 | 2.1 mm (0.42 % of H) | 2.4 g harness, 16 g shell and skin | needs the torso 6.5 mm deeper |
+| S | 64 / 1 / 201 | 1.8 mm (0.41 % of H) | 2.0 g harness, 20 g shell and skin | needs the torso 9.8 mm deeper |
+| HD-S | 0 / 0 / 424 | 1.8 mm (0.37 % of H) | 2.0 g harness, 62 g shell and skin | needs the torso 17.2 mm deeper |
+| M | 218 / 40 / 167 | 2.1 mm (0.41 % of H) | 2.4 g harness, 16 g shell and skin | needs the torso 6.5 mm deeper |
 | HD-M | 86 / 58 / 280 | 1.9 mm (0.34 % of H) | 2.4 g harness | fits in the pod inside the flush rule |
-| L | 211 / 165 / 49 | 2.1 mm (0.37 % of H) | 2.6 g harness | fits in the pod inside the flush rule |
+| L | 211 / 165 / 49 | 2.1 mm (0.36 % of H) | 2.6 g harness | fits in the pod inside the flush rule |
 | HD | 211 / 165 / 49 | 2.0 mm (0.34 % of H) | 2.6 g harness | fits in the pod inside the flush rule |
 
 **Chest fill, stages 1 to 3 (screen basis of CHEST_AND_ARMS.md section 2, then the torso-shell basis), pod contents in the chest against moved out.** Screen basis: the repo's section-2 numbers (hip-width torso, no PCM, speakers or fan). Shell basis: shoulder-width torso and depth of `docs/mechanical/TORSO_SHELL.md`, with the dev-kit SBC, speakers, fan and the PCM brick in the lower band.

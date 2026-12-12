@@ -94,8 +94,8 @@ RESIN, SILICONE = AR.RESIN, AR.SILICONE
 SHEATH_G_PER_M, SHEATH_M_S = 5.2, 0.33
 ETA = (0.5, 0.7)                     # sheath efficiency, chest pack to finger (docs/overview/SCALE.md, assumed mu 0.05-0.1 over about 410 deg)
 CH_OFF = (2.4, 3.0)                  # mm at S, finger tendon channel offsets today (docs/overview/SCALE.md)
-SPOOL_TODAY, SPOOL_NEW = 5.0, 3.0    # mm; 3 mm is Jade's call (ESTIMATE, not drawn)
-R_MCP_NEW, R_PIP_NEW = 4.0, 3.5      # mm at S x s: MCP / PIP tendon pulley radius (Jade's call; 8 s / 7 s mm drums inside the 10 s / 9 s deep phalanges)
+SPOOL_TODAY, SPOOL_NEW = 5.0, 3.0    # mm; 3 mm spool: Jade's call, approved as Craig's hand pick 4a (2026-12-11 4:30 PM PT); ESTIMATE, not drawn
+R_MCP_NEW, R_PIP_NEW = 4.0, 3.5      # mm at S x s: MCP / PIP tendon pulley radius (Jade's call, approved as pick 4a; 8 s / 7 s mm drums inside the 10 s / 9 s deep phalanges)
 CONTACT_FRAC = 0.5                   # power-grip resultant at half the finger length from the MCP (ESTIMATE model)
 HOOK_FRAC = 0.5                      # hook load at half of middle + distal from the PIP (ESTIMATE)
 MU_PAD = 0.5                         # silicone pad on a handle, fabric or comb (ESTIMATE, not sourced; bench B-H1)
@@ -154,7 +154,7 @@ def targets(n):
     push_stall = (e["stall"] - ELBOW_HOLD[n]) / (g["FL"] / 1000)
     return dict(lit_m=h["grip_m"], lit_w=h["grip_w"], ms_m=h["grip_m"] * k, ms_w=h["grip_w"] * k, ms_key=(h["key_m"] + h["key_w"]) / 2 * k,
                 knife=knife, slip=slip, tip=tip, h_hand=h_hand, release=release, garment=garment, comb=comb, push_cont=push_cont,
-                push_stall=push_stall, payload_g=AR.hands(n)["payload_g"])
+                push_stall=push_stall, payload_g=AR.hands(n)["payload_prev_g"])   # before the pick 4a pulleys; the baseline payload is in Table 6
 
 
 # ================================================================== finger force per actuator option
@@ -191,7 +191,7 @@ def direct(n, act):
 OPTIONS = [   # (key, label, kind, actuator, spool, mcp moment arm (low, high) at S)
     ("T0", "Tendon, today: STS3032, 5 mm spool, 2.4-3.0 mm channel", "tendon", "STS3032", SPOOL_TODAY, CH_OFF),
     ("T1", "Tendon, new geometry: STS3032, 3 mm spool, 4.0 s mm MCP pulley", "tendon", "STS3032", SPOOL_NEW, (R_MCP_NEW, R_MCP_NEW)),
-    ("T2", "Tendon, power flexor: STS3215 class, 3 mm spool, 4.0 s mm pulley", "tendon", "STS3215", SPOOL_NEW, (R_MCP_NEW, R_MCP_NEW)),
+    ("T2", "Tendon, power flexor (baseline, picks 3a + 4a): STS3215 class, 3 mm spool, 4.0 s mm pulley", "tendon", "STS3215", SPOOL_NEW, (R_MCP_NEW, R_MCP_NEW)),
     ("T3", "Tendon: XL330-M288-T, 3 mm spool, 4.0 s mm pulley", "tendon", "XL330-M288-T", SPOOL_NEW, (R_MCP_NEW, R_MCP_NEW)),
     ("T4", "Tendon: STS3250 class, 3 mm spool, 4.0 s mm pulley", "tendon", "STS3250", SPOOL_NEW, (R_MCP_NEW, R_MCP_NEW)),
     ("D1", "Direct drive: Pololu 3070 at the MCP, in the palm", "direct", "Pololu 3070", None, None),
@@ -278,7 +278,7 @@ def chest_delta_g(n):
 def arm(n, dhand_g=0.0):
     g = geo(n)
     sp, sr, ua, fa, wa, wb, hd = g["arm"]
-    hand = AR.hands(n)["hand_g"] + dhand_g
+    hand = AR.hands(n)["hand_prev_g"] + dhand_g   # the hand before the pick 4a pulleys; dhand_g adds them for the baseline
     L, FL, hl = g["L"] / 1000, g["FL"] / 1000, g["hand_l"] / 1000
     items = [(ua, L / 2, L), (fa, L + FL / 2, FL), (wa + wb, L + FL, 0.0), (hand, L + FL + hl / 2, hl)]
     I = sum(m / 1000 * (r * r + l * l / 12) for m, r, l in items)
@@ -294,7 +294,7 @@ def arm(n, dhand_g=0.0):
 
 def wrist_payload(n, dhand_g):
     """Payload left at the wrist-flex rating (articulation.hands(): at 0.75 hand length) after adding dhand_g at the hand centre (0.5 hand length)."""
-    return max(0.0, AR.hands(n)["payload_g"] - dhand_g * 0.5 / 0.75)
+    return max(0.0, AR.hands(n)["payload_prev_g"] - dhand_g * 0.5 / 0.75)
 
 
 # ================================================================== structure check
@@ -385,7 +385,7 @@ def report():
         a, b, c = per_finger(n, "today"), per_finger(n, "rec"), per_finger(n, "dd")
         rows.append([n, f"{a['finger']:.1f}", f"{a['swing']:.1f}", f"{a['total']:.1f}", f"{b['swing']:.1f}", f"{b['total']:.1f}",
                      f"{c['finger']:.1f}", f"{c['swing']:.1f}"])
-    L += tbl(["Size", "Finger (today)", "Swings, today", "Total, today", "Swings, recommended", "Total, recommended", "Finger, direct drive",
+    L += tbl(["Size", "Finger (today)", "Swings, today", "Total, today", "Swings, baseline", "Total, baseline", "Finger, direct drive",
               "Swings (= total), direct drive"], rows)
     w("")
     w("**Table 5. Direct-drive fit in the hand** (printed wall 1.0 mm each side, ESTIMATE).")
@@ -415,7 +415,7 @@ def report():
     L += tbl(["Size", "Hand g (today)", "Hand centre from shoulder, mm", "Arm inertia, today, kg.cm2", "Per gram at the hand, g.cm2",
               "Swing inertial torque peak, today, N.m", "Arm horizontal static, today, N.m", "Direct drive adds at the hand, g",
               "Arm inertia change, direct drive, %", "Swing inertial peak, direct drive, N.m", "Static, direct drive, N.m",
-              "Wrist payload g: today / recommended / direct drive"], rows)
+              "Wrist payload g: before the picks / baseline / direct drive"], rows)
     w("")
     p = pin_limited("S")
     w(f"**Pin limit.** One 13 RW pin in double shear yields at about {pin_double_shear_n():.0f} N (ESTIMATE, 304 at 215 MPa). With the line wrapped "
@@ -424,7 +424,7 @@ def report():
       f"torque cap that holds it is {p['tau_cap']:.3f} N.m at the actuator ({100 * p['cap_frac']:.0f} % of the STS3215 stall). The literal human grip "
       f"would need {p['lit_line']:.0f} N in each finger's line and {p['lit_pin']:.0f} N on its pin.")
     w("")
-    w(f"Per robot, the recommended power flexors add {chest_delta_g('S'):.0f} g in the chest pack (8 x (55 - 20) g), none of it in the arm.")
+    w(f"Per robot, the baseline power flexors (pick 3a) add {chest_delta_g('S'):.0f} g in the chest pack (8 x (55 - 20) g), none of it in the arm.")
     w("")
     w(END)
     return "\n".join(L)
