@@ -7,7 +7,7 @@ This is the one place for retired material in the repo. Each subfolder is a reti
 - **No duplicate code, tests or docs.** Their content is on `main`. Copies of `.py` files or docs here could be picked up by pytest, break link checks, or drift from `main`.
 - **`branches/*.patch`** holds one patch per branch, made with `git format-patch --stdout <base>..<tip>`, where `<base>` is the branch's merge-base with `main`. Each patch keeps the branch's own commits, messages and diffs, and applying it on `<base>` with `git am` reproduces the branch tip's tree exactly (checked for all four). Patch files are inert: nothing runs or collects them.
 - **Decision records stay where they are.** `docs/DECISIONS.md` is append-only and is the log of record, so no entry was moved or edited. Its older links to the moved notes still resolve through `docs/MOVED_FILES.md`.
-- The four branches themselves were **not deleted** by this change. Deleting them is a separate step.
+- The four branches themselves were **not deleted** by this change. Deleting them is a separate step. **Update 2026-12-11 (later that night, Craig approved):** that separate step is done. All 24 old branches were deleted from GitHub (22 of them are named in this file: the four below, the 16 fully merged ones, walk-runner-files and front-stack-raise; the other two were front-stack-docs-restore-2026-12-11 and retired-records-2026-12-11), and so was retire-move-2026-12-11 after it merged as PR #23. Only main is left on the remote. Each table below is kept as the historical record; the tip SHAs still identify the commits.
 
 ## Moved files
 
@@ -40,10 +40,10 @@ Old links inside these notes are historical and were not repointed (nothing scan
 
 | Branch | Tip SHA | Base (merge-base with main) | What it carried | Carried to main by | Restore command |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `torque-picks-2026-12-11` | `e083dc86b249d942c463fe4be2bd8e2ff042518c` | `cec904844fb9a276b4696cbadebda55f366f1c37` | Realistic torque picks, Craig approved 5:49 PM PT (3 commits, 8 files): the report marks picks 1–5 approved and adds section 5a and table R9; `sim/torque_budget_realistic.py` and its test updated; OPEN_FLAGS E86, E100, E101 and E103 updated; follow-up notes in MASTER_SPEC, PARALLEL_ANKLE_RSU and HAND_DESIGN; one DECISIONS entry | PR #14 "Rescue torque picks" (`rescue-torque-picks-2026-12-11`, merged 8:46 PM PT) | `git push origin e083dc86b249d942c463fe4be2bd8e2ff042518c:refs/heads/torque-picks-2026-12-11` |
-| `getup-picks-2026-12-11` | `1787d860d198b8ecc24d4ec39bbd93bb789c56f2` | `cec904844fb9a276b4696cbadebda55f366f1c37` | Get-up picks, Craig approved 5:50 PM PT (2 commits, 5 files): palm-heel weight-bearing as a hand requirement with the 34–59 N palm load target; kneel pad at S and HD-S; assisted and half-kneel rises at HD-M, L and HD; GETUP_SKILLS, HAND_DESIGN, MASTER_SPEC and OPEN_FLAGS B26, B27 and B29; one DECISIONS entry | PR #17 "Rescue getup picks" (`rescue-getup-picks-2026-12-11`, merged 8:38 PM PT) | `git push origin 1787d860d198b8ecc24d4ec39bbd93bb789c56f2:refs/heads/getup-picks-2026-12-11` |
-| `stair-picks-2026-12-11` | `433b91c173a7237ab6290546e5c7ff7384f60015` | `4beee3ed737aa25b7dba711031e1e611e9bc868d` | Stair picks, Craig approved 5:31 PM PT (1 commit, 3 files): Pick 1 = scaled stairs; Pick 2 = stair controller after RSU tuning; STAIR_TEST sections 6–8 and OPEN_FLAGS B25 updated; one DECISIONS entry | PR #18 "Rescue stair picks" (`rescue-stair-picks-2026-12-11`, merged 8:44 PM PT) | `git push origin 433b91c173a7237ab6290546e5c7ff7384f60015:refs/heads/stair-picks-2026-12-11` |
-| `s-knee-block-2026-12-11` | `d97fedf782bda881f30600f16b45711cef409bb1` | `8766d3dcd7696b1f02ded62f14c66ee2d787f2bf` | One commit after PR #1 merged: regenerated `sim/audit/ankle_redesign_results.json` (float-level COM and mass fields only, 1 file). The S knee block design itself reached main earlier through PR #1 | PR #1 merged the branch at 7:58 PM PT; the tip's regenerated JSON is on main through PR #15 "Rescue: regenerate sim/audit/ankle_redesign_results.json" (merged 8:40 PM PT), and main's copy is identical to the tip's | `git push origin d97fedf782bda881f30600f16b45711cef409bb1:refs/heads/s-knee-block-2026-12-11` |
+| `torque-picks-2026-12-11` | `e083dc86b249d942c463fe4be2bd8e2ff042518c` | `cec904844fb9a276b4696cbadebda55f366f1c37` | Realistic torque picks, Craig approved 5:49 PM PT (3 commits, 8 files): the report marks picks 1–5 approved and adds section 5a and table R9; `sim/torque_budget_realistic.py` and its test updated; OPEN_FLAGS E86, E100, E101 and E103 updated; follow-up notes in MASTER_SPEC, PARALLEL_ANKLE_RSU and HAND_DESIGN; one DECISIONS entry | PR #14 "Rescue torque picks" (`rescue-torque-picks-2026-12-11`, merged 8:46 PM PT) | `git push origin e083dc86b249d942c463fe4be2bd8e2ff042518c:refs/heads/torque-picks-2026-12-11` (**branch deleted 2026-12-11; content on main / in retired/branches/**) |
+| `getup-picks-2026-12-11` | `1787d860d198b8ecc24d4ec39bbd93bb789c56f2` | `cec904844fb9a276b4696cbadebda55f366f1c37` | Get-up picks, Craig approved 5:50 PM PT (2 commits, 5 files): palm-heel weight-bearing as a hand requirement with the 34–59 N palm load target; kneel pad at S and HD-S; assisted and half-kneel rises at HD-M, L and HD; GETUP_SKILLS, HAND_DESIGN, MASTER_SPEC and OPEN_FLAGS B26, B27 and B29; one DECISIONS entry | PR #17 "Rescue getup picks" (`rescue-getup-picks-2026-12-11`, merged 8:38 PM PT) | `git push origin 1787d860d198b8ecc24d4ec39bbd93bb789c56f2:refs/heads/getup-picks-2026-12-11` (**branch deleted 2026-12-11; content on main / in retired/branches/**) |
+| `stair-picks-2026-12-11` | `433b91c173a7237ab6290546e5c7ff7384f60015` | `4beee3ed737aa25b7dba711031e1e611e9bc868d` | Stair picks, Craig approved 5:31 PM PT (1 commit, 3 files): Pick 1 = scaled stairs; Pick 2 = stair controller after RSU tuning; STAIR_TEST sections 6–8 and OPEN_FLAGS B25 updated; one DECISIONS entry | PR #18 "Rescue stair picks" (`rescue-stair-picks-2026-12-11`, merged 8:44 PM PT) | `git push origin 433b91c173a7237ab6290546e5c7ff7384f60015:refs/heads/stair-picks-2026-12-11` (**branch deleted 2026-12-11; content on main / in retired/branches/**) |
+| `s-knee-block-2026-12-11` | `d97fedf782bda881f30600f16b45711cef409bb1` | `8766d3dcd7696b1f02ded62f14c66ee2d787f2bf` | One commit after PR #1 merged: regenerated `sim/audit/ankle_redesign_results.json` (float-level COM and mass fields only, 1 file). The S knee block design itself reached main earlier through PR #1 | PR #1 merged the branch at 7:58 PM PT; the tip's regenerated JSON is on main through PR #15 "Rescue: regenerate sim/audit/ankle_redesign_results.json" (merged 8:40 PM PT), and main's copy is identical to the tip's | `git push origin d97fedf782bda881f30600f16b45711cef409bb1:refs/heads/s-knee-block-2026-12-11` (**branch deleted 2026-12-11; content on main / in retired/branches/**) |
 
 The restore command works only while GitHub still holds the tip commit. If it no longer does, rebuild the branch from its patch: check out the base SHA above, run `git am retired/branches/<branch-name>.patch`, then push that branch.
 
@@ -59,31 +59,31 @@ All SHAs are as of 9:13 PM PT, Dec 11, 2026.
 
 | Branch | Tip SHA |
 | :--- | :--- |
-| `ci-on-branches-2026-12-11` | `3fcc77041d09f879c19f96bc67e5e62d98d647b5` |
-| `envelope-picks-2026-12-11` | `bd5ae8ed47761a85a159ed733918dcb511eefe51` |
-| `fix-runner-mujoco-shadow-2026-12-11` | `8bbf355d5f11f41bfaaf96dbac6535f9d9f2d01a` |
-| `fix-swing-speed-cap-2026-12-11` | `37d50789d8c18b4cf48cd4d0721d886d9a5e5e3b` |
-| `hand-packing-2026-12-11` | `e51c4d383514b0417673971a4670ebe32c931e9a` |
-| `l-retune-2026-12-11` | `1d1af3fe2542fcc464bd44068d7bbbb6e217624b` |
-| `rescue-ankle-data-2026-12-11` | `0ed1035912540d12da1967f7f3ec6cf025693746` |
-| `rescue-getup-picks-2026-12-11` | `e48f3c582a4f9511eefb500676a21b2536e1a349` |
-| `rescue-stair-picks-2026-12-11` | `ca0701e8c5b72d1217f46627705ff29f2fea25bf` |
-| `rescue-torque-picks-2026-12-11` | `d18f818fd76cad8d2d9e9d4e2da126abf4264b39` |
-| `restore-rsu-decisions-2026-12-11` | `50adb36ee9a26bf34ff1ce481a2cd64cd9dfebae` |
-| `rsu-ankle-tuning-2026-12-11` | `9d4d40127d257a6a3c7ff0bb14796b8f5082bed9` |
-| `s-hipyaw-clearance-2026-12-11` | `ee66d800490d2a6e188e04935e408ac114ec2ca8` |
-| `sim-fidelity-2026-12-11` | `8454587366c2784b6bc0bc51ae676c8ef8c0bd46` |
-| `speed-picks-2026-12-11` | `1c7633b1e96eb6f455f9dc822534fff8eb814a37` |
-| `uphill-diagnosis-2026-12-11` | `79d9d072d1fe2aff3b12a55162b1ad9389eca73b` |
+| `ci-on-branches-2026-12-11` | `3fcc77041d09f879c19f96bc67e5e62d98d647b5` (branch deleted 2026-12-11; content on main) |
+| `envelope-picks-2026-12-11` | `bd5ae8ed47761a85a159ed733918dcb511eefe51` (branch deleted 2026-12-11; content on main) |
+| `fix-runner-mujoco-shadow-2026-12-11` | `8bbf355d5f11f41bfaaf96dbac6535f9d9f2d01a` (branch deleted 2026-12-11; content on main) |
+| `fix-swing-speed-cap-2026-12-11` | `37d50789d8c18b4cf48cd4d0721d886d9a5e5e3b` (branch deleted 2026-12-11; content on main) |
+| `hand-packing-2026-12-11` | `e51c4d383514b0417673971a4670ebe32c931e9a` (branch deleted 2026-12-11; content on main) |
+| `l-retune-2026-12-11` | `1d1af3fe2542fcc464bd44068d7bbbb6e217624b` (branch deleted 2026-12-11; content on main) |
+| `rescue-ankle-data-2026-12-11` | `0ed1035912540d12da1967f7f3ec6cf025693746` (branch deleted 2026-12-11; content on main) |
+| `rescue-getup-picks-2026-12-11` | `e48f3c582a4f9511eefb500676a21b2536e1a349` (branch deleted 2026-12-11; content on main) |
+| `rescue-stair-picks-2026-12-11` | `ca0701e8c5b72d1217f46627705ff29f2fea25bf` (branch deleted 2026-12-11; content on main) |
+| `rescue-torque-picks-2026-12-11` | `d18f818fd76cad8d2d9e9d4e2da126abf4264b39` (branch deleted 2026-12-11; content on main) |
+| `restore-rsu-decisions-2026-12-11` | `50adb36ee9a26bf34ff1ce481a2cd64cd9dfebae` (branch deleted 2026-12-11; content on main) |
+| `rsu-ankle-tuning-2026-12-11` | `9d4d40127d257a6a3c7ff0bb14796b8f5082bed9` (branch deleted 2026-12-11; content on main) |
+| `s-hipyaw-clearance-2026-12-11` | `ee66d800490d2a6e188e04935e408ac114ec2ca8` (branch deleted 2026-12-11; content on main) |
+| `sim-fidelity-2026-12-11` | `8454587366c2784b6bc0bc51ae676c8ef8c0bd46` (branch deleted 2026-12-11; content on main) |
+| `speed-picks-2026-12-11` | `1c7633b1e96eb6f455f9dc822534fff8eb814a37` (branch deleted 2026-12-11; content on main) |
+| `uphill-diagnosis-2026-12-11` | `79d9d072d1fe2aff3b12a55162b1ad9389eca73b` (branch deleted 2026-12-11; content on main) |
 
 **Redundant, content on main:**
 
 | Branch | Tip SHA | Note |
 | :--- | :--- | :--- |
-| `walk-runner-files-2026-12-11` | `78da1476bf257308ac1761766a4090e6dc2e2c69` | Merged as PR #10. Two later branch commits; their content (OPEN_FLAGS E96 text, `test/sim/test_walk8_runner.py`) is on main |
+| `walk-runner-files-2026-12-11` | `78da1476bf257308ac1761766a4090e6dc2e2c69` | Merged as PR #10. Two later branch commits; their content (OPEN_FLAGS E96 text, `test/sim/test_walk8_runner.py`) is on main (branch deleted 2026-12-11) |
 
 **Superseded rescue-era branches:** `rescue-torque-picks-2026-12-11`, `rescue-getup-picks-2026-12-11`, `rescue-stair-picks-2026-12-11`, `rescue-ankle-data-2026-12-11` and `restore-rsu-decisions-2026-12-11`. They did their job (PRs #14, #17, #18, #15 and #19) and are fully merged, so they are already in the table above.
 
-**Active, not retired:** `front-stack-raise-2026-12-11` (kneel re-tune in progress). Left alone.
+**Active, not retired:** `front-stack-raise-2026-12-11` (kneel re-tune in progress). Left alone. **Update 2026-12-11 (later):** branch deleted; content on main. Its tip `cfdc23b841d9ed05435787e6c37b10532491fd4c` is a merge of main into the branch, and every other commit of the branch is already on main (checked with git log origin/main..cfdc23b on 2026-12-11).
 
-Deleting any branch listed here needs Craig's okay.
+Deleting any branch listed here needed Craig's okay; he gave it on 2026-12-11 and the branches are deleted.
