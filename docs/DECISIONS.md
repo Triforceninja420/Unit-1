@@ -3341,3 +3341,11 @@ Craig's standing rule: on design picks he always takes the recommended option; h
 - For the fabricator: X15-450 speed at 54.6 V, Encos rated voltage, ankle transmissions, packaging vs the 62.67 mm rule, 13S8P pack build.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-12, about 7:10 AM PT — Six-foot L walking-controller re-tune, proportional motors (Craig 5:22-5:23 AM PT; B-lite input 6:42 AM PT)
+
+- `sim/mujoco/six_foot_retune.py` (opt-in; no default changes): gain similarity for the dimensional controller gains, settle time x sqrt(k), standstill IMU calibration. Six-foot L, proportional motors, 628.5 kg similar model: 19/19 flat practice (ROBUST + TUNE); small L with the same settings 18/19 (no regression). MuJoCo ESTIMATES.
+- Retargeted to B-lite 97.15 kg (PR #48 models, torque capped at ref stall x rho): 13/19 with leg servo kp x5 / kv x7.5 over the rho-scaled gains and stance knee 30 deg (0/19 before). Not 19/19.
+- Ankle clip (RSU envelope against the other leg): not fixed by gait trajectory changes; open.
+
+No approved spec changed with this entry.
