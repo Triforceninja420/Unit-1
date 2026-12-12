@@ -292,6 +292,21 @@ def arm(n, dhand_g=0.0):
                 sh_cont=AR.MX64["cont_nm"], sh_stall=AR.MX64["stall_nm"])
 
 
+def stagger_walk(n):
+    """Pick 1 (Craig 5:35 PM PT): STS3032 servos moved to the upper arm (bom/articulation.py stagger_layout()): shoulder swing torque and angular momentum at 1.4 m/s,
+    ESTIMATES. The 1.4 m/s swing is the standing-sim swing x1.25 in amplitude and x1.12 in frequency (Jade's multipliers, not simulated). Nothing is above the
+    elbow's own forearm: the elbow inertia and hold, and so the half-kneel push at the hand, do not change."""
+    s = AR.stagger_layout(n)
+    a0 = arm(n)
+    pp, vp = SWING[n]
+    A = math.radians(pp / 2) * 1.25
+    w = math.radians(vp) / math.radians(pp / 2) * 1.12
+    base = a0["I"] * A * w * w + a0["static"] * math.sin(A)
+    new = (a0["I"] + s["d_I"]) * A * w * w + (a0["static"] + G * s["d_mr"]) * math.sin(A)
+    return dict(k=s["k_up"], m_g=s["m_arm_g"], d_I=s["d_I"], d_I_frac=s["d_I"] / a0["I"], base=base, new=new, stall=AR.MX64["stall_nm"], cont=AR.MX64["cont_nm"],
+                d_H=(G * s["d_mr"]) / a0["static"], push=(targets(n)["push_cont"], targets(n)["push_stall"]))
+
+
 def wrist_payload(n, dhand_g):
     """Payload left at the wrist-flex rating (articulation.hands(): at 0.75 hand length) after adding dhand_g at the hand centre (0.5 hand length)."""
     return max(0.0, AR.hands(n)["payload_prev_g"] - dhand_g * 0.5 / 0.75)
@@ -416,6 +431,21 @@ def report():
               "Swing inertial torque peak, today, N.m", "Arm horizontal static, today, N.m", "Direct drive adds at the hand, g",
               "Arm inertia change, direct drive, %", "Swing inertial peak, direct drive, N.m", "Static, direct drive, N.m",
               "Wrist payload g: before the picks / baseline / direct drive"], rows)
+    w("")
+    w("")
+    w("**Table 7. Staggered layout, upper-arm STS3032 servos (pick 1, Craig 5:35 PM PT), one arm.** Shoulder swing peak at 1.4 m/s (inertial + gravity; the standing-sim swing x1.25 amplitude, x1.12 frequency, ESTIMATE, not simulated) "
+      "against the MX-64AT rating; angular momentum change = the added first moment over the arm's.")
+    w("")
+    rows = []
+    for n in SIZES:
+        t = stagger_walk(n)
+        if t["k"]:
+            rows.append([n, str(t["k"]), f"{t['m_g']:.0f}", f"{t['d_I'] * 1e3:.2f}e-3 (+{100 * t['d_I_frac']:.1f} %)", f"{t['base']:.2f} -> {t['new']:.2f} ({100 * t['new'] / t['stall']:.0f} % of stall, {t['new'] / t['cont']:.1f} x rated)",
+                         f"+{100 * t['d_H']:.1f} %", "0 (above the elbow)", f"{t['push'][0]:.1f} / {t['push'][1]:.1f} N, unchanged"])
+        else:
+            rows.append([n, "0", "0", "none", "unchanged", "0", "0", f"{t['push'][0]:.1f} / {t['push'][1]:.1f} N, unchanged"])
+    L += tbl(["Size", "Servos per upper arm", "Added per arm, g", "Shoulder inertia change, kg.m2", "Shoulder swing peak at 1.4 m/s, N.m", "Arm angular momentum", "Elbow inertia and hold change",
+              "Half-kneel push at the hand, rated / stall"], rows)
     w("")
     p = pin_limited("S")
     w(f"**Pin limit.** One 13 RW pin in double shear yields at about {pin_double_shear_n():.0f} N (ESTIMATE, 304 at 215 MPa). With the line wrapped "
