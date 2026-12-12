@@ -2754,3 +2754,14 @@ No approved spec, servo, pick or joint stop changed with this entry.
 **Mass (CAD render, ESTIMATE):** +3.36 g per S knee (yoke +2.06 g printed, tube +1.38 g steel), +6.71 g per S robot. S skin-on final() 12.23-14.23 -> 12.24-14.24 kg.
 
 **Jade's calls for Craig's review:** the widening is on the lateral side only, so the medial reach, the knee-to-knee gap and the foot-to-foot gap are unchanged; the pinned test values that quote the S mass or shank CoM were updated to the new numbers.
+
+## 2026-12-11, 6:50 PM PT — Hanging-forearm overlap with the lateral side of the knee block accepted for now; fabricator fit check (Craig picked option 1 at 6:50 PM PT; recorded by Jade on branch `s-knee-block-2026-12-11`)
+
+**Craig picked option 1 at 6:50 PM PT:** accept the hanging-forearm overlap with the knee block lateral side for now, and have the fabricator check it on the built robot. Recorded only on branch `s-knee-block-2026-12-11`; not merged to main until Craig's explicit go.
+
+**The overlap (layout geometry from `sim/joint_stops.py` plus the knee STL, ESTIMATE):** with the arm hanging, the forearm's outer face is inboard of the lateral face of the knee block at knee height.
+- S, after the 5:42 PM PT widening (73.20 -> 78.50 mm): forearm overlap 8.30 mm at the knee tube end and 6.30 mm at the yoke cheeks. Before the widening it was 3.00 / 1.00 mm.
+- S hanging hand still clears: 1.70 mm to the tube end (was 7.00) and 3.70 mm to the cheeks (was 9.00).
+- Pre-existing at the other sizes, forearm overlap at the tube end: HD-S 6.46, M 5.71, HD-M 3.47, L 2.17, HD 1.98 mm.
+
+**Recorded as:** OPEN_FLAGS E111 (next free E-number: E107–E108 are used on rsu-ankle-tuning-2026-12-11 and E108–E110 on uphill-diagnosis-2026-12-11). **For the fabricator:** BENCH_PROCEDURES B47 (fit check of the hanging arm against the knee block at all six sizes on the built robot, plus the 4 mm crank plate and the longer S knee tube).

@@ -247,3 +247,9 @@ These are open items of the full-articulation design (`docs/articulation/ARTICUL
 |---|---|---|---|
 | E105 | Hip roll binds on the hypothetical 2030 numbers (sim ESTIMATE) | On every 2030-variant walk that stands (S, M, HD-M), hip roll is the binding joint: at its torque limit 19–43 % of the steady window, peak = stall, at only 0.33–0.49 m/s. The paper 1.4 m/s hip-roll requirement (8.7–13.2 N·m, 3.0–3.7 rad/s) is below the drawn XM540-W270-T stall (10.27 N·m) at S and HD-S, so it understates the sim demand. Pick 3 for Craig: keep the paper figure, or record hip roll as under review from sim [under review] | Craig (design choice); walk sim job |
 | E106 | 1.2–1.4 m/s is past the human walk-run transition at these leg lengths (paper ESTIMATE) | Fr = v² / (g × leg) is 0.47–0.62 at 1.2 m/s and 0.65–0.84 at 1.4 m/s (sizing doc table); humans switch to running at about Fr 0.5. Pick 1 for Craig: walking only, or allow a jog / grounded-run gait above Fr ≈ 0.5 [allow it] | Craig (design choice) |
+
+## S knee block widening follow-up, open item E111 (Craig picked option 1 at 6:50 PM PT, 2026-12-11; branch `s-knee-block-2026-12-11`)
+
+| ID | Item | Detail | Owner |
+|---|---|---|---|
+| E111 | Hanging forearm overlaps the lateral side of the knee block (accepted for now) | With the arm hanging, the forearm's outer face is inboard of the knee block's lateral face at knee height (layout geometry plus knee STL, ESTIMATE). S after the 5:42 PM PT widening to 78.50 mm: forearm overlap 8.30 mm at the tube end and 6.30 mm at the yoke cheeks (3.00 / 1.00 mm before); S hanging hand clears by 1.70 mm (tube) and 3.70 mm (cheeks). Pre-existing forearm overlap at the tube end at the other sizes: HD-S 6.46, M 5.71, HD-M 3.47, L 2.17, HD 1.98 mm. **Craig picked option 1 at 6:50 PM PT: accept for now and have the fabricator check it on the built robot** (BENCH_PROCEDURES B47). | For the fabricator (fit check); Craig if the check calls for a design change |
