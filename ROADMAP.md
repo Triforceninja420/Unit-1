@@ -63,11 +63,7 @@ The baseline for these stages is Craig's picks of 2026-12-11 4:30 PM PT (HAND_DE
 
 *Assumption: every baseline part in the current spec and BOM is already present and upgradeable by 2035. This section lists only the parts that must be upgraded beyond that baseline to deliver full articulation and walking by 2035, because the baseline cannot meet the requirement. The numeric gap comes from the repo.*
 
-*Jade, 2026-12-12, about 2:35 AM PT. Added at Craig's request (voice call, about 2:30 AM PT). Split into the two build-class subsections below at Craig's request (about 2:46 AM PT); the build classes are Jade's assessment for Craig's review. Every sim or paper number is an ESTIMATE unless labeled otherwise; nothing has been built or measured. Sizes are S / HD-S / M / HD-M / L / HD. This page is a summary; the source docs win where they disagree.*
-
-### Custom-buildable in-house
-
-None. Every upgrade below is a motor, servo or line whose performance comes from the part itself, so none of them can be made in-house by 3D printing, CNC, hand assembly, wiring or PCB work. In-house and fabricator work can still help with packaging: the hand-pack and structure levers, and the pod-out route (CHEST_AND_ARMS 7.1). That work changes packaging, not the parts in this list.
+*Jade, 2026-12-12, about 2:35 AM PT. Added at Craig's request (voice call, about 2:30 AM PT). Grouped under "Must wait for industry / external suppliers" at Craig's request (about 2:46 AM PT). Craig ruled (about 2:49 AM PT) that none of these parts are custom-buildable in-house. Every sim or paper number is an ESTIMATE unless labeled otherwise; nothing has been built or measured. Sizes are S / HD-S / M / HD-M / L / HD. This page is a summary; the source docs win where they disagree.*
 
 ### Must wait for industry / external suppliers
 
