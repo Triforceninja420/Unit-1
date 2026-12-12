@@ -5,6 +5,7 @@ on:
     branches: ['**']
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 # One run per branch (or per PR); a newer push cancels the older run still in progress on the same ref.
 concurrency:
@@ -14,6 +15,7 @@ concurrency:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -41,6 +43,7 @@ jobs:
           PY
 
       - name: Build firmware (PlatformIO, ESP32-S3)
+        timeout-minutes: 10
         run: |
           pip install "platformio==6.2.0"
           pio run -d firmware
