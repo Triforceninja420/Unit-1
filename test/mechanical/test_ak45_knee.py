@@ -1,6 +1,11 @@
 """Applied AK45-10 knee block CAD (cad/ak45_knee_lib.scad, cad/ak45_knee.scad; Craig-approved 2026-12-09 11:37 PM PT)."""
 import os
 import re
+import shutil
+import subprocess
+
+import numpy as np
+import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SIZES = ["S", "HD-S", "M", "HD-M", "L", "HD"]
@@ -53,6 +58,21 @@ def test_doc_block_is_current():
     K = _mod()
     t = open(K.DOC, encoding="utf-8").read()
     assert K.current(t) == K.render()
+
+
+@pytest.mark.skipif(shutil.which("openscad") is None, reason="openscad not installed")
+def test_s_yoke_volume_and_centroid_match_cad(tmp_path):
+    stl = tmp_path / "yoke.stl"
+    subprocess.run(["openscad", "--hardwarnings", "-D", 'variant="S"', "-D", 'part="yoke"',
+                    "-o", str(stl), os.path.join(ROOT, "cad", "ak45_knee.scad")], check=True, capture_output=True)
+    vertices = np.array([[float(x) for x in line.split()[1:]] for line in stl.read_text().splitlines()
+                         if line.strip().startswith("vertex ")]).reshape(-1, 3, 3)
+    volumes = np.einsum("ij,ij->i", vertices[:, 0], np.cross(vertices[:, 1], vertices[:, 2])) / 6
+    volume = volumes.sum()
+    centroid_y = (volumes * vertices[:, :, 1].sum(axis=1) / 4).sum() / volume
+    measured = _mod().CAD["S"]["yoke"]
+    assert abs(volume / 1000 - measured[0]) < 0.001
+    assert abs(centroid_y - measured[1]) < 0.01
 
 
 def test_stage1_applied_craig_picks():

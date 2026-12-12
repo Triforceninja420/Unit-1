@@ -23,7 +23,8 @@ def test_final_is_unchanged_and_gaps_are_additive():
     # Now also includes the stage drawn beside the ankle (fork and cradle growth, drawn stage over 187 g: +59.5 to +82.2 g per robot,
     # sim/sim_mass.py d9_net_g; Craig 7:53 AM PT 2026-12-10, D9); before it: S 12.18-14.17, HD-S 13.60-15.76, M 13.24-15.41, HD-M 15.24-17.62,
     # L 14.69-17.06, HD 15.90-18.39.
-    want = {"S": (12.23, 14.23), "HD-S": (13.68, 15.83), "M": (13.30, 15.47), "HD-M": (15.32, 17.70), "L": (14.75, 17.12), "HD": (15.98, 18.47)}
+    # S 12.23-14.23 before the S knee block was widened 73.20 -> 78.50 mm (+6.7 g per robot, Craig 2026-12-11 5:42 PM PT)
+    want = {"S": (12.24, 14.24), "HD-S": (13.68, 15.83), "M": (13.30, 15.47), "HD-M": (15.32, 17.70), "L": (14.75, 17.12), "HD": (15.98, 18.47)}
     for n, w in want.items():
         lo, hi = M.final(n)
         assert abs(lo - w[0]) < 0.006 and abs(hi - w[1]) < 0.006, n               # final() is not touched by this layer

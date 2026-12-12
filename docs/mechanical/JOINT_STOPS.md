@@ -258,7 +258,7 @@ Bare = first angle with less than 0.5 mm bare-frame gap; skin = first angle wher
 | Hip flexion skin contact, knee 90° / 135° (deg) | 104.5 / 104.5 | 96.0 / 96.0 | 102.5 / 102.5 | 92.8 / 92.8 | 99.5 / 99.5 | 91.0 / 91.0 |
 | Hip adduction vs the other (straight) leg, bare / skin (deg): firmware coupled limit | 10.0 / 9.0 | 11.5 / 9.8 | 13.5 / 12.5 | 14.8 / 13.0 | 16.5 / 15.5 | 16.0 / 14.5 |
 | AK45 knee blocks: gap between the knees at hip roll 0, yaw 0 (mm, bare) | 25.4 | 31.1 | 38.0 | 43.6 | 50.8 | 50.0 |
-| Hip yaw: AK45 knee swept radius about the yaw axis (mm); gap between full swept circles (mm) | 45.0; -4.2 | 55.0; -17.7 | 51.8; -5.0 | 56.7; -8.3 | 52.8; 5.9 | 57.8; -4.1 |
+| Hip yaw: AK45 knee swept radius about the yaw axis (mm); gap between full swept circles (mm) | 49.9; -14.0 | 55.0; -17.7 | 51.8; -5.0 | 56.7; -8.3 | 52.8; 5.9 | 57.8; -4.1 |
 | Hip yaw: knee medial reach over ±50° (mm); knee gap with both legs at the worst yaw (mm, bare; negative = clash: coupled limit) | 39.0; 7.8 | 39.2; 13.8 | 39.0; 20.5 | 39.3; 26.4 | 39.1; 33.3 | 39.4; 32.8 |
 | Shoulder pivots apart, old 0.259 H -> moved out (mm); per side | 116.29 -> 134.76; +9.23 | 125.10 -> 153.58; +14.24 | 133.64 -> 152.21; +9.28 | 142.45 -> 171.03; +14.29 | 151.26 -> 169.84; +9.29 | 151.26 -> 179.84; +14.29 |
 | Shoulder: upper-arm gap to the torso / bay side at roll 0 (mm, bare; negative = overlap) | 7.00 | 11.00 | 7.00 | 11.00 | 7.00 | 11.00 |
@@ -280,13 +280,13 @@ Stall = the servo's stall torque at the 11.5 V / 6 V rail (`sim/mujoco/servos.py
 
 | Joint | Servo | Lug r (mm) | Stall into stop (N) | Inertia (kg·m²) | Run-away KE (mJ) | Run-away peak (N) | Capped KE (mJ) | Capped peak (N) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hip pitch | MX-64AT | 18 | 318 | 0.0345 | 686.9 | 1776 | 61.8 | 449 |
-| Hip roll | XM540-W270-T | 18 | 570 | 0.0348 | 159.2 | 908 | 14.3 | 601 |
-| Hip yaw | XM430-W350-T | 16 | 246 | 0.0005 | 5.3 | 258 | 0.5 | 247 |
-| Shoulder roll | MX-64AT | 18 | 318 | 0.0202 | 401.4 | 1170 | 36.1 | 395 |
-| Shoulder pitch | MX-64AT | 18 | 318 | 0.0203 | 404.0 | 1175 | 36.4 | 395 |
+| Hip pitch | MX-64AT | 18 | 318 | 0.0356 | 707.1 | 1818 | 63.6 | 453 |
+| Hip roll | XM540-W270-T | 18 | 570 | 0.0363 | 165.9 | 922 | 14.9 | 602 |
+| Hip yaw | XM430-W350-T | 16 | 246 | 0.0011 | 11.5 | 273 | 1.0 | 248 |
+| Shoulder roll | MX-64AT | 18 | 318 | 0.0204 | 406.3 | 1180 | 36.6 | 396 |
+| Shoulder pitch | MX-64AT | 18 | 318 | 0.0206 | 408.8 | 1185 | 36.8 | 396 |
 | Shoulder yaw | XM430-W350-T | 16 | 246 | 0.0001 | 0.9 | 248 | 0.1 | 246 |
-| Elbow | STS3215 | 14 | 116 | 0.0062 | 60.3 | 280 | 5.4 | 130 |
+| Elbow | STS3215 | 14 | 116 | 0.0062 | 60.2 | 280 | 5.4 | 130 |
 | Forearm roll | STS3032 | 10 | 44 | 0.0000 | 1.9 | 51 | 0.2 | 45 |
 | Wrist flex | STS3032 | 10 | 44 | 0.0002 | 16.7 | 108 | 1.5 | 50 |
 | Wrist deviation | STS3032 | 10 | 44 | 0.0003 | 17.8 | 112 | 1.6 | 50 |

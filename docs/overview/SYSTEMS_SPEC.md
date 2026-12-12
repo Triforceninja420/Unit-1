@@ -306,7 +306,7 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 
 | Size | Low | High | Headroom to 40.82 kg (90 lb) at the high end | Published before this change |
 | :--- | :--- | :--- | :--- | :--- |
-| S | 12.23 | 14.23 | +26.59 | 8.55 to 10.21 |
+| S | 12.24 | 14.24 | +26.58 | 8.55 to 10.21 |
 | M | 13.30 | 15.47 | +25.35 | 9.53 to 11.44 |
 | L | 14.75 | 17.12 | +23.70 | 10.75 to 12.94 |
 | HD | 15.98 | 18.47 | +22.35 | 11.78 to 14.19 |
@@ -329,8 +329,8 @@ Branch sums: 12 V 69.2 A (= 2 × 15.7 + 2 × 8.4 + 2 × 10.5; 68.2 A with XM540 
 | 9. 6S power system (AK45-10 knees; docs/electrical/POWER_6S.md): packs S and HD-S 6S1P 450 g, M 6S1P 450 g (needs Craig's OK), L, HD and HD-M Nexus 6S2P 900 g; knee feeds 10 AWG and two 15 A fuses (knee actuator mass not included: knee job) | 10.91 to 12.94 | 11.93 to 14.17 | 13.37 to 15.85 | 14.40 to 17.09 | 12.15 to 14.40 | 13.76 to 16.29 |
 | 10. Grown rear pod (Craig 12:36 AM PT S and M packs in the pod, 12:37 AM PT full 6S reserve bank): bank +180 g (0.60 kg 10S string vs 0.42 kg 7S placeholder); pod shell growth by surface area (GUESS) S +9-28, HD-S +6-21, M +14-37, HD-M/L/HD +5-17 g | 11.10 to 13.13 | 12.13 to 14.36 | 13.56 to 16.04 | 14.59 to 17.29 | 12.33 to 14.58 | 13.95 to 16.49 |
 | 10a. Lengthened forearms, both arms (Craig 2:53 AM PT 2026-12-10, docs/mechanical/ARM_WRIST.md): forearm link S +36.25, HD-S +36.50, M +27.25, HD-M +27.50, L +18.25, HD +23.00 mm; printed bar, skin and sheaths over the added length, from bom/arm_wrist.py mass_extra_g (ESTIMATE) | 11.18 to 13.21 | 12.20 to 14.44 | 13.62 to 16.10 | 14.70 to 17.40 | 12.47 to 14.72 | 14.07 to 16.61 |
-| 11. AK45-10 knee block net of the XH540 it replaces, springs and CAN (GUESS), from sim/sim_mass.py knee_net_g (Jade's call for Craig's review, 12:59 AM PT) | 11.63 to 13.70 | 12.68 to 14.97 | 14.11 to 16.65 | 15.27 to 18.03 | 13.00 to 15.30 | 14.63 to 17.22 |
-| 12. Drawn ankle joints net of the replaced feet share of the undrawn-structure guess (Jade's call for Craig's review, 12:59 AM PT) plus the 2.5:1 stage on both ankle pitch servos, 2 x 187 g (Craig 6:31 AM PT 2026-12-10, ankle pick A1; ESTIMATE), from sim/sim_mass.py ankle_net_g = final | 12.23 to 14.23 | 13.30 to 15.47 | 14.75 to 17.12 | 15.98 to 18.47 | 13.68 to 15.83 | 15.32 to 17.70 |
+| 11. AK45-10 knee block net of the XH540 it replaces, springs and CAN (GUESS), from sim/sim_mass.py knee_net_g (Jade's call for Craig's review, 12:59 AM PT) | 11.63 to 13.71 | 12.68 to 14.97 | 14.11 to 16.65 | 15.27 to 18.03 | 13.00 to 15.30 | 14.63 to 17.22 |
+| 12. Drawn ankle joints net of the replaced feet share of the undrawn-structure guess (Jade's call for Craig's review, 12:59 AM PT) plus the 2.5:1 stage on both ankle pitch servos, 2 x 187 g (Craig 6:31 AM PT 2026-12-10, ankle pick A1; ESTIMATE), from sim/sim_mass.py ankle_net_g = final | 12.24 to 14.24 | 13.30 to 15.47 | 14.75 to 17.12 | 15.98 to 18.47 | 13.68 to 15.83 | 15.32 to 17.70 |
 
 **Electrical hardware, bottom-up (g, same at every size): 2200 to 2610**
 

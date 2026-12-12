@@ -32,7 +32,7 @@ The 12 V hub rails use a one-way buck and the Protect module blocks reverse curr
 
 | Quantity | S | HD-S | M | HD-M | L | HD |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Robot mass used, published high end (kg) | 14.23 | 15.83 | 15.47 | 17.70 | 17.12 | 18.47 |
+| Robot mass used, published high end (kg) | 14.24 | 15.83 | 15.47 | 17.70 | 17.12 | 18.47 |
 | Peak net knee torque stance to 90° (N·m; the 7.0 N·m peak is the limit) | 4.33 | 4.67 | 4.67 | 4.67 | 4.67 | 4.67 |
 | One-leg weight-acceptance torque, 15° past the stance (N·m) | 4.24 | 4.50 | 4.55 | 5.03 | 5.10 | 5.37 |
 | **Controlled lowering, 30°/s, two knees (W)** | 4.5 | 4.9 | 4.9 | 4.9 | 4.9 | 4.9 |

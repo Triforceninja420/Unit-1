@@ -419,6 +419,7 @@ Items closed without a bench (documentation or a stand-in change): 6, 9, 16, 19 
 | B44 | | | | | |
 | B45 | | | | | |
 | B46 | | | | | |
+| B47 | | | | | |
 
 ## 4. Added procedures (appended)
 
@@ -488,3 +489,12 @@ The full silicone body is the primary walking configuration (Craig 3:29 PM PT). 
 
 - **Requirement:** before any slope-aware walking (docs/sim/UPHILL_FIX.md), the IMU attitude is calibrated on a level floor at startup so that the residual bias is within +-0.25 deg per axis (ESTIMATE; the sensor model's static bias is 1.5 deg, larger than the 1 deg slope).
 - **Status:** requirement recorded; procedure not written. **For the fabricator:** the physical calibration procedure and the bench ramp test (toe stub on a real incline, E110). No measurement yet.
+### B47. Hanging arm against the knee block, 4 mm crank plate and the longer S knee tube (Craig picked option 1 at 6:50 PM PT, 2026-12-11; OPEN_FLAGS E111; branch `s-knee-block-2026-12-11`)
+
+- **For the fabricator:** fit check on the built robot, all six sizes.
+- **Measure:** with the robot standing, arms hanging at rest (shoulder roll 0, elbow straight, legs straight, hip yaw 0), the lateral gap or overlap between the hanging forearm and hand and the lateral side of the knee block (knee tube end and yoke cheek B), left and right, bare and with skin. Also sweep shoulder pitch and elbow flexion through the ranges the arm uses when walking past the knee, and note any contact. Layout estimate (ESTIMATE): S forearm overlap 8.30 mm at the tube end and 6.30 mm at the cheeks after the S knee block was widened to 78.50 mm; S hand clearance 1.70 mm (tube) and 3.70 mm (cheeks); forearm overlap at the tube end at the other sizes HD-S 6.46, M 5.71, HD-M 3.47, L 2.17, HD 1.98 mm. Also check the 4 mm crank plate of the J6248P front stack for stress and deflection at the crank loads (`docs/mechanical/PARALLEL_ANKLE_RSU.md` section 18, pick C), and the longer S knee tube (tube lever 8.5 -> 13.8 mm, bending stress 36.6 -> 59.3 MPa, margin 3.9x to 234 MPa yield, ESTIMATE) for fit, retention and deflection under load.
+- **Equipment:** feeler gauges or a depth gauge, contact tape or marking dye on the knee block lateral face, a dial indicator for deflection.
+- **Conditions:** robot powered off and supported, skin off then skin on; room temperature.
+- **Pass:** record the measured gaps and overlaps at every size `[none]`; any contact, rub mark or deflection beyond the estimate is reported. Craig accepted the overlap for now (option 1, 6:50 PM PT); any design change after the check is his call.
+- **If it fails:** report the measured gaps to Craig; no change is made without his pick.
+- **Record:** append the result to section 3 of this file as B47 and update OPEN_FLAGS E111.
