@@ -1,0 +1,1958 @@
+{
+ "title": "Six-foot L ankle clearance, scenario C ankle actuators (X15-450 pitch, AK80-64 roll), 98.74 kg light frame (capMRC)",
+ "date": "2026-12-12",
+ "author": "Jade (Craig standing auto-pick rule, 5:58 AM PT)",
+ "estimate": "MuJoCo sim ESTIMATES; envelope shapes from datasheet sizes + ESTIMATE cranks/rods/lugs; practice sets only (ROBUST + TUNE, 19 flat); no held-out set run",
+ "code": "sim/mujoco/six_foot_ankle_envelope.py",
+ "controller": "six_foot_retune.RETUNE_BLITE (PR #54 per-joint gains)",
+ "k": 3.1335616438,
+ "rule_mm": 62.67,
+ "layouts": {
+  "base_lo_med_w0": {
+   "desc": "before: motors on the inner face of the lower shank, symmetric heel lugs +-45 mm",
+   "flat_strict": "18/19",
+   "fails": [
+    "mass_+6pct"
+   ],
+   "env_gap_min_strict_mm": -79.6,
+   "env_gap_min_strict_pair": [
+    "L_env0",
+    "R_env0",
+    8.04
+   ],
+   "env_gap_min_strict_run": "seed2",
+   "env_gap_min_all_upright_mm": -79.6,
+   "env_gap_min_all_pair": [
+    "L_env0",
+    "R_env0",
+    8.04
+   ],
+   "env_gap_min_all_run": "seed2",
+   "bare_leg_gap_min_strict_mm": -49.4,
+   "median_speed_strict_mps": 0.7574,
+   "selfcheck": {
+    "full": {
+     "env_vs_thigh_mm": 33.4,
+     "lugs_vs_shank_motors_mm": -41.9,
+     "motors_vs_foot_mm": -46.6
+    },
+    "walk": {
+     "env_vs_thigh_mm": 90.8,
+     "lugs_vs_shank_motors_mm": -6.4,
+     "motors_vs_foot_mm": -6.2
+    }
+   },
+   "runs": [
+    {
+     "run": "seed0",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7732,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": -5.6,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      7.12
+     ],
+     "leg_gap_mm": 12.9,
+     "dt": 5.5
+    },
+    {
+     "run": "seed1",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7574,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": -21.3,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      7.16
+     ],
+     "leg_gap_mm": -43.9,
+     "dt": 5.5
+    },
+    {
+     "run": "seed2",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7877,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": -79.6,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      8.04
+     ],
+     "leg_gap_mm": -49.4,
+     "dt": 5.4
+    },
+    {
+     "run": "seed3",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6845,
+     "end_tilt_deg": 1.2,
+     "env_gap_mm": -58.6,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      12.08
+     ],
+     "leg_gap_mm": -39.8,
+     "dt": 5.4
+    },
+    {
+     "run": "seed4",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7741,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": -31.7,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      7.16
+     ],
+     "leg_gap_mm": -49.0,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x0.99",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7854,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": -16.8,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      12.4
+     ],
+     "leg_gap_mm": -16.3,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x1.01",
+     "fell": false,
+     "strict": true,
+     "sp": 0.748,
+     "end_tilt_deg": 1.0,
+     "env_gap_mm": -77.9,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      12.4
+     ],
+     "leg_gap_mm": -42.3,
+     "dt": 5.4
+    },
+    {
+     "run": "friction_x0.7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7501,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": -8.6,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      1.6
+     ],
+     "leg_gap_mm": 12.0,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+3pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7431,
+     "end_tilt_deg": 1.8,
+     "env_gap_mm": -29.4,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      10.52
+     ],
+     "leg_gap_mm": -16.2,
+     "dt": 5.4
+    },
+    {
+     "run": "seed7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7576,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": -9.7,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      2.44
+     ],
+     "leg_gap_mm": 17.9,
+     "dt": 5.4
+    },
+    {
+     "run": "seed8",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7043,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": -29.2,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      11.84
+     ],
+     "leg_gap_mm": -2.0,
+     "dt": 5.5
+    },
+    {
+     "run": "seed9",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7582,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": -52.7,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      12.2
+     ],
+     "leg_gap_mm": -28.4,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+4pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7415,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": -26.0,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      7.76
+     ],
+     "leg_gap_mm": -4.0,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+6pct",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 36.4,
+     "env_gap_mm": -29.4,
+     "env_pair": [
+      "L_env0",
+      "R_foot_col0",
+      5.28
+     ],
+     "leg_gap_mm": -49.0,
+     "dt": 2.6
+    },
+    {
+     "run": "friction_x0.65",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7142,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": -15.4,
+     "env_pair": [
+      "R_env0",
+      "L_sole_foremid",
+      2.0
+     ],
+     "leg_gap_mm": 1.1,
+     "dt": 5.4
+    },
+    {
+     "run": "friction_x0.55",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6373,
+     "end_tilt_deg": 1.0,
+     "env_gap_mm": 4.7,
+     "env_pair": [
+      "L_env0",
+      "R_sole_foremid",
+      1.6
+     ],
+     "leg_gap_mm": 24.7,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x0.985",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7793,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": -55.5,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      7.12
+     ],
+     "leg_gap_mm": -24.6,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x1.015",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7698,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": -46.9,
+     "env_pair": [
+      "L_env0",
+      "R_env0",
+      8.0
+     ],
+     "leg_gap_mm": -29.3,
+     "dt": 5.4
+    },
+    {
+     "run": "seed10_mass_+2pct_friction_x0.75",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7292,
+     "end_tilt_deg": 1.7,
+     "env_gap_mm": -0.6,
+     "env_pair": [
+      "R_env0",
+      "L_sole_foremid",
+      2.0
+     ],
+     "leg_gap_mm": 1.9,
+     "dt": 5.4
+    }
+   ]
+  },
+  "hi_in_l25_w0": {
+   "desc": "motors inline high in the shank, heel lugs +-25 mm, stance as built",
+   "flat_strict": "18/19",
+   "fails": [
+    "mass_+6pct"
+   ],
+   "env_gap_min_strict_mm": 37.3,
+   "env_gap_min_strict_pair": [
+    "R_env4",
+    "L_foot_col0",
+    7.8
+   ],
+   "env_gap_min_strict_run": "seed2",
+   "env_gap_min_all_upright_mm": 28.4,
+   "env_gap_min_all_pair": [
+    "R_env4",
+    "L_foot_struct",
+    5.32
+   ],
+   "env_gap_min_all_run": "mass_+6pct",
+   "bare_leg_gap_min_strict_mm": -49.4,
+   "median_speed_strict_mps": 0.7574,
+   "selfcheck": {
+    "full": {
+     "env_vs_thigh_mm": -55.9,
+     "lugs_vs_shank_motors_mm": -33.1,
+     "motors_vs_foot_mm": 59.5
+    },
+    "walk": {
+     "env_vs_thigh_mm": -2.0,
+     "lugs_vs_shank_motors_mm": -4.2,
+     "motors_vs_foot_mm": 89.8
+    }
+   },
+   "runs": [
+    {
+     "run": "seed0",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7732,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 86.2,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 12.9,
+     "dt": 5.4
+    },
+    {
+     "run": "seed1",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7574,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 46.5,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.16
+     ],
+     "leg_gap_mm": -43.9,
+     "dt": 5.4
+    },
+    {
+     "run": "seed2",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7877,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 37.3,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.8
+     ],
+     "leg_gap_mm": -49.4,
+     "dt": 5.3
+    },
+    {
+     "run": "seed3",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6845,
+     "end_tilt_deg": 1.2,
+     "env_gap_mm": 72.8,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      10.08
+     ],
+     "leg_gap_mm": -39.8,
+     "dt": 5.4
+    },
+    {
+     "run": "seed4",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7741,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 45.5,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.16
+     ],
+     "leg_gap_mm": -49.0,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x0.99",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7854,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 67.5,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      7.2
+     ],
+     "leg_gap_mm": -16.3,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x1.01",
+     "fell": false,
+     "strict": true,
+     "sp": 0.748,
+     "end_tilt_deg": 1.0,
+     "env_gap_mm": 43.9,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.8
+     ],
+     "leg_gap_mm": -42.3,
+     "dt": 5.4
+    },
+    {
+     "run": "friction_x0.7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7501,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 79.0,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      1.84
+     ],
+     "leg_gap_mm": 12.0,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+3pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7431,
+     "end_tilt_deg": 1.8,
+     "env_gap_mm": 72.2,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": -16.2,
+     "dt": 5.4
+    },
+    {
+     "run": "seed7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7576,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 84.6,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 17.9,
+     "dt": 5.5
+    },
+    {
+     "run": "seed8",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7043,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 83.6,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      7.2
+     ],
+     "leg_gap_mm": -2.0,
+     "dt": 5.4
+    },
+    {
+     "run": "seed9",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7582,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 61.6,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.16
+     ],
+     "leg_gap_mm": -28.4,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+4pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7415,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 96.7,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": -4.0,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+6pct",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 36.4,
+     "env_gap_mm": 28.4,
+     "env_pair": [
+      "R_env4",
+      "L_foot_struct",
+      5.32
+     ],
+     "leg_gap_mm": -49.0,
+     "dt": 2.6
+    },
+    {
+     "run": "friction_x0.65",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7142,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 77.2,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      1.84
+     ],
+     "leg_gap_mm": 1.1,
+     "dt": 5.4
+    },
+    {
+     "run": "friction_x0.55",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6373,
+     "end_tilt_deg": 1.0,
+     "env_gap_mm": 69.0,
+     "env_pair": [
+      "R_env4",
+      "L_toe1_col0",
+      5.36
+     ],
+     "leg_gap_mm": 24.7,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x0.985",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7793,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 69.9,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.16
+     ],
+     "leg_gap_mm": -24.6,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x1.015",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7698,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 71.9,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": -29.3,
+     "dt": 5.4
+    },
+    {
+     "run": "seed10_mass_+2pct_friction_x0.75",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7292,
+     "end_tilt_deg": 1.7,
+     "env_gap_mm": 75.4,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 1.9,
+     "dt": 5.4
+    }
+   ]
+  },
+  "hi_in_l25_w15": {
+   "desc": "same + wider stance, hips +15 mm per side",
+   "flat_strict": "17/19",
+   "fails": [
+    "seed8",
+    "mass_+6pct"
+   ],
+   "env_gap_min_strict_mm": 72.0,
+   "env_gap_min_strict_pair": [
+    "R_env4",
+    "L_foot_col0",
+    7.84
+   ],
+   "env_gap_min_strict_run": "mass_+3pct",
+   "env_gap_min_all_upright_mm": 38.6,
+   "env_gap_min_all_pair": [
+    "R_env4",
+    "L_foot_struct",
+    5.4
+   ],
+   "env_gap_min_all_run": "mass_+6pct",
+   "bare_leg_gap_min_strict_mm": -40.4,
+   "median_speed_strict_mps": 0.7243,
+   "selfcheck": {
+    "full": {
+     "env_vs_thigh_mm": -55.9,
+     "lugs_vs_shank_motors_mm": -33.1,
+     "motors_vs_foot_mm": 59.5
+    },
+    "walk": {
+     "env_vs_thigh_mm": -2.0,
+     "lugs_vs_shank_motors_mm": -4.2,
+     "motors_vs_foot_mm": 89.8
+    }
+   },
+   "runs": [
+    {
+     "run": "seed0",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7147,
+     "end_tilt_deg": 0.5,
+     "env_gap_mm": 76.2,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      8.28
+     ],
+     "leg_gap_mm": -33.3,
+     "dt": 5.5
+    },
+    {
+     "run": "seed1",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7254,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 80.8,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.8
+     ],
+     "leg_gap_mm": -21.9,
+     "dt": 5.4
+    },
+    {
+     "run": "seed2",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7796,
+     "end_tilt_deg": 1.0,
+     "env_gap_mm": 72.4,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      8.52
+     ],
+     "leg_gap_mm": -40.3,
+     "dt": 5.4
+    },
+    {
+     "run": "seed3",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6906,
+     "end_tilt_deg": 2.2,
+     "env_gap_mm": 103.4,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 15.7,
+     "dt": 5.4
+    },
+    {
+     "run": "seed4",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6885,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 86.3,
+     "env_pair": [
+      "R_env4",
+      "L_foot_struct",
+      7.16
+     ],
+     "leg_gap_mm": -19.7,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x0.99",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7441,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 87.7,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 8.2,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x1.01",
+     "fell": false,
+     "strict": true,
+     "sp": 0.766,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 90.3,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 12.8,
+     "dt": 5.5
+    },
+    {
+     "run": "friction_x0.7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6644,
+     "end_tilt_deg": 0.5,
+     "env_gap_mm": 115.5,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.96
+     ],
+     "leg_gap_mm": 49.4,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+3pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6656,
+     "end_tilt_deg": 1.1,
+     "env_gap_mm": 72.0,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.84
+     ],
+     "leg_gap_mm": -40.4,
+     "dt": 5.4
+    },
+    {
+     "run": "seed7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7267,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 91.7,
+     "env_pair": [
+      "L_env4",
+      "R_sole_foremid",
+      2.4
+     ],
+     "leg_gap_mm": -6.9,
+     "dt": 5.4
+    },
+    {
+     "run": "seed8",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 100.0,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 26.7,
+     "dt": 5.4
+    },
+    {
+     "run": "seed9",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7554,
+     "end_tilt_deg": 2.1,
+     "env_gap_mm": 87.3,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 10.2,
+     "dt": 5.5
+    },
+    {
+     "run": "mass_+4pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6603,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 86.4,
+     "env_pair": [
+      "R_env1",
+      "L_sole_foremid",
+      2.92
+     ],
+     "leg_gap_mm": 19.3,
+     "dt": 5.6
+    },
+    {
+     "run": "mass_+6pct",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 35.6,
+     "env_gap_mm": 38.6,
+     "env_pair": [
+      "R_env4",
+      "L_foot_struct",
+      5.4
+     ],
+     "leg_gap_mm": -23.0,
+     "dt": 3.0
+    },
+    {
+     "run": "friction_x0.65",
+     "fell": false,
+     "strict": true,
+     "sp": 0.5876,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 85.4,
+     "env_pair": [
+      "L_env4",
+      "R_sole_ball",
+      5.84
+     ],
+     "leg_gap_mm": 35.0,
+     "dt": 5.4
+    },
+    {
+     "run": "friction_x0.55",
+     "fell": false,
+     "strict": true,
+     "sp": 0.5859,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 104.3,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.96
+     ],
+     "leg_gap_mm": 51.6,
+     "dt": 5.5
+    },
+    {
+     "run": "knee_x0.985",
+     "fell": false,
+     "strict": true,
+     "sp": 0.793,
+     "end_tilt_deg": 1.0,
+     "env_gap_mm": 84.9,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.76
+     ],
+     "leg_gap_mm": -6.4,
+     "dt": 5.5
+    },
+    {
+     "run": "knee_x1.015",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7431,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 87.7,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 17.9,
+     "dt": 5.5
+    },
+    {
+     "run": "seed10_mass_+2pct_friction_x0.75",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7243,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 96.0,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 26.5,
+     "dt": 5.5
+    }
+   ]
+  },
+  "hi_in_l25_w25": {
+   "desc": "same + wider stance, hips +25 mm per side",
+   "flat_strict": "15/19",
+   "fails": [
+    "knee_x1.01",
+    "seed9",
+    "mass_+6pct",
+    "friction_x0.65"
+   ],
+   "env_gap_min_strict_mm": 79.1,
+   "env_gap_min_strict_pair": [
+    "R_env4",
+    "L_sole_ball",
+    1.84
+   ],
+   "env_gap_min_strict_run": "seed0",
+   "env_gap_min_all_upright_mm": 47.5,
+   "env_gap_min_all_pair": [
+    "R_env4",
+    "L_foot_col0",
+    5.36
+   ],
+   "env_gap_min_all_run": "friction_x0.65",
+   "bare_leg_gap_min_strict_mm": -26.3,
+   "median_speed_strict_mps": 0.7128,
+   "selfcheck": {
+    "full": {
+     "env_vs_thigh_mm": -55.9,
+     "lugs_vs_shank_motors_mm": -33.1,
+     "motors_vs_foot_mm": 59.5
+    },
+    "walk": {
+     "env_vs_thigh_mm": -2.0,
+     "lugs_vs_shank_motors_mm": -4.2,
+     "motors_vs_foot_mm": 89.8
+    }
+   },
+   "runs": [
+    {
+     "run": "seed0",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7401,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 79.1,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": -24.6,
+     "dt": 5.5
+    },
+    {
+     "run": "seed1",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6333,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 122.1,
+     "env_pair": [
+      "R_env4",
+      "L_foot_struct",
+      7.16
+     ],
+     "leg_gap_mm": 7.6,
+     "dt": 5.5
+    },
+    {
+     "run": "seed2",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7442,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 96.6,
+     "env_pair": [
+      "R_env4",
+      "L_sole_foremid",
+      1.96
+     ],
+     "leg_gap_mm": 5.2,
+     "dt": 5.5
+    },
+    {
+     "run": "seed3",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7372,
+     "end_tilt_deg": 1.1,
+     "env_gap_mm": 92.0,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 18.6,
+     "dt": 5.4
+    },
+    {
+     "run": "seed4",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6985,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 110.7,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 33.1,
+     "dt": 5.5
+    },
+    {
+     "run": "knee_x0.99",
+     "fell": false,
+     "strict": true,
+     "sp": 0.721,
+     "end_tilt_deg": 1.1,
+     "env_gap_mm": 88.9,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 14.2,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x1.01",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 39.3,
+     "env_gap_mm": 82.8,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      2.76
+     ],
+     "leg_gap_mm": 5.3,
+     "dt": 2.3
+    },
+    {
+     "run": "friction_x0.7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6909,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 101.5,
+     "env_pair": [
+      "L_env4",
+      "R_sole_ball",
+      5.08
+     ],
+     "leg_gap_mm": 49.4,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+3pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.682,
+     "end_tilt_deg": 2.1,
+     "env_gap_mm": 120.9,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 46.7,
+     "dt": 5.4
+    },
+    {
+     "run": "seed7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7784,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 87.5,
+     "env_pair": [
+      "R_env4",
+      "L_foot_struct",
+      7.72
+     ],
+     "leg_gap_mm": -26.3,
+     "dt": 5.4
+    },
+    {
+     "run": "seed8",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7083,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 88.6,
+     "env_pair": [
+      "L_env4",
+      "R_sole_ball",
+      4.04
+     ],
+     "leg_gap_mm": 21.9,
+     "dt": 5.4
+    },
+    {
+     "run": "seed9",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 40.0,
+     "env_gap_mm": 67.8,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      4.48
+     ],
+     "leg_gap_mm": -2.9,
+     "dt": 2.5
+    },
+    {
+     "run": "mass_+4pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7168,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 86.8,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      7.2
+     ],
+     "leg_gap_mm": 14.2,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+6pct",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 40.1,
+     "env_gap_mm": 59.3,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      3.64
+     ],
+     "leg_gap_mm": -19.8,
+     "dt": 2.3
+    },
+    {
+     "run": "friction_x0.65",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 39.5,
+     "env_gap_mm": 47.5,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      5.36
+     ],
+     "leg_gap_mm": -18.9,
+     "dt": 3.1
+    },
+    {
+     "run": "friction_x0.55",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6846,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 124.0,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.96
+     ],
+     "leg_gap_mm": 75.3,
+     "dt": 5.5
+    },
+    {
+     "run": "knee_x0.985",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7755,
+     "end_tilt_deg": 0.5,
+     "env_gap_mm": 89.6,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 11.0,
+     "dt": 5.5
+    },
+    {
+     "run": "knee_x1.015",
+     "fell": false,
+     "strict": true,
+     "sp": 0.5907,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 107.8,
+     "env_pair": [
+      "R_env4",
+      "L_foot_struct",
+      4.48
+     ],
+     "leg_gap_mm": 35.2,
+     "dt": 5.5
+    },
+    {
+     "run": "seed10_mass_+2pct_friction_x0.75",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7128,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 104.4,
+     "env_pair": [
+      "R_env4",
+      "L_sole_foremid",
+      1.96
+     ],
+     "leg_gap_mm": 48.7,
+     "dt": 5.5
+    }
+   ]
+  },
+  "inline_sym_w0": {
+   "desc": "motors moved (X15-450 inline 260 mm below the knee, AK80-64 on the outer face 230 mm below), symmetric heel lugs +-45 mm",
+   "flat_strict": "18/19",
+   "fails": [
+    "mass_+6pct"
+   ],
+   "env_gap_min_strict_mm": 17.3,
+   "env_gap_min_strict_pair": [
+    "R_env4",
+    "L_foot_col0",
+    7.8
+   ],
+   "env_gap_min_strict_run": "seed2",
+   "env_gap_min_all_upright_mm": 11.5,
+   "env_gap_min_all_pair": [
+    "R_env4",
+    "L_foot_struct",
+    5.32
+   ],
+   "env_gap_min_all_run": "mass_+6pct",
+   "bare_leg_gap_min_strict_mm": -49.4,
+   "median_speed_strict_mps": 0.7574,
+   "selfcheck": {
+    "full": {
+     "env_vs_thigh_mm": 38.9,
+     "lugs_vs_shank_motors_mm": -41.9,
+     "motors_vs_foot_mm": 39.4
+    },
+    "walk": {
+     "env_vs_thigh_mm": 131.9,
+     "lugs_vs_shank_motors_mm": -6.4,
+     "motors_vs_foot_mm": 69.4
+    }
+   },
+   "runs": [
+    {
+     "run": "seed0",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7732,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 70.1,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 12.9,
+     "dt": 5.4
+    },
+    {
+     "run": "seed1",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7574,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 26.6,
+     "env_pair": [
+      "R_env4",
+      "L_foot_struct",
+      7.16
+     ],
+     "leg_gap_mm": -43.9,
+     "dt": 5.4
+    },
+    {
+     "run": "seed2",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7877,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 17.3,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.8
+     ],
+     "leg_gap_mm": -49.4,
+     "dt": 5.4
+    },
+    {
+     "run": "seed3",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6845,
+     "end_tilt_deg": 1.2,
+     "env_gap_mm": 53.0,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      10.08
+     ],
+     "leg_gap_mm": -39.8,
+     "dt": 5.4
+    },
+    {
+     "run": "seed4",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7741,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 25.8,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.16
+     ],
+     "leg_gap_mm": -49.0,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x0.99",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7854,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 52.1,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.2
+     ],
+     "leg_gap_mm": -16.3,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x1.01",
+     "fell": false,
+     "strict": true,
+     "sp": 0.748,
+     "end_tilt_deg": 1.0,
+     "env_gap_mm": 24.0,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.8
+     ],
+     "leg_gap_mm": -42.3,
+     "dt": 5.4
+    },
+    {
+     "run": "friction_x0.7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7501,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 59.9,
+     "env_pair": [
+      "R_env4",
+      "L_foot_struct",
+      1.84
+     ],
+     "leg_gap_mm": 12.0,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+3pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7431,
+     "end_tilt_deg": 1.8,
+     "env_gap_mm": 54.8,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.6
+     ],
+     "leg_gap_mm": -16.2,
+     "dt": 5.4
+    },
+    {
+     "run": "seed7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7576,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 68.5,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": 17.9,
+     "dt": 5.4
+    },
+    {
+     "run": "seed8",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7043,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 67.1,
+     "env_pair": [
+      "R_env4",
+      "L_foot_struct",
+      7.64
+     ],
+     "leg_gap_mm": -2.0,
+     "dt": 5.4
+    },
+    {
+     "run": "seed9",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7582,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 41.7,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.16
+     ],
+     "leg_gap_mm": -28.4,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+4pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7415,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 79.8,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      1.84
+     ],
+     "leg_gap_mm": -4.0,
+     "dt": 5.5
+    },
+    {
+     "run": "mass_+6pct",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 36.4,
+     "env_gap_mm": 11.5,
+     "env_pair": [
+      "R_env4",
+      "L_foot_struct",
+      5.32
+     ],
+     "leg_gap_mm": -49.0,
+     "dt": 2.7
+    },
+    {
+     "run": "friction_x0.65",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7142,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 57.9,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      1.84
+     ],
+     "leg_gap_mm": 1.1,
+     "dt": 5.5
+    },
+    {
+     "run": "friction_x0.55",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6373,
+     "end_tilt_deg": 1.0,
+     "env_gap_mm": 53.7,
+     "env_pair": [
+      "R_env4",
+      "L_toe1_col0",
+      5.36
+     ],
+     "leg_gap_mm": 24.7,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x0.985",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7793,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 50.0,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.16
+     ],
+     "leg_gap_mm": -24.6,
+     "dt": 5.5
+    },
+    {
+     "run": "knee_x1.015",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7698,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 54.9,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      1.84
+     ],
+     "leg_gap_mm": -29.3,
+     "dt": 5.6
+    },
+    {
+     "run": "seed10_mass_+2pct_friction_x0.75",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7292,
+     "end_tilt_deg": 1.7,
+     "env_gap_mm": 56.4,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      1.84
+     ],
+     "leg_gap_mm": 1.9,
+     "dt": 5.6
+    }
+   ]
+  },
+  "pick_w0": {
+   "desc": "PICK: inline_sym motors; pitch rod lug 120 mm behind the ankle, 25 mm lateral; roll rod lug on the outer side of the ankle (x 0, 90 mm lateral)",
+   "flat_strict": "18/19",
+   "fails": [
+    "mass_+6pct"
+   ],
+   "env_gap_min_strict_mm": 83.2,
+   "env_gap_min_strict_pair": [
+    "L_env0",
+    "R_sole_foremid",
+    2.44
+   ],
+   "env_gap_min_strict_run": "seed2",
+   "env_gap_min_all_upright_mm": 75.5,
+   "env_gap_min_all_pair": [
+    "R_env4",
+    "L_foot_struct",
+    5.32
+   ],
+   "env_gap_min_all_run": "mass_+6pct",
+   "bare_leg_gap_min_strict_mm": -49.4,
+   "median_speed_strict_mps": 0.7574,
+   "selfcheck": {
+    "full": {
+     "env_vs_thigh_mm": 38.9,
+     "lugs_vs_shank_motors_mm": -5.2,
+     "motors_vs_foot_mm": 39.4
+    },
+    "walk": {
+     "env_vs_thigh_mm": 131.9,
+     "lugs_vs_shank_motors_mm": 5.2,
+     "motors_vs_foot_mm": 69.4
+    }
+   },
+   "runs": [
+    {
+     "run": "seed0",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7732,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 111.3,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      1.6
+     ],
+     "leg_gap_mm": 12.9,
+     "dt": 5.3
+    },
+    {
+     "run": "seed1",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7574,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 96.3,
+     "env_pair": [
+      "R_env4",
+      "L_sole_foremid",
+      7.16
+     ],
+     "leg_gap_mm": -43.9,
+     "dt": 5.4
+    },
+    {
+     "run": "seed2",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7877,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 83.2,
+     "env_pair": [
+      "L_env0",
+      "R_sole_foremid",
+      2.44
+     ],
+     "leg_gap_mm": -49.4,
+     "dt": 5.3
+    },
+    {
+     "run": "seed3",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6845,
+     "end_tilt_deg": 1.2,
+     "env_gap_mm": 112.6,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      2.44
+     ],
+     "leg_gap_mm": -39.8,
+     "dt": 5.3
+    },
+    {
+     "run": "seed4",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7741,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 98.0,
+     "env_pair": [
+      "R_env4",
+      "L_sole_foremid",
+      8.0
+     ],
+     "leg_gap_mm": -49.0,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x0.99",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7854,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 107.4,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      1.6
+     ],
+     "leg_gap_mm": -16.3,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x1.01",
+     "fell": false,
+     "strict": true,
+     "sp": 0.748,
+     "end_tilt_deg": 1.0,
+     "env_gap_mm": 93.3,
+     "env_pair": [
+      "R_env4",
+      "L_foot_col0",
+      7.84
+     ],
+     "leg_gap_mm": -42.3,
+     "dt": 5.5
+    },
+    {
+     "run": "friction_x0.7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7501,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 92.0,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      1.6
+     ],
+     "leg_gap_mm": 12.0,
+     "dt": 5.5
+    },
+    {
+     "run": "mass_+3pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7431,
+     "end_tilt_deg": 1.8,
+     "env_gap_mm": 106.1,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      1.6
+     ],
+     "leg_gap_mm": -16.2,
+     "dt": 5.3
+    },
+    {
+     "run": "seed7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7576,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 92.2,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      2.44
+     ],
+     "leg_gap_mm": 17.9,
+     "dt": 5.4
+    },
+    {
+     "run": "seed8",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7043,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 120.6,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      4.2
+     ],
+     "leg_gap_mm": -2.0,
+     "dt": 5.4
+    },
+    {
+     "run": "seed9",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7582,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 104.2,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      2.44
+     ],
+     "leg_gap_mm": -28.4,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+4pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7415,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 106.2,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      2.44
+     ],
+     "leg_gap_mm": -4.0,
+     "dt": 5.4
+    },
+    {
+     "run": "mass_+6pct",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 36.4,
+     "env_gap_mm": 75.5,
+     "env_pair": [
+      "R_env4",
+      "L_foot_struct",
+      5.32
+     ],
+     "leg_gap_mm": -49.0,
+     "dt": 2.6
+    },
+    {
+     "run": "friction_x0.65",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7142,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 83.9,
+     "env_pair": [
+      "R_env0",
+      "L_sole_foremid",
+      2.0
+     ],
+     "leg_gap_mm": 1.1,
+     "dt": 5.4
+    },
+    {
+     "run": "friction_x0.55",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6373,
+     "end_tilt_deg": 1.0,
+     "env_gap_mm": 89.2,
+     "env_pair": [
+      "R_env4",
+      "L_sole_ball",
+      5.36
+     ],
+     "leg_gap_mm": 24.7,
+     "dt": 5.3
+    },
+    {
+     "run": "knee_x0.985",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7793,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 109.7,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      2.44
+     ],
+     "leg_gap_mm": -24.6,
+     "dt": 5.4
+    },
+    {
+     "run": "knee_x1.015",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7698,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 88.1,
+     "env_pair": [
+      "L_env0",
+      "R_sole_ball",
+      2.44
+     ],
+     "leg_gap_mm": -29.3,
+     "dt": 5.3
+    },
+    {
+     "run": "seed10_mass_+2pct_friction_x0.75",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7292,
+     "end_tilt_deg": 1.7,
+     "env_gap_mm": 99.0,
+     "env_pair": [
+      "R_env0",
+      "L_sole_foremid",
+      2.0
+     ],
+     "leg_gap_mm": 1.9,
+     "dt": 5.3
+    }
+   ]
+  }
+ },
+ "pick_checks": {
+  "verify": "5/5 (geometry, limits, clearance rule entry, actuators, controller init + 1 s stand)",
+  "stand": "19/19, max end tilt 1.16 deg",
+  "flat": "18/19"
+ },
+ "notes": [
+  "bare leg-to-leg gap (feet included) is negative in every layout (-49.4 mm at stance as built): the walking feet converge; feet are not mutual contacts in the model. Open item, not an ankle-envelope part.",
+  "the 133.7 mm figure was the RSU envelope (small-L J6248P cradles x k) on the 628.5 kg similarity model; it does not apply to scenario C parts",
+  "flat 18/19 at k as written (3.1335616438); at k = 1830/584 exactly the same model gives 17/19 (friction_x0.65 flips): chaotic sensitivity, noted"
+ ]
+}

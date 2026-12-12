@@ -3406,3 +3406,18 @@ No approved spec of the small-scale sizes changed with this entry.
 - **For the fabricator:** the scenario C build drops the girdle and neck-roll actuators and the PCM; harness node counts drop by 5 CAN nodes (prices not reduced). Earlier fabricator items in section 9.5 stand, except the RS00 neck-roll mount (deferred).
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-12, about 10:50 AM PT — Six-foot L ankle clearance fix for scenario C (Craig's standing rule: always the recommended option)
+
+The 133.7 mm walking overlap was measured with the RSU envelope (small-L J6248P cradles x k) on the 628.5 kg similarity model. The scenario C models (98.74 kg) had no ankle envelope. `sim/mujoco/six_foot_ankle_envelope.py` adds one at real part sizes: X15-450 166 x 69 mm, AK80-64 98 x 61.9 mm (+3 mm each), cranks, rods and lugs (ESTIMATE). The shapes are massless and contact-free, so the light-frame dynamics are unchanged. Clearance rule: 62.67 mm (20 mm x k). Controller: PR #54 RETUNE_BLITE, practice ROBUST + TUNE only (19 flat). All numbers are MuJoCo sim ESTIMATES; results in `sim/mujoco/results/six_foot_ankle_envelope.json`.
+
+- **Before (motors on the inner face of the lower shank, symmetric heel lugs ±45 mm):** overlap 79.6 mm (gap -79.6 mm, motor to motor), flat 18/19.
+- **Candidates:** moving the motors alone (X15-450 inline in the shank, AK80-64 on the outer face) leaves 17.3 mm, because the inner heel lug still sits inside the other foot's path. A wider stance with heel lugs at ±25 mm reaches 72.0 mm at +15 mm per side but flat drops to 17/19, and 79.1 mm at +25 mm per side drops it to 15/19. Rejected for the walking cost.
+- **Pick (recommended: clears with margin, no walking cost, least mass):** ankle pitch X15-450 inline in the shank, centre 260 mm below the knee; ankle roll AK80-64 on the outer face of the shank, 230 mm below the knee; pitch rod lug 120 mm behind the ankle and 25 mm to the outer side of centre; roll rod lug on the outer side of the ankle (on the pitch axis, 90 mm out), roll crank about 0.6 x the lug lever. Walking gap: **83.2 mm** minimum on the passing runs, 75.5 mm including the failing run until it fell (rule 62.67 mm, margin +20.5 mm). Verify 5/5, stand 19/19, flat **18/19** (same as before; the fail is mass_+6pct, as in PR #57). Own-leg checks over the walking range all clear (thigh 131.9 mm, lugs 5.2 mm, motors to foot 69.4 mm).
+- **Actuator load from the offset pitch lug (ESTIMATE, 98.74 kg basis):** the roll rod also carries 25/120 of the pitch torque. AK80-64 at 0.6:1: peak 79.2 of 120 N·m, continuous 41.5 of 48 N·m. X15-450 load is unchanged (263.2 / 136.2 N·m needed vs 450 / 145 N·m).
+- **Mass and cost:** +0.09 kg (ESTIMATE, the longer heel post on both feet), giving 98.83 kg (ESTIMATE), under 100 kg. Stock $0.00. Custom: inside the existing ankle transmission ESTIMATES ($300.00 + $200.00), so the priced list stays $31,565.37.
+- **Open (design):** the bare feet still overlap while walking (-49.4 mm, feet are not contacts in the sim). This is a step-width / foot-placement controller item, not an ankle part. At the extreme model ankle angles (pitch -30/+50, roll -35/+15 deg) the heel lug comes within -5.2 mm of the placeholder shank tube; the lower shank needs a taper there in detail design.
+- **For the fabricator:** crank and rod-end sizes, the heel-post bracket, and checking rod-end loads (pitch rod up to about 2.2 kN, roll rod up to about 1.5 kN, ESTIMATE).
+
+No approved spec of the small-scale sizes changed with this entry.
+
