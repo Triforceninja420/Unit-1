@@ -2702,76 +2702,97 @@ Brief (voice, 4:45 PM PT): widen the walk-pass-8 continuous stabilizer so it hol
 
 No approved spec changed with this entry.
 
-## 2026-12-11, 5:28 PM PT — Parallel ankle tuning: Craig approved both picks (voice call)
 
-**Craig, Dec 11, 2026, 5:28 PM PT, voice call:** he approved both picks of the parallel-ankle sim entry (`docs/sim/PARALLEL_ANKLE_SIM.md`).
+## 2026-12-11, 5:33 PM PT — Get-up skill set expanded: docs/sim/GETUP_SKILLS.md (skills 3-11, spec and paper estimates only)
 
-1. **Approved: an RSU-specific tuning pass on practice sets only** (OPEN_FLAGS E89). The reason: with today's pass-8 settings no size can stand on the parallel DM-J6248P ankle (0 of 19 at every size), mainly because of the +1.5 kg on each shank, ahead of the toes. Selection and scoring use ROBUST + TUNE and FLOOR_TUNE only; HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9 and FLOOR_EVAL10 are not run.
-2. **Approved: keep the +-25 deg pitch stop and change the gait to stay inside it** (E90; step length, stance knee flexion, pelvis drop, trailing-heel and toe-off strategy). Rejected: extending the pitch stop past 25 deg.
+**Craig approved expanding the get-up skill set, 4:44 PM PT 2026-12-11** (voice call): human-style get-up methods beyond the roll-over and the half-kneel momentum rise, each with the same fall-cushioning and balance-hold requirements as the recovery spec.
 
-The work is on branch `rsu-ankle-tuning-2026-12-11`, off main at this entry. It is not merged to main without Craig's explicit go. No approved spec changed with this entry.
+- **What landed:** commit 4c3ab52 (docs/sim/GETUP_SKILLS.md, sim/getup_skills.py, docs and sim README rows) and commit a98d8fa (test/sim/test_getup_skills.py, test and root README rows, OPEN_FLAGS B26-B29). Skills added: 3 chair or seated rise (hands-free 3a, arm push 3b), 4 quadruped rise, 5 prone push-up to all fours, 6 supine to side-sit, 7 side-lying to kneel, 8 two-knee kneel to half-kneel, 9 deep squat to stand, 10 long-sit or cross-leg floor sit to stand, 11 assisted rise with a fixed support. The doc has the stage sequences, entry and exit poses, a state graph from every fall end pose to STAND (prone, supine, side, seated on the floor, kneeling, the 135 degree crouch, and a chair), per-size quasi-static torque ESTIMATES for knee, hip, ankle (J6248P RSU ankle, pitch 40.7-56.7 N m and roll 27-39 N m worst pose), shoulder, elbow and wrist, feasible / marginal / infeasible per skill and size with fallback routes, and chair heights. Nothing is simulated, trained or bench-measured; no held-out set (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10) was read or used.
+- **Same constraints as the recovery spec:** at most 4 x body weight per contact and 8 x in total, padded contacts only (cross-reference to the padding thickness check), a balance hold before each next stage, the J6248P RSU ankle, no sparring or dynamic training until the recovery chain passes one-shot validation, tuning on practice sets only.
+- **Momentum rise coverage as applied in the doc:** HD-S, M, HD-M, L and HD (the HD-S extension is recorded in its own entry above, approved 5:03 PM PT); S has no momentum route. HD-S is marginal (7.2 N m needed at 90 degrees against the 7.0 N m AK45-10 peak, rise work need / available 0.67); its backups are the pike rise of skill 4 (knee 5.8 N m, r 0.83) and the assisted rise (5.0 N m, r 0.72). S rises by the pike rise of skill 4 (knee 4.8 N m, r 0.69).
+- **Results in short (ESTIMATES, sim masses, drawn actuators):** the arm-push chair rise (3b) is feasible at S, HD-S and M and marginal at HD-M, L and HD (r 0.87-0.98); the assisted rise (11) is feasible at S to M and marginal at HD-M, L and HD; kneel to half-kneel (8) is feasible to marginal at all sizes. The floor rises 5, 6 and 7 are limited by the shoulder and the elbow (STS3250, 4.90 N m stall) at HD-S and up, and skill 4 and skill 10 are limited by the wrist servo (STS3032, 0.44 N m stall) at HD-M, L and HD, so those three sizes have no unassisted floor rise on today's parts. Skills 2, 4 (squat stage) and 9 pass above S only on a thin rise-work check.
+- **Jade's calls for Craig's review:** numbering (1 roll-over, 2 half-kneel momentum rise, 3-11 as briefed); rating thresholds (feasible r at most 0.85, marginal at most 1.0, or over 1.0 on a rise stage that passes the rise-work check); body and arm model constants; chair height 1.3-1.8 x thigh length, recommended 1.6 x (176 / 189 / 202 / 216 / 229 / 229 mm at S / HD-S / M / HD-M / L / HD); balance holds 0.5 s at ground-supported nodes, 1.0 s before one-knee or one-foot stages, then the 3 s stand check; touchdown speed at most 0.5 m/s at planned contacts; forearm prop as the default side-sit posture; skill 10 routed through skill 4 or skill 7; skill 11 support at about the standing hip height, fixed and push-tested at 0.3 x body weight; a palm-heel push contact defined separately from the wrist payload cap; the pike rise added to skill 4 as the non-momentum stand at S and the HD-S backup.
+- **Flags:** OPEN_FLAGS B26 (torque and work shortfalls of the new skills), B27 (palm weight-bearing is not supported by the current hand design: no load case, no wrist extension stop rating; wrist cap 39-51 N at stall and 13-17 N rated per hand against palm stage loads of 34-59 N), B28 (padding check does not cover the new contacts), B29 (foot and ankle geometry for the new poses, kneel pad at S and HD-S, cross-leg hip range).
+- **Picks for Craig (my recommendation in brackets):** (1) palm weight-bearing for the hands: (a) make it a hand requirement [recommended], (b) forearm contact only, (c) accept the wrist servo as the limit. (2) Kneel pad at S and HD-S too: (a) add it [recommended], (b) leave them without. (3) Floor rises at HD-M, L and HD: (a) accept assisted rises and the half-kneel route only until the sim shows otherwise [recommended], (b) require a stronger elbow and shoulder there.
+- **For the fabricator (not Craig):** the wrist extension stop and palm structure rating, the elbow extension stop rating, the physical padding thickness check for all contacts, the seat, step and rail test fixtures, bay-to-hand clearance in the bear stance. Follow-up for the walk sim job: new initial-pose scenarios on practice seeds only; cross-reference from FALL_RECOVERY.md once JAD-74's edit has landed.
 
-## 2026-12-11, 6:15 PM PT — RSU ankle tuning pass: results (branch only)
+No approved spec changed with this entry.
 
-Craig approved 5:44 PM PT: in-gait stabilizer searched inside the RSU tuning pass; serial picks stay at stab_gait 0.
+## 2026-12-11, 5:25 PM PT — L standing stability analysis and fix plan (Jade; sim ESTIMATES)
 
-**Craig, Dec 11, 2026, 5:50 PM PT (approved):** (a) keep +-25 deg and change the walking posture so stance keeps the ankle 3-5 deg inside the stop; (b) include the 1 deg uphill PRACTICE floors (PRACTICE_UP1, seeds 700-799, generator seed 20261219) in the RSU tuning score; (c) use the slope-aware step plan once the uphill job lands it.
+Craig's direction (4:11 PM PT): L's standing stability is the top remaining item, treated as a general problem, not a floor-only one. Write-up: `docs/sim/L_STANDING_ANALYSIS.md`.
 
-Results (`docs/sim/RSU_ANKLE_TUNING.md`, `sim/mujoco/results/rsu_ankle_tuning.json`; MuJoCo ESTIMATES, practice sets only):
+**Data hygiene:** practice conditions only (ROBUST+TUNE, FLOOR_TUNE, practice slope seeds, practice pushes). No HOLD, FRESH, FLOOR_EVAL or eval_sets9 run was made.
 
-- Strict pass after tuning: 0/19 stand, 0/11 FLOOR_TUNE floors and 0/12 PRACTICE_UP1 at all six sizes (before: 0/19 and 0/11 at all sizes). Upright (no fall) stand runs: S 1, HD-S 0, M 0, HD-M 11, L 0, HD 7 of 19. Upright uphill runs: HD-M 12, HD 4, others 0 of 12.
-- stab_gait 0 / 0.03 / 0.075, upright of 19: HD-M 11 / 4 / 1, HD 7 / 1 / 3, S 1 / 1 / 0, HD-S, M and L 0 at every gain. Strict 0 everywhere. stab_gait stays 0.
-- Peak dorsiflexion: upright runs 25.0-25.7 deg (at the stop). Item (a) was not reached: no candidate stayed upright at 22 deg or less.
-- **Craig, 6:13 PM PT (added scope):** a +17 mm longer-heel variant next to the current heel, practice floors only, sole drawing unchanged. Result, floors strict / upright of 11, current heel -> +17 mm best: S 0/0 -> 0/1, HD-S 0/0 -> 0/0, M 0/0 -> 0/0, HD-M 0/4 -> 0/7, L 0/0 -> 0/1, HD 0/3 -> 0/7. The CoM-back control on the current heel gives HD 0/6, HD-M 0/6, S 0/2, L 0/0, so most of that gain is the CoM shift. Neither heel passes a floor.
-- Item (c) not integrated yet; it waits until the RSU robot walks on flat floor.
-- Jade's calls for Craig's review: the round-2 picks stay the RSU picks of record (the round-3 posture picks fell more); the optional stab_gait variants were not run; the new flag is E107.
-- New flag E107 (AK45-10 knee saturates under the RSU shank mass; gait-only levers do not fix it).
-- Picks for Craig: a deeper RSU controller re-tune including the torque layer, admittance and knee load [yes]; keep the serial ankle as the sim of record until the RSU robot walks [yes].
+**Jade's calls for Craig's review:**
+- Fresh one-shot sets `sim/mujoco/eval_sets9.py` (FLOOR_EVAL9 and STAND_EVAL9), frozen before tuning in commit 9fa2ae9.
+- Diagnosis: L's gap is mainly control tuning (a narrow fore-aft ridge), with ankle saturation at the stop as a contributing cause. Foot geometry is not the cause.
+- Next pass: re-search L on a broad standing objective, with trunk lean in the search. The pass-8 A pick stays the walk of record until then.
 
-Not merged to main without Craig's explicit go. No approved spec changed with this entry.
+**Needs Craig (design picks, conservative defaults):**
+- Ankle torque target at L/HD: no new call now [recommended].
+- Heel-side margin: control first [recommended]; heel extension and torso mass shift come after the re-tune.
 
-## 2026-12-11, 6:30 PM PT — RSU ankle: Craig answered both picks (deeper re-tune; serial stays sim of record)
+No approved spec, servo, pick or joint stop changed with this entry.
 
-**Craig, Dec 11, 2026, 6:30 PM PT:** he answered both picks of `docs/sim/RSU_ANKLE_TUNING.md` as recommended.
+## 2026-12-11, 5:45 PM PT — Realistic torque budget: makers' curves, efficiency, reflected inertia, thermal derating and tendon losses (Craig's request of 5:14 PM PT; analysis by Jade)
 
-1. **YES: run the deeper RSU controller re-tune, including the torque layer, admittance and knee load** (OPEN_FLAGS E107, AK45-10 knee saturation under the RSU shank mass). Practice and tuning sets only (ROBUST + TUNE, FLOOR_TUNE, PRACTICE_UP1). HOLD, FRESH, FLOOR_EVAL*, STAND_EVAL9, eval_sets9 and the stair held-out set are not run. The posture-round scoring bug (a run that fell could pass the 22 deg dorsiflexion check) is fixed before that scoring is used again. Max 2 worker processes.
-2. **Keep the serial STS3250 ankle as the sim of record until the RSU robot walks.** Serial picks and serial results stay the reference for every other sim job. The RSU model is a study model on this branch.
+**Request.** Craig asked on the call at 5:14 PM PT to upgrade the Unit-1 torque math from ideal transmission efficiency to realistic numbers. **Produced:** `docs/optimization/TORQUE_BUDGET_REALISTIC_2026-12-11.md`, `sim/torque_budget_realistic.py` and `test/sim/test_torque_budget_realistic.py`. The requirement side is the approved 1.4 m/s sizing, unchanged. The available side now uses the ROBOTIS performance graphs, the CubeMars AK45-10 load points, the DAMIAO rated point and the Feetech STS3215 spec, with the reflected rotor inertia, the 6S / 11.5 V / 6 V bus speeds, the RSU linkage efficiency, thermal derating (35 °C, silicone sleeve) and, for the hands, the capstan losses of the tendon line. Every number is labeled datasheet, calculated or estimate.
 
-The work stays on branch `rsu-ankle-tuning-2026-12-11`: not pushed to main, not merged, no PR, without Craig's explicit go. Compute estimate for the re-tune (ESTIMATE): about 35-45 min wall at 2 worker processes, with the box loaded (load average about 11-13 on 8 cores). No approved spec changed with this entry.
+**Status changes (pass -> fail, flagged):** ankle pitch (2 x J6248P RSU) at every size, x0.99–1.00 -> x1.30–1.37 at 1.4 m/s and x0.91–0.92 -> x1.17–1.20 at 1.2 m/s, plus continuous x1.14–1.31 (E100); the hand continuous grip, 41–57 N -> 19–34 N against the 42.8 N knife need, with the 78 N squeeze still holding (E101); the hip roll XM540-W270-T at 1.2 m/s at M and HD-M (E102). **No fail -> pass.** The hips (already failing) get worse; the knee peak ratio improves to x2.29–2.47 while its continuous ratio worsens to x3.10–4.40; the ankle roll stays a large pass.
 
-## 2026-12-11, 6:55 PM PT — RSU controller re-tune (round 4): results (branch only)
+**Updated:** OPEN_FLAGS E86 (revised 2030 knee requirement: peak 12.7–16.8 N·m, continuous rating 7.8–11.0 N·m, 19.3–23.2 rad/s under load at 3.2–4.2 N·m, 69–78 W); new flags E100–E104. **Not edited (owned elsewhere):** MASTER_SPEC, HAND_DESIGN, PARALLEL_ANKLE_RSU and the running jobs' docs; the follow-up edits they need are listed in the report section 8.
 
-Per Craig's 6:30 PM PT picks: a deeper RSU re-tune (torque layer, admittance, knee load), with the serial STS3250 ankle as sim of record. Practice and tuning sets only. MuJoCo sim ESTIMATES. Details: `docs/sim/RSU_ANKLE_TUNING.md` section 11, data `sim/mujoco/results/rsu_ankle_tuning.json` (`retune`, `record4`).
+**Picks for Craig (report section 6, none decided yet):** 1 speed under load as the sizing rule [yes]; 2 rotor torque added straight onto the peak [yes, for screening]; 3 ankle speed gap recorded as a 2030 ankle requirement [yes]; 4 knife grip as a short-duty squeeze [yes]; 5 a tendon stretch limit of 5 mm or less at continuous tension [yes]. Jade's calls for Craig's review: 25 % torque at peak speed, 35 °C ambient, x1.5 sleeve thermal resistance, 0.92 RSU linkage efficiency, the 12 V reading of the ROBOTIS graphs, the arm-pose wrap angles. No part, approved spec, controller or sim parameter changed.
 
-- Strict / upright, before -> after. Stand /19: S 0/1 -> 0/0, HD-S 0/0 -> 0/0, M 0/0 -> 0/0, HD-M 0/11 -> 0/15, L 0/0 -> 0/3, HD 0/7 -> 0/19. Floors /11: S 0/0 -> 0/2, HD-S 0/0 -> 0/0, M 0/0 -> 0/1, HD-M 0/4 -> 0/6, L 0/0 -> 0/2, HD 0/3 -> 0/7. Uphill /12: S 0/0 -> 0/12, HD-S 0/0 -> 0/0, M 0/0 -> 0/7, HD-M 0/12 -> 0/0, L 0/0 -> 0/0, HD 0/4 -> 0/7.
-- Knee saturation on stand runs (longest continuous, s): S 0.093 -> 0.045, HD-S 0.032 -> 0.015, M 0.024 -> 0.017, HD-M 0.063 -> 0.053, L 0.231 -> 0.298, HD 0.102 -> 0.074. L is not fixed by controller knobs (E107).
-- Finding (E108): strict cannot pass on the RSU model. The clearance probe measures the serial stage geoms, which the RSU model does not have, so clearance is None in every RSU run. The earlier statement that upright runs "fail on clearance" is corrected in the doc. The upright runs also move at 0.00-0.09 m/s against 0.18-0.38 m/s planned: the RSU robot stays up but does not walk.
-- Posture-round scoring bug fixed: a candidate whose runs all fell no longer passes the 22 deg dorsiflexion check, and round 4 counts the 22 deg check only on upright runs. Upright stance still sits at the 25 deg stop (25.1-25.8 deg).
-- Jade's calls for Craig's review: the round-4 pick is the RSU pick of record at S, HD-S, M, L and HD. HD-M keeps its round-2 pick, because round 4 loses all 12 uphill runs there. No new clearance geometry was invented.
-- Compute: round 4 took 13.6 min wall at 2 worker processes (estimate given before the run: 35-45 min); the box load was about 8-12 on 8 cores.
-- New picks for Craig: [yes] check RSU leg clearance as the motor bay, crank and rod envelope against the other leg, with the 20 mm margin (E108); [yes] add a walking-speed floor (at least 50 % of the planned speed) to the RSU pass rule. For the fabricator: a higher-torque knee option or less shank mass at L.
+## 2026-12-11, 5:35 PM PT — Chest packing picks for the hand baseline (HN8): packing levers, staggered layout by size, HD-S torso +11.6 mm; 3 mm spool = radius (Craig on the call, 5:35 PM PT; applied by Jade on branch `hand-packing-2026-12-11`, not merged)
 
-The serial ankle stays sim of record. Not merged to main, no PR, without Craig's explicit go. No approved spec changed with this entry.
+**Craig approved (5:35 PM PT):**
+- **Pick 1, YES, option 2:** tighter packing levers (hand servos 1.5 ×, structure and wiring 15 %) plus the staggered layout by size: S levers only; M levers plus four power flexors in the pelvis bay; HD-M, L and HD levers plus upper-arm STS3032 servos (2, 3 and 2 per arm); no forearm slots. This approves actuators leaving the chest (the reading of hand pick 2a).
+- **Pick 2, option 1:** HD-S torso depth +11.6 mm, with the levers on.
+- **Pick 3:** the 3 mm spool is a radius (6 mm diameter). **Craig approved (5:35 PM PT, confirmed 5:37 PM PT): 3 mm spool = radius, as the repo already has it.** (The 5:35 PM PT relay did not state this pick clearly and a first reading logged it as a Jade's call; Craig's 5:37 PM PT confirmation replaces that. The Jade's-call wording was never pushed.) No change to pick 4a.
 
-## 2026-12-11, 6:56 PM PT — RSU ankle: Craig picked all three (clearance check, walking-speed rule, hold STAND_EVAL9)
+**Applied (branch only; main untouched until Craig says go):** `bom/articulation.py` (levers `PACK_HAND_LEVER` 1.5 and `STRUCT_LEVER` 0.15, `STAGGER`, `stagger_layout()`, `upper_arm_slots()`, `hds_torso()`, HD-S `TORSO_D_OVERRIDE` 86.85 mm), `bom/mass_gaps.py` (HD-S torso depth and gap line), `bom/hands.py` (Table 7), HAND_DESIGN section 11 and section 14, OPEN_FLAGS HN8 resolved pending merge and new HN9-HN11, and the generators downstream of the HD-S mass (articulation docs and JSON, MASS_GAPS, elbow and ankle studies, walk-speed requirements, the 1.4 m/s sizing report, the realistic torque budget). Pins moved with the HD-S mass: walk-speed HD-S knee shortfall 2.80 -> 2.81, `sim/mujoco/walk_speed_2030.py` `REQ_1P4` HD-S hip pitch 10.1 / 14.8 / 37 -> 10.2 / 14.8 / 38 and knee 12.9 -> 13.0. The approved hand picks (1c, 2a, 3a, 4a, 5a, 6b, 7a, 8a) are unchanged. **No part, price or approved servo changed.**
 
-**Craig, Dec 11, 2026, 6:56 PM PT:** he answered the three picks of `docs/sim/RSU_ANKLE_TUNING.md` section 11 (OPEN_FLAGS E108 on this branch, renumbered below).
+**Result (screen, ESTIMATES; every compartment under 100 %):**
 
-1. **RSU leg clearance check = the minimum distance from the RSU motor bays, cranks and rods to the other leg, with the same 20 mm margin as the serial stage.** It replaces the serial stage-geometry probe, which the RSU model cannot use.
-2. **The RSU pass rule adds a minimum walking speed: at least 50 % of the planned speed**, so standing still does not pass.
-3. **Hold the one-shot held-out push check (STAND_EVAL9) until the RSU ankle can pass.** It is not run, and no other held-out set is run either (HOLD, FRESH, FLOOR_EVAL*, STAND_EVAL9, eval_sets9, the stair held-out set).
+| Size | Chest, screen 2.0 × / 20 % | Chest, levers | Chest, staggered | Pelvis bay | Upper arm | Forearm |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| S | 124.1 % | 99.5 % | 99.5 % | - | 76 % | 72 % |
+| HD-S | 124.7 % (at 86.85 mm) | 100.0 % | 99.97 % | - | 66 % | 72 % |
+| M | 140.0 % | 113.7 % | 93.8 % | 91 % of 257.8 cm³ | 42 % | 52 % |
+| HD-M | 128.5 % | 101.4 % | 98.0 % | - | 75 % | 52 % |
+| L | 117.9 % | 94.4 % | 90.2 % | - | 76 % | 39 % |
+| HD | 117.9 % | 94.4 % | 91.6 % | - | 59 % | 45 % |
 
-Work stays on branch `rsu-ankle-tuning-2026-12-11`; not pushed to main, not merged, no PR, without Craig's explicit go. The serial STS3250 ankle stays the sim of record. No approved spec changed with this entry.
+Arm compartments keep the screen's 2.0 ×; the forearm is unchanged (3 wrist and roll servos at 1.3 ×). The pick 1 build ranking is left as approved (run at the torso depth of the day, HD-S 75.25 mm).
 
-## 2026-12-11, 7:20 PM PT — RSU clearance check and walking-speed rule: implemented and re-scored (branch only)
+**HD-S torso, mass and CoM (ESTIMATES):** 75.25 -> 86.85 mm; shell +17 g, skin +25 g = **+41.9 g** (29.3-54.4 g at ±30 %, the S method of `bom/torso_shell.py`). Complete high mass 16.607 -> 16.661 kg (+0.054 kg). CoM from the ankle (high mass): x 4.90 -> 4.11 mm in the torso job's symmetric-growth convention (0.79 mm further aft) or 4.93 mm with the pod fixed at the bay back wall (+0.04 mm); z 232.19 -> 232.42 mm (+0.23 mm).
 
-Per Craig's 6:56 PM PT picks (entry above). Details: `docs/sim/RSU_ANKLE_TUNING.md` section 12; code `sim/mujoco/rsu_ankle.py` (`clearance_shapes`, `strict_rsu`), `sim/mujoco/rsu_tune.py --rescore`; tests `test/sim/test_rsu_ankle.py`; data `sim/mujoco/results/rsu_ankle_tuning.json` (`rescore`). MuJoCo sim ESTIMATES, practice sets only; no new tuning; STAND_EVAL9 and every held-out set not run.
+**Other mass and CoM:** the upper-arm servos move mass, they add none (CoM 0.21 / 0.33 / 0.20 mm lower at HD-M / L / HD); M four flexors to the pelvis: CoM 1.17 mm lower, +6.2 g of sheath. Upper-arm effect per arm (Table 7 of HAND_DESIGN): shoulder inertia +0.67 / +1.06 / +0.60 % (+0.38e-3 / +0.63e-3 / +0.42e-3 kg·m²), 1.4 m/s shoulder swing peak 2.59 -> 2.62, 2.64 -> 2.69, 3.18 -> 3.21 N·m (46-56 % of the MX-64AT stall, ESTIMATE; the 1.4 m/s swing is the standing-sim swing x1.25 amplitude and x1.12 frequency, not simulated), arm angular momentum +1.7 / +3.0 / +1.7 %, nothing at the elbow, so the half-kneel push at the hand is unchanged.
 
-- **Flag renumbering:** the flag added in the 6:55 PM PT entry as E108 (RSU model has no clearance geometry) collided with E108-E110 on branch uphill-diagnosis-2026-12-11 and E111 on s-knee-block-2026-12-11. It is renumbered on this branch to **E112**, and rewritten: the clearance is now measured. The 6:55 PM PT entry above is append-only and still says E108; read it as E112.
-- **Rule:** RSU strict = no fall, end tilt 10 deg or less, RSU leg clearance 20 mm or more (motor cradles, cranks and rods against the other leg), walked speed at least 50 % of planned. The serial rule is unchanged.
-- **Strict / upright under the new rule, pick of record:** stand /19: S 0/0, HD-S 0/0, M 0/0, HD-M 0/9, L 0/2, HD 0/18. Floors /11: S 0/2, HD-S 0/0, M 0/1, HD-M 0/6, L 0/1, HD 0/7. Uphill /12: S 0/12, HD-S 0/0, M 0/4, HD-M 0/11, L 0/0, HD 0/11. The upright counts moved by 0 to 2 runs from the 6:55 PM PT entry because the converted models were regenerated (0.1 g of total mass) and the walks are sensitive.
-- **Why strict stays 0:** no upright run reaches 20 mm clearance (worst 35-78 mm inside the other leg's envelope; the legs swing together), and the best upright run walks at 37 % of the planned speed (HD-M). The standing envelope gap at neutral is S 8.3, HD-S 14.3, M 21.1, HD-M 27.5, L 34.0, HD 34.0 mm, so S and HD-S are under 20 mm before any step.
-- **Jade's calls for Craig's review:** the envelope is conservative (rod diameters and plate corners rounded up), so a small shortfall may be CAD margin; the cranks and rods follow the ankle pose; the 20 mm margin and 50 % speed are exactly Craig's numbers.
-- **Picks for Craig:** a stance-width lever in the RSU re-tune (practice sets) [yes]; keep the 20 mm margin at every size [yes]. **For the fabricator:** S and HD-S leg spacing against the RSU bays in CAD.
+**Jade's calls for Craig's review:**
+- arm compartments kept at 2.0 × (the levers apply to the chest only);
+- the HD-S depth applied is Craig's 11.6 mm (86.85 mm), not the pod rule's 87.5 mm (HN9);
+- the M pelvis grip estimate (rated hand grip about 4-7 % lower, from an extra 90° of sheath wrap; the sheath split is unsourced);
+- the CoM heights (chest centroid 0.3 of the torso height below the top, pelvis bay 0.6 of it below that);
+- the build ranking is frozen at its approved depth (HN10).
 
-The serial ankle stays sim of record. Not merged to main, no PR, without Craig's explicit go. No approved spec changed with this entry.
+**Flags:** HN8 resolved pending merge. **HN9** HD-S fills to 99.97 % with no margin and the pod stands 0.61 mm proud of the picked torso; 87.5 mm (+0.65 mm, +2.3 g) gives 99.3 % and a flush pod [recommended; Craig's number]. **HN10** the levers are unmeasured; +0.1 × on the hand packing adds 2.9-4.2 points (1.6 × puts S, HD-S and HD-M over 100 %); structure at 20 % adds 5 points; and re-running the build ranking at the levers would build spine bending at HD-S and HD-M and the key-pinch swaps at HD-S, which the chest cannot hold with the flexors. **HN11** M pelvis-bay layout and sheath path, upper-arm layout (L has 1.4 mm to spare; the elbow servo pocket is not subtracted from the upper-arm free length). Stale elsewhere (not edited): `bom/build_bom.py` `FRX_TORSO` and the skin kit for the HD-S torso (+42 g); the TORSO_SHELL HD-S 87.5 mm rule text.
+
+**For the fabricator (never Craig):** the exact power-flexor part; the M pelvis-bay layout; the bench pack that checks the 1.5 × and 15 % levers (B71, E72); line bend ratio and fatigue (0.80 mm line on the 3 mm radius spool, 7.5 × its diameter); sheath friction per path.
+
+## 2026-12-11, 6:08 PM PT — Craig approved 6:08 PM PT: HD-S torso 87.5 mm (pod flush) (HN9; applied by Jade on branch `hand-packing-2026-12-11`, not merged)
+
+**Craig approved 6:08 PM PT: HD-S torso 87.5 mm (pod flush).** This replaces the +11.6 mm (86.85 mm) of the 5:35 PM PT pick 2. The pod rule of `docs/mechanical/TORSO_SHELL.md` (torso depth at least the pod depth) gives 87.5 mm, and the pod with the second series contactor is 87.46 mm deep, so the torso is 0.04 mm deeper than the pod: flush.
+
+**Applied (branch only; main untouched until Craig says go):** `bom/articulation.py` (HD-S `TORSO_D_OVERRIDE` 87.5, `HDS_TORSO_EXTRA_MM` 12.25, the generated HD-S torso note), `bom/mass_gaps.py` (HD-S torso depth 87.5 and the HD-S gap line), `bom/build_bom.py` (HD-S shell +17.8 g in `FRX_TORSO`, HD-S skin 752 -> 778 g in `SK`; HD-S pro-rata total $10,738.19 -> $10,742.34), `docs/mechanical/TORSO_SHELL.md` (the mass-delta note now names the HD-S line), HAND_DESIGN section 11, OPEN_FLAGS HN9 resolved, tests, and the generated docs and JSON downstream of the HD-S mass. The approved hand picks are unchanged. No part, price or approved servo changed.
+
+**Result (ESTIMATES):**
+- HD-S torso depth 86.85 -> **87.5 mm** (+0.65 mm; +12.25 mm over 75.25 mm).
+- Shell +17.8 g and skin +26.4 g = **+44.2 g** (30.9-57.5 g at ±30 %), against +41.9 g at 86.85 mm (+2.3 g).
+- Complete high mass 16.661 -> **16.665 kg** (+0.003 kg; 16.607 kg before any deepening).
+- CoM from the ankle (high mass): x 4.105 -> **4.061 mm** in the torso job's symmetric-growth convention (0.04 mm further aft) or 4.934 -> 4.936 mm with the pod fixed at the bay back wall; z 232.416 -> 232.429 mm (+0.01 mm).
+- Chest fill, S / HD-S / M / HD-M / L / HD: 99.5 / **99.3** / 93.8 / 98.0 / 90.2 / 91.6 % (HD-S was 99.97 %). Pelvis bay (M) 91 %, upper arm 76 / 66 / 42 / 75 / 76 / 59 %, forearm 72 / 72 / 52 / 52 / 39 / 45 %, unchanged.
+- Pins: the walk-speed HD-S knee pin (2.81) and `sim/mujoco/walk_speed_2030.py` `REQ_1P4` HD-S did not move.
+- HN9 resolved. HN10 (unmeasured packing levers) stays open: the HD-S chest is still close to 100 %.
