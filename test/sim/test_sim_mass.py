@@ -125,6 +125,7 @@ def test_shank_com_matches_the_knee_job():
     want = {"S": 51.5, "HD-S": 53.5, "M": 58.0, "HD-M": 59.2, "L": 64.2, "HD": 61.7}
     for n, w in want.items():
         assert abs(K.shank_com(n)["new"] - w) < 0.06, n
+    assert SM.knee_items("S")[1][0][2] == K.CAD["S"]["yoke"][1] == 28.83
 
 
 def test_s_widened_yoke_centroid_reaches_the_shank_model():
