@@ -49,6 +49,8 @@ def froude(v, leg):
 
 def v_profile(m):
     """Per-step speed reference: ramp up at accel per step to v_target, hold n_hold steps, ramp down over n_down steps."""
+    if m["accel"] <= 0:
+        raise ValueError("accel must be positive")
     ups, v = [], 0.0
     while v < m["v_target"] - 1e-9:
         v = min(m["v_target"], v + m["accel"])
