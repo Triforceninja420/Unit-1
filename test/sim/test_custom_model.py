@@ -72,11 +72,23 @@ def test_build_cost_recompute(model):
     assert sum(v for k, v in bc["motors_per_robot"].items() if k != "total") == bc["motors_per_robot"]["total"] == 10
 
 
+def test_companion_software_track(model):
+    sw = model["companion_software_track"]
+    assert sw["file"] == "docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md" and "CONTINGENT" in sw["status"]
+    assert "no implementation" in sw["status"]
+    path = os.path.join(ROOT, sw["file"])
+    assert os.path.exists(path)
+    text = open(path, encoding="utf-8").read()
+    assert "CONTINGENT" in text and "no implementation" in text.lower()
+
+
 def test_build_cost_note_and_bands(model):
     bc = model["build_cost"]
     assert bc["label"] == "ROUGH GUESS, NOT A QUOTE"
-    assert bc["note"].startswith("buildable once vendor quotes confirm the custom motors; cost is a rough guess")
-    assert "buildable now" not in json.dumps(model).lower()
+    ruling = "Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today."
+    assert bc["note"].startswith(ruling) and model["buildability"]["ruling"] == ruling
+    assert "no real vendor quote exists" in bc["note"] and "not supplier quotes" in bc["note"]
+    assert "No real vendor quote exists" in model["buildability"]["caveat"]
     b = bc["budget_bands"]
     assert (b["under_usd"], b["over_usd"]) == (15000, 20000)
     assert "over $20,000" in b["estimate_lands_in"]
