@@ -108,6 +108,8 @@ It is a volume screen, not a layout: a 3D layout re-check of the chest is open (
 
 **HD-S pack (pick 10).** Against the rear wall the 6S1P pack moves back 13.575 mm and the converter stack on it 4.725 mm (1 mm to the rear top bosses; it overhangs the pack front by 8.85 mm, deck tray 8 g). Robot CoM moves back 0.42 mm at the high HD-S mass. Hip flexion reaches 105° (today 96°); 120° needs the pack 23.7 mm back, 10.1 mm more than the bay has. Craig accepted 105° at HD-S only (5:23 PM PT, pick 12; revisit flag E74).
 
+**Hand actuator placement (Craig 5:35 PM PT, picks 1 and 2; tables in CHEST_AND_ARMS.md).** Hand servos and power flexors stay in the chest pack except: M four power flexors in the pelvis bay; HD-M, L, HD 2 / 3 / 2 STS3032 per upper arm (no forearm slots). Chest fill after the placement, S / HD-S / M / HD-M / L / HD: 99.5 % / 100.0 % / 93.8 % / 98.0 % / 90.2 % / 91.6 % (ESTIMATES; packing levers 1.5 × and 15 % unmeasured, for the fabricator to bench).
+
 <!-- articulation.py END CHEST_AND_ARMS.md -->
 
 ## 4. Moving the hand servos into the upper arms (pick 1 study, pick 11)

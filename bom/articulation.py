@@ -653,6 +653,7 @@ def block_hands():
                      f(h["payload_g"], 0), f(h["splay_tip_open_mm"], 1)])
     L.append(tbl(["Size", "Hand g (with splay yokes and sensors)", "of which hand layer g", "Wrist torque N.m", "of the STS3032 rating", "Stage (Craig pick 6)",
                   "of the rating at the stage (x ratio x 0.95)", "Wrist no-load deg/s", "Payload left at rated, g (at 0.75 hand length)", "Fingertip opening at 20° splay mm"], rows))
+    L.append(f"\n**Where the hand actuators sit (Craig 5:35 PM PT, picks 1 and 2; chest tables in CHEST_AND_ARMS.md, numbers in HAND_DESIGN.md section 11 and Table 7).** Chest pack, except four power flexors in the pelvis bay at M and {STAGGER['HD-M']['upper']} / {STAGGER['L']['upper']} / {STAGGER['HD']['upper']} STS3032 per upper arm at HD-M / L / HD; no forearm slots. The wrist payload and pinch figures above are unchanged by it.")
     return "\n".join(L)
 
 
@@ -1041,6 +1042,8 @@ def block_arms():
              f"(1 mm to the rear top bosses; it overhangs the pack front by {h['back_mm'] - h['decks_back_mm']:.2f} mm, deck tray {h['deck_tray_g']:.0f} g). Robot CoM moves back "
              f"{h['com_back_mm']:.2f} mm at the high HD-S mass. Hip flexion reaches {h['hip_soft_moved']:.0f}° (today 96°); 120° needs the pack {h['need_mm']:.1f} mm back, "
              f"{h['short_mm']:.1f} mm more than the bay has. Craig accepted {HDS_HIP_ACCEPTED:.0f}° at HD-S only (5:23 PM PT, pick 12; revisit flag E74).")
+    st = {n: stagger_layout(n) for n in SIZES}
+    L.append("\n**Hand actuator placement (Craig 5:35 PM PT, picks 1 and 2; tables in CHEST_AND_ARMS.md).** Hand servos and power flexors stay in the chest pack except: M four power flexors in the pelvis bay; HD-M, L, HD " + " / ".join(str(STAGGER[n]["upper"]) for n in ("HD-M", "L", "HD")) + " STS3032 per upper arm (no forearm slots). Chest fill after the placement, S / HD-S / M / HD-M / L / HD: " + " / ".join(f"{100 * st[n]['chest']:.1f} %" for n in SIZES) + " (ESTIMATES; packing levers " + f"{PACK_HAND_LEVER} × and {100 * STRUCT_LEVER:.0f} % unmeasured, for the fabricator to bench).")
     return "\n".join(L)
 
 
