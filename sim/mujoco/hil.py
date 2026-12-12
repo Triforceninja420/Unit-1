@@ -8,7 +8,8 @@ section 8, "For the fabricator"). SCAFFOLD ONLY: nothing here opens a port, a CA
   * drivers (frame builders + interface stubs; the transport does the I/O):
       AK45CanDriver       CubeMars AK45-10 knees, CAN, MIT-mode 8-byte command frame (16-bit position, 12-bit velocity,
                           kp, kd, torque). Ranges P/V/T/KP/KD: TBD from the CubeMars manual (for the fabricator)
-      DynamixelP2Driver   MX-64AT (hip pitch), XM540-W270-T (hip roll), XM430-W350-T (hip yaw): Protocol 2.0 packets
+      DynamixelP2Driver   XM540-W270-T (hip roll), XM430-W350-T (hip yaw): Protocol 2.0 packets (hip pitch moved to the AK45-10
+                          on CAN on 2026-12-11 9:59 PM PT, Jade's delegated pick: it takes the AK45CanDriver frames like the knees)
                           (header FF FF FD 00, byte stuffing, CRC-16 poly 0x8005 as firmware/src/dxl2.cpp)
       DMJ6248PDriver      DAMIAO DM-J6248P-2EC RSU ankle pair, CAN, MIT-mode frame (same bit layout); ranges TBD from the
                           DAMIAO manual (for the fabricator)
@@ -133,7 +134,7 @@ class DMJ6248PDriver(AK45CanDriver):
 
 
 class DynamixelP2Driver(Driver):
-    bus = "RS-485 Dynamixel Protocol 2.0 (MX-64AT, XM540-W270-T, XM430-W350-T hips)"
+    bus = "RS-485 Dynamixel Protocol 2.0 (XM540-W270-T, XM430-W350-T hips)"
     MA_PER_NM = None    # TBD current-per-torque per model (ROBOTIS N-I curve; Goal Current unit 2.69 mA on X series): for the fabricator
 
     def frames_torque(self, cmd):

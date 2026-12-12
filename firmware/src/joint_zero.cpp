@@ -76,7 +76,7 @@ bool Table::countsToDeg(uint8_t id, uint16_t counts, float &deg) const {
 }
 
 uint8_t Table::legServoId(ServoMap::Side side, int slot) {
-    static const ServoMap::Joint J[LEG_SLOTS] = {ServoMap::JOINT_HIP_YAW, ServoMap::JOINT_HIP_ROLL, ServoMap::JOINT_HIP_PITCH,
+    static const ServoMap::Joint J[LEG_SLOTS] = {ServoMap::JOINT_HIP_YAW, ServoMap::JOINT_HIP_ROLL,
                                                  ServoMap::JOINT_ANKLE_PITCH, ServoMap::JOINT_ANKLE_ROLL};
     if (slot < 0 || slot >= LEG_SLOTS || side == ServoMap::SIDE_CENTER) return 0;
     return ServoMap::legId(side, J[slot]);
@@ -86,7 +86,7 @@ bool Table::legCounts(ServoMap::Side side, const float deg[LEG_SLOTS], uint16_t 
     uint16_t tmp[LEG_SLOTS];
     for (int i = 0; i < LEG_SLOTS; i++) {
         const uint8_t id = legServoId(side, i);
-        if (id == 0 || !degToCounts(id, deg[i], tmp[i])) return false;   // all five or none: no half-commanded leg
+        if (id == 0 || !degToCounts(id, deg[i], tmp[i])) return false;   // all four or none: no half-commanded leg
     }
     for (int i = 0; i < LEG_SLOTS; i++) out[i] = tmp[i];
     return true;

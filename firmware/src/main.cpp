@@ -209,12 +209,14 @@ void loop() {
     float r_ankle_r = -trim.roll_trim_deg;
     float r_hip_r   = -trim.roll_trim_deg * 0.5f;
 
-    sendBusServoPosition(Serial1, LEFT_LEG.hip_pitch,   degToCounts(l_hip_p), 10);
+    // Hip pitch (IDs 3 / 9) is a CubeMars AK45-10 on CAN since 2026-12-11 9:59 PM PT (hip_pitch_ak45_config.h): no STS / Dynamixel
+    // frame goes to it. The CAN hip pitch driver is not written yet (OPEN_FLAGS E114); until then the hip pitch goals are computed only.
+    (void)l_hip_p;
+    (void)r_hip_p;
     sendBusServoPosition(Serial1, LEFT_LEG.ankle_pitch, degToCounts(l_ankle_p), 10);
     sendBusServoPosition(Serial1, LEFT_LEG.hip_roll,    degToCounts(l_hip_r), 10);
     sendBusServoPosition(Serial1, LEFT_LEG.ankle_roll,  degToCounts(l_ankle_r), 10);
 
-    sendBusServoPosition(Serial1, RIGHT_LEG.hip_pitch,   degToCounts(r_hip_p), 10);
     sendBusServoPosition(Serial1, RIGHT_LEG.ankle_pitch, degToCounts(r_ankle_p), 10);
     sendBusServoPosition(Serial1, RIGHT_LEG.hip_roll,    degToCounts(r_hip_r), 10);
     sendBusServoPosition(Serial1, RIGHT_LEG.ankle_roll,  degToCounts(r_ankle_r), 10);

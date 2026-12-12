@@ -4,6 +4,8 @@
 //
 // The two knees (IDs 4 and 10) are on the CAN line: since Craig's 2026-12-09 11:37 PM PT decision they are CubeMars
 // AK45-10 actuators driven by KneeAk45 (knee_ak45.h), not the XH540 / Dynamixel that the pinout.md table listed before its 1:28 AM PT correction.
+// The two hip pitch joints (IDs 3 and 9) are on the CAN line too since 2026-12-11 (Jade's delegated pick, Craig delegated 9:59 PM PT;
+// docs/DECISIONS.md): CubeMars AK45-10, constants in hip_pitch_ak45_config.h. Their CAN driver is not written yet (OPEN_FLAGS E114).
 // No bus driver in this layer sends anything to a LINE_CAN ID.
 #pragma once
 #include <stddef.h>
@@ -35,13 +37,13 @@ constexpr size_t SERVO_COUNT = 73;
 static const ServoInfo TABLE[SERVO_COUNT] = {
     {1, LINE_DXL, MODEL_XM430, JOINT_HIP_YAW, SIDE_LEFT, 0},
     {2, LINE_DXL, MODEL_XM540, JOINT_HIP_ROLL, SIDE_LEFT, 0},
-    {3, LINE_DXL, MODEL_MX64, JOINT_HIP_PITCH, SIDE_LEFT, 0},
+    {3, LINE_CAN, MODEL_AK45, JOINT_HIP_PITCH, SIDE_LEFT, 0},
     {4, LINE_CAN, MODEL_AK45, JOINT_KNEE, SIDE_LEFT, 0},
     {5, LINE_STS_A, MODEL_STS3250, JOINT_ANKLE_PITCH, SIDE_LEFT, 0},
     {6, LINE_STS_A, MODEL_STS3250, JOINT_ANKLE_ROLL, SIDE_LEFT, 0},
     {7, LINE_DXL, MODEL_XM430, JOINT_HIP_YAW, SIDE_RIGHT, 0},
     {8, LINE_DXL, MODEL_XM540, JOINT_HIP_ROLL, SIDE_RIGHT, 0},
-    {9, LINE_DXL, MODEL_MX64, JOINT_HIP_PITCH, SIDE_RIGHT, 0},
+    {9, LINE_CAN, MODEL_AK45, JOINT_HIP_PITCH, SIDE_RIGHT, 0},
     {10, LINE_CAN, MODEL_AK45, JOINT_KNEE, SIDE_RIGHT, 0},
     {11, LINE_STS_A, MODEL_STS3250, JOINT_ANKLE_PITCH, SIDE_RIGHT, 0},
     {12, LINE_STS_A, MODEL_STS3250, JOINT_ANKLE_ROLL, SIDE_RIGHT, 0},

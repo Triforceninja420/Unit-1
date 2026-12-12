@@ -215,6 +215,11 @@ ANKLE = "ideal"   # ideal: STS3250 without inertia / backlash (steps 1-2); stock
 AK45_MASS = True   # AK45-10 knee block mass and the rear pod placed explicitly, total = sim/sim_mass.py total_kg (False: the previous bom/mass_budget.py final() only)
 FOREARM_LONG = True   # Craig 2026-12-10 2:53 AM PT: forearm lengthened to hold the three STS3032 (bom/arm_wrist.py forearm_link(), cad/forearm.scad); False: the old 110 s forearm
 KNEE_SERVO = "AK45-10"   # Craig 2026-12-09 11:37 PM PT: AK45-10 V3.0 knees at all sizes (XH540-W150-T before); --knee-servo overrides
+# Hip pitch of record: CubeMars AK45-10 at all sizes since 2026-12-11 9:59 PM PT (Jade's delegated pick, Craig delegated; docs/DECISIONS.md,
+# pick A). The walk results on file (pass 8, SIM_FIDELITY_UPGRADES) were built with the MX-64AT: --hip-pitch-servo MX-64AT rebuilds them.
+# Only the actuator (limits, kp, rotor armature) changes here; the hip block geometry (mxw()) and the masses stay as drawn until the hip
+# block is redrawn for the AK45-10 (+0.254 kg per robot, ESTIMATE, not in the mass model yet).
+HIP_PITCH_SERVO = "AK45-10"
 ELBOW_SERVO = "STS3250"   # Craig 5:42 AM PT pick 4 "Upgrade" (docs/mechanical/ELBOW_UPGRADE_STUDY.md, STS3250 class, +39 g per robot); STS3215 before
 
 
@@ -302,7 +307,7 @@ def build(size, mass_case):
         hy = add(f"{side}_hip_yaw", (0, sg * yh, 0), pelvis, J(f"{side}_hip_yaw", (0, 0, 1), -ROM["hip_rot"], ROM["hip_rot"], "XM430-W350-T", "hip_yaw"))
         hr = add(f"{side}_hip_roll", (0, 0, 0), hy, J(f"{side}_hip_roll", (1, 0, 0), -(ROM["hip_add"] if sg > 0 else ROM["hip_abd"]),
                  (ROM["hip_abd"] if sg > 0 else ROM["hip_add"]), "XM540-W270-T", "hip_roll"))
-        th = add(f"{side}_thigh", (0, 0, 0), hr, J(f"{side}_hip_pitch", (0, 1, 0), -ROM["hip_flex"], ROM["hip_ext"], "MX-64AT", "hip_pitch"))
+        th = add(f"{side}_thigh", (0, 0, 0), hr, J(f"{side}_hip_pitch", (0, 1, 0), -ROM["hip_flex"], ROM["hip_ext"], HIP_PITCH_SERVO, "hip_pitch"))
         sk = add(f"{side}_shank", (0, 0, -L), th, J(f"{side}_knee", (0, 1, 0), 0, ROM["knee_flex"], KNEE_SERVO, "knee",
                  pos_in_parent=(0, 0, -(knee_pocket_y0 + knee_pocket_l / 2))))
         an = add(f"{side}_ankle", (0, 0, -L), sk, J(f"{side}_ankle_pitch", (0, 1, 0), -ROM["ankle_dorsi"], ROM["ankle_plantar"], "STS3250", "ankle_pitch"))
@@ -763,6 +768,8 @@ def main():
     ap.add_argument("--stance", default="trim", choices=["config", "trim"], help="config.h stance or the option-I trim (GAIT_GAP_PROPOSAL s9.5)")
     ap.add_argument("--tag", default="", help="suffix for the output file names (studies)")
     ap.add_argument("--knee-servo", default=KNEE_SERVO, choices=["AK45-10", "XH540-W150-T", "XM540-W270-T"])
+    ap.add_argument("--hip-pitch-servo", default=HIP_PITCH_SERVO, choices=["AK45-10", "MX-64AT"],
+                    help="hip pitch actuator (AK45-10 of record since 2026-12-11 9:59 PM PT; MX-64AT rebuilds the walk results on file)")
     ap.add_argument("--no-ak45-mass", action="store_true", help="previous mass model: bom/mass_budget.py final() only (XH540-era knee, whole difference in one torso lump)")
     ap.add_argument("--ankle", default="pitch_geared", choices=["ideal", "stock", "geared", "pitch_geared", "serial_sts3250", "rsu_j6248p"],
                     help="ankle actuator: ideal STS3250 (steps 1-2), stock STS3250 with rotor inertia and backlash, or geared STS3250 + 2.5:1 (step 3); "
@@ -786,6 +793,7 @@ def main():
     globals()["STAGE_EFF"] = a.stage_eff
     globals()["STAGE_BACKLASH_DEG"] = a.stage_backlash_deg
     globals()["KNEE_SERVO"] = a.knee_servo
+    globals()["HIP_PITCH_SERVO"] = a.hip_pitch_servo
     globals()["KNEE_ASSIST_ON"] = not a.no_knee_assist
     globals()["STANCE_MODE"] = a.stance
     bodies, meta = build(a.size, a.mass_case)

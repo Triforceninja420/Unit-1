@@ -1,5 +1,6 @@
 // Zero calibration, direction (left/right mirroring) and degree <-> count conversion for every servo of the 73-ID map
-// that is not a CAN knee (the knees keep their own zero in KneeAk45). One table, indexed by servo ID, stored as a
+// that is not on CAN (the AK45-10 knees keep their own zero in KneeAk45; the AK45-10 hip pitch, IDs 3 and 9 since 2026-12-11, will
+// keep theirs in the hip pitch CAN driver, OPEN_FLAGS E114). One table, indexed by servo ID, stored as a
 // 300-byte blob with a CRC-16: a bad blob means "uncalibrated" and every conversion refuses (the legs and arms must not
 // move on guessed zeros; docs/build/BRINGUP_GUIDE.md section 8).
 //
@@ -21,8 +22,8 @@ constexpr float    COUNTS_PER_DEG = 4096.0f / 360.0f;
 constexpr uint16_t DEFAULT_ZERO = 2048;               // mid-range, a placeholder until captureZero() is called
 constexpr size_t   BLOB_SIZE = 4 + 1 + 1 + 4 * ServoMap::SERVO_COUNT + 2;
 
-// Leg slots in the order hip yaw, hip roll, hip pitch, ankle pitch, ankle roll (the knee is on CAN).
-constexpr int LEG_SLOTS = 5;
+// Leg slots in the order hip yaw, hip roll, ankle pitch, ankle roll (hip pitch and knee are AK45-10 on CAN since 2026-12-11 9:59 PM PT).
+constexpr int LEG_SLOTS = 4;
 
 class Table {
 public:
@@ -31,7 +32,7 @@ public:
     // Default direction for an ID: -1 for a mirrored joint on the right side, else +1.
     static int8_t defaultDir(uint8_t id);
 
-    // Record the present position of a servo held at its marked zero pose. false for an unknown ID or a CAN knee.
+    // Record the present position of a servo held at its marked zero pose. false for an unknown ID or a CAN actuator.
     bool captureZero(uint8_t id, uint16_t present_counts);
     bool setDir(uint8_t id, int8_t dir);               // +1 or -1 only
     bool isCaptured(uint8_t id) const;
@@ -43,7 +44,7 @@ public:
     bool degToCounts(uint8_t id, float deg, uint16_t &counts) const;
     bool countsToDeg(uint8_t id, uint16_t counts, float &deg) const;
 
-    // One leg's five non-knee joints (ServoMap::legId order above) from shared-convention angles.
+    // One leg's four serial-line joints (the slot order above) from shared-convention angles.
     bool legCounts(ServoMap::Side side, const float deg[LEG_SLOTS], uint16_t out[LEG_SLOTS]) const;
     static uint8_t legServoId(ServoMap::Side side, int slot);
 

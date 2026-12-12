@@ -17,6 +17,10 @@ def lib(tmp_path_factory):
     L.l_clamp.argtypes = [i, i, i, f, i, p]
     L.l_approach.argtypes = [i, i, i, f, f, i]
     L.l_range.argtypes = [i, i, i, i, p]
+    L.l_yaw_in.restype = L.l_yaw_out.restype = L.l_yaw_clamp.restype = C.c_float
+    L.l_yaw_in.argtypes = L.l_yaw_out.argtypes = [i, f]
+    L.l_yaw_range.argtypes = [i, i, f, p]
+    L.l_yaw_clamp.argtypes = [i, i, f, f, p]
     return L
 
 # ---------------------------------------------------------------- joint limits
@@ -105,3 +109,52 @@ def test_clamp_and_approach_zone(lib):
 
 
 
+
+
+# ---------------------------------------------------------------- hip-yaw band table (OPEN_FLAGS E113, Jade's delegated pick 2026-12-11)
+def header_yaw_table(name):
+    hdr = read("firmware/include/joint_limits.h")
+    blk = hdr[hdr.index("static const float " + name):]
+    blk = blk[:blk.index("};")]
+    return [[float(x) for x in re.findall(r"-?\d+\.\d+", row)] for row in re.findall(r"\{([^{}]+)\}", blk)]
+
+
+def yaw_range(lib, size, side, pitch):
+    o = (C.c_float * 2)()
+    lib.l_yaw_range(size, side, pitch, o)
+    return (o[0], o[1])
+
+
+def test_hip_yaw_band_lookup_matches_the_header_rows(lib):
+    tin, tout = header_yaw_table("HIP_YAW_TOE_IN_DEG"), header_yaw_table("HIP_YAW_TOE_OUT_DEG")
+    assert len(tin) == len(tout) == 6 and all(len(r) == 54 for r in tin + tout)
+    for s in range(6):
+        for k in range(54):
+            lo_edge = -105.0 + 2.5 * k
+            for p in (lo_edge, lo_edge + 1.25, lo_edge + 2.49):
+                assert lib.l_yaw_in(s, p) == pytest.approx(tin[s][k]) and lib.l_yaw_out(s, p) == pytest.approx(tout[s][k]), (SIZES[s], p)
+        assert lib.l_yaw_in(s, -150.0) == pytest.approx(tin[s][0]) and lib.l_yaw_in(s, 60.0) == pytest.approx(tin[s][-1])   # clamped to the table
+        assert lib.l_yaw_in(s, math.nan) == pytest.approx(min(tin[s])) and lib.l_yaw_out(s, math.nan) == pytest.approx(min(tout[s]))
+    assert lib.l_yaw_in(9, -30.0) == 0.0 and lib.l_yaw_out(-1, -30.0) == 0.0                        # bad size index: no motion
+
+
+def test_hip_yaw_range_mirrors_and_stays_inside_the_soft_range(lib):
+    LEFT, RIGHT = 0, 1
+    for s in range(6):
+        for p in (-103.0, -60.0, -30.0, -10.0, -1.0, 0.0, 10.0, 30.0):
+            lo, hi = yaw_range(lib, s, LEFT, p)
+            assert lo == pytest.approx(-lib.l_yaw_in(s, p)) and hi == pytest.approx(lib.l_yaw_out(s, p))
+            assert -45.0 <= lo < 0.0 < hi <= 45.0
+            assert yaw_range(lib, s, RIGHT, p) == (pytest.approx(-hi), pytest.approx(-lo))
+    assert yaw_range(lib, 0, LEFT, -30.0) == (pytest.approx(-8.0), pytest.approx(45.0))           # S, 30 deg flexion: 8.0 deg toe-in (E113 skin)
+    assert yaw_range(lib, 0, LEFT, 0.0) == (pytest.approx(-45.0), pytest.approx(36.25))           # S standing: the extension band limits toe-out
+    assert yaw_range(lib, 9, LEFT, 0.0) == (0.0, 0.0)
+
+
+def test_clamp_hip_yaw(lib):
+    c = C.c_int(0)
+    assert lib.l_yaw_clamp(0, 0, -30.0, -20.0, C.byref(c)) == pytest.approx(-8.0) and c.value == 1        # left toe-in clamped
+    assert lib.l_yaw_clamp(0, 1, -30.0, 20.0, C.byref(c)) == pytest.approx(8.0) and c.value == 1          # right toe-in is positive
+    assert lib.l_yaw_clamp(0, 0, -30.0, 30.0, C.byref(c)) == pytest.approx(30.0) and c.value == 0         # toe-out with the hip flexed is free
+    assert lib.l_yaw_clamp(0, 0, -30.0, math.nan, C.byref(c)) == 0.0 and c.value == 1                     # NaN goal goes to 0
+    assert lib.l_yaw_clamp(0, 0, math.nan, -6.0, C.byref(c)) == pytest.approx(-4.75) and c.value == 1     # NaN pitch: smallest band

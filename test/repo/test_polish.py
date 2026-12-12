@@ -122,12 +122,12 @@ def test_servo_id_map_complete_and_unique():
             assert servo in ("MX-64AT", "XM540-W270-T", "XM430-W350-T")
         else:
             assert servo in ("STS3250", "STS3215", "STS3032")
-    assert count == {"Dynamixel": 12, "CAN": 2, "STS A": 14, "STS B": 45}
+    assert count == {"Dynamixel": 10, "CAN": 4, "STS A": 14, "STS B": 45}   # hip pitch 3 and 9 on CAN since 2026-12-11 9:59 PM PT
     mx = sum(len(i) for i, s, _ in rows if s == "MX-64AT")
     x5 = sum(len(i) for i, s, _ in rows if s == "XM540-W270-T")
     x4 = sum(len(i) for i, s, _ in rows if s == "XM430-W350-T")
     xh = sum(len(i) for i, s, _ in rows if s.startswith("CubeMars AK45-10"))
-    assert (mx, x5, xh, x4) == (6, 2, 2, 4)
+    assert (mx, x5, xh, x4) == (4, 2, 4, 4)
 
 
 def test_assigned_pins_are_distinct_and_avoid_reserved():
