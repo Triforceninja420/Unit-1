@@ -1,4 +1,4 @@
-"""Walk pass 7: per-size stride-timing re-search with the robust test in the loop (docs/sim/WALK_MODE_PASS7.md; sim
+"""Walk pass 7: per-size stride-timing re-search with the robust test in the loop (retired/docs/sim/WALK_MODE_PASS7.md; sim
 ESTIMATES). Gene space, mutation and score on top of a walk entry (keys g gait4 planner genes, p walker parameters).
 
 Genes, searched jointly per size:
