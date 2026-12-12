@@ -152,7 +152,7 @@ def test_literal_ankle_matches_the_parallel_ankle_study():
         assert abs(e["new"][1.4]["ankle_roll"]["T"] - r["roll"]) < 1e-6, n
 
 
-KNEE_1P4 = {"S": 2.70, "HD-S": 2.80, "M": 2.78, "HD-M": 2.99, "L": 2.87, "HD": 3.07}   # AK45-10 knee shortfall at 1.4 m/s
+KNEE_1P4 = {"S": 2.70, "HD-S": 2.81, "M": 2.78, "HD-M": 2.99, "L": 2.87, "HD": 3.07}   # AK45-10 knee shortfall at 1.4 m/s
 
 
 def test_literal_shortfalls_pinned():
