@@ -73,3 +73,17 @@ def test_pick_is_pinned_and_switches_off_on_a_level_estimate():
     p2, g2 = U.apply(p, g, math.radians(2.5), 0.6, U.UP_PICK)
     assert p2["trunk_pitch"] == pytest.approx(0.01 + 2.0 * math.radians(2.5))
     assert g2["L"] == pytest.approx(0.1 * U.UP_STEP_MIN)
+
+
+def test_downhill_estimate_leaves_the_plan_untouched():
+    p, g = dict(stab=True), dict(L=0.1)
+    assert U.apply(p, g, math.radians(-2.5), 0.6, U.UP_PICK) == (p, g)
+    assert callable(U.slope_aware_plan)
+
+
+def test_per_size_pick_only_changes_the_lean():
+    assert set(U.UP_PICK_BY_SIZE) == {"S", "HD-S", "M", "HD-M", "L", "HD"}
+    lean = {s: o["up_lean"] for s, o in U.UP_PICK_BY_SIZE.items()}
+    assert lean == {"S": 0.75, "HD-S": 0.5, "M": 0.5, "HD-M": 0.75, "L": 0.5, "HD": 0.5}
+    for o in U.UP_PICK_BY_SIZE.values():
+        assert {k: v for k, v in o.items() if k != "up_lean"} == {k: v for k, v in U.UP_PICK.items() if k != "up_lean"}

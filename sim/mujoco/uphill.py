@@ -37,6 +37,11 @@ UP_DEFAULT = dict(up_lean=0.0, up_trunk=0.0, up_step=0.0, up_stab_gait=None, up_
 # pitch_hat over-reads a 1.0 deg floor as about 2.1-3.1 deg (the heel pads compress, so the body leans back further than
 # the floor), so the gains act on that estimate, not on the true slope; the dead band keeps it off on level floors.
 UP_PICK = dict(up_lean=0.5, up_step=0.2, up_trunk=2.0, up_dead_deg=0.8)
+# Per-size lean (JAD-99 5:50 PM PT pass; chosen on PRACTICE_UP1 only, N = 12 per size; confirmed once on PRACTICE_UP1_CHECK).
+# Only the CoM-lean gain differs: it is knife-edge at S and HD-M (0.75 holds 11 / 12 and 12 / 12 on the tuning floors, 0.5 holds
+# 8 / 12 and 1 / 12), while 0.5 is best at HD-S, M and HD. L fails every setting tried and keeps the shared pick.
+UP_PICK_BY_SIZE = {s: dict(UP_PICK, up_lean=lean) for s, lean in
+                   (("S", 0.75), ("HD-S", 0.5), ("M", 0.5), ("HD-M", 0.75), ("L", 0.5), ("HD", 0.5))}
 
 
 def draw_practice(seed=UP_RNG_SEED, n=N_TUNE + N_CHECK):
@@ -66,9 +71,16 @@ def estimate_slope(r, q_hold, seconds=UP_EST_S, seed=0, res_bias_deg=RES_BIAS_DE
     The IMU model is sensors.py's with its static bias calibrated out on a level floor at bring-up (Jade's call): a
     residual bias uniform in +-res_bias_deg per axis (fixed per seed, ESTIMATE) plus sensors.IMU_NOISE_DEG white noise.
     pitch > 0 = uphill in +x. The true gravity vector is used only by the physics and by the IMU model itself."""
+    import mujoco
     import sensors as SN
     from dcm_walk import _grav_frame
     m, d = r.m, r.d
+    # Non-invasive: the hold runs on a snapshot of the physics and of the robot's array state, restored afterwards, so the
+    # walk that follows starts from exactly the state it would have had without the estimate (the walk's own pre-walk stand,
+    # tstart 0.4-0.6 s, is longer than UP_EST_S, so the window fits inside it in time; the plan is applied from t = 0 here).
+    d_save = mujoco.MjData(m)
+    mujoco.mj_copyData(d_save, m, d)
+    arrs = {k: v.copy() for k, v in r.__dict__.items() if isinstance(v, np.ndarray)}
     rng = np.random.default_rng(10_000 + int(seed))
     b = np.radians(rng.uniform(-res_bias_deg, res_bias_deg, 2))
     nz = math.radians(SN.IMU_NOISE_DEG if noise_deg is None else noise_deg)
@@ -88,6 +100,9 @@ def estimate_slope(r, q_hold, seconds=UP_EST_S, seed=0, res_bias_deg=RES_BIAS_DE
         acc += a_kin - a_imu
         k += 1
     roll, pitch = acc / max(k, 1)
+    mujoco.mj_copyData(d, m, d_save)
+    for k_, v_ in arrs.items():
+        getattr(r, k_)[...] = v_
     return float(pitch), float(-roll)
 
 
@@ -97,10 +112,11 @@ def _ramp(t, T):
 
 
 def apply(p, g, pitch_hat, z_c, opts=None):
-    """Return (p, g) copies with the uphill option applied for the estimated pitch (rad). Off below up_dead_deg."""
+    """Return (p, g) copies with the slope-aware plan applied for the estimated pitch (rad, > 0 uphill).
+    UPHILL ONLY: off below up_dead_deg and for any downhill estimate (a negative pitch would lengthen the steps)."""
     o = dict(UP_DEFAULT, **(opts or {}))
     p, g = dict(p), dict(g)
-    if abs(math.degrees(pitch_hat)) < o["up_dead_deg"]:
+    if math.degrees(pitch_hat) < o["up_dead_deg"]:
         return p, g
     if o["up_lean"]:
         dx = o["up_lean"] * z_c * math.tan(pitch_hat)
@@ -119,3 +135,20 @@ def apply(p, g, pitch_hat, z_c, opts=None):
     if o["up_stab_gait"] is not None and p.get("stab"):
         p["stab_gait"] = float(o["up_stab_gait"])
     return p, g
+
+
+def slope_aware_plan(r, q_hold, p, g, opts=None, seed=0):
+    """THE ENTRY POINT for other jobs (e.g. the RSU tuning job). Call after Walker(...).settle() and before the walk:
+        p2, g2, est = uphill.slope_aware_plan(robot, q_hold, entry['p'], entry['g'], seed=walk_seed)   # opts=None: per-size UP_PICK_BY_SIZE
+        walker.P = dict(dcm_walk.DEFAULT, **p2); steps from feas8.plan(..., g2, ...)
+    q_hold = r.q_stand + r.toe_compensation(r.q_stand). Holds the stand UP_EST_S, estimates the floor pitch from the encoder
+    attitude minus the gravity-referenced IMU (est = (pitch, roll) rad), then applies the plan: trunk lean, CoM (hip) shift
+    uphill and step shortening, all driven by the estimate, none by the true slope.
+    IMU CALIBRATION ASSUMPTION (Jade's call): sensors.py gives the IMU a static 1.5 deg bias per axis, larger than the slope.
+    The estimate assumes it is calibrated out on a level floor at bring-up, leaving +-RES_BIAS_DEG (0.25 deg, ESTIMATE).
+    Without that calibration the estimate is unusable (bench item for the fabricator). Returns copies; inputs untouched."""
+    est = estimate_slope(r, q_hold, seed=seed)
+    if opts is None:
+        opts = UP_PICK_BY_SIZE.get(r.meta.get("size"), UP_PICK)
+    p2, g2 = apply(p, g, est[0], float(r.com()[2]), opts)
+    return p2, g2, est
