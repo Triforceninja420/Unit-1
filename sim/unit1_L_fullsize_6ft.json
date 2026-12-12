@@ -36,7 +36,7 @@
   "femur_cm3": 3713.2
  },
  "clearance": {
-  "rule_small_mm": 20.0,
+  "rule_small_mm": 20,
   "scaled_mm": 62.67123287671233,
   "note": "Gaps scale with geometry: 20 x 1830/584 = 62.67 mm. The plain 20 mm rule still holds (62.67 >= 20). Parts that do not scale (catalog actuators, bearings, connectors, fasteners) are not placed yet; their clearances are re-checked once selected (TBD)."
  },
@@ -80,8 +80,8 @@
     "power_W": 499
    },
    "knee": {
-    "peak_Nm": 1460.0,
-    "cont_rms_Nm": 756.0,
+    "peak_Nm": 1460,
+    "cont_rms_Nm": 756,
     "speed_rad_s": 10.91,
     "speed_out_rpm": 104.2,
     "power_W": 3982
@@ -90,12 +90,12 @@
     "peak_Nm": 1849.7,
     "cont_rms_Nm": 957.8,
     "speed_rad_s": 7.22,
-    "speed_out_rpm": 69.0,
+    "speed_out_rpm": 69,
     "power_W": 6825
    },
    "ankle_roll": {
     "peak_Nm": 546.6,
-    "cont_rms_Nm": 283.0,
+    "cont_rms_Nm": 283,
     "speed_rad_s": null,
     "speed_out_rpm": null,
     "power_W": null
@@ -116,7 +116,7 @@
   "power_scale": "x k^3.5 = 54.47",
   "standing_runtime_min": [
    93.8,
-   109.0
+   109
   ],
   "runtime_basis": "L 166-193 min x k^-0.5 (ESTIMATE)"
  },
@@ -150,7 +150,29 @@
    "Formlabs Tough 2000 from $149 (formlabs.com)",
    "Dragon Skin 10 gallon $205.70 (nmclay.com)",
    "L pack $252 (bom/power_6s.py)"
-  ]
+  ],
+  "phases": {
+   "phase_one_all_custom_usd": [
+    107703,
+    171715
+   ],
+   "phase_one_band_vs_100k": "$100-200k",
+   "phase_one_basis": "build-at-any-cost (Craig 5:06 AM PT): custom actuators ESTIMATE = catalog-equivalent hardware $52,000 x 1.231 prototype premium (39,844 / 32,376 from sim/custom_model.json source note) up to x2 that; machined structure ESTIMATE 3x resin; skin, pack and electronics as below",
+   "phase_two_with_verified_swaps_usd": [
+    52526,
+    97691
+   ],
+   "phase_two_band_vs_100k": "under $100k",
+   "note": "ROUGH GUESS, NOT A QUOTE; servo drives, machining labor and engineering not included"
+  }
  },
- "same_as_main": "controller, skin material and morphology proportions are main's L, scaled; no other model changed"
+ "same_as_main": "controller, skin material and morphology proportions are main's L, scaled; no other model changed",
+ "design_rule": "same design as small-scale Unit-1, scaled to 183 cm; only dimensions and actuator sizes change. (Craig spec lock, 2026-12-12 5:07 AM PT: same morphology layout, joint count, DOF arrangement, link topology, controller, gait and balance logic; custom parts throughout; no layout tweaks, added joints or redesigned subassemblies.)",
+ "build_rule_reference": "Custom-assemble-first (Craig, 5:06 AM PT; recorded in the repo by a separate docs job): every component starts custom; catalog parts are a later-phase swap once verified against the scaled requirements.",
+ "flagged_issues_not_design_changes": [
+  "Structural stress at constant geometry rises x3.134 (wall 13.85 mm scaled): printed Tough 2000 and 304-tube parts may not carry it 1:1; material class TBD (ESTIMATE).",
+  "Mass 694.48 kg at constant density vs the approved 40.82 kg cap (68.04 kg ceiling): x17.0 over; cap unchanged; needs Craig.",
+  "Actuator speed: industrial strain-wave/cycloidal reducers at ratios >= 80 with <= 4000 rpm input reach about 50 rpm output, below the scaled 69-104 rpm hip pitch, knee and ankle pitch needs; custom actuators need a lower ratio (ESTIMATE).",
+  "Clearances of any part that does not scale (bearings, connectors, fasteners) are re-checked once the part is chosen (TBD)."
+ ]
 }
