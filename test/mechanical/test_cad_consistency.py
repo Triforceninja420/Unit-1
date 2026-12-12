@@ -68,6 +68,52 @@ def test_femur_knee_pin_stock():
 
 
 def test_servo_blocks_use_cluster():
-    for fn, kinds in [("hip_block.scad", '["xm430", "xm540", "mx"]'), ("shoulder_block.scad", '["mx", "mx", "xm430"]')]:
+    for fn, kinds in [("shoulder_block.scad", '["mx", "mx", "xm430"]')]:
         src = open(os.path.join(CAD, fn), encoding="utf-8").read()
         assert "include <servo_cluster.scad>" in src and kinds in src, fn
+
+
+def test_hip_block_ak45_reuses_the_knee_motor_numbers():
+    """cad/hip_block.scad (AK45-10 hip pitch, DECISIONS 2026-12-11 9:59 PM PT pick A): no motor number of its own; the AK45-10
+    envelope, bore, cup wall rule, plate, bolt circles and plug window come from cad/ak45_knee_lib.scad, the yaw / roll pockets
+    from cad/dxl_servos.scad (docs/mechanical/HIP_BLOCK_AK45.md)."""
+    src = open(os.path.join(CAD, "hip_block.scad"), encoding="utf-8").read()
+    code = "\n".join(l.split("//")[0] for l in src.splitlines())
+    assert "include <servo_cluster.scad>" in code and "include <ak45_knee_lib.scad>" in code
+    assert "mx64" not in code and '"mx"' not in code                     # the MX-64AT pocket is gone
+    for k in ["ak_motor", "ak_bore", "ak_Rb", "ak_rear_pcd", "ak_tp", "ak_win_x0", "ak_win_x1", "ak_win_w", "ak_xrim", "ak_xmed"]:
+        assert k in code, k
+    for k in ["53", "45.2", "47.0", "27.0"]:                                # motor numbers are not re-typed here
+        assert not re.search(r"=\s*" + re.escape(k) + r"\s*;", code), k
+    p, a, d = params("hip_block.scad"), params("ak45_knee_lib.scad"), params("dxl_servos.scad")
+    assert p["hb_hub_l"] == 6.5
+    # numbers of the redraw (docs/mechanical/HIP_BLOCK_AK45.md section 2): width 48.7, stack 88.0, pitch axis 114.75 mm up
+    W = a["ak_mot_l"] + a["ak_tp"] - a["ak_xrim"]
+    Dst = (d["xm430_d"] + 0.5) + (d["xm540_d"] + 0.5) + 3 * d["dxl_wall"]
+    assert (W, Dst, Dst + a["ak_bore"] / 2) == (48.7, 88.0, 114.75)
+    walls = {"S": 3.4, "HD-S": 3.4 * 1.075 * 1.5, "M": 3.4 * 1.15, "HD-M": 3.4 * 1.225 * 1.5, "L": 3.4 * 1.3, "HD": 3.4 * 1.3 * 1.5}
+    for size, w in walls.items():
+        Rb = a["ak_bore"] / 2 + w
+        assert w >= 3.0 and 2 * Rb <= 66.76 + 1e-9, size                 # deepest at HD: 66.76 mm
+        # plan view: the two blocks never meet at any yaw (spacing 0.191 H, block 48.7 x max(62.5, 2 Rb), yaw about the block centre)
+        H = {"S": 449, "HD-S": 483, "M": 516, "HD-M": 550, "L": 584, "HD": 584}[size]
+        half = (W / 2, max(d["xm540_h"] + 2 * d["dxl_clearance"] + d["dxl_wall"], 2 * Rb) / 2)
+        assert 0.191 * H - 2 * (half[0] ** 2 + half[1] ** 2) ** 0.5 >= 5.0, size
+
+
+def test_hip_block_ak45_renders_at_every_size():
+    import shutil
+    import subprocess
+    import tempfile
+    import pytest
+    if shutil.which("openscad") is None:
+        pytest.skip("openscad not installed")
+    want = {"S": (144.9, 62.5), "HD-S": (146.983, 64.465), "M": (145.41, 62.5), "HD-M": (147.748, 65.995), "L": (145.92, 62.5), "HD": (148.13, 66.76)}
+    with tempfile.TemporaryDirectory() as tmp:
+        for size, (D, L) in want.items():
+            r = subprocess.run(["openscad", "--hardwarnings", "-D", 'variant="%s"' % size, "-o", os.path.join(tmp, "hb.stl"),
+                                os.path.join(CAD, "hip_block.scad")], capture_output=True, text=True, timeout=300)
+            assert r.returncode == 0, r.stderr[-800:]
+            m = re.search(r"HIP_BLOCK (\S+) W=([\d.]+) L=([\d.]+) D=([\d.]+)", r.stderr)
+            assert m and m.group(1) == size and float(m.group(2)) == 48.7, r.stderr[-400:]
+            assert abs(float(m.group(3)) - L) < 1e-3 and abs(float(m.group(4)) - D) < 1e-3, (size, m.groups())
