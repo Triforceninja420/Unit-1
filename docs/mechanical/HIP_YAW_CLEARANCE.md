@@ -73,6 +73,67 @@ Same, external yaw with the hips extended (the thigh swings back; soft hip exten
 | +10 | 20.8 / 18.2 | 26.0 / 21.0 | 29.0 / 27.0 | 33.5 / 30.2 | 36.8 / 34.8 | 37.0 / 33.8 |
 | +20 | 12.2 / 11.0 | 14.5 / 12.2 | 17.2 / 16.0 | 19.0 / 17.0 | 19.0 / 18.2 | 19.0 / 17.8 |
 | +30 | 9.0 / 8.0 | 10.8 / 9.0 | 12.5 / 11.8 | 13.2 / 12.2 | 13.2 / 12.8 | 13.2 / 12.2 |
+
+### Firmware table: per-leg hip-yaw limit by the leg's own hip pitch (E113 option (a), skin rule; `firmware/include/joint_limits.h`)
+
+Each cell: toe-in / toe-out limit (deg, magnitude) for that hip-pitch band, the smallest skin-rule limit found at 0.25 deg steps across the band (thigh + knee block, or with the shank bar, whichever is smaller), capped at the 45 deg soft limit. The other leg is assumed at the same pitch (the worst case).
+
+| Hip pitch band (deg) | S | HD-S | M | HD-M | L | HD |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| -105.0 to -102.5 | 5.00 / 45.00 | 5.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 | 6.75 / 45.00 | 6.75 / 45.00 |
+| -102.5 to -100.0 | 4.75 / 45.00 | 5.25 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 |
+| -100.0 to -97.5 | 4.75 / 45.00 | 5.25 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 |
+| -97.5 to -95.0 | 4.75 / 45.00 | 5.25 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 |
+| -95.0 to -92.5 | 4.75 / 45.00 | 5.25 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 |
+| -92.5 to -90.0 | 5.00 / 45.00 | 5.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 |
+| -90.0 to -87.5 | 5.00 / 45.00 | 5.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 |
+| -87.5 to -85.0 | 4.75 / 45.00 | 5.25 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 |
+| -85.0 to -82.5 | 4.75 / 45.00 | 5.25 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 |
+| -82.5 to -80.0 | 4.75 / 45.00 | 5.25 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 |
+| -80.0 to -77.5 | 4.75 / 45.00 | 5.25 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 |
+| -77.5 to -75.0 | 5.00 / 45.00 | 5.50 / 45.00 | 6.75 / 45.00 | 6.50 / 45.00 | 6.75 / 45.00 | 6.75 / 45.00 |
+| -75.0 to -72.5 | 5.00 / 45.00 | 5.50 / 45.00 | 6.75 / 45.00 | 6.75 / 45.00 | 7.00 / 45.00 | 6.75 / 45.00 |
+| -72.5 to -70.0 | 5.00 / 45.00 | 5.50 / 45.00 | 7.00 / 45.00 | 6.75 / 45.00 | 7.00 / 45.00 | 6.75 / 45.00 |
+| -70.0 to -67.5 | 5.00 / 45.00 | 5.50 / 45.00 | 7.00 / 45.00 | 6.75 / 45.00 | 7.00 / 45.00 | 6.75 / 45.00 |
+| -67.5 to -65.0 | 5.00 / 45.00 | 5.50 / 45.00 | 7.00 / 45.00 | 7.00 / 45.00 | 7.25 / 45.00 | 7.00 / 45.00 |
+| -65.0 to -62.5 | 5.00 / 45.00 | 5.75 / 45.00 | 7.25 / 45.00 | 7.00 / 45.00 | 7.25 / 45.00 | 7.00 / 45.00 |
+| -62.5 to -60.0 | 5.25 / 45.00 | 5.75 / 45.00 | 7.25 / 45.00 | 7.25 / 45.00 | 7.50 / 45.00 | 7.25 / 45.00 |
+| -60.0 to -57.5 | 5.25 / 45.00 | 5.75 / 45.00 | 7.50 / 45.00 | 7.25 / 45.00 | 7.50 / 45.00 | 7.50 / 45.00 |
+| -57.5 to -55.0 | 5.25 / 45.00 | 6.00 / 45.00 | 7.50 / 45.00 | 7.50 / 45.00 | 7.75 / 45.00 | 7.50 / 45.00 |
+| -55.0 to -52.5 | 5.50 / 45.00 | 6.00 / 45.00 | 7.75 / 45.00 | 7.75 / 45.00 | 8.00 / 45.00 | 7.75 / 45.00 |
+| -52.5 to -50.0 | 5.50 / 45.00 | 6.25 / 45.00 | 8.00 / 45.00 | 8.00 / 45.00 | 8.25 / 45.00 | 8.00 / 45.00 |
+| -50.0 to -47.5 | 5.75 / 45.00 | 6.50 / 45.00 | 8.25 / 45.00 | 8.25 / 45.00 | 8.50 / 45.00 | 8.25 / 45.00 |
+| -47.5 to -45.0 | 6.00 / 45.00 | 6.50 / 45.00 | 8.50 / 45.00 | 8.50 / 45.00 | 8.75 / 45.00 | 8.50 / 45.00 |
+| -45.0 to -42.5 | 6.25 / 45.00 | 6.75 / 45.00 | 8.75 / 45.00 | 8.75 / 45.00 | 9.25 / 45.00 | 9.00 / 45.00 |
+| -42.5 to -40.0 | 6.50 / 45.00 | 7.00 / 45.00 | 9.00 / 45.00 | 9.25 / 45.00 | 9.50 / 45.00 | 9.25 / 45.00 |
+| -40.0 to -37.5 | 6.75 / 45.00 | 7.25 / 45.00 | 9.50 / 45.00 | 9.75 / 45.00 | 10.00 / 45.00 | 9.75 / 45.00 |
+| -37.5 to -35.0 | 7.00 / 45.00 | 7.75 / 45.00 | 10.00 / 45.00 | 10.25 / 45.00 | 10.50 / 45.00 | 10.25 / 45.00 |
+| -35.0 to -32.5 | 7.25 / 45.00 | 8.00 / 45.00 | 10.50 / 45.00 | 10.75 / 45.00 | 11.25 / 45.00 | 10.75 / 45.00 |
+| -32.5 to -30.0 | 7.75 / 45.00 | 8.50 / 45.00 | 11.00 / 45.00 | 11.50 / 45.00 | 12.00 / 45.00 | 11.50 / 45.00 |
+| -30.0 to -27.5 | 8.00 / 45.00 | 9.00 / 45.00 | 11.75 / 45.00 | 12.25 / 45.00 | 12.75 / 45.00 | 12.25 / 45.00 |
+| -27.5 to -25.0 | 8.75 / 45.00 | 9.75 / 45.00 | 12.50 / 45.00 | 13.25 / 45.00 | 13.75 / 45.00 | 13.25 / 45.00 |
+| -25.0 to -22.5 | 9.25 / 45.00 | 10.25 / 45.00 | 13.50 / 45.00 | 14.25 / 45.00 | 15.00 / 45.00 | 14.50 / 45.00 |
+| -22.5 to -20.0 | 10.00 / 45.00 | 11.25 / 45.00 | 14.75 / 45.00 | 15.50 / 45.00 | 16.50 / 45.00 | 16.00 / 45.00 |
+| -20.0 to -17.5 | 11.00 / 45.00 | 12.25 / 45.00 | 16.00 / 45.00 | 17.00 / 45.00 | 18.25 / 45.00 | 17.75 / 45.00 |
+| -17.5 to -15.0 | 12.00 / 45.00 | 13.50 / 45.00 | 18.00 / 45.00 | 19.00 / 45.00 | 20.75 / 45.00 | 20.00 / 45.00 |
+| -15.0 to -12.5 | 13.50 / 45.00 | 15.25 / 45.00 | 20.50 / 45.00 | 21.75 / 45.00 | 24.00 / 45.00 | 23.25 / 45.00 |
+| -12.5 to -10.0 | 15.50 / 45.00 | 17.50 / 45.00 | 23.50 / 45.00 | 25.50 / 45.00 | 28.75 / 45.00 | 27.75 / 45.00 |
+| -10.0 to -7.5 | 18.25 / 45.00 | 21.00 / 45.00 | 27.00 / 45.00 | 30.25 / 45.00 | 34.75 / 45.00 | 33.75 / 45.00 |
+| -7.5 to -5.0 | 22.50 / 45.00 | 26.75 / 45.00 | 32.50 / 45.00 | 36.25 / 45.00 | 43.75 / 45.00 | 41.50 / 45.00 |
+| -5.0 to -2.5 | 27.25 / 45.00 | 33.00 / 45.00 | 42.50 / 45.00 | 45.00 / 45.00 | 45.00 / 45.00 | 45.00 / 45.00 |
+| -2.5 to 0.0 | 36.25 / 45.00 | 45.00 / 45.00 | 45.00 / 45.00 | 45.00 / 45.00 | 45.00 / 45.00 | 45.00 / 45.00 |
+| 0.0 to 2.5 | 45.00 / 36.25 | 45.00 / 45.00 | 45.00 / 45.00 | 45.00 / 45.00 | 45.00 / 45.00 | 45.00 / 45.00 |
+| 2.5 to 5.0 | 45.00 / 27.25 | 45.00 / 33.00 | 45.00 / 42.50 | 45.00 / 45.00 | 45.00 / 45.00 | 45.00 / 45.00 |
+| 5.0 to 7.5 | 45.00 / 22.50 | 45.00 / 26.75 | 45.00 / 32.50 | 45.00 / 36.25 | 45.00 / 43.75 | 45.00 / 41.50 |
+| 7.5 to 10.0 | 45.00 / 18.25 | 45.00 / 21.00 | 45.00 / 27.00 | 45.00 / 30.25 | 45.00 / 34.75 | 45.00 / 33.75 |
+| 10.0 to 12.5 | 45.00 / 15.50 | 45.00 / 17.50 | 45.00 / 23.50 | 45.00 / 25.50 | 45.00 / 28.75 | 45.00 / 27.75 |
+| 12.5 to 15.0 | 45.00 / 13.50 | 45.00 / 15.25 | 45.00 / 20.50 | 45.00 / 21.75 | 45.00 / 24.00 | 45.00 / 23.25 |
+| 15.0 to 17.5 | 45.00 / 12.00 | 45.00 / 13.50 | 45.00 / 18.00 | 45.00 / 19.00 | 45.00 / 20.75 | 45.00 / 20.00 |
+| 17.5 to 20.0 | 45.00 / 11.00 | 45.00 / 12.25 | 45.00 / 16.00 | 45.00 / 17.00 | 45.00 / 18.25 | 45.00 / 17.75 |
+| 20.0 to 22.5 | 45.00 / 10.00 | 45.00 / 11.25 | 45.00 / 14.75 | 45.00 / 15.50 | 45.00 / 16.50 | 45.00 / 16.00 |
+| 22.5 to 25.0 | 45.00 / 9.25 | 45.00 / 10.25 | 45.00 / 13.50 | 45.00 / 14.25 | 45.00 / 15.00 | 45.00 / 14.50 |
+| 25.0 to 27.5 | 45.00 / 8.75 | 45.00 / 9.75 | 45.00 / 12.50 | 45.00 / 13.25 | 45.00 / 13.75 | 45.00 / 13.25 |
+| 27.5 to 30.0 | 45.00 / 8.00 | 45.00 / 9.00 | 45.00 / 11.75 | 45.00 / 12.25 | 45.00 / 12.75 | 45.00 / 12.25 |
 <!-- HIP_YAW_CLEARANCE:END -->
 
 How the flexed rows are computed: yaw is the outermost hip axis (`sim/mujoco/build_model.py`: yaw, then roll, then pitch), so with the hip flexed the whole thigh and the knee block swing about the vertical yaw axis. For two legs at the same hip pitch and mirrored yaw (the worst symmetric case) the gap is exactly the hip spacing minus twice the medial reach of one leg, so no pair search is needed. The legs modelled are the thigh bar (bone width and depth, hip to knee axis) and the AK45 knee block plan boxes (circumscribed by their sagittal radius); the second table adds a shank bar as an ESTIMATE (the tibia is not drawn). The pelvis, hip blocks, ankles and feet are not modelled, so these limits are upper bounds on what is safe.
@@ -81,11 +142,19 @@ How the flexed rows are computed: yaw is the outermost hip axis (`sim/mujoco/bui
 
 The old planar check, and the sentence "hip yaw needs no coupled limit for the knees", hold only with the hip at 0 deg. With both hips flexed and both legs turned in by the same amount, the thighs touch at a small yaw: at S, 20.8 deg at 10 deg of hip flexion, 9.0 deg at 30 deg and 5.5 deg from about 75 deg (bare 0.5 mm; 18.2 / 8.0 / 5.0 deg on the skin rule), against a soft limit of 45 deg. The thigh bar is what limits it at every size; the knee block and the shank add little. The same numbers apply to external yaw with the hips extended. Nothing in the firmware stops this today. The sim's walking runs do not exercise it (walking has one leg forward and one back, and almost no yaw).
 
-## 5. Picks for Craig and parked items
+## 5. Picks (resolved: Jade's delegated picks, Craig delegated 2026-12-11 9:59 PM PT)
 
-1. **Hip-yaw coupled limit when the hips are flexed (a new, flexion-dependent firmware table).** Options: (a) limit each leg's toe-in by its own hip pitch with the table above, which assumes the other leg is at the same flexion: simple and safe, costs yaw range in deep flexion (S about 5 deg) [recommended]; (b) a live pair check in the driver that compares both legs' pitch and yaw and allows more range when the legs are not at the same flexion: more range, more code, and it needs the pelvis and shank modelled first; (c) widen the hip spacing (a geometry change, not made); (d) accept it and rely on the bench check below. I changed no firmware: the limit shape is a design choice, and the pelvis, shank and feet are not modelled yet.
-2. **Which rule sets the firmware limit: the skin rule (gap of one skin thickness) or the bare rule (0.5 mm)?** The existing coupled limits use the skin column [skin].
+Craig delegated both open picks to Jade at 9:59 PM PT on Dec 11, 2026 ("choose the optimized option, without further input"). Branch `hip-picks-2026-12-11`; DECISIONS entry of 2026-12-11, 9:59 PM PT (pick B).
 
-**For the fabricator:** (1) With a built S leg pair, flex both hips to 30, 60 and 90 deg, turn both in until the thighs or knee blocks touch, and write down the yaw at each flexion; compare with the table (soft limit 45 deg). (2) The same with the hips extended 10, 20 and 30 deg and both legs turned out. (3) Check the shank and foot too: they swing further than the thigh and are not in the model.
+1. **Flexed-limit form: (a) a per-leg toe-in table by the leg's own hip pitch [picked].** Each leg reads its own hip pitch only and assumes the other leg is at the same pitch (the worst case), so the limit needs no cross-leg data and holds whatever the other leg does. (b), the live pair check, would give more range when the legs are at different flexion but needs both legs' state in the driver and the pelvis and shank modelled first; (c) is a geometry change; (d) leaves the robot unprotected until a bench check. Nothing in the repo argues against (a): walking has one leg forward and one back and almost no yaw, so the range it costs is not used by the gait.
+2. **Gap rule: the skin rule (a gap of one skin thickness: 3.0 mm at S, M and L, 5.0 mm at HD-S, HD-M and HD) [picked]**, as for every other coupled limit in `firmware/include/joint_limits.h`. The bare rule (0.5 mm) would give up to 5.0 deg more yaw (HD-S at 10 deg of flexion: 26.0 against 21.0 deg) and no margin for the skin.
+
+**How it is implemented.** `sim/hip_yaw_clearance.py` `firmware_table()`: 54 bands of 2.5 deg of hip pitch from -105 to +30 deg; each band's value is the smallest skin-rule limit found at 0.25 deg steps across the band, for the drawn parts and with the shank bar (whichever is smaller), capped at the 45 deg soft limit, for toe-in (internal rotation) and toe-out (external rotation). `python3 sim/hip_yaw_clearance.py --firmware` writes the two tables into `firmware/include/joint_limits.h` (`HIP_YAW_TOE_IN_DEG`, `HIP_YAW_TOE_OUT_DEG`); `JointLimits::hipYawRange()` and `clampHipYaw()` apply them per leg (the right side mirrors). Tests: `test/mechanical/test_hip_yaw_clearance.py` (the table is never above the computed limit at any 0.25 deg pitch step; header block current; S pinned) and `test/firmware/test_joint_limits.py` (band lookup, mirroring, clamp, NaN handling).
+
+**What it costs (ESTIMATE, the last table of section 3).** At S, toe-in is 18.25 deg at 10 deg of flexion, 8.0 at 30 deg, 5.0 at 90 deg and 4.75 at the worst band (was 45 deg everywhere); toe-out with the hips extended 30 deg is 8.0 deg; standing straight (hip pitch 0 to +2.5 deg) toe-out is 36.25 deg because the band includes +2.5 deg of extension. At L the deepest band is 6.75 deg. The walking sim does not command hip yaw, so no walk result changes.
+
+**Caveats.** Hip roll is held at 0 in every row (roll changes the reach); the pelvis and feet are not modelled, so the true limits can be smaller; the limits are recomputed when the hip block is redrawn for the AK45-10 hip pitch (DECISIONS 9:59 PM PT, pick A), since the hip-pitch axis drop below the bay is set from the MX-64AT width today (`sim/joint_stops.py` `hip_drop`).
+
+**For the fabricator:** (1) With a built S leg pair, flex both hips to 30, 60 and 90 deg, turn both in until the thighs or knee blocks touch, and write down the yaw at each flexion; compare with the firmware table (section 3, last table) and report any contact before the table's value. (2) The same with the hips extended 10, 20 and 30 deg and both legs turned out. (3) Check the shank and foot too: they swing further than the thigh and are not in the model.
 
 **Jade's calls for Craig's review:** the symmetric worst case is the limiting convention; the knee block is modelled as boxes (conservative at the corners); the shank is a bar in the femur bar's lateral plane; the skin column is the conservative one; hip roll is held at 0 in every row.

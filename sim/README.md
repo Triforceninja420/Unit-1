@@ -8,7 +8,7 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/` 
 | :--- | :--- |
 | `sim/ak45_knee.py` | Applied AK45-10 knee block (cad/ak45_knee.scad, cad/ak45_knee_lib.scad): per-size geometry, rendered masses, thigh and shank CoM changes, the stiffer stage-1 assist ... |
 | `sim/budget.py` | Unit-1 mass budget (base size), the single source for the sim |
-| `sim/hip_yaw_clearance.py` | Hip-yaw clearance between the two legs: why the full swept circle is not reachable, the reachable-range gap per size, and the toe-in limit with the hips flexed (writes the generated block of docs/mechanical/HIP_YAW_CLEARANCE.md) |
+| `sim/hip_yaw_clearance.py` | Hip-yaw clearance between the two legs: why the full swept circle is not reachable, the reachable-range gap per size, and the toe-in limit with the hips flexed (writes the generated block of docs/mechanical/HIP_YAW_CLEARANCE.md); `--firmware` writes the per-leg hip-yaw band table (E113, skin rule) into `firmware/include/joint_limits.h` |
 | `sim/joint_stops.py` | Unit-1 joint stops: hard (physical) and soft (firmware) stops for the joints that used AAOS stand-in ranges |
 | `sim/run_sim.py` | Run the Unit-1 Phase 3 sim at the base size and write docs/sim/SIM_RESULTS.md |
 | `sim/sim_mass.py` | One source of truth for the mass the sim carries, per size (JAD sim-mass fix, 2026-12-10) |
