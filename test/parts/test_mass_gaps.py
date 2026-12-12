@@ -50,10 +50,9 @@ def test_second_contactor_pod_depth_and_s_torso():
     assert abs(G.pod_envelope("S", False)["td"] - 70.0) < 1e-9 and abs(s["gv"]["depth"] - s["td"]) < 0.05
     e = G.pod_envelope("M")                                                               # within 1 mm of the torso depth before, 12-13 mm over with the contactor
     assert e["grown"]["depth"] - e["td"] < 1.0 and 12.0 < e["gv"]["depth"] - e["td"] < 13.0
-    # HD-S: Craig 5:35 PM PT pick 2 deepened the torso by 11.6 mm to 86.85 mm (chest packing); the pod rule (torso depth >= pod depth) asks for 87.5 mm, so the pod
-    # with the second contactor stands 0.6 mm proud of the picked torso (flag HN9)
+    # HD-S: Craig approved 6:08 PM PT 87.5 mm, pod flush (HN9; it was +11.6 mm, 86.85 mm, at 5:35 PM PT), the pod rule depth: the pod is flush with the torso (margin +0.04 mm)
     e = G.pod_envelope("HD-S")
-    assert abs(e["td"] - 86.85) < 1e-9 and 0.0 < e["gv"]["depth"] - e["td"] < 1.0
+    assert abs(e["td"] - 87.5) < 1e-9 and 0.0 < e["td"] - e["gv"]["depth"] < 0.1
     for n in ("HD-M", "L", "HD"):
         e = G.pod_envelope(n)
         assert e["gv"]["depth"] < e["td"], n
@@ -80,10 +79,10 @@ def test_s_torso_deepening_is_in_the_gaps():
 
 
 def test_hds_torso_deepening_is_in_the_gaps():
-    """Craig 5:35 PM PT pick 2: HD-S torso +11.6 mm (75.25 -> 86.85 mm), shell and skin +41.9 g +-30 % (bom/articulation.py hds_torso())."""
+    """Craig approved 6:08 PM PT: HD-S torso 87.5 mm (75.25 -> 87.5 mm, pod flush), shell and skin +44.2 g +-30 % (bom/articulation.py hds_torso())."""
     import articulation as A
     h = A.hds_torso()
     row = [l for l in G.lines("HD-S") if l[0].startswith("HD-S torso")][0]
-    assert abs(h["tot_g"] - 41.87) < 0.05 and abs(row[1] - 0.7 * h["tot_g"]) < 0.1 and abs(row[2] - 1.3 * h["tot_g"]) < 0.1
+    assert abs(h["tot_g"] - 44.22) < 0.05 and abs(row[1] - 0.7 * h["tot_g"]) < 0.1 and abs(row[2] - 1.3 * h["tot_g"]) < 0.1
     assert all([l for l in G.lines(n) if l[0].startswith("HD-S torso")][0][1:3] == (0.0, 0.0) for n in G.SIZES if n != "HD-S")
     assert abs(G.TORSO_D["HD-S"] - A.torso_dims("HD-S")[0]) < 1e-9 and abs(A.torso_dims("HD-S")[0] - (75.25 + A.HDS_TORSO_EXTRA_MM)) < 1e-9

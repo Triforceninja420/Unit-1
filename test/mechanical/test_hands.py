@@ -91,12 +91,12 @@ def test_chest_pack_budget_with_the_power_flexors():
 
 
 def test_packing_picks_resolve_the_chest_budget():
-    """Craig 5:35 PM PT picks 1 and 2 (HN8): levers 1.5 x and 15 % (UNMEASURED), staggered layout by size, HD-S torso +11.6 mm; every compartment at or under 100 %."""
-    assert (AR.PACK_HAND_LEVER, AR.STRUCT_LEVER, AR.HDS_TORSO_EXTRA_MM, AR.PACK_ARM) == (1.5, 0.15, 11.6, 2.0)
+    """Craig 5:35 PM PT picks 1 and 2 (HN8): levers 1.5 x and 15 % (UNMEASURED), staggered layout by size, HD-S torso 87.5 mm (pod flush, Craig 6:08 PM PT; +11.6 mm at 5:35 PM PT); every compartment at or under 100 %."""
+    assert (AR.PACK_HAND_LEVER, AR.STRUCT_LEVER, AR.HDS_TORSO_EXTRA_MM, AR.PACK_ARM) == (1.5, 0.15, 12.25, 2.0)
     assert AR.STAGGER == {"S": dict(upper=0, pelvis=0), "HD-S": dict(upper=0, pelvis=0), "M": dict(upper=0, pelvis=4),
                           "HD-M": dict(upper=2, pelvis=0), "L": dict(upper=3, pelvis=0), "HD": dict(upper=2, pelvis=0)}   # no forearm slots
-    assert abs(AR.torso_dims("HD-S")[0] - 86.85) < 1e-9
-    want = {"S": 99.5, "HD-S": 100.0, "M": 93.8, "HD-M": 98.0, "L": 90.2, "HD": 91.6}
+    assert abs(AR.torso_dims("HD-S")[0] - 87.5) < 1e-9
+    want = {"S": 99.5, "HD-S": 99.3, "M": 93.8, "HD-M": 98.0, "L": 90.2, "HD": 91.6}
     for n in AR.SIZES:
         s = AR.stagger_layout(n)
         assert abs(100 * s["chest"] - want[n]) < 0.06, n
@@ -109,4 +109,4 @@ def test_packing_picks_resolve_the_chest_budget():
     assert [AR.upper_arm_slots(n)["free"] for n in AR.SIZES] == [0, 0, 0, 2, 3, 2]
     assert AR.build("HD-S")["hand_parts"] == "no swap"                          # the pick 1 build ranking is left as approved (run at the pre-pick-2 torso depth)
     h = AR.hds_torso()
-    assert abs(h["tot_g"] - 41.9) < 0.1 and h["rule"] == 87.5 and abs(h["new"] - 86.85) < 1e-9
+    assert abs(h["tot_g"] - 44.2) < 0.1 and h["rule"] == 87.5 and abs(h["new"] - 87.5) < 1e-9
