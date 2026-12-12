@@ -49,9 +49,10 @@ def test_reachable_gap_clears_the_skin_rule_at_hip_flexion_zero(z):
     assert hy.sym_gap(g, boxes, hy.HARD_YAW, 0.0) == pytest.approx(r["circle"]["gap_in_range"], abs=0.01)
 
 
-def test_s_numbers_on_main():
+def test_s_numbers_with_the_78p5_mm_knee_block():
     c = RES["S"]["circle"]
-    assert c["radius"] == pytest.approx(44.98, abs=0.01) and c["circle_gap"] == pytest.approx(-4.20, abs=0.01)
+    assert c["radius"] == pytest.approx(49.86, abs=0.01) and c["circle_gap"] == pytest.approx(-13.96, abs=0.01)
+    assert c["yaw_to_meet_midline_deg"] == pytest.approx(158.2, abs=0.1)
     assert c["gap_in_range"] == pytest.approx(7.81, abs=0.01)
 
 
@@ -81,10 +82,11 @@ def test_s_toe_in_numbers_pinned():
 
 
 def test_knee_block_widening_is_lateral_only():
-    """The 78.50 mm S knee block (branch s-knee-block-2026-12-11) moves only the lateral edge, so every number that depends on the medial
-    reach (planar range gap, flexed toe-in limits) is unchanged; only the unreachable circle radius grows (44.98 -> 49.86 mm)."""
+    """The 78.50 mm S knee block (merged into main as PR #1) moved only the lateral edge, so every number that depends on the medial
+    reach (planar range gap, flexed toe-in limits) is unchanged; only the unreachable circle radius grew (44.98 -> 49.86 mm)."""
     plan = js.layout("S")["knee"]["plan"]
     assert min(p[0] for p in plan) == pytest.approx(-30.2, abs=0.05)   # medial edge of the block, from the yaw axis
+    assert max(p[1] for p in plan) == pytest.approx(48.3, abs=0.05)    # lateral edge of the tube (was 43.0 mm with the 73.20 mm block)
 
 
 def test_doc_block_is_current():
