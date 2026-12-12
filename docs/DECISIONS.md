@@ -2923,23 +2923,13 @@ No approved spec changed with this entry. E92 untouched.
 **Jade's calls for Craig's review:** the symmetric equal-flexion worst case is the limiting convention; the knee block is modelled as boxes (conservative at corners); the shank is a bar in the femur bar's lateral plane (ESTIMATE); hip roll held at 0; the skin column is used. **For the fabricator:** with a built S leg pair, flex both hips to 30 / 60 / 90 deg, turn both in until the thighs or knee blocks touch and record the yaw (compare with the table, soft limit 45 deg); repeat with the hips extended 10 / 20 / 30 deg and both legs turned out; check the shank and feet too.
 
 No approved spec changed with this entry. Flag number E113 is the next free one (E107 and E112 are used on the unmerged ankle branch).
-## 2026-12-11, 5:45 PM PT — L standing: Craig's picks, trunk-lean fix approved, L re-tune on a branch (Craig's approved picks)
 
-**Craig, Dec 11, 2026, 5:44 PM PT,** on the picks in `docs/sim/L_STANDING_ANALYSIS.md`:
+## 2026-12-11, 5:50 PM PT — Get-up picks approved: palm weight-bearing requirement, kneel pad at S and HD-S, assisted and half-kneel rises at HD-M, L and HD (branch getup-picks-2026-12-11)
 
-1. **Approved:** run the full L re-tune pass, on branch `l-retune-2026-12-11` only. Nothing goes to main without Craig's go.
-2. **No ankle torque call now.** The parallel DAMIAO ankle stays the locked requirement.
-3. **Heel margin: fix it in control first.** The heel-length study runs in a separate job as the backup.
+**Craig approved 5:50 PM PT** all three picks of `docs/sim/GETUP_SKILLS.md` section 12, as recommended. Applied on the branch `getup-picks-2026-12-11`, off origin/main cec9048; **not on main** (main changes only with Craig's explicit go).
 
-**Craig approved 5:45 PM PT: trunk lean 2.9°/m/s as the L fix; full re-tune refines it.**
-- Setting of record on the branch: `sim/mujoco/results/l_retune_picks.json` (the pass-8 A pick with `lean_per_mps` 0 -> 2.9, nothing else changed).
-- Practice screen, N = 209: 91 -> 117. Flat 17/19 both; FLOOR_TUNE 25 -> 52 of 99.
-- The re-tune starts from this setting and may refine the lean within 1.5–4.5.
-- Sim ESTIMATES, practice conditions only.
+1. **Palm weight-bearing (pick 1a, B27):** palm-heel weight-bearing becomes a hand requirement. **Palm load target 34–59 N per palm**, the palm stage loads of the get-up skills at the sim masses (bear stance 34–48 N, knee push-up 42–59 N). The load goes through the wrist's extension stop and the palm structure, not the wrist servo. The wrist stop and palm structure ratings, and the palm pad overpressure rating, stay **for the fabricator**. Recorded in GETUP_SKILLS.md section 10, HAND_DESIGN.md section 11, MASTER_SPEC.md section 8 and OPEN_FLAGS B27.
+2. **Kneel pad at S and HD-S (pick 2a):** the kneel pad over the front motor bays is added at S and HD-S too, so all six sizes have it (M through HD were approved at 4:21 PM PT). Pad geometry is for the fabricator. Recorded in GETUP_SKILLS.md, OPEN_FLAGS B29 and MASTER_SPEC.md.
+3. **Floor rises at HD-M, L and HD (pick 3a, B26):** assisted rises (skill 11) and the half-kneel route only at those sizes, with no hardware change, until the sim shows otherwise. Recorded in GETUP_SKILLS.md, OPEN_FLAGS B26 and MASTER_SPEC.md.
 
-**Jade's call for Craig's review:**
-- L's one-shot check uses eval_sets9: FLOOR_EVAL9 plus STAND_EVAL9 (commit 9fa2ae9, frozen before any tuning).
-- FLOOR_EVAL10 is reserved for the general gait check.
-- No one-shot set, HOLD, FRESH or FLOOR_EVAL* run is made without Craig's say-so.
-
-No approved spec, servo, pick or joint stop changed with this entry.
+Commit a5f1539 on the branch holds the four doc edits. Paper estimates only; nothing simulated, drawn or measured. No other approved spec changed.
