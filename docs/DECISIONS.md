@@ -2435,3 +2435,33 @@ Walk pass 8 (`docs/sim/WALK_MODE_PASS8.md`, results `sim/mujoco/results/walk_mod
 
 Open items: OPEN_FLAGS B23. No approved spec changed with this entry.
 
+
+## 2026-12-11, 4:05 PM PT — Parallel DAMIAO ankle is a HARD requirement; per-size motors and layout (Craig 3:04, 3:37 and 3:55 PM PT)
+
+`docs/mechanical/PARALLEL_ANKLE_RSU.md` sections 13–18, `bom/rsu_shank_frame.py`, `cad/rsu_shank_frame_data.scad` (generated); all geometry is ESTIMATE.
+
+1. **Craig, 3:04 PM PT: the parallel DAMIAO ankle layout is a HARD requirement, not a target.** The shank frame is reserved for the DAMIAO motors now, so the 2030-class swap needs no frame redesign. The serial STS3250 stays the interim placeholder actuator on an adapter. This **supersedes the "target layout" status of pick 1 of 1:19 PM PT**. Picks 2 (no knee-to-ankle lengthening), 3 (±25° roll, parallel only) and 4 (pitch and roll on two axes, no twist) stand. The "76 mm height" is the J6248P's diameter (Ø76 × 62.5 mm), which is the vertical extent with the axis along y.
+2. **Craig, 3:37 PM PT: check the serial first at S and HD-S.** The STS3250 fails pitch torque (11.6 vs 13.1 / 14.8 N·m) and pitch speed (3.14 vs 15.7 / 14.8 rad/s) at S and HD-S; roll passes. More reduction cannot fix both together, so the parallel ankle is needed there.
+3. **Craig, 3:55 PM PT: M, HD-M, L and HD use the front-stacked DM-J6248P-2EC pair.** Both bays sit ahead of the shin, one above the other. **Resolved:** this fits the yoke, foot, ground and thigh checks through the full 0–135° knee range and meets the requirement (121/121 poses, 48–55 % of peak). Open items (picks A and C in section 18):
+   - the bays stand 73.0–113.3 mm beyond the toes
+   - kneeling on the shin bears on the bays
+   - the width is +1.9 mm (M) and +0.6 mm (L) over the knee block
+4. **Craig, 3:55 PM PT: S and HD-S use the smaller DAMIAO in the RSU layout. CONDITIONAL, not resolved.** The model is the DM-J8006-2EC V1.1, the smallest catalogue model that clears pitch torque, roll and pitch speed with margin at both sizes (70–71 % of peak). Its datasheet [m3]: 8 / 20 N·m rated / peak, 194.2 rpm no-load at 24 V, Ø96 × 40 mm, 559 g. **Pending a package that clears the S and HD-S shank:**
+   - Its bay is 102 mm tall, 64.0 / 58.9 mm over the band (8.0 / 2.9 mm with the axis vertical and an unanalysed bell-crank).
+   - Its front stack would need a 92–93 mm lug lever on a foot that allows 49.6 / 53.7 mm.
+   - It is not a smaller envelope than the J6248P (Ø96 vs Ø76 mm).
+
+   Until Craig answers pick B, the CAD data reserves the J6248P front stack at S and HD-S, which does fit (135 mm beyond the toes). Craig's rationale that the smaller motor "costs less than the custom Beetle Motor route" is recorded as his; no J8006 price was sourced.
+5. **The STS3250 stays the interim stand-in on all six frames** (Craig, 3:55 PM PT). Interface (section 17):
+   - the serial ankle keeps its drawn bolt pattern on a spacer adapter to the frame's ankle interface plane
+   - the bays stay empty and reserved
+   - capped 6S and CAN pairs are pre-routed to each bay (the J6248P uses an XT30(2+2) cable [m1])
+   - the DAMIAO bay bolt circle is TBD for the fabricator
+6. **Jade's calls for Craig's review:**
+   - the bay is OD + 3 mm cradle wall all round
+   - both lugs sit ahead of U, level with it
+   - ground clearance is 5 mm with the skin on, over stance pitch −15° to +25°
+   - the U keep-out is 15 s mm
+   - "with margin" means ≤ 90 % of peak
+
+Flags: OPEN_FLAGS E82 (per-size conflict table), E83 (J8006 24 V supply on 6S), E84. No other approved spec changed with this entry: the sizes, the mass cap, the AK45-10 knees, the knee range, 6S and the 3-DOF spec are unchanged.

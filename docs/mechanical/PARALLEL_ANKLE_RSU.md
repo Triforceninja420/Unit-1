@@ -4,6 +4,8 @@ Written 2026-12-11 (PT) by Jade for Craig's brief of 12:46 PM PT: two actuators 
 
 Every number comes from `bom/parallel_ankle_rsu.py`; run it with `--md` to print every table below. Datasheet figures are cited in section 2. Everything else is an **ESTIMATE**: formula-level paper numbers, not CAD, not measured. Nothing is drawn, ordered or built. The drawn serial ankle stays the design of record until Craig decides otherwise. Actuator selection stays **for the fabricator** (OPEN_FLAGS E79).
 
+> **Status update, 2026-12-11 (PT).** Craig, 3:04 PM PT: the parallel DAMIAO ankle layout is a **HARD requirement**, not a target. The shank frame is reserved for the DAMIAO motors now, the serial STS3250 stays the interim placeholder actuator, and the production motor stays open until 2030-class parts arrive. Craig, 3:55 PM PT: S and HD-S take the smaller DAMIAO, and M, HD-M, L and HD take the front-stacked J6248P. **Sections 13–18 hold the hard-requirement frame, the per-size plan and the conflicts. They supersede the "target layout" status of sections 1 and 9.** Sections 1–12 are kept as the study of record.
+
 ## 1. Verdict
 
 - **On paper the RSU chain works with either DAMIAO motor.** It reaches all 121 poses of the ±25° × ±25° grid at every size. Transmission angles stay between 76° and 111°, and the worst Jacobian determinant is 0.67 to 0.73 of neutral, so the chain is nowhere near a singularity. It meets the pitch torque, roll torque and joint speed that Craig's literal 1.2–1.4 m/s walk needs (section 4). The mass that moves with the foot drops from 258–312 g (serial) to 90–129 g. The estimated large-signal bandwidth rises from 5.7 Hz (serial pitch) to 21.6–28.9 Hz.
@@ -243,7 +245,7 @@ That is the same gap the walk passes found at the hip and knee (`docs/MASTER_SPE
 
 ## 9. Per-size recommendation (Jade's call for Craig's review)
 
-**Confirmed: Craig confirmed 2026-12-11, 1:19 PM PT, yes to all four design choices below** (`docs/DECISIONS.md`; `docs/MASTER_SPEC.md` section 3). Status: target layout chosen, no production motor yet, open until 2030-class parts arrive.
+**Confirmed: Craig confirmed 2026-12-11, 1:19 PM PT, yes to all four design choices below** (`docs/DECISIONS.md`; `docs/MASTER_SPEC.md` section 3). Status (superseded 3:04 PM PT, section 13): the layout is a hard requirement, the frame is reserved for the DAMIAO motors, the STS3250 is the interim placeholder, and the production motor is open until 2030-class parts arrive.
 
 | Size | Recommendation | Why |
 | :--- | :--- | :--- |
@@ -291,3 +293,124 @@ That is the same gap the walk passes found at the hip and knee (`docs/MASTER_SPE
     python3 bom/parallel_ankle_rsu.py          # summary lines per size and option
     python3 bom/parallel_ankle_rsu.py --md     # every table in this document
     python3 -m pytest test/mechanical/test_parallel_ankle_rsu.py
+
+
+## 13. Hard requirement: the shank frame is reserved for the DAMIAO ankle (Craig, 3:04 PM PT)
+
+Craig, 2026-12-11, 3:04 PM PT, verbatim: "commit to the parallel DAMIAO ankle layout as a HARD requirement, not a target. Redesign the shank geometry around the DM-J6248P's 76mm height requirement now, even though the serial STS3250 stays as the interim placeholder actuator. The goal is that when 2030-class parts land, it's a drop-in swap with zero frame redesign."
+
+- **What "76 mm height" means.** 76 mm is the J6248P's **diameter** (datasheet Ø76 × 62.5 mm, [m1], [m3]). With the motor axis along y (the crank swings in the sagittal plane), the diameter is the vertical extent. The axial length, 62.5 mm, sets the width. The frame reserves a bay of Ø82 × 68.5 mm: the motor plus a 3 mm cradle wall all round (ESTIMATE, the cradle of section 7). Mass is 660 g in manual V1.4 [m1] and about 628 g on the product page and in the 2025 selection manual [m2], [m3].
+- **Frame constraints.** The repo has no shank CAD (`cad/ak45_knee_lib.scad`: "tibia not drawn; joint TBD"). The constraints therefore live in `bom/rsu_shank_frame.py` (the checks) and `cad/rsu_shank_frame_data.scad` (generated: the bay size, the bay centres, the crank planes, the lugs and the crank radii per size). Each motor bay must clear:
+
+| Check | Keep-out | Clearance | Source |
+| :--- | :--- | :--- | :--- |
+| K1 knee yoke | AK45-10 yoke: the rout circle plus the strip of half-width bd/2 down to yjoin | 2 mm | `sim/joint_stops.py` yoke_pts |
+| K2 thigh | femur bar, cup, extension lug and knee-assist anchor, swept through knee flexion 0–135° (Craig-approved range) | one skin thickness (3 mm; 5 mm at HD-S, HD-M, HD) | `sim/joint_stops.py` thigh_parts, skin-on rule |
+| K3 foot and ground | foot block over the whole ±25° × ±25° grid; the ground with the foot flat (relative pitch −15° to +25°, roll ±25°) | skin plus 2 mm (foot) or 5 mm air (ground), Jade's call | `bom/ankle_joint.py` layout, `bom/ankle_linkage_study.py` |
+| K4 U-joint | U cross and shank clevis: a circle of 15 s mm round U (ESTIMATE) | 2 mm | — |
+| K5 other motor | the other bay | 2 mm | — |
+
+- **The linkage on each bay.** Each motor has its own chain, crank in the sagittal plane at |y| = bay half-length + 1 mm + half the 6 mm crank. The pin sits straight above its lug at neutral, and the rod leans inward in y down to the lug. **Both lugs sit ahead of U.** With one lug ahead of U and one behind it, pitch and roll would both move the two rods in opposition, and the 2 × 2 Jacobian becomes singular when a₁ + a₂ = 0. The lug sits level with U (Jade's call; the study's 9.5 mm drop would cost a short lever c·sin 25° of its arm in plantarflexion). The crank ratio rc/a is the smallest that meets the speed corner at every pose. Torque, transmission angle (30–150°) and crank swing (≤ 80°) are then checked on the exact-IK grid.
+- **What does not fit inside today's knee-to-ankle length, at any size** (`today()`):
+  - **On the shank axis, under the yoke** (the task-1 layout): the band is 38.0–65.3 mm against the 82 mm bay (76 mm bare). That is short by 44.0 / 38.9 / 30.6 / 25.8 / 16.7 / 18.9 mm (S / HD-S / M / HD-M / L / HD).
+  - **Behind the shank (calf):** at 135° knee flexion the thigh folds back onto the calf. The calf position nearest the shank keeps only 63° (S), 62° (HD-S), 80° (M), 81° (HD-M), 103° (L) or 92° (HD) of the approved 135°.
+  - **Recessed into the thigh or knee:** rejected, because the ankle would then couple to knee flexion.
+- **What does fit:** the **front stack**, with both bays ahead of the shin, one above the other. It is clear of the yoke, the foot, the ground and the thigh through the full 0–135° knee range. That is the layout Craig picked at 3:55 PM PT for M, HD-M, L and HD (section 16).
+
+## 14. Serial check, S and HD-S (Craig, 3:37 PM PT)
+
+Before any custom motor is specified for S and HD-S, does the drawn serial STS3250 ankle meet their budget? Requirement from section 4. Serial figures are the repo's 12 V STS3250, pitch through the 2.5:1 stage.
+
+| Size | Pitch: STS3250 + 2.5:1 vs need (N m) | Pitch speed vs need (rad/s) | Roll: STS3250 direct vs need (N m) | Pitch power product, have / need (N m rad/s) | Verdict |
+|---|---|---|---|---|---|
+| S | 11.6 vs 13.1 | 3.14 vs 15.7 | 4.90 vs 3.54 | 36.6 / 206.7 | **fails pitch torque and speed**; roll passes |
+| HD-S | 11.6 vs 14.8 | 3.14 vs 14.8 | 4.90 vs 4.32 | 36.6 / 219.5 | **fails pitch torque and speed**; roll passes |
+
+- **The serial ankle fails at S and HD-S on pitch torque and pitch speed. Roll passes.** The parallel ankle is therefore needed at S and HD-S.
+- **More reduction cannot fix both together.** A gear stage trades speed for torque at a constant product. The STS3250 pitch product is 11.6 N·m × 3.14 rad/s = 36.6 N·m·rad/s, against 206.7 (S) and 219.5 (HD-S) needed: 5.6–6.0× short. Even direct drive (4.90 N·m at 7.85 rad/s) misses the speed by half.
+
+## 15. The smaller DAMIAO for S and HD-S (Craig, 3:37 and 3:55 PM PT)
+
+Every model in the 2025 selection manual [m3] that is no larger than the J8009 was screened on the task-1 chain (`small_motor()`): lug a = 22 s ahead of U and 9.5 mm below it; the smallest crank that reaches the whole grid and meets the speed corner; then pitch and roll torque together. The requirement is that of the J6248P-pair robot, which is the heavier one, so the screen is conservative. "With margin" means at most 90 % of peak, on top of the requirement's 1.2× torque margin and 1.25× speed headroom (Jade's call). No-load speeds are scaled from 24 V to 22.2 V (ESTIMATE, as for the J6248P).
+
+| DAMIAO model (2025 selection manual) | OD x height (mm) | Envelope volume (cm3) | Rated / peak (N m) | No-load at 24 V (rpm) | Mass (g) | S: clears? | HD-S: clears? | S: speed / torque use (rad/s, % of peak) | HD-S: speed / torque use |
+|---|---|---|---|---|---|---|---|---|---|
+| DM-J4310-2EC V1.1 | 57 x 46 | 117 | 3.0 / 7.0 | 200.0 | 300 | **no**: pitch torque (9.8 vs 14.8 N m); pitch + roll together (193 % of peak, limit 90 %) | **no**: pitch torque (10.6 vs 16.5 N m); pitch + roll together (203 % of peak, limit 90 %) | 16.2 / 193 | 15.4 / 203 |
+| DM-J4340-2EC | 57 x 53.3 | 136 | 9.0 / 27.0 | 52.5 | 362 | **no**: pitch torque (9.6 vs 14.8 N m); pitch + roll together (197 % of peak, limit 90 %) | **no**: pitch torque (10.6 vs 16.5 N m); pitch + roll together (205 % of peak, limit 90 %) | 15.8 / 197 | 14.9 / 205 |
+| DM-J4340P-2EC | 57 x 56.5 | 144 | 9.0 / 27.0 | 52.5 | 375 | **no**: pitch torque (9.6 vs 14.8 N m); pitch + roll together (197 % of peak, limit 90 %) | **no**: pitch torque (10.6 vs 16.5 N m); pitch + roll together (205 % of peak, limit 90 %) | 15.8 / 197 | 14.9 / 205 |
+| DM-J6006-2EC | 76 x 36.5 | 166 | 4.0 / 11.0 | 226.0 | 335 | **no**: pitch + roll together (111 % of peak, limit 90 %) | **no**: pitch + roll together (117 % of peak, limit 90 %) | 16.1 / 111 | 15.4 / 117 |
+| DM-J6248P-2EC | 76 x 62.5 | 284 | 30.0 / 97.0 | 60.0 | 628 | yes | yes | 15.8 / 48 | 14.9 / 50 |
+| DM-J8006-2EC V1.1 | 96 x 40 | 290 | 8.0 / 20.0 | 194.2 | 559 | yes | yes | 16.3 / 70 | 15.0 / 71 |
+| DM-J8009-2EC | 98 x 61.7 | 465 | 20.0 / 40.0 | 168.0 | 896 | yes | yes | 16.0 / 39 | 14.9 / 40 |
+
+- **Pick: DM-J8006-2EC V1.1.** It is the only model below the J8009 that clears pitch torque, roll and pitch speed at both sizes: 70 % / 71 % of peak with pitch and roll together, and 16.3 vs 15.7 and 15.0 vs 14.8 rad/s. The J6006 (Ø76 × 36.5 mm) misses on torque (111 % / 117 % of peak). The J4310, J4340 and J4340P miss on pitch torque.
+- **Datasheet, DM-J8006-2EC V1.1 [m3], exact:**
+  - supply 24 V (24–48 V supported)
+  - rated phase current 9 A, peak phase current 21 A
+  - rated torque 8 N·m, peak 20 N·m
+  - rated speed 120 rpm; no-load 194.2 rpm at 24 V, 392.8 rpm at 48 V
+  - rated power 100 W, reduction 6:1, 21 pole pairs
+  - interphase inductance 215 µH, interphase resistance 0.4 Ω
+  - Ø96 × 40 mm, 559 g, magnetic dual encoder, CAN and CAN FD
+- **It is not a smaller envelope.** The J8006 is lighter (559 g vs 628–660 g) and shorter axially (40 vs 62.5 mm), but its diameter is 20 mm larger. With the axis along y its bay is 102 mm tall against the J6248P's 82 mm, and its envelope volume is 290 vs 284 cm³. No catalogue model with a smaller envelope than the J6248P clears S and HD-S.
+- **Voltage:** the J8006 is specified from 24 V. The 6S pack runs from 25.2 V full through 22.2 V nominal to the 18.0 V cut, so it would spend most of the pack's range below its rated supply (flag E83).
+- **Price:** no J8006 price was sourced. Craig's rationale is recorded as his own: the smaller motor "costs less than the custom Beetle Motor route" (not checked).
+
+## 16. Per-size plan (Craig, 3:55 PM PT) and fit table
+
+Craig, 3:55 PM PT: S and HD-S use the smaller DAMIAO in the RSU parallel layout. M, HD-M, L and HD use the front-stacked J6248P parallel layout. The STS3250 stays the interim stand-in on all six frames until the DAMIAO parts arrive. Bay centres are given from U (x forward, z up). Pitch and roll torque are the worst-pose joint torque with both motors at peak, and the motor-use column has pitch and roll applied together. Foot mass is the RSU foot base, U cross and lower rod ends, against the drawn serial ankle below its pitch axis (section 6).
+
+| Size | Motor (Craig 3:55 PM PT) | Layout | Bay height needed, OD + 2 x 3 mm cradle (mm) | Shank band available today (mm) | Band conflict (mm) | Front stack: motor centres x, z from U (mm) | Front surface ahead of U / beyond the toes (mm) | Upper bay above the knee axis (mm) | Width over the cranks / vs the knee block (mm) | Pitch torque, worst pose vs need (N m) | Roll torque, worst pose vs need (N m) | Pitch speed, worst pose vs need (rad/s) | Motor use, pitch + roll together (% of peak) | Poses reached | Crank ratio rc/a, rc upper / lower (mm) | Mass at the foot, RSU / serial (g) | Placeholder |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S | DM-J8006-2EC V1.1 | RSU front stack (both motors ahead of the shin, one above the other) | 102 (axis along y); 46 axis vertical, bell-crank not analysed | 38.0 | **+64.0** (axis along y) / **+8.0** (axis vertical) | **no fit**: shallowest clear pair puts the front surface 235.0 mm ahead of U, and its far motor cannot be geared to the ~1:1 crank this motor needs (lug lever 92.0 mm needed, 49.6 mm on the foot) | - | - | - | - | - | - | - | - | - | 90 / 258 | STS3250 on adapter |
+| S | (fall-back) DAMIAO DM-J6248P-2EC | RSU front stack (both motors ahead of the shin, one above the other) | 82 | 38.0 | **+44.0** (resolved by moving the bays ahead of the shin) | (146, 126) / (78, 76) | 187.0 / **135.4** | 60.5 | 82.5 / +9.3 | 40.7 vs 14.8 | 27.0 vs 3.5 | 16.0 vs 15.7 | 48 | 121 / 121 | 2.90, 108.6 / 58.0 | 90 / 258 | STS3250 on adapter |
+| HD-S | DM-J8006-2EC V1.1 | RSU front stack (both motors ahead of the shin, one above the other) | 102 (axis along y); 46 axis vertical, bell-crank not analysed | 43.1 | **+58.9** (axis along y) / **+2.9** (axis vertical) | **no fit**: shallowest clear pair puts the front surface 237.0 mm ahead of U, and its far motor cannot be geared to the ~1:1 crank this motor needs (lug lever 93.0 mm needed, 53.7 mm on the foot) | - | - | - | - | - | - | - | - | - | 103 / 285 | STS3250 on adapter |
+| HD-S | (fall-back) DAMIAO DM-J6248P-2EC | RSU front stack (both motors ahead of the shin, one above the other) | 82 | 43.1 | **+38.9** (resolved by moving the bays ahead of the shin) | (148, 134) / (82, 82) | 189.0 / **135.3** | 59.4 | 82.5 / -1.9 | 44.7 vs 16.5 | 28.9 vs 4.3 | 14.9 vs 14.8 | 51 | 121 / 121 | 2.70, 108.0 / 59.8 | 103 / 285 | STS3250 on adapter |
+| M | DAMIAO DM-J6248P-2EC | RSU front stack (both motors ahead of the shin, one above the other) | 82 | 51.4 | **+30.6** (resolved by moving the bays ahead of the shin) | (132, 144) / (92, 70) | 173.0 / **113.3** | 60.9 | 82.5 / +1.9 | 51.2 vs 17.6 | 29.3 vs 4.6 | 14.2 vs 14.1 | 48 | 121 / 121 | 2.55, 94.8 / 66.1 | 101 / 271 | STS3250 on adapter |
+| HD-M | DAMIAO DM-J6248P-2EC | RSU front stack (both motors ahead of the shin, one above the other) | 82 | 56.2 | **+25.8** (resolved by moving the bays ahead of the shin) | (130, 152) / (98, 74) | 171.0 / **109.1** | 59.8 | 82.5 / -3.6 | 56.7 vs 20.2 | 31.0 vs 5.5 | 13.4 vs 13.4 | 51 | 121 / 121 | 2.40, 91.8 / 69.2 | 116 / 303 | STS3250 on adapter |
+| L | DAMIAO DM-J6248P-2EC | RSU front stack (both motors ahead of the shin, one above the other) | 82 | 65.3 | **+16.7** (resolved by moving the bays ahead of the shin) | (82, 158) / (100, 72) | 141.0 / **73.0** | 56.7 | 82.5 / +0.6 | 55.5 vs 20.9 | 39.1 vs 5.7 | 12.9 vs 12.8 | 52 | 121 / 121 | 2.35, 57.5 / 70.1 | 114 / 286 | STS3250 on adapter |
+| HD | DAMIAO DM-J6248P-2EC | RSU front stack (both motors ahead of the shin, one above the other) | 82 | 63.1 | **+18.9** (resolved by moving the bays ahead of the shin) | (86, 160) / (102, 74) | 143.0 / **77.0** | 58.7 | 82.5 / -4.5 | 56.5 vs 22.1 | 38.1 vs 6.2 | 12.9 vs 12.8 | 55 | 121 / 121 | 2.35, 60.3 / 71.6 | 123 / 312 | STS3250 on adapter |
+
+- **M, HD-M, L, HD: the front stack fits** all of K1–K5 through the full 0–135° knee range. It reaches 121/121 poses and meets pitch torque, roll torque and pitch speed, using 48–55 % of peak. The band conflict of section 13 is resolved by moving the bays out of the band, not by fitting into it. **What it costs:**
+  - the bays stand 73.0–113.3 mm beyond the toes
+  - the upper bay rises 56.7–60.9 mm above the knee axis, in front of the knee
+  - kneeling on the shin, a supported posture for the B29 spring release (`docs/mechanical/AK45_KNEE_BLOCK.md`), now bears on the motor bays
+  - the width over the cranks (82.5 mm) is over the knee block by 1.9 mm (M) and 0.6 mm (L); it is under it at HD-M and HD
+- **S and HD-S: the J8006 does not fit, so the decision is conditional** (section 18, pick B):
+  - Axis along y: the 102 mm bay is short by 64.0 mm (S) and 58.9 mm (HD-S) against the band.
+  - Axis vertical: 46 mm tall, still short by 8.0 mm (S) and 2.9 mm (HD-S), and it needs a bell-crank that is not analysed here.
+  - Front stack: the shallowest clear pair puts the front surface 235.0 / 237.0 mm ahead of U, and its far motor cannot be geared to the near-1:1 crank this fast motor needs. A lug lever of 92.0 / 93.0 mm would be needed, against 49.6 / 53.7 mm on the foot.
+  - The J6248P front stack does fit at S and HD-S (rows marked fall-back, 135 mm beyond the toes). The generated CAD data reserves those bays until Craig picks.
+- Fabricator check, not a Craig item: the upper chain's rod passes beside the lower bay. At S (fall-back J6248P) the rod line lies 0.4 mm inside the lower bay's rear edge in x, so its clearance depends on the y and z of the rod (ESTIMATE). Confirm rod-to-bay clearance in CAD.
+
+## 17. Interim STS3250 placeholder: the interface spec
+
+The frame is built once, around the DAMIAO bays. The drawn serial ankle (`cad/ankle_joint.scad`, pitch over roll, the 2.5:1 pitch stage) bolts to it until the DAMIAO parts arrive.
+
+- **Bolt pattern:** the serial ankle's fork top keeps its drawn bolt pattern. A spacer adapter carries it from the frame's ankle interface plane, where the RSU U-joint clevis bolts in later, to the drawn fork top. The adapter height is the drawn z_if minus the clevis seat height (fabricator, from CAD). The DAMIAO bay mounting face uses the manufacturer's bolt circle, which is **TBD for the fabricator** from DAMIAO's drawings or STEP files (not in the sources read). The bays stay empty under the placeholder.
+- **Envelope reservation:** Ø82 × 68.5 mm per J6248P bay at the centres of section 16 (`cad/rsu_shank_frame_data.scad`, `rsu_bay_upper` / `rsu_bay_lower`), plus the crank sweep planes at |y| = 38.25 mm and the rod corridors down to the lugs. Nothing else may enter them.
+- **Cable path (Jade's call):** the knee-to-ankle harness runs down the shank frame's rear spine, behind the bays. The interim STS3250 pair stays on its TTL servo bus.
+- **6S power and CAN provision for the DAMIAO:** each bay gets a pre-routed 6S power pair and a CAN pair from the knee to the bay, capped until the swap. The J6248P manual [m1] specifies an XT30(2+2) power-plus-CAN cable. The J8006 connector is not in the sources read (TBD for the fabricator).
+- **Swap:** remove the serial ankle and adapter, bolt in the U-joint clevis, the two motors, the cranks and the rods, connect the capped harness. **No frame part changes.**
+
+## 18. Picks for Craig (Jade's recommendation in brackets)
+
+- **A. Kneeling with the front stack (M, HD-M, L, HD).**
+  1. Kneel on a pad on the front bays (a load path through the cradle into the frame).
+  2. Stop using kneel-on-shin as a supported posture for the B29 release, and use sit-on-a-seat only.
+  3. Move the upper bay lower and forward, so the kneel contact stays on the shin, at the cost of more toe overhang.
+
+  [1: a pad on the bays; the frame is designed around them anyway].
+- **B. S and HD-S: the smaller DAMIAO has no package inside today's frame.**
+  1. Use the J6248P front stack at S and HD-S as well, 135 mm beyond the toes. It is reserved in the CAD data now.
+  2. Keep the J8006 and lengthen the S and HD-S knee-to-ankle distance. This breaks Craig's pick 2 (no lengthening); the amount is not computed here.
+  3. Keep the J8006 with its axis vertical and a bell-crank, still 8.0 / 2.9 mm short (needs its own study).
+
+  [1: it is the only option that fits and clears the requirement without changing an approved dimension].
+- **C. Width at M and L** (82.5 mm over the cranks vs the knee block's 80.65 / 81.85 mm).
+  1. 4 mm cranks instead of 6 mm (−4 mm).
+  2. Accept the 1.9 / 0.6 mm over the knee block.
+
+  [1].
+
+Reproduce: `python3 bom/rsu_shank_frame.py` (summary), `--md` (the tables of sections 14–16), `--scad` (regenerates `cad/rsu_shank_frame_data.scad`). It runs in about 40 s.

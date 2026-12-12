@@ -71,3 +71,39 @@ def test_doc_sections_and_owner_words():
     for k in ("E79", "For the fabricator", "Jade's call for Craig's review", "ESTIMATE", "## 9. Per-size recommendation"):
         assert k in DOC, k
     assert "best on the market" not in DOC.lower().replace('"best on the market"', "")
+
+
+# ---- hard-requirement frame (bom/rsu_shank_frame.py; Craig 3:04, 3:37 and 3:55 PM PT) ------------------------------------------
+F = runpy.run_path(os.path.join(ROOT, "bom", "rsu_shank_frame.py"), run_name="rsu_shank_frame_module")
+
+
+def test_frame_tables_are_in_the_doc_and_the_cad_data_is_current():
+    for k, v in F["report"]().items():
+        assert v in DOC, k
+    assert open(os.path.join(ROOT, "cad", "rsu_shank_frame_data.scad"), encoding="utf-8").read() == F["scad"]()
+
+
+def test_frame_plan_follows_craigs_call():
+    assert F["pick_small"]() == "DM-J8006-2EC V1.1"
+    assert F["cat_motor"]("DM-J8006-2EC V1.1")["peak"] == 20.0 and F["P"]["CATALOGUE"]["DM-J8006-2EC V1.1"][2] == 194.2
+    for n in F["ORDER"]:
+        p = F["plan"](n)
+        fs = p["fs"] if p["fs"] is not None else p["alt"]
+        assert fs is not None, n                                   # every frame has a reserved, working pair
+        sw = fs["sw"]
+        assert sw["reached"] == sw["poses"] == 121
+        assert sw["kp"] >= fs["req"]["pitch"] and sw["kr"] >= fs["req"]["roll"] and sw["vp"] >= fs["req"]["w_need"] - 1e-9
+        assert p["t"]["short"] > 0                                 # the bay never fits the old on-axis band
+        if n in ("S", "HD-S"):
+            assert p["fs"] is None and p["motor"] == "DM-J8006-2EC V1.1"   # conditional: the smaller motor has no package
+        else:
+            assert p["fs"] is not None and p["motor"] == "DAMIAO DM-J6248P-2EC"
+
+
+def test_serial_fails_s_and_hd_s_and_the_doc_says_so():
+    for n in ("S", "HD-S"):
+        c = F["P"]["serial_check"](n)
+        assert not c["pitch_ok"] and not c["speed_ok"] and c["roll_ok"]
+    for k in ("HARD requirement", "Serial check, S and HD-S", "More reduction cannot fix both together", "not a smaller envelope",
+              "costs less than the custom Beetle Motor route", "TBD for the fabricator"):
+        assert k in DOC, k
