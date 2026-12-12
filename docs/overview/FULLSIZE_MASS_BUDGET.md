@@ -2,6 +2,8 @@
 
 Date: 2026-12-12, about 6:20 AM PT. Craig's target (5:52 AM PT): **80-100 kg total** with a hollow aluminium and carbon-tube frame. Rules in force: stock-first (5:46), and any part not yet slotted in is carried as an ideal custom part sized to its requirement (5:57). Config B ($18,010, locked 5:31) is **unchanged**; it is the baseline here and is reported only. Every number not read from a datasheet is an ESTIMATE. Practice sim sets only; no held-out set was used.
 
+**Adopted (2026-12-12, 6:42 AM PT):** the three recommended picks in section 6 are applied under Craig's standing rule (he always takes the recommended option; auto-pick go-ahead 5:58 AM PT): (1) **B-lite** is the six-foot L design, 97.15 kg (ESTIMATE); config B stays recorded as the 628.5 kg baseline and is not edited. (2) Battery **13S8P** (104 Molicel P42A cells, 1,572 Wh nominal, 8.74 kg with overhead). (3) Skin **2 mm**. Slot map updated: `docs/mechanical/SLOT_MAP_6FT_L.md`. B-lite actuator cost (priced parts): $16,360 for the ten config-B joint groups; $18,455 including toes, forearm roll, wrists, head yaw and neck; $21,593.66 for all actuators and servos (plus waist, fingers, eyes, jaw). Unpriced: ankle transmissions, hand and jaw linkages, frame stock. Sim: B-lite still walks 0/19 with the unchanged controller (section 4).
+
 Scale k = 1830/584 = 3.1336. The scaled sim model is 628.5 kg and the earlier budget estimate 694.5 kg; both come from mass x k^3 at the small model's density, not from real parts.
 
 ## 1. Answer
