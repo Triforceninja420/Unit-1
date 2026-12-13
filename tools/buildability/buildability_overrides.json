@@ -203,21 +203,21 @@
   },
   "S21": {
    "cls": {
-    "c": 2
+    "a": 2
    },
-   "part": "custom actuator placeholder, RS05 class, 5.95 / 1.99 N·m (wrist flexion)",
-   "ev": "no full stock match at the lighter-wins limit; RS00 (stock) covers it at 0.310 kg (see Parts list)",
-   "lead": "custom: ESTIMATE 4–8 weeks (no supplier named)",
+   "part": "RobStride RS00 x2 (wrist flexion)",
+   "ev": "Synced to the slot map on main (PR #78 optimization pass, Craig 8:27 PM PT): wrists are now stock RobStride RS00, a full match (14 / 5 N·m, 315 rpm). Live check from tools/buildability/BUILDABILITY.md (2026-12-12 evening PT): roboticscenter.ai RS00 in stock, ships 1-3 weeks ($198); seeedstudio.com lists RS00 (stock not visible). Same a-class reading the audit gave RS00 in its parts list (item 14).",
+   "lead": "in stock; ships 1-3 weeks (roboticscenter.ai)",
    "verified": true,
    "sub": ""
   },
   "S22": {
    "cls": {
-    "c": 2
+    "a": 2
    },
-   "part": "custom actuator placeholder, RS05 class, 5.95 / 1.99 N·m (wrist deviation)",
-   "ev": "as S21",
-   "lead": "custom: ESTIMATE 4–8 weeks",
+   "part": "RobStride RS00 x2 (wrist deviation)",
+   "ev": "Synced to the slot map on main (PR #78 optimization pass, Craig 8:27 PM PT): wrists are now stock RobStride RS00, a full match (14 / 5 N·m, 315 rpm). Live check from tools/buildability/BUILDABILITY.md (2026-12-12 evening PT): roboticscenter.ai RS00 in stock, ships 1-3 weeks ($198); seeedstudio.com lists RS00 (stock not visible). Same a-class reading the audit gave RS00 in its parts list (item 14).",
+   "lead": "in stock; ships 1-3 weeks (roboticscenter.ai)",
    "verified": true,
    "sub": ""
   },
@@ -293,11 +293,11 @@
   },
   "S30": {
    "cls": {
-    "d": 1
+    "a": 1
    },
-   "part": "CubeMars AK80-64 (torso roll)",
-   "ev": "torquemicro.com availability flag true ($889.90 / $989.90 with driver) and store.cubemars.com; but the cubemars listing gives operating voltage 48 V and the repo records a 52 V driver maximum against the 54.6 V full-charge bus; regen spec: no firmware limit can protect it. Partial match (voltage).",
-   "lead": "not stated",
+   "part": "RobStride RS04 (torso roll)",
+   "ev": "Synced to the slot map on main (PR #78 optimization pass; Craig 5:48 PM PT, re-confirmed 6:16 PM PT): torso roll is now stock RobStride RS04, a full match (120 / 40 N·m, 200 rpm, 15-60 V), replacing the AK80-64. Live check from tools/buildability/BUILDABILITY.md: roboticscenter.ai RS04 in stock, ships 1-3 weeks ($330).",
+   "lead": "in stock; ships 1-3 weeks (roboticscenter.ai)",
    "verified": true,
    "sub": ""
   },
