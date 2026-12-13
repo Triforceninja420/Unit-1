@@ -478,6 +478,10 @@ RETUNE6 = 'sim1+settle+cal+P:hip_d=0.2+P:knee_nom=32+P:lift=0.034'   # 628.5 kg 
 
 RETUNE_BLITE = ('sim1+settle+cal+P:hip_d=0.2+P:knee_nom=30+P:lift=0.034+P:swing_id=0.5+P:posture=3,0.8'
                 '+kpleg=4+kvleg=6+kvr=1+kpg_hip_pitch=0.5+kpg_hip_roll=0.65')   # B-lite 97.15 kg (capped light root): 19/19
+# Scenario C 99.96 kg (PR #59 taper model): one parameter on top of RETUNE_BLITE, the capture-point step-adjust gain
+# step_gain 0.801349 -> 0.721214 (x0.90; Jade, Dec 12 ~6 PM PT, Craig: minimal change for the flat seed4 fall). Flat 19/19 (was 18/19,
+# seed4), stand 19/19, verify 5/5, mean speed 0.7311 vs 0.7342 m/s; practice sets only; results/six_foot_seed4_fix.json. Opt-in.
+RETUNE_C100 = RETUNE_BLITE + '+P:step_gain=0.7212140482418613'
 
 
 # ---- model build: dynamic-similarity scaling + proportional motors + RSU envelope ----

@@ -1,0 +1,585 @@
+{
+ "title": "Six-foot L scenario C 99.96 kg (PR #59 taper model): minimal controller-parameter fix for the flat seed4 fall",
+ "date": "2026-12-12",
+ "author": "Jade (Craig, voice ~5:06 PM PT: minimal change, no added mass; recommended option)",
+ "estimate": "MuJoCo sim ESTIMATES. Practice sets only: eval_sets8 ROBUST + TUNE (19 flat runs), the 19-run stand set, verify. No held-out set (HOLD, FRESH, FLOOR_EVAL*, STAND_EVAL9, eval_sets9/10, stair held-out) was run or read.",
+ "model": "SIX_FOOT_MODELS = the six_foot_shank_taper.py build (taper variant), 99.96 kg, SIX_FOOT_RHO 0.15905; same setup as six_foot_shank_taper.battery (t_end 3 s x sqrt(k))",
+ "pick": {
+  "constant": "six_foot_retune.RETUNE_C100 = RETUNE_BLITE + \"+P:step_gain=0.7212140482418613\"",
+  "params_changed": 1,
+  "change": "capture-point step-adjust gain step_gain 0.801349 -> 0.721214 (x0.90); every other PR #54 gain unchanged; opt-in (RETUNE_BLITE and its recorded results unchanged)",
+  "flat": {
+   "flat": "19/19",
+   "fails": [],
+   "seed4": true,
+   "regressions": [],
+   "mean_speed_strict_mps": 0.7311,
+   "mean_speed_all_mps": 0.7311
+  },
+  "runs": [
+   {
+    "run": "seed0",
+    "strict": true,
+    "sp": 0.705,
+    "end_tilt_deg": 0.8
+   },
+   {
+    "run": "seed1",
+    "strict": true,
+    "sp": 0.7576,
+    "end_tilt_deg": 0.6
+   },
+   {
+    "run": "seed2",
+    "strict": true,
+    "sp": 0.7503,
+    "end_tilt_deg": 0.6
+   },
+   {
+    "run": "seed3",
+    "strict": true,
+    "sp": 0.733,
+    "end_tilt_deg": 1.5
+   },
+   {
+    "run": "seed4",
+    "strict": true,
+    "sp": 0.8039,
+    "end_tilt_deg": 0.6
+   },
+   {
+    "run": "knee_x0.99",
+    "strict": true,
+    "sp": 0.7327,
+    "end_tilt_deg": 1.2
+   },
+   {
+    "run": "knee_x1.01",
+    "strict": true,
+    "sp": 0.7295,
+    "end_tilt_deg": 0.7
+   },
+   {
+    "run": "friction_x0.7",
+    "strict": true,
+    "sp": 0.7309,
+    "end_tilt_deg": 0.7
+   },
+   {
+    "run": "mass_+3pct",
+    "strict": true,
+    "sp": 0.7422,
+    "end_tilt_deg": 0.8
+   },
+   {
+    "run": "seed7",
+    "strict": true,
+    "sp": 0.7904,
+    "end_tilt_deg": 0.6
+   },
+   {
+    "run": "seed8",
+    "strict": true,
+    "sp": 0.7291,
+    "end_tilt_deg": 0.8
+   },
+   {
+    "run": "seed9",
+    "strict": true,
+    "sp": 0.7251,
+    "end_tilt_deg": 0.5
+   },
+   {
+    "run": "mass_+4pct",
+    "strict": true,
+    "sp": 0.7594,
+    "end_tilt_deg": 0.7
+   },
+   {
+    "run": "mass_+6pct",
+    "strict": true,
+    "sp": 0.6595,
+    "end_tilt_deg": 0.9
+   },
+   {
+    "run": "friction_x0.65",
+    "strict": true,
+    "sp": 0.6929,
+    "end_tilt_deg": 1.2
+   },
+   {
+    "run": "friction_x0.55",
+    "strict": true,
+    "sp": 0.694,
+    "end_tilt_deg": 1.1
+   },
+   {
+    "run": "knee_x0.985",
+    "strict": true,
+    "sp": 0.7432,
+    "end_tilt_deg": 0.6
+   },
+   {
+    "run": "knee_x1.015",
+    "strict": true,
+    "sp": 0.6727,
+    "end_tilt_deg": 0.7
+   },
+   {
+    "run": "seed10_mass_+2pct_friction_x0.75",
+    "strict": true,
+    "sp": 0.7398,
+    "end_tilt_deg": 0.6
+   }
+  ],
+  "baseline": {
+   "controller": "RETUNE_BLITE (PR #54)",
+   "flat": "18/19",
+   "fails": [
+    "seed4"
+   ],
+   "mean_speed_strict_mps": 0.7342,
+   "mean_speed_all_mps": 0.6956
+  },
+  "stand": "19/19, max end tilt 0.32 deg",
+  "verify": "5/5 (model and controller-init checks; step_gain is not used by them)",
+  "robustness_variants": "the 19-run set already holds the variants: mass_+3pct, mass_+4pct, mass_+6pct, friction_x0.7 / x0.65 / x0.55, knee_x0.99 / x1.01 / x0.985 / x1.015, seed10_mass_+2pct_friction_x0.75: all pass (see runs)",
+  "neighbours": "step_gain x0.85 19/19, x0.80 18/19 (friction_x0.55), x1.00 18/19 (seed4): the x0.85-0.90 band passes",
+  "checked_on_main": "99d0a52 (after decoupling PRs #60-#64): identical per run"
+ },
+ "seed4_diagnosis": "measured: lateral CoM drift to +y from ~2.75 s; the capture-point step adjustment shifts this and all later footsteps, so the plan drifted (left target width 0.41-0.51 m vs 0.35); short wide catch step at 4.32 s, roll builds, falls right with ~11 deg back lean at 6.42 s. No leg-leg contact; torque saturation equal to the passing seed1. Inference: knife-edge margin (the one failing run moves with mass: mass_+6pct at 98.74 kg, seed4 at 99.96 kg).",
+ "candidates_99kg": [
+  {
+   "candidate": "b_slim_y0.025",
+   "group": "b",
+   "change": "step_lim lateral -> 0.025 (cap 102 mm)",
+   "flat": "18/19",
+   "fails": [
+    "friction_x0.55"
+   ],
+   "seed4": true,
+   "regressions": [
+    "friction_x0.55"
+   ],
+   "mean_speed_strict_mps": 0.7341,
+   "mean_speed_all_mps": 0.6955
+  },
+  {
+   "candidate": "b_slim_y0.02",
+   "group": "b",
+   "change": "step_lim lateral 0.03 -> 0.02 (x size scale 4.07: per-step lateral catch cap 122 -> 81 mm)",
+   "flat": "19/19",
+   "fails": [],
+   "seed4": true,
+   "regressions": [],
+   "mean_speed_strict_mps": 0.7193,
+   "mean_speed_all_mps": 0.7193
+  },
+  {
+   "candidate": "b_sgain_x0.85",
+   "group": "b",
+   "change": "step_gain -> 0.68115 (x0.85)",
+   "flat": "19/19",
+   "fails": [],
+   "seed4": true,
+   "regressions": [],
+   "mean_speed_strict_mps": 0.7227,
+   "mean_speed_all_mps": 0.7227
+  },
+  {
+   "candidate": "b_freeze0.4",
+   "group": "b",
+   "change": "freeze 0.494 -> 0.4 (landing frozen earlier in swing)",
+   "flat": "11/19",
+   "fails": [
+    "seed0",
+    "seed3",
+    "mass_+3pct",
+    "seed8",
+    "mass_+4pct",
+    "mass_+6pct",
+    "friction_x0.55",
+    "knee_x1.015"
+   ],
+   "seed4": true,
+   "regressions": [
+    "seed0",
+    "seed3",
+    "mass_+3pct",
+    "seed8",
+    "mass_+4pct",
+    "mass_+6pct",
+    "friction_x0.55",
+    "knee_x1.015"
+   ],
+   "mean_speed_strict_mps": 0.743,
+   "mean_speed_all_mps": 0.4301
+  },
+  {
+   "candidate": "a_stabank_y1",
+   "group": "a",
+   "change": "stab_k_ank roll 0 -> 1.0 rad/m",
+   "flat": "17/19",
+   "fails": [
+    "knee_x0.99",
+    "friction_x0.55"
+   ],
+   "seed4": true,
+   "regressions": [
+    "knee_x0.99",
+    "friction_x0.55"
+   ],
+   "mean_speed_strict_mps": 0.7378,
+   "mean_speed_all_mps": 0.6601
+  },
+  {
+   "candidate": "a_kank_x2",
+   "group": "a",
+   "change": "k_ank_roll x2 (ankle-roll lateral DCM gain)",
+   "flat": "16/19",
+   "fails": [
+    "seed8",
+    "friction_x0.65",
+    "friction_x0.55"
+   ],
+   "seed4": true,
+   "regressions": [
+    "seed8",
+    "friction_x0.65",
+    "friction_x0.55"
+   ],
+   "mean_speed_strict_mps": 0.7408,
+   "mean_speed_all_mps": 0.6238
+  },
+  {
+   "candidate": "a_post_r1.2",
+   "group": "a",
+   "change": "posture roll 0.8 -> 1.2 (trunk-roll feedback on the stance hip)",
+   "flat": "18/19",
+   "fails": [
+    "mass_+3pct"
+   ],
+   "seed4": true,
+   "regressions": [
+    "mass_+3pct"
+   ],
+   "mean_speed_strict_mps": 0.7133,
+   "mean_speed_all_mps": 0.6758
+  },
+  {
+   "candidate": "c_knee32",
+   "group": "c",
+   "change": "knee_nom 30 -> 32 deg (pelvis about 9 mm lower, ESTIMATE)",
+   "flat": "18/19",
+   "fails": [
+    "seed0"
+   ],
+   "seed4": true,
+   "regressions": [
+    "seed0"
+   ],
+   "mean_speed_strict_mps": 0.7386,
+   "mean_speed_all_mps": 0.6997
+  },
+  {
+   "candidate": "a_kank_x0.5",
+   "group": "a",
+   "change": "k_ank_roll x0.5",
+   "flat": "17/19",
+   "fails": [
+    "friction_x0.55",
+    "knee_x1.015"
+   ],
+   "seed4": true,
+   "regressions": [
+    "friction_x0.55",
+    "knee_x1.015"
+   ],
+   "mean_speed_strict_mps": 0.7267,
+   "mean_speed_all_mps": 0.6502
+  },
+  {
+   "candidate": "b_sgain_x0.80",
+   "group": "b",
+   "change": "step_gain -> 0.64108 (x0.80)",
+   "flat": "18/19",
+   "fails": [
+    "friction_x0.55"
+   ],
+   "seed4": true,
+   "regressions": [
+    "friction_x0.55"
+   ],
+   "mean_speed_strict_mps": 0.741,
+   "mean_speed_all_mps": 0.702
+  },
+  {
+   "candidate": "b_sgain_x0.90",
+   "group": "b",
+   "change": "step_gain 0.80135 -> 0.72121 (x0.90), capture-point step-adjust gain",
+   "flat": "19/19",
+   "fails": [],
+   "seed4": true,
+   "regressions": [],
+   "mean_speed_strict_mps": 0.7311,
+   "mean_speed_all_mps": 0.7311
+  },
+  {
+   "candidate": "b_slim_y0.0175",
+   "group": "b",
+   "change": "step_lim lateral -> 0.0175 (cap 71 mm)",
+   "flat": "18/19",
+   "fails": [
+    "seed3"
+   ],
+   "seed4": true,
+   "regressions": [
+    "seed3"
+   ],
+   "mean_speed_strict_mps": 0.7273,
+   "mean_speed_all_mps": 0.689
+  },
+  {
+   "candidate": "b_slim_y0.0225",
+   "group": "b",
+   "change": "step_lim lateral 0.03 -> 0.0225 (cap 92 mm)",
+   "flat": "19/19",
+   "fails": [],
+   "seed4": true,
+   "regressions": [],
+   "mean_speed_strict_mps": 0.7345,
+   "mean_speed_all_mps": 0.7345
+  }
+ ],
+ "seed4_screen": [
+  {
+   "candidate": "a_kank_x0.5",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "a_kank_x1.5",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "a_kank_x2",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "a_stabank_y1",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "a_stabank_y2",
+   "seed4_pass": false
+  },
+  {
+   "candidate": "a_post_r0.5",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "a_post_r1.2",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "b_slim_y0.02",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "b_slim_y0.025",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "b_slim_y0.04",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "b_sgain_x0.85",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "b_sgain_x1.15",
+   "seed4_pass": false
+  },
+  {
+   "candidate": "b_freeze0.4",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "b_freeze0.6",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "c_knee32",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "c_knee34",
+   "seed4_pass": true
+  },
+  {
+   "candidate": "d_boff_x0.5",
+   "seed4_pass": false
+  },
+  {
+   "candidate": "d_boff_x1.5",
+   "seed4_pass": false
+  }
+ ],
+ "jad159_candidate": {
+  "change": "wfloor=0.9 step-width floor applied only to the first 2 and last 2 footsteps (needs a code change in _floor_steps, not a parameter)",
+  "at_99kg": "19/19 (JAD-159 runs, /workspace/unit1_stepwidth/out_t_f2l2_90.jsonl), mean speed 0.7372 m/s, worst bare foot gap +20.8 mm (fixes the -44.6 mm crossing), stand 19/19"
+ },
+ "mass92": {
+  "m92r (93.53 kg, JAD-163 build)": {
+   "base": {
+    "flat": "18/19",
+    "fails": [
+     "mass_+6pct"
+    ],
+    "seed4": true,
+    "regressions": [],
+    "mean_speed_strict_mps": 0.738,
+    "mean_speed_all_mps": 0.6991
+   },
+   "b_slim_y0.02": {
+    "flat": "17/19",
+    "fails": [
+     "mass_+6pct",
+     "friction_x0.55"
+    ],
+    "seed4": true,
+    "regressions": [
+     "friction_x0.55"
+    ],
+    "mean_speed_strict_mps": 0.7393,
+    "mean_speed_all_mps": 0.6615
+   },
+   "b_sgain_x0.85": {
+    "flat": "16/19",
+    "fails": [
+     "knee_x1.01",
+     "friction_x0.55",
+     "knee_x0.985"
+    ],
+    "seed4": true,
+    "regressions": [
+     "knee_x1.01",
+     "friction_x0.55",
+     "knee_x0.985"
+    ],
+    "mean_speed_strict_mps": 0.7508,
+    "mean_speed_all_mps": 0.6323
+   },
+   "b_slim_y0.0225": {
+    "flat": "18/19",
+    "fails": [
+     "mass_+6pct"
+    ],
+    "seed4": true,
+    "regressions": [],
+    "mean_speed_strict_mps": 0.7427,
+    "mean_speed_all_mps": 0.7036
+   },
+   "b_sgain_x0.90": {
+    "flat": "18/19",
+    "fails": [
+     "friction_x0.55"
+    ],
+    "seed4": true,
+    "regressions": [
+     "friction_x0.55"
+    ],
+    "mean_speed_strict_mps": 0.7444,
+    "mean_speed_all_mps": 0.7052
+   },
+   "wf_f2l2_90": {
+    "flat": "17/19",
+    "fails": [
+     "knee_x1.01",
+     "knee_x0.985"
+    ],
+    "seed4": true,
+    "regressions": [
+     "knee_x1.01",
+     "knee_x0.985"
+    ],
+    "mean_speed_strict_mps": 0.6884,
+    "mean_speed_all_mps": 0.6159
+   }
+  },
+  "m92 (92.32 kg, JAD-163 build)": {
+   "base": {
+    "flat": "18/19",
+    "fails": [
+     "knee_x1.015"
+    ],
+    "seed4": true,
+    "regressions": [],
+    "mean_speed_strict_mps": 0.7577,
+    "mean_speed_all_mps": 0.7178
+   },
+   "b_slim_y0.02": {
+    "flat": "19/19",
+    "fails": [],
+    "seed4": true,
+    "regressions": [],
+    "mean_speed_strict_mps": 0.7425,
+    "mean_speed_all_mps": 0.7425
+   },
+   "b_sgain_x0.85": {
+    "flat": "18/19",
+    "fails": [
+     "mass_+4pct"
+    ],
+    "seed4": true,
+    "regressions": [
+     "mass_+4pct"
+    ],
+    "mean_speed_strict_mps": 0.735,
+    "mean_speed_all_mps": 0.6964
+   },
+   "b_slim_y0.0225": {
+    "flat": "17/19",
+    "fails": [
+     "seed3",
+     "seed7"
+    ],
+    "seed4": true,
+    "regressions": [
+     "seed3",
+     "seed7"
+    ],
+    "mean_speed_strict_mps": 0.7357,
+    "mean_speed_all_mps": 0.6582
+   },
+   "b_sgain_x0.90": {
+    "flat": "19/19",
+    "fails": [],
+    "seed4": true,
+    "regressions": [],
+    "mean_speed_strict_mps": 0.7449,
+    "mean_speed_all_mps": 0.7449
+   },
+   "wf_f2l2_90": {
+    "flat": "19/19",
+    "fails": [],
+    "seed4": true,
+    "regressions": [],
+    "mean_speed_strict_mps": 0.7208,
+    "mean_speed_all_mps": 0.7208
+   }
+  }
+ },
+ "stand_set": {
+  "base": "19/19",
+  "b_slim_y0.0225": "19/19",
+  "b_sgain_x0.90": "19/19",
+  "b_slim_y0.02": "19/19"
+ },
+ "notes": [
+  "Every model / controller pair on this battery sits at about 1 failure in 19 and the failing run moves; no candidate is clean on all three models.",
+  "Totals over 99.96 + 93.53 + 92.32 kg (57 runs): step_gain x0.90 56/57; step_lim 0.02 55/57; JAD-159 edge floor 55/57; step_lim 0.0225 54/57; baseline 54/57.",
+  "The foot crossing (-44.6 mm) is not fixed by the step_gain pick; the JAD-159 edge floor fixes it but is a code change and regresses 2 knee-scale runs on the 93.53 kg build."
+ ],
+ "scratch": "/workspace/unit1_seed4/fix (run_var.py runner, q.sh queue, jsonl per run)"
+}
