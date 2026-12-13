@@ -499,3 +499,29 @@ Craig decided at 7:41 PM PT to adopt the NetPower **QBE4120N060N76** (12 V 60 A 
 **Projected mass, if adopted: 102.77 - 4.23 = 98.54 kg (217.2 lb) (ESTIMATE)**; 98.46 kg (217.1 lb) if both are mounted straight on the pod wall. **Projected cost, if adopted: $32,261.89 + about $410-680 = about $32,672-32,942 (ESTIMATE)**, because the placeholders are unpriced. The sim model mass is not changed here. The part-picks job will also change the design mass, so the final figure depends on both.
 
 **Bench cooling pass criteria (for the fabricator), on the intended pod-wall or spreader mount at the sealed-pod ambient (tested at 25 C and at a 45 C estimated pod ambient):** (1) 8 A continuous to steady state with the baseplate at or below 100 C; (2) 54 A peak held for the real hand-rail peak duration and duty with the baseplate at or below 100 C (until the repo states a duty, the assumed <= 2 s at 54 A, 10 % duty is used), with the longest 54 A hold that keeps the baseplate at or below 100 C recorded; (3) the external output OVP keeps the hand rail at or below 13.8 V. Baseplate limit: 100 C continuous (datasheet).
+
+## 14. Optimization-scan items applied (2026-12-12, about 8:30 PM PT)
+
+Craig approved the recommended items of the optimization scan (voice call, about 5:16 PM PT; refinements 5:18-7:36 PM PT). Rules: stock first, lighter wins, partial matches never slotted. Code: `sim/mujoco/six_foot_optapply.py`; results: `sim/mujoco/results/six_foot_optapply.json`. Basis: main 1fd128a (102.77 kg, $32,261.89). MuJoCo sim ESTIMATES, practice sets only.
+
+| Item | Pick | Mass | Cost |
+|---|---|---|---|
+| #4 foot load cells | DYHW-116 x2 and HX711 x2 dropped | -0.212 kg | -$281.88 |
+| S30 torso roll | CubeMars AK80-64 to RobStride RS04 (AK80-64 driver max 52 V < 54.6 V) | +0.604 kg | -$734.90 |
+| S21 / S22 wrists x4 | RS05 to RobStride RS00 (14 / 5 N·m vs the 5.95 / 1.99 N·m need; RS05 5.5 / 1.8 was short) | +0.505 kg | +$60.00 |
+| S66 reserve bank | 4 x Maxwell BMOD0058 E016 C02 (about 10.6 kJ vs 1.5 kJ need), was a 0.6 kg placeholder: MASS RISK | +2.035 kg | +$486.32 |
+| #1 hip yaw (fallback) | RS03 to RS04 x2 (retune did not clear the RS03 rating) | +1.145 kg | +$60.00 |
+| S60 / S62 / S68 | Littelfuse 02981001ZXT holders, Victron VBB bus bar, Pololu #5382 | in the pod lump | +$90.15 |
+| S65 | stays custom placeholders on the 54 A hand rails; Protect 5-30 V x2 fewer | none | -$49.98 |
+| #11 harness lines | fabricator gauges and realistic lengths | none (wiring is a lump) | -$229.31 |
+| **Total** | | **+4.077 kg: 102.77 to 106.85 kg (235.6 lb)** | **-$599.60: $32,261.89 to $31,662.29** |
+
+**Variant, not landed (Craig 7:36 PM PT):** the hand-rail converter swap (custom carrier around the stock NetPower QBE4120N060N76 brick, about 0.17 kg each against the 2.16 kg placeholders, POWER_BOARDS_SPEC 4.5) is -4.219 kg with fasteners: **102.63 kg (226.3 lb)** with it. The converters stay custom placeholders (the brick is a conditional match), $190-310 each ESTIMATE, unpriced here.
+
+**Sim at 106.34 kg (practice sets only; base controller = the PR #68 setting RETUNE_C100, no retune tokens):** verify 5/5, stand 19/19 (max end tilt 2.41 deg), flat 18/19 (fail mass_+4pct; seed4 passes) against main's 17/19 at 102.77 kg. With the hand-converter variant (102.63 kg): verify 5/5, stand 19/19, flat 19/19. Without the RS04 hip yaw swap (measured before the wrist swap, 105.20 kg) flat was 19/19 but the hip yaw RS03 stays over its rating (26 N·m RMS, clipped by the 60 N·m cap).
+
+**Controller retune (#1), tried and not landed:** arm swing 6 deg, elbow 10 deg and shoulder pitch kp x0.25 bring the shoulder pitch RMS from 38.9 / 37.3 to 19.2 / 18.8 N·m but flat falls to 16/19 (RS03 hip yaw with kp x0.35, hip yaw still 24.8 N·m), 14/19 (RS04 hip yaw) and 8/19 (RS04 hip yaw with kp x0.35). It does not clearly improve the design, so it is not landed.
+
+**Torque flags (sim RMS, mean / worst run, vs continuous rating):** hip yaw RS04 35.0 / 37.7 (L) and 36.8 / 39.9 (R) vs 40 N·m (no margin); shoulder pitch RS03 39.3 / 39.7 and 37.6 / 37.8 vs 20 N·m (unchanged, open: RS04 would add +1.14 kg and cost $60.00); elbow RS03 20.9 / 21.2 and 19.3 / 19.6 vs 20 N·m; wrists RS00 about 2.4 / 1.3 N·m vs 5 N·m; hip roll X15-450 132.9 / 143.9 and 135.4 / 142.8 vs 145 N·m; ankle roll RS04 joint RMS 54.5 / 54.8 vs 40 N·m (joint level, as section 13).
+
+**Thermal model (#3, #9):** Jetson capped at the 25 W reference mode (no change in the 25.0 W figure; it is now a bound), finger idle current 30 mA (was 50 mA ESTIMATE): torso base heat walking 103.2 to 94.4 W, standing 79.2 to 70.4 W; PCM need walking 0.27 to 0.20 kg at 30 C and 0.73 to 0.65 kg at 35 C, none at 20-25 C in 30 minutes. S75 stays deferred (#7).

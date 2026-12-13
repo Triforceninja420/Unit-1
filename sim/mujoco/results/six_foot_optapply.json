@@ -1,0 +1,368 @@
+{
+ "title": "Six-foot L optimization-scan items applied (wrists RS00 x4, retune tried, RS04 hip yaw fallback, S30 RS04, power-board picks, load cells dropped, harness corrected, thermal model fixes)",
+ "date": "2026-12-12",
+ "author": "Jade (Craig approved on the voice call about 5:16 PM PT; refinements 5:18-7:36 PM PT)",
+ "estimate": "MuJoCo sim ESTIMATES, practice sets only (eval_sets8 ROBUST + TUNE, 19 flat runs; no held-out set; no gain tuning on held-out sets; six_foot_retune.py not changed)",
+ "code": "sim/mujoco/six_foot_optapply.py",
+ "basis": "main 1fd128a (PR #72: girdle + neck + sandwich shell, 102.77 kg, flat 17/19 with the PR #68 setting RETUNE_C100)",
+ "mass_kg": {
+  "main": 102.7712,
+  "staged": 106.848,
+  "staged_lb": 235.56,
+  "no_hip_yaw_swap_before_wrist_swap": 105.1986,
+  "with_hand_converter_swap_variant": 102.6292,
+  "with_hand_converter_swap_variant_lb": 226.26
+ },
+ "items_kg": {
+  "load_cells": -0.212,
+  "s30_rs04": 0.6042,
+  "wrists_rs00_x4": 0.5046,
+  "s66_reserve_bank": 2.0352,
+  "rs04_hip_yaw": 1.1448,
+  "hand_converter_swap_variant_only": -4.2188
+ },
+ "cost_usd": {
+  "main": 32261.89,
+  "staged": 31662.29,
+  "delta": -599.6,
+  "parts": {
+   "harness": -229.31,
+   "load_cells": -281.88,
+   "s30": -734.9,
+   "rs04_hip_yaw": 60.0,
+   "wrists_rs00_x4": 60.0,
+   "power_boards": 526.49,
+   "s60_holders": 105.36,
+   "s62_bus_bar": -19.0,
+   "s65_protect_2_fewer": -49.98,
+   "s66_bank": 486.32,
+   "s68_diode": 3.79
+  },
+  "hand_converter_variant_note": "custom placeholders, unpriced in the slot map; POWER_BOARDS_SPEC 4.5 estimate $190-310 each"
+ },
+ "sim": {
+  "staged": {
+   "flat": "18/19",
+   "fails": [
+    "mass_+4pct"
+   ],
+   "sp_median": 0.7222,
+   "seed4": {
+    "strict": true,
+    "sp": 0.7551
+   },
+   "env_gap_min_mm": 57.3,
+   "stand": "19/19",
+   "max_end_tilt_deg": 2.41,
+   "verify": "5/5"
+  },
+  "staged_with_hand_converter_variant": {
+   "flat": "19/19",
+   "fails": [],
+   "sp_median": 0.7621,
+   "seed4": {
+    "strict": true,
+    "sp": 0.6639
+   },
+   "env_gap_min_mm": 74.5,
+   "stand": "19/19",
+   "max_end_tilt_deg": 1.8,
+   "verify": "5/5"
+  },
+  "no_hip_yaw_swap_before_wrist_swap": {
+   "flat": "19/19",
+   "fails": [],
+   "sp_median": 0.6786,
+   "seed4": {
+    "strict": true,
+    "sp": 0.6443
+   },
+   "env_gap_min_mm": 68.0
+  },
+  "retune_trials_note": "measured before the wrist swap, on the 105.2 / 106.3 kg builds (no wrists)",
+  "retune_trials": {
+   "arm_retune_with_RS03_hip_yaw_and_kpg_hip_yaw_0_35": {
+    "flat": "16/19",
+    "fails": [
+     "friction_x0.7",
+     "mass_+6pct",
+     "seed10_mass_+2pct_friction_x0.75"
+    ],
+    "sp_median": 0.6588,
+    "seed4": {
+     "strict": true,
+     "sp": 0.6953
+    },
+    "env_gap_min_mm": 89.0
+   },
+   "arm_retune_with_RS04_hip_yaw": {
+    "flat": "14/19",
+    "fails": [
+     "seed2",
+     "knee_x0.99",
+     "friction_x0.65",
+     "friction_x0.55",
+     "seed10_mass_+2pct_friction_x0.75"
+    ],
+    "sp_median": 0.7202,
+    "seed4": {
+     "strict": true,
+     "sp": 0.7501
+    },
+    "env_gap_min_mm": 83.6
+   },
+   "arm_retune_and_kpg_hip_yaw_0_35_with_RS04_hip_yaw": {
+    "flat": "8/19",
+    "fails": [
+     "seed0",
+     "seed2",
+     "seed3",
+     "knee_x0.99",
+     "knee_x1.01",
+     "friction_x0.7",
+     "seed8",
+     "mass_+4pct",
+     "mass_+6pct",
+     "friction_x0.65",
+     "seed10_mass_+2pct_friction_x0.75"
+    ],
+    "sp_median": 0.0,
+    "seed4": {
+     "strict": true,
+     "sp": 0.7465
+    },
+    "env_gap_min_mm": 100.3
+   }
+  },
+  "rms_nm_mean_max": {
+   "main_C100": {
+    "L_hip_yaw_act": [
+     25.55,
+     28.65
+    ],
+    "R_hip_yaw_act": [
+     26.23,
+     27.88
+    ],
+    "L_shoulder_pitch_act": [
+     38.87,
+     39.21
+    ],
+    "R_shoulder_pitch_act": [
+     37.2,
+     37.6
+    ],
+    "L_elbow_act": [
+     20.69,
+     20.98
+    ],
+    "R_elbow_act": [
+     19.15,
+     19.36
+    ],
+    "L_hip_roll_act": [
+     134.42,
+     148.56
+    ],
+    "R_hip_roll_act": [
+     139.6,
+     163.35
+    ],
+    "L_ankle_roll_act": [
+     53.43,
+     56.85
+    ],
+    "R_ankle_roll_act": [
+     55.61,
+     57.85
+    ]
+   },
+   "staged": {
+    "L_hip_yaw_act": [
+     35.0,
+     37.66
+    ],
+    "R_hip_yaw_act": [
+     36.83,
+     39.89
+    ],
+    "L_shoulder_pitch_act": [
+     39.33,
+     39.73
+    ],
+    "R_shoulder_pitch_act": [
+     37.56,
+     37.75
+    ],
+    "L_elbow_act": [
+     20.86,
+     21.24
+    ],
+    "R_elbow_act": [
+     19.29,
+     19.6
+    ],
+    "L_hip_roll_act": [
+     132.92,
+     143.92
+    ],
+    "R_hip_roll_act": [
+     135.41,
+     142.85
+    ],
+    "L_ankle_roll_act": [
+     54.47,
+     58.32
+    ],
+    "R_ankle_roll_act": [
+     54.75,
+     60.97
+    ]
+   },
+   "no_hip_yaw_swap": {
+    "L_hip_yaw_act": [
+     26.12,
+     28.38
+    ],
+    "R_hip_yaw_act": [
+     26.34,
+     28.02
+    ],
+    "L_shoulder_pitch_act": [
+     38.83,
+     39.39
+    ],
+    "R_shoulder_pitch_act": [
+     37.23,
+     37.4
+    ],
+    "L_elbow_act": [
+     20.76,
+     21.14
+    ],
+    "R_elbow_act": [
+     19.16,
+     19.59
+    ],
+    "L_hip_roll_act": [
+     140.35,
+     150.52
+    ],
+    "R_hip_roll_act": [
+     138.76,
+     146.53
+    ],
+    "L_ankle_roll_act": [
+     53.57,
+     58.28
+    ],
+    "R_ankle_roll_act": [
+     54.72,
+     58.74
+    ]
+   },
+   "retune_E": {
+    "L_hip_yaw_act": [
+     24.76,
+     27.28
+    ],
+    "R_hip_yaw_act": [
+     24.89,
+     27.1
+    ],
+    "L_shoulder_pitch_act": [
+     19.19,
+     20.38
+    ],
+    "R_shoulder_pitch_act": [
+     18.77,
+     20.14
+    ],
+    "L_elbow_act": [
+     10.34,
+     10.66
+    ],
+    "R_elbow_act": [
+     9.66,
+     9.99
+    ],
+    "L_hip_roll_act": [
+     138.1,
+     152.39
+    ],
+    "R_hip_roll_act": [
+     140.39,
+     156.76
+    ],
+    "L_ankle_roll_act": [
+     52.28,
+     58.09
+    ],
+    "R_ankle_roll_act": [
+     55.94,
+     60.31
+    ]
+   },
+   "retune_D": {
+    "L_hip_yaw_act": [
+     37.26,
+     40.72
+    ],
+    "R_hip_yaw_act": [
+     38.56,
+     41.89
+    ],
+    "L_shoulder_pitch_act": [
+     19.11,
+     20.33
+    ],
+    "R_shoulder_pitch_act": [
+     18.53,
+     19.42
+    ],
+    "L_elbow_act": [
+     9.89,
+     10.78
+    ],
+    "R_elbow_act": [
+     9.22,
+     10.08
+    ],
+    "L_hip_roll_act": [
+     139.23,
+     150.28
+    ],
+    "R_hip_roll_act": [
+     140.03,
+     159.51
+    ],
+    "L_ankle_roll_act": [
+     55.11,
+     60.4
+    ],
+    "R_ankle_roll_act": [
+     55.35,
+     60.64
+    ]
+   }
+  }
+ },
+ "retune_tokens": {
+  "E": "+P:arm_amp_deg=6+P:elbow_deg=10+kpa_shoulder_pitch=0.25+kpg_hip_yaw=0.35",
+  "D": "+P:arm_amp_deg=6+P:elbow_deg=10+kpa_shoulder_pitch=0.25",
+  "F": "+P:arm_amp_deg=6+P:elbow_deg=10+kpa_shoulder_pitch=0.25+kpg_hip_yaw=0.35"
+ },
+ "thermal": {
+  "walking_base_W": {
+   "before": 103.2,
+   "after": 94.4
+  },
+  "standing_base_W": {
+   "before": 79.2,
+   "after": 70.4
+  },
+  "pcm_30C_walk_kg": 0.2,
+  "pcm_35C_walk_kg": 0.65,
+  "note": "base torso heat only, as the PR #59 / section 11 convention; actuator copper is not added"
+ }
+}
