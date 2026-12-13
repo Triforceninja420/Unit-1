@@ -21,7 +21,108 @@ Unit-1 is a design for a 450–600 mm, 71-servo articulated humanoid endoskeleto
 
 **Status (2026-12-09):** design and simulation stage. No physical unit has been built or measured; every number is from CAD, simulation or a datasheet unless it is labeled as measured, and the open items are listed in `docs/overview/POLISH_NOTES.md`. Firmware is V0.8: open-loop stand with IMU PD trim, not a walk. Main switched to the optimized, best-parts variant on 2026-12-09 (Craig-decided; `docs/DECISIONS.md`). Skin-on mass estimate 10.61–16.30 kg across the four size variants (includes 2 thumb opposition STS3032, +40 g, and the 11:11 PM PT BMS change, −76 to −156 g) against the 27.2 kg (60 lb) limit Craig set at 10:22 PM PT (was 15 kg; estimate, sim not re-run; **no size is over the limit**, the HD high end is 10.90 kg under it); bill of materials $10,250.33 (S) to $10,728.38 (HD) at pro-rata pack cost (AK45-10 knees, 1/0 AWG main feed, the rear electronics pod and the 2.5:1 ankle pitch stage of Craig's 6:31 AM PT pick A1, +$133.39; 2026-12-10) (previous baseline $8,202.21 to $8,493.03).
 
-**Contents:** [Project overview](#project-overview) · [Quick links](#quick-links) · [Gallery](#gallery-craigs-renders) · [Scope and locks](#scope-and-locks) · [System Overview](#system-overview) · [Bench bar](#bench-bar-v08) · [Size variants](#size-variants) · [Repository layout](#repository-layout) · [Check it locally](#check-it-locally)
+**Contents:** [Current status](#current-status-dec-12-2026-late-evening-pt) · [Project overview](#project-overview) · [Quick links](#quick-links) · [Gallery](#gallery-craigs-renders) · [Scope and locks](#scope-and-locks) · [System Overview](#system-overview) · [Bench bar](#bench-bar-v08) · [Size variants](#size-variants) · [Repository layout](#repository-layout) · [Check it locally](#check-it-locally)
+
+## Current status (Dec 12, 2026, late evening PT)
+
+The active design is the **six-foot L** full-size humanoid (1830 mm). The sections below this one describe the smaller 450–600 mm sizes and are kept as they were. Nothing has been built or measured; every mass, cost, sim and timeline figure here is an estimate unless labeled otherwise. Base: main `ac05a98` (merge of PR #85).
+
+### Design status
+
+| Step | PR | Merge commit |
+| :--- | :--- | :--- |
+| B-lite actuator set adopted for the six-foot L (97.15 kg estimate), with the 13S8P battery and 2 mm skin | #50 | `f51c76f` |
+| B-lite walking re-tune to 19/19 flat on practice sets, with per-joint leg servo gains | #54 | `e64431a` |
+| Scenario C adopted as the six-foot L design: shoulder girdle and neck roll deferred, PCM left out (98.74 kg estimate). The same PR settled the 18 V rail question: keep the finger and eye servos on the stepped-down 12 V and 6 V rails | #57 | `1770b53` |
+| Ankle clearance fix for scenario C: ankle motors moved up the shank, rod lugs moved to the outer side | #58 | `0ccfcc0` |
+| Shoulder girdle and neck roll reinstated, with the carbon/foam sandwich shell (102.77 kg estimate) | #72 | `1fd128a` |
+| Decoupling D5: the RSU 628.5 kg gap probe dropped from the six-foot retune | #74 | `393191a` |
+| Heel extension record: 30/40/50 mm extensions did not clearly improve uphill walking, so the 55.6 mm heel stays and the model is unchanged (no mass added) | #75 | `cb83c5e` |
+| S63 hand-rail converters: NetPower QBE4120N060N76 on a custom carrier recorded as a conditional pick, pending the fabricator's bench cooling test (not slotted) | #77 | `1aff76e` |
+| Optimization-scan items applied: wrists S21/S22 to stock RobStride RS00, torso roll S30 to stock RobStride RS04, foot load cells dropped, power-board stock picks, Jetson 25 W cap (106.85 kg, $31,662.29) | #78 | `e035d46` |
+| Buildability tooling (`tools/buildability/`), the strict audit and the regen-braking limit spec | #79 | `5a48278` |
+| Hand-rail converter swap made the sim default (the slot itself stays conditional): 102.63 kg, flat 19/19 | #80 | `92a1290` |
+| Shoulder pitch RS03 to RS04: 103.77 kg, $31,722.29; sim flat 19/19, stand 19/19, verify 5/5 | #81 | `41ec3e0` |
+| Frame fabrication CAD rev B: text files in the repo (`cad/frame_6ftL/revB/`), the 38 binaries (drawing PDFs, previews, package zip) on Google Drive | #83 | `ab4d03f` |
+| S31 girdle elevation: stock MyActuator RMD-X8-P18-90 at 1:1 plus a custom gravity-assist spring kit replaces the RS04 and the custom 3:1 stage (-1.57 kg, +$650.00) | #85 | `ac05a98` |
+
+All fourteen PRs above are merged into main. The older D5 attempt, PR #73, was superseded by PR #74.
+
+**Pending, not on main:** the wiring and sensor gap fixes (four Teensy 4.1 CAN node boards, ten isolated CAN transceivers in place of the ten USB-CAN-A adapters, a 256 GB NVMe SSD, brow camera confirmed; forearm roll and head yaw stay stock RS05 and the wrists stay RS00 as PR #78 slotted them). It is prepared as a patch on main `ac05a98` and waits for Craig's go to push: +0.165 kg and +$433.98.
+
+Still conditional (design is recorded, not slotted): the S63 hand-rail pick waits for the bench cooling test. The mass already carries the converter swap (PR #80).
+
+### Mass and cost
+
+- **On main (`ac05a98`): 102.20 kg (225.3 lb), priced parts $32,372.29** ($30,642.29 stock list plus $1,730.00 custom estimates) (estimates). The two S63 converters are unpriced; their conditional pick would add about $410–680.
+- **With the pending wiring and sensor gap fixes: 102.37 kg (225.7 lb) and $32,806.27** (estimates, arithmetic from the staged +0.165 kg and +$433.98).
+- Mass target: around 100 kg, slightly over is OK. Main is 2.20 kg over.
+- The frame CAD rev B girdle and neck structure (about 1.79 kg, estimate) is not yet in the mass budget.
+
+### Simulation (six-foot L, practice sets)
+
+- Last full run, on the PR #81 basis (103.77 kg): flat walking **19/19**, standing **19/19**, verify **5/5**.
+- The X8-90 girdle change (PR #85) updated the sim model's S31 mass and joint cap; no new sim result is recorded for it. The pending gap fixes do not change the sim model (+0.15 % mass, inside its ±4 % mass check).
+- Shoulder pitch (RS04) still runs about 46 N·m RMS against its 40 N·m rating (about 1.15 ×). Flagged for the fabricator's bench test.
+
+### Buildability
+
+Strict line-item audit, locked baseline Dec 12, 2026, 8:10 PM PT (`tools/buildability/BASELINE.md`, not edited since): **66.84% buildable**, 131 of 196 applicable slot positions (63.29% of all 207).
+
+- On main `ac05a98`, `python3 tools/buildability/buildability.py .` prints 69.23% (126 / 182) and a PROBLEM line: `S49: class sum 10 != slot count 1`. The slot map still has the CAN transceiver at count 1, so that figure is not reliable.
+- With the pending gap fixes (S47a 4, S48a 1, S49 at 10) and the overrides for S21, S22 and S30 synced to the stock parts PR #78 slotted: **69.39% (136 / 196, 65.70% of all 207), no PROBLEM line**.
+- 94.90% if slots whose stock main part holds a custom sub-part were counted as buildable.
+- Only 31.12% of applicable positions were live-checked that evening; the other stock parts are standard catalog parts that were not re-read.
+
+Blockers still open, most blocking first (ranks from the audit; its rank 10, the torso roll S30, and rank 14, the wrists S21/S22, are closed by the stock swaps in PR #78):
+
+| Rank | Slot(s) | Item | Why it can't be bought |
+| ---: | :--- | :--- | :--- |
+| 1 | S61 | Safety board | Custom, no stock match |
+| 2 | S60 | Fuse / distribution boards (2) | Custom; nearest stock part is the wrong form |
+| 3 | S62 | Bus bar | Custom; stock bars found are rated 48 V |
+| 4 | S77 | Distribution links and terminals | Unspecified custom lump |
+| 5 | S52 | Pack hardware | Custom; enclosure custom |
+| 6–7 | S05, S06 | Ankle pitch and roll transmission parts | Machined custom parts |
+| 8 | S67 | Regen brake clamp | Custom; stock chopper's threshold unverified |
+| 9 | S65 | Charge-path over-voltage cut-off | Custom; no 58 V stock match |
+| 11 | S04 | Stage-1 knee assist springs | No part identified |
+| 12 | S63 | Hand-rail converters (2) | Conditional partial match, bench test pending |
+| 13 | S12–S19 | Hand tendon linkages, drums, palm parts | Custom mechanism |
+| 15 | S27 | Jaw linkage | Custom |
+| 16 | S66 | Reserve bank | Custom; nearest stock module is rated 48 V |
+| 17 | S31 | Gravity-assist spring kit (2) | Custom |
+
+Ranks 1–7 keep the robot from standing or walking; without the S67 clamp, walking is unsafe.
+
+Stock fallback still on record: **Hand rails S63:** Mean Well SD-1000L-12 ×2 if the QBE4120 fails its cooling test (−0.22 kg and about $302 each against the placeholders). The wrist (RS00 ×4) and torso roll (RS04) swaps from the audit are done (PR #78).
+
+Timeline (estimate): if ordering started the week of Dec 14, 2026, everything except the safety board could be in hand roughly Jan 4 to Feb 1, 2027. The safety board is open-ended until it is designed. Ordering is for the fabricator.
+
+### Parked and gated work
+
+- **Pushes:** nothing is pushed, merged or opened as a PR without reporting to Craig first and getting his go (Craig, 7:36 PM PT). The wiring and sensor gap fixes and this README update are prepared as plain files and patches for hand-off.
+- **Auto-picks:** part picks slot in and rerun the sim, but are not pushed without Craig's go.
+- **Slope-walking sims:** held until the mass is under 100 kg (Craig's rule, as relayed).
+
+### Standing rules
+
+- Stock-first.
+- Prefer the lighter part when it meets the requirement.
+- Assume custom until a full stock match is slotted; a partial match is never slotted ("custom placeholder (no full stock match)").
+- The buildable percentage is only locked against live vendor listings. Rerun the buildability audit after every slot change.
+- Mass target around 100 kg, slightly over OK.
+- Design and specs only; procurement, ordering and bench tests are for the fabricator.
+- Held-out sim sets are never used for tuning.
+
+### Phase plan
+
+1. Close the design.
+2. Get the parts.
+3. Build the frame.
+4. Power and wiring.
+5. Bring up the actuators.
+6. First powered walk, about 4–8 months out (estimate).
 
 ## Quick links
 
