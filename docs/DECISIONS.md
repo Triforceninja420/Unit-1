@@ -3494,3 +3494,17 @@ Continues the decoupling logged above (D1–D4). **Nothing small-scale was moved
 - **Checks:** pytest `test/` locally for D6 and D7 (repo, mechanical and six-foot tests pass). No sim rerun was needed: D6 and D7 change only docs and tests.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+
+## 2026-12-12, about 6:50 PM PT — Repo cleanup phase 1: stale branch records and model-file .gitignore exception (Craig approved 6:45 PM PT)
+
+Craig approved the repo cleanup plan at 6:45 PM PT, including rewriting the README headline to the six-foot build. This entry covers phase 1 only. Phase 2 (README headline rewrite, doc refresh, retiring README-only files) waits until the girdle + neck PR and the staged part picks land.
+
+- **D7c landed:** PR #70 (`six-foot-decouple-d7c-2026-12-12`) merged as `926ac31` at 6:48 PM PT.
+- **Superseded PRs:** #66 (superseded by PR #68, `4f1fcdc`), #67 and #69 (superseded by D7c, PR #70, `926ac31`) are to be closed without merging, each with a comment naming what superseded it.
+- **Stale branch records:** `retired/branches/` gains one patch each for `six-foot-seed4-stepgain-2026-12-12`, `six-foot-decouple-d7-2026-12-12`, `six-foot-decouple-d7b-2026-12-12`, `fullsize-mass-pass-2026-12-12`, `ankle-retune-merge-2026-12-12` and `auto-opt-ankle-2026-12-12`, with an index table in `retired/README.md`. Each patch reproduces its branch tip's tree with `git am` on the recorded base (checked). These six branches are to be deleted after their patches are on main. `six-foot-decouple-d7c-2026-12-12` is not part of this and is left alone.
+- **Model files:** `sim/mujoco/.gitignore` ignored `unit1_*.xml` and `unit1_*.meta.json`, which also matched the four committed model files under `sim/mujoco/models/`. Two exception lines (`!models/**/unit1_*.xml`, `!models/**/unit1_*.meta.json`) stop that; `git ls-files -ci --exclude-standard` now lists none. The files themselves are unchanged.
+- **Checks:** pytest `test/` locally. No sim run; no design value changed.
+- **Append-only check:** this entry is appended after the main `926ac31` bytes of this file (582305 bytes, sha256 `184e817f551432d6519727055d5a02e42b1c434c371ffc9d8698bf691f14e22f`).
+
+No approved spec of the small-scale sizes changed with this entry.
