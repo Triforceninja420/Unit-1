@@ -1,0 +1,76 @@
+{
+ "families": {
+  "Tube-end fittings": {
+   "designs": 5,
+   "pieces": 28,
+   "kg": 5.7568,
+   "kg_est": 4.3176000000000005,
+   "lo": 3136,
+   "hi": 6300,
+   "h": 42.0
+  },
+  "Decks": {
+   "designs": 2,
+   "pieces": 2,
+   "kg": 1.8472,
+   "kg_est": 1.8472,
+   "lo": 938,
+   "hi": 1875,
+   "h": 12.5
+  },
+  "Brackets": {
+   "designs": 7,
+   "pieces": 12,
+   "kg": 3.6647000000000003,
+   "kg_est": 2.91,
+   "lo": 3512,
+   "hi": 7025,
+   "h": 35.5
+  },
+  "Girdle + neck": {
+   "designs": 6,
+   "pieces": 9,
+   "kg": 2.8182,
+   "kg_est": 2.1136,
+   "lo": 2024,
+   "hi": 4050,
+   "h": 27.0
+  },
+  "Lower shank": {
+   "designs": 5,
+   "pieces": 10,
+   "kg": 2.4388,
+   "kg_est": 1.9227999999999998,
+   "lo": 4376,
+   "hi": 8750,
+   "h": 45.0
+  },
+  "Ankle cranks + lugs": {
+   "designs": 4,
+   "pieces": 8,
+   "kg": 1.1676,
+   "kg_est": 1.1676,
+   "lo": 1066,
+   "hi": 2130,
+   "h": 14.2
+  },
+  "Foot": {
+   "designs": 2,
+   "pieces": 4,
+   "kg": 1.7716,
+   "kg_est": 1.3584,
+   "lo": 1052,
+   "hi": 2100,
+   "h": 14.0
+  }
+ },
+ "total": {
+  "designs": 31,
+  "pieces": 73,
+  "kg": 19.4649,
+  "kg_est": 15.6372,
+  "lo": 16104,
+  "hi": 32230,
+  "h": 190.2
+ }
+}

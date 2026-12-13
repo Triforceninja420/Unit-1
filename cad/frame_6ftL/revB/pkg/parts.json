@@ -1,0 +1,1260 @@
+{
+ "C9": {
+  "phase": 0.0,
+  "web": 15.964469257822735,
+  "web0": 15.964469257822735
+ },
+ "parts": [
+  {
+   "pn": "U1L-FT-TH-01",
+   "name": "Thigh tube-end fitting (Thigh tube Rock West 46414-IM)",
+   "family": "Tube-end fittings",
+   "qty": 8,
+   "handing": "none (symmetric)",
+   "material": "7075-T651",
+   "dims": [
+    "Socket bore D53.80 +0.10/0 (tube OD 53.3 +-0.3 vendor + 2 x 0.1 radial bond gap, B2 adopted: toughened structural epoxy, 0.08-0.13 mm bondline class)",
+    "Socket OD D59.80, wall 3.0 (min gauge, repo)",
+    "Socket depth 53.3 = bond overlap 1.0 x OD (B1 adopted; lap-shear SF 2 check for the fabricator)",
+    "Flange 83.8 sq x 8.0 (F1 adopted)",
+    "4 x D5.5 on PCD 71.8 at 45 deg: universal fitting pattern (F3 adopted); the actuator-face pattern lives on the mating bracket / adapter",
+    "D3.0 bond vent, no cross-pin (B4 adopted)",
+    "Tube ID 50.8 (ref, vendor)",
+    "Pocketing 25 % (P1): estimated mass only, pattern set by stress check"
+   ],
+   "tbd": [],
+   "process": "Turned (CNC lathe) + 3-axis mill flange",
+   "hours": 1.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": 0.18,
+   "note": "budget 0.18 kg each (B-lite)",
+   "res": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "F1",
+    "F3",
+    "P1"
+   ],
+   "new": false,
+   "mass_kg": 0.2357,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.1768,
+   "bbox": [
+    83.8,
+    83.8,
+    61.3
+   ],
+   "files": [
+    "U1L-FT-TH-01"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-FT-SH-01",
+   "name": "Shank tube-end fitting (Shank tube Rock West 35054-U (1.783 x 1.625 in))",
+   "family": "Tube-end fittings",
+   "qty": 4,
+   "handing": "none (symmetric)",
+   "material": "7075-T651",
+   "dims": [
+    "Socket bore D45.79 +0.10/0 (tube OD 45.29 +-0.3 vendor + 2 x 0.1 radial bond gap, B2 adopted: toughened structural epoxy, 0.08-0.13 mm bondline class)",
+    "Socket OD D51.79, wall 3.0 (min gauge, repo)",
+    "Socket depth 45.3 = bond overlap 1.0 x OD (B1 adopted; lap-shear SF 2 check for the fabricator)",
+    "Flange 75.8 sq x 8.0 (F1 adopted)",
+    "4 x D5.5 on PCD 63.8 at 45 deg: universal fitting pattern (F3 adopted); the actuator-face pattern lives on the mating bracket / adapter",
+    "D3.0 bond vent, no cross-pin (B4 adopted)",
+    "Tube ID 41.28 (ref, vendor)",
+    "Pocketing 25 % (P1): estimated mass only, pattern set by stress check"
+   ],
+   "tbd": [],
+   "process": "Turned (CNC lathe) + 3-axis mill flange",
+   "hours": 1.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": 0.18,
+   "note": "budget 0.18 kg each (B-lite)",
+   "res": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "F1",
+    "F3",
+    "P1"
+   ],
+   "new": false,
+   "mass_kg": 0.1854,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.139,
+   "bbox": [
+    75.8,
+    75.8,
+    53.3
+   ],
+   "files": [
+    "U1L-FT-SH-01"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-FT-UA-01",
+   "name": "Upper-arm tube-end fitting (Upper-arm tube Easy Composites 40/37)",
+   "family": "Tube-end fittings",
+   "qty": 4,
+   "handing": "none (symmetric)",
+   "material": "7075-T651",
+   "dims": [
+    "Socket bore D40.50 +0.10/0 (tube OD 40.0 +-0.3 vendor + 2 x 0.1 radial bond gap, B2 adopted: toughened structural epoxy, 0.08-0.13 mm bondline class)",
+    "Socket OD D46.50, wall 3.0 (min gauge, repo)",
+    "Socket depth 40.0 = bond overlap 1.0 x OD (B1 adopted; lap-shear SF 2 check for the fabricator)",
+    "Flange 70.5 sq x 8.0 (F1 adopted)",
+    "4 x D5.5 on PCD 58.5 at 45 deg: universal fitting pattern (F3 adopted); the actuator-face pattern lives on the mating bracket / adapter",
+    "D3.0 bond vent, no cross-pin (B4 adopted)",
+    "Tube ID 37.0 (ref, vendor)",
+    "Pocketing 25 % (P1): estimated mass only, pattern set by stress check"
+   ],
+   "tbd": [],
+   "process": "Turned (CNC lathe) + 3-axis mill flange",
+   "hours": 1.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": 0.18,
+   "note": "budget 0.18 kg each (B-lite)",
+   "res": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "F1",
+    "F3",
+    "P1"
+   ],
+   "new": false,
+   "mass_kg": 0.1555,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.1166,
+   "bbox": [
+    70.5,
+    70.5,
+    48.0
+   ],
+   "files": [
+    "U1L-FT-UA-01"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-FT-FA-01",
+   "name": "Forearm tube-end fitting (Forearm tube Easy Composites 40/37)",
+   "family": "Tube-end fittings",
+   "qty": 4,
+   "handing": "none (symmetric)",
+   "material": "7075-T651",
+   "dims": [
+    "Socket bore D40.50 +0.10/0 (tube OD 40.0 +-0.3 vendor + 2 x 0.1 radial bond gap, B2 adopted: toughened structural epoxy, 0.08-0.13 mm bondline class)",
+    "Socket OD D46.50, wall 3.0 (min gauge, repo)",
+    "Socket depth 40.0 = bond overlap 1.0 x OD (B1 adopted; lap-shear SF 2 check for the fabricator)",
+    "Flange 70.5 sq x 8.0 (F1 adopted)",
+    "4 x D5.5 on PCD 58.5 at 45 deg: universal fitting pattern (F3 adopted); the actuator-face pattern lives on the mating bracket / adapter",
+    "D3.0 bond vent, no cross-pin (B4 adopted)",
+    "Tube ID 37.0 (ref, vendor)",
+    "Pocketing 25 % (P1): estimated mass only, pattern set by stress check"
+   ],
+   "tbd": [],
+   "process": "Turned (CNC lathe) + 3-axis mill flange",
+   "hours": 1.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": 0.18,
+   "note": "budget 0.18 kg each (B-lite)",
+   "res": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "F1",
+    "F3",
+    "P1"
+   ],
+   "new": false,
+   "mass_kg": 0.1555,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.1166,
+   "bbox": [
+    70.5,
+    70.5,
+    48.0
+   ],
+   "files": [
+    "U1L-FT-FA-01"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-FT-LG-01",
+   "name": "Torso tube-end fitting (Torso longeron Rock West 46414-IM)",
+   "family": "Tube-end fittings",
+   "qty": 8,
+   "handing": "none (symmetric)",
+   "material": "7075-T651",
+   "dims": [
+    "Socket bore D53.80 +0.10/0 (tube OD 53.3 +-0.3 vendor + 2 x 0.1 radial bond gap, B2 adopted: toughened structural epoxy, 0.08-0.13 mm bondline class)",
+    "Socket OD D59.80, wall 3.0 (min gauge, repo)",
+    "Socket depth 53.3 = bond overlap 1.0 x OD (B1 adopted; lap-shear SF 2 check for the fabricator)",
+    "Flange 83.8 sq x 8.0 (F1 adopted)",
+    "4 x D5.5 on PCD 71.8 at 45 deg: universal fitting pattern (F3 adopted); the actuator-face pattern lives on the mating bracket / adapter",
+    "D3.0 bond vent, no cross-pin (B4 adopted)",
+    "Tube ID 50.8 (ref, vendor)",
+    "Pocketing 25 % (P1): estimated mass only, pattern set by stress check"
+   ],
+   "tbd": [],
+   "process": "Turned (CNC lathe) + 3-axis mill flange",
+   "hours": 1.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "not in budget (FRAME_RESEARCH: budget left these out)",
+   "res": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "F1",
+    "F3",
+    "P1"
+   ],
+   "new": false,
+   "mass_kg": 0.2357,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.1768,
+   "bbox": [
+    83.8,
+    83.8,
+    61.3
+   ],
+   "files": [
+    "U1L-FT-LG-01"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-DK-HIP-01",
+   "name": "Hip deck",
+   "family": "Decks",
+   "qty": 1,
+   "handing": "none",
+   "material": "7075-T651",
+   "dims": [
+    "Envelope 450 (y) x 220 (x) x 8 (D2 adopted: widened from 300 to 450 so the hip yaw RS03s at y = +-174.77 sit on the deck)",
+    "Hip yaw RS03 x 2: 8 x D4.5 on PCD 98 (output face) + D70.05 spigot bore, at y = +-174.77 (model hip_yaw pos; RS03 manual)",
+    "4 longeron-fitting groups (4 x D5.5 on PCD 71.8) at x +-45, y +-110 = straight vertical longerons, same xy on both decks (D1 adopted)",
+    "Through pockets between a 6 mm rib grid (about 55 mm pitch) and 6 mm bosses round every hole, modelled (P1 adopted: 50 % class); pocketed area 39 % of the plate",
+    "Pod bracket tie-down 2 x D5.5 at x = +-80 (T4)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill (plate, 2 setups)",
+   "hours": 6.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": 0.742,
+   "note": "",
+   "res": [
+    "D1",
+    "D2",
+    "P1",
+    "T4"
+   ],
+   "new": false,
+   "mass_kg": 1.1587,
+   "pocket_frac": 0.0,
+   "mass_est_kg": 1.1587,
+   "bbox": [
+    220.0,
+    450.0,
+    8.0
+   ],
+   "files": [
+    "U1L-DK-HIP-01"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-DK-SHO-01",
+   "name": "Shoulder deck",
+   "family": "Decks",
+   "qty": 1,
+   "handing": "none",
+   "material": "7075-T651",
+   "dims": [
+    "Envelope 380 (y) x 260 (x -175..85) x 6: deepened rearward from 180 so the girdle actuators sit behind the neck with the protraction axis on the sim root (x = 0)",
+    "Top face 90 mm below the shoulder-pitch axis so the clavicle arm clears it at the -5 deg depression stop (ESTIMATE; deck height is not in the repo)",
+    "Longeron groups at x +-45, y +-110 (D1 adopted, matches hip deck)",
+    "Girdle mounts GR-EMT L/R: 4 x D5.5 each at x -167 / -118, y = +-(94.8 +- 45)",
+    "Neck clevis BR-NCK: 4 x D5.5 at x +-40, y +-22 (N1 adopted)",
+    "Shoulder pitch RS03s now ride on the clavicle links GR-CLV, not the deck (D3 resolved by PR #72)",
+    "Through pockets between a 6 mm rib grid and 6 mm hole bosses, modelled (P1); pocketed area 58 % of the plate"
+   ],
+   "tbd": [],
+   "process": "3-axis mill (plate, 2 setups)",
+   "hours": 6.0,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": 0.577,
+   "note": "",
+   "res": [
+    "D1",
+    "D3",
+    "N1",
+    "P1",
+    "A1"
+   ],
+   "new": false,
+   "mass_kg": 0.6885,
+   "pocket_frac": 0.0,
+   "mass_est_kg": 0.6885,
+   "bbox": [
+    260.0,
+    380.0,
+    6.0
+   ],
+   "files": [
+    "U1L-DK-SHO-01"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-BR-HYR-01",
+   "name": "Hip yaw-to-roll bracket",
+   "family": "Brackets",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Plate A: RS03 output 6 x D4.5 on PCD 30.36 (RS03 manual) + 3 x D4 H7 dowels on the same PCD between screws (H3 adopted; verify vs RS03 STEP, fabricator)",
+    "Plate B: X15-450 rear face 12 x D5.5 on PCD 157; ring OD 170 / ID 130",
+    "Yaw-to-roll offset 90 / 90 with the roll axis passing through the yaw axis, so the sim joint axes still intersect (H1 adopted)",
+    "Plate 8 / web 12 (H2 adopted); pocketing 25 % estimated (P1)"
+   ],
+   "tbd": [],
+   "process": "5-axis mill from billet",
+   "hours": 4.0,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "hip brackets budget 0.90 kg per side for the set",
+   "res": [
+    "H1",
+    "H2",
+    "H3",
+    "P1"
+   ],
+   "new": false,
+   "mass_kg": 0.3377,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.2533,
+   "bbox": [
+    122.0,
+    170.0,
+    175.0
+   ],
+   "files": [
+    "U1L-BR-HYR-01-L",
+    "U1L-BR-HYR-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-BR-HRP-01",
+   "name": "Hip roll-to-pitch bracket",
+   "family": "Brackets",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Plate A: X15-450 output 12 x D5.5 on PCD 100; pilot recess D115 H7 x 3 deep (H4 adopted); 2 x D5 H7 dowels on PCD 100 at 15 / 195 deg (H3 adopted, verify vs X15 STEP)",
+    "Plate B: X15-450 (hip pitch) rear face 12 x D5.5 on PCD 157",
+    "Offsets 90 / 90, pitch axis passes through the roll axis (H1 adopted)",
+    "Sections 8 / 12 (H2 adopted); pocketing 25 % estimated"
+   ],
+   "tbd": [],
+   "process": "5-axis mill from billet",
+   "hours": 4.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "hip brackets budget 0.90 kg per side for the set",
+   "res": [
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+   ],
+   "new": false,
+   "mass_kg": 0.6342,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.4756,
+   "bbox": [
+    179.0,
+    156.0,
+    170.0
+   ],
+   "files": [
+    "U1L-BR-HRP-01-L",
+    "U1L-BR-HRP-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-BR-SHR-01",
+   "name": "Shoulder pitch-to-roll bracket",
+   "family": "Brackets",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Plate A: RS03 output 6 x D4.5 on PCD 30.36 + 3 x D4 dowels (H3)",
+    "Plate B (100 x 100 x 8): RS06 housing 8 x D3.4 on PCD 82 + D52.05 spigot bore, output passes through (S1 resolved from the RS06 manual)",
+    "Offsets 44 mm (H1 adopted, axes intersect)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill, 2 setups",
+   "hours": 3.0,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "shoulder brackets budget 0.40 kg per side",
+   "res": [
+    "S1",
+    "H1",
+    "H2",
+    "H3"
+   ],
+   "new": false,
+   "mass_kg": 0.2656,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.1992,
+   "bbox": [
+    76.0,
+    100.0,
+    100.0
+   ],
+   "files": [
+    "U1L-BR-SHR-01-L",
+    "U1L-BR-SHR-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-BR-SRY-01",
+   "name": "Shoulder roll-to-yaw bracket",
+   "family": "Brackets",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Plate A: RS06 output 6 x D4.5 on PCD 24 + 3 x D4 dowels on PCD 24 between screws (S1 resolved; verify dowel PCD vs RS06 STEP)",
+    "Plate B: RS05 rear face 4 x D3.4 on PCD 38.5 at 45 deg + D20 cable hole (S2 resolved from the RS05 manual)",
+    "70 x 70 plates, 8 thk (H1/H2 adopted)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill, 2 setups",
+   "hours": 2.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "shoulder brackets budget 0.40 kg per side",
+   "res": [
+    "S1",
+    "S2",
+    "H1",
+    "H2"
+   ],
+   "new": false,
+   "mass_kg": 0.1919,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.1439,
+   "bbox": [
+    70.0,
+    70.0,
+    68.0
+   ],
+   "files": [
+    "U1L-BR-SRY-01-L",
+    "U1L-BR-SRY-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-BR-NCK-01",
+   "name": "Neck tilt bracket (single-ear, RS06 cantilevered)",
+   "family": "Girdle + neck",
+   "qty": 1,
+   "handing": "none",
+   "material": "7075-T651",
+   "dims": [
+    "Base 100 x 64 x 6 on the shoulder deck, 4 x D5.5 at x +-40 / y +-22 (N1 adopted)",
+    "Single ear 6 thk at y 21..27, tilt axis 168 above the deck top (z +78 shoulder frame = sim neck height); RS06 cantilevered off its own output bearing (one ear keeps the neck stack inside y +-34)",
+    "Ear: RS06 housing 8 x D3.4 on PCD 82 + D52.05 spigot bore (S1 resolved from the RS06 manual)",
+    "D44 lightening / cable hole; gusset 12 x 40"
+   ],
+   "tbd": [],
+   "process": "3-axis mill, 3 setups",
+   "hours": 3.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "neck bracket + head frame budget 0.60 kg",
+   "res": [
+    "N1",
+    "S1"
+   ],
+   "new": false,
+   "mass_kg": 0.4265,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.3199,
+   "bbox": [
+    100.0,
+    64.0,
+    218.0
+   ],
+   "files": [
+    "U1L-BR-NCK-01"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-NK-RLB-01",
+   "name": "Neck roll bracket (S25 RS00 carrier)",
+   "family": "Girdle + neck",
+   "qty": 1,
+   "handing": "none",
+   "material": "7075-T651",
+   "dims": [
+    "Disc on the RS06 tilt output: 6 x D4.5 on PCD 24 + 3 x D4 dowels (RS06 manual; dowel PCD verify vs STEP)",
+    "Riser 30 x 5 to the roll axis 50 above the tilt axis (sim ROLL_DZ 0.05 m, ESTIMATE)",
+    "Roll plate 6 thk normal to x: RS00 housing 6 x D3.4 on PCD 50 + D36 bore for the D35 output boss (RS00 manual)",
+    "Envelope y -30..33.5 keeps 2+ mm to the girdle protraction sweep (ESTIMATE)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill, 3 setups",
+   "hours": 2.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "new for the neck roll (PR #72); clavicle / roll bracket structure is not in the 102.77 kg budget",
+   "res": [
+    "A1",
+    "S25"
+   ],
+   "new": true,
+   "mass_kg": 0.113,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.0848,
+   "bbox": [
+    61.5,
+    63.5,
+    110.0
+   ],
+   "files": [
+    "U1L-NK-RLB-01"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-NK-HYB-01",
+   "name": "Head-yaw base (on the neck roll output)",
+   "family": "Girdle + neck",
+   "qty": 1,
+   "handing": "none",
+   "material": "7075-T651",
+   "dims": [
+    "Hub D34 into the roll-plate bore, 6 x D3.4 on PCD 24.46 + D27 pilot (RS00 output, RS00 manual)",
+    "Shelf 6 thk at 50 above the roll axis; bridge narrowed to y +-12 over the roll plate so +-30 deg of roll clears it (ESTIMATE)",
+    "RS05 head yaw rear face 4 x D3.4 on PCD 38.5 at 45 deg + D20 cable hole (S2 resolved from the RS05 manual)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill, 3 setups",
+   "hours": 2.0,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "new for the neck roll (PR #72)",
+   "res": [
+    "A1",
+    "S2",
+    "S25"
+   ],
+   "new": true,
+   "mass_kg": 0.1299,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.0975,
+   "bbox": [
+    68.0,
+    60.0,
+    81.0
+   ],
+   "files": [
+    "U1L-NK-HYB-01"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-BR-HED-01",
+   "name": "Head frame / head-yaw plate",
+   "family": "Brackets",
+   "qty": 1,
+   "handing": "none",
+   "material": "7075-T651",
+   "dims": [
+    "120 x 100 x 5 plate",
+    "RS05 output 6 x D4.5 on PCD 24 + D19.02 pilot recess 2 deep (S2 resolved)",
+    "ZED Mini: 1/4-20 clearance D6.6 at x +45 into its bottom tripod thread (N2 adopted)",
+    "Speaker: 2 x D3.4 at x -45, 40 apart (N2 adopted)",
+    "D20 cable hole"
+   ],
+   "tbd": [],
+   "process": "3-axis mill",
+   "hours": 2.0,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "with BR-NCK: budget 0.60 kg",
+   "res": [
+    "S2",
+    "N2"
+   ],
+   "new": false,
+   "mass_kg": 0.1596,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.1197,
+   "bbox": [
+    120.0,
+    100.0,
+    5.0
+   ],
+   "files": [
+    "U1L-BR-HED-01"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-BT-TRY-01",
+   "name": "Battery tray (13S6P P50B)",
+   "family": "Brackets",
+   "qty": 1,
+   "handing": "none",
+   "material": "6061-T6",
+   "dims": [
+    "Inside 286 x 136 = 13 x 6 grid of D21.7 cells (282 x 130) + 2 per side for nickel strip and foam (T1 adopted, ESTIMATE until the pack layout is drawn)",
+    "Floor 3, walls 2, wall height 25 (T2 adopted)",
+    "2 x 25 x 4 strap slots per long wall at x = +-80, 2 mm EPDM foam and a 0.25 mm insulating liner inside (T3 adopted)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill pocket from plate",
+   "hours": 3.5,
+   "finish": "MIL-PRF-8625 Type II clear anodize; inner faces + insulating liner (T3)",
+   "budget": null,
+   "note": "tray + pod brackets budget 1.00 kg",
+   "res": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "new": false,
+   "mass_kg": 0.4279,
+   "pocket_frac": 0.0,
+   "mass_est_kg": 0.4279,
+   "bbox": [
+    290.0,
+    140.0,
+    25.0
+   ],
+   "files": [
+    "U1L-BT-TRY-01"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-BT-POD-01",
+   "name": "Pod bracket (angle)",
+   "family": "Brackets",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "6061-T6",
+   "dims": [
+    "Angle 60 x 40 x 3 x 140",
+    "Deck leg: 2 x D5.5, 40 apart, to the hip-deck tie-down (T4 adopted)",
+    "Tray leg: 2 x D5.5, 100 apart (T4 adopted)"
+   ],
+   "tbd": [],
+   "process": "Waterjet + brake form (or 3-axis from angle)",
+   "hours": 1.0,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "in the tray budget",
+   "res": [
+    "T4"
+   ],
+   "new": false,
+   "mass_kg": 0.1092,
+   "pocket_frac": 0.0,
+   "mass_est_kg": 0.1092,
+   "bbox": [
+    60.0,
+    140.0,
+    40.0
+   ],
+   "files": [
+    "U1L-BT-POD-01-L",
+    "U1L-BT-POD-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-GR-EMT-01",
+   "name": "Girdle elevation mount (S31 X8-90 rear face + spring-tray spine)",
+   "family": "Girdle + neck",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Elevation axis along x at y = +-94.8 and shoulder-pitch height (sim root, 0.20 x 473.97); X8-90 body x -151..-98",
+    "Upright 8 thk: X8-90 rear face 8 x D4.5 on PCD 97 + D85.03 spigot recess 2 deep + D40 cable hole (X8-90 catalog p.48)",
+    "Base 8 thk on the shoulder deck, 4 x D5.5 (matches DK-SHO); centre web 8 thk under the actuator",
+    "Top spine 30 x 6 at z 57..63 over the actuator and hub to the spring tray (x -86..-56); 2 x D5.5 tray tie-down: spring anchor 89.1 mm from the axis (S31_stage.md s.3)",
+    "Inner edge y 38.8 (X8 inner edge 42.3 per S31_stage.md); the whole mount sits behind the neck (x < -56) and outboard of the neck base (y +-32)",
+    "Depression / elevation stop pins (\u00d88, 60 mm radius, S31_stage.md s.0.5) bear on the S31 hub: stop-boss geometry drawn with the hub (rev B open item)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill, 3 setups",
+   "hours": 3.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "new (PR #72 girdle); girdle structure is not in the 102.77 kg budget",
+   "res": [
+    "A1",
+    "S31"
+   ],
+   "new": true,
+   "mass_kg": 0.4575,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.3431,
+   "bbox": [
+    109.0,
+    112.0,
+    153.0
+   ],
+   "files": [
+    "U1L-GR-EMT-01-L",
+    "U1L-GR-EMT-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-GR-EYK-01",
+   "name": "Girdle elevation output yoke (S31 hub -> S32 RS03 protraction)",
+   "family": "Girdle + neck",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Hub plate 8 thk at x -86: 3 x D5.5 on PCD 84 at 240 / 270 / 300 deg on the lower rim of the S31 output hub (PLACEHOLDER interface, hub drawn by the S31 job); kept below the fixed spring tray through -5..+30 deg",
+    "Tongue 50 wide, 8 thk at z -35..-27, forward to the protraction axis",
+    "Shelf R56: RS03 (S32) output face down, 8 x D4.5 on PCD 98 + D70.05 spigot bore, axis vertical through the sim root (x 0, y 94.8) so it intersects the elevation axis as in the sim",
+    "Inboard sweep: shelf corner at y 37 (worst, -5 deg) vs neck envelope y 34 (ESTIMATE)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill, 3 setups",
+   "hours": 3.0,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "new (PR #72 girdle)",
+   "res": [
+    "A1",
+    "S32"
+   ],
+   "new": true,
+   "mass_kg": 0.1923,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.1442,
+   "bbox": [
+    142.0,
+    112.0,
+    26.0
+   ],
+   "files": [
+    "U1L-GR-EYK-01-L",
+    "U1L-GR-EYK-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-GR-CLV-01",
+   "name": "Clavicle link (S32 RS03 output -> shoulder-pitch RS03)",
+   "family": "Girdle + neck",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Hub under the yoke shelf: boss D59.8 into the D70 bore, 6 x D4.5 on PCD 30.36 + 3 x D4 dowels (RS03 output)",
+    "Arm 24 x 12 at z -68..-56, passing under the shoulder-pitch RS03 (3 mm gap); root-to-shoulder 142.2 mm (sim clavicle 0.142 m)",
+    "End plate R58 x 8 normal to y, outboard of the shoulder-pitch RS03: its output face 8 x D4.5 on PCD 98 + D70.05 spigot bore, output passes out to BR-SHR; RS03 body centred at the sim shoulder (y 236.985, z 0)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill, 3 setups",
+   "hours": 3.0,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "new (PR #72 girdle); D3: shoulder pitch now rides here",
+   "res": [
+    "A1",
+    "D3",
+    "S32"
+   ],
+   "new": true,
+   "mass_kg": 0.4246,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.3184,
+   "bbox": [
+    116.0,
+    207.2,
+    126.0
+   ],
+   "files": [
+    "U1L-GR-CLV-01-L",
+    "U1L-GR-CLV-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-SC-CHA-01",
+   "name": "Shank motor cradle cheek A (X15 output-face side, inboard)",
+   "family": "Lower shank",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Cheek 5.0 thk; repo envelope 89.6 (x) x 165 (z) plus the R83 round motor land (C1 adopted: round land, minimum material that carries both bolt circles)",
+    "Spigot bore D144 H7 (+0.04/0); 16 x D5.5 on PCD 154 (X15 catalog)",
+    "X15 output faces INBOARD, RS04 stays at the PR #65 position (C2 adopted)",
+    "2 x D5.5 at x +-18, z -320 to the taper-box ear (C3 adopted: bolted)",
+    "Pocketing 40 % (P1): estimated mass, pattern after a stress check"
+   ],
+   "tbd": [],
+   "process": "3-axis mill from 6 mm plate (2 setups)",
+   "hours": 2.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "cradle (2 cheeks + sockets) budget 0.37 kg per leg",
+   "res": [
+    "C1",
+    "C2",
+    "C3",
+    "P1"
+   ],
+   "new": false,
+   "mass_kg": 0.084,
+   "pocket_frac": 0.4,
+   "mass_est_kg": 0.0504,
+   "bbox": [
+    166.0,
+    5.0,
+    173.0
+   ],
+   "files": [
+    "U1L-SC-CHA-01-L",
+    "U1L-SC-CHA-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-SC-CHB-01",
+   "name": "Shank motor cradle cheek B (X15 rear side, outboard, carries the RS04 direct)",
+   "family": "Lower shank",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Cheek 5.0 thk, mid-plane y = +61; 12 x D5.5 on PCD 157 + D22 cable hole",
+    "Integral RS04 pad OD 120 / ID 80 x 2.6 on the outer face: the RS04 rear face bolts straight to the cheek (R4 adopted; the separate standoff ring U1L-SC-STO-01 is deleted, R1 n/a)",
+    "RS04 10 x D4.5 on PCD 106 at z -230, clocking kept at 0 deg: a 0-36 deg sweep found no better phase; min web to the X15 holes / cable hole 16.0 mm, > 1.5 x hole dia (C9 adopted)",
+    "RS04 rear face mounts, output faces outboard (R2 adopted)",
+    "R83 land (C1); 2 x D5.5 taper-box ear bolts (C3); pocketing 40 % estimated (P1)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill from 10 mm plate (2 setups)",
+   "hours": 3.0,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "cradle budget 0.37 kg per leg + 0.08 kg standoff budget absorbed",
+   "res": [
+    "C1",
+    "C2",
+    "C3",
+    "C9",
+    "R1",
+    "R2",
+    "R4",
+    "P1"
+   ],
+   "new": false,
+   "mass_kg": 0.3516,
+   "pocket_frac": 0.4,
+   "mass_est_kg": 0.211,
+   "bbox": [
+    166.0,
+    7.6,
+    173.0
+   ],
+   "files": [
+    "U1L-SC-CHB-01-L",
+    "U1L-SC-CHB-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-SC-BRG-01",
+   "name": "Shank cradle socket bridge (2 tube sockets)",
+   "family": "Lower shank",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Tube sockets at y = +-40.6 (repo), bore D45.79 +0.10/0; depth 45.3 = 1.0 x OD (B1)",
+    "Bridge spans both tubes y -66.5..66.5, tubes not moved (C4 adopted)",
+    "Bridge 10 thk (was 15 placeholder) with 25 % pocketing estimated (C5 adopted)",
+    "R85 motor relief kept, X15 not lowered, so PR #58 clearances stand (C6 adopted)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill + turned sockets (or 5-axis one-piece)",
+   "hours": 4.0,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "in cradle budget 0.37 kg",
+   "res": [
+    "B1",
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "new": false,
+   "mass_kg": 0.3351,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.2513,
+   "bbox": [
+    89.6,
+    133.0,
+    55.3
+   ],
+   "files": [
+    "U1L-SC-BRG-01-L",
+    "U1L-SC-BRG-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-SC-TBX-01",
+   "name": "Shank taper box (closed box, 3 mm wall, bolted ends)",
+   "family": "Lower shank",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Top section 76.0 x 80.0 at z -335, centre y +18; bottom 56.0 x 58.0 at z -430 (repo)",
+    "Wall 3.0 +-0.1 (repo min gauge; stress SF 7.26-9.70)",
+    "One-piece from billet, machined from both open ends (C8 adopted: no weld, no split)",
+    "Top: 2 ears 4 thk inside the cheeks, 2 x M5 tapped (D4.2) each (C3 adopted: bolted)",
+    "Bottom flange 72 x 74 x 6 with 4 x M5 tapped on PCD 85 at 45 deg to the yoke (C7 adopted: bolted)"
+   ],
+   "tbd": [],
+   "process": "5-axis mill from billet (deep thin wall)",
+   "hours": 10.0,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "taper box + yoke budget 0.30 kg per leg",
+   "res": [
+    "C3",
+    "C7",
+    "C8"
+   ],
+   "new": false,
+   "mass_kg": 0.2912,
+   "pocket_frac": 0.0,
+   "mass_est_kg": 0.2912,
+   "bbox": [
+    76.0,
+    95.5,
+    125.0
+   ],
+   "files": [
+    "U1L-SC-TBX-01-L",
+    "U1L-SC-TBX-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-SC-YKE-01",
+   "name": "Ankle pitch yoke (clevis)",
+   "family": "Lower shank",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Base 72 x 74 x 6 matching the taper-box flange, 4 x D5.5 on PCD 85 (C7)",
+    "Pitch axis z -448.1 (repo)",
+    "Ears 10.0 thk, R18.0 (Y1 adopted)",
+    "Bearing bore D24.0 H7 per ear for one 6901-2RS (12 x 24 x 6) each, 12 mm pitch shaft (Y2 adopted)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill, 3 setups (or 5-axis)",
+   "hours": 3.0,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "in taper box + yoke budget 0.30 kg",
+   "res": [
+    "Y1",
+    "Y2",
+    "C7"
+   ],
+   "new": false,
+   "mass_kg": 0.1575,
+   "pocket_frac": 0.0,
+   "mass_est_kg": 0.1575,
+   "bbox": [
+    72.0,
+    74.0,
+    36.1
+   ],
+   "files": [
+    "U1L-SC-YKE-01-L",
+    "U1L-SC-YKE-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-AK-PCR-01",
+   "name": "Ankle pitch crank, 120 mm",
+   "family": "Ankle cranks + lugs",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Crank 120.00 +-0.05 (repo, 1:1); arm 12 x 32 at the hub (repo; 465 N.m, SF 2.22)",
+    "Hub: X15 output 12 x D5.5 on PCD 100; pilot recess D115 H7 x 3 (H4); 2 x D5 H7 dowels on PCD 100 at 15 / 195 deg (H3)",
+    "Hub ring OD 124 / ID 88 (K1 adopted); pin boss D26, M8x1.25 tapped (K2 adopted)",
+    "Crank plane y = -33 (X15 output inboard, C2); heel lug moved to y = -33, so the pitch rod runs straight (0 mm skew, was 58)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill from plate, 2 setups",
+   "hours": 2.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": 0.165,
+   "note": "",
+   "res": [
+    "C2",
+    "H3",
+    "H4",
+    "K1",
+    "K2"
+   ],
+   "new": false,
+   "mass_kg": 0.2286,
+   "pocket_frac": 0.0,
+   "mass_est_kg": 0.2286,
+   "bbox": [
+    195.0,
+    12.0,
+    124.0
+   ],
+   "files": [
+    "U1L-AK-PCR-01-L",
+    "U1L-AK-PCR-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-AK-RCR-01",
+   "name": "Ankle roll crank, 54 mm",
+   "family": "Ankle cranks + lugs",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Crank 54.00 +-0.05 (repo, 0.6:1); arm 10 x 18 (repo; 134 N.m, SF 2.03)",
+    "Hub: RS04 output 9 x D5.5 on PCD 36 (RS04 manual)",
+    "3 x D6 H7 dowels on PCD 35.86 clocked 20 deg from the screws (K3 adopted; verify vs RS04 STEP, fabricator)",
+    "Hub OD 50, boss D20 (K1/K2 adopted)",
+    "Crank plane y ~140 (RS04 output outboard, R2/R3)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill from plate",
+   "hours": 1.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": 0.08,
+   "note": "",
+   "res": [
+    "K1",
+    "K2",
+    "K3",
+    "R3"
+   ],
+   "new": false,
+   "mass_kg": 0.0653,
+   "pocket_frac": 0.0,
+   "mass_est_kg": 0.0653,
+   "bbox": [
+    89.0,
+    10.0,
+    50.0
+   ],
+   "files": [
+    "U1L-AK-RCR-01-L",
+    "U1L-AK-RCR-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-AK-HPT-01",
+   "name": "Heel post (pitch-rod lug)",
+   "family": "Ankle cranks + lugs",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Pin axis at (-120, -33, +10) foot frame: moved 58 inboard onto the pitch-crank plane (C2 adopted)",
+    "M8x1.25 tapped for the 10 x 12 shoulder screw (repo); tab 30 x 10 (K4 adopted)",
+    "Cantilever kept behind the sim foot (x min -55.6), consistent with the Dec 12 heel tests that kept the current heel (FP3 adopted); arm 8 thk + 16 mm rib, 4 x D5.5 on the plate at x -45 / -28"
+   ],
+   "tbd": [],
+   "process": "3-axis mill, 2 setups",
+   "hours": 1.8,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": 0.045,
+   "note": "",
+   "res": [
+    "C2",
+    "K4",
+    "FP3"
+   ],
+   "new": false,
+   "mass_kg": 0.165,
+   "pocket_frac": 0.0,
+   "mass_est_kg": 0.165,
+   "bbox": [
+    115.0,
+    30.0,
+    87.7
+   ],
+   "files": [
+    "U1L-AK-HPT-01-L",
+    "U1L-AK-HPT-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-AK-LUG-01",
+   "name": "Lateral roll-rod lug bracket (outrigger)",
+   "family": "Ankle cranks + lugs",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Pin axis at (0, +125, +10) foot frame, along x: moved outboard from y 90 on an outrigger 27 past the foot edge (outboard side, so the leg-to-leg gap is unchanged) (R3 adopted)",
+    "Rod skew 15.3 mm over 154 mm = 5.7 deg rod-end misalignment (was ~18 deg); check against the CW-M10 rating (fabricator)",
+    "Tab 30 x 10, base 50 x 55 x 8, 2 x D5.5 on the plate (K4 adopted)"
+   ],
+   "tbd": [],
+   "process": "3-axis mill",
+   "hours": 1.3,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "",
+   "res": [
+    "R3",
+    "K4"
+   ],
+   "new": false,
+   "mass_kg": 0.1249,
+   "pocket_frac": 0.0,
+   "mass_est_kg": 0.1249,
+   "bbox": [
+    50.0,
+    55.0,
+    87.7
+   ],
+   "files": [
+    "U1L-AK-LUG-01-L",
+    "U1L-AK-LUG-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-FP-PLT-01",
+   "name": "Foot plate with roll clevis",
+   "family": "Foot",
+   "qty": 2,
+   "handing": "L/R mirror",
+   "material": "7075-T651",
+   "dims": [
+    "Envelope 221.1 (x -55.6..165.5) x 195.6 (sim foot_struct box)",
+    "Plate 6 thk (FP1 adopted) on a bought 5 mm CF sole, bonded (FP2 adopted)",
+    "Roll clevis ears 8 thk at x = +-14, bore D24 H7 for one 6901-2RS per ear on a 12 mm roll pin (Y3 adopted); pitch and roll axes intersect at the ankle origin as in the sim (Y4 adopted)",
+    "Toe RS05 x 5: rear face 4 x D3.4 on PCD 38.5 at 45 mm behind each sim toe hinge; load cells 4 x D4.5 at the corners (FP4 adopted)",
+    "Heel-post and lug-bracket holes; pocketing 25 % estimated (P1)"
+   ],
+   "tbd": [],
+   "process": "Waterjet blank + 3-axis mill (or 5-axis for clevis)",
+   "hours": 4.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "foot plate + CF sole + cross block budget 1.10 kg per foot",
+   "res": [
+    "FP1",
+    "FP2",
+    "FP4",
+    "Y3",
+    "Y4",
+    "P1"
+   ],
+   "new": false,
+   "mass_kg": 0.8266,
+   "pocket_frac": 0.25,
+   "mass_est_kg": 0.62,
+   "bbox": [
+    221.1,
+    195.6,
+    86.7
+   ],
+   "files": [
+    "U1L-FP-PLT-01-L",
+    "U1L-FP-PLT-01-R"
+   ],
+   "valid": true
+  },
+  {
+   "pn": "U1L-FP-XBK-01",
+   "name": "Ankle cross block (pitch x roll)",
+   "family": "Foot",
+   "qty": 2,
+   "handing": "none",
+   "material": "7075-T651",
+   "dims": [
+    "Pitch and roll axes intersect at the ankle origin (Y4 adopted)",
+    "19 x 36 x 30 body; roll bore D12 H7 through x (Y3)",
+    "Integral D12 pitch stubs, 12 long each side, into the yoke 6901-2RS bearings (Y2 adopted)"
+   ],
+   "tbd": [],
+   "process": "Turn-mill, 3 setups",
+   "hours": 2.5,
+   "finish": "MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)",
+   "budget": null,
+   "note": "in foot budget 1.10 kg",
+   "res": [
+    "Y2",
+    "Y3",
+    "Y4"
+   ],
+   "new": false,
+   "mass_kg": 0.0592,
+   "pocket_frac": 0.0,
+   "mass_est_kg": 0.0592,
+   "bbox": [
+    19.0,
+    60.0,
+    30.0
+   ],
+   "files": [
+    "U1L-FP-XBK-01"
+   ],
+   "valid": true
+  }
+ ]
+}

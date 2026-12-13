@@ -1,0 +1,12 @@
+{
+ "clash_volumes_mm3_over_5": {
+  "-5": [],
+  "0": [],
+  "30": []
+ },
+ "inboard_ymin_yoke_and_protraction_bbox": {
+  "-5": 36.0,
+  "0": 38.8,
+  "30": 35.4
+ }
+}
