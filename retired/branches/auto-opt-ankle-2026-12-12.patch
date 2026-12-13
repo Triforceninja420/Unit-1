@@ -1,0 +1,2881 @@
+From 0c369c10b572789604dba321920e7b743b7deead Mon Sep 17 00:00:00 2001
+From: Craig <craigralls3@gmail.com>
+Date: Sat, 12 Dec 2026 05:50:08 -0800
+Subject: [PATCH 1/7] RSU ankle re-tune 2026-12-12: stance-width lever
+ (--stance), WIDE1 practice set, per-size before/after doc and compact results
+ (early daily run, Craig 3:24 AM PT; practice sets only, sim ESTIMATES).
+ Hand-edited: 4 files (rsu_tune.py, ANKLE_RETUNE doc, README.md,
+ docs/README.md). (Jade)
+
+---
+ README.md                                     |    2 +-
+ docs/README.md                                |    1 +
+ docs/sim/ANKLE_RETUNE_2026-12-12.md           |   69 +
+ .../results/ankle_retune_2026-12-12.json      | 1928 +++++++++++++++++
+ sim/mujoco/rsu_tune.py                        |  129 +-
+ 5 files changed, 2126 insertions(+), 3 deletions(-)
+ create mode 100644 docs/sim/ANKLE_RETUNE_2026-12-12.md
+ create mode 100644 sim/mujoco/results/ankle_retune_2026-12-12.json
+
+diff --git a/README.md b/README.md
+index 5a0032b..c148afa 100644
+--- a/README.md
++++ b/README.md
+@@ -121,7 +121,7 @@ Every folder has a README that lists each of its files: `docs/README.md` (the do
+ | `sim/mujoco/` (forearm effect) | `sim/mujoco/forearm_effect.py` builds each size with the old and the new (longer) forearm in a scratch folder and runs the standing arm swing and the forward reach on both; nothing is saved (`docs/mechanical/ARM_WRIST.md` section 5) |
+ | `sim/custom_model.json`, `docs/sim/CUSTOM_MODEL.md`, `docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md` (custom model, Craig 2026-12-12 4:37 AM PT; companion software track, CONTINGENT, not started) | A separate model entry, not a size: Unit-1 with custom 2035-spec motors at the knee, ankle pair, hip pitch and hip roll, same morphology, skin and controller as main. Build cost is $30,000 per robot, a ROUGH GUESS (Craig's 4:51 AM PT reference price, not a quote; the computed page estimate is kept only as a provenance note), with Craig's budget bands; test `test/sim/test_custom_model.py`. |
+ | `docs/overview/FULLSIZE_SIZE_LADDER.md` | Full-size Unit-1 target size ladder (Craig, 2026-12-12 5:04 AM PT, Medium corrected 5:05 AM PT): FS-S 5 ft (1524 mm), FS-M 5 ft 6 in (1676 mm), FS-L 6 ft (182.88 cm, 1830 mm design value); sizing spec only, the existing small-scale models stay untouched and active. Standing build rule for the full-size project (Craig, 5:06 AM PT): custom-assemble-first, phase one build-at-any-cost, phase two cheapen-as-much-as-possible. |
+-| `sim/mujoco/` (walking controller) | `sim/mujoco/dcm_walk.py` (DCM walking and balance controller: footstep plan, admittance stabiliser, capture-point step adjustment, step-length dial `StepLengthDial` / `walk_dial`, trailing-heel rise `heel_deg`, off by default), `sim/mujoco/dcm_basic.py` (Basic tier with it, per-size ankle pick, `--dial`, `--knee-spring`), `sim/mujoco/reach_bound.py` (static forward-reach bound; `--hip-lean` hip-lean reach check), `sim/mujoco/walk_margins.py` (peak torque / limit, ZMP margin, push recovery), settings `sim/mujoco/dcm_walk_params.json`, results `sim/mujoco/results/walking_controller_results.json`, `sim/mujoco/results/reach_bound.json`, `sim/mujoco/results/step_dial_S.json`, `sim/mujoco/results/tightening_results.json`, `sim/mujoco/results/heel_lift_results.json` (heel lift / toe-off at S, knee spring 1.5 vs 0.95), `sim/mujoco/results/hip_lean_reach.json` (hip-lean forward reach per size); walk mode (human-style gait, Craig 5:32 AM PT on): `sim/mujoco/walk_mode_model.py` (articulation, hybrid foot, foot and full-body silicone, proposed 2.5:1 ankle as the walk-mode default), `sim/mujoco/walk_mode_eval.py`, results `sim/mujoco/results/walk_mode_results.json` and `sim/mujoco/results/foot_skin_results.json`, write-up `docs/sim/WALK_MODE_FOOT_SKIN.md`; walk mode pass 2 on the drawn 2.5:1 ankle (all six sizes, robust 3-seed search, 8-perturbation reruns, turn search, stage clearance): write-up `retired/docs/sim/WALK_MODE_PASS2.md`, results `sim/mujoco/results/walk_mode_pass2_results.json`; walk mode pass 3 (full silicone body headline: 20 mm stage clearance as a hard rule, robust-first controller, rated-torque check, normal-walk and run targets, paper actuator requirements at the 40.82 kg cap; `sim/walk_speed_requirements.py`): write-up `retired/docs/sim/WALK_MODE_PASS3.md`, results `sim/mujoco/results/walk_mode_pass3_results.json`; walk mode pass 4 (gait planner `sim/mujoco/gait4.py`: stride ramp, energy-aware step timing, human gait features; full-body turns): write-up `retired/docs/sim/WALK_MODE_PASS4.md`, results `sim/mujoco/results/walk_mode_pass4_results.json`; walk mode pass 5 (torque-aware joint layer `sim/mujoco/torque5.py`: walks hold 8/8 on the rated-torque servo model; full-body turns re-checked): write-up `retired/docs/sim/WALK_MODE_PASS5.md`, results `sim/mujoco/results/walk_mode_pass5_results.json`; walk mode pass 6 (controller variation study `sim/mujoco/walk_variation6.py`: stride timing, hip–knee torque split, arm-swing coupling): write-up `retired/docs/sim/WALK_MODE_PASS6.md`, results `sim/mujoco/results/walk_mode_pass6_results.json`; walk mode pass 7 (per-size stride-timing re-search, `sim/mujoco/timing7.py`): write-up `retired/docs/sim/WALK_MODE_PASS7.md`, results `sim/mujoco/results/walk_mode_pass7_results.json`; walk mode pass 8 (continuous stabilizer and stop fixes in `sim/mujoco/dcm_walk.py`, evaluation sets `sim/mujoco/eval_sets8.py`, planner cap `sim/mujoco/feas8.py`, 3 s stand rule, flat vs randomized-slope tuning, one-shot held-out and floor validation), `docs/sim/WALK_MODE_PASS8.md`, results `sim/mujoco/results/walk_mode_pass8_results.json`; fall-recovery / get-up skill spec (cushioning, roll-over, self-rise; not trained) `docs/sim/FALL_RECOVERY.md`; L standing-stability analysis and fix plan (practice-only failure modes, L vs HD mechanics, ranked fix screen, fresh one-shot sets `sim/mujoco/eval_sets9.py`) `docs/sim/L_STANDING_ANALYSIS.md`; expanded get-up skill set (chair, quadruped, prone push-up, side-sit, kneel, squat, floor-sit and assisted rises; paper estimates, torque screen `sim/getup_skills.py`) `docs/sim/GETUP_SKILLS.md`; stabilizer envelope study (rise-mode transitions, slow CoM mode, practice 0.5 / 1 deg tilt stress test, feasible-now vs 2030-class table; `sim/mujoco/stabilizer_envelope.py`): write-up `docs/sim/STABILIZER_ENVELOPE.md`, results `sim/mujoco/results/stabilizer_envelope.json`; heel-length study (rear sole +0 / +10 / +17 / +21 mm on practice floors, serial ankle; `sim/mujoco/heel_study.py`): write-up `docs/sim/HEEL_STUDY.md`, results `sim/mujoco/results/heel_study.json`; backward-push test (+0 / +17 mm, new-seed practice set; `sim/mujoco/push_study.py`, `sim/mujoco/eval_sets_push.py`): write-up `docs/sim/PUSH_STUDY.md`, results `sim/mujoco/results/push_study.json`; uphill 1 deg diagnosis and slope-aware step plan (`sim/mujoco/uphill.py`, runner `sim/mujoco/uphill_run.py`): write-ups `retired/docs/sim/UPHILL_DIAGNOSIS.md` and `docs/sim/UPHILL_FIX.md`, results `sim/mujoco/results/uphill_fix.json` (branch uphill-diagnosis-2026-12-11); heel-length study (rear sole +0 / +10 / +17 / +21 mm on practice floors, serial ankle; `sim/mujoco/heel_study.py`): write-up `docs/sim/HEEL_STUDY.md`, results `sim/mujoco/results/heel_study.json`; backward-push test (+0 / +17 mm, new-seed practice set; `sim/mujoco/push_study.py`, `sim/mujoco/eval_sets_push.py`): write-up `docs/sim/PUSH_STUDY.md`, results `sim/mujoco/results/push_study.json`; floor generalization test (walks of record on unseen floors, graceful / cliff verdicts, overfitting flags, three balance fixes; `sim/mujoco/floor_generalization8.py`): write-up `docs/sim/FLOOR_GENERALIZATION.md`, results `sim/mujoco/results/floor_generalization8.json`; write-up `docs/sim/WALKING_CONTROLLER.md`; test `test/sim/test_walking_controller.py`; `sim/mujoco/stair_test.py` (stair test for all six sizes, scaled residential stair up and down, strict pass rule, frozen practice / held-out split, practice-only baseline; `docs/sim/STAIR_TEST.md`); parallel DM-J6248P RSU ankle option `sim/mujoco/rsu_ankle.py` (`build_model.py --ankle rsu_j6248p`; coupled J^-T limits, +-25 deg stops, armature, motor mass; doc `docs/sim/PARALLEL_ANKLE_SIM.md`); sim fidelity upgrades 1–8, opt-in, branch sim-fidelity-2026-12-11: `sim/mujoco/fidelity.py`, `sim/mujoco/hil.py` (`docs/sim/SIM_FIDELITY_UPGRADES.md`); in-gait stabilizer search (OPEN_FLAGS B23 h): `docs/sim/STABILIZER_IN_GAIT.md` (no in-gait gain kept; picks stay at stab_gait 0); walk speed toward 1.2–1.4 m/s `sim/mujoco/walk_speed_2030.py` (`docs/sim/WALK_SPEED_1P2_1P4.md`: current-actuator ceiling and a hypothetical 2030-class actuator override, flat practice runs only; 1.2 / 1.4 m/s not reached); speed controller v1 `sim/mujoco/speed_ctrl.py` (`docs/sim/SPEED_CONTROLLER.md`: footstep MPC on the whole-body walker, 2030 variant, practice only; interim M and HD-M), code `sim/mujoco/stab_gait_search.py`, frozen one-shot floor set `sim/mujoco/eval_sets10.py`; RSU tuning pass `sim/mujoco/rsu_tune.py` on branch rsu-ankle-tuning-2026-12-11, doc `docs/sim/RSU_ANKLE_TUNING.md` |
++| `sim/mujoco/` (walking controller) | `sim/mujoco/dcm_walk.py` (DCM walking and balance controller: footstep plan, admittance stabiliser, capture-point step adjustment, step-length dial `StepLengthDial` / `walk_dial`, trailing-heel rise `heel_deg`, off by default), `sim/mujoco/dcm_basic.py` (Basic tier with it, per-size ankle pick, `--dial`, `--knee-spring`), `sim/mujoco/reach_bound.py` (static forward-reach bound; `--hip-lean` hip-lean reach check), `sim/mujoco/walk_margins.py` (peak torque / limit, ZMP margin, push recovery), settings `sim/mujoco/dcm_walk_params.json`, results `sim/mujoco/results/walking_controller_results.json`, `sim/mujoco/results/reach_bound.json`, `sim/mujoco/results/step_dial_S.json`, `sim/mujoco/results/tightening_results.json`, `sim/mujoco/results/heel_lift_results.json` (heel lift / toe-off at S, knee spring 1.5 vs 0.95), `sim/mujoco/results/hip_lean_reach.json` (hip-lean forward reach per size); walk mode (human-style gait, Craig 5:32 AM PT on): `sim/mujoco/walk_mode_model.py` (articulation, hybrid foot, foot and full-body silicone, proposed 2.5:1 ankle as the walk-mode default), `sim/mujoco/walk_mode_eval.py`, results `sim/mujoco/results/walk_mode_results.json` and `sim/mujoco/results/foot_skin_results.json`, write-up `docs/sim/WALK_MODE_FOOT_SKIN.md`; walk mode pass 2 on the drawn 2.5:1 ankle (all six sizes, robust 3-seed search, 8-perturbation reruns, turn search, stage clearance): write-up `retired/docs/sim/WALK_MODE_PASS2.md`, results `sim/mujoco/results/walk_mode_pass2_results.json`; walk mode pass 3 (full silicone body headline: 20 mm stage clearance as a hard rule, robust-first controller, rated-torque check, normal-walk and run targets, paper actuator requirements at the 40.82 kg cap; `sim/walk_speed_requirements.py`): write-up `retired/docs/sim/WALK_MODE_PASS3.md`, results `sim/mujoco/results/walk_mode_pass3_results.json`; walk mode pass 4 (gait planner `sim/mujoco/gait4.py`: stride ramp, energy-aware step timing, human gait features; full-body turns): write-up `retired/docs/sim/WALK_MODE_PASS4.md`, results `sim/mujoco/results/walk_mode_pass4_results.json`; walk mode pass 5 (torque-aware joint layer `sim/mujoco/torque5.py`: walks hold 8/8 on the rated-torque servo model; full-body turns re-checked): write-up `retired/docs/sim/WALK_MODE_PASS5.md`, results `sim/mujoco/results/walk_mode_pass5_results.json`; walk mode pass 6 (controller variation study `sim/mujoco/walk_variation6.py`: stride timing, hip–knee torque split, arm-swing coupling): write-up `retired/docs/sim/WALK_MODE_PASS6.md`, results `sim/mujoco/results/walk_mode_pass6_results.json`; walk mode pass 7 (per-size stride-timing re-search, `sim/mujoco/timing7.py`): write-up `retired/docs/sim/WALK_MODE_PASS7.md`, results `sim/mujoco/results/walk_mode_pass7_results.json`; walk mode pass 8 (continuous stabilizer and stop fixes in `sim/mujoco/dcm_walk.py`, evaluation sets `sim/mujoco/eval_sets8.py`, planner cap `sim/mujoco/feas8.py`, 3 s stand rule, flat vs randomized-slope tuning, one-shot held-out and floor validation), `docs/sim/WALK_MODE_PASS8.md`, results `sim/mujoco/results/walk_mode_pass8_results.json`; fall-recovery / get-up skill spec (cushioning, roll-over, self-rise; not trained) `docs/sim/FALL_RECOVERY.md`; L standing-stability analysis and fix plan (practice-only failure modes, L vs HD mechanics, ranked fix screen, fresh one-shot sets `sim/mujoco/eval_sets9.py`) `docs/sim/L_STANDING_ANALYSIS.md`; expanded get-up skill set (chair, quadruped, prone push-up, side-sit, kneel, squat, floor-sit and assisted rises; paper estimates, torque screen `sim/getup_skills.py`) `docs/sim/GETUP_SKILLS.md`; stabilizer envelope study (rise-mode transitions, slow CoM mode, practice 0.5 / 1 deg tilt stress test, feasible-now vs 2030-class table; `sim/mujoco/stabilizer_envelope.py`): write-up `docs/sim/STABILIZER_ENVELOPE.md`, results `sim/mujoco/results/stabilizer_envelope.json`; heel-length study (rear sole +0 / +10 / +17 / +21 mm on practice floors, serial ankle; `sim/mujoco/heel_study.py`): write-up `docs/sim/HEEL_STUDY.md`, results `sim/mujoco/results/heel_study.json`; backward-push test (+0 / +17 mm, new-seed practice set; `sim/mujoco/push_study.py`, `sim/mujoco/eval_sets_push.py`): write-up `docs/sim/PUSH_STUDY.md`, results `sim/mujoco/results/push_study.json`; uphill 1 deg diagnosis and slope-aware step plan (`sim/mujoco/uphill.py`, runner `sim/mujoco/uphill_run.py`): write-ups `retired/docs/sim/UPHILL_DIAGNOSIS.md` and `docs/sim/UPHILL_FIX.md`, results `sim/mujoco/results/uphill_fix.json` (branch uphill-diagnosis-2026-12-11); heel-length study (rear sole +0 / +10 / +17 / +21 mm on practice floors, serial ankle; `sim/mujoco/heel_study.py`): write-up `docs/sim/HEEL_STUDY.md`, results `sim/mujoco/results/heel_study.json`; backward-push test (+0 / +17 mm, new-seed practice set; `sim/mujoco/push_study.py`, `sim/mujoco/eval_sets_push.py`): write-up `docs/sim/PUSH_STUDY.md`, results `sim/mujoco/results/push_study.json`; floor generalization test (walks of record on unseen floors, graceful / cliff verdicts, overfitting flags, three balance fixes; `sim/mujoco/floor_generalization8.py`): write-up `docs/sim/FLOOR_GENERALIZATION.md`, results `sim/mujoco/results/floor_generalization8.json`; write-up `docs/sim/WALKING_CONTROLLER.md`; test `test/sim/test_walking_controller.py`; `sim/mujoco/stair_test.py` (stair test for all six sizes, scaled residential stair up and down, strict pass rule, frozen practice / held-out split, practice-only baseline; `docs/sim/STAIR_TEST.md`); parallel DM-J6248P RSU ankle option `sim/mujoco/rsu_ankle.py` (`build_model.py --ankle rsu_j6248p`; coupled J^-T limits, +-25 deg stops, armature, motor mass; doc `docs/sim/PARALLEL_ANKLE_SIM.md`); sim fidelity upgrades 1–8, opt-in, branch sim-fidelity-2026-12-11: `sim/mujoco/fidelity.py`, `sim/mujoco/hil.py` (`docs/sim/SIM_FIDELITY_UPGRADES.md`); in-gait stabilizer search (OPEN_FLAGS B23 h): `docs/sim/STABILIZER_IN_GAIT.md` (no in-gait gain kept; picks stay at stab_gait 0); walk speed toward 1.2–1.4 m/s `sim/mujoco/walk_speed_2030.py` (`docs/sim/WALK_SPEED_1P2_1P4.md`: current-actuator ceiling and a hypothetical 2030-class actuator override, flat practice runs only; 1.2 / 1.4 m/s not reached); speed controller v1 `sim/mujoco/speed_ctrl.py` (`docs/sim/SPEED_CONTROLLER.md`: footstep MPC on the whole-body walker, 2030 variant, practice only; interim M and HD-M), code `sim/mujoco/stab_gait_search.py`, frozen one-shot floor set `sim/mujoco/eval_sets10.py`; RSU tuning pass `sim/mujoco/rsu_tune.py` on branch rsu-ankle-tuning-2026-12-11, doc `docs/sim/RSU_ANKLE_TUNING.md`; RSU ankle re-tune with a stance-width lever (`rsu_tune.py --stance`, doc `docs/sim/ANKLE_RETUNE_2026-12-12.md`, branch auto-opt-ankle-2026-12-12) |
+ | `sim/audit/` (whole-body movement audit) | `docs/sim/BODY_AUDIT.md` (every movement at all six sizes against an average adult scaled to each size, in three parts: upper body, lower body, full body), ranked issues and picks for Craig; code `sim/audit/upper_body.py`, `sim/audit/lower_body_sim.py`, `sim/audit/full_body_sim.py`, `sim/audit/human_ref.py` (sourced human values), report `sim/audit/body_audit_report.py` (+ `sim/audit/issues.md`), results `sim/audit/upper_body_results.json`, `sim/audit/lower_body_results.json`, `sim/audit/full_body_results.json`; test `test/sim/test_body_audit.py` |
+ | `docs/mechanical/ANKLE_REDESIGN_STUDY.md`, `docs/mechanical/ELBOW_UPGRADE_STUDY.md` (Craig's 5:42 AM PT audit picks) | Ankle redesign study, all six sizes (`bom/ankle_redesign_study.py`, data `sim/audit/ankle_redesign_results.json`): heel-rise torque against the stock STS3250, the 2.5:1 stage, other repo actuators and a push-off spring; dorsiflexion stops 20-32.5°; mass and CoM against the 27.2 kg cap; assumes the hybrid foot (5:54 AM PT); picks D6-D8. Elbow upgrade study (`bom/elbow_upgrade_study.py`, data `sim/audit/elbow_upgrade_results.json`): STS3250 class picked, +39.0 g in `bom/mass_gaps.py`. Basic reach bar per size: `sim/mujoco/baselines.py` `BASIC_REACH_BAR_M`. Tests `test/sim/test_audit_picks.py`. ESTIMATES. |
+ | `docs/mechanical/HAND_DESIGN.md` (hand design, Craig 2026-12-11 3:57 PM PT) | Hand design study, all six sizes (`bom/hands.py`, test `test/mechanical/test_hands.py`): grip targets against human and task numbers, tendon vs direct-drive fingers, mass per finger, arm inertia about the shoulder, 2030 / 2035 / 2040 roadmap, leash / knife / comb safety caps and picks for Craig |
+diff --git a/docs/README.md b/docs/README.md
+index 69af5e2..afe5bb0 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -130,6 +130,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
+ | `docs/sim/PARALLEL_ANKLE_SIM.md` | The parallel DM-J6248P RSU ankle in the MuJoCo sim (OPEN_FLAGS E85): coupled limits (roll 27.1-39.2 N m, pitch 40.8-56.9 N m worst pose), +-25 deg stops, armature, motor mass; practice-only serial vs RSU stand, walk and floor check with pass-8 picks unchanged (full RSU stands 0 of 19 at every size; attribution runs); Jade's calls, open items |
+ | `docs/sim/SIM_FIDELITY_UPGRADES.md` | Sim fidelity upgrades 1-8 (branch sim-fidelity-2026-12-11; branch deleted 2026-12-11; content on main): per-upgrade values, sources and estimates, practice-only before / after pass counts, the kneel-pad floor-clearance finding, pad measurement and HIL sections for the fabricator. |
+ | `docs/sim/RSU_ANKLE_TUNING.md` | RSU ankle tuning pass on practice sets, branch rsu-ankle-tuning-2026-12-11 (branch deleted 2026-12-11; content on main; Craig 5:28 / 5:44 / 5:50 PM PT Dec 11; OPEN_FLAGS E89, E90, E107): three gait rounds plus a stab_gait grid and 1 deg uphill PRACTICE_UP1; strict 0/19 stand, 0/11 floors and 0/12 uphill at every size, upright 11/19 HD-M and 7/19 HD; stab_gait stays 0; +17 mm longer heel on practice floors also 0/11; MuJoCo ESTIMATES |
++| `docs/sim/ANKLE_RETUNE_2026-12-12.md` | RSU ankle re-tune with a stance-width / hip-roll lever (Craig 6:56 PM PT Dec 11 pick; early run of the daily step 5 at 3:24 AM PT Dec 12; branch auto-opt-ankle-2026-12-12, not merged), practice sets only plus a one-step-wider randomization set WIDE1: strict 0 at every size; L upright 3 -> 19 of 42 runs with a 30 mm per-side widening (about 6.0 deg hip roll) and k_ank 2, worst clearance -75.6 -> -33.0 mm; lever not adopted at S, HD-S, M, HD-M, HD; MuJoCo ESTIMATES |
+ | `docs/sim/FLOOR_GENERALIZATION.md` | Floor generalization test: HD-M, L, HD-S, S walks of record on unseen floors (slick, uphill, downhill, lateral tilt, soft), graceful-vs-cliff verdicts, overfitting-risk flags, and three balance fixes (wider stance, lean from measured gravity, crouch + ankle inversion-eversion) alone and combined (sim ESTIMATES) |
+ | `docs/sim/STAIR_TEST.md` | Stair test for all six sizes (Craig 4:23 PM PT Dec 11): the IRC residential stair (7 3/4 in riser, 10 in tread) scaled by H / 1740 per size (riser 50.8 to 66.1 mm, tread = sole + 20 mm, 4 risers up and down), the `sim/mujoco/stair_test.py` harness and strict pass rule, the frozen practice / held-out split (held-out hashed, not run), and the practice-only baseline of the pass-8 picks (0 of 144 flights, control 6 of 6; sim ESTIMATES), with picks for Craig and what is left |
+ | `docs/sim/STABILIZER_ENVELOPE.md` | Stabilizer operating envelope (Craig 4:45 PM PT Dec 11): widening the walk-pass-8 continuous stabilizer to rise-mode transitions (contact-set support polygon with hand / knee / foot / seat contacts, contact-switch protocol, bumpless mode handoff), a slow CoM mode for get-up stages and later single-leg holds (DCM inner loop, capacity-weighted wrench split, gains, torque and bandwidth per joint and size), a practice-only 0.5° / 1° tilt-floor stress test (672 episodes, seeds disjoint from every held-out set; held-out sets not run), the feasible-now vs 2030-motor-class table with shortfall ratios, a prioritized change list and picks for Craig (sim and paper ESTIMATES); code `sim/mujoco/stabilizer_envelope.py` |
+diff --git a/docs/sim/ANKLE_RETUNE_2026-12-12.md b/docs/sim/ANKLE_RETUNE_2026-12-12.md
+new file mode 100644
+index 0000000..16558e2
+--- /dev/null
++++ b/docs/sim/ANKLE_RETUNE_2026-12-12.md
+@@ -0,0 +1,69 @@
++# ANKLE_RETUNE_2026-12-12.md — RSU ankle re-tune with a stance-width lever (branch only)
++
++Written 2026-12-12 (PT) by Jade, branch `auto-opt-ankle-2026-12-12`. Craig asked at 3:24 AM PT for step 5 of the daily routine to run early (ahead of 7:45 AM). The lever is the stance-width / hip-roll offset that Craig picked at 6:56 PM PT on Dec 11 (section 12 of `docs/sim/RSU_ANKLE_TUNING.md`). Everything here is a MuJoCo sim ESTIMATE on practice and tuning sets only. No hardware or spec changed. main is untouched until Craig approves this branch.
++
++## 1. Verdict
++
++- **Strict stays 0 at every size** (strict = no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). Nothing passes, before or after.
++- **The lever helps at L only.** At L, a 30 mm per-side widening (feet 60 mm further apart, hip-roll offset about 6.0 deg) with k_ank 2 takes upright runs from 3 to 19 over the 42 practice runs (stand 2 -> 15 of 19, floors 1 -> 4 of 11, uphill 0 -> 0 of 12), and the worst upright clearance from -75.6 mm to -33.0 mm on the stand set. It is still 13 mm short of the 20 mm margin at its best run (-17.9 mm), so it does not pass.
++- **At S, HD-S, M, HD-M and HD the lever is not adopted** (no gain, or a loss of upright runs). The pick of record stays the round-4 pick at those sizes.
++- **Randomization range widened one step** (section 3).
++
++## 2. The lever
++
++`dw_mm` widens every planned footstep laterally by dw_mm per side (planned foot-to-foot width + 2 x dw_mm), in `sim/mujoco/rsu_tune.py --stance`. Equivalent hip-roll offset = atan(dw / hip-roll-to-ankle height), heights from the model: S 220.0, HD-S 236.5, M 253.0, HD-M 269.5, L and HD 286.0 mm. Grid: 0, 5, 10, 15, 20, 30 mm, each with the pick's k_ank and k_ank toggled 1 <-> 2 (12 candidates per size). Selection runs: 4 stand + 1 floor + 1 uphill practice run per candidate, key = strict, upright runs with clearance 20 mm or more, upright runs, median clearance, shorter knee saturation. The pick is scored on ROBUST + TUNE (19), FLOOR_TUNE x seed 0 (11), PRACTICE_UP1 (12) and the widened set WIDE1 (6). Adopted only if strict does not drop and upright runs over stand + floors + uphill drop by at most 2.
++
++HD was first run on a coarse grid (0, 10, 20, 30, 40 mm; every run at 20 mm or more fell) and rerun on the finer grid above (the coarse result is kept in the JSON as `stance_1212_coarse`). L's best candidate is at the top of the grid (30 mm); 40 mm was not tried at L (see section 7).
++
++## 3. Randomization range
++
++The previous pass was stable (strict 0 held at every size and upright counts moved by at most 2 runs per set between section 11 and the section-12 rescore, tolerance 2 runs), so the range widened one step. New practice set WIDE1 (6 runs, seeds 40-45): friction x0.55 -> x0.50, pelvis mass +6 % -> +7 %, knee rating x0.985 / x1.015 -> x0.975 / x1.025, plus two combined runs. Push, terrain-roughness and latency are not perturbations the runner supports, so they were not widened. WIDE1 is a practice set; no HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10 or stair held-out run was made.
++
++## 4. Per-size before / after (strict / upright; ESTIMATES)
++
++Before = round-4 pick of record, cached section-12 rescore (stand, floors, uphill) and a fresh WIDE1 run. After = the pick of record after this pass. Sizes marked "kept" tested a candidate and rejected it, so the after counts there are the before counts.
++
++| Size | Stand /19 | Floors /11 | Uphill /12 | WIDE1 /6 | Lever of record |
++|---|---|---|---|---|---|
++| S | 0/0 -> 0/0 | 0/2 -> 0/2 | 0/12 -> 0/12 | 0/0 -> 0/0 | none (dw 0, kept; 20 mm tested: upright 14 -> 3, rejected) |
++| HD-S | 0/0 -> 0/0 | 0/0 -> 0/0 | 0/0 -> 0/0 | 0/0 -> 0/0 | none (nothing stands in selection, kept) |
++| M | 0/0 -> 0/0 | 0/1 -> 0/1 | 0/4 -> 0/4 | 0/0 -> 0/0 | none (dw 0 was the best candidate) |
++| HD-M | 0/9 -> 0/9 | 0/6 -> 0/6 | 0/11 -> 0/11 | 0/4 -> 0/4 | none (dw 0 was the best candidate) |
++| L | 0/2 -> 0/15 | 0/1 -> 0/4 | 0/0 -> 0/0 | 0/0 -> 0/3 | dw 30 mm per side (about 6.0 deg hip roll), k_ank 2.0 |
++| HD | 0/18 -> 0/18 | 0/7 -> 0/7 | 0/11 -> 0/11 | 0/4 -> 0/4 | none (5 mm tested: upright 36 -> 31, rejected) |
++
++Worst measured clearance of the upright runs, before -> after (mm, RSU envelope against the other leg; the 20 mm margin is kept at every size):
++
++| Size | Stand | Floors | Uphill |
++|---|---|---|---|
++| L | -75.6 -> -33.0 | -69.7 -> -21.2 | -67.3 -> none upright |
++| Others | unchanged (lever not adopted) | | |
++
++L's best upright speed rises from 8.7 % to 18.0 % of planned on stand and from 1.2 % to 19.8 % on floors; the 50 % rule still fails.
++
++## 5. What it means
++
++- Widening the stance works at L (the clearance gap closes from about 76 mm to about 33 mm at its worst and to about 18 mm at its best run) because the leg swing there was the main source of the overlap. It does not work at HD and S: the extra width costs lateral balance, and upright runs fall from 36 to 31 at HD and 14 to 3 at S.
++- Nothing reaches the 20 mm clearance or 50 % speed rule. The robot still shuffles.
++
++## 6. Jade's calls for Craig's review
++
++- Adopt the L lever (dw 30 mm, k_ank 2) as the RSU pick of record at L only; keep round-4 picks at the other five sizes.
++- HD-S: nothing stood in any candidate, so the round-4 pick stays (no lever).
++- Widened the range one step (section 3) because the previous pass was stable.
++- Rejected, not tried again: HD at 20 mm or more fell in the coarse run; S at 20 mm lost 11 upright runs.
++
++## 7. Picks for Craig
++
++- [ ] **Try a wider lever at L (40 mm and 50 mm per side, practice sets only)**, since the L pick sits at the top of the 30 mm grid. Jade's pick: [yes].
++- [ ] **One-shot held-out check** (STAND_EVAL9) of the L lever. Jade's pick: [no, not until L clears 20 mm on practice sets].
++
++## 8. Cannot move without hardware
++
++- **S and HD-S standing envelope gap** (8.3 mm and 14.3 mm against 20 mm, before any step) is leg spacing in CAD; the stance lever cannot fix it. For the fabricator.
++- **The AK45-10 knee saturation under the RSU shank mass** (E107) caps speed; the walks stay at 0-37 % of planned. For the fabricator: whether motor mass can move up the shank.
++- **Clearance and speed gates** still fail at all six sizes; a controller-only fix is not shown.
++
++## 9. Data hygiene and compute
++
++Practice sets only: ROBUST + TUNE, FLOOR_TUNE x seed 0, PRACTICE_UP1, WIDE1. Sets digest unchanged from section 6 of `RSU_ANKLE_TUNING.md`. 1 worker process at nice 19; 870 runs logged across the HD coarse, five fine-grid sizes and the HD fine rerun; about 30 min of compute at one process, started once the box had a free heavy slot (the early request was at 3:24 AM PT; the first sim run started 3:46 AM PT). Results: `sim/mujoco/results/ankle_retune_2026-12-12.json` (compact per-size summary, `stance_1212` fields: candidates, before / after counts, pick; written by `rsu_tune.py --export-stance` from the full run file, which also holds the per-run records, about 2 MB, kept on the box at /workspace/unit1_ankle_retune/rsu_ankle_tuning.with_stance.json and not committed). Re-run: `RSU_VARIANT=rsu_clr python3 sim/mujoco/rsu_tune.py --stance`.
+diff --git a/sim/mujoco/results/ankle_retune_2026-12-12.json b/sim/mujoco/results/ankle_retune_2026-12-12.json
+new file mode 100644
+index 0000000..cd9a46c
+--- /dev/null
++++ b/sim/mujoco/results/ankle_retune_2026-12-12.json
+@@ -0,0 +1,1928 @@
++{
++ "doc": "docs/sim/ANKLE_RETUNE_2026-12-12.md",
++ "dw_grid_mm": [
++  0.0,
++  5.0,
++  10.0,
++  15.0,
++  20.0,
++  30.0
++ ],
++ "sets_digest": "3250de7988495a746ca6926c08cdb1ac9b43b49eb7779288cf0ec3d618c54f62",
++ "sizes": {
++  "HD": {
++   "adopted": false,
++   "after": {
++    "floors": {
++     "max_clear_upright_mm": -41.2,
++     "min_clear_upright_mm": -54.0,
++     "n": 11,
++     "peak_dorsi_upright_deg": 25.53,
++     "speed_frac_best": 0.2,
++     "strict_rsu": 0,
++     "upright": 7,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "stand": {
++     "max_clear_upright_mm": -40.5,
++     "min_clear_upright_mm": -57.0,
++     "n": 19,
++     "peak_dorsi_upright_deg": 25.58,
++     "speed_frac_best": 0.233,
++     "strict_rsu": 0,
++     "upright": 18,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "uphill": {
++     "max_clear_upright_mm": -49.0,
++     "min_clear_upright_mm": -55.8,
++     "n": 12,
++     "peak_dorsi_upright_deg": 25.55,
++     "speed_frac_best": 0.206,
++     "strict_rsu": 0,
++     "upright": 6,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "wide1": {
++     "max_clear_upright_mm": -42.2,
++     "min_clear_upright_mm": -48.8,
++     "n": 6,
++     "peak_dorsi_upright_deg": 25.51,
++     "speed_frac_best": 0.209,
++     "strict_rsu": 0,
++     "upright": 3,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    }
++   },
++   "before": {
++    "floors": {
++     "min_clear_mm": -65.4,
++     "n": 11,
++     "speed_frac_best": 0.303,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 7,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "stand": {
++     "min_clear_mm": -74.2,
++     "n": 19,
++     "speed_frac_best": 0.336,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 18,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "uphill": {
++     "min_clear_mm": -76.0,
++     "n": 12,
++     "speed_frac_best": 0.168,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 11,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "wide1": {
++     "max_clear_upright_mm": -44.7,
++     "min_clear_upright_mm": -55.9,
++     "n": 6,
++     "peak_dorsi_upright_deg": 25.53,
++     "speed_frac_best": 0.244,
++     "strict_rsu": 0,
++     "upright": 4,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    }
++   },
++   "before_pick": {
++    "L": 0.6,
++    "T": 1.25,
++    "adm_k": 0.5,
++    "adm_lim_s": 1.0,
++    "adm_tau_s": 0.5,
++    "heel_add": 0.0,
++    "k_ank": 2.0,
++    "knee_ef": 0.75,
++    "knee_kp": 1.3,
++    "knee_kv": 0.5,
++    "knee_nom": 0.7,
++    "knee_vf": 0.5,
++    "lift": 0.6,
++    "swing_knee": 1.0,
++    "tac_ef": 0.6,
++    "tac_kg": 0.5
++   },
++   "dw_grid": [
++    0.0,
++    5.0,
++    10.0,
++    15.0,
++    20.0,
++    30.0
++   ],
++   "pick": {
++    "L": 0.6,
++    "T": 1.25,
++    "adm_k": 0.5,
++    "adm_lim_s": 1.0,
++    "adm_tau_s": 0.5,
++    "dw_mm": 5.0,
++    "heel_add": 0.0,
++    "k_ank": 2.0,
++    "knee_ef": 0.75,
++    "knee_kp": 1.3,
++    "knee_kv": 0.5,
++    "knee_nom": 0.7,
++    "knee_vf": 0.5,
++    "lift": 0.6,
++    "swing_knee": 1.0,
++    "tac_ef": 0.6,
++    "tac_kg": 0.5
++   },
++   "record": {
++    "L": 0.6,
++    "T": 1.25,
++    "adm_k": 0.5,
++    "adm_lim_s": 1.0,
++    "adm_tau_s": 0.5,
++    "heel_add": 0.0,
++    "k_ank": 2.0,
++    "knee_ef": 0.75,
++    "knee_kp": 1.3,
++    "knee_kv": 0.5,
++    "knee_nom": 0.7,
++    "knee_vf": 0.5,
++    "lift": 0.6,
++    "swing_knee": 1.0,
++    "tac_ef": 0.6,
++    "tac_kg": 0.5
++   },
++   "rule": "strict_rsu",
++   "selection": [
++    {
++     "cand": {
++      "L": 0.6,
++      "T": 1.25,
++      "adm_k": 0.5,
++      "adm_lim_s": 1.0,
++      "adm_tau_s": 0.5,
++      "dw_mm": 5.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_ef": 0.75,
++      "knee_kp": 1.3,
++      "knee_kv": 0.5,
++      "knee_nom": 0.7,
++      "knee_vf": 0.5,
++      "lift": 0.6,
++      "swing_knee": 1.0,
++      "tac_ef": 0.6,
++      "tac_kg": 0.5
++     },
++     "key": [
++      0,
++      0,
++      6,
++      -46.7,
++      -0.071
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.6,
++      "T": 1.25,
++      "adm_k": 0.5,
++      "adm_lim_s": 1.0,
++      "adm_tau_s": 0.5,
++      "dw_mm": 0.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_ef": 0.75,
++      "knee_kp": 1.3,
++      "knee_kv": 0.5,
++      "knee_nom": 0.7,
++      "knee_vf": 0.5,
++      "lift": 0.6,
++      "swing_knee": 1.0,
++      "tac_ef": 0.6,
++      "tac_kg": 0.5
++     },
++     "key": [
++      0,
++      0,
++      6,
++      -53.0,
++      -0.0782
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.6,
++      "T": 1.25,
++      "adm_k": 0.5,
++      "adm_lim_s": 1.0,
++      "adm_tau_s": 0.5,
++      "dw_mm": 10.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_ef": 0.75,
++      "knee_kp": 1.3,
++      "knee_kv": 0.5,
++      "knee_nom": 0.7,
++      "knee_vf": 0.5,
++      "lift": 0.6,
++      "swing_knee": 1.0,
++      "tac_ef": 0.6,
++      "tac_kg": 0.5
++     },
++     "key": [
++      0,
++      0,
++      5,
++      -46.0,
++      -0.0835
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.6,
++      "T": 1.25,
++      "adm_k": 0.5,
++      "adm_lim_s": 1.0,
++      "adm_tau_s": 0.5,
++      "dw_mm": 15.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_ef": 0.75,
++      "knee_kp": 1.3,
++      "knee_kv": 0.5,
++      "knee_nom": 0.7,
++      "knee_vf": 0.5,
++      "lift": 0.6,
++      "swing_knee": 1.0,
++      "tac_ef": 0.6,
++      "tac_kg": 0.5
++     },
++     "key": [
++      0,
++      0,
++      1,
++      -43.8,
++      -0.0692
++     ]
++    }
++   ],
++   "strict_after": 0,
++   "strict_before": 0,
++   "upright_after": 31,
++   "upright_before": 36,
++   "wall_s": 321.9,
++   "wide1": [
++    [
++     "wide_seed40_mu_x0.50",
++     {
++      "mu": 0.5,
++      "seed": 40
++     }
++    ],
++    [
++     "wide_seed41_mass_+7pct",
++     {
++      "dm": 0.07,
++      "seed": 41
++     }
++    ],
++    [
++     "wide_seed42_knee_x0.975",
++     {
++      "k": 0.975,
++      "seed": 42
++     }
++    ],
++    [
++     "wide_seed43_knee_x1.025",
++     {
++      "k": 1.025,
++      "seed": 43
++     }
++    ],
++    [
++     "wide_seed44_mass_+4.5pct_mu_x0.55",
++     {
++      "dm": 0.045,
++      "mu": 0.55,
++      "seed": 44
++     }
++    ],
++    [
++     "wide_seed45_mass_+7pct_mu_x0.50",
++     {
++      "dm": 0.07,
++      "mu": 0.5,
++      "seed": 45
++     }
++    ]
++   ]
++  },
++  "HD-M": {
++   "adopted": true,
++   "after": {
++    "floors": {
++     "max_clear_upright_mm": -37.9,
++     "min_clear_upright_mm": -51.1,
++     "n": 11,
++     "peak_dorsi_upright_deg": 25.14,
++     "speed_frac_best": 0.29,
++     "strict_rsu": 0,
++     "upright": 6,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "stand": {
++     "max_clear_upright_mm": -38.2,
++     "min_clear_upright_mm": -54.1,
++     "n": 19,
++     "peak_dorsi_upright_deg": 25.14,
++     "speed_frac_best": 0.372,
++     "strict_rsu": 0,
++     "upright": 9,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "uphill": {
++     "max_clear_upright_mm": -40.3,
++     "min_clear_upright_mm": -56.9,
++     "n": 12,
++     "peak_dorsi_upright_deg": 25.14,
++     "speed_frac_best": 0.177,
++     "strict_rsu": 0,
++     "upright": 11,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "wide1": {
++     "max_clear_upright_mm": -43.1,
++     "min_clear_upright_mm": -62.8,
++     "n": 6,
++     "peak_dorsi_upright_deg": 25.14,
++     "speed_frac_best": 0.249,
++     "strict_rsu": 0,
++     "upright": 4,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    }
++   },
++   "before": {
++    "floors": {
++     "min_clear_mm": -55.3,
++     "n": 11,
++     "speed_frac_best": 0.29,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 6,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "stand": {
++     "min_clear_mm": -54.1,
++     "n": 19,
++     "speed_frac_best": 0.372,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 9,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "uphill": {
++     "min_clear_mm": -56.9,
++     "n": 12,
++     "speed_frac_best": 0.177,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 11,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "wide1": {
++     "max_clear_upright_mm": -43.1,
++     "min_clear_upright_mm": -62.8,
++     "n": 6,
++     "peak_dorsi_upright_deg": 25.14,
++     "speed_frac_best": 0.249,
++     "strict_rsu": 0,
++     "upright": 4,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    }
++   },
++   "before_pick": {
++    "L": 0.6,
++    "T": 1.25,
++    "heel_add": 0.0,
++    "k_ank": 1.0,
++    "knee_nom": 0.7,
++    "lift": 1.0,
++    "swing_knee": 0.6
++   },
++   "dw_grid": [
++    0.0,
++    5.0,
++    10.0,
++    15.0,
++    20.0,
++    30.0
++   ],
++   "pick": {
++    "L": 0.6,
++    "T": 1.25,
++    "dw_mm": 0.0,
++    "heel_add": 0.0,
++    "k_ank": 1.0,
++    "knee_nom": 0.7,
++    "lift": 1.0,
++    "swing_knee": 0.6
++   },
++   "record": {
++    "L": 0.6,
++    "T": 1.25,
++    "dw_mm": 0.0,
++    "heel_add": 0.0,
++    "k_ank": 1.0,
++    "knee_nom": 0.7,
++    "lift": 1.0,
++    "swing_knee": 0.6
++   },
++   "rule": "strict_rsu",
++   "selection": [
++    {
++     "cand": {
++      "L": 0.6,
++      "T": 1.25,
++      "dw_mm": 0.0,
++      "heel_add": 0.0,
++      "k_ank": 1.0,
++      "knee_nom": 0.7,
++      "lift": 1.0,
++      "swing_knee": 0.6
++     },
++     "key": [
++      0,
++      0,
++      3,
++      -38.5,
++      -0.0232
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.6,
++      "T": 1.25,
++      "dw_mm": 5.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_nom": 0.7,
++      "lift": 1.0,
++      "swing_knee": 0.6
++     },
++     "key": [
++      0,
++      0,
++      2,
++      -28.9,
++      -0.0293
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.6,
++      "T": 1.25,
++      "dw_mm": 20.0,
++      "heel_add": 0.0,
++      "k_ank": 1.0,
++      "knee_nom": 0.7,
++      "lift": 1.0,
++      "swing_knee": 0.6
++     },
++     "key": [
++      0,
++      0,
++      2,
++      -34.5,
++      -0.0333
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.6,
++      "T": 1.25,
++      "dw_mm": 5.0,
++      "heel_add": 0.0,
++      "k_ank": 1.0,
++      "knee_nom": 0.7,
++      "lift": 1.0,
++      "swing_knee": 0.6
++     },
++     "key": [
++      0,
++      0,
++      2,
++      -37.4,
++      -0.037
++     ]
++    }
++   ],
++   "strict_after": 0,
++   "strict_before": 0,
++   "upright_after": 26,
++   "upright_before": 26,
++   "wall_s": 353.7,
++   "wide1": [
++    [
++     "wide_seed40_mu_x0.50",
++     {
++      "mu": 0.5,
++      "seed": 40
++     }
++    ],
++    [
++     "wide_seed41_mass_+7pct",
++     {
++      "dm": 0.07,
++      "seed": 41
++     }
++    ],
++    [
++     "wide_seed42_knee_x0.975",
++     {
++      "k": 0.975,
++      "seed": 42
++     }
++    ],
++    [
++     "wide_seed43_knee_x1.025",
++     {
++      "k": 1.025,
++      "seed": 43
++     }
++    ],
++    [
++     "wide_seed44_mass_+4.5pct_mu_x0.55",
++     {
++      "dm": 0.045,
++      "mu": 0.55,
++      "seed": 44
++     }
++    ],
++    [
++     "wide_seed45_mass_+7pct_mu_x0.50",
++     {
++      "dm": 0.07,
++      "mu": 0.5,
++      "seed": 45
++     }
++    ]
++   ]
++  },
++  "HD-S": {
++   "adopted": false,
++   "after": {
++    "floors": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 11,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "stand": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 19,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "uphill": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 12,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "wide1": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 6,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    }
++   },
++   "before": {
++    "floors": {
++     "min_clear_mm": -56.0,
++     "n": 11,
++     "speed_frac_best": 0.0,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "stand": {
++     "min_clear_mm": -56.0,
++     "n": 19,
++     "speed_frac_best": 0.0,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "uphill": {
++     "min_clear_mm": -51.5,
++     "n": 12,
++     "speed_frac_best": 0.0,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "wide1": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 6,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    }
++   },
++   "before_pick": {
++    "L": 1.0,
++    "T": 1.0,
++    "adm_k": 1.5,
++    "adm_lim_s": 0.5,
++    "adm_tau_s": 1.0,
++    "heel_add": 0.0,
++    "k_ank": 1.0,
++    "knee_ef": 1.0,
++    "knee_kp": 0.7,
++    "knee_kv": 0.5,
++    "knee_nom": 1.0,
++    "knee_vf": 1.0,
++    "lift": 1.0,
++    "swing_knee": 1.0,
++    "tac_ef": 0.6,
++    "tac_kg": 1.0
++   },
++   "dw_grid": [
++    0.0,
++    5.0,
++    10.0,
++    15.0,
++    20.0,
++    30.0
++   ],
++   "note": "no candidate stayed upright in selection; tie, record4 pick kept (no lever)",
++   "pick": {
++    "L": 1.0,
++    "T": 1.0,
++    "adm_k": 1.5,
++    "adm_lim_s": 0.5,
++    "adm_tau_s": 1.0,
++    "dw_mm": 20.0,
++    "heel_add": 0.0,
++    "k_ank": 2.0,
++    "knee_ef": 1.0,
++    "knee_kp": 0.7,
++    "knee_kv": 0.5,
++    "knee_nom": 1.0,
++    "knee_vf": 1.0,
++    "lift": 1.0,
++    "swing_knee": 1.0,
++    "tac_ef": 0.6,
++    "tac_kg": 1.0
++   },
++   "record": {
++    "L": 1.0,
++    "T": 1.0,
++    "adm_k": 1.5,
++    "adm_lim_s": 0.5,
++    "adm_tau_s": 1.0,
++    "heel_add": 0.0,
++    "k_ank": 1.0,
++    "knee_ef": 1.0,
++    "knee_kp": 0.7,
++    "knee_kv": 0.5,
++    "knee_nom": 1.0,
++    "knee_vf": 1.0,
++    "lift": 1.0,
++    "swing_knee": 1.0,
++    "tac_ef": 0.6,
++    "tac_kg": 1.0
++   },
++   "rule": "strict_rsu",
++   "selection": [
++    {
++     "cand": {
++      "L": 1.0,
++      "T": 1.0,
++      "adm_k": 1.5,
++      "adm_lim_s": 0.5,
++      "adm_tau_s": 1.0,
++      "dw_mm": 20.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_ef": 1.0,
++      "knee_kp": 0.7,
++      "knee_kv": 0.5,
++      "knee_nom": 1.0,
++      "knee_vf": 1.0,
++      "lift": 1.0,
++      "swing_knee": 1.0,
++      "tac_ef": 0.6,
++      "tac_kg": 1.0
++     },
++     "key": [
++      0,
++      0,
++      0,
++      -999.0,
++      -0.0053
++     ]
++    },
++    {
++     "cand": {
++      "L": 1.0,
++      "T": 1.0,
++      "adm_k": 1.5,
++      "adm_lim_s": 0.5,
++      "adm_tau_s": 1.0,
++      "dw_mm": 5.0,
++      "heel_add": 0.0,
++      "k_ank": 1.0,
++      "knee_ef": 1.0,
++      "knee_kp": 0.7,
++      "knee_kv": 0.5,
++      "knee_nom": 1.0,
++      "knee_vf": 1.0,
++      "lift": 1.0,
++      "swing_knee": 1.0,
++      "tac_ef": 0.6,
++      "tac_kg": 1.0
++     },
++     "key": [
++      0,
++      0,
++      0,
++      -999.0,
++      -0.0057
++     ]
++    },
++    {
++     "cand": {
++      "L": 1.0,
++      "T": 1.0,
++      "adm_k": 1.5,
++      "adm_lim_s": 0.5,
++      "adm_tau_s": 1.0,
++      "dw_mm": 0.0,
++      "heel_add": 0.0,
++      "k_ank": 1.0,
++      "knee_ef": 1.0,
++      "knee_kp": 0.7,
++      "knee_kv": 0.5,
++      "knee_nom": 1.0,
++      "knee_vf": 1.0,
++      "lift": 1.0,
++      "swing_knee": 1.0,
++      "tac_ef": 0.6,
++      "tac_kg": 1.0
++     },
++     "key": [
++      0,
++      0,
++      0,
++      -999.0,
++      -0.0072
++     ]
++    },
++    {
++     "cand": {
++      "L": 1.0,
++      "T": 1.0,
++      "adm_k": 1.5,
++      "adm_lim_s": 0.5,
++      "adm_tau_s": 1.0,
++      "dw_mm": 5.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_ef": 1.0,
++      "knee_kp": 0.7,
++      "knee_kv": 0.5,
++      "knee_nom": 1.0,
++      "knee_vf": 1.0,
++      "lift": 1.0,
++      "swing_knee": 1.0,
++      "tac_ef": 0.6,
++      "tac_kg": 1.0
++     },
++     "key": [
++      0,
++      0,
++      0,
++      -999.0,
++      -0.0095
++     ]
++    }
++   ],
++   "strict_after": 0,
++   "strict_before": 0,
++   "upright_after": 0,
++   "upright_before": 0,
++   "wall_s": 132.1,
++   "wide1": [
++    [
++     "wide_seed40_mu_x0.50",
++     {
++      "mu": 0.5,
++      "seed": 40
++     }
++    ],
++    [
++     "wide_seed41_mass_+7pct",
++     {
++      "dm": 0.07,
++      "seed": 41
++     }
++    ],
++    [
++     "wide_seed42_knee_x0.975",
++     {
++      "k": 0.975,
++      "seed": 42
++     }
++    ],
++    [
++     "wide_seed43_knee_x1.025",
++     {
++      "k": 1.025,
++      "seed": 43
++     }
++    ],
++    [
++     "wide_seed44_mass_+4.5pct_mu_x0.55",
++     {
++      "dm": 0.045,
++      "mu": 0.55,
++      "seed": 44
++     }
++    ],
++    [
++     "wide_seed45_mass_+7pct_mu_x0.50",
++     {
++      "dm": 0.07,
++      "mu": 0.5,
++      "seed": 45
++     }
++    ]
++   ]
++  },
++  "L": {
++   "adopted": true,
++   "after": {
++    "floors": {
++     "max_clear_upright_mm": -15.9,
++     "min_clear_upright_mm": -21.2,
++     "n": 11,
++     "peak_dorsi_upright_deg": 25.82,
++     "speed_frac_best": 0.198,
++     "strict_rsu": 0,
++     "upright": 4,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "stand": {
++     "max_clear_upright_mm": -17.9,
++     "min_clear_upright_mm": -33.0,
++     "n": 19,
++     "peak_dorsi_upright_deg": 25.86,
++     "speed_frac_best": 0.18,
++     "strict_rsu": 0,
++     "upright": 15,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "uphill": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 12,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "wide1": {
++     "max_clear_upright_mm": -21.2,
++     "min_clear_upright_mm": -33.2,
++     "n": 6,
++     "peak_dorsi_upright_deg": 25.85,
++     "speed_frac_best": 0.142,
++     "strict_rsu": 0,
++     "upright": 3,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    }
++   },
++   "before": {
++    "floors": {
++     "min_clear_mm": -69.7,
++     "n": 11,
++     "speed_frac_best": 0.012,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 1,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "stand": {
++     "min_clear_mm": -75.6,
++     "n": 19,
++     "speed_frac_best": 0.087,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 2,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "uphill": {
++     "min_clear_mm": -67.3,
++     "n": 12,
++     "speed_frac_best": 0.0,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "wide1": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 6,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    }
++   },
++   "before_pick": {
++    "L": 0.8,
++    "T": 1.25,
++    "adm_k": 1.0,
++    "adm_lim_s": 2.0,
++    "adm_tau_s": 0.5,
++    "heel_add": 0.0,
++    "k_ank": 1.0,
++    "knee_ef": 0.75,
++    "knee_kp": 0.7,
++    "knee_kv": 2.0,
++    "knee_nom": 1.0,
++    "knee_vf": 1.0,
++    "lift": 1.0,
++    "swing_knee": 0.6,
++    "tac_ef": 1.5,
++    "tac_kg": 2.0
++   },
++   "dw_grid": [
++    0.0,
++    5.0,
++    10.0,
++    15.0,
++    20.0,
++    30.0
++   ],
++   "pick": {
++    "L": 0.8,
++    "T": 1.25,
++    "adm_k": 1.0,
++    "adm_lim_s": 2.0,
++    "adm_tau_s": 0.5,
++    "dw_mm": 30.0,
++    "heel_add": 0.0,
++    "k_ank": 2.0,
++    "knee_ef": 0.75,
++    "knee_kp": 0.7,
++    "knee_kv": 2.0,
++    "knee_nom": 1.0,
++    "knee_vf": 1.0,
++    "lift": 1.0,
++    "swing_knee": 0.6,
++    "tac_ef": 1.5,
++    "tac_kg": 2.0
++   },
++   "record": {
++    "L": 0.8,
++    "T": 1.25,
++    "adm_k": 1.0,
++    "adm_lim_s": 2.0,
++    "adm_tau_s": 0.5,
++    "dw_mm": 30.0,
++    "heel_add": 0.0,
++    "k_ank": 2.0,
++    "knee_ef": 0.75,
++    "knee_kp": 0.7,
++    "knee_kv": 2.0,
++    "knee_nom": 1.0,
++    "knee_vf": 1.0,
++    "lift": 1.0,
++    "swing_knee": 0.6,
++    "tac_ef": 1.5,
++    "tac_kg": 2.0
++   },
++   "rule": "strict_rsu",
++   "selection": [
++    {
++     "cand": {
++      "L": 0.8,
++      "T": 1.25,
++      "adm_k": 1.0,
++      "adm_lim_s": 2.0,
++      "adm_tau_s": 0.5,
++      "dw_mm": 30.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_ef": 0.75,
++      "knee_kp": 0.7,
++      "knee_kv": 2.0,
++      "knee_nom": 1.0,
++      "knee_vf": 1.0,
++      "lift": 1.0,
++      "swing_knee": 0.6,
++      "tac_ef": 1.5,
++      "tac_kg": 2.0
++     },
++     "key": [
++      0,
++      0,
++      5,
++      -19.5,
++      -0.1268
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.8,
++      "T": 1.25,
++      "adm_k": 1.0,
++      "adm_lim_s": 2.0,
++      "adm_tau_s": 0.5,
++      "dw_mm": 20.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_ef": 0.75,
++      "knee_kp": 0.7,
++      "knee_kv": 2.0,
++      "knee_nom": 1.0,
++      "knee_vf": 1.0,
++      "lift": 1.0,
++      "swing_knee": 0.6,
++      "tac_ef": 1.5,
++      "tac_kg": 2.0
++     },
++     "key": [
++      0,
++      0,
++      4,
++      -25.2,
++      -0.0505
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.8,
++      "T": 1.25,
++      "adm_k": 1.0,
++      "adm_lim_s": 2.0,
++      "adm_tau_s": 0.5,
++      "dw_mm": 15.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_ef": 0.75,
++      "knee_kp": 0.7,
++      "knee_kv": 2.0,
++      "knee_nom": 1.0,
++      "knee_vf": 1.0,
++      "lift": 1.0,
++      "swing_knee": 0.6,
++      "tac_ef": 1.5,
++      "tac_kg": 2.0
++     },
++     "key": [
++      0,
++      0,
++      4,
++      -32.9,
++      -0.0767
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.8,
++      "T": 1.25,
++      "adm_k": 1.0,
++      "adm_lim_s": 2.0,
++      "adm_tau_s": 0.5,
++      "dw_mm": 10.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_ef": 0.75,
++      "knee_kp": 0.7,
++      "knee_kv": 2.0,
++      "knee_nom": 1.0,
++      "knee_vf": 1.0,
++      "lift": 1.0,
++      "swing_knee": 0.6,
++      "tac_ef": 1.5,
++      "tac_kg": 2.0
++     },
++     "key": [
++      0,
++      0,
++      3,
++      -41.1,
++      -0.0253
++     ]
++    }
++   ],
++   "strict_after": 0,
++   "strict_before": 0,
++   "upright_after": 19,
++   "upright_before": 3,
++   "wall_s": 339.9,
++   "wide1": [
++    [
++     "wide_seed40_mu_x0.50",
++     {
++      "mu": 0.5,
++      "seed": 40
++     }
++    ],
++    [
++     "wide_seed41_mass_+7pct",
++     {
++      "dm": 0.07,
++      "seed": 41
++     }
++    ],
++    [
++     "wide_seed42_knee_x0.975",
++     {
++      "k": 0.975,
++      "seed": 42
++     }
++    ],
++    [
++     "wide_seed43_knee_x1.025",
++     {
++      "k": 1.025,
++      "seed": 43
++     }
++    ],
++    [
++     "wide_seed44_mass_+4.5pct_mu_x0.55",
++     {
++      "dm": 0.045,
++      "mu": 0.55,
++      "seed": 44
++     }
++    ],
++    [
++     "wide_seed45_mass_+7pct_mu_x0.50",
++     {
++      "dm": 0.07,
++      "mu": 0.5,
++      "seed": 45
++     }
++    ]
++   ]
++  },
++  "M": {
++   "adopted": true,
++   "after": {
++    "floors": {
++     "max_clear_upright_mm": -60.1,
++     "min_clear_upright_mm": -60.1,
++     "n": 11,
++     "peak_dorsi_upright_deg": 25.0,
++     "speed_frac_best": 0.1,
++     "strict_rsu": 0,
++     "upright": 1,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "stand": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 19,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "uphill": {
++     "max_clear_upright_mm": -65.7,
++     "min_clear_upright_mm": -73.7,
++     "n": 12,
++     "peak_dorsi_upright_deg": 25.02,
++     "speed_frac_best": 0.097,
++     "strict_rsu": 0,
++     "upright": 4,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "wide1": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 6,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    }
++   },
++   "before": {
++    "floors": {
++     "min_clear_mm": -69.2,
++     "n": 11,
++     "speed_frac_best": 0.1,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 1,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "stand": {
++     "min_clear_mm": -54.5,
++     "n": 19,
++     "speed_frac_best": 0.0,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "uphill": {
++     "min_clear_mm": -78.1,
++     "n": 12,
++     "speed_frac_best": 0.097,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 4,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "wide1": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 6,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    }
++   },
++   "before_pick": {
++    "L": 0.8,
++    "T": 1.0,
++    "adm_k": 1.5,
++    "adm_lim_s": 1.0,
++    "adm_tau_s": 0.5,
++    "heel_add": 0.0,
++    "k_ank": 1.0,
++    "knee_ef": 1.0,
++    "knee_kp": 0.7,
++    "knee_kv": 2.0,
++    "knee_nom": 1.0,
++    "knee_vf": 1.0,
++    "lift": 1.0,
++    "swing_knee": 0.6,
++    "tac_ef": 1.5,
++    "tac_kg": 1.0
++   },
++   "dw_grid": [
++    0.0,
++    5.0,
++    10.0,
++    15.0,
++    20.0,
++    30.0
++   ],
++   "pick": {
++    "L": 0.8,
++    "T": 1.0,
++    "adm_k": 1.5,
++    "adm_lim_s": 1.0,
++    "adm_tau_s": 0.5,
++    "dw_mm": 0.0,
++    "heel_add": 0.0,
++    "k_ank": 1.0,
++    "knee_ef": 1.0,
++    "knee_kp": 0.7,
++    "knee_kv": 2.0,
++    "knee_nom": 1.0,
++    "knee_vf": 1.0,
++    "lift": 1.0,
++    "swing_knee": 0.6,
++    "tac_ef": 1.5,
++    "tac_kg": 1.0
++   },
++   "record": {
++    "L": 0.8,
++    "T": 1.0,
++    "adm_k": 1.5,
++    "adm_lim_s": 1.0,
++    "adm_tau_s": 0.5,
++    "dw_mm": 0.0,
++    "heel_add": 0.0,
++    "k_ank": 1.0,
++    "knee_ef": 1.0,
++    "knee_kp": 0.7,
++    "knee_kv": 2.0,
++    "knee_nom": 1.0,
++    "knee_vf": 1.0,
++    "lift": 1.0,
++    "swing_knee": 0.6,
++    "tac_ef": 1.5,
++    "tac_kg": 1.0
++   },
++   "rule": "strict_rsu",
++   "selection": [
++    {
++     "cand": {
++      "L": 0.8,
++      "T": 1.0,
++      "adm_k": 1.5,
++      "adm_lim_s": 1.0,
++      "adm_tau_s": 0.5,
++      "dw_mm": 0.0,
++      "heel_add": 0.0,
++      "k_ank": 1.0,
++      "knee_ef": 1.0,
++      "knee_kp": 0.7,
++      "knee_kv": 2.0,
++      "knee_nom": 1.0,
++      "knee_vf": 1.0,
++      "lift": 1.0,
++      "swing_knee": 0.6,
++      "tac_ef": 1.5,
++      "tac_kg": 1.0
++     },
++     "key": [
++      0,
++      0,
++      1,
++      -71.5,
++      -0.0125
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.8,
++      "T": 1.0,
++      "adm_k": 1.5,
++      "adm_lim_s": 1.0,
++      "adm_tau_s": 0.5,
++      "dw_mm": 30.0,
++      "heel_add": 0.0,
++      "k_ank": 1.0,
++      "knee_ef": 1.0,
++      "knee_kp": 0.7,
++      "knee_kv": 2.0,
++      "knee_nom": 1.0,
++      "knee_vf": 1.0,
++      "lift": 1.0,
++      "swing_knee": 0.6,
++      "tac_ef": 1.5,
++      "tac_kg": 1.0
++     },
++     "key": [
++      0,
++      0,
++      0,
++      -999.0,
++      -0.0095
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.8,
++      "T": 1.0,
++      "adm_k": 1.5,
++      "adm_lim_s": 1.0,
++      "adm_tau_s": 0.5,
++      "dw_mm": 10.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_ef": 1.0,
++      "knee_kp": 0.7,
++      "knee_kv": 2.0,
++      "knee_nom": 1.0,
++      "knee_vf": 1.0,
++      "lift": 1.0,
++      "swing_knee": 0.6,
++      "tac_ef": 1.5,
++      "tac_kg": 1.0
++     },
++     "key": [
++      0,
++      0,
++      0,
++      -999.0,
++      -0.0105
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.8,
++      "T": 1.0,
++      "adm_k": 1.5,
++      "adm_lim_s": 1.0,
++      "adm_tau_s": 0.5,
++      "dw_mm": 15.0,
++      "heel_add": 0.0,
++      "k_ank": 2.0,
++      "knee_ef": 1.0,
++      "knee_kp": 0.7,
++      "knee_kv": 2.0,
++      "knee_nom": 1.0,
++      "knee_vf": 1.0,
++      "lift": 1.0,
++      "swing_knee": 0.6,
++      "tac_ef": 1.5,
++      "tac_kg": 1.0
++     },
++     "key": [
++      0,
++      0,
++      0,
++      -999.0,
++      -0.0108
++     ]
++    }
++   ],
++   "strict_after": 0,
++   "strict_before": 0,
++   "upright_after": 5,
++   "upright_before": 5,
++   "wall_s": 181.9,
++   "wide1": [
++    [
++     "wide_seed40_mu_x0.50",
++     {
++      "mu": 0.5,
++      "seed": 40
++     }
++    ],
++    [
++     "wide_seed41_mass_+7pct",
++     {
++      "dm": 0.07,
++      "seed": 41
++     }
++    ],
++    [
++     "wide_seed42_knee_x0.975",
++     {
++      "k": 0.975,
++      "seed": 42
++     }
++    ],
++    [
++     "wide_seed43_knee_x1.025",
++     {
++      "k": 1.025,
++      "seed": 43
++     }
++    ],
++    [
++     "wide_seed44_mass_+4.5pct_mu_x0.55",
++     {
++      "dm": 0.045,
++      "mu": 0.55,
++      "seed": 44
++     }
++    ],
++    [
++     "wide_seed45_mass_+7pct_mu_x0.50",
++     {
++      "dm": 0.07,
++      "mu": 0.5,
++      "seed": 45
++     }
++    ]
++   ]
++  },
++  "S": {
++   "adopted": false,
++   "after": {
++    "floors": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 11,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "stand": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 19,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "uphill": {
++     "max_clear_upright_mm": -3.7,
++     "min_clear_upright_mm": -7.6,
++     "n": 12,
++     "peak_dorsi_upright_deg": 25.14,
++     "speed_frac_best": 0.337,
++     "strict_rsu": 0,
++     "upright": 3,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "wide1": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 6,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    }
++   },
++   "before": {
++    "floors": {
++     "min_clear_mm": -34.2,
++     "n": 11,
++     "speed_frac_best": 0.144,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 2,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "stand": {
++     "min_clear_mm": -35.5,
++     "n": 19,
++     "speed_frac_best": 0.0,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "uphill": {
++     "min_clear_mm": -34.9,
++     "n": 12,
++     "speed_frac_best": 0.323,
++     "strict_old": 0,
++     "strict_rsu": 0,
++     "upright": 12,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    },
++    "wide1": {
++     "max_clear_upright_mm": null,
++     "min_clear_upright_mm": null,
++     "n": 6,
++     "peak_dorsi_upright_deg": null,
++     "speed_frac_best": 0.0,
++     "strict_rsu": 0,
++     "upright": 0,
++     "upright_clear_ok": 0,
++     "upright_fast_ok": 0
++    }
++   },
++   "before_pick": {
++    "L": 0.8,
++    "T": 1.25,
++    "adm_k": 1.0,
++    "adm_lim_s": 1.0,
++    "adm_tau_s": 1.0,
++    "heel_add": 6.0,
++    "k_ank": 1.0,
++    "knee_ef": 1.0,
++    "knee_kp": 1.0,
++    "knee_kv": 0.5,
++    "knee_nom": 1.0,
++    "knee_vf": 0.2,
++    "lift": 1.0,
++    "swing_knee": 0.6,
++    "tac_ef": 1.0,
++    "tac_kg": 1.0
++   },
++   "dw_grid": [
++    0.0,
++    5.0,
++    10.0,
++    15.0,
++    20.0,
++    30.0
++   ],
++   "pick": {
++    "L": 0.8,
++    "T": 1.25,
++    "adm_k": 1.0,
++    "adm_lim_s": 1.0,
++    "adm_tau_s": 1.0,
++    "dw_mm": 20.0,
++    "heel_add": 6.0,
++    "k_ank": 1.0,
++    "knee_ef": 1.0,
++    "knee_kp": 1.0,
++    "knee_kv": 0.5,
++    "knee_nom": 1.0,
++    "knee_vf": 0.2,
++    "lift": 1.0,
++    "swing_knee": 0.6,
++    "tac_ef": 1.0,
++    "tac_kg": 1.0
++   },
++   "record": {
++    "L": 0.8,
++    "T": 1.25,
++    "adm_k": 1.0,
++    "adm_lim_s": 1.0,
++    "adm_tau_s": 1.0,
++    "heel_add": 6.0,
++    "k_ank": 1.0,
++    "knee_ef": 1.0,
++    "knee_kp": 1.0,
++    "knee_kv": 0.5,
++    "knee_nom": 1.0,
++    "knee_vf": 0.2,
++    "lift": 1.0,
++    "swing_knee": 0.6,
++    "tac_ef": 1.0,
++    "tac_kg": 1.0
++   },
++   "rule": "strict_rsu",
++   "selection": [
++    {
++     "cand": {
++      "L": 0.8,
++      "T": 1.25,
++      "adm_k": 1.0,
++      "adm_lim_s": 1.0,
++      "adm_tau_s": 1.0,
++      "dw_mm": 20.0,
++      "heel_add": 6.0,
++      "k_ank": 1.0,
++      "knee_ef": 1.0,
++      "knee_kp": 1.0,
++      "knee_kv": 0.5,
++      "knee_nom": 1.0,
++      "knee_vf": 0.2,
++      "lift": 1.0,
++      "swing_knee": 0.6,
++      "tac_ef": 1.0,
++      "tac_kg": 1.0
++     },
++     "key": [
++      0,
++      0,
++      1,
++      -4.4,
++      -0.0212
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.8,
++      "T": 1.25,
++      "adm_k": 1.0,
++      "adm_lim_s": 1.0,
++      "adm_tau_s": 1.0,
++      "dw_mm": 15.0,
++      "heel_add": 6.0,
++      "k_ank": 1.0,
++      "knee_ef": 1.0,
++      "knee_kp": 1.0,
++      "knee_kv": 0.5,
++      "knee_nom": 1.0,
++      "knee_vf": 0.2,
++      "lift": 1.0,
++      "swing_knee": 0.6,
++      "tac_ef": 1.0,
++      "tac_kg": 1.0
++     },
++     "key": [
++      0,
++      0,
++      1,
++      -11.7,
++      -0.0238
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.8,
++      "T": 1.25,
++      "adm_k": 1.0,
++      "adm_lim_s": 1.0,
++      "adm_tau_s": 1.0,
++      "dw_mm": 10.0,
++      "heel_add": 6.0,
++      "k_ank": 1.0,
++      "knee_ef": 1.0,
++      "knee_kp": 1.0,
++      "knee_kv": 0.5,
++      "knee_nom": 1.0,
++      "knee_vf": 0.2,
++      "lift": 1.0,
++      "swing_knee": 0.6,
++      "tac_ef": 1.0,
++      "tac_kg": 1.0
++     },
++     "key": [
++      0,
++      0,
++      1,
++      -14.6,
++      -0.0145
++     ]
++    },
++    {
++     "cand": {
++      "L": 0.8,
++      "T": 1.25,
++      "adm_k": 1.0,
++      "adm_lim_s": 1.0,
++      "adm_tau_s": 1.0,
++      "dw_mm": 5.0,
++      "heel_add": 6.0,
++      "k_ank": 1.0,
++      "knee_ef": 1.0,
++      "knee_kp": 1.0,
++      "knee_kv": 0.5,
++      "knee_nom": 1.0,
++      "knee_vf": 0.2,
++      "lift": 1.0,
++      "swing_knee": 0.6,
++      "tac_ef": 1.0,
++      "tac_kg": 1.0
++     },
++     "key": [
++      0,
++      0,
++      1,
++      -22.7,
++      -0.0173
++     ]
++    }
++   ],
++   "strict_after": 0,
++   "strict_before": 0,
++   "upright_after": 3,
++   "upright_before": 14,
++   "wall_s": 164.4,
++   "wide1": [
++    [
++     "wide_seed40_mu_x0.50",
++     {
++      "mu": 0.5,
++      "seed": 40
++     }
++    ],
++    [
++     "wide_seed41_mass_+7pct",
++     {
++      "dm": 0.07,
++      "seed": 41
++     }
++    ],
++    [
++     "wide_seed42_knee_x0.975",
++     {
++      "k": 0.975,
++      "seed": 42
++     }
++    ],
++    [
++     "wide_seed43_knee_x1.025",
++     {
++      "k": 1.025,
++      "seed": 43
++     }
++    ],
++    [
++     "wide_seed44_mass_+4.5pct_mu_x0.55",
++     {
++      "dm": 0.045,
++      "mu": 0.55,
++      "seed": 44
++     }
++    ],
++    [
++     "wide_seed45_mass_+7pct_mu_x0.50",
++     {
++      "dm": 0.07,
++      "mu": 0.5,
++      "seed": 45
++     }
++    ]
++   ]
++  }
++ },
++ "what": "RSU ankle re-tune 2026-12-12: stance-width lever dw_mm (per side) and the WIDE1 practice set; practice sets only; MuJoCo ESTIMATES",
++ "wide1": [
++  [
++   "wide_seed40_mu_x0.50",
++   {
++    "mu": 0.5,
++    "seed": 40
++   }
++  ],
++  [
++   "wide_seed41_mass_+7pct",
++   {
++    "dm": 0.07,
++    "seed": 41
++   }
++  ],
++  [
++   "wide_seed42_knee_x0.975",
++   {
++    "k": 0.975,
++    "seed": 42
++   }
++  ],
++  [
++   "wide_seed43_knee_x1.025",
++   {
++    "k": 1.025,
++    "seed": 43
++   }
++  ],
++  [
++   "wide_seed44_mass_+4.5pct_mu_x0.55",
++   {
++    "dm": 0.045,
++    "mu": 0.55,
++    "seed": 44
++   }
++  ],
++  [
++   "wide_seed45_mass_+7pct_mu_x0.50",
++   {
++    "dm": 0.07,
++    "mu": 0.5,
++    "seed": 45
++   }
++  ]
++ ]
++}
+\ No newline at end of file
+diff --git a/sim/mujoco/rsu_tune.py b/sim/mujoco/rsu_tune.py
+index 2801230..e89d2a0 100644
+--- a/sim/mujoco/rsu_tune.py
++++ b/sim/mujoco/rsu_tune.py
+@@ -11,6 +11,7 @@ on all 19 ROBUST + TUNE runs and on FLOOR_TUNE x seed 0 (11 practice floors). HO
+ FLOOR_EVAL10 are never run. Results: sim/mujoco/results/rsu_ankle_tuning.json (+ a JSONL log written as runs finish).
+ 
+     python3 sim/mujoco/rsu_tune.py [--sizes HD,L,HD-M,...] [--n 12] [--procs 2]
++    RSU_VARIANT=rsu_clr python3 sim/mujoco/rsu_tune.py --stance [--sizes HD,...] [--procs 1]   # 2026-12-12 stance-width lever
+ """
+ import copy, json, os, random, sys, time
+ HERE = os.path.dirname(os.path.abspath(__file__))
+@@ -138,7 +139,8 @@ def _job(a):
+     w3.install_servo = inst
+     _PEAK["dorsi"] = 0.0
+     _PEAK["knee_sat"] = 0.0
+-    fn = lambda r, e: feas8.plan(float(r.com()[2]), w4.half_width(r), e["g"], w4.SCALE[n])
++    dw = 2.0 * float(c.get("dw_mm", 0.0)) / 1000.0   # 2026-12-12 stance-width lever: planned foot-to-foot width + 2 x dw_mm
++    fn = lambda r, e: feas8.plan(float(r.com()[2]), w4.half_width(r) + dw, e["g"], w4.SCALE[n])
+     hm = c.get("heel_mm", 0)
+     pre = (lambda r, e: extend_heel(r, hm)) if hm else None
+     res = walk8.safe(n, candidate(n, c), dict(pv), t_end=3.0, steps_fn=fn, pre=pre, floor=fl if isinstance(fl, list) else (tuple(fl) if fl else None))
+@@ -477,8 +479,131 @@ def rescore(procs=2):
+             json.dump(out, open(OUT, "w"), indent=1, sort_keys=True, default=float)
+ 
+ 
++
++# ---- 2026-12-12 daily ankle auto-tune (Craig, 3:24 AM PT; early run of the daily step 5) ------------------------------------
++# Craig's 6:56 PM PT Dec 11 recommendation list, section 12 of docs/sim/RSU_ANKLE_TUNING.md: add a stance-width lever
++# (a hip-roll offset that widens the feet) so the walk keeps the legs apart. Practice and tuning sets only, ONE process.
++# dw_mm = lateral widening of every planned footstep, mm per side (the planned foot-to-foot width grows by 2 x dw_mm). The
++# hip-roll offset that gives it is reported as atan(dw / hip-to-ankle height) in docs/sim/ANKLE_RETUNE_2026-12-12.md.
++STANCE_DW_MM = (0.0, 5.0, 10.0, 15.0, 20.0, 30.0)   # HD first ran (0, 10, 20, 30, 40): every run at 20 mm or more fell
++# Domain randomization, widened one step (the previous pass was stable: strict held at 0 at every size and upright counts
++# moved by at most 2 runs per set between section 11 and the section-12 rescore). Practice set WIDE1, new seeds 40-45, with
++# friction, pelvis mass and knee rating one step past ROBUST + TUNE (mu x0.55 -> x0.50, mass +6 % -> +7 %, knee x0.985 /
++# x1.015 -> x0.975 / x1.025). None of these runs is a HOLD, FRESH or eval_sets9 / eval_sets10 run. Pushes and latency are
++# not perturbations this runner supports, so they are not widened.
++WIDE1 = [("wide_seed40_mu_x0.50", dict(seed=40, mu=0.50)), ("wide_seed41_mass_+7pct", dict(seed=41, dm=0.07)),
++         ("wide_seed42_knee_x0.975", dict(seed=42, k=0.975)), ("wide_seed43_knee_x1.025", dict(seed=43, k=1.025)),
++         ("wide_seed44_mass_+4.5pct_mu_x0.55", dict(seed=44, dm=0.045, mu=0.55)),
++         ("wide_seed45_mass_+7pct_mu_x0.50", dict(seed=45, dm=0.07, mu=0.50))]
++STABLE_TOL_RUNS = 2
++
++
++def score5(R):
++    """2026-12-12 key: strict passes, upright runs with RSU clearance >= 20 mm, upright runs, then the median clearance of the
++    upright runs (higher is better), then shorter knee saturation."""
++    up = [r for r in R if not r["fell"]]
++    cl = sorted(r["clear_mm"] for r in up if r.get("clear_mm") is not None)
++    med = cl[len(cl) // 2] if cl else -999.0
++    return (sum(map(RA.strict_rsu, R)), sum(1 for r in up if (r.get("clear_mm") or -999) >= RA.CLR_MARGIN_MM), len(up), med,
++            -round(sum(r.get("knee_sat_s") or 0.0 for r in R) / max(len(R), 1), 4))
++
++
++def _sm(rs):
++    up = [r for r in rs if not r["fell"]]
++    clr = [r["clear_mm"] for r in up if r.get("clear_mm") is not None]
++    return dict(n=len(rs), strict_rsu=sum(map(RA.strict_rsu, rs)), upright=len(up),
++                upright_clear_ok=sum(1 for r in up if (r.get("clear_mm") or -999) >= RA.CLR_MARGIN_MM),
++                upright_fast_ok=sum(1 for r in up if r.get("v_plan") and r["sp"] >= RA.MIN_SPEED_FRAC * r["v_plan"]),
++                min_clear_upright_mm=min(clr) if clr else None, max_clear_upright_mm=max(clr) if clr else None,
++                speed_frac_best=round(max([r["sp"] / r["v_plan"] for r in up if r.get("v_plan")] or [0.0]), 3),
++                peak_dorsi_upright_deg=max([r["peak_dorsi_deg"] for r in up] or [None]))
++
++
++def stance(sizes=("HD", "HD-M", "L", "M", "S", "HD-S"), procs=1):
++    """2026-12-12: stance-width lever on the RSU model with the clearance envelope (RSU_VARIANT=rsu_clr), around each size's
++    pick of record (record4). Candidates: dw_mm in STANCE_DW_MM x (the pick's k_ank, k_ank toggled 1 <-> 2) = 12 per size.
++    Selection on SEL[:4] stand + FLOOR_TUNE[0] + PRACTICE_UP1[0] with score5. The pick is scored on ROBUST + TUNE (19),
++    FLOOR_TUNE x seed 0 (11), PRACTICE_UP1 (12) and WIDE1 (6); the before pick (record4) also gets WIDE1. The before counts
++    on the other sets are the cached section-12 rescore. The pick replaces record4 only if its strict count does not drop and
++    its upright total over the 42 practice runs drops by at most STABLE_TOL_RUNS (else record4 stays). Practice only."""
++    import eval_sets8 as E
++    from multiprocessing import Pool
++    assert RSU_VARIANT == "rsu_clr", "set RSU_VARIANT=rsu_clr"
++    out = json.load(open(OUT))
++    UP, udig = _uphill()
++    allsets = dict(E.ROBUST + E.TUNE)
++    f0n, f0 = E.FLOOR_TUNE[0]
++    with Pool(procs) as pool:
++        for n in sizes:
++            s = out["sizes"][n]
++            if "stance_1212" in s:
++                continue
++            t0 = time.time()
++            b = dict(s["record4"]["pick"])
++            kt = 2.0 if b.get("k_ank", 1.0) == 1.0 else 1.0
++            cands = [dict(b, dw_mm=dw) for dw in STANCE_DW_MM] + [dict(b, dw_mm=dw, k_ank=kt) for dw in STANCE_DW_MM]
++            jobs = [(n, 1000 + i, c, "sel", nm, allsets[nm], None) for i, c in enumerate(cands) for nm in SEL[:4]]
++            jobs += [(n, 1000 + i, c, "sel_floor", "seed0", dict(seed=0), f0) for i, c in enumerate(cands)]
++            jobs += [(n, 1000 + i, c, "sel_up", UP[0][0], UP[0][1], UP[0][2]) for i, c in enumerate(cands)]
++            R = list(pool.imap_unordered(_job, jobs))
++            keys = {i: score5([r for r in R if r["cid"] == 1000 + i]) for i in range(len(cands))}
++            ranked = sorted(keys, key=lambda i: keys[i], reverse=True)
++            bi = ranked[0]
++            fj = [(n, 1100, cands[bi], g, nm, pv, None) for g, S_ in (("robust", E.ROBUST), ("tune", E.TUNE)) for nm, pv in S_]
++            fj += [(n, 1100, cands[bi], "floor:" + f_, "seed0", dict(seed=0), fl) for f_, fl in E.FLOOR_TUNE]
++            fj += [(n, 1100, cands[bi], "up1:" + nm, nm, pv, fl) for nm, pv, fl in UP]
++            fj += [(n, 1100, cands[bi], "wide1", nm, pv, None) for nm, pv in WIDE1]
++            fj += [(n, 1101, b, "wide1_before", nm, pv, None) for nm, pv in WIDE1]
++            F = list(pool.imap_unordered(_job, fj))
++            src = s["record4"]["source"]
++            bef = s["rescore"]["round4" if src == "round4" else "round2"]
++            aft = dict(stand=_sm([r for r in F if r["cid"] == 1100 and r["group"] in ("robust", "tune")]),
++                       floors=_sm([r for r in F if r["group"].startswith("floor:")]),
++                       uphill=_sm([r for r in F if r["group"].startswith("up1:")]),
++                       wide1=_sm([r for r in F if r["group"] == "wide1"]))
++            before = dict(stand=bef["stand"], floors=bef["floors"], uphill=bef["uphill"],
++                          wide1=_sm([r for r in F if r["group"] == "wide1_before"]))
++            sb = sum(before[k]["strict_rsu"] for k in ("stand", "floors", "uphill"))
++            sa = sum(aft[k]["strict_rsu"] for k in ("stand", "floors", "uphill"))
++            ub = sum(before[k]["upright"] for k in ("stand", "floors", "uphill"))
++            ua = sum(aft[k]["upright"] for k in ("stand", "floors", "uphill"))
++            keep = sa >= sb and ua >= ub - STABLE_TOL_RUNS
++            s["stance_1212"] = dict(selection=[dict(cand=cands[i], key=list(keys[i])) for i in ranked], pick=cands[bi],
++                                    before_pick=b, before=before, after=aft, strict_before=sb, strict_after=sa,
++                                    upright_before=ub, upright_after=ua, adopted=bool(keep),
++                                    record=cands[bi] if keep else b, wall_s=round(time.time() - t0, 1),
++                                    rule="strict_rsu", wide1=WIDE1, dw_grid=list(STANCE_DW_MM), runs=F, sel_runs=R)
++            json.dump(out, open(OUT, "w"), indent=1, sort_keys=True, default=float)
++            print(n, "pick", cands[bi], "adopted", keep, "strict", sb, "->", sa, "upright", ub, "->", ua,
++                  {k: (before[k]["upright"], aft[k]["upright"], before[k].get("min_clear_mm", before[k].get("min_clear_upright_mm")),
++                       aft[k]["min_clear_upright_mm"]) for k in aft}, "wall", round(time.time() - t0), flush=True)
++
++
++COMPACT = os.path.join(HERE, "results", "ankle_retune_2026-12-12.json")
++
++
++def export_stance(src=None):
++    """2026-12-12: write the compact per-size stance-lever result (no per-run records) to results/ankle_retune_2026-12-12.json
++    from the full results file (the tuning run writes its raw runs to OUT; default src = OUT, or env RSU_TUNE_FULL)."""
++    full = json.load(open(src or os.environ.get("RSU_TUNE_FULL", OUT)))
++    out = dict(what="RSU ankle re-tune 2026-12-12: stance-width lever dw_mm (per side) and the WIDE1 practice set; practice sets only; MuJoCo ESTIMATES",
++               doc="docs/sim/ANKLE_RETUNE_2026-12-12.md", sets_digest=full["sets_digest"], dw_grid_mm=list(STANCE_DW_MM),
++               wide1=WIDE1, sizes={})
++    for n, s in full["sizes"].items():
++        t = s.get("stance_1212")
++        if t:
++            out["sizes"][n] = {k: v for k, v in t.items() if k not in ("runs", "sel_runs")}
++            out["sizes"][n]["selection"] = t["selection"][:4]
++    json.dump(out, open(COMPACT, "w"), indent=1, sort_keys=True, default=float)
++    print(COMPACT, len(out["sizes"]), "sizes")
++
+ if __name__ == "__main__":
+-    if "--rescore" in sys.argv:
++    if "--export-stance" in sys.argv:
++        export_stance()
++    elif "--stance" in sys.argv:
++        stance(tuple(sys.argv[sys.argv.index("--sizes") + 1].split(",")) if "--sizes" in sys.argv else ("HD", "HD-M", "L", "M", "S", "HD-S"),
++               int(sys.argv[sys.argv.index("--procs") + 1]) if "--procs" in sys.argv else 1)
++    elif "--rescore" in sys.argv:
+         rescore(int(sys.argv[sys.argv.index("--procs") + 1]) if "--procs" in sys.argv else 2)
+     elif "--record4" in sys.argv:
+         record4()
+-- 
+2.47.3
+
+
+From 9be2f5f7e10a9c62bd563704a13e1b271ea530ab Mon Sep 17 00:00:00 2001
+From: Craig <craigralls3@gmail.com>
+Date: Sat, 12 Dec 2026 05:51:00 -0800
+Subject: [PATCH 2/7] DECISIONS: RSU ankle re-tune 2026-12-12 with a
+ stance-width lever (append-only, main's bytes are the exact prefix) and a
+ results README row for ankle_retune_2026-12-12.json. Hand-edited: 2 files.
+ (Jade)
+
+---
+ docs/DECISIONS.md            | 13 +++++++++++++
+ sim/mujoco/results/README.md |  1 +
+ 2 files changed, 14 insertions(+)
+
+diff --git a/docs/DECISIONS.md b/docs/DECISIONS.md
+index 9425d21..f5d212b 100644
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -3313,3 +3313,16 @@ Cause: the Auto PR workflow merges with GITHUB_TOKEN, and GitHub does not start
+ - Bootstrapping: this PR is itself merged by the old workflow on main, so main CI on its own merge is not dispatched; the next auto-merge uses the new workflow.
+ 
+ No approved spec changed with this entry.
++
++## 2026-12-12, about 5:45 AM PT — RSU ankle re-tune with a stance-width lever, early daily run (Craig, 3:24 AM PT; Jade, branch auto-opt-ankle-2026-12-12)
++
++Craig asked at 3:24 AM PT for step 5 of the daily routine (the RSU ankle re-tune) to run early. The lever was the stance-width / hip-roll offset Craig picked at 6:56 PM PT on Dec 11. Practice sets only, one process; the sim run started at 3:46 AM PT and finished at 5:34 AM PT, after waiting for a free heavy slot. All numbers are MuJoCo sim ESTIMATES. Write-up: `docs/sim/ANKLE_RETUNE_2026-12-12.md`; results `sim/mujoco/results/ankle_retune_2026-12-12.json`; code `sim/mujoco/rsu_tune.py --stance`.
++
++- Strict stays 0 at every size (strict = no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged at every size.
++- The lever (dw per side, grid 0 / 5 / 10 / 15 / 20 / 30 mm, with k_ank 1 and 2) helps only at L: 30 mm per side (feet 60 mm wider, hip-roll offset about 6.0 deg) with k_ank 2 takes upright runs over stand + floors + uphill from 3 to 19 of 42 and the worst upright clearance on the stand set from -75.6 to -33.0 mm. It is not adopted at S, HD-S, M, HD-M or HD (no gain, or fewer upright runs); those keep the round-4 picks.
++- The randomization range widened one step (practice set WIDE1, 6 runs: friction x0.50, pelvis mass +7 %, knee x0.975 / x1.025), because the previous pass was stable (strict 0 held and upright counts moved by 2 runs or fewer). Push, terrain and latency are not perturbations the runner supports and were not widened.
++- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). This branch is not merged; main waits for Craig.
++- Jade's call for Craig's review: adopt the L lever as the RSU pick of record at L only. Open pick for Craig: try 40 and 50 mm at L (the pick sits at the top of the grid), practice sets only.
++- For the fabricator: the S and HD-S standing envelope gap (8.3 mm and 14.3 mm against 20 mm) and the AK45-10 knee saturation under the RSU shank mass (E107) cannot move with the controller.
++
++No approved spec changed with this entry.
+diff --git a/sim/mujoco/results/README.md b/sim/mujoco/results/README.md
+index fb671b5..d09697c 100644
+--- a/sim/mujoco/results/README.md
++++ b/sim/mujoco/results/README.md
+@@ -11,6 +11,7 @@ Every result file written by the scripts in `sim/mujoco/` (CI has no MuJoCo, so
+ | `sim/mujoco/results/ankle_margin_springline.md` | Step 5 ankle margins, default models (generated by ankle_margin.py) |
+ | `sim/mujoco/results/ankle_study.json` | saved result (JSON, sim ESTIMATE); named in `sim/mujoco/ankle_study.py` |
+ | `sim/mujoco/results/ankle_study.md` | Step 3 ankle study: stock STS3250 vs STS3250 + 2.5:1, every size (generated by ankle_study.py) |
++| `sim/mujoco/results/ankle_retune_2026-12-12.json` | RSU ankle re-tune with the stance-width lever and the WIDE1 practice set, practice sets only (MuJoCo ESTIMATES), written by `sim/mujoco/rsu_tune.py --export-stance`; doc `docs/sim/ANKLE_RETUNE_2026-12-12.md` (branch auto-opt-ankle-2026-12-12) |
+ | `sim/mujoco/results/basic_results.json` | saved result (JSON, sim ESTIMATE); named in `bom/ak45_study.py` |
+ | `sim/mujoco/results/basic_results.md` | Basic tier, size M (mid mass, 12.60 kg model) |
+ | `sim/mujoco/results/basic_results_HD-M.md` | Basic tier, size HD-M (mid mass, 16.65 kg model) |
+-- 
+2.47.3
+
+
+From 4dedabb2851a207d52d517858d7755b8726a235f Mon Sep 17 00:00:00 2001
+From: Craig <craigralls3@gmail.com>
+Date: Sat, 12 Dec 2026 06:06:38 -0800
+Subject: [PATCH 3/7] Bring main (0b9d118) into auto-opt-ankle-2026-12-12
+ before merge (Craig approved 6:04 AM PT): copy main's slot map, retired
+ README and retired docs as merged locally. No force, no rebase. (Jade)
+
+---
+ docs/mechanical/SLOT_MAP_6FT_L.md      | 152 +++++++++++++++++++++++++
+ retired/README.md                      |  33 ++++++
+ retired/docs/build/ASSEMBLY_OUTLINE.md |  33 ++++++
+ retired/docs/sim/CUSTOM_MODEL.md       |  56 +++++++++
+ 4 files changed, 274 insertions(+)
+ create mode 100644 docs/mechanical/SLOT_MAP_6FT_L.md
+ create mode 100644 retired/docs/build/ASSEMBLY_OUTLINE.md
+ create mode 100644 retired/docs/sim/CUSTOM_MODEL.md
+
+diff --git a/docs/mechanical/SLOT_MAP_6FT_L.md b/docs/mechanical/SLOT_MAP_6FT_L.md
+new file mode 100644
+index 0000000..0328db1
+--- /dev/null
++++ b/docs/mechanical/SLOT_MAP_6FT_L.md
+@@ -0,0 +1,152 @@
++# SLOT_MAP_6FT_L.md — six-foot L (1830 mm) slot map: every component mounting position and interface
++
++Written 2026-12-12 by Jade for Craig (voice request, 5:34 AM PT). **Specification only:** nothing purchased, nobody contacted, no sim run. No approved spec is changed.
++
++## 1. Scope and rules
++
++- **Robot:** six-foot L, H 1830 mm, a straight duplication of the small-scale L (584 mm): k = 1830/584 = 3.1336, k² = 9.819, k³ = 30.769, k⁴ = 96.417, √k = 1.7702. Same morphology, joint count and topology; only dimensions and actuator sizes change (`sim/unit1_L_fullsize_6ft.json`).
++- **Build rule:** STOCK FIRST (Craig, 5:46 AM PT): use a stock part wherever one meets the requirement; custom only when nothing stock fits. This replaces the custom-assemble-first rule of 5:06 AM PT.
++- **Placeholder rule:** "assume custom until parts are slotted in" (Craig, 5:57 AM PT). Every OPEN slot is modeled as an ideal custom part sized to that slot's requirement (a placeholder) until a real stock part is chosen and slotted in. Stock-first (5:46 AM PT) is still the goal: a slot converts from the custom placeholder to the stock part only when one is picked and verified against the requirement. Requirement figures are in the "Scaled requirement" column; where a requirement is TBD, the placeholder is sized once it is set.
++- **Locked actuator baseline:** trimmed config B, $18,010 list (actuators only), locked by Craig at 5:31 AM PT. RobStride RS04 ganged through custom gear stages, plus RS03 (shoulder roll) and RS05 (shoulder yaw). It covers hip pitch, hip roll, hip yaw, knee, ankle pitch, ankle roll, shoulder pitch, shoulder roll, shoulder yaw and elbow (20 joint slots). Everything else is OPEN.
++- **Joint requirements:** from the six-foot derived requirements (req.json, block 1830) where present: hip pitch, hip roll, knee, ankle pitch, ankle roll. All other joints: the small-L drawn part's stall / continuous torque × k⁴ and no-load speed ÷ √k, labeled ESTIMATE. These are drawn-part capabilities carried up by similarity, not load calculations.
++- **Non-joint slots:** envelope, voltage and interface. The 18 V minimum operating voltage (with firmware derating near the cut) applies. Envelopes that scale are small-L dimensions × k (ESTIMATE).
++- **Counting:** a slot is one mounting position. Count = number of positions (L and R counted separately). Rows marked "n/a" record that the design has no such slot and count 0. Harness rows are system-level interfaces, counted once each.
++
++## 2. Summary of counts
++
++| Category | Slots | Covered | Open |
++| :--- | ---: | ---: | ---: |
++| Joint actuator | 90 | 20 | 70 |
++| Sensor / vision / audio | 28 | 0 | 28 |
++| Compute / comms | 6 | 0 | 6 |
++| Power / battery | 36 | 0 | 36 |
++| Audio / indicators / thermal | 9 | 0 | 9 |
++| Harness / interconnect | 10 | 0 | 10 |
++| **Total** | **179** | **20** | **159** |
++
++Joint-actuator slots by group: covered 20 (legs incl. hip yaw 12, shoulders and elbows 8). Open 70: toes 10; hands 40 (per hand: 4 long fingers × MCP, PIP, DIP, splay = 16, plus thumb CMC, opposition, MCP, IP = 4; 20 per hand); forearm roll and wrists 6; neck tilt, head yaw, neck roll 3; eyes 2 and jaw 1; waist yaw 1 and spine bend 1; shoulder girdle 4; knee stage-2 release push actuators 2.
++
++Small-L servo census for cross-check: 73 servo IDs (69 serial servos + 4 AK45-10) in `docs/electrical/pinout.md`, plus 8 splay servos from the full articulation = 81 actuated joints; plus the later-phase waist yaw, spine bend, neck roll and 4 girdle joints = 88; plus 2 knee stage-2 release actuators = 90 joint-actuator slots.
++
++## 3. Slot map
++
++| ID | Category | Slot (joint or location) | Side | Count | Component type | Scaled requirement | Baseline status | Notes |
++| :--- | :--- | :--- | :--- | ---: | :--- | :--- | :--- | :--- |
++| S01 | Joint actuator | Hip pitch | L/R | 2 | ganged actuators + custom gear stage | req.json 1830: peak 1211.6 / cont 856.8 N·m, 72.2 rpm  (the six-foot sim model labels this joint's drawn part MX-64AT; the small-L part of record is the AK45-10) | COVERED: 8 × RS04 per side, custom 2.7:1 stage; delivers peak 2462 / cont 821 N·m, 74.1 rpm no-load; short: cont |  |
++| S02 | Joint actuator | Hip roll | L/R | 2 | ganged actuators + custom gear stage | req.json 1830: peak 1196.2 / cont 619.4 N·m, 15.9 rpm | COVERED: 2 × RS04 per side, custom 10.4:1 stage; delivers peak 2246 / cont 749 N·m, 19.2 rpm no-load |  |
++| S03 | Joint actuator | Hip yaw | L/R | 2 | actuator + custom gear stage | not in req.json; ESTIMATE (small-L drawn XM430-W350-T scaled): stall 379.2 / cont 75.8 N·m, no-load 25.0 rpm; phase-two study used 384 peak / 129 cont N·m (assumed ≥ 40 rpm) | COVERED: 1 × RS04 per side, custom 4.2:1 stage; delivers peak 454 / cont 151 N·m, 47.6 rpm no-load |  |
++| S04 | Joint actuator | Knee | L/R | 2 | ganged actuators + custom gear stage | req.json 1830: peak 1460.0 / cont 756.0 N·m, 104.2 rpm | COVERED: 10 × RS04 per side, custom 2:1 stage; delivers peak 2280 / cont 760 N·m, 100.0 rpm no-load; short: speed | stage-1 knee assist spring scales ×k^4: 1.15 × 96.42 = 110.9 N·m at stance flexion (ESTIMATE, spring part for the fabricator) |
++| S05 | Joint actuator | Ankle pitch | L/R | 2 | ganged actuators, proximal mount + transmission | req.json 1830: peak 1849.7 / cont 957.8 N·m, 69.0 rpm | COVERED: 9 × RS04 per side, custom 2.8:1 stage; delivers peak 2873 / cont 958 N·m, 71.4 rpm no-load | KNOWN ISSUE: no RS04 fits at the ankle facing the other leg (62.67 mm rule; standing gap 106.5 mm), so the units mount in the shank or thigh with a transmission |
++| S06 | Joint actuator | Ankle roll | L/R | 2 | ganged actuators, proximal mount + transmission | req.json 1830: peak 546.6 / cont 283.0 N·m, no speed req (TBD) | COVERED: 2 × RS04 per side, custom 4.4:1 stage; delivers peak 950 / cont 317 N·m, 45.5 rpm no-load | KNOWN ISSUE: same ankle clearance limit as ankle pitch; small-L spec is a 3-DOF ankle (ankles are 3-DOF per Craig 2026-12-11), the six-foot model carries pitch + roll |
++| S07 | Joint actuator | Shoulder pitch | L/R | 2 | actuator + custom gear stage | not in req.json; ESTIMATE (small-L drawn MX-64AT scaled): stall 551.7 / cont 110.3 N·m, no-load 34.0 rpm; phase-two study used 413 peak / 96 cont N·m | COVERED: 1 × RS04 per side, custom 4.4:1 stage; delivers peak 475 / cont 158 N·m, 45.5 rpm no-load |  |
++| S08 | Joint actuator | Shoulder roll | L/R | 2 | actuator + custom gear stage | not in req.json; ESTIMATE (small-L drawn MX-64AT scaled): stall 551.7 / cont 110.3 N·m, no-load 34.0 rpm; phase-two study used 131 peak / 34 cont N·m | COVERED: 1 × RS03 per side, custom 3.4:1 stage; delivers peak 184 / cont 64 N·m, 57.4 rpm no-load |  |
++| S09 | Joint actuator | Shoulder yaw | L/R | 2 | actuator + custom gear stage | not in req.json; ESTIMATE (small-L drawn XM430-W350-T scaled): stall 379.2 / cont 75.8 N·m, no-load 25.0 rpm; phase-two study used 4.8 peak / 1.0 cont N·m | COVERED: 1 × RS05 per side, custom 3.4:1 stage; delivers peak 17 / cont 6 N·m, 141.2 rpm no-load |  |
++| S10 | Joint actuator | Elbow | L/R | 2 | actuator + custom gear stage | not in req.json; ESTIMATE (small-L drawn STS3250 scaled): stall 472.8 / cont 151.3 N·m, no-load 42.4 rpm; phase-two study used 386 peak / 75 cont N·m | COVERED: 1 × RS04 per side, custom 4.2:1 stage; delivers peak 454 / cont 151 N·m, 47.6 rpm no-load |  |
++| S11 | Joint actuator | Toes (big toe + 4), tendon drive, one servo each | L/R | 10 | tendon servo in the shank + Bowden tendon | not in req.json; at the toe joint ESTIMATE (small-L drawn TOE1 scaled): stall 26.5 / cont 8.8 N·m, no-load 89.3 rpm | OPEN: custom placeholder (sized to requirement) |  |
++| S12 | Joint actuator | Long-finger MCP flexion, power-flexor class, tendon | L/R | 8 | tendon servo in the chest pack | per human-hand sizing, TBD | OPEN: custom placeholder (sized to requirement) | hand baseline pick 3a |
++| S13 | Joint actuator | Long-finger PIP flexion, tendon | L/R | 8 | tendon servo in the chest pack | per human-hand sizing, TBD | OPEN: custom placeholder (sized to requirement) |  |
++| S14 | Joint actuator | Long-finger DIP flexion, tendon | L/R | 8 | tendon servo in the chest pack | per human-hand sizing, TBD | OPEN: custom placeholder (sized to requirement) | separate DIP actuator at L (coupled DIP only at S, HD-S, M) |
++| S15 | Joint actuator | Finger splay (index, middle, ring, little), tendon | L/R | 8 | tendon servo in the torso/chest pack | per human-hand sizing, TBD | OPEN: custom placeholder (sized to requirement) | full-articulation item 2 |
++| S16 | Joint actuator | Thumb CMC flexion, tendon | L/R | 2 | tendon servo in the chest pack | per human-hand sizing, TBD | OPEN: custom placeholder (sized to requirement) |  |
++| S17 | Joint actuator | Thumb opposition (STS3215 on 10 mm drum), tendon | L/R | 2 | tendon servo in the chest pack | per human-hand sizing, TBD | OPEN: custom placeholder (sized to requirement) | key-pinch swap, full articulation |
++| S18 | Joint actuator | Thumb MCP flexion, tendon | L/R | 2 | tendon servo in the chest pack | per human-hand sizing, TBD | OPEN: custom placeholder (sized to requirement) |  |
++| S19 | Joint actuator | Thumb IP flexion, tendon | L/R | 2 | tendon servo in the chest pack | per human-hand sizing, TBD | OPEN: custom placeholder (sized to requirement) |  |
++| S20 | Joint actuator | Forearm roll | L/R | 2 | servo in the forearm | not in req.json; ESTIMATE (small-L drawn STS3032 scaled): stall 42.5 / cont 14.2 N·m, no-load 62.7 rpm | OPEN: custom placeholder (sized to requirement) |  |
++| S21 | Joint actuator | Wrist flexion (1.5:1 stage at L) | L/R | 2 | servo in the forearm + custom 1.5:1 stage | not in req.json; ESTIMATE (small-L drawn STS3032 scaled): stall 42.5 / cont 14.2 N·m, no-load 62.7 rpm at the servo, before the 1.5:1 stage | OPEN: custom placeholder (sized to requirement) |  |
++| S22 | Joint actuator | Wrist deviation | L/R | 2 | servo in the forearm | not in req.json; ESTIMATE (small-L drawn STS3032 scaled): stall 42.5 / cont 14.2 N·m, no-load 62.7 rpm | OPEN: custom placeholder (sized to requirement) |  |
++| S23 | Joint actuator | Neck tilt | centre | 1 | servo in the torso | not in req.json; ESTIMATE (small-L drawn STS3215 scaled): stall 156.0 / cont 37.8 N·m, no-load 23.7 rpm | OPEN: custom placeholder (sized to requirement) |  |
++| S24 | Joint actuator | Head yaw | centre | 1 | servo in the neck link | not in req.json; ESTIMATE (small-L drawn STS3032 scaled): stall 42.5 / cont 14.2 N·m, no-load 62.7 rpm | OPEN: custom placeholder (sized to requirement) | head turn ±80° (full-articulation item 9) is a firmware limit on this servo |
++| S25 | Joint actuator | Neck side bend (roll) | centre | 1 | servo, roll stage between neck tilt and head yaw | not in req.json; ESTIMATE (small-L drawn STS3032 scaled): stall 42.5 / cont 14.2 N·m, no-load 62.7 rpm | OPEN: custom placeholder (sized to requirement) | full-articulation item 4; not in the six-foot sim model |
++| S26 | Joint actuator | Eye gaze (horizontal) | L/R | 2 | servo per eye hemisphere in the head | no torque requirement in the repo; drawn STS3032; eye Ø 17.5 × k = 54.8 mm | OPEN: custom placeholder (sized to requirement) |  |
++| S27 | Joint actuator | Jaw | centre | 1 | servo + linkage in the head | no torque requirement in the repo; drawn STS3032; ESTIMATE (small-L drawn STS3032 scaled): stall 42.5 / cont 14.2 N·m, no-load 62.7 rpm (drawn part capability) | OPEN: custom placeholder (sized to requirement) | jaw servo, horn and linkage not drawn on the small L (TBD) |
++| S28 | Joint actuator | Waist joint (waist yaw, spine rotation) | centre | 1 | servo + custom 2.5:1 pinion/ring on hollow bearing | requirement TBD (sizing in progress) | OPEN: custom placeholder (sized to requirement) | added by Craig 5:45 AM PT as a new joint for the six-foot L |
++| S29 | Joint actuator | Spine joint (spine bend, pitch) | centre | 1 | actuator direct on lateral pitch axis + torsion spring | requirement TBD (sizing in progress) | OPEN: custom placeholder (sized to requirement) | added by Craig 5:45 AM PT as a new joint for the six-foot L |
++| S30 | Joint actuator | Shoulder girdle elevation | L/R | 2 | servo + custom 3:1 stage + spring | not in req.json; ESTIMATE (small-L drawn MX-64AT scaled): stall 551.7 / cont 110.3 N·m, no-load 34.0 rpm at the servo, before 3:1 | OPEN: custom placeholder (sized to requirement) | full-articulation item 5, paper design; not in the six-foot sim model; deferred by chest packaging |
++| S31 | Joint actuator | Shoulder girdle protraction | L/R | 2 | servo, vertical axis | not in req.json; ESTIMATE (small-L drawn XM430-W350-T scaled): stall 379.2 / cont 75.8 N·m, no-load 25.0 rpm | OPEN: custom placeholder (sized to requirement) | full-articulation item 5, paper design; not in the six-foot sim model; deferred by chest packaging |
++| S32 | Joint actuator | Knee stage-2 release push actuator | L/R | 2 | solenoid or micro servo, keeper gate | small-L force at the actuator through a 4:1 lever 12 N at L; scales ×k^3 = 369 N (ESTIMATE); envelope 10 × 12 × 16 mm × k = 31.3 × 37.6 × 50.1 mm | OPEN: custom placeholder (sized to requirement) | present at M, L, HD, HD-S, HD-M; not at S |
++| S33 | Sensor / vision | Brow vision camera | centre | 1 | MIPI CSI-2 camera on the brow above the eyes | ≥ 120° horizontal FOV (Craig 2026-12-10), MIPI CSI-2 to the SBC, fixed focus, visible light with IR-cut, ≤ 10 g (small-L module limit, not scaled); brow slot 12 × 8 mm × k = 37.6 × 25.1 mm | OPEN: custom placeholder (sized to requirement) | eyes carry no camera |
++| S34 | Sensor / vision | Stereo eye cameras | L/R | 2 | camera in each eye | stereo pair, one per eye; interface, FOV and resolution TBD (parts being picked) | OPEN: custom placeholder (sized to requirement) | added by Craig 5:48 AM PT |
++| S35 | Sensor / vision | IMU (9-DoF, fused, I2C) | centre | 1 | IMU on the controller board (upper pod half) | I2C on the IMU bus (GPIO 8/9 on the small L); 3.3 V from the controller board; scaling does not change the interface | OPEN: custom placeholder (sized to requirement) |  |
++| S36 | Sensor / vision | Fingertip + palm-heel pad sensors | L/R | 12 | sealed MEMS barometer in the pad silicone, 6 per hand | small-L pocket 3.0 × 3.0 × 1.2 mm × k = 9.4 × 9.4 × 3.8 mm; read by the palm hub | OPEN: custom placeholder (sized to requirement) | full-articulation touch sensing |
++| S37 | Sensor / vision | Palm sensor hub | L/R | 2 | small MCU per hand reading the 6 pad sensors, answers on the hand bus | interface: hand bus (STS-style serial); 6 V | OPEN: custom placeholder (sized to requirement) |  |
++| S38 | Sensor / vision | Dock IR receivers | L/R | 2 | demodulating IR receiver, back of the pelvis beside the pod contacts | 3.3 V supply, 3-core signal; interface to controller GPIO | OPEN: custom placeholder (sized to requirement) |  |
++| S39 | Sensor / vision | Torso-skin and pod back-face temperature sensors | centre | 2 | temperature sensor, 39 °C cut-off / session limit | interface TBD (part not selected on the small L) | OPEN: custom placeholder (sized to requirement) |  |
++| S40 | Sensor / vision | BMS current sensor | centre | 1 | pack current sensor read by the BMS | range must cover the six-foot pack current (TBD) | OPEN: custom placeholder (sized to requirement) |  |
++| S41 | Sensor / vision | Main-feed current sensor | centre | 1 | bidirectional current sensor on the battery main feed | small L: ±2 %, ≥ 100 Hz, ±150 A; digital (I2C) output. Six-foot current scales ×k^3.5 = 54.5, so ±150 × 54.5 ≈ ±8170 A if the pack stays at the small-L 6S voltage (ESTIMATE; lower if the pack voltage class rises) | OPEN: custom placeholder (sized to requirement) |  |
++| S42 | Sensor / vision | Knee stage-2 seat sensor | L/R | 2 | microswitch or Hall switch at the keeper | interface TBD | OPEN: custom placeholder (sized to requirement) |  |
++| S43 | Sensor / vision | Joint position encoders | — | 0 | integrated in each actuator/servo | no separate encoder slot in the design; feedback comes from the actuators themselves | n/a (integrated) |  |
++| S44 | Sensor / vision | Foot contact / force sensors | L/R | 0 | none specified | no foot sensor is specified in the current design (an archived design had a 4-zone FSR matrix per sole) | n/a (not in design) |  |
++| S45 | Sensor / audio | Binaural microphones (one per ear) | L/R | 2 | microphone per ear in the head | per-ear binaural input to the SBC audio path; interface and sensitivity TBD (parts being picked) | OPEN: custom placeholder (sized to requirement) | added by Craig 5:48 AM PT |
++| S46 | Compute / comms | Motion controller | centre | 1 | MCU controller board (upper pod half), servo buses + CAN | logic 5 V; interfaces: servo serial buses, CAN, USB to SBC, safety signals | OPEN: custom placeholder (sized to requirement) |  |
++| S47 | Compute / comms | Onboard SBC | centre | 1 | Jetson Orin Nano-class SBC (upper pod half) | SBC branch 12.0 V on the small L; CSI camera input; USB host to controller and BMS | OPEN: custom placeholder (sized to requirement) |  |
++| S48 | Compute / comms | Isolated CAN transceiver | centre | 1 | CAN transceiver on the controller board | ISO 11898-2, ≥ 1 Mbps, 3.3 V logic, isolated; bus must reach all CAN actuators (count TBD for the locked set) | OPEN: custom placeholder (sized to requirement) |  |
++| S49 | Compute / comms | Half-duplex servo bus buffer | centre | 1 | bus buffer, controller UART to single-wire TTL servo bus | 3.3/5 V logic | OPEN: custom placeholder (sized to requirement) |  |
++| S50 | Compute / comms | Hand node | L/R | 2 | small MCU mastering its own hand bus, one device on the main servo bus | 6 V; hand bus carries 20 servos + palm hub per hand on the small L | OPEN: custom placeholder (sized to requirement) |  |
++| S51 | Power / battery | Battery pack | centre | 1 | main battery in the rear pod / pelvis | scaled energy 6646.1 Wh, scaled mass 27.69 kg (sim/unit1_L_fullsize_6ft.json, small-L 6S 216 Wh × k^3); must stay ≥ 18 V minimum operating voltage at the cut, with firmware derating near the cut; must also sit inside the locked actuators' input window (RS04 listing: 15–60 V, rated 48 V); pack is now 54.6 V (13S) (Craig 5:48 AM PT), which replaces 6S | OPEN: custom placeholder (sized to requirement) | 54.6 V (13S) pack per Craig 5:48 AM PT; BMS series count follows 13S |
++| S52 | Power / battery | BMS | centre | 1 | BMS with contactor mode, balance leads, temperature sensors | series count and current to match the six-foot pack (TBD); contactor output drives the coil driver | OPEN: custom placeholder (sized to requirement) |  |
++| S53 | Power / battery | Main contactor K1 + coil driver | centre | 1 | DC contactor, E-stop in coil loop, in the rear pod | current rating ≥ six-foot main-feed bound (TBD; small L 125 A class, scales ×k^3.5) | OPEN: custom placeholder (sized to requirement) |  |
++| S54 | Power / battery | Second main contactor in series | centre | 1 | DC contactor, pack side of the reserve-bank tap | same rating class as K1 | OPEN: custom placeholder (sized to requirement) |  |
++| S55 | Power / battery | Group contactors K2 (non-leg), K3 (leg) | centre | 2 | DC contactors for the controlled stop, rear pod | rating TBD for six-foot currents | OPEN: custom placeholder (sized to requirement) |  |
++| S56 | Power / battery | E-stop switch | centre | 1 | latching mushroom, NC, in K1 coil loop | coil-loop rated | OPEN: custom placeholder (sized to requirement) |  |
++| S57 | Power / battery | Service disconnect | centre | 1 | 3-pole manual disconnect | rating TBD | OPEN: custom placeholder (sized to requirement) |  |
++| S58 | Power / battery | Main fuse + holder | centre | 1 | main fuse | small L 125 A; six-foot rating TBD (×k^3.5 ESTIMATE) | OPEN: custom placeholder (sized to requirement) |  |
++| S59 | Power / battery | Fuse / distribution boards (input, output) + branch fuses | centre | 2 | custom heavy-copper fuse boards in the rear pod | branch count follows the six-foot actuator rails (TBD) | OPEN: custom placeholder (sized to requirement) |  |
++| S60 | Power / battery | Safety board (watchdog, cut latch, K3 driver) | centre | 1 | custom board in the rear pod | 15 s watchdog on the small L | OPEN: custom placeholder (sized to requirement) |  |
++| S61 | Power / battery | Battery distribution bus bar | centre | 1 | bus bar feeding converter input fuses | ≥ main-feed current, voltage class of the pack | OPEN: custom placeholder (sized to requirement) |  |
++| S62 | Power / battery | Branch DC-DC converters | centre | 12 | one converter per branch (small L: 6 × 12 V-class, 5 × 6 V, 1 × SBC) | input must cover the pack range down to the 18 V minimum; branch rails depend on the chosen actuators/servos (TBD) | OPEN: custom placeholder (sized to requirement) | branch count may change with the locked actuator set |
++| S63 | Power / battery | Logic 5 V converter | centre | 1 | 5 V regulator for controller + IMU | input covers pack range incl. 18 V minimum | OPEN: custom placeholder (sized to requirement) |  |
++| S64 | Power / battery | Over-voltage cut-off modules | centre | 7 | OVC modules on branch outputs (6) and charge path (1) | trip points TBD for six-foot rails | OPEN: custom placeholder (sized to requirement) |  |
++| S65 | Power / battery | Reserve bank (controlled lowering) | centre | 1 | supercapacitor/reserve bank in the rear pod | energy scales with lowering power × time (TBD) | OPEN: custom placeholder (sized to requirement) |  |
++| S66 | Power / battery | Regen brake clamp | centre | 1 | resistor + switch + comparator on the leg bus | thresholds TBD | OPEN: custom placeholder (sized to requirement) |  |
++| S67 | Power / battery | Robot-side dock charge contacts | centre | 1 | pogo contacts on the pod rear face + 7.5 A charge fuse + ideal diode + OVC | charge path rating TBD for a 6646 Wh-class pack | OPEN: custom placeholder (sized to requirement) |  |
++| S68 | Audio / indicators / thermal | Chest speaker drivers | L/R | 2 | full-range speaker drivers in the chest | 5 V aux from SBC; scaled driver size TBD | OPEN: custom placeholder (sized to requirement) |  |
++| S69 | Audio / indicators / thermal | Speaker amplifier | centre | 1 | 2-channel I2S class-D amplifier | I2S from SBC, 5 V | OPEN: custom placeholder (sized to requirement) |  |
++| S70 | Audio / indicators / thermal | Head speaker | centre | 1 | speaker in the head | power and interface TBD (parts being picked) | OPEN: custom placeholder (sized to requirement) | added by Craig 5:48 AM PT |
++| S71 | Audio / indicators / thermal | Head speaker amplifier | centre | 1 | amplifier for the head speaker | TBD (parts being picked) | OPEN: custom placeholder (sized to requirement) | added by Craig 5:48 AM PT |
++| S72 | Audio / indicators / thermal | Eye pupil LEDs + lenses | L/R | 2 | LED behind clear lens per eye | PWM from controller, 5 V aux | OPEN: custom placeholder (sized to requirement) |  |
++| S73 | Audio / indicators / thermal | Torso fan | centre | 1 | cooling fan | small L 40 × 40 × 10 mm × k = 125.3 × 125.3 × 31.3 mm envelope (ESTIMATE) | OPEN: custom placeholder (sized to requirement) |  |
++| S74 | Audio / indicators / thermal | PCM brick + heat spreaders | centre | 1 | phase-change thermal store + aluminium spreaders | scaled ×k^3 mass (ESTIMATE); thermal need TBD | OPEN: custom placeholder (sized to requirement) |  |
++| S75 | Harness / interconnect (54.6 V rewire) | Main feed | robot | 1 | battery main-feed wiring, lugs, connectors, rated for the 54.6 V (13S) pack | 54.6 V (13S) pack; replaces the 6S main feed; gauge and current TBD | OPEN: custom placeholder (sized to requirement) | full rewire, Craig 5:48 AM PT |
++| S76 | Harness / interconnect (54.6 V rewire) | Power distribution | robot | 1 | distribution wiring from the bus / fuse boards | 54.6 V (13S) class; replaces the 6S distribution wiring; ratings TBD | OPEN: custom placeholder (sized to requirement) | full rewire, Craig 5:48 AM PT |
++| S77 | Harness / interconnect (54.6 V rewire) | Per-limb branches (legs L/R, arms L/R, head/torso) | robot | 4 | branch power wiring, one per limb group | 54.6 V (13S) class input to the limb rails; gauges TBD | OPEN: custom placeholder (sized to requirement) | full rewire, Craig 5:48 AM PT |
++| S78 | Harness / interconnect (54.6 V rewire) | CAN buses | robot | 1 | CAN wiring to the CAN actuators | ISO 11898-2, 120 Ω twisted pair; topology TBD for the locked actuator set | OPEN: custom placeholder (sized to requirement) | full rewire, Craig 5:48 AM PT |
++| S79 | Harness / interconnect (54.6 V rewire) | Logic rail | robot | 1 | logic supply wiring (controller, IMU, SBC logic) | fed from the 54.6 V (13S) pack through converters; ratings TBD | OPEN: custom placeholder (sized to requirement) | full rewire, Craig 5:48 AM PT |
++| S80 | Harness / interconnect (54.6 V rewire) | E-stop wiring | robot | 1 | E-stop loop to the main contactor coil circuit | coil-loop rated at the 54.6 V class; replaces the 6S E-stop wiring | OPEN: custom placeholder (sized to requirement) | full rewire, Craig 5:48 AM PT |
++| S81 | Harness / interconnect | Bowden sheaths and tendon lines | robot | 1 | tendon transmission for hands, toes | lengths × k; line rating × k^3 force (ESTIMATE) | OPEN: custom placeholder (sized to requirement) |  |
++| — | Structure | Frame | robot | 0 | hollow aluminum and carbon-tube frame | total robot mass target 80–100 kg (Craig 5:52 AM PT); frame not sized here, mass budget by a separate job | n/a (structure, not a component slot) |
++
++## 4. Locked baseline detail (config B, per side)
++
++| Joint | Units per side | Unit | Custom stage | Delivers peak / cont N·m | No-load rpm | Requirement peak / cont N·m / rpm |
++| :--- | ---: | :--- | ---: | :--- | ---: | :--- |
++| hip_pitch | 8 | RS04 | 2.7:1 | 2462.4 / 820.8 | 74.1 | 1211.6 / 856.8 / 72.2 |
++| hip_roll | 2 | RS04 | 10.4:1 | 2246.4 / 748.8 | 19.2 | 1196.2 / 619.4 / 15.9 |
++| knee | 10 | RS04 | 2:1 | 2280.0 / 760.0 | 100.0 | 1460.0 / 756.0 / 104.2 |
++| ankle_pitch | 9 | RS04 | 2.8:1 | 2872.8 / 957.6 | 71.4 | 1849.7 / 957.8 / 69.0 |
++| ankle_roll | 2 | RS04 | 4.4:1 | 950.4 / 316.8 | 45.5 | 546.6 / 283.0 / n/a |
++| hip_yaw | 1 | RS04 | 4.2:1 | 453.6 / 151.2 | 47.6 | 384 / 129 / ≥ 40 assumed (phase-two study) |
++| shoulder_pitch | 1 | RS04 | 4.4:1 | 475.2 / 158.4 | 45.5 | 413 / 96 / ≥ 40 assumed (phase-two study) |
++| shoulder_roll | 1 | RS03 | 3.4:1 | 183.6 / 64.3 | 57.4 | 131 / 34 / ≥ 40 assumed (phase-two study) |
++| shoulder_yaw | 1 | RS05 | 3.4:1 | 16.8 / 5.5 | 141.2 | 4.8 / 1.0 / ≥ 40 assumed (phase-two study) |
++| elbow | 1 | RS04 | 4.2:1 | 453.6 / 151.2 | 47.6 | 386 / 75 / ≥ 40 assumed (phase-two study) |
++| **Total** | | | | | | **$18,010** |
++
++Config B shortfalls (nominal 200 rpm basis, from the phase-two cost study): hip pitch continuous −4.2 %, knee speed −4.0 %, ankle pitch continuous −0.02 %. Known issues, not redesigns.
++
++## 5. Known issues and flags (no redesigns)
++
++1. **Ankle packaging:** no RS04 (120 × 120 × 56 mm) fits at the ankle facing the other leg. The scaled clearance rule is 62.67 mm and the standing ankle-to-other-leg gap is 106.5 mm. The ankle pitch and roll units mount in the shank or thigh with a transmission. The walking ankle-to-other-leg shortfall (172–307 mm) is a separate open item; the gait-trajectory ankle-clip pick (option 2) is the chosen approach.
++2. **Voltage:** the locked RS04 units are listed at 15–60 V input, rated 48 V (Seeed Studio product page). A 6S pack (18.0–25.2 V) is inside that input range but far below the rated 48 V, so torque and speed at 18–25 V are unverified. The pack is now 54.6 V nominal (13S) with a full rewire (Craig, 5:48 AM PT). 13S Li-ion spans about 39.0 V empty to 54.6 V full (3.0–4.2 V per cell), inside the RS04 15–60 V input window, so the 6S mismatch above no longer applies. The 18 V minimum operating voltage is still met.
++3. **Articulation slots not in the six-foot sim model:** waist yaw, spine bend, neck roll and the shoulder girdle are paper designs from the later-phase full articulation (`docs/articulation/SPINE.md` and the other articulation pages). The six-foot model has no spine, finger, eye or jaw bodies. They are listed as OPEN slots because they exist in the small-L design; whether the six-foot straight duplication includes the later-phase joints is not stated by Craig. Craig added the spine and waist joints for the six-foot L at 5:45 AM PT. Spine side bend is an option only (Craig: no side bend).
++4. **Upper-body requirements:** hip yaw, shoulders and elbow are not in req.json. The map gives the scaled drawn-part estimate and, beside it, the phase-two study's derived figures, which differ a lot for shoulder yaw (drawn MX-class scaled stall 379 N·m against 4.8 N·m derived peak). Treat the drawn-part figures as capability, not need.
++5. **Currents and fusing:** six-foot power scales × k^3.5 = 54.47, so small-L current ratings (125 A main fuse, ±150 A current sensor) scale up by about 54× (ESTIMATE). Ratings are TBD for the fabricator.
++6. **Mass and frame:** Craig set the six-foot L total mass target to 80–100 kg with a hollow aluminum and carbon-tube frame (5:52 AM PT), replacing the 628.5 kg scaled mass (694.48 kg with full skin in `sim/unit1_L_fullsize_6ft.json`). A separate job is building the mass budget; this map does not size the frame. The scaled joint requirements in this map were derived at the scaled mass, so they may change once the mass budget lands.
++7. **No slot in the design:** foot contact/force sensors (none specified; an archived design had sole FSRs), separate joint encoders (integrated in the actuators).
++
++## 6. For the fabricator (not Craig)
++
++Custom gear stages, bearings, shafts and transmissions for the ganged units; proximal ankle transmissions; tendon hardware for hands and toes; pack voltage class and BMS series count; fuse, contactor and harness ratings for the six-foot currents; sensor and electronics part picks. Nothing is ordered.
++
++## 7. Sources
++
++`sim/unit1_L_fullsize_6ft.json`; six-foot derived requirements and the similar-scaled model metadata (read-only workspace files); phase-two cost study configs (config B); `docs/build/FAB_GUIDE.md` section 4; `docs/parts/BOM.md`; `docs/electrical/pinout.md`; `docs/electrical/ELECTRONICS.md`; `docs/mechanical/HANDS.md`, `HAND_DESIGN.md`, `HEAD_DESIGN.md`, `ARM_WRIST.md`; `docs/articulation/ARTICULATION_OVERVIEW.md`, `docs/articulation/SPINE.md`, `docs/articulation/HANDS_WRISTS.md`, `docs/articulation/NECK_HEAD_GIRDLE.md`; `docs/overview/SCALE.md`.
+diff --git a/retired/README.md b/retired/README.md
+index 344108d..6172d13 100644
+--- a/retired/README.md
++++ b/retired/README.md
+@@ -117,3 +117,36 @@ Moved with `git mv` semantics (new path created, old path deleted), content unch
+ | `docs/sim/UPHILL_DIAGNOSIS.md` | `retired/docs/sim/UPHILL_DIAGNOSIS.md` | the fix write-up `docs/sim/UPHILL_FIX.md` (slope-aware step plan) and walk pass 8 | 2026-12-11, 5:50 PM PT, uphill 1° diagnosis and fix 1 (Craig approved the sequence) |
+ 
+ The earlier note that these files were unclear and left in place no longer applies; the six results files `sim/mujoco/results/walk_mode_pass3_results.json` to `walk_mode_pass7_results.json` stay where they are (code and tests read them) and their note strings now cite the new doc paths.
++
++## Retired 2026-12-12 (Craig, 5:36 AM PT): small-scale (449–584 mm era) documents
++
++Context: the target sizes are now the full-size ladder FS-S 1524 / FS-M 1676 / FS-L 1830 mm (`docs/overview/FULLSIZE_SIZE_LADDER.md`, PR #41); the six-foot L is a straight duplication of the small L at k = 3.134 (`sim/unit1_L_fullsize_6ft.json`, PR #40). The earlier 450–600 mm class (README and SCALE.md pivot of 2026-09-20, commits 11a16ad and 6271e7f; 071aabf of 2026-12-09) was never signed off as a final target size. Moved with the same content (a banner line only), nothing deleted; old paths resolve through `docs/MOVED_FILES.md`.
++
++| Old path | New path | Reason |
++| :--- | :--- | :--- |
++| `docs/build/ASSEMBLY_OUTLINE.md` | `retired/docs/build/ASSEMBLY_OUTLINE.md` | assembly map of the small-scale build; no code, test or CI reads it |
++| `docs/sim/CUSTOM_MODEL.md` | `retired/docs/sim/CUSTOM_MODEL.md` | small-scale custom model prose with the $15,000 / $20,000 bands and $30,000 reference cost; no code or test reads it (its data `sim/custom_model.json` stays) |
++
++### Left in place, retire-candidate: retire when
++
++Not moved because code, tests or CI read the file, it is append-only, or it is the source of values the six-foot spec scales. Each row says when it can move.
++
++| Item | Why it stays | Retire when |
++| :--- | :--- | :--- |
++| `docs/overview/SIZE_LADDER_PROPOSAL.md` (six sizes, 449–584 mm) | read by `sim/mujoco/build_model.py`, `size_ladder.py`, `sim/variants.py`, `bom/*` and 4 tests | the six-foot L has a standalone model that imports neither `sim/variants.py` nor `size_ladder.py`, and those readers are re-pointed |
++| `docs/overview/SCALE.md` (450–600 mm scale lock) | cited by about 39 code files and 5 tests; source of the morphology the six-foot spec duplicates | a full-size scale doc exists, the small-L model is no longer the scaling source, and code citations are re-pointed |
++| `README.md` scale lines (450–600 mm class, 449 / 483 / 516 / 550 / 584 mm) | live repo index; `test/repo/test_sweep.py` asserts its values | Craig signs off the full-size ladder as the repo's headline scale and the sweep test is updated |
++| `docs/overview/SPEC_SHEET.md`, `SYSTEMS_SPEC.md`, `DIMENSION_SHEET.md`, `DESIGN.md`, `SAFETY.md`, `POLISH_NOTES.md` | generated blocks and pinned values read by 6–10 tests each; SYSTEMS_SPEC is cited by about 46 code files | the six-foot spec has its own spec sheet and the generators and tests are re-pointed |
++| `docs/build/BUILDERS_GUIDE.md`, `docs/build/FAB_GUIDE.md` | `test_bom`, `test_mass`, `test_fab`, `test_sweep` assert on their content; `bom/build_bom.py` cites them | a full-size fab guide exists and those tests are re-pointed |
++| `docs/build/BRINGUP_GUIDE.md` | cited by `firmware/include/imu.h`, `imu_mpu6050.h`, `joint_zero.h` and `firmware/NOTES.md` | the firmware bring-up is rewritten for the six-foot actuators and those comments are re-pointed |
++| `docs/build/PHASE0.md`, `docs/build/MEASUREMENT_CARD.md` | the voice, heat and E-stop bench coupon, not size specific; `docs/overview/LOCKS.md` cites them as active | Craig drops the Phase 0 coupon, or its card is filled and closed |
++| `docs/parts/BOM.md`, `BOM.csv`, `COMPONENT_DATA.md`, `MASS_GAPS.md`, `PRINT_MANIFEST.md`, `print_manifest.json` | generated by `bom/build_bom.py`, `bom/mass_gaps.py`, `tools/print_manifest.py` and read by tests | a six-foot BOM supersedes them and the generators are re-pointed or retired |
++| `docs/mechanical/GAIT_GAP_PROPOSAL.md`, `AK45_DEEP_KNEE_PROPOSAL.md`, `ELBOW_UPGRADE_STUDY.md`, `ANKLE_STAGE.md`, `ANKLE_JOINT.md`, `GEARED_ANKLE_STUDY.md`, `ANKLE_LINKAGE_STUDY.md`, `KNEE_ROM_155_STUDY.md` | small-size proposals and studies cited by sim, bom, firmware and tests; they hold the drawn actuator specs the six-foot scaling reads | the six-foot L actuator sets (config B) have replaced them in the sim, and the porting review the size ladder spec promises is done |
++| `docs/articulation/*` (joint list, per-joint sizing) | source of the joint list and drawn servo specs the six-foot spec scales | the six-foot joint list exists as its own file |
++| `docs/articulation/ARTICULATION_BENCH.md`, `docs/BENCH_PROCEDURES.md` | bench procedures B-numbers for the small build; open flags in `docs/OPEN_FLAGS.md` point at them and `test_bench.py` reads BENCH_PROCEDURES | those open flags are closed or re-homed to full-size bench procedures |
++| `docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md`, `TORQUE_BUDGET_REALISTIC_2026-12-11.md` | requirement tables read by sim code and tests; the six-foot derived requirements start from them | the six-foot requirements are generated by their own script and the readers are re-pointed |
++| `sim/custom_model.json`, `test/sim/test_custom_model.py`, `docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md` | the json and doc are read by the test; the software track backs the running controller re-tune | the controller re-tune job (JAD-146) is merged and the six-foot L carries its own motor entry |
++| `sim/variants.py`, `sim/mujoco/*`, controllers, `test/*`, results and practice and held-out data | the small L (584 mm) is the source being scaled, and the running sim and controller jobs read them | the six-foot L has a standalone model and the jobs are merged |
++| `docs/DECISIONS.md`, `docs/OPEN_FLAGS.md`, `docs/MASTER_SPEC.md` | append-only history and live registers | never moved (DECISIONS); the other two when closed |
++
++Branches: no stale remote branch contradicts a locked decision. `custom-model-2026-12-12`, `fullsize-6ft-L-2026-12-12` and `fullsize-size-ladder-2026-12-12` are all merged into main and are cleanup candidates once main CI is green on their merge commits (the Auto branch cleanup workflow deletes them then). The Sep 20 pivot, the body-type range exploration, the proportion map and the cancelled pivot-entry attempt exist only in git history or as scratch outside the repo (nothing in the repo to move).
+diff --git a/retired/docs/build/ASSEMBLY_OUTLINE.md b/retired/docs/build/ASSEMBLY_OUTLINE.md
+new file mode 100644
+index 0000000..78af366
+--- /dev/null
++++ b/retired/docs/build/ASSEMBLY_OUTLINE.md
+@@ -0,0 +1,33 @@
++# ASSEMBLY_OUTLINE.md — Unit-1 assembly outline, module by module (backlog item 141)
++
++> **RETIRED 2026-12-12 (Craig, 5:36 AM PT; moved from `docs/build/ASSEMBLY_OUTLINE.md`).** This is the assembly outline of the small-scale build (the six sizes S to HD, 449–584 mm era). It is superseded as the target by the full-size ladder (`docs/overview/FULLSIZE_SIZE_LADDER.md`, six-foot L 1830 mm); no full-size assembly outline exists yet. Content below is unchanged. The small-scale models stay active.
++
++Status: outline by Jade (2026-12-10, about 4:10 AM PT; Craig approved closing this item at 3:45 AM PT). It is a **map**, not a procedure: it names each module, what goes in it, the order, the document that holds the numbers, and the gate that closes it. It repeats no numbers that live elsewhere. Nothing is built; every pass value is a design value until `docs/BENCH_PROCEDURES.md` section 3 is filled in. The step-by-step order of the builder is `docs/build/FAB_GUIDE.md` section 5 and the gates are `docs/build/BUILDERS_GUIDE.md` section 7; this file does not change either.
++
++## Order
++
++| # | Module | What goes in | Document | Closed by |
++| :--- | :--- | :--- | :--- | :--- |
++| 0 | Servos on the bench | Every servo tested on its rail, IDs set | `docs/electrical/pinout.md`, `docs/build/FAB_GUIDE.md` 5.1 | Gate 4 |
++| 1 | Printed frame | Every printed part, post-cured; bare-frame clearance gauge | `docs/parts/print_manifest.json`, `docs/overview/SCALE.md` | Clearance gauge (0.5 mm) |
++| 2 | Legs: foot and toes, ankle, shin and knee block, thigh, hip block | Servos with heat spreaders, AK45-10 knee, springs, pins | `docs/mechanical/ANKLE_JOINT.md`, `docs/mechanical/AK45_KNEE_BLOCK.md`, `docs/mechanical/JOINT_STOPS.md` | Range sweep per joint |
++| 3 | Pelvis bay | 12 converters on two decks, OVP modules, MEGA fuse, bus bars, TinyBMS; Nexus 6S2P pack on end at L and HD | `docs/mechanical/PELVIS_HOUSING.md` | Gate 0 |
++| 4 | Rear pod | Pack (6S1P) at S and M, supercap bank, contactor(s), dock contacts on its rear face | `docs/electrical/CONTACTOR_FIT.md`, `docs/electrical/CHARGING_DOCK.md` | Gates 1 and 2 |
++| 5 | Torso | PCM brick, SBC, controller, speakers, fan with its intake panels and window | `docs/mechanical/TORSO_SHELL.md`, `docs/mechanical/TORSO_VENTS.md` | Gate 3 |
++| 6 | Spine passage | Harness through the torso floor opening, edge frame fitted first | `docs/mechanical/SPINE_OPENING.md` | Continuity, power off |
++| 7 | Harness | Main path, branches, trim, ground, data lines, labels | `docs/build/BUILDERS_GUIDE.md` section 6, `docs/overview/SYSTEMS_SPEC.md` section 11 | Gates 0 to 3 |
++| 8 | Arms and hands | Shoulder blocks, elbows (lengthened forearms), sheaths, tendons and take-ups | `docs/mechanical/HANDS.md`, `cad/forearm.scad`, `cad/tendon_takeup.scad` | Gate 5 |
++| 9 | Head | Eyes, jaw, neck tilt, LEDs | `docs/mechanical/HEAD_DESIGN.md` | Gate 5 |
++| 10 | Bare-frame checks | Kill switch cuts all power with firmware running; range sweep; stand and log the knee temperature | `docs/build/BUILDERS_GUIDE.md` section 7 | Gates 5 and 6 |
++| 11 | Skin last | Skin snaps on; windows kept open over the dock contacts and the vents | `docs/thermal/SKIN_OUTSIDE_MODEL.md`, `docs/mechanical/SPINE_OPENING.md` section 5 | Gate 7 |
++
++## Rules that hold for every module
++
++- Do not connect a servo before gates 0 to 3 pass (`docs/build/BUILDERS_GUIDE.md` section 5).
++- Pack and contactor go in last in their module and out first; the kill switch operates the contactor coil only.
++- No skin before the bare-frame checks are logged.
++- Where a document and the CAD disagree, the CAD and the generated pages win and the document is stale; add it to `docs/OPEN_FLAGS.md`.
++
++## Not in this outline
++
++Later-phase articulation (hip flexion to 120°, head ±80°, neck bend, swiveling ankle, knee twist, finger splay, spine bend and rotation, shoulder girdle, the masculine and feminine variants) is **parked** with no design work (Craig, 4:05 AM PT; `docs/DECISIONS.md`). Parts, ordering and stock are the fabricator's.
+diff --git a/retired/docs/sim/CUSTOM_MODEL.md b/retired/docs/sim/CUSTOM_MODEL.md
+new file mode 100644
+index 0000000..5dd42e2
+--- /dev/null
++++ b/retired/docs/sim/CUSTOM_MODEL.md
+@@ -0,0 +1,56 @@
++# CUSTOM_MODEL.md — Unit-1 custom model (custom 2035-spec leg motors)
++
++> **RETIRED 2026-12-12 (Craig, 5:36 AM PT; moved from `docs/sim/CUSTOM_MODEL.md`).** This is the small-scale custom model (449–584 mm era). Its $15,000 / $20,000 budget bands and the $30,000 reference cost were for that small model; the full-size project uses the two-phase cost philosophy and the $18,010 trimmed actuator config B (`docs/overview/FULLSIZE_SIZE_LADDER.md`). Content below is unchanged. `sim/custom_model.json`, its test and `docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md` stay in place (see retired/README.md, retire-when table).
++
++*Jade, 2026-12-12. Asked by Craig Ralls at about 4:37 AM PT; placement and cost-note picks at about 4:38 AM PT. PAPER MODEL: nothing is built, quoted or measured, and no simulation was run for it. Every number is a requirement line or a rough guess. **Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today.***
++
++The "custom model" is its own model entry, not a size and not a branch. Its data is in `sim/custom_model.json` and its check is `test/sim/test_custom_model.py`. It is deliberately **not** in `sim/variants.py` `VARIANTS`, so nothing that loops over the six sizes picks it up.
++
++## What it is
++
++Unit-1 with a custom 2035-spec motor at every leg joint: the knee, the ankle actuator pair, the hip pitch and the hip roll. Everything else is the same as the main model, by reference: the six sizes (`sim/variants.py`), the morphology (`cad/unit1_master.scad`), the full silicone skin, the walking controller, and the model of record for the joints it does not lift (hip yaw, arms).
++
++## Values and sources
++
++All per size S / HD-S / M / HD-M / L / HD. The numbers match the 2035-spec definition used in the 2035-spec simulation (the file ihw.py in the idealized-hardware job folder on the box, unit1_ideal_hw/work, read only). Estimates.
++
++| Joint | Peak N·m | Speed under load, rad/s | Source |
++| :--- | :--- | :--- | :--- |
++| Knee (2 per robot) | 12.7 / 13.8 / 14.2 / 15.8 / 15.8 / 16.8 | 23.2 / 22.0 / 21.0 / 20.1 / 19.3 / 19.3 (at 25 % of peak) | ROADMAP "Parts upgrades required for the 2035 goal", E86 |
++| Ankle pitch (4 per robot, a pair per ankle) | 34.1 / 36.1 / 37.6 / 40.5 / 41.2 / 42.5 (incl. rotor term) | 15.7 / 14.8 / 14.1 / 13.4 / 12.8 / 12.8 at 8.5 / 9.0 / 9.4 / 10.1 / 10.3 / 10.6 N·m | ROADMAP Ankle actuator row, E100 |
++| Hip pitch (2 per robot) | 9.1 / 10.3 / 10.8 / 12.6 / 12.8 / 13.8 | 15.4 / 14.8 / 14.3 / 13.8 / 13.4 / 13.4 | ACTUATOR_SIZING_1P4 section 6 table 2 (1.4 m/s), E114 |
++| Hip roll (2 per robot) | 8.8 / 9.9 / 10.5 / 12.1 / 12.5 / 13.3 | 3.7 / 3.5 / 3.3 / 3.1 / 3.0 / 3.0 | same table, E102, E105 |
++| Ankle roll | 3.5 / 4.3 / 4.6 / 5.5 / 5.7 / 6.2 | TBD (no repo number) | same table |
++
++The no-load speeds in the JSON are derived with the what-if formula and labeled so. The ankle pitch spec also carries Craig's 4:10 AM PT pick of an 18 V minimum with firmware derating (E83).
++
++## Wording that was interpreted
++
++- "AK45-10-class knee": the AK45-10 is the current knee. It is read as the 2035-spec knee (E86). The gap it closes is x2.29–2.47 on peak and x3.10–4.40 on continuous duty.
++- Hip roll "1.4× spec": the repo gap is x1.09–1.28 (E102, E105). No multiplier was applied; the values are the 1.4 m/s lines, the same as the what-if. Craig to confirm if he meant something else.
++
++## Build cost (ROUGH GUESS, NOT A QUOTE)
++
++**$30,000 per robot (ROUGH GUESS; no vendor quote exists).** Provenance: Craig ruling 2026-12-12 4:51 AM: $30,000 reference price. It is Craig's reference price, not a supplier quote and not computed from a vendor page.
++
++**Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today.** This replaces Craig's 4:38 AM pick wording ("buildable once vendor quotes confirm the custom motors"). It is his ruling, not a vendor statement: no real vendor quote exists. 10 motors per robot (2 knee, 2 hip pitch, 2 hip roll, 4 ankle).
++
++**Craig's budget bands (total custom-parts cost):** under $15,000 is fine; $15,000–20,000 means sweating it but possibly proceeding; over $20,000 means walking away from custom parts and sticking with stock motors plus better software. The $30,000 reference price is over $20,000 (a rough guess, so unconfirmed).
++
++Vendor quotes, prototype fees and the engineering fee are for the fabricator.
++
++### Source estimate (provenance only; NOT the displayed cost)
++
++Before Craig's 4:51 AM ruling the cost was estimated from the authored example page of customhumanoidactuator.com (its prices are authored examples, not supplier data). That estimate is kept in the JSON field `build_cost.source_estimate_note` so the record stays honest. It is not the cost of this model. The page's formula: unit total = round((direct unit assumption + base lot NRE ÷ quantity) × 1.28), direct 2,464.65, NRE 1,620; each motor type is its own lot (2N units for knee, hip pitch and hip roll, 4N for the ankle, for N robots).
++
++| Case | Page-rounded unit prices | Unrounded arithmetic |
++| :--- | :--- | :--- |
++| One robot, prototype set | $39,844 | $39,841.92 |
++| Per robot, 5-robot batch | $33,204 | $33,206.40 |
++| Per robot, 10-robot batch | $32,376 | $32,376.96 |
++
++The page cannot give one exact number (it prices only its default ankle target, covers 1–12 units and does not forecast volume savings), so the range endpoints are stored there with the reasons.
++
++## Companion software track
++
++Better software is a parallel workstream, not a blocker (Craig, 4:48 AM PT). The plan is in `docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md`, marked CONTINGENT; no implementation has been done. The custom model's morphology, skin and controller stay the same as main, and no other model was changed.
+-- 
+2.47.3
+
+
+From f83d36b98f61adb90042ed01c61162ea03216e44 Mon Sep 17 00:00:00 2001
+From: Craig <craigralls3@gmail.com>
+Date: Sat, 12 Dec 2026 06:06:52 -0800
+Subject: [PATCH 4/7] Bring main (0b9d118) into auto-opt-ankle-2026-12-12, part
+ 2: README.md (keeps the ankle re-tune mention and main's slot-map row),
+ MOVED_FILES, docs README, FAB_GUIDE as merged locally. (Jade)
+
+---
+ README.md               | 7 ++++---
+ docs/MOVED_FILES.md     | 4 +++-
+ docs/README.md          | 7 +++++--
+ docs/build/FAB_GUIDE.md | 2 +-
+ 4 files changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/README.md b/README.md
+index c148afa..5816352 100644
+--- a/README.md
++++ b/README.md
+@@ -33,7 +33,7 @@ Unit-1 is a design for a 450–600 mm, 71-servo articulated humanoid endoskeleto
+ | Buy the parts | `docs/parts/BOM.md` (`docs/parts/BOM.csv`) |
+ | Check the engineering | `docs/overview/SYSTEMS_SPEC.md` (power, battery, brain, thermals, skin, dock), `docs/electrical/CURRENT_LIMIT_STUDY.md` (peak battery current per size; two-level limit approved by Craig), `docs/electrical/POWER_6S.md` (6S power system for the AK45-10 knees; HD-S 6S1P pack), `docs/electrical/REGEN_BRAKING.md` (knee and servo regeneration on the 6S bus: peak bus voltage per size, the brake clamp, why the pack never sees it), `docs/electrical/CHARGING_DOCK.md` (charging dock on the 6S system: charge current per pack, supply, contacts on the pod's rear face, alignment, charge fuse and OVP), `docs/overview/SAFETY.md` (hazard analysis, the full-robot E-stop requirement and the safe first power-up), `docs/thermal/SKIN_SURFACE_MODEL.md` (skin surface temperature at 6S over the knees, the rear pod and the torso electronics against the 41 °C cap), `docs/thermal/KNEE_THERMAL.md` (AK45-10 knee thermal estimate under the skin: time to the throttle temperature, sustained torque, firmware parameters), `docs/electrical/BMS_FIT_OPTIONS.md` (BMS fit options, proposal needing Craig's OK), `docs/electrical/POWER_DIST_FIT_OPTIONS.md` (rear electronics pod: contactor and fuse distribution, confirmed by Craig 11:56 PM PT), `docs/overview/SCALE.md` (sizes, masses, servos), `docs/sim/SIM_RESULTS.md` |
+ | See what is decided and what is open | `docs/DECISIONS.md`, `docs/overview/LOCKS.md`, `docs/overview/POLISH_NOTES.md` |
+-| Check the pelvis bay, the spine passage, thermal paths and the assembly order | `docs/mechanical/PELVIS_HOUSING.md`, `docs/mechanical/SPINE_OPENING.md`, `docs/thermal/SKIN_OUTSIDE_MODEL.md`, `docs/mechanical/TORSO_VENTS.md`, `docs/build/ASSEMBLY_OUTLINE.md` |
++| Check the pelvis bay, the spine passage, thermal paths and the assembly order | `docs/mechanical/PELVIS_HOUSING.md`, `docs/mechanical/SPINE_OPENING.md`, `docs/thermal/SKIN_OUTSIDE_MODEL.md`, `docs/mechanical/TORSO_VENTS.md`, `retired/docs/build/ASSEMBLY_OUTLINE.md` |
+ | See every open flag, by who acts on it | `docs/OPEN_FLAGS.md` |
+ | Wire it | `docs/electrical/pinout.md` (pins, servo IDs, power) |
+ | Measure it (open items) | `docs/BENCH_PROCEDURES.md` (what to measure, pass values, where to record) |
+@@ -119,8 +119,9 @@ Every folder has a README that lists each of its files: `docs/README.md` (the do
+ | `docs/AUDIT_2026-12-12.md` | Repository completeness audit of 2026-12-12 (three passes: keyword scan; structure, index and superseded-part cross-reference; link and reference integrity plus a fresh rescan). Lists every open marker (to-do, to-be-decided and stand-in values), empty section and unfinished item with its file and line, and every retired item (moved, or left in place because code, tests or CI reference it). Flags only: no design value changed |
+ | `sim/mujoco/` (geared ankle study) | `sim/mujoco/geared_ankle_study.py` runs the Basic-tier walking, the loads, the dorsiflexion-stop sensitivity and the actuator probe on the stock and the 2.5:1 geared ankle and writes `docs/mechanical/GEARED_ANKLE_STUDY.md` from the saved `sim/mujoco/results/geared_ankle_results.json` (sim ESTIMATES; no spec changed); `sim/mujoco/tier_revalidation.py` is the gated Basic, Intermediate, Challenging runner (soft limits read from `docs/mechanical/joint_stops/joint_stops_<size>.json`, swing-end bars 770/742/718/695/675/675 °/s, later tiers NOT RUN unless the earlier one passes); `test/sim/test_geared_ankle_study.py` |
+ | `sim/mujoco/` (forearm effect) | `sim/mujoco/forearm_effect.py` builds each size with the old and the new (longer) forearm in a scratch folder and runs the standing arm swing and the forward reach on both; nothing is saved (`docs/mechanical/ARM_WRIST.md` section 5) |
+-| `sim/custom_model.json`, `docs/sim/CUSTOM_MODEL.md`, `docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md` (custom model, Craig 2026-12-12 4:37 AM PT; companion software track, CONTINGENT, not started) | A separate model entry, not a size: Unit-1 with custom 2035-spec motors at the knee, ankle pair, hip pitch and hip roll, same morphology, skin and controller as main. Build cost is $30,000 per robot, a ROUGH GUESS (Craig's 4:51 AM PT reference price, not a quote; the computed page estimate is kept only as a provenance note), with Craig's budget bands; test `test/sim/test_custom_model.py`. |
++| `sim/custom_model.json`, `retired/docs/sim/CUSTOM_MODEL.md`, `docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md` (custom model, Craig 2026-12-12 4:37 AM PT; companion software track, CONTINGENT, not started) | A separate model entry, not a size: Unit-1 with custom 2035-spec motors at the knee, ankle pair, hip pitch and hip roll, same morphology, skin and controller as main. Build cost is $30,000 per robot, a ROUGH GUESS (Craig's 4:51 AM PT reference price, not a quote; the computed page estimate is kept only as a provenance note), with Craig's budget bands; test `test/sim/test_custom_model.py`. |
+ | `docs/overview/FULLSIZE_SIZE_LADDER.md` | Full-size Unit-1 target size ladder (Craig, 2026-12-12 5:04 AM PT, Medium corrected 5:05 AM PT): FS-S 5 ft (1524 mm), FS-M 5 ft 6 in (1676 mm), FS-L 6 ft (182.88 cm, 1830 mm design value); sizing spec only, the existing small-scale models stay untouched and active. Standing build rule for the full-size project (Craig, 5:06 AM PT): custom-assemble-first, phase one build-at-any-cost, phase two cheapen-as-much-as-possible. |
++| `docs/mechanical/SLOT_MAP_6FT_L.md` | Six-foot L (1830 mm) slot map: every component mounting position and interface, with scaled requirement and locked $18,010 actuator baseline coverage (Craig, 2026-12-12 5:34 AM PT; specification only). |
+ | `sim/mujoco/` (walking controller) | `sim/mujoco/dcm_walk.py` (DCM walking and balance controller: footstep plan, admittance stabiliser, capture-point step adjustment, step-length dial `StepLengthDial` / `walk_dial`, trailing-heel rise `heel_deg`, off by default), `sim/mujoco/dcm_basic.py` (Basic tier with it, per-size ankle pick, `--dial`, `--knee-spring`), `sim/mujoco/reach_bound.py` (static forward-reach bound; `--hip-lean` hip-lean reach check), `sim/mujoco/walk_margins.py` (peak torque / limit, ZMP margin, push recovery), settings `sim/mujoco/dcm_walk_params.json`, results `sim/mujoco/results/walking_controller_results.json`, `sim/mujoco/results/reach_bound.json`, `sim/mujoco/results/step_dial_S.json`, `sim/mujoco/results/tightening_results.json`, `sim/mujoco/results/heel_lift_results.json` (heel lift / toe-off at S, knee spring 1.5 vs 0.95), `sim/mujoco/results/hip_lean_reach.json` (hip-lean forward reach per size); walk mode (human-style gait, Craig 5:32 AM PT on): `sim/mujoco/walk_mode_model.py` (articulation, hybrid foot, foot and full-body silicone, proposed 2.5:1 ankle as the walk-mode default), `sim/mujoco/walk_mode_eval.py`, results `sim/mujoco/results/walk_mode_results.json` and `sim/mujoco/results/foot_skin_results.json`, write-up `docs/sim/WALK_MODE_FOOT_SKIN.md`; walk mode pass 2 on the drawn 2.5:1 ankle (all six sizes, robust 3-seed search, 8-perturbation reruns, turn search, stage clearance): write-up `retired/docs/sim/WALK_MODE_PASS2.md`, results `sim/mujoco/results/walk_mode_pass2_results.json`; walk mode pass 3 (full silicone body headline: 20 mm stage clearance as a hard rule, robust-first controller, rated-torque check, normal-walk and run targets, paper actuator requirements at the 40.82 kg cap; `sim/walk_speed_requirements.py`): write-up `retired/docs/sim/WALK_MODE_PASS3.md`, results `sim/mujoco/results/walk_mode_pass3_results.json`; walk mode pass 4 (gait planner `sim/mujoco/gait4.py`: stride ramp, energy-aware step timing, human gait features; full-body turns): write-up `retired/docs/sim/WALK_MODE_PASS4.md`, results `sim/mujoco/results/walk_mode_pass4_results.json`; walk mode pass 5 (torque-aware joint layer `sim/mujoco/torque5.py`: walks hold 8/8 on the rated-torque servo model; full-body turns re-checked): write-up `retired/docs/sim/WALK_MODE_PASS5.md`, results `sim/mujoco/results/walk_mode_pass5_results.json`; walk mode pass 6 (controller variation study `sim/mujoco/walk_variation6.py`: stride timing, hip–knee torque split, arm-swing coupling): write-up `retired/docs/sim/WALK_MODE_PASS6.md`, results `sim/mujoco/results/walk_mode_pass6_results.json`; walk mode pass 7 (per-size stride-timing re-search, `sim/mujoco/timing7.py`): write-up `retired/docs/sim/WALK_MODE_PASS7.md`, results `sim/mujoco/results/walk_mode_pass7_results.json`; walk mode pass 8 (continuous stabilizer and stop fixes in `sim/mujoco/dcm_walk.py`, evaluation sets `sim/mujoco/eval_sets8.py`, planner cap `sim/mujoco/feas8.py`, 3 s stand rule, flat vs randomized-slope tuning, one-shot held-out and floor validation), `docs/sim/WALK_MODE_PASS8.md`, results `sim/mujoco/results/walk_mode_pass8_results.json`; fall-recovery / get-up skill spec (cushioning, roll-over, self-rise; not trained) `docs/sim/FALL_RECOVERY.md`; L standing-stability analysis and fix plan (practice-only failure modes, L vs HD mechanics, ranked fix screen, fresh one-shot sets `sim/mujoco/eval_sets9.py`) `docs/sim/L_STANDING_ANALYSIS.md`; expanded get-up skill set (chair, quadruped, prone push-up, side-sit, kneel, squat, floor-sit and assisted rises; paper estimates, torque screen `sim/getup_skills.py`) `docs/sim/GETUP_SKILLS.md`; stabilizer envelope study (rise-mode transitions, slow CoM mode, practice 0.5 / 1 deg tilt stress test, feasible-now vs 2030-class table; `sim/mujoco/stabilizer_envelope.py`): write-up `docs/sim/STABILIZER_ENVELOPE.md`, results `sim/mujoco/results/stabilizer_envelope.json`; heel-length study (rear sole +0 / +10 / +17 / +21 mm on practice floors, serial ankle; `sim/mujoco/heel_study.py`): write-up `docs/sim/HEEL_STUDY.md`, results `sim/mujoco/results/heel_study.json`; backward-push test (+0 / +17 mm, new-seed practice set; `sim/mujoco/push_study.py`, `sim/mujoco/eval_sets_push.py`): write-up `docs/sim/PUSH_STUDY.md`, results `sim/mujoco/results/push_study.json`; uphill 1 deg diagnosis and slope-aware step plan (`sim/mujoco/uphill.py`, runner `sim/mujoco/uphill_run.py`): write-ups `retired/docs/sim/UPHILL_DIAGNOSIS.md` and `docs/sim/UPHILL_FIX.md`, results `sim/mujoco/results/uphill_fix.json` (branch uphill-diagnosis-2026-12-11); heel-length study (rear sole +0 / +10 / +17 / +21 mm on practice floors, serial ankle; `sim/mujoco/heel_study.py`): write-up `docs/sim/HEEL_STUDY.md`, results `sim/mujoco/results/heel_study.json`; backward-push test (+0 / +17 mm, new-seed practice set; `sim/mujoco/push_study.py`, `sim/mujoco/eval_sets_push.py`): write-up `docs/sim/PUSH_STUDY.md`, results `sim/mujoco/results/push_study.json`; floor generalization test (walks of record on unseen floors, graceful / cliff verdicts, overfitting flags, three balance fixes; `sim/mujoco/floor_generalization8.py`): write-up `docs/sim/FLOOR_GENERALIZATION.md`, results `sim/mujoco/results/floor_generalization8.json`; write-up `docs/sim/WALKING_CONTROLLER.md`; test `test/sim/test_walking_controller.py`; `sim/mujoco/stair_test.py` (stair test for all six sizes, scaled residential stair up and down, strict pass rule, frozen practice / held-out split, practice-only baseline; `docs/sim/STAIR_TEST.md`); parallel DM-J6248P RSU ankle option `sim/mujoco/rsu_ankle.py` (`build_model.py --ankle rsu_j6248p`; coupled J^-T limits, +-25 deg stops, armature, motor mass; doc `docs/sim/PARALLEL_ANKLE_SIM.md`); sim fidelity upgrades 1–8, opt-in, branch sim-fidelity-2026-12-11: `sim/mujoco/fidelity.py`, `sim/mujoco/hil.py` (`docs/sim/SIM_FIDELITY_UPGRADES.md`); in-gait stabilizer search (OPEN_FLAGS B23 h): `docs/sim/STABILIZER_IN_GAIT.md` (no in-gait gain kept; picks stay at stab_gait 0); walk speed toward 1.2–1.4 m/s `sim/mujoco/walk_speed_2030.py` (`docs/sim/WALK_SPEED_1P2_1P4.md`: current-actuator ceiling and a hypothetical 2030-class actuator override, flat practice runs only; 1.2 / 1.4 m/s not reached); speed controller v1 `sim/mujoco/speed_ctrl.py` (`docs/sim/SPEED_CONTROLLER.md`: footstep MPC on the whole-body walker, 2030 variant, practice only; interim M and HD-M), code `sim/mujoco/stab_gait_search.py`, frozen one-shot floor set `sim/mujoco/eval_sets10.py`; RSU tuning pass `sim/mujoco/rsu_tune.py` on branch rsu-ankle-tuning-2026-12-11, doc `docs/sim/RSU_ANKLE_TUNING.md`; RSU ankle re-tune with a stance-width lever (`rsu_tune.py --stance`, doc `docs/sim/ANKLE_RETUNE_2026-12-12.md`, branch auto-opt-ankle-2026-12-12) |
+ | `sim/audit/` (whole-body movement audit) | `docs/sim/BODY_AUDIT.md` (every movement at all six sizes against an average adult scaled to each size, in three parts: upper body, lower body, full body), ranked issues and picks for Craig; code `sim/audit/upper_body.py`, `sim/audit/lower_body_sim.py`, `sim/audit/full_body_sim.py`, `sim/audit/human_ref.py` (sourced human values), report `sim/audit/body_audit_report.py` (+ `sim/audit/issues.md`), results `sim/audit/upper_body_results.json`, `sim/audit/lower_body_results.json`, `sim/audit/full_body_results.json`; test `test/sim/test_body_audit.py` |
+ | `docs/mechanical/ANKLE_REDESIGN_STUDY.md`, `docs/mechanical/ELBOW_UPGRADE_STUDY.md` (Craig's 5:42 AM PT audit picks) | Ankle redesign study, all six sizes (`bom/ankle_redesign_study.py`, data `sim/audit/ankle_redesign_results.json`): heel-rise torque against the stock STS3250, the 2.5:1 stage, other repo actuators and a push-off spring; dorsiflexion stops 20-32.5°; mass and CoM against the 27.2 kg cap; assumes the hybrid foot (5:54 AM PT); picks D6-D8. Elbow upgrade study (`bom/elbow_upgrade_study.py`, data `sim/audit/elbow_upgrade_results.json`): STS3250 class picked, +39.0 g in `bom/mass_gaps.py`. Basic reach bar per size: `sim/mujoco/baselines.py` `BASIC_REACH_BAR_M`. Tests `test/sim/test_audit_picks.py`. ESTIMATES. |
+@@ -130,7 +131,7 @@ Every folder has a README that lists each of its files: `docs/README.md` (the do
+ | `tools/` | `tools/print_manifest.py` exports every printed part with OpenSCAD, measures it and writes `docs/parts/PRINT_MANIFEST.md` and `docs/parts/print_manifest.json` (`--check` is the fast test); STL exports stay git-ignored |
+ | `hardware/schematics/` | `hardware/schematics/gen_interconnect.py` writes the KiCad-format system netlist `hardware/schematics/unit1_interconnect.net`, the per-size wire list `hardware/schematics/harness_wirelist.csv` and the generated tables of `docs/electrical/ELECTRONICS.md` (`--check` for CI) |
+ | `hardware/fuse_pcb/`, `hardware/reserve_bank/` | KiCad files of the two fuse boards (`docs/electrical/FUSE_PCB.md`) and of the reserve-bank electronics schematic (`docs/electrical/RESERVE_BANK_ELECTRONICS.md`), with their generator scripts |
+-| `retired/` | Retired material, in one folder with a subfolder per reason (Jade's call for Craig's review, 2026-12-11): `retired/README.md` lists every moved file (the Moved files table) and the four superseded branches with tip SHAs and restore commands; `retired/superseded/docs/` holds the 13 older design notes that used to be in `docs/archive/` (`BUILD`, `FRAME`, `MASTER_DESIGN`, `OPTIMUS_MAP`, `UBHP-1`, `INDUSTRIAL`, `PIPELINE`, `TORQUE`, `MIN_PARTS`, `OPTIONAL_SHELL`, `VISION`, `CONSTITUTION`, `FAILURES`; superseded numbers possible); `retired/branches/` keeps each superseded branch's commits as an inert `.patch` file. Nothing was deleted; decision records stay in `docs/DECISIONS.md` |
++| `retired/` | Retired material, in one folder with a subfolder per reason (Jade's call for Craig's review, 2026-12-11): `retired/README.md` lists every moved file (the Moved files table) and the four superseded branches with tip SHAs and restore commands; `retired/superseded/docs/` holds the 13 older design notes that used to be in `docs/archive/` (`BUILD`, `FRAME`, `MASTER_DESIGN`, `OPTIMUS_MAP`, `UBHP-1`, `INDUSTRIAL`, `PIPELINE`, `TORQUE`, `MIN_PARTS`, `OPTIONAL_SHELL`, `VISION`, `CONSTITUTION`, `FAILURES`; superseded numbers possible); `retired/branches/` keeps each superseded branch's commits as an inert `.patch` file. On 2026-12-12 the small-scale assembly outline and custom model also moved (`retired/docs/build/ASSEMBLY_OUTLINE.md`, `retired/docs/sim/CUSTOM_MODEL.md`) and `retired/README.md` lists what was left in place and when to retire it. Nothing was deleted; decision records stay in `docs/DECISIONS.md` |
+ | `.github/` | `.github/workflows/ci.yml` (pytest and the SCAD parameter check), `.github/workflows/auto-pr.yml` (Auto PR: when the CI workflow passes on a push to a non-main branch, except `auto-opt-*` branches, it opens a PR to main if none is open and merges it with a merge commit, only if the PR head is the commit CI passed on; a failed merge leaves the PR open with a comment and the job goes red), `.github/workflows/auto-branch-cleanup.yml` (deletes a merged PR's head branch after the CI workflow passes on main at that merge commit, only if the branch tip is contained in main and it is not main) and issue templates |
+ | `docs/img/concept/` | `Unit-1_*_Render.jpg` (Craig's concept renders, moved from the repo root) |
+ | repo root | `README.md`, `.gitignore` (Python caches, STL exports, virtualenvs) |
+diff --git a/docs/MOVED_FILES.md b/docs/MOVED_FILES.md
+index caa3961..2d9cd35 100644
+--- a/docs/MOVED_FILES.md
++++ b/docs/MOVED_FILES.md
+@@ -16,7 +16,7 @@ Old path to new path. docs/DECISIONS.md is append-only, so its older entries sti
+ | `docs/ANKLE_REDESIGN_STUDY.md` | `docs/mechanical/ANKLE_REDESIGN_STUDY.md` |
+ | `docs/ANKLE_STAGE.md` | `docs/mechanical/ANKLE_STAGE.md` |
+ | `docs/ARM_WRIST.md` | `docs/mechanical/ARM_WRIST.md` |
+-| `docs/ASSEMBLY_OUTLINE.md` | `docs/build/ASSEMBLY_OUTLINE.md` |
++| `docs/ASSEMBLY_OUTLINE.md` | `retired/docs/build/ASSEMBLY_OUTLINE.md` |
+ | `docs/BMS_FIT_OPTIONS.md` | `docs/electrical/BMS_FIT_OPTIONS.md` |
+ | `docs/BODY_AUDIT.md` | `docs/sim/BODY_AUDIT.md` |
+ | `docs/BOM.csv` | `docs/parts/BOM.csv` |
+@@ -237,3 +237,5 @@ Old path to new path. docs/DECISIONS.md is append-only, so its older entries sti
+ | `docs/sim/WALK_MODE_PASS6.md` | `retired/docs/sim/WALK_MODE_PASS6.md` |
+ | `docs/sim/WALK_MODE_PASS7.md` | `retired/docs/sim/WALK_MODE_PASS7.md` |
+ | `docs/sim/UPHILL_DIAGNOSIS.md` | `retired/docs/sim/UPHILL_DIAGNOSIS.md` |
++| `docs/build/ASSEMBLY_OUTLINE.md` | `retired/docs/build/ASSEMBLY_OUTLINE.md` |
++| `docs/sim/CUSTOM_MODEL.md` | `retired/docs/sim/CUSTOM_MODEL.md` |
+diff --git a/docs/README.md b/docs/README.md
+index afe5bb0..3dbd65d 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -32,7 +32,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
+ 
+ | File | What it is |
+ | :--- | :--- |
+-| `docs/build/ASSEMBLY_OUTLINE.md` | Unit-1 assembly outline, module by module (backlog item 141) |
++| `retired/docs/build/ASSEMBLY_OUTLINE.md` | Unit-1 assembly outline, module by module (backlog item 141) |
+ | `docs/build/BRINGUP_GUIDE.md` | first power-on and calibration of Unit-1, step by step (for a builder) |
+ | `docs/build/BUILDERS_GUIDE.md` | building Unit-1 from the documents alone |
+ | `docs/build/FAB_GUIDE.md` | building Unit-1 (Phase 5, 2026-12-09) |
+@@ -75,6 +75,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
+ | `docs/mechanical/KNEE_PAD.md` | the 135° seated-crouch knee pad (JAD-65, checklist item 45) |
+ | `docs/mechanical/KNEE_ROM_155_STUDY.md` | can the knee flex to about 155° (human deep squat 154–157°)? |
+ | `docs/mechanical/PELVIS_HOUSING.md` | the pelvis electronics bay (backlog item 39) |
++| `docs/mechanical/SLOT_MAP_6FT_L.md` | six-foot L (1830 mm) slot map: every component mounting position and interface (joint actuators, sensors, eye camera, compute, battery/BMS, power distribution, audio, harness), with the scaled requirement and whether the locked $18,010 actuator baseline covers it (Craig, 2026-12-12 5:34 AM PT; specification only) |
+ | `docs/mechanical/SPINE_OPENING.md` | the passage between the pelvis bay and the torso (and the dock window in the skin) |
+ | `docs/mechanical/TOE_TENDON_REDESIGN.md` | A tendon that reacts on the shank and unloads the ankle |
+ | `docs/mechanical/TORSO_SHELL.md` | torso shell (checklist item 37) |
+@@ -115,7 +116,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
+ | File | What it is |
+ | :--- | :--- |
+ | `docs/sim/BODY_AUDIT.md` | Unit-1 whole-body movement audit |
+-| `docs/sim/CUSTOM_MODEL.md` | the custom model (Unit-1 with custom 2035-spec leg motors): values and sources, wording interpreted, $30,000 per robot reference build cost (ROUGH GUESS) and Craig's budget bands |
++| `retired/docs/sim/CUSTOM_MODEL.md` | the custom model (Unit-1 with custom 2035-spec leg motors): values and sources, wording interpreted, $30,000 per robot reference build cost (ROUGH GUESS) and Craig's budget bands |
+ | `docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md` | the software improvement plan as the companion track to the custom model (speed, slopes, HD turn, stairs, L standing); CONTINGENT, no implementation done |
+ | `docs/sim/SIM_MASS.md` | the mass the sim carries, per size |
+ | `docs/sim/SIM_RESULTS.md` | Phase 3 sim at the base size (sections 1–6) and Phase 5 sim on the six size variants (section 7). Generated by `sim/run_sim.py`; do not edit by hand. |
+@@ -224,3 +225,5 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
+ The 13 older design notes that lived in the former archive folder are now in `retired/superseded/docs/` (see `retired/README.md`, Moved files table). Superseded numbers possible.
+ 
+ Walk passes 2 to 7 and the uphill 1° diagnosis were retired on 2026-12-12 (superseded by walk pass 8 and by `docs/sim/UPHILL_FIX.md`); they are in `retired/docs/sim/`: `retired/docs/sim/WALK_MODE_PASS2.md`, `retired/docs/sim/WALK_MODE_PASS3.md`, `retired/docs/sim/WALK_MODE_PASS4.md`, `retired/docs/sim/WALK_MODE_PASS5.md`, `retired/docs/sim/WALK_MODE_PASS6.md`, `retired/docs/sim/WALK_MODE_PASS7.md`, `retired/docs/sim/UPHILL_DIAGNOSIS.md`. Old paths resolve through `docs/MOVED_FILES.md`.
++
++The small-scale (449–584 mm era) assembly outline and custom model were retired on 2026-12-12 (Craig, 5:36 AM PT; the full-size ladder and six-foot L replace the small sizes as the target): `retired/docs/build/ASSEMBLY_OUTLINE.md` and `retired/docs/sim/CUSTOM_MODEL.md`. Old paths resolve through `docs/MOVED_FILES.md`; the retire-when list for everything left in place is in `retired/README.md`.
+diff --git a/docs/build/FAB_GUIDE.md b/docs/build/FAB_GUIDE.md
+index 17b54ab..c656ff7 100644
+--- a/docs/build/FAB_GUIDE.md
++++ b/docs/build/FAB_GUIDE.md
+@@ -66,7 +66,7 @@ Total 71 servos and actuators (67 frame + 4 face; the two knees and the two hip
+ 2. **Print and post-cure** the frame parts. Check the clearance gauge: every joint must reach its full range on the bare frame (`docs/overview/SCALE.md`, bare-frame clearance requirement).
+ 3. **Cut and drill the pins**; dry-fit each joint with its pin and check the 0.5 mm gaps through the sweep before gluing.
+ 4. **Legs first:** heat spreader under each servo with thermal paste, servos into the femur and the stacked hip blocks (slide in along Y, cover plate closes), knee pins glued, knee drum on the tibia and spring anchor on the femur (`cad/knee_assist.scad`; set the spring preload at a straight knee), tibia (not drawn yet; child setback ≥ 31.5 mm, tongue ≤ 21 mm), ankles, forefoot and toes.
+-5. **Torso:** power path in this order — battery main feed, **kill switch on the main feed** (independent of firmware and all three lines), 125 A main fuse, bus bar (co-located with the battery, about 0.3 m of 1/0 AWG, Craig decided G-1, 2026-12-10 1:09 AM PT, was 2 AWG; order from the pack: pack → F0 125 A MEGA → K1 GV200 → bus bar), then per branch an input fuse, a converter, an output fuse (`docs/overview/SYSTEMS_SPEC.md` section 11: 4 × 12 V trimmed to 11.5 V, 5 × 6 V trimmed to 6.0 V, 1 × SBC at 12.0 V, one 5 V logic converter), with the OVP between each 12 V converter and its output fuse (Craig-approved, t331u and voice call 2026-12-09). Set each converter's trim resistor and measure it before connecting any load. Then the PCM brick (429 g), SBC, hand servo pack, speakers, fan. **Current placement (4:05 AM PT, 2026-12-10; the old text here said the S battery and converters go in the pelvis and the S torso is 110–115 % full):** the 12 converters, the TinyBMS and the MEGA fuse go in the **pelvis bay** (HD-S, HD-M, L, HD; on **S and M the 125 A MEGA F0 sits in the pod at the pack terminals**, Craig's call 4:43 AM PT, `docs/DECISIONS.md`); the pack is in the **rear pod** at S and M (6S1P) and **in the pelvis bay on end** at L and HD (Nexus 6S2P); the contactor and bank are in the pod (`docs/mechanical/PELVIS_HOUSING.md`, `docs/electrical/CONTACTOR_FIT.md`). The S torso is deepened to 116 mm and about 69 % full (accepted by Craig, 3:27 AM PT). Module order: `docs/build/ASSEMBLY_OUTLINE.md`.
++5. **Torso:** power path in this order — battery main feed, **kill switch on the main feed** (independent of firmware and all three lines), 125 A main fuse, bus bar (co-located with the battery, about 0.3 m of 1/0 AWG, Craig decided G-1, 2026-12-10 1:09 AM PT, was 2 AWG; order from the pack: pack → F0 125 A MEGA → K1 GV200 → bus bar), then per branch an input fuse, a converter, an output fuse (`docs/overview/SYSTEMS_SPEC.md` section 11: 4 × 12 V trimmed to 11.5 V, 5 × 6 V trimmed to 6.0 V, 1 × SBC at 12.0 V, one 5 V logic converter), with the OVP between each 12 V converter and its output fuse (Craig-approved, t331u and voice call 2026-12-09). Set each converter's trim resistor and measure it before connecting any load. Then the PCM brick (429 g), SBC, hand servo pack, speakers, fan. **Current placement (4:05 AM PT, 2026-12-10; the old text here said the S battery and converters go in the pelvis and the S torso is 110–115 % full):** the 12 converters, the TinyBMS and the MEGA fuse go in the **pelvis bay** (HD-S, HD-M, L, HD; on **S and M the 125 A MEGA F0 sits in the pod at the pack terminals**, Craig's call 4:43 AM PT, `docs/DECISIONS.md`); the pack is in the **rear pod** at S and M (6S1P) and **in the pelvis bay on end** at L and HD (Nexus 6S2P); the contactor and bank are in the pod (`docs/mechanical/PELVIS_HOUSING.md`, `docs/electrical/CONTACTOR_FIT.md`). The S torso is deepened to 116 mm and about 69 % full (accepted by Craig, 3:27 AM PT). Module order: `retired/docs/build/ASSEMBLY_OUTLINE.md`.
+ 6. **Arms and hands:** shoulder blocks, elbows, Bowden sheaths routed outside the bars on cable guides, tendons strung through a take-up carrier per loop (`cad/tendon_takeup.scad`, Craig-approved t331u); firmware adds the elbow sheath compensation (`firmware/NOTES.md`).
+ 7. **Head:** eye hemispheres on the shared neck tilt, jaw servo, LED pupils.
+ 8. **Gate checks bare-frame:** kill switch cuts all power with firmware running; range-of-motion sweep; stand on two legs at the stance target (−15, −212 mm at S) and log the knee temperature before any skin goes on.
+-- 
+2.47.3
+
+
+From f26b52d9696540fc42ae7e35f889e6fbd51a0b34 Mon Sep 17 00:00:00 2001
+From: Craig <craigralls3@gmail.com>
+Date: Sat, 12 Dec 2026 06:06:58 -0800
+Subject: [PATCH 5/7] Bring main (0b9d118) into auto-opt-ankle-2026-12-12, part
+ 3: size ladder, custom model software track and sim README as merged locally.
+ (Jade)
+
+---
+ docs/overview/FULLSIZE_SIZE_LADDER.md   | 2 +-
+ docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md | 2 +-
+ sim/README.md                           | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/docs/overview/FULLSIZE_SIZE_LADDER.md b/docs/overview/FULLSIZE_SIZE_LADDER.md
+index 0a05be5..8f7a7b3 100644
+--- a/docs/overview/FULLSIZE_SIZE_LADDER.md
++++ b/docs/overview/FULLSIZE_SIZE_LADDER.md
+@@ -34,4 +34,4 @@ The six-foot L full-size scaling (factor 1830/584) is a parallel effort that bui
+ 
+ **Cost philosophy (full-size project).** Phase one: build-at-any-cost. Get a working full-size robot assembled with custom parts first, without optimizing for price. Phase two: cheapen-as-much-as-possible, which means swapping in cheaper stock parts and simplifying components, as a separate later phase. (Craig, 2026-12-12 5:06 AM PT.)
+ 
+-This cost philosophy applies to the full-size project. The earlier small-scale budget bands (under $15,000 fine; $15,000–20,000 sweating it but possibly proceeding; over $20,000 walk away from custom parts) were for the small-scale custom model (`docs/sim/CUSTOM_MODEL.md`).
++This cost philosophy applies to the full-size project. The earlier small-scale budget bands (under $15,000 fine; $15,000–20,000 sweating it but possibly proceeding; over $20,000 walk away from custom parts) were for the small-scale custom model (`retired/docs/sim/CUSTOM_MODEL.md`).
+diff --git a/docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md b/docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md
+index 5b08334..8b45574 100644
+--- a/docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md
++++ b/docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md
+@@ -1,6 +1,6 @@
+ # CUSTOM_MODEL_SOFTWARE_TRACK.md — Unit-1 software improvement plan, the companion track to the custom model (CONTINGENT, not started)
+ 
+-*Jade, 2026-12-12. Craig ruled at about 4:48 AM PT that better software is a parallel workstream, not a blocker for the custom model (`sim/custom_model.json`, `docs/sim/CUSTOM_MODEL.md`). This page is the plan card posted at about 4:28 AM PT, kept as written (source: the card, /workspace/sw-plan/card.md). **CONTINGENT: no implementation has been done.** Nothing was run, tuned or committed for it. All figures are simulation ESTIMATES from main 7707b8e on practice sets only.*
++*Jade, 2026-12-12. Craig ruled at about 4:48 AM PT that better software is a parallel workstream, not a blocker for the custom model (`sim/custom_model.json`, `retired/docs/sim/CUSTOM_MODEL.md`). This page is the plan card posted at about 4:28 AM PT, kept as written (source: the card, /workspace/sw-plan/card.md). **CONTINGENT: no implementation has been done.** Nothing was run, tuned or committed for it. All figures are simulation ESTIMATES from main 7707b8e on practice sets only.*
+ 
+ Status of the condition: the plan applies only if the unlimited-hardware run shows the controller, not the motors, is the ceiling. The card's "unverified early read" below dates from 4:28 AM PT, before the unlimited run's final table; it has not been updated here.
+ 
+diff --git a/sim/README.md b/sim/README.md
+index 5d1194d..d2d290e 100644
+--- a/sim/README.md
++++ b/sim/README.md
+@@ -8,7 +8,7 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/`
+ | :--- | :--- |
+ | `sim/ak45_knee.py` | Applied AK45-10 knee block (cad/ak45_knee.scad, cad/ak45_knee_lib.scad): per-size geometry, rendered masses, thigh and shank CoM changes, the stiffer stage-1 assist ... |
+ | `sim/budget.py` | Unit-1 mass budget (base size), the single source for the sim |
+-| `sim/custom_model.json` | the "custom model" entry: Unit-1 with custom 2035-spec leg motors (knee, ankle pair, hip pitch, hip roll), build cost ($30,000 per robot reference price, ROUGH GUESS, Craig 4:51 AM PT) and Craig's budget bands; a separate model entry, not a size, not in `variants.py` (paper model, see docs/sim/CUSTOM_MODEL.md) |
++| `sim/custom_model.json` | the "custom model" entry: Unit-1 with custom 2035-spec leg motors (knee, ankle pair, hip pitch, hip roll), build cost ($30,000 per robot reference price, ROUGH GUESS, Craig 4:51 AM PT) and Craig's budget bands; a separate model entry, not a size, not in `variants.py` (paper model, see retired/docs/sim/CUSTOM_MODEL.md) |
+ | `sim/unit1_L_fullsize_6ft.json` | six-foot target (1830 mm), full-size L: paper model of L rescaled by 1830/584 (geometry, 62.67 mm clearance, skin, mass, per-joint actuator requirements from sim/actuator_sizing_literal.py, battery, hybrid ROUGH GUESS cost); no motor assigned; no existing size changed (Craig, 2026-12-12 5:00 AM PT) |
+ | `sim/hip_yaw_clearance.py` | Hip-yaw clearance between the two legs: why the full swept circle is not reachable, the reachable-range gap per size, and the toe-in limit with the hips flexed (writes the generated block of docs/mechanical/HIP_YAW_CLEARANCE.md); `--firmware` writes the per-leg hip-yaw band table (E113, skin rule) into `firmware/include/joint_limits.h` |
+ | `sim/joint_stops.py` | Unit-1 joint stops: hard (physical) and soft (firmware) stops for the joints that used AAOS stand-in ranges |
+-- 
+2.47.3
+
+
+From a388827dff518aef22c5b02e30efe507a5799b82 Mon Sep 17 00:00:00 2001
+From: Craig <craigralls3@gmail.com>
+Date: Sat, 12 Dec 2026 06:07:02 -0800
+Subject: [PATCH 6/7] Bring main into auto-opt-ankle-2026-12-12: remove
+ docs/build/ASSEMBLY_OUTLINE.md, moved to retired/ on main. (Jade)
+
+---
+ docs/build/ASSEMBLY_OUTLINE.md | 31 -------------------------------
+ 1 file changed, 31 deletions(-)
+ delete mode 100644 docs/build/ASSEMBLY_OUTLINE.md
+
+diff --git a/docs/build/ASSEMBLY_OUTLINE.md b/docs/build/ASSEMBLY_OUTLINE.md
+deleted file mode 100644
+index 6928a8c..0000000
+--- a/docs/build/ASSEMBLY_OUTLINE.md
++++ /dev/null
+@@ -1,31 +0,0 @@
+-# ASSEMBLY_OUTLINE.md — Unit-1 assembly outline, module by module (backlog item 141)
+-
+-Status: outline by Jade (2026-12-10, about 4:10 AM PT; Craig approved closing this item at 3:45 AM PT). It is a **map**, not a procedure: it names each module, what goes in it, the order, the document that holds the numbers, and the gate that closes it. It repeats no numbers that live elsewhere. Nothing is built; every pass value is a design value until `docs/BENCH_PROCEDURES.md` section 3 is filled in. The step-by-step order of the builder is `docs/build/FAB_GUIDE.md` section 5 and the gates are `docs/build/BUILDERS_GUIDE.md` section 7; this file does not change either.
+-
+-## Order
+-
+-| # | Module | What goes in | Document | Closed by |
+-| :--- | :--- | :--- | :--- | :--- |
+-| 0 | Servos on the bench | Every servo tested on its rail, IDs set | `docs/electrical/pinout.md`, `docs/build/FAB_GUIDE.md` 5.1 | Gate 4 |
+-| 1 | Printed frame | Every printed part, post-cured; bare-frame clearance gauge | `docs/parts/print_manifest.json`, `docs/overview/SCALE.md` | Clearance gauge (0.5 mm) |
+-| 2 | Legs: foot and toes, ankle, shin and knee block, thigh, hip block | Servos with heat spreaders, AK45-10 knee, springs, pins | `docs/mechanical/ANKLE_JOINT.md`, `docs/mechanical/AK45_KNEE_BLOCK.md`, `docs/mechanical/JOINT_STOPS.md` | Range sweep per joint |
+-| 3 | Pelvis bay | 12 converters on two decks, OVP modules, MEGA fuse, bus bars, TinyBMS; Nexus 6S2P pack on end at L and HD | `docs/mechanical/PELVIS_HOUSING.md` | Gate 0 |
+-| 4 | Rear pod | Pack (6S1P) at S and M, supercap bank, contactor(s), dock contacts on its rear face | `docs/electrical/CONTACTOR_FIT.md`, `docs/electrical/CHARGING_DOCK.md` | Gates 1 and 2 |
+-| 5 | Torso | PCM brick, SBC, controller, speakers, fan with its intake panels and window | `docs/mechanical/TORSO_SHELL.md`, `docs/mechanical/TORSO_VENTS.md` | Gate 3 |
+-| 6 | Spine passage | Harness through the torso floor opening, edge frame fitted first | `docs/mechanical/SPINE_OPENING.md` | Continuity, power off |
+-| 7 | Harness | Main path, branches, trim, ground, data lines, labels | `docs/build/BUILDERS_GUIDE.md` section 6, `docs/overview/SYSTEMS_SPEC.md` section 11 | Gates 0 to 3 |
+-| 8 | Arms and hands | Shoulder blocks, elbows (lengthened forearms), sheaths, tendons and take-ups | `docs/mechanical/HANDS.md`, `cad/forearm.scad`, `cad/tendon_takeup.scad` | Gate 5 |
+-| 9 | Head | Eyes, jaw, neck tilt, LEDs | `docs/mechanical/HEAD_DESIGN.md` | Gate 5 |
+-| 10 | Bare-frame checks | Kill switch cuts all power with firmware running; range sweep; stand and log the knee temperature | `docs/build/BUILDERS_GUIDE.md` section 7 | Gates 5 and 6 |
+-| 11 | Skin last | Skin snaps on; windows kept open over the dock contacts and the vents | `docs/thermal/SKIN_OUTSIDE_MODEL.md`, `docs/mechanical/SPINE_OPENING.md` section 5 | Gate 7 |
+-
+-## Rules that hold for every module
+-
+-- Do not connect a servo before gates 0 to 3 pass (`docs/build/BUILDERS_GUIDE.md` section 5).
+-- Pack and contactor go in last in their module and out first; the kill switch operates the contactor coil only.
+-- No skin before the bare-frame checks are logged.
+-- Where a document and the CAD disagree, the CAD and the generated pages win and the document is stale; add it to `docs/OPEN_FLAGS.md`.
+-
+-## Not in this outline
+-
+-Later-phase articulation (hip flexion to 120°, head ±80°, neck bend, swiveling ankle, knee twist, finger splay, spine bend and rotation, shoulder girdle, the masculine and feminine variants) is **parked** with no design work (Craig, 4:05 AM PT; `docs/DECISIONS.md`). Parts, ordering and stock are the fabricator's.
+-- 
+2.47.3
+
+
+From e681d7e507f2c3ec881c9f228d3d10565901ea74 Mon Sep 17 00:00:00 2001
+From: Craig <craigralls3@gmail.com>
+Date: Sat, 12 Dec 2026 06:07:05 -0800
+Subject: [PATCH 7/7] Bring main into auto-opt-ankle-2026-12-12: remove
+ docs/sim/CUSTOM_MODEL.md, moved to retired/ on main. (Jade)
+
+---
+ docs/sim/CUSTOM_MODEL.md | 54 ----------------------------------------
+ 1 file changed, 54 deletions(-)
+ delete mode 100644 docs/sim/CUSTOM_MODEL.md
+
+diff --git a/docs/sim/CUSTOM_MODEL.md b/docs/sim/CUSTOM_MODEL.md
+deleted file mode 100644
+index 302f247..0000000
+--- a/docs/sim/CUSTOM_MODEL.md
++++ /dev/null
+@@ -1,54 +0,0 @@
+-# CUSTOM_MODEL.md — Unit-1 custom model (custom 2035-spec leg motors)
+-
+-*Jade, 2026-12-12. Asked by Craig Ralls at about 4:37 AM PT; placement and cost-note picks at about 4:38 AM PT. PAPER MODEL: nothing is built, quoted or measured, and no simulation was run for it. Every number is a requirement line or a rough guess. **Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today.***
+-
+-The "custom model" is its own model entry, not a size and not a branch. Its data is in `sim/custom_model.json` and its check is `test/sim/test_custom_model.py`. It is deliberately **not** in `sim/variants.py` `VARIANTS`, so nothing that loops over the six sizes picks it up.
+-
+-## What it is
+-
+-Unit-1 with a custom 2035-spec motor at every leg joint: the knee, the ankle actuator pair, the hip pitch and the hip roll. Everything else is the same as the main model, by reference: the six sizes (`sim/variants.py`), the morphology (`cad/unit1_master.scad`), the full silicone skin, the walking controller, and the model of record for the joints it does not lift (hip yaw, arms).
+-
+-## Values and sources
+-
+-All per size S / HD-S / M / HD-M / L / HD. The numbers match the 2035-spec definition used in the 2035-spec simulation (the file ihw.py in the idealized-hardware job folder on the box, unit1_ideal_hw/work, read only). Estimates.
+-
+-| Joint | Peak N·m | Speed under load, rad/s | Source |
+-| :--- | :--- | :--- | :--- |
+-| Knee (2 per robot) | 12.7 / 13.8 / 14.2 / 15.8 / 15.8 / 16.8 | 23.2 / 22.0 / 21.0 / 20.1 / 19.3 / 19.3 (at 25 % of peak) | ROADMAP "Parts upgrades required for the 2035 goal", E86 |
+-| Ankle pitch (4 per robot, a pair per ankle) | 34.1 / 36.1 / 37.6 / 40.5 / 41.2 / 42.5 (incl. rotor term) | 15.7 / 14.8 / 14.1 / 13.4 / 12.8 / 12.8 at 8.5 / 9.0 / 9.4 / 10.1 / 10.3 / 10.6 N·m | ROADMAP Ankle actuator row, E100 |
+-| Hip pitch (2 per robot) | 9.1 / 10.3 / 10.8 / 12.6 / 12.8 / 13.8 | 15.4 / 14.8 / 14.3 / 13.8 / 13.4 / 13.4 | ACTUATOR_SIZING_1P4 section 6 table 2 (1.4 m/s), E114 |
+-| Hip roll (2 per robot) | 8.8 / 9.9 / 10.5 / 12.1 / 12.5 / 13.3 | 3.7 / 3.5 / 3.3 / 3.1 / 3.0 / 3.0 | same table, E102, E105 |
+-| Ankle roll | 3.5 / 4.3 / 4.6 / 5.5 / 5.7 / 6.2 | TBD (no repo number) | same table |
+-
+-The no-load speeds in the JSON are derived with the what-if formula and labeled so. The ankle pitch spec also carries Craig's 4:10 AM PT pick of an 18 V minimum with firmware derating (E83).
+-
+-## Wording that was interpreted
+-
+-- "AK45-10-class knee": the AK45-10 is the current knee. It is read as the 2035-spec knee (E86). The gap it closes is x2.29–2.47 on peak and x3.10–4.40 on continuous duty.
+-- Hip roll "1.4× spec": the repo gap is x1.09–1.28 (E102, E105). No multiplier was applied; the values are the 1.4 m/s lines, the same as the what-if. Craig to confirm if he meant something else.
+-
+-## Build cost (ROUGH GUESS, NOT A QUOTE)
+-
+-**$30,000 per robot (ROUGH GUESS; no vendor quote exists).** Provenance: Craig ruling 2026-12-12 4:51 AM: $30,000 reference price. It is Craig's reference price, not a supplier quote and not computed from a vendor page.
+-
+-**Craig ruling 2026-12-12 4:48 AM: custom motors treated as orderable now; buildable today.** This replaces Craig's 4:38 AM pick wording ("buildable once vendor quotes confirm the custom motors"). It is his ruling, not a vendor statement: no real vendor quote exists. 10 motors per robot (2 knee, 2 hip pitch, 2 hip roll, 4 ankle).
+-
+-**Craig's budget bands (total custom-parts cost):** under $15,000 is fine; $15,000–20,000 means sweating it but possibly proceeding; over $20,000 means walking away from custom parts and sticking with stock motors plus better software. The $30,000 reference price is over $20,000 (a rough guess, so unconfirmed).
+-
+-Vendor quotes, prototype fees and the engineering fee are for the fabricator.
+-
+-### Source estimate (provenance only; NOT the displayed cost)
+-
+-Before Craig's 4:51 AM ruling the cost was estimated from the authored example page of customhumanoidactuator.com (its prices are authored examples, not supplier data). That estimate is kept in the JSON field `build_cost.source_estimate_note` so the record stays honest. It is not the cost of this model. The page's formula: unit total = round((direct unit assumption + base lot NRE ÷ quantity) × 1.28), direct 2,464.65, NRE 1,620; each motor type is its own lot (2N units for knee, hip pitch and hip roll, 4N for the ankle, for N robots).
+-
+-| Case | Page-rounded unit prices | Unrounded arithmetic |
+-| :--- | :--- | :--- |
+-| One robot, prototype set | $39,844 | $39,841.92 |
+-| Per robot, 5-robot batch | $33,204 | $33,206.40 |
+-| Per robot, 10-robot batch | $32,376 | $32,376.96 |
+-
+-The page cannot give one exact number (it prices only its default ankle target, covers 1–12 units and does not forecast volume savings), so the range endpoints are stored there with the reasons.
+-
+-## Companion software track
+-
+-Better software is a parallel workstream, not a blocker (Craig, 4:48 AM PT). The plan is in `docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md`, marked CONTINGENT; no implementation has been done. The custom model's morphology, skin and controller stay the same as main, and no other model was changed.
+-- 
+2.47.3
+
