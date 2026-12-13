@@ -3666,3 +3666,16 @@ Basis: the entry above, 104.32 kg. Decisions and spec text only; no part change,
 - **Docs:** docs/overview/FULLSIZE_MASS_BUDGET.md section 20 (and the decisions paragraph in docs/mechanical/SLOT_MAP_6FT_L.md).
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-13, about 8:35 AM PT — RSU ankle re-tune pass 2, daily step 5 (Jade, branch auto-opt-ankle-2026-12-13; auto-run under Craig's daily routine)
+
+Scheduled daily run (7:52 AM PT). Continues the 2026-12-12 stance-width pass. Practice and tuning sets only, 2 processes at nice 19, 576 runs, 7:54-8:16 AM PT. All numbers are MuJoCo sim ESTIMATES. Commits on the branch: `5c3f0e8` (code `sim/mujoco/rsu_tune.py --stance2` / `--export-stance2`, results `sim/mujoco/results/ankle_retune_2026-12-13.json`, results README row) and `554ab86` (write-up `docs/sim/ANKLE_RETUNE_2026-12-13.md`, docs README row, root README mention).
+
+- Strict stays 0 at every size (no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged.
+- Lever: stance width dw per side paired with the existing gains. L (around dw 30 mm, k_ank 2): dw 40 / 50 mm with k_ank 2 and 1, and dw 30 / 40 mm with knee_kp x1.15. The other five sizes (around the round-4 pick): dw 0 / 5 / 10 mm with knee_kp x0.85 and x1.15.
+- **No candidate adopted at any size; every 12-12 pick of record stays** (L dw 30 mm, about 6.0 deg hip roll, k_ank 2; round-4 picks elsewhere). Best L candidate, dw 40 mm (about 8.0 deg): worst upright clearance on the stand set -33.0 -> -14.4 mm (best run -7.3 mm), but upright runs over the 48 practice runs 22 -> 16, so the pass rule rejects it. HD-M and HD lose 7-9 upright runs with the knee_kp steps; S, HD-S and M show no net gain.
+- Randomization widened one step (the 12-12 pass was stable): new practice set WIDE2, seeds 50-55, friction x0.45, pelvis mass +8 %, knee x0.965 / x1.035 and two combined runs. The records hold under it (WIDE2 upright of 6 at the record: L 2, HD 3, HD-M 5, S / HD-S / M 0). Push, terrain and latency are still not supported by the runner.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change. This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: keep all 12-12 picks; next pass tries L at 35 mm with an ankle-roll stabilizer gain step, WIDE2 kept unless a pass regresses.
+
+No approved spec changed with this entry.
