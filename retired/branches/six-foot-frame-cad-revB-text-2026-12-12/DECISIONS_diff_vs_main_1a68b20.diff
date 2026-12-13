@@ -1,0 +1,48 @@
+diff --git a/docs/DECISIONS.md b/docs/DECISIONS.md
+index 16b4b44..3c1e342 100644
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -3598,17 +3598,9 @@ No approved spec of the small-scale sizes changed with this entry.
+ 
+ **Open:** the bench cooling test of the QBE4120N060N76 (for the fabricator); if it fails the placeholders stay (+4.2 kg) or the SD-1000L-12 fallback applies. No approved spec of the small-scale sizes changed with this entry.
+ 
+-## 2026-12-12, about 9:40 PM PT — Six-foot L shoulder pitch RS03 to RS04 (Craig 8:53 PM PT)
+-
+-**Decision (Craig, 8:53 PM PT; push go 9:03 PM PT):** S07 shoulder pitch x2 RobStride RS03 to RS04 (the RS03 ran 38-39 N·m RMS in the sim against its 20 N·m continuous rating). `sim/mujoco/six_foot_optapply.py` builds it by default (`OPT_NO_SHOULDER_RS04=1` keeps the RS03). RS04 is a full stock match (120 / 40 N·m, 15-60 V), so the buildability class does not change.
+-
+-**Result (ESTIMATES, practice sets only), on main 92a1290 with the hand-rail converter swap as the sim default:** mass 102.63 kg to **103.77 kg (228.8 lb)** (+1.14 kg with fasteners); cost $31,662.29 to **$31,722.29** (+$60.00, repo parts list prices). Sim: verify 5/5, stand 19/19, flat 19/19 (base: 19/19, 19/19, 5/5). Shoulder pitch RMS 46.4 / 45.8 N·m mean, worst 48.2, against 40 N·m continuous: **still over the rating** (about 1.15 x; the RS03 was 1.9 x). Alone on the PR #78 base (no converter swap): 106.85 to 107.99 kg, flat 19/19, stand 19/19, verify 5/5.
+-
+-**Open / flags:** shoulder pitch bench duty (for the fabricator); the mass is 3.77 kg over the 100 kg target. No approved spec of the small-scale sizes changed with this entry.
+-
+ ## 2026-12-12, about 9:30 PM PT — Six-foot L frame fabrication CAD rev B: text files in the repo, binaries on Google Drive (Craig approved the push 8:44 PM PT; split chosen 9:24 PM PT)
+ 
+-Frame CAD rev B for the six-foot L is added under cad/frame_6ftL/revB/, re-applied on current main 41ec3e0 (PR #81) as a fresh branch. The package was built on main 1fd128a (PR #72) with S31 as the MyActuator RMD-X8-P18-90 at 1:1. Rev A of this package was a local draft and was never committed.
++Frame CAD rev B for the six-foot L is added under cad/frame_6ftL/revB/, re-applied on current main 92a1290 (PR #80) as a fresh branch. The package was built on main 1fd128a (PR #72) with S31 as the MyActuator RMD-X8-P18-90 at 1:1. Rev A of this package was a local draft and was never committed.
+ 
+ - **Split (Craig, 9:24 PM PT):** only the text files go into the repo (STEP models, markdown, CSV, JSON, scripts). The 38 binary files (35 PDFs: 31 drawing sheets, parts list, cover and the merged drawings PDF in two places; 2 preview PNGs; the package zip) are on Google Drive in the folder "Unit-1 Frame CAD rev B (2026-12-12)". The PDFs are in one archive there. Each binary and the folder link are listed in cad/frame_6ftL/revB/BINARIES_ON_DRIVE.md. Loose STL meshes are git-ignored and are inside the package zip.
+ - **Contents:** 31 part designs / 73 pieces. Model mass 19.47 kg as modelled, about 15.64 kg after the P1 pocketing percentages; machining estimate $16,115-32,230 (ESTIMATES, not quotes). Every rev A AMBIGUITIES item is resolved with the recommended option; see AMBIGUITIES_RESOLVED.md.
+@@ -3617,24 +3609,3 @@ Frame CAD rev B for the six-foot L is added under cad/frame_6ftL/revB/, re-appli
+ - **Status:** DRAFT for review. Nothing is ordered and nobody is contacted.
+ 
+ No approved spec of the small-scale sizes changed with this entry.
+-
+-## 2026-12-12, about 7:50 PM PT — S31 girdle elevation: stock MyActuator X8-90 replaces the RS04 + custom 3:1 stage (Craig go 7:48 PM PT)
+-
+-Stock first found a full match: MyActuator RMD-X8-P18-90-C-N, 1:1 (0.85 kg, 90 / 25 N·m, 10-57 V), against the joint-side requirement 79.5 / 15.9 N·m, 34 rpm (the "at the servo, before the 3:1" wording in the slot map was a mis-label). The custom 3:1 stage placeholder is retired; a gravity-assist spring kit remains a custom placeholder. Mass -1.57 kg: 101.20 kg on the 102.77 kg basis, 105.28 kg on the 106.85 kg design mass after PR #78, 101.06 kg with the hand-rail converter swap that PR #80 made the sim default, 102.20 kg on the 103.77 kg design mass after the shoulder pitch RS04 (PR #81) (ESTIMATE); cost +$650.00 to $32,372.29 from $31,722.29 (ESTIMATE). Regen limit must derate before 56 V. Detail: `docs/overview/FULLSIZE_MASS_BUDGET.md` section 17. Sim model `sim/mujoco/six_foot_girdle_neck.py` updated for the S31 mass and joint cap (rebuilt 101.20 kg). Re-applied on main 41ec3e0 after D5 (PR #74), the heel record (PR #75), the S63 conditional record (PR #77), the optimization-scan items (PR #78), the buildability and regen spec (PR #79), the hand-rail converter swap default (PR #80), the shoulder pitch RS04 (PR #81) and the frame CAD rev B text files (PR #83); append-only, main ab4d03f prefix checked by sha256 and length. Buildability script rerun on this tree (`python3 tools/buildability/buildability.py`): 69.23% buildable / applicable (126 / 182 positions), unchanged from main ab4d03f; S31 stays counted not buildable because the gravity-assist spring kit is still a custom sub-part.
+-
+-No approved spec of the small-scale sizes changed with this entry.
+-
+-## 2026-12-12, about 9:00 PM PT — Six-foot L gap fixes: four Teensy 4.1 CAN nodes, brow camera, 256 GB SSD, RS05 shortfall (Craig's go, 7:55 PM PT; recommended options)
+-
+-Craig said go at 7:55 PM PT and took the recommended options. Rules: stock first, lighter wins when it meets the requirement, a partial match is never slotted (it becomes "custom placeholder (no full stock match)" sized to the full requirement). Design picks only; nothing ordered, nobody contacted. The sim model mass is not changed (delta +0.165 kg, about +0.15 %, well under the sim's +/-4 % mass check); carry the delta into the final battery.
+-
+-- **CAN gap:** S47a 4 x PJRC Teensy 4.1 (3 CAN ports each, 12 ports for 10 buses, 3 + 3 + 2 + 2; $31.50 each, about 15 g each ESTIMATE) and S49 raised from 1 to 10 SK Pang isolated 3.3 V CAN breakouts (one per bus, +9 x $48.01 ESTIMATE, about 10 g each ESTIMATE). The 10 x Waveshare USB-CAN-A (S79, $183.10) are removed: they put USB and Linux in the motion path, which SYSTEMS_SPEC section 6 forbids.
+-- **Camera:** S34 brow camera (Arducam B0179) confirmed as the vision camera; no camera in the rotating eyes. S35 ZED Mini kept (Craig 7:55 PM PT).
+-- **Storage:** S48a TEAMGROUP MP33 256 GB M.2 2280 NVMe (6 g datasheet, $58.99), the lightest stock SSD found with a stated mass. 256 GB confirmed by Craig 7:55 PM PT.
+-- **RS05 shortfall:** S20 forearm roll (2) and S24 head yaw (1) stay stock RS05 (Craig 7:55 PM PT: requirement from the sim load, 0.4-0.6 N·m peak). S21 / S22 wrists (4): Craig's 7:55 PM PT choice kept them as custom placeholders, but PR #78 (optimization-scan items, merged about 8:49 PM PT) has since slotted the stock RobStride RS00 (14 / 5 N·m, a full match) there, so the wrists are left as RS00 and no custom placeholder is added. S09 shoulder yaw unchanged (separate yaw retune).
+-- **Mass (ESTIMATE, incl. 6 % fasteners):** Teensy 0.064 + 9 transceivers 0.095 + SSD 0.006 = **+0.165 kg**. On the PR #85 basis (X8-90 girdle, 102.20 kg): **102.37 kg**. Wiring for the added transceiver nodes not counted (TBD).
+-- **Cost (ESTIMATE where marked):** +$126.00 Teensy, +$432.09 transceivers, +$58.99 SSD, -$183.10 USB-CAN-A = **+$433.98 stock**, no custom change. On the PR #85 basis: $32,372.29 to **$32,806.27** ($31,076.27 stock + $1,730.00 custom).
+-- **Docs:** `docs/mechanical/SLOT_MAP_6FT_L.md` (S34, S35, S47, S47a, S48a, S49, S79 rows, counts, priced list) and `docs/overview/FULLSIZE_MASS_BUDGET.md` section 18. Re-applied on main ac05a98 (PR #85) as a fresh branch from the gaps commit fdf867b (originally based on main 41ec3e0); the conflicts with the X8-90 girdle change (PR #85) in this file, the slot map and the mass budget were resolved by hand, and the mass budget section is renumbered 17 to 18 because PR #85 took section 17.
+-- **Buildability (tools/buildability/buildability.py, rerun on this tree):** the slot map now parses 207 positions in 84 slot ids and the old PROBLEM line (S49: class sum 10 != slot count 1) is gone because S49 is a count-10 row. Before this change the overrides gave 66.84% (131 / 196 positions). The overrides for S21 and S22 (wrists, now stock RS00) and S30 (torso roll, now stock RS04) were still the audit-time classes (custom placeholder / partial match) although PR #78 had slotted stock parts there; they are synced to the slot map, using the audit's own live check (roboticscenter.ai RS00 and RS04 in stock, ships 1-3 weeks). Result: **69.39% buildable / applicable (136 / 196 positions)**, 65.70% of all 207, no PROBLEM line. BASELINE.md is untouched; tools/buildability/HISTORY.csv gets one row; BUILDABILITY.md (the audit snapshot) is not regenerated.
+-
+-No approved spec of the small-scale sizes changed with this entry.
