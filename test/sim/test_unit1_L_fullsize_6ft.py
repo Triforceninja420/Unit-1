@@ -1,5 +1,5 @@
 """Six-foot full-size L paper model (sim/unit1_L_fullsize_6ft.json): the file loads, carries the 1830/584 scale factor, and its
-base matches the six-foot-owned frozen small-L snapshot sim/unit1_L_fullsize_6ft_base.json (no import of sim/variants.py; decoupling D1)."""
+base matches the six-foot-owned frozen small-L snapshot sim/unit1_L_fullsize_6ft_base.json (no import of the small-scale variants module; decoupling D1)."""
 import json
 import os
 
