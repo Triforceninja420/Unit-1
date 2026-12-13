@@ -65,9 +65,9 @@
    "cls": {
     "a": 2
    },
-   "part": "RobStride RS03",
-   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($306)",
-   "lead": "1–3 weeks",
+   "part": "MyActuator RMD-X12-320",
+   "ev": "torquemicro.com $1,090, availability flag true (same part and listing as S29; quantity for 3 units not shown)",
+   "lead": "not stated",
    "verified": true,
    "sub": ""
   },
@@ -93,13 +93,13 @@
   },
   "S10": {
    "cls": {
-    "a": 2
+    "d": 2
    },
-   "part": "RobStride RS03",
-   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($306)",
-   "lead": "1–3 weeks",
-   "verified": true,
-   "sub": ""
+   "part": "MyActuator RMD-X8-P18-90-C-N (elbow, 1:1)",
+   "ev": "marutsu.co.jp clearance sale: 2 in stock (Dec 12 7:58 PM PT), JPY 158,000 ex tax each, both counted at S31; no US listing found. Full torque and speed match (90 / 25 N·m, 130 rpm vs about 55.6 / 10.3 N·m, 40 rpm), supply for 4 units not shown",
+   "lead": "ships 2026/12/14 for the 2 seen units; the other 2 not shown",
+   "verified": false,
+   "sub": "conditional on X8-90 supply: 2 seen in stock, both used at S31, 4 needed (fabricator)"
   },
   "S11": {
    "cls": {

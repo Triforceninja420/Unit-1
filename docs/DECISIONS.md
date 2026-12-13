@@ -3638,3 +3638,17 @@ Craig said go at 7:55 PM PT and took the recommended options. Rules: stock first
 - **Buildability (tools/buildability/buildability.py, rerun on this tree):** the slot map now parses 207 positions in 84 slot ids and the old PROBLEM line (S49: class sum 10 != slot count 1) is gone because S49 is a count-10 row. Before this change the overrides gave 66.84% (131 / 196 positions). The overrides for S21 and S22 (wrists, now stock RS00) and S30 (torso roll, now stock RS04) were still the audit-time classes (custom placeholder / partial match) although PR #78 had slotted stock parts there; they are synced to the slot map, using the audit's own live check (roboticscenter.ai RS00 and RS04 in stock, ships 1-3 weeks). Result: **69.39% buildable / applicable (136 / 196 positions)**, 65.70% of all 207, no PROBLEM line. BASELINE.md is untouched; tools/buildability/HISTORY.csv gets one row; BUILDABILITY.md (the audit snapshot) is not regenerated.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-12, about 11:25 PM PT — Six-foot L torque flags: shoulder pitch X12-320 and elbow X8-90 (Craig took the recommended options)
+
+Craig approved the recommended options on the voice call. Rules: stock first, lighter wins when it meets the requirement, a partial match is never slotted. Basis: main cce761f (PR #86). Design picks only; nothing ordered, nobody contacted. The sim model is not changed and no sim was run (Craig held the sims until after the merge).
+
+- **Shoulder pitch (S07, 2):** RobStride RS04 to MyActuator RMD-X12-320 (320 / 85 N·m, 125 rpm, 2.37 kg, 20-70 V, $1,090.00). Sim RMS was 46.4 / 45.8 N·m (worst 48.2) against the RS04's 40 N·m: 1.16 x / 1.15 x over. Margin with the X12-320 1.83 x (worst run 1.76 x), ESTIMATE. +2.014 kg (incl. 6 % fasteners), +$1,670.00. The AK80-64 is out (driver maximum 52 V below the 54.6 V bus), the X8-90 is too weak, a custom 1.5:1 stage would be about +1.23 kg and +$700 (ESTIMATE) and breaks stock-first.
+- **Elbow (S10, 2):** RobStride RS03 to MyActuator RMD-X8-P18-90-C-N (90 / 25 N·m, 130 rpm, 0.85 kg, 10-57 V, $800.00 ESTIMATE, no USD listing). Sim RMS 20.9 / 21.2 (L), 19.3 / 19.6 (R) against the RS03's 20 N·m: up to 1.06 x over. Margin 1.18 x on the worst run (ESTIMATE). -0.064 kg, +$1,150.00 (ESTIMATE). Fallback: RS04 (+1.145 kg, +$60.00).
+- **Mass and cost (ESTIMATE):** +1.950 kg, +$2,820.00: 102.37 to **104.32 kg**, $32,806.27 to **$35,626.27** ($33,896.27 stock + $1,730.00 custom).
+- **Buildability (tools/buildability/buildability.py, rerun on this tree):** S07 stays a stock slot. S10 is recorded as class d (conditional): only 2 X8-90 were seen in stock (marutsu.co.jp, both counted at S31) and 4 are needed. **134 / 196 = 68.37%** (was 69.39%), no PROBLEM line; back to 136 / 196 = 69.39% once supply for 4 units is confirmed. The S07 override was still the RS03 entry from before PR #81; it is synced to the X12-320. BASELINE.md is untouched; HISTORY.csv gets one row.
+- **For the fabricator:** X12-320 fit, supply and bench duty at the shoulder; X8-90 supply for 4 units, fit of the Ø105 x 53 mm body at the elbow, regen limit derate before 56 V.
+- **Docs:** docs/mechanical/SLOT_MAP_6FT_L.md (S07, S10 rows, priced list lines, totals, one decisions paragraph), docs/overview/FULLSIZE_MASS_BUDGET.md section 19, tools/buildability/buildability_overrides.json (S07, S10).
+
+No approved spec of the small-scale sizes changed with this entry.
+

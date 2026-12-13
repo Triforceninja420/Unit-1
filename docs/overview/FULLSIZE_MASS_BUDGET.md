@@ -611,3 +611,23 @@ Placeholder sizing: RS05 mass x max(5.95 / 5.5, 1.99 / 1.8) = 0.191 x 1.106 = 0.
 - **Craig's design choices (7:55 PM PT, recommended):** (1) Forearm roll (S20, 2) and head yaw (S24, 1) requirements follow the sim load (0.4-0.6 N·m peak), so those 3 stay stock RS05. The wrist units were to stay custom placeholders, but PR #78 has since slotted the stock RS00 there (full match), so the wrists are left as RS00. (2) Shoulder yaw S09 unchanged; handled by a separate yaw retune. (3) ZED Mini kept (S35). (4) SSD 256 GB.
 - **For the fabricator:** Teensy real mass, the CAN node board layout and the ESP32-S3 to Teensy link; SK Pang 3.3 V board stock; MP33 3.8 mm height against the dev kit slot; RS00 wrist fit; ZED Mini head position.
 - **Not rerun:** the torso heat estimate (section 11), walking, and the sim torque log at the new masses.
+
+## 19. Torque flags: shoulder pitch X12-320 and elbow X8-90 (2026-12-12, about 11:25 PM PT)
+
+Craig took the recommended options on the voice call. Rules applied: stock first, lighter wins when it meets the requirement, a part that only partly matches is never slotted. Basis: main cce761f (PR #86, the gaps change, section 18), 102.37 kg and $32,806.27 (ESTIMATE). Specification only: nothing ordered, nobody contacted. The sim model is not changed and no sim was run; torque margins below are the recorded RS04 / RS03 sim RMS divided into the new continuous ratings (ESTIMATE).
+
+| Slot | Was | Now | Requirement / sim load | Margin (ESTIMATE) | Mass (incl. 6 % fasteners) | Cost |
+| :--- | :--- | :--- | :--- | :--- | ---: | ---: |
+| S07 shoulder pitch (2) | RobStride RS04, 120 / 40 N·m, 1.42 kg, $255.00 | MyActuator RMD-X12-320, 320 / 85 N·m, 125 rpm, 2.37 kg, 20-70 V, $1,090.00 | sim RMS 46.4 / 45.8 N·m (worst 48.2): RS04 was 1.16 x / 1.15 x (worst 1.21 x) over | 85 / 46.4 = 1.83 x; worst run 1.76 x | +0.95 x 1.06 x 2 = **+2.014 kg** | +$835.00 x 2 = **+$1,670.00** |
+| S10 elbow (2) | RobStride RS03, 60 / 20 N·m, 0.88 kg, $225.00 | MyActuator RMD-X8-P18-90-C-N, 90 / 25 N·m, 130 rpm, 0.85 kg, 10-57 V, $800.00 (ESTIMATE, no USD listing) | sim RMS 20.9 / 21.2 (L), 19.3 / 19.6 (R) N·m: RS03 was up to 1.06 x over; need about 55.6 / 10.3 N·m, 40 rpm at the 100 kg basis | 25 / 21.2 = 1.18 x on the worst run | -0.03 x 1.06 x 2 = **-0.064 kg** | +$575.00 x 2 = **+$1,150.00** |
+
+**Net:** +1.950 kg, +$2,820.00 (ESTIMATE). **102.37 to 104.32 kg (230.0 lb)** and **$32,806.27 to $35,626.27** ($33,896.27 stock + $1,730.00 custom). Counts unchanged.
+
+**Why these two:** the X12-320 is the only stock part that fully covers the shoulder load on the 54.6 V bus: the AK80-64 (48 N·m continuous, 0.85 kg) has a 52 V driver maximum, the X8-90 (25 N·m) is too weak. A custom 1.5:1 stage on the RS04 would be about +1.23 kg and +$700 (ESTIMATE) and would make S07 a custom sub-part (stock-first fails). The X8-90 is 1.21 kg lighter than the RS04 fallback (+1.145 kg, +$60.00) and meets the elbow load.
+
+**Buildability:** S07 stays a stock slot (same part and listing as S29). S10 is recorded as class d (conditional, not a spec mismatch): only 2 X8-90 were seen in stock (marutsu.co.jp, both counted at S31) and 4 are needed. Result 134 / 196 = 68.37% (was 69.39%); it returns to 136 / 196 = 69.39% once supply for 4 units is confirmed (fabricator).
+
+**Not done here:** sim rerun (the X12-320 adds 1.0 kg to each shoulder and the sim model still carries the RS04 and RS03 caps); the regen limit must derate before 56 V for the X8-90 (as S31).
+
+**For the fabricator:** X12-320 fit, supply and bench duty at the shoulder; X8-90 supply for 4 units and the fit of the Ø105 x 53 mm body at the elbow; bench thermal at the elbow.
+
