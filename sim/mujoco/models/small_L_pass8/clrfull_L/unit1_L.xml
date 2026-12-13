@@ -1,0 +1,360 @@
+<mujoco model="unit1_L">
+  
+  <compiler angle="radian" autolimits="true" inertiafromgeom="auto" />
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" gravity="0 0 -9.80665" />
+  <default>
+    <geom contype="2" conaffinity="1" friction="1 0.005 0.0001" rgba="0.55 0.57 0.6 1" />
+    <joint damping="0.0" />
+  </default>
+  <visual><global offwidth="1280" offheight="960" /><headlight ambient="0.4 0.4 0.4" /></visual>
+  <worldbody>
+    <geom name="floor" type="plane" size="2 2 0.05" contype="1" conaffinity="2" rgba="0.82 0.82 0.80 1" />
+    <light pos="0.5 -1 2" dir="-0.2 0.4 -1" diffuse="0.8 0.8 0.8" />
+    <body name="pelvis" pos="0 0 0">
+      <freejoint name="root" />
+      <geom name="pelvis_col0" type="box" size="0.0455 0.055772 0.084096" pos="0 0 0.084096" mass="1e-6" />
+      <geom name="pelvis_m0" type="box" size="0.017 0.01425 0.02325" pos="0 0.055772 0" mass="0.082" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+      <geom name="pelvis_m1" type="box" size="0.0205 0.0201 0.03055" pos="0 0.075628 0.168192" mass="0.135" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+      <geom name="pelvis_m2" type="box" size="0.017 0.01425 0.02325" pos="0 -0.055772 0" mass="0.082" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+      <geom name="pelvis_m3" type="box" size="0.0205 0.0201 0.03055" pos="0 -0.075628 0.168192" mass="0.135" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+      <geom name="pelvis_m4" type="box" size="0.0175 0.0226 0.01235" pos="0 0 0.193192" mass="0.055" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+      <geom name="pelvis_m5" type="box" size="0.0455 0.055772 0.084096" pos="0 0 0.100915" mass="0.6" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+      <geom name="pelvis_m6" type="box" size="0.0455 0.055772 0.084096" pos="0 0 0.084096" mass="2.19116" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+      <geom name="pelvis_m7" type="box" size="0.0455 0.055772 0.084096" pos="0 0 0.084096" mass="1.3161" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+      <geom name="pelvis_m8" type="box" size="0.0455 0.055772 0.084096" pos="0 0 0.084096" mass="0.163879" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+      <geom name="pelvis_m9" type="box" size="0.0455 0.055772 0.084096" pos="-0.0712415 0 0.0257479" mass="1.716" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+      <geom name="pelvis_m10" type="box" size="0.0455 0.055772 0.084096" pos="0 0 0.084096" mass="1.47006" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+      <body name="L_hip_yaw" pos="0 0.055772 0">
+        <joint name="L_hip_yaw" type="hinge" axis="0 0 1" range="-0.785398 0.785398" armature="0.0" damping="1.18" />
+        <geom name="L_hip_yaw_struct" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0562323" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+        <geom name="L_hip_yaw_m0" type="box" size="0.022 0.01675 0.02925" pos="0 0 0" mass="0.165" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+        <geom name="L_hip_yaw_m1" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0887649" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+        <body name="L_hip_roll" pos="0 0 0">
+          <joint name="L_hip_roll" type="hinge" axis="1 0 0" range="-0.523599 0.785398" armature="0.0" damping="3.08" />
+          <geom name="L_hip_roll_struct" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0562323" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+          <geom name="L_hip_roll_m0" type="box" size="0.0205 0.0201 0.03055" pos="0 0 0" mass="0.135" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+          <geom name="L_hip_roll_m1" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.076728" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+          <body name="L_thigh" pos="0 0 0">
+            <joint name="L_hip_pitch" type="hinge" axis="0 1 0" range="-1.71042 0.523599" armature="0.0" damping="1.71667" />
+            <geom name="L_thigh_col0" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.0715" mass="1e-6" />
+            <geom name="L_thigh_struct" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.0715" mass="0.0562323" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+            <geom name="L_thigh_m0" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.0715" mass="0.185789" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="L_thigh_m1" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.0715" mass="0.0469831" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="L_thigh_m2" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.08855" mass="0.16288" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="L_thigh_m3" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.143" mass="0.262" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="L_thigh_m4" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.143" mass="0.0299619" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="L_thigh_m5" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.143" mass="0.01004" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="L_thigh_m6" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.143" mass="0.0077895" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="L_thigh_m7" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.091" mass="0.0275" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <body name="L_shank" pos="0 0 -0.143">
+              <joint name="L_knee" type="hinge" axis="0 1 0" range="0 2.35619" armature="0.0015733" damping="2.1" stiffness="0.040898" springref="-27.8474" />
+              <geom name="L_shank_col0" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="1e-6" />
+              <geom name="L_shank_struct" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="0.1231" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+              <geom name="L_shank_m0" type="box" size="0.0175 0.02261 0.01236" pos="0.00778 0 -0.0978208" mass="0.0745" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="L_shank_m1" type="box" size="0.00605 0.0116 0.07125" pos="0 0 -0.0715" mass="0.1" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="L_shank_m2" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="0.119406" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="L_shank_m3" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="0.0407885" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="L_shank_m4" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.033" mass="0.0671292" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="L_shank_m5" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0" mass="0.0038448" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="L_shank_m6" type="box" size="0.0143 0.02015 0.0715" pos="-0.0018536 0.0014 -0.07642" mass="0.03744" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="L_shank_m7" type="box" size="0.0143 0.02015 0.0715" pos="0 0.0492759 -0.0978208" mass="0.0899541" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="L_shank_m8" type="box" size="0.0143 0.02015 0.0715" pos="-0.000487656 0.0655994 -0.0583212" mass="0.015504" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <body name="L_ankle" pos="0 0 -0.143">
+                <joint name="L_ankle_pitch" type="hinge" axis="0 1 0" range="-0.523599 0.872665" armature="0.074426625" damping="1.471" />
+                <geom name="L_ankle_m0" type="box" size="0.0175 0.02261 0.01236" pos="0 0 0.00254" mass="0.0745" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="L_ankle_m1" type="box" size="0.0225 0.0125 0.0175" pos="0 0 0" mass="0.0298916" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="L_ankle_m2" type="box" size="0.0225 0.0125 0.0175" pos="0 0 0" mass="0.0132499" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="L_ankle_m3" type="box" size="0.0225 0.0125 0.0175" pos="0.0155464 -0.0002 0.02978" mass="0.05028" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="L_ankle_m4" type="box" size="0.0225 0.0125 0.0175" pos="0 0 0.0238596" mass="0.0231729" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="L_ankle_m5" type="box" size="0.0225 0.0125 0.0175" pos="0.017361 0.0481374 0.0399071" mass="0.111036" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="L_ankle_m6" type="box" size="0.0225 0.0125 0.0175" pos="0.0206185 -0.00527209 0.0449963" mass="0.002064" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <body name="L_foot" pos="0 0 0">
+                  <joint name="L_ankle_roll" type="hinge" axis="1 0 0" range="-0.610865 0.261799" armature="0.0119025" damping="1.471" />
+                  <geom name="L_foot_col0" type="box" size="0.035284 0.0312 0.01476" pos="0.0175304 0 -0.01476" mass="1e-6" contype="0" conaffinity="0" />
+                  <geom name="L_foot_struct" type="box" size="0.035284 0.0312 0.01176" pos="0.0175304 0 -0.01176" mass="0.0284204" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                  <geom name="L_foot_m0" type="box" size="0.035284 0.0312 0.01176" pos="0.0175304 0 -0.01176" mass="0.0502773" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="L_foot_m1" type="box" size="0.035284 0.0312 0.01176" pos="0.0175304 0 -0.01176" mass="0.0279113" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="L_foot_m2" type="box" size="0.035284 0.0312 0.01176" pos="-0.0001536 0.0028 -0.01192" mass="0.044016" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <body name="L_toe1" pos="0.0528144 -0.0221 -0.01767">
+                    <joint name="L_toe1" type="hinge" axis="-0.469472 0.882948 0" range="-0.523599 0.785398" armature="0.0" damping="0.0835987" stiffness="2.32137" solreflimit="0.05 1" />
+                    <geom name="L_toe1_col0" type="box" size="0.0091 0.008125 0.00885" pos="0.0091 0 -0.003" mass="1e-6" solref="0.0428881 1" />
+                    <geom name="L_toe1_struct" type="box" size="0.0091 0.0065 0.00585" pos="0.0091 0 0" mass="0.00364239" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                    <geom name="L_toe1_m0" type="box" size="0.0091 0.0065 0.00585" pos="0.0091 0 0" mass="0.00146144" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                    <geom name="L_toe1_m1" type="box" size="0.0091 0.0065 0.00585" pos="0.0091 0 0" mass="0.00222984" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="L_toe1_topskin_m0" type="box" size="0.0091 0.008125 0.00065" pos="0.0091 0 0.0065" mass="0.000411388" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="L_toe1_pad_m0" type="box" size="0.0091 0.008125 0.0017" pos="0.0091 0 -0.01015" mass="0.00107594" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+                  <body name="L_toe2" pos="0.0455566 -0.00845 -0.01767">
+                    <joint name="L_toe2" type="hinge" axis="-0.469472 0.882948 0" range="-0.523599 0.698132" armature="0.0" damping="0.0832028" stiffness="2.27162" solreflimit="0.05 1" />
+                    <geom name="L_toe2_col0" type="box" size="0.0065 0.004875 0.00885" pos="0.0065 0 -0.003" mass="1e-6" solref="0.0655127 1" />
+                    <geom name="L_toe2_struct" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00156103" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                    <geom name="L_toe2_m0" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00062633" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                    <geom name="L_toe2_m1" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00127777" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="L_toe2_topskin_m0" type="box" size="0.0065 0.004875 0.00065" pos="0.0065 0 0.0065" mass="0.000176309" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="L_toe2_pad_m0" type="box" size="0.0065 0.004875 0.0017" pos="0.0065 0 -0.01015" mass="0.000461116" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+                  <body name="L_toe3" pos="0.0396812 0.0026 -0.01767">
+                    <joint name="L_toe3" type="hinge" axis="-0.469472 0.882948 0" range="-0.523599 0.698132" armature="0.0" damping="0.0832028" stiffness="2.27162" solreflimit="0.05 1" />
+                    <geom name="L_toe3_col0" type="box" size="0.0065 0.004875 0.00885" pos="0.0065 0 -0.003" mass="1e-6" solref="0.0655127 1" />
+                    <geom name="L_toe3_struct" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00156103" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                    <geom name="L_toe3_m0" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00062633" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                    <geom name="L_toe3_m1" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00127777" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="L_toe3_topskin_m0" type="box" size="0.0065 0.004875 0.00065" pos="0.0065 0 0.0065" mass="0.000176309" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="L_toe3_pad_m0" type="box" size="0.0065 0.004875 0.0017" pos="0.0065 0 -0.01015" mass="0.000461116" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+                  <body name="L_toe4" pos="0.0338058 0.01365 -0.01767">
+                    <joint name="L_toe4" type="hinge" axis="-0.469472 0.882948 0" range="-0.523599 0.698132" armature="0.0" damping="0.0832028" stiffness="2.27162" solreflimit="0.05 1" />
+                    <geom name="L_toe4_col0" type="box" size="0.0065 0.004875 0.00885" pos="0.0065 0 -0.003" mass="1e-6" solref="0.0655127 1" />
+                    <geom name="L_toe4_struct" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00156103" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                    <geom name="L_toe4_m0" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00062633" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                    <geom name="L_toe4_m1" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00127777" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="L_toe4_topskin_m0" type="box" size="0.0065 0.004875 0.00065" pos="0.0065 0 0.0065" mass="0.000176309" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="L_toe4_pad_m0" type="box" size="0.0065 0.004875 0.0017" pos="0.0065 0 -0.01015" mass="0.000461116" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+                  <body name="L_toe5" pos="0.0279304 0.0247 -0.01767">
+                    <joint name="L_toe5" type="hinge" axis="-0.469472 0.882948 0" range="-0.523599 0.698132" armature="0.0" damping="0.0832028" stiffness="2.27162" solreflimit="0.05 1" />
+                    <geom name="L_toe5_col0" type="box" size="0.0065 0.004875 0.00885" pos="0.0065 0 -0.003" mass="1e-6" solref="0.0655127 1" />
+                    <geom name="L_toe5_struct" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00156103" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                    <geom name="L_toe5_m0" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00062633" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                    <geom name="L_toe5_m1" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00127777" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="L_toe5_topskin_m0" type="box" size="0.0065 0.004875 0.00065" pos="0.0065 0 0.0065" mass="0.000176309" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="L_toe5_pad_m0" type="box" size="0.0065 0.004875 0.0017" pos="0.0065 0 -0.01015" mass="0.000461116" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+                <geom name="L_heelpad_m0" type="box" size="0.017642 0.0312 0.003" pos="-0.0001116 0 -0.02652" mass="0.0141351" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="L_sole_heel_bottom" type="box" size="0.0158778 0.02808 0.0005" pos="-0.0001116 0 -0.02542" mass="1e-6" /><geom name="L_sole_heelmid" type="box" size="0.0123494 0.0312 0.003" pos="0.005181 0 -0.02652" mass="1e-6" solref="0.0208812 1" /><geom name="L_sole_heel" type="cylinder" size="0.141136 0.0312" pos="-0.0071684 0 0.111616" quat="0.707107 0.707107 0 0" mass="1e-6" solref="0.0208812 1" /><geom name="L_forepad_m0" type="box" size="0.017642 0.039 0.0017" pos="0.0351724 0 -0.02782" mass="0.0100123" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="L_sole_fore_bottom" type="box" size="0.0158778 0.0351 0.0005" pos="0.0351724 0 -0.02698" mass="1e-6" /><geom name="L_sole_foremid" type="box" size="0.0123494 0.039 0.003" pos="0.0298798 0 -0.02652" mass="1e-6" solref="0.0140593 1" /><geom name="L_ballpad_m0" type="box" size="0.0104 0.039 0.00034" pos="0.0358636 0 -0.01912" mass="0.00118046" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="L_sole_ball" type="capsule" size="0.0104 0.0337702" pos="0.0358636 0 -0.01912" quat="0.686103 0.686103 0.171065 0.171065" mass="1e-6" solref="0.0200591 1" /><geom name="L_topskin_m0" type="box" size="0.035284 0.0312 0.00065" pos="0.0175304 0 0.00065" mass="0.00612519" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+              <geom name="L_ankle_m2_fill" type="box" size="0.0247007 0.0200076 0.0175" pos="0 0 0" mass="0.0517521" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="L_stage_gear" type="cylinder" pos="0.00000 0.05287 0.04518" contype="0" conaffinity="0" group="4" mass="0" rgba="1 0.5 0 0.4" size="0.02600 0.01465" zaxis="0 1 0" /><geom name="L_stage_plates" type="box" pos="0.00850 0.04872 0.03918" contype="0" conaffinity="0" group="4" mass="0" rgba="1 0.5 0 0.4" size="0.03850 0.01050 0.02000" /></body>
+            <geom name="L_shank_m3_fill" type="box" size="0.0194169 0.0239715 0.0715" pos="0 0 -0.0715" mass="0.187234" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+          <geom name="L_thigh_m1_fill" type="box" size="0.0255395 0.0255395 0.0715" pos="0 0 -0.0715" mass="0.366211" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+        </body>
+      </body>
+      <body name="L_shoulder_pitch" pos="0 0.075628 0.168192">
+        <joint name="L_shoulder_pitch" type="hinge" axis="0 1 0" range="-3.14159 1.0472" armature="0.0" damping="1.71667" />
+        <geom name="L_shoulder_pitch_struct" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0482274" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+        <geom name="L_shoulder_pitch_m0" type="box" size="0.0205 0.0201 0.03055" pos="0 0 0" mass="0.135" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+        <geom name="L_shoulder_pitch_m1" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0735162" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+        <body name="L_shoulder_roll" pos="0 0 0">
+          <joint name="L_shoulder_roll" type="hinge" axis="1 0 0" range="-0.698132 3.14159" armature="0.0" damping="1.71667" />
+          <geom name="L_shoulder_roll_struct" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0482274" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+          <geom name="L_shoulder_roll_m0" type="box" size="0.017 0.01425 0.02325" pos="0 0 0" mass="0.082" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+          <geom name="L_shoulder_roll_m1" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0522511" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+          <body name="L_upper_arm" pos="0 0 0">
+            <joint name="L_shoulder_yaw" type="hinge" axis="0 0 1" range="-1.22173 1.5708" armature="0.0" damping="1.18" />
+            <geom name="L_upper_arm_col0" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="1e-6" />
+            <geom name="L_upper_arm_struct" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="0.171327" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+            <geom name="L_upper_arm_m0" type="box" size="0.0175 0.02261 0.01236" pos="0 0 -0.143" mass="0.0745" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="L_upper_arm_m1" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="0.098633" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="L_upper_arm_m2" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="0.0407885" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <body name="L_forearm" pos="0 0 -0.143">
+              <joint name="L_elbow" type="hinge" axis="0 1 0" range="-2.61799 0" armature="0.0" damping="1.471" />
+              <geom name="L_forearm_col0" type="box" size="0.0143 0.02015 0.080625" pos="0 0 -0.080625" mass="1e-6" />
+              <geom name="L_forearm_struct" type="box" size="0.0143 0.02015 0.080625" pos="0 0 -0.080625" mass="0.13881" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+              <geom name="L_forearm_m0" type="box" size="0.01425 0.0116 0.00605" pos="0 0 -0.16125" mass="0.02" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="L_forearm_m1" type="box" size="0.0143 0.02015 0.080625" pos="0 0 -0.080625" mass="0.0637192" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="L_forearm_m2" type="box" size="0.0143 0.02015 0.080625" pos="0 0 -0.080625" mass="0.0454489" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <body name="L_wrist_a" pos="0 0 -0.16125">
+                <joint name="L_forearm_roll" type="hinge" axis="0 0 1" range="-1.39626 1.39626" armature="0.0" damping="0.13239" />
+                <geom name="L_wrist_a_m0" type="box" size="0.01425 0.0116 0.00605" pos="0 0 0" mass="0.02" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="L_wrist_a_m1" type="box" size="0.0116 0.00605 0.01425" pos="0 0 0" mass="0.00802459" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="L_wrist_a_m2" type="box" size="0.0116 0.00605 0.01425" pos="0 0 0" mass="0.00476911" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <body name="L_wrist_b" pos="0 0 0">
+                  <joint name="L_wrist_flex" type="hinge" axis="0 1 0" range="-1.39626 1.22173" armature="0.0" damping="0.13239" />
+                  <geom name="L_wrist_b_m0" type="box" size="0.01425 0.0116 0.00605" pos="0 0 0" mass="0.02" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="L_wrist_b_m1" type="box" size="0.0116 0.00605 0.01425" pos="0 0 0" mass="0.00802459" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="L_wrist_b_m2" type="box" size="0.0116 0.00605 0.01425" pos="0 0 0" mass="0.00476911" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <body name="L_hand" pos="0 0 0">
+                    <joint name="L_wrist_dev" type="hinge" axis="1 0 0" range="-0.523599 0.349066" armature="0.0" damping="0.13239" />
+                    <geom name="L_hand_col0" type="box" size="0.0065 0.03315 0.05655" pos="0 0 -0.05655" mass="1e-6" />
+                    <geom name="L_hand_struct" type="box" size="0.0065 0.03315 0.05655" pos="0 0 -0.05655" mass="0.122303" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                    <geom name="L_hand_m0" type="box" size="0.0065 0.03315 0.05655" pos="0 0 -0.05655" mass="0.0490714" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                    <geom name="L_hand_m1" type="box" size="0.0065 0.03315 0.05655" pos="0 0 -0.05655" mass="0.0364353" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="L_hand_m1_fill" type="box" size="0.00827714 0.0517321 0.05655" pos="0 0 -0.05655" mass="0.130577" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+                <geom name="L_wrist_b_m2_fill" type="box" size="0.0137205 0.00878111 0.01425" pos="0 0 0" mass="0.0125672" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+              <geom name="L_wrist_a_m2_fill" type="box" size="0.0137205 0.00878111 0.01425" pos="0 0 0" mass="0.0125672" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+            <geom name="L_forearm_m2_fill" type="box" size="0.0170809 0.0266889 0.080625" pos="0 0 -0.080625" mass="0.186538" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+          <geom name="L_upper_arm_m2_fill" type="box" size="0.0218974 0.0218974 0.0715" pos="0 0 -0.0715" mass="0.236706" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="L_elbow_gap_m0" type="box" size="0.01 0.01 0.01" pos="0 0 -0.143" mass="0.0195" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+        </body>
+      </body>
+      <body name="R_hip_yaw" pos="0 -0.055772 0">
+        <joint name="R_hip_yaw" type="hinge" axis="0 0 1" range="-0.785398 0.785398" armature="0.0" damping="1.18" />
+        <geom name="R_hip_yaw_struct" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0562323" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+        <geom name="R_hip_yaw_m0" type="box" size="0.022 0.01675 0.02925" pos="0 0 0" mass="0.165" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+        <geom name="R_hip_yaw_m1" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0887649" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+        <body name="R_hip_roll" pos="0 0 0">
+          <joint name="R_hip_roll" type="hinge" axis="1 0 0" range="-0.785398 0.523599" armature="0.0" damping="3.08" />
+          <geom name="R_hip_roll_struct" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0562323" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+          <geom name="R_hip_roll_m0" type="box" size="0.0205 0.0201 0.03055" pos="0 0 0" mass="0.135" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+          <geom name="R_hip_roll_m1" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.076728" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+          <body name="R_thigh" pos="0 0 0">
+            <joint name="R_hip_pitch" type="hinge" axis="0 1 0" range="-1.71042 0.523599" armature="0.0" damping="1.71667" />
+            <geom name="R_thigh_col0" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.0715" mass="1e-6" />
+            <geom name="R_thigh_struct" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.0715" mass="0.0562323" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+            <geom name="R_thigh_m0" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.0715" mass="0.185789" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="R_thigh_m1" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.0715" mass="0.0469831" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="R_thigh_m2" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.08855" mass="0.16288" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="R_thigh_m3" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.143" mass="0.262" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="R_thigh_m4" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.143" mass="0.0299619" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="R_thigh_m5" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.143" mass="0.01004" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="R_thigh_m6" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.143" mass="0.0077895" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="R_thigh_m7" type="box" size="0.0143 0.02502 0.0715" pos="0 0 -0.091" mass="0.0275" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <body name="R_shank" pos="0 0 -0.143">
+              <joint name="R_knee" type="hinge" axis="0 1 0" range="0 2.35619" armature="0.0015733" damping="2.1" stiffness="0.040898" springref="-27.8474" />
+              <geom name="R_shank_col0" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="1e-6" />
+              <geom name="R_shank_struct" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="0.1231" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+              <geom name="R_shank_m0" type="box" size="0.0175 0.02261 0.01236" pos="0.00778 0 -0.0978208" mass="0.0745" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="R_shank_m1" type="box" size="0.00605 0.0116 0.07125" pos="0 0 -0.0715" mass="0.1" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="R_shank_m2" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="0.119406" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="R_shank_m3" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="0.0407885" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="R_shank_m4" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.033" mass="0.0671292" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="R_shank_m5" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0" mass="0.0038448" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="R_shank_m6" type="box" size="0.0143 0.02015 0.0715" pos="-0.0018536 -0.0014 -0.07642" mass="0.03744" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="R_shank_m7" type="box" size="0.0143 0.02015 0.0715" pos="0 -0.0492759 -0.0978208" mass="0.0899541" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="R_shank_m8" type="box" size="0.0143 0.02015 0.0715" pos="-0.000487656 -0.0655994 -0.0583212" mass="0.015504" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <body name="R_ankle" pos="0 0 -0.143">
+                <joint name="R_ankle_pitch" type="hinge" axis="0 1 0" range="-0.523599 0.872665" armature="0.074426625" damping="1.471" />
+                <geom name="R_ankle_m0" type="box" size="0.0175 0.02261 0.01236" pos="0 0 0.00254" mass="0.0745" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="R_ankle_m1" type="box" size="0.0225 0.0125 0.0175" pos="0 0 0" mass="0.0298916" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="R_ankle_m2" type="box" size="0.0225 0.0125 0.0175" pos="0 0 0" mass="0.0132499" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="R_ankle_m3" type="box" size="0.0225 0.0125 0.0175" pos="0.0155464 0.0002 0.02978" mass="0.05028" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="R_ankle_m4" type="box" size="0.0225 0.0125 0.0175" pos="0 -0 0.0238596" mass="0.0231729" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="R_ankle_m5" type="box" size="0.0225 0.0125 0.0175" pos="0.017361 -0.0481374 0.0399071" mass="0.111036" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="R_ankle_m6" type="box" size="0.0225 0.0125 0.0175" pos="0.0206185 0.00527209 0.0449963" mass="0.002064" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <body name="R_foot" pos="0 0 0">
+                  <joint name="R_ankle_roll" type="hinge" axis="1 0 0" range="-0.261799 0.610865" armature="0.0119025" damping="1.471" />
+                  <geom name="R_foot_col0" type="box" size="0.035284 0.0312 0.01476" pos="0.0175304 0 -0.01476" mass="1e-6" contype="0" conaffinity="0" />
+                  <geom name="R_foot_struct" type="box" size="0.035284 0.0312 0.01176" pos="0.0175304 0 -0.01176" mass="0.0284204" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                  <geom name="R_foot_m0" type="box" size="0.035284 0.0312 0.01176" pos="0.0175304 0 -0.01176" mass="0.0502773" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="R_foot_m1" type="box" size="0.035284 0.0312 0.01176" pos="0.0175304 0 -0.01176" mass="0.0279113" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="R_foot_m2" type="box" size="0.035284 0.0312 0.01176" pos="-0.0001536 -0.0028 -0.01192" mass="0.044016" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <body name="R_toe1" pos="0.0528144 0.0221 -0.01767">
+                    <joint name="R_toe1" type="hinge" axis="0.469472 0.882948 0" range="-0.523599 0.785398" armature="0.0" damping="0.0835987" stiffness="2.32137" solreflimit="0.05 1" />
+                    <geom name="R_toe1_col0" type="box" size="0.0091 0.008125 0.00885" pos="0.0091 0 -0.003" mass="1e-6" solref="0.0428881 1" />
+                    <geom name="R_toe1_struct" type="box" size="0.0091 0.0065 0.00585" pos="0.0091 0 0" mass="0.00364239" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                    <geom name="R_toe1_m0" type="box" size="0.0091 0.0065 0.00585" pos="0.0091 0 0" mass="0.00146144" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                    <geom name="R_toe1_m1" type="box" size="0.0091 0.0065 0.00585" pos="0.0091 0 0" mass="0.00222984" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="R_toe1_topskin_m0" type="box" size="0.0091 0.008125 0.00065" pos="0.0091 0 0.0065" mass="0.000411388" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="R_toe1_pad_m0" type="box" size="0.0091 0.008125 0.0017" pos="0.0091 0 -0.01015" mass="0.00107594" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+                  <body name="R_toe2" pos="0.0455566 0.00845 -0.01767">
+                    <joint name="R_toe2" type="hinge" axis="0.469472 0.882948 0" range="-0.523599 0.698132" armature="0.0" damping="0.0832028" stiffness="2.27162" solreflimit="0.05 1" />
+                    <geom name="R_toe2_col0" type="box" size="0.0065 0.004875 0.00885" pos="0.0065 0 -0.003" mass="1e-6" solref="0.0655127 1" />
+                    <geom name="R_toe2_struct" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00156103" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                    <geom name="R_toe2_m0" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00062633" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                    <geom name="R_toe2_m1" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00127777" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="R_toe2_topskin_m0" type="box" size="0.0065 0.004875 0.00065" pos="0.0065 0 0.0065" mass="0.000176309" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="R_toe2_pad_m0" type="box" size="0.0065 0.004875 0.0017" pos="0.0065 0 -0.01015" mass="0.000461116" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+                  <body name="R_toe3" pos="0.0396812 -0.0026 -0.01767">
+                    <joint name="R_toe3" type="hinge" axis="0.469472 0.882948 0" range="-0.523599 0.698132" armature="0.0" damping="0.0832028" stiffness="2.27162" solreflimit="0.05 1" />
+                    <geom name="R_toe3_col0" type="box" size="0.0065 0.004875 0.00885" pos="0.0065 0 -0.003" mass="1e-6" solref="0.0655127 1" />
+                    <geom name="R_toe3_struct" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00156103" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                    <geom name="R_toe3_m0" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00062633" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                    <geom name="R_toe3_m1" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00127777" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="R_toe3_topskin_m0" type="box" size="0.0065 0.004875 0.00065" pos="0.0065 0 0.0065" mass="0.000176309" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="R_toe3_pad_m0" type="box" size="0.0065 0.004875 0.0017" pos="0.0065 0 -0.01015" mass="0.000461116" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+                  <body name="R_toe4" pos="0.0338058 -0.01365 -0.01767">
+                    <joint name="R_toe4" type="hinge" axis="0.469472 0.882948 0" range="-0.523599 0.698132" armature="0.0" damping="0.0832028" stiffness="2.27162" solreflimit="0.05 1" />
+                    <geom name="R_toe4_col0" type="box" size="0.0065 0.004875 0.00885" pos="0.0065 0 -0.003" mass="1e-6" solref="0.0655127 1" />
+                    <geom name="R_toe4_struct" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00156103" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                    <geom name="R_toe4_m0" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00062633" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                    <geom name="R_toe4_m1" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00127777" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="R_toe4_topskin_m0" type="box" size="0.0065 0.004875 0.00065" pos="0.0065 0 0.0065" mass="0.000176309" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="R_toe4_pad_m0" type="box" size="0.0065 0.004875 0.0017" pos="0.0065 0 -0.01015" mass="0.000461116" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+                  <body name="R_toe5" pos="0.0279304 -0.0247 -0.01767">
+                    <joint name="R_toe5" type="hinge" axis="0.469472 0.882948 0" range="-0.523599 0.698132" armature="0.0" damping="0.0832028" stiffness="2.27162" solreflimit="0.05 1" />
+                    <geom name="R_toe5_col0" type="box" size="0.0065 0.004875 0.00885" pos="0.0065 0 -0.003" mass="1e-6" solref="0.0655127 1" />
+                    <geom name="R_toe5_struct" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00156103" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                    <geom name="R_toe5_m0" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00062633" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                    <geom name="R_toe5_m1" type="box" size="0.0065 0.0039 0.00585" pos="0.0065 0 0" mass="0.00127777" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="R_toe5_topskin_m0" type="box" size="0.0065 0.004875 0.00065" pos="0.0065 0 0.0065" mass="0.000176309" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="R_toe5_pad_m0" type="box" size="0.0065 0.004875 0.0017" pos="0.0065 0 -0.01015" mass="0.000461116" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+                <geom name="R_heelpad_m0" type="box" size="0.017642 0.0312 0.003" pos="-0.0001116 0 -0.02652" mass="0.0141351" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="R_sole_heel_bottom" type="box" size="0.0158778 0.02808 0.0005" pos="-0.0001116 0 -0.02542" mass="1e-6" /><geom name="R_sole_heelmid" type="box" size="0.0123494 0.0312 0.003" pos="0.005181 0 -0.02652" mass="1e-6" solref="0.0208812 1" /><geom name="R_sole_heel" type="cylinder" size="0.141136 0.0312" pos="-0.0071684 0 0.111616" quat="0.707107 0.707107 0 0" mass="1e-6" solref="0.0208812 1" /><geom name="R_forepad_m0" type="box" size="0.017642 0.039 0.0017" pos="0.0351724 0 -0.02782" mass="0.0100123" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="R_sole_fore_bottom" type="box" size="0.0158778 0.0351 0.0005" pos="0.0351724 0 -0.02698" mass="1e-6" /><geom name="R_sole_foremid" type="box" size="0.0123494 0.039 0.003" pos="0.0298798 0 -0.02652" mass="1e-6" solref="0.0140593 1" /><geom name="R_ballpad_m0" type="box" size="0.0104 0.039 0.00034" pos="0.0358636 0 -0.01912" mass="0.00118046" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="R_sole_ball" type="capsule" size="0.0104 0.0337702" pos="0.0358636 0 -0.01912" quat="0.686103 0.686103 -0.171065 -0.171065" mass="1e-6" solref="0.0200591 1" /><geom name="R_topskin_m0" type="box" size="0.035284 0.0312 0.00065" pos="0.0175304 0 0.00065" mass="0.00612519" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+              <geom name="R_ankle_m2_fill" type="box" size="0.0247007 0.0200076 0.0175" pos="0 0 0" mass="0.0517521" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="R_stage_gear" type="cylinder" pos="0.00000 -0.05287 0.04518" contype="0" conaffinity="0" group="4" mass="0" rgba="1 0.5 0 0.4" size="0.02600 0.01465" zaxis="0 1 0" /><geom name="R_stage_plates" type="box" pos="0.00850 -0.04872 0.03918" contype="0" conaffinity="0" group="4" mass="0" rgba="1 0.5 0 0.4" size="0.03850 0.01050 0.02000" /></body>
+            <geom name="R_shank_m3_fill" type="box" size="0.0194169 0.0239715 0.0715" pos="0 0 -0.0715" mass="0.187234" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+          <geom name="R_thigh_m1_fill" type="box" size="0.0255395 0.0255395 0.0715" pos="0 0 -0.0715" mass="0.366211" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+        </body>
+      </body>
+      <body name="R_shoulder_pitch" pos="0 -0.075628 0.168192">
+        <joint name="R_shoulder_pitch" type="hinge" axis="0 1 0" range="-3.14159 1.0472" armature="0.0" damping="1.71667" />
+        <geom name="R_shoulder_pitch_struct" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0482274" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+        <geom name="R_shoulder_pitch_m0" type="box" size="0.0205 0.0201 0.03055" pos="0 0 0" mass="0.135" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+        <geom name="R_shoulder_pitch_m1" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0735162" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+        <body name="R_shoulder_roll" pos="0 0 0">
+          <joint name="R_shoulder_roll" type="hinge" axis="1 0 0" range="-3.14159 0.698132" armature="0.0" damping="1.71667" />
+          <geom name="R_shoulder_roll_struct" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0482274" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+          <geom name="R_shoulder_roll_m0" type="box" size="0.017 0.01425 0.02325" pos="0 0 0" mass="0.082" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+          <geom name="R_shoulder_roll_m1" type="box" size="0.0201 0.0201 0.03" pos="0 0 -0.02" mass="0.0522511" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+          <body name="R_upper_arm" pos="0 0 0">
+            <joint name="R_shoulder_yaw" type="hinge" axis="0 0 1" range="-1.5708 1.22173" armature="0.0" damping="1.18" />
+            <geom name="R_upper_arm_col0" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="1e-6" />
+            <geom name="R_upper_arm_struct" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="0.171327" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+            <geom name="R_upper_arm_m0" type="box" size="0.0175 0.02261 0.01236" pos="0 0 -0.143" mass="0.0745" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="R_upper_arm_m1" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="0.098633" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <geom name="R_upper_arm_m2" type="box" size="0.0143 0.02015 0.0715" pos="0 0 -0.0715" mass="0.0407885" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+            <body name="R_forearm" pos="0 0 -0.143">
+              <joint name="R_elbow" type="hinge" axis="0 1 0" range="-2.61799 0" armature="0.0" damping="1.471" />
+              <geom name="R_forearm_col0" type="box" size="0.0143 0.02015 0.080625" pos="0 0 -0.080625" mass="1e-6" />
+              <geom name="R_forearm_struct" type="box" size="0.0143 0.02015 0.080625" pos="0 0 -0.080625" mass="0.13881" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+              <geom name="R_forearm_m0" type="box" size="0.01425 0.0116 0.00605" pos="0 0 -0.16125" mass="0.02" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="R_forearm_m1" type="box" size="0.0143 0.02015 0.080625" pos="0 0 -0.080625" mass="0.0637192" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <geom name="R_forearm_m2" type="box" size="0.0143 0.02015 0.080625" pos="0 0 -0.080625" mass="0.0454489" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+              <body name="R_wrist_a" pos="0 0 -0.16125">
+                <joint name="R_forearm_roll" type="hinge" axis="0 0 1" range="-1.39626 1.39626" armature="0.0" damping="0.13239" />
+                <geom name="R_wrist_a_m0" type="box" size="0.01425 0.0116 0.00605" pos="0 0 0" mass="0.02" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="R_wrist_a_m1" type="box" size="0.0116 0.00605 0.01425" pos="0 0 0" mass="0.00802459" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <geom name="R_wrist_a_m2" type="box" size="0.0116 0.00605 0.01425" pos="0 0 0" mass="0.00476911" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                <body name="R_wrist_b" pos="0 0 0">
+                  <joint name="R_wrist_flex" type="hinge" axis="0 1 0" range="-1.39626 1.22173" armature="0.0" damping="0.13239" />
+                  <geom name="R_wrist_b_m0" type="box" size="0.01425 0.0116 0.00605" pos="0 0 0" mass="0.02" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="R_wrist_b_m1" type="box" size="0.0116 0.00605 0.01425" pos="0 0 0" mass="0.00802459" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="R_wrist_b_m2" type="box" size="0.0116 0.00605 0.01425" pos="0 0 0" mass="0.00476911" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <body name="R_hand" pos="0 0 0">
+                    <joint name="R_wrist_dev" type="hinge" axis="1 0 0" range="-0.349066 0.523599" armature="0.0" damping="0.13239" />
+                    <geom name="R_hand_col0" type="box" size="0.0065 0.03315 0.05655" pos="0 0 -0.05655" mass="1e-6" />
+                    <geom name="R_hand_struct" type="box" size="0.0065 0.03315 0.05655" pos="0 0 -0.05655" mass="0.122303" contype="0" conaffinity="0" group="3" rgba="0.3 0.5 0.8 0.3" />
+                    <geom name="R_hand_m0" type="box" size="0.0065 0.03315 0.05655" pos="0 0 -0.05655" mass="0.0490714" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                    <geom name="R_hand_m1" type="box" size="0.0065 0.03315 0.05655" pos="0 0 -0.05655" mass="0.0364353" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+                  <geom name="R_hand_m1_fill" type="box" size="0.00827714 0.0517321 0.05655" pos="0 0 -0.05655" mass="0.130577" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+                <geom name="R_wrist_b_m2_fill" type="box" size="0.0137205 0.00878111 0.01425" pos="0 0 0" mass="0.0125672" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+              <geom name="R_wrist_a_m2_fill" type="box" size="0.0137205 0.00878111 0.01425" pos="0 0 0" mass="0.0125672" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+            <geom name="R_forearm_m2_fill" type="box" size="0.0170809 0.0266889 0.080625" pos="0 0 -0.080625" mass="0.186538" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+          <geom name="R_upper_arm_m2_fill" type="box" size="0.0218974 0.0218974 0.0715" pos="0 0 -0.0715" mass="0.236706" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /><geom name="R_elbow_gap_m0" type="box" size="0.01 0.01 0.01" pos="0 0 -0.143" mass="0.0195" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+        </body>
+      </body>
+      <body name="neck" pos="0 0 0.193192">
+        <joint name="neck_tilt" type="hinge" axis="0 1 0" range="-0.785398 0.785398" armature="0.0" damping="0.485429" />
+        <geom name="neck_m0" type="box" size="0.01425 0.0116 0.00605" pos="0 0 0" mass="0.02" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+        <geom name="neck_m1" type="box" size="0.015 0.015 0.0125" pos="0 0 0.0125" mass="0.00802459" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+        <body name="head" pos="0 0 0">
+          <joint name="head_yaw" type="hinge" axis="0 0 1" range="-1.0472 1.0472" armature="0.0" damping="0.13239" />
+          <geom name="head_col0" type="box" size="0.03212 0.025112 0.040644" pos="0 0 0.040644" mass="1e-6" />
+          <geom name="head_m0" type="box" size="0.03212 0.025112 0.040644" pos="0 0 0.040644" mass="0.06" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+          <geom name="head_m1" type="box" size="0.03212 0.025112 0.040644" pos="0 0 0.040644" mass="0.05" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+          <geom name="head_m2" type="box" size="0.03212 0.025112 0.040644" pos="0 0 0.040644" mass="0.0441352" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+          <geom name="head_m3" type="box" size="0.03212 0.025112 0.040644" pos="0 0 0.040644" mass="0.046443" contype="0" conaffinity="0" group="3" rgba="0.8 0.4 0.2 0.25" />
+        <geom name="head_m3_fill" type="box" size="0.03212 0.0424491 0.040644" pos="0 0 0.040644" mass="0.239417" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+      </body>
+    <geom name="pelvis_m8_fill" type="box" size="0.0455 0.0907217 0.084096" pos="0 0 0.084096" mass="1.77251" contype="0" conaffinity="0" group="3" rgba="0.2 0.8 0.4 0.3" /></body>
+  </worldbody>
+  <actuator>
+    <motor name="L_hip_yaw_act" joint="L_hip_yaw" gear="1" ctrlrange="-3.93333 3.93333" />
+    <motor name="L_hip_roll_act" joint="L_hip_roll" gear="1" ctrlrange="-10.2667 10.2667" />
+    <motor name="L_hip_pitch_act" joint="L_hip_pitch" gear="1" ctrlrange="-5.72222 5.72222" />
+    <motor name="L_knee_act" joint="L_knee" gear="1" ctrlrange="-7 7" />
+    <motor name="L_ankle_pitch_act" joint="L_ankle_pitch" gear="1" ctrlrange="-11.6454 11.6454" />
+    <motor name="L_ankle_roll_act" joint="L_ankle_roll" gear="1" ctrlrange="-4.90332 4.90332" />
+    <motor name="L_toe1_act" joint="L_toe1" gear="1" ctrlrange="-0.275363 0.275363" />
+    <motor name="L_toe2_act" joint="L_toe2" gear="1" ctrlrange="-0.275363 0.275363" />
+    <motor name="L_toe3_act" joint="L_toe3" gear="1" ctrlrange="-0.275363 0.275363" />
+    <motor name="L_toe4_act" joint="L_toe4" gear="1" ctrlrange="-0.275363 0.275363" />
+    <motor name="L_toe5_act" joint="L_toe5" gear="1" ctrlrange="-0.275363 0.275363" />
+    <motor name="L_shoulder_pitch_act" joint="L_shoulder_pitch" gear="1" ctrlrange="-5.72222 5.72222" />
+    <motor name="L_shoulder_roll_act" joint="L_shoulder_roll" gear="1" ctrlrange="-5.72222 5.72222" />
+    <motor name="L_shoulder_yaw_act" joint="L_shoulder_yaw" gear="1" ctrlrange="-3.93333 3.93333" />
+    <motor name="L_elbow_act" joint="L_elbow" gear="1" ctrlrange="-4.90332 4.90332" />
+    <motor name="L_forearm_roll_act" joint="L_forearm_roll" gear="1" ctrlrange="-0.441299 0.441299" />
+    <motor name="L_wrist_flex_act" joint="L_wrist_flex" gear="1" ctrlrange="-0.441299 0.441299" />
+    <motor name="L_wrist_dev_act" joint="L_wrist_dev" gear="1" ctrlrange="-0.441299 0.441299" />
+    <motor name="R_hip_yaw_act" joint="R_hip_yaw" gear="1" ctrlrange="-3.93333 3.93333" />
+    <motor name="R_hip_roll_act" joint="R_hip_roll" gear="1" ctrlrange="-10.2667 10.2667" />
+    <motor name="R_hip_pitch_act" joint="R_hip_pitch" gear="1" ctrlrange="-5.72222 5.72222" />
+    <motor name="R_knee_act" joint="R_knee" gear="1" ctrlrange="-7 7" />
+    <motor name="R_ankle_pitch_act" joint="R_ankle_pitch" gear="1" ctrlrange="-11.6454 11.6454" />
+    <motor name="R_ankle_roll_act" joint="R_ankle_roll" gear="1" ctrlrange="-4.90332 4.90332" />
+    <motor name="R_toe1_act" joint="R_toe1" gear="1" ctrlrange="-0.275363 0.275363" />
+    <motor name="R_toe2_act" joint="R_toe2" gear="1" ctrlrange="-0.275363 0.275363" />
+    <motor name="R_toe3_act" joint="R_toe3" gear="1" ctrlrange="-0.275363 0.275363" />
+    <motor name="R_toe4_act" joint="R_toe4" gear="1" ctrlrange="-0.275363 0.275363" />
+    <motor name="R_toe5_act" joint="R_toe5" gear="1" ctrlrange="-0.275363 0.275363" />
+    <motor name="R_shoulder_pitch_act" joint="R_shoulder_pitch" gear="1" ctrlrange="-5.72222 5.72222" />
+    <motor name="R_shoulder_roll_act" joint="R_shoulder_roll" gear="1" ctrlrange="-5.72222 5.72222" />
+    <motor name="R_shoulder_yaw_act" joint="R_shoulder_yaw" gear="1" ctrlrange="-3.93333 3.93333" />
+    <motor name="R_elbow_act" joint="R_elbow" gear="1" ctrlrange="-4.90332 4.90332" />
+    <motor name="R_forearm_roll_act" joint="R_forearm_roll" gear="1" ctrlrange="-0.441299 0.441299" />
+    <motor name="R_wrist_flex_act" joint="R_wrist_flex" gear="1" ctrlrange="-0.441299 0.441299" />
+    <motor name="R_wrist_dev_act" joint="R_wrist_dev" gear="1" ctrlrange="-0.441299 0.441299" />
+    <motor name="neck_tilt_act" joint="neck_tilt" gear="1" ctrlrange="-1.6181 1.6181" />
+    <motor name="head_yaw_act" joint="head_yaw" gear="1" ctrlrange="-0.441299 0.441299" />
+  </actuator>
+<tendon><fixed name="L_hip_pitch_skin" stiffness="0.294609" damping="0.0031259" springlength="-0.0668063"><joint joint="L_hip_pitch" coef="1" /></fixed><fixed name="R_hip_pitch_skin" stiffness="0.294609" damping="0.0031259" springlength="-0.0668063"><joint joint="R_hip_pitch" coef="1" /></fixed><fixed name="L_hip_roll_skin" stiffness="0.294609" damping="0.0031259" springlength="0"><joint joint="L_hip_roll" coef="1" /></fixed><fixed name="R_hip_roll_skin" stiffness="0.294609" damping="0.0031259" springlength="0"><joint joint="R_hip_roll" coef="1" /></fixed><fixed name="L_hip_yaw_skin" stiffness="0.196406" damping="0.00208393" springlength="0"><joint joint="L_hip_yaw" coef="1" /></fixed><fixed name="R_hip_yaw_skin" stiffness="0.196406" damping="0.00208393" springlength="0"><joint joint="R_hip_yaw" coef="1" /></fixed><fixed name="L_knee_skin" stiffness="0.129887" damping="0.00137815" springlength="0.27135"><joint joint="L_knee" coef="1" /></fixed><fixed name="R_knee_skin" stiffness="0.129887" damping="0.00137815" springlength="0.27135"><joint joint="R_knee" coef="1" /></fixed><fixed name="L_ankle_pitch_skin" stiffness="0" damping="0" springlength="-0.204544"><joint joint="L_ankle_pitch" coef="1" /></fixed><fixed name="R_ankle_pitch_skin" stiffness="0" damping="0" springlength="-0.204544"><joint joint="R_ankle_pitch" coef="1" /></fixed><fixed name="L_ankle_roll_skin" stiffness="0" damping="0" springlength="0"><joint joint="L_ankle_roll" coef="1" /></fixed><fixed name="R_ankle_roll_skin" stiffness="0" damping="0" springlength="0"><joint joint="R_ankle_roll" coef="1" /></fixed><fixed name="L_shoulder_pitch_skin" stiffness="1.68327" damping="0.0178601" springlength="0"><joint joint="L_shoulder_pitch" coef="1" /></fixed><fixed name="R_shoulder_pitch_skin" stiffness="1.68327" damping="0.0178601" springlength="0"><joint joint="R_shoulder_pitch" coef="1" /></fixed><fixed name="L_shoulder_roll_skin" stiffness="1.68327" damping="0.0178601" springlength="0"><joint joint="L_shoulder_roll" coef="1" /></fixed><fixed name="R_shoulder_roll_skin" stiffness="1.68327" damping="0.0178601" springlength="0"><joint joint="R_shoulder_roll" coef="1" /></fixed><fixed name="L_elbow_skin" stiffness="1.25977" damping="0.0133666" springlength="0"><joint joint="L_elbow" coef="1" /></fixed><fixed name="R_elbow_skin" stiffness="1.25977" damping="0.0133666" springlength="0"><joint joint="R_elbow" coef="1" /></fixed></tendon></mujoco>
