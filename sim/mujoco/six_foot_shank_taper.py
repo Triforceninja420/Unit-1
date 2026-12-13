@@ -355,9 +355,9 @@ LOSS_W_PER_NM2 = {'RS03': 3 * 0.195 / 2.36 ** 2, 'RS06': 3 * 0.195 / 1.09 ** 2, 
 # AK80-64: 0.220 ohm line-to-line (delta), 48 N.m at 7 A rated
 def torso_heat(walk_rms, walking=True):
     """W into the torso enclosure. walk_rms: sim RMS torque (N.m) of the torso-mounted actuators (hip yaw, shoulder pitch / roll, neck)."""
-    items = [('Jetson Orin Nano Super, MAXN module power', 25.0), ('compute supply loss (90 % ESTIMATE)', 2.8),
-             ('2x Orion-Tr 48/12-30 no-load (80 mA at 54.6 V each)', 2 * 0.080 * 54.6), ('finger servos idle, 32x STS3215 x 12 V x 0.05 A (ESTIMATE)', 19.2),
-             ('12 V rail conversion loss at that load (87 %)', 19.2 / 0.87 - 19.2), ('CAN, IMU, ESP32, safety board, sensors (ESTIMATE)', 5.0),
+    items = [('Jetson Orin Nano Super, capped at the 25 W reference power mode (nvpmodel 25W; firmware/NOTES.md, scan item 3)', 25.0), ('compute supply loss (90 % ESTIMATE)', 2.8),
+             ('2x Orion-Tr 48/12-30 no-load (80 mA at 54.6 V each)', 2 * 0.080 * 54.6), ('finger servos idle, 32x STS3215 x 12 V x 0.030 A (Feetech STS3215 datasheet idle current; was 0.05 A ESTIMATE)', 32 * 12 * 0.030),
+             ('12 V rail conversion loss at that load (87 %)', 32 * 12 * 0.030 / 0.87 - 32 * 12 * 0.030), ('CAN, IMU, ESP32, safety board, sensors (ESTIMATE)', 5.0),
              ('torso fan NF-A12x25 + audio idle (ESTIMATE)', 2.7), ('actuator driver idle, 8 torso units x 1 W (ESTIMATE)', 8.0)]
     i_pack = (1051.0 if walking else 400.0) / 46.8; r_pack = 13 * 0.016 / 8 + 0.010
     items.append(('pack I2R, %s, %.1f A x %.0f mOhm (P42A DC 16 mOhm, +10 mOhm BMS / bus ESTIMATE)' % ('walking 1,051 W' if walking else 'standing 400 W', i_pack, r_pack * 1000), i_pack ** 2 * r_pack))
