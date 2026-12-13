@@ -165,3 +165,13 @@ Six stale branches from 2026-12-12: superseded copies, closed-unmerged PRs, or c
 | `auto-opt-ankle-2026-12-12` | `retired/branches/auto-opt-ankle-2026-12-12.patch` | `e681d7e507f2c3ec881c9f228d3d10565901ea74` | `9d38882b7f630ebe36833b999bad062c47ee25e1` | RSU ankle re-tune branch (7 commits, 16 files); the Auto branch cleanup workflow skips `auto-opt-*` branches | The ankle re-tune landed through PR #52; its ankle files are identical to main | `git push origin e681d7e507f2c3ec881c9f228d3d10565901ea74:refs/heads/auto-opt-ankle-2026-12-12` |
 
 The restore command works only while GitHub still holds the tip commit. Otherwise rebuild the branch from its patch: check out the base SHA above, run `git am retired/branches/<branch-name>.patch`, then push that branch.
+
+## Recorded 2026-12-12, about 11:45 PM PT (local cleanup draft, not committed): PR #82 branch
+
+Nothing on main was moved in this pass. Every file on main that carries a retired or superseded marker is still read by code, tests or CI at its current path (see the tables above), and no temp, backup, `.orig`, `.rej`, scratch or empty file was found on main `1a68b20`.
+
+| Branch | Tip SHA | Base (merge-base with main) | Record | Why |
+| :--- | :--- | :--- | :--- | :--- |
+| `six-foot-frame-cad-revB-text-2026-12-12` | `4faa003dce63596e59809923207f12d72b679f56` | `92a129017a76e4cc7ac246377c663604aac95339` | `retired/branches/six-foot-frame-cad-revB-text-2026-12-12/DECISIONS_diff_vs_main_1a68b20.diff` | PR #82, closed without merging at 11:24 PM PT, Dec 12, 2026; its rev B content reached main through PR #83. All its files match versions in main's history except `docs/DECISIONS.md`, whose older wording of the rev B entry (re-applied on 92a1290) is kept here as a diff against main `1a68b20`. The branch still exists on GitHub; deleting it needs Craig's go |
+
+`unit1-readme-handoff-2026-12-12` (PR #87, tip `5a0f133`; branch deleted from GitHub by 11:50 PM PT, commit still reachable through PR #87) is fully merged and its tree is identical to main `1a68b20`, so nothing from it is recorded here.
