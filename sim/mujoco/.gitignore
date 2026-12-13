@@ -3,3 +3,7 @@ __pycache__/
 unit1_*.xml
 unit1_*.meta.json
 *.png
+
+# repo copies of the small-L pass-8 and six-foot scenario C model roots (decoupling D3/D4) are committed on purpose
+!models/**/unit1_*.xml
+!models/**/unit1_*.meta.json
