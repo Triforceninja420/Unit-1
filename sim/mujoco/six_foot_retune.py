@@ -5,7 +5,7 @@ a default of any existing size, model or controller; every change is a wrapper i
 Model ('build'): the small-L clrfull model scaled by dynamic similarity (lengths x k, mass x k^3, inertia x k^5, hinge
 stiffness x k^4, damping x k^4.5, armature x k^5, frictionloss x k^4, contact / limit solref time x sqrt(k)); proportional
 motors: every drawn small-L motor x k^4 torque, / sqrt(k) speed; servo kp x k^4, kv x k^4.5. Plus a massless, contact-free
-copy of the RSU ankle envelope (rsu_ankle.clearance_shapes, x k), used only to measure the RSU leg-to-leg gap.
+copy of the RSU ankle envelope (frozen small-L shapes x k; the RSU leg-to-leg gap probe was dropped in D5, decoupling).
 Mass 628.5 kg is the k^3 artifact (Craig 5:52 AM PT: target 80-100 kg). Mass-parameterized: SIX_FOOT_MASS_KG (push / gait mass)
 and SIX_FOOT_RHO (= M_new / 628.5 kg; thigh spring x rho) retarget it to a light-frame model root (servo kp / kv and passive
 joint terms already x rho in that model; B-lite 97.15 kg from the mass-budget job, PR #48, torque cap at ref stall x rho).
@@ -172,8 +172,6 @@ K6 = 1830.0 / 584.0
 def env(k):
     os.environ['HONEST'] = '1'; os.environ['W3_TURN_HONEST'] = '1'; os.environ['W3_ANK'] = 'clrfull'; os.environ['PASS8_WORK'] = HERE
     os.environ['UNIT1_MODELS8'] = os.environ.get('SIX_FOOT_MODELS', '') if k != 1.0 else os.environ.get('SMALL_L_MODELS', SMALL_L_ROOT)   # roots made by build, or a light-frame root; k = 1 defaults to the repo copy
-def _has_rsu(r):
-    return mujoco.mj_name2id(r.m, mujoco.mjtObj.mjOBJ_GEOM, 'L_xclr0') >= 0
 TK = ('adm_tau', 'flat_t', 'heel_t', 'heel_pre', 'stab_att_tau', 'stab_ramp', 'tau_v', 'stab_tau', 'z_ramp', 'tstart')
 def setup(k, offset_m=0.0, extra=None):
     env(k)
@@ -208,25 +206,24 @@ def setup(k, offset_m=0.0, extra=None):
             if extra: extra(e, k, sq)
             return e
         P.base_entry = base_entry
-    i0, t0 = w3.Probe.__init__, w3.Probe.tick
-    def ni(self, r):
-        i0(self, r); self._rsu = RsuProbe(r, k) if _has_rsu(r) else None; G['last_rsu'] = self._rsu
-    def nt(self, t):
-        (self._rsu.tick(t) if self._rsu else None); t0(self, t)
-    w3.Probe.__init__ = ni; w3.Probe.tick = nt
     if offset_m:
         hw0 = w4.half_width
         w4.half_width = lambda r: hw0(r) + offset_m
     return G
 
-# ---- RSU envelope probe (measurement only) ----
+# ---- RSU envelope ghost shapes (static; decoupling D5, Craig's go 4:39 PM PT Dec 12) ----
+# The six massless, contact-free RSU shapes build() adds at the neutral ankle pose, in small-L mm: rsu_ankle.clearance_shapes('L', 0, 0)
+# at 0ccfcc0, copied by repr, so built models are byte-identical. The RSU 628.5 kg leg-to-leg gap probe (RsuProbe, rsu_gap_* fields) is
+# dropped: the scenario C ankle envelope (six_foot_ankle_envelope.py, PR #58) replaced it, and this module no longer imports rsu_ankle
+# (nor, through it, the RSU parts script or the small-scale variants module).
 CRANK_W = 18.0      # mm, rsu_ankle.CRANK_W
-def _RA():
-    import rsu_ankle
-    return rsu_ankle
-def shapes(k, th, ph, mirror):
+RSU_SHAPES_SMALL_MM = {
+    False: [('cradle0', 'cylinder', (82.0, -34.25, 158.0), (82.0, 34.25, 158.0), 41.0), ('cradle1', 'cylinder', (100.0, -34.25, 72.0), (100.0, 34.25, 72.0), 41.0), ('crank0', 'box', (82.0, 36.25, 158.0), (24.5, 36.25, 158.0), 2.0), ('rod0', 'capsule', (24.5, 20.8, 0.0), (24.5, 36.25, 158.0), 3.75), ('crank1', 'box', (100.0, -36.25, 72.0), (29.900000000000006, -36.25, 72.0), 2.0), ('rod1', 'capsule', (29.9, -20.8, 0.0), (29.900000000000006, -36.25, 72.0), 2.5)],
+    True: [('cradle0', 'cylinder', (82.0, 34.25, 158.0), (82.0, -34.25, 158.0), 41.0), ('cradle1', 'cylinder', (100.0, 34.25, 72.0), (100.0, -34.25, 72.0), 41.0), ('crank0', 'box', (82.0, -36.25, 158.0), (24.5, -36.25, 158.0), 2.0), ('rod0', 'capsule', (24.5, -20.8, 0.0), (24.5, -36.25, 158.0), 3.75), ('crank1', 'box', (100.0, 36.25, 72.0), (29.900000000000006, 36.25, 72.0), 2.0), ('rod1', 'capsule', (29.9, 20.8, 0.0), (29.900000000000006, 36.25, 72.0), 2.5)],
+}
+def shapes(k, mirror):
     return [(lab, kind, tuple(k * x for x in p0), tuple(k * x for x in p1), k * rad) for lab, kind, p0, p1, rad in
-            _RA().clearance_shapes('L', th, ph, mirror=mirror)]
+            RSU_SHAPES_SMALL_MM[bool(mirror)]]
 def pose(kind, p0, p1, rad, u, k):
     a, b = np.array(p0) / 1000.0, np.array(p1) / 1000.0
     if kind == 'cylinder':
@@ -242,51 +239,10 @@ def add_to_spec(spec, k):
     for s in 'LR':
         sh = spec.body(f'{s}_shank'); ab = spec.body(f'{s}_ankle')
         u = np.array(ab.pos, float)
-        for i, (lab, kind, p0, p1, rad) in enumerate(shapes(k, 0.0, 0.0, s == 'R')):
+        for i, (lab, kind, p0, p1, rad) in enumerate(shapes(k, s == 'R')):
             pos, quat, sz = pose(kind, p0, p1, rad, u, k)
             g = sh.add_geom(); g.name = f'{s}_xclr{i}'; g.type = TYPES[kind]; g.pos = pos; g.quat = quat
             g.size = sz; g.contype = 0; g.conaffinity = 0; g.mass = 0.0; g.group = 4; g.density = 0.0
-class RsuProbe:
-    def __init__(self, r, k):
-        self.r, self.k = r, k; m = r.m
-        gn = lambda g: mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, g) or ''
-        self.mine = {s: [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, f'{s}_xclr{i}') for i in range(6)] for s in 'LR'}
-        import w3
-        self.oth = {s: w3.leg_geoms(m, 'R' if s == 'L' else 'L') + self.mine['R' if s == 'L' else 'L'] for s in 'LR'}
-        self.u = {s: np.array(m.body_pos[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, f'{s}_ankle')], float) for s in 'LR'}
-        self.qa = {s: (int(m.jnt_qposadr[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, f'{s}_ankle_pitch')]),
-                       int(m.jnt_qposadr[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, f'{s}_ankle_roll')])) for s in 'LR'}
-        self.mn = 1e9; self.n = 0; self.up = True; self.z0 = float(r.d.qpos[2]); self.ft = np.zeros(6); self.t_mn = None
-    def update(self):
-        m, d = self.r.m, self.r.d
-        for s in 'LR':
-            th, ph = float(d.qpos[self.qa[s][0]]), float(d.qpos[self.qa[s][1]])
-            for g, (lab, kind, p0, p1, rad) in zip(self.mine[s], shapes(self.k, th, ph, s == 'R')):
-                if kind == 'cylinder': continue
-                pos, quat, sz = pose(kind, p0, p1, rad, self.u[s], self.k)
-                m.geom_pos[g], m.geom_quat[g] = pos, quat
-                n_ = 3 if kind == 'box' else 2
-                m.geom_size[g][:n_] = sz[:n_]; m.geom_rbound[g] = float(np.linalg.norm(sz[:n_]))
-        mujoco.mj_kinematics(m, d)
-    def tick(self, t):
-        self.n += 1
-        if self.n % 4 or not self.up: return
-        m, d = self.r.m, self.r.d
-        if d.qpos[2] < 0.85 * self.z0 or d.xmat[1].reshape(3, 3)[2, 2] < math.cos(math.radians(30)):
-            self.up = False; return
-        self.update()
-        for s in 'LR':
-            for g1 in self.mine[s]:
-                for g2 in self.oth[s]:
-                    dd = mujoco.mj_geomDistance(m, d, g1, g2, 0.3 * self.k, self.ft)
-                    if dd < self.mn: self.mn = dd; self.t_mn = t
-    def standing_gap(self):
-        self.update(); m, d = self.r.m, self.r.d; mn = 1e9
-        for s in 'LR':
-            for g1 in self.mine[s]:
-                for g2 in self.oth[s]: mn = min(mn, mujoco.mj_geomDistance(m, d, g1, g2, 0.3 * self.k, self.ft))
-        return mn
-
 # ---- controller re-tune tokens ----
 TKS = ('adm_tau', 'flat_t', 'heel_t', 'heel_pre', 'stab_att_tau', 'stab_ramp', 'tau_v', 'stab_tau', 'z_ramp', 'tstart', 'stop_ease')
 PSET = set()
@@ -467,11 +423,6 @@ def _install_wfloor(DW):
 def entry(var, e, G):
     ST['hmax'] = float(e['p'].get('lift', 0.025))   # lift is x size scale (code: lift * meta s)
     ST['fz'] = None
-def extra_metrics(G):
-    p = G.get('last_rsu')
-    if p is None or p.mn > 1e8: return {}
-    return dict(rsu_gap_mm=round(1000 * p.mn, 1), rsu_gap_small_mm=round(1000 * p.mn / G['k'], 1))
-
 
 # ---- the pick (six-foot L, proportional motors; practice ROBUST + TUNE) ----
 RETUNE6 = 'sim1+settle+cal+P:hip_d=0.2+P:knee_nom=32+P:lift=0.034'   # 628.5 kg similar model: 19/19
@@ -547,7 +498,7 @@ def build(out_root, k=1830.0 / 584.0, src_root=None):
 
 def battery(tag, K, VAR, out_jsonl, names=None):
     """Flat strict battery on the practice runs (ROBUST + TUNE, 19). Strict: no fall, stage clearance >= 20 mm x k, end tilt
-    <= 10 deg; the stand after the walk is 3 s x sqrt(k). Also records the RSU envelope gap."""
+    <= 10 deg; the stand after the walk is 3 s x sqrt(k). (The RSU envelope gap probe was dropped in D5.)"""
     G = setup(K, 0.0, extra=EXTRA.get(VAR)); install(VAR, G)
     P, E = G['P'], G['E']
     HELD = {E.key(p) for _, p in E.HOLD + E.FRESH}
@@ -560,7 +511,6 @@ def battery(tag, K, VAR, out_jsonl, names=None):
         t0 = time.time()
         res = P.safe_walk('L', e, pv, t_end=3.0 * G['sq'])
         res = {kk: res.get(kk) for kk in ('fell', 'strict', 'sp', 'v_plan', 'clear_mm', 'end_tilt_deg', 'sat_pct', 'err')}
-        res.update(extra_metrics(G))
         row = dict(key=[VAR, K, 0.0, n], t=time.strftime('%H:%M:%S'), dt=round(time.time() - t0, 1), res=res)
         rows.append(row)
         with open(out_jsonl, 'a') as fh: fh.write(json.dumps(row, default=str) + '\n')

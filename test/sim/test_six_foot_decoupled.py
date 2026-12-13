@@ -12,10 +12,10 @@ SIX_FOOT_MODULES = ["six_foot_retune", "six_foot_ankle_envelope", "six_foot_shan
 # small-scale modules the six-foot path must not import (directly or through the shared core)
 BANNED_MODULES = {"variants", "size_ladder", "build_model", "sim_mass", "unit1_sim", "joint_stops", "walk_speed_requirements",
                   "actuator_sizing_literal", "torque_budget_realistic", "budget", "run_sim"}
-# known remaining edge, pending: six_foot_retune imports rsu_ankle for the RSU 628.5 kg gap probe (rsu_ankle runs bom/parallel_ankle_rsu.py,
-# which reaches sim/variants.py). Dropping it (D5) was stopped: it shifts the small-L k = 1 regression clear_mm by 0.1 mm in 6 of 19 runs.
-# The closure does not descend into a pending module; remove it from PENDING once the edge is cut.
-PENDING = {"rsu_ankle": {"six_foot_retune"}}
+# no pending edge: six_foot_retune imported rsu_ankle for the RSU 628.5 kg gap probe (rsu_ankle runs bom/parallel_ankle_rsu.py,
+# which reaches sim/variants.py). D5 dropped that probe (Craig accepted the 0.1 mm clear_mm shift, 6:32 PM PT Dec 12), so PENDING is empty.
+# The closure does not descend into a pending module; add one to PENDING only for a known, recorded edge.
+PENDING = {}
 # retire-candidate paths (prefixes) that six-foot files must not cite
 RETIRE_PATHS = ["sim/variants.py", "sim/custom_model.json", "sim/actuator_sizing_literal.py", "sim/torque_budget_realistic.py",
                 "sim/mujoco/size_ladder.py", "sim/mujoco/build_model.py",
