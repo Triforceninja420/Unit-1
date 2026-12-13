@@ -12,9 +12,10 @@ Builds on the six_foot_mass92.py model root (merged PR #65: mass stack + RS04 an
   L_shoulder_pitch keeps its world position at the zero pose (clavicle 0.142 m long), so the arm is unchanged at q = 0
   neck_roll      hinge about the front-back axis 0.05 m above the neck tilt axis (ESTIMATE), head unchanged at q = 0
 Picks (datasheet / listing figures, see GN below) and mass, every kg incl. the budget's 6 % fasteners:
-  S31 elevation  RobStride RS04 at the servo + the custom 3:1 stage and spring (0.35 kg, $250 per side, ESTIMATE as the
-                 slot map); joint cap 3 x 120 = 360 N.m, no-load 200 / 3 rpm. The stage spring is NOT modelled (conservative).
-                 Mass split: RS04 stator half + stage on the chest (pelvis body), rotor half on the elevation link.
+  S31 elevation  (revised, Craig go 7:48 PM PT) MyActuator RMD-X8-P18-90-C-N 1:1 (0.85 kg) + gravity-assist spring kit (0.18 kg,
+                 custom placeholder, ESTIMATE); joint cap 90 N.m, speed 130 rpm rated. The spring is NOT modelled (conservative).
+                 Mass split: X8-90 stator half + spring kit on the chest (pelvis body), rotor half on the elevation link.
+                 The RS04 (1.42 kg) + custom 3:1 stage (0.35 kg) it replaces stay in GN as RS04 / STAGE for the record.
   S32 protraction RobStride RS03 1:1, 60 N.m cap, 200 rpm; stator half on the elevation link, rotor half on the clavicle.
   S25 neck roll  RobStride RS00 1:1, 14 N.m cap, 315 rpm; stator half on the neck, rotor half on the roll link.
   wiring         5 CAN nodes, 0.34 kg (the scenario C removal figure), torso centre.
@@ -35,6 +36,10 @@ GN = dict(
     RS04=dict(pn='RobStride RS04', peak_nm=120.0, cont_nm=40.0, rpm=200.0, kg=1.42, usd=255.00, volts='15-60 V',
               src='RobStride RS04 user manual 260713 / trymaglev listing: 120 / 40 N.m, 1420 g, 48 V rated (15-60 V); price repo parts list'),
     STAGE=dict(pn='girdle elevation 3:1 stage + spring (custom)', kg=0.35, usd=250.00, ratio=3.0, src='slot map S31 placeholder, ESTIMATE'),
+    # S31 revision (Craig go 7:48 PM PT): stock MyActuator RMD-X8-P18-90-C-N at 1:1 replaces the RS04 + custom 3:1 stage; gravity-assist spring kit stays custom
+    X890=dict(pn='MyActuator RMD-X8-P18-90-C-N', peak_nm=90.0, cont_nm=25.0, rpm=130.0, kg=0.85, usd=800.00, volts='10-57 V (alarm 57-60 V)',
+              src='MyActuator catalog X8-90: 90 peak / 25 rated N.m, 130 rpm rated (no-load not published; rated used, conservative), 0.85 kg (manual 830 g), 10-57 V; price ESTIMATE, no USD listing'),
+    SPRING=dict(pn='girdle elevation gravity-assist spring kit (custom)', kg=0.18, usd=30.00, src='S31 stage design, custom placeholder, ESTIMATE'),
     RS03=dict(pn='RobStride RS03', peak_nm=60.0, cont_nm=20.0, rpm=200.0, kg=0.88, usd=225.00, volts='15-60 V',
               src='RobStride RS03 user manual 261013 (actuatorlist digest) / OpenELAB listing: 60 / 20 N.m, 200 rpm, 880 g; price repo parts list'),
     RS00=dict(pn='RobStride RS00', peak_nm=14.0, cont_nm=5.0, rpm=315.0, kg=0.31, usd=125.00, volts='24-60 V',
@@ -46,7 +51,7 @@ NEED = dict(  # slot-map requirements at the 100 kg basis (ESTIMATE; scaled draw
     neck_roll=dict(peak_nm=6.1, cont_nm=2.0, rpm=62.7, at='joint'))
 ROOT_FRAC = 0.20
 ROLL_DZ = 0.05
-R_EFF = dict(RS04=0.06, RS03=0.05, RS00=0.028)      # gyration radius of a half actuator, m (ESTIMATE, from the housing size)
+R_EFF = dict(RS04=0.06, RS03=0.05, RS00=0.028, X890=0.0525)      # gyration radius of a half actuator, m (ESTIMATE, from the housing size)
 
 def _kg(p): return GN[p]['kg'] * FAST
 
@@ -77,21 +82,21 @@ def build(src, out):
     for s, sg in (('L', 1.0), ('R', -1.0)):
         sp = bodies[f'{s}_shoulder_pitch']; p_sh = np.array([float(x) for x in sp.get('pos').split()])
         root = np.array([p_sh[0], sg * ROOT_FRAC * meta['shoulder_width_mm'] / 1000.0, p_sh[2]])
-        st_kg = 0.5 * _kg('RS04') + GN['STAGE']['kg'] * FAST; pel_adds.append((st_kg, tuple(root))); led.append(('S31', 'pelvis', st_kg))
+        st_kg = 0.5 * _kg('X890') + GN['SPRING']['kg'] * FAST; pel_adds.append((st_kg, tuple(root))); led.append(('S31', 'pelvis', st_kg))
         ref = acts[f'{s}_shoulder_roll']; sref = joints[f'{s}_shoulder_roll'].get('solreflimit')
         pel = parent[sp]; idx = list(pel).index(sp); pel.remove(sp)
-        el = _new_body(pel, f'{s}_girdle_elev', root, [(0.5 * _kg('RS04'), R_EFF['RS04']), (0.5 * _kg('RS03'), R_EFF['RS03'])],
+        el = _new_body(pel, f'{s}_girdle_elev', root, [(0.5 * _kg('X890'), R_EFF['X890']), (0.5 * _kg('RS03'), R_EFF['RS03'])],
                        dict(name=f'{s}_girdle_elev', axis=[sg, 0, 0], range=[-math.radians(5), math.radians(30)], damping=ref['kv'], solref=sref))
         pel.remove(el); pel.insert(idx, el)
-        led += [('S31', f'{s}_girdle_elev', 0.5 * _kg('RS04')), ('S32', f'{s}_girdle_elev', 0.5 * _kg('RS03'))]
+        led += [('S31', f'{s}_girdle_elev', 0.5 * _kg('X890')), ('S32', f'{s}_girdle_elev', 0.5 * _kg('RS03'))]
         pr = _new_body(el, f'{s}_girdle_prot', (0, 0, 0), [(0.5 * _kg('RS03'), R_EFF['RS03'])],
                        dict(name=f'{s}_girdle_prot', axis=[0, 0, -sg], range=[-math.radians(25), math.radians(25)], damping=ref['kv'], solref=sref))
         led.append(('S32', f'{s}_girdle_prot', 0.5 * _kg('RS03')))
         sp.set('pos', _fmt(p_sh - root)); pr.append(sp)
-        for jn, part, grp in ((f'{s}_girdle_elev', 'RS04', 'girdle_elev'), (f'{s}_girdle_prot', 'RS03', 'girdle_prot')):
-            P = GN[part]; ratio = GN['STAGE']['ratio'] if grp == 'girdle_elev' else 1.0
+        for jn, part, grp in ((f'{s}_girdle_elev', 'X890', 'girdle_elev'), (f'{s}_girdle_prot', 'RS03', 'girdle_prot')):
+            P = GN[part]; ratio = 1.0
             a = dict(ref); a.update(joint=jn, group=grp, servo=P['pn'], stall_nm=P['peak_nm'] * ratio, noload_rad_s=P['rpm'] / ratio * 2 * math.pi / 60,
-                                    label=f'girdle reinstatement (RS04 savings, lighter-wins): {P["pn"]}' + (' + 3:1 stage, cap at the joint' if ratio > 1 else ' 1:1'))
+                                    label=f'girdle (S31 revision, X8-90 direct) / reinstatement: {P["pn"]} 1:1')
             meta['actuators'].append(a); T = a['stall_nm']
             ET.SubElement(act_el, 'general', dict(name=jn + '_act', joint=jn, ctrlrange=_fmt([-T, T]), forcerange=_fmt([-T, T])))
     # neck roll
@@ -153,7 +158,7 @@ def trim(src, out, items):
 def margins():
     """Pick vs requirement (ESTIMATE requirements; datasheet capabilities)."""
     out = {}
-    for j, p in (('girdle_elev', 'RS04'), ('girdle_prot', 'RS03'), ('neck_roll', 'RS00')):
+    for j, p in (('girdle_elev', 'X890'), ('girdle_prot', 'RS03'), ('neck_roll', 'RS00')):
         P, N = GN[p], NEED[j]
         out[j] = dict(part=P['pn'], peak_margin=round(P['peak_nm'] / N['peak_nm'], 2), cont_margin=round(P['cont_nm'] / N['cont_nm'], 2),
                       speed_margin=round(P['rpm'] / N['rpm'], 2), need=N, volts=P['volts'])
