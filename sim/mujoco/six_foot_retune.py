@@ -24,13 +24,14 @@ Controller re-tune tokens (VAR joined by '+'):
            dynamics feed-forward 0.5 (model-based, so it follows the real leg masses); trunk-roll posture 0.8
   wfloor=F lateral step-width floor (F x stance width) for the RSU ankle clip; bulge=B swing-foot lateral path (exploratory)
 Usage: python3 six_foot_retune.py build OUTDIR [K] | battery TAG K VAR OUTJSONL
-Env: PASS8_MODELS (small clrfull models), SIX_FOOT_MODELS / SMALL_L_MODELS (built or light-frame model roots),
+Env: PASS8_MODELS (small clrfull models; default the repo copy sim/mujoco/models/small_L_pass8), SIX_FOOT_MODELS / SMALL_L_MODELS (built or light-frame model roots),
 SIX_FOOT_MASS_KG, SIX_FOOT_RHO (light frame; unset = the 628.5 kg similar model)."""
 import sys, os, json, time, copy, math
 import numpy as np
 import mujoco
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+SMALL_L_ROOT = os.path.join(HERE, 'models', 'small_L_pass8')   # repo copy of the small-L pass-8 clrfull model root (was /workspace/walkctl/models8; decoupling D3)
 
 # ---- snapshot of the walk pass-9 harness (sim/mujoco/walk_pass9.py, Jade 03:12 PT Dec 12, not on main): loaded as a module ----
 _P9_SRC = r'''"""Walk pass 9 harness (Jade, Dec 12 2026; MuJoCo sim ESTIMATES). PRACTICE / TUNING SETS ONLY.
@@ -170,7 +171,7 @@ def _p9():
 K6 = 1830.0 / 584.0
 def env(k):
     os.environ['HONEST'] = '1'; os.environ['W3_TURN_HONEST'] = '1'; os.environ['W3_ANK'] = 'clrfull'; os.environ['PASS8_WORK'] = HERE
-    os.environ['UNIT1_MODELS8'] = os.environ.get('SIX_FOOT_MODELS' if k != 1.0 else 'SMALL_L_MODELS', '')   # roots made by build, or a light-frame root
+    os.environ['UNIT1_MODELS8'] = os.environ.get('SIX_FOOT_MODELS', '') if k != 1.0 else os.environ.get('SMALL_L_MODELS', SMALL_L_ROOT)   # roots made by build, or a light-frame root; k = 1 defaults to the repo copy
 def _has_rsu(r):
     return mujoco.mj_name2id(r.m, mujoco.mjtObj.mjOBJ_GEOM, 'L_xclr0') >= 0
 TK = ('adm_tau', 'flat_t', 'heel_t', 'heel_pre', 'stab_att_tau', 'stab_ramp', 'tau_v', 'stab_tau', 'z_ramp', 'tstart')
@@ -482,7 +483,7 @@ RETUNE_BLITE = ('sim1+settle+cal+P:hip_d=0.2+P:knee_nom=30+P:lift=0.034+P:swing_
 # ---- model build: dynamic-similarity scaling + proportional motors + RSU envelope ----
 def build(out_root, k=1830.0 / 584.0, src_root=None):
     """Write OUT_ROOT/clrfull_L/unit1_L.xml + .meta.json. k = 1: the small L plus the envelope only (same dynamics)."""
-    src_root = src_root or os.environ.get('PASS8_MODELS', '/workspace/walkctl/models8')
+    src_root = src_root or os.environ.get('PASS8_MODELS', SMALL_L_ROOT)
     SRC = f'{src_root}/clrfull_L/unit1_L.xml'
     OUT = f'{out_root}/clrfull_L'
     os.makedirs(OUT, exist_ok=True)
