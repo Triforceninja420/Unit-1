@@ -3437,3 +3437,18 @@ Craig asked (voice, about 4:10 PM PT) for the next mechanical work: the lower-sh
 - **For the fabricator:** X15-450 output flange and the crank hub; cradle bolting and the AK80-64 standoff; ankle pitch bearings; rod-end thread engagement and jam-nut torque; real part masses; heel post and lug brackets; the torso heat bench measurement (30 min walking session at a known room temperature, PCM out).
 
 No approved spec of the small-scale sizes changed with this entry.
+
+
+## 2026-12-12, about 5:20 PM PT — Six-foot L decoupled from the small-scale files, D1–D4 (Craig's go, 4:39 PM PT; recommended options)
+
+Craig approved decoupling the active six-foot L code, tests and data from the small-scale files so they can be retired later. **Nothing small-scale was moved, retired or changed.** Options taken (recommended): decouple now, keep the walking controller (`sim/mujoco` w3 / w4 / dcm_walk / eval_sets8 and the rest of its closure) as a shared core, keep the small-L k = 1 controller regression check, drop the RSU 628.5 kg measurement path (D5; stopped, see below), leave the bench docs and the README headline scale untouched.
+
+- **D1 (PR #60):** `sim/unit1_L_fullsize_6ft_base.json`, a frozen small-L base snapshot copied from `sim/variants.py` at 0ccfcc0; `test/sim/test_unit1_L_fullsize_6ft.py` checks against it and no longer imports `sim/variants.py`.
+- **D2 (this entry):** `sim/unit1_L_fullsize_6ft.json` provenance strings now name the frozen snapshot instead of `sim/variants.py`, `sim/actuator_sizing_literal.py`, `bom/power_6s.py` and `sim/custom_model.json`. Every number and non-string field is byte-for-byte the same value (checked field by field).
+- **D3 (PR #61):** `sim/mujoco/models/small_L_pass8/` is a byte-identical repo copy of the small-L pass-8 clrfull root. It is the default source of `sim/mujoco/six_foot_retune.py` build() and of the k = 1 regression.
+- **D4 (PR #62):** `sim/mujoco/models/six_foot_L_scenarioC/` is a byte-identical repo copy of the scenario C light-frame root. It is the default SRC_ROOT of `sim/mujoco/six_foot_ankle_envelope.py` build; the PR #58 pick and the PR #59 taper models rebuild byte-identically from it.
+- **Sim check (practice sets only, eval_sets8 ROBUST + TUNE; no held-out set run):** per-run identical to the committed results. Scenario C: verify 5/5, stand 19/19, flat 18/19, 98.74 kg sim mass. Shank taper: verify 5/5, stand 19/19, flat 18/19, 99.96 kg. Small-L k = 1 regression: 18/19 on the built root.
+- **D5 stopped, not landed:** dropping the RSU gap probe from `sim/mujoco/six_foot_retune.py` (static ghost shapes kept, so built models stay byte-identical, checked at k = 1 and k = 1830/584) leaves the six-foot scenario C and taper results alone (their roots carry no RSU shapes), but it changes the small-L k = 1 regression: still 18/19 with the same pass/fail per run, but clear_mm moves by 0.1 mm in 6 of 19 runs (the probe's mid-step kinematics refresh feeds the stage-clearance reading). Under the "identical per run" rule it stopped there. The six-foot path still imports `rsu_ankle` for that probe; the D7 guard test will list it as the one known pending edge. Craig's call: accept the 0.1 mm shift and land D5, or keep the probe.
+- **Jade's call for Craig's review:** the committed model files match the `sim/mujoco/.gitignore` pattern `unit1_*.xml` / `unit1_*.meta.json` (meant for generated models). They are tracked, so git and CI see them, but a local `git status` does not show them as new.
+
+No approved spec of the small-scale sizes changed with this entry.
