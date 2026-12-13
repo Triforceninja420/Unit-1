@@ -6,7 +6,7 @@ Unit-1 is Craig Ralls's personal humanoid robot build, separate from the DittoBo
 
 Nothing has been built or measured. Every mass, cost, torque, sim and timeline figure is an estimate unless it is labeled otherwise; estimates are marked ESTIMATE.
 
-**Contents:** [What Unit-1 is](#what-unit-1-is) · [Current status](#current-status-dec-12-2026-1130-pm-pt) · [Frame CAD rev B](#frame-cad-rev-b) · [Motor setup](#motor-setup-six-foot-l) · [Decisions and pending changes](#open-decisions-and-approved-but-pending-changes) · [Roadmap order](#roadmap-order) · [Build, run and contribute](#how-to-build-run-tools-and-contribute) · [Repository layout and file index](#repository-layout) · [Gallery](#gallery-craigs-renders) · [Small-scale design](#small-scale-design-450600-mm-kept-for-the-record)
+**Contents:** [What Unit-1 is](#what-unit-1-is) · [Current status](#current-status-dec-13-2026) · [Frame CAD rev B](#frame-cad-rev-b) · [Motor setup](#motor-setup-six-foot-l) · [Roadmap decisions](#roadmap-decisions-implemented-in-pr-89) · [Roadmap order](#roadmap-order) · [Build, run and contribute](#how-to-build-run-tools-and-contribute) · [Repository layout and file index](#repository-layout) · [Gallery](#gallery-craigs-renders) · [Small-scale design](#small-scale-design-450600-mm-kept-for-the-record)
 
 ## What Unit-1 is
 
@@ -17,34 +17,36 @@ Nothing has been built or measured. Every mass, cost, torque, sim and timeline f
 - **Compute and buses:** ESP32-S3 motion controller (S47), 4 × Teensy 4.1 CAN node boards mastering the 10 CAN buses (S47a), 10 isolated CAN transceivers (S49), Jetson Orin Nano Super dev kit (S48) with a 256 GB NVMe SSD (S48a). The SBC is not in the motion path.
 - **Design and specs** are Craig's; buying, ordering and bench tests are for the fabricator.
 
-## Current status (Dec 12, 2026, 11:30 PM PT)
+## Current status (Dec 13, 2026)
 
-**Main is `1a68b20`** (`1a68b2014beee7b1c20a6dc07b73a6bf624cb32c`), the merge of PR #87.
+**Main is `959f907`** (`959f907fdf14b9bc0818f3b552b0deff6169b65c`), the merge of PR #89.
 
 | Change | PR | Commit | Landed |
 | :--- | :--- | :--- | :--- |
 | Wiring and sensor gap fixes (4 × Teensy 4.1 CAN node boards S47a, 9 more isolated CAN transceivers so S49 is 10, 10 USB-CAN-A removed S79, brow camera confirmed S34/S35 with the ZED Mini kept, TEAMGROUP MP33 256 GB NVMe SSD S48a), plus the buildability overrides for S21, S22 and S30 synced to the slot map | #86 | `07874f4`, merge `cce761f` | Dec 12, 2026, 11:18 PM PT |
 | README "Current status" section (the section this rewrite replaces) | #87 | `5a0f133`, merge `1a68b20` | Dec 12, 2026, 11:26 PM PT, merged by the Auto PR workflow |
+| README rewrite for the six-foot L state on main `1a68b20`, plus a record of the closed PR #82 branch under `retired/branches` | #88 | `ef6929e`, merge `44b43e9` | Dec 13, 2026, 12:49 AM PT |
+| Roadmap decisions: shoulder pitch S07 RS04 to X12-320, elbow S10 RS03 to X8-90, rev B girdle/neck +1.79 kg folded into the mass budget, hip yaw and ankle roll logged, neck envelope spec y ±33 mm, hip roll gain 0.55 noted, S60 kept custom | #89 | `c7e5d41`, `92b31c1`, merge `959f907` | Dec 13, 2026, 1:07 AM PT |
 
 Earlier six-foot L steps on main: B-lite actuator set (#50), B-lite walking re-tune (#54), scenario C (#57), ankle clearance fix (#58), shoulder girdle and neck roll reinstated with the sandwich shell (#72), decoupling D5 (#74; the earlier D5 attempt #73 was superseded), heel extension record (#75), S63 hand-rail conditional pick (#77), optimization-scan items (#78), buildability tooling and audit (#79), hand-rail converter swap as sim default (#80), shoulder pitch RS03 to RS04 (#81), frame CAD rev B text files (#83), S31 girdle elevation X8-90 (#85).
 
 ### Buildability, mass and cost
 
-| Item | Value on main `1a68b20` |
+| Item | Value on main `959f907` |
 | :--- | :--- |
-| Buildability (applicable slots) | **69.39% (136 / 196)**, no PROBLEM line (checked with `python3 tools/buildability/buildability.py . --dry-run`) |
-| Buildability (all 207 positions) | 65.70% |
+| Buildability (applicable slots) | **68.37% (134 / 196)**, ESTIMATE, no PROBLEM line (checked with `python3 tools/buildability/buildability.py . --dry-run`). It returns to 69.39% (136 / 196) once supply for 4 X8-90 units is confirmed (only 2 seen so far; S10 elbows are class d, conditional). If they cannot be sourced, the fallback is the RS04 (+1.145 kg, +$60.00, ESTIMATE) |
+| Buildability (all 207 positions) | 64.73% |
 | Before the override resync | 66.84% (131 / 196), the locked baseline in `tools/buildability/BASELINE.md` (Dec 12, 2026, 8:10 PM PT) |
 | Practical stock ceiling | about 75% (147 / 196), ESTIMATE |
-| Mass | **102.37 kg**, ESTIMATE (mass budget section 18) |
-| Priced parts | **$32,806.27** ($31,076.27 stock list + $1,730.00 custom estimates), ESTIMATE |
-| Mass target | around 100 kg, slightly over is OK; main is 2.37 kg over |
+| Mass | **106.11 kg**, ESTIMATE (mass budget sections 19 and 20) |
+| Priced parts | **$35,626.27** ($33,896.27 stock list + $1,730.00 custom estimates), ESTIMATE |
+| Mass target | around 100 kg, slightly over is OK; main is 6.11 kg over |
 
-Class counts on main (positions): a in stock 136, b orderable 0, c custom placeholder 8, d partial/conditional 2, s stock main part with a custom sub-part 50, n/a 10, deferred 1. Buildable = a + b. Custom placeholders, partial matches and stock parts that hold a custom sub-part count as not buildable.
+Class counts on main (positions): a in stock 134, b orderable 0, c custom placeholder 8, d partial/conditional 4, s stock main part with a custom sub-part 50, n/a 10, deferred 1. Buildable = a + b. Custom placeholders, partial matches and stock parts that hold a custom sub-part count as not buildable.
 
-**Overrides vs slot map (known mismatch, net 0):** the slot map lists S62 (Victron VBB 150 A 4P bus bar) and S66 (4 × Maxwell BMOD0058 E016 C02 reserve bank) as stock full matches, but `tools/buildability/buildability_overrides.json` still classes both as custom (c). For S65 the slot map has 2 stock, 3 custom placeholders and 2 n/a, while the overrides count 4 stock, 1 custom and 2 n/a. The differences cancel (+2 from S62 and S66, −2 from S65), so the 69.39% total stands, but the per-class picture for these three slots is wrong in the overrides. Fixing it is a bookkeeping sync; it has not been done on main.
+**Overrides vs slot map (known mismatch, net 0):** the slot map lists S62 (Victron VBB 150 A 4P bus bar) and S66 (4 × Maxwell BMOD0058 E016 C02 reserve bank) as stock full matches, but `tools/buildability/buildability_overrides.json` still classes both as custom (c). For S65 the slot map has 2 stock, 3 custom placeholders and 2 n/a, while the overrides count 4 stock, 1 custom and 2 n/a. The differences cancel (+2 from S62 and S66, −2 from S65), so the 68.37% total stands, but the per-class picture for these three slots is wrong in the overrides. Fixing it is a bookkeeping sync; it has not been done on main.
 
-Still not buildable (60 positions, by the overrides' classes): hand tendon linkages, drums and palm parts S12–S19 (40), stock actuators with custom sub-parts S04 knee springs (2), S05/S06 ankle transmission (4), S31 gravity-assist spring kit (2), S27 jaw linkage (1), S52 pack hardware (1), custom placeholders S60 fuse boards (2), S61 safety board (1), S62 (1), S66 (1), S67 regen clamp (1), S77 distribution lump (1), S65 charge-path cut-off (1), and the S63 hand-rail converters (2, partial/conditional).
+Still not buildable (62 positions, by the overrides' classes): hand tendon linkages, drums and palm parts S12–S19 (40), stock actuators with custom sub-parts S04 knee springs (2), S05/S06 ankle transmission (4), S31 gravity-assist spring kit (2), S10 elbows (2, conditional on X8-90 supply for 4 units), S27 jaw linkage (1), S52 pack hardware (1), custom placeholders S60 fuse boards (2), S61 safety board (1), S62 (1), S66 (1), S67 regen clamp (1), S77 distribution lump (1), S65 charge-path cut-off (1), and the S63 hand-rail converters (2, partial/conditional).
 
 Still conditional: the S63 hand-rail pick (NetPower QBE4120N060N76 on a custom carrier) waits for the fabricator's bench cooling test; it is a partial match and is not slotted as stock.
 
@@ -63,12 +65,12 @@ The six-foot L frame fabrication CAD is **rev B**, in `cad/frame_6ftL/revB/`, ad
 - **Basis:** main `1fd128a` (PR #72) with S31 as the MyActuator X8-90 at 1:1. Rev B adds the girdle and neck frame parts (2.39 kg model, about 1.79 kg estimated).
 - **Stiffness proposals** in `cad/frame_6ftL/revB/pkg/stiffness_estimates.json` are not applied to the geometry. Craig decided on Dec 12 not to adopt the stiffness upgrade.
 - **Rebuilding:** `cad/frame_6ftL/revB/scripts/build.sh` and `cad/frame_6ftL/revB/scripts/gen_parts.py` contain hard-coded box paths (`/workspace/unit1_cad_revB`, `/workspace/unit1_cad/venv`) and need CadQuery, matplotlib, reportlab and pdfunite, so they are not a portable one-line build.
-- **PR #82** (`six-foot-frame-cad-revB-text-2026-12-12`) was the first rev B branch. It was **closed without merging** at 11:24 PM PT on Dec 12, 2026; the same content reached main through PR #83. Its branch still exists on GitHub. Every file on it is either identical to a version in main's history or an older copy, except its `docs/DECISIONS.md`, which holds the older wording of the rev B entry.
+- **PR #82** (`six-foot-frame-cad-revB-text-2026-12-12`) was the first rev B branch. It was **closed without merging** at 11:24 PM PT on Dec 12, 2026; the same content reached main through PR #83. Its branch has since been deleted from GitHub. Every file on it is either identical to a version in main's history or an older copy, except its `docs/DECISIONS.md`, which holds the older wording of the rev B entry.
 - **Neck envelope trim (approved, not applied):** the approved trim of the neck stack envelope to y ±33 mm needs the rev B CAD regenerated.
 
 ## Motor setup (six-foot L)
 
-From `docs/mechanical/SLOT_MAP_6FT_L.md` on main `1a68b20`. Ratings are peak / continuous N·m as the slot map gives them.
+From `docs/mechanical/SLOT_MAP_6FT_L.md` on main `959f907`. Ratings are peak / continuous N·m as the slot map gives them.
 
 | Group | Slot(s) | Qty | Actuator on main |
 | :--- | :--- | ---: | :--- |
@@ -77,10 +79,10 @@ From `docs/mechanical/SLOT_MAP_6FT_L.md` on main `1a68b20`. Ratings are peak / c
 | Knee | S04 | 2 | Encos EC-A13720 (400 / 120), plus stage-1 knee assist spring (custom sub-part) |
 | Ankle pitch | S05 | 2 | MyActuator RMD-X15-450 with rod linkage and custom crank/lug parts |
 | Ankle roll | S06 | 2 | RobStride RS04 (120 / 40) through the 54 mm crank (0.6:1) rod linkage |
-| Shoulder pitch | S07 | 2 | RobStride RS04 (120 / 40); approved change to X12-320, see below |
+| Shoulder pitch | S07 | 2 | MyActuator RMD-X12-320 (320 / 85) |
 | Shoulder roll | S08 | 2 | RobStride RS06 (36 / 11) |
 | Shoulder yaw, forearm roll, head yaw, toes, jaw, knee stage-2 release | S09, S20, S24, S11, S27, S33 | 2, 2, 1, 10, 1, 2 | RobStride RS05 (5.5 / 1.8) |
-| Elbow | S10 | 2 | RobStride RS03 (60 / 21); approved change to X8-90, see below |
+| Elbow | S10 | 2 | MyActuator RMD-X8-P18-90 (90 / 25); conditional on X8-90 supply, see below |
 | Wrists (flexion, deviation), neck side bend | S21, S22, S25 | 2 + 2 + 1 | RobStride RS00 (14 / 5) |
 | Neck tilt | S23 | 1 | RobStride RS06 (36 / 11) |
 | Fingers and thumbs (tendon) | S12–S19 | 40 | Feetech STS3215-C018, 12 V rail |
@@ -91,21 +93,21 @@ From `docs/mechanical/SLOT_MAP_6FT_L.md` on main `1a68b20`. Ratings are peak / c
 | Shoulder girdle elevation | S31 | 2 | MyActuator RMD-X8-P18-90 at 1:1 (90 / 25) plus gravity-assist spring kit (custom) |
 | Shoulder girdle protraction | S32 | 2 | RobStride RS03 (60 / 20) |
 
-## Open decisions and approved-but-pending changes
+## Roadmap decisions (implemented in PR #89)
 
-Craig approved these roadmap decisions on Dec 12, 2026 (about 11:22 PM PT). **They are approved but not yet implemented on main `1a68b20`**, and main's `docs/DECISIONS.md` does not record them yet.
+Craig approved these roadmap decisions on Dec 12, 2026 (about 11:22 PM PT). **They were implemented in PR #89** (merged Dec 13, 2026, 1:07 AM PT, main `959f907`) and are recorded in main's `docs/DECISIONS.md`.
 
-| # | Item | Approved decision | Effect (ESTIMATE) | Status on main |
+| # | Item | Approved decision | Effect (ESTIMATE) | Status on main `959f907` |
 | ---: | :--- | :--- | :--- | :--- |
-| 1 | Shoulders S07 | MyActuator X12-320 on both shoulder pitch joints. The RS04 runs 46.4 / 45.8 N·m RMS (L/R), worst 48.2, against its 40 N·m rating | +2.01 kg, +$1,670.00 | not implemented (still RS04) |
-| 2 | PR #82 | Close without merging | none | done: closed unmerged 11:24 PM PT; branch still exists |
-| 3 | Elbows S10 | MyActuator X8-90 (25 N·m continuous, 0.85 kg). The RS03 runs about 21 N·m against 20 | −0.064 kg, +$1,150 | not implemented (still RS03). Supply: only 2 X8-90 units were seen in stock, for the fabricator |
-| 4 | Hip yaw S03 | Accept as is and log it (inside 40 N·m on every run, worst 39.9) | 0 | not logged yet |
-| 5 | Ankle roll S06 | False alarm, no change: about 32.7–32.9 N·m at the motor through the 0.6:1 crank, against 40 | 0 | not logged yet |
-| 6 | Clearance | Hip roll gain 0.55 (leg clearance 57.3 to 71.4 mm, against 62.67 mm needed), plus neck envelope trim to ±33 mm (frame gap 1.4 to 2.4 mm, a +1 mm trim) | about 0 kg | not implemented; needs a gain sim rerun and a rev B CAD regen |
-| 7 | Mass | Fold in the 1.79 kg rev B girdle/neck structure: 104.16 kg; about 106.1 kg with the shoulders and elbows. Do not adopt the stiffness upgrade | +1.79 kg | not implemented |
+| 1 | Shoulders S07 | MyActuator X12-320 on both shoulder pitch joints. The RS04 runs 46.4 / 45.8 N·m RMS (L/R), worst 48.2, against its 40 N·m rating | +2.01 kg, +$1,670.00 | implemented: S07 is the X12-320 |
+| 2 | PR #82 | Close without merging | none | done: closed unmerged 11:24 PM PT; branch since deleted |
+| 3 | Elbows S10 | MyActuator X8-90 (25 N·m continuous, 0.85 kg). The RS03 runs about 21 N·m against 20 | −0.064 kg, +$1,150 | implemented: S10 is the X8-90, class d (conditional). Supply: only 2 X8-90 units were seen in stock and 4 are needed, for the fabricator. Fallback: RS04 (+1.145 kg, +$60.00) |
+| 4 | Hip yaw S03 | Accept as is and log it (inside 40 N·m on every run, worst 39.9) | 0 | logged in `docs/DECISIONS.md` (no change) |
+| 5 | Ankle roll S06 | False alarm, no change: about 32.7–32.9 N·m at the motor through the 0.6:1 crank, against 40 | 0 | logged in `docs/DECISIONS.md` (no change) |
+| 6 | Clearance | Hip roll gain 0.55 (leg clearance 57.3 to 71.4 mm, against 62.67 mm needed), plus neck envelope trim to ±33 mm (frame gap 1.4 to 2.4 mm, a +1 mm trim) | about 0 kg | recorded: gain 0.55 is already in `sim/mujoco/six_foot_optapply.py` (sim rerun at 106 kg pending); neck trim is spec only (rev B CAD regen pending) |
+| 7 | Mass | Fold in the 1.79 kg rev B girdle/neck structure: 104.16 kg; about 106.1 kg with the shoulders and elbows. Do not adopt the stiffness upgrade | +1.79 kg | implemented: 106.11 kg, stiffness upgrade not adopted |
 
-Branches: the d5 branch (`six-foot-decouple-d5-2026-12-12`) is deleted; no d5 branch remains on GitHub. Remote branches at 11:50 PM PT: `main` and `six-foot-frame-cad-revB-text-2026-12-12` (PR #82) only. The gaps branch of PR #86 and the README branch `unit1-readme-handoff-2026-12-12` of PR #87 have been deleted (the README branch was still there at 11:31 PM PT).
+Branches: the d5 branch (`six-foot-decouple-d5-2026-12-12`) is deleted; no d5 branch remains on GitHub. Remote branches at 1:15 AM PT on Dec 13: `main` and `auto-opt-unit1-roadmap-decisions-2026-12-13` (the merged PR #89 branch, not yet deleted). The PR #82 branch `six-foot-frame-cad-revB-text-2026-12-12`, the gaps branch of PR #86, the README branch `unit1-readme-handoff-2026-12-12` of PR #87 and the README rewrite branch `unit1-readme-rewrite-2026-12-13` of PR #88 have been deleted.
 
 Other open items:
 - Overrides sync for S62, S66 and S65 (see above).
@@ -113,8 +115,8 @@ Other open items:
 
 ## Roadmap order
 
-1. Apply the approved roadmap decisions above (items 1, 3–7) and sync the S62/S66/S65 overrides.
-2. Slot stock parts, each only on a full stock match (no partial matches), in this order: **S60 fuse boards, S31 spring kit, S04 knee assist spring, S52 pack hardware, S67 regen clamp, S63 hand-rail converters, S65 charge-path cut-off**. Expected running total if all are found: 138, 140, 142, 143, 144, 146, 147 of 196, i.e. up to the about 75% stock ceiling (ESTIMATE).
+1. Apply the approved roadmap decisions above (items 1, 3–7): done in PR #89. Still open: sync the S62/S66/S65 overrides.
+2. Slot stock parts, each only on a full stock match (no partial matches), in this order: **S60 fuse boards, S31 spring kit, S04 knee assist spring, S52 pack hardware, S67 regen clamp, S63 hand-rail converters, S65 charge-path cut-off**. Expected running total if all are found, from 134 of 196: 136, 138, 140, 141, 142, 144, 145 of 196 (about 74%, ESTIMATE); if X8-90 supply for 4 units is confirmed first, the start is 136 and the totals are 138, 140, 142, 143, 144, 146, 147 of 196, up to the about 75% stock ceiling (ESTIMATE).
 3. Custom-part design for the remaining positions (hands S12–S19 are the largest group, then ankle transmission, jaw linkage, springs, power boards and the S61 safety board).
 4. Fabrication package, ordering and bench tests: for the fabricator.
 
@@ -184,7 +186,7 @@ Every folder has a README that lists each of its files: `docs/README.md` (the do
 | `sim/mujoco/` (forearm effect) | `sim/mujoco/forearm_effect.py` builds each size with the old and the new (longer) forearm in a scratch folder and runs the standing arm swing and the forward reach on both; nothing is saved (`docs/mechanical/ARM_WRIST.md` section 5) |
 | `sim/custom_model.json`, `retired/docs/sim/CUSTOM_MODEL.md`, `docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md` (custom model, Craig 2026-12-12 4:37 AM PT; companion software track, CONTINGENT, not started) | A separate model entry, not a size: Unit-1 with custom 2035-spec motors at the knee, ankle pair, hip pitch and hip roll, same morphology, skin and controller as main. Build cost is $30,000 per robot, a ROUGH GUESS (Craig's 4:51 AM PT reference price, not a quote; the computed page estimate is kept only as a provenance note), with Craig's budget bands; test `test/sim/test_custom_model.py`. |
 | `docs/overview/FULLSIZE_SIZE_LADDER.md` | Full-size Unit-1 target size ladder (Craig, 2026-12-12 5:04 AM PT, Medium corrected 5:05 AM PT): FS-S 5 ft (1524 mm), FS-M 5 ft 6 in (1676 mm), FS-L 6 ft (182.88 cm, 1830 mm design value); sizing spec only, the existing small-scale models stay untouched and active. Standing build rule for the full-size project (Craig, 5:06 AM PT): custom-assemble-first, phase one build-at-any-cost, phase two cheapen-as-much-as-possible. |
-| `docs/overview/FULLSIZE_MASS_BUDGET.md` | Six-foot L bottom-up mass budget (sections 17 and 18 carry the current totals: 102.37 kg and $32,806.27, ESTIMATE, after the gap fixes) (Craig's 80-100 kg target, 2026-12-12 5:52 AM PT): config B as-is is 209.97 kg (ESTIMATE), the stock-first B-lite actuator set reaches 97.15 kg (ESTIMATE); config B headroom and light-frame sim results; config B unchanged |
+| `docs/overview/FULLSIZE_MASS_BUDGET.md` | Six-foot L bottom-up mass budget (sections 19 and 20 carry the current totals: 106.11 kg and $35,626.27, ESTIMATE, after the torque flags and the roadmap decisions) (Craig's 80-100 kg target, 2026-12-12 5:52 AM PT): config B as-is is 209.97 kg (ESTIMATE), the stock-first B-lite actuator set reaches 97.15 kg (ESTIMATE); config B headroom and light-frame sim results; config B unchanged |
 | `docs/overview/FULLSIZE_SMALL_L_REFERENCE.md` | Frozen verbatim copy of the small-L sections the six-foot L slot map cites (servo list, scale lock table, articulation pages), so six-foot docs do not link small-scale files (decoupling D6, 2026-12-12) |
 | `docs/mechanical/SLOT_MAP_6FT_L.md` | Six-foot L (1830 mm) slot map: every component mounting position and interface, with scaled requirement and the part slotted in each slot (Craig, 2026-12-12 5:34 AM PT; specification only). Current counts: 207 slots, 187 stock, 9 custom placeholders, 10 n/a, 1 deferred. |
 | `cad/frame_6ftL/revB/` | Six-foot L frame fabrication CAD rev B (PR #83): text files, STEP models and scripts in the repo; the binary drawings, previews and zip are on Google Drive (`cad/frame_6ftL/revB/BINARIES_ON_DRIVE.md`). See [Frame CAD rev B](#frame-cad-rev-b) |
