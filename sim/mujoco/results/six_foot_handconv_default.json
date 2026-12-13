@@ -1,0 +1,75 @@
+{
+ "title": "Six-foot L hand-rail converter swap made the sim default (OPT_HANDCONV=0 restores the pre-swap model)",
+ "date": "2026-12-12",
+ "author": "Jade (Craig 8:53 PM PT, go to push 9:03 PM PT; variant first asked 7:36 PM PT)",
+ "estimate": "MuJoCo sim ESTIMATES, practice sets only (19 flat runs; no held-out set; no gain tuning on held-out sets; six_foot_retune.py not changed)",
+ "code": "sim/mujoco/six_foot_optapply.py",
+ "basis": "main e035d46 (PR #78: 106.848 kg, $31,662.29, flat 18/19)",
+ "mass_kg": {
+  "before": 106.848,
+  "after": 102.6292,
+  "after_lb": 226.3,
+  "delta": -4.2188,
+  "per_converter_before": 2.16,
+  "per_converter_after": 0.17,
+  "note": "-2 x (2.16 - 0.17) x 1.06 fasteners"
+ },
+ "cost_usd": {
+  "priced_total_before": 31662.29,
+  "priced_total_after": 31662.29,
+  "note": "the two hand-rail converters are unpriced custom placeholders in the slot map; carrier + NetPower QBE4120N060N76 brick estimate $190-310 each ($410-680 for the pair per PR #77, ESTIMATE); the slot map pick stays conditional on the bench cooling test"
+ },
+ "sim": {
+  "before_main_pr78": {
+   "flat": "18/19",
+   "fails": [
+    "mass_+4pct"
+   ],
+   "stand": "19/19",
+   "verify": "5/5"
+  },
+  "after": {
+   "flat": "19/19",
+   "fails": [],
+   "sp_median": 0.7621,
+   "env_gap_min_mm": 74.5,
+   "stand": "19/19",
+   "max_end_tilt_deg": 1.8,
+   "verify": "5/5",
+   "rms_nm_mean_max": {
+    "L_hip_yaw_act": [
+     34.4,
+     37.5
+    ],
+    "R_hip_yaw_act": [
+     36.2,
+     39.7
+    ],
+    "L_shoulder_pitch_act": [
+     39.4,
+     39.7
+    ],
+    "R_shoulder_pitch_act": [
+     37.6,
+     37.9
+    ],
+    "L_elbow_act": [
+     20.9,
+     21.0
+    ],
+    "R_elbow_act": [
+     19.2,
+     19.6
+    ],
+    "L_ankle_roll_act": [
+     53.3,
+     56.5
+    ],
+    "R_ankle_roll_act": [
+     54.2,
+     59.4
+    ]
+   }
+  }
+ }
+}

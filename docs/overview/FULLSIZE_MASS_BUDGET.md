@@ -525,3 +525,14 @@ Craig approved the recommended items of the optimization scan (voice call, about
 **Torque flags (sim RMS, mean / worst run, vs continuous rating):** hip yaw RS04 35.0 / 37.7 (L) and 36.8 / 39.9 (R) vs 40 N·m (no margin); shoulder pitch RS03 39.3 / 39.7 and 37.6 / 37.8 vs 20 N·m (unchanged, open: RS04 would add +1.14 kg and cost $60.00); elbow RS03 20.9 / 21.2 and 19.3 / 19.6 vs 20 N·m; wrists RS00 about 2.4 / 1.3 N·m vs 5 N·m; hip roll X15-450 132.9 / 143.9 and 135.4 / 142.8 vs 145 N·m; ankle roll RS04 joint RMS 54.5 / 54.8 vs 40 N·m (joint level, as section 13).
 
 **Thermal model (#3, #9):** Jetson capped at the 25 W reference mode (no change in the 25.0 W figure; it is now a bound), finger idle current 30 mA (was 50 mA ESTIMATE): torso base heat walking 103.2 to 94.4 W, standing 79.2 to 70.4 W; PCM need walking 0.27 to 0.20 kg at 30 C and 0.73 to 0.65 kg at 35 C, none at 20-25 C in 30 minutes. S75 stays deferred (#7).
+
+## 15. Hand-rail converter swap made the sim default (2026-12-12, about 9:15 PM PT)
+
+Craig asked (8:53 PM PT) that the hand-converter variant of section 14 become the default of `sim/mujoco/six_foot_optapply.py` (`OPT_HANDCONV=0` restores the pre-swap model); results: `sim/mujoco/results/six_foot_handconv_default.json`. Basis: main e035d46. MuJoCo sim ESTIMATES, practice sets only.
+
+| Item | Mass | Cost |
+|---|---|---|
+| 2 x hand-rail converter: custom 2.16 kg placeholders to a custom carrier around the stock NetPower QBE4120N060N76 brick (about 0.17 kg each, POWER_BOARDS_SPEC 4.5) | -4.219 kg with fasteners | unpriced in the slot map (priced total unchanged, $31,662.29); ESTIMATE $190-310 each |
+| **Total** | **106.85 to 102.63 kg (226.3 lb)** | **$31,662.29, unchanged** |
+
+Sim: flat 19/19, stand 19/19 (max end tilt 1.8 deg), verify 5/5 (PR #78 default: flat 18/19, stand 19/19, verify 5/5). The slot stays conditional on the bench cooling test (partial-match rule); if it fails the placeholders stay (about +4.2 kg) or the stock SD-1000L-12 fallback applies (+/-0.22 kg each vs the placeholder).
