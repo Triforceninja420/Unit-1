@@ -1,0 +1,719 @@
+{
+ "title": "Six-foot L shoulder girdle + neck roll reinstated (S31, S32, S25) on the mass stack, with the carbon/foam sandwich shell, scenario C",
+ "date": "2026-12-12",
+ "author": "Jade (Craig approved on the voice call (6:00 PM PT, funded by the RS04 ankle-roll saving; 6:16 PM PT target now around 100 kg, slightly over OK; 6:30 PM PT chose the carbon/foam sandwich shell))",
+ "estimate": "MuJoCo sim ESTIMATES (practice sets only: ROBUST + TUNE, 19 flat; no held-out set run); masses ESTIMATE unless a source is given; 6 % fasteners included; hip roll gain 0.55 (MASS92_KPG_HIP_ROLL), the recommended gain of PR #65",
+ "code": "sim/mujoco/six_foot_girdle_neck.py",
+ "basis": "PR #65 model (six_foot_mass92 build, 98.37 kg, main 1bd048c)",
+ "mass": {
+  "before_kg": 98.3743,
+  "girdle_neck_added_kg": 6.307,
+  "as_is_kg": 104.6813,
+  "sandwich_kg": -1.91,
+  "final_kg": 102.7713,
+  "final_lb": 226.6,
+  "as_is_lb": 230.8,
+  "target": "around 100 kg, slightly over OK (Craig 6:16 PM PT)",
+  "items_kg": {
+   "S31": 3.7524,
+   "S32": 1.8656,
+   "S25": 0.3286,
+   "wiring_5_can_nodes": 0.3604,
+   "shell_sandwich": -1.91
+  }
+ },
+ "picks": {
+  "S31": "2 x RobStride RS04 (120 / 40 N.m, 200 rpm, 1.42 kg, 15-60 V, $255.00) at the servo + 2 x custom 3:1 stage and spring (custom placeholder, no stock match, 0.35 kg, $250.00 each ESTIMATE)",
+  "S32": "2 x RobStride RS03 (60 / 20 N.m, 200 rpm, 0.88 kg, 15-60 V, $225.00), 1:1",
+  "S25": "1 x RobStride RS00 (14 / 5 N.m, 315 rpm, 0.31 kg, 24-60 V, $125.00), 1:1",
+  "rejected_S31": "CubeMars AK80-64 (0.85 kg, $989.90): lighter by 1.21 kg for 2 and $1,469.80 dearer, but its driver max is 52 V against the 54.6 V full charge bus (fabricator check), so it fails the requirement"
+ },
+ "need": {
+  "girdle_elev": "79.5 / 15.9 N.m at the servo, 34 rpm (ESTIMATE, slot map)",
+  "girdle_prot": "54.6 / 10.9 N.m, 25 rpm (53.0 / 10.6 at 97.15 kg x 100/97.15, ESTIMATE)",
+  "neck_roll": "6.1 / 2.0 N.m, 62.7 rpm (ESTIMATE)"
+ },
+ "margins": {
+  "S31_RS04": {
+   "peak": 1.51,
+   "cont": 2.52,
+   "speed": 5.88
+  },
+  "S32_RS03": {
+   "peak": 1.1,
+   "cont": 1.83,
+   "speed": 8.0
+  },
+  "S25_RS00": {
+   "peak": 2.3,
+   "cont": 2.5,
+   "speed": 5.02
+  }
+ },
+ "cost": {
+  "base_usd": 30676.89,
+  "added_stock_usd": 1085.0,
+  "added_custom_estimate_usd": 500.0,
+  "added_usd": 1585.0,
+  "total_usd": 32261.89,
+  "rs04_ankle_saving_usd": 1469.8,
+  "net_vs_saving_usd": 115.2,
+  "scenario_c_baseline_usd": 31565.37
+ },
+ "sim": {
+  "verify": "5/5",
+  "verify_rows": [
+   {
+    "check": "1 geometry loads",
+    "ok": true,
+    "detail": "compiled, nbody 45, mass 102.77 kg, warnings 0"
+   },
+   {
+    "check": "2 joint limits / no interpenetration",
+    "ok": true,
+    "detail": "lo<hi True, existing ranges equal source True, body pose shift at q=0 0.0000 mm, self-penetration >1 mm at default pose: []"
+   },
+   {
+    "check": "3 clearance",
+    "ok": true,
+    "detail": "rule 62.67 mm; sim probe minimum reported per run"
+   },
+   {
+    "check": "4 actuators assigned",
+    "ok": true,
+    "detail": "43 actuators, joints without actuator []; new joints stall/no-load {'L_girdle_elev': (360.0, 6.98), 'L_girdle_prot': (60.0, 20.94), 'R_girdle_elev': (360.0, 6.98), 'R_girdle_prot': (60.0, 20.94), 'neck_roll': (14.0, 32.99)}"
+   },
+   {
+    "check": "5 controller init + 1 s standing",
+    "ok": true,
+    "detail": "Walker settled, stepped 1.001 s, NaN False, pelvis z 0.978 m, tilt 0.07 deg"
+   }
+  ],
+  "stand": "19/19, max end tilt 2.68 deg",
+  "flat_pr68_retune_c100": {
+   "flat": "17/19",
+   "fails": [
+    "seed4",
+    "seed8"
+   ],
+   "seed4": {
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 0.6,
+    "env_gap_mm": 93.3,
+    "leg_gap_mm": -8.8
+   },
+   "env_gap_min_strict_mm": 68.8,
+   "env_gap_min_strict_run": "knee_x0.985",
+   "bare_leg_gap_min_strict_mm": -65.2,
+   "median_speed": 0.7204,
+   "rows": [
+    {
+     "run": "seed0",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7426,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 94.3,
+     "leg_gap_mm": -36.4
+    },
+    {
+     "run": "seed1",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6966,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 90.3,
+     "leg_gap_mm": -40.6
+    },
+    {
+     "run": "seed2",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7035,
+     "end_tilt_deg": 0.4,
+     "env_gap_mm": 94.3,
+     "leg_gap_mm": -48.4
+    },
+    {
+     "run": "seed3",
+     "fell": false,
+     "strict": true,
+     "sp": 0.751,
+     "end_tilt_deg": 1.3,
+     "env_gap_mm": 116.3,
+     "leg_gap_mm": 19.9
+    },
+    {
+     "run": "seed4",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 93.3,
+     "leg_gap_mm": -8.8
+    },
+    {
+     "run": "knee_x0.99",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7282,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 100.0,
+     "leg_gap_mm": -41.4
+    },
+    {
+     "run": "knee_x1.01",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7624,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 89.0,
+     "leg_gap_mm": -27.6
+    },
+    {
+     "run": "friction_x0.7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6124,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 99.1,
+     "leg_gap_mm": 18.3
+    },
+    {
+     "run": "mass_+3pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6724,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 125.5,
+     "leg_gap_mm": 17.2
+    },
+    {
+     "run": "seed7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7371,
+     "end_tilt_deg": 1.0,
+     "env_gap_mm": 86.0,
+     "leg_gap_mm": -51.1
+    },
+    {
+     "run": "seed8",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 34.2,
+     "env_gap_mm": 47.7,
+     "leg_gap_mm": -32.0
+    },
+    {
+     "run": "seed9",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7819,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 98.9,
+     "leg_gap_mm": -62.4
+    },
+    {
+     "run": "mass_+4pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.663,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 106.4,
+     "leg_gap_mm": -40.7
+    },
+    {
+     "run": "mass_+6pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6221,
+     "end_tilt_deg": 1.4,
+     "env_gap_mm": 86.7,
+     "leg_gap_mm": -53.7
+    },
+    {
+     "run": "friction_x0.65",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7279,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 116.2,
+     "leg_gap_mm": 29.5
+    },
+    {
+     "run": "friction_x0.55",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6523,
+     "end_tilt_deg": 0.5,
+     "env_gap_mm": 91.1,
+     "leg_gap_mm": -42.1
+    },
+    {
+     "run": "knee_x0.985",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7204,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 68.8,
+     "leg_gap_mm": -35.3
+    },
+    {
+     "run": "knee_x1.015",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7247,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 91.6,
+     "leg_gap_mm": -45.3
+    },
+    {
+     "run": "seed10_mass_+2pct_friction_x0.75",
+     "fell": false,
+     "strict": true,
+     "sp": 0.709,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 99.8,
+     "leg_gap_mm": -65.2
+    }
+   ]
+  },
+  "flat_hip_roll_kpg_0_55": {
+   "flat": "17/19",
+   "fails": [
+    "seed7",
+    "knee_x1.015"
+   ],
+   "seed4": {
+    "fell": false,
+    "strict": true,
+    "sp": 0.7678,
+    "end_tilt_deg": 0.9,
+    "env_gap_mm": 78.1,
+    "leg_gap_mm": -65.1
+   },
+   "env_gap_min_strict_mm": 68.4,
+   "env_gap_min_strict_run": "seed3",
+   "bare_leg_gap_min_strict_mm": -65.1,
+   "median_speed": 0.7279,
+   "rows": [
+    {
+     "run": "seed0",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7329,
+     "end_tilt_deg": 4.0,
+     "env_gap_mm": 104.8,
+     "leg_gap_mm": 7.9
+    },
+    {
+     "run": "seed1",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7801,
+     "end_tilt_deg": 1.4,
+     "env_gap_mm": 103.8,
+     "leg_gap_mm": -0.3
+    },
+    {
+     "run": "seed2",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7279,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 103.5,
+     "leg_gap_mm": -19.0
+    },
+    {
+     "run": "seed3",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7459,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 68.4,
+     "leg_gap_mm": -65.0
+    },
+    {
+     "run": "seed4",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7678,
+     "end_tilt_deg": 0.9,
+     "env_gap_mm": 78.1,
+     "leg_gap_mm": -65.1
+    },
+    {
+     "run": "knee_x0.99",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7656,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 96.7,
+     "leg_gap_mm": 2.9
+    },
+    {
+     "run": "knee_x1.01",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7202,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 88.6,
+     "leg_gap_mm": -36.6
+    },
+    {
+     "run": "friction_x0.7",
+     "fell": false,
+     "strict": true,
+     "sp": 0.687,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 90.6,
+     "leg_gap_mm": -37.2
+    },
+    {
+     "run": "mass_+3pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6656,
+     "end_tilt_deg": 0.2,
+     "env_gap_mm": 111.4,
+     "leg_gap_mm": -50.5
+    },
+    {
+     "run": "seed7",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 34.3,
+     "env_gap_mm": 35.6,
+     "leg_gap_mm": -50.9
+    },
+    {
+     "run": "seed8",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7638,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 97.1,
+     "leg_gap_mm": -38.1
+    },
+    {
+     "run": "seed9",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6813,
+     "end_tilt_deg": 1.2,
+     "env_gap_mm": 71.6,
+     "leg_gap_mm": -64.0
+    },
+    {
+     "run": "mass_+4pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6565,
+     "end_tilt_deg": 1.6,
+     "env_gap_mm": 86.7,
+     "leg_gap_mm": -48.8
+    },
+    {
+     "run": "mass_+6pct",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7119,
+     "end_tilt_deg": 0.7,
+     "env_gap_mm": 104.6,
+     "leg_gap_mm": -40.2
+    },
+    {
+     "run": "friction_x0.65",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7012,
+     "end_tilt_deg": 1.4,
+     "env_gap_mm": 99.4,
+     "leg_gap_mm": 7.5
+    },
+    {
+     "run": "friction_x0.55",
+     "fell": false,
+     "strict": true,
+     "sp": 0.6488,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 102.8,
+     "leg_gap_mm": 32.4
+    },
+    {
+     "run": "knee_x0.985",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7558,
+     "end_tilt_deg": 0.8,
+     "env_gap_mm": 89.2,
+     "leg_gap_mm": -49.5
+    },
+    {
+     "run": "knee_x1.015",
+     "fell": true,
+     "strict": false,
+     "sp": 0.0,
+     "end_tilt_deg": 34.6,
+     "env_gap_mm": 55.0,
+     "leg_gap_mm": -62.1
+    },
+    {
+     "run": "seed10_mass_+2pct_friction_x0.75",
+     "fell": false,
+     "strict": true,
+     "sp": 0.7342,
+     "end_tilt_deg": 0.6,
+     "env_gap_mm": 120.7,
+     "leg_gap_mm": -25.0
+    }
+   ]
+  },
+  "actuators_rms_peak": {
+   "L_hip_yaw_act": {
+    "rms_mean": 25.55,
+    "rms_max": 28.65,
+    "peak": 59.6
+   },
+   "L_hip_roll_act": {
+    "rms_mean": 134.42,
+    "rms_max": 148.56,
+    "peak": 352.9
+   },
+   "L_hip_pitch_act": {
+    "rms_mean": 110.71,
+    "rms_max": 115.89,
+    "peak": 386.8
+   },
+   "L_knee_act": {
+    "rms_mean": 97.51,
+    "rms_max": 107.85,
+    "peak": 358.2
+   },
+   "L_ankle_pitch_act": {
+    "rms_mean": 133.94,
+    "rms_max": 140.55,
+    "peak": 450.0
+   },
+   "L_ankle_roll_act": {
+    "rms_mean": 53.43,
+    "rms_max": 56.85,
+    "peak": 120.0
+   },
+   "L_toe1_act": {
+    "rms_mean": 0.17,
+    "rms_max": 0.17,
+    "peak": 1.5
+   },
+   "L_toe2_act": {
+    "rms_mean": 0.16,
+    "rms_max": 0.17,
+    "peak": 1.4
+   },
+   "L_toe3_act": {
+    "rms_mean": 0.16,
+    "rms_max": 0.17,
+    "peak": 1.4
+   },
+   "L_toe4_act": {
+    "rms_mean": 0.16,
+    "rms_max": 0.17,
+    "peak": 1.4
+   },
+   "L_toe5_act": {
+    "rms_mean": 0.16,
+    "rms_max": 0.17,
+    "peak": 1.4
+   },
+   "L_shoulder_pitch_act": {
+    "rms_mean": 38.87,
+    "rms_max": 39.21,
+    "peak": 60.0
+   },
+   "L_shoulder_roll_act": {
+    "rms_mean": 10.34,
+    "rms_max": 11.88,
+    "peak": 36.0
+   },
+   "L_shoulder_yaw_act": {
+    "rms_mean": 2.36,
+    "rms_max": 2.6,
+    "peak": 5.5
+   },
+   "L_elbow_act": {
+    "rms_mean": 20.69,
+    "rms_max": 20.98,
+    "peak": 56.9
+   },
+   "L_forearm_roll_act": {
+    "rms_mean": 0.1,
+    "rms_max": 0.11,
+    "peak": 0.5
+   },
+   "L_wrist_flex_act": {
+    "rms_mean": 2.39,
+    "rms_max": 2.44,
+    "peak": 5.5
+   },
+   "L_wrist_dev_act": {
+    "rms_mean": 1.37,
+    "rms_max": 1.57,
+    "peak": 5.5
+   },
+   "R_hip_yaw_act": {
+    "rms_mean": 26.23,
+    "rms_max": 27.88,
+    "peak": 59.6
+   },
+   "R_hip_roll_act": {
+    "rms_mean": 139.6,
+    "rms_max": 163.35,
+    "peak": 352.9
+   },
+   "R_hip_pitch_act": {
+    "rms_mean": 115.63,
+    "rms_max": 119.44,
+    "peak": 386.8
+   },
+   "R_knee_act": {
+    "rms_mean": 91.75,
+    "rms_max": 100.54,
+    "peak": 358.2
+   },
+   "R_ankle_pitch_act": {
+    "rms_mean": 134.29,
+    "rms_max": 146.64,
+    "peak": 450.0
+   },
+   "R_ankle_roll_act": {
+    "rms_mean": 55.61,
+    "rms_max": 57.85,
+    "peak": 120.0
+   },
+   "R_toe1_act": {
+    "rms_mean": 0.17,
+    "rms_max": 0.18,
+    "peak": 1.5
+   },
+   "R_toe2_act": {
+    "rms_mean": 0.16,
+    "rms_max": 0.17,
+    "peak": 1.5
+   },
+   "R_toe3_act": {
+    "rms_mean": 0.16,
+    "rms_max": 0.17,
+    "peak": 1.5
+   },
+   "R_toe4_act": {
+    "rms_mean": 0.16,
+    "rms_max": 0.17,
+    "peak": 1.5
+   },
+   "R_toe5_act": {
+    "rms_mean": 0.16,
+    "rms_max": 0.17,
+    "peak": 1.5
+   },
+   "R_shoulder_pitch_act": {
+    "rms_mean": 37.2,
+    "rms_max": 37.6,
+    "peak": 60.0
+   },
+   "R_shoulder_roll_act": {
+    "rms_mean": 9.67,
+    "rms_max": 10.7,
+    "peak": 36.0
+   },
+   "R_shoulder_yaw_act": {
+    "rms_mean": 2.28,
+    "rms_max": 2.45,
+    "peak": 5.5
+   },
+   "R_elbow_act": {
+    "rms_mean": 19.15,
+    "rms_max": 19.36,
+    "peak": 56.9
+   },
+   "R_forearm_roll_act": {
+    "rms_mean": 0.1,
+    "rms_max": 0.1,
+    "peak": 0.4
+   },
+   "R_wrist_flex_act": {
+    "rms_mean": 2.23,
+    "rms_max": 2.27,
+    "peak": 5.5
+   },
+   "R_wrist_dev_act": {
+    "rms_mean": 1.29,
+    "rms_max": 1.42,
+    "peak": 5.4
+   },
+   "neck_tilt_act": {
+    "rms_mean": 1.66,
+    "rms_max": 1.89,
+    "peak": 10.6
+   },
+   "head_yaw_act": {
+    "rms_mean": 0.12,
+    "rms_max": 0.13,
+    "peak": 0.6
+   },
+   "L_girdle_elev_act": {
+    "rms_mean": 13.99,
+    "rms_max": 14.74,
+    "peak": 56.5
+   },
+   "L_girdle_prot_act": {
+    "rms_mean": 3.92,
+    "rms_max": 5.19,
+    "peak": 26.8
+   },
+   "R_girdle_elev_act": {
+    "rms_mean": 13.68,
+    "rms_max": 14.65,
+    "peak": 51.7
+   },
+   "R_girdle_prot_act": {
+    "rms_mean": 3.61,
+    "rms_max": 4.65,
+    "peak": 30.1
+   },
+   "neck_roll_act": {
+    "rms_mean": 0.58,
+    "rms_max": 0.67,
+    "peak": 2.9
+   }
+  },
+  "as_is_104_68_kg_without_sandwich": {
+   "verify": "5/5",
+   "stand": "19/19",
+   "flat_hr55": "13/19",
+   "fails_hr55": [
+    "seed1",
+    "seed4",
+    "seed7",
+    "mass_+4pct",
+    "mass_+6pct",
+    "knee_x0.985"
+   ],
+   "seed4_hr55": {
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 41.2,
+    "env_gap_mm": 46.2,
+    "leg_gap_mm": -62.4
+   },
+   "env_gap_min_strict_mm": 74.3,
+   "bare_leg_gap_min_strict_mm": -57.7
+  },
+  "main_reference": "main at 98.37 kg: flat 19/19 with hip roll gain 0.55 (PR #65); 19/19 with the PR #68 step_gain on the 99.96 kg model"
+ }
+}
