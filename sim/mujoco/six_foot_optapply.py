@@ -1,7 +1,7 @@
 """Six-foot L optimization-scan items applied (Jade, 2026-12-12; Craig approved on the voice call, about 5:16 PM PT: apply the
 scan's recommended items, recommended / stock-first / lighter-wins picks). MuJoCo sim ESTIMATES. PRACTICE SETS ONLY (eval_sets8
 ROBUST + TUNE, the 19 flat runs of six_foot_retune); held-out sets are refused (asserted in the reused stand / battery code).
-Opt-in: nothing here changes a default of any existing size, model or controller (RETUNE_BLITE itself is not edited; RETUNE_OPT
+Nothing here changes a default of any existing size, model or controller outside this script (RETUNE_BLITE itself is not edited; RETUNE_OPT
 is a new variant string on top of it).
 
 Builds on the six_foot_girdle_neck.py model root (mass92 stack + RS04 ankle roll + girdle and neck roll reinstated). Items:
@@ -24,7 +24,7 @@ Builds on the six_foot_girdle_neck.py model root (mass92 stack + RS04 ankle roll
       electronics lump whose masses were not read: no mass change modelled.
   #3 / #9 thermal: six_foot_shank_taper.torso_heat now carries the Jetson capped at its 25 W reference mode and the finger
       idle current at 30 mA (Feetech STS3215 datasheet; was 50 mA ESTIMATE). thermal() evaluates it at this run's RMS.
-  Variant (not default; Craig 7:36 PM PT, reported alongside, not landed): OPT_HANDCONV=1 swaps the two custom 2.16 kg hand-rail converter
+  Hand-rail converter swap (DEFAULT since Craig 8:53 PM PT; was a variant, Craig 7:36 PM PT; OPT_HANDCONV=0 builds without it): swaps the two custom 2.16 kg hand-rail converter
       placeholders for the custom carrier around the stock NetPower QBE4120N060N76 brick (about 0.17 kg each, POWER_BOARDS_SPEC 4.5): -4.219 kg.
 Usage: python3 six_foot_optapply.py build SRC_ROOT OUT_ROOT
        python3 six_foot_optapply.py verify MODEL_ROOT SRC_ROOT OUT_JSON   (env: SIX_FOOT_MODELS, SIX_FOOT_MASS_KG, SIX_FOOT_RHO)
@@ -46,11 +46,12 @@ ITEMS = dict(
     load_cells=dict(kg_per_foot=-0.100 * FAST, usd=-281.88, src='FULLSIZE_MASS_BUDGET foot line 0.100 kg ESTIMATE; slot map lines $271.98 + $9.90'),
     s30=dict(kg=(1.42 - 0.85) * FAST, usd=255.00 - 989.90, src='RS04 1.42 kg / AK80-64 0.85 kg and prices, repo parts list (FULLSIZE_MASS_BUDGET 9.1)'),
     wrists=dict(kg_per_side=2 * (0.310 - 0.191) * FAST, usd_per_joint=125.00 - 110.00, src='S21 / S22 wrists x4: RobStride RS05 (0.191 kg, 5.5 / 1.8 N.m: short of the 5.95 / 1.99 N.m need, partial) -> RS00 (0.310 kg, 14 / 5 N.m, 315 rpm, 24-60 V; full match, buildability audit 8:12 PM PT); price repo parts list RS00 $125.00 vs RS05 $110.00'),
-    hand_conv=dict(kg=-2 * (2.16 - 0.17) * FAST, usd_est=(380.0, 620.0), src='VARIANT OPT_HANDCONV=1 (Craig 7:36 PM PT): custom hand-rail converter placeholder 2.16 kg each (six_foot_mass92 E1) -> custom carrier around the stock NetPower QBE4120N060N76 brick, about 0.17 kg each (POWER_BOARDS_SPEC 4.5, ESTIMATE); still a custom placeholder (brick is a conditional match); $190-310 each ESTIMATE, unpriced in the slot map'),
+    hand_conv=dict(kg=-2 * (2.16 - 0.17) * FAST, usd_est=(380.0, 620.0), src='DEFAULT swap, OPT_HANDCONV=0 disables (variant Craig 7:36 PM PT, made default 8:53 PM PT): custom hand-rail converter placeholder 2.16 kg each (six_foot_mass92 E1) -> custom carrier around the stock NetPower QBE4120N060N76 brick, about 0.17 kg each (POWER_BOARDS_SPEC 4.5, ESTIMATE); still a custom placeholder (brick is a conditional match); $190-310 each ESTIMATE, unpriced in the slot map'),
     s66=dict(kg=(2.52 - 0.60) * FAST, usd=636.32 - 150.00, src='4 x Maxwell BMOD0058 E016 C02, 0.63 kg and $159.08 each (Maxwell datasheet, digikey); placeholder 0.60 kg / $150 ESTIMATE'),
     rs04_hip_yaw=dict(kg_per_side=(1.42 - 0.88) * FAST, usd_per_side=255.00 - 225.00, src='RS04 1.42 kg / RS03 0.88 kg, repo parts list prices'))
 POD = (-0.22324, 0.0, 0.0806826)           # pelvis_m9 box centre, rear pod (as six_foot_mass92 B6)
 RS04_HIPYAW = bool(os.environ.get('OPT_RS04_HIPYAW'))
+HANDCONV = os.environ.get('OPT_HANDCONV', '1') not in ('', '0')   # default on (Craig 8:53 PM PT); OPT_HANDCONV=0 restores the pre-swap mass
 
 HIP_ROLL_GAIN = 0.55                       # six_foot_mass92 recommendation for this design (PR #65: 19/19 with only this change)
 def retune_opt():
@@ -68,7 +69,7 @@ def build(src, out):
     for s in 'LR':
         b = spec.body(s + '_foot'); led.append(('load_cells', s + '_foot', ITEMS['load_cells']['kg_per_foot'], tuple(float(x) for x in b.ipos)))
     led.append(('s30', 'pelvis', ITEMS['s30']['kg'], tuple(float(x) for x in spec.body('pelvis').ipos)))
-    if os.environ.get('OPT_HANDCONV'): led.append(('hand_conv', 'pelvis', ITEMS['hand_conv']['kg'], (0.0, 0.0, 0.26352)))   # torso centre, as six_foot_mass92 E1
+    if HANDCONV: led.append(('hand_conv', 'pelvis', ITEMS['hand_conv']['kg'], (0.0, 0.0, 0.26352)))   # torso centre, as six_foot_mass92 E1
     if not os.environ.get('OPT_NO_WRISTS'):
         for s_ in 'LR': led.append(('wrists_rs00', s_ + '_forearm', ITEMS['wrists']['kg_per_side'], tuple(float(x) for x in spec.body(s_ + '_forearm').ipos)))
     if not os.environ.get('OPT_NO_S66'): led.append(('s66', 'pelvis', ITEMS['s66']['kg'], POD))
@@ -94,7 +95,7 @@ def build(src, out):
     m = spec.compile(); mt = float(sum(m.body_mass))
     items = {}
     for it, b, kg, p in led: items[it] = round(items.get(it, 0.0) + kg, 4)
-    meta.setdefault('six_foot_L', {})['optapply'] = dict(items_kg=items, total_kg=mt, before_kg=m_before, rs04_hip_yaw=RS04_HIPYAW)
+    meta.setdefault('six_foot_L', {})['optapply'] = dict(items_kg=items, total_kg=mt, before_kg=m_before, rs04_hip_yaw=RS04_HIPYAW, hand_converter_swap=HANDCONV)
     meta['total_mass_kg_input'] = mt
     open(out + '/clrfull_L/unit1_L.xml', 'w').write(spec.to_xml())
     json.dump(meta, open(out + '/clrfull_L/unit1_L.meta.json', 'w'), indent=1)
