@@ -560,3 +560,54 @@ Design only; nothing is ordered and nobody is contacted. Full write-up, calc scr
 - **The retired 3:1 stage:** a bearing-supported planetary sized to 103 N·m peak weighs about 0.58 kg and costs about $350, not the 0.35 kg and $250.00 placeholder (RS06 + that stage is fallback A: 1.38 kg per side with the spring kit, -0.82 kg on the pair).
 - **For the fabricator:** X8-90 availability and USD quote (clearance stock at two distributors), mounting pattern, thermal at a 4 N·m hold, CAN mapping, spring order, hub and stops, neck-base clearance of the Ø105 body.
 
+## 18. Gap fixes: four Teensy 4.1, brow camera, SSD, RS05 shortfall (2026-12-12, about 7:50 PM PT)
+
+Craig takes the recommended picks (four Teensy 4.1 for the CAN gap, the brow camera over eye cameras, a slotted SSD, the RS05 shortfall). Rules applied: stock first, the lighter part wins when it meets the requirement, a part that only partly matches is never slotted (it becomes "custom placeholder (no full stock match)" sized to the full requirement). Basis: main ac05a98 (PR #85, the X8-90 girdle, section 17), 102.20 kg; the gaps change was first built on main 1fd128a / 41ec3e0 and re-applied here. Specification only: nothing ordered, nobody contacted, sim model unchanged. Masses and prices are ESTIMATES unless a source is named.
+
+| Slot | Part | Qty | kg each | Price each | Why it won |
+| :--- | :--- | ---: | ---: | ---: | :--- |
+| S47a | PJRC Teensy 4.1 (3 CAN ports, one with CAN FD) | 4 | 0.015 (ESTIMATE, retailer listings 8-15 g, highest taken) | $31.50 (SparkFun) | 4 boards give 12 ports for 10 buses (3 + 3 + 2 + 2); 3 boards give only 9. The ESP32-S3 has 1 CAN controller |
+| S49 | SK Pang isolated CAN breakout 3.3 V (ISO1050) | 9 added (10 total) | 0.010 (ESTIMATE, mass not read) | $48.01 (ESTIMATE, GBP 37.80 inc VAT at 1.27) | the existing S49 pick, now one per bus; lighter non-isolated boards fail the isolated requirement; the 3.3 V board matches Teensy logic |
+| S34 | Arducam B0179 IMX219 brow camera | 1 | unchanged | $21.04 | kept over eye cameras: two eye cameras would use both CSI ports of the dev kit |
+| S48a | TEAMGROUP MP33 256 GB M.2 2280 NVMe, PCIe Gen3 x4, 3.3 V | 1 | 0.006 (datasheet) | $58.99 | lightest found with a stated mass: Apacer AS2280P4X 6.8 g, Kingston NV2 7 g. Capacity 256 GB confirmed by Craig 7:55 PM PT |
+| S20 / S24 | RobStride RS05 (stock; kept, Craig 7:55 PM PT: requirement from the sim load, 0.4-0.6 N·m peak) | 3 | 0.191 | $110.00 | meets the sim-load requirement |
+| S21 / S22 | RobStride RS00 (stock, already slotted by PR #78, optimization-scan items) | 4 | 0.310 | $125.00 | full match to 5.95 / 1.99 N·m; the earlier custom-placeholder plan is superseded, not changed here |
+
+**Removed:** the 10 x Waveshare USB-CAN-A (S79, $183.10): they run the 10 buses from the SBC over USB, which puts Linux in the motion path (SYSTEMS_SPEC section 6 forbids it).
+
+**Mass (every kg incl. the 6 % fasteners, ESTIMATE):** Teensy 0.064 + 9 transceivers 0.095 + SSD 0.006 = **+0.165 kg**. On the PR #85 basis (X8-90 girdle, 102.20 kg, ESTIMATE): **102.20 to 102.37 kg**. The sim model is not changed: +0.15 % is far below the sim's +/-4 % mass check; carry this delta into the final battery. Wiring for the 9 added transceiver nodes is not counted (TBD). The X8-90 girdle change (PR #85) is already in this basis; this delta is independent of it.
+
+**Cost (ESTIMATE where marked):** +$126.00 Teensy, +$432.09 transceivers, +$58.99 SSD, -$183.10 USB-CAN-A = **+$433.98 stock**, no custom change. On the PR #85 basis: $32,372.29 to **$32,806.27** ($31,076.27 stock + $1,730.00 custom).
+
+### 18.1 RS05 shortfall: requirement, sim torque log, stock search
+
+Requirement (slot map S20-S22, S24; drawn small-L part scaled by 97.15/694.48, ESTIMATE): peak 5.95 N·m, continuous 1.99 N·m (14.2 x the same factor), 62.7 rpm. RobStride RS05: 5.5 peak / 1.8 rated N·m (the vendor page also shows 1.6), 480 rpm, 0.191 kg. Short by 0.45 N·m peak and 0.19 N·m continuous.
+
+Sim torque log (six_foot_girdle_neck.json, 19 flat practice runs at 102.77 kg, mean over runs; the sim caps the RS05 at 5.5 N·m, so a peak of 5.5 means "at the cap", true demand unknown):
+
+| Joint (RS05) | RMS L / R (N·m) | Peak L / R (N·m) | Reading |
+| :--- | :--- | :--- | :--- |
+| wrist flexion | 2.39 / 2.23 | 5.5 / 5.5 | at the cap; RMS above both the 1.8 rating and the 1.99 requirement |
+| wrist deviation | 1.37 / 1.29 | 5.5 / 5.4 | at the cap |
+| forearm roll | 0.10 / 0.10 | 0.5 / 0.4 | about 10x margin: the 5.95 is a drawn-part capability, not a load |
+| head yaw | 0.12 | 0.6 | about 9x margin, same |
+| **shoulder yaw (S09, also an RS05; not changed here)** | 2.36 / 2.28 | 5.5 / 5.5 | at the cap, RMS above 1.8; the slot map requirement for S09 (peak 1 / cont 0 N·m, ESTIMATE) disagrees with the sim |
+
+Stock search at the time of the first draft (equal or lower mass than 0.191 kg and full cover of 5.95 / 1.99 N·m / 62.7 rpm): none at or below 0.191 kg. **Superseded:** PR #78 (merged about 8:49 PM PT) slotted the stock RobStride RS00 (0.310 kg, 14 / 5 N·m, 315 rpm, 24-60 V, $125.00), a full match, for the 4 wrist units, accepting +0.119 kg each. The table below is kept as the record of that search.
+
+| Part | Mass | Peak / rated | Result |
+| :--- | ---: | :--- | :--- |
+| RobStride EduLite 05 (OpenELAB listing) | 0.242 kg | 6 / 1.8 N·m, 430 rpm, 48 V | heavier (+0.051 kg each), rated 1.8 < 1.99: partial, not slotted |
+| CubeMars AKE40-6 KV90 | 0.140 kg | 5.5 / 1.8 N·m, 24 V | lighter but peak 5.5 < 5.95: partial |
+| CubeMars AK40-10 V3.0 | 0.190 kg | 4.1 N·m peak | short |
+| CubeMars AK45-10 V3.0 | 0.262 kg | 7 / 2.5 N·m, 24 V, 150 rpm | heavier, 24 V rated: not slotted |
+| Dynamixel XM540-W150 | 0.165 kg | 7.3 N·m stall at 12 V, 53 rpm | 53 < 62.7 rpm, 12 V RS-485 not the 54.6 V CAN bus, no rated figure: partial |
+| MyActuator RMD-X4-P36 | 0.36 kg | 10.5 N·m rated | heavier |
+
+Placeholder sizing: RS05 mass x max(5.95 / 5.5, 1.99 / 1.8) = 0.191 x 1.106 = 0.211 kg, at the RS05's own torque density (28.8 N·m/kg). A lighter bound at the AKE40-6 density (39.3 N·m/kg) would be about 0.155 kg; not used because no stock part in the class reaches it with the full cover.
+
+### 18.2 For the fabricator and Craig
+
+- **Craig's design choices (7:55 PM PT, recommended):** (1) Forearm roll (S20, 2) and head yaw (S24, 1) requirements follow the sim load (0.4-0.6 N·m peak), so those 3 stay stock RS05. The wrist units were to stay custom placeholders, but PR #78 has since slotted the stock RS00 there (full match), so the wrists are left as RS00. (2) Shoulder yaw S09 unchanged; handled by a separate yaw retune. (3) ZED Mini kept (S35). (4) SSD 256 GB.
+- **For the fabricator:** Teensy real mass, the CAN node board layout and the ESP32-S3 to Teensy link; SK Pang 3.3 V board stock; MP33 3.8 mm height against the dev kit slot; RS00 wrist fit; ZED Mini head position.
+- **Not rerun:** the torso heat estimate (section 11), walking, and the sim torque log at the new masses.
