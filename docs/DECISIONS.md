@@ -3452,3 +3452,15 @@ Craig approved decoupling the active six-foot L code, tests and data from the sm
 - **Jade's call for Craig's review:** the committed model files match the `sim/mujoco/.gitignore` pattern `unit1_*.xml` / `unit1_*.meta.json` (meant for generated models). They are tracked, so git and CI see them, but a local `git status` does not show them as new.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+
+## 2026-12-12, about 6:00 PM PT — Six-foot L decoupling, D6 and D7 (Craig's go, 4:39 PM PT; recommended options)
+
+Continues the decoupling logged above (D1–D4). **Nothing small-scale was moved, retired or changed.** The bench docs and the README headline scale are untouched.
+
+- **D6 (PR #64):** `docs/overview/FULLSIZE_SMALL_L_REFERENCE.md` is a new frozen, verbatim copy of the small-L sections that the six-foot L slot map cited (small-L servo list, scale lock table, articulation summary, spine, neck/head/girdle and hands/wrists pages). `docs/mechanical/SLOT_MAP_6FT_L.md` now cites that copy instead of `docs/build/FAB_GUIDE.md`, `docs/parts/BOM.md`, `docs/overview/SCALE.md` and the `docs/articulation/` pages. Docs only; no code or sim change.
+- **D7 (this entry):** new guard `test/sim/test_six_foot_decoupled.py`. It checks that the import closure of `sim/mujoco/six_foot_retune.py`, `sim/mujoco/six_foot_ankle_envelope.py` and `sim/mujoco/six_foot_shank_taper.py` (including the shared walking-controller core) imports no small-scale module and runs no bom script, that the six-foot data, code and docs cite no retire-candidate path, and that the two repo model roots (`sim/mujoco/models/small_L_pass8/` and `sim/mujoco/models/six_foot_L_scenarioC/`) exist. The docstring of `test/sim/test_unit1_L_fullsize_6ft.py` no longer names the small-scale variants module.
+- **Remaining edge:** `sim/mujoco/six_foot_retune.py` still imports `sim/mujoco/rsu_ankle.py` for the RSU 628.5 kg gap probe, because D5 was stopped (see above). The guard lists this one edge as pending and checks that no other module uses it.
+- **Checks:** pytest `test/` locally for D6 and D7 (repo, mechanical and six-foot tests pass). No sim rerun was needed: D6 and D7 change only docs and tests.
+
+No approved spec of the small-scale sizes changed with this entry.
