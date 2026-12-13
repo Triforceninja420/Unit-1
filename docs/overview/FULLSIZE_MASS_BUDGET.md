@@ -10,6 +10,8 @@ Date: 2026-12-12, about 6:20 AM PT. Craig's target (5:52 AM PT): **80-100 kg tot
 
 **Update (2026-12-12, 8:55 AM PT): scenario C adopted.** The later-phase shoulder girdle (4 joints) and neck roll are deferred to later phase, and the PCM brick is left out until a measured thermal need sizes it (recommended option, Craig's standing rule). **Six-foot L design mass: 98.74 kg (ESTIMATE)**, 1.26 kg under the 100 kg ceiling. Priced list $31,565.37 ($29,705.37 stock + $1,860.00 custom ESTIMATE). Section 10.
 
+**Update (2026-12-12, about 6:05 PM PT): mass-reduction stack + ankle roll RS04.** Craig approved the recommended stack (voice, about 5 PM PT) and added the ankle roll RS04 (5:13 PM PT); his 5:43 PM PT (no part over its continuous rating) and 5:54 PM PT (partial-match) rules removed the X12-320 hip roll and turned the SD-350C-12 hand rails into custom 54 A placeholders; the longerons are a stock tube. **Six-foot L design mass: 98.37 kg (ESTIMATE)**, -1.59 kg from 99.96 kg. Priced list $30,676.89 (-$1,145.68). Sim: verify 5/5, stand 19/19, flat 16/19 (PR #54 gains) / 19/19 (hip roll gain 0.55); section 12.
+
 **Update (2026-12-12, about 4:35 PM PT): lower-shank taper and ankle linkage.** The PR #58 ankle clearance fix added +0.09 kg (heel post, 98.83 kg). The taper, the motor cradle and the stock linkage (real rod ends, rods and cranks replace the 0.40 kg per shank linkage ESTIMATE) add +1.13 kg: **99.96 kg (ESTIMATE), 0.04 kg under the 100 kg ceiling**. Priced list $31,822.57 (+$257.20 stock). PCM: the thermal ESTIMATE shows no need at the 25 °C central room, so S75 stays out. Sim at 99.96 kg: verify 5/5, stand 19/19, flat 18/19 (PR #54 gains). Section 11.
 
 Scale k = 1830/584 = 3.1336. The scaled sim model is 628.5 kg and the earlier budget estimate 694.5 kg; both come from mass x k^3 at the small model's density, not from real parts.
@@ -414,3 +416,43 @@ Frame category 15.98 to 17.14 kg (linkage counts as frame, as before); fasteners
 **For the fabricator:** X15-450 output flange and the 120 mm crank hub; cradle bolting to the X15-450 housing; AK80-64 standoff; ankle pitch bearings in the yoke; rod-end thread engagement and jam-nut torque; real part masses; heel post and lug brackets; the torso heat bench measurement (30 min walking session at a known room temperature, PCM out) to confirm or replace the S75 estimate.
 
 Scratch scripts and raw results (not in the repo): `/workspace/shank-taper-rodends/work/`.
+
+## 12. Mass-reduction stack + ankle roll RS04 (2026-12-12, about 6:05 PM PT)
+
+Craig approved the recommended stack of the mass-reduction card on the voice call (about 5 PM PT) and added the ankle roll swap at 5:13 PM PT. Applied with his standing rules: no part over its continuous rating (5:43 PM PT), no stock part that only partially meets its requirement (5:54 PM PT), stock first. Design picks only: nothing is ordered and nobody is contacted. Code: `sim/mujoco/six_foot_mass92.py` (per-body masses into the PR #59 model, full inertia tensors); results: `sim/mujoco/results/six_foot_mass92.json`. Practice sim sets only (ROBUST + TUNE, 19 flat); no held-out set was used. Every number is an ESTIMATE unless a source is given; every kg includes the 6 % fastener convention. Not applied: the aggressive items (smaller pack, skin changes, sandwich shell, fewer toes, torso roll delete, aluminium bus, custom stages).
+
+| Item | Change | Δkg |
+| :--- | :--- | ---: |
+| Shell basis | PETG-class shell 1.0 to 1.25 mm with 65 mm rib bays (fabricator check fix); **rib mass not counted** | +0.70 |
+| B6 | Pack 13S8P Molicel P42A (104 x 70 g) to 13S6P Molicel P50B (78 x 71 g, 5 Ah, 60 A; progressiverc.com listing), +20 % overhead | -2.22 |
+| E1 (as custom) | 2 x Victron Orion-Tr 48/12-30 (1.8 kg, 30 A) to 2 x **custom 12 V 54 A converter placeholder** (2.16 kg each ESTIMATE); the card's SD-350C-12 (27.5 A) is only a partial match to the 54 A per hand requirement | +0.76 |
+| F1 (stock tube) | 4 torso longerons CF 40 x 2.75 to stock Rock West 46414-IM, 53.3 OD x 1.26 mm, 0.342 kg/m, 0.60 m (EI/E 69,694 vs 56,121 mm^4); the card's 55 x 1.0 mm needs a custom roll-wrap | -0.40 |
+| A1 | Hip roll X15-450 to X12-320: **not applied** (sim RMS 130.7 N·m vs 85 N·m continuous) | +0.00 |
+| F2 | 7075 fittings (3.60 kg), hip brackets (1.80) and shoulder brackets (0.80) pocketed: **25 % removal ASSUMED** (needs CAD) | -1.64 |
+| S06 | Ankle roll CubeMars AK80-64 (0.85 kg) to RobStride RS04 (1.42 kg) x 2 (Craig 5:13 PM PT) | +1.21 |
+| **Total** | **99.96 to 98.37 kg** | **-1.59** |
+
+**Mass 98.37 kg, 1.63 kg under the 100 kg ceiling.** The card's 92.29 kg is not reached: the X12-320 hip roll fails its continuous rating in the sim (+2.40 kg kept), the hand rails need 54 A per hand (+2.25 kg vs the SD-350C-12), the longerons are the stock 1.26 mm wall (+0.20 kg vs 55 x 1.0) and the RS04 adds 1.21 kg. Recorded variants: stack with the X12-320 and SD-350C-12, 92.32 kg; plus RS04, 93.53 kg; X15-450 kept with SD-350C-12 and 55 x 1.0, 95.93 kg.
+
+**Per leg (thigh, shank, ankle, foot, toes):** 15.34 kg at PR #59, **15.76 kg now** (the RS04 adds 0.60 kg to each shank; F2 takes 0.13 kg off each thigh and 0.10 kg off each shank). Shank + foot 9.25 to 9.79 kg.
+
+**Limits in the model:** hip roll unchanged (X15-450, cap 352.9 N·m); ankle roll cap 120 N·m at the joint (unchanged), no-load 200 rpm (was 75). Joint ranges unchanged.
+
+**Sim at 98.37 kg (19 practice flat runs):** verify 5/5; stand 19/19, max end tilt 1.39 deg; flat 16/19 with the PR #54 gains (fail knee_x0.99, seed7, mass_+4pct; seed4 passes; a regression from PR #59's 18/19), **19/19 with only the hip roll gain at 0.55** (recommended for this design; opt-in through the module, six_foot_retune.py not changed; fail none; seed4 passes); envelope gap 71.4 mm on the passing runs at gain 0.55 (63.4 mm with the PR #54 gains; rule 62.67 mm; PR #59 73.9 mm), bare foot gap -53.6 mm (-65.9 mm; PR #59 -44.6 mm).
+
+**Torque in the sim (mean over strict runs of the load probe's upright window):**
+- hip roll X15-450 RMS 136.1 N·m mean / 149.4 worst run vs 145 N·m continuous with the PR #54 gains (worst run over the rating), 133.3 / 142.4 N·m with the hip roll gain at 0.55 (8.1 % / 1.8 % margin). The X12-320 variant (93.53 kg) ran 130.7 N·m against its 85 N·m (1.54 x) and the hip roll gain could not close the gap (0.55 / 0.65 / 0.80: 128.2 / 130.7 / 132.9 N·m), so it is not slotted.
+- ankle roll RS04 joint RMS 55.5 N·m (max 59.0), motor side through the 0.6:1 crank 33.3 N·m (max 35.4) vs 40 N·m continuous (16.8 % margin); joint peak at the 120 N·m cap.
+- RS03 hip yaw RMS 25.1-25.4 N·m (max 26.9), shoulder pitch 37.6-39.3 N·m (max 39.6) vs 20 N·m rated; copper about 444 W for the four (analysis only, unchanged from PR #59).
+
+**RS04 packaging (envelopes +3 mm):** same mount as the AK80-64, 230 mm below the knee on the outer face, centre 94.1 mm out (was 97.05 mm; the RS04 is 56 mm thick vs 61.9 mm). Lateral gap to the X15-450 5.6 mm (unchanged); to the thigh at full knee flexion 40.7 mm (was 51.7); to the foot and lugs over the full ankle range 57.9 mm (was 67.3); outer face 125.1 mm from the shank centre (was 131.0); own-leg checks unchanged except rod to shank 18.5 mm (was 20.0). It fits; the standoff bracket must be redrawn for the 120 x 120 mm housing (fabricator).
+
+**Hand-rail requirement:** 20 STS3215 per hand (16 finger and thumb + 4 splay) x 2.7 A stall = 54 A at 12 V per hand; the repo states no duty or diversity, so the full figure is the requirement. Custom placeholder 648 W per hand, 2.16 kg each at the SD-350C-12's listed power density (ESTIMATE).
+
+**Power notes:** the AK80-64 54.6 V sub-rail is not needed for ankle roll (RS04 15-60 V). S30 torso roll is still an AK80-64, so the 52 V driver limit stays open there; no sub-rail is added here. The torso heat estimate of section 11 was not rerun.
+
+**Cost:** -$1,145.68 to **$30,676.89** (S06 -$1,469.80, S52 -$51.74, S63 -$362.12 with the custom converters unpriced, longerons +$737.98).
+
+**For the fabricator:** custom 54 A hand-rail converters; RS04 standoff and crank hub; longeron end fittings for the 53.3 mm tube; P50B pack build; F2 pocketing CAD; 1.25 mm shell ribs; real part masses.
+
+Scratch scripts and raw results (not in the repo): `/workspace/unit1_mass92/work/`.
