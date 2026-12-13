@@ -3452,3 +3452,17 @@ Craig approved decoupling the active six-foot L code, tests and data from the sm
 - **Jade's call for Craig's review:** the committed model files match the `sim/mujoco/.gitignore` pattern `unit1_*.xml` / `unit1_*.meta.json` (meant for generated models). They are tracked, so git and CI see them, but a local `git status` does not show them as new.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+
+## 2026-12-12, about 6:05 PM PT — Six-foot L flat seed4 fall: minimal controller-parameter fix (scenario C 99.96 kg)
+
+Craig asked (voice, about 5:06 PM PT) for the minimal change that gets the PR #59 taper model to flat 19/19 without adding mass; a controller parameter may land, a design change is proposal only. Practice sets only (eval_sets8 ROBUST + TUNE 19 flat runs, the 19-run stand set, verify); no held-out set was run or read. MuJoCo ESTIMATES. Results: `sim/mujoco/results/six_foot_seed4_fix.json`.
+
+- **Diagnosis (measured):** seed4 and seed1 match until about 2.75 s; seed4's CoM drifts about 0.1 m to +y and the capture-point step adjustment shifts this and every later footstep, so the left target width reached 0.41-0.51 m (nominal 0.35 m). A short, wide catch step at 4.32 s starts a roll that ends in a fall to the right (about 39 deg roll, 11 deg back) at 6.42 s. No leg-to-leg contact; torque saturation equal to the passing seed1. Inference: a knife-edge margin (the one failing run moves with mass: mass_+6pct at 98.74 kg, seed4 at 99.96 kg), not a taper or linkage fault.
+- **Pick (landed, opt-in):** `six_foot_retune.RETUNE_C100 = RETUNE_BLITE + '+P:step_gain=0.7212140482418613'`: one parameter, step_gain 0.801349 -> 0.721214 (x0.90). Flat **19/19** (was 18/19), no regression, mean speed 0.7311 m/s (was 0.7342 on the 18 passing runs, -0.4 %); stand 19/19; verify 5/5. All robustness variants in the set (mass +3/+4/+6 %, friction x0.7/0.65/0.55, knee x0.985-1.015, seed10 mass+friction) pass. Neighbours: x0.85 19/19, x0.80 18/19, x1.00 18/19. Same per-run result on main 99d0a52. RETUNE_BLITE and every recorded result stay unchanged.
+- **Other candidates (99.96 kg flat):** step_lim lateral 0.02 19/19 (0.7193 m/s), 0.0225 19/19 (0.7345), 0.0175 and 0.025 18/19; step_gain x0.85 19/19 (0.7227); knee_nom 32 18/19; posture roll 1.2 18/19; k_ank_roll x0.5 17/19, x2 16/19; ankle-roll stabilizer 1.0 rad/m 17/19; freeze 0.4 11/19. Nearly every candidate passes seed4 alone, so only full batteries count.
+- **JAD-159 edge step-width floor (wfloor 0.9 on the first and last 2 footsteps):** 19/19 at 99.96 kg (0.7372 m/s) and fixes the bare foot crossing (-44.6 -> +20.8 mm), but it needs a code change in `_floor_steps` (not a parameter) and regresses knee_x1.01 / knee_x0.985 on the 93.53 kg build. Not landed; no conflicting change was landed.
+- **92 kg builds of JAD-163 (checks only):** 92.32 kg: baseline 18/19, pick 19/19. 93.53 kg: baseline 18/19 (mass_+6pct), pick 18/19 (friction_x0.55 fails, mass_+6pct passes). JAD-163 should re-check the pick on its final build.
+- **Open (Craig, design, not decided here):** the bare foot crossing stays a controller / foot-placement item; the step_gain pick does not change it.
+
+No approved spec of the small-scale sizes changed with this entry.
