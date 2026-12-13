@@ -3597,3 +3597,15 @@ No approved spec of the small-scale sizes changed with this entry.
 **Result (ESTIMATES, practice sets only):** mass 106.85 kg to **102.63 kg (226.3 lb)** (-4.22 kg with fasteners). Sim: verify 5/5, stand 19/19, flat 19/19 (PR #78 default: 18/19, fail mass_+4pct). Priced total unchanged at $31,662.29 (the two converters are unpriced; ESTIMATE $190-310 each).
 
 **Open:** the bench cooling test of the QBE4120N060N76 (for the fabricator); if it fails the placeholders stay (+4.2 kg) or the SD-1000L-12 fallback applies. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-12, about 9:30 PM PT — Six-foot L frame fabrication CAD rev B: text files in the repo, binaries on Google Drive (Craig approved the push 8:44 PM PT; split chosen 9:24 PM PT)
+
+Frame CAD rev B for the six-foot L is added under cad/frame_6ftL/revB/, re-applied on current main 92a1290 (PR #80) as a fresh branch. The package was built on main 1fd128a (PR #72) with S31 as the MyActuator RMD-X8-P18-90 at 1:1. Rev A of this package was a local draft and was never committed.
+
+- **Split (Craig, 9:24 PM PT):** only the text files go into the repo (STEP models, markdown, CSV, JSON, scripts). The 38 binary files (35 PDFs: 31 drawing sheets, parts list, cover and the merged drawings PDF in two places; 2 preview PNGs; the package zip) are on Google Drive in the folder "Unit-1 Frame CAD rev B (2026-12-12)". The PDFs are in one archive there. Each binary and the folder link are listed in cad/frame_6ftL/revB/BINARIES_ON_DRIVE.md. Loose STL meshes are git-ignored and are inside the package zip.
+- **Contents:** 31 part designs / 73 pieces. Model mass 19.47 kg as modelled, about 15.64 kg after the P1 pocketing percentages; machining estimate $16,115-32,230 (ESTIMATES, not quotes). Every rev A AMBIGUITIES item is resolved with the recommended option; see AMBIGUITIES_RESOLVED.md.
+- **New structure:** the girdle and neck-roll frame parts, about 1.79 kg (ESTIMATE). **This 1.79 kg girdle/neck structure is not yet in the 102.77 kg mass budget.**
+- **Stiffness:** proposals for human-pace step response are in pkg/stiffness_estimates.json. **The stiffness proposals are not applied** to the rev B geometry.
+- **Status:** DRAFT for review. Nothing is ordered and nobody is contacted.
+
+No approved spec of the small-scale sizes changed with this entry.
