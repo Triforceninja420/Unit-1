@@ -631,3 +631,16 @@ Craig took the recommended options on the voice call. Rules applied: stock first
 
 **For the fabricator:** X12-320 fit, supply and bench duty at the shoulder; X8-90 supply for 4 units and the fit of the Ø105 x 53 mm body at the elbow; bench thermal at the elbow.
 
+## 20. Roadmap decisions: mass fold-in, stiffness, hip yaw, ankle roll, clearance, S60 (2026-12-12, about 11:27 PM PT)
+
+Basis: section 19, 104.32 kg (ESTIMATE).
+
+- **Rev B girdle and neck structure folded in: +1.79 kg (ESTIMATE).** The rev B package estimates the girdle and neck-roll frame parts at 1.794 kg (2.39 kg as modelled; cad/frame_6ftL/revB/pkg/mass_vs_budget.json); PR #72 did not count the clavicle and bracket structure. No 6 % fasteners factor is added (it would be +0.11 kg). The frame stock is unpriced in this budget, so cost is unchanged. **104.32 to 106.11 kg (233.9 lb), 6.11 kg over the 100 kg target (slightly over was approved at 6:16 PM PT).**
+- **Stiffness upgrade not adopted.** The proposal (cad/frame_6ftL/revB/pkg/stiffness_estimates.json) is +2.54 kg for 1.58 x leg stiffness (1.26 x natural frequency); with it the total would be 108.65 kg. The sim passes without it and has no flex model, so the benefit is unmeasured; revisit after a bench deflection test (fabricator).
+- **Hip yaw (S03, RS04): no change.** Sim RMS 35.0 / 36.8 mean, worst 37.7 (L) and 39.9 (R) against 40 N·m: inside the rating on every run, 0.25 % margin on the worst run. Bench thermal check for the fabricator.
+- **Ankle roll (S06, RS04): no change, false alarm.** The 54.5 / 54.8 N·m is a joint-level RMS. The RS04 sits behind a 0.6:1 crank, so the motor sees about 0.6 x 54.5 = 32.7 and 0.6 x 54.8 = 32.9 N·m (ESTIMATE) against its 40 N·m rating, about 18 % headroom (the recorded 98.37 kg run: 33.3 N·m motor side).
+- **Leg clearance (57.3 mm against the 62.67 mm rule): hip roll gain 0.55.** 0.55 is already HIP_ROLL_GAIN in sim/mujoco/six_foot_optapply.py (the opt-in controller of the current design); the shared default RETUNE_BLITE (kpg_hip_roll=0.65) is not edited. In the earlier sim this setting gave a 71.4 mm envelope gap on passing runs. **A sim rerun with that controller is needed to re-measure the gap at 106 kg; none was run here.**
+- **Frame clearance (1.4 mm against the 2+ mm drawing note): neck-roll stack envelope trimmed from y +-34 mm to y +-33 mm** (spec). Gap: 35.4 mm inboard sweep limit at +30 deg (clash_check.json) minus 33.0 = 2.4 mm (ESTIMATE; was 35.4 - 34.0 = 1.4 mm). The rev B CAD (gen_parts.py neck roll plate envelope, AMBIGUITIES_RESOLVED.md item 4) is **not** regenerated here and still shows +-34 mm / 1.4 mm until it is; the fabricator checks the RS06 clevis and RS00 patterns.
+- **S60 fuse / distribution boards: left as a custom placeholder.** The Blue Sea 5191 MRBF block (58 V DC, 30-300 A) meets the voltage but is a per-fuse terminal block, not the 2-board, 8-branch distribution the slot needs (branch ratings are still TBD; the audit marks it "wrong form"). That is not a full match, so it is not recorded as stock. It only becomes a candidate with a design change to 8 per-fuse blocks plus a bus.
+
+**Total after sections 19 and 20: 106.11 kg and $35,626.27 (ESTIMATE).**

@@ -3652,3 +3652,17 @@ Craig approved the recommended options on the voice call. Rules: stock first, li
 
 No approved spec of the small-scale sizes changed with this entry.
 
+## 2026-12-12, about 11:27 PM PT — Six-foot L roadmap decisions: mass fold-in, stiffness, hip yaw, ankle roll, clearance, S60 (Craig took the recommended options)
+
+Basis: the entry above, 104.32 kg. Decisions and spec text only; no part change, no CAD regenerated, no sim run.
+
+- **Mass:** the rev B girdle and neck structure, +1.79 kg (ESTIMATE; 1.794 kg in the rev B package, 2.39 kg as modelled; not counted by PR #72), is folded in: 104.32 to **106.11 kg**, 6.11 kg over the 100 kg target. Frame stock is unpriced, so cost stays $35,626.27 (ESTIMATE).
+- **Stiffness upgrade (+2.54 kg, 1.58 x leg stiffness): not adopted.** The sim passes without it and has no flex model; revisit after a bench deflection test (fabricator). With it the total would be 108.65 kg.
+- **Hip yaw (S03, RS04): no change.** Worst run 39.9 N·m against 40 (0.25 % margin), inside the rating on every run. Bench thermal check (fabricator).
+- **Ankle roll (S06, RS04): no change, false alarm.** The 54.5 / 54.8 N·m is joint level; through the 0.6:1 crank the motor sees about 32.7 / 32.9 N·m (ESTIMATE) against 40 N·m, about 18 % headroom.
+- **Leg clearance (57.3 mm against 62.67 mm):** hip roll gain 0.55. It is already HIP_ROLL_GAIN in sim/mujoco/six_foot_optapply.py; RETUNE_BLITE (0.65) is not edited. Earlier sim: 71.4 mm on passing runs. **A sim rerun is needed to re-measure it at 106 kg; none was run.**
+- **Frame clearance (1.4 mm against the 2+ mm note):** neck-roll stack envelope trimmed from y +-34 mm to y +-33 mm (spec). 35.4 - 33.0 = 2.4 mm (ESTIMATE). The rev B CAD still shows +-34 mm until it is regenerated; fabricator checks the RS06 clevis and RS00 patterns.
+- **S60:** the Blue Sea 5191 MRBF block (58 V, 30-300 A) is a per-fuse terminal block, not the 2-board, 8-branch distribution, so it is not a full match. S60 stays a custom placeholder; nothing is recorded as stock.
+- **Docs:** docs/overview/FULLSIZE_MASS_BUDGET.md section 20 (and the decisions paragraph in docs/mechanical/SLOT_MAP_6FT_L.md).
+
+No approved spec of the small-scale sizes changed with this entry.
