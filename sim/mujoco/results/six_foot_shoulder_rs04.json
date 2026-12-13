@@ -1,0 +1,125 @@
+{
+ "title": "Six-foot L shoulder pitch RS03 to RS04 (x2)",
+ "date": "2026-12-12",
+ "author": "Jade (Craig 8:53 PM PT, go to push 9:03 PM PT)",
+ "estimate": "MuJoCo sim ESTIMATES, practice sets only (19 flat runs; no held-out set; no gain tuning on held-out sets; six_foot_retune.py not changed)",
+ "code": "sim/mujoco/six_foot_optapply.py (OPT_NO_SHOULDER_RS04=1 keeps the RS03)",
+ "basis": "main 92a1290 (hand-rail converter swap is the sim default: 102.629 kg, $31,662.29, flat 19/19)",
+ "mass_kg": {
+  "before": 102.6292,
+  "after": 103.774,
+  "after_lb": 228.8,
+  "delta": 1.1448,
+  "note": "2 x (1.42 - 0.88) x 1.06 fasteners; on the PR #78 base without the converter swap (measured alone): 106.848 to 107.9928 kg (238.1 lb)"
+ },
+ "cost_usd": {
+  "before": 31662.29,
+  "after": 31722.29,
+  "delta": 60.0,
+  "note": "2 x ($255.00 RS04 - $225.00 RS03), repo parts list prices"
+ },
+ "sim": {
+  "before_main": {
+   "flat": "19/19",
+   "fails": [],
+   "stand": "19/19",
+   "verify": "5/5",
+   "shoulder_pitch_rms_nm_mean_max": {
+    "L_shoulder_pitch_act": [
+     39.4,
+     39.7
+    ],
+    "R_shoulder_pitch_act": [
+     37.6,
+     37.9
+    ]
+   }
+  },
+  "after": {
+   "flat": "19/19",
+   "fails": [],
+   "sp_median": 0.7152,
+   "env_gap_min_mm": 72.6,
+   "stand": "19/19",
+   "max_end_tilt_deg": 2.03,
+   "verify": "5/5",
+   "rms_nm_mean_max": {
+    "L_hip_yaw_act": [
+     33.9,
+     38.0
+    ],
+    "R_hip_yaw_act": [
+     34.6,
+     37.8
+    ],
+    "L_shoulder_pitch_act": [
+     46.4,
+     48.2
+    ],
+    "R_shoulder_pitch_act": [
+     45.8,
+     48.1
+    ],
+    "L_elbow_act": [
+     21.9,
+     22.7
+    ],
+    "R_elbow_act": [
+     20.8,
+     21.8
+    ],
+    "L_ankle_roll_act": [
+     54.6,
+     58.8
+    ],
+    "R_ankle_roll_act": [
+     55.4,
+     59.4
+    ]
+   }
+  },
+  "alone_on_pr78_base_without_converter_swap": {
+   "flat": "19/19",
+   "fails": [],
+   "sp_median": 0.6959,
+   "env_gap_min_mm": 67.2,
+   "stand": "19/19",
+   "max_end_tilt_deg": 2.52,
+   "verify": "5/5",
+   "rms_nm_mean_max": {
+    "L_hip_yaw_act": [
+     34.5,
+     37.9
+    ],
+    "R_hip_yaw_act": [
+     35.6,
+     39.2
+    ],
+    "L_shoulder_pitch_act": [
+     46.2,
+     47.8
+    ],
+    "R_shoulder_pitch_act": [
+     45.4,
+     46.9
+    ],
+    "L_elbow_act": [
+     21.9,
+     22.7
+    ],
+    "R_elbow_act": [
+     20.7,
+     21.4
+    ],
+    "L_ankle_roll_act": [
+     55.9,
+     60.2
+    ],
+    "R_ankle_roll_act": [
+     55.6,
+     58.5
+    ]
+   }
+  }
+ }
+}
