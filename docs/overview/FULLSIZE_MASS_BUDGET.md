@@ -12,6 +12,8 @@ Date: 2026-12-12, about 6:20 AM PT. Craig's target (5:52 AM PT): **80-100 kg tot
 
 **Update (2026-12-12, about 6:05 PM PT): mass-reduction stack + ankle roll RS04.** Craig approved the recommended stack (voice, about 5 PM PT) and added the ankle roll RS04 (5:13 PM PT); his 5:43 PM PT (no part over its continuous rating) and 5:54 PM PT (partial-match) rules removed the X12-320 hip roll and turned the SD-350C-12 hand rails into custom 54 A placeholders; the longerons are a stock tube. **Six-foot L design mass: 98.37 kg (ESTIMATE)**, -1.59 kg from 99.96 kg. Priced list $30,676.89 (-$1,145.68). Sim: verify 5/5, stand 19/19, flat 16/19 (PR #54 gains) / 19/19 (hip roll gain 0.55); section 12.
 
+**Update (2026-12-12, about 6:35 PM PT): shoulder girdle + neck roll reinstated, sandwich shell.** Craig approved on the voice call at 6:00 PM PT (funded by the RS04 ankle-roll saving), set the target to "around 100 kg, slightly over OK" at 6:16 PM PT and chose the carbon/foam sandwich shell at 6:30 PM PT. **Six-foot L design mass: 102.77 kg (226.6 lb) (ESTIMATE)**, +6.31 kg for S25 / S31 / S32 and wiring, -1.91 kg for the shell (104.68 kg without it). Priced list $32,261.89 (+$1,585.00). Sim: verify 5/5, stand 19/19 (max end tilt 2.68 deg), flat 17/19 with the PR #68 setting (RETUNE_C100, step_gain 0.721214; fails: seed4, seed8; seed4 FAILS) and flat 17/19 with the hip roll gain at 0.55 (fails: seed7, knee_x1.015; seed4 passes); section 13.
+
 **Update (2026-12-12, about 4:35 PM PT): lower-shank taper and ankle linkage.** The PR #58 ankle clearance fix added +0.09 kg (heel post, 98.83 kg). The taper, the motor cradle and the stock linkage (real rod ends, rods and cranks replace the 0.40 kg per shank linkage ESTIMATE) add +1.13 kg: **99.96 kg (ESTIMATE), 0.04 kg under the 100 kg ceiling**. Priced list $31,822.57 (+$257.20 stock). PCM: the thermal ESTIMATE shows no need at the 25 °C central room, so S75 stays out. Sim at 99.96 kg: verify 5/5, stand 19/19, flat 18/19 (PR #54 gains). Section 11.
 
 Scale k = 1830/584 = 3.1336. The scaled sim model is 628.5 kg and the earlier budget estimate 694.5 kg; both come from mass x k^3 at the small model's density, not from real parts.
@@ -456,3 +458,30 @@ Craig approved the recommended stack of the mass-reduction card on the voice cal
 **For the fabricator:** custom 54 A hand-rail converters; RS04 standoff and crank hub; longeron end fittings for the 53.3 mm tube; P50B pack build; F2 pocketing CAD; 1.25 mm shell ribs; real part masses.
 
 Scratch scripts and raw results (not in the repo): `/workspace/unit1_mass92/work/`.
+
+## 13. Shoulder girdle + neck roll reinstated, sandwich shell (2026-12-12, about 6:35 PM PT)
+
+Craig approved the reinstatement on the voice call (6:00 PM PT, funded by the $1,469.80 RS04 ankle-roll saving), set the mass target to "around 100 kg, slightly over OK" (6:16 PM PT) and chose the carbon/foam sandwich shell (6:30 PM PT). No torso roll, load cell or other design change. Applied with the lighter-wins rule (Craig 5:13 PM PT), stock first, every actuator rated for the 54.6 V full-charge bus with regen margin. Design picks only: nothing is ordered and nobody is contacted. Code: `sim/mujoco/six_foot_girdle_neck.py` (adds the five joints to the PR #65 model; clavicle and bracket structure not counted, as the budget's pre-deferral girdle lines); results: `sim/mujoco/results/six_foot_girdle_neck.json`. Practice sim sets only (ROBUST + TUNE, 19 flat); no held-out set was used; `sim/mujoco/six_foot_retune.py` not changed; the new joints take the gains of the nearest existing joint (shoulder roll for the girdle, neck tilt for the roll), no other tuning.
+
+| Slot | Part | Qty | kg each (datasheet) | Price each | Need (ESTIMATE) | Margin peak / cont / speed | Why it won |
+| :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
+| S31 elevation | RobStride RS04 at the servo, 120 / 40 N·m, 200 rpm, 15-60 V | 2 | 1.42 | $255.00 | 79.5 / 15.9 N·m at the servo, 34 rpm | 1.51 / 2.52 / 5.9 | lightest part that meets torque and the 54.6 V bus; the AK80-64 (0.85 kg, $989.90) fails the bus (driver max 52 V): -1.21 kg and +$1,469.80 if it were allowed |
+| S31 stage | **Custom 3:1 stage + spring, custom placeholder (no stock match)** | 2 | 0.35 (ESTIMATE) | $250.00 (ESTIMATE) | 79.5 N·m class | sized to the requirement (Craig 5:52 PM PT) |
+| S32 protraction | RobStride RS03, 60 / 20 N·m, 200 rpm, 15-60 V | 2 | 0.88 | $225.00 | 54.6 / 10.9 N·m, 25 rpm | 1.10 / 1.83 / 8.0 | no lighter part meets it: AK60-39 (0.75 kg) is rated 48 V with no 60 V maximum published; RS06 peaks at 36 N·m |
+| S25 neck roll | RobStride RS00, 14 / 5 N·m, 315 rpm, 24-60 V | 1 | 0.31 | $125.00 | 6.1 / 2.0 N·m, 62.7 rpm | 2.3 / 2.5 / 5.0 | lightest that meets it (RS05 peaks at 5.5 N·m) |
+
+**Mass (every kg incl. the 6 % fasteners):** S31 +3.75 kg, S32 +1.87, S25 +0.33, wiring for 5 CAN nodes +0.36 (the scenario C removal figure) = +6.31 kg: 98.37 to 104.68 kg. Shell: PETG-class 1.25 mm to a carbon/foam sandwich (0.2 mm faces, 3 mm core, about 0.72 vs 1.59 kg/m2; mass-reduction card C4, ESTIMATE, ribs not counted, impact and thermal to be checked by the fabricator): -1.91 kg. **Final 102.77 kg (226.6 lb), 2.77 kg over 100 kg**, inside Craig's "around 100 kg, slightly over OK". Without the shell swap 104.68 kg (230.8 lb). S30 torso roll (AK80-64, 52 V driver limit still open) and the foot load cells are kept.
+
+**Cost:** +$1,585.00 ($1,085.00 stock + $500.00 custom ESTIMATE) to **$32,261.89**; the RS04 ankle swap saved $1,469.80, so the net is +$115.20 on that swap and +$696.52 on the $31,565.37 scenario C baseline. The sandwich shell is unpriced (TBD).
+
+**Sim at 102.77 kg (primary: the PR #68 setting RETUNE_C100; secondary: hip roll gain 0.55 of PR #65):** verify 5/5, stand 19/19 (max end tilt 2.68 deg), flat 17/19 with the PR #68 setting (RETUNE_C100, step_gain 0.721214; fails: seed4, seed8; seed4 FAILS) and flat 17/19 with the hip roll gain at 0.55 (fails: seed7, knee_x1.015; seed4 passes). Envelope gap 68.8 mm minimum on the passing runs (rule 62.67 mm), bare foot gap -65.2 mm minimum. For comparison, the same joints without the shell swap (104.68 kg): verify 5/5, stand 19/19, flat 13/19 with hip roll 0.55 (fails seed1, seed4, seed7, mass_+4pct, mass_+6pct, knee_x0.985; seed4 falls; the PR #68 setting was not run on this variant). Main at 98.37 kg: flat 19/19 with either setting.
+
+**Walking regression (open, not tuned here):** flat drops from 19/19 on main (98.37 kg) to 17/19 at 102.77 kg under both settings; the failing runs move (seed4 and seed8 with the PR #68 step_gain, seed7 and knee_x1.015 with hip roll 0.55). No gain tuning beyond the new joints was done. A re-tune, or lighter girdle options (S30 torso roll and foot load cell trims, card items), are follow-ups for Craig.
+
+**Torque in the sim (mean over strict runs):** girdle elevation RMS 14.0 / 13.7 N·m (L / R mean), peak 56.5 / 51.7 at the joint; protraction 3.9 / 3.6 RMS, peak 26.8 / 30.1; neck roll 0.58 RMS, peak 2.9 N·m. RS03 shoulder pitch RMS 37.2-38.9 N·m and hip yaw 25.6-26.2 N·m against 20 N·m rated (analysis only; the girdle does not relieve the arm swing load). Hip roll X15-450 RMS 134.4-139.6 N·m vs 145 N·m continuous; ankle roll RS04 joint RMS 53.4-55.6 N·m.
+
+**Not modelled / not counted:** the clavicle link, the roll bracket and the stage spring; the girdle range of motion is an ESTIMATE (elevation +30 / -5 deg, protraction +/-25 deg, neck roll +/-30 deg); the torso heat estimate of section 11 was not rerun.
+
+**For the fabricator:** custom 3:1 girdle stages and springs; chest packaging for the RS04 pair and clavicle links; RS04 / RS03 / RS00 mounting and CAN node addressing; sandwich shell layup, impact and thermal check; real part masses. S30 torso roll AK80-64 remains at the 52 V driver limit (open).
+
+Scratch scripts and raw results (not in the repo): `/workspace/unit1_girdle_neck/work/`.
