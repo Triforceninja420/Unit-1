@@ -485,3 +485,17 @@ Craig approved the reinstatement on the voice call (6:00 PM PT, funded by the $1
 **For the fabricator:** custom 3:1 girdle stages and springs; chest packaging for the RS04 pair and clavicle links; RS04 / RS03 / RS00 mounting and CAN node addressing; sandwich shell layup, impact and thermal check; real part masses. S30 torso roll AK80-64 remains at the 52 V driver limit (open).
 
 Scratch scripts and raw results (not in the repo): `/workspace/unit1_girdle_neck/work/`.
+
+## 14. S63 hand-rail converters: conditional pick, QBE4120N060N76 on custom carrier (2026-12-12, 7:41 PM PT)
+
+Craig decided at 7:41 PM PT to adopt the NetPower **QBE4120N060N76** (12 V 60 A quarter brick, 36-75 V in, baseplate, 65 g per datasheet) on a custom carrier board as the S63 hand-rail pick, **contingent on the bench cooling test passing**. The bench test is for the fabricator and cannot run tonight. **Conditional line: nothing is slotted and no mass in this budget or the sim model changes until the test passes.** If it passes, the two replace the two custom 12 V 54 A converter placeholders (2.16 kg each, ESTIMATE); if it fails, the current placeholders stay and the reason is logged. The brick is a partial match to the requirement (output OVP 13.5-16.5 V above the STS3215 14 V max, so an external 60 A-class OVP is needed; no trim; no remote sense; sealed-pod cooling unproven).
+
+| Line (conditional) | Qty | kg each | kg robot, incl. 6 % fasteners | Cost |
+| :--- | ---: | ---: | ---: | :--- |
+| S63 custom 12 V 54 A converter placeholder (current) | 2 | 2.16 (ESTIMATE) | 4.58 | unpriced (TBD) |
+| S63 QBE4120N060N76 + custom carrier, if adopted | 2 | 0.165 (ESTIMATE; 0.125 if mounted straight on the pod wall) | 0.35 | about $205-340 each (ESTIMATE); brick $91.60 (sinlinelec listing, Dec 12 2026) |
+| Change, if adopted | | | **-4.23** (-4.31 wall-mounted) | **+$410-680** for the pair (ESTIMATE) |
+
+**Projected mass, if adopted: 102.77 - 4.23 = 98.54 kg (217.2 lb) (ESTIMATE)**; 98.46 kg (217.1 lb) if both are mounted straight on the pod wall. **Projected cost, if adopted: $32,261.89 + about $410-680 = about $32,672-32,942 (ESTIMATE)**, because the placeholders are unpriced. The sim model mass is not changed here. The part-picks job will also change the design mass, so the final figure depends on both.
+
+**Bench cooling pass criteria (for the fabricator), on the intended pod-wall or spreader mount at the sealed-pod ambient (tested at 25 C and at a 45 C estimated pod ambient):** (1) 8 A continuous to steady state with the baseplate at or below 100 C; (2) 54 A peak held for the real hand-rail peak duration and duty with the baseplate at or below 100 C (until the repo states a duty, the assumed <= 2 s at 54 A, 10 % duty is used), with the longest 54 A hold that keeps the baseplate at or below 100 C recorded; (3) the external output OVP keeps the hand rail at or below 13.8 V. Baseplate limit: 100 C continuous (datasheet).
