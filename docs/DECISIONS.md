@@ -3508,3 +3508,15 @@ Craig approved the repo cleanup plan at 6:45 PM PT, including rewriting the READ
 - **Append-only check:** this entry is appended after the main `926ac31` bytes of this file (582305 bytes, sha256 `184e817f551432d6519727055d5a02e42b1c434c371ffc9d8698bf691f14e22f`).
 
 No approved spec of the small-scale sizes changed with this entry.
+
+
+## 2026-12-12, about 6:50 PM PT — Six-foot L decoupling D5: RSU 628.5 kg gap probe dropped (Craig approved, 6:32 PM PT)
+
+Craig approved landing D5 and accepted the 0.1 mm clear_mm shift it causes in 6 of 19 small-L k = 1 regression runs. **Nothing small-scale was moved, retired or changed.**
+
+- **D5 (this entry):** `sim/mujoco/six_foot_retune.py` no longer imports `sim/mujoco/rsu_ankle.py`. The RSU 628.5 kg leg-to-leg gap probe (RsuProbe, the rsu_gap_mm and rsu_gap_small_mm result fields) is removed; the scenario C ankle envelope (`sim/mujoco/six_foot_ankle_envelope.py`, PR #58) replaced it. The six massless, contact-free RSU ghost shapes that build() adds are now frozen copies of the small-L shapes at the neutral ankle pose, so built models stay byte-identical (checked at k = 1 and k = 1830/584).
+- **Accepted change:** in the small-L k = 1 regression, clear_mm moves by 0.1 mm in 6 of 19 runs (seed0, friction_x0.7, seed9, mass_+4pct, mass_+6pct, friction_x0.65); pass/fail stays 18/19 with the same per-run result. The likely cause is the probe's mid-step mj_kinematics call, which fed the clearance reading. The scenario C and shank taper roots carry no xclr geoms.
+- **D7 guard updated:** the pending edge in `test/sim/test_six_foot_decoupled.py` is removed (PENDING is empty), and its `test/README.md` row says so. D7 landed as PR #70.
+- Practice sets only (eval_sets8 ROBUST + TUNE); no held-out set run.
+
+No approved spec of the small-scale sizes changed with this entry.
