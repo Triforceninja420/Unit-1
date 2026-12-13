@@ -1,0 +1,1072 @@
+<html><head><meta charset="utf-8"><style>body{font-family:'Liberation Sans',sans-serif;font-size:9.5pt;margin:14mm}table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}code{font-size:8.5pt}</style></head><body><h1>Unit-1 six-foot L: firmware regenerative-braking limit (replaces a second hardware clamp)</h1>
+<p><strong>Status:</strong> SPEC ONLY. Written by Jaden (executor) on Sat Dec 12 2026, about 7:40–8:10 PM PT. Local only: nothing committed, pushed, opened as a pull request, ordered or sent. No firmware code is changed. Every threshold below is a <strong>proposal (ESTIMATE)</strong> for review, not an approved spec.
+<strong>Basis:</strong> repo Triforceninja420/Unit-1 main <strong>1fd128a</strong> (PR #72 girdle + neck roll merged, 102.77 kg ESTIMATE), read-only clone at /workspace/unit1_regen/repo. Inputs: docs/mechanical/SLOT_MAP_6FT_L.md, docs/electrical/REGEN_BRAKING.md, docs/electrical/ELECTRONICS.md, and /workspace/unit1_powerspec/POWER_BOARDS_SPEC.md (S67 leg clamp, S63 hand-rail converters, open item A13).
+<strong>Pack:</strong> 13S6P Molicel P50B, 54.6 V full (4.20 V/cell), 46.8 V nominal. BMS: JK PB2A16S20P (S53).</p>
+<hr />
+<h2>0. Summary</h2>
+<ol>
+<li><strong>Why firmware.</strong> Arm, torso, neck and girdle regen on the non-leg bus (+B) reaches the pack through K2. At full charge the BMS does not open the pack path on a cell over-voltage (repo finding), so regen at 100 % state of charge (SOC) pushes the cells past 4.20 V (power spec A13). The choice was a second hardware clamp on +B or a firmware braking limit. This spec is the firmware limit.</li>
+<li><strong>Leg bus is different.</strong> Leg regen cannot reach the pack, because D1 is one-way. It goes to the other leg loads and to the S67 clamp (ON 56.5 V, OFF 55.8 V, 1.6 kW, ceiling 58 V). The power spec already asks for a firmware +LEG braking-power limit of <strong>≤ 1.5 kW</strong>. This spec includes it.</li>
+<li><strong>Sim finding (ESTIMATE, from new logs, section 5).</strong> In the 19 practice flat runs at 102.77 kg, leg braking power averages about <strong>790 W</strong> while walking and peaks at <strong>8.0–11.8 kW</strong> (1 ms samples), or <strong>3.2–4.2 kW</strong> after 20 Hz smoothing. The legs brake above 1.5 kW for about <strong>18 %</strong> of walking time. The excess over 1.5 kW is <strong>0.86–1.04 kJ per run</strong> (about 7 s of walking), close to the S67 pulse rating of 1.09 kJ. <strong>The 1.2 kW walking estimate in the power spec is low by about 3×.</strong> Either the firmware limit must clip real walking braking, or the clamp needs the heavier 1.0 Ω / 3.2 kW option. This is a design question (section 9).</li>
+<li><strong>Non-leg regen is small:</strong> peak 84–163 W, about 11 W mean while walking, at most about 7.5 J in any 200 ms. A firmware limit on the non-leg joints costs almost nothing in motion.</li>
+<li><strong>Fall (seed8):</strong> from the start of the fall to the end of the log (5.3–5.93 s) the legs braked <strong>686 J</strong> and the non-leg joints <strong>14 J</strong>. The fall log stops when the robot is down, so treat this as a lower bound.</li>
+<li><strong>Torso roll AK80-64 (S30)</strong> has a 52 V driver maximum, below the 54.6 V full charge (fabchecks finding). No regen threshold can fix that. It is flagged, not solved here.</li>
+</ol>
+<hr />
+<h2>1. Bus topology and regen paths</h2>
+<table>
+<thead>
+<tr>
+<th>Bus</th>
+<th>Fed by</th>
+<th>Loads (slot map branches S78)</th>
+<th>Where regen goes</th>
+<th>Sink limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+B / non-leg (+NL)</td>
+<td>pack through K1, K2</td>
+<td>left arm, right arm, torso/waist/neck/head/girdle, logic, hand-rail brick inputs</td>
+<td><strong>back into the pack</strong> through K2 (bidirectional contactor)</td>
+<td>pack charge acceptance, which is about 0 at full charge</td>
+</tr>
+<tr>
+<td>+L / leg</td>
+<td>+B through the one-way ideal diode D1, plus the reserve bank (S66)</td>
+<td>left/right leg hip-knee, left/right leg ankle-toe</td>
+<td>other +LEG loads, +LEG capacitance, <strong>S67 clamp</strong>. Never the pack or the bank (D1 and the bank path are one-way)</td>
+<td>S67: 1.6 kW at 56.5 V; the firmware limit is ≤ 1.5 kW</td>
+</tr>
+<tr>
+<td>Hand 12 V rails (2 × S63)</td>
+<td>bricks from +B (one-way buck)</td>
+<td>16 × STS3215 per hand</td>
+<td>rail bulk capacitance (4.7–10 mF) and the <strong>60 A-class output OVP / eFuse, trip about 13.8 V</strong></td>
+<td>STS3215 max 14 V; brick output OVP 13.5–16.5 V is too high</td>
+</tr>
+<tr>
+<td>Eye 6 V rail</td>
+<td>Pololu buck from 12 V (one-way)</td>
+<td>2 × STS3032</td>
+<td>rail capacitance</td>
+<td>STS3032 limit (small energy)</td>
+</tr>
+</tbody>
+</table>
+<p>Open dependencies (from the power spec): <strong>A1</strong>, D1 has no six-foot slot; <strong>A2</strong>, S62 is one bar but two bus sections are needed. The leg-side logic below assumes D1 is fitted as a reverse-blocking diode.</p>
+<p><strong>Sensing assumed:</strong> bus voltage on +B and on +LEG, and pack current with sign (the JK BMS current sensing, S41). Whether the six-foot controller reads all three is <strong>TBD (for the fabricator)</strong>. If +LEG voltage is not sensed, the leg limiter uses the S67 CLAMP_ACTIVE status line plus the estimated regen power.</p>
+<hr />
+<h2>2. Bus over-voltage thresholds</h2>
+<p>The limits are set by the hardware: fuses are 58 V class, the actuators are 60 V max (RobStride; X15-450 and Encos on the same bus), and the S67 clamp turns on at 56.5 ± 0.5 V. The full-charge resting bus is 54.6 V, and the charger tolerance adds up to about 55.2 V.</p>
+<h3>2.1 Non-leg bus +B (pack side): the firmware limit replaces the second clamp</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>+B voltage</th>
+<th>Cell equivalent</th>
+<th>Extra condition</th>
+<th>Firmware action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Warn</strong></td>
+<td>≥ 55.3 V</td>
+<td>≥ 4.25 V</td>
+<td>or pack current into the pack while max cell ≥ 4.15 V</td>
+<td>log and telemetry flag. Non-leg regen budget set from section 2.3</td>
+</tr>
+<tr>
+<td><strong>Derate</strong></td>
+<td>≥ 55.6 V</td>
+<td>≥ 4.28 V</td>
+<td></td>
+<td>non-leg regen torque scaled linearly from 100 % at 55.6 V to 0 % at 56.0 V</td>
+</tr>
+<tr>
+<td><strong>Cutoff</strong></td>
+<td>≥ 56.0 V</td>
+<td>≥ 4.31 V</td>
+<td></td>
+<td>non-leg regen torque = 0 (braking joints go to damping only as far as the driver allows; no commanded braking against motion). Motoring is not limited</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>&lt; 55.2 V for 500 ms</td>
+<td></td>
+<td>and regen budget &gt; 0</td>
+<td>ramp limits back at 20 %/s</td>
+</tr>
+</tbody>
+</table>
+<p>The cutoff sits below the S67 turn-on (56.5 V) and leaves 2.0 V to the 58 V fuse class.</p>
+<h3>2.2 Leg bus +LEG (clamp side)</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>+LEG voltage</th>
+<th>Firmware action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Warn</strong></td>
+<td>≥ 56.0 V, or CLAMP_ACTIVE asserted</td>
+<td>log. Leg regen power budget drops to 1.5 kW (section 4)</td>
+</tr>
+<tr>
+<td><strong>Derate</strong></td>
+<td>≥ 56.8 V (clamp should be on)</td>
+<td>leg regen power budget scaled from 1.5 kW at 56.8 V to 0.5 kW at 57.5 V</td>
+</tr>
+<tr>
+<td><strong>Cutoff</strong></td>
+<td>≥ 57.5 V</td>
+<td>leg regen torque = 0 on every leg joint. Fault F2 (clamp not holding)</td>
+</tr>
+<tr>
+<td>Hardware ceiling</td>
+<td>58.0 V (fuse class), 60 V absolute (actuators)</td>
+<td>S67 must hold ≤ 58 V at rated clamp power</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 BMS and pack charge limits at full charge</h3>
+<ul>
+<li><strong>Cell limit:</strong> P50B charge voltage 4.20 V/cell (datasheet, repo REGEN_BRAKING.md). Charge current: 5.0 A standard, 25 A maximum per cell, so 30 A standard and 150 A maximum for 6P (Molicel figures as quoted in the repo dock doc).</li>
+<li><strong>Pack resistance:</strong> about 27.7 mΩ for the cells (13 × 12.8 mΩ / 6), plus feed resistance. Call it about 30 mΩ (ESTIMATE).</li>
+<li><strong>Rule (proposed):</strong> the allowed regen current into the pack is
+  I_allow = min(I_chg_bms, max(0, (4.20 − V_cell,max) × 13 / R_pack)), and I_chg_bms is the BMS charge-current setting (TBD, for the fabricator).</li>
+<li>Max cell ≥ 4.18 V: I_allow ≈ 0. The non-leg regen budget is <strong>0 W</strong>.</li>
+<li>Max cell 4.10–4.18 V: I_allow is a few amps. Budget = I_allow × V_bus.</li>
+<li>Max cell &lt; 4.10 V: budget = min(30 A, I_chg_bms) × V_bus, about 1.4 kW at 46.8 V. Non-leg regen (≤ 163 W peak in sim) never reaches this.</li>
+<li><strong>Without cell data:</strong> if the BMS cell readings are not available to the controller, use SOC ≥ 95 % or resting +B ≥ 54.3 V as "near full", and set the budget to 0. This is conservative.</li>
+<li><strong>Why voltage alone is not enough:</strong> at full charge a small regen current raises the cells only slightly at first, and the BMS does not disconnect. So the SOC / cell gate acts <strong>before</strong> the voltage thresholds in 2.1. The voltage thresholds are the backstop.</li>
+</ul>
+<h3>2.4 Hand 12 V rails</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Rail voltage</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warn</td>
+<td>≥ 12.8 V</td>
+<td>log</td>
+</tr>
+<tr>
+<td>Derate</td>
+<td>≥ 13.2 V</td>
+<td>finger regen (braking) speed limit scaled down</td>
+</tr>
+<tr>
+<td>Firmware cutoff</td>
+<td>≥ 13.5 V</td>
+<td>finger braking torque = 0</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>about 13.8 V</td>
+<td>60 A-class OVP / eFuse trips (part pick for the fabricator, power spec A11)</td>
+</tr>
+<tr>
+<td>Servo limit</td>
+<td>14.0 V</td>
+<td>STS3215 maximum</td>
+</tr>
+</tbody>
+</table>
+<p>The hand-rail node (XIAO hand node) needs a rail-voltage reading for this. Whether it has one is <strong>TBD (for the fabricator)</strong>. Without one, the fallback is a fixed finger braking-speed limit (section 3, last row).</p>
+<hr />
+<h2>3. Per-actuator regen caps</h2>
+<p>Two caps apply to every joint, and the lower one wins:
+- <strong>Torque cap while braking:</strong> the braking torque is capped at the actuator's <strong>continuous</strong> rating. Peak torque stays allowed for motoring.
+- <strong>Power cap while braking:</strong> P_regen = |τ·ω| while τ and ω have opposite signs. This is mechanical power at the joint, an upper bound on the electrical regen.</p>
+<p>Caps are allocated from the bus budgets (section 4). The table gives the per-actuator ceiling used when the bus budget is not binding. Ceilings are about 1.0–1.3 × the peak regen power seen in the sim (20 Hz smoothed), rounded. They are proposals (ESTIMATE).</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Joint</th>
+<th>Actuator (count)</th>
+<th>Cont. torque N·m</th>
+<th>Braking torque cap N·m</th>
+<th>Peak regen in sim, raw / 20 Hz (W)</th>
+<th>Proposed regen power ceiling per actuator (W)</th>
+<th>Bus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td>Hip pitch</td>
+<td>MyActuator X15-450 (2)</td>
+<td>145</td>
+<td>145</td>
+<td>2958 / 1399</td>
+<td>1600</td>
+<td>+LEG</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>Hip roll</td>
+<td>MyActuator X15-450 (2)</td>
+<td>145</td>
+<td>145</td>
+<td>1333 / 626</td>
+<td>800</td>
+<td>+LEG</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>Hip yaw</td>
+<td>RobStride RS03 (2)</td>
+<td>21</td>
+<td>21</td>
+<td>330 / 189</td>
+<td>250</td>
+<td>+LEG</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>Knee</td>
+<td>Encos EC-A13720 (2)</td>
+<td>120</td>
+<td>120</td>
+<td>5148 / 2323</td>
+<td>2500</td>
+<td>+LEG</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>Ankle pitch</td>
+<td>MyActuator X15-450 (2)</td>
+<td>145</td>
+<td>145</td>
+<td>2404 / 1689</td>
+<td>1800</td>
+<td>+LEG</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>Ankle roll</td>
+<td>RobStride RS04 (2), through 0.6:1 crank</td>
+<td>40</td>
+<td>40</td>
+<td>748 / 511</td>
+<td>600</td>
+<td>+LEG</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Toes</td>
+<td>RobStride RS05 (10)</td>
+<td>1.8</td>
+<td>1.8</td>
+<td>&lt; 1 / &lt; 1</td>
+<td>5</td>
+<td>+LEG</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>Shoulder pitch</td>
+<td>RobStride RS03 (2)</td>
+<td>21</td>
+<td>21</td>
+<td>70 / 51</td>
+<td>70</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>Shoulder roll</td>
+<td>RobStride RS06 (2)</td>
+<td>11</td>
+<td>11</td>
+<td>19 / 14</td>
+<td>20</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S09</td>
+<td>Shoulder yaw</td>
+<td>RobStride RS05 (2)</td>
+<td>1.8</td>
+<td>1.8</td>
+<td>1.8 / 1.5</td>
+<td>3</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Elbow</td>
+<td>RobStride RS03 (2)</td>
+<td>21</td>
+<td>21</td>
+<td>33 / 26</td>
+<td>35</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S20–S22</td>
+<td>Forearm roll, wrists</td>
+<td>RobStride RS05 (6)</td>
+<td>1.8</td>
+<td>1.8</td>
+<td>12 / 11</td>
+<td>15</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S23</td>
+<td>Neck tilt</td>
+<td>RobStride RS06 (1)</td>
+<td>11</td>
+<td>11</td>
+<td>14 / 9</td>
+<td>15</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S24, S27</td>
+<td>Head yaw, jaw</td>
+<td>RobStride RS05 (2)</td>
+<td>1.8</td>
+<td>1.8</td>
+<td>&lt; 1</td>
+<td>3</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S25</td>
+<td>Neck roll</td>
+<td>RobStride RS00 (1)</td>
+<td>5</td>
+<td>5</td>
+<td>2.6 / 1.4</td>
+<td>5</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S28</td>
+<td>Waist yaw</td>
+<td>RobStride RS03 (1)</td>
+<td>21</td>
+<td>21</td>
+<td>not modelled separately</td>
+<td>35</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S29</td>
+<td>Torso pitch</td>
+<td>MyActuator X12-320 (1)</td>
+<td>85</td>
+<td>85</td>
+<td>not modelled separately</td>
+<td>200</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S30</td>
+<td>Torso roll</td>
+<td>CubeMars AK80-64 (1)</td>
+<td>48</td>
+<td>48</td>
+<td>not modelled separately</td>
+<td>100 (see 52 V flag)</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S31</td>
+<td>Girdle elevation</td>
+<td>MyActuator RMD-X8-P18-90-C-N (2), 1:1 (replaces RS04 + custom 3:1 stage; local revision, see note)</td>
+<td>25 rated</td>
+<td>25</td>
+<td>22 / 17 (joint side, logged with the RS04 + 3:1 model)</td>
+<td>30</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S32</td>
+<td>Girdle protraction</td>
+<td>RobStride RS03 (2)</td>
+<td>20</td>
+<td>20</td>
+<td>10 / 8.5</td>
+<td>15</td>
+<td>+B</td>
+</tr>
+<tr>
+<td>S33</td>
+<td>Knee stage-2 release</td>
+<td>RobStride RS05 (2)</td>
+<td>1.8</td>
+<td>1.8</td>
+<td>not modelled</td>
+<td>5</td>
+<td>+LEG (assumed)</td>
+</tr>
+<tr>
+<td>S12–S19</td>
+<td>Fingers, thumbs</td>
+<td>Feetech STS3215-C018 (32), 12 V</td>
+<td>—</td>
+<td>50 % of stall (proposal)</td>
+<td>not modelled (hands are rigid blocks in sim)</td>
+<td>fallback: braking speed ≤ 50 % of no-load speed</td>
+<td>hand 12 V</td>
+</tr>
+</tbody>
+</table>
+<p><strong>S31 update (steering note, 7:47 PM PT):</strong> girdle elevation is now the <strong>MyActuator RMD-X8-P18-90-C-N</strong>, 1:1, on the pack-side bus (+B). Source: /workspace/unit1_hwdesign/S31_stage.md, a local revision pending Craig's OK, not on main 1fd128a. Its voltage window is 10–57 V: it <strong>alarms at 57–60 V</strong> and <strong>can be damaged above 60 V</strong>. So the pack-side derate must start before 56 V.</p>
+<p><strong>Check of the +B thresholds against the X8-P18-90:</strong>
+- Derate starts at <strong>55.6 V</strong>, which is 0.4 V before 56 V and 1.4 V below the 57 V alarm. Pass.
+- Regen braking reaches zero at the <strong>56.0 V</strong> cutoff, 1.0 V below the alarm and 4.0 V below the damage level. Pass.
+- Margin caveat: the controller acts within 20 ms (section 4). Millisecond spikes from passive rectification are not stopped by firmware. The X8 alarm starts at 57 V, 1.0 V above the cutoff, so a spike of more than 1.0 V above the cutoff would reach the alarm band. The +B bus capacitance is not measured (bench B-R1). Non-leg regen peaks are ≤ 163 W in the sim, so spikes on +B are expected to be small. Bench B-R4 should record the +B peak with the X8 fitted.
+- The sim logs in section 5 used the earlier RS04 + 3:1 girdle model. The joint-side power is the same order, so the S31 ceiling of 30 W is kept.</p>
+<p>Regen current at the bus follows from power: I_regen ≈ η × P_regen / V_bus. With η ≈ 0.8 (ESTIMATE) and V_bus = 54.6 V, 1 kW of joint braking returns about 14.7 A. Driver regen-current registers and their units are <strong>TBD (for the fabricator)</strong>. Until they are confirmed, the limiter is written in torque and speed, which the controller already commands.</p>
+<p>The knee reaches its no-load speed in the sim: peak knee speed is 13.2–14.4 rad/s (126–137 rpm) against 126 rpm no-load. Above no-load speed the driver cannot hold back the back-EMF, and the body diodes rectify onto the bus whatever the firmware commands. <strong>A firmware limit cannot stop passive rectification.</strong> The S67 clamp remains the protection for that case.</p>
+<hr />
+<h2>4. Coordinated derate across the CAN buses</h2>
+<p>The six-foot has <strong>10 CAN buses</strong> (S79, about 95 nodes, ESTIMATE). The bus-to-joint assignment is not in the repo, so the scheme below does not depend on it.</p>
+<p><strong>Supervisor (motion controller), every 10 ms control tick:</strong>
+1. Read +B, +LEG, pack current sign, max cell voltage or SOC, S67 CLAMP_ACTIVE and resistor NTC.
+2. Compute two budgets:
+   - <strong>B_NL</strong>, the non-leg regen budget (W): from section 2.3, then reduced by the 2.1 voltage levels.
+   - <strong>B_L</strong>, the leg regen budget (W): 1.5 kW normally. Lower it per 2.2. Also lower it if the S67 resistor NTC reports over-temperature.
+3. Estimate each joint's regen power for the next tick from commanded torque and measured speed: P̂_i = max(0, −τ_cmd,i × ω_i).
+4. Scale by priority. Joints are cut in this order until the sum fits the budget:
+   1. Non-leg, non-balance joints: arms, wrists, neck, head, girdle.
+   2. Torso and waist.
+   3. Swing-leg joints and toes.
+   4. Stance-leg joints last. These carry balance, so they keep regen longest.
+   Within a class, scale all joints by the same factor.
+5. Apply the per-actuator ceilings from section 3.
+6. Send the result.</p>
+<p><strong>Broadcast:</strong> one regen-limit frame per CAN bus per tick (10 frames, well under 1 % of a 1 Mbit bus). Frame contents: sequence counter, B_L and B_NL scale class, fault bits. Per-joint limits go in the normal command frame (torque limit or current limit field), so no extra traffic per joint.</p>
+<p><strong>Actuator-side rule:</strong> the driver or the controller clamps only the braking part of the torque. If τ and ω have opposite signs, |τ| ≤ τ_brake_limit. Motoring torque is untouched.</p>
+<p><strong>Timing budget (ESTIMATE):</strong> sense to applied limit ≤ 20 ms (2 ticks). Bus capacitance and the S67 clamp (≤ 50 µs response) cover the gap. For scale, a 1 mF bus (repo GUESS) at 2 kW excess rises about 35 V/ms, so the clamp, not firmware, handles millisecond spikes. Firmware handles the energy and the full-charge case.</p>
+<p><strong>Lost bus or lost supervisor:</strong> if a node misses 3 limit frames (30 ms), it keeps its last scale for at most 100 ms, then falls back to its continuous-torque braking cap. Non-leg nodes also assume "near full" and cap braking at 30 % of continuous. Leg nodes keep balance authority.</p>
+<hr />
+<h2>5. Worst-case regen energy from the sim (ESTIMATE)</h2>
+<p><strong>Method:</strong> the six-foot girdle model at 102.77 kg (/workspace/unit1_girdle_neck/work/models_gn98b) ran the 19 practice flat runs of the girdle battery with the PR #68 step-adjust setting (GN_RETUNE=C100). Held-out sets were not used. Results matched the recorded girdle battery: 17/19, with seed4 and seed8 failing. Per-actuator torque and speed were logged at every 1 ms physics step, including settling and the seed8 fall. Regen power is −τ·ω where τ·ω &lt; 0, summed over joints. "Leg" means hips, knees, ankles and toes. Scripts and logs: /workspace/unit1_regen/work/.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity (19 practice runs)</th>
+<th>Leg joints (+LEG)</th>
+<th>Non-leg joints (+B)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peak regen power, 1 ms samples</td>
+<td>8.0–11.8 kW</td>
+<td>84–163 W</td>
+</tr>
+<tr>
+<td>Peak regen power, 20 Hz smoothed</td>
+<td>3.2–4.2 kW</td>
+<td>71–135 W</td>
+</tr>
+<tr>
+<td>99th percentile while walking (2–9 s)</td>
+<td>3.6–4.2 kW</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Mean regen power while walking (2–9 s)</td>
+<td>about 780–860 W</td>
+<td>about 10–14 W</td>
+</tr>
+<tr>
+<td>Mean motoring power while walking</td>
+<td>about 800–940 W</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Share of walking time above 1.5 kW</td>
+<td>about 17–20 %</td>
+<td>0 %</td>
+</tr>
+<tr>
+<td>Longest stretch above 1.5 kW</td>
+<td>68–83 ms</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Regen energy above 1.5 kW, per run</td>
+<td>0.86–1.04 kJ</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Largest excess over 1.5 kW in any 100 ms</td>
+<td>61–91 J</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Total regen energy per full run (about 13.7 s incl. standing)</td>
+<td>5.5–5.7 kJ</td>
+<td>71–86 J</td>
+</tr>
+<tr>
+<td>Largest regen energy in any 200 ms</td>
+<td>—</td>
+<td>4.2–7.5 J</td>
+</tr>
+<tr>
+<td>Largest regen energy in any 50 ms</td>
+<td>110–138 J</td>
+<td>2.2–3.9 J</td>
+</tr>
+</tbody>
+</table>
+<p><strong>By joint (peak over all runs):</strong> knee 5.15 kW raw / 2.32 kW smoothed; hip pitch 2.96 / 1.40 kW; ankle pitch 2.40 / 1.69 kW; hip roll 1.33 / 0.63 kW; ankle roll 0.75 / 0.51 kW; hip yaw 0.33 / 0.19 kW; shoulder pitch 70 / 51 W; elbow 33 / 26 W; all others below 22 W.</p>
+<p><strong>Fast leg swing:</strong> peak hip pitch speed 6.4 rad/s (61 rpm), peak knee speed 13.2 rad/s (126 rpm), peak ankle pitch speed 4.2 rad/s (40 rpm) in seed0. The swing and touchdown braking is inside the walking numbers above.</p>
+<p><strong>Fall (seed8):</strong> the fall starts at about 5.3 s (pelvis 0.95 m) and the log ends at 5.93 s (pelvis 0.68 m, tilt about 43°).</p>
+<table>
+<thead>
+<tr>
+<th>seed8, 5.3–5.93 s</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leg regen energy</td>
+<td><strong>686 J</strong></td>
+</tr>
+<tr>
+<td>Non-leg regen energy</td>
+<td><strong>14 J</strong></td>
+</tr>
+<tr>
+<td>Leg regen peak</td>
+<td>7.1 kW</td>
+</tr>
+<tr>
+<td>Leg regen energy above 1.5 kW</td>
+<td>138 J</td>
+</tr>
+<tr>
+<td>Largest contributors</td>
+<td>right knee 184 J, left hip pitch 102 J, right ankle pitch 76 J, right hip pitch 74 J</td>
+</tr>
+</tbody>
+</table>
+<p>For comparison, the power spec's drop estimate is m·g·h = 545 J and its pulse rule 2·m·g·h ≈ 1.09 kJ. The logged 686 J fits between them. The log ends at the fall, so later settling on the floor is not counted.</p>
+<p><strong>seed4</strong> is scored as failed but stays upright and keeps walking to about 8.5 s. Its regen looks like normal walking.</p>
+<p><strong>Caveat:</strong> the sim's actuator torque is the ideal joint torque. Real drives lose energy in the motor and gearbox, so electrical regen is lower than these numbers (η ≈ 0.7–0.85, ESTIMATE). The peaks also include 1 ms contact spikes, which is why the 20 Hz smoothed values are shown too.</p>
+<p><strong>Reading:</strong>
+- Non-leg: ≤ 163 W peak and ≤ 7.5 J per 200 ms. At full charge even this small amount overcharges the cells slightly over time. The firmware limit removes it at near-zero cost to motion.
+- Leg: walking regen regularly exceeds the 1.5 kW firmware limit in the power spec. A hard 1.5 kW cap would clip stance and touchdown braking about 18 % of the time, and that can change the gait. Options are in section 9.</p>
+<hr />
+<h2>6. Fault response</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Condition</th>
+<th>Response</th>
+<th>Clears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>+B ≥ 55.3 V (warn)</td>
+<td>log, telemetry, apply budget</td>
+<td>&lt; 55.2 V for 500 ms</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>+LEG ≥ 57.5 V, or CLAMP_ACTIVE for &gt; 2 s continuously</td>
+<td>leg regen = 0. Controlled lowering on the legs (existing lowering profile), then stop</td>
+<td>operator</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>+B ≥ 56.0 V (cutoff)</td>
+<td>non-leg regen = 0. Stop arm and torso motions that brake, hold position</td>
+<td>operator if it repeats within 10 s</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>S67 resistor over-temperature (NTC)</td>
+<td>leg budget halved. Clamp stays enabled (hardware never disabled by temperature)</td>
+<td>NTC cool</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>BMS cell data stale &gt; 1 s</td>
+<td>assume near full: non-leg budget 0</td>
+<td>data returns</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Bus voltage reading out of range or missing</td>
+<td>assume worst case for that bus: regen = 0 on that bus, controlled stop</td>
+<td>operator</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Regen-limit frame missed 3 times on a bus</td>
+<td>node fallback (section 4)</td>
+<td>frames resume</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Hand rail ≥ 13.5 V</td>
+<td>finger braking = 0 on that hand</td>
+<td>&lt; 13.0 V</td>
+</tr>
+<tr>
+<td>—</td>
+<td>E-stop, BMS trip, +B loss</td>
+<td>unchanged existing behaviour: K2 drops, legs lower on the bank, S61 watchdog. Regen limiting does not override safety cuts</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Every fault is logged with time, bus voltages, budget and scale per class.</p>
+<hr />
+<h2>7. Test plan</h2>
+<h3>7.1 Sim tests (practice sets only)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Pass criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Add a regen ledger to the walk logger: per-joint regen power, +LEG and +B sums, simulated bus voltage from a capacitance and sink model</td>
+<td>ledger matches section 5 within 5 % on seed0</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Implement the limiter in the sim controller. Run the 19 practice flat runs at partial SOC (budget open)</td>
+<td>flat score not worse than 17/19. No new falls</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Same runs at full charge (non-leg budget 0)</td>
+<td>non-leg regen to +B ≤ 5 W average. Flat score unchanged</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Leg budget 1.5 kW hard cap</td>
+<td>report flat score and the +LEG peak. If the score drops, report it; do not retune without a go</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Leg budget with priority (stance last) at 1.5, 2.0, 2.5, 3.2 kW</td>
+<td>find the lowest budget with no score loss</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Fall replay (seed8) with the limiter</td>
+<td>leg regen energy and +LEG peak reported. Clamp energy below 1.09 kJ per event</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Inject faults F5, F6, F7</td>
+<td>fallback within the stated times</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Fast arm swing and pick-and-place motions, once the hand model exists</td>
+<td>non-leg and hand-rail regen reported</td>
+</tr>
+</tbody>
+</table>
+<h3>7.2 Bench tests (for the fabricator)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Pass criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-R1</td>
+<td>Measure +LEG and +B capacitance and the S67 response time (repo B42)</td>
+<td>values recorded; sim model updated</td>
+</tr>
+<tr>
+<td>B-R2</td>
+<td>Back-drive one leg actuator on a dynamometer into +LEG at full charge, clamp fitted</td>
+<td>+LEG ≤ 58 V. Clamp turns on at 56.5 ± 0.5 V</td>
+</tr>
+<tr>
+<td>B-R3</td>
+<td>Back-drive one arm actuator into +B at 100 % SOC with the firmware limit off, then on</td>
+<td>limit off: record cell voltage rise. Limit on: max cell ≤ 4.20 V + 10 mV</td>
+</tr>
+<tr>
+<td>B-R4</td>
+<td>Full-charge regen from several arm and torso joints together</td>
+<td>+B ≤ 56.0 V. No cell above 4.21 V</td>
+</tr>
+<tr>
+<td>B-R5</td>
+<td>Leg regen power above 1.5 kW with the limiter on</td>
+<td>measured +LEG regen ≤ 1.5 kW + 10 % after 20 ms</td>
+</tr>
+<tr>
+<td>B-R6</td>
+<td>Clamp resistor pulse: 1.09 kJ, repeated at walking duty</td>
+<td>resistor temperature within rating (HS150 pulse rating not published, power spec A10)</td>
+</tr>
+<tr>
+<td>B-R7</td>
+<td>Hand rail: back-drive a finger servo, measure rail voltage with and without the finger limit</td>
+<td>rail ≤ 13.8 V. OVP does not trip with the limit on</td>
+</tr>
+<tr>
+<td>B-R8</td>
+<td>CAN limit-frame loss on one bus</td>
+<td>node fallback as in section 4</td>
+</tr>
+<tr>
+<td>B-R9</td>
+<td>AK80-64 torso roll driver voltage at full charge plus regen</td>
+<td>record. Known 52 V max vs 54.6 V issue</td>
+</tr>
+<tr>
+<td>B-R10</td>
+<td>Fall onto a mat with logging of both bus voltages (only after B-R2 to B-R5 pass)</td>
+<td>+LEG ≤ 58 V, +B ≤ 56.0 V</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. For the fabricator</h2>
+<ul>
+<li>Whether +B, +LEG and signed pack current are readable by the controller, and at what rate.</li>
+<li>Whether each driver reports bus voltage and accepts a regen or braking current limit.</li>
+<li>JK BMS charge-current setting and whether cell voltages are available to the controller.</li>
+<li>D1 six-foot slot (A1) and the two bus sections (A2).</li>
+<li>Hand-rail voltage sensing and the 60 A OVP part (A11).</li>
+<li>S67 resistor pulse and thermal rating (A10).</li>
+<li>All bench tests in 7.2.</li>
+</ul>
+<h2>9. Open design questions</h2>
+<ol>
+<li><strong>Leg regen vs the 1.5 kW limit.</strong> Walking exceeds 1.5 kW about 18 % of the time (sim, ESTIMATE). Options: (a) keep 1.5 kW and accept clipped braking, (b) raise the firmware limit to about 3.0 kW and fit the 1.0 Ω / 3.2 kW clamp option from the power spec (+mass), or (c) keep 1.6 kW hardware but let short peaks through, limiting only the energy per event. Sim test S5 decides between them.</li>
+<li><strong>AK80-64 torso roll at 52 V max</strong> vs 54.6 V full charge. This is a separate design or part question.</li>
+<li>Whether the firmware limit fully replaces a +B clamp, or a small +B clamp stays as a backstop for passive rectification. The recommendation here is firmware only, with the voltage cutoff at 56.0 V, because non-leg regen is small.</li>
+</ol>
+<h2>10. Leg regen-limit sweep (closed loop, practice flat runs, 102.77 kg, PR #68 setting)</h2>
+<p><strong>Run:</strong> Sat Dec 12 2026, about 7:50–8:15 PM PT. 19 practice flat runs × 6 cases = 114 closed-loop runs. Held-out sets were not used. One sweep process at a time; it waited whenever two other heavy sim processes were running.</p>
+<p><strong>Limiter model:</strong> every 1 ms physics step, the braking torque of the leg joints (hips, knees, ankles, toes) is scaled by one common factor so the total leg regen power meets the option's cap. Motoring torque is untouched. This is the "scale all joints by the same factor" rule of section 4 without the stance-last priority.
+- <strong>(a)</strong> hard cap at 1.5 kW, S67 clamp 2.0 Ω / 1.6 kW.
+- <strong>(b)</strong> hard cap at 3.0 kW, clamp 1.0 Ω / 3.2 kW.
+- <strong>(c)</strong> event-energy limit with the 2.0 Ω clamp: peaks above 1.5 kW pass until the energy above 1.5 kW in that event reaches E; then the cap is 1.5 kW until regen drops back under 1.5 kW. E = 1, 2 and 5 J were run.</p>
+<p><strong>Leg-bus voltage:</strong> the sim has no electrical bus, so +LEG voltage comes from a bus model driven by the logged joint power (ESTIMATE): η = 0.8, idle sink 100 W, clamp on at 56.5 V / off at 55.8 V with 50 µs resolution, D1 holding the bus at 54.6 V from below, pack at full charge. The +LEG capacitance is <strong>not measured</strong> (bench B-R1), so results are given for 5, 10, 20 and 50 mF.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Clamp</th>
+<th>Walking strict</th>
+<th>Extra fails vs baseline</th>
+<th>Peak leg regen after limiting (W)</th>
+<th>Peak +LEG voltage, C = 5 / 10 / 20 / 50 mF (V)</th>
+<th>Clamp energy per run, C = 10 mF (J)</th>
+<th>Mass / cost vs current S67 (ESTIMATE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline, no limit</td>
+<td>2.0 Ω / 1.6 kW</td>
+<td><strong>17/19</strong></td>
+<td>— (seed4, seed8)</td>
+<td>11,786</td>
+<td>92.5 / 79.4 / 69.7 / 62.0</td>
+<td>1,403</td>
+<td>0</td>
+</tr>
+<tr>
+<td>(a) hard 1.5 kW</td>
+<td>2.0 Ω / 1.6 kW</td>
+<td><strong>0/19</strong></td>
+<td>all 19</td>
+<td>1,608</td>
+<td>56.7 / 56.6 / 56.5 / 56.5</td>
+<td>355</td>
+<td>0</td>
+</tr>
+<tr>
+<td>(b) hard 3.0 kW</td>
+<td>1.0 Ω / 3.2 kW</td>
+<td><strong>16/19</strong></td>
+<td>knee_x0.99</td>
+<td>3,362</td>
+<td>56.9 / 56.7 / 56.6 / 56.5</td>
+<td>1,325</td>
+<td>about +0.35 kg, +$30–40 (2 more HS150)</td>
+</tr>
+<tr>
+<td>(c) event 1 J</td>
+<td>2.0 Ω / 1.6 kW</td>
+<td><strong>0/19</strong></td>
+<td>all 19</td>
+<td>2,429</td>
+<td>57.5 / 56.9 / 56.7 / 56.6</td>
+<td>377</td>
+<td>0</td>
+</tr>
+<tr>
+<td>(c) event 2 J</td>
+<td>2.0 Ω / 1.6 kW</td>
+<td><strong>0/19</strong></td>
+<td>all 19</td>
+<td>3,371</td>
+<td>59.6 / 58.0 / 57.2 / 56.7</td>
+<td>409</td>
+<td>0</td>
+</tr>
+<tr>
+<td>(c) event 5 J</td>
+<td>2.0 Ω / 1.6 kW</td>
+<td><strong>2/19</strong></td>
+<td>15 more</td>
+<td>6,465</td>
+<td>67.9 / 61.8 / 59.2 / 57.5</td>
+<td>775</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The peak regen after limiting can sit slightly above the cap because the limiter uses the previous step's speed and the logged actuator force includes the next step.</p>
+<p><strong>Result: no option meets both rules</strong> (walking ≥ 17/19 and +LEG &lt; 57.5 V).
+- (a) and all three (c) settings keep the bus down but destroy walking: 0/19, 0/19, 0/19 and 2/19.
+- (b) keeps the bus under 57.5 V at every capacitance tested, but walking drops to 16/19, one below the baseline.
+- The baseline without a limit walks 17/19, but its leg bus goes far above 57.5 V (62–92 V in the model) because touchdown braking spikes reach 8–12 kW for a few ms.</p>
+<p><strong>Closest option: (b)</strong>, 16/19 with the bus under 57.5 V. It is not selected, because it misses the walking rule and is the heavier option. <strong>No option is chosen.</strong></p>
+<p><strong>Recommended next step (not run):</strong> re-run (b), and (a) if useful, with the section 4 priority: swing-leg joints and toes are clipped first, stance-leg joints last. The uniform scaling used here cuts stance braking, which carries balance, and that is the likely cause of the falls. If the priority version of (b) reaches 17/19, it becomes the pick, at about +0.35 kg. A lighter alternative to test is a bigger +LEG bus capacitance, which lowers the spike voltage without clipping braking; its mass is for the fabricator to size.</p>
+<p>Files: /workspace/unit1_regen/work/sweep.py, run_sweep.sh, sweep_report.py, busmodel.py, sweep_results.json, sweep/.</p>
+<h2>11. Human-pace push-off without overheating, especially on turns (added scope, Craig 8:06 PM PT)</h2>
+<p><strong>Status:</strong> parameters and test plan only. No faster-walk or turn run was made in this job. The current flat walk is about 0.71 m/s median (practice runs, ESTIMATE). 1.3 m/s is an <strong>assumption</strong>.</p>
+<h3>11.1 Tuning parameters (proposals, ESTIMATE)</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Parameter</th>
+<th>Proposed value</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per-joint regen caps</td>
+<td>section 3 table</td>
+<td>unchanged</td>
+<td>braking torque ≤ continuous rating; power ceilings as listed</td>
+</tr>
+<tr>
+<td>Leg bus budget</td>
+<td>B_L</td>
+<td>3.0 kW with the 1.0 Ω clamp, if (b) is adopted</td>
+<td>1.5 kW with uniform scaling gave 0/19</td>
+</tr>
+<tr>
+<td>Leg priority</td>
+<td>clip order</td>
+<td>toes, swing leg, stance leg last</td>
+<td>not yet tested</td>
+</tr>
+<tr>
+<td>Push-off</td>
+<td>ankle pitch motoring at toe-off</td>
+<td>not regen; no regen cap applies</td>
+<td>push-off is motoring (τ and ω same sign). It is limited by the motor torque-speed line and heat, not by regen</td>
+</tr>
+<tr>
+<td>+B thresholds</td>
+<td>warn / derate / cutoff</td>
+<td>55.3 / 55.6 / 56.0 V</td>
+<td>derate starts before 56 V, as the X8-P18-90 requires</td>
+</tr>
+<tr>
+<td>+LEG thresholds</td>
+<td>warn / derate / cutoff</td>
+<td>56.0 / 56.8 / 57.5 V</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>Thermal model</td>
+<td>winding estimate</td>
+<td>reuse the repo first-order form: dΔT/dt = (ΔT_rated × (I / I_rated)² − ΔT) / τ_w</td>
+<td>τ_w and ΔT_rated per six-foot actuator are <strong>TBD</strong>; the repo fits exist only for the small AK45-10</td>
+</tr>
+<tr>
+<td>Thermal limits</td>
+<td>derate start / floor / fault</td>
+<td>80 °C / 90 °C with a floor / 83 °C NTC fault, as the AK45 firmware placeholders</td>
+<td>placeholders, not vendor ratings; vendor limits for X15-450, EC-A13720, RS03/04/05 and X8-P18-90 are <strong>TBD (for the fabricator)</strong></td>
+</tr>
+<tr>
+<td>Turn-specific</td>
+<td>hip yaw and ankle roll regen and heat</td>
+<td>hip yaw RS03 ceiling 250 W, ankle roll RS04 ceiling 600 W (section 3)</td>
+<td>turns load hip yaw more than straight walking; check RMS against continuous rating</td>
+</tr>
+</tbody>
+</table>
+<h3>11.2 Test plan (practice seeds only)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Pass criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Re-run (b) with stance-last priority, 19 practice flat runs</td>
+<td>≥ 17/19, +LEG &lt; 57.5 V</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Speed ramp 0.7 → 1.0 → 1.3 m/s (1.3 m/s assumed), practice seeds, chosen leg limit</td>
+<td>record success, speed reached, push-off ankle power, leg regen peaks and +LEG voltage</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Push-off check: ankle pitch torque and speed at toe-off at each speed</td>
+<td>ankle torque within rating; no regen clipping during push-off</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Turn in place 90° and walking turn, practice seeds only (no held-out turn sets)</td>
+<td>turn holds, ≥ 85° yaw, clearance ≥ 20 mm; hip yaw and ankle roll RMS ≤ continuous rating</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Thermal estimate over 10 min of walking at each speed and over repeated turns</td>
+<td>winding estimate stays below the derate start; otherwise report time to derate</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Regen and clamp energy at 1.3 m/s and in turns</td>
+<td>clamp energy per event within resistor pulse rating (A10)</td>
+</tr>
+</tbody>
+</table>
+<h3>11.3 Blocked on</h3>
+<ul>
+<li><strong>Flat 19/19:</strong> the baseline is 17/19 (seed4, seed8 fail). The walking gain retune for 102.77 kg is a separate job. Speed and turn tuning should start from its result, otherwise failures cannot be told apart from the existing flat failures.</li>
+<li><strong>Pending merges:</strong> the S31 X8-P18-90 revision is local and pending Craig's OK; it changes mass to about 101.20 kg (ESTIMATE). The part picks change mass again. Re-run P1–P6 on the merged mass.</li>
+<li><strong>Data:</strong> +LEG bus capacitance (B-R1), six-foot actuator thermal constants and vendor temperature limits (fabricator).</li>
+</ul>
+<h2>12. Files</h2>
+<ul>
+<li>This spec: /workspace/unit1_regen/REGEN_LIMIT_SPEC.md and .pdf</li>
+<li>Sim logs and analysis: /workspace/unit1_regen/work/ (regenlog.py, analyze.py, log_*.npz, regen_analysis.json, regen_analysis2.json)</li>
+</ul>
+<h2>13. Option (b) with the priority clip order, and the bus-capacitance alternative (Sat Dec 12 2026, about 8:20–8:35 PM PT)</h2>
+<p><strong>Run:</strong> option (b), 3.0 kW leg cap with the 1.0 Ω / 3.2 kW clamp, re-run closed loop on the same 19 practice flat runs at 102.77 kg with the PR #68 setting. Held-out sets were not used. One sweep process at a time; it waited whenever two other heavy sim processes were running.</p>
+<p><strong>Priority clip order:</strong> every 1 ms step, the stance of each leg comes from foot and toe contacts with the floor. When leg regen is above 3.0 kW, braking is cut in this order: (1) toe joints, down to zero if needed; (2) joints of a leg whose foot is not in contact (swing leg); (3) joints of a leg whose foot is in contact (stance leg), last. In double support both legs count as stance. Motoring torque is untouched.</p>
+<p><strong>Capacitance alternative:</strong> baseline logs (no braking clip, 2.0 Ω clamp) were replayed through the same leg-bus model with larger +LEG capacitance. This needed no new sim runs.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Clamp</th>
+<th>Walking strict</th>
+<th>Fails</th>
+<th>Peak +LEG voltage, C = 5 / 10 / 20 / 50 mF (V)</th>
+<th>Clamp energy per run, C = 10 mF (J)</th>
+<th>Mass / cost vs current S67 (ESTIMATE)</th>
+<th>Meets ≥ 17/19 and &lt; 57.5 V?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline, no limit</td>
+<td>2.0 Ω</td>
+<td>17/19</td>
+<td>seed4, seed8</td>
+<td>92.5 / 79.4 / 69.7 / 62.0</td>
+<td>1,403</td>
+<td>0</td>
+<td>No (bus)</td>
+</tr>
+<tr>
+<td>(b) uniform scaling</td>
+<td>1.0 Ω</td>
+<td>16/19</td>
+<td>seed4, seed8, knee_x0.99</td>
+<td>56.9 / 56.7 / 56.6 / 56.5</td>
+<td>1,325</td>
+<td>about +0.35 kg, +$30–40</td>
+<td>No (walking)</td>
+</tr>
+<tr>
+<td><strong>(b) priority clip order</strong></td>
+<td>1.0 Ω</td>
+<td><strong>17/19</strong></td>
+<td>mass_+3pct, mass_+4pct</td>
+<td>56.9 / 56.7 / 56.6 / 56.5</td>
+<td>1,325</td>
+<td>about +0.35 kg, +$30–40</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Baseline, +LEG 100 mF</td>
+<td>2.0 Ω</td>
+<td>17/19</td>
+<td>seed4, seed8</td>
+<td>59.1 (17 runs over 57.5)</td>
+<td>992</td>
+<td>capacitor mass TBD, for the fabricator</td>
+<td>No (bus)</td>
+</tr>
+<tr>
+<td>Baseline, +LEG 200 mF</td>
+<td>2.0 Ω</td>
+<td>17/19</td>
+<td>seed4, seed8</td>
+<td>57.7 (1 run over)</td>
+<td>771</td>
+<td>TBD</td>
+<td>No (bus)</td>
+</tr>
+<tr>
+<td>Baseline, +LEG 300 mF</td>
+<td>2.0 Ω</td>
+<td>17/19</td>
+<td>seed4, seed8</td>
+<td>57.1 (0 runs over)</td>
+<td>587</td>
+<td>TBD, likely well above +0.35 kg</td>
+<td>Yes, if 300 mF is fitted</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result:</strong>
+- <strong>Pick: option (b) with the priority clip order.</strong> It walks 17/19, the same count as the baseline, and the leg bus stays at or below 56.9 V at every capacitance modelled. Cost: the 1.0 Ω clamp, about +0.35 kg and +$30–40 (ESTIMATE).
+- The 20 and 50 mF capacitance alternatives fail the bus rule (69.7 V and 62.0 V). The baseline only drops under 57.5 V at about 300 mF, and that much 60 V-class capacitance is likely heavier than +0.35 kg. Its mass is for the fabricator to size.
+- <strong>Caveat on the 17/19:</strong> the priority run passes seed4 and seed8, which fail in the baseline, but fails mass_+3pct and mass_+4pct, which pass in the baseline. The count is equal, but the passing set changed. Median speed of the passing runs is 0.70 m/s, against 0.71 m/s for the baseline.
+- The leg-bus capacitance is still unmeasured (bench B-R1). The voltage figures are model estimates.</p>
+<p>Files: /workspace/unit1_regen/work/sweep_prio.py, run_sweep2.sh, sweep2/, sweep2_results.json.</p></body></html>
