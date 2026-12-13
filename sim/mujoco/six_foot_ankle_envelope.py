@@ -20,7 +20,7 @@ Layouts (shank frame of the left leg, mm, knee at z = 0, ankle at z = -448.1, -y
   pick         inline_sym motors; pitch rod lug 120 mm behind the ankle, 25 mm lateral of centre; roll rod lug on the outer
                side of the ankle (x 0, 90 mm lateral): nothing of the envelope sits medial of the foot centre line by more
                than the inline X15-450 half width (37.5 mm with margin)
-Usage: python3 six_foot_ankle_envelope.py build SRC_ROOT OUT_ROOT LAYOUT [DHW_MM]
+Usage: python3 six_foot_ankle_envelope.py build SRC_ROOT OUT_ROOT LAYOUT [DHW_MM]   (SRC_ROOT '-' = sim/mujoco/models/six_foot_L_scenarioC)
        python3 six_foot_ankle_envelope.py battery OUT_JSONL          (env: SIX_FOOT_MODELS, SIX_FOOT_MASS_KG, SIX_FOOT_RHO)
        python3 six_foot_ankle_envelope.py selfcheck MODEL_ROOT
 DHW_MM widens the hip joint spacing by DHW_MM per side (design stance widening)."""
@@ -29,6 +29,7 @@ import numpy as np
 import mujoco
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+SCENARIO_C_ROOT = os.path.join(HERE, 'models', 'six_foot_L_scenarioC')   # repo copy of the scenario C 98.74 kg light-frame root (was a workspace folder; decoupling D4)
 
 XP = dict(R=166 / 2 + 3, H=69 / 2 + 3)       # RMD-X15-450 envelope, mm
 XR = dict(R=98 / 2 + 3, H=61.9 / 2 + 3)      # AK80-64 envelope, mm
@@ -56,7 +57,8 @@ def _ghost(g):
     g.contype = 0; g.conaffinity = 0; g.mass = 0.0; g.density = 0.0; g.group = 4
 
 def build(src, out, layout, dhw_mm=0.0):
-    """Copy SRC/clrfull_L (a light-frame root) to OUT/clrfull_L with the ankle envelope of LAYOUT (geoms <side>_env0..7)."""
+    """Copy SRC/clrfull_L (a light-frame root; None or '-' = SCENARIO_C_ROOT) to OUT/clrfull_L with the ankle envelope of LAYOUT (geoms <side>_env0..7)."""
+    if src in (None, '-'): src = SCENARIO_C_ROOT
     L = LAYOUTS[layout]
     os.makedirs(out + '/clrfull_L', exist_ok=True)
     spec = mujoco.MjSpec.from_file(src + '/clrfull_L/unit1_L.xml')
