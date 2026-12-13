@@ -611,3 +611,36 @@ Placeholder sizing: RS05 mass x max(5.95 / 5.5, 1.99 / 1.8) = 0.191 x 1.106 = 0.
 - **Craig's design choices (7:55 PM PT, recommended):** (1) Forearm roll (S20, 2) and head yaw (S24, 1) requirements follow the sim load (0.4-0.6 N·m peak), so those 3 stay stock RS05. The wrist units were to stay custom placeholders, but PR #78 has since slotted the stock RS00 there (full match), so the wrists are left as RS00. (2) Shoulder yaw S09 unchanged; handled by a separate yaw retune. (3) ZED Mini kept (S35). (4) SSD 256 GB.
 - **For the fabricator:** Teensy real mass, the CAN node board layout and the ESP32-S3 to Teensy link; SK Pang 3.3 V board stock; MP33 3.8 mm height against the dev kit slot; RS00 wrist fit; ZED Mini head position.
 - **Not rerun:** the torso heat estimate (section 11), walking, and the sim torque log at the new masses.
+
+## 19. Torque flags: shoulder pitch X12-320 and elbow X8-90 (2026-12-12, about 11:25 PM PT)
+
+Craig took the recommended options on the voice call. Rules applied: stock first, lighter wins when it meets the requirement, a part that only partly matches is never slotted. Basis: main cce761f (PR #86, the gaps change, section 18), 102.37 kg and $32,806.27 (ESTIMATE). Specification only: nothing ordered, nobody contacted. The sim model is not changed and no sim was run; torque margins below are the recorded RS04 / RS03 sim RMS divided into the new continuous ratings (ESTIMATE).
+
+| Slot | Was | Now | Requirement / sim load | Margin (ESTIMATE) | Mass (incl. 6 % fasteners) | Cost |
+| :--- | :--- | :--- | :--- | :--- | ---: | ---: |
+| S07 shoulder pitch (2) | RobStride RS04, 120 / 40 N·m, 1.42 kg, $255.00 | MyActuator RMD-X12-320, 320 / 85 N·m, 125 rpm, 2.37 kg, 20-70 V, $1,090.00 | sim RMS 46.4 / 45.8 N·m (worst 48.2): RS04 was 1.16 x / 1.15 x (worst 1.21 x) over | 85 / 46.4 = 1.83 x; worst run 1.76 x | +0.95 x 1.06 x 2 = **+2.014 kg** | +$835.00 x 2 = **+$1,670.00** |
+| S10 elbow (2) | RobStride RS03, 60 / 20 N·m, 0.88 kg, $225.00 | MyActuator RMD-X8-P18-90-C-N, 90 / 25 N·m, 130 rpm, 0.85 kg, 10-57 V, $800.00 (ESTIMATE, no USD listing) | sim RMS 20.9 / 21.2 (L), 19.3 / 19.6 (R) N·m: RS03 was up to 1.06 x over; need about 55.6 / 10.3 N·m, 40 rpm at the 100 kg basis | 25 / 21.2 = 1.18 x on the worst run | -0.03 x 1.06 x 2 = **-0.064 kg** | +$575.00 x 2 = **+$1,150.00** |
+
+**Net:** +1.950 kg, +$2,820.00 (ESTIMATE). **102.37 to 104.32 kg (230.0 lb)** and **$32,806.27 to $35,626.27** ($33,896.27 stock + $1,730.00 custom). Counts unchanged.
+
+**Why these two:** the X12-320 is the only stock part that fully covers the shoulder load on the 54.6 V bus: the AK80-64 (48 N·m continuous, 0.85 kg) has a 52 V driver maximum, the X8-90 (25 N·m) is too weak. A custom 1.5:1 stage on the RS04 would be about +1.23 kg and +$700 (ESTIMATE) and would make S07 a custom sub-part (stock-first fails). The X8-90 is 1.21 kg lighter than the RS04 fallback (+1.145 kg, +$60.00) and meets the elbow load.
+
+**Buildability:** S07 stays a stock slot (same part and listing as S29). S10 is recorded as class d (conditional, not a spec mismatch): only 2 X8-90 were seen in stock (marutsu.co.jp, both counted at S31) and 4 are needed. Result 134 / 196 = 68.37% (was 69.39%); it returns to 136 / 196 = 69.39% once supply for 4 units is confirmed (fabricator).
+
+**Not done here:** sim rerun (the X12-320 adds 1.0 kg to each shoulder and the sim model still carries the RS04 and RS03 caps); the regen limit must derate before 56 V for the X8-90 (as S31).
+
+**For the fabricator:** X12-320 fit, supply and bench duty at the shoulder; X8-90 supply for 4 units and the fit of the Ø105 x 53 mm body at the elbow; bench thermal at the elbow.
+
+## 20. Roadmap decisions: mass fold-in, stiffness, hip yaw, ankle roll, clearance, S60 (2026-12-12, about 11:27 PM PT)
+
+Basis: section 19, 104.32 kg (ESTIMATE).
+
+- **Rev B girdle and neck structure folded in: +1.79 kg (ESTIMATE).** The rev B package estimates the girdle and neck-roll frame parts at 1.794 kg (2.39 kg as modelled; cad/frame_6ftL/revB/pkg/mass_vs_budget.json); PR #72 did not count the clavicle and bracket structure. No 6 % fasteners factor is added (it would be +0.11 kg). The frame stock is unpriced in this budget, so cost is unchanged. **104.32 to 106.11 kg (233.9 lb), 6.11 kg over the 100 kg target (slightly over was approved at 6:16 PM PT).**
+- **Stiffness upgrade not adopted.** The proposal (cad/frame_6ftL/revB/pkg/stiffness_estimates.json) is +2.54 kg for 1.58 x leg stiffness (1.26 x natural frequency); with it the total would be 108.65 kg. The sim passes without it and has no flex model, so the benefit is unmeasured; revisit after a bench deflection test (fabricator).
+- **Hip yaw (S03, RS04): no change.** Sim RMS 35.0 / 36.8 mean, worst 37.7 (L) and 39.9 (R) against 40 N·m: inside the rating on every run, 0.25 % margin on the worst run. Bench thermal check for the fabricator.
+- **Ankle roll (S06, RS04): no change, false alarm.** The 54.5 / 54.8 N·m is a joint-level RMS. The RS04 sits behind a 0.6:1 crank, so the motor sees about 0.6 x 54.5 = 32.7 and 0.6 x 54.8 = 32.9 N·m (ESTIMATE) against its 40 N·m rating, about 18 % headroom (the recorded 98.37 kg run: 33.3 N·m motor side).
+- **Leg clearance (57.3 mm against the 62.67 mm rule): hip roll gain 0.55.** 0.55 is already HIP_ROLL_GAIN in sim/mujoco/six_foot_optapply.py (the opt-in controller of the current design); the shared default RETUNE_BLITE (kpg_hip_roll=0.65) is not edited. In the earlier sim this setting gave a 71.4 mm envelope gap on passing runs. **A sim rerun with that controller is needed to re-measure the gap at 106 kg; none was run here.**
+- **Frame clearance (1.4 mm against the 2+ mm drawing note): neck-roll stack envelope trimmed from y +-34 mm to y +-33 mm** (spec). Gap: 35.4 mm inboard sweep limit at +30 deg (clash_check.json) minus 33.0 = 2.4 mm (ESTIMATE; was 35.4 - 34.0 = 1.4 mm). The rev B CAD (gen_parts.py neck roll plate envelope, AMBIGUITIES_RESOLVED.md item 4) is **not** regenerated here and still shows +-34 mm / 1.4 mm until it is; the fabricator checks the RS06 clevis and RS00 patterns.
+- **S60 fuse / distribution boards: left as a custom placeholder.** The Blue Sea 5191 MRBF block (58 V DC, 30-300 A) meets the voltage but is a per-fuse terminal block, not the 2-board, 8-branch distribution the slot needs (branch ratings are still TBD; the audit marks it "wrong form"). That is not a full match, so it is not recorded as stock. It only becomes a candidate with a design change to 8 per-fuse blocks plus a bus.
+
+**Total after sections 19 and 20: 106.11 kg and $35,626.27 (ESTIMATE).**

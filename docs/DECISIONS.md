@@ -3638,3 +3638,31 @@ Craig said go at 7:55 PM PT and took the recommended options. Rules: stock first
 - **Buildability (tools/buildability/buildability.py, rerun on this tree):** the slot map now parses 207 positions in 84 slot ids and the old PROBLEM line (S49: class sum 10 != slot count 1) is gone because S49 is a count-10 row. Before this change the overrides gave 66.84% (131 / 196 positions). The overrides for S21 and S22 (wrists, now stock RS00) and S30 (torso roll, now stock RS04) were still the audit-time classes (custom placeholder / partial match) although PR #78 had slotted stock parts there; they are synced to the slot map, using the audit's own live check (roboticscenter.ai RS00 and RS04 in stock, ships 1-3 weeks). Result: **69.39% buildable / applicable (136 / 196 positions)**, 65.70% of all 207, no PROBLEM line. BASELINE.md is untouched; tools/buildability/HISTORY.csv gets one row; BUILDABILITY.md (the audit snapshot) is not regenerated.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-12, about 11:25 PM PT — Six-foot L torque flags: shoulder pitch X12-320 and elbow X8-90 (Craig took the recommended options)
+
+Craig approved the recommended options on the voice call. Rules: stock first, lighter wins when it meets the requirement, a partial match is never slotted. Basis: main cce761f (PR #86). Design picks only; nothing ordered, nobody contacted. The sim model is not changed and no sim was run (Craig held the sims until after the merge).
+
+- **Shoulder pitch (S07, 2):** RobStride RS04 to MyActuator RMD-X12-320 (320 / 85 N·m, 125 rpm, 2.37 kg, 20-70 V, $1,090.00). Sim RMS was 46.4 / 45.8 N·m (worst 48.2) against the RS04's 40 N·m: 1.16 x / 1.15 x over. Margin with the X12-320 1.83 x (worst run 1.76 x), ESTIMATE. +2.014 kg (incl. 6 % fasteners), +$1,670.00. The AK80-64 is out (driver maximum 52 V below the 54.6 V bus), the X8-90 is too weak, a custom 1.5:1 stage would be about +1.23 kg and +$700 (ESTIMATE) and breaks stock-first.
+- **Elbow (S10, 2):** RobStride RS03 to MyActuator RMD-X8-P18-90-C-N (90 / 25 N·m, 130 rpm, 0.85 kg, 10-57 V, $800.00 ESTIMATE, no USD listing). Sim RMS 20.9 / 21.2 (L), 19.3 / 19.6 (R) against the RS03's 20 N·m: up to 1.06 x over. Margin 1.18 x on the worst run (ESTIMATE). -0.064 kg, +$1,150.00 (ESTIMATE). Fallback: RS04 (+1.145 kg, +$60.00).
+- **Mass and cost (ESTIMATE):** +1.950 kg, +$2,820.00: 102.37 to **104.32 kg**, $32,806.27 to **$35,626.27** ($33,896.27 stock + $1,730.00 custom).
+- **Buildability (tools/buildability/buildability.py, rerun on this tree):** S07 stays a stock slot. S10 is recorded as class d (conditional): only 2 X8-90 were seen in stock (marutsu.co.jp, both counted at S31) and 4 are needed. **134 / 196 = 68.37%** (was 69.39%), no PROBLEM line; back to 136 / 196 = 69.39% once supply for 4 units is confirmed. The S07 override was still the RS03 entry from before PR #81; it is synced to the X12-320. BASELINE.md is untouched; HISTORY.csv gets one row.
+- **For the fabricator:** X12-320 fit, supply and bench duty at the shoulder; X8-90 supply for 4 units, fit of the Ø105 x 53 mm body at the elbow, regen limit derate before 56 V.
+- **Docs:** docs/mechanical/SLOT_MAP_6FT_L.md (S07, S10 rows, priced list lines, totals, one decisions paragraph), docs/overview/FULLSIZE_MASS_BUDGET.md section 19, tools/buildability/buildability_overrides.json (S07, S10).
+
+No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-12, about 11:27 PM PT — Six-foot L roadmap decisions: mass fold-in, stiffness, hip yaw, ankle roll, clearance, S60 (Craig took the recommended options)
+
+Basis: the entry above, 104.32 kg. Decisions and spec text only; no part change, no CAD regenerated, no sim run.
+
+- **Mass:** the rev B girdle and neck structure, +1.79 kg (ESTIMATE; 1.794 kg in the rev B package, 2.39 kg as modelled; not counted by PR #72), is folded in: 104.32 to **106.11 kg**, 6.11 kg over the 100 kg target. Frame stock is unpriced, so cost stays $35,626.27 (ESTIMATE).
+- **Stiffness upgrade (+2.54 kg, 1.58 x leg stiffness): not adopted.** The sim passes without it and has no flex model; revisit after a bench deflection test (fabricator). With it the total would be 108.65 kg.
+- **Hip yaw (S03, RS04): no change.** Worst run 39.9 N·m against 40 (0.25 % margin), inside the rating on every run. Bench thermal check (fabricator).
+- **Ankle roll (S06, RS04): no change, false alarm.** The 54.5 / 54.8 N·m is joint level; through the 0.6:1 crank the motor sees about 32.7 / 32.9 N·m (ESTIMATE) against 40 N·m, about 18 % headroom.
+- **Leg clearance (57.3 mm against 62.67 mm):** hip roll gain 0.55. It is already HIP_ROLL_GAIN in sim/mujoco/six_foot_optapply.py; RETUNE_BLITE (0.65) is not edited. Earlier sim: 71.4 mm on passing runs. **A sim rerun is needed to re-measure it at 106 kg; none was run.**
+- **Frame clearance (1.4 mm against the 2+ mm note):** neck-roll stack envelope trimmed from y +-34 mm to y +-33 mm (spec). 35.4 - 33.0 = 2.4 mm (ESTIMATE). The rev B CAD still shows +-34 mm until it is regenerated; fabricator checks the RS06 clevis and RS00 patterns.
+- **S60:** the Blue Sea 5191 MRBF block (58 V, 30-300 A) is a per-fuse terminal block, not the 2-board, 8-branch distribution, so it is not a full match. S60 stays a custom placeholder; nothing is recorded as stock.
+- **Docs:** docs/overview/FULLSIZE_MASS_BUDGET.md section 20 (and the decisions paragraph in docs/mechanical/SLOT_MAP_6FT_L.md).
+
+No approved spec of the small-scale sizes changed with this entry.
