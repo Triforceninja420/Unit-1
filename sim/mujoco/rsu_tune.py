@@ -12,6 +12,7 @@ FLOOR_EVAL10 are never run. Results: sim/mujoco/results/rsu_ankle_tuning.json (+
 
     python3 sim/mujoco/rsu_tune.py [--sizes HD,L,HD-M,...] [--n 12] [--procs 2]
     RSU_VARIANT=rsu_clr python3 sim/mujoco/rsu_tune.py --stance [--sizes HD,...] [--procs 1]   # 2026-12-12 stance-width lever
+    RSU_VARIANT=rsu_clr python3 sim/mujoco/rsu_tune.py --stance2 [--sizes HD,...] [--procs 2]  # 2026-12-13 pass (WIDE2)
 """
 import copy, json, os, random, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -597,8 +598,127 @@ def export_stance(src=None):
     json.dump(out, open(COMPACT, "w"), indent=1, sort_keys=True, default=float)
     print(COMPACT, len(out["sizes"]), "sizes")
 
+
+# ---- 2026-12-13 daily ankle auto-tune (step 5 of the daily routine) -----------------------------------------------------
+# Continues the 2026-12-12 stance-width pass. Starting point: each size's 2026-12-12 record (stance_1212.record: L dw 30 mm,
+# k_ank 2; the round-4 pick at the other five). Lever: stance width dw_mm alongside the existing gains -- k_ank at L (the
+# 12-12 pick sat at the top of the 30 mm grid, so 40 and 50 mm are tried, Jade's pick in section 7 of ANKLE_RETUNE_2026-12-12)
+# and the round-4 knee position gain knee_kp (x0.85 / x1.15 on the record's value) at every size. The in-gait stabilizer
+# gain stab_gait was not used: it lost upright runs at every size in round 3 (stab_gait block of rsu_ankle_tuning.json).
+# Practice and tuning sets only.
+KP_STEP = (0.85, 1.15)
+STANCE2_L = [dict(dw_mm=40.0), dict(dw_mm=50.0), dict(dw_mm=40.0, k_ank=1.0), dict(dw_mm=50.0, k_ank=1.0),
+             dict(dw_mm=30.0, knee_kp_f=1.15), dict(dw_mm=40.0, knee_kp_f=1.15)]
+STANCE2_OTHER = [dict(dw_mm=dw, knee_kp_f=f) for dw in (0.0, 5.0, 10.0) for f in KP_STEP]
+
+
+def _c2(b, d):
+    """Candidate = record b with d applied; knee_kp_f multiplies the record's knee_kp (default 1.0)."""
+    c = dict(b, **{k: v for k, v in d.items() if k != "knee_kp_f"})
+    if "knee_kp_f" in d:
+        c["knee_kp"] = round(b.get("knee_kp", 1.0) * d["knee_kp_f"], 4)
+    return c
+
+
+# Domain randomization, widened one more step (the 12-12 pass was stable: strict held at 0 at every size and no size lost
+# upright runs beyond the 2-run tolerance; L gained 13). Practice set WIDE2, new seeds 50-55: friction x0.50 -> x0.45,
+# pelvis mass +7 % -> +8 %, knee rating x0.975 / x1.025 -> x0.965 / x1.035, plus two combined runs. Push, terrain roughness
+# and latency are still not perturbations this runner supports. Not a HOLD, FRESH or eval_sets9 / eval_sets10 run.
+WIDE2 = [("wide2_seed50_mu_x0.45", dict(seed=50, mu=0.45)), ("wide2_seed51_mass_+8pct", dict(seed=51, dm=0.08)),
+         ("wide2_seed52_knee_x0.965", dict(seed=52, k=0.965)), ("wide2_seed53_knee_x1.035", dict(seed=53, k=1.035)),
+         ("wide2_seed54_mass_+5.5pct_mu_x0.50", dict(seed=54, dm=0.055, mu=0.50)),
+         ("wide2_seed55_mass_+8pct_mu_x0.45", dict(seed=55, dm=0.08, mu=0.45))]
+FULL2 = os.environ.get("RSU_TUNE_FULL", "/workspace/unit1_ankle_retune/rsu_ankle_tuning.with_stance.json")
+OUT2 = os.environ.get("RSU_TUNE_OUT2", "/workspace/unit1_ankle_retune/rsu_ankle_tuning.1213.json")
+COMPACT2 = os.path.join(HERE, "results", "ankle_retune_2026-12-13.json")
+
+
+def stance2(sizes=("HD", "HD-M", "L", "M", "S", "HD-S"), procs=1):
+    """2026-12-13: candidates around the 12-12 record (STANCE2_L at L, STANCE2_OTHER elsewhere; 6 each), selection as in stance()
+    (SEL[:4] + FLOOR_TUNE[0] + PRACTICE_UP1[0], score5). The pick is scored on ROBUST + TUNE (19), FLOOR_TUNE x seed 0 (11),
+    PRACTICE_UP1 (12), WIDE1 (6) and WIDE2 (6); the 12-12 record also gets WIDE2. Before counts on the other sets = the cached
+    12-12 result. Adopted only if strict does not drop and the upright total over stand + floors + uphill + WIDE1 (48 runs)
+    drops by at most STABLE_TOL_RUNS and does not drop on WIDE2 by more than STABLE_TOL_RUNS. Practice only."""
+    import eval_sets8 as E
+    from multiprocessing import Pool
+    assert RSU_VARIANT == "rsu_clr", "set RSU_VARIANT=rsu_clr"
+    out = json.load(open(OUT2 if os.path.exists(OUT2) else FULL2))
+    UP, udig = _uphill()
+    allsets = dict(E.ROBUST + E.TUNE)
+    f0n, f0 = E.FLOOR_TUNE[0]
+    with Pool(procs) as pool:
+        for n in sizes:
+            s = out["sizes"][n]
+            if "stance_1213" in s:
+                continue
+            t0 = time.time()
+            p12 = s["stance_1212"]
+            b = dict(p12["record"])
+            b.setdefault("dw_mm", 0.0)
+            cands = [_c2(b, d) for d in (STANCE2_L if n == "L" else STANCE2_OTHER)]
+            jobs = [(n, 2000 + i, c, "sel", nm, allsets[nm], None) for i, c in enumerate(cands) for nm in SEL[:4]]
+            jobs += [(n, 2000 + i, c, "sel_floor", "seed0", dict(seed=0), f0) for i, c in enumerate(cands)]
+            jobs += [(n, 2000 + i, c, "sel_up", UP[0][0], UP[0][1], UP[0][2]) for i, c in enumerate(cands)]
+            R = list(pool.imap_unordered(_job, jobs))
+            keys = {i: score5([r for r in R if r["cid"] == 2000 + i]) for i in range(len(cands))}
+            ranked = sorted(keys, key=lambda i: keys[i], reverse=True)
+            bi = ranked[0]
+            fj = [(n, 2100, cands[bi], g, nm, pv, None) for g, S_ in (("robust", E.ROBUST), ("tune", E.TUNE)) for nm, pv in S_]
+            fj += [(n, 2100, cands[bi], "floor:" + f_, "seed0", dict(seed=0), fl) for f_, fl in E.FLOOR_TUNE]
+            fj += [(n, 2100, cands[bi], "up1:" + nm, nm, pv, fl) for nm, pv, fl in UP]
+            fj += [(n, 2100, cands[bi], "wide1", nm, pv, None) for nm, pv in WIDE1]
+            fj += [(n, 2100, cands[bi], "wide2", nm, pv, None) for nm, pv in WIDE2]
+            fj += [(n, 2101, b, "wide2_before", nm, pv, None) for nm, pv in WIDE2]
+            F = list(pool.imap_unordered(_job, fj))
+            src = p12["after"] if p12["adopted"] else p12["before"]
+            before = dict(stand=src["stand"], floors=src["floors"], uphill=src["uphill"], wide1=src["wide1"],
+                          wide2=_sm([r for r in F if r["group"] == "wide2_before"]))
+            aft = dict(stand=_sm([r for r in F if r["cid"] == 2100 and r["group"] in ("robust", "tune")]),
+                       floors=_sm([r for r in F if r["group"].startswith("floor:")]),
+                       uphill=_sm([r for r in F if r["group"].startswith("up1:")]),
+                       wide1=_sm([r for r in F if r["group"] == "wide1"]),
+                       wide2=_sm([r for r in F if r["group"] == "wide2"]))
+            K = ("stand", "floors", "uphill", "wide1")
+            sb = sum(before[k]["strict_rsu"] for k in K + ("wide2",))
+            sa = sum(aft[k]["strict_rsu"] for k in K + ("wide2",))
+            ub = sum(before[k]["upright"] for k in K)
+            ua = sum(aft[k]["upright"] for k in K)
+            gain = (ua - ub) + (aft["wide2"]["upright"] - before["wide2"]["upright"])
+            keep = (sa >= sb and ua >= ub - STABLE_TOL_RUNS and aft["wide2"]["upright"] >= before["wide2"]["upright"] - STABLE_TOL_RUNS
+                    and (gain > 0 or sa > sb))
+            s["stance_1213"] = dict(selection=[dict(cand=cands[i], key=list(keys[i])) for i in ranked], pick=cands[bi],
+                                    before_pick=b, before=before, after=aft, strict_before=sb, strict_after=sa,
+                                    upright_before=ub, upright_after=ua, gain_runs=gain, adopted=bool(keep),
+                                    record=cands[bi] if keep else b, wall_s=round(time.time() - t0, 1),
+                                    rule="strict_rsu", wide2=WIDE2, runs=F, sel_runs=R)
+            json.dump(out, open(OUT2, "w"), indent=1, sort_keys=True, default=float)
+            print(n, "pick", {k: cands[bi].get(k) for k in ("dw_mm", "k_ank", "knee_kp")}, "adopted", keep, "strict", sb, "->", sa,
+                  "upright48", ub, "->", ua, {k: (before[k]["upright"], aft[k]["upright"], before[k].get("min_clear_upright_mm"),
+                  aft[k]["min_clear_upright_mm"]) for k in aft}, "wall", round(time.time() - t0), flush=True)
+
+
+def export_stance2(src=None):
+    """2026-12-13: compact per-size summary (no per-run records) to results/ankle_retune_2026-12-13.json."""
+    full = json.load(open(src or OUT2))
+    out = dict(what="RSU ankle re-tune 2026-12-13: stance width dw_mm with k_ank / knee_kp, WIDE2 practice set; practice sets only; MuJoCo ESTIMATES",
+               doc="docs/sim/ANKLE_RETUNE_2026-12-13.md", sets_digest=full["sets_digest"], wide1=WIDE1, wide2=WIDE2,
+               cands_L=STANCE2_L, cands_other=STANCE2_OTHER, sizes={})
+    for n, s in full["sizes"].items():
+        t = s.get("stance_1213")
+        if t:
+            out["sizes"][n] = {k: v for k, v in t.items() if k not in ("runs", "sel_runs")}
+            out["sizes"][n]["selection"] = t["selection"][:4]
+    json.dump(out, open(COMPACT2, "w"), indent=1, sort_keys=True, default=float)
+    print(COMPACT2, len(out["sizes"]), "sizes")
+
+
 if __name__ == "__main__":
-    if "--export-stance" in sys.argv:
+    if "--export-stance2" in sys.argv:
+        export_stance2()
+    elif "--stance2" in sys.argv:
+        stance2(tuple(sys.argv[sys.argv.index("--sizes") + 1].split(",")) if "--sizes" in sys.argv else ("HD", "HD-M", "L", "M", "S", "HD-S"),
+                int(sys.argv[sys.argv.index("--procs") + 1]) if "--procs" in sys.argv else 1)
+    elif "--export-stance" in sys.argv:
         export_stance()
     elif "--stance" in sys.argv:
         stance(tuple(sys.argv[sys.argv.index("--sizes") + 1].split(",")) if "--sizes" in sys.argv else ("HD", "HD-M", "L", "M", "S", "HD-S"),
