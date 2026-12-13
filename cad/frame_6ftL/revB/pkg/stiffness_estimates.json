@@ -1,0 +1,83 @@
+{
+ "thigh": {
+  "EI_gain": 1.53,
+  "mass_delta_kg": 0.328,
+  "now": [
+   53.3,
+   50.8
+  ],
+  "new": [
+   53.3,
+   49.3
+  ],
+  "note": "same OD, 2.0 mm wall instead of 1.25 (sockets and fittings unchanged); stock-first: same-OD heavier-wall IM tube, vendor check for the fabricator",
+  "k_now_N_per_mm": 462.2,
+  "defl_now_mm_at_605N": 1.31,
+  "k_new_N_per_mm": 708.6,
+  "defl_new_mm_at_605N": 0.85
+ },
+ "shank": {
+  "EI_gain": 1.66,
+  "mass_delta_kg": 0.048,
+  "now": [
+   45.29,
+   41.28
+  ],
+  "new": [
+   53.3,
+   49.3
+  ],
+  "note": "upsize to the thigh OD at 2.0 mm wall (socket bridge and SH fittings re-bored to 53.9)",
+  "k_now_N_per_mm": 10310.4,
+  "defl_now_mm_at_605N": 0.06,
+  "k_new_N_per_mm": 17110.3,
+  "defl_new_mm_at_605N": 0.04
+ },
+ "longeron (pelvis to shoulder deck)": {
+  "EI_gain": 1.53,
+  "mass_delta_kg": 0.439,
+  "now": [
+   53.3,
+   50.8
+  ],
+  "new": [
+   53.3,
+   49.3
+  ],
+  "note": "same OD, 2.0 mm wall"
+ },
+ "pelvis (hip deck)": {
+  "bending_gain": 56.3,
+  "torsion_gain": "about 20-40x (closed section, ESTIMATE)",
+  "mass_delta_kg": 0.35,
+  "note": "replace the 8 mm pocketed plate with a 40 mm-deep twin-skin box (2 x 3 mm skins, 4 webs, skins pocketed 25 %); hip yaw RS03 mounts on the bottom skin, longerons on the top skin"
+ },
+ "hip brackets (HYR + HRP)": {
+  "stiffness_gain": "about 1.9-2.5x (plates 8 -> 10 mm: t^3 = 1.95x; L web -> closed U channel with a second web)",
+  "mass_delta_kg": 0.58,
+  "note": "mass delta = +30 % on the 4 brackets (model 0.34 / 0.63 kg each), before the 25 % pocketing estimate"
+ },
+ "knee fittings (FT-TH / FT-SH at the knee)": {
+  "stiffness_gain": "about 1.5-2x in joint rotation (flange 8 -> 12 mm, socket 1.0 -> 1.5 x OD, 4 -> 8 bolts once the A13720 pattern is pulled)",
+  "mass_delta_kg": 0.8,
+  "note": "8 knee-end fittings (4 thigh, 4 shank) at about +0.10 kg each (ESTIMATE)"
+ },
+ "leg_combined": {
+  "assumed_compliance_shares": {
+   "thigh tubes": 0.3,
+   "shank tubes + taper box": 0.15,
+   "hip brackets": 0.3,
+   "knee fittings": 0.25
+  },
+  "per_item_gain": {
+   "thigh tubes": 1.53,
+   "shank tubes + taper box": 1.1527777777777775,
+   "hip brackets": 2.0,
+   "knee fittings": 1.6
+  },
+  "leg_stiffness_gain": 1.58,
+  "natural_freq_gain": 1.26,
+  "note": "leg side-load stiffness gain if all four leg items land; frequency scales as sqrt(k) with mass roughly constant (mass deltas are small vs 102.8 kg)"
+ },
+ "total_mass_delta_kg": 2.54
+}
