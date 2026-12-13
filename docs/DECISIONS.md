@@ -3550,3 +3550,15 @@ Craig approved lengthening the six-foot L heel by 30-50 mm so it can walk uphill
 - **Open (not decided here):** downhill and rough floors are the same controller item; the foot-crossing flag is unchanged.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-12, 7:41 PM PT — Six-foot L S63 hand-rail converters: QBE4120N060N76 on custom carrier adopted conditionally, pending the bench cooling test (Craig decided)
+
+Craig decided at 7:41 PM PT to adopt the NetPower **QBE4120N060N76** 12 V 60 A quarter-brick DC-DC converter on a custom carrier board as the S63 hand-rail pick, **contingent on the bench cooling test passing**. If it passes, the two replace the two custom 12 V 54 A converter placeholders (2.16 kg each, ESTIMATE). If it fails, the current setup (the placeholders) stays and the reason is logged. The bench test is for the fabricator and cannot run tonight. Design pick only; nothing is ordered and nobody is contacted. Local record only: not pushed, no PR, not merged. The sim model mass is not changed.
+
+- **Match status:** partial match to the S63 requirement, not a full match. Meets: 36-75 V input against the 13S P50B 39.0-54.6 V pack, 12 V 60 A against 8 A continuous / 54 A peak, isolation. Short or unproven: output OVP 13.5-16.5 V above the STS3215 14 V max (external 60 A-class OVP needed); no trim on this ordering code; no remote-sense pins; sealed-pod cooling unproven (datasheet derating curves are airflow only; about 26 A at 55 C ambient with no airflow, read off the graph, ESTIMATE); negative-logic enable defaults OFF and needs a level interface for the 3.3 V MCU.
+- **Bench cooling pass criteria (for the fabricator):** on the intended pod-wall or spreader mount, at the sealed-pod ambient (tested at 25 C and at a 45 C estimated pod ambient): (1) sustained 8 A continuous to steady state with the baseplate at or below 100 C; (2) 54 A peak held for the real hand-rail peak duration and duty with the baseplate at or below 100 C (the repo states no duty; until it does, the assumed <= 2 s at 54 A, 10 % duty from the power board spec is used), and the longest 54 A hold that keeps the baseplate at or below 100 C is recorded; (3) the external output OVP keeps the hand rail at or below 13.8 V. **Baseplate temperature limit: 100 C continuous** (datasheet).
+- **Fallback:** if any criterion fails, keep the current two 2.16 kg custom converter placeholders and log why.
+- **Projected if adopted (ESTIMATE):** mass 102.77 kg to **98.54 kg (217.2 lb)**, -4.23 kg (2 x (0.165 - 2.16) kg x 1.06 fasteners); 98.46 kg if mounted straight on the pod wall. Cost $32,261.89 to **about $32,672-32,942**, +$410-680 for the pair (ESTIMATE; placeholders unpriced). The part-picks job will also change the design mass.
+- **Docs:** `docs/mechanical/SLOT_MAP_6FT_L.md` S63 row and status note; `docs/overview/FULLSIZE_MASS_BUDGET.md` section 14 (conditional line).
+
+No approved spec of the small-scale sizes changed with this entry.
