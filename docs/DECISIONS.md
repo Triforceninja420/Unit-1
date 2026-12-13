@@ -3597,3 +3597,11 @@ No approved spec of the small-scale sizes changed with this entry.
 **Result (ESTIMATES, practice sets only):** mass 106.85 kg to **102.63 kg (226.3 lb)** (-4.22 kg with fasteners). Sim: verify 5/5, stand 19/19, flat 19/19 (PR #78 default: 18/19, fail mass_+4pct). Priced total unchanged at $31,662.29 (the two converters are unpriced; ESTIMATE $190-310 each).
 
 **Open:** the bench cooling test of the QBE4120N060N76 (for the fabricator); if it fails the placeholders stay (+4.2 kg) or the SD-1000L-12 fallback applies. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-12, about 9:40 PM PT — Six-foot L shoulder pitch RS03 to RS04 (Craig 8:53 PM PT)
+
+**Decision (Craig, 8:53 PM PT; push go 9:03 PM PT):** S07 shoulder pitch x2 RobStride RS03 to RS04 (the RS03 ran 38-39 N·m RMS in the sim against its 20 N·m continuous rating). `sim/mujoco/six_foot_optapply.py` builds it by default (`OPT_NO_SHOULDER_RS04=1` keeps the RS03). RS04 is a full stock match (120 / 40 N·m, 15-60 V), so the buildability class does not change.
+
+**Result (ESTIMATES, practice sets only), on main 92a1290 with the hand-rail converter swap as the sim default:** mass 102.63 kg to **103.77 kg (228.8 lb)** (+1.14 kg with fasteners); cost $31,662.29 to **$31,722.29** (+$60.00, repo parts list prices). Sim: verify 5/5, stand 19/19, flat 19/19 (base: 19/19, 19/19, 5/5). Shoulder pitch RMS 46.4 / 45.8 N·m mean, worst 48.2, against 40 N·m continuous: **still over the rating** (about 1.15 x; the RS03 was 1.9 x). Alone on the PR #78 base (no converter swap): 106.85 to 107.99 kg, flat 19/19, stand 19/19, verify 5/5.
+
+**Open / flags:** shoulder pitch bench duty (for the fabricator); the mass is 3.77 kg over the 100 kg target. No approved spec of the small-scale sizes changed with this entry.

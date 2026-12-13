@@ -5,6 +5,8 @@ Nothing here changes a default of any existing size, model or controller outside
 is a new variant string on top of it).
 
 Builds on the six_foot_girdle_neck.py model root (mass92 stack + RS04 ankle roll + girdle and neck roll reinstated). Items:
+  S-pitch RS03 -> RS04 shoulder pitch x2 (Craig 8:53 PM PT; default on, OPT_NO_SHOULDER_RS04=1 keeps RS03): RS04 1.42 kg 120 / 40 N.m vs RS03
+      0.88 kg 60 / 20 N.m; +0.54 x 1.06 = +0.572 kg per side at the shoulder_pitch body, joint cap 120 N.m.
   #1  RS03 hip yaw / shoulder pitch over the 20 N.m continuous rating (scan: 25.9-26.4 / 37.8-39.6 N.m RMS). Controller
       retune, no part change: RETUNE_OPT (see RETUNE_OPT_TOKENS). The RS04-on-hip-yaw fallback is built only with
       OPT_RS04_HIPYAW=1 (not used when the retune is enough).
@@ -48,9 +50,11 @@ ITEMS = dict(
     wrists=dict(kg_per_side=2 * (0.310 - 0.191) * FAST, usd_per_joint=125.00 - 110.00, src='S21 / S22 wrists x4: RobStride RS05 (0.191 kg, 5.5 / 1.8 N.m: short of the 5.95 / 1.99 N.m need, partial) -> RS00 (0.310 kg, 14 / 5 N.m, 315 rpm, 24-60 V; full match, buildability audit 8:12 PM PT); price repo parts list RS00 $125.00 vs RS05 $110.00'),
     hand_conv=dict(kg=-2 * (2.16 - 0.17) * FAST, usd_est=(380.0, 620.0), src='DEFAULT swap, OPT_HANDCONV=0 disables (variant Craig 7:36 PM PT, made default 8:53 PM PT): custom hand-rail converter placeholder 2.16 kg each (six_foot_mass92 E1) -> custom carrier around the stock NetPower QBE4120N060N76 brick, about 0.17 kg each (POWER_BOARDS_SPEC 4.5, ESTIMATE); still a custom placeholder (brick is a conditional match); $190-310 each ESTIMATE, unpriced in the slot map'),
     s66=dict(kg=(2.52 - 0.60) * FAST, usd=636.32 - 150.00, src='4 x Maxwell BMOD0058 E016 C02, 0.63 kg and $159.08 each (Maxwell datasheet, digikey); placeholder 0.60 kg / $150 ESTIMATE'),
-    rs04_hip_yaw=dict(kg_per_side=(1.42 - 0.88) * FAST, usd_per_side=255.00 - 225.00, src='RS04 1.42 kg / RS03 0.88 kg, repo parts list prices'))
+    rs04_hip_yaw=dict(kg_per_side=(1.42 - 0.88) * FAST, usd_per_side=255.00 - 225.00, src='RS04 1.42 kg / RS03 0.88 kg, repo parts list prices'),
+    rs04_shoulder_pitch=dict(kg_per_side=(1.42 - 0.88) * FAST, usd_per_side=255.00 - 225.00, src='S-pitch RS03 (0.88 kg, 60 / 20 N.m; scan 37.8-39.6 N.m RMS) -> RS04 (1.42 kg, 120 / 40 N.m), repo parts list prices; Craig 8:53 PM PT'))
 POD = (-0.22324, 0.0, 0.0806826)           # pelvis_m9 box centre, rear pod (as six_foot_mass92 B6)
 RS04_HIPYAW = bool(os.environ.get('OPT_RS04_HIPYAW'))
+SHOULDER_RS04 = not os.environ.get('OPT_NO_SHOULDER_RS04')   # default on (Craig 8:53 PM PT); OPT_NO_SHOULDER_RS04=1 keeps RS03
 HANDCONV = os.environ.get('OPT_HANDCONV', '1') not in ('', '0')   # default on (Craig 8:53 PM PT); OPT_HANDCONV=0 restores the pre-swap mass
 
 HIP_ROLL_GAIN = 0.55                       # six_foot_mass92 recommendation for this design (PR #65: 19/19 with only this change)
@@ -72,6 +76,9 @@ def build(src, out):
     if HANDCONV: led.append(('hand_conv', 'pelvis', ITEMS['hand_conv']['kg'], (0.0, 0.0, 0.26352)))   # torso centre, as six_foot_mass92 E1
     if not os.environ.get('OPT_NO_WRISTS'):
         for s_ in 'LR': led.append(('wrists_rs00', s_ + '_forearm', ITEMS['wrists']['kg_per_side'], tuple(float(x) for x in spec.body(s_ + '_forearm').ipos)))
+    if SHOULDER_RS04:
+        for s in 'LR':
+            b = spec.body(s + '_shoulder_pitch'); led.append(('rs04_shoulder_pitch', b.name, ITEMS['rs04_shoulder_pitch']['kg_per_side'], tuple(float(x) for x in b.ipos)))
     if not os.environ.get('OPT_NO_S66'): led.append(('s66', 'pelvis', ITEMS['s66']['kg'], POD))
     if RS04_HIPYAW:
         for s in 'LR':
@@ -92,10 +99,16 @@ def build(src, out):
                 a['stall_nm'] = min(120.0, max(a['stall_nm'], 120.0)); a['label'] = a.get('label', '') + '; hip yaw RS04 fallback (optapply)'
         for act in spec.actuators:
             if act.target.endswith('hip_yaw'): act.ctrlrange = np.array([-120.0, 120.0]); act.forcerange = np.array([-120.0, 120.0])
+    if SHOULDER_RS04:
+        for a in meta['actuators']:
+            if a['joint'].endswith('shoulder_pitch'):
+                a['stall_nm'] = min(120.0, max(a['stall_nm'], 120.0)); a['label'] = a.get('label', '') + '; shoulder pitch RS04 (optapply)'
+        for act in spec.actuators:
+            if act.target.endswith('shoulder_pitch'): act.ctrlrange = np.array([-120.0, 120.0]); act.forcerange = np.array([-120.0, 120.0])
     m = spec.compile(); mt = float(sum(m.body_mass))
     items = {}
     for it, b, kg, p in led: items[it] = round(items.get(it, 0.0) + kg, 4)
-    meta.setdefault('six_foot_L', {})['optapply'] = dict(items_kg=items, total_kg=mt, before_kg=m_before, rs04_hip_yaw=RS04_HIPYAW, hand_converter_swap=HANDCONV)
+    meta.setdefault('six_foot_L', {})['optapply'] = dict(items_kg=items, total_kg=mt, before_kg=m_before, rs04_hip_yaw=RS04_HIPYAW, hand_converter_swap=HANDCONV, rs04_shoulder_pitch=SHOULDER_RS04)
     meta['total_mass_kg_input'] = mt
     open(out + '/clrfull_L/unit1_L.xml', 'w').write(spec.to_xml())
     json.dump(meta, open(out + '/clrfull_L/unit1_L.meta.json', 'w'), indent=1)

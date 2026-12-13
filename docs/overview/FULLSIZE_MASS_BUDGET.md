@@ -536,3 +536,14 @@ Craig asked (8:53 PM PT) that the hand-converter variant of section 14 become th
 | **Total** | **106.85 to 102.63 kg (226.3 lb)** | **$31,662.29, unchanged** |
 
 Sim: flat 19/19, stand 19/19 (max end tilt 1.8 deg), verify 5/5 (PR #78 default: flat 18/19, stand 19/19, verify 5/5). The slot stays conditional on the bench cooling test (partial-match rule); if it fails the placeholders stay (about +4.2 kg) or the stock SD-1000L-12 fallback applies (+/-0.22 kg each vs the placeholder).
+
+## 16. Shoulder pitch RS03 to RS04 (2026-12-12, about 9:40 PM PT)
+
+Craig asked (8:53 PM PT) to swap the shoulder pitch actuators from RobStride RS03 to RS04 because the RS03 ran 38-39 N·m RMS in the sim against its 20 N·m continuous rating (section 14). Code: `sim/mujoco/six_foot_optapply.py` (`OPT_NO_SHOULDER_RS04=1` keeps the RS03); results: `sim/mujoco/results/six_foot_shoulder_rs04.json`. Basis: main 92a1290 (hand-rail converter swap is the sim default: 102.63 kg, $31,662.29). MuJoCo sim ESTIMATES, practice sets only.
+
+| Item | Mass | Cost |
+|---|---|---|
+| S07 shoulder pitch x2: RS03 (0.88 kg, 60 / 20 N·m) to RS04 (1.42 kg, 120 / 40 N·m) | +1.145 kg with fasteners | +$60.00 |
+| **Total** | **102.63 to 103.77 kg (228.8 lb)** | **$31,662.29 to $31,722.29** |
+
+Sim: flat 19/19, stand 19/19 (max end tilt 2.03 deg), verify 5/5 (base: flat 19/19, stand 19/19, verify 5/5). Shoulder pitch RMS with the RS04: 46.4 / 45.8 N·m mean (L / R), worst 48.2, against the RS04's 40 N·m continuous rating: still over (about 1.15 x; the RS03 was 1.9 x). Measured alone on the PR #78 base (no converter swap): 106.85 to 107.99 kg (238.1 lb), flat 19/19, stand 19/19, verify 5/5.
