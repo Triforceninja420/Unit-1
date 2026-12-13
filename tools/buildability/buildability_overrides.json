@@ -1,0 +1,849 @@
+{
+ "_doc": "Live-check classifications by slot id. cls keys: a=in stock now, b=orderable with stated lead, c=custom placeholder (main part), d=partial/conditional, s=stock main part + custom sub-part (counted NOT buildable), na=n/a, defer=deferred. verified=false means not live-checked (slot-map source only). Checked 2026-12-12 evening PT.",
+ "slots": {
+  "S01": {
+   "cls": {
+    "a": 2
+   },
+   "part": "MyActuator RMD-X15-450",
+   "ev": "torquemicro.com $1,515, Shopify availability flag true (all 4 variants); qty not shown",
+   "lead": "not stated",
+   "verified": true,
+   "sub": ""
+  },
+  "S02": {
+   "cls": {
+    "a": 2
+   },
+   "part": "MyActuator RMD-X15-450",
+   "ev": "torquemicro.com $1,515, availability flag true; qty not shown",
+   "lead": "not stated",
+   "verified": true,
+   "sub": ""
+  },
+  "S03": {
+   "cls": {
+    "a": 2
+   },
+   "part": "RobStride RS03",
+   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($306); artilrobotics.com lists it but gives no stock/lead (confirmed on proforma); seeedstudio listing (stock not visible)",
+   "lead": "1–3 weeks (roboticscenter.ai)",
+   "verified": true,
+   "sub": ""
+  },
+  "S04": {
+   "cls": {
+    "s": 2
+   },
+   "part": "Encos EC-A13720-P1-11.4 + stage-1 knee assist spring 110.9 N·m class",
+   "ev": "Actuator: torquemicro.com $2,370, availability flag true. Spring: no part identified in the repo ('part for the fabricator'), not searched",
+   "lead": "actuator not stated; spring unknown",
+   "verified": true,
+   "sub": "stage-1 knee assist spring, 110.9 N·m class x2 (no part identified)"
+  },
+  "S05": {
+   "cls": {
+    "s": 2
+   },
+   "part": "MyActuator RMD-X15-450 + custom 7075 crank / heel post / lug bracket",
+   "ev": "torquemicro.com availability flag true; machined parts are custom ($150 est each)",
+   "lead": "machined parts: ESTIMATE 2–4 weeks",
+   "verified": true,
+   "sub": "ankle pitch transmission machined parts (crank, heel post, lug bracket) x2"
+  },
+  "S06": {
+   "cls": {
+    "s": 2
+   },
+   "part": "RobStride RS04 + custom 7075 crank / lateral lug / standoff",
+   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($330, 1.42 kg); openelab.com listing; machined parts custom ($100 est each)",
+   "lead": "actuator 1–3 weeks (roboticscenter.ai); machined parts ESTIMATE 2–4 weeks",
+   "verified": true,
+   "sub": "ankle roll transmission machined parts (crank, lateral lug, standoff) x2"
+  },
+  "S07": {
+   "cls": {
+    "a": 2
+   },
+   "part": "RobStride RS03",
+   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($306)",
+   "lead": "1–3 weeks",
+   "verified": true,
+   "sub": ""
+  },
+  "S08": {
+   "cls": {
+    "a": 2
+   },
+   "part": "RobStride RS06",
+   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($312)",
+   "lead": "1–3 weeks",
+   "verified": true,
+   "sub": ""
+  },
+  "S09": {
+   "cls": {
+    "a": 2
+   },
+   "part": "RobStride RS05",
+   "ev": "robotopian.com $110 availability flag true, typical delivery 9–15 business days; roboticscenter.ai In stock $180",
+   "lead": "9–15 business days (robotopian.com)",
+   "verified": true,
+   "sub": ""
+  },
+  "S10": {
+   "cls": {
+    "a": 2
+   },
+   "part": "RobStride RS03",
+   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($306)",
+   "lead": "1–3 weeks",
+   "verified": true,
+   "sub": ""
+  },
+  "S11": {
+   "cls": {
+    "a": 10
+   },
+   "part": "RobStride RS05 x10 (toes)",
+   "ev": "robotopian.com availability flag true (qty not shown; 10 units for this slot, 18 RS05 in the build); roboticscenter.ai In stock",
+   "lead": "9–15 business days (robotopian.com)",
+   "verified": true,
+   "sub": ""
+  },
+  "S12": {
+   "cls": {
+    "s": 8
+   },
+   "part": "Feetech STS3215-C018 + custom hand tendon linkages/drums/palm parts",
+   "ev": "shop.babsco.com: In stock at BABSCO Elkhart, ships within 1 business day; hand linkages are custom ($100 est per hand)",
+   "lead": "servos in stock; linkages ESTIMATE 2–4 weeks",
+   "verified": true,
+   "sub": "hand tendon linkages, drums and palm parts x2 hands (S12–S19)"
+  },
+  "S13": {
+   "cls": {
+    "s": 8
+   },
+   "part": "Feetech STS3215-C018 + hand linkages (see S12)",
+   "ev": "babsco in stock",
+   "lead": "",
+   "verified": true,
+   "sub": "hand linkages (S12–S19)"
+  },
+  "S14": {
+   "cls": {
+    "s": 8
+   },
+   "part": "Feetech STS3215-C018 + hand linkages (see S12)",
+   "ev": "babsco in stock",
+   "lead": "",
+   "verified": true,
+   "sub": "hand linkages (S12–S19)"
+  },
+  "S15": {
+   "cls": {
+    "s": 8
+   },
+   "part": "Feetech STS3215-C018 (finger splay) + hand linkages",
+   "ev": "babsco in stock",
+   "lead": "",
+   "verified": true,
+   "sub": "hand linkages (S12–S19)"
+  },
+  "S16": {
+   "cls": {
+    "s": 2
+   },
+   "part": "Feetech STS3215-C018 + hand linkages",
+   "ev": "babsco in stock",
+   "lead": "",
+   "verified": true,
+   "sub": "hand linkages (S12–S19)"
+  },
+  "S17": {
+   "cls": {
+    "s": 2
+   },
+   "part": "Feetech STS3215-C018 + hand linkages",
+   "ev": "babsco in stock",
+   "lead": "",
+   "verified": true,
+   "sub": "hand linkages (S12–S19)"
+  },
+  "S18": {
+   "cls": {
+    "s": 2
+   },
+   "part": "Feetech STS3215-C018 + hand linkages",
+   "ev": "babsco in stock",
+   "lead": "",
+   "verified": true,
+   "sub": "hand linkages (S12–S19)"
+  },
+  "S19": {
+   "cls": {
+    "s": 2
+   },
+   "part": "Feetech STS3215-C018 + hand linkages",
+   "ev": "babsco in stock",
+   "lead": "",
+   "verified": true,
+   "sub": "hand linkages (S12–S19)"
+  },
+  "S20": {
+   "cls": {
+    "a": 2
+   },
+   "part": "RobStride RS05 (forearm roll, back to stock per Craig)",
+   "ev": "robotopian.com availability flag true; roboticscenter.ai In stock",
+   "lead": "9–15 business days",
+   "verified": true,
+   "sub": ""
+  },
+  "S21": {
+   "cls": {
+    "c": 2
+   },
+   "part": "custom actuator placeholder, RS05 class, 5.95 / 1.99 N·m (wrist flexion)",
+   "ev": "no full stock match at the lighter-wins limit; RS00 (stock) covers it at 0.310 kg (see Parts list)",
+   "lead": "custom: ESTIMATE 4–8 weeks (no supplier named)",
+   "verified": true,
+   "sub": ""
+  },
+  "S22": {
+   "cls": {
+    "c": 2
+   },
+   "part": "custom actuator placeholder, RS05 class, 5.95 / 1.99 N·m (wrist deviation)",
+   "ev": "as S21",
+   "lead": "custom: ESTIMATE 4–8 weeks",
+   "verified": true,
+   "sub": ""
+  },
+  "S23": {
+   "cls": {
+    "a": 1
+   },
+   "part": "RobStride RS06 (neck tilt)",
+   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($312)",
+   "lead": "1–3 weeks",
+   "verified": true,
+   "sub": ""
+  },
+  "S24": {
+   "cls": {
+    "a": 1
+   },
+   "part": "RobStride RS05 (head yaw)",
+   "ev": "robotopian.com availability flag true; roboticscenter.ai In stock",
+   "lead": "9–15 business days",
+   "verified": true,
+   "sub": ""
+  },
+  "S25": {
+   "cls": {
+    "a": 1
+   },
+   "part": "RobStride RS00 (neck roll)",
+   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($198); seeedstudio.com listing (stock not visible)",
+   "lead": "1–3 weeks",
+   "verified": true,
+   "sub": ""
+  },
+  "S26": {
+   "cls": {
+    "a": 2
+   },
+   "part": "Feetech STS3032-C001 x2",
+   "ev": "slot-map source shop.babsco.com; same shop shows STS3215 in stock; STS3032 page not read",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S27": {
+   "cls": {
+    "s": 1
+   },
+   "part": "RobStride RS05 (jaw) + custom jaw linkage",
+   "ev": "RS05 in stock (robotopian.com / roboticscenter.ai); jaw linkage custom ($30 est)",
+   "lead": "linkage ESTIMATE 1–3 weeks",
+   "verified": true,
+   "sub": "jaw linkage"
+  },
+  "S28": {
+   "cls": {
+    "a": 1
+   },
+   "part": "RobStride RS03 (waist yaw)",
+   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($306)",
+   "lead": "1–3 weeks",
+   "verified": true,
+   "sub": ""
+  },
+  "S29": {
+   "cls": {
+    "a": 1
+   },
+   "part": "MyActuator RMD-X12-320",
+   "ev": "torquemicro.com $1,090, availability flag true",
+   "lead": "not stated",
+   "verified": true,
+   "sub": ""
+  },
+  "S30": {
+   "cls": {
+    "d": 1
+   },
+   "part": "CubeMars AK80-64 (torso roll)",
+   "ev": "torquemicro.com availability flag true ($889.90 / $989.90 with driver) and store.cubemars.com; but the cubemars listing gives operating voltage 48 V and the repo records a 52 V driver maximum against the 54.6 V full-charge bus; regen spec: no firmware limit can protect it. Partial match (voltage).",
+   "lead": "not stated",
+   "verified": true,
+   "sub": ""
+  },
+  "S31": {
+   "cls": {
+    "s": 2
+   },
+   "part": "MyActuator RMD-X8-P18-90-C-N (stock) + custom gravity spring kit",
+   "ev": "marutsu.co.jp clearance sale: 2 in stock (as of 2026/12/13 12:58 JST = Dec 12 7:58 PM PT), ship date 2026/12/14, JPY 158,000 ex tax each ('在庫限り', stock limited); no US listing found; spring kit is custom (0.18 kg, $30 est each)",
+   "lead": "ships 2026/12/14 (marutsu.co.jp); spring ESTIMATE 2–4 weeks",
+   "verified": true,
+   "sub": "gravity-assist spring kit x2 (8.1 N/mm, 88 N initial tension)"
+  },
+  "S32": {
+   "cls": {
+    "a": 2
+   },
+   "part": "RobStride RS03",
+   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($306)",
+   "lead": "1–3 weeks",
+   "verified": true,
+   "sub": ""
+  },
+  "S33": {
+   "cls": {
+    "a": 2
+   },
+   "part": "RobStride RS05 x2",
+   "ev": "robotopian.com availability flag true; roboticscenter.ai In stock",
+   "lead": "9–15 business days",
+   "verified": true,
+   "sub": ""
+  },
+  "S34": {
+   "cls": {
+    "a": 1
+   },
+   "part": "Arducam B0179 IMX219 175°",
+   "ev": "robotshop.com listing exists; stock not visible in fetched text",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S35": {
+   "cls": {
+    "a": 2
+   },
+   "part": "Stereolabs ZED Mini",
+   "ev": "stereolabs.com: 'In stock and shipping now' $399; lead table 1–2 weeks (1+ units), dispatched within 5–6 business days",
+   "lead": "1–2 weeks (stereolabs.com)",
+   "verified": true,
+   "sub": ""
+  },
+  "S36": {
+   "cls": {
+    "a": 1
+   },
+   "part": "Adafruit BNO085 (4754)",
+   "ev": "adafruit.com per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S37": {
+   "cls": {
+    "a": 12
+   },
+   "part": "Bosch BMP585 x12",
+   "ev": "digikey/mouser per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S38": {
+   "cls": {
+    "a": 2
+   },
+   "part": "Seeed XIAO ESP32S3 x2",
+   "ev": "tme.eu per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S39": {
+   "cls": {
+    "a": 2
+   },
+   "part": "Adafruit TSOP38238 x2",
+   "ev": "adafruit.com per slot map; not live-checked (commodity)",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S40": {
+   "cls": {
+    "a": 2
+   },
+   "part": "Adafruit TMP117 x2",
+   "ev": "adafruit.com per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S41": {
+   "cls": {
+    "a": 1
+   },
+   "part": "JK PB2A16S20P integrated sensing (no separate part)",
+   "ev": "part of S53 (in stock)",
+   "lead": "",
+   "verified": true,
+   "sub": ""
+  },
+  "S42": {
+   "cls": {
+    "a": 1
+   },
+   "part": "Adafruit INA228 + 500 A-class shunt",
+   "ev": "adafruit.com per slot map; shunt is generic, unpriced; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S43": {
+   "cls": {
+    "a": 2
+   },
+   "part": "TI DRV5032 x2 + keeper magnets",
+   "ev": "digikey per slot map; magnets commodity; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S44": {
+   "cls": {
+    "na": 0
+   },
+   "part": "n/a (integrated encoders)",
+   "ev": "slot map",
+   "lead": "",
+   "verified": true,
+   "sub": ""
+  },
+  "S45": {
+   "cls": {
+    "na": 0
+   },
+   "part": "n/a (not in design)",
+   "ev": "slot map",
+   "lead": "",
+   "verified": true,
+   "sub": ""
+  },
+  "S46": {
+   "cls": {
+    "a": 2
+   },
+   "part": "Adafruit SPH0645LM4H x2",
+   "ev": "adafruit.com per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S47": {
+   "cls": {
+    "a": 1
+   },
+   "part": "Espressif ESP32-S3-DevKitC-1-N8R8",
+   "ev": "viridisflame.com per slot map; not live-checked (widely stocked board)",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S47a": {
+   "cls": {
+    "a": 4
+   },
+   "part": "PJRC Teensy 4.1 x4",
+   "ev": "sparkfun.com: In stock, $31.50",
+   "lead": "in stock",
+   "verified": true,
+   "sub": ""
+  },
+  "S48": {
+   "cls": {
+    "a": 1
+   },
+   "part": "NVIDIA Jetson Orin Nano Super Dev Kit",
+   "ev": "sparkfun.com: In stock (page notes high demand, occasional sellouts)",
+   "lead": "in stock",
+   "verified": true,
+   "sub": ""
+  },
+  "S48a": {
+   "cls": {
+    "a": 1
+   },
+   "part": "TEAMGROUP MP33 256GB",
+   "ev": "newegg.com listing exists; stock not visible in fetched text",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S49": {
+   "cls": {
+    "a": 10
+   },
+   "part": "SK Pang isolated CAN breakout 3.3 V x10",
+   "ev": "skpang.co.uk: Shopify availability flag TRUE now (ISO-CAN-BRK-3V3, £37.80 inc VAT / $31.50 ex VAT list); the slot map had read it out of stock earlier; quantity not shown, 10 needed",
+   "lead": "not stated",
+   "verified": true,
+   "sub": ""
+  },
+  "S50": {
+   "cls": {
+    "a": 1
+   },
+   "part": "TI SN74LVC2G241DCUR + 3x Waveshare Bus Servo Adapter (A)",
+   "ev": "ti.com / openelab per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S51": {
+   "cls": {
+    "a": 2
+   },
+   "part": "Seeed XIAO ESP32S3 x2",
+   "ev": "tme.eu per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S52": {
+   "cls": {
+    "s": 1
+   },
+   "part": "Molicel P50B x78 (13S6P) + custom pack hardware lump (holders, nickel, enclosure)",
+   "ev": "progressiverc.com P50B $9.99 availability flag true (qty for 78 not shown); pack hardware lump is custom ($150 est)",
+   "lead": "hardware ESTIMATE 1–3 weeks",
+   "verified": true,
+   "sub": "13S6P pack hardware lump (holders, nickel strip, enclosure)"
+  },
+  "S53": {
+   "cls": {
+    "a": 1
+   },
+   "part": "JK PB2A16S20P-V19 BMS",
+   "ev": "docanpower.com: 'USA stock', Qty: In Stock",
+   "lead": "in stock",
+   "verified": true,
+   "sub": ""
+  },
+  "S54": {
+   "cls": {
+    "a": 1
+   },
+   "part": "Gigavac GV200MAB-1",
+   "ev": "dc-components.com: 58 in stock",
+   "lead": "in stock",
+   "verified": true,
+   "sub": ""
+  },
+  "S55": {
+   "cls": {
+    "a": 1
+   },
+   "part": "Gigavac GV200MAB-1",
+   "ev": "dc-components.com: 58 in stock",
+   "lead": "in stock",
+   "verified": true,
+   "sub": ""
+  },
+  "S56": {
+   "cls": {
+    "a": 2
+   },
+   "part": "TE Kilovac EV100AAANA x2",
+   "ev": "newark.com per slot map; te.com page exists; stock not visible",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S57": {
+   "cls": {
+    "a": 1
+   },
+   "part": "22 mm latching E-stop",
+   "ev": "commodity; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S58": {
+   "cls": {
+    "a": 1
+   },
+   "part": "ABB DC switch 1000 V 32 A 3-pole",
+   "ev": "ledandsolar.co.uk (UK) per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S59": {
+   "cls": {
+    "a": 1
+   },
+   "part": "Littelfuse MEGA 58 V 150 A + holder 02981001ZXT",
+   "ev": "littelfuse.com product page exists (0298150 series); retailer stock not read; holder listing 32 VDC (verify)",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S60": {
+   "cls": {
+    "c": 2
+   },
+   "part": "custom heavy-copper fuse / distribution boards x2 (+ 8 stock MEGA fuses and holders)",
+   "ev": "custom ($120 est each); stock fuse blocks exist (Blue Sea 5191 MRBF 58 V DC)",
+   "lead": "custom: ESTIMATE 1–3 weeks (PCB/copper fab)",
+   "verified": true,
+   "sub": ""
+  },
+  "S61": {
+   "cls": {
+    "c": 1
+   },
+   "part": "custom safety board (15 s watchdog, cut latch, K3 driver)",
+   "ev": "no stock equivalent found; custom ($150 est)",
+   "lead": "custom: ESTIMATE 2–4 weeks design + fab",
+   "verified": true,
+   "sub": ""
+  },
+  "S62": {
+   "cls": {
+    "c": 1
+   },
+   "part": "custom tinned-copper bus bar, 54.6 V class",
+   "ev": "stock bars found are rated 48 V DC (Blue Sea PowerBar MaxiBus 250 A in stock at retailers)",
+   "lead": "custom: ESTIMATE 1–2 weeks (machined bar)",
+   "verified": true,
+   "sub": ""
+  },
+  "S63": {
+   "cls": {
+    "a": 2,
+    "d": 2,
+    "na": 8
+   },
+   "part": "2x hand-rail 12 V 54 A converter (conditional QBE4120N060N76 + custom carrier) ; Mean Well DDR-120C-12 ; Pololu D36V28F6",
+   "ev": "QBE4120N060N76: aggregator listings show 117 in stock / 1,196 pcs, factory lead time 4–6 weeks (chipsfind, xilinx-components; reseller data, unverified), partial match (OVP ~15 V vs 14 V, no trim/sense, carrier custom, cooling untested). DDR-120C-12, D36V28F6: not live-checked (pololu.com page exists; D36V28F6 input max 50 V, used from 12 V)",
+   "lead": "QBE factory lead 4–6 weeks (aggregator); carrier ESTIMATE 2–4 weeks",
+   "verified": false,
+   "sub": "hand rails conditional x2"
+  },
+  "S64": {
+   "cls": {
+    "a": 1
+   },
+   "part": "Mean Well DDR-15L-5",
+   "ev": "digikey per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S65": {
+   "cls": {
+    "a": 4,
+    "c": 1,
+    "na": 2
+   },
+   "part": "4x PN Labs Protect 5–30 V ; 1x custom 58 V-class charge-path OVC",
+   "ev": "pnlabs.ca per slot map; not live-checked. Charge-path OVC custom ($40 est)",
+   "lead": "OVC ESTIMATE 1–2 weeks",
+   "verified": false,
+   "sub": ""
+  },
+  "S66": {
+   "cls": {
+    "c": 1
+   },
+   "part": "custom supercapacitor reserve bank, 54.6 V class (~2.05 F, 1.5 kJ usable 54.6→39 V, 0.6 kg)",
+   "ev": "stock module Eaton XLR-48R6167-R 48 V 166 F listed in stock at resellers (3–534 pcs) but rated 48 V",
+   "lead": "custom assembly ESTIMATE 1–3 weeks",
+   "verified": true,
+   "sub": ""
+  },
+  "S67": {
+   "cls": {
+    "c": 1
+   },
+   "part": "custom regen brake clamp (resistor, switch, comparator), <60 V trip, 0.3 kg",
+   "ev": "stock brake chopper modules exist (Akrodyn BC-18000-90-0R400 10–90 VDC 6 kW CHF 279, 'in stock'; Pololu VClamp is a low-voltage part) — fit unverified",
+   "lead": "custom ESTIMATE 1–2 weeks",
+   "verified": true,
+   "sub": ""
+  },
+  "S68": {
+   "cls": {
+    "a": 1
+   },
+   "part": "Mill-Max 811-22-003-30-050101 x3 (+ charge fuse, ideal diode unspecified)",
+   "ev": "digikey per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S69": {
+   "cls": {
+    "a": 2
+   },
+   "part": "Adafruit 40 mm 4 ohm 5 W (3968) x2",
+   "ev": "adafruit.com per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S70": {
+   "cls": {
+    "a": 1
+   },
+   "part": "Adafruit MAX98357A x2",
+   "ev": "adafruit.com per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S71": {
+   "cls": {
+    "a": 1
+   },
+   "part": "Dayton PC83-8",
+   "ev": "parts-express.com per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S72": {
+   "cls": {
+    "a": 1
+   },
+   "part": "TPA3116D2 amplifier board",
+   "ev": "parts-express.com per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S73": {
+   "cls": {
+    "a": 2
+   },
+   "part": "Adafruit NeoPixel 5 mm (1938) + acrylic lenses",
+   "ev": "adafruit.com per slot map; lenses commodity; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S74": {
+   "cls": {
+    "a": 1
+   },
+   "part": "Noctua NF-A12x25 PWM",
+   "ev": "newegg.com per slot map; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S75": {
+   "cls": {
+    "defer": 1
+   },
+   "part": "PCM brick (deferred to later phase)",
+   "ev": "slot map",
+   "lead": "",
+   "verified": true,
+   "sub": ""
+  },
+  "S76": {
+   "cls": {
+    "a": 1
+   },
+   "part": "2/0 AWG tinned cable 12 ft",
+   "ev": "commodity, in stock (not live-checked)",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S77": {
+   "cls": {
+    "c": 1
+   },
+   "part": "distribution lump (bus links, terminals), $300 ESTIMATE",
+   "ev": "slot map lists it as a custom ESTIMATE lump; no part list",
+   "lead": "ESTIMATE 1–2 weeks (copper links) ",
+   "verified": true,
+   "sub": ""
+  },
+  "S78": {
+   "cls": {
+    "a": 8
+   },
+   "part": "12 AWG silicone leads + XT90 pairs",
+   "ev": "commodity, in stock (not live-checked)",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S79": {
+   "cls": {
+    "a": 10
+   },
+   "part": "Deutsch DTM kits x98 + CAN cable + terminators",
+   "ev": "commodity connectors (flagtronics per slot map), not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S80": {
+   "cls": {
+    "a": 1
+   },
+   "part": "logic rail wiring (from S78 spools)",
+   "ev": "commodity",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S81": {
+   "cls": {
+    "a": 1
+   },
+   "part": "E-stop loop wiring (from S78 spools)",
+   "ev": "commodity",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  },
+  "S82": {
+   "cls": {
+    "a": 1
+   },
+   "part": "PTFE Bowden sheath ~81 m + tendon line",
+   "ev": "commodity, unpriced; not live-checked",
+   "lead": "",
+   "verified": false,
+   "sub": ""
+  }
+ }
+}

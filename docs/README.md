@@ -102,6 +102,8 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 | `docs/electrical/POWER_6S.md` | 6S power system for the AK45-10 knees |
 | `docs/electrical/POWER_DIST_FIT_OPTIONS.md` | contactor and fuse-distribution fit: rear electronics pod, option A (Craig confirmed 2026-12-09 11:56 PM PT; needs-OK 1a closed) |
 | `docs/electrical/REGEN_BRAKING.md` | Regenerative braking on the 6S bus |
+| `docs/electrical/REGEN_LIMIT_SPEC.md` | Six-foot L firmware regen-braking limit spec (proposal, ESTIMATES, current as of Dec 12, 2026, 8:33 PM PT, includes the stance-last rerun and section 13, option (b) with the priority clip order: 17/19 walking, leg bus at most 56.9 V, about +0.35 kg and +$30-40, all ESTIMATES) |
+| `docs/electrical/REGEN_LIMIT_SPEC.html` | HTML render of `docs/electrical/REGEN_LIMIT_SPEC.md` (same content, same date) |
 | `docs/electrical/RESERVE_BANK_ELECTRONICS.md` | Reserve-bank electronics, 6S bus, one 10S supercap string |
 | `docs/electrical/pinout.md` | Unit-1 hardware pin mapping and power specs |
 
