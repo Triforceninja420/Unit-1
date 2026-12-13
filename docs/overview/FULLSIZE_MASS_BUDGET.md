@@ -10,6 +10,8 @@ Date: 2026-12-12, about 6:20 AM PT. Craig's target (5:52 AM PT): **80-100 kg tot
 
 **Update (2026-12-12, 8:55 AM PT): scenario C adopted.** The later-phase shoulder girdle (4 joints) and neck roll are deferred to later phase, and the PCM brick is left out until a measured thermal need sizes it (recommended option, Craig's standing rule). **Six-foot L design mass: 98.74 kg (ESTIMATE)**, 1.26 kg under the 100 kg ceiling. Priced list $31,565.37 ($29,705.37 stock + $1,860.00 custom ESTIMATE). Section 10.
 
+**Update (2026-12-12, about 4:35 PM PT): lower-shank taper and ankle linkage.** The PR #58 ankle clearance fix added +0.09 kg (heel post, 98.83 kg). The taper, the motor cradle and the stock linkage (real rod ends, rods and cranks replace the 0.40 kg per shank linkage ESTIMATE) add +1.13 kg: **99.96 kg (ESTIMATE), 0.04 kg under the 100 kg ceiling**. Priced list $31,822.57 (+$257.20 stock). PCM: the thermal ESTIMATE shows no need at the 25 °C central room, so S75 stays out. Sim at 99.96 kg: verify 5/5, stand 19/19, flat 18/19 (PR #54 gains). Section 11.
+
 Scale k = 1830/584 = 3.1336. The scaled sim model is 628.5 kg and the earlier budget estimate 694.5 kg; both come from mass x k^3 at the small model's density, not from real parts.
 
 ## 1. Answer
@@ -371,3 +373,44 @@ Removed: girdle elevation 2 x (AK80-64 0.85 kg + stage and spring 0.35 kg), gird
 **18 V question, settled under the same rule:** keep the STS3215 finger and splay servos on the stepped-down 12 V rails and the STS3032 eye servos on the 6 V buck (the recommended option).
 
 Scratch scripts and raw results (not in the repo) are in the box folder `/workspace/unit1_massbudget/`. Slot-fill scratch: `/workspace/slotfill88/sim/`. Mass-pass scratch: `/workspace/unit1_massred/`.
+
+## 11. Lower-shank taper and ankle linkage (2026-12-12, about 4:35 PM PT)
+
+Under Craig's standing auto-pick rule (recommended, stock first). Design picks only: nothing is ordered and nobody is contacted. Code: `sim/mujoco/six_foot_shank_taper.py`; results: `sim/mujoco/results/six_foot_shank_taper.json`. Practice sim sets only (ROBUST + TUNE, 19 flat); no held-out set was used. Every number is an ESTIMATE unless a source is given.
+
+**Geometry (shank frame, knee z = 0, ankle z = -448.1 mm):** CF tubes 2 x 45 x 2.25 mm from the knee fitting to -170 mm (unchanged); 7075-T6 motor cradle -170 to -335 mm (two 5 mm cheek plates either side of the X15-450, 89.6 x 87.0 mm, 40 % pocketed); 7075-T6 closed box, 3 mm wall, tapering from 76.0 x 80.0 mm at -335 mm to 56.0 x 58.0 mm at -430 mm; yoke around the ankle pitch bearings below. The X15-450 moves from 260 to 245 mm below the knee and 20 mm to the outer side: at full plantarflexion the heel lug hit the motor (-5.2 mm in PR #58), now +8.3 mm. Pitch crank 120 mm (1:1, as the sim's joint-level X15-450 limits), roll crank 54 mm (0.6:1). Rod centres 194.2 mm (pitch) and 221.0 mm (roll).
+
+**Loads (sim peaks, actuator-limited):** pitch rod 3.88 kN tension / 3.85 kN compression, roll rod 2.48 / 2.38 kN (the PR #58 figures of 2.2 / 1.5 kN were sized on the required torque, not on the 450 / 120 N.m actuator caps the sim reaches). Peak ground reaction 3.80 kN.
+
+| part | pick | check | margin |
+|---|---|---|---:|
+| rod ends (8) | Aurora CW-M10, 22.75 kN ultimate radial static, 80 g, $24.39 (motion.com) | vs 3.88 / 2.48 kN | SF 5.87 / 9.19 |
+| rods (4, one 1 m stock rod) | M10 x 1.5 class 8.8 (Grainger 25DL87), $15.20 | buckling over the full centres (conservative) | SF 2.96 / 3.69 |
+| rods, tension | as above, 58 mm2 x 580 MPa proof | | SF 8.68 / 13.59 |
+| pins (8) | shoulder screw 10 x 12 mm, M8, alloy steel, $3.10 | shear 49.3 MPa | large |
+| jam nuts | M10 DIN 439, 100-pack $22.08 | | |
+| pitch crank | 7075-T6, 120 mm, 12 x 32 mm at the hub (custom) | 465 N.m, 227 MPa | SF 2.22 on yield |
+| roll crank | 7075-T6, 54 mm, 10 x 18 mm at the hub (custom) | 134 N.m, 248 MPa | SF 2.03 on yield |
+| cradle | 7075-T6 cheeks 5 mm | von Mises 165 MPa | SF 3.04 |
+| taper box | 7075-T6, 3 mm wall | 52-69 MPa | SF 7.26-9.70 |
+| CF tubes | 45 x 2.25 | 72 MPa vs 250 MPa allowable | SF 3.47 |
+| stiffness | whole shank | ankle deflection 2.92 mm sagittal, 0.31 mm frontal | rule 4.48 mm |
+
+**Mass per leg (ESTIMATE):** shank +0.36 kg (removed: old linkage line 0.40, CF tube below the cradle 0.26, two lower end fittings 0.36; added: cradle 0.37, taper yoke 0.30, AK80-64 standoff 0.08, cranks 0.165 + 0.08, crank-side rod ends 0.16, rods 0.15, nuts and pins 0.06, fasteners 6 % 0.02); foot +0.25 kg (lug-side rod ends and pins 0.19, fasteners 0.01, the PR #58 heel post 0.045).
+
+| segment | scenario C (98.74 kg) | this pass (99.96 kg) | change kg |
+|---|---:|---:|---:|
+| Shank (x2) | 13.75 | 14.48 | +0.73 |
+| Foot + ankle (x2) | 5.09 | 5.58 | +0.49 |
+| other segments | 79.90 | 79.90 | +0.00 |
+| **Total** | **98.74** | **99.96** | **+1.22** |
+
+Frame category 15.98 to 17.14 kg (linkage counts as frame, as before); fasteners 5.59 to 5.65 kg. Against the 98.83 kg after PR #58: +1.13 kg. The sim model now carries the same masses (99.96 kg).
+
+**Sim at 99.96 kg (PR #54 per-joint gains, controller files not touched):** verify 5/5, stand 19/19 (max end tilt 1.12°), **flat 18/19** (fail: seed4). Leg-to-leg envelope gap **73.9 mm** minimum on the passing runs (rule 62.67 mm, +11.2 mm); 45.7 mm on the failing run before it fell. Bare foot-to-foot gap -44.6 mm (was -49.4 mm): the feet still cross, a foot-placement controller item, not fixed here. Control run with the same geometry at the PR #57 masses (98.74 kg): flat 18/19, gap 86.3 mm, so the geometry itself costs no clearance; the drop from 83.2 mm comes from the heavier legs changing the gait (the battery is chaotic, see the PR #58 note on k).
+
+**PCM brick (S75), thermal ESTIMATE (no bench measurement exists):** torso heat 79.4 W standing and 103.2 W walking (Jetson Orin Nano Super 25 W MAXN, compute supply, two Orion-Tr no-load 8.7 W, 32 finger servos idle 19.2 W and their rail loss, sensors, fan and audio, 8 torso actuator drivers idle 8 W, pack I²R 2.6 / 18.2 W from Molicel P42A 16 mΩ DC, waist copper losses at assumed RMS torques). One lump with the repo method (four air faces 0.686 m², film 9 W/m²K, 2 mm skin and 1.0 mm shell at k 0.2, skin k unsourced), effective heat capacity 12.5 kJ/K, trip at 39 °C on the skin's inner face, 30 min session: **no trip in 30 min at 20 or 25 °C rooms, standing or walking**; standing also holds at 30 °C. A need appears only in warm rooms: walking 0.27 kg at 30 °C and 0.73 kg at 35 °C, standing 0.53 kg at 35 °C. **Result: not needed at the central 25 °C room; S75 stays out (not slotted).** Separate flag: the sim's walking duty on the torso-mounted RS03 / RS06 (hip yaw RMS 25.9-26.4 N.m and shoulder pitch 37.8-39.6 N.m against the RS03's 20 N.m rating) would put about 566 W of copper loss in the torso, above those actuators' own continuous ratings; that is an arm / hip-yaw duty item for the controller or the actuator picks, not something a PCM brick can cover.
+
+**For the fabricator:** X15-450 output flange and the 120 mm crank hub; cradle bolting to the X15-450 housing; AK80-64 standoff; ankle pitch bearings in the yoke; rod-end thread engagement and jam-nut torque; real part masses; heel post and lug brackets; the torso heat bench measurement (30 min walking session at a known room temperature, PCM out) to confirm or replace the S75 estimate.
+
+Scratch scripts and raw results (not in the repo): `/workspace/shank-taper-rodends/work/`.
