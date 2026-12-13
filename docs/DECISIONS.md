@@ -3589,3 +3589,11 @@ Craig approved applying the recommended items of the six-foot L optimization sca
 **Open / flags (not decided here):** the mass is 6.85 kg over the 100 kg target (slightly over was approved at 6:16 PM PT, before these items); shoulder pitch RS03 at 1.9 x its rating; hip yaw RS04 at the 40 N·m limit; elbow RS03 20.9 / 21.2 vs 20 N·m; the smallest leg-to-leg envelope gap on a passing run is 57.3 mm (seed9) against the 62.67 mm rule, a probe value outside the strict pass test; ankle roll RS04 joint RMS 54 vs 40 N·m (as PR #72). **For the fabricator:** the parked items above, the RS00 wrist fit (11 mm wider, 7 mm deeper), the SD-1000L-12 fallback cooling, the nvpmodel mode ID, the 4 x BMOD0058 packaging, the custom over-voltage cutoffs and converters, bench duty of hip yaw and shoulder pitch.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-12, about 9:15 PM PT — Six-foot L hand-rail converter swap made the sim default (Craig 8:53 PM PT)
+
+**Decision (Craig, 8:53 PM PT; push go 9:03 PM PT):** the hand-converter variant measured in the optimization-scan entry (custom carrier around the stock NetPower QBE4120N060N76 brick, about 0.17 kg each against the 2.16 kg custom placeholders) is now the default of `sim/mujoco/six_foot_optapply.py` (`OPT_HANDCONV=0` restores the pre-swap model). The slot map pick stays conditional on the bench cooling test (partial-match rule); nothing is slotted and nothing is ordered.
+
+**Result (ESTIMATES, practice sets only):** mass 106.85 kg to **102.63 kg (226.3 lb)** (-4.22 kg with fasteners). Sim: verify 5/5, stand 19/19, flat 19/19 (PR #78 default: 18/19, fail mass_+4pct). Priced total unchanged at $31,662.29 (the two converters are unpriced; ESTIMATE $190-310 each).
+
+**Open:** the bench cooling test of the QBE4120N060N76 (for the fabricator); if it fails the placeholders stay (+4.2 kg) or the SD-1000L-12 fallback applies. No approved spec of the small-scale sizes changed with this entry.
