@@ -1,15 +1,15 @@
-"""Six-foot full-size L paper model (sim/unit1_L_fullsize_6ft.json): the file loads, carries the 1830/584 scale factor, and the small L is unchanged."""
+"""Six-foot full-size L paper model (sim/unit1_L_fullsize_6ft.json): the file loads, carries the 1830/584 scale factor, and its
+base matches the six-foot-owned frozen small-L snapshot sim/unit1_L_fullsize_6ft_base.json (no import of sim/variants.py; decoupling D1)."""
 import json
 import os
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(ROOT, "sim"))
 PATH = os.path.join(ROOT, "sim", "unit1_L_fullsize_6ft.json")
+BASE = os.path.join(ROOT, "sim", "unit1_L_fullsize_6ft_base.json")
 
 
-def load():
-    with open(PATH) as f:
+def load(p=PATH):
+    with open(p) as f:
         return json.load(f)
 
 
@@ -28,6 +28,18 @@ def test_scale_factor():
     assert abs(d["scale_powers"]["k4_static_torque"] - k ** 4) < 1e-9
 
 
-def test_small_L_untouched():
-    import variants as V
-    assert V.VARIANTS["L"]["H"] == 584 and V.VARIANTS["L"]["s"] == 1.30
+def test_base_matches_frozen_snapshot():
+    d, b = load(), load(BASE)
+    assert b["size"] == d["base_model"]["size"] == "L"
+    assert b["H_mm"] == d["base_model"]["H_mm"] == 584
+    assert b["s"] == d["base_model"]["s"] == 1.30
+    assert b["standing_mm"] == d["base_model"]["standing_mm"]
+    k = d["scale_factor"]
+    assert abs(k - 1830 / b["H_mm"]) < 1e-12
+    assert abs(d["clearance"]["scaled_mm"] - b["clearance_rule_mm"] * k) < 1e-9
+    assert abs(d["mass_kg"]["total_with_full_skin"] - b["mass_full_kg"] * k ** 3) < 0.01
+
+
+def test_no_small_scale_import():
+    src = open(os.path.abspath(__file__)).read()
+    assert ("import " + "variants") not in src

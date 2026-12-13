@@ -1,0 +1,28 @@
+{
+ "name": "unit1_L_fullsize_6ft_base",
+ "what": "Frozen small-scale L base values the six-foot L (sim/unit1_L_fullsize_6ft.json) is scaled from. Six-foot-owned copy, so six-foot code and tests do not import sim/variants.py (decoupling D1, Craig's go 4:39 PM PT Dec 12, 2026). Values are copied, not recomputed; nothing here changes the small-scale models.",
+ "frozen_from": {
+  "repo_commit": "0ccfcc0",
+  "date": "2026-12-12",
+  "sources": [
+   "sim/variants.py VARIANTS['L'], SKIN_DENSITY, SKIN_AREA_M2_AT_450, SKIN_CLASSES['Standard']",
+   "sim/unit1_L_fullsize_6ft.json base_model (standing_mm) and mass_kg.basis (mass0 full)"
+  ]
+ },
+ "size": "L",
+ "H_mm": 584,
+ "s": 1.3,
+ "wall_k": 1.0,
+ "pin_mm": [
+  9.525,
+  6.223
+ ],
+ "femur_cm3": 120.68,
+ "skin_class": "Standard",
+ "skin_thickness_mm": 3.4,
+ "skin_density_g_cm3": 1.07,
+ "skin_area_m2_at_H450": 0.12196261682242988,
+ "standing_mm": 587.5,
+ "mass_full_kg": 22.5706,
+ "clearance_rule_mm": 20.0
+}
