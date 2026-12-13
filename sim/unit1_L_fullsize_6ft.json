@@ -3,10 +3,10 @@
  "label": "six-foot target (1830 mm), full-size L",
  "file_version": 1,
  "created": "2026-12-12, Craig ruling 4:55-5:00 AM PT (voice): rescale L from H 584 mm to 1830 mm; geometry first, motors not pre-assigned",
- "status": "PAPER MODEL ONLY. A parallel full-size effort (Craig, 5:03 AM PT): the small-scale models stay as they are, and a later review decides what small-scale work ports over. Not an official size; S, HD-S, M, HD-M, L and HD in sim/variants.py are unchanged. Nothing built, quoted or simulated; every number is a scaled repo value or an ESTIMATE.",
+ "status": "PAPER MODEL ONLY. A parallel full-size effort (Craig, 5:03 AM PT): the small-scale models stay as they are, and a later review decides what small-scale work ports over. Not an official size; the small-scale sizes S, HD-S, M, HD-M, L and HD are unchanged. Nothing built, quoted or simulated; every number is a scaled repo value or an ESTIMATE.",
  "base_model": {
-  "module": "sim/variants.py",
-  "symbol": "VARIANTS",
+  "module": "sim/unit1_L_fullsize_6ft_base.json",
+  "symbol": "frozen small-L base snapshot (copied from the small-scale model at 0ccfcc0; decoupling D1/D2)",
   "size": "L",
   "H_mm": 584,
   "s": 1.3,
@@ -41,11 +41,11 @@
   "note": "Gaps scale with geometry: 20 x 1830/584 = 62.67 mm. The plain 20 mm rule still holds (62.67 >= 20). Parts that do not scale (catalog actuators, bearings, connectors, fasteners) are not placed yet; their clearances are re-checked once selected (TBD)."
  },
  "skin": {
-  "material": "Dragon Skin 10, 1.07 g/cm3 (sim/variants.py)",
+  "material": "Dragon Skin 10, 1.07 g/cm3 (small-L skin, frozen in sim/unit1_L_fullsize_6ft_base.json)",
   "thickness_scaled_mm": 10.65,
   "mass_scaled_kg": 22.99,
   "alt_keep_3p4mm_kg": 7.34,
-  "basis": "sim/variants.py skin_g: area 0.122 m2 at H 450 x (H/450)^2 x thickness; scaled case x k^3"
+  "basis": "small-L skin_g (frozen in sim/unit1_L_fullsize_6ft_base.json): area 0.122 m2 at H 450 x (H/450)^2 x thickness; scaled case x k^3"
  },
  "mass_kg": {
   "total_with_full_skin": 694.48,
@@ -63,7 +63,7 @@
  },
  "actuators_assigned": null,
  "actuator_requirements": {
-  "method": "sim/actuator_sizing_literal.py req() run on L with leg_mm x k and mass x k^3 at v = 1.4 x sqrt(k); sleeve term x k^3 and the RSU sim balance peaks x k^4 added (ESTIMATE). Peak includes the 1.2 margin; speed includes the 1.25 swing headroom.",
+  "method": "small-L literal actuator-sizing req() (run once 2026-12-12; the results are frozen in this file) on L with leg_mm x k and mass x k^3 at v = 1.4 x sqrt(k); sleeve term x k^3 and the RSU sim balance peaks x k^4 added (ESTIMATE). Peak includes the 1.2 margin; speed includes the 1.25 swing headroom.",
   "per_joint": {
    "hip_pitch": {
     "peak_Nm": 1211.6,
@@ -112,7 +112,7 @@
  "power_battery": {
   "pack_scaled_Wh": 6646.1,
   "pack_scaled_kg": 27.69,
-  "basis": "L pack Nexus 6S2P P50B 216 Wh, 900 g (bom/power_6s.py) x k^3",
+  "basis": "L pack Nexus 6S2P P50B 216 Wh, 900 g (small-L 6S pack value, frozen here) x k^3",
   "power_scale": "x k^3.5 = 54.47",
   "standing_runtime_min": [
    93.8,
@@ -149,7 +149,7 @@
    "Nabtesco RV-110E listing from $1,400 (imssupply.com)",
    "Formlabs Tough 2000 from $149 (formlabs.com)",
    "Dragon Skin 10 gallon $205.70 (nmclay.com)",
-   "L pack $252 (bom/power_6s.py)"
+   "L pack $252 (small-L 6S pack price, frozen here)"
   ],
   "phases": {
    "phase_one_all_custom_usd": [
@@ -157,7 +157,7 @@
     171715
    ],
    "phase_one_band_vs_100k": "$100-200k",
-   "phase_one_basis": "build-at-any-cost (Craig 5:06 AM PT): custom actuators ESTIMATE = catalog-equivalent hardware $52,000 x 1.231 prototype premium (39,844 / 32,376 from sim/custom_model.json source note) up to x2 that; machined structure ESTIMATE 3x resin; skin, pack and electronics as below",
+   "phase_one_basis": "build-at-any-cost (Craig 5:06 AM PT): custom actuators ESTIMATE = catalog-equivalent hardware $52,000 x 1.231 prototype premium (39,844 / 32,376 from the small-L custom model source note, frozen here) up to x2 that; machined structure ESTIMATE 3x resin; skin, pack and electronics as below",
    "phase_two_with_verified_swaps_usd": [
     52526,
     97691
