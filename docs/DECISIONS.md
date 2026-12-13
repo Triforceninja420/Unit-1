@@ -3617,3 +3617,9 @@ Frame CAD rev B for the six-foot L is added under cad/frame_6ftL/revB/, re-appli
 - **Status:** DRAFT for review. Nothing is ordered and nobody is contacted.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-12, about 7:50 PM PT — S31 girdle elevation: stock MyActuator X8-90 replaces the RS04 + custom 3:1 stage (Craig go 7:48 PM PT)
+
+Stock first found a full match: MyActuator RMD-X8-P18-90-C-N, 1:1 (0.85 kg, 90 / 25 N·m, 10-57 V), against the joint-side requirement 79.5 / 15.9 N·m, 34 rpm (the "at the servo, before the 3:1" wording in the slot map was a mis-label). The custom 3:1 stage placeholder is retired; a gravity-assist spring kit remains a custom placeholder. Mass -1.57 kg: 101.20 kg on the 102.77 kg basis, 105.28 kg on the 106.85 kg design mass after PR #78, 101.06 kg with the hand-rail converter swap that PR #80 made the sim default, 102.20 kg on the 103.77 kg design mass after the shoulder pitch RS04 (PR #81) (ESTIMATE); cost +$650.00 to $32,372.29 from $31,722.29 (ESTIMATE). Regen limit must derate before 56 V. Detail: `docs/overview/FULLSIZE_MASS_BUDGET.md` section 17. Sim model `sim/mujoco/six_foot_girdle_neck.py` updated for the S31 mass and joint cap (rebuilt 101.20 kg). Re-applied on main 41ec3e0 after D5 (PR #74), the heel record (PR #75), the S63 conditional record (PR #77), the optimization-scan items (PR #78), the buildability and regen spec (PR #79), the hand-rail converter swap default (PR #80), the shoulder pitch RS04 (PR #81) and the frame CAD rev B text files (PR #83); append-only, main ab4d03f prefix checked by sha256 and length. Buildability script rerun on this tree (`python3 tools/buildability/buildability.py`): 69.23% buildable / applicable (126 / 182 positions), unchanged from main ab4d03f; S31 stays counted not buildable because the gravity-assist spring kit is still a custom sub-part.
+
+No approved spec of the small-scale sizes changed with this entry.
