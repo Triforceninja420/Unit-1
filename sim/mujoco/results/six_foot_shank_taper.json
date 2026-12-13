@@ -1,0 +1,1192 @@
+{
+ "title": "Six-foot L lower-shank taper, ankle linkage (rod ends, rods, cranks) and PCM need, scenario C",
+ "date": "2026-12-12",
+ "author": "Jade (Craig's standing auto-pick rule, 5:58 AM PT; recommended / stock-first)",
+ "estimate": "MuJoCo sim ESTIMATES (practice sets only: ROBUST + TUNE, 19 flat; no held-out set run); masses, section sizes, thermal inputs ESTIMATE unless a source is given",
+ "code": "sim/mujoco/six_foot_shank_taper.py",
+ "controller": "six_foot_retune.RETUNE_BLITE (PR #54 per-joint gains), unchanged",
+ "k": 3.1335616438,
+ "rule_mm": 62.67,
+ "geometry": {
+  "x15_450_centre_mm": {
+   "below_knee": 245.0,
+   "outboard_of_centre": 20.0,
+   "before": "260 below the knee, on the centre line (PR #58)"
+  },
+  "ak80_64_centre_mm": {
+   "below_knee": 230.0,
+   "outboard": 97.05
+  },
+  "lugs_foot_frame_mm": [
+   [
+    -120.0,
+    25.0,
+    10.0
+   ],
+   [
+    0.0,
+    90.0,
+    10.0
+   ]
+  ],
+  "crank_mm": [
+   120.0,
+   54.0
+  ],
+  "rod_c2c_mm": [
+   194.2,
+   221.0
+  ],
+  "rod_len_mm": [
+   138.2,
+   165.0
+  ],
+  "taper": [
+   {
+    "z_top_mm": -170.0,
+    "z_bottom_mm": -335.0,
+    "depth_x_mm": 89.6,
+    "width_y_mm": 87.0,
+    "centre_y_mm": 20.0
+   },
+   {
+    "z_top_mm": -335.0,
+    "z_bottom_mm": -354.0,
+    "depth_x_mm": 76.0,
+    "width_y_mm": 80.0,
+    "centre_y_mm": 18.0
+   },
+   {
+    "z_top_mm": -354.0,
+    "z_bottom_mm": -373.0,
+    "depth_x_mm": 72.0,
+    "width_y_mm": 75.6,
+    "centre_y_mm": 14.0
+   },
+   {
+    "z_top_mm": -373.0,
+    "z_bottom_mm": -392.0,
+    "depth_x_mm": 68.0,
+    "width_y_mm": 71.2,
+    "centre_y_mm": 10.0
+   },
+   {
+    "z_top_mm": -392.0,
+    "z_bottom_mm": -411.0,
+    "depth_x_mm": 64.0,
+    "width_y_mm": 66.8,
+    "centre_y_mm": 6.0
+   },
+   {
+    "z_top_mm": -411.0,
+    "z_bottom_mm": -430.0,
+    "depth_x_mm": 60.0,
+    "width_y_mm": 62.4,
+    "centre_y_mm": 2.0
+   },
+   {
+    "z_top_mm": -430.0,
+    "z_bottom_mm": -448.1,
+    "depth_x_mm": 56.0,
+    "width_y_mm": 58.0,
+    "centre_y_mm": 0.0
+   }
+  ],
+  "walls": {
+   "tubes": "2 x CF 45 x 2.25 mm at y = +-40.6 mm, knee fitting to z = -170 mm (unchanged)",
+   "cradle": "7075-T6, two cheek plates 5 mm, 40 % pocketed, either side of the X15-450, tube sockets on top",
+   "taper": "7075-T6 closed box, 3 mm wall (minimum machining gauge; stress does not govern)",
+   "yoke": "7075-T6 clevis around the ankle pitch bearings, z -430 to -448.1 mm"
+  }
+ },
+ "mass": {
+  "model_total_kg": 99.96,
+  "design_kg": 99.96,
+  "before_kg": 98.83,
+  "change_kg": 1.13,
+  "note": "model = design: the PR #58 heel post (+0.09 kg) was in the budget but not the model and is now in both; 6 % fasteners included",
+  "per_leg": {
+   "shank": [
+    [
+     -0.4,
+     "old linkage line (rods + rod ends, ESTIMATE) removed"
+    ],
+    [
+     -0.2614,
+     "CF tubes below the cradle top removed"
+    ],
+    [
+     -0.36,
+     "two lower 7075 end fittings removed (the cradle takes the tube ends)"
+    ],
+    [
+     0.37,
+     "7075 motor cradle (cheek plates + tube sockets)"
+    ],
+    [
+     0.3,
+     "7075 tapered yoke (box section) + ankle bearing bosses"
+    ],
+    [
+     0.08,
+     "AK80-64 lateral standoff bracket"
+    ],
+    [
+     0.165,
+     "pitch crank, 7075-T6, 120 mm, 12 x 32 mm arm at the hub, bolted to the X15-450 output flange"
+    ],
+    [
+     0.08,
+     "roll crank, 7075-T6, 54 mm, 10 x 18 mm arm at the hub"
+    ],
+    [
+     0.16,
+     "two CW-M10 rod ends (crank side)"
+    ],
+    [
+     0.1503,
+     "two M10 rods"
+    ],
+    [
+     0.06,
+     "four M10 thin jam nuts + two crank shoulder screws"
+    ],
+    [
+     0.0206,
+     "fasteners 6 % of the net shank change (budget convention)"
+    ]
+   ],
+   "foot": [
+    [
+     0.19,
+     "two CW-M10 rod ends + two lug shoulder screws (foot side)"
+    ],
+    [
+     0.0114,
+     "fasteners 6 % of the foot-side hardware (budget convention)"
+    ],
+    [
+     0.045,
+     "heel post (PR #58 +0.09 kg robot, in the budget since PR #58, now in the model)"
+    ]
+   ]
+  }
+ },
+ "sim": {
+  "verify": "5/5",
+  "verify_rows": [
+   {
+    "check": "1 geometry loads",
+    "ok": true,
+    "detail": "compiled, nbody 40, mass 99.96 kg, warnings 0"
+   },
+   {
+    "check": "2 joint limits / no interpenetration",
+    "ok": true,
+    "detail": "lo<hi True, ranges equal small L True, self-penetration >1 mm at default pose: []"
+   },
+   {
+    "check": "3 clearance",
+    "ok": true,
+    "detail": "rule 62.67 mm; walking RSU leg-to-leg shortfall logged as known issue (flagged); swing lateral offset +0.00 mm applied; standing RSU 106.54 mm passes; sim probe minimum reported per run"
+   },
+   {
+    "check": "4 actuators assigned",
+    "ok": true,
+    "detail": "38 actuators, joints without actuator []; left-leg stall/no-load {'L_hip_roll': (352.9, 7.8), 'L_hip_pitch': (386.8, 7.8), 'L_knee': (358.2, 13.19), 'L_ankle_pitch': (450.0, 7.8), 'L_ankle_roll': (120.0, 7.85)}; set: scenario C + lower-shank taper, X15-450 245 mm below the knee and 20 mm outboard, linkage pick (cranks 120 / 54 mm, CW-M10 rod ends, M10 rods), design masses in the model (ESTIMATE)"
+   },
+   {
+    "check": "5 controller init + 1 s standing",
+    "ok": true,
+    "detail": "Walker settled, stepped 1.001 s, NaN False, pelvis z 0.978 m, tilt 0.10 deg"
+   }
+  ],
+  "stand": "19/19, max end tilt 1.12 deg",
+  "flat": {
+   "flat_strict": "18/19",
+   "fails": [
+    "seed4"
+   ],
+   "env_gap_min_strict_mm": 73.9,
+   "env_gap_min_strict_pair": [
+    "R_env4",
+    "L_sole_ball",
+    7.12
+   ],
+   "env_gap_min_strict_run": "seed1",
+   "env_gap_min_all_upright_mm": 45.7,
+   "env_gap_min_all_pair": [
+    "L_env4",
+    "R_foot_struct",
+    4.92
+   ],
+   "env_gap_min_all_run": "seed4",
+   "bare_leg_gap_min_strict_mm": -44.6,
+   "median_speed_strict_mps": 0.7481
+  },
+  "flat_runs": [
+   {
+    "run": "seed0",
+    "fell": false,
+    "strict": true,
+    "sp": 0.76,
+    "end_tilt_deg": 0.6,
+    "env_gap_mm": 95.3,
+    "env_pair": [
+     "R_env4",
+     "L_foot_col0",
+     7.8
+    ],
+    "leg_gap_mm": -44.6
+   },
+   {
+    "run": "seed1",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7343,
+    "end_tilt_deg": 0.8,
+    "env_gap_mm": 73.9,
+    "env_pair": [
+     "R_env4",
+     "L_sole_ball",
+     7.12
+    ],
+    "leg_gap_mm": 31.6
+   },
+   {
+    "run": "seed2",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7918,
+    "end_tilt_deg": 0.6,
+    "env_gap_mm": 88.0,
+    "env_pair": [
+     "R_env4",
+     "L_sole_ball",
+     7.16
+    ],
+    "leg_gap_mm": -29.7
+   },
+   {
+    "run": "seed3",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6921,
+    "end_tilt_deg": 1.0,
+    "env_gap_mm": 100.8,
+    "env_pair": [
+     "R_env4",
+     "L_sole_ball",
+     7.12
+    ],
+    "leg_gap_mm": 30.0
+   },
+   {
+    "run": "seed4",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 33.8,
+    "env_gap_mm": 45.7,
+    "env_pair": [
+     "L_env4",
+     "R_foot_struct",
+     4.92
+    ],
+    "leg_gap_mm": -38.8
+   },
+   {
+    "run": "knee_x0.99",
+    "fell": false,
+    "strict": true,
+    "sp": 0.762,
+    "end_tilt_deg": 3.1,
+    "env_gap_mm": 109.1,
+    "env_pair": [
+     "L_env0",
+     "R_sole_ball",
+     2.44
+    ],
+    "leg_gap_mm": -17.6
+   },
+   {
+    "run": "knee_x1.01",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7711,
+    "end_tilt_deg": 0.8,
+    "env_gap_mm": 128.8,
+    "env_pair": [
+     "R_env4",
+     "L_sole_ball",
+     1.8
+    ],
+    "leg_gap_mm": -23.9
+   },
+   {
+    "run": "friction_x0.7",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7411,
+    "end_tilt_deg": 0.6,
+    "env_gap_mm": 120.6,
+    "env_pair": [
+     "L_env0",
+     "R_sole_ball",
+     1.6
+    ],
+    "leg_gap_mm": 37.5
+   },
+   {
+    "run": "mass_+3pct",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7073,
+    "end_tilt_deg": 0.7,
+    "env_gap_mm": 97.6,
+    "env_pair": [
+     "R_env4",
+     "L_foot_col0",
+     7.16
+    ],
+    "leg_gap_mm": -43.0
+   },
+   {
+    "run": "seed7",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7213,
+    "end_tilt_deg": 0.7,
+    "env_gap_mm": 102.5,
+    "env_pair": [
+     "R_env4",
+     "L_foot_col0",
+     7.12
+    ],
+    "leg_gap_mm": -38.1
+   },
+   {
+    "run": "seed8",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7091,
+    "end_tilt_deg": 1.8,
+    "env_gap_mm": 108.9,
+    "env_pair": [
+     "R_env4",
+     "L_sole_ball",
+     1.8
+    ],
+    "leg_gap_mm": -26.6
+   },
+   {
+    "run": "seed9",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7626,
+    "end_tilt_deg": 2.2,
+    "env_gap_mm": 80.0,
+    "env_pair": [
+     "R_env4",
+     "L_sole_ball",
+     7.16
+    ],
+    "leg_gap_mm": -15.0
+   },
+   {
+    "run": "mass_+4pct",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7481,
+    "end_tilt_deg": 0.8,
+    "env_gap_mm": 106.0,
+    "env_pair": [
+     "R_env4",
+     "L_foot_col0",
+     7.16
+    ],
+    "leg_gap_mm": -39.2
+   },
+   {
+    "run": "mass_+6pct",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6558,
+    "end_tilt_deg": 2.0,
+    "env_gap_mm": 115.5,
+    "env_pair": [
+     "L_env0",
+     "R_sole_ball",
+     2.48
+    ],
+    "leg_gap_mm": -2.4
+   },
+   {
+    "run": "friction_x0.65",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7497,
+    "end_tilt_deg": 1.1,
+    "env_gap_mm": 98.1,
+    "env_pair": [
+     "R_env4",
+     "L_sole_ball",
+     2.84
+    ],
+    "leg_gap_mm": -38.3
+   },
+   {
+    "run": "friction_x0.55",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6828,
+    "end_tilt_deg": 0.6,
+    "env_gap_mm": 86.3,
+    "env_pair": [
+     "R_env4",
+     "L_sole_ball",
+     1.92
+    ],
+    "leg_gap_mm": 19.5
+   },
+   {
+    "run": "knee_x0.985",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7688,
+    "end_tilt_deg": 0.6,
+    "env_gap_mm": 85.0,
+    "env_pair": [
+     "R_env4",
+     "L_foot_col0",
+     7.12
+    ],
+    "leg_gap_mm": -43.9
+   },
+   {
+    "run": "knee_x1.015",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7492,
+    "end_tilt_deg": 0.6,
+    "env_gap_mm": 94.5,
+    "env_pair": [
+     "R_env4",
+     "L_foot_col0",
+     7.12
+    ],
+    "leg_gap_mm": -43.0
+   },
+   {
+    "run": "seed10_mass_+2pct_friction_x0.75",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7088,
+    "end_tilt_deg": 1.0,
+    "env_gap_mm": 115.1,
+    "env_pair": [
+     "R_env4",
+     "L_sole_ball",
+     1.84
+    ],
+    "leg_gap_mm": 21.0
+   }
+  ],
+  "geometry_only_control": {
+   "flat_strict": "18/19",
+   "fails": [
+    "mass_+6pct"
+   ],
+   "env_gap_min_strict_mm": 86.3,
+   "env_gap_min_strict_pair": [
+    "R_env4",
+    "L_foot_col0",
+    7.92
+   ],
+   "env_gap_min_strict_run": "seed2",
+   "env_gap_min_all_upright_mm": 75.5,
+   "env_gap_min_all_pair": [
+    "R_env4",
+    "L_foot_struct",
+    5.32
+   ],
+   "env_gap_min_all_run": "mass_+6pct",
+   "bare_leg_gap_min_strict_mm": -49.4,
+   "median_speed_strict_mps": 0.7574,
+   "note": "same geometry, PR #57 masses (98.74 kg): isolates the mass effect"
+  },
+  "geometry_only_runs": [
+   {
+    "run": "seed0",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7732,
+    "end_tilt_deg": 0.9,
+    "env_gap_mm": 132.9,
+    "env_pair": [
+     "L_env0",
+     "R_sole_ball",
+     1.6
+    ],
+    "leg_gap_mm": 12.9
+   },
+   {
+    "run": "seed1",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7574,
+    "end_tilt_deg": 0.8,
+    "env_gap_mm": 96.3,
+    "env_pair": [
+     "R_env4",
+     "L_sole_foremid",
+     7.16
+    ],
+    "leg_gap_mm": -43.9
+   },
+   {
+    "run": "seed2",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7877,
+    "end_tilt_deg": 0.6,
+    "env_gap_mm": 86.3,
+    "env_pair": [
+     "R_env4",
+     "L_foot_col0",
+     7.92
+    ],
+    "leg_gap_mm": -49.4
+   },
+   {
+    "run": "seed3",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6845,
+    "end_tilt_deg": 1.2,
+    "env_gap_mm": 128.6,
+    "env_pair": [
+     "R_env4",
+     "L_sole_ball",
+     1.84
+    ],
+    "leg_gap_mm": -39.8
+   },
+   {
+    "run": "seed4",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7741,
+    "end_tilt_deg": 0.7,
+    "env_gap_mm": 98.0,
+    "env_pair": [
+     "R_env4",
+     "L_sole_foremid",
+     8.0
+    ],
+    "leg_gap_mm": -49.0
+   },
+   {
+    "run": "knee_x0.99",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7854,
+    "end_tilt_deg": 0.6,
+    "env_gap_mm": 118.1,
+    "env_pair": [
+     "R_env4",
+     "L_sole_foremid",
+     7.96
+    ],
+    "leg_gap_mm": -16.3
+   },
+   {
+    "run": "knee_x1.01",
+    "fell": false,
+    "strict": true,
+    "sp": 0.748,
+    "end_tilt_deg": 1.0,
+    "env_gap_mm": 93.3,
+    "env_pair": [
+     "R_env4",
+     "L_foot_col0",
+     7.84
+    ],
+    "leg_gap_mm": -42.3
+   },
+   {
+    "run": "friction_x0.7",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7501,
+    "end_tilt_deg": 0.7,
+    "env_gap_mm": 112.0,
+    "env_pair": [
+     "L_env0",
+     "R_sole_ball",
+     1.6
+    ],
+    "leg_gap_mm": 12.0
+   },
+   {
+    "run": "mass_+3pct",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7431,
+    "end_tilt_deg": 1.8,
+    "env_gap_mm": 120.4,
+    "env_pair": [
+     "R_env4",
+     "L_sole_foremid",
+     8.04
+    ],
+    "leg_gap_mm": -16.2
+   },
+   {
+    "run": "seed7",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7576,
+    "end_tilt_deg": 0.9,
+    "env_gap_mm": 114.0,
+    "env_pair": [
+     "L_env0",
+     "R_sole_ball",
+     2.44
+    ],
+    "leg_gap_mm": 17.9
+   },
+   {
+    "run": "seed8",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7043,
+    "end_tilt_deg": 0.6,
+    "env_gap_mm": 130.5,
+    "env_pair": [
+     "R_env4",
+     "L_sole_foremid",
+     7.96
+    ],
+    "leg_gap_mm": -2.0
+   },
+   {
+    "run": "seed9",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7582,
+    "end_tilt_deg": 0.7,
+    "env_gap_mm": 107.4,
+    "env_pair": [
+     "R_env4",
+     "L_sole_foremid",
+     7.12
+    ],
+    "leg_gap_mm": -28.4
+   },
+   {
+    "run": "mass_+4pct",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7415,
+    "end_tilt_deg": 0.8,
+    "env_gap_mm": 128.7,
+    "env_pair": [
+     "L_env0",
+     "R_sole_ball",
+     2.44
+    ],
+    "leg_gap_mm": -4.0
+   },
+   {
+    "run": "mass_+6pct",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 36.4,
+    "env_gap_mm": 75.5,
+    "env_pair": [
+     "R_env4",
+     "L_foot_struct",
+     5.32
+    ],
+    "leg_gap_mm": -49.0
+   },
+   {
+    "run": "friction_x0.65",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7142,
+    "end_tilt_deg": 0.9,
+    "env_gap_mm": 105.0,
+    "env_pair": [
+     "R_env0",
+     "L_sole_foremid",
+     2.0
+    ],
+    "leg_gap_mm": 1.1
+   },
+   {
+    "run": "friction_x0.55",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6373,
+    "end_tilt_deg": 1.0,
+    "env_gap_mm": 89.2,
+    "env_pair": [
+     "R_env4",
+     "L_sole_ball",
+     5.36
+    ],
+    "leg_gap_mm": 24.7
+   },
+   {
+    "run": "knee_x0.985",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7793,
+    "end_tilt_deg": 0.9,
+    "env_gap_mm": 119.6,
+    "env_pair": [
+     "R_env4",
+     "L_sole_foremid",
+     7.12
+    ],
+    "leg_gap_mm": -24.6
+   },
+   {
+    "run": "knee_x1.015",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7698,
+    "end_tilt_deg": 0.6,
+    "env_gap_mm": 110.0,
+    "env_pair": [
+     "L_env0",
+     "R_sole_ball",
+     2.44
+    ],
+    "leg_gap_mm": -29.3
+   },
+   {
+    "run": "seed10_mass_+2pct_friction_x0.75",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7292,
+    "end_tilt_deg": 1.7,
+    "env_gap_mm": 118.6,
+    "env_pair": [
+     "R_env4",
+     "L_sole_ball",
+     1.8
+    ],
+    "leg_gap_mm": 1.9
+   }
+  ],
+  "selfcheck": {
+   "full": {
+    "env_vs_thigh_mm": 19.4,
+    "lugs_vs_shank_mm": 6.7,
+    "lugs_vs_motors_mm": 8.3,
+    "motors_vs_foot_mm": 60.9,
+    "rods_vs_shank_mm": 20.0
+   },
+   "walk": {
+    "env_vs_thigh_mm": 116.9,
+    "lugs_vs_shank_mm": 29.1,
+    "lugs_vs_motors_mm": 58.3,
+    "motors_vs_foot_mm": 78.8,
+    "rods_vs_shank_mm": 20.0
+   }
+  }
+ },
+ "loads": {
+  "peaks": {
+   "tau_p": 450.0,
+   "tau_r": 120.0,
+   "w_p": 4.95,
+   "w_r": 4.17,
+   "F_p": 3875.4,
+   "F_r": 2475.86,
+   "F_p_t": 3875.4,
+   "F_p_c": 3845.9,
+   "F_r_t": 2475.86,
+   "F_r_c": 2381.56,
+   "grf": 3795.46
+  },
+  "note": "maxima over the 19 flat runs while upright; ankle joint torques reach the actuator caps (450 / 120 N.m), so the rod and crank loads are actuator-limited",
+  "sections": [
+   {
+    "z_mm": -160.0,
+    "what": "2 CF tubes 45 x 2.25",
+    "peak_Mx_Nm": 265.67,
+    "peak_My_Nm": 384.45,
+    "peak_T_Nm": 151.33,
+    "peak_N_N": 3699.53,
+    "peak_vm_MPa": 71.95,
+    "limit_MPa": 250.0,
+    "SF": 3.47
+   },
+   {
+    "z_mm": -245.0,
+    "what": "7075 cradle, 2 cheeks 5 mm",
+    "peak_Mx_Nm": 277.78,
+    "peak_My_Nm": 363.52,
+    "peak_T_Nm": 142.37,
+    "peak_N_N": 4852.18,
+    "peak_vm_MPa": 165.2,
+    "limit_MPa": 503.0,
+    "SF": 3.04
+   },
+   {
+    "z_mm": -335.0,
+    "what": "7075 cradle, 2 cheeks 5 mm",
+    "peak_Mx_Nm": 212.51,
+    "peak_My_Nm": 832.28,
+    "peak_T_Nm": 134.85,
+    "peak_N_N": 5624.62,
+    "peak_vm_MPa": 156.48,
+    "limit_MPa": 503.0,
+    "SF": 3.21
+   },
+   {
+    "z_mm": -380.0,
+    "what": "7075 box, wall 3 mm",
+    "peak_Mx_Nm": 203.99,
+    "peak_My_Nm": 829.16,
+    "peak_T_Nm": 134.85,
+    "peak_N_N": 5624.62,
+    "peak_vm_MPa": 51.88,
+    "limit_MPa": 503.0,
+    "SF": 9.7
+   },
+   {
+    "z_mm": -430.0,
+    "what": "7075 box, wall 3 mm",
+    "peak_Mx_Nm": 203.69,
+    "peak_My_Nm": 825.69,
+    "peak_T_Nm": 134.85,
+    "peak_N_N": 5624.62,
+    "peak_vm_MPa": 69.28,
+    "limit_MPa": 503.0,
+    "SF": 7.26
+   }
+  ],
+  "deflection_at_ankle_mm": {
+   "My": 2.92,
+   "Mx": 0.31,
+   "limit_mm": 4.48
+  }
+ },
+ "linkage": {
+  "pitch": {
+   "peak_tension_N": 3875,
+   "peak_compression_N": 3846,
+   "c2c_mm": 194.2,
+   "rod_end_SF": 5.87,
+   "rod_tension_SF_proof": 8.68,
+   "rod_buckling_N": 11391,
+   "rod_buckling_SF": 2.96,
+   "pin_shear_MPa": 49.3
+  },
+  "roll": {
+   "peak_tension_N": 2476,
+   "peak_compression_N": 2382,
+   "c2c_mm": 221.0,
+   "rod_end_SF": 9.19,
+   "rod_tension_SF_proof": 13.59,
+   "rod_buckling_N": 8798,
+   "rod_buckling_SF": 3.69,
+   "pin_shear_MPa": 31.5
+  },
+  "cranks": {
+   "pitch": {
+    "crank_mm": 120.0,
+    "arm_at_hub_mm": [
+     12.0,
+     32.0
+    ],
+    "hub_moment_Nm": 465.0,
+    "stress_MPa": 227.1,
+    "SF_yield": 2.22
+   },
+   "roll": {
+    "crank_mm": 54.0,
+    "arm_at_hub_mm": [
+     10.0,
+     18.0
+    ],
+    "hub_moment_Nm": 133.7,
+    "stress_MPa": 247.6,
+    "SF_yield": 2.03
+   }
+  },
+  "stock_parts": [
+   {
+    "item": "Aurora Bearing CW-M10 (female, right-hand M10 x 1.5, 10 mm bore, steel/steel)",
+    "qty": 8,
+    "each_usd": 24.39,
+    "usd": 195.12,
+    "rating": "22.75 kN ultimate radial static, 80 g",
+    "src": "motion.com/products/sku/00148520 (price); roladex.co.uk CW-M10 page (22.75 kN, 80 g)"
+   },
+   {
+    "item": "M10 x 1.5 threaded rod, steel class 8.8, 1 m (Grainger 25DL87, approved-vendor M20220.100.1000)",
+    "qty": 1,
+    "each_usd": 15.2,
+    "usd": 15.2,
+    "rating": "stress area 58 mm2, proof 580 MPa (class 8.8); 4 rods 138.2 / 165.0 mm x 2 = 606 mm from one 1 m rod",
+    "src": "raptorsupplies.com/pd/approved-vendor/m20220-100-1000"
+   },
+   {
+    "item": "shoulder screw 10 mm shoulder x 12 mm, M8 x 1.25, alloy steel (Value Collection 68062249)",
+    "qty": 8,
+    "each_usd": 3.1,
+    "usd": 24.8,
+    "rating": "crank and lug pins (10 mm bore of the rod ends)",
+    "src": "motion.com/products/sku/11757242"
+   },
+   {
+    "item": "M10 x 1.5 hex jam nut, DIN 439, steel zinc, package of 100 (8 used)",
+    "qty": 1,
+    "each_usd": 22.08,
+    "usd": 22.08,
+    "rating": "rod length lock",
+    "src": "ecomfasteners.com/products/m10-1-5-hex-jam-nuts-steel-zinc-din439"
+   }
+  ],
+  "stock_total_usd": 257.2,
+  "custom": "cranks (pitch 120 mm, roll 54 mm, 7075-T6), heel post and roll lug brackets, AK80-64 standoff: kept inside the existing S05 / S06 custom ESTIMATES ($300.00 + $200.00), not reduced"
+ },
+ "thermal": {
+  "stand_heat": {
+   "items": [
+    [
+     "Jetson Orin Nano Super, MAXN module power",
+     25.0
+    ],
+    [
+     "compute supply loss (90 % ESTIMATE)",
+     2.8
+    ],
+    [
+     "2x Orion-Tr 48/12-30 no-load (80 mA at 54.6 V each)",
+     8.74
+    ],
+    [
+     "finger servos idle, 32x STS3215 x 12 V x 0.05 A (ESTIMATE)",
+     19.2
+    ],
+    [
+     "12 V rail conversion loss at that load (87 %)",
+     2.87
+    ],
+    [
+     "CAN, IMU, ESP32, safety board, sensors (ESTIMATE)",
+     5.0
+    ],
+    [
+     "torso fan NF-A12x25 + audio idle (ESTIMATE)",
+     2.7
+    ],
+    [
+     "actuator driver idle, 8 torso units x 1 W (ESTIMATE)",
+     8.0
+    ],
+    [
+     "pack I2R, standing 400 W, 8.5 A x 36 mOhm (P42A DC 16 mOhm, +10 mOhm BMS / bus ESTIMATE)",
+     2.63
+    ],
+    [
+     "waist X12-320 / AK80-64 / RS03 copper at 8/3/1 N.m RMS (ESTIMATE)",
+     2.28
+    ]
+   ],
+   "base_W": 79.2,
+   "torso_actuator_copper_W": 0.2,
+   "torso_actuator_detail": {
+    "L_hip_yaw_act": 0.0,
+    "L_shoulder_pitch_act": 0.1,
+    "L_shoulder_roll_act": 0.0,
+    "R_hip_yaw_act": 0.0,
+    "R_shoulder_pitch_act": 0.1,
+    "R_shoulder_roll_act": 0.0,
+    "neck_tilt_act": 0.0
+   }
+  },
+  "walk_heat": {
+   "items": [
+    [
+     "Jetson Orin Nano Super, MAXN module power",
+     25.0
+    ],
+    [
+     "compute supply loss (90 % ESTIMATE)",
+     2.8
+    ],
+    [
+     "2x Orion-Tr 48/12-30 no-load (80 mA at 54.6 V each)",
+     8.74
+    ],
+    [
+     "finger servos idle, 32x STS3215 x 12 V x 0.05 A (ESTIMATE)",
+     19.2
+    ],
+    [
+     "12 V rail conversion loss at that load (87 %)",
+     2.87
+    ],
+    [
+     "CAN, IMU, ESP32, safety board, sensors (ESTIMATE)",
+     5.0
+    ],
+    [
+     "torso fan NF-A12x25 + audio idle (ESTIMATE)",
+     2.7
+    ],
+    [
+     "actuator driver idle, 8 torso units x 1 W (ESTIMATE)",
+     8.0
+    ],
+    [
+     "pack I2R, walking 1,051 W, 22.5 A x 36 mOhm (P42A DC 16 mOhm, +10 mOhm BMS / bus ESTIMATE)",
+     18.16
+    ],
+    [
+     "waist X12-320 / AK80-64 / RS03 copper at 15/10/5 N.m RMS (ESTIMATE)",
+     10.77
+    ]
+   ],
+   "base_W": 103.2,
+   "torso_actuator_copper_W": 566.4,
+   "torso_actuator_detail": {
+    "L_hip_yaw_act": 70.2,
+    "L_shoulder_pitch_act": 164.3,
+    "L_shoulder_roll_act": 55.7,
+    "R_hip_yaw_act": 73.0,
+    "R_shoulder_pitch_act": 149.7,
+    "R_shoulder_roll_act": 52.1,
+    "neck_tilt_act": 1.3
+   }
+  },
+  "pcm": {
+   "standing": [
+    {
+     "room_C": 20.0,
+     "q_W": 79.4,
+     "area_m2": 0.686,
+     "UA_W_per_K": 5.44,
+     "steady_interior_C": 34.6,
+     "minutes_to_trip_no_pcm": null,
+     "pcm_kg_for_30_min": 0.0
+    },
+    {
+     "room_C": 25.0,
+     "q_W": 79.4,
+     "area_m2": 0.686,
+     "UA_W_per_K": 5.44,
+     "steady_interior_C": 39.6,
+     "minutes_to_trip_no_pcm": null,
+     "pcm_kg_for_30_min": 0.0
+    },
+    {
+     "room_C": 30.0,
+     "q_W": 79.4,
+     "area_m2": 0.686,
+     "UA_W_per_K": 5.44,
+     "steady_interior_C": 44.6,
+     "minutes_to_trip_no_pcm": 39.3,
+     "pcm_kg_for_30_min": 0.0
+    },
+    {
+     "room_C": 35.0,
+     "q_W": 79.4,
+     "area_m2": 0.686,
+     "UA_W_per_K": 5.44,
+     "steady_interior_C": 49.6,
+     "minutes_to_trip_no_pcm": 12.9,
+     "pcm_kg_for_30_min": 0.53
+    }
+   ],
+   "walking_no_arm_copper": [
+    {
+     "room_C": 20.0,
+     "q_W": 103.2,
+     "area_m2": 0.686,
+     "UA_W_per_K": 5.44,
+     "steady_interior_C": 39.0,
+     "minutes_to_trip_no_pcm": null,
+     "pcm_kg_for_30_min": 0.0
+    },
+    {
+     "room_C": 25.0,
+     "q_W": 103.2,
+     "area_m2": 0.686,
+     "UA_W_per_K": 5.44,
+     "steady_interior_C": 44.0,
+     "minutes_to_trip_no_pcm": 56.0,
+     "pcm_kg_for_30_min": 0.0
+    },
+    {
+     "room_C": 30.0,
+     "q_W": 103.2,
+     "area_m2": 0.686,
+     "UA_W_per_K": 5.44,
+     "steady_interior_C": 49.0,
+     "minutes_to_trip_no_pcm": 26.1,
+     "pcm_kg_for_30_min": 0.27
+    },
+    {
+     "room_C": 35.0,
+     "q_W": 103.2,
+     "area_m2": 0.686,
+     "UA_W_per_K": 5.44,
+     "steady_interior_C": 54.0,
+     "minutes_to_trip_no_pcm": 9.5,
+     "pcm_kg_for_30_min": 0.73
+    }
+   ],
+   "walking_sim_arm_duty": [
+    {
+     "room_C": 20.0,
+     "q_W": 669.6,
+     "area_m2": 0.686,
+     "UA_W_per_K": 5.44,
+     "steady_interior_C": 143.1,
+     "minutes_to_trip_no_pcm": 6.7,
+     "pcm_kg_for_30_min": 4.06
+    },
+    {
+     "room_C": 25.0,
+     "q_W": 669.6,
+     "area_m2": 0.686,
+     "UA_W_per_K": 5.44,
+     "steady_interior_C": 148.1,
+     "minutes_to_trip_no_pcm": 4.8,
+     "pcm_kg_for_30_min": 4.55
+    },
+    {
+     "room_C": 30.0,
+     "q_W": 669.6,
+     "area_m2": 0.686,
+     "UA_W_per_K": 5.44,
+     "steady_interior_C": 153.1,
+     "minutes_to_trip_no_pcm": 3.0,
+     "pcm_kg_for_30_min": 5.06
+    },
+    {
+     "room_C": 35.0,
+     "q_W": 669.6,
+     "area_m2": 0.686,
+     "UA_W_per_K": 5.44,
+     "steady_interior_C": 158.1,
+     "minutes_to_trip_no_pcm": 1.3,
+     "pcm_kg_for_30_min": 5.58
+    }
+   ]
+  },
+  "basis": "one lump (repo method, docs/thermal/SKIN_OUTSIDE_MODEL.md): four air faces of the torso, film 9 W/m2K, 2 mm skin + 1.0 mm shell at k 0.2 (skin k UNSOURCED), effective heat capacity 12.5 kJ/K (half of the torso contents, ESTIMATE), cold start at room temperature, trip at 39 C on the skin inner face, 30 min session (SAFETY 6.6), PureTemp 37 210 kJ/kg at 36.5 C",
+  "result": "not needed at the 25 C central room (standing 79.4 W, walking 103.2 W: no trip within 30 min); needed only in warm rooms: walking 0.27 kg at 30 C, 0.73 kg at 35 C, standing 0.53 kg at 35 C. S75 stays out (not slotted).",
+  "arm_duty_flag": "the sim walking duty of the torso-mounted RS03 / RS06 (hip yaw RMS 25.9-26.4 N.m, shoulder pitch 37.8-39.6 N.m vs 20 N.m rated RS03) gives 566 W of copper loss: above the actuators own continuous rating, so it is an actuator / arm-controller item, not a PCM item"
+ }
+}
