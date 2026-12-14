@@ -3666,3 +3666,17 @@ Basis: the entry above, 104.32 kg. Decisions and spec text only; no part change,
 - **Docs:** docs/overview/FULLSIZE_MASS_BUDGET.md section 20 (and the decisions paragraph in docs/mechanical/SLOT_MAP_6FT_L.md).
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-14, about 8:30 AM PT — RSU ankle re-tune pass 3, daily step 5 (Jade, branch auto-opt-ankle-2026-12-14; auto-run under Craig's daily routine)
+
+Scheduled daily run (7:46 AM PT). Continues the 2026-12-13 pass (branch auto-opt-ankle-2026-12-13, not merged; its `--stance2` code is carried into this branch). Practice and tuning sets only, 2 processes at nice 19, 612 runs, 7:51-8:07 AM PT. All numbers are MuJoCo sim ESTIMATES. Commit on the branch: `9aed3c3` (code `sim/mujoco/rsu_tune.py --stance3` / `--export-stance3` and the `k_roll_f` candidate key, results `sim/mujoco/results/ankle_retune_2026-12-14.json`, results README row, write-up `docs/sim/ANKLE_RETUNE_2026-12-14.md`).
+
+- Strict stays 0 at every size (no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged.
+- Lever: stance width dw per side paired with the walk controller's lateral ankle-roll DCM feedback gain k_ank_roll (k_roll_f x the pick's value). L: dw 35 mm with k_roll_f 1.0 / 1.25 / 1.5, dw 30 mm with 1.25 / 1.5, dw 40 mm with 1.5. Other sizes: dw 0 mm with 0.75 / 1.25 / 1.5, dw 5 mm with 1.0 / 1.25 / 1.5.
+- **Adopted (pass rule met): HD-M** k_roll_f 1.25 (k_ank_roll -2.763 -> -3.453 rad/m), dw 0: upright 35 -> 37 of 54 practice runs, WIDE3 2 -> 6 of 6, stand 9 -> 14 of 19. **M** dw 5 mm (about 1.1 deg hip roll) with k_roll_f 1.5 (k_ank_roll -4.113 -> -6.169 rad/m): upright 5 -> 7 of 54.
+- Not adopted: S (14 -> 12), HD-S (0 -> 0, nothing stands), L (24 -> 17; best candidate dw 30 mm, k_roll_f 1.5 narrows the worst stand clearance -33.0 -> -22.4 mm but loses 6 stand runs), HD (43 -> 37). These keep their 12-13 picks (L dw 30 mm, k_ank 2; round-4 picks elsewhere).
+- Randomization widened one step (the 12-13 pass was stable): new practice set WIDE3, seeds 60-65, friction x0.40, pelvis mass +9 %, knee x0.955 / x1.045 and two combined runs. WIDE3 upright of 6 at the 12-13 records: HD 3, HD-M 2, L 2, S / HD-S / M 0. Push, terrain and latency are still not supported by the runner.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change. This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: adopt the HD-M and M candidates on this branch; next pass widens randomization one more step and tries the ankle-roll gain at L with dw 25-30 mm and roll-limit steps.
+
+No approved spec changed with this entry.
