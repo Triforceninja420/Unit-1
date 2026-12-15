@@ -3666,3 +3666,16 @@ Basis: the entry above, 104.32 kg. Decisions and spec text only; no part change,
 - **Docs:** docs/overview/FULLSIZE_MASS_BUDGET.md section 20 (and the decisions paragraph in docs/mechanical/SLOT_MAP_6FT_L.md).
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-15, about 8:20 AM PT — RSU ankle re-tune pass 4, daily step 5 (Jade, branch auto-opt-ankle-2026-12-15; auto-run under Craig's daily routine)
+
+Scheduled daily run (7:49 AM PT). Continues the 2026-12-14 pass (branch auto-opt-ankle-2026-12-14, not merged; its `--stance3` code and `k_roll_f` key are carried into this branch). Practice and tuning sets only, 2 processes at nice 19, 7:50-8:07 AM PT. All numbers are MuJoCo sim ESTIMATES. Write-up `docs/sim/ANKLE_RETUNE_2026-12-15.md`, code `sim/mujoco/rsu_tune.py --stance4` / `--export-stance4` (new candidate key `roll_lim_f`), results `sim/mujoco/results/ankle_retune_2026-12-15.json`.
+
+- Strict stays 0 at every size (no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged.
+- Lever: ankle-roll DCM gain (k_roll_f) fine steps, a new ankle-roll clip step (roll_lim_f 1.5 / 2.0 = 7.5 / 10 deg), and stance width dw 5-30 mm, 6 candidates per size around the 12-14 records.
+- **Nothing adopted.** Best candidate vs record, upright runs of 60: S 14 -> 13, HD-S 0 -> 0, M 7 -> 6, HD-M 43 -> 39, L 26 -> 21, HD 46 -> 43. All six sizes keep the 12-14 picks of record.
+- Randomization widened one step (the 12-14 pass was stable): new practice set WIDE4, seeds 70-75, friction x0.35, pelvis mass +10 %, knee x0.945 / x1.055 and two combined runs. WIDE4 upright of 6 at the kept records: HD 3, HD-M 2, L 2, S / HD-S / M 0. Push, terrain and latency are still not supported by the runner.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change. This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: nothing to merge from this pass; the roll-lever space looks exhausted, so the next pass should try a different lever (trunk pitch or swing-knee lift) and widen randomization to WIDE5.
+
+No approved spec changed with this entry.
