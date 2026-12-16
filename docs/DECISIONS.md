@@ -3666,3 +3666,17 @@ Basis: the entry above, 104.32 kg. Decisions and spec text only; no part change,
 - **Docs:** docs/overview/FULLSIZE_MASS_BUDGET.md section 20 (and the decisions paragraph in docs/mechanical/SLOT_MAP_6FT_L.md).
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-16, about 8:15 AM PT — RSU ankle re-tune pass 5, daily step 5 (Jade, branch auto-opt-ankle-2026-12-16; auto-run under Craig's daily routine)
+
+Scheduled daily run (7:46 AM PT). Continues the 2026-12-15 pass (branch auto-opt-ankle-2026-12-15, not merged; its `--stance4` code is carried into this branch). Practice and tuning sets only, 2 processes at nice 19, 7:48-8:05 AM PT, 684 runs. All numbers are MuJoCo sim ESTIMATES. Write-up `docs/sim/ANKLE_RETUNE_2026-12-16.md`, code `sim/mujoco/rsu_tune.py --stance5` / `--export-stance5`, results `sim/mujoco/results/ankle_retune_2026-12-16.json`. Part 1 commit 1b7c9a9.
+
+- Strict stays 0 at every size (no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged.
+- Lever (12-15 next-pass note): trunk pitch (+-0.05 rad), swing-knee lift (x0.8 / x1.25 of the record's swing-knee multiplier) and a stance-width step (dw +5 mm per side; L 30 -> 25 mm), 6 candidates per size around the 12-15 records.
+- **Adopted (pass rule met): HD-M** trunk -0.05 rad (about 2.9 deg backward lean): upright 45 -> 51 of 60 practice runs, WIDE5 0 -> 2 of 6. **L** trunk +0.05 rad (about 2.9 deg forward lean), dw 30 mm kept: upright 28 -> 30 of 60, WIDE5 2 -> 3 of 6.
+- Not adopted: S (14 -> 11), M (7 -> 5), HD (49 -> 43, dw 5 mm candidate), HD-S (0 -> 0). These keep the 12-15 picks of record.
+- Randomization widened one step (the 12-15 pass was stable): new practice set WIDE5, seeds 80-85, friction x0.30, pelvis mass +11 %, knee x0.935 / x1.065 and two combined runs. Push, terrain and latency are still not supported by the runner.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change. This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: adopt the HD-M and L trunk-pitch candidates on this branch; next pass widens randomization one more step and tries trunk-pitch fine steps around the new records.
+
+No approved spec changed with this entry.
