@@ -3666,3 +3666,16 @@ Basis: the entry above, 104.32 kg. Decisions and spec text only; no part change,
 - **Docs:** docs/overview/FULLSIZE_MASS_BUDGET.md section 20 (and the decisions paragraph in docs/mechanical/SLOT_MAP_6FT_L.md).
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-17, about 8:20 AM PT — RSU ankle re-tune pass 6, daily ankle auto-tune, step 5 (Jade, branch auto-opt-ankle-2026-12-17; under Craig's standing instruction for the daily ankle auto-tune, set up Dec 12, 2026, 1:54 AM PT)
+
+Scheduled daily run (7:48 AM PT). Continues the 2026-12-16 pass (branch auto-opt-ankle-2026-12-16, head 3f847d1, not merged; its `--stance5` code is carried into this branch). Practice and tuning sets only, 2 processes at nice 19, 7:50-8:09 AM PT, 720 runs. All numbers are MuJoCo sim ESTIMATES. Write-up `docs/sim/ANKLE_RETUNE_2026-12-17.md`, code `sim/mujoco/rsu_tune.py --stance6` / `--export-stance6`, results `sim/mujoco/results/ankle_retune_2026-12-17.json`. Part 1 commit 5e72f9a.
+
+- Strict stays 0 at every size (no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged.
+- Lever (12-16 next-pass note): trunk-pitch fine steps around the 12-16 records (HD-M -0.03 / -0.07 / -0.01 / -0.09; L +0.03 / +0.07 / +0.01 / +0.09; trunk +-0.03, +-0.07 and -0.05 elsewhere) and a stance-width step (dw +5 mm per side; L 30 -> 35 mm), 6 candidates per size.
+- **Nothing adopted.** Upright of 72 practice runs (stand 19, floors 11, uphill 12, WIDE1-5 30), record -> best candidate: S 14 -> 12, HD-S 0 -> 0, M 7 -> 6, HD-M 53 -> 48 (trunk -0.09), L 33 -> 32 (trunk +0.09), HD 51 -> 45 (dw 5 mm). Every size keeps its 12-16 pick of record.
+- Randomization widened one step (the 12-16 pass was stable): new practice set WIDE6, seeds 90-95, friction x0.25, pelvis mass +12 %, knee x0.925 / x1.075 and two combined runs. Push, terrain and latency are still not supported by the runner.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change. This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: keep the 12-16 records; next pass widens randomization one more step and scores the runner-up selection candidates on the full practice sets.
+
+No approved spec changed with this entry.
