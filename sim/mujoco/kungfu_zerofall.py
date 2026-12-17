@@ -129,7 +129,7 @@ def keyframes_blend(kf, t, idx, q0):
 
 def move_def(mv):
     """Joint keyframes (offsets from stance), support schedule, strikes. Strike timing and keyframes as kfo.py (full speed, TS 1)."""
-    sh = 0.9
+    sh = float(os.environ.get('KF_SH', '1.5'))   # single-support start; the COM shift ramp runs over [0, sh - 0.3]
     if mv == 'stand':
         return dict(kf=[(0, S()), (5.0, S())], T=5.0, strikes=[], ss=None)
     # ---- added vocabulary (Dec 15): stances, blocks and basic strikes from a fixed-feet horse stance (no stepping planner yet).
@@ -140,11 +140,12 @@ def move_def(mv):
         kf = [(0, S()), (1.0, dict(H)), (4.0, dict(H)), (5.0, S()), (7.0, S())]
         return dict(kf=kf, T=kf[-1][0], strikes=[], ss=None)
     if mv == 'crane_stance':
-        kf = [(0, S()), (sh, S()), (sh + 0.6, S(R_hip_pitch=-1.3, R_knee=1.6, R_ankle_pitch=0.3)), (sh + 2.6, S(R_hip_pitch=-1.3, R_knee=1.6, R_ankle_pitch=0.3)), (sh + 3.2, S()), (sh + 5.2, S())]
-        return dict(kf=kf, T=kf[-1][0], strikes=[], ss=(sh, sh + 3.2))
+        lu = float(os.environ.get('KF_CRLIFT', '0.6')); cr_roll = float(os.environ.get('KF_CRROLL', '-0.25'))   # lifted-leg hip roll (keeps the lifted foot clear of the stance foot)   # knee-lift time (a stance form: no strike timing)
+        kf = [(0, S()), (sh, S()), (sh + lu, S(R_hip_pitch=-1.3, R_knee=1.6, R_ankle_pitch=0.3, R_hip_roll=cr_roll)), (sh + lu + 2.0, S(R_hip_pitch=-1.3, R_knee=1.6, R_ankle_pitch=0.3, R_hip_roll=cr_roll)), (sh + 2 * lu + 2.0, S()), (sh + 2 * lu + 4.0, S())]
+        return dict(kf=kf, T=kf[-1][0], strikes=[], ss=(sh, sh + 2 * lu + 2.0))
     if mv in ('rising_block', 'inward_block', 'low_block', 'straight_punch'):
         base = dict(H, **GU); kf = [(0, S()), (1.0, dict(base))]
-        if mv == 'rising_block': e = dict(base, R_shoulder_pitch=-2.6, R_shoulder_roll=-0.3, R_elbow=-1.3); dt_ = 0.40; strikes = []
+        if mv == 'rising_block': e = dict(base, R_shoulder_pitch=-2.6, R_shoulder_roll=-0.3, R_elbow=-1.3); dt_ = float(os.environ.get('KF_RB_DT', '0.40')); strikes = []
         if mv == 'inward_block': e = dict(base, R_shoulder_pitch=-1.4, R_shoulder_yaw=0.0, R_shoulder_roll=0.35, R_elbow=-1.6); dt_ = 0.40; strikes = []
         if mv == 'low_block': e = dict(base, R_shoulder_pitch=-0.4, R_shoulder_roll=-0.15, R_elbow=-0.2); dt_ = 0.40; strikes = []
         if mv == 'straight_punch': e = dict(base, R_shoulder_pitch=-1.55, R_elbow=-0.1); dt_ = 0.15; strikes = [dict(t=1.5 + dt_, body='R_hand', J=20.0, kind='punch')]
@@ -152,10 +153,10 @@ def move_def(mv):
         return dict(kf=kf, T=kf[-1][0], strikes=strikes, ss=None, form_check=dict(t=1.5 + dt_, body='R_hand') if not strikes else None)
     if mv == 'punch_combo':
         G = dict(L_shoulder_pitch=-1.2, R_shoulder_pitch=-1.2, L_elbow=-2.0, R_elbow=-2.0, L_knee=0.3, R_knee=0.3, L_hip_pitch=-0.15, R_hip_pitch=-0.15, L_ankle_pitch=-0.15, R_ankle_pitch=-0.15)
-        kf = [(0, S()), (0.4, dict(G))]; t = 0.4; strikes = []
+        tp = float(os.environ.get('KF_PC_PREP', '0.4')); kf = [(0, S()), (tp, dict(G))]; t = tp; strikes = []   # guard-up prep (diagnostic knob; default unchanged)
         for i in range(4):
             s = 'RL'[i % 2]; e = dict(G); e[s + '_shoulder_pitch'] = -1.55; e[s + '_elbow'] = -0.1
-            e['L_hip_yaw'] = e['R_hip_yaw'] = (0.25 if s == 'R' else -0.25)
+            tw = float(os.environ.get('KF_PC_TWIST', '0.25')); e['L_hip_yaw'] = e['R_hip_yaw'] = (tw if s == 'R' else -tw)
             kf += [(t + 0.5 - 0.12 - 0.18, dict(G)), (t + 0.5 - 0.18, e), (t + 0.5, dict(G))]; strikes.append(dict(t=t + 0.5 - 0.18, body=s + '_hand', J=20.0, kind='punch')); t += 0.5
         kf += [(t + 0.4, S()), (t + 2.6, S())]
         return dict(kf=kf, T=kf[-1][0], strikes=strikes, ss=None)
@@ -227,11 +228,11 @@ def support(D, t):
         if sp: al = 0.5 + 0.35 * (0.5 - 0.5 * math.cos(math.pi * u)) + (0.15 * min(1, (t - sp['t0']) / sp['push']) if t > sp['t0'] else 0)
         return {'L', 'R'}, al, piv, 'ds'
     if t < b: return {'L'}, 1.0, piv, 'ss'
-    u = min(1.0, (t - b) / 0.8); return {'L', 'R'}, 1.0 - 0.5 * (0.5 - 0.5 * math.cos(math.pi * u)), piv, 'land'
+    u = min(1.0, (t - b) / float(os.environ.get('KF_LAND', '1.2'))); return {'L', 'R'}, 1.0 - 0.5 * (0.5 - 0.5 * math.cos(math.pi * u)), piv, 'land'
 
 # ----------------------------------------------------------------------------------------------------- whole-body controller
 class WBC:
-    W = dict(joint=1.0, joint_ss_stance=0.05, joint_swing=20.0, arm=5.0, com=400.0, comz=20.0, tilt=300.0, yaw=200.0, swing=300.0, freg=1e-3, absorb=0.01)
+    W = dict(joint=1.0, joint_ss_stance=0.05, joint_swing=20.0, arm=15.0, syaw=300.0, jw={'girdle_elev': 100.0}, com=400.0, comz=20.0, tilt=300.0, yaw=200.0, swing=300.0, freg=1e-3, absorb=0.01)
     G = dict(kp=900.0, kd=60.0, kc=60.0, dc=16.0, kt=400.0, dt=40.0, ks=400.0, dsw=40.0, fbmax=150.0, kcv=20.0)
     def __init__(self, M, ref, over=None):
         self.M = M; self.ref = ref; m = M.m; self.nv = m.nv
@@ -268,12 +269,14 @@ class WBC:
                 b_ = 0.5 + 0.5 * math.cos(math.pi * (t - t_l) / 0.5); qr[self.leg[s_]] += b_ * dq
         des = qddr + np.clip(self.G['kp'] * (qr - q) + self.G['kd'] * (qdr - v), -self.G['fbmax'], self.G['fbmax'])   # bounded feedback acceleration
         w = np.full(m.nu, self.W['joint']); w[self.arm] = self.W['arm']
+        if 'syaw' in self.W: w[[i for i, n in enumerate(M.anames) if n.endswith('shoulder_yaw')]] = self.W['syaw']
+        for suf, wv in self.W.get('jw', {}).items(): w[[i for i, n in enumerate(M.anames) if n.endswith(suf)]] = wv   # per-joint posture weights (iteration 3)
         if phase == 'ss': w[self.leg['L']] = self.W['joint_ss_stance']; w[self.leg['R']] = self.W['joint_swing']
         if phase in ('ds', 'land'): w[self.leg['L']] = self.W['joint_ss_stance']; w[self.leg['R']] = self.W['joint_ss_stance']
         if phase == 'flight': w[self.leg['L']] = self.W['joint_swing']; w[self.leg['R']] = self.W['joint_swing']
         if swing_tgt is not None: w[self.leg['R']] = self.W['joint_ss_stance']
         for (t_imp, limb) in getattr(self, 'impacts', []):   # compliant absorption: the struck limb yields for 0.2 s after an impact
-            if t_imp <= t < t_imp + 0.2:
+            if t_imp <= t < t_imp + self.G.get('absorb_t', 0.6):
                 sel = np.array([i for i, n in enumerate(M.anames) if n.startswith(limb[0] + '_') and (('hand' in limb and any(x in n for x in ('shoulder', 'elbow', 'girdle'))) or ('foot' in limb and any(x in n for x in ('hip', 'knee', 'ankle'))))], int)
                 w[sel] = self.W['absorb']
         E = np.zeros((m.nu, nv)); E[np.arange(m.nu), M.jv] = 1.0
@@ -324,7 +327,7 @@ class WBC:
             R = d.xmat[M.plate[s]].reshape(3, 3)
             def frow(vf, vt):
                 r_ = np.zeros(nx); r_[nv + 6 * k: nv + 6 * k + 3] = R @ vf; r_[nv + 6 * k + 3: nv + 6 * k + 6] = R @ vt; return r_
-            ez = np.array([0, 0, 1.0]); mg = 0.015; mu = 0.8
+            ez = np.array([0, 0, 1.0]); mg = self.G.get('copmg', 0.03); mu = 0.8   # 30 mm controller CoP margin (iteration 3; was 15) so the measured CoP keeps the spec's 10 mm
             Gi += [frow(-ez, 0 * ez), frow(-(HL - mg) * ez, np.array([0, 1.0, 0])), frow(-(HL - mg) * ez, np.array([0, -1.0, 0])),
                    frow(-(HW - mg) * ez, np.array([1.0, 0, 0])), frow(-(HW - mg) * ez, np.array([-1.0, 0, 0])),
                    frow(np.array([1.0, 0, -mu]), 0 * ez), frow(np.array([-1.0, 0, -mu]), 0 * ez), frow(np.array([0, 1.0, -mu]), 0 * ez), frow(np.array([0, -1.0, -mu]), 0 * ez),
@@ -403,7 +406,7 @@ def run(mk, mv, name, pv, over=None, record=False):
     wbc.Jc_prev = None
     Lc = d.xpos[P.plate['L']].copy(); Rc = d.xpos[P.plate['R']].copy(); R_home = (Rc.copy(), d.xmat[P.plate['R']].reshape(3, 3).copy())
     c_home = d.subtree_com[1][:2].copy()
-    imp = None; ss_start = None; ss_ref = None; prev_cv = None; tau = np.zeros(m.nu); sat_run = np.zeros(m.nu); land_t = None
+    early_td = False; prev_tgt = None; imp = None; ss_start = None; ss_ref = None; prev_cv = None; tau = np.zeros(m.nu); sat_run = np.zeros(m.nu); land_t = None
     fell = False; info = {}
     for i in range(n):
         t = i * CDT
@@ -420,6 +423,7 @@ def run(mk, mv, name, pv, over=None, record=False):
                 if P.sole[s] in (con.geom1, con.geom2) and (con.geom1 == P.floor or con.geom2 == P.floor):
                     f6 = np.zeros(6); mujoco.mj_contactForce(m, d, c_, f6); fz[s] += f6[0]
         active = set(s for s in planned if P.plate_corners(s)[:, 2].min() < 0.006 and (fz[s] > 15.0 or phase in ('ds', 'ss')))
+        if phase == 'ss' and D.get('ss') and t > D['ss'][1] - 0.35 and not D.get('spin') and (early_td or (fz['R'] > 30.0 and P.plate_corners('R')[:, 2].min() < 0.006)): early_td = True; active.add('R')   # early touchdown latches into double support (iteration 3)
         if phase == 'ss' and os.environ.get('KF_SENSE'): active |= set(s for s in 'LR' if fz[s] > 60.0 and P.plate_corners(s)[:, 2].min() < 0.006)   # sensed: a still-loaded foot stays a contact
         if phase == 'land' and D.get('jump') and land_t is None and (fz['L'] + fz['R']) > 50: land_t = t
         if phase == 'ds' and D.get('spin') and t >= D['spin']['t0'] + D['spin']['T'] - 0.2: pass
@@ -432,7 +436,7 @@ def run(mk, mv, name, pv, over=None, record=False):
         if phase == 'ss' and D.get('ss'):
             a_, b_ = D['ss']
             if t > b_ - 0.35: sw = ((R_home[0] + np.array([0, 0, 0.0]), R_home[1]), (t - (b_ - 0.35)) / 0.35)
-            lt = float(os.environ.get('KF_LIFT_T', '0.3')); lh = float(os.environ.get('KF_LIFT_H', '0.06'))
+            lt = float(os.environ.get('KF_LIFT_T', '0.2')); lh = float(os.environ.get('KF_LIFT_H', '0.06'))
             if t < a_ + lt and lt > 0: sw = ((R_home[0] + np.array([0, 0, lh * (0.5 - 0.5 * math.cos(math.pi * min(1.0, (t - a_) / (0.6 * lt))))]), R_home[1]), 1.0 - max(0.0, (t - a_ - 0.6 * lt) / (0.4 * lt)))   # clear the floor first: swing-foot Cartesian lift right after lift-off
         yr = None
         if D.get('spin'):
@@ -449,7 +453,8 @@ def run(mk, mv, name, pv, over=None, record=False):
         if D.get('spin'):
             te = D['spin']['t0'] + D['spin']['push']
             if te - 0.15 <= t < te: fzm = {'R': mass * 9.81 * 0.5 * (te - t) / 0.15}
-        tau, inf = wbc.solve(d.qpos.copy(), d.qvel.copy(), t, active, piv, tgt, np.zeros(2), phase if active or phase == 'flight' else 'flight', sw, yr, fzm)
+        tgt_v = (tgt - prev_tgt) / CDT if (prev_tgt is not None and not os.environ.get('KF_NOFF')) else np.zeros(2); prev_tgt = tgt.copy()   # COM reference velocity feed-forward (iteration 3)
+        tau, inf = wbc.solve(d.qpos.copy(), d.qvel.copy(), t, active, piv, tgt, tgt_v, phase if active or phase == 'flight' else 'flight', sw, yr, fzm)
         d.ctrl[:] = tau
         if os.environ.get('KF_TRACE') and i % 10 == 0 and t >= float(os.environ['KF_TRACE']):
             j_ = np.argsort(-np.abs(tau))[:3]; print('%.3f tilt %.1f fz %.0f %.0f act %s nact %d %s cop' % (t, math.degrees(math.acos(np.clip(d.xmat[P.pelvis][8], -1, 1))), fz['L'], fz['R'], sorted(active), inf['nact'], [(P.anames[k], int(tau[k])) for k in j_]), 'piv %.3f yawL %.3f dcom %s Lz %.4f eq %d' % (d.qpos[P.piv_q['L']], math.atan2(d.xmat[P.plate['L']][3], d.xmat[P.plate['L']][0]), np.round(d.subtree_com[1][:2] - tgt, 3), P.plate_corners('L')[:, 2].min(), d.eq_active[P.eq['L']]), flush=True)

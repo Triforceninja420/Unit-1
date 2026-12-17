@@ -1,0 +1,794 @@
+{
+ "title": "Six-foot L kung fu zero-fall screens, 19/19-clean bar (Jaden, Dec 15, 2026; Craig voice 1:06 AM PT)",
+ "label": "MuJoCo ESTIMATES; fictional-ceiling hardware; PRACTICE seeds only (19 practice perturbations); 19-run screens, no 299-run confirmation; held-out never run",
+ "harness": "sim/mujoco/kungfu_zerofall.py (iteration 4 defaults)",
+ "clean_definition": "every one of C1-C10 of the zero-fall harness spec, as written, at full speed; see the local PROGRESS.md",
+ "moves": {
+  "punch_combo": {
+   "status": "in progress",
+   "per_weight": {
+    "m104": {
+     "mass_kg": 104.58,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C10": 19,
+      "C8": 7
+     }
+    },
+    "m106": {
+     "mass_kg": 106.11,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C3": 17,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C10": 19,
+      "C8": 5
+     }
+    },
+    "m107mc": {
+     "mass_kg": 107.64,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C3": 19,
+      "C4": 18,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C8": 8,
+      "C10": 19
+     }
+    },
+    "m107": {
+     "mass_kg": 107.8,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C3": 18,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C10": 19,
+      "C8": 3
+     }
+    },
+    "m109": {
+     "mass_kg": 109.26,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C10": 19,
+      "C8": 9
+     }
+    }
+   }
+  },
+  "roundhouse": {
+   "status": "in progress",
+   "per_weight": {
+    "m104": {
+     "mass_kg": 104.58,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C10": 19
+     }
+    },
+    "m106": {
+     "mass_kg": 106.11,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 18,
+      "C6": 19,
+      "C7": 19,
+      "C10": 19
+     }
+    },
+    "m107mc": {
+     "mass_kg": 107.64,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C10": 19,
+      "C8": 2
+     }
+    },
+    "m107": {
+     "mass_kg": 107.8,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 18,
+      "C6": 19,
+      "C7": 19,
+      "C10": 19,
+      "C8": 1
+     }
+    },
+    "m109": {
+     "mass_kg": 109.26,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C8": 2,
+      "C10": 19
+     }
+    }
+   }
+  },
+  "low_sweep": {
+   "status": "in progress",
+   "per_weight": {
+    "m104": {
+     "mass_kg": 104.58,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C10": 10,
+      "C8": 1
+     }
+    },
+    "m106": {
+     "mass_kg": 106.11,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 18,
+      "C3": 18,
+      "C4": 19,
+      "C5": 16,
+      "C6": 19,
+      "C7": 19,
+      "C10": 17
+     }
+    },
+    "m107mc": {
+     "mass_kg": 107.64,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 13,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C10": 6,
+      "C8": 1
+     }
+    },
+    "m107": {
+     "mass_kg": 107.8,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C10": 7,
+      "C8": 6
+     }
+    },
+    "m109": {
+     "mass_kg": 109.26,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 17,
+      "C3": 17,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C10": 13
+     }
+    }
+   }
+  },
+  "spinning_heel_kick": {
+   "status": "in progress",
+   "per_weight": {
+    "m104": {
+     "mass_kg": 104.58,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C10": 19,
+      "C8": 11
+     }
+    },
+    "m106": {
+     "mass_kg": 106.11,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 19,
+      "C3": 18,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C8": 12,
+      "C10": 19
+     }
+    },
+    "m107mc": {
+     "mass_kg": 107.64,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 19,
+      "C3": 18,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C10": 19,
+      "C8": 10
+     }
+    },
+    "m107": {
+     "mass_kg": 107.8,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 19,
+      "C3": 17,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C8": 11,
+      "C10": 19
+     }
+    },
+    "m109": {
+     "mass_kg": 109.26,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C2": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C8": 8,
+      "C10": 19
+     }
+    }
+   }
+  },
+  "jump_kick": {
+   "status": "in progress",
+   "per_weight": {
+    "m104": {
+     "mass_kg": 104.58,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C9": 18,
+      "C10": 19,
+      "C3": 16,
+      "C4": 11,
+      "C8": 2
+     }
+    },
+    "m106": {
+     "mass_kg": 106.11,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C3": 19,
+      "C4": 15,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C9": 18,
+      "C10": 18,
+      "C8": 1
+     }
+    },
+    "m107mc": {
+     "mass_kg": 107.64,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C9": 19,
+      "C10": 19,
+      "C8": 1
+     }
+    },
+    "m107": {
+     "mass_kg": 107.8,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C9": 19,
+      "C10": 19,
+      "C8": 2
+     }
+    },
+    "m109": {
+     "mass_kg": 109.26,
+     "runs": 19,
+     "clean": 0,
+     "falls": 19,
+     "failed": 0,
+     "failing_criteria": {
+      "C1": 19,
+      "C3": 19,
+      "C4": 19,
+      "C5": 19,
+      "C6": 19,
+      "C7": 19,
+      "C9": 19,
+      "C10": 18,
+      "C8": 1
+     }
+    }
+   }
+  },
+  "horse_stance": {
+   "status": "done",
+   "per_weight": {
+    "m104": {
+     "mass_kg": 104.58,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m106": {
+     "mass_kg": 106.11,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m107mc": {
+     "mass_kg": 107.64,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m107": {
+     "mass_kg": 107.8,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m109": {
+     "mass_kg": 109.26,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    }
+   }
+  },
+  "crane_stance": {
+   "status": "in progress",
+   "per_weight": {
+    "m104": {
+     "mass_kg": 104.58,
+     "runs": 19,
+     "clean": 11,
+     "falls": 4,
+     "failed": 4,
+     "failing_criteria": {
+      "C1": 4,
+      "C2": 4,
+      "C3": 5,
+      "C4": 5,
+      "C5": 4,
+      "C6": 7,
+      "C8": 1
+     }
+    },
+    "m106": {
+     "mass_kg": 106.11,
+     "runs": 19,
+     "clean": 10,
+     "falls": 3,
+     "failed": 6,
+     "failing_criteria": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 4,
+      "C4": 4,
+      "C5": 3,
+      "C6": 8,
+      "C8": 2
+     }
+    },
+    "m107mc": {
+     "mass_kg": 107.64,
+     "runs": 19,
+     "clean": 10,
+     "falls": 5,
+     "failed": 4,
+     "failing_criteria": {
+      "C1": 5,
+      "C2": 4,
+      "C4": 5,
+      "C5": 4,
+      "C6": 8,
+      "C3": 4,
+      "C8": 2
+     }
+    },
+    "m107": {
+     "mass_kg": 107.8,
+     "runs": 19,
+     "clean": 10,
+     "falls": 3,
+     "failed": 6,
+     "failing_criteria": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 4,
+      "C4": 3,
+      "C5": 3,
+      "C6": 8,
+      "C8": 1
+     }
+    },
+    "m109": {
+     "mass_kg": 109.26,
+     "runs": 19,
+     "clean": 9,
+     "falls": 4,
+     "failed": 6,
+     "failing_criteria": {
+      "C4": 6,
+      "C6": 10,
+      "C1": 4,
+      "C3": 3,
+      "C2": 2,
+      "C5": 2,
+      "C8": 1
+     }
+    }
+   }
+  },
+  "inward_block": {
+   "status": "done",
+   "per_weight": {
+    "m104": {
+     "mass_kg": 104.58,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m106": {
+     "mass_kg": 106.11,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m107mc": {
+     "mass_kg": 107.64,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m107": {
+     "mass_kg": 107.8,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m109": {
+     "mass_kg": 109.26,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    }
+   }
+  },
+  "low_block": {
+   "status": "done",
+   "per_weight": {
+    "m104": {
+     "mass_kg": 104.58,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m106": {
+     "mass_kg": 106.11,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m107mc": {
+     "mass_kg": 107.64,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m107": {
+     "mass_kg": 107.8,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m109": {
+     "mass_kg": 109.26,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    }
+   }
+  },
+  "rising_block": {
+   "status": "in progress",
+   "per_weight": {
+    "m104": {
+     "mass_kg": 104.58,
+     "runs": 19,
+     "clean": 0,
+     "falls": 0,
+     "failed": 19,
+     "failing_criteria": {
+      "C6": 19
+     }
+    },
+    "m106": {
+     "mass_kg": 106.11,
+     "runs": 19,
+     "clean": 0,
+     "falls": 0,
+     "failed": 19,
+     "failing_criteria": {
+      "C6": 19
+     }
+    },
+    "m107mc": {
+     "mass_kg": 107.64,
+     "runs": 19,
+     "clean": 0,
+     "falls": 0,
+     "failed": 19,
+     "failing_criteria": {
+      "C6": 19
+     }
+    },
+    "m107": {
+     "mass_kg": 107.8,
+     "runs": 19,
+     "clean": 0,
+     "falls": 0,
+     "failed": 19,
+     "failing_criteria": {
+      "C6": 19
+     }
+    },
+    "m109": {
+     "mass_kg": 109.26,
+     "runs": 19,
+     "clean": 0,
+     "falls": 0,
+     "failed": 19,
+     "failing_criteria": {
+      "C6": 19
+     }
+    }
+   }
+  },
+  "straight_punch": {
+   "status": "done",
+   "per_weight": {
+    "m104": {
+     "mass_kg": 104.58,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m106": {
+     "mass_kg": 106.11,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m107mc": {
+     "mass_kg": 107.64,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m107": {
+     "mass_kg": 107.8,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    },
+    "m109": {
+     "mass_kg": 109.26,
+     "runs": 19,
+     "clean": 19,
+     "falls": 0,
+     "failed": 0,
+     "failing_criteria": {}
+    }
+   }
+  }
+ }
+}
