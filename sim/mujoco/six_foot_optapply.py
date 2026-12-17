@@ -34,6 +34,7 @@ Usage: python3 six_foot_optapply.py build SRC_ROOT OUT_ROOT
        python3 six_foot_optapply.py battery OUT_JSONL [NAMES]             (flat 19 + load probes, RETUNE_OPT controller)
        python3 six_foot_optapply.py battery_pr89 OUT_JSONL [NAMES]        (same battery, RETUNE_PR89 controller for the post-PR-#89 104-106 kg model)
        python3 six_foot_optapply.py battery_v2 OUT_JSONL [NAMES]          (same battery, RETUNE_V2 controller, one setting for the 104-110 kg builds)
+       python3 six_foot_optapply.py battery_v3 OUT_JSONL [NAMES]          (same battery, RETUNE_V3 controller, multi-parameter optimizer pick)
        python3 six_foot_optapply.py thermal BATTERY_JSONL"""
 import sys, os, json, math
 import numpy as np
@@ -214,6 +215,23 @@ def battery_v2(out_jsonl, names=None):
     S.RETUNE_BLITE = retune_v2()
     return T.battery(out_jsonl, names)
 
+# Gait v3 (Jaden, 2026-12-13, Craig's ask 6:02 AM PT; opt-in, RETUNE_OPT / RETUNE_PR89 / RETUNE_V2 unchanged): the pick of a
+# multi-parameter (1+8) evolution strategy from RETUNE_V2 over knee_nom, step_gain, hip roll gain, hip_d, wfloor and swc, every
+# candidate scored on the full flat 19 practice battery at 104.58 / 106.11 / 107.64 / 107.80 / 109.26 kg (fails + negative leg-gap
+# runs, then hip roll RMS over 145 N.m). One setting for every mass (no mass gating). MuJoCo ESTIMATES; results/six_foot_gait_v3.json.
+RETUNE_V3_TOKENS = (RETUNE_PR89_TOKENS + '+capa_shoulder_roll=36+capa_shoulder_yaw=5.5'
+                    '+P:knee_nom=32.8247+P:step_gain=0.65+kpg_hip_roll=0.7637+P:hip_d=0.178+wfloor=0.8+swc=0.3')
+def retune_v3():
+    return retune_opt() + '+'.join(t for t in RETUNE_V3_TOKENS.split('+') if not t.startswith('swc='))
+def battery_v3(out_jsonl, names=None):
+    """The flat 19 practice battery with RETUNE_V3 (held-out refused in T.battery)."""
+    import six_foot_retune as S, six_foot_shank_taper as T
+    install_opt(RETUNE_V3_TOKENS)
+    install_swing_clear(float([t for t in RETUNE_V3_TOKENS.split('+') if t.startswith('swc=')][0][4:]))
+    if not M92.NO_RS04: M92.patch_rs04(T)
+    S.RETUNE_BLITE = retune_v3()
+    return T.battery(out_jsonl, names)
+
 def battery_pr89(out_jsonl, names=None):
     """The flat 19 practice battery with RETUNE_PR89 (post-PR-#89 arm drivers at walking-mode limits; held-out refused in T.battery)."""
     import six_foot_retune as S, six_foot_shank_taper as T
@@ -256,4 +274,5 @@ if __name__ == '__main__':
     elif c == 'battery': battery(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else None)
     elif c == 'battery_pr89': battery_pr89(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else None)
     elif c == 'battery_v2': battery_v2(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else None)
+    elif c == 'battery_v3': battery_v3(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else None)
     elif c == 'thermal': print(json.dumps(thermal(sys.argv[2]), indent=1))

@@ -3761,3 +3761,22 @@ Basis: the entries above including the shoulder roll RS04 and yaw RS03 proposals
 - **Docs:** docs/mechanical/SLOT_MAP_6FT_L.md (S23, S32, S52 rows and priced lines, joint actuator, power and total lines, one paragraph), docs/overview/FULLSIZE_MASS_BUDGET.md section 23, tools/buildability/buildability_overrides.json (S23, S32, S52). BASELINE.md not touched.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-13, about 7:20 AM PT — Six-foot L gait v3: RETUNE_V3, multi-parameter optimizer pick from RETUNE_V2 (Craig's ask on the voice call, 6:02 AM PT)
+
+Opt-in controller variant only; RETUNE_OPT, RETUNE_PR89, RETUNE_V2 and every model are unchanged. MuJoCo ESTIMATES, PRACTICE flat 19-run battery only (eval_sets8 ROBUST + TUNE; held-out sets refused and never run). Nothing ordered, nobody contacted.
+
+- **Goal:** 19/19 at 104.58 / 106.11 / 107.64 (mass-cut) / 107.80 / 109.26 kg with no negative leg gap, one setting for every mass (no mass gating). **Not reached.**
+- **Method:** (1+8) evolution strategy from RETUNE_V2 over knee_nom, step_gain, hip roll gain, hip_d, wfloor and swc; every candidate on the full 19-run battery at all five masses (a subset is not representative: results depend on run order); score fails + negative-gap runs, then hip roll RMS over 145 N·m. Generation 0 of 4 completed inside the 1-hour cap on a shared box (3 workers). RETUNE_V2: 8 fails, 2 negative-gap runs; the other candidates 9-19 fails.
+- **Pick (`RETUNE_V3`):** RETUNE_V2 with knee_nom 32 to 32.8247°, hip roll gain 0.75 to 0.7637, hip_d 0.2 to 0.178 (step_gain 0.65, wfloor 0.8, swc 0.30 and the arm walking limits unchanged).
+- **Results (repo code `battery_v3`, practice only):**
+- 104.58 kg: 18/19 (fails friction_x0.55), median 0.666 m/s, leg gap min +12.8 mm (0 runs negative), hip roll RMS max 153.6 N.m
+- 106.11 kg: 16/19 (fails seed1, seed2, seed7), median 0.677 m/s, leg gap min +10.5 mm (0 runs negative), hip roll RMS max 157.7 N.m
+- 107.64 kg: 19/19, median 0.692 m/s, leg gap min +17.8 mm (0 runs negative), hip roll RMS max 152.4 N.m
+- 107.80 kg: 17/19 (fails seed0, mass_+6pct), median 0.684 m/s, leg gap min +5.9 mm (0 runs negative), hip roll RMS max 158.8 N.m
+- 109.26 kg: 17/19 (fails mass_+3pct, mass_+6pct), median 0.672 m/s, leg gap min +2.4 mm (0 runs negative), hip roll RMS max 147.4 N.m
+- **Total:** 8 fails and 0 negative-gap runs out of 95 (RETUNE_V2: 8 and 2).
+- **Hip roll (X15-450, 145 N·m continuous):** still over the rating on some passing runs at every mass.
+- **Files:** sim/mujoco/six_foot_optapply.py (RETUNE_V3_TOKENS, retune_v3, battery_v3), sim/mujoco/results/six_foot_gait_v3.json.
+
+No approved spec of the small-scale sizes changed with this entry.
