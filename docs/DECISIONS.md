@@ -3748,3 +3748,16 @@ Basis: the entries above including the shoulder roll RS04 proposal, 107.80 kg an
 - **Docs:** docs/mechanical/SLOT_MAP_6FT_L.md (S09 row, S09 priced line, joint actuator and total lines, one paragraph), docs/overview/FULLSIZE_MASS_BUDGET.md section 22, tools/buildability/buildability_overrides.json (S09).
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-13 — Six-foot L mass cut toward 104 kg on the shoulder-swap build (proposed; recommended option under Craig's standing rule; patch for Craig to land, on top of the shoulder roll and yaw patches)
+
+Basis: the entries above including the shoulder roll RS04 and yaw RS03 proposals, 109.26 kg and $35,946.27 (ESTIMATE), main 29dc44b. Craig asked (3:18 AM PT) to cut the mass toward about 104 kg because walking robustness drops with weight.
+
+- **Cuts (stock first, lighter wins, full matches only):** S52 battery 13S6P to 13S5P Molicel P50B (65 cells, 5.54 kg with overhead, about 57 min walking instead of 68, ESTIMATE): -1.174 kg, -$129.87. S32 girdle protraction 2 x RS03 to 2 x RobStride RS06 (36 / 11 N·m, 0.621 kg, $210.00): -0.549 kg, -$30.00. S23 neck tilt RS06 to RobStride RS00 (14 / 5 N·m, 0.31 kg, $125.00): -0.330 kg, -$85.00. Shoulder bracket redraws now counted: +0.43 kg.
+- **Requirement basis:** S32 and S23 are sized to the sim load, as S20 / S24 (Craig 7:55 PM PT): worst-run peak x 1.25 and worst-run RMS over the 19-run practice battery at 104.58-109.26 kg (protraction 27.7 / 6.6 N·m, neck tilt 9.8 / 1.8 N·m). The drawn-part figures in the slot map (54.6 / 10.9 and 22.5 / 5.4 N·m) are kept as the record.
+- **Result:** **107.64 kg**, **$35,701.40** ($33,971.40 stock + $1,730.00 custom), buildability unchanged 68.37% (134 / 196), all ESTIMATE. 104 kg is not reached: the leg actuators have no room (hip pitch 1.16 x and knee 1.12 x over the sim peaks; hip roll, ankle pitch and ankle roll at their caps), the shoulder pitch and torso pitch X12-320 have no lighter full match on the 54.6 V bus (the X10-P20-200-E is 20-55 V), and the reserve bank needs a lowering-power figure before it can be resized.
+- **Sim (local model at 107.64 kg, practice battery, RETUNE_PR89 with the arm walking limits):** 17/19 strict (fails knee_x1.01, mass_+3pct), median 0.695 m/s; 16/19 at 109.26 kg with the same setting (ESTIMATE).
+- **Flag:** hip roll X15-450 RMS 152.2 N·m on the worst run at 109.26 kg and 157.5 N·m at 107.64 kg against its 145 N·m rating.
+- **Docs:** docs/mechanical/SLOT_MAP_6FT_L.md (S23, S32, S52 rows and priced lines, joint actuator, power and total lines, one paragraph), docs/overview/FULLSIZE_MASS_BUDGET.md section 23, tools/buildability/buildability_overrides.json (S23, S32, S52). BASELINE.md not touched.
+
+No approved spec of the small-scale sizes changed with this entry.

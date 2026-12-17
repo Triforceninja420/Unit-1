@@ -769,3 +769,53 @@ Inputs are the dimension constants in cad/frame_6ftL/revB/scripts/gen_parts.py (
 The sim does not model the bracket growth. The earlier note that the step-width floor made some 93.5 kg knee runs worse is covered in the separate wfloor recheck, not here. The CAD is not regenerated; the shoulder pitch in rev B is still the RS03, not the X12-320.
 
 **For the fabricator:** RS03 yaw bracket redraw (front-flange mount, standoff, upper-arm adapter), RS04 plate B redraw (120 x 120), shoulder-deck edge relief at the arm, a placed STEP assembly of the shoulder to confirm the envelope check, RS03 thermal duty (20 N·m is for a 215 x 220 mm heat sink), supply, and the real hand-load test with fingers.
+
+## 23. Mass cut toward 104 kg on the shoulder-swap build (proposed 2026-12-13; patch for Craig to land, on top of sections 21 and 22)
+
+Basis: section 22 (roll RS04 and yaw RS03 applied), 109.26 kg and $35,946.27 (ESTIMATE), main 29dc44b. Craig asked (3:18 AM PT) to cut the mass back toward about 104 kg, because walking robustness drops with weight (heavier builds fail the +3 / +4 / +6 % mass runs first). Rules applied: stock first, lighter wins among full matches, no partial match (a part without a full stock match becomes a custom placeholder sized to the full requirement), leg actuators keep at least 1.25 x over the sim peaks, practice sim sets only. Specification only: nothing ordered, nobody contacted.
+
+### 23.1 Sim data used (ESTIMATE)
+
+19-run practice flat battery (six_foot_shank_taper.battery, held-out sets refused), RETUNE_PR89 setting (RETUNE_OPT + shoulder pitch 120 N·m and elbow 60 N·m walking limits + step_gain 0.721214 + hip roll gain 0.65), models 104.58 kg (m6, PR #89 actuators), 106.11 kg and 109.26 kg (m6 plus the section 22 masses, arm walking limits). Worst run over the strict runs (local runs, not in the repo):
+
+| Joint (part) | Peak N·m | RMS N·m (worst run) | Part peak / rated | Peak margin | Reading |
+| :--- | ---: | ---: | :--- | ---: | :--- |
+| hip pitch (X15-450) | 386.8 | 125.2 | 450 / 145 | 1.16 x | below 1.25 x already: no cut |
+| hip roll (X15-450) | 352.9 (at the cap) | 152.2 at 109.26 kg | 450 / 145 (cap 352.9) | demand unknown | RMS over the 145 N·m rating at 109.26 kg (144.7 at 104.58 kg): no cut |
+| knee (Encos EC-A13720) | 358.2 | 111.1 | 400 / 120 | 1.12 x | below 1.25 x already: no cut |
+| ankle pitch (X15-450) | 450 (at the cap) | 143.6 | 450 / 145 | demand unknown | no cut |
+| ankle roll (RS04, joint side) | 120 (at the cap) | 59.3 | 120 / 40 at the motor via 0.6:1 | demand unknown | no cut |
+| hip yaw (RS04) | 59.6 | 27.1 | 120 / 40 | 2.01 x | RS03 rated 20 < 27.1: no lighter full match |
+| shoulder pitch (X12-320) | 115.8 (at the 120 walking limit) | 48.2 | 320 / 85 | | see 23.3 |
+| girdle protraction (RS03) | 27.7 | 6.6 | 60 / 20 | 2.17 x | **cut: RS06** |
+| neck tilt (RS06) | 9.8 | 1.8 | 36 / 11 | 3.67 x | **cut: RS00** |
+| wrist flexion (RS00) | 11.0 | 3.2 | 14 / 5 | 1.27 x | no lighter part |
+| toes (RS05) | 1.5 | 0.2 | 5.5 / 1.8 | | no lighter stock part on the 54.6 V bus |
+
+### 23.2 Cuts applied (Δkg per robot incl. 6 % fasteners)
+
+| Item | Old part | New part | Δkg | Δ$ | Source | Margin check |
+| :--- | :--- | :--- | ---: | ---: | :--- | :--- |
+| S52 battery | Molicel P50B 13S6P, 78 cells, 1,404 Wh nominal, 6.65 kg with +20 % overhead | Molicel P50B **13S5P**, 65 cells (5 Ah, 60 A, 71 g, $9.99 each), 1,170 Wh nominal, 5.54 kg with the same overhead | -1.174 | -$129.87 | https://www.progressiverc.com/products/molicel-p50b-5000mah-21700-li-ion-battery | 5 x 60 A = 300 A cell limit against the 150 A main fuse; about 57 min walking at the 1,051 W ESTIMATE (was 68 min, 85 % usable); 13S unchanged, BMS unchanged |
+| S32 girdle protraction (2) | RobStride RS03, 60 / 20 N·m, 0.88 kg, $225.00 | **RobStride RS06**, 36 / 11 N·m, 480 rpm, 15-60 V, 0.621 kg, $210.00 | -0.549 | -$30.00 | https://raw.githubusercontent.com/RobStride/Product_Information/main/Product%20Literature/CAN2.0/RS06/RS06User%20Manual260713.pdf | requirement from the sim load (as S20 / S24, Craig 7:55 PM PT): 27.7 x 1.25 = 34.6 N·m peak, 6.6 N·m continuous; RS06 1.04 x / 1.67 x (1.30 x on the raw peak) |
+| S23 neck tilt (1) | RobStride RS06, 36 / 11 N·m, 0.621 kg, $210.00 | **RobStride RS00**, 14 / 5 N·m, 315 rpm, 24-60 V, 0.31 kg, $125.00 | -0.330 | -$85.00 | https://raw.githubusercontent.com/RobStride/Product_Information/main/Product%20Literature/CAN2.0/RS00/RS00User%20Manual260713.pdf, https://openelab.io/products/robstride00-qdd-14n-m-integrated-joint-motor-module | sim load 9.8 x 1.25 = 12.3 N·m peak, 1.8 N·m continuous, 23.7 rpm; RS00 1.14 x / 2.8 x / 13 x |
+| Shoulder brackets | RS06 / RS05 brackets | redrawn BR-SHR plate B (120 x 120 x 8) and BR-SRY (110 x 110 x 8 with standoff) for the RS04 and RS03 (fit check) | +0.430 | unpriced | fit check, sections 21.2 and 22.4 | now counted |
+| **Total** | | | **-1.623** | **-$244.87** | | |
+
+**Result: 109.26 + 0.43 - 2.053 = 107.64 kg (237.3 lb) (ESTIMATE)**, 7.64 kg over the 100 kg target and 3.64 kg above the 104 kg aim. Priced parts **$35,701.40** ($33,971.40 stock + $1,730.00 custom), -$244.87. Buildability unchanged at 68.37% (134 / 196), 64.73% of 207 (S23, S32 and S52 keep their classes).
+
+### 23.3 Checked and not cut
+
+- **Leg actuators:** hip pitch (1.16 x) and knee (1.12 x) are already below 1.25 x over the sim peaks; hip roll, ankle pitch and ankle roll run at their caps. None can be downsized, and hip roll RMS exceeds its 145 N·m rating at 109.26 kg.
+- **S07 shoulder pitch X12-320 (2.37 kg):** the only lighter candidate with at least the 48.2 N·m RMS rating, MyActuator RMD-X10-P20-200-E (170 / 60 N·m, 1.64 kg, $899.00 at https://myactuator.us/products/rmd-x-series/rmd-x10-p20-200-e; input 48 V rated, 20-55 V published at https://flowntro.com/robots/rmd-x10-p20-200-e), fails the 54.6 V bus with regen margin (55 V maximum). It would have been -1.548 kg. RS04 (40 rated) and AK80-64 (52 V driver) fail as before.
+- **S29 torso pitch X12-320:** need 98.9 / 60.0 N·m at the 100 kg basis (62.4 at 104 kg); the X10-P20-200-E (60 rated, 55 V) fails.
+- **S66 reserve bank (4 x Maxwell BMOD0058, 2.52 kg, 10.6 kJ against 1.5 kJ):** the largest oversize in the budget. A 16 V 20 F balanced module class (for example KAMCAP MK-16V-P20FDSB, 20 F, 16 V, 20 A rated, 98 x 53 x 62 mm, https://www.mantech.co.za/Datasheets/Products/mk-16v-p20fdsb%20.pdf) would give about 3.6 kJ in the 54.6 to 39 V window at 4 in series, but no module mass is published and the repo states no lowering power or current, so it is not a full match. Not changed; sizing the lowering power is the next step (estimated -1 to -1.5 kg, not counted).
+- **Frame tubes and longerons:** torso longerons and thigh tubes are deflection-limited (5.82 of 6.0 mm and 3.86 of 4.48 mm), so no thinner stock wall is defensible without a flex model.
+- **Skin 2 mm Dragon Skin 10 (about 4.45 kg):** 1.5 mm would save about 1.18 kg with fasteners, but skin thickness is a design choice (impact and feel), not a part pick; not applied.
+- **Battery 13S4P:** -2.35 kg, about 45 min walking; not applied (runtime is Craig's call).
+
+### 23.4 Sim model
+
+Built from the 109.26 kg model with the masses placed where the parts sit (battery at the rear pod point in the pelvis, neck tilt at the neck axis, protraction split between the girdle elevation and protraction links, brackets on the shoulder roll links) and the new caps (neck tilt 14 N·m, protraction 36 N·m): **107.64 kg** (local, not in the repo). Practice 19-run battery on this model with RETUNE_PR89 and the arm walking limits (local run, ESTIMATE): **17/19 strict** (fails knee_x1.01 and mass_+3pct; mass_+4pct and mass_+6pct pass), median speed 0.695 m/s, against 16/19 for the same setting at 109.26 kg. On the new parts: neck tilt peak 9.9 N·m (14 N·m cap, not reached), protraction peak 28.5 N·m and RMS 7.06 N·m worst run (x 1.25 = 35.6 N·m, inside the RS06's 36 / 11). Hip roll RMS worst run 157.5 N·m, over the X15-450's 145 N·m rating. Feet still cross on 14 of 19 runs (leg gap down to -52.2 mm).
+
+**For the fabricator:** RS06 protraction and RS00 neck tilt mounting and CAN addressing; 13S5P pack build; reserve bank lowering-power sizing; bracket redraws.

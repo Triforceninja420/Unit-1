@@ -225,8 +225,8 @@
    "cls": {
     "a": 1
    },
-   "part": "RobStride RS06 (neck tilt)",
-   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($312)",
+   "part": "RobStride RS00 (neck tilt)",
+   "ev": "Proposed Dec 13 (RS06 to RS00 mass cut, FULLSIZE_MASS_BUDGET section 23): same part and listing as S25, roboticscenter.ai: In stock, ships in 1–3 weeks ($198); live check not repeated for this slot",
    "lead": "1–3 weeks",
    "verified": true,
    "sub": ""
@@ -315,8 +315,8 @@
    "cls": {
     "a": 2
    },
-   "part": "RobStride RS03",
-   "ev": "roboticscenter.ai: In stock, ships in 1–3 weeks ($306)",
+   "part": "RobStride RS06 (girdle protraction)",
+   "ev": "Proposed Dec 13 (RS03 to RS06 mass cut, FULLSIZE_MASS_BUDGET section 23): same part and listing as S23 before the cut, roboticscenter.ai: In stock, ships in 1–3 weeks ($312); live check not repeated for this slot",
    "lead": "1–3 weeks",
    "verified": true,
    "sub": ""
@@ -535,11 +535,11 @@
    "cls": {
     "s": 1
    },
-   "part": "Molicel P50B x78 (13S6P) + custom pack hardware lump (holders, nickel, enclosure)",
-   "ev": "progressiverc.com P50B $9.99 availability flag true (qty for 78 not shown); pack hardware lump is custom ($150 est)",
+   "part": "Molicel P50B x65 (13S5P, mass cut Dec 13) + custom pack hardware lump (holders, nickel, enclosure)",
+   "ev": "progressiverc.com P50B $9.99 availability flag true (qty for 65 not shown); pack hardware lump is custom ($150 est)",
    "lead": "hardware ESTIMATE 1–3 weeks",
    "verified": true,
-   "sub": "13S6P pack hardware lump (holders, nickel strip, enclosure)"
+   "sub": "13S5P pack hardware lump (holders, nickel strip, enclosure)"
   },
   "S53": {
    "cls": {
