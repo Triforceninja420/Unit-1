@@ -36,6 +36,7 @@ Usage: python3 six_foot_optapply.py build SRC_ROOT OUT_ROOT
        python3 six_foot_optapply.py battery_v2 OUT_JSONL [NAMES]          (same battery, RETUNE_V2 controller, one setting for the 104-110 kg builds)
        python3 six_foot_optapply.py battery_v3 OUT_JSONL [NAMES]          (same battery, RETUNE_V3 controller, multi-parameter optimizer pick)
        python3 six_foot_optapply.py thermal BATTERY_JSONL
+       OPT_FOOT_PIVOT=1 python3 six_foot_optapply.py build SRC_ROOT OUT_ROOT  (opt-in ball-of-foot yaw pivot, locked for walking; six_foot_pivot.py)
 Hip yaw S03 sim limits are the RobStride RS04's (120 N.m, 200 rpm) by default since 2026-12-14 (OPT_HIPYAW_RS04_LIMITS=0 restores the old
 59.579 N.m XM430-W350-T ladder cap); see HIPYAW_RS04 below."""
 import sys, os, json, math
@@ -67,6 +68,10 @@ RS04_HIPYAW = bool(os.environ.get('OPT_RS04_HIPYAW'))
 # S03 is already the RS04 and SIX_FOOT_MASS_KG sets the total, so no mass is added (OPT_RS04_HIPYAW, the old RS03 -> RS04 fallback with
 # +0.572 kg per side, is unchanged). Servo kp / kv are unchanged (no retune).
 HIPYAW_RS04_LIMITS = os.environ.get('OPT_HIPYAW_RS04_LIMITS', '1') not in ('', '0')
+# Ball-of-foot yaw pivot (Jaden, 2026-12-14; Craig locked foot pivots, not slower spins; balance-rework phase 4). OPT-IN, off by default:
+# OPT_FOOT_PIVOT=1 makes build() add a pad body, a yaw hinge with its own range and bearing drag, and a walking lock (equality, active)
+# at the ball of each foot, plus 0.98 kg per foot ESTIMATE (six_foot_pivot.py; spec docs/sim/FOOT_PIVOT_SPEC_2026-12-14.md).
+FOOT_PIVOT = bool(os.environ.get('OPT_FOOT_PIVOT'))
 HIPYAW_RS04 = dict(pn='RobStride RS04', peak_nm=120.0, cont_nm=40.0, rpm=200.0, kg=1.42,
                    src='RobStride RS04 user manual / repo parts list: 120 / 40 N.m, 200 rpm, 1420 g; S03 at 1:1')
 def hipyaw_rs04_meta(meta, spec=None):
@@ -191,10 +196,13 @@ def build(src, out):
                 a['stall_nm'] = min(120.0, max(a['stall_nm'], 120.0)); a['label'] = a.get('label', '') + '; shoulder pitch RS04 (optapply)'
         for act in spec.actuators:
             if act.target.endswith('shoulder_pitch'): act.ctrlrange = np.array([-120.0, 120.0]); act.forcerange = np.array([-120.0, 120.0])
+    if FOOT_PIVOT:
+        import six_foot_pivot as PV
+        led.append(('foot_pivot', 'L_foot,R_foot', 2 * (PV.PIVOT['pad_kg'] + PV.PIVOT['foot_add_kg']), None)); PV.add_pivot(spec)
     m = spec.compile(); mt = float(sum(m.body_mass))
     items = {}
     for it, b, kg, p in led: items[it] = round(items.get(it, 0.0) + kg, 4)
-    meta.setdefault('six_foot_L', {})['optapply'] = dict(items_kg=items, total_kg=mt, before_kg=m_before, rs04_hip_yaw=RS04_HIPYAW, hipyaw_rs04_limits=HIPYAW_RS04_LIMITS, hand_converter_swap=HANDCONV, rs04_shoulder_pitch=SHOULDER_RS04)
+    meta.setdefault('six_foot_L', {})['optapply'] = dict(items_kg=items, total_kg=mt, before_kg=m_before, rs04_hip_yaw=RS04_HIPYAW, hipyaw_rs04_limits=HIPYAW_RS04_LIMITS, foot_pivot=FOOT_PIVOT, hand_converter_swap=HANDCONV, rs04_shoulder_pitch=SHOULDER_RS04)
     meta['total_mass_kg_input'] = mt
     open(out + '/clrfull_L/unit1_L.xml', 'w').write(spec.to_xml())
     json.dump(meta, open(out + '/clrfull_L/unit1_L.meta.json', 'w'), indent=1)
