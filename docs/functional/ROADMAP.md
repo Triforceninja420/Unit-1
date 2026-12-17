@@ -1,0 +1,43 @@
+# Unit-1 functional roadmap: two scores and the three-stage optimization
+
+Unit-1 (github.com/Triforceninja420/Unit-1, main 29dc44b). Jaden, 2026-12-13, Craig asks 3:23-3:26 AM PT. LOCAL ONLY: nothing committed or pushed, nobody contacted. Every figure is an ESTIMATE (MuJoCo practice sims, datasheet ratings, literature references).
+
+## Two scores (both target 100 %)
+
+| Score | Definition | How it is computed |
+|---|---|---|
+| **Percent buildable** | Parts exist **and** assemble. | The repo's `tools/buildability/buildability.py` (slot map + live-check overrides; buildable = classes a + b over applicable positions), then an **assembly gate**: positions listed in `tools/functional/assembly_check.json` with an open clash or envelope overhang (source: fit checks such as `fit/FIT_CHECK.md`, sim envelope gap >= 62.67 mm) are moved from buildable to not buildable until the fix is drawn and re-checked. |
+| **Percent functional** | Meets a human-level spec per joint/limb at the target mass (~107-109 kg): walk ~1.4 m/s, grip, reach, balance recovery, push-up. | `tools/functional/score.py` with `tools/functional/functional_spec.json`: each item scores pass 1 / partial 0.5 / fail 0; per-joint items weight 1, whole-body tasks (walk, grip, reach, push recovery, push-up) weight 3; functional % = 100 x sum(w x s) / sum(w). Human reference values carry literature sources in the spec file. |
+
+No earlier definition of "functional" or "human-level" exists in the repo (grep of README, docs/, DECISIONS.md, briefs on 29dc44b), so this is the first one.
+
+## Sequence
+
+| Order | Step | Output | Spec sheet |
+|---|---|---|---|
+| 0 | Two-score tool (Part A) | tools/functional/, patch /workspace/unit1-scores-2026-12-13.patch | (this doc, section above) |
+| 1 | **Stage 1: no-gates controller optimization**, hardware fixed at 107.80 / 109.26 kg (RS04 roll, RS03 yaw) | the controller we need: max-speed gait parameters + the joints that saturate | STAGE1_controller_spec.md |
+| 2 | **Stage 2: no-gates hardware optimization** (all gates off, stock and buildability included) | the hardware we need: per joint/limb torque, speed, ROM, mass distribution and geometry target | STAGE2_needed_hardware_spec.md |
+| 3 | **Stage 3: hardware build-up** from main + roll/yaw patches + RETUNE_PR89 toward the stage-2 target with real stock-first parts | step table (step, change, dkg, d$, buildable %, functional %) and the final needed-vs-buildable gap | STAGE3_buildup_spec.md |
+
+Both scores are reported after each stage. Final hardware + controller patch: /workspace/unit1-functional-final-2026-12-13.patch (+ .commit.txt); the scores patch stays separate.
+
+## Fixed rules
+- Practice seeds and the 19-run practice battery only; never HOLD, FRESH, FLOOR_EVAL*, STAND_EVAL9, eval_sets9/10 or stair held-out. Push tests use the frozen practice set eval_sets_push.RUNS_PUSH only.
+- Stock-first, lighter wins, no partial matches; custom placeholder sized to the full requirement when no stock part matches.
+- Local only. Another job owns gait2/ (robustness, feet crossing) and mass/ (mass cut); this work does not touch them.
+
+## Commits (policy from Craig 3:33 AM PT: local commits allowed, NEVER push)
+Local clone /workspace/unit1-scores-2026-12-13/ (git clone of the patched gait clone, checked out at 29dc44b), branch **jaden/functional-2026-12-13** (fresh from 29dc44b; not main; no auto-opt- prefix). House rules per commit: <= 4 hand-edited files, DECISIONS.md append-only (prefix check against 29dc44b), a README row for every new file, buildability run after any slot change, tools/buildability/BASELINE.md untouched. Every commit is exported as a .patch plus .commit.txt beside the outputs. **Never push.** Draft messages below are for Craig's review; hashes are filled in the status log.
+
+| Checkpoint | Files | Draft commit message |
+|---|---|---|
+| 1a roadmap | docs/functional/ROADMAP.md, docs/functional/STAGE1_controller_spec.md, README.md (row) | Functional roadmap and stage 1 spec sheet: two scores (percent buildable = parts exist and assemble; percent functional = human-level spec per joint/limb), three-stage sequence, ESTIMATE runtimes. Docs only. (Jaden) |
+| 1b specs | docs/functional/STAGE2_needed_hardware_spec.md, docs/functional/STAGE3_buildup_spec.md | Stage 2 (needed hardware) and stage 3 (build-up) spec sheets. Docs only. (Jaden) |
+| 2 scores | tools/functional/score.py, test/test_functional_score.py, docs/DECISIONS.md, README.md (+ generated tools/functional/functional_spec.json) | Two-score tool: percent buildable (buildability.py + assembly gate) and percent functional (per joint/limb human spec, documented formula), tests. (Jaden) |
+| 3 stage 1 | docs/functional/STAGE1_controller_spec.md (results), docs/DECISIONS.md (+ generated sim/mujoco/results/functional_stage1.json) | Stage 1 results: no-gates controller speed search on 107.80 / 109.26 kg. (Jaden) |
+| 4 stage 2 | docs/functional/STAGE2_needed_hardware_spec.md (needed-hardware table), docs/DECISIONS.md | Stage 2 needed-hardware target spec. (Jaden) |
+| 5 stage 3 | docs/functional/STAGE3_buildup_spec.md (step table + gap), tools/functional/score.py (build evidence), docs/DECISIONS.md, docs/functional/ROADMAP.md | Stage 3 build-up step table and needed-vs-buildable gap. (Jaden) |
+
+## Status log
+(updated as stages finish; runtimes are actual box wall-clock, America/Los_Angeles)
