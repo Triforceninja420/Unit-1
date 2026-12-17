@@ -58,7 +58,7 @@ SPEC = {
 ACT = {  # part ratings: peak / continuous N.m at the joint, no-load rad/s at the 54.6 V bus (repo slot map / parts list; ESTIMATE)
  "X15-450": (450, 145, 74.5 * 0.76 * 2 * math.pi / 60), "EC-A13720": (400, 120, 126 * 2 * math.pi / 60), "RS04": (120, 40, 200 * 2 * math.pi / 60),
  "RS03": (60, 20, 195 * 2 * math.pi / 60), "RS06": (36, 11, 480 * 2 * math.pi / 60), "RS05": (5.5, 1.8, 480 * 2 * math.pi / 60),
- "RS00": (14, 5, 315 * 2 * math.pi / 60), "X12-320": (320, 85, 125 * 2 * math.pi / 60), "X8-90": (90, 25, 130 * 2 * math.pi / 60)}
+ "RS00": (14, 5, 315 * 2 * math.pi / 60), "X10-P20-200-E": (170, 60, 10.5), "CUSTOM-SP-640": (640, 170, 6.5), "X12-320": (320, 85, 125 * 2 * math.pi / 60), "X8-90": (90, 25, 130 * 2 * math.pi / 60)}
 ROM = {"hip_pitch": 128, "hip_roll": 75, "knee": 135, "ankle_pitch": 80, "shoulder_pitch": 240, "shoulder_roll": 220, "shoulder_yaw": 160,
        "elbow": 150, "wrist_flex": 150}   # deg, model unit1_L.xml joint ranges (m109_rollyaw model; the swaps do not change ranges)
 LEGS = {"hip_pitch": "X15-450", "hip_roll": "X15-450", "knee": "EC-A13720", "ankle_pitch": "X15-450"}
@@ -115,9 +115,10 @@ def buildable(repo, b):
     import buildability as B
     rows, res = B.compute(repo, os.path.join(repo, "tools", "buildability", "buildability_overrides.json"))
     cls = {r["id"]: r.get("cls", {}) for r in rows}
+    delta = sum(b.get("slot_delta", {}).values())   # stage 3 steps: class changes not yet in the overrides (+ to buildable, - from it)
     gate = sum(min(n, cls.get(s, {}).get("a", 0) + cls.get(s, {}).get("b", 0)) for s, n in b.get("assembly_open", {}).items())
-    pct = round(100.0 * (res["buildable"] - gate) / res["applicable"], 2)
-    return dict(pct_buildable=pct, pct_parts_exist=res["pct_applicable"], buildable=res["buildable"] - gate, parts_exist=res["buildable"],
+    pct = round(100.0 * (res["buildable"] + delta - gate) / res["applicable"], 2)
+    return dict(pct_buildable=pct, pct_parts_exist=res["pct_applicable"], buildable=res["buildable"] + delta - gate, parts_exist=res["buildable"],
                 assembly_gate=gate, applicable=res["applicable"], problems=res["problems"])
 
 def score(repo, name):

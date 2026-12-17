@@ -3683,3 +3683,6 @@ Practice seeds only, ESTIMATES. Best software-only controller: RETUNE_PR89 + foo
 
 ## 2026-12-13 ~3:42 AM PT: functional stage 2, needed-hardware target (Jaden)
 Target spec, not parts, all gates relaxed (ESTIMATE): hip pitch >= 500 / 210 N.m, hip roll >= 460 / 210, knee >= 470 / 185 (9.1 rad/s human-like gait, 23 for the current gait), ankle pitch >= 585 / 265 at 7.2 rad/s, shoulder pitch >= 165 / 96, roll >= 82 / 48, yaw >= 45 / 22.5, elbow >= 75 / 42, wrist >= 15 / 7.5, grip >= 400 N, mass <= 105 kg, long-step balance and stepping push recovery in the controller. Scaled actuators in the sim fell without a gain retune. docs/functional/STAGE2_needed_hardware_spec.md.
+
+## 2026-12-13 ~3:45 AM PT: functional stage 3, build-up toward the needed hardware (Jaden)
+Eight scored steps from the planned build (66.33 % buildable / 74.51 % functional, 109.26 kg): bracket redraws, elbow RS04, wrist RS03, shoulder yaw RS04, ankle pitch EC-A13720, shoulder roll and elbow X10-P20-200-E, custom 2:1 shoulder pitch stage. Final 68.37 % / 82.35 % at 114.64 kg (+5.38 kg), +$6,646 (ESTIMATE). Walk 1.4 m/s, grip and push recovery still fail; the added mass is against the robustness finding and no battery was rerun on the stage-3 build. Not applied to the slot map or the model (proposal only). docs/functional/STAGE3_buildup_spec.md, step builds in tools/functional evidence.
