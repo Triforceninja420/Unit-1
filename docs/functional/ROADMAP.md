@@ -46,4 +46,5 @@ Local clone /workspace/unit1-scores-2026-12-13/ (git clone of the patched gait c
 - 3:28-3:40 Part A two-score tool; commit cda0a42. main 68.37 % buildable / 62.75 % functional; planned build 66.33 % / 74.51 %.
 - 3:29-3:40 Stage 1 (about 11 min actual): software-only ceiling about 0.78-0.80 m/s; best controller 8/19 (109.26 kg), 15/19 (107.80 kg); knee at no-load speed. Scores unchanged 66.33 / 74.51.
 - 3:33-3:40 Stage 2 (about 7 min sim + analysis): needed-hardware table; scaled actuators fall without a controller retune.
-- 3:40-3:45 Stage 3: 8 steps; final 68.37 % buildable / 82.35 % functional at 114.64 kg (+5.38 kg), +$6,646 (ESTIMATE). Walk, grip and push recovery still fail.
+- 3:40-3:45 Stage 3 first pass (commit 2f6f3c9): 8 steps, 68.37 / 82.35 % at 114.64 kg.
+- 3:44-3:52 Revision (commit 6) for the finished mass cut (107.6418 kg start, 17/19) and the hip roll RMS rule (X15-450 152-158 vs 145 N.m now partial): main 68.37 / 61.76 %, planned 66.33 / 73.53 %; stage 3 final (step 8) **67.35 % buildable / 82.35 % functional at 114.19 kg, +$7,201 vs the planned build** (ESTIMATE). Walk 1.4 m/s, grip and push recovery still fail.

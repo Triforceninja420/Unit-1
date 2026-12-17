@@ -33,22 +33,40 @@ Unit-1 (github.com/Triforceninja420/Unit-1, main 29dc44b). Jaden, 2026-12-13, Cr
 ## Results (actual, 3:40-3:45 AM PT; ESTIMATE)
 Each step scored with tools/functional/score.py (build JSONs in speed/stage3/). Buildable deltas use the assembly gate and slot class changes not yet in the overrides. Masses x1.06 fasteners where the repo does so.
 
+**Revised 3:50 AM PT:** the start now includes the mass cut (107.6418 kg model, 17/19, median 0.695 m/s; /workspace/unit1-mass-cut-2026-12-13.patch) and the scoring counts each build's own sim RMS against the continuous rating (hip roll X15-450 152-158 vs 145 N.m: partial).
+
 | Step | Change | cum dkg | cum d$ | mass kg | buildable % | functional % |
 |---|---|---|---|---|---|---|
-| 0 | Start: main + RS04 roll + RS03 yaw + RETUNE_PR89 (109.26 kg) | +0 | +$0 | 109.26 | 66.33 | 74.51 |
-| 1 | Redraw BR-SHR plate B (120x120x8, D94 bore, 10xM4 on 106 mm) and BR-SRY (RS03 69.5 mm lower, 110x110x8 + standoff), custom machined as before; clears the S08/S09 assembly gate once the fit is re-checked | +0.43 | +$0 | 109.69 | 68.37 | 74.51 |
-| 2 | Elbow S10 X8-90 -> RobStride RS04 (120/40 N.m, repo fallback; X8-90 supply only 2 of 4 seen): S10 class d -> a | +1.575 | +$60 | 110.84 | 69.39 | 75.49 |
-| 3 | Wrist flexion S21 RS00 (14/5) -> RobStride RS03 (60/20, 0.88 kg), lightest full match in the repo parts list | +2.783 | +$260 | 112.04 | 69.39 | 77.45 |
-| 4 | Shoulder yaw S09 RS03 (60/20, cont short of 22.5) -> RS04 (120/40) | +3.928 | +$320 | 113.19 | 69.39 | 78.43 |
-| 5 | Ankle pitch S05 X15-450 (5.9 rad/s at 54.6 V) -> Encos EC-A13720 (400/120 N.m, 13.2 rad/s), repo figure -0.68 kg / +$1,710 per pair; walking battery NOT rerun | +3.248 | +$2,030 | 112.51 | 69.39 | 79.41 |
-| 6 | Push-up continuous: shoulder roll S08 and elbow S10 RS04 -> MyActuator X10-P20-200-E (170/60 N.m, 1.64 kg, $1,259) | +4.181 | +$6,046 | 113.44 | 69.39 | 79.41 |
-| 7 | Shoulder pitch S07 X12-320 (85 N.m cont < 96 push-up need): CUSTOM 2:1 stage placeholder on the X12-320 sized to the full need (640/170 N.m, +0.6 kg ESTIMATE, $300 ESTIMATE each); S07 a -> c | +5.381 | +$6,646 | 114.64 | 68.37 | 82.35 |
+| 0 | Planned build: main + RS04 roll + RS03 yaw + RETUNE_PR89 (109.26 kg, 16/19) | +0 | +$0 | 109.26 | 66.33 | 73.53 |
+| 1 | Mass cut (mass/SUMMARY.md): battery 13S5P, protraction RS06, neck tilt RS00, plus BR-SHR / BR-SRY bracket redraws (+0.43 kg) that clear the S08/S09 assembly gate once re-checked; 107.64 kg, battery 17/19, median 0.695 m/s | -1.623 | -$244.87 | 107.64 | 68.37 | 73.53 |
+| 2 | Elbow S10 X8-90 -> RobStride RS04 (120/40 N.m, repo fallback; X8-90 supply 2 of 4 seen): S10 class d -> a | -0.478 | -## Results (actual, 3:40-3:45 AM PT; ESTIMATE)
+Each step scored with tools/functional/score.py (build JSONs in speed/stage3/). Buildable deltas use the assembly gate and slot class changes not yet in the overrides. Masses x1.06 fasteners where the repo does so.
 
+84.87 | 108.78 | 69.39 | 74.51 |
+| 3 | Wrist flexion S21 RS00 (14/5) -> RobStride RS03 (60/20, 0.88 kg) | +0.73 | +## Results (actual, 3:40-3:45 AM PT; ESTIMATE)
+Each step scored with tools/functional/score.py (build JSONs in speed/stage3/). Buildable deltas use the assembly gate and slot class changes not yet in the overrides. Masses x1.06 fasteners where the repo does so.
+
+5.13 | 109.99 | 69.39 | 76.47 |
+| 4 | Shoulder yaw S09 RS03 (cont 20 < 22.5) -> RS04 (120/40) | +1.875 | +$75.13 | 111.14 | 69.39 | 77.45 |
+| 5 | Ankle pitch S05 X15-450 (5.9 rad/s at 54.6 V) -> Encos EC-A13720 (400/120 N.m, 13.2 rad/s), -0.68 kg / +## Results (actual, 3:40-3:45 AM PT; ESTIMATE)
+Each step scored with tools/functional/score.py (build JSONs in speed/stage3/). Buildable deltas use the assembly gate and slot class changes not yet in the overrides. Masses x1.06 fasteners where the repo does so.
+
+,710 per pair (repo figure); battery NOT rerun | +1.195 | +## Results (actual, 3:40-3:45 AM PT; ESTIMATE)
+Each step scored with tools/functional/score.py (build JSONs in speed/stage3/). Buildable deltas use the assembly gate and slot class changes not yet in the overrides. Masses x1.06 fasteners where the repo does so.
+
+,785.13 | 110.45 | 69.39 | 78.43 |
+| 6 | Shoulder roll S08 and elbow S10 RS04 -> MyActuator X10-P20-200-E (170/60 N.m, 1.64 kg, ## Results (actual, 3:40-3:45 AM PT; ESTIMATE)
+Each step scored with tools/functional/score.py (build JSONs in speed/stage3/). Buildable deltas use the assembly gate and slot class changes not yet in the overrides. Masses x1.06 fasteners where the repo does so.
+
+,259) | +2.128 | +$5,801.13 | 111.39 | 69.39 | 78.43 |
+| 7 | Shoulder pitch S07: CUSTOM 2:1 stage placeholder on the X12-320 sized to the push-up need (640/170 N.m, +0.6 kg and $300 each ESTIMATE); S07 a -> c | +3.328 | +$6,401.13 | 112.59 | 68.37 | 81.37 |
+| 8 | Hip roll S02 X15-450 (145 N.m cont < 158 sim RMS): no lighter stock full match found in the repo parts list; CUSTOM placeholder sized to the need (X15-450 + 1.5:1 stage, 675/218 N.m, +0.8 kg and $400 each ESTIMATE); S02 a -> c | +4.928 | +$7,201.13 | 114.19 | 67.35 | 82.35 |
 
 ### Final gap: needed vs best buildable
 | Joint / limb | Needed (stage 2) | Best buildable stock part | Stays custom / open |
 |---|---|---|---|
-| Hip pitch / hip roll | 500 / 210 N.m, 9 rad/s | X15-450 450 / 145 N.m, 5.9 rad/s at 54.6 V | **No stock part found** at >= 210 N.m continuous; custom placeholder (geared X15 class) sized to the row. Not applied: the human-spec items pass, the gap only shows in the sim. |
+| Hip pitch | 500 / 210 N.m, 9 rad/s | X15-450 450 / 145 N.m, 5.9 rad/s at 54.6 V | no stock part at >= 210 N.m continuous in the repo list; passes the human spec, short of the sim demand (RMS 155-162 in the stage-1 gait) |
+| Hip roll | 460 / 210 N.m (sim RMS 152-158 today) | X15-450 450 / 145 | **custom 1.5:1 stage placeholder** (step 8), 675 / 218 N.m |
 | Knee | 470 / 185 N.m, 9.1 (human gait) rad/s | EC-A13720 400 / 120, 13.2 rad/s | Continuous short for the sim gait; OK for a human-like gait |
 | Ankle pitch | 585 / 265 N.m, 7.2 rad/s | EC-A13720 400 / 120, 13.2 rad/s (step 5; meets the human spec, not the sim demand) | custom high-ratio drive for the sim demand |
 | Shoulder pitch | 165 / 96 | X12-320 320 / 85 | **custom 2:1 stage placeholder** (step 7) |

@@ -15,7 +15,7 @@ PERCENT FUNCTIONAL = meets a human-level spec per joint/limb at the target mass 
   whole-body tasks (walk, grip, reach, push recovery, push-up) weigh 3. pct_functional = 100 * sum(w * s) / sum(w).
   Rules per item kind:
     torque_peak  actuator peak >= need -> pass; >= 0.5 x need -> partial; else fail
-    torque_cont  actuator continuous >= need -> pass; >= 0.5 x need -> partial; else fail
+    torque_cont  actuator continuous >= max(human need, the build's sim RMS 'sim_rms') -> pass; >= 0.5 x need -> partial; else fail
     speed        actuator no-load at the 54.6 V bus >= 1.3 x human peak joint speed -> pass; >= 1.0 x -> partial; else fail
     rom          joint range (deg, total arc) >= human functional arc -> pass; >= 0.75 x -> partial; else fail
     walk         sim median speed >= 0.95 x 1.4 m/s with >= 17/19 practice battery -> pass; >= 1.0 m/s with >= 17/19 -> partial
@@ -58,7 +58,7 @@ SPEC = {
 ACT = {  # part ratings: peak / continuous N.m at the joint, no-load rad/s at the 54.6 V bus (repo slot map / parts list; ESTIMATE)
  "X15-450": (450, 145, 74.5 * 0.76 * 2 * math.pi / 60), "EC-A13720": (400, 120, 126 * 2 * math.pi / 60), "RS04": (120, 40, 200 * 2 * math.pi / 60),
  "RS03": (60, 20, 195 * 2 * math.pi / 60), "RS06": (36, 11, 480 * 2 * math.pi / 60), "RS05": (5.5, 1.8, 480 * 2 * math.pi / 60),
- "RS00": (14, 5, 315 * 2 * math.pi / 60), "X10-P20-200-E": (170, 60, 10.5), "CUSTOM-SP-640": (640, 170, 6.5), "X12-320": (320, 85, 125 * 2 * math.pi / 60), "X8-90": (90, 25, 130 * 2 * math.pi / 60)}
+ "RS00": (14, 5, 315 * 2 * math.pi / 60), "X10-P20-200-E": (170, 60, 10.5), "CUSTOM-SP-640": (640, 170, 6.5), "CUSTOM-HR-675": (675, 218, 3.9), "X12-320": (320, 85, 125 * 2 * math.pi / 60), "X8-90": (90, 25, 130 * 2 * math.pi / 60)}
 ROM = {"hip_pitch": 128, "hip_roll": 75, "knee": 135, "ankle_pitch": 80, "shoulder_pitch": 240, "shoulder_roll": 220, "shoulder_yaw": 160,
        "elbow": 150, "wrist_flex": 150}   # deg, model unit1_L.xml joint ranges (m109_rollyaw model; the swaps do not change ranges)
 LEGS = {"hip_pitch": "X15-450", "hip_roll": "X15-450", "knee": "EC-A13720", "ankle_pitch": "X15-450"}
@@ -66,6 +66,7 @@ BUILDS = {
  "main": {"desc": "main 29dc44b: PR #89 X12-320 shoulder pitch, X8-90 elbow, RS06 roll, RS05 yaw, RETUNE_OPT; 106.11 kg",
           "mass_kg": 106.11, "acts": dict(LEGS, shoulder_pitch="X12-320", shoulder_roll="RS06", shoulder_yaw="RS05", elbow="X8-90", wrist_flex="RS00"),
           "walk": {"median_mps": 0.626, "battery_pass": 8, "src": "gait/SUMMARY.md 106.11 kg before (RETUNE_OPT)"},
+          "sim_rms": {"hip_roll": 149.4}, "sim_rms_src": "DECISIONS: X15-450 hip roll RMS 149.4 N.m worst run vs 145 continuous (PR #54 gains)",
           "grip_n": None, "grip_src": "no measured or modelled grip force; docs/overview/SCALE.md: grip force is not a V1 claim; the sim hand has no finger joints",
           "reach_m": 0.79, "pick_miss_mm": 393.0, "reach_src": "model shoulder-to-hand about 0.79 m (0.186+0.146+0.108 H x 1.83 = 0.805 m class); pickup sim 5 kg miss 393 mm (shoulder roll spec)",
           "push_dv": None, "push_src": "no six-foot push-recovery sim on record (push_study.json covers small sizes only)",
@@ -73,6 +74,7 @@ BUILDS = {
  "planned": {"desc": "main + shoulder roll RS04 (S08) + shoulder yaw RS03 (S09) patches + RETUNE_PR89; 109.26 kg",
           "mass_kg": 109.26, "acts": dict(LEGS, shoulder_pitch="X12-320", shoulder_roll="RS04", shoulder_yaw="RS03", elbow="X8-90", wrist_flex="RS00"),
           "walk": {"median_mps": 0.665, "battery_pass": 16, "src": "gait/SUMMARY.md 109.26 kg after (RETUNE_PR89 + arm walking limits): 16/19, median 0.665 m/s of passing runs (gait/r3/m109_hr65_armw.jsonl)"},
+          "sim_rms": {"hip_roll": 158.0}, "sim_rms_src": "hip roll X15-450 RMS 152-158 N.m vs 145 continuous (gait / mass batteries, RETUNE_PR89)",
           "grip_n": None, "grip_src": "as main",
           "reach_m": 0.79, "pick_miss_mm": 49.4, "reach_src": "yaw spec sim: RS04 roll + RS03 yaw, 5 kg miss 49.4 mm",
           "push_dv": None, "push_src": "as main",
@@ -87,6 +89,7 @@ def functional(b, spec=SPEC):
     for j, s in spec["joints"].items():
         pk, ct, w0 = ACT[b["acts"][j]]
         npk = s.get("peak_nm", s.get("peak_per_kg", 0) * m); nct = s.get("cont_nm", s.get("cont_per_kg", 0) * m)
+        nct = max(nct, b.get("sim_rms", {}).get(j, 0.0))   # the robot's own sim RMS also has to fit the continuous rating
         items.append((j + ".torque_peak", 1, grade(pk, npk), "%s %g vs %.0f N.m" % (b["acts"][j], pk, npk)))
         items.append((j + ".torque_cont", 1, grade(ct, nct), "%g vs %.0f N.m" % (ct, nct)))
         sp = 1.0 if w0 >= 1.3 * s["speed_rad_s"] else (0.5 if w0 >= s["speed_rad_s"] else 0.0)

@@ -3686,3 +3686,7 @@ Target spec, not parts, all gates relaxed (ESTIMATE): hip pitch >= 500 / 210 N.m
 
 ## 2026-12-13 ~3:45 AM PT: functional stage 3, build-up toward the needed hardware (Jaden)
 Eight scored steps from the planned build (66.33 % buildable / 74.51 % functional, 109.26 kg): bracket redraws, elbow RS04, wrist RS03, shoulder yaw RS04, ankle pitch EC-A13720, shoulder roll and elbow X10-P20-200-E, custom 2:1 shoulder pitch stage. Final 68.37 % / 82.35 % at 114.64 kg (+5.38 kg), +$6,646 (ESTIMATE). Walk 1.4 m/s, grip and push recovery still fail; the added mass is against the robustness finding and no battery was rerun on the stage-3 build. Not applied to the slot map or the model (proposal only). docs/functional/STAGE3_buildup_spec.md, step builds in tools/functional evidence.
+
+
+## 2026-12-13 ~3:52 AM PT: functional scores revised for the mass cut and the hip roll continuous rating (Jaden)
+Scoring now checks each build's own sim RMS against the continuous rating (`sim_rms` in the build evidence): hip roll X15-450 RMS 152-158 N.m vs 145 continuous (high issue) scores partial. main 29dc44b 68.37 % buildable / 61.76 % functional; planned build 66.33 % / 73.53 %. Stage 3 restarted from the mass-cut build (107.6418 kg, 17/19, median 0.695 m/s): final step 8 (custom 1.5:1 hip roll stage added) 67.35 % / 82.35 % at 114.19 kg, +$7,201 vs the planned build. ESTIMATE, proposal only (slot map and model unchanged).
