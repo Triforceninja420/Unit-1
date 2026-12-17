@@ -14,7 +14,7 @@
 
 ## 1. Upshot
 
-1. **Kung fu sets most of the ceiling.** With a 1.25× margin, hip yaw needs **9.5×** today's stall torque, ankle roll **5.4×** and the elbow **5.2×**. Kung fu also needs a powered or braked ball-of-foot pivot, a longer sole and about twice today's hip-roll range.
+1. **Kung fu sets most of the ceiling.** With a 1.25× margin, ankle roll needs **5.4×** today's stall torque, the elbow **5.2×** and hip yaw **4.725×** (567 N·m against the RobStride RS04's 120 N·m on slot S03; corrected Dec 14, 2026, from 9.5× against the sim's old 59.6 N·m cap, see section 7.3). Kung fu also needs a powered or braked ball-of-foot pivot, a longer sole and about twice today's hip-roll range.
 2. **Hardware alone does not reach 19/19.** PUSH19 (0.5 m/s pushes) stayed at 13/19 or below in every fictional configuration, because the controller cannot take a recovery step.
 3. **RETUNE_V3's gains assume today's torque and speed limits.** Raising the hip-pitch cap 1.5× dropped walking to 3/19, and raising all no-load speeds 1.5× dropped it to 7/19. The ceiling therefore needs a controller whose gains do not depend on the caps.
 
@@ -86,7 +86,7 @@ Raising one cap 1.5× at a time, walking at 107.64 kg:
 | RETUNE_V3 base | 19 |
 | Knee stall ×1.5 | 19 |
 | Ankle pitch stall ×1.5 | 19 |
-| Hip yaw ×1.5 | 18 |
+| Hip yaw ×1.5 (of the old 59.6 N·m cap, 89.4 N·m) | 18 |
 | Ankle roll ×1.5 | 16 |
 | Hip roll ×1.5 | 15 |
 | All no-load speeds ×1.5 | **7** |
@@ -109,6 +109,8 @@ Fictional configurations, passes / 19 at 104.58 / 106.11 / 107.64 cut / 107.80 /
 | Walking battery | 18 / 16 / 19 / 17 / 17 | verified |
 | Crossing-free gait | 19 at every weight (no leg crossing on any run) | verified |
 | PUSH19, 0.5 m/s | 11 / 10 / 10 / 11 / 11 | verified |
+| Walking battery, hip yaw at the RS04's 120 N·m / 200 rpm (Dec 14) | 16 / 16 / 17 / 18 / 15 | verified |
+| PUSH19, hip yaw at the RS04's 120 N·m / 200 rpm (Dec 14) | 7 / 5 / 9 / 14 / 12 | verified |
 | Kung fu set (5 moves) | 0 / 19 at every weight | analysis |
 | Goal | 19 / 19 on every task at every weight | — |
 
@@ -116,9 +118,9 @@ Fictional configurations, passes / 19 at 104.58 / 106.11 / 107.64 cut / 107.80 /
 
 | Joint / item | Today | Fictional ceiling | Ratio |
 | :--- | :--- | :--- | :--- |
-| Hip yaw | 59.6 N·m | 567 N·m | **9.5×** |
 | Ankle roll | 120 N·m | 652 N·m | **5.4×** |
 | Elbow | 90 N·m, 20.4 rad/s | 469 N·m, 31 rad/s | **5.2×** torque, 1.5× speed |
+| Hip yaw | 120 N·m (RobStride RS04 on S03; the sim cap was 59.6 N·m until Dec 14) | 567 N·m | **4.725×** |
 | Shoulder roll | 120 N·m (36 N·m walking cap) | 259 N·m | **2.2×** |
 | Knee | 358 N·m, 13.19 rad/s | 699 N·m, 20.8 rad/s | **1.95×** torque, **1.58×** speed |
 | Hip roll | 353 N·m (145 N·m continuous) | 662 / 210 N·m | **~1.9×** (1.88×; RMS 1.45×) |
@@ -130,6 +132,10 @@ Fictional configurations, passes / 19 at 104.58 / 106.11 / 107.64 cut / 107.80 /
 | Sole half-length | 0.111 m | 0.13–0.14 m (strike bar); up to 0.44 m (ZMP excursion, fictional) | 1.2×; up to 4× |
 | Hip-roll abduction range | 45° | ~75° (later ceiling ≥ 90°) | ~1.7–2× |
 | Foot pivot | none (friction only, about 0.07 m yaw moment / Fz) | ball-of-foot pivot, about 730 N·m | new hardware |
+
+### 7.3 Hip yaw correction (Dec 14, 2026)
+
+Slot S03 hip yaw is a RobStride RS04 at 1:1 (120 N·m peak, 40 N·m rated, 200 rpm, 1.42 kg). The sim had been capping it at 59.579 N·m and 195 rpm, the size-ladder value of the drawn small-L servo (XM430-W350-T: 379.24 N·m × ρ 0.15710169). The earlier 9.5× gap was measured against that cap; against the real part it is **567 / 120 = 4.725×**. Since Dec 14 the sim uses the RS04 limits by default (`sim/mujoco/six_foot_optapply.py`, `OPT_HIPYAW_RS04_LIMITS`). Re-running RETUNE_V3 with the corrected limits (practice sets only) gives walking **16 / 16 / 17 / 18 / 15** (82/95, was 87/95) and PUSH19 **7 / 5 / 9 / 14 / 12** (47/95, was 53/95). Hip yaw now reaches the 120 N·m cap, with RMS up to 39.94 N·m on passing walking runs and 51.62 N·m over all walking and PUSH19 runs, against the 40 N·m rating. This matches issue H2: the RETUNE_V3 gains assume the old caps.
 
 ## 8. Issues
 

@@ -35,7 +35,9 @@ Usage: python3 six_foot_optapply.py build SRC_ROOT OUT_ROOT
        python3 six_foot_optapply.py battery_pr89 OUT_JSONL [NAMES]        (same battery, RETUNE_PR89 controller for the post-PR-#89 104-106 kg model)
        python3 six_foot_optapply.py battery_v2 OUT_JSONL [NAMES]          (same battery, RETUNE_V2 controller, one setting for the 104-110 kg builds)
        python3 six_foot_optapply.py battery_v3 OUT_JSONL [NAMES]          (same battery, RETUNE_V3 controller, multi-parameter optimizer pick)
-       python3 six_foot_optapply.py thermal BATTERY_JSONL"""
+       python3 six_foot_optapply.py thermal BATTERY_JSONL
+Hip yaw S03 sim limits are the RobStride RS04's (120 N.m, 200 rpm) by default since 2026-12-14 (OPT_HIPYAW_RS04_LIMITS=0 restores the old
+59.579 N.m XM430-W350-T ladder cap); see HIPYAW_RS04 below."""
 import sys, os, json, math
 import numpy as np
 import mujoco
@@ -57,6 +59,42 @@ ITEMS = dict(
     rs04_shoulder_pitch=dict(kg_per_side=(1.42 - 0.88) * FAST, usd_per_side=255.00 - 225.00, src='S-pitch RS03 (0.88 kg, 60 / 20 N.m; scan 37.8-39.6 N.m RMS) -> RS04 (1.42 kg, 120 / 40 N.m), repo parts list prices; Craig 8:53 PM PT'))
 POD = (-0.22324, 0.0, 0.0806826)           # pelvis_m9 box centre, rear pod (as six_foot_mass92 B6)
 RS04_HIPYAW = bool(os.environ.get('OPT_RS04_HIPYAW'))
+# Hip yaw sim cap correction (Jaden, 2026-12-14, Craig's go on the voice call): slot S03 hip yaw is a RobStride RS04 at 1:1
+# (120 N.m peak, 40 N.m rated, 200 rpm, 1.42 kg; SLOT_MAP S03, roadmap decision 3 of Dec 12), but the six-foot model roots still carried
+# the size-ladder cap of the drawn small-L servo (XM430-W350-T: 379.24 N.m reference x rho 0.15710169 = 59.579 N.m, 195 rpm).
+# DEFAULT ON for build() and every battery_* entry (runtime patch of the loaded model, so the existing model roots get it without a
+# hand edit of their XML); OPT_HIPYAW_RS04_LIMITS=0 restores the old cap to reproduce pre-Dec-14 results. Limits only: the budget mass of
+# S03 is already the RS04 and SIX_FOOT_MASS_KG sets the total, so no mass is added (OPT_RS04_HIPYAW, the old RS03 -> RS04 fallback with
+# +0.572 kg per side, is unchanged). Servo kp / kv are unchanged (no retune).
+HIPYAW_RS04_LIMITS = os.environ.get('OPT_HIPYAW_RS04_LIMITS', '1') not in ('', '0')
+HIPYAW_RS04 = dict(pn='RobStride RS04', peak_nm=120.0, cont_nm=40.0, rpm=200.0, kg=1.42,
+                   src='RobStride RS04 user manual / repo parts list: 120 / 40 N.m, 200 rpm, 1420 g; S03 at 1:1')
+def hipyaw_rs04_meta(meta, spec=None):
+    """Write the RS04 limits into a model root's meta (and MjSpec actuator ranges) for both hip yaw joints."""
+    w0 = HIPYAW_RS04['rpm'] * 2 * math.pi / 60
+    for a in meta['actuators']:
+        if a['joint'].endswith('hip_yaw'):
+            a['stall_nm'] = HIPYAW_RS04['peak_nm']; a['noload_rad_s'] = w0; a['servo'] = HIPYAW_RS04['pn']
+            a['label'] = a.get('label', '') + '; hip yaw S03 RobStride RS04 limits 120 N.m / 200 rpm (optapply, Dec 14)'
+    for act in (spec.actuators if spec is not None else []):
+        if act.target.endswith('hip_yaw'):
+            T = HIPYAW_RS04['peak_nm']; act.ctrlrange = np.array([-T, T]); act.forcerange = np.array([-T, T])
+def install_hipyaw_rs04():
+    """Runtime form of hipyaw_rs04_meta for model roots built before Dec 14 (this process only; default on, see HIPYAW_RS04_LIMITS)."""
+    import harness
+    if not HIPYAW_RS04_LIMITS or getattr(harness.Robot, '_hipyaw_rs04', False): return False
+    i0 = harness.Robot.__init__
+    def ni(self, *a, **kw):
+        i0(self, *a, **kw)
+        msk = np.array([a_['joint'].endswith('hip_yaw') for a_ in self.acts])
+        self.stall = np.where(msk, HIPYAW_RS04['peak_nm'], self.stall)
+        self.w0 = np.where(msk, HIPYAW_RS04['rpm'] * 2 * math.pi / 60, self.w0)
+        for ai in range(self.m.nu):
+            jn = mujoco.mj_id2name(self.m, mujoco.mjtObj.mjOBJ_JOINT, self.m.actuator_trnid[ai, 0]) or ''
+            if jn.endswith('hip_yaw'):
+                T = HIPYAW_RS04['peak_nm']; self.m.actuator_ctrlrange[ai] = [-T, T]; self.m.actuator_forcerange[ai] = [-T, T]
+    harness.Robot.__init__ = ni; harness.Robot._hipyaw_rs04 = True
+    return True
 SHOULDER_RS04 = not os.environ.get('OPT_NO_SHOULDER_RS04')   # default on (Craig 8:53 PM PT); OPT_NO_SHOULDER_RS04=1 keeps RS03
 HANDCONV = os.environ.get('OPT_HANDCONV', '1') not in ('', '0')   # default on (Craig 8:53 PM PT); OPT_HANDCONV=0 restores the pre-swap mass
 
@@ -140,6 +178,7 @@ def build(src, out):
                 a['stall_nm'] = 14.0; a['noload_rad_s'] = 315.0 * 2 * math.pi / 60; a['label'] = a.get('label', '') + '; wrist RS00 (optapply)'
         for act in spec.actuators:
             if 'wrist' in act.target: act.ctrlrange = np.array([-14.0, 14.0]); act.forcerange = np.array([-14.0, 14.0])
+    if HIPYAW_RS04_LIMITS: hipyaw_rs04_meta(meta, spec)
     if RS04_HIPYAW:
         for a in meta['actuators']:
             if a['joint'].endswith('hip_yaw'):
@@ -155,7 +194,7 @@ def build(src, out):
     m = spec.compile(); mt = float(sum(m.body_mass))
     items = {}
     for it, b, kg, p in led: items[it] = round(items.get(it, 0.0) + kg, 4)
-    meta.setdefault('six_foot_L', {})['optapply'] = dict(items_kg=items, total_kg=mt, before_kg=m_before, rs04_hip_yaw=RS04_HIPYAW, hand_converter_swap=HANDCONV, rs04_shoulder_pitch=SHOULDER_RS04)
+    meta.setdefault('six_foot_L', {})['optapply'] = dict(items_kg=items, total_kg=mt, before_kg=m_before, rs04_hip_yaw=RS04_HIPYAW, hipyaw_rs04_limits=HIPYAW_RS04_LIMITS, hand_converter_swap=HANDCONV, rs04_shoulder_pitch=SHOULDER_RS04)
     meta['total_mass_kg_input'] = mt
     open(out + '/clrfull_L/unit1_L.xml', 'w').write(spec.to_xml())
     json.dump(meta, open(out + '/clrfull_L/unit1_L.meta.json', 'w'), indent=1)
@@ -202,6 +241,7 @@ def install_opt(tokens=None):
 def battery(out_jsonl, names=None):
     import six_foot_retune as S, six_foot_shank_taper as T
     install_opt()
+    install_hipyaw_rs04()
     if not M92.NO_RS04: M92.patch_rs04(T)
     S.RETUNE_BLITE = retune_opt()            # this process only: T.battery reads S.RETUNE_BLITE at call time
     return T.battery(out_jsonl, names)
@@ -210,6 +250,7 @@ def battery_v2(out_jsonl, names=None):
     """The flat 19 practice battery with RETUNE_V2 (shoulder-swap builds, 104-110 kg; held-out refused in T.battery)."""
     import six_foot_retune as S, six_foot_shank_taper as T
     install_opt(RETUNE_V2_TOKENS)
+    install_hipyaw_rs04()
     install_swing_clear(float([t for t in RETUNE_V2_TOKENS.split('+') if t.startswith('swc=')][0][4:]))
     if not M92.NO_RS04: M92.patch_rs04(T)
     S.RETUNE_BLITE = retune_v2()
@@ -227,6 +268,7 @@ def battery_v3(out_jsonl, names=None):
     """The flat 19 practice battery with RETUNE_V3 (held-out refused in T.battery)."""
     import six_foot_retune as S, six_foot_shank_taper as T
     install_opt(RETUNE_V3_TOKENS)
+    install_hipyaw_rs04()
     install_swing_clear(float([t for t in RETUNE_V3_TOKENS.split('+') if t.startswith('swc=')][0][4:]))
     if not M92.NO_RS04: M92.patch_rs04(T)
     S.RETUNE_BLITE = retune_v3()
@@ -236,6 +278,7 @@ def battery_pr89(out_jsonl, names=None):
     """The flat 19 practice battery with RETUNE_PR89 (post-PR-#89 arm drivers at walking-mode limits; held-out refused in T.battery)."""
     import six_foot_retune as S, six_foot_shank_taper as T
     install_opt(RETUNE_PR89_TOKENS)
+    install_hipyaw_rs04()
     if not M92.NO_RS04: M92.patch_rs04(T)
     S.RETUNE_BLITE = retune_pr89()
     return T.battery(out_jsonl, names)

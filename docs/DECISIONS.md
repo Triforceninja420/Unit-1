@@ -3780,3 +3780,17 @@ Opt-in controller variant only; RETUNE_OPT, RETUNE_PR89, RETUNE_V2 and every mod
 - **Files:** sim/mujoco/six_foot_optapply.py (RETUNE_V3_TOKENS, retune_v3, battery_v3), sim/mujoco/results/six_foot_gait_v3.json.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-14, about 11:30 AM PT — Hip yaw sim cap corrected to RS04 120 N·m per Craig, Dec 14
+
+Hip yaw sim cap corrected to RS04 120 N·m per Craig, Dec 14 (voice call; approved as part of the balance-controller rework start). Sim limits only: no slot, part, mass or cost changes (S03 was already the RobStride RS04 in SLOT_MAP and the mass budget). MuJoCo ESTIMATES, PRACTICE sets only (flat 19 ROBUST + TUNE and PUSH19; held-out sets never run). Nothing ordered, nobody contacted.
+
+- **What was wrong:** slot S03 hip yaw is a RobStride RS04 at 1:1 (120 N·m peak, 40 N·m rated, 200 rpm, 1.42 kg), but the six-foot model roots capped it at 59.579 N·m and 195 rpm, the size-ladder value of the drawn small-L servo (XM430-W350-T, 379.24 N·m reference × ρ 0.15710169).
+- **Fix:** `sim/mujoco/six_foot_optapply.py` now applies the RS04 limits (120 N·m, 200 rpm, RS04 label) by default, in `build()` (meta and actuator ranges) and at run time in every `battery*` entry (`install_hipyaw_rs04`), so existing model roots get it without hand-editing their XML. `OPT_HIPYAW_RS04_LIMITS=0` restores the old cap; with it, the 107.64 kg battery reproduces the old rows exactly. Servo gains are unchanged (no retune). `OPT_RS04_HIPYAW` (the old RS03-to-RS04 fallback with +0.572 kg a side) is unchanged.
+- **RETUNE_V3 re-run (104.58 / 106.11 / 107.64 cut / 107.80 / 109.26 kg):** walking **16 / 16 / 17 / 18 / 15** (82/95; was 18 / 16 / 19 / 17 / 17, 87/95); PUSH19 **7 / 5 / 9 / 14 / 12** (47/95; was 11 / 10 / 10 / 11 / 11, 53/95). Negative leg-gap runs 2 / 3 / 0 / 1 / 1 (was 0).
+- **Hip yaw load:** the joint now reaches the 120 N·m cap. Worst RMS is 39.94 N·m on passing walking runs (107.80 kg, seed8), 50.63 N·m over all walking runs and 51.62 N·m over PUSH19 (107.80 kg, mass_+6pct), against the RS04's 40 N·m rating. With the old 59.579 N·m cap, the worst passing-run RMS was 28.54 N·m.
+- **Reading:** realism first, so the corrected cap stays and the scores drop. This is issue H2 of the fictional-hardware ceiling (RETUNE_V3's gains assume the old caps). Fix belongs to the balance-controller rework (torque limits inside the controller); a walking-mode hip yaw driver limit is an option for Craig, not applied.
+- **Ceiling doc:** `docs/sim/FICTIONAL_HW_CEILING_2026-12-13.md` hip yaw gap corrected from 9.5× against 59.6 N·m to **4.725×** (567 / 120 N·m), with the table, upshot and a new section 7.3.
+- **Files:** sim/mujoco/six_foot_optapply.py, docs/sim/FICTIONAL_HW_CEILING_2026-12-13.md, docs/README.md (ceiling row), docs/DECISIONS.md. BASELINE.md not touched.
+
+No approved spec of the small-scale sizes changed with this entry.
