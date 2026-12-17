@@ -232,3 +232,12 @@ The 13 older design notes that lived in the former archive folder are now in `re
 Walk passes 2 to 7 and the uphill 1° diagnosis were retired on 2026-12-12 (superseded by walk pass 8 and by `docs/sim/UPHILL_FIX.md`); they are in `retired/docs/sim/`: `retired/docs/sim/WALK_MODE_PASS2.md`, `retired/docs/sim/WALK_MODE_PASS3.md`, `retired/docs/sim/WALK_MODE_PASS4.md`, `retired/docs/sim/WALK_MODE_PASS5.md`, `retired/docs/sim/WALK_MODE_PASS6.md`, `retired/docs/sim/WALK_MODE_PASS7.md`, `retired/docs/sim/UPHILL_DIAGNOSIS.md`. Old paths resolve through `docs/MOVED_FILES.md`.
 
 The small-scale (449–584 mm era) assembly outline and custom model were retired on 2026-12-12 (Craig, 5:36 AM PT; the full-size ladder and six-foot L replace the small sizes as the target): `retired/docs/build/ASSEMBLY_OUTLINE.md` and `retired/docs/sim/CUSTOM_MODEL.md`. Old paths resolve through `docs/MOVED_FILES.md`; the retire-when list for everything left in place is in `retired/README.md`.
+
+## Functional roadmap (`docs/functional/`, Jaden 2026-12-13, ESTIMATES)
+
+| File | What it is |
+| :--- | :--- |
+| `docs/functional/ROADMAP.md` | Two scores (percent buildable, percent functional) and the three-stage optimization sequence, commits and status log |
+| `docs/functional/STAGE1_controller_spec.md` | Stage 1: no-gates controller speed search on the 107-109 kg hardware, results |
+| `docs/functional/STAGE2_needed_hardware_spec.md` | Stage 2: needed-hardware target spec per joint/limb |
+| `docs/functional/STAGE3_buildup_spec.md` | Stage 3: build-up step table with both scores per step and the needed-vs-buildable gap |

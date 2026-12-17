@@ -6,6 +6,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 
 | File | What it is |
 | :--- | :--- |
+| `test/test_functional_score.py` | Two-score tool (tools/functional/score.py): formula weights, a perfect build scores 100, main buildable matches buildability.py, the assembly gate, shoulder swaps raise functional (Jaden, 2026-12-13) |
 | `test/repo/test_bench.py` | Bench procedures, POLISH_NOTES status lines, BOM price log and the gallery captions stay consistent. |
 | `test/repo/test_docs.py` | Doc consistency: the systems spec exists, is linked, and the mass budget closes under the cap (`bom/mass_budget.py` CAP_KG, 40.82 kg since Craig 3:02 PM PT 2026-12-10). |
 | `test/repo/test_folder_readmes.py` | Every folder README lists every tracked file of its folder (repository reorganisation, Jade's call for Craig's review, 2026-12-10) |
