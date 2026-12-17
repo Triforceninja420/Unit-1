@@ -30,5 +30,15 @@ Unit-1 (github.com/Triforceninja420/Unit-1, main 29dc44b). Jaden, 2026-12-13, Cr
 - Without gates the fastest gait may be unrealistic (rating exceedances); reported explicitly.
 - No true blocker expected.
 
+## Results (actual, 2026-12-13 3:29-3:40 AM PT; ESTIMATE, practice seeds only)
+Actual runtime: about 11 min wall-clock (search r1 3:29, r2 3:31-3:33, batteries 3:33-3:40), far under the 1.5-2 h estimate because the search was cut to 45 walks once the saturation picture was clear.
+- Search (m109, seeds 0-1, all gates off except "did not fall"): 23 + 22 candidates. r1 rows after each worker's first candidate were invalid (repeated install in one process); r2 ran one process per candidate.
+- **Best controller ("RETUNE_SPEED" candidate): RETUNE_PR89 + plan step length G:L=0.13 (was 0.0944, small-L units; 0.41 m at six-foot) + DCM offset G:b_off=0.025 (was 0.0221).** Mean 0.775 m/s on seeds 0-1 (0.811 / 0.739). Step length 0.14 and longer fall on at least one seed; 0.21 falls on both. No candidate reached 1.0 m/s.
+- **Full 19-run practice battery anyway:** 109.26 kg **8/19** (median 0.804 m/s of passing runs; baseline RETUNE_PR89 16/19, 0.665); 107.80 kg **15/19** (median 0.766). Min envelope gap on passing runs 109.4 / 76.6 mm (>= 62.67). Feet cross (negative leg gap) on 5 / 4 runs.
+- **Joints over their ratings (battery worst case, joint level):** RMS vs continuous: hip pitch 155-162 vs 145 N.m (+7 to +12 %), hip roll 159-161 vs 145 (+10 %), knee 128-142 vs 120 (+7 to +18 %), ankle pitch 203 vs 145 (+40 %, joint level before the transmission), ankle roll 68 vs 40 joint level (about 41 at the motor through the 0.6:1 crank, at the rating). Peaks sit at the model caps on hip pitch 386.8, knee 358.2, ankle pitch 450, hip roll 352.9. **Knee peak speed 13.2-14.7 rad/s against the 13.19 rad/s no-load** (at or over; motoring torque is zero there), hip pitch 7.0-7.1 of 7.8 rad/s.
+- **What limits speed:** the knee is at its no-load speed and hip pitch / ankle pitch at their torque caps already at 0.78 m/s with the current short-step, high-cadence gait (0.41 m steps vs about 0.72 m for a 1.83 m human at 1.4 m/s); longer steps fall because the DCM / capture-point balance controller is not robust at long steps. The software-only ceiling on this hardware is about 0.78-0.80 m/s.
+- **Scores after stage 1 (hardware unchanged = planned build):** 66.33 % buildable, 74.51 % functional (walk still fails; the stage-1 controller lowers the 109 kg battery to 8/19, so it is NOT recommended as a default; RETUNE_PR89 stays).
+- Files: /workspace/unit1-night-2026-12-13_out/speed/stage1/ (run_s1.sh, run_s1.py, s1.log, search_r1/r2.jsonl, best.json, battery_m107/m109.jsonl).
+
 ## Commits
 Checkpoint 1a (sheet) and 3 (results) on local branch jaden/functional-2026-12-13 (never main). Files: this sheet, DECISIONS.md, generated results JSON. Draft message for Craig's review: "Stage 1 results: no-gates controller speed search (Jaden)". Exported as .patch + .commit.txt next to the outputs. **Never push** (Craig 3:33 AM PT: local commits only).

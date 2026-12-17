@@ -3677,3 +3677,6 @@ Both scores target 100 %. ESTIMATES. No earlier repo definition of "functional" 
 - Failing everywhere: walk (0.63-0.74 m/s vs 1.33), grip (no grip force number), push recovery (no six-foot push sim). Partial: ankle pitch speed (X15-450 at 54.6 V), wrist RS00, elbow continuous, push-up (continuous ratings).
 - Tests: `test/test_functional_score.py`.
 
+
+## 2026-12-13 ~3:40 AM PT: functional stage 1, no-gates controller speed search on 107.80 / 109.26 kg (Jaden; Craig 3:25 AM PT)
+Practice seeds only, ESTIMATES. Best software-only controller: RETUNE_PR89 + footstep plan step length 0.13 (small-L units, was 0.0944) + DCM offset 0.025 (was 0.0221): 0.775 m/s on seeds 0-1; battery 8/19 at 109.26 kg (median 0.804), 15/19 at 107.80 kg (0.766). Knee at its 13.19 rad/s no-load, hip pitch / ankle pitch / hip roll at their caps, RMS over continuous on hip pitch, hip roll, knee and ankle pitch. Ceiling about 0.78-0.80 m/s on this hardware; not adopted (RETUNE_PR89 stays). docs/functional/STAGE1_controller_spec.md, results/functional_stage1.json.
