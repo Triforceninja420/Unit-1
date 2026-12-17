@@ -6,18 +6,37 @@ Unit-1 is Craig Ralls's personal humanoid robot build, separate from the DittoBo
 
 Nothing has been built or measured. Every mass, cost, torque, sim and timeline figure is an estimate unless it is labeled otherwise; estimates are marked ESTIMATE.
 
-**Contents:** [What Unit-1 is](#what-unit-1-is) · [Current status](#current-status-dec-13-2026) · [Frame CAD rev B](#frame-cad-rev-b) · [Motor setup](#motor-setup-six-foot-l) · [Roadmap decisions](#roadmap-decisions-implemented-in-pr-89) · [Roadmap order](#roadmap-order) · [Build, run and contribute](#how-to-build-run-tools-and-contribute) · [Repository layout and file index](#repository-layout) · [Gallery](#gallery-craigs-renders) · [Small-scale design](#small-scale-design-450600-mm-kept-for-the-record)
+**Contents:** [What Unit-1 is](#what-unit-1-is) · [Current status](#current-status-branch-jadenfunctional-2026-12-13-dec-15-2026) · [Main history](#main-history-dec-13-2026) · [Frame CAD rev B](#frame-cad-rev-b) · [Motor setup](#motor-setup-six-foot-l) · [Roadmap decisions](#roadmap-decisions-implemented-in-pr-89) · [Roadmap order](#roadmap-order) · [Build, run and contribute](#how-to-build-run-tools-and-contribute) · [Repository layout and file index](#repository-layout) · [Gallery](#gallery-craigs-renders) · [Small-scale design](#small-scale-design-450600-mm-kept-for-the-record)
 
 ## What Unit-1 is
 
 - **Active design:** the six-foot L full-size humanoid (FS-L, 1830 mm), built first. It is a straight scaling of the small-scale L (584 mm) at k = 1830/584, with its own stock-first actuator set ("B-lite", then "scenario C" and the later passes; see the status table below).
 - **Full-size target ladder** (Craig, 2026-12-12 5:04 AM PT, Medium corrected 5:05 AM PT; `docs/overview/FULLSIZE_SIZE_LADDER.md`): FS-S 5 ft (1524 mm), FS-M 5 ft 6 in (1676 mm), FS-L 6 ft (1830 mm design value). The 5 ft 6 in medium and 5 ft small are target sizes only: no model or design work for them is in the repo, so they are future scope after the six-foot L.
 - **Small-scale design:** the earlier 450–600 mm six-size design stays in the repo, untouched and active, and is the scaling source for the six-foot L (`docs/overview/SCALE.md`). It is summarized at the end of this page.
-- **Power (six-foot L):** 13S pack, 54.6 V full charge (slot map S52, S53: 13S8P Molicel P42A, JK PB2A16S20P BMS set to 13S).
+- **Power (six-foot L):** 13S pack, 54.6 V full charge (slot map S52, S53: 13S5P Molicel P50B after the Dec 13 mass cut on this branch, JK PB2A16S20P BMS set to 13S).
 - **Compute and buses:** ESP32-S3 motion controller (S47), 4 × Teensy 4.1 CAN node boards mastering the 10 CAN buses (S47a), 10 isolated CAN transceivers (S49), Jetson Orin Nano Super dev kit (S48) with a 256 GB NVMe SSD (S48a). The SBC is not in the motion path.
 - **Design and specs** are Craig's; buying, ordering and bench tests are for the fabricator.
 
-## Current status (Dec 13, 2026)
+## Current status (branch `jaden/functional-2026-12-13`, Dec 15, 2026)
+
+This README describes the local branch `jaden/functional-2026-12-13`, which builds on main `29dc44b` (the merge of PR #90). The PR and main history of Dec 13 is kept below under [Main history](#main-history-dec-13-2026).
+
+**Six-foot L build on this branch:** 107.64 kg and $35,701.40 priced parts (ESTIMATE), buildability 68.37% (134 / 196). Changes since main `959f907`:
+
+| Change | Commit | What changed |
+| :--- | :--- | :--- |
+| Functional roadmap and two-score system | `36cc25a` to `843b4df` | `docs/functional/` (roadmap, stages 1–3) and `tools/functional/score.py`: percent buildable and percent functional |
+| Shoulder roll S08 | `03e0072` | RS06 to RobStride RS04 (120 / 40 N·m), 107.80 kg |
+| Shoulder yaw S09 | `732d847` | RS05 to RobStride RS03 (60 / 20 N·m), 109.26 kg |
+| Mass cut toward 104 kg | `bb8decb` | S52 13S5P Molicel P50B, S32 girdle protraction 2 × RS06, S23 neck tilt RS00: 109.26 to 107.64 kg |
+| Gait retunes RETUNE_PR89, RETUNE_V2, RETUNE_V3 | `a2d5344`, `2ce4ee5`, `f18791c` | RETUNE_V3 (`f18791c`) is the default controller |
+| Fictional-hardware ceiling doc | `8257082` | `docs/sim/FICTIONAL_HW_CEILING_2026-12-13.md` |
+| Hip yaw RS04 sim cap | `c991fde`, `9a87feb` | S03 sim cap 120 N·m / 200 rpm (flag `OPT_HIPYAW_RS04_LIMITS`; `=0` restores the old 59.579 N·m / 195 rpm cap); results `sim/mujoco/results/six_foot_hipyaw_rs04.json` |
+| Opt-in foot pivot | `8374212`, `83400d8` | `OPT_FOOT_PIVOT=1`, `sim/mujoco/six_foot_pivot.py`, spec `docs/sim/FOOT_PIVOT_SPEC_2026-12-14.md`; off by default |
+| Opt-in RETUNE_V4 | `051d014`, `468a3fd` | `sim/mujoco/six_foot_hipyaw_ctl.py`, results `sim/mujoco/results/six_foot_retune_v4.json` |
+| Kung fu harness | `115d699`, `945d5a1`, `0869351` | `sim/mujoco/kungfu_zerofall.py`, results `sim/mujoco/results/kungfu_zerofall_2026-12-15.json`, vocabulary `docs/sim/KUNGFU_VOCABULARY_2026-12-15.md` |
+
+## Main history (Dec 13, 2026)
 
 **Main is `959f907`** (`959f907fdf14b9bc0818f3b552b0deff6169b65c`), the merge of PR #89.
 
@@ -32,15 +51,15 @@ Earlier six-foot L steps on main: B-lite actuator set (#50), B-lite walking re-t
 
 ### Buildability, mass and cost
 
-| Item | Value on main `959f907` |
+| Item | Value on this branch (Dec 15, 2026) |
 | :--- | :--- |
 | Buildability (applicable slots) | **68.37% (134 / 196)**, ESTIMATE, no PROBLEM line (checked with `python3 tools/buildability/buildability.py . --dry-run`). It returns to 69.39% (136 / 196) once supply for 4 X8-90 units is confirmed (only 2 seen so far; S10 elbows are class d, conditional). If they cannot be sourced, the fallback is the RS04 (+1.145 kg, +$60.00, ESTIMATE) |
 | Buildability (all 207 positions) | 64.73% |
 | Before the override resync | 66.84% (131 / 196), the locked baseline in `tools/buildability/BASELINE.md` (Dec 12, 2026, 8:10 PM PT) |
 | Practical stock ceiling | about 75% (147 / 196), ESTIMATE |
-| Mass | **106.11 kg**, ESTIMATE (mass budget sections 19 and 20) |
-| Priced parts | **$35,626.27** ($33,896.27 stock list + $1,730.00 custom estimates), ESTIMATE |
-| Mass target | around 100 kg, slightly over is OK; main is 6.11 kg over |
+| Mass | **107.64 kg**, ESTIMATE (mass budget section 23, after the shoulder roll and yaw swaps and the mass cut; 106.11 kg on main `959f907`) |
+| Priced parts | **$35,701.40** ($33,971.40 stock list + $1,730.00 custom estimates), ESTIMATE ($35,626.27 on main `959f907`) |
+| Mass target | around 100 kg, slightly over is OK; this branch is 7.64 kg over |
 
 Class counts on main (positions): a in stock 134, b orderable 0, c custom placeholder 8, d partial/conditional 4, s stock main part with a custom sub-part 50, n/a 10, deferred 1. Buildable = a + b. Custom placeholders, partial matches and stock parts that hold a custom sub-part count as not buildable.
 
@@ -52,8 +71,14 @@ Still conditional: the S63 hand-rail pick (NetPower QBE4120N060N76 on a custom c
 
 ### Simulation (six-foot L, practice sets)
 
-- Last full run on record, PR #81 basis (103.77 kg): flat walking 19/19, standing 19/19, verify 5/5.
-- The X8-90 girdle change (#85) and the gap fixes (#86) have no new sim result on record.
+All sim values are MuJoCo ESTIMATES on practice seeds only; held-out sets were not run.
+
+- **Default controller: RETUNE_V3** (`f18791c`, gait v3 in `sim/mujoco/six_foot_optapply.py`; results `sim/mujoco/results/six_foot_gait_v3.json`).
+- **Hip yaw RS04 cap:** the S03 hip yaw sim cap is the RobStride RS04, 120 N·m / 200 rpm, applied by default (`c991fde`; flag `OPT_HIPYAW_RS04_LIMITS=0` restores the old 59.579 N·m / 195 rpm cap). With it, RETUNE_V3 scores walking 16/16/17/18/15 (82/95) and PUSH19 7/5/9/14/12 (47/95) at 104.58 / 106.11 / 107.64 / 107.80 / 109.26 kg; hip yaw RMS reaches 50.63 N·m on all walks against the 40 N·m rating (`sim/mujoco/results/six_foot_hipyaw_rs04.json`, `9a87feb`).
+- **RETUNE_V4 (opt-in):** hip yaw RS04 driver current limiter plus kpg_hip_yaw 1.3 on top of RETUNE_V3 (`sim/mujoco/six_foot_hipyaw_ctl.py`). Walking 90/95, PUSH19 50/95 (`sim/mujoco/results/six_foot_retune_v4.json`). RETUNE_V3 stays the default.
+- **Foot pivot (opt-in, `OPT_FOOT_PIVOT=1`):** ball-of-foot yaw pivot per foot in `sim/mujoco/six_foot_pivot.py`; fabricator spec `docs/sim/FOOT_PIVOT_SPEC_2026-12-14.md`. Spins stay full speed.
+- **Fictional-hardware ceiling:** `docs/sim/FICTIONAL_HW_CEILING_2026-12-13.md` (`8257082`), with the hip yaw gap corrected to 4.725x against the RS04 120 N·m.
+- **Kung fu (19/19-clean bar, fictional-ceiling hardware):** harness `sim/mujoco/kungfu_zerofall.py`, results `sim/mujoco/results/kungfu_zerofall_2026-12-15.json`, scope `docs/sim/KUNGFU_VOCABULARY_2026-12-15.md`. Horse stance, inward block, low block and straight punch are 19/19 clean at all 5 weights. Not yet at the bar: crane stance 50/95; rising block, punch combo, roundhouse, low sweep, spinning heel kick and jump kick 0/95. Throws are deferred until an opponent model exists.
 
 ## Frame CAD rev B
 
@@ -70,9 +95,9 @@ The six-foot L frame fabrication CAD is **rev B**, in `cad/frame_6ftL/revB/`, ad
 
 ## Motor setup (six-foot L)
 
-From `docs/mechanical/SLOT_MAP_6FT_L.md` on main `959f907`. Ratings are peak / continuous N·m as the slot map gives them.
+From `docs/mechanical/SLOT_MAP_6FT_L.md` on this branch (after the Dec 13 shoulder swaps and mass cut). Ratings are peak / continuous N·m as the slot map gives them.
 
-| Group | Slot(s) | Qty | Actuator on main |
+| Group | Slot(s) | Qty | Actuator on this branch |
 | :--- | :--- | ---: | :--- |
 | Hip pitch, hip roll | S01, S02 | 2 + 2 | MyActuator RMD-X15-450, 1:1 (450 / 145) |
 | Hip yaw | S03 | 2 | RobStride RS04 (120 / 40) |
@@ -80,18 +105,19 @@ From `docs/mechanical/SLOT_MAP_6FT_L.md` on main `959f907`. Ratings are peak / c
 | Ankle pitch | S05 | 2 | MyActuator RMD-X15-450 with rod linkage and custom crank/lug parts |
 | Ankle roll | S06 | 2 | RobStride RS04 (120 / 40) through the 54 mm crank (0.6:1) rod linkage |
 | Shoulder pitch | S07 | 2 | MyActuator RMD-X12-320 (320 / 85) |
-| Shoulder roll | S08 | 2 | RobStride RS06 (36 / 11) |
-| Shoulder yaw, forearm roll, head yaw, toes, jaw, knee stage-2 release | S09, S20, S24, S11, S27, S33 | 2, 2, 1, 10, 1, 2 | RobStride RS05 (5.5 / 1.8) |
+| Shoulder roll | S08 | 2 | RobStride RS04 (120 / 40) |
+| Forearm roll, head yaw, toes, jaw, knee stage-2 release | S20, S24, S11, S27, S33 | 2, 1, 10, 1, 2 | RobStride RS05 (5.5 / 1.8) |
+| Shoulder yaw | S09 | 2 | RobStride RS03 (60 / 20) |
 | Elbow | S10 | 2 | MyActuator RMD-X8-P18-90 (90 / 25); conditional on X8-90 supply, see below |
 | Wrists (flexion, deviation), neck side bend | S21, S22, S25 | 2 + 2 + 1 | RobStride RS00 (14 / 5) |
-| Neck tilt | S23 | 1 | RobStride RS06 (36 / 11) |
+| Neck tilt | S23 | 1 | RobStride RS00 (14 / 5) |
 | Fingers and thumbs (tendon) | S12–S19 | 40 | Feetech STS3215-C018, 12 V rail |
 | Eyes | S26 | 2 | Feetech STS3032-C001, 6 V rail |
 | Waist yaw | S28 | 1 | RobStride RS03, with custom 2.5:1 pinion/ring |
 | Spine / torso pitch | S29 | 1 | MyActuator RMD-X12-320 (320 / 85) |
 | Torso roll | S30 | 1 | RobStride RS04 (120 / 40) |
 | Shoulder girdle elevation | S31 | 2 | MyActuator RMD-X8-P18-90 at 1:1 (90 / 25) plus gravity-assist spring kit (custom) |
-| Shoulder girdle protraction | S32 | 2 | RobStride RS03 (60 / 20) |
+| Shoulder girdle protraction | S32 | 2 | RobStride RS06 (36 / 11) |
 
 ## Roadmap decisions (implemented in PR #89)
 
@@ -195,7 +221,7 @@ Every folder has a README that lists each of its files: `docs/README.md` (the do
 | `sim/mujoco/` (forearm effect) | `sim/mujoco/forearm_effect.py` builds each size with the old and the new (longer) forearm in a scratch folder and runs the standing arm swing and the forward reach on both; nothing is saved (`docs/mechanical/ARM_WRIST.md` section 5) |
 | `sim/custom_model.json`, `retired/docs/sim/CUSTOM_MODEL.md`, `docs/sim/CUSTOM_MODEL_SOFTWARE_TRACK.md` (custom model, Craig 2026-12-12 4:37 AM PT; companion software track, CONTINGENT, not started) | A separate model entry, not a size: Unit-1 with custom 2035-spec motors at the knee, ankle pair, hip pitch and hip roll, same morphology, skin and controller as main. Build cost is $30,000 per robot, a ROUGH GUESS (Craig's 4:51 AM PT reference price, not a quote; the computed page estimate is kept only as a provenance note), with Craig's budget bands; test `test/sim/test_custom_model.py`. |
 | `docs/overview/FULLSIZE_SIZE_LADDER.md` | Full-size Unit-1 target size ladder (Craig, 2026-12-12 5:04 AM PT, Medium corrected 5:05 AM PT): FS-S 5 ft (1524 mm), FS-M 5 ft 6 in (1676 mm), FS-L 6 ft (182.88 cm, 1830 mm design value); sizing spec only, the existing small-scale models stay untouched and active. Standing build rule for the full-size project (Craig, 5:06 AM PT): custom-assemble-first, phase one build-at-any-cost, phase two cheapen-as-much-as-possible. |
-| `docs/overview/FULLSIZE_MASS_BUDGET.md` | Six-foot L bottom-up mass budget (sections 19 and 20 carry the current totals: 106.11 kg and $35,626.27, ESTIMATE, after the torque flags and the roadmap decisions) (Craig's 80-100 kg target, 2026-12-12 5:52 AM PT): config B as-is is 209.97 kg (ESTIMATE), the stock-first B-lite actuator set reaches 97.15 kg (ESTIMATE); config B headroom and light-frame sim results; config B unchanged |
+| `docs/overview/FULLSIZE_MASS_BUDGET.md` | Six-foot L bottom-up mass budget (section 23 carries the current totals on this branch: 107.64 kg and $35,701.40, ESTIMATE; sections 19 and 20 carry the main `959f907` totals, 106.11 kg and $35,626.27) (Craig's 80-100 kg target, 2026-12-12 5:52 AM PT): config B as-is is 209.97 kg (ESTIMATE), the stock-first B-lite actuator set reaches 97.15 kg (ESTIMATE); config B headroom and light-frame sim results; config B unchanged |
 | `docs/overview/FULLSIZE_SMALL_L_REFERENCE.md` | Frozen verbatim copy of the small-L sections the six-foot L slot map cites (servo list, scale lock table, articulation pages), so six-foot docs do not link small-scale files (decoupling D6, 2026-12-12) |
 | `docs/mechanical/SLOT_MAP_6FT_L.md` | Six-foot L (1830 mm) slot map: every component mounting position and interface, with scaled requirement and the part slotted in each slot (Craig, 2026-12-12 5:34 AM PT; specification only). Current counts: 207 slots, 187 stock, 9 custom placeholders, 10 n/a, 1 deferred. |
 | `cad/frame_6ftL/revB/` | Six-foot L frame fabrication CAD rev B (PR #83): text files, STEP models and scripts in the repo; the binary drawings, previews and zip are on Google Drive (`cad/frame_6ftL/revB/BINARIES_ON_DRIVE.md`). See [Frame CAD rev B](#frame-cad-rev-b) |
