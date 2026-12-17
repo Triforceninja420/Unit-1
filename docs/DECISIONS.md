@@ -3723,3 +3723,16 @@ Opt-in controller variant only; RETUNE_OPT, RETUNE_PR89 and every model are unch
 - **Files:** sim/mujoco/six_foot_optapply.py (RETUNE_V2_TOKENS, retune_v2, install_swing_clear, battery_v2), sim/mujoco/results/six_foot_gait_v2.json.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-13 — Six-foot L shoulder roll: RS06 to RobStride RS04 (proposed; recommended option under Craig's standing rule; patch for Craig to land)
+
+Basis: the entries above, 106.11 kg and $35,626.27 (ESTIMATE), main 29dc44b.
+
+- **Why:** the manipulation stand-in (practice seeds only) saturated the shoulder roll RS06 at its 36 N·m cap at 0, 2.5 and 5 kg. Uncapped demand is 43.8 / 49.5 / 55.2 N·m peak and 20.7 / 23.1 / 25.5 N·m RMS (ESTIMATE).
+- **Pick:** S08 2 x RobStride RS04 (120 / 40 N·m, 1.42 kg, $255.00), the lightest full match. Rejected: RS03 (rated 20 < 25.5), X8-90 (rated 25 < 25.5, supply 2 seen for 6 needed), AK80-64 (54.6 V bus). Heavier full matches: X10-P20-200-E, X12-320.
+- **Delta:** +1.694 kg (6 % fasteners), +$90.00; 106.11 to **107.80 kg**, $35,626.27 to **$35,716.27** (ESTIMATE). Counts and buildability unchanged (134 / 196 = 68.37%).
+- **Flag:** raising the roll cap alone does not reduce the hand miss; the shoulder yaw (RS05, 5.5 N·m) saturates too. Yaw needs 28.2 N·m peak and 11.2 N·m RMS; RS03 would be a full match (+1.461 kg, +$230.00). Not applied; separate decision.
+- **Fit:** the RS04 (OD 120 x 56 mm) is larger than the RS06 (OD 88 x 49 mm): shoulder brackets need a redraw; CAD not regenerated (fabricator).
+- **Docs:** docs/mechanical/SLOT_MAP_6FT_L.md (S08 row, S08 priced line, joint actuator and total lines, one paragraph), docs/overview/FULLSIZE_MASS_BUDGET.md section 21, tools/buildability/buildability_overrides.json (S08).
+
+No approved spec of the small-scale sizes changed with this entry.
