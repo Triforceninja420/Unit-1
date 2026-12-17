@@ -3794,3 +3794,15 @@ Hip yaw sim cap corrected to RS04 120 N·m per Craig, Dec 14 (voice call; approv
 - **Files:** sim/mujoco/six_foot_optapply.py, docs/sim/FICTIONAL_HW_CEILING_2026-12-13.md, docs/README.md (ceiling row), docs/DECISIONS.md. BASELINE.md not touched.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-15, about 1:50 AM PT — RETUNE_V4: hip yaw RS04 current limiter inside the controller (opt-in)
+
+Per Craig (voice, Dec 15 1:06 AM PT): retune for the RS04 120 N·m hip yaw cap, torque limits inside the controller. MuJoCo ESTIMATES, PRACTICE sets only (flat 19 and PUSH19); held-out sets never run. No hardware, mass or cost change.
+
+- **Change:** `sim/mujoco/six_foot_hipyaw_ctl.py` adds an opt-in I2t-style hip yaw driver limiter. The running mean square of the commanded torque (3 s window) pulls the allowed torque from the 120 N·m peak toward the 40 N·m rating, starting at 0.85 of rated. It also adds kpg_hip_yaw=1.3 on top of RETUNE_V3. RETUNE_V3 is unchanged and stays the default.
+- **Results (104.58 / 106.11 / 107.64 / 107.80 / 109.26 kg):** walking **19 / 16 / 18 / 19 / 18 = 90/95** (RETUNE_V3 with RS04 82, with the old cap 87). PUSH19 **9 / 11 / 8 / 12 / 10 = 50/95** (47 and 53).
+- **Hip yaw load:** worst RMS on passing runs is 34.1 N·m walking and 37.2 N·m PUSH19, both under the 40 N·m rating (was 39.9 / 51.6). Over all runs, including failed ones: 41.7 / 42.4 N·m. Negative leg-gap runs: 3 walking, 3 PUSH19.
+- **Screened candidates** (limiter window and soft knee, kpg_hip_yaw 0.6 / 1.3, step_gain 0.70): see `sim/mujoco/results/six_foot_retune_v4.json`.
+- **Open:** PUSH19 is still 3 below the old-cap 53. Walking fails: 106.11 kg seed7, friction_x0.55 and knee_x0.985; 107.64 kg knee_x0.99; 109.26 kg friction_x0.65.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
