@@ -1,4 +1,4 @@
-# Stage 3 spec: hardware build-up toward the needed hardware
+# STAGE3_buildup_spec.md — stage 3, hardware build-up toward the needed hardware
 
 Unit-1 (github.com/Triforceninja420/Unit-1, main 29dc44b). Jaden, 2026-12-13, Craig asks 3:23-3:26 AM PT. LOCAL ONLY: nothing committed or pushed, nobody contacted. Every figure is an ESTIMATE (MuJoCo practice sims, datasheet ratings, literature references).
 

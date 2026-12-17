@@ -1,4 +1,4 @@
-# Unit-1 functional roadmap: two scores and the three-stage optimization
+# ROADMAP.md — Unit-1 functional roadmap: two scores and the three-stage optimization
 
 Unit-1 (github.com/Triforceninja420/Unit-1, main 29dc44b). Jaden, 2026-12-13, Craig asks 3:23-3:26 AM PT. LOCAL ONLY: nothing committed or pushed, nobody contacted. Every figure is an ESTIMATE (MuJoCo practice sims, datasheet ratings, literature references).
 
@@ -6,7 +6,7 @@ Unit-1 (github.com/Triforceninja420/Unit-1, main 29dc44b). Jaden, 2026-12-13, Cr
 
 | Score | Definition | How it is computed |
 |---|---|---|
-| **Percent buildable** | Parts exist **and** assemble. | The repo's `tools/buildability/buildability.py` (slot map + live-check overrides; buildable = classes a + b over applicable positions), then an **assembly gate**: positions listed in `tools/functional/assembly_check.json` with an open clash or envelope overhang (source: fit checks such as `fit/FIT_CHECK.md`, sim envelope gap >= 62.67 mm) are moved from buildable to not buildable until the fix is drawn and re-checked. |
+| **Percent buildable** | Parts exist **and** assemble. | The repo's `tools/buildability/buildability.py` (slot map + live-check overrides; buildable = classes a + b over applicable positions), then an **assembly gate**: positions listed in the build evidence 'assembly_open' (in `tools/functional/score.py`) with an open clash or envelope overhang (source: fit checks such as `fit/FIT_CHECK.md`, sim envelope gap >= 62.67 mm) are moved from buildable to not buildable until the fix is drawn and re-checked. |
 | **Percent functional** | Meets a human-level spec per joint/limb at the target mass (~107-109 kg): walk ~1.4 m/s, grip, reach, balance recovery, push-up. | `tools/functional/score.py` with `tools/functional/functional_spec.json`: each item scores pass 1 / partial 0.5 / fail 0; per-joint items weight 1, whole-body tasks (walk, grip, reach, push recovery, push-up) weight 3; functional % = 100 x sum(w x s) / sum(w). Human reference values carry literature sources in the spec file. |
 
 No earlier definition of "functional" or "human-level" exists in the repo (grep of README, docs/, DECISIONS.md, briefs on 29dc44b), so this is the first one.
@@ -28,7 +28,7 @@ Both scores are reported after each stage. Final hardware + controller patch: /w
 - Local only. Another job owns gait2/ (robustness, feet crossing) and mass/ (mass cut); this work does not touch them.
 
 ## Commits (policy from Craig 3:33 AM PT: local commits allowed, NEVER push)
-Local clone /workspace/unit1-scores-2026-12-13/ (git clone of the patched gait clone, checked out at 29dc44b), branch **jaden/functional-2026-12-13** (fresh from 29dc44b; not main; no auto-opt- prefix). House rules per commit: <= 4 hand-edited files, DECISIONS.md append-only (prefix check against 29dc44b), a README row for every new file, buildability run after any slot change, tools/buildability/BASELINE.md untouched. Every commit is exported as a .patch plus .commit.txt beside the outputs. **Never push.** Draft messages below are for Craig's review; hashes are filled in the status log.
+Local clone /workspace/unit1-scores-2026-12-13/ (git clone of the patched gait clone, checked out at 29dc44b), branch **jaden/functional-2026-12-13** (fresh from 29dc44b; not main; no auto-opt- prefix). House rules per commit: <= 4 hand-edited files, DECISIONS.md append-only (prefix check against 29dc44b), a README row for every new file, buildability run after any slot change, tools/buildability/BASELINE.md untouched. Every commit is exported as a .patch plus .commit.txt beside the outputs. **Never push.** Draft messages below are for Craig's review.
 
 | Checkpoint | Files | Draft commit message |
 |---|---|---|
@@ -48,3 +48,17 @@ Local clone /workspace/unit1-scores-2026-12-13/ (git clone of the patched gait c
 - 3:33-3:40 Stage 2 (about 7 min sim + analysis): needed-hardware table; scaled actuators fall without a controller retune.
 - 3:40-3:45 Stage 3 first pass (commit 2f6f3c9): 8 steps, 68.37 / 82.35 % at 114.64 kg.
 - 3:44-3:52 Revision (commit 6) for the finished mass cut (107.6418 kg start, 17/19) and the hip roll RMS rule (X15-450 152-158 vs 145 N.m now partial): main 68.37 / 61.76 %, planned 66.33 / 73.53 %; stage 3 final (step 8) **67.35 % buildable / 82.35 % functional at 114.19 kg, +$7,201 vs the planned build** (ESTIMATE). Walk 1.4 m/s, grip and push recovery still fail.
+
+### Commits made (local branch jaden/functional-2026-12-13 from 29dc44b; NEVER pushed)
+| # | Hash | Checkpoint | Files |
+|---|---|---|---|
+| 1a | 36cc25a | roadmap + stage 1 sheet | docs/functional/ROADMAP.md, docs/functional/STAGE1_controller_spec.md, README.md |
+| 1b | d1a0058 | stage 2 + 3 sheets | docs/functional/STAGE2_needed_hardware_spec.md, docs/functional/STAGE3_buildup_spec.md |
+| 2 | cda0a42 | two-score tool | tools/functional/score.py, test/test_functional_score.py, docs/DECISIONS.md, README.md (+ generated tools/functional/functional_spec.json) |
+| 3 | 4293451 | stage 1 outputs | docs/functional/STAGE1_controller_spec.md, docs/DECISIONS.md, sim/mujoco/results/README.md (+ generated results/functional_stage1.json) |
+| 4 | 4d442ef | stage 2 outputs | docs/functional/STAGE2_needed_hardware_spec.md, docs/DECISIONS.md |
+| 5 | 2f6f3c9 | stage 3 outputs | docs/functional/STAGE3_buildup_spec.md, docs/functional/ROADMAP.md, tools/functional/score.py, docs/DECISIONS.md |
+| 6 | e8b0e3b | mass-cut + hip roll RMS revision | same four as 5 |
+| 7 | 8742e96 | housekeeping (folder READMEs, full paths) | README.md, docs/README.md, test/README.md |
+| 8 | (this commit) | doc headers, stage-1 mass-cut battery, this table | the four docs/functional/*.md |
+Standalone scores commit on a separate local branch jaden/scores-2026-12-13 (37584f6, cherry-pick of cda0a42 onto 29dc44b) for /workspace/unit1-scores-2026-12-13.patch. Patches + .commit.txt exported under roadmap/patches/, scores/commit/, speed/stage1|2|3/commit/.
