@@ -3690,3 +3690,17 @@ Eight scored steps from the planned build (66.33 % buildable / 74.51 % functiona
 
 ## 2026-12-13 ~3:52 AM PT: functional scores revised for the mass cut and the hip roll continuous rating (Jaden)
 Scoring now checks each build's own sim RMS against the continuous rating (`sim_rms` in the build evidence): hip roll X15-450 RMS 152-158 N.m vs 145 continuous (high issue) scores partial. main 29dc44b 68.37 % buildable / 61.76 % functional; planned build 66.33 % / 73.53 %. Stage 3 restarted from the mass-cut build (107.6418 kg, 17/19, median 0.695 m/s): final step 8 (custom 1.5:1 hip roll stage added) 67.35 % / 82.35 % at 114.19 kg, +$7,201 vs the planned build. ESTIMATE, proposal only (slot map and model unchanged).
+
+## 2026-12-13, about 3:30 AM PT — Six-foot L post-PR-#89 gait retune: RETUNE_PR89 (Craig's ask on the voice call, 2:41 AM PT)
+
+Opt-in controller variant only; RETUNE_OPT, RETUNE_BLITE and every model are unchanged. MuJoCo ESTIMATES, PRACTICE flat 19-run battery only (eval_sets8 ROBUST + TUNE; held-out sets refused and never run). Basis: main 29dc44b. Nothing ordered, nobody contacted.
+
+- **Problem:** the 104.58 kg PR #89 model (X12-320 shoulder pitch, X8-90 elbow) fell on all 4 knee runs and passed only 7/19 flat with RETUNE_OPT (106.11 kg: 8/19).
+- **Root cause:** the harness anti-windup clamp is 50 % of stall. With the 320 / 90 N·m caps the arm hold integrators wind to 160 / 45 N·m, and the shoulder pitch pushed 278-288 N·m peaks into the torso at the walk start (116-118 N·m at the old 120 N·m cap).
+- **Fix (`six_foot_optapply.RETUNE_PR89`):** walking-mode driver torque limits `capa_shoulder_pitch=120` and `capa_elbow=60` (a current limit on the X12 / X8 drivers; parts unchanged, full rating kept for manipulation), plus RETUNE_C100's `step_gain` 0.801349 to 0.721214 (x0.90) and hip roll gain 0.55 back to 0.65. The new `capa_<joint>=NM` token in `install_opt` sets stall = min(part stall, NM).
+- **Results (practice only):** 104.58 kg flat **19/19** (knee 4/4), median 0.735 m/s, worst end tilt 2.3°. 106.11 kg (the 104.58 model + 1.53 kg torso lump) **17/19** (knee 4/4; fails mass_+3pct, mass_+4pct), median 0.710 m/s. Arm peaks 118.7 / 60.0 N·m; no joint over its cap. Env clearance at least 73.5 mm on passing runs, over the 62.67 mm need, so hip roll 0.55 is no longer needed for clearance.
+- **Heavier shoulder plans (local models, not in this change):** 107.80 kg (RS04 roll) 16/19 and 109.26 kg (+ RS03 yaw) 16/19 with RETUNE_PR89 plus walking limits on those arm joints (RETUNE_OPT: 12/19, 9/19). Robustness drops with mass; the mass_+3/+4/+6 pct runs are the first to fail.
+- **Step-width floor (wfloor=0.9):** not needed to pass. At 104.58 kg it keeps 19/19 and removes leg crossing (min leg gap +32.8 mm, was -64.5 mm on 13/19 runs). At 106.11 kg it costs 2 runs (15/19). Left off.
+- **Files:** sim/mujoco/six_foot_optapply.py (RETUNE_PR89_TOKENS, retune_pr89, battery_pr89, capa_ token), sim/mujoco/results/six_foot_gait_pr89.json.
+
+No approved spec of the small-scale sizes changed with this entry.

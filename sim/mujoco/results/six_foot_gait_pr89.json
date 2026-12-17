@@ -1,0 +1,835 @@
+{
+ "what": "Six-foot L post-PR-#89 gait retune (Jaden, 2026-12-13, Craig ask 2:41 AM PT). MuJoCo ESTIMATES, PRACTICE flat 19-run battery only (eval_sets8 ROBUST + TUNE; held-out refused). Code at main 29dc44b (= 959f907 code).",
+ "models": {
+  "m104": "PR #89 model: m5b_opt + X12-320 shoulder pitch + X8-90 elbow, 104.5796 kg",
+  "m106": "m104 + 1.5304 kg torso lump to the README total 106.11 kg (location ESTIMATE)",
+  "m107": "m106 + RS04 shoulder roll x2 (+1.694 kg, cap 120 N.m), 107.8039 kg",
+  "m109": "m107 + RS03 shoulder yaw x2 (+1.461 kg, cap 60 N.m), 109.2646 kg"
+ },
+ "root_cause": "Harness anti-windup clamp is 50 % of stall: with the 320 / 90 N.m caps the arm hold integrators wind to 160 / 45 N.m and the shoulder pitch pushes 278-288 N.m peaks into the torso (was 116-118 N.m at the 120 N.m RS04 cap). Capping the shoulder pitch alone at 120 N.m: knee 2/4; plus elbow 60 N.m: knee 3/4; plus step_gain x0.90: knee 4/4.",
+ "controllers": {
+  "RETUNE_OPT": "RETUNE_BLITE with kpg_hip_roll=0.55",
+  "capsg": "RETUNE_OPT+capa_shoulder_pitch=120+capa_elbow=60+P:step_gain=0.7212140482418613",
+  "RETUNE_PR89": "capsg+kpg_hip_roll=0.65 (six_foot_optapply.RETUNE_PR89_TOKENS)",
+  "armwalk": "+capa_shoulder_roll=36+capa_shoulder_yaw=5.5 (walking-mode limits on the m107 / m109 upgraded arm motors)"
+ },
+ "batteries": {
+  "m104_before_RETUNE_OPT": {
+   "passed": 7,
+   "runs": 19,
+   "fails": [
+    "seed0",
+    "seed1",
+    "seed2",
+    "seed3",
+    "seed4",
+    "knee_x0.99",
+    "knee_x1.01",
+    "seed8",
+    "mass_+6pct",
+    "knee_x0.985",
+    "knee_x1.015",
+    "seed10_mass_+2pct_friction_x0.75"
+   ],
+   "median_speed_mps": 0.615,
+   "mean_speed_mps": 0.604,
+   "worst_end_tilt_deg_passing": 2.2,
+   "leg_gap_negative_runs": 16,
+   "leg_gap_min_mm": -72.7,
+   "env_gap_min_mm_passing": 67.0,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": false,
+     "fell": true,
+     "sp": 0.0,
+     "end_tilt_deg": 39.4,
+     "leg_gap_mm": -42.3
+    },
+    "knee_x1.01": {
+     "strict": false,
+     "fell": true,
+     "sp": 0.0,
+     "end_tilt_deg": 39.2,
+     "leg_gap_mm": 32.8
+    },
+    "knee_x0.985": {
+     "strict": false,
+     "fell": true,
+     "sp": 0.0,
+     "end_tilt_deg": 38.8,
+     "leg_gap_mm": -34.2
+    },
+    "knee_x1.015": {
+     "strict": false,
+     "fell": true,
+     "sp": 0.0,
+     "end_tilt_deg": 40.3,
+     "leg_gap_mm": -33.1
+    }
+   }
+  },
+  "m104_capsg": {
+   "passed": 18,
+   "runs": 19,
+   "fails": [
+    "mass_+4pct"
+   ],
+   "median_speed_mps": 0.7079,
+   "mean_speed_mps": 0.6902,
+   "worst_end_tilt_deg_passing": 2.3,
+   "leg_gap_negative_runs": 17,
+   "leg_gap_min_mm": -62.2,
+   "env_gap_min_mm_passing": 66.7,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7079,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -48.0
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.731,
+     "end_tilt_deg": 0.5,
+     "leg_gap_mm": -62.2
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7367,
+     "end_tilt_deg": 1.0,
+     "leg_gap_mm": -39.4
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7029,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -48.6
+    }
+   }
+  },
+  "m104_RETUNE_PR89": {
+   "passed": 19,
+   "runs": 19,
+   "fails": [],
+   "median_speed_mps": 0.7347,
+   "mean_speed_mps": 0.7243,
+   "worst_end_tilt_deg_passing": 2.3,
+   "leg_gap_negative_runs": 13,
+   "leg_gap_min_mm": -64.5,
+   "env_gap_min_mm_passing": 73.5,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.748,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -64.5
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7579,
+     "end_tilt_deg": 0.8,
+     "leg_gap_mm": -35.0
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7378,
+     "end_tilt_deg": 1.4,
+     "leg_gap_mm": -62.0
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7347,
+     "end_tilt_deg": 0.6,
+     "leg_gap_mm": 14.8
+    }
+   }
+  },
+  "m104_RETUNE_PR89_wfloor_all": {
+   "passed": 19,
+   "runs": 19,
+   "fails": [],
+   "median_speed_mps": 0.711,
+   "mean_speed_mps": 0.6903,
+   "worst_end_tilt_deg_passing": 1.8,
+   "leg_gap_negative_runs": 0,
+   "leg_gap_min_mm": 32.8,
+   "env_gap_min_mm_passing": 133.1,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7278,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": 45.7
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6564,
+     "end_tilt_deg": 1.8,
+     "leg_gap_mm": 64.7
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.723,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": 52.3
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6559,
+     "end_tilt_deg": 1.8,
+     "leg_gap_mm": 71.9
+    }
+   }
+  },
+  "m104_RETUNE_PR89_step_gain_0.65": {
+   "passed": 19,
+   "runs": 19,
+   "fails": [],
+   "median_speed_mps": 0.7054,
+   "mean_speed_mps": 0.6978,
+   "worst_end_tilt_deg_passing": 2.4,
+   "leg_gap_negative_runs": 11,
+   "leg_gap_min_mm": -51.4,
+   "env_gap_min_mm_passing": 79.8,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7262,
+     "end_tilt_deg": 2.4,
+     "leg_gap_mm": 24.2
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7346,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -38.4
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7161,
+     "end_tilt_deg": 0.6,
+     "leg_gap_mm": 26.9
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7065,
+     "end_tilt_deg": 2.2,
+     "leg_gap_mm": 9.4
+    }
+   }
+  },
+  "m106_before_RETUNE_OPT": {
+   "passed": 8,
+   "runs": 19,
+   "fails": [
+    "seed0",
+    "seed4",
+    "knee_x0.99",
+    "knee_x1.01",
+    "mass_+3pct",
+    "seed7",
+    "seed9",
+    "mass_+4pct",
+    "mass_+6pct",
+    "knee_x0.985",
+    "seed10_mass_+2pct_friction_x0.75"
+   ],
+   "median_speed_mps": 0.6256,
+   "mean_speed_mps": 0.6117,
+   "worst_end_tilt_deg_passing": 1.4,
+   "leg_gap_negative_runs": 16,
+   "leg_gap_min_mm": -69.6,
+   "env_gap_min_mm_passing": 61.7,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": false,
+     "fell": true,
+     "sp": 0.0,
+     "end_tilt_deg": 39.9,
+     "leg_gap_mm": -54.1
+    },
+    "knee_x1.01": {
+     "strict": false,
+     "fell": true,
+     "sp": 0.0,
+     "end_tilt_deg": 39.6,
+     "leg_gap_mm": -55.4
+    },
+    "knee_x0.985": {
+     "strict": false,
+     "fell": true,
+     "sp": 0.0,
+     "end_tilt_deg": 39.4,
+     "leg_gap_mm": -35.8
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6256,
+     "end_tilt_deg": 0.9,
+     "leg_gap_mm": -26.2
+    }
+   }
+  },
+  "m106_capsg": {
+   "passed": 17,
+   "runs": 19,
+   "fails": [
+    "friction_x0.7",
+    "mass_+6pct"
+   ],
+   "median_speed_mps": 0.7041,
+   "mean_speed_mps": 0.6891,
+   "worst_end_tilt_deg_passing": 2.3,
+   "leg_gap_negative_runs": 10,
+   "leg_gap_min_mm": -60.0,
+   "env_gap_min_mm_passing": 62.8,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7041,
+     "end_tilt_deg": 0.8,
+     "leg_gap_mm": 12.3
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7146,
+     "end_tilt_deg": 0.8,
+     "leg_gap_mm": -60.0
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7303,
+     "end_tilt_deg": 2.3,
+     "leg_gap_mm": 31.6
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7218,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -32.6
+    }
+   }
+  },
+  "m106_RETUNE_PR89": {
+   "passed": 17,
+   "runs": 19,
+   "fails": [
+    "mass_+3pct",
+    "mass_+4pct"
+   ],
+   "median_speed_mps": 0.7101,
+   "mean_speed_mps": 0.7007,
+   "worst_end_tilt_deg_passing": 1.7,
+   "leg_gap_negative_runs": 14,
+   "leg_gap_min_mm": -48.4,
+   "env_gap_min_mm_passing": 74.1,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7048,
+     "end_tilt_deg": 0.6,
+     "leg_gap_mm": -35.1
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6817,
+     "end_tilt_deg": 0.8,
+     "leg_gap_mm": -22.9
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7447,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -13.5
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7589,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": 19.0
+    }
+   }
+  },
+  "m106_RETUNE_PR89_wfloor_all": {
+   "passed": 15,
+   "runs": 19,
+   "fails": [
+    "friction_x0.7",
+    "mass_+3pct",
+    "mass_+6pct",
+    "friction_x0.65"
+   ],
+   "median_speed_mps": 0.7074,
+   "mean_speed_mps": 0.699,
+   "worst_end_tilt_deg_passing": 2.4,
+   "leg_gap_negative_runs": 2,
+   "leg_gap_min_mm": -29.9,
+   "env_gap_min_mm_passing": 143.1,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7074,
+     "end_tilt_deg": 0.8,
+     "leg_gap_mm": 86.4
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6636,
+     "end_tilt_deg": 0.5,
+     "leg_gap_mm": 94.5
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7146,
+     "end_tilt_deg": 1.3,
+     "leg_gap_mm": 38.7
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7176,
+     "end_tilt_deg": 0.6,
+     "leg_gap_mm": 64.5
+    }
+   }
+  },
+  "m106_RETUNE_PR89_step_gain_0.65": {
+   "passed": 16,
+   "runs": 19,
+   "fails": [
+    "seed2",
+    "friction_x0.7",
+    "mass_+6pct"
+   ],
+   "median_speed_mps": 0.6953,
+   "mean_speed_mps": 0.6795,
+   "worst_end_tilt_deg_passing": 2.0,
+   "leg_gap_negative_runs": 13,
+   "leg_gap_min_mm": -53.4,
+   "env_gap_min_mm_passing": 72.2,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7215,
+     "end_tilt_deg": 0.6,
+     "leg_gap_mm": 4.4
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6943,
+     "end_tilt_deg": 0.8,
+     "leg_gap_mm": -41.1
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6408,
+     "end_tilt_deg": 1.2,
+     "leg_gap_mm": -48.8
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6766,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -47.7
+    }
+   }
+  },
+  "m106_capsg_hip_roll_0.75": {
+   "passed": 16,
+   "runs": 19,
+   "fails": [
+    "seed0",
+    "mass_+4pct",
+    "friction_x0.65"
+   ],
+   "median_speed_mps": 0.6853,
+   "mean_speed_mps": 0.6911,
+   "worst_end_tilt_deg_passing": 2.3,
+   "leg_gap_negative_runs": 13,
+   "leg_gap_min_mm": -67.9,
+   "env_gap_min_mm_passing": 75.2,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7202,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -34.3
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.667,
+     "end_tilt_deg": 0.8,
+     "leg_gap_mm": 12.7
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.725,
+     "end_tilt_deg": 0.8,
+     "leg_gap_mm": 28.3
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6853,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -6.5
+    }
+   }
+  },
+  "m107_before_RETUNE_OPT": {
+   "passed": 12,
+   "runs": 19,
+   "fails": [
+    "seed0",
+    "knee_x0.99",
+    "seed9",
+    "mass_+4pct",
+    "mass_+6pct",
+    "knee_x0.985",
+    "seed10_mass_+2pct_friction_x0.75"
+   ],
+   "median_speed_mps": 0.6512,
+   "mean_speed_mps": 0.635,
+   "worst_end_tilt_deg_passing": 2.3,
+   "leg_gap_negative_runs": 14,
+   "leg_gap_min_mm": -64.4,
+   "env_gap_min_mm_passing": 61.6,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": false,
+     "fell": true,
+     "sp": 0.0,
+     "end_tilt_deg": 39.2,
+     "leg_gap_mm": -41.4
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6302,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -27.0
+    },
+    "knee_x0.985": {
+     "strict": false,
+     "fell": true,
+     "sp": 0.0,
+     "end_tilt_deg": 32.0,
+     "leg_gap_mm": -57.8
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6624,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -44.4
+    }
+   }
+  },
+  "m107_RETUNE_PR89_armwalk": {
+   "passed": 16,
+   "runs": 19,
+   "fails": [
+    "seed2",
+    "knee_x0.99",
+    "mass_+6pct"
+   ],
+   "median_speed_mps": 0.6974,
+   "mean_speed_mps": 0.6718,
+   "worst_end_tilt_deg_passing": 1.4,
+   "leg_gap_negative_runs": 13,
+   "leg_gap_min_mm": -60.4,
+   "env_gap_min_mm_passing": 67.7,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": false,
+     "fell": true,
+     "sp": 0.0,
+     "end_tilt_deg": 39.5,
+     "leg_gap_mm": -55.5
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7016,
+     "end_tilt_deg": 0.8,
+     "leg_gap_mm": -13.8
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7467,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": 25.4
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6975,
+     "end_tilt_deg": 0.8,
+     "leg_gap_mm": -3.0
+    }
+   }
+  },
+  "m107_RETUNE_PR89_armwalk_step_gain_0.65": {
+   "passed": 17,
+   "runs": 19,
+   "fails": [
+    "seed2",
+    "mass_+6pct"
+   ],
+   "median_speed_mps": 0.6925,
+   "mean_speed_mps": 0.684,
+   "worst_end_tilt_deg_passing": 2.4,
+   "leg_gap_negative_runs": 8,
+   "leg_gap_min_mm": -49.0,
+   "env_gap_min_mm_passing": 46.5,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6563,
+     "end_tilt_deg": 0.6,
+     "leg_gap_mm": 17.7
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6624,
+     "end_tilt_deg": 0.5,
+     "leg_gap_mm": 21.2
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6597,
+     "end_tilt_deg": 0.5,
+     "leg_gap_mm": -2.3
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6503,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": 11.7
+    }
+   }
+  },
+  "m109_before_RETUNE_OPT": {
+   "passed": 9,
+   "runs": 19,
+   "fails": [
+    "seed0",
+    "seed1",
+    "seed4",
+    "knee_x0.99",
+    "seed7",
+    "seed8",
+    "seed9",
+    "mass_+4pct",
+    "mass_+6pct",
+    "knee_x1.015"
+   ],
+   "median_speed_mps": 0.6231,
+   "mean_speed_mps": 0.5912,
+   "worst_end_tilt_deg_passing": 2.5,
+   "leg_gap_negative_runs": 15,
+   "leg_gap_min_mm": -57.9,
+   "env_gap_min_mm_passing": 46.2,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": false,
+     "fell": true,
+     "sp": 0.0,
+     "end_tilt_deg": 39.6,
+     "leg_gap_mm": 14.3
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.5584,
+     "end_tilt_deg": 1.9,
+     "leg_gap_mm": -32.1
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6001,
+     "end_tilt_deg": 1.8,
+     "leg_gap_mm": -45.4
+    },
+    "knee_x1.015": {
+     "strict": false,
+     "fell": true,
+     "sp": 0.0,
+     "end_tilt_deg": 40.0,
+     "leg_gap_mm": -37.0
+    }
+   }
+  },
+  "m109_RETUNE_PR89_armwalk": {
+   "passed": 16,
+   "runs": 19,
+   "fails": [
+    "mass_+3pct",
+    "mass_+4pct",
+    "mass_+6pct"
+   ],
+   "median_speed_mps": 0.6667,
+   "mean_speed_mps": 0.6697,
+   "worst_end_tilt_deg_passing": 2.5,
+   "leg_gap_negative_runs": 13,
+   "leg_gap_min_mm": -64.6,
+   "env_gap_min_mm_passing": 72.9,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6737,
+     "end_tilt_deg": 2.5,
+     "leg_gap_mm": 34.0
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6394,
+     "end_tilt_deg": 0.6,
+     "leg_gap_mm": -40.7
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7382,
+     "end_tilt_deg": 0.6,
+     "leg_gap_mm": -21.9
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6634,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -20.6
+    }
+   }
+  },
+  "m104_RETUNE_PR89_repo_code": {
+   "passed": 19,
+   "runs": 19,
+   "fails": [],
+   "median_speed_mps": 0.7347,
+   "mean_speed_mps": 0.7243,
+   "worst_end_tilt_deg_passing": 2.3,
+   "leg_gap_negative_runs": 13,
+   "leg_gap_min_mm": -64.5,
+   "env_gap_min_mm_passing": 73.5,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.748,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -64.5
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7579,
+     "end_tilt_deg": 0.8,
+     "leg_gap_mm": -35.0
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7378,
+     "end_tilt_deg": 1.4,
+     "leg_gap_mm": -62.0
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7347,
+     "end_tilt_deg": 0.6,
+     "leg_gap_mm": 14.8
+    }
+   }
+  },
+  "m106_RETUNE_PR89_repo_code": {
+   "passed": 17,
+   "runs": 19,
+   "fails": [
+    "mass_+3pct",
+    "mass_+4pct"
+   ],
+   "median_speed_mps": 0.7101,
+   "mean_speed_mps": 0.7007,
+   "worst_end_tilt_deg_passing": 1.7,
+   "leg_gap_negative_runs": 14,
+   "leg_gap_min_mm": -48.4,
+   "env_gap_min_mm_passing": 74.1,
+   "knee_runs": {
+    "knee_x0.99": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7048,
+     "end_tilt_deg": 0.6,
+     "leg_gap_mm": -35.1
+    },
+    "knee_x1.01": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.6817,
+     "end_tilt_deg": 0.8,
+     "leg_gap_mm": -22.9
+    },
+    "knee_x0.985": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7447,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": -13.5
+    },
+    "knee_x1.015": {
+     "strict": true,
+     "fell": false,
+     "sp": 0.7589,
+     "end_tilt_deg": 0.7,
+     "leg_gap_mm": 19.0
+    }
+   }
+  }
+ }
+}

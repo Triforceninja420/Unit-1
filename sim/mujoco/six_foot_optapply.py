@@ -32,6 +32,7 @@ Usage: python3 six_foot_optapply.py build SRC_ROOT OUT_ROOT
        python3 six_foot_optapply.py verify MODEL_ROOT SRC_ROOT OUT_JSON   (env: SIX_FOOT_MODELS, SIX_FOOT_MASS_KG, SIX_FOOT_RHO)
        python3 six_foot_optapply.py stand OUT_JSONL
        python3 six_foot_optapply.py battery OUT_JSONL [NAMES]             (flat 19 + load probes, RETUNE_OPT controller)
+       python3 six_foot_optapply.py battery_pr89 OUT_JSONL [NAMES]        (same battery, RETUNE_PR89 controller for the post-PR-#89 104-106 kg model)
        python3 six_foot_optapply.py thermal BATTERY_JSONL"""
 import sys, os, json, math
 import numpy as np
@@ -63,6 +64,17 @@ def retune_opt():
     base = S.RETUNE_BLITE
     assert 'kpg_hip_roll=0.65' in base
     return base.replace('kpg_hip_roll=0.65', 'kpg_hip_roll=%g' % HIP_ROLL_GAIN) + RETUNE_OPT_TOKENS
+
+# Post-PR-#89 gait retune (Jaden, 2026-12-13, Craig's ask 2:41 AM PT; opt-in, RETUNE_OPT unchanged). The X12-320 shoulder pitch and
+# X8-90 elbow raised the arm stall caps to 320 / 90 N.m; the harness anti-windup clamp is 50 % of stall, so the arm hold integrators
+# could wind to 160 / 45 N.m and the arms pushed 278-288 N.m into the torso at the walk start (104.58 kg: 7/19 flat, 0/4 knee runs).
+# Walking-mode driver torque limits (current limits on the X12 / X8 drivers; the parts are unchanged, the full rating stays available
+# for manipulation) put the arm caps back at the pre-swap 120 / 60 N.m, plus RETUNE_C100's step_gain x0.90 and hip roll gain 0.65
+# (env clearance 73.5 mm min on passing runs, over the 62.67 mm need). Practice sets only, MuJoCo ESTIMATES:
+# 104.58 kg flat 19/19 (knee 4/4), 106.11 kg flat 17/19 (knee 4/4; fails mass_+3pct, mass_+4pct). results/six_foot_gait_pr89.json.
+RETUNE_PR89_TOKENS = '+capa_shoulder_pitch=120+capa_elbow=60+P:step_gain=0.7212140482418613+kpg_hip_roll=0.65'
+def retune_pr89():
+    return retune_opt() + RETUNE_PR89_TOKENS
 
 def build(src, out):
     os.makedirs(out + '/clrfull_L', exist_ok=True)
@@ -117,12 +129,22 @@ def build(src, out):
 def install_opt(tokens=None):
     """Two controller knobs six_foot_retune has no token for (this process only, opt-in through RETUNE_OPT):
     kpa_<joint>=F  servo kp and kv x F on the actuators whose joint name ends with <joint> (arm joints; kpg_ covers legs only)
-    ffg_<joint>=F  feed-forward torque (gravity / swing inverse dynamics) x F on those actuators"""
+    ffg_<joint>=F  feed-forward torque (gravity / swing inverse dynamics) x F on those actuators
+    capa_<joint>=NM driver torque (current) limit on those actuators: stall = min(part stall, NM) (walking-mode limit, RETUNE_PR89)"""
     import harness
-    KPA, FFG = {}, {}
+    KPA, FFG, CAPA = {}, {}, {}
     for t in (tokens if tokens is not None else RETUNE_OPT_TOKENS).split('+'):
         if t.startswith('kpa_'): g, f = t[4:].split('='); KPA[g] = float(f)
         if t.startswith('ffg_'): g, f = t[4:].split('='); FFG[g] = float(f)
+        if t.startswith('capa_'): g, f = t[5:].split('='); CAPA[g] = float(f)
+    if CAPA and not getattr(harness.Robot, '_opt_capa', False):
+        i1 = harness.Robot.__init__
+        def nc(self, *a, **kw):
+            i1(self, *a, **kw)
+            for g, v in CAPA.items():
+                msk = np.array([a_['joint'].endswith(g) for a_ in self.acts])
+                self.stall = np.where(msk, np.minimum(self.stall, v), self.stall)
+        harness.Robot.__init__ = nc; harness.Robot._opt_capa = True
     if KPA and not getattr(harness.Robot, '_opt_kpa', False):
         i0 = harness.Robot.__init__
         def ni(self, *a, **kw):
@@ -140,13 +162,21 @@ def install_opt(tokens=None):
                 tau_ff = np.asarray(tau_ff, float) * self._ffm
             return s0(self, q_ref, qd_ref, tau_ff)
         harness.Robot.step = step; harness.Robot._opt_ffg = True
-    return dict(kpa=KPA, ffg=FFG)
+    return dict(kpa=KPA, ffg=FFG, capa=CAPA)
 
 def battery(out_jsonl, names=None):
     import six_foot_retune as S, six_foot_shank_taper as T
     install_opt()
     if not M92.NO_RS04: M92.patch_rs04(T)
     S.RETUNE_BLITE = retune_opt()            # this process only: T.battery reads S.RETUNE_BLITE at call time
+    return T.battery(out_jsonl, names)
+
+def battery_pr89(out_jsonl, names=None):
+    """The flat 19 practice battery with RETUNE_PR89 (post-PR-#89 arm drivers at walking-mode limits; held-out refused in T.battery)."""
+    import six_foot_retune as S, six_foot_shank_taper as T
+    install_opt(RETUNE_PR89_TOKENS)
+    if not M92.NO_RS04: M92.patch_rs04(T)
+    S.RETUNE_BLITE = retune_pr89()
     return T.battery(out_jsonl, names)
 
 TORSO_ACTS = ('hip_yaw', 'shoulder_pitch', 'shoulder_roll', 'neck')
@@ -181,4 +211,5 @@ if __name__ == '__main__':
         for x in GN.verify(sys.argv[2], sys.argv[3], sys.argv[4]): print('PASS' if x['ok'] else 'FAIL', x['check'], '|', x['detail'])
     elif c == 'stand': M92.stand(sys.argv[2])
     elif c == 'battery': battery(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else None)
+    elif c == 'battery_pr89': battery_pr89(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else None)
     elif c == 'thermal': print(json.dumps(thermal(sys.argv[2]), indent=1))
