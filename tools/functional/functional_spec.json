@@ -1,0 +1,219 @@
+{
+ "target_mass_kg": 108.5,
+ "height_m": 1.83,
+ "sources": {
+  "winter": "Winter DA, Biomechanics and Motor Control of Human Movement, 4th ed., Wiley 2009, appendix A gait data (sagittal moments ~1 N.m/kg hip/knee, ~1.6 N.m/kg ankle at natural-fast cadence; peak joint speeds) https://doi.org/10.1002/9780470549148",
+  "fukuchi": "Fukuchi CA, Fukuchi RK, Duarte M. A public dataset of overground and treadmill walking kinematics and kinetics in healthy individuals. PeerJ 2018;6:e4640 https://peerj.com/articles/4640/",
+  "bohannon": "Bohannon RW, Williams Andrews A. Normal walking speed: a descriptive meta-analysis. Physiotherapy 2011;97:182-189 (about 1.4 m/s adults) https://pubmed.ncbi.nlm.nih.gov/21820535/",
+  "harbo": "Harbo T, Brincks J, Andersen H. Maximal isokinetic and isometric muscle strength of major muscle groups related to age, body mass, height, and sex in 178 healthy subjects. Eur J Appl Physiol 2012;112:267-275 https://pubmed.ncbi.nlm.nih.gov/21503702/ (arm values used are rounded adult-male isometric figures, ESTIMATE)",
+  "mathiowetz": "Mathiowetz V et al. Grip and pinch strength: normative data for adults. Arch Phys Med Rehabil 1985;66:69-74 (men 20-29 power grip 538 +- 97 N; repo docs/mechanical/HANDS.md) https://pubmed.ncbi.nlm.nih.gov/3970590/",
+  "ebben": "Ebben WP et al. Kinetic analysis of several variations of push-ups. J Strength Cond Res 2011;25:2891-2894 (69 % body weight on the hands up, 75 % down) https://pubmed.ncbi.nlm.nih.gov/21873902/",
+  "morrey": "Morrey BF et al. A biomechanical study of normal functional elbow motion. J Bone Joint Surg Am 1981;63:872-877 (functional arc 30-130 deg) https://pubmed.ncbi.nlm.nih.gov/7240327/",
+  "soucie": "Soucie JM et al. Range of motion measurements: reference values. Haemophilia 2011;17:500-507 https://pubmed.ncbi.nlm.nih.gov/21070485/",
+  "drillis": "Drillis R, Contini R, Bluestein M. Body segment parameters. Artif Limbs 1964;8:44-66 (upper arm 0.186 H, forearm 0.146 H, hand 0.108 H; reach to grip about 0.39 H)",
+  "hsiao": "Hsiao ET, Robinovitch SN. Biomechanical influences on balance recovery by stepping. J Biomech 1999;32:1099-1106 https://pubmed.ncbi.nlm.nih.gov/10476848/ (push recovery target dv 0.5 m/s is an ESTIMATE mapping of their lean-release thresholds)"
+ },
+ "joints": {
+  "hip_pitch": {
+   "peak_per_kg": 1.1,
+   "cont_per_kg": 0.45,
+   "speed_rad_s": 4.5,
+   "arc_deg": 120,
+   "src": "winter,fukuchi,soucie"
+  },
+  "hip_roll": {
+   "peak_per_kg": 1.0,
+   "cont_per_kg": 0.5,
+   "speed_rad_s": 2.0,
+   "arc_deg": 45,
+   "src": "winter,soucie"
+  },
+  "knee": {
+   "peak_per_kg": 1.0,
+   "cont_per_kg": 0.4,
+   "speed_rad_s": 7.0,
+   "arc_deg": 120,
+   "src": "winter,fukuchi,soucie"
+  },
+  "ankle_pitch": {
+   "peak_per_kg": 1.6,
+   "cont_per_kg": 0.6,
+   "speed_rad_s": 5.5,
+   "arc_deg": 45,
+   "src": "winter,fukuchi,soucie"
+  },
+  "shoulder_pitch": {
+   "peak_nm": 70,
+   "cont_nm": 35,
+   "speed_rad_s": 3.0,
+   "arc_deg": 150,
+   "src": "harbo,soucie"
+  },
+  "shoulder_roll": {
+   "peak_nm": 65,
+   "cont_nm": 32.5,
+   "speed_rad_s": 3.0,
+   "arc_deg": 120,
+   "src": "harbo,soucie"
+  },
+  "shoulder_yaw": {
+   "peak_nm": 45,
+   "cont_nm": 22.5,
+   "speed_rad_s": 3.0,
+   "arc_deg": 120,
+   "src": "harbo,soucie"
+  },
+  "elbow": {
+   "peak_nm": 75,
+   "cont_nm": 37.5,
+   "speed_rad_s": 3.0,
+   "arc_deg": 100,
+   "src": "harbo,morrey"
+  },
+  "wrist_flex": {
+   "peak_nm": 15,
+   "cont_nm": 7.5,
+   "speed_rad_s": 3.0,
+   "arc_deg": 100,
+   "src": "harbo,soucie"
+  }
+ },
+ "tasks": {
+  "walk_mps": 1.4,
+  "battery_min": 17,
+  "grip_pass_n": 400,
+  "grip_partial_n": 200,
+  "reach_m": 0.7137,
+  "pick_kg": 5.0,
+  "pick_miss_mm": 50.0,
+  "push_dv_pass": 0.5,
+  "push_dv_partial": 0.25,
+  "pushup_bw_frac": 0.75,
+  "pushup_arms": {
+   "shoulder_pitch": 0.34,
+   "shoulder_roll": 0.17,
+   "elbow": 0.15
+  },
+  "pushup_note": "per-arm force 0.75 x m g / 2; moment arms (m) at the bottom: upper arm 0.186 H for shoulder flexion, half that for roll (about 30 deg abduction), 0.15 m forearm offset at the elbow (ESTIMATE statics)"
+ },
+ "actuators": {
+  "X15-450": [
+   450,
+   145,
+   5.929232534875136
+  ],
+  "EC-A13720": [
+   400,
+   120,
+   13.194689145077131
+  ],
+  "RS04": [
+   120,
+   40,
+   20.943951023931955
+  ],
+  "RS03": [
+   60,
+   20,
+   20.420352248333653
+  ],
+  "RS06": [
+   36,
+   11,
+   50.26548245743668
+  ],
+  "RS05": [
+   5.5,
+   1.8,
+   50.26548245743668
+  ],
+  "RS00": [
+   14,
+   5,
+   32.98672286269283
+  ],
+  "X12-320": [
+   320,
+   85,
+   13.08996938995747
+  ],
+  "X8-90": [
+   90,
+   25,
+   13.613568165555769
+  ]
+ },
+ "rom_deg": {
+  "hip_pitch": 128,
+  "hip_roll": 75,
+  "knee": 135,
+  "ankle_pitch": 80,
+  "shoulder_pitch": 240,
+  "shoulder_roll": 220,
+  "shoulder_yaw": 160,
+  "elbow": 150,
+  "wrist_flex": 150
+ },
+ "builds": {
+  "main": {
+   "desc": "main 29dc44b: PR #89 X12-320 shoulder pitch, X8-90 elbow, RS06 roll, RS05 yaw, RETUNE_OPT; 106.11 kg",
+   "mass_kg": 106.11,
+   "acts": {
+    "hip_pitch": "X15-450",
+    "hip_roll": "X15-450",
+    "knee": "EC-A13720",
+    "ankle_pitch": "X15-450",
+    "shoulder_pitch": "X12-320",
+    "shoulder_roll": "RS06",
+    "shoulder_yaw": "RS05",
+    "elbow": "X8-90",
+    "wrist_flex": "RS00"
+   },
+   "walk": {
+    "median_mps": 0.626,
+    "battery_pass": 8,
+    "src": "gait/SUMMARY.md 106.11 kg before (RETUNE_OPT)"
+   },
+   "grip_n": null,
+   "grip_src": "no measured or modelled grip force; docs/overview/SCALE.md: grip force is not a V1 claim; the sim hand has no finger joints",
+   "reach_m": 0.79,
+   "pick_miss_mm": 393.0,
+   "reach_src": "model shoulder-to-hand about 0.79 m (0.186+0.146+0.108 H x 1.83 = 0.805 m class); pickup sim 5 kg miss 393 mm (shoulder roll spec)",
+   "push_dv": null,
+   "push_src": "no six-foot push-recovery sim on record (push_study.json covers small sizes only)",
+   "assembly_open": {}
+  },
+  "planned": {
+   "desc": "main + shoulder roll RS04 (S08) + shoulder yaw RS03 (S09) patches + RETUNE_PR89; 109.26 kg",
+   "mass_kg": 109.26,
+   "acts": {
+    "hip_pitch": "X15-450",
+    "hip_roll": "X15-450",
+    "knee": "EC-A13720",
+    "ankle_pitch": "X15-450",
+    "shoulder_pitch": "X12-320",
+    "shoulder_roll": "RS04",
+    "shoulder_yaw": "RS03",
+    "elbow": "X8-90",
+    "wrist_flex": "RS00"
+   },
+   "walk": {
+    "median_mps": 0.665,
+    "battery_pass": 16,
+    "src": "gait/SUMMARY.md 109.26 kg after (RETUNE_PR89 + arm walking limits): 16/19, median 0.665 m/s of passing runs (gait/r3/m109_hr65_armw.jsonl)"
+   },
+   "grip_n": null,
+   "grip_src": "as main",
+   "reach_m": 0.79,
+   "pick_miss_mm": 49.4,
+   "reach_src": "yaw spec sim: RS04 roll + RS03 yaw, 5 kg miss 49.4 mm",
+   "push_dv": null,
+   "push_src": "as main",
+   "assembly_open": {
+    "S08": 2,
+    "S09": 2
+   },
+   "assembly_src": "fit/FIT_CHECK.md: RS04 bolt circle overhangs BR-SHR plate B 4.6 mm; RS03 yaw clashes the roll body (BR-SRY redraw)"
+  }
+ }
+}
