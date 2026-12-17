@@ -85,9 +85,9 @@
    "cls": {
     "a": 2
    },
-   "part": "RobStride RS05",
-   "ev": "robotopian.com $110 availability flag true, typical delivery 9–15 business days; roboticscenter.ai In stock $180",
-   "lead": "9–15 business days (robotopian.com)",
+   "part": "RobStride RS03 (shoulder yaw)",
+   "ev": "Proposed Dec 13 (RS05 to RS03, FULLSIZE_MASS_BUDGET section 22): same part and listing as S28 / S32, roboticscenter.ai RS03 in stock, ships 1–3 weeks ($306), artilrobotics.com $225 in stock; live check not repeated for this slot",
+   "lead": "1–3 weeks",
    "verified": true,
    "sub": ""
   },

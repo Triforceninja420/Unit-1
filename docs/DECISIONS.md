@@ -3736,3 +3736,15 @@ Basis: the entries above, 106.11 kg and $35,626.27 (ESTIMATE), main 29dc44b.
 - **Docs:** docs/mechanical/SLOT_MAP_6FT_L.md (S08 row, S08 priced line, joint actuator and total lines, one paragraph), docs/overview/FULLSIZE_MASS_BUDGET.md section 21, tools/buildability/buildability_overrides.json (S08).
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-13 — Six-foot L shoulder yaw: RS05 to RobStride RS03 (proposed; recommended option under Craig's standing rule; patch for Craig to land, on top of the shoulder roll RS04 patch)
+
+Basis: the entries above including the shoulder roll RS04 proposal, 107.80 kg and $35,716.27 (ESTIMATE), main 29dc44b.
+
+- **Why:** the shoulder yaw RS05 (5.5 N·m cap) is the main cause of the hand miss in the manipulation stand-in (121 / 296 / 393 mm at 0 / 2.5 / 5 kg). With the RS04 roll and the RS03 yaw, and their added masses in the model (107.73 kg), the practice seeds give 22.1 / 35.9 / 49.4 mm with no saturation and no fall. Yaw demand: 9.3 / 19.0 / 28.2 N·m peak and 5.0 / 8.0 / 11.2 N·m RMS (ESTIMATE).
+- **Pick:** S09 2 x RobStride RS03 (60 / 20 N·m, 0.88 kg, $225.00), the lightest full match (peak >= 35.25, rated >= 11.2, 54.6 V bus). Rejected: RS06 (rated 11 < 11.2, partial), MyActuator X6-40 (24-48 V), CubeMars AK60-39 V3.0 (driver 18-52 V), X8-90 (supply, 2 seen), Damiao DM-J8009-2EC (24-48 V, heavier). RS04 is a heavier full match.
+- **Delta:** +1.461 kg (6 % fasteners), +$230.00; 107.80 to **109.26 kg**, $35,716.27 to **$35,946.27** (ESTIMATE). Counts and buildability unchanged (134 / 196 = 68.37%).
+- **Flag (fit):** the RS03 mounts by its front flange only and is Ø106 x 54, so the roll-to-yaw bracket needs a redraw (plate at least 104 mm square, standoff about 70 mm, about +0.46 kg for two, not counted); the RS04 needs the pitch-to-roll plate at least 118 mm square; deck edge relief at the arm. CAD not regenerated (fabricator). Detail: FULLSIZE_MASS_BUDGET section 22.
+- **Docs:** docs/mechanical/SLOT_MAP_6FT_L.md (S09 row, S09 priced line, joint actuator and total lines, one paragraph), docs/overview/FULLSIZE_MASS_BUDGET.md section 22, tools/buildability/buildability_overrides.json (S09).
+
+No approved spec of the small-scale sizes changed with this entry.
