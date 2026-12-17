@@ -3806,3 +3806,19 @@ Per Craig (voice, Dec 15 1:06 AM PT): retune for the RS04 120 N·m hip yaw cap, 
 - **Open:** PUSH19 is still 3 below the old-cap 53. Walking fails: 106.11 kg seed7, friction_x0.55 and knee_x0.985; 107.64 kg knee_x0.99; 109.26 kg friction_x0.65.
 
 BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-15, about 2:35 AM PT — Kung fu zero-fall harness and whole-body controller; 19/19-clean bar; vocabulary scope
+
+Per Craig (voice, Dec 15 1:06 AM PT, amended on the same call): every kung fu form at every weight must reach 19/19 clean executions on the practice seeds, on the fictional-ceiling hardware. Also: write a vocabulary and scope doc for all kung fu forms. MuJoCo ESTIMATES, PRACTICE seeds only, held-out sets never run. These are 19-run screens; no 299-run confirmation was run. No hardware, mass or cost change.
+
+- **Clean** means every one of C1–C10 of the zero-fall harness spec, as written, at full speed. Where the spec left a decision open, its recommended default was used: D2 thresholds as proposed, D3 no extra push, D5 unscored, D7 practice only. D4 is flawless per Craig, and D1 is replaced by 19/19.
+- **Harness and controller:** `sim/mujoco/kungfu_zerofall.py` is opt-in, and the RETUNE_V3 / V4 walking stacks are untouched.
+  - Fictional-ceiling model: 0.40 × 0.22 m sole and a sole-plate yaw pivot with a stiff lock under each foot.
+  - 1 ms weighted-least-squares whole-body controller with contact, CoP (30 mm), friction and torque-cap limits.
+  - Tasks: COM, torso tilt, swing foot and spin yaw. Feedback is bounded, and the struck limb yields for 0.6 s after an impact.
+  - The spinning heel kick is re-planned on the pivot path at full speed: two-feet wind-up, then a free pivot.
+- **Results** at 104.58 / 106.11 / 107.64 / 107.80 / 109.26 kg: horse stance, inward block, low block and single straight punch are **19/19 at all five weights**. Crane stance is 11 / 10 / 10 / 10 / 9. Rising block is 0/19 everywhere with no falls (C6: shoulder pitch speed and shoulder yaw rows). The original five are 0/19 everywhere, and every run falls. Details: `sim/mujoco/results/kungfu_zerofall_2026-12-15.json`.
+- **Ceiling gaps exposed, not raised** (raising them would loosen C6): shoulder yaw 35 / 14 N·m is a manipulation-sized row; the girdle has no row (150 N·m ESTIMATE cap); the pivot carries the whole ceiling sole, against the 90 mm tread in the fabricator spec.
+- **Scope doc:** `docs/sim/KUNGFU_VOCABULARY_2026-12-15.md`. Throws and joint locks are out of scope because they need an opponent model. Aerials beyond the jump kick, ground work and weapons are out of scope because they need new hardware.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
