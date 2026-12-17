@@ -6,7 +6,7 @@ Unit-1 (github.com/Triforceninja420/Unit-1, main 29dc44b). Jaden, 2026-12-13, Cr
 
 | Score | Definition | How it is computed |
 |---|---|---|
-| **Percent buildable** | Parts exist **and** assemble. | The repo's `tools/buildability/buildability.py` (slot map + live-check overrides; buildable = classes a + b over applicable positions), then an **assembly gate**: positions listed in the build evidence 'assembly_open' (in `tools/functional/score.py`) with an open clash or envelope overhang (source: fit checks such as `fit/FIT_CHECK.md`, sim envelope gap >= 62.67 mm) are moved from buildable to not buildable until the fix is drawn and re-checked. |
+| **Percent buildable** | Parts exist **and** assemble. | The repo's `tools/buildability/buildability.py` (slot map + live-check overrides; buildable = classes a + b over applicable positions), then an **assembly gate**: positions listed in the build evidence 'assembly_open' (in `tools/functional/score.py`) with an open clash or envelope overhang (source: fit checks such as the shoulder fit check FIT_CHECK.md in the local night-work output folder (outside the repo), sim envelope gap >= 62.67 mm) are moved from buildable to not buildable until the fix is drawn and re-checked. |
 | **Percent functional** | Meets a human-level spec per joint/limb at the target mass (~107-109 kg): walk ~1.4 m/s, grip, reach, balance recovery, push-up. | `tools/functional/score.py` with `tools/functional/functional_spec.json`: each item scores pass 1 / partial 0.5 / fail 0; per-joint items weight 1, whole-body tasks (walk, grip, reach, push recovery, push-up) weight 3; functional % = 100 x sum(w x s) / sum(w). Human reference values carry literature sources in the spec file. |
 
 No earlier definition of "functional" or "human-level" exists in the repo (grep of README, docs/, DECISIONS.md, briefs on 29dc44b), so this is the first one.
@@ -60,5 +60,6 @@ Local clone /workspace/unit1-scores-2026-12-13/ (git clone of the patched gait c
 | 5 | 2f6f3c9 | stage 3 outputs | docs/functional/STAGE3_buildup_spec.md, docs/functional/ROADMAP.md, tools/functional/score.py, docs/DECISIONS.md |
 | 6 | e8b0e3b | mass-cut + hip roll RMS revision | same four as 5 |
 | 7 | 8742e96 | housekeeping (folder READMEs, full paths) | README.md, docs/README.md, test/README.md |
-| 8 | (this commit) | doc headers, stage-1 mass-cut battery, this table | the four docs/functional/*.md |
+| 8 | 1ec38b7 | doc headers, stage-1 mass-cut battery, this table | the four docs/functional/*.md |
+| 9 | (this commit) | test fixes: results README row path, ROADMAP link | sim/mujoco/results/README.md, docs/functional/ROADMAP.md |
 Standalone scores commit on a separate local branch jaden/scores-2026-12-13 (37584f6, cherry-pick of cda0a42 onto 29dc44b) for /workspace/unit1-scores-2026-12-13.patch. Patches + .commit.txt exported under roadmap/patches/, scores/commit/, speed/stage1|2|3/commit/.
