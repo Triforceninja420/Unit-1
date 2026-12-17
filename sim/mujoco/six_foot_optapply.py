@@ -33,6 +33,7 @@ Usage: python3 six_foot_optapply.py build SRC_ROOT OUT_ROOT
        python3 six_foot_optapply.py stand OUT_JSONL
        python3 six_foot_optapply.py battery OUT_JSONL [NAMES]             (flat 19 + load probes, RETUNE_OPT controller)
        python3 six_foot_optapply.py battery_pr89 OUT_JSONL [NAMES]        (same battery, RETUNE_PR89 controller for the post-PR-#89 104-106 kg model)
+       python3 six_foot_optapply.py battery_v2 OUT_JSONL [NAMES]          (same battery, RETUNE_V2 controller, one setting for the 104-110 kg builds)
        python3 six_foot_optapply.py thermal BATTERY_JSONL"""
 import sys, os, json, math
 import numpy as np
@@ -75,6 +76,39 @@ def retune_opt():
 RETUNE_PR89_TOKENS = '+capa_shoulder_pitch=120+capa_elbow=60+P:step_gain=0.7212140482418613+kpg_hip_roll=0.65'
 def retune_pr89():
     return retune_opt() + RETUNE_PR89_TOKENS
+
+# Gait v2 for the shoulder-swap builds (Jaden, 2026-12-13, Craig's ask 3:18 AM PT; opt-in, RETUNE_OPT / RETUNE_PR89 unchanged).
+# On top of RETUNE_PR89: walking-mode driver limits on the swapped shoulder roll (RS04, 120 / 40 N.m) and yaw (RS03, 60 / 20 N.m)
+# at 36 / 5.5 N.m (the pre-swap caps, under both ratings; full rating kept for manipulation), stance knee_nom 30 -> 32 deg,
+# step_gain 0.721214 -> 0.65, hip roll gain 0.65 -> 0.75 (later P: / kpg_ tokens override earlier ones), and the leg-crossing fix:
+#   swc=M      swing-foot lateral clearance: while one foot is in the air its IK target is kept at least M (six-foot m) to the outside
+#              of the stance-foot target, in the stance foot's yaw frame (controller-side targets only, no sim truth). The legs crossed
+#              at the closing step, where the swing foot passed 0.20-0.24 m from the stance foot (nominal 0.26-0.31 m).
+#   wfloor=0.8 the existing landing step-width floor (six_foot_retune), so the landings agree with the swing clearance.
+# Practice flat 19 only, MuJoCo ESTIMATES; results/six_foot_gait_v2.json and docs/DECISIONS.md.
+RETUNE_V2_TOKENS = (RETUNE_PR89_TOKENS + '+capa_shoulder_roll=36+capa_shoulder_yaw=5.5'
+                    '+P:knee_nom=32+P:step_gain=0.65+kpg_hip_roll=0.75+wfloor=0.8+swc=0.30')
+def retune_v2():
+    return retune_opt() + '+'.join(t for t in RETUNE_V2_TOKENS.split('+') if not t.startswith('swc='))
+def install_swing_clear(wmin, dz=0.002):
+    """Swing-foot lateral clearance (RETUNE_V2 swc=): IK target of the higher (swing) foot kept >= wmin m outside the stance target."""
+    import harness, math
+    if getattr(harness.Robot, '_swc', None) is not None: harness.Robot._swc = wmin; return
+    harness.Robot._swc = wmin
+    ik0 = harness.Robot.ik
+    def ik(self, ppos, Rp, q, tg, iters=40, *a, **kw):
+        feet = [i for i, t in enumerate(tg) if t[0].endswith('_foot')]
+        if len(feet) == 2 and abs(tg[feet[0]][2][2] - tg[feet[1]][2][2]) > dz:
+            sw, st = feet if tg[feet[0]][2][2] > tg[feet[1]][2][2] else feet[::-1]
+            psw = np.array(tg[sw][2], float); pst = np.array(tg[st][2], float); R = tg[st][3]
+            yaw = math.atan2(R[1, 0], R[0, 0]) if R is not None else 0.0
+            c, s_ = math.cos(yaw), math.sin(yaw); sgn = 1.0 if tg[sw][0].startswith('L') else -1.0
+            lat = sgn * (-s_ * (psw[0] - pst[0]) + c * (psw[1] - pst[1]))
+            if lat < harness.Robot._swc:
+                off = (harness.Robot._swc - lat) * sgn; psw[0] += -s_ * off; psw[1] += c * off
+                tg = list(tg); t = tg[sw]; tg[sw] = (t[0], t[1], psw, t[3]) + tuple(t[4:])
+        return ik0(self, ppos, Rp, q, tg, iters, *a, **kw)
+    harness.Robot.ik = ik
 
 def build(src, out):
     os.makedirs(out + '/clrfull_L', exist_ok=True)
@@ -171,6 +205,15 @@ def battery(out_jsonl, names=None):
     S.RETUNE_BLITE = retune_opt()            # this process only: T.battery reads S.RETUNE_BLITE at call time
     return T.battery(out_jsonl, names)
 
+def battery_v2(out_jsonl, names=None):
+    """The flat 19 practice battery with RETUNE_V2 (shoulder-swap builds, 104-110 kg; held-out refused in T.battery)."""
+    import six_foot_retune as S, six_foot_shank_taper as T
+    install_opt(RETUNE_V2_TOKENS)
+    install_swing_clear(float([t for t in RETUNE_V2_TOKENS.split('+') if t.startswith('swc=')][0][4:]))
+    if not M92.NO_RS04: M92.patch_rs04(T)
+    S.RETUNE_BLITE = retune_v2()
+    return T.battery(out_jsonl, names)
+
 def battery_pr89(out_jsonl, names=None):
     """The flat 19 practice battery with RETUNE_PR89 (post-PR-#89 arm drivers at walking-mode limits; held-out refused in T.battery)."""
     import six_foot_retune as S, six_foot_shank_taper as T
@@ -212,4 +255,5 @@ if __name__ == '__main__':
     elif c == 'stand': M92.stand(sys.argv[2])
     elif c == 'battery': battery(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else None)
     elif c == 'battery_pr89': battery_pr89(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else None)
+    elif c == 'battery_v2': battery_v2(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else None)
     elif c == 'thermal': print(json.dumps(thermal(sys.argv[2]), indent=1))

@@ -3704,3 +3704,22 @@ Opt-in controller variant only; RETUNE_OPT, RETUNE_BLITE and every model are unc
 - **Files:** sim/mujoco/six_foot_optapply.py (RETUNE_PR89_TOKENS, retune_pr89, battery_pr89, capa_ token), sim/mujoco/results/six_foot_gait_pr89.json.
 
 No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-13, about 4:30 AM PT — Six-foot L gait v2: RETUNE_V2 for the 104-110 kg shoulder-swap builds, with a leg-crossing fix (Craig's ask on the voice call, 3:18 AM PT)
+
+Opt-in controller variant only; RETUNE_OPT, RETUNE_PR89 and every model are unchanged. MuJoCo ESTIMATES, PRACTICE flat 19-run battery only (eval_sets8 ROBUST + TUNE; held-out sets refused and never run). Basis: main 29dc44b plus the RETUNE_PR89 change. Nothing ordered, nobody contacted.
+
+- **Problem:** with RETUNE_PR89, robustness dropped with mass (106.11 kg 17/19, 109.26 kg 16/19) and the legs crossed (negative leg-to-leg gap on 13-14 of 19 runs, down to -64.5 mm).
+- **Where the crossing happens:** at the closing step (t about 7.2 s), with the swing foot 10-45 mm up; the swing foot passed 0.20-0.24 m from the stance foot (nominal 0.26-0.31 m). Landing-width floors alone (wfloor 0.6-0.9) and the always-on swing bulge (0.01-0.02) did not remove it.
+- **Fix (`six_foot_optapply.RETUNE_V2`, on top of RETUNE_PR89):** shoulder roll (RS04) / yaw (RS03) walking driver limits 36 / 5.5 N·m (under the 40 / 20 N·m ratings; full rating kept for manipulation); knee_nom 30 to 32°; step_gain 0.721214 to 0.65; hip roll gain 0.65 to 0.75; new `swc=0.30` swing-foot lateral clearance (the swing-foot IK target is kept at least 0.30 m outside the stance-foot target, controller-side targets only); landing floor wfloor=0.8.
+- **Results (repo code `battery_v2`, practice only):**
+- 104.58 kg: 19/19, median 0.683 m/s, leg gap min +20.2 mm (0 runs negative), env clearance min 115.4 mm
+- 106.11 kg: 17/19 (fails knee_x1.01, seed8), median 0.685 m/s, leg gap min +6.5 mm (0 runs negative), env clearance min 111.6 mm
+- 107.64 kg (mass-cut model): 17/19 (fails mass_+6pct, friction_x0.55), median 0.679 m/s, leg gap min -23.9 mm (1 runs negative), env clearance min 98.9 mm
+- 107.80 kg: 16/19 (fails seed7, mass_+6pct, friction_x0.65), median 0.692 m/s, leg gap min -31.9 mm (1 runs negative), env clearance min 97.8 mm
+- 109.26 kg: 18/19 (fails mass_+6pct), median 0.673 m/s, leg gap min +4.8 mm (0 runs negative), env clearance min 100.1 mm
+- **Trade-off:** the same gains with knee_nom 33 and without swc / wfloor pass 19 / 18 / 19 / 17 / 19 of 19 (104.58 / 106.11 / 107.64 / 107.80 / 109.26) but cross on 11-18 runs; crossing is a leg collision on hardware, so the crossing-free variant is the pick. The cost is 0-3 runs per mass (mass_+6pct most often); the few remaining negative gaps (107.64 / 107.80 kg) are on runs that fell.
+- **Hip roll (X15-450, 145 N·m continuous):** walk RMS up to 160.1 N·m on passing runs (3 s walks; over the continuous rating on several runs at every mass). Not fixed here.
+- **Files:** sim/mujoco/six_foot_optapply.py (RETUNE_V2_TOKENS, retune_v2, install_swing_clear, battery_v2), sim/mujoco/results/six_foot_gait_v2.json.
+
+No approved spec of the small-scale sizes changed with this entry.
