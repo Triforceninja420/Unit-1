@@ -3861,3 +3861,27 @@ Per Craig (voice, Dec 17, 2026, 5:23 PM PT): the silicone skin must be actually 
 MuJoCo ESTIMATES, practice seeds only; held-out sets never run. Nothing pushed.
 
 BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-17, about 5:36 PM PT — Body-to-body self-collision in the kung fu harness, and compliant-skin walking recalibration profile
+
+Per Craig (voice, Dec 17, 2026, about 5:36 PM PT): wire self-collision into the kung fu harness and sim config first, then prepare the walking gait recalibration config for the compliant skin, then push. Configuration only, no sim run.
+
+- **Self-collision, `sim/mujoco/kungfu_zerofall.py` (default ON, `KF_SELF_COLLIDE=0` off):** the body collision geoms had contype 2 / conaffinity 1, so they hit only the floor (contype 1 / conaffinity 2) and passed through each other. `build()` now sets conaffinity 3 on the 26 body collision geoms (floor bit 1 + body bit 2). The `L/R _ceil_sole` plates keep contype 1 / conaffinity 1 and still collide with the floor and with body geoms.
+- **Excludes:** 54 per model: the 3 source excludes (pelvis - L/R shoulder_pitch, neck - head), all 45 parent-child body pairs, and 6 adjacent joint / socket pairs confirmed by a static `mj_forward` check: pelvis - L/R thigh (hip socket), pelvis - L/R upper_arm (shoulder socket), L/R forearm - L/R hand (wrist). Limb-to-limb and limb-to-torso pairs are not excluded.
+- **Skin:** body collision geoms get the 2 mm Dragon Skin 10 pad contact (solref 0.001907 s / 1.0). Skin mass unchanged, 4.451 kg. New cache name `<model>_kfpiv2_skin_sc.xml`; `KF_SELF_COLLIDE=0` rebuilds the previous `<model>_kfpiv2_skin.xml` byte-identical.
+- **Static check (compile + `mj_forward` only, all 5 models):** no socket contacts remain. With the arms hanging straight down (shoulder roll 0, start pose of every form) the arm boxes overlap the same-side leg: forearm - thigh about 79 mm, hand - shank about 65-69 mm, hand - thigh about 22-24 mm, forearm - pelvis 0.9 mm. Left active as real limb overlaps; they clear at about 0.2 rad outward shoulder roll. Friday must decide on start-pose arm clearance before trusting self-collision scores.
+- **Walking recalibration profile (config only):** written as step 5b in `docs/HANDOFF_2026-12-16.md`: baseline `battery_v3`, 2 mm sole check (walk-mode pads default to heel 18 mm / forefoot 10 mm), and opt-in token sweeps for ankle pitch / roll and knee `kpg_`, `kvr`, `wfloor`, and sole solref, on practice seeds only. RETUNE_V3 stays the untouched default. The walking stack was not changed.
+- No sim was run. Nothing ordered.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-17, 5:44 PM PT — 11 deg outward shoulder roll baked into the kung fu start pose
+
+Per Craig (voice, Dec 17, 2026, 5:44 PM PT): bake the about 11 deg outward shoulder roll into the kung fu start pose on both sides, to clear the forearm-thigh (about 79 mm) and hand-shank (about 65-69 mm) overlaps found by the self-collision static check. Commit and push. No sim run.
+
+- **Applied in `sim/mujoco/kungfu_zerofall.py`:** `Model.q0` sets L shoulder roll +11 deg (+0.1920 rad) and R shoulder roll -11 deg (-0.1920 rad); outward is +L / -R. `KF_START_ROLL_DEG` overrides it (0 = old pose).
+- Keyframe shoulder-roll values are offsets from `q0`, so the roll carries through every part of a form that does not key shoulder roll, and shifts keyed shoulder-roll moves by 11 deg.
+- **Static check (compile + `mj_forward` only, m104-m109, self-collision on):** 0 self-collision contacts at the start pose; minimum non-excluded clearance 20.97 mm (forearm - thigh). 0.20 rad gives 25.11 mm but was not needed.
+- RETUNE_V3 and the walking stack unchanged. No sim was run. Nothing ordered.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.

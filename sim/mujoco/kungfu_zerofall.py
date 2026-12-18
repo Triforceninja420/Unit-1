@@ -89,7 +89,9 @@ def skin_body_stretch(spec):
             t.stiffness = [k, 0.0, 0.0]; t.damping = [c, 0.0, 0.0]
 
 def build(mk):
-    os.makedirs(CACHE, exist_ok=True); out = '%s/%s_kfpiv2_skin.xml' % (CACHE, mk)   # skin cache name: the old *_kfpiv2.xml files are the rigid-sole builds and are never reused
+    os.makedirs(CACHE, exist_ok=True)
+    # self-collision cache name *_kfpiv2_skin_sc.xml (default); KF_SELF_COLLIDE=0 keeps the earlier *_kfpiv2_skin.xml build (no self-collision)
+    out = '%s/%s_kfpiv2_skin%s.xml' % (CACHE, mk, '_sc' if SELF_COLLIDE else '')
     if os.path.exists(out): return out
     src = MODELS[mk] + '/clrfull_L/unit1_L.xml'
     spec = mujoco.MjSpec.from_file(src); m0 = spec.compile()
@@ -122,9 +124,45 @@ def build(mk):
     for j in spec.joints:
         if j.type == mujoco.mjtJoint.mjJNT_HINGE: j.limited = mujoco.mjtLimited.mjLIMITED_FALSE
     skin_body_stretch(spec)   # 2 mm Dragon Skin 10 joint sleeve stretch resistance (see below)
+    if SELF_COLLIDE: self_collision(spec)   # body-to-body self-collision (see below)
     open(out, 'w').write(spec.to_xml())
     json.dump(json.load(open(MODELS[mk] + '/clrfull_L/unit1_L.meta.json')), open(out.replace('.xml', '.meta.json'), 'w'))
     return out
+
+# ----------------------------------------------------------------------------------------------------- body-to-body self-collision
+# Craig (voice, Dec 17 2026, about 5:36 PM PT): wire self-collision into the kung fu harness (configuration only, no sim run).
+# The base models give body collision geoms contype 2 / conaffinity 1 and the floor contype 1 / conaffinity 2, so body geoms hit the
+# floor but pass through each other. Here every body collision geom (contype 2) gets conaffinity 3: it still hits the floor (bit 1) and
+# now also hits other body geoms (bit 2). The ceiling soles keep contype 1 / conaffinity 1, so a sole still hits the floor and every
+# body geom (2 & 1), e.g. the other foot, a hand or a shank.
+# Contact exclusions: every parent-child body pair, plus the adjacent joint / socket pairs that touch at rest but are joined through
+# bodies without collision geoms (checked with a static mj_forward, no stepping):
+#   pelvis - L/R thigh (hip socket; touching at qpos0, 3 mm overlap in stance, deeper in hip flexion),
+#   pelvis - L/R upper_arm (shoulder socket, 0.9 mm overlap at rest), L/R forearm - L/R hand (wrist, touching).
+# The source excludes (pelvis - L/R shoulder_pitch, neck - head) are kept. Limb-to-limb and limb-to-torso pairs are NOT excluded.
+# Skin: body collision geoms get the 2 mm Dragon Skin 10 pad contact of the sole (solref SKIN_SOLE_TC / 1.0). Limb-to-limb contacts then
+# use the skin solref; body-to-floor contacts (equal priority) average it with the floor solref 0.0354 s, i.e. about 0.0187 s.
+# FINDING (static check, Dec 17): with the arms hanging straight down (the start pose of every form, shoulder roll 0) the arm boxes
+# overlap the same-side leg: forearm - thigh about 79 mm, hand - shank about 65-69 mm, hand - thigh about 22 mm, and the forearm
+# grazes the pelvis by 0.9 mm. These are real limb overlaps of the collision boxes, so they are left active. They clear at about
+# 0.2 rad (11 deg) outward shoulder roll. Friday must check this before trusting scores (start-pose arm clearance or arm path).
+SELF_COLLIDE = os.environ.get('KF_SELF_COLLIDE', '1') == '1'
+START_SHOULDER_ROLL = math.radians(float(os.environ.get('KF_START_ROLL_DEG', '11.0')))   # 11 deg = 0.1920 rad; KF_START_ROLL_DEG=0 restores arms straight down
+SELF_ADJACENT = [('pelvis', 'L_thigh'), ('pelvis', 'R_thigh'), ('pelvis', 'L_upper_arm'), ('pelvis', 'R_upper_arm'),
+                 ('L_forearm', 'L_hand'), ('R_forearm', 'R_hand')]
+
+def self_collision(spec):
+    for g in spec.geoms:
+        if g.contype == 2:
+            g.conaffinity = 3
+            g.solref = [SKIN_SOLE_TC, SKIN_SOLE_ZETA]
+    have = {frozenset((e.bodyname1, e.bodyname2)) for e in spec.excludes}
+    names = {b.name for b in spec.bodies}
+    pairs = [(b.parent.name, b.name) for b in spec.bodies if b.parent is not None and b.parent.name and b.parent.name != 'world' and b.name]
+    pairs += [p for p in SELF_ADJACENT if p[0] in names and p[1] in names]
+    for b1, b2 in pairs:
+        if frozenset((b1, b2)) in have: continue
+        e = spec.add_exclude(); e.bodyname1 = b1; e.bodyname2 = b2; have.add(frozenset((b1, b2)))
 
 # ----------------------------------------------------------------------------------------------------- torque-speed envelope
 # Dec 17 audit (configuration only): the ceiling actuators were ideal torque sources clipped at the peak only. Each actuator now also
@@ -160,6 +198,9 @@ class Model:
         st = meta['stance']; self.q0 = np.zeros(m.nu)
         for s in 'LR':
             self.q0[self.aidx[s + '_hip_pitch']] = st['q_hip']; self.q0[self.aidx[s + '_knee']] = st['q_knee']; self.q0[self.aidx[s + '_ankle_pitch']] = st['q_ankle']
+        # start pose: 11 deg outward shoulder roll on both sides (Craig approved, voice Dec 17 5:44 PM PT), so the hanging arms clear the legs
+        # with self-collision on. Outward = +L / -R shoulder roll (checked statically). Keyframe shoulder-roll values are offsets from this pose.
+        self.q0[self.aidx['L_shoulder_roll']] = START_SHOULDER_ROLL; self.q0[self.aidx['R_shoulder_roll']] = -START_SHOULDER_ROLL
         m.dof_damping[self.jv] = 0.0; m.jnt_stiffness[:] = 0.0; m.jnt_limited[:] = 0
         m.actuator_ctrllimited[:] = 0; m.actuator_forcelimited[:] = 0
         for a in range(m.nu):
