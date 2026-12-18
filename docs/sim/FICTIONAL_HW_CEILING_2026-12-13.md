@@ -14,7 +14,7 @@
 
 ## 1. Upshot
 
-1. **Kung fu sets most of the ceiling.** With a 1.25× margin, hip yaw needs **9.5×** today's stall torque, ankle roll **5.4×** and the elbow **5.2×**. Kung fu also needs a powered or braked ball-of-foot pivot, a longer sole and about twice today's hip-roll range.
+1. **Kung fu sets most of the ceiling.** With a 1.25× margin, ankle roll needs **5.4×** today's stall torque, the elbow **5.2×** and hip yaw **4.725×** (567 N·m against the RobStride RS04's 120 N·m on slot S03; corrected Dec 14, 2026, from 9.5× against the sim's old 59.6 N·m cap, see section 7.3). Kung fu also needs a powered or braked ball-of-foot pivot, a longer sole and about twice today's hip-roll range.
 2. **Hardware alone does not reach 19/19.** PUSH19 (0.5 m/s pushes) stayed at 13/19 or below in every fictional configuration, because the controller cannot take a recovery step.
 3. **RETUNE_V3's gains assume today's torque and speed limits.** Raising the hip-pitch cap 1.5× dropped walking to 3/19, and raising all no-load speeds 1.5× dropped it to 7/19. The ceiling therefore needs a controller whose gains do not depend on the caps.
 
@@ -49,6 +49,53 @@ Other hardware items in the ceiling (ESTIMATE, spec unless noted):
 | Sole friction | — | μ ≥ 1.75 nominal (0.96 needed on the ×0.55 friction run) | analysis |
 | Mass | Today's 107.64 kg build | 102–104 kg, same COM height. A 5 % lighter build helped walking (F2); the strike bar favours heavier, because the allowed impulse scales with mass | verified (F2) + analysis |
 | Range of motion | Hip roll abduction 45°, hip flexion 98°, hip yaw ±45° | Hip roll abduction ≥ 75° (about 2× today) to ≥ 90° in the later ceiling; hip flexion ≥ 105°; hip yaw ±50°; knee 0–135° (unchanged) | analysis |
+
+## 3.1 Theoretical / hypothetical top-speed walking knee motor (added Dec 17, 2026, Craig voice 5:05 PM PT)
+
+**FICTIONAL CEILING HARDWARE. HYPOTHETICAL: no real stock motor is claimed to exist or to match this row.** Craig asked (voice, Dec 17, 5:05 PM PT): "We should also throw walking at top speed. We should find a, we should just create a theoretical motor, even if one doesn't exist, that matches the knee walking speed we need." This row is a spec for the fictional ceiling only. It changes no slot, part, mass, cost or controller, and it is not a purchase or a design change.
+
+| Item | Demanded peak / continuous (N·m) | Speed demanded | Provisional row with 1.25× margin | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Theoretical top-speed walking knee motor | Walking: 537.3 peak (at the raised knee stall cap, so a lower bound) / 123.48 RMS, from the Dec 13 fictional-hardware walk demand; jump kick (analysis): 559 / 202 | Walking with all no-load speeds ×1.5: **16.62 rad/s (158.7 rpm)**, recorded at 107.64 kg, walking 0.741 m/s | Speed **20.8 rad/s (198.6 rpm)**; torque **699 / 252 N·m** (the existing ceiling knee row, section 3) | **Provisional.** Top-speed walking at a chosen target (for example 2.0–3.0 m/s) is **not yet measured** |
+
+**What is measured today (recorded in the repo and the Dec 13 study outputs, MuJoCo ESTIMATES, practice seeds only):**
+
+- Current knee actuator on the real build: slot S04, Encos EC-A13720, 400 / 120 N·m, 126 rpm no-load (`docs/mechanical/SLOT_MAP_6FT_L.md`). The sim knee cap is 358.2 N·m and 13.19 rad/s (126.0 rpm), the "today" value in section 7.2.
+- Ceiling knee row (section 3): 699 / 252 N·m and 20.8 rad/s with the 1.25× margin, from 559 / 202 N·m (jump kick, analysis) and 16.6 rad/s (walking at ×1.5 speed, verified).
+- Knee speed in normal walking: RETUNE_V3 base at 107.64 kg reached 13.18 rad/s peak, at its 13.19 rad/s no-load speed, walking about 0.68 m/s median.
+- Knee speed with all no-load speeds ×1.5 (107.64 kg, 7/19 passing): 16.67 rad/s peak over all runs, 16.62 rad/s on a passing run (seed7, 0.741 m/s). The ideal-hardware "all legs stall ×1.5, speed ×1.3" runs reached 17.04 rad/s (109.26 kg). These are the fastest knee speeds recorded, and they come from raising the motor speed limits, not from a faster planned gait.
+- Walking speed reached on the six-foot build: about 0.65–0.80 m/s. The stage-1 speed study found a software-only ceiling of about 0.78–0.80 m/s on the current hardware, with the knee at its no-load speed. No closed-loop walk at 1.2 m/s or above is recorded for the six-foot build, and none at 2.0–3.0 m/s.
+
+**Sizing formula for Friday (demand × 1.25, the section 2 margin):**
+
+- Peak speed row = 1.25 × worst measured peak knee angular velocity (rad/s) over the top-speed walking runs, at any of the five weights, on the 20 practice perturbations. Convert with rpm = rad/s × 60 / (2π).
+- Peak torque row = 1.25 × worst measured peak knee torque. Continuous row = 1.25 × worst knee RMS torque.
+- Take the larger of this row and the existing ceiling knee row (699 / 252 N·m, 20.8 rad/s), so the jump kick torque is still covered.
+- Measure on passing and failing runs separately, and report the walking speed actually reached. If the top-speed gait falls, the knee demand is not yet the top-speed demand; say so rather than locking the row.
+- Use the peak, not a percentile. Log the knee caps lifted for the demand measurement, as for the shoulder rows.
+
+### 3.1.1 1.35 m/s normal-walking custom knee motor, combined with the kung fu ceiling knee (added Dec 17, 2026, Craig voice 5:14 PM PT)
+
+**ESTIMATE throughout this subsection.** Craig said (voice, Dec 17, 5:14 PM PT): "Okay, throw that one in there because honestly, custom, be like, custom costs hardly any more to get it walking normal speed." The custom knee sized for normal walking speed is folded into the Unit-1 kung fu hardware upgrade path, as one combined knee that covers both normal walking and kung fu.
+
+- **Target walking speed:** normal human walking, **1.35 m/s (about 3 mph)**. Today's stock knee walks at about 0.65–0.80 m/s, roughly half speed, because the knee reaches its no-load speed on today's short-step gait (about 0.41 m steps).
+- **Stock knee today:** slot S04, Encos EC-A13720, 400 / 120 N·m, 126 rpm rated speed (139 rpm peak), 11.4:1, 3.109 kg (datasheet), $4,740 per pair.
+
+| Spec | Stock EC-A13720 today | Normal-walk custom knee (ESTIMATE) | Combined normal-walk + kung fu knee (ESTIMATE) |
+| :--- | :--- | :--- | :--- |
+| No-load speed | 126 rpm (13.19 rad/s) | about 315 rpm (33 rad/s) | **about 315 rpm (33 rad/s)** |
+| Peak / continuous torque | 400 / 120 N·m | 672 / 154 N·m (demand × 1.25) | **699 / 252 N·m** |
+| Gear ratio | 11.4:1 | about 4.6–6:1 | about 4.6–6:1 |
+| Mass each | 3.109 kg | about 4–5.5 kg | about 4–5.5 kg |
+| Cost per pair | $4,740 | $4,000–$8,000 small batch; $6,000–$12,000 prototype | same custom knee |
+
+- **Speed basis:** about 315 rpm (33 rad/s) covers 1.35 m/s on today's short-step 0.41 m gait with the 1.25× margin; the bare demand is 22.5–26.1 rad/s. A brisk 1.6 m/s walk would need about 319–369 rpm. These are computed ESTIMATES from the Dec 17 sizing, not closed-loop sim results: no closed-loop walk at 1.35 m/s is recorded.
+- **Torque basis:** the combined row takes the larger of the normal-walk row (672 / 154 N·m, demand × 1.25) and the kung fu ceiling knee row (699 / 252 N·m, jump kick), so **699 / 252 N·m** covers both.
+- **Architecture:** about 4.6–6:1 quasi-direct-drive / planetary reduction on a larger-diameter stator.
+- **Cost per pair (ESTIMATE):** $4,000–$8,000 in small batch (−$740 to +$3,260 against the $4,740 stock pair), or $6,000–$12,000 for a prototype (+$1,260 to +$7,260). This matches Craig's point that the custom knee costs hardly any more than stock.
+- **Electrical:** at 48 V the multi-kW knee peaks draw about 80–190 A per knee, against the 100 A leg contactor and the 150 A main fuse. A 72–96 V knee bus cuts the peak current roughly in half and makes 315 rpm easier to reach. Not yet priced.
+- **Caveats:** a faster knee alone is not proven to reach 1.35 m/s, because hip pitch and ankle pitch torque and balance also bind. If a future controller unlocks human-like long steps (about 0.72 m) instead of 0.41 m, 1.35 m/s would need only about 11 rad/s (105 rpm).
+- **Relation to the 5:05 PM PT row:** the provisional top-speed row above (20.8 rad/s, 198.6 rpm) stays as the record of the measured ×1.5-speed walking demand. The combined 1.35 m/s knee (about 315 rpm, 699 / 252 N·m) is the knee for the upgrade path. Walking faster than 1.35 m/s ("top speed") is still not measured.
 
 ## 4. Kung fu requirements (analysis only)
 
@@ -86,7 +133,7 @@ Raising one cap 1.5× at a time, walking at 107.64 kg:
 | RETUNE_V3 base | 19 |
 | Knee stall ×1.5 | 19 |
 | Ankle pitch stall ×1.5 | 19 |
-| Hip yaw ×1.5 | 18 |
+| Hip yaw ×1.5 (of the old 59.6 N·m cap, 89.4 N·m) | 18 |
 | Ankle roll ×1.5 | 16 |
 | Hip roll ×1.5 | 15 |
 | All no-load speeds ×1.5 | **7** |
@@ -109,6 +156,8 @@ Fictional configurations, passes / 19 at 104.58 / 106.11 / 107.64 cut / 107.80 /
 | Walking battery | 18 / 16 / 19 / 17 / 17 | verified |
 | Crossing-free gait | 19 at every weight (no leg crossing on any run) | verified |
 | PUSH19, 0.5 m/s | 11 / 10 / 10 / 11 / 11 | verified |
+| Walking battery, hip yaw at the RS04's 120 N·m / 200 rpm (Dec 14) | 16 / 16 / 17 / 18 / 15 | verified |
+| PUSH19, hip yaw at the RS04's 120 N·m / 200 rpm (Dec 14) | 7 / 5 / 9 / 14 / 12 | verified |
 | Kung fu set (5 moves) | 0 / 19 at every weight | analysis |
 | Goal | 19 / 19 on every task at every weight | — |
 
@@ -116,9 +165,9 @@ Fictional configurations, passes / 19 at 104.58 / 106.11 / 107.64 cut / 107.80 /
 
 | Joint / item | Today | Fictional ceiling | Ratio |
 | :--- | :--- | :--- | :--- |
-| Hip yaw | 59.6 N·m | 567 N·m | **9.5×** |
 | Ankle roll | 120 N·m | 652 N·m | **5.4×** |
 | Elbow | 90 N·m, 20.4 rad/s | 469 N·m, 31 rad/s | **5.2×** torque, 1.5× speed |
+| Hip yaw | 120 N·m (RobStride RS04 on S03; the sim cap was 59.6 N·m until Dec 14) | 567 N·m | **4.725×** |
 | Shoulder roll | 120 N·m (36 N·m walking cap) | 259 N·m | **2.2×** |
 | Knee | 358 N·m, 13.19 rad/s | 699 N·m, 20.8 rad/s | **1.95×** torque, **1.58×** speed |
 | Hip roll | 353 N·m (145 N·m continuous) | 662 / 210 N·m | **~1.9×** (1.88×; RMS 1.45×) |
@@ -130,6 +179,10 @@ Fictional configurations, passes / 19 at 104.58 / 106.11 / 107.64 cut / 107.80 /
 | Sole half-length | 0.111 m | 0.13–0.14 m (strike bar); up to 0.44 m (ZMP excursion, fictional) | 1.2×; up to 4× |
 | Hip-roll abduction range | 45° | ~75° (later ceiling ≥ 90°) | ~1.7–2× |
 | Foot pivot | none (friction only, about 0.07 m yaw moment / Fz) | ball-of-foot pivot, about 730 N·m | new hardware |
+
+### 7.3 Hip yaw correction (Dec 14, 2026)
+
+Slot S03 hip yaw is a RobStride RS04 at 1:1 (120 N·m peak, 40 N·m rated, 200 rpm, 1.42 kg). The sim had been capping it at 59.579 N·m and 195 rpm, the size-ladder value of the drawn small-L servo (XM430-W350-T: 379.24 N·m × ρ 0.15710169). The earlier 9.5× gap was measured against that cap; against the real part it is **567 / 120 = 4.725×**. Since Dec 14 the sim uses the RS04 limits by default (`sim/mujoco/six_foot_optapply.py`, `OPT_HIPYAW_RS04_LIMITS`). Re-running RETUNE_V3 with the corrected limits (practice sets only) gives walking **16 / 16 / 17 / 18 / 15** (82/95, was 87/95) and PUSH19 **7 / 5 / 9 / 14 / 12** (47/95, was 53/95). Hip yaw now reaches the 120 N·m cap, with RMS up to 39.94 N·m on passing walking runs and 51.62 N·m over all walking and PUSH19 runs, against the 40 N·m rating. This matches issue H2: the RETUNE_V3 gains assume the old caps.
 
 ## 8. Issues
 

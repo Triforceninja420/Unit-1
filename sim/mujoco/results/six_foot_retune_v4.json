@@ -1,0 +1,207 @@
+{
+ "title": "Six-foot L RETUNE_V4: RETUNE_V3 + opt-in hip yaw RS04 driver current limiter + kpg_hip_yaw 1.3 (Jaden, 2026-12-15, Craig voice 1:06 AM PT)",
+ "label": "MuJoCo ESTIMATES; PRACTICE sets only (flat 19 ROBUST + TUNE; PUSH19 = the same 19 practice perturbations + one 0.5 m/s pelvis push); held-out never run",
+ "controller": "six_foot_hipyaw_ctl.battery_v4 (walk); PUSH19 via the fictional_hw run_hw.py runner with the limiter and V4 tokens",
+ "limiter": {
+  "peak_nm": 120,
+  "rated_nm": 40,
+  "window_s": 3.0,
+  "soft": 0.85
+ },
+ "totals": {
+  "walk_pass": 90,
+  "walk_pass_v3_rs04": 82,
+  "walk_pass_v3_old_cap": 87,
+  "push19_pass": 50,
+  "push19_pass_v3_rs04": 47,
+  "push19_pass_v3_old_cap": 53,
+  "runs": 95
+ },
+ "screen": [
+  {
+   "cand": "c0",
+   "limiter": "120,40,1.0,0.8",
+   "tokens": "",
+   "walk": 77,
+   "push19": 45
+  },
+  {
+   "cand": "c1",
+   "limiter": "120,40,1.0,0.8",
+   "tokens": "kpg_hip_yaw=0.6",
+   "walk": 65,
+   "push19": 42
+  },
+  {
+   "cand": "c2",
+   "limiter": "120,40,3.0,0.85",
+   "tokens": "",
+   "walk": 76,
+   "push19": 46
+  },
+  {
+   "cand": "c3",
+   "limiter": "120,40,3.0,0.85",
+   "tokens": "P:step_gain=0.70",
+   "walk": 77,
+   "push19": 47
+  },
+  {
+   "cand": "c4 (pick, RETUNE_V4)",
+   "limiter": "120,40,3.0,0.85",
+   "tokens": "kpg_hip_yaw=1.3",
+   "walk": 90,
+   "push19": 50
+  }
+ ],
+ "rows": [
+  {
+   "model": "m104",
+   "mass_kg": 104.5796,
+   "walk_pass": 19,
+   "walk_pass_v3": 16,
+   "walk_fails": [],
+   "push19_pass": 9,
+   "push19_pass_v3": 7,
+   "push19_fails": [
+    "seed0",
+    "seed3",
+    "seed4",
+    "knee_x0.99",
+    "mass_+3pct",
+    "seed7",
+    "seed9",
+    "mass_+4pct",
+    "knee_x0.985",
+    "seed10_mass_+2pct_friction_x0.75"
+   ],
+   "hip_yaw_rms_max_passing_walk_nm": 33.68,
+   "hip_yaw_rms_max_all_walk_nm": 33.68,
+   "hip_yaw_rms_max_passing_push19_nm": 31.03,
+   "hip_yaw_rms_max_all_push19_nm": 40.33,
+   "hip_yaw_peak_nm": 120.0,
+   "neg_leg_gap_runs_walk": 0,
+   "neg_leg_gap_runs_push19": 1,
+   "runs": 19
+  },
+  {
+   "model": "m106",
+   "mass_kg": 106.11,
+   "walk_pass": 16,
+   "walk_pass_v3": 16,
+   "walk_fails": [
+    "seed7",
+    "friction_x0.55",
+    "knee_x0.985"
+   ],
+   "push19_pass": 11,
+   "push19_pass_v3": 5,
+   "push19_fails": [
+    "seed0",
+    "seed4",
+    "knee_x0.99",
+    "friction_x0.7",
+    "mass_+3pct",
+    "seed7",
+    "friction_x0.55",
+    "knee_x0.985"
+   ],
+   "hip_yaw_rms_max_passing_walk_nm": 34.07,
+   "hip_yaw_rms_max_all_walk_nm": 41.65,
+   "hip_yaw_rms_max_passing_push19_nm": 37.18,
+   "hip_yaw_rms_max_all_push19_nm": 41.61,
+   "hip_yaw_peak_nm": 120.0,
+   "neg_leg_gap_runs_walk": 1,
+   "neg_leg_gap_runs_push19": 1,
+   "runs": 19
+  },
+  {
+   "model": "m107mc",
+   "mass_kg": 107.6418,
+   "walk_pass": 18,
+   "walk_pass_v3": 17,
+   "walk_fails": [
+    "knee_x0.99"
+   ],
+   "push19_pass": 8,
+   "push19_pass_v3": 9,
+   "push19_fails": [
+    "seed0",
+    "seed1",
+    "seed4",
+    "knee_x0.99",
+    "mass_+3pct",
+    "seed9",
+    "mass_+4pct",
+    "mass_+6pct",
+    "friction_x0.65",
+    "knee_x0.985",
+    "knee_x1.015"
+   ],
+   "hip_yaw_rms_max_passing_walk_nm": 33.87,
+   "hip_yaw_rms_max_all_walk_nm": 40.43,
+   "hip_yaw_rms_max_passing_push19_nm": 30.94,
+   "hip_yaw_rms_max_all_push19_nm": 42.44,
+   "hip_yaw_peak_nm": 120.0,
+   "neg_leg_gap_runs_walk": 2,
+   "neg_leg_gap_runs_push19": 0,
+   "runs": 19
+  },
+  {
+   "model": "m107",
+   "mass_kg": 107.8039,
+   "walk_pass": 19,
+   "walk_pass_v3": 18,
+   "walk_fails": [],
+   "push19_pass": 12,
+   "push19_pass_v3": 14,
+   "push19_fails": [
+    "seed4",
+    "friction_x0.7",
+    "mass_+3pct",
+    "seed9",
+    "mass_+4pct",
+    "friction_x0.65",
+    "knee_x0.985"
+   ],
+   "hip_yaw_rms_max_passing_walk_nm": 33.67,
+   "hip_yaw_rms_max_all_walk_nm": 33.67,
+   "hip_yaw_rms_max_passing_push19_nm": 31.89,
+   "hip_yaw_rms_max_all_push19_nm": 40.72,
+   "hip_yaw_peak_nm": 120.0,
+   "neg_leg_gap_runs_walk": 0,
+   "neg_leg_gap_runs_push19": 1,
+   "runs": 19
+  },
+  {
+   "model": "m109",
+   "mass_kg": 109.2646,
+   "walk_pass": 18,
+   "walk_pass_v3": 15,
+   "walk_fails": [
+    "friction_x0.65"
+   ],
+   "push19_pass": 10,
+   "push19_pass_v3": 12,
+   "push19_fails": [
+    "seed0",
+    "seed3",
+    "seed4",
+    "mass_+3pct",
+    "seed7",
+    "seed9",
+    "mass_+4pct",
+    "friction_x0.65",
+    "knee_x0.985"
+   ],
+   "hip_yaw_rms_max_passing_walk_nm": 33.12,
+   "hip_yaw_rms_max_all_walk_nm": 39.72,
+   "hip_yaw_rms_max_passing_push19_nm": 30.99,
+   "hip_yaw_rms_max_all_push19_nm": 40.25,
+   "hip_yaw_peak_nm": 120.0,
+   "neg_leg_gap_runs_walk": 0,
+   "neg_leg_gap_runs_push19": 0,
+   "runs": 19
+  }
+ ]
+}

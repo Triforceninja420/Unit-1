@@ -644,3 +644,178 @@ Basis: section 19, 104.32 kg (ESTIMATE).
 - **S60 fuse / distribution boards: left as a custom placeholder.** The Blue Sea 5191 MRBF block (58 V DC, 30-300 A) meets the voltage but is a per-fuse terminal block, not the 2-board, 8-branch distribution the slot needs (branch ratings are still TBD; the audit marks it "wrong form"). That is not a full match, so it is not recorded as stock. It only becomes a candidate with a design change to 8 per-fuse blocks plus a bus.
 
 **Total after sections 19 and 20: 106.11 kg and $35,626.27 (ESTIMATE).**
+
+## 21. Shoulder roll S08: RS06 to RobStride RS04 (proposed 2026-12-13; patch for Craig to land)
+
+Basis: sections 19 and 20, 106.11 kg and $35,626.27 (ESTIMATE), main 29dc44b. Rules applied: stock first, lighter wins among parts that fully meet the requirement, no partial match, mass target about 100 kg (slightly over approved). Specification only: nothing ordered, nobody contacted, buying and bench tests are for the fabricator.
+
+### 21.1 Sim: what the shoulder roll needs
+
+Manipulation stand-in (not in the repo; local scripts stage_c_core.py / stage_c_diag.py): right hand reaches, lifts, carries 0.30 m and places 0 / 2.5 / 5 kg, model m6_pr89_actuators (104.58 kg, X12-320 shoulder pitch, X8-90 elbow), practice seeds 0-2 only (no held-out set). The seeds give identical numbers. Only the shoulder roll and shoulder yaw caps were changed; masses were not. MuJoCo ESTIMATES.
+
+| Shoulder roll cap | Yaw cap | Roll peak 0 / 2.5 / 5 kg (N·m) | Worst hand miss 0 / 2.5 / 5 kg (mm) |
+| :--- | :--- | :--- | :--- |
+| 36 (RS06, as is) | 5.5 (RS05, as is) | 35.9 / 35.9 / 35.9 (capped) | 121 / 296 / 393 |
+| 60, 90, 120 or 200 | 5.5 | 43.7 / 46.7 / 47.1 | 130 / 311 / 403 (no better) |
+| 36 | 60 | 35.9 / 36.0 / 36.0 (capped) | 38 / 93 / 138 |
+| 48 | 40 | 43.8 / 47.8 / 48.0 | 22.5 / 36.5 / 66.0 |
+| 60, 120 | 40, 60 or 80 | **43.8 / 49.5 / 55.2** | **22.5 / 36.3 / 49.8** |
+
+Roll RMS with both caps raised: 20.7 / 23.1 / 25.5 N·m. Yaw peak 9.3 / 18.9 / 28.2 N·m, yaw RMS 5.0 / 8.0 / 11.2 N·m. Elbow peak 85.2 / 85.2 / 88.8 against the X8-90's 90 N·m (unchanged). No run fell (worst tilt 1.61 deg).
+
+**Finding:** raising the roll cap alone does not reduce the hand miss. The miss is mostly the shoulder yaw (RS05, 5.5 N·m cap) saturating: its error reaches 12.7 deg empty and 45.9 deg at 5 kg. With yaw freed and roll freed the miss drops to 22.5 / 36 / 50 mm. The roll still needs 55.2 N·m peak and 25.5 N·m RMS at 5 kg (it hit the 36 N·m cap at every payload).
+
+**Requirement (ESTIMATE):** peak at least 55.2 x 1.25 = 69 N·m, continuous at least 25.5 N·m RMS (the 13 s cycle repeated), 54.6 V bus (60 V actuator maximum).
+
+### 21.2 Candidates (roll joint, 1:1)
+
+| Part | Peak / rated N·m | Mass | Price | Body | Result |
+| :--- | :--- | ---: | ---: | :--- | :--- |
+| RobStride RS06 (now) | 36 / 11 | 0.621 kg | $210.00 | Ø62 (manual); OD 88 x 49 in rev B CAD | fails: 0.65 x the 5 kg peak |
+| RobStride RS03 | 60 / 20 | 0.88 kg | $225.00 | not read | fails: peak 1.09 x (needs 1.25 x), rated 20 < 25.5 |
+| MyActuator RMD-X8-P18-90-C-N | 90 / 25 | 0.85 kg | $800.00 (ESTIMATE, no USD listing) | Ø105 x 53 | partial: rated 25 < 25.5 RMS; supply 2 seen, 6 would be needed; monotaro.com lists it "handling suspended" |
+| CubeMars AK80-64 KV80 | 120 / 48 | 0.85 kg | $889.90 (+ driver board, repo $989.90) | Ø98 x 61.9 | fails the bus: rated 24 / 48 V, no maximum stated, repo driver maximum 52 V < 54.6 V |
+| **RobStride RS04** | **120 / 40** (35 with a 220 x 200 mm sink) | **1.42 kg** | **$255.00** (Mouser; roboticscenter.ai $330) | Ø84 (manual); flange OD 120 x 56 in rev B CAD | **full match: 2.17 x peak, 1.57 x continuous (1.37 x on the small sink); 15-60 V** |
+| MyActuator RMD-X10-P20-200-E | 170 / 60 | 1.64 kg | $1,259 | not read | full match, heavier and dearer than RS04 |
+| MyActuator RMD-X12-320 | 320 / 85 | 2.37 kg | $1,090.00 | not read | full match, heavier |
+
+**Pick: RS04.** It is the lightest full match (the X8-90 and AK80-64 are lighter but partial). Fit: not within the existing shoulder envelope. The RS06 is OD 88 x 49 mm in the rev B CAD; the RS04 is OD 120 x 56 mm, so the pitch-to-roll bracket (plate B 100 x 100 x 8) and the roll-to-yaw bracket (output PCD 24 to the RS04's 9 x M5 on PCD 36) need a redraw, and the clash against the neck stack (y +-33 mm) and the girdle sweep is not checked. The RS04's 40 N·m rating is for a 345 x 345 mm heat sink; bench duty at the arm is for the fabricator.
+
+Sources: RobStride RS04 manual (https://raw.githubusercontent.com/RobStride/Product_Information/main/Product%20Literature/CAN2.0/RS04/RS04User%20Manual260713.pdf), RS06 manual (.../RS06/RS06User%20Manual260713.pdf), RS03 manual (https://raw.githubusercontent.com/RobStride/Product_Information/9dcbce6df00bfe5a887fd6839ec1f64b2a230778/Product%20Literature/CAN2.0/RS03/RS03User%20Manual261013.pdf), RS04 price and mass (https://www.mouser.com/datasheet/3/1361/1/100049824.pdf), X8-90 (https://www.monotaro.com/g/07990714/ and the MyActuator catalog https://brushless.a2v.fr/doc/myactuator/catalogue-rmd-x.pdf), AK80-64 (https://www.cubemars.com/product/ak80-64-kv80-robotic-actuator.html), X10-P20-200-E (https://trymaglev.com/parts/p/ac-myactuator-rmd-x10-p20-200-e/), X12-320 and the rev B body sizes (section 19, cad/frame_6ftL/revB/scripts/gen_parts.py).
+
+### 21.3 Delta (both shoulders)
+
+| | Before | After | Delta |
+| :--- | ---: | ---: | ---: |
+| S08 actuators (2) | 2 x RS06 0.621 kg, $210.00 | 2 x RS04 1.42 kg, $255.00 | +0.799 x 1.06 x 2 = **+1.694 kg**, **+$90.00** |
+| Total mass | 106.11 kg | **107.80 kg** (237.7 lb), 7.80 kg over the 100 kg target | +1.69 kg |
+| Priced parts | $35,626.27 | **$35,716.27** ($33,986.27 stock + $1,730.00 custom) | +$90.00 |
+| Buildability | 68.37% (134 / 196), 64.73% of 207 | **68.37% (134 / 196)** | 0 (S08 stays class a) |
+
+Bracket growth for the RS04 is not counted (ESTIMATE, CAD not regenerated).
+
+### 21.4 Companion finding, not applied
+
+Shoulder yaw S09 (RS05, 5.5 / 1.8 N·m) is the main cause of the hand miss. It needs 28.2 N·m peak and 11.2 N·m RMS at 5 kg. RobStride RS03 (60 / 20, 0.88 kg, $225.00) is a full match (2.1 x peak, 1.8 x continuous): +0.689 x 1.06 x 2 = +1.461 kg, +$230.00 (ESTIMATE). With it the total would be 109.27 kg and $35,946.27. RS06 is partial (11.2 RMS against 11 rated). Not applied here: separate decision for Craig.
+
+### 21.5 Not done here
+
+The sim model still carries the RS06 and the 104.58 kg mass; no sim was run with the RS04 mass. The earlier note that the step-width floor made some 93.5 kg knee runs worse was not re-checked here.
+
+**For the fabricator:** RS04 fit and bracket redraw at the shoulder, RS04 thermal duty with the small heat sink, supply, and the real hand-load test with fingers.
+
+## 22. Shoulder yaw S09: RS05 to RobStride RS03 (proposed 2026-12-13; patch for Craig to land, on top of section 21)
+
+Basis: section 21 (roll RS06 to RS04 applied), 107.80 kg and $35,716.27 (ESTIMATE), main 29dc44b. Rules applied: stock first, lighter wins among parts that fully meet the requirement, no partial match, mass target about 100 kg (slightly over approved). Specification only: nothing ordered, nobody contacted, buying and bench tests are for the fabricator.
+
+### 22.1 Sim: what the shoulder yaw needs
+
+Manipulation stand-in (not in the repo; local scripts stage_c_core.py / stage_c_diag.py, driver night-spec run_sims.py): right hand reaches, lifts, carries 0.30 m and places 0 / 2.5 / 5 kg, practice seeds 0-2 only (no held-out set), MuJoCo ESTIMATES. Model m6_pr89_actuators (104.58 kg) with **both swaps and their added masses**: roll RS04 (cap 120 N·m, 200 rpm, +0.799 kg x 1.06 per side) and yaw RS03 (cap 60 N·m, 200 rpm, +0.689 kg x 1.06 per side) at the shoulder_roll body, 107.73 kg (+3.155 kg). The three seeds give identical numbers.
+
+| Run | Hand miss 0 / 2.5 / 5 kg (mm) | Yaw peak (N·m) | Yaw RMS (N·m) | Roll peak (N·m) | Roll RMS (N·m) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Today (RS06 36, RS05 5.5; section 21.1) | 121 / 296 / 393 | capped at 5.5 | n/a | capped at 36 | n/a |
+| Caps only, 120 / 60, no added mass (section 21.1) | 22.5 / 36.3 / 49.8 | 9.3 / 18.9 / 28.2 | 5.0 / 8.0 / 11.2 | 43.8 / 49.5 / 55.2 | 20.7 / 23.1 / 25.5 |
+| **RS04 roll + RS03 yaw, with the added masses (107.73 kg)** | **22.1 / 35.9 / 49.4** | **9.3 / 19.0 / 28.2** | **5.0 / 8.0 / 11.2** | **44.1 / 49.8 / 55.5** | **20.9 / 23.3 / 25.7** |
+| RS04 roll + RS06 yaw (cap 36), with masses (107.19 kg) | 22.2 / 36.0 / 49.5 | 9.3 / 18.9 / 28.2 | 5.0 / 8.0 / 11.2 | 44.1 / 49.7 / 55.4 | 20.9 / 23.2 / 25.7 |
+
+No run fell (worst tilt 1.62 deg), no actuator saturated (0 saturated samples at roll or yaw), elbow peak 85.2 / 85.2 / 88.8 against the X8-90's 90 N·m (unchanged), shoulder pitch peak 20.3 / 33.1 / 54.1 N·m against 320. Running the same model with the controller scaled for 104.58 kg instead of 107.73 kg gives the same numbers, so the mass argument is not a factor.
+
+**Requirement (ESTIMATE):** peak at least 28.2 x 1.25 = 35.25 N·m, continuous at least 11.2 N·m RMS (the 13 s cycle repeated), 54.6 V bus (60 V actuator maximum). The roll pick stands with the added masses: the roll needs 55.5 N·m peak and 25.7 N·m RMS at 5 kg; RS04 120 / 40 gives 2.16 x and 1.56 x (1.36 x on the 220 x 200 mm sink).
+
+### 22.2 Candidates (yaw joint, 1:1)
+
+| Part | Peak / rated N·m | Mass | Price | Body | Supply limit | Result |
+| :--- | :--- | ---: | ---: | :--- | :--- | :--- |
+| RobStride RS05 (now) | 5.5 / 1.8 | 0.191 kg | $110.00 | Ø41 (manual); OD 46 x 44 in rev B CAD | 15-60 V | fails: 0.20 x the 5 kg peak |
+| RobStride RS00 | 14 / 5 | 0.31 kg | $125.00 | OD 57 x 51 (rev B CAD) | 24-60 V | fails: peak 14 < 35.25, rated 5 < 11.2 |
+| MyActuator RMD-X6-P36-40-C-N (X6-40) | 40 / 18 | 0.59 kg | $525 (growbotics) to $625 (zennixtek) | 2D drawing, not read | 24-48 V (V2 manual) | fails the bus: 48 V maximum < 54.6 V |
+| RobStride RS06 | 36 / 11 | 0.621 kg | $210.00 | Ø62; OD 88 x 49 | 15-60 V | partial: peak 36 >= 35.25, rated 11 < 11.2 RMS (0.98 x) |
+| CubeMars AK60-39 V3.0 KV80 | 72 / 24 | 0.75 kg | $448.90 | Ø79 x 67 (store) | driver AK54-4810-2D-A2 18-52 V | fails the bus: 52 V < 54.6 V |
+| MyActuator RMD-X8-P18-90-C-N (X8-90) | 90 / 25 | 0.85 kg | $800.00 (ESTIMATE, no USD listing) | Ø105 x 53 | 10-57 V (repo) | partial on supply: 2 seen, 4 already needed (S10, S31), 6 with the yaw |
+| **RobStride RS03** | **60 / 20** (20 with a 215 x 220 mm sink) | **0.88 kg** | **$225.00** (artilrobotics.com; roboticscenter.ai $306) | **Ø106.1 x 54.1, front-flange mount only** | **24-60 V (manual); 15-60 V (Mouser)** | **full match: 2.13 x peak (1.70 x with the 1.25 margin), 1.79 x continuous** |
+| Damiao DM-J8009-2EC | 40 / 20 | 0.896 kg | $780 (roboticscenter.ai) / $380 (aifitlab) | Ø98 x 61.7 | 24-48 V | fails the bus, and heavier than the RS03 |
+| RobStride RS04 | 120 / 40 | 1.42 kg | $255.00 | OD 120 x 56 | 24-60 V | full match, heavier: +0.54 kg over the RS03 |
+
+**Pick: RS03.** It is the lightest part that meets the torque and the 54.6 V bus. The three lighter parts fail: X6-40 and AK60-39 on the bus, RS06 on the continuous rating (11 against 11.2 N·m, partial). The X8-90 is 0.03 kg lighter (0.064 kg for two with fasteners) but only torque-matches: 2 units seen for 6 needed, and it costs $575.00 more per joint. Counts and buildability are unchanged (S09 stays class a, same part and listing as S28 and S32). Sensitivity (buildability script, S09 classed like S10): the X8-90 on S09 would cost 2 more class d positions, 67.35% (132 / 196).
+
+Sources: RobStride RS03 manual (https://raw.githubusercontent.com/RobStride/Product_Information/9dcbce6df00bfe5a887fd6839ec1f64b2a230778/Product%20Literature/CAN2.0/RS03/RS03User%20Manual261013.pdf: 60 N·m peak, 20 N·m rated with 215 x 220 mm heat sink, 24-60 V, 200 rpm, 880 g, outline Ø106.1 x 54.1), RS03 mass and 15-60 V (https://www.mouser.com/datasheet/3/1361/1/100081690.pdf), RS03 price $225.00 (https://artilrobotics.com/producto/robstride-03) and $306 (https://www.roboticscenter.ai/store/product/robstride-03), RS05 manual (https://raw.githubusercontent.com/RobStride/Product_Information/main/Product%20Literature/CAN2.0/RS05/RS05User%20Manual260713.pdf), RS06 manual (https://raw.githubusercontent.com/RobStride/Product_Information/main/Product%20Literature/CAN2.0/RS06/RS06User%20Manual260713.pdf), RS04 manual (section 21 link), X6-40 (https://www.myactuator.com/_files/ugd/cab28a_c3ece44cd47843a3852eb1606061adcc.pdf V2 manual: X6 S2 36:1, 24-48 V, 600 g; catalog https://brushless.a2v.fr/doc/myactuator/catalogue-rmd-x.pdf: 40 / 18 N·m, 590 g, 48 V; price https://robotics.growbotics.ai/suppliers/products/rmd-x6-40-v2 and https://www.zennixtek.com/products/myactuator-rmd-x6-40-brushless-servo-motor), AK60-39 V3.0 (https://www.cubemars.com/product/ak60-39-v3-0-kv80-robotic-actuator.html and https://img.cubemars.com/products/cubemars-product-parameter/AK60-39-V3.0-datasheets.pdf; driver https://www.cubemars.com/data/cms/202610/ak54-4810-2d-a2-driver-installation-instructions.pdf: allowable 18-52 V), X8-90 (section 21 sources), DM-J8009-2EC (https://www.roboticscenter.ai/store/product/damiao-dm-j8009-2ec and https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor), RS00 and the rev B body sizes (section 19, cad/frame_6ftL/revB/scripts/gen_parts.py).
+
+### 22.3 Delta (both shoulders)
+
+| | Before (section 21) | After | Delta |
+| :--- | ---: | ---: | ---: |
+| S09 actuators (2) | 2 x RS05 0.191 kg, $110.00 | 2 x RS03 0.88 kg, $225.00 | +0.689 x 1.06 x 2 = **+1.461 kg**, **+$230.00** |
+| Total mass | 107.80 kg | **109.26 kg** (240.9 lb), 9.26 kg over the 100 kg target | +1.46 kg (+3.15 kg with the roll swap, from 106.11 kg) |
+| Priced parts | $35,716.27 | **$35,946.27** ($34,216.27 stock + $1,730.00 custom) | +$230.00 (+$320.00 with the roll swap) |
+| Buildability | 68.37% (134 / 196), 64.73% of 207 | **68.37% (134 / 196)** | 0 (S09 stays class a) |
+
+Rounding: section 21.4 gives 109.27 kg for both swaps (the sum of the rounded deltas, 106.11 + 1.694 + 1.461 = 109.265); the unrounded sum is 106.11 + 1.69388 + 1.46068 = 109.2646, so **109.26 kg** is used here.
+
+Bracket growth is not counted (ESTIMATE, CAD not regenerated): section 22.4 puts the redraw at about +0.46 kg for the two yaw brackets and about -0.02 kg for the two pitch-to-roll plates.
+
+### 22.4 Fit (rev B CAD constants, no CAD regenerated)
+
+Inputs are the dimension constants in cad/frame_6ftL/revB/scripts/gen_parts.py (BR-SHR-01, BR-SRY-01, DK-SHO-01), the RS03 / RS04 manuals and box / cylinder envelopes; the repo has no placed assembly of the two shoulder brackets, so the envelope part rests on an inferred placement (output hub toward the pitch-roll-yaw point, roll motor behind BR-SHR plate B). Details and numbers: night-spec fit/FIT_CHECK.md.
+
+- **Roll RS04 on BR-SHR plate B (100 x 100 x 8):** the 10 x M4 on PCD 106 sit at radius 53 mm against a plate half-width of 50 mm: the best clocking still breaks out by 4.6 mm; the Ø94 spigot leaves a 3.75 mm ligament to the hole edge. Needs a plate of at least 118.2 mm square (1.5 x hole diameter to the edge): 120 x 120, flange overhang none. Mass about -0.011 kg each (the larger bore removes more than the plate adds).
+- **Roll RS04 on BR-SRY plate A (70 x 70):** 9 x M5 on PCD 36 plus 3 x D6 pins fit (14.3 mm to the edge); only the hole pattern changes.
+- **Roll RS04 lateral envelope:** the body edge reaches y = 177.0 mm (sim pitch joint at y = 236.985) against the shoulder deck edge at 190 mm (-13.0 mm; the RS06 had +3.0 mm) and 29.2 mm from the girdle protraction RS03 (45.2 mm with the RS06). In the sweep about the pitch axis the RS04 enters the deck at pitch angles 36 to 144 deg (a 4.5 cm3 voxel overlap), which falls inside the joint range at either sign convention; the RS06 never does. If the pitch output face (y = 264.0) is the true roll axis position the margin is +14.0 mm and no hit; the CAD has to say which.
+- **Yaw RS03:** it mounts by the front flange only (8 x M4 on PCD 98, spigot Ø70; the rear has no mounting pattern), so the body sits on the proximal side of the plate, 39.5 mm behind it. On the existing plate position (s = 35 mm below the roll-yaw point) it overlaps the roll body, plate A, plate B and the web (11.0, 22.4, 26.8, 12.7 cm3). Clearing the RS04 cylinder needs the yaw plate 104.5 mm below the point (+69.5 mm) with a 110 x 110 x 8 plate and a 70 x 70 x 3 mm box standoff: about +0.23 kg per side (ESTIMATE, +0.46 kg both). The Ø106 yaw body also reaches y = 183.9 mm, 6.1 mm past the deck edge, and the roll sweep of the arm hits the deck at roll angles -68 to +2 deg (-68 to -14 deg with the output-face placement).
+- **Yaw output:** the RS03 output (6 x M4 PCD 30.36, Ø70 spigot) has no mating part in rev B (BR-SRY carried the RS05 output only); the upper-arm fitting adapter is part of the redraw.
+
+### 22.5 Not done here
+
+The sim does not model the bracket growth. The earlier note that the step-width floor made some 93.5 kg knee runs worse is covered in the separate wfloor recheck, not here. The CAD is not regenerated; the shoulder pitch in rev B is still the RS03, not the X12-320.
+
+**For the fabricator:** RS03 yaw bracket redraw (front-flange mount, standoff, upper-arm adapter), RS04 plate B redraw (120 x 120), shoulder-deck edge relief at the arm, a placed STEP assembly of the shoulder to confirm the envelope check, RS03 thermal duty (20 N·m is for a 215 x 220 mm heat sink), supply, and the real hand-load test with fingers.
+
+## 23. Mass cut toward 104 kg on the shoulder-swap build (proposed 2026-12-13; patch for Craig to land, on top of sections 21 and 22)
+
+Basis: section 22 (roll RS04 and yaw RS03 applied), 109.26 kg and $35,946.27 (ESTIMATE), main 29dc44b. Craig asked (3:18 AM PT) to cut the mass back toward about 104 kg, because walking robustness drops with weight (heavier builds fail the +3 / +4 / +6 % mass runs first). Rules applied: stock first, lighter wins among full matches, no partial match (a part without a full stock match becomes a custom placeholder sized to the full requirement), leg actuators keep at least 1.25 x over the sim peaks, practice sim sets only. Specification only: nothing ordered, nobody contacted.
+
+### 23.1 Sim data used (ESTIMATE)
+
+19-run practice flat battery (six_foot_shank_taper.battery, held-out sets refused), RETUNE_PR89 setting (RETUNE_OPT + shoulder pitch 120 N·m and elbow 60 N·m walking limits + step_gain 0.721214 + hip roll gain 0.65), models 104.58 kg (m6, PR #89 actuators), 106.11 kg and 109.26 kg (m6 plus the section 22 masses, arm walking limits). Worst run over the strict runs (local runs, not in the repo):
+
+| Joint (part) | Peak N·m | RMS N·m (worst run) | Part peak / rated | Peak margin | Reading |
+| :--- | ---: | ---: | :--- | ---: | :--- |
+| hip pitch (X15-450) | 386.8 | 125.2 | 450 / 145 | 1.16 x | below 1.25 x already: no cut |
+| hip roll (X15-450) | 352.9 (at the cap) | 152.2 at 109.26 kg | 450 / 145 (cap 352.9) | demand unknown | RMS over the 145 N·m rating at 109.26 kg (144.7 at 104.58 kg): no cut |
+| knee (Encos EC-A13720) | 358.2 | 111.1 | 400 / 120 | 1.12 x | below 1.25 x already: no cut |
+| ankle pitch (X15-450) | 450 (at the cap) | 143.6 | 450 / 145 | demand unknown | no cut |
+| ankle roll (RS04, joint side) | 120 (at the cap) | 59.3 | 120 / 40 at the motor via 0.6:1 | demand unknown | no cut |
+| hip yaw (RS04) | 59.6 | 27.1 | 120 / 40 | 2.01 x | RS03 rated 20 < 27.1: no lighter full match |
+| shoulder pitch (X12-320) | 115.8 (at the 120 walking limit) | 48.2 | 320 / 85 | | see 23.3 |
+| girdle protraction (RS03) | 27.7 | 6.6 | 60 / 20 | 2.17 x | **cut: RS06** |
+| neck tilt (RS06) | 9.8 | 1.8 | 36 / 11 | 3.67 x | **cut: RS00** |
+| wrist flexion (RS00) | 11.0 | 3.2 | 14 / 5 | 1.27 x | no lighter part |
+| toes (RS05) | 1.5 | 0.2 | 5.5 / 1.8 | | no lighter stock part on the 54.6 V bus |
+
+### 23.2 Cuts applied (Δkg per robot incl. 6 % fasteners)
+
+| Item | Old part | New part | Δkg | Δ$ | Source | Margin check |
+| :--- | :--- | :--- | ---: | ---: | :--- | :--- |
+| S52 battery | Molicel P50B 13S6P, 78 cells, 1,404 Wh nominal, 6.65 kg with +20 % overhead | Molicel P50B **13S5P**, 65 cells (5 Ah, 60 A, 71 g, $9.99 each), 1,170 Wh nominal, 5.54 kg with the same overhead | -1.174 | -$129.87 | https://www.progressiverc.com/products/molicel-p50b-5000mah-21700-li-ion-battery | 5 x 60 A = 300 A cell limit against the 150 A main fuse; about 57 min walking at the 1,051 W ESTIMATE (was 68 min, 85 % usable); 13S unchanged, BMS unchanged |
+| S32 girdle protraction (2) | RobStride RS03, 60 / 20 N·m, 0.88 kg, $225.00 | **RobStride RS06**, 36 / 11 N·m, 480 rpm, 15-60 V, 0.621 kg, $210.00 | -0.549 | -$30.00 | https://raw.githubusercontent.com/RobStride/Product_Information/main/Product%20Literature/CAN2.0/RS06/RS06User%20Manual260713.pdf | requirement from the sim load (as S20 / S24, Craig 7:55 PM PT): 27.7 x 1.25 = 34.6 N·m peak, 6.6 N·m continuous; RS06 1.04 x / 1.67 x (1.30 x on the raw peak) |
+| S23 neck tilt (1) | RobStride RS06, 36 / 11 N·m, 0.621 kg, $210.00 | **RobStride RS00**, 14 / 5 N·m, 315 rpm, 24-60 V, 0.31 kg, $125.00 | -0.330 | -$85.00 | https://raw.githubusercontent.com/RobStride/Product_Information/main/Product%20Literature/CAN2.0/RS00/RS00User%20Manual260713.pdf, https://openelab.io/products/robstride00-qdd-14n-m-integrated-joint-motor-module | sim load 9.8 x 1.25 = 12.3 N·m peak, 1.8 N·m continuous, 23.7 rpm; RS00 1.14 x / 2.8 x / 13 x |
+| Shoulder brackets | RS06 / RS05 brackets | redrawn BR-SHR plate B (120 x 120 x 8) and BR-SRY (110 x 110 x 8 with standoff) for the RS04 and RS03 (fit check) | +0.430 | unpriced | fit check, sections 21.2 and 22.4 | now counted |
+| **Total** | | | **-1.623** | **-$244.87** | | |
+
+**Result: 109.26 + 0.43 - 2.053 = 107.64 kg (237.3 lb) (ESTIMATE)**, 7.64 kg over the 100 kg target and 3.64 kg above the 104 kg aim. Priced parts **$35,701.40** ($33,971.40 stock + $1,730.00 custom), -$244.87. Buildability unchanged at 68.37% (134 / 196), 64.73% of 207 (S23, S32 and S52 keep their classes).
+
+### 23.3 Checked and not cut
+
+- **Leg actuators:** hip pitch (1.16 x) and knee (1.12 x) are already below 1.25 x over the sim peaks; hip roll, ankle pitch and ankle roll run at their caps. None can be downsized, and hip roll RMS exceeds its 145 N·m rating at 109.26 kg.
+- **S07 shoulder pitch X12-320 (2.37 kg):** the only lighter candidate with at least the 48.2 N·m RMS rating, MyActuator RMD-X10-P20-200-E (170 / 60 N·m, 1.64 kg, $899.00 at https://myactuator.us/products/rmd-x-series/rmd-x10-p20-200-e; input 48 V rated, 20-55 V published at https://flowntro.com/robots/rmd-x10-p20-200-e), fails the 54.6 V bus with regen margin (55 V maximum). It would have been -1.548 kg. RS04 (40 rated) and AK80-64 (52 V driver) fail as before.
+- **S29 torso pitch X12-320:** need 98.9 / 60.0 N·m at the 100 kg basis (62.4 at 104 kg); the X10-P20-200-E (60 rated, 55 V) fails.
+- **S66 reserve bank (4 x Maxwell BMOD0058, 2.52 kg, 10.6 kJ against 1.5 kJ):** the largest oversize in the budget. A 16 V 20 F balanced module class (for example KAMCAP MK-16V-P20FDSB, 20 F, 16 V, 20 A rated, 98 x 53 x 62 mm, https://www.mantech.co.za/Datasheets/Products/mk-16v-p20fdsb%20.pdf) would give about 3.6 kJ in the 54.6 to 39 V window at 4 in series, but no module mass is published and the repo states no lowering power or current, so it is not a full match. Not changed; sizing the lowering power is the next step (estimated -1 to -1.5 kg, not counted).
+- **Frame tubes and longerons:** torso longerons and thigh tubes are deflection-limited (5.82 of 6.0 mm and 3.86 of 4.48 mm), so no thinner stock wall is defensible without a flex model.
+- **Skin 2 mm Dragon Skin 10 (about 4.45 kg):** 1.5 mm would save about 1.18 kg with fasteners, but skin thickness is a design choice (impact and feel), not a part pick; not applied.
+- **Battery 13S4P:** -2.35 kg, about 45 min walking; not applied (runtime is Craig's call).
+
+### 23.4 Sim model
+
+Built from the 109.26 kg model with the masses placed where the parts sit (battery at the rear pod point in the pelvis, neck tilt at the neck axis, protraction split between the girdle elevation and protraction links, brackets on the shoulder roll links) and the new caps (neck tilt 14 N·m, protraction 36 N·m): **107.64 kg** (local, not in the repo). Practice 19-run battery on this model with RETUNE_PR89 and the arm walking limits (local run, ESTIMATE): **17/19 strict** (fails knee_x1.01 and mass_+3pct; mass_+4pct and mass_+6pct pass), median speed 0.695 m/s, against 16/19 for the same setting at 109.26 kg. On the new parts: neck tilt peak 9.9 N·m (14 N·m cap, not reached), protraction peak 28.5 N·m and RMS 7.06 N·m worst run (x 1.25 = 35.6 N·m, inside the RS06's 36 / 11). Hip roll RMS worst run 157.5 N·m, over the X15-450's 145 N·m rating. Feet still cross on 14 of 19 runs (leg gap down to -52.2 mm).
+
+**For the fabricator:** RS06 protraction and RS00 neck tilt mounting and CAN addressing; 13S5P pack build; reserve bank lowering-power sizing; bracket redraws.
