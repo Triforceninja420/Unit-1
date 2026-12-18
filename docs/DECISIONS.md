@@ -3833,3 +3833,14 @@ Per Craig (voice, Dec 17, 2026):
 MuJoCo ESTIMATES, practice seeds only; held-out sets never run. Nothing pushed.
 
 BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-17, 5:14 PM PT — 1.35 m/s normal-walking custom knee motor folded into the kung fu hardware upgrade path
+
+Per Craig (voice, Dec 17, 2026, 5:14 PM PT): "Okay, throw that one in there because honestly, custom, be like, custom costs hardly any more to get it walking normal speed."
+
+- The custom knee motor sized for normal human walking, **1.35 m/s (about 3 mph)**, joins the Unit-1 kung fu hardware upgrade path. Today's stock Encos EC-A13720 knee (126 rpm, 11.4:1, $4,740 per pair) walks at about 0.65–0.80 m/s.
+- **Combined normal-walk + kung fu knee (ESTIMATE):** about **315 rpm (33 rad/s)** no-load and **699 / 252 N·m** peak / continuous, which covers the normal-walk row (672 / 154 N·m, demand × 1.25) and the kung fu jump kick. Architecture about 4.6–6:1 QDD / planetary; about 4–5.5 kg each; $4,000–$8,000 per pair small batch or $6,000–$12,000 per pair prototype (ESTIMATE).
+- Caveats: hip and ankle pitch torque and balance also bind at 1.35 m/s; a future long-step (about 0.72 m) controller would need only about 11 rad/s (105 rpm); a 72–96 V knee bus would roughly halve the peak current.
+- Recorded in `docs/sim/FICTIONAL_HW_CEILING_2026-12-13.md`, section 3.1.1, and in `docs/HANDOFF_2026-12-16.md`, step 5. No slot, part, mass, cost or controller change in the repo. Nothing ordered or pushed.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.

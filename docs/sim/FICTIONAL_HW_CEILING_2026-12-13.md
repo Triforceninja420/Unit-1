@@ -74,6 +74,29 @@ Other hardware items in the ceiling (ESTIMATE, spec unless noted):
 - Measure on passing and failing runs separately, and report the walking speed actually reached. If the top-speed gait falls, the knee demand is not yet the top-speed demand; say so rather than locking the row.
 - Use the peak, not a percentile. Log the knee caps lifted for the demand measurement, as for the shoulder rows.
 
+### 3.1.1 1.35 m/s normal-walking custom knee motor, combined with the kung fu ceiling knee (added Dec 17, 2026, Craig voice 5:14 PM PT)
+
+**ESTIMATE throughout this subsection.** Craig said (voice, Dec 17, 5:14 PM PT): "Okay, throw that one in there because honestly, custom, be like, custom costs hardly any more to get it walking normal speed." The custom knee sized for normal walking speed is folded into the Unit-1 kung fu hardware upgrade path, as one combined knee that covers both normal walking and kung fu.
+
+- **Target walking speed:** normal human walking, **1.35 m/s (about 3 mph)**. Today's stock knee walks at about 0.65–0.80 m/s, roughly half speed, because the knee reaches its no-load speed on today's short-step gait (about 0.41 m steps).
+- **Stock knee today:** slot S04, Encos EC-A13720, 400 / 120 N·m, 126 rpm rated speed (139 rpm peak), 11.4:1, 3.109 kg (datasheet), $4,740 per pair.
+
+| Spec | Stock EC-A13720 today | Normal-walk custom knee (ESTIMATE) | Combined normal-walk + kung fu knee (ESTIMATE) |
+| :--- | :--- | :--- | :--- |
+| No-load speed | 126 rpm (13.19 rad/s) | about 315 rpm (33 rad/s) | **about 315 rpm (33 rad/s)** |
+| Peak / continuous torque | 400 / 120 N·m | 672 / 154 N·m (demand × 1.25) | **699 / 252 N·m** |
+| Gear ratio | 11.4:1 | about 4.6–6:1 | about 4.6–6:1 |
+| Mass each | 3.109 kg | about 4–5.5 kg | about 4–5.5 kg |
+| Cost per pair | $4,740 | $4,000–$8,000 small batch; $6,000–$12,000 prototype | same custom knee |
+
+- **Speed basis:** about 315 rpm (33 rad/s) covers 1.35 m/s on today's short-step 0.41 m gait with the 1.25× margin; the bare demand is 22.5–26.1 rad/s. A brisk 1.6 m/s walk would need about 319–369 rpm. These are computed ESTIMATES from the Dec 17 sizing, not closed-loop sim results: no closed-loop walk at 1.35 m/s is recorded.
+- **Torque basis:** the combined row takes the larger of the normal-walk row (672 / 154 N·m, demand × 1.25) and the kung fu ceiling knee row (699 / 252 N·m, jump kick), so **699 / 252 N·m** covers both.
+- **Architecture:** about 4.6–6:1 quasi-direct-drive / planetary reduction on a larger-diameter stator.
+- **Cost per pair (ESTIMATE):** $4,000–$8,000 in small batch (−$740 to +$3,260 against the $4,740 stock pair), or $6,000–$12,000 for a prototype (+$1,260 to +$7,260). This matches Craig's point that the custom knee costs hardly any more than stock.
+- **Electrical:** at 48 V the multi-kW knee peaks draw about 80–190 A per knee, against the 100 A leg contactor and the 150 A main fuse. A 72–96 V knee bus cuts the peak current roughly in half and makes 315 rpm easier to reach. Not yet priced.
+- **Caveats:** a faster knee alone is not proven to reach 1.35 m/s, because hip pitch and ankle pitch torque and balance also bind. If a future controller unlocks human-like long steps (about 0.72 m) instead of 0.41 m, 1.35 m/s would need only about 11 rad/s (105 rpm).
+- **Relation to the 5:05 PM PT row:** the provisional top-speed row above (20.8 rad/s, 198.6 rpm) stays as the record of the measured ×1.5-speed walking demand. The combined 1.35 m/s knee (about 315 rpm, 699 / 252 N·m) is the knee for the upgrade path. Walking faster than 1.35 m/s ("top speed") is still not measured.
+
 ## 4. Kung fu requirements (analysis only)
 
 The kung fu set is five moves: spinning heel kick, roundhouse, jump kick, rapid punch combo and low sweep. It is scored on a 19-run battery that uses the walking battery's practice perturbations. **No closed-loop kung fu controller was written or run, so every kung fu figure is analysis.**
