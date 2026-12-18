@@ -147,6 +147,7 @@ def build(mk):
 # grazes the pelvis by 0.9 mm. These are real limb overlaps of the collision boxes, so they are left active. They clear at about
 # 0.2 rad (11 deg) outward shoulder roll. Friday must check this before trusting scores (start-pose arm clearance or arm path).
 SELF_COLLIDE = os.environ.get('KF_SELF_COLLIDE', '1') == '1'
+START_SHOULDER_ROLL = math.radians(float(os.environ.get('KF_START_ROLL_DEG', '11.0')))   # 11 deg = 0.1920 rad; KF_START_ROLL_DEG=0 restores arms straight down
 SELF_ADJACENT = [('pelvis', 'L_thigh'), ('pelvis', 'R_thigh'), ('pelvis', 'L_upper_arm'), ('pelvis', 'R_upper_arm'),
                  ('L_forearm', 'L_hand'), ('R_forearm', 'R_hand')]
 
@@ -197,6 +198,9 @@ class Model:
         st = meta['stance']; self.q0 = np.zeros(m.nu)
         for s in 'LR':
             self.q0[self.aidx[s + '_hip_pitch']] = st['q_hip']; self.q0[self.aidx[s + '_knee']] = st['q_knee']; self.q0[self.aidx[s + '_ankle_pitch']] = st['q_ankle']
+        # start pose: 11 deg outward shoulder roll on both sides (Craig approved, voice Dec 17 5:44 PM PT), so the hanging arms clear the legs
+        # with self-collision on. Outward = +L / -R shoulder roll (checked statically). Keyframe shoulder-roll values are offsets from this pose.
+        self.q0[self.aidx['L_shoulder_roll']] = START_SHOULDER_ROLL; self.q0[self.aidx['R_shoulder_roll']] = -START_SHOULDER_ROLL
         m.dof_damping[self.jv] = 0.0; m.jnt_stiffness[:] = 0.0; m.jnt_limited[:] = 0
         m.actuator_ctrllimited[:] = 0; m.actuator_forcelimited[:] = 0
         for a in range(m.nu):

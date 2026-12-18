@@ -3874,3 +3874,14 @@ Per Craig (voice, Dec 17, 2026, about 5:36 PM PT): wire self-collision into the 
 - No sim was run. Nothing ordered.
 
 BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-17, 5:44 PM PT — 11 deg outward shoulder roll baked into the kung fu start pose
+
+Per Craig (voice, Dec 17, 2026, 5:44 PM PT): bake the about 11 deg outward shoulder roll into the kung fu start pose on both sides, to clear the forearm-thigh (about 79 mm) and hand-shank (about 65-69 mm) overlaps found by the self-collision static check. Commit and push. No sim run.
+
+- **Applied in `sim/mujoco/kungfu_zerofall.py`:** `Model.q0` sets L shoulder roll +11 deg (+0.1920 rad) and R shoulder roll -11 deg (-0.1920 rad); outward is +L / -R. `KF_START_ROLL_DEG` overrides it (0 = old pose).
+- Keyframe shoulder-roll values are offsets from `q0`, so the roll carries through every part of a form that does not key shoulder roll, and shifts keyed shoulder-roll moves by 11 deg.
+- **Static check (compile + `mj_forward` only, m104-m109, self-collision on):** 0 self-collision contacts at the start pose; minimum non-excluded clearance 20.97 mm (forearm - thigh). 0.20 rad gives 25.11 mm but was not needed.
+- RETUNE_V3 and the walking stack unchanged. No sim was run. Nothing ordered.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
