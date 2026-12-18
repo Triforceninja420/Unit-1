@@ -3822,3 +3822,14 @@ Per Craig (voice, Dec 15 1:06 AM PT, amended on the same call): every kung fu fo
 - **Scope doc:** `docs/sim/KUNGFU_VOCABULARY_2026-12-15.md`. Throws and joint locks are out of scope because they need an opponent model. Aerials beyond the jump kick, ground work and weapons are out of scope because they need new hardware.
 
 BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-17, 5:01 and 5:05 PM PT — Kung fu bar raised to 20/20 (100/100 per form); theoretical top-speed walking knee motor added to the fictional ceiling
+
+Per Craig (voice, Dec 17, 2026):
+
+- **5:01 PM PT:** the kung fu acceptance bar rises from 19/19 clean per weight (95 runs per form) to **20/20 clean executions per form at each of the five weights (100/100 runs per form)**, on practice seeds only, passing C1–C10 at full speed. No criterion is loosened. The recommended 20th practice perturbation is `('seed11', dict(seed=11))`, disjoint from HOLD, FRESH, FLOOR_EVAL*, STAND_EVAL9, eval_sets9/10 and the stair held-out set. Craig chose to wait on the from-scratch kung fu controller rebuild so his other Grok account can start it on Friday, Dec 18. Details: `docs/HANDOFF_2026-12-16.md`, sections 0 and 4a.
+- **5:05 PM PT:** "We should also throw walking at top speed. We should just create a theoretical motor, even if one doesn't exist, that matches the knee walking speed we need." A **theoretical / hypothetical top-speed walking knee motor** row is added to the fictional ceiling hardware (`docs/sim/FICTIONAL_HW_CEILING_2026-12-13.md`, section 3.1). It is fictional even if no real stock motor exists. Provisional values are the existing ceiling knee row, 20.8 rad/s (198.6 rpm) and 699 / 252 N·m, from the recorded 16.62 rad/s (158.7 rpm) knee speed in walking with all no-load speeds ×1.5. Top-speed walking at a chosen target (for example 2.0–3.0 m/s) is not yet measured; Friday's account measures the knee demand there and locks the row at demand × 1.25. No slot, part, mass, cost or controller change.
+
+MuJoCo ESTIMATES, practice seeds only; held-out sets never run. Nothing pushed.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.

@@ -50,6 +50,30 @@ Other hardware items in the ceiling (ESTIMATE, spec unless noted):
 | Mass | Today's 107.64 kg build | 102–104 kg, same COM height. A 5 % lighter build helped walking (F2); the strike bar favours heavier, because the allowed impulse scales with mass | verified (F2) + analysis |
 | Range of motion | Hip roll abduction 45°, hip flexion 98°, hip yaw ±45° | Hip roll abduction ≥ 75° (about 2× today) to ≥ 90° in the later ceiling; hip flexion ≥ 105°; hip yaw ±50°; knee 0–135° (unchanged) | analysis |
 
+## 3.1 Theoretical / hypothetical top-speed walking knee motor (added Dec 17, 2026, Craig voice 5:05 PM PT)
+
+**FICTIONAL CEILING HARDWARE. HYPOTHETICAL: no real stock motor is claimed to exist or to match this row.** Craig asked (voice, Dec 17, 5:05 PM PT): "We should also throw walking at top speed. We should find a, we should just create a theoretical motor, even if one doesn't exist, that matches the knee walking speed we need." This row is a spec for the fictional ceiling only. It changes no slot, part, mass, cost or controller, and it is not a purchase or a design change.
+
+| Item | Demanded peak / continuous (N·m) | Speed demanded | Provisional row with 1.25× margin | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Theoretical top-speed walking knee motor | Walking: 537.3 peak (at the raised knee stall cap, so a lower bound) / 123.48 RMS, from the Dec 13 fictional-hardware walk demand; jump kick (analysis): 559 / 202 | Walking with all no-load speeds ×1.5: **16.62 rad/s (158.7 rpm)**, recorded at 107.64 kg, walking 0.741 m/s | Speed **20.8 rad/s (198.6 rpm)**; torque **699 / 252 N·m** (the existing ceiling knee row, section 3) | **Provisional.** Top-speed walking at a chosen target (for example 2.0–3.0 m/s) is **not yet measured** |
+
+**What is measured today (recorded in the repo and the Dec 13 study outputs, MuJoCo ESTIMATES, practice seeds only):**
+
+- Current knee actuator on the real build: slot S04, Encos EC-A13720, 400 / 120 N·m, 126 rpm no-load (`docs/mechanical/SLOT_MAP_6FT_L.md`). The sim knee cap is 358.2 N·m and 13.19 rad/s (126.0 rpm), the "today" value in section 7.2.
+- Ceiling knee row (section 3): 699 / 252 N·m and 20.8 rad/s with the 1.25× margin, from 559 / 202 N·m (jump kick, analysis) and 16.6 rad/s (walking at ×1.5 speed, verified).
+- Knee speed in normal walking: RETUNE_V3 base at 107.64 kg reached 13.18 rad/s peak, at its 13.19 rad/s no-load speed, walking about 0.68 m/s median.
+- Knee speed with all no-load speeds ×1.5 (107.64 kg, 7/19 passing): 16.67 rad/s peak over all runs, 16.62 rad/s on a passing run (seed7, 0.741 m/s). The ideal-hardware "all legs stall ×1.5, speed ×1.3" runs reached 17.04 rad/s (109.26 kg). These are the fastest knee speeds recorded, and they come from raising the motor speed limits, not from a faster planned gait.
+- Walking speed reached on the six-foot build: about 0.65–0.80 m/s. The stage-1 speed study found a software-only ceiling of about 0.78–0.80 m/s on the current hardware, with the knee at its no-load speed. No closed-loop walk at 1.2 m/s or above is recorded for the six-foot build, and none at 2.0–3.0 m/s.
+
+**Sizing formula for Friday (demand × 1.25, the section 2 margin):**
+
+- Peak speed row = 1.25 × worst measured peak knee angular velocity (rad/s) over the top-speed walking runs, at any of the five weights, on the 20 practice perturbations. Convert with rpm = rad/s × 60 / (2π).
+- Peak torque row = 1.25 × worst measured peak knee torque. Continuous row = 1.25 × worst knee RMS torque.
+- Take the larger of this row and the existing ceiling knee row (699 / 252 N·m, 20.8 rad/s), so the jump kick torque is still covered.
+- Measure on passing and failing runs separately, and report the walking speed actually reached. If the top-speed gait falls, the knee demand is not yet the top-speed demand; say so rather than locking the row.
+- Use the peak, not a percentile. Log the knee caps lifted for the demand measurement, as for the shoulder rows.
+
 ## 4. Kung fu requirements (analysis only)
 
 The kung fu set is five moves: spinning heel kick, roundhouse, jump kick, rapid punch combo and low sweep. It is scored on a 19-run battery that uses the walking battery's practice perturbations. **No closed-loop kung fu controller was written or run, so every kung fu figure is analysis.**
