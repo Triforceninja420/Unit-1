@@ -23,19 +23,73 @@ RUNS = [('seed0', {}), ('seed1', dict(seed=1)), ('seed2', dict(seed=2)), ('seed3
         ('knee_x1.01', dict(k=1.01)), ('friction_x0.7', dict(mu=0.7)), ('mass_+3pct', dict(dm=0.03)), ('seed7', dict(seed=7)), ('seed8', dict(seed=8)),
         ('seed9', dict(seed=9)), ('mass_+4pct', dict(dm=0.04)), ('mass_+6pct', dict(dm=0.06)), ('friction_x0.65', dict(mu=0.65)),
         ('friction_x0.55', dict(mu=0.55)), ('knee_x0.985', dict(k=0.985)), ('knee_x1.015', dict(k=1.015)),
-        ('seed10_mass_+2pct_friction_x0.75', dict(seed=10, dm=0.02, mu=0.75))]
+        ('seed10_mass_+2pct_friction_x0.75', dict(seed=10, dm=0.02, mu=0.75)),
+        ('seed11', dict(seed=11))]   # 20th practice perturbation (Craig, Dec 17 5:01 PM PT: 20/20 per weight, 100/100 per form); disjoint from every held-out set
 HL, HW = 0.20, 0.11
 DT = 0.001; CDT = float(os.environ.get('KF_CDT', '0.001'))
 CACHE = os.environ.get('KF_CACHE', '/workspace/unit1-kungfu-2026-12-15/models')
 # C6: ceiling peak / continuous (RMS) N.m and speed rad/s, WITH the 1.25x margin (ceiling doc section 3); None = no speed figure
 CEIL = {'hip_yaw': (567, 205, 6.5), 'hip_roll': (662, 210, 6.6), 'hip_pitch': (725, 177, 10.3), 'knee': (699, 252, 20.8),
         'ankle_pitch': (844, 317, 6.8), 'ankle_roll': (652, 203, None), 'shoulder_pitch': (500, 185, 7.9), 'shoulder_roll': (259, 73, None),
-        'shoulder_yaw': (35, 14, None), 'elbow': (469, 128, 31.0), 'wrist_flex': (17, 4.1, None), 'wrist_dev': (17, 4.1, None)}
+        'shoulder_yaw': (84.5, 14, None), 'elbow': (469, 128, 31.0), 'wrist_flex': (17, 4.1, None), 'wrist_dev': (17, 4.1, None),
+        'girdle_elev': (152.6, 19.3, 1.30), 'girdle_prot': (123.1, 12.6, 1.16)}
+# Kung fu shoulder yaw and girdle rows (Craig approved Dec 16; 1.25x the worst PEAK demand, Dec 17 scratch sizing, re-measure on Friday):
+# shoulder yaw peak 67.6 N.m (row 84.5; continuous 14 kept); girdle elevation 122.1 / 15.4 N.m at 1.04 rad/s (row 152.6 / 19.3, 1.30 rad/s);
+# girdle protraction 98.5 / 10.1 N.m at 0.93 rad/s (row 123.1 / 12.6, 1.16 rad/s). Was: shoulder yaw 35 / 14 (manipulation), girdle 150 N.m ESTIMATE cap.
+GIRDLE_CAP = 150.0
 PIV_DRAG, PIV_BRAKE = 2.0, 62.0
 ARM_FLOOR = float(os.environ.get('KF_ARM', '0.02'))
 
+# ----------------------------------------------------------------------------------------------------- compliant 2 mm Dragon Skin 10 skin
+# Craig (voice, Dec 17 2026, 5:23 PM PT): the silicone skin must be compliant in the kung fu scoring runs, not only mass.
+# Mass: the base models m104-m109 already carry the skin mass (full silicone body fill 4.3803 kg + silicone foot skin x2 0.071 kg
+#   = 4.451 kg, meta body_skin / foot_pads / walk_mode.added_kg); nothing here changes a mass.
+# Sole: compliant contact on L/R _ceil_sole (build()), repo pad model of walk_mode_model.py, 2 mm Dragon Skin 10.
+# Joint stretch: the base XML already has *_skin fixed tendons (sleeve springs at the standing pose), but with the small-L full-fill
+#   sleeve values scaled by dynamic similarity (x k^4 x rho = x 15.15), i.e. a thicker sleeve than the adopted 2 mm skin. They are
+#   reset here to a 2 mm Dragon Skin 10 sleeve with the walk_mode_model.py formula (ESTIMATE):
+#     bending k = E pi r^2 t / 2, torsion k = (E / 3) pi r^2 t, damping c = silicone_eta k / (2 pi 1.5 Hz),
+#     E = skin_E_mpa 0.2 MPa, eta = 0.1, t = 2 mm; r = meta body_skin joint radius (small-L) x k = 1830/584.
+#   Sleeve convention kept from the repo (Craig 7:21 AM PT): hips and knees pleated (x pleat_k_frac 0.1), ankle sleeves slack after
+#   the D9 redraw (x ankle_sleeve_k_frac 0.0, so ankle stretch stays 0), shoulders and elbows tight. Shoulder yaw gets a tight
+#   torsion sleeve on the upper-arm radius (not in SKIN_JOINTS; ESTIMATE). No waist joint exists in this model.
+# Toes: the toe joints and their toe silicone springs stay removed (RIG above): the earlier harness found the near-massless toe
+#   links destabilised the 2 ms torque loop, Model() zeroes every joint stiffness, and the controller models contacts only on the
+#   sole plates. Not re-tested (configuration only, no sim run). The toe zone of the sole gets the same compliant 2 mm contact.
+SKIN_T_M = 0.002            # 2 mm Dragon Skin 10 (docs/overview/FULLSIZE_MASS_BUDGET.md, adopted 2026-12-12)
+SKIN_E_SOLE = 0.4e6         # walk_mode_model EST silicone_E_mpa
+SKIN_E_STRETCH = 0.2e6      # walk_mode_model EST skin_E_mpa
+SKIN_ETA = 0.1              # walk_mode_model EST silicone_eta
+SKIN_ALPHA = 8.0            # walk_mode_model pad_alpha
+SKIN_SOLE_ZETA = 1.0        # walk_mode_model pad_zeta
+SKIN_SOLE_K = SKIN_E_SOLE * (2 * HL) * (2 * HW) / SKIN_T_M
+SKIN_SOLE_TC = SKIN_ALPHA / math.sqrt(SKIN_SOLE_K)
+SKIN_SIX_K = 1830.0 / 584.0
+SKIN_R_SMALL_MM = {'thigh': 28.8, 'shank': 24.3, 'ankle': 25.1, 'upper_arm': 24.7, 'forearm': 24.1}   # meta body_skin.joints r_mm
+SKIN_JOINTS = {'hip_pitch': ('thigh', 'bend', 0.1), 'hip_roll': ('thigh', 'bend', 0.1), 'hip_yaw': ('thigh', 'twist', 0.1),
+               'knee': ('shank', 'bend', 0.1), 'ankle_pitch': ('ankle', 'bend', 0.0), 'ankle_roll': ('ankle', 'bend', 0.0),
+               'shoulder_pitch': ('upper_arm', 'bend', 1.0), 'shoulder_roll': ('upper_arm', 'bend', 1.0),
+               'shoulder_yaw': ('upper_arm', 'twist', 1.0), 'elbow': ('forearm', 'bend', 1.0)}
+
+def skin_sleeve(jj):
+    stem, kind, frac = SKIN_JOINTS[jj]; r = SKIN_R_SMALL_MM[stem] / 1000.0 * SKIN_SIX_K
+    k = (SKIN_E_STRETCH * math.pi * r ** 2 * SKIN_T_M / 2) if kind == 'bend' else (SKIN_E_STRETCH / 3 * math.pi * r ** 2 * SKIN_T_M)
+    k *= frac; return k, SKIN_ETA * k / (2 * math.pi * 1.5)
+
+def skin_body_stretch(spec):
+    have = {t.name: t for t in spec.tendons}
+    for side in 'LR':
+        for jj in SKIN_JOINTS:
+            jn = side + '_' + jj; tn = jn + '_skin'
+            if not any(j.name == jn for j in spec.joints): continue
+            k, c = skin_sleeve(jj)
+            t = have.get(tn)
+            if t is None:
+                t = spec.add_tendon(); t.name = tn; t.wrap_joint(jn, 1.0)
+            t.stiffness = [k, 0.0, 0.0]; t.damping = [c, 0.0, 0.0]
+
 def build(mk):
-    os.makedirs(CACHE, exist_ok=True); out = '%s/%s_kfpiv2.xml' % (CACHE, mk)
+    os.makedirs(CACHE, exist_ok=True); out = '%s/%s_kfpiv2_skin.xml' % (CACHE, mk)   # skin cache name: the old *_kfpiv2.xml files are the rigid-sole builds and are never reused
     if os.path.exists(out): return out
     src = MODELS[mk] + '/clrfull_L/unit1_L.xml'
     spec = mujoco.MjSpec.from_file(src); m0 = spec.compile()
@@ -51,6 +105,11 @@ def build(mk):
         j = pb.add_joint(); j.name = s + '_pivot'; j.type = mujoco.mjtJoint.mjJNT_HINGE; j.axis = [0, 0, 1]; j.frictionloss = PIV_DRAG; j.armature = 0.005
         g = pb.add_geom(); g.name = s + '_ceil_sole'; g.type = mujoco.mjtGeom.mjGEOM_BOX; g.size = [HL, HW, 0.0075]; g.pos = [0, 0, 0.0075]
         g.condim = 6; g.friction = [2.0, 0.2, 0.002]; g.contype = 1; g.conaffinity = 1; g.mass = 0.0; g.rgba = [0.3, 0.3, 0.3, 1]
+        # compliant 2 mm Dragon Skin 10 sole (Craig, Dec 17 5:23 PM PT): the repo pad contact model of walk_mode_model.py
+        # (K = E A / t, E = silicone_E_mpa 0.4 MPa compressive ESTIMATE; solref timeconst = pad_alpha 8 / sqrt(K), dampratio = pad_zeta 1.0;
+        # solimp left at the MuJoCo default, as walk_mode_model.py does). A = ceiling sole 0.40 x 0.22 m = 0.088 m2, t = 2 mm:
+        # K = 1.76e7 N/m, timeconst 0.001907 s. priority 1 so the sole (not the floor, solref 0.0354 s) sets the contact.
+        g.solref = [SKIN_SOLE_TC, SKIN_SOLE_ZETA]; g.priority = 1
         e = spec.add_equality(); e.name = s + '_pivot_lock'; e.type = mujoco.mjtEq.mjEQ_JOINT; e.name1 = s + '_pivot'; e.active = True
     # toes, forearm rolls and wrists held rigid (not used by the forms; their near-massless links destabilised the 2 ms torque loop)
     RIG = ('_toe', 'forearm_roll', 'wrist_flex', 'wrist_dev')
@@ -62,9 +121,25 @@ def build(mk):
         if any(x in j.name for x in RIG): spec.delete(j)
     for j in spec.joints:
         if j.type == mujoco.mjtJoint.mjJNT_HINGE: j.limited = mujoco.mjtLimited.mjLIMITED_FALSE
+    skin_body_stretch(spec)   # 2 mm Dragon Skin 10 joint sleeve stretch resistance (see below)
     open(out, 'w').write(spec.to_xml())
     json.dump(json.load(open(MODELS[mk] + '/clrfull_L/unit1_L.meta.json')), open(out.replace('.xml', '.meta.json'), 'w'))
     return out
+
+# ----------------------------------------------------------------------------------------------------- torque-speed envelope
+# Dec 17 audit (configuration only): the ceiling actuators were ideal torque sources clipped at the peak only. Each actuator now also
+# follows a linear torque-speed (back-EMF) envelope on the fictional ceiling curves: motoring torque available =
+#   tau_peak * max(0, 1 - |dq| / w_noload), braking torque (against the motion) stays at tau_peak. Applied to the plant command and
+#   inside the controller's torque-cap rows. Joints with no ceiling speed row (None) keep the peak-only clip.
+# Knee: the ceiling knee row 20.8 rad/s stays the scoring hardware; KF_KNEE_WN=33 selects the 1.35 m/s normal-walk custom knee
+#   (about 315 rpm, 699 / 252 N.m, ceiling doc section 3.1.1). KF_TSENV=0 turns the envelope off (old ideal torque).
+TSENV = os.environ.get('KF_TSENV', '1') == '1'
+KNEE_WN = os.environ.get('KF_KNEE_WN')
+def ts_speed(name):
+    if name.endswith('knee') and KNEE_WN: return float(KNEE_WN)
+    for g in sorted(CEIL, key=len, reverse=True):
+        if name.endswith(g): return CEIL[g][2]
+    return None
 
 class Model:
     """One compiled model + indices (plant or the controller's nominal copy)."""
@@ -102,7 +177,8 @@ class Model:
         for dv in self.jv:
             if Mf[dv, dv] < ARM_FLOOR: m.dof_armature[dv] += ARM_FLOOR
         self.mass = float(m.body_subtreemass[1])
-        self.cap = np.array([next((CEIL[g][0] for g in CEIL if n.endswith(g)), 150.0) for n in self.anames])   # neck / girdle (no ceiling row): 150 N.m ESTIMATE
+        self.cap = np.array([CEIL[max((g for g in CEIL if n.endswith(g)), key=len)][0] if any(n.endswith(g) for g in CEIL) else GIRDLE_CAP for n in self.anames])   # longest suffix match (girdle rows); neck: 150 N.m ESTIMATE
+        self.wn = np.array([ts_speed(n) or np.inf for n in self.anames], float)   # no-load speed per actuator (inf = no speed row)
         self.floor = 0
     def place(self, qa, base_xy=(0, 0)):
         m, d = self.m, self.d; mujoco.mj_resetData(m, d); d.qpos[3] = 1.0; d.qpos[0:2] = base_xy
@@ -201,6 +277,36 @@ def spin_angle(sp, t):
     if u <= tp: return 0.5 * w / tp * u * u, w * u / tp
     if u <= T: return 0.5 * w * tp + w * (u - tp), w
     return 2 * math.pi, 0.0
+
+# ----------------------------------------------------------------------------------------------------- sensor noise / latency hook (opt-in)
+# KF_SENSORS=1: the controller sees delayed, quantized joint angles and delayed, noisy joint and base velocities, with the timing and
+# noise figures of sim/mujoco/sensors.py (encoder latency about 0.8-2.4 ms by bus, 4096 counts/rev; command delay 6 ms is NOT added
+# here). sensors.py itself is written for the walking harness Robot (servo tables, encoder_pos), so this is a self-contained
+# equivalent for the kung fu Model. Default OFF (KF_SENSORS unset): the controller sees the true state, as in every recorded run.
+# KF_SENSE=1 (already present): sensed contact, a still-loaded foot stays a contact in single support.
+SENSORS = os.environ.get('KF_SENSORS', '0') == '1'
+SENS_ENC_LAG_S = 0.0014; SENS_COUNTS = 4096; SENS_Q_NOISE = 0.02   # rad/s joint velocity noise, ESTIMATE
+class SensorHook:
+    def __init__(self, seed=0):
+        import collections
+        self.rng = np.random.default_rng(seed + 77); self.hist = collections.deque(maxlen=64)
+    def read(self, qpos, qvel):
+        self.hist.append((qpos.copy(), qvel.copy()))
+        lag = min(int(round(SENS_ENC_LAG_S / DT)), len(self.hist) - 1)
+        qp = qpos.copy(); qv = qvel.copy(); old_p, old_v = self.hist[-1 - lag]
+        res = 2 * math.pi / SENS_COUNTS
+        qp[7:] = np.round(old_p[7:] / res) * res
+        qv[6:] = old_v[6:] + self.rng.normal(0, SENS_Q_NOISE, len(qv) - 6)
+        qv[3:6] = old_v[3:6] + self.rng.normal(0, 0.005, 3)   # gyro noise 0.005 rad/s (sensors.py)
+        return qp, qv
+
+def ts_caps(M, qd):
+    # Per-actuator torque limits (positive cap_p, negative magnitude cap_n) under the linear torque-speed envelope.
+    if not TSENV: return M.cap.copy(), M.cap.copy()
+    v = qd[M.jv]; f = np.clip(1.0 - np.abs(v) / M.wn, 0.0, 1.0)
+    motor = M.cap * f
+    cap_p = np.where(v > 0, motor, M.cap); cap_n = np.where(v < 0, motor, M.cap)
+    return cap_p, cap_n
 
 class Ref:
     def __init__(self, mv, M):
@@ -338,7 +444,8 @@ class WBC:
         # inequalities as stiff penalties on the violated rows (robust active-set variant; keeps the KKT matrix well conditioned)
         # torque caps (C6, controller-applied) as rows on x: tau_a = M_a qacc + h_a - Jc_a^T f
         Ta = np.hstack([self.Mfull[M.jv], -Jc[:, M.jv].T]) if nc else self.Mfull[M.jv]
-        Gi = np.vstack([Gi, Ta, -Ta]); hi = np.concatenate([hi, M.cap - h[M.jv], M.cap + h[M.jv]])
+        cap_p, cap_n = ts_caps(M, qd)   # torque-speed envelope (motoring side shrinks with |dq|; braking side keeps the peak)
+        Gi = np.vstack([Gi, Ta, -Ta]); hi = np.concatenate([hi, cap_p - h[M.jv], cap_n + h[M.jv]])
         sc = 1.0 / np.maximum(np.linalg.norm(Gi, axis=1), 1e-9); Gi = Gi * sc[:, None]; hi = hi * sc
         K = np.block([[H, Aeq.T], [Aeq, np.zeros((Aeq.shape[0], Aeq.shape[0]))]]); rh = np.concatenate([g, beq]); act = set()
         for it in range(10):
@@ -352,7 +459,7 @@ class WBC:
         qacc = x[:nv]; f = x[nv:]
         tau = self.Mfull @ qacc + h - (Jc.T @ f if nc else 0)
         ta = tau[M.jv]
-        return np.clip(ta, -M.cap, M.cap), dict(com=c, comv=cv, nact=len(act), qacc=qacc, f=f, C=C)
+        return np.clip(ta, -cap_n, cap_p), dict(com=c, comv=cv, nact=len(act), qacc=qacc, f=f, C=C)
 
 # ----------------------------------------------------------------------------------------------------- one run
 def rot_z(a): c, s = math.cos(a), math.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
@@ -379,12 +486,22 @@ def kinematic_ref(mv, M, ref):
     for bn in sbodies:
         V = np.linalg.norm(np.gradient(P[bn], CDT, axis=0), axis=1)
         out['sb'][bn] = dict(z=P[bn][:, 2], reach=reach[bn], v=V)
+    fc = D.get('form_check')
+    if fc:   # Dec 16: block forms (no strike) get a C10 form check: hand position in the pelvis frame at the form time, and hand speed
+        bid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, fc['body']); rel = np.zeros((ref.N, 3)); Pw = np.zeros((ref.N, 3))
+        for i in range(ref.N):
+            d.qpos[:] = 0; d.qpos[3] = 1; d.qpos[M.jq] = ref.Q[i]; mujoco.mj_kinematics(m, d)
+            rel[i] = d.xmat[M.pelvis].reshape(3, 3).T @ (d.xpos[bid] - d.xpos[M.pelvis]); Pw[i] = d.xpos[bid]
+        out['fc'] = dict(rel=rel, v=np.linalg.norm(np.gradient(Pw, CDT, axis=0), axis=1))
     return out
 
 def run(mk, mv, name, pv, over=None, record=False):
     rng = np.random.default_rng(pv.get('seed', 0) + 1000)
     P = Model(mk, pv); Cm = Model(mk)            # plant (perturbed) / controller nominal model
     ref = Ref(mv, Cm); D = ref.D; kin = kinematic_ref(mv, Cm, ref)
+    kin['vref_floor'] = [float(kin['sb'][s_['body']]['v'][max(0, int((s_['t'] - 0.1) / CDT)):int((s_['t'] + 0.1) / CDT)].max()) for s_ in D['strikes']]   # Dec 15 plan strike speeds: C10 speed floor (the plan here is the Dec 15 plan; a KF_* re-timing cannot lower the floor unless it changes the plan)
+    fcb = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, D['form_check']['body']) if D.get('form_check') else None; L['fc'] = []
+    sens = SensorHook(pv.get('seed', 0)) if SENSORS else None
     q0 = ref.Q[0] + (rng.normal(0, 0.01, P.m.nu) if pv.get('seed') else 0)
     P.place(q0); m, d = P.m, P.d
     d.eq_active[P.eq['L']] = 1; d.eq_active[P.eq['R']] = 1
@@ -400,7 +517,8 @@ def run(mk, mv, name, pv, over=None, record=False):
     for s in strikes:
         a = rng.normal(0, math.radians(10)) if pv.get('seed') else 0.0; s['rot'] = a
     for k_ in range(int(0.3 / CDT)):           # settle 0.3 s on the stance reference before the move clock starts (not scored)
-        tq, _ = wbc.solve(d.qpos.copy(), d.qvel.copy(), 0.0, {'L', 'R'}, {'L': 'lock', 'R': 'lock'}, None, np.zeros(2), 'ds', None, None)
+        sq_, sv_ = sens.read(d.qpos, d.qvel) if sens else (d.qpos.copy(), d.qvel.copy())
+        tq, _ = wbc.solve(sq_, sv_, 0.0, {'L', 'R'}, {'L': 'lock', 'R': 'lock'}, None, np.zeros(2), 'ds', None, None)
         d.ctrl[:] = tq
         for k in range(int(round(CDT / DT))): mujoco.mj_step(m, d)
     wbc.Jc_prev = None
@@ -454,7 +572,10 @@ def run(mk, mv, name, pv, over=None, record=False):
             te = D['spin']['t0'] + D['spin']['push']
             if te - 0.15 <= t < te: fzm = {'R': mass * 9.81 * 0.5 * (te - t) / 0.15}
         tgt_v = (tgt - prev_tgt) / CDT if (prev_tgt is not None and not os.environ.get('KF_NOFF')) else np.zeros(2); prev_tgt = tgt.copy()   # COM reference velocity feed-forward (iteration 3)
-        tau, inf = wbc.solve(d.qpos.copy(), d.qvel.copy(), t, active, piv, tgt, tgt_v, phase if active or phase == 'flight' else 'flight', sw, yr, fzm)
+        sq_, sv_ = sens.read(d.qpos, d.qvel) if sens else (d.qpos.copy(), d.qvel.copy())
+        tau, inf = wbc.solve(sq_, sv_, t, active, piv, tgt, tgt_v, phase if active or phase == 'flight' else 'flight', sw, yr, fzm)
+        if TSENV:
+            cp_, cn_ = ts_caps(P, d.qvel); tau = np.clip(tau, -cn_, cp_)   # plant torque-speed envelope (fictional ceiling curves)
         d.ctrl[:] = tau
         if os.environ.get('KF_TRACE') and i % 10 == 0 and t >= float(os.environ['KF_TRACE']):
             j_ = np.argsort(-np.abs(tau))[:3]; print('%.3f tilt %.1f fz %.0f %.0f act %s nact %d %s cop' % (t, math.degrees(math.acos(np.clip(d.xmat[P.pelvis][8], -1, 1))), fz['L'], fz['R'], sorted(active), inf['nact'], [(P.anames[k], int(tau[k])) for k in j_]), 'piv %.3f yawL %.3f dcom %s Lz %.4f eq %d' % (d.qpos[P.piv_q['L']], math.atan2(d.xmat[P.plate['L']][3], d.xmat[P.plate['L']][0]), np.round(d.subtree_com[1][:2] - tgt, 3), P.plate_corners('L')[:, 2].min(), d.eq_active[P.eq['L']]), flush=True)
@@ -462,14 +583,16 @@ def run(mk, mv, name, pv, over=None, record=False):
             if abs(t - s['t']) < 1e-9 or (s['t'] <= t < s['t'] + CDT):
                 v = d.cvel[sbid[s['body']]][3:].copy() if False else None
                 vel = np.zeros(6); mujoco.mj_objectVelocity(m, d, mujoco.mjtObj.mjOBJ_BODY, sbid[s['body']], vel, 0)
+                vel[3:] += np.cross(vel[:3], d.xpos[sbid[s['body']]] - d.xipos[sbid[s['body']]])   # velocity at the body frame origin (mj_objectVelocity reports the body COM)
                 u = vel[3:]; nu_ = np.linalg.norm(u); u = (u / nu_) if nu_ > 1e-6 else np.array([1.0, 0, 0])
                 wbc.impacts = getattr(wbc, 'impacts', []) + [(t, s['body'])]
-                u = rot_z(s['rot']) @ u; imp = (sbid[s['body']], -u * s['J'] / 0.01 * (0.0 if os.environ.get('KF_DIAG_NOIMP') else 1.0), t + 0.01)
+                u = rot_z(s['rot']) @ u; imp = (sbid[s['body']], -u * s['J'] / 0.01 * (0.0 if os.environ.get('KF_DIAG_NOIMP') else 1.0), t + 0.01, i + int(round(0.01 / CDT)))   # Dec 16: exactly 0.01 s of force (float compare could add an 11th tick)
         if imp is not None:
-            if t < imp[2]: d.xfrc_applied[imp[0], :3] = imp[1]
+            if i < imp[3]: d.xfrc_applied[imp[0], :3] = imp[1]
             else: d.xfrc_applied[:] = 0; imp = None
         for k in range(int(round(CDT / DT))): mujoco.mj_step(m, d)
         # ---- logging
+        mujoco.mj_subtreeVel(m, d)   # Dec 16 fix: subtree_linvel is not filled by mj_step (no subtree sensors); before this, COM speed (C3 end, C7) and the COM-ZMP acceleration were read as 0
         c = d.subtree_com[1].copy(); cv = d.subtree_linvel[1].copy(); ca = (cv - prev_cv) / CDT if prev_cv is not None else np.zeros(3); prev_cv = cv
         L['t'].append(t); L['pz'].append(float(d.xpos[P.pelvis][2])); L['phase'].append(phase)
         L['tilt'].append(math.degrees(math.acos(np.clip(d.xmat[P.pelvis].reshape(3, 3)[2, 2], -1, 1))))
@@ -509,8 +632,12 @@ def run(mk, mv, name, pv, over=None, record=False):
             ft = np.zeros(6); L['gap'].append(mujoco.mj_geomDistance(m, d, P.sole['L'], P.sole['R'], 0.3, ft))
         L['tau'].append(d.actuator_force.copy()); L['qd'].append(d.qvel[P.jv].copy())
         sat_run = np.where(np.abs(tau) >= 0.999 * P.cap, sat_run + CDT, 0.0); L['sat'].append(float(sat_run.max())); L.setdefault('satj', np.zeros(m.nu)); L['satj'] = np.maximum(L['satj'], sat_run)
+        if fcb is not None:
+            vel = np.zeros(6); mujoco.mj_objectVelocity(m, d, mujoco.mjtObj.mjOBJ_BODY, fcb, vel, 0); vel[3:] += np.cross(vel[:3], d.xpos[fcb] - d.xipos[fcb])
+            L['fc'].append((d.xmat[P.pelvis].reshape(3, 3).T @ (d.xpos[fcb] - d.xpos[P.pelvis]), float(np.linalg.norm(vel[3:]))))
         for b in sbodies:
             vel = np.zeros(6); mujoco.mj_objectVelocity(m, d, mujoco.mjtObj.mjOBJ_BODY, sbid[b], vel, 0)
+            vel[3:] += np.cross(vel[:3], d.xpos[sbid[b]] - d.xipos[sbid[b]])   # Dec 16 fix: velocity at the body frame origin (xpos), as the C10 reference; mj_objectVelocity is at the body COM (xipos)
             reach = (d.xmat[P.pelvis].reshape(3, 3).T @ (d.xpos[sbid[b]] - d.xpos[P.pelvis]))[0]
             L['sb'][b].append((float(d.xpos[sbid[b]][2]), float(reach), float(np.linalg.norm(vel[3:]))))
         if d.xpos[P.pelvis][2] < 0.35 or L['tilt'][-1] > 70: fell = True; break
@@ -609,9 +736,19 @@ def criteria(L, D, kin, mass, P, fell, land_t):
         if s['kind'] == 'punch': refv = kr['reach'][ir]; val = arr[:, 1].max()
         else: refv = kr['z'][ir]; val = arr[:, 0].max() if s['kind'] != 'sweep' else arr[np.argmax(arr[:, 2]), 0]
         vref = kr['v'][i0:i1].max(); vv = arr[:, 2].max()
+        ks_ = D['strikes'].index(s)
+        if ks_ < len(kin.get('vref_floor', [])): vref = max(vref, kin['vref_floor'][ks_])   # never below the Dec 15 reference speed
         okh = abs(val - refv) <= 0.05 * abs(refv) if s['kind'] != 'sweep' else (val <= max(refv, 0) + 0.05 and val > 0.0)
         okv = vv >= 0.95 * vref
         det.append(dict(t=s['t'], ref=round(float(refv), 3), got=round(float(val), 3), vref=round(float(vref), 2), v=round(float(vv), 2))); c10.append(bool(okh and okv))
+    fc = D.get('form_check')
+    if fc and 'fc' in kin:   # block form check (Dec 16): within +-0.1 s of the form time the hand is within 5 % (of the reference hand-pelvis distance) of the reference position, and its peak speed over the move (form time - 0.5 s .. + 0.1 s) is >= 95 % of the reference
+        ir = int(fc['t'] / CDT); i0 = int((fc['t'] - 0.1) / CDT); i1 = int((fc['t'] + 0.1) / CDT); j0 = max(0, int((fc['t'] - 0.5) / CDT))
+        if i1 >= n or len(L['fc']) < i1: c10.append(False); det.append(dict(t=fc['t'], form='not reached'))
+        else:
+            rr = kin['fc']['rel'][ir]; err = min(float(np.linalg.norm(L['fc'][k][0] - rr)) for k in range(i0, i1))
+            vref = float(kin['fc']['v'][j0:i1].max()); vv = max(L['fc'][k][1] for k in range(j0, i1))
+            c10.append(bool(err <= 0.05 * float(np.linalg.norm(rr)) and vv >= 0.95 * vref)); det.append(dict(t=fc['t'], ref=round(float(np.linalg.norm(rr)), 3), got=round(err, 3), vref=round(vref, 2), v=round(vv, 2)))
     out['C10'] = all(c10) if c10 else True; out['C10_det'] = det
     out['clean'] = all(out['C%d' % k] for k in range(1, 11)); out['fall'] = not out['C1']
     return out

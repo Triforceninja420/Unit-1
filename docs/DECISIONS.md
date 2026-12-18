@@ -3844,3 +3844,20 @@ Per Craig (voice, Dec 17, 2026, 5:14 PM PT): "Okay, throw that one in there beca
 - Recorded in `docs/sim/FICTIONAL_HW_CEILING_2026-12-13.md`, section 3.1.1, and in `docs/HANDOFF_2026-12-16.md`, step 5. No slot, part, mass, cost or controller change in the repo. Nothing ordered or pushed.
 
 BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-17, 5:23 PM PT — Compliant 2 mm Dragon Skin 10 skin required in the kung fu scoring runs
+
+Per Craig (voice, Dec 17, 2026, 5:23 PM PT): the silicone skin must be actually compliant during the Unit-1 kung fu scoring runs, not only modeled as mass.
+
+- **Spec kept:** 2 mm Dragon Skin 10 (adopted 2026-12-12, `docs/overview/FULLSIZE_MASS_BUDGET.md`), about 4.45 kg. The base models m104–m109 already carry it as mass (full silicone body fill 4.3803 kg + silicone foot skin x2 0.071 kg = 4.451 kg); no mass changed.
+- **Applied in `sim/mujoco/kungfu_zerofall.py` (configuration only):**
+  - Compliant sole contact on the `L/R _ceil_sole` plate geoms, using the repo pad contact model of `sim/mujoco/walk_mode_model.py` (K = E A / t, E 0.4 MPa compressive ESTIMATE, solref time constant = 8 / sqrt(K), damping ratio 1.0, default solimp): 2 mm over the 0.40 x 0.22 m ceiling sole gives K 1.76e7 N/m and solref 0.001907 s / 1.0, with sole priority 1 so the floor does not override it. The yaw pivot under the plate is unchanged.
+  - Body joint stretch resistance: the existing `*_skin` sleeve tendons are reset from the scaled small-L full-fill sleeve values to a 2 mm Dragon Skin 10 sleeve by the `sim/mujoco/walk_mode_model.py` formula (E 0.2 MPa, eta 0.1, six-foot radii; ESTIMATE), keeping the repo sleeve convention (hips and knees pleated at 10 %, ankle sleeves slack = 0, shoulders and elbows tight). Stiffness / damping N·m/rad: hip pitch and roll 0.512 / 0.00543, hip yaw 0.341 / 0.00362, knee 0.364 / 0.00387, ankle pitch and roll 0 / 0, shoulder pitch and roll 3.764 / 0.0399, elbow 3.583 / 0.0380; shoulder yaw gets a new tight torsion sleeve 2.509 / 0.0266 (ESTIMATE). There is no waist joint in this model. The controller's nominal model loads the same XML, so it sees the same skin.
+  - Toes: the toe joints and toe silicone springs stay removed. The harness records that the near-massless toe links destabilised the 2 ms torque loop, `Model()` zeroes every joint stiffness, and the controller models contacts only on the sole plates. Not re-tested (no sim run). The toe zone of the sole gets the same compliant 2 mm contact.
+  - The cached model file is now `<model>_kfpiv2_skin.xml`, so the old rigid-sole `*_kfpiv2.xml` caches are not reused.
+- **Also landed in the same harness commit (Dec 17 stub / bypass audit, configuration only):** the Dec 16 scoring fixes (`mj_subtreeVel` before COM speed; strike-body velocity at the body frame origin; strike impulse for exactly 0.01 s by tick count; C10 speed floor at the Dec 15 reference), a real C10 block form check from `form_check`, the 20th practice seed `('seed11', dict(seed=11))`, a linear torque-speed envelope on the fictional ceiling curves (default on, `KF_TSENV=0` off), the approved kung fu C6 rows shoulder yaw 84.5 / 14, girdle elevation 152.6 / 19.3 and girdle protraction 123.1 / 12.6 N·m, and an opt-in sensor noise / latency hook (`KF_SENSORS=1`, default off). Not changed: source joint damping stays zeroed and joint ranges stay removed (fictional ceiling: ideal torque motors, ranges removed). The meta `body_skin.joints` stiffness values are the small-L model's, so the six-foot 2 mm sleeve values above are used instead.
+- **Re-run needed:** every kung fu form result so far (horse stance, inward block, low block, straight punch at 19/19, and all other forms) was scored on the rigid sole and must be re-run under the compliant skin at the 20/20 (100/100 per form) bar. No sim was run for this change (Craig, 5:27 PM PT: configuration only).
+
+MuJoCo ESTIMATES, practice seeds only; held-out sets never run. Nothing pushed.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
