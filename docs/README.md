@@ -246,3 +246,13 @@ The small-scale (449–584 mm era) assembly outline and custom model were retire
 | `docs/functional/STAGE1_controller_spec.md` | Stage 1: no-gates controller speed search on the 107-109 kg hardware, results |
 | `docs/functional/STAGE2_needed_hardware_spec.md` | Stage 2: needed-hardware target spec per joint/limb |
 | `docs/functional/STAGE3_buildup_spec.md` | Stage 3: build-up step table with both scores per step and the needed-vs-buildable gap |
+| `docs/img/roadmap/six_foot_L_skin_walk_h6_s3_kv16_hy11.gif` | Roadmap Step 2: MuJoCo GIF of the six-foot L walking with the opt-in compliant-skin preset `h6_s3_kv16_hy11` on RETUNE_V4 (ESTIMATE) |
+| `docs/img/roadmap/six_foot_L_skin_walk_h6_s3_kv16_hy11.mp4` | Roadmap Step 2: MP4 of the same walking clip |
+| `docs/img/roadmap/six_foot_L_slot_map.png` | Roadmap Step 2: six-foot L slot-map diagram from `docs/mechanical/SLOT_MAP_6FT_L.md` |
+| `docs/img/roadmap/six_foot_L_mass_breakdown_107kg.png` | Roadmap Step 2: six-foot L mass breakdown by subsystem, 107.64 kg (ESTIMATE) |
+| `docs/sim/ROADMAP_STEP2_VISUALS.md` | Six-foot L roadmap Step 2 quick-win visuals (walking GIF / MP4, slot-map diagram, mass breakdown chart) and how to regenerate them |
+| `docs/img/roadmap/fullsize_male_female_sml_comparison.png` | Roadmap Step 3: MuJoCo side-by-side visual of the male and female full-size skeletal frames at FS-S / FS-M / FS-L (ESTIMATE) |
+| `docs/sim/ROADMAP_STEP3_PARAMETRIC_FULLSIZE.md` | Full-size parametric MuJoCo model (FS-S / FS-M / FS-L, Standard and HD, male and female frames, continuous bands) and the Step 3 visual |
+| `docs/sim/ROADMAP_STEP4_KUNGFU_RESCORE.md` | Roadmap Step 4: kung fu re-score at the 20/20 bar under compliant skin, self-collision and 11 deg shoulder roll across the six-foot L reference and standard / HD FS-S / FS-M / FS-L male and female frames (ESTIMATE) |
+| `docs/sim/ROADMAP_STEP5_M1_KUNGFU_CONTROLLER.md` | Roadmap Step 5 Milestone 1: rebuilt whole-body kung fu controller for stances, blocks, crane stance and straight punch, with the female 15 deg start-pose shoulder roll, across the six-foot L reference and standard / HD FS-S / FS-M / FS-L male and female frames (ESTIMATE) |
+| `docs/sim/ROADMAP_STEP5_M2_KUNGFU_CONTROLLER.md` | Roadmap Step 5 Milestone 2: crane stance locked 20/20 on all 13 targets, straight punch 20/20 on 8 of 13 targets (15/20 FS-M female, 0 falls/0 arm-leg contact), and punch combo stabilization across 1,820 runs (ESTIMATE) |

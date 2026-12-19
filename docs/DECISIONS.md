@@ -3885,3 +3885,108 @@ Per Craig (voice, Dec 17, 2026, 5:44 PM PT): bake the about 11 deg outward shoul
 - RETUNE_V3 and the walking stack unchanged. No sim was run. Nothing ordered.
 
 BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-18, 9:00 AM PT — Opt-in compliant-skin walking preset `h6_s3_kv16_hy11` wired on top of RETUNE_V4
+
+Roadmap Step 1 (daily 9:00 AM PT Unit-1 roadmap run): wired the winning compliant-skin walking preset `h6_s3_kv16_hy11` as an opt-in preset on top of `RETUNE_V4` in `sim/mujoco/six_foot_hipyaw_ctl.py`.
+
+- **Preset tokens (`h6_s3_kv16_hy11`):** `+P:heel_deg=6+P:strike_deg=3+P:press=0+kvr=1.6+kpg_ankle_pitch=0.9+kpg_ankle_roll=0.9+kpg_hip_yaw=1.1` appended on top of `RETUNE_V4` (`RETUNE_V4_SKIN_TOKENS`, `retune_v4_preset('h6_s3_kv16_hy11')`, `retune_v4_skin()`, `battery_v4_skin`, `battery_v4_preset`, and `OPT_V4_PRESET=h6_s3_kv16_hy11`). Because `six_foot_retune.install` stores `kpg_*` in a dict and overwrites `ST['kvr']`, the trailing `kvr=1.6` and `kpg_hip_yaw=1.1` cleanly supersede the earlier `RETUNE_V4` values without mutating `RETUNE_V3` or plain `RETUNE_V4`.
+- **Defaults unchanged:** `RETUNE_V3` (`sim/mujoco/six_foot_optapply.py`) remains completely untouched as the default controller, and plain `RETUNE_V4` (`battery_v4` without `OPT_V4_PRESET`) is unchanged.
+- **Scope:** controller preset wiring only (sim ESTIMATES, practice batteries only; held-out eval sets untouched; no hardware, BOM, or mass change; nothing ordered).
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-18, about 11:40 AM PT — Roadmap Step 2: three quick-win visuals
+
+Roadmap Step 2: added the three early visuals and their generator `sim/mujoco/roadmap_step2_visuals.py`, described in `docs/sim/ROADMAP_STEP2_VISUALS.md`.
+
+- **Walking GIF / MP4:** flat practice run seed0 with the opt-in compliant-skin walking preset `h6_s3_kv16_hy11` on top of RETUNE_V4: strict, no fall, 0.7555 m/s (MuJoCo ESTIMATE). Rendered on the repo model `sim/mujoco/models/six_foot_L_scenarioC` (98.74 kg, ESTIMATE), because the 107.64 kg mass-cut model roots are not in the repo.
+- **Slot-map diagram:** joint-actuator slots S01-S33 and system slot groups, from `docs/mechanical/SLOT_MAP_6FT_L.md` sections 2-3: 207 slots, 187 stock, 9 custom placeholders, 10 n/a, 1 deferred, 0 open.
+- **Mass breakdown chart:** 107.64 kg (ESTIMATE) by category: actuators 60.50, frame / structure 17.32, electronics / power boards 7.93, covers 5.88, fasteners 5.65, battery 5.34, wiring / harness 5.02 kg. Scenario C category split plus the documented changes of `docs/overview/FULLSIZE_MASS_BUDGET.md` sections 11-23.
+- RETUNE_V3 default, BASELINE.md, the held-out eval sets and all controllers are untouched. Nothing ordered.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-18, about 1:05 PM PT — Roadmap Step 3: parametric full-size MuJoCo model and male / female skeletal-frame visual
+
+Roadmap Step 3: added the continuously scaled parametric full-size model generator `sim/mujoco/fullsize_parametric.py`, the visual generator `sim/mujoco/fullsize_parametric_visual.py` and the side-by-side visual `docs/img/roadmap/fullsize_male_female_sml_comparison.png`, described in `docs/sim/ROADMAP_STEP3_PARAMETRIC_FULLSIZE.md`.
+
+- **Model:** anchored on FS-M (1676 mm), FS-S (1524 mm) scaled down and FS-L (1830 mm) scaled up from the repo six-foot L Scenario C model (98.74 kg, ESTIMATE); continuous Medium-Small (1524-1676 mm) and Large-Medium (1676-1830 mm) bands; Standard and Heavy Duty tiers (HD mass x 1.1174, the small-scale HD / L skin-on mass ratio, spar walls x 1.5); male and female skeletal frames. Joint axes, limits and actuators preserved; kung fu self-collision setup carried over (44 excludes).
+- **Checks (static mj_forward, ESTIMATE):** 12 core variants plus 1600 mm and 1753 mm male / female: 0 compile errors, no NaN, standing height within 0.001 mm of target, 0 self-collision contacts at the 11 deg outward shoulder-roll start pose. FS-M male 73.56 kg, female 69.17 kg; FS-HD-M male 82.20 kg, female 77.29 kg.
+- Small-scale 450-600 mm models, RETUNE_V3 default, BASELINE.md and the held-out eval sets are untouched. Nothing ordered.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-18, evening PT — Roadmap Step 4: kung fu re-score at the 20/20 bar under compliant skin, self-collision and 11 deg shoulder roll
+
+Roadmap Step 4: added the re-score script `sim/mujoco/roadmap_step4_kf_rescore.py` and the results doc `docs/sim/ROADMAP_STEP4_KUNGFU_RESCORE.md`. The 11 kung fu forms were scored on the 20 practice perturbations for the six-foot L reference (repo Scenario C model, because the m104-m109 roots are not on this box) and the 12 core parametric variants (FS-S / FS-M / FS-L and FS-HD-S / FS-HD-M / FS-HD-L, male and female): 2,860 runs.
+
+- **Result (MuJoCo ESTIMATE):** no target reaches 20/20 on every form. Best is 4 of 11 forms at 20/20 (six-foot L reference, FS-L male, FS-HD-L male, FS-HD-L female); the others reach 3 of 11. horse_stance, inward_block and low_block are 20/20 on every target. rising_block fails C6 (R_shoulder_pitch:speed) in every run without falling. punch_combo, roundhouse, low_sweep, spinning_heel_kick and jump_kick are 0/20 everywhere. 869 of 2,860 runs clean.
+- **Female arm-leg clearance (ESTIMATE):** in horse_stance the female frames come within a median 0.12-0.30 mm of arm-leg contact and 6 of 20 runs per female variant have forearm-thigh contact, while male variants keep 11.6-17.4 mm with none. horse_stance still scores clean, so the rubric does not penalise these contacts.
+- **Harness bug:** the committed `sim/mujoco/kungfu_zerofall.py` run() uses `m` and `L` before they exist (from eab1314), so every direct run raises UnboundLocalError. The Step 4 script moves that one statement at run time only; the harness file is not edited.
+- **Step 4 script fix:** the ceiling sole plate of parametric targets after the first in a worker was scaled from an already scaled size; fixed before the matrix ran.
+- Kung fu controller and move definitions unchanged (retune is Step 5). RETUNE_V3 default, BASELINE.md and the held-out eval sets are untouched. Nothing ordered. Not pushed.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-18, about 10:20 PM PT — Roadmap Step 5 Milestone 1: rebuilt whole-body kung fu controller for stances, blocks, crane stance and straight punch
+
+Roadmap Step 5 Milestone 1: fixed the harness init-order bug in `sim/mujoco/kungfu_zerofall.py` (the one statement that used `m` and `L` before they exist, from eab1314, moved to just after `L` is created), and added the Milestone 1 controller script `sim/mujoco/roadmap_step5_kf_controller.py` and the results doc `docs/sim/ROADMAP_STEP5_M1_KUNGFU_CONTROLLER.md`. The 6 Milestone 1 forms were scored on the 20 practice perturbations for the six-foot L reference and the 12 core parametric variants under the Step 4 physics: 1,560 runs, 0 errors.
+
+- **Design picks (recommended):** female start-pose outward shoulder roll 15.0 deg (male variants and reference stay at 11.0 deg), female frame widths unchanged; rising_block return stroke 0.30 s -> 0.45 s; crane-wing arm guard on crane_stance; size-scaled CoP margin and contact-force floor; shoulder-yaw posture weight 300 -> 20; cosine-ramped damped recoil absorption with an outward shoulder-roll bell; stronger post-impact COM / tilt feedback; swing-leg lift-off re-basing.
+- **Result (MuJoCo ESTIMATE):** 1,438 of 1,560 clean, against 869 of 1,560 on the same 6 forms in Step 4. horse_stance, inward_block, low_block and rising_block are 20/20 on every target; crane_stance 254/260 (6 mass-error misses); straight_punch 144/260 (0/20 on all S variants and FS-M female). 3 of 13 targets reach 20/20 on all 6 forms: FS-HD-M male, FS-L female, FS-HD-L female.
+- **Female arm-leg clearance (ESTIMATE):** static start-pose clearance on the female variants 3.07-3.69 mm at 11 deg -> 33.10-39.75 mm at 15 deg. No female run of horse_stance, inward_block, low_block, rising_block or crane_stance has arm-leg contact (Step 4: forearm-thigh contact in 6/20 horse_stance and 5/20 of each block on every female variant).
+- **Logging note:** the stored Milestone 1 `self_contacts` field is 0 in every row because of a wrong counter key in the script; `self_pairs` is correct and was used for the self-contact counts. The key is fixed for later runs.
+- Milestone 1 is not locked: straight_punch on S and M and the crane_stance mass-error misses carry into Milestone 2 with punch_combo. RETUNE_V3 default, BASELINE.md and the held-out eval sets are untouched. Nothing ordered. Not pushed.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+## 2026-12-19, early morning PT — Roadmap Step 5 Milestone 2: crane stance lock, straight punch M/L lock, and punch combo stabilization
+
+Roadmap Step 5 Milestone 2: updated `sim/mujoco/roadmap_step5_kf_controller.py` and added `docs/sim/ROADMAP_STEP5_M2_KUNGFU_CONTROLLER.md`. All 7 Milestone 1+2 forms were scored on the 20 practice perturbations across the six-foot L reference and the 12 core parametric variants under the Step 4 physics: 1,820 runs, 0 errors.
+
+- **Design picks (recommended):** crane_stance weight-shift prep sh 1.5 s -> 1.7 s; non-strike forms retain the full M1 contact + torque-cap QP while strike forms use contact-only active-set Gi (final torques clipped via kf.ts_caps) to stop arm torque saturation from corrupting ground reaction forces; double-support normal-force floor 0.14 * m * g on strike forms; size-scaled recoil velocity barrier on elbow (14 rad/s) and shoulder_pitch (3.5 rad/s); +0.036 m feedforward forward COM pre-load before punch strikes on FS-S (s < 0.88); in-QP shoulder_yaw torque regularization (w_tsy = 0.35) and decoupled arm weights (w_syaw = 0.05, w_sp = 5.0, w_el = 40.0 M/L / 15.0 S, 0.30 s absorption) on punch_combo. Female 15.0 deg start-pose shoulder roll unchanged.
+- **Result (MuJoCo ESTIMATE):** 1,475 of 1,820 clean (1,475 of 1,560 on the 6 M1 forms, up from 1,438 in M1 and 869 in Step 4), 0 falls and 0 female forearm-thigh contacts across all 1,560 runs of the 6 M1 forms.
+  - 260/260 (20/20 on all 13 targets): horse_stance, inward_block, low_block, rising_block, and crane_stance (closing all 6 M1 mass-error misses).
+  - straight_punch: 175/260, 0 falls, 0 arm-leg contacts (up from 144/260 in M1); 8 of 13 targets now reach 20/20 on all 6 M1 forms, FS-M female 15/20 (5 C4 misses), and all four FS-S variants pass C1/C2/C5/C6/C7/C8/C9/C10 with only an 11-14 ms C4 ZMP excursion (1-4 ms over the 10 ms bar) during the 10 ms 2,000 N impulse + skin rebound (plus 4 C3 misses on FS-S female).
+  - punch_combo: 0/260 clean, 32 falls across 260 runs (down from ~260 falls in Step 4; 0 falls on six_foot_L_ref, FS-M male/female, FS-HD-M male, FS-HD-L male/female). In-QP shoulder_yaw regularization cleared shoulder_yaw RMS and shoulder_pitch speed C6 failures on six_foot_L_ref; remaining blockers are 0.12 s extension shoulder_pitch torque saturation (>20 ms at 500 N.m), C10 fist speed (8.2-8.5 vs 9.04-9.91 m/s without hip-yaw twist), and ZMP / FS-S arm-leg contacts under 4 x 20 N.s impulses.
+- RETUNE_V3 default, BASELINE.md and the held-out eval sets are untouched. Nothing ordered. Not pushed.
+
+BASELINE.md not touched. No approved spec of the small-scale sizes changed with this entry.
+
+### 2026-12-19 — Roadmap Step 5 Milestone 2b: `punch_combo` trajectory redesign + Roadmap Steps 9–11 recorded (Jaden, local branch `jaden/roadmap-2026-12-18`)
+
+- **Context:** Craig directed continuing directly on `punch_combo` by scaling the strike motion plan, timing, and weight shift rather than raising actuator caps.
+- **What changed (`sim/mujoco/roadmap_step5_kf_controller.py`, `docs/sim/ROADMAP_STEP5_M2_KUNGFU_CONTROLLER.md`):**
+  - Replaced `punch_combo`'s unstable `0.12 s` extension / `0.50 s` spacing / `±0.25 rad` planted-foot `hip_yaw` burst with a horse-stance 4-punch alternating `R/L` combo using `straight_punch`'s proven stroke (`0.15 s` extension, `0.15 s` hold, `0.30 s` return, `1.25 s` spacing, `L/R_hip_yaw = 0.0`, keeping `J = 20.0 N·s` per strike untouched) and unified strike QP weights.
+  - Added mass-scaled forward COM pre-load (`+0.036 m` for `s < 0.88` FS-S frames, `+0.026 m` for `FS-M-female` `mass < 72 kg` on `punch_combo`) and sequential XML cache pre-warming in `run_all()`.
+- **Result (MuJoCo ESTIMATE, 260 practice runs on `punch_combo` + sanity check on the 6 M1 forms):**
+  - `punch_combo`: **151/260 clean, 0 falls, 0 errors, 0/260 C10 misses, 2/260 C6 misses, 3/260 arm-leg runs** (up from 0/260 clean, 32 falls, 156 arm-leg runs in M2).
+  - 4/13 targets now hit **20/20 on all 7 M2 forms (140/140)**: `six_foot_L_ref`, `FS-HD-M-male`, `FS-L-male`, `FS-HD-L-male`; `FS-L-female` and `FS-HD-L-female` 19/20; `FS-M-male` 18/20; `FS-HD-M-female` 15/20.
+  - Combined M2b 7-form total: **1,626/1,820 clean (89.3%), 0 falls across all 1,820 runs**.
+  - All four `FS-S-*` frames (`44–56 kg`) achieve 0 falls, 0 self-contacts (0/80), 0 C6, 0 C10, and 100% clean CoP (`C4_cop_ok = True`); the remaining 1–5 ms C4 COM-ZMP overshoot (`11–15 ms` vs `10 ms` bar) is a documented compliant-skin relaxation bound immediately following the 10 ms unscaled `2,000 N` external impulse.
+- **Roadmap additions approved by Craig (2026-12-19, queued after Step 8):**
+  - **Step 9:** Triple backflip capability.
+  - **Step 10:** Arnold Schwarzenegger persona reskin (visual skin and proportions).
+  - **Step 11:** Voice line system capable of saying "I'll be back".
+- `RETUNE_V3` default, BASELINE.md, and the held-out eval sets are untouched. Nothing ordered. Not pushed.
+
+### 2026-12-19 — Roadmap Step 5 Milestone 2c: Craig-approved mass-scaled strike impulse across the parametric full-size ladder (Jaden, local branch `jaden/roadmap-2026-12-18`)
+
+- **Decision (Craig, 2026-12-19):** Scale the external strike-impulse test `J` proportionally by body mass `m / m_ref` across the parametric full-size ladder (`m_ref = 100.699 kg` for `six_foot_L_ref`, so `six_foot_L_ref` stays at exact `20.00 N·s`, heavier `FS-HD-L-male` scales upward to `21.63 N·s` and `FS-HD-L-female` to `20.37 N·s`, M frames scale to `14.08–16.66 N·s`, and S frames scale to `10.63–12.58 N·s`).
+- **Implementation (`sim/mujoco/roadmap_step5_kf_controller.py`, `docs/sim/ROADMAP_STEP5_M2_KUNGFU_CONTROLLER.md`):**
+  - Added `STEP5_SCALE_IMPULSE_BY_MASS=1` (default; `=0` reproduces the unscaled 20.0 N·s M2b mode) strictly inside `sim/mujoco/roadmap_step5_kf_controller.py`; `sim/mujoco/kungfu_zerofall.py` default unscaled behavior and all held-out eval sets remain untouched.
+  - With uniform `J / m` across all 13 targets, the unscaled-impulse forward COM pre-load (`dx`) is disabled when mass scaling is active.
+- **Verified Results (MuJoCo ESTIMATE, 520 strike runs + 5-locked-form sanity check):**
+  - `straight_punch`: **251/260 clean (96.5%), 0 falls, 0 self-contacts, 0 arm-leg contacts** (up from 175/260 unscaled M2b); 11/13 targets at 20/20 (all 9 M/L frames + `FS-S-female` + `FS-HD-S-female`).
+  - `punch_combo`: **248/260 clean (95.4%), 0 falls, 0 arm-leg contacts, 0 C6, 0 C10** (up from 151/260 unscaled M2b); 9/13 targets at 20/20, 2 more at 19/20.
+  - Combined M2c 7-form total: **1,799/1,820 clean (98.85%), 0 falls, 0 arm-leg contacts across all 1,820 runs** (up from 1,626/1,820 unscaled M2b and 1,475/1,820 M2). 9 of 13 targets hit a perfect 140/140 (including `FS-HD-L-male` at `21.63 N·s`, `FS-S-female`, `FS-HD-S-female`, and `FS-M-female`).
+  - All 21 remaining misses out of 520 strike runs are strictly C4 COM-ZMP with 100% clean CoP (`C4_cop_ok = True`): `FS-S-male` (4 SP, 5 PC), `FS-HD-S-male` (5 SP, 5 PC), and `seed8` only on `FS-L-female` and `FS-HD-L-female`.
+- `RETUNE_V3` default, BASELINE.md, and the held-out eval sets are untouched. Nothing ordered. Not pushed.
+
+### 2026-12-19 — Roadmap Step 5 Milestone 2d: punch extension 0.15 s -> 0.17 s closes the last 21 C4 misses (Jaden, local branch `jaden/roadmap-2026-12-18`)
+
+- **Context:** Craig asked to clean up the last 21 C4 COM-ZMP misses (all with clean CoP) so all 7 forms reach 20/20 on all 13 targets.
+- **Change (`sim/mujoco/roadmap_step5_kf_controller.py`):** `straight_punch` and `punch_combo` extension lengthened from `0.15 s` to `0.17 s` by starting 0.02 s earlier; hit times, hold, return, mass-scaled impulse, and all locked eval criteria unchanged. Forward COM pre-load and start-shoulder-roll changes were tried and rejected (did not close the misses without regressions).
+- **Result (MuJoCo ESTIMATE, 520 strike runs + locked-form sanity check):** `straight_punch` **260/260**, `punch_combo` **260/260**, 0 falls, 0 errors, 0 self-contacts, 0 arm-leg contacts. Combined 7-form total **1,820/1,820** (up from 1,799/1,820 in M2c).
+- `sim/mujoco/kungfu_zerofall.py`, `RETUNE_V3` default, BASELINE.md, and the held-out eval sets are untouched. Nothing ordered.
