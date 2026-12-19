@@ -541,7 +541,6 @@ def run(mk, mv, name, pv, over=None, record=False):
     P = Model(mk, pv); Cm = Model(mk)            # plant (perturbed) / controller nominal model
     ref = Ref(mv, Cm); D = ref.D; kin = kinematic_ref(mv, Cm, ref)
     kin['vref_floor'] = [float(kin['sb'][s_['body']]['v'][max(0, int((s_['t'] - 0.1) / CDT)):int((s_['t'] + 0.1) / CDT)].max()) for s_ in D['strikes']]   # Dec 15 plan strike speeds: C10 speed floor (the plan here is the Dec 15 plan; a KF_* re-timing cannot lower the floor unless it changes the plan)
-    fcb = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, D['form_check']['body']) if D.get('form_check') else None; L['fc'] = []
     sens = SensorHook(pv.get('seed', 0)) if SENSORS else None
     q0 = ref.Q[0] + (rng.normal(0, 0.01, P.m.nu) if pv.get('seed') else 0)
     P.place(q0); m, d = P.m, P.d
@@ -552,6 +551,7 @@ def run(mk, mv, name, pv, over=None, record=False):
     st_h = float(d.xpos[P.pelvis][2]) if False else 0.978          # SPEC C1: 0.538 m = 0.55 x stance height
     T = D['T']; n = int(T / CDT); mass = P.mass; g = 9.81
     L = dict(t=[], pz=[], tilt=[], com=[], comref=[], comv=[], cop=[], zmp=[], nonfoot=[], slip=[], lift=[], gap=[], tau=[], qd=[], sat=[], grf=[], contact=[], sb={}, phase=[])
+    fcb = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, D['form_check']['body']) if D.get('form_check') else None; L['fc'] = []
     sbodies = sorted(set(s['body'] for s in D['strikes'])); sbid = {b: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, b) for b in sbodies}
     for b in sbodies: L['sb'][b] = []
     strikes = [dict(s) for s in D['strikes']]
