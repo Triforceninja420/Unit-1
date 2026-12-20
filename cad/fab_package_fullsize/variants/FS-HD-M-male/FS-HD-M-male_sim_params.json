@@ -1,0 +1,56 @@
+{
+ "params": {
+  "height_mm": 1676.0,
+  "band": "medium-small",
+  "band_fraction": 1.0,
+  "tier": "hd",
+  "sex": "male",
+  "scale_vs_ref_extent": 0.90653,
+  "vertical_refit": 1.0,
+  "hd_mass_k": 1.1174,
+  "frame": {
+   "shoulder_w": 1.0,
+   "hip_w": 1.0,
+   "ribcage_w": 1.0,
+   "pelvis_d": 1.0,
+   "upper_arm": 1.0,
+   "forearm": 1.0,
+   "thigh": 1.0,
+   "shank": 1.0,
+   "hand_len": 1.0,
+   "hand_w": 1.0,
+   "foot_len": 1.0,
+   "foot_w": 1.0,
+   "q_angle_deg": 12.0,
+   "carry_angle_deg": 10.0,
+   "mass_k": 1.0,
+   "seg_mass": {
+    "pelvis": 1.0,
+    "hip": 1.0,
+    "thigh": 1.0,
+    "shank": 1.0,
+    "shoulder": 1.0,
+    "arm": 1.0
+   }
+  }
+ },
+ "facts": {
+  "thigh_len_mm": 406.22,
+  "shank_len_mm": 406.22,
+  "upper_arm_len_mm": 406.22,
+  "forearm_len_mm": 458.06,
+  "hip_joint_spacing_mm": 316.86,
+  "shoulder_joint_spacing_mm": 429.67,
+  "knee_spacing_mm": 316.86,
+  "ankle_spacing_mm": 316.86,
+  "total_mass_kg": 82.2,
+  "ribcage_width_mm": 316.86,
+  "pelvis_depth_mm": 258.5,
+  "foot_box_length_mm": 200.46,
+  "foot_box_width_mm": 177.26,
+  "hand_box_length_mm": 321.28,
+  "hand_box_width_mm": 188.34,
+  "head_box_mm": "182.5 x 142.7 x 230.9",
+  "standing_height_mm": 1676.0
+ }
+}
