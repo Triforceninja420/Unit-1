@@ -1,0 +1,158 @@
+{
+ "FS-S-female": {
+  "skin_thickness_mm": 2.0,
+  "cover_shell_thickness_mm": 1.5,
+  "files": [
+   "FS-S-female_torso_shell_ESTIMATE.step",
+   "FS-S-female_head_shell_ESTIMATE.step",
+   "FS-S-female_limb_covers_ESTIMATE.step",
+   "FS-S-female_skin_shell_ESTIMATE.step",
+   "FS-S-female_hand_envelope_L_ESTIMATE.step",
+   "FS-S-female_hand_envelope_R_ESTIMATE.step"
+  ],
+  "all_valid": true
+ },
+ "FS-M-female": {
+  "skin_thickness_mm": 2.0,
+  "cover_shell_thickness_mm": 1.5,
+  "files": [
+   "FS-M-female_torso_shell_ESTIMATE.step",
+   "FS-M-female_head_shell_ESTIMATE.step",
+   "FS-M-female_limb_covers_ESTIMATE.step",
+   "FS-M-female_skin_shell_ESTIMATE.step",
+   "FS-M-female_hand_envelope_L_ESTIMATE.step",
+   "FS-M-female_hand_envelope_R_ESTIMATE.step"
+  ],
+  "all_valid": true
+ },
+ "FS-L-female": {
+  "skin_thickness_mm": 2.0,
+  "cover_shell_thickness_mm": 1.5,
+  "files": [
+   "FS-L-female_torso_shell_ESTIMATE.step",
+   "FS-L-female_head_shell_ESTIMATE.step",
+   "FS-L-female_limb_covers_ESTIMATE.step",
+   "FS-L-female_skin_shell_ESTIMATE.step",
+   "FS-L-female_hand_envelope_L_ESTIMATE.step",
+   "FS-L-female_hand_envelope_R_ESTIMATE.step"
+  ],
+  "all_valid": true
+ },
+ "FS-HD-S-male": {
+  "skin_thickness_mm": 5.0,
+  "cover_shell_thickness_mm": 1.5,
+  "files": [
+   "FS-HD-S-male_torso_shell_ESTIMATE.step",
+   "FS-HD-S-male_head_shell_ESTIMATE.step",
+   "FS-HD-S-male_limb_covers_ESTIMATE.step",
+   "FS-HD-S-male_skin_shell_ESTIMATE.step",
+   "FS-HD-S-male_hand_envelope_L_ESTIMATE.step",
+   "FS-HD-S-male_hand_envelope_R_ESTIMATE.step"
+  ],
+  "all_valid": true
+ },
+ "FS-HD-M-male": {
+  "skin_thickness_mm": 5.0,
+  "cover_shell_thickness_mm": 1.5,
+  "files": [
+   "FS-HD-M-male_torso_shell_ESTIMATE.step",
+   "FS-HD-M-male_head_shell_ESTIMATE.step",
+   "FS-HD-M-male_limb_covers_ESTIMATE.step",
+   "FS-HD-M-male_skin_shell_ESTIMATE.step",
+   "FS-HD-M-male_hand_envelope_L_ESTIMATE.step",
+   "FS-HD-M-male_hand_envelope_R_ESTIMATE.step"
+  ],
+  "all_valid": true
+ },
+ "FS-HD-L-male": {
+  "skin_thickness_mm": 5.0,
+  "cover_shell_thickness_mm": 1.5,
+  "files": [
+   "FS-HD-L-male_torso_shell_ESTIMATE.step",
+   "FS-HD-L-male_head_shell_ESTIMATE.step",
+   "FS-HD-L-male_limb_covers_ESTIMATE.step",
+   "FS-HD-L-male_skin_shell_ESTIMATE.step",
+   "FS-HD-L-male_hand_envelope_L_ESTIMATE.step",
+   "FS-HD-L-male_hand_envelope_R_ESTIMATE.step"
+  ],
+  "all_valid": true
+ },
+ "FS-HD-S-female": {
+  "skin_thickness_mm": 5.0,
+  "cover_shell_thickness_mm": 1.5,
+  "files": [
+   "FS-HD-S-female_torso_shell_ESTIMATE.step",
+   "FS-HD-S-female_head_shell_ESTIMATE.step",
+   "FS-HD-S-female_limb_covers_ESTIMATE.step",
+   "FS-HD-S-female_skin_shell_ESTIMATE.step",
+   "FS-HD-S-female_hand_envelope_L_ESTIMATE.step",
+   "FS-HD-S-female_hand_envelope_R_ESTIMATE.step"
+  ],
+  "all_valid": true
+ },
+ "FS-HD-M-female": {
+  "skin_thickness_mm": 5.0,
+  "cover_shell_thickness_mm": 1.5,
+  "files": [
+   "FS-HD-M-female_torso_shell_ESTIMATE.step",
+   "FS-HD-M-female_head_shell_ESTIMATE.step",
+   "FS-HD-M-female_limb_covers_ESTIMATE.step",
+   "FS-HD-M-female_skin_shell_ESTIMATE.step",
+   "FS-HD-M-female_hand_envelope_L_ESTIMATE.step",
+   "FS-HD-M-female_hand_envelope_R_ESTIMATE.step"
+  ],
+  "all_valid": true
+ },
+ "FS-HD-L-female": {
+  "skin_thickness_mm": 5.0,
+  "cover_shell_thickness_mm": 1.5,
+  "files": [
+   "FS-HD-L-female_torso_shell_ESTIMATE.step",
+   "FS-HD-L-female_head_shell_ESTIMATE.step",
+   "FS-HD-L-female_limb_covers_ESTIMATE.step",
+   "FS-HD-L-female_skin_shell_ESTIMATE.step",
+   "FS-HD-L-female_hand_envelope_L_ESTIMATE.step",
+   "FS-HD-L-female_hand_envelope_R_ESTIMATE.step"
+  ],
+  "all_valid": true
+ },
+ "FS-S-male": {
+  "skin_thickness_mm": 2.0,
+  "cover_shell_thickness_mm": 1.5,
+  "files": [
+   "FS-S-male_torso_shell_ESTIMATE.step",
+   "FS-S-male_head_shell_ESTIMATE.step",
+   "FS-S-male_limb_covers_ESTIMATE.step",
+   "FS-S-male_skin_shell_ESTIMATE.step",
+   "FS-S-male_hand_envelope_L_ESTIMATE.step",
+   "FS-S-male_hand_envelope_R_ESTIMATE.step"
+  ],
+  "all_valid": true
+ },
+ "FS-M-male": {
+  "skin_thickness_mm": 2.0,
+  "cover_shell_thickness_mm": 1.5,
+  "files": [
+   "FS-M-male_torso_shell_ESTIMATE.step",
+   "FS-M-male_head_shell_ESTIMATE.step",
+   "FS-M-male_limb_covers_ESTIMATE.step",
+   "FS-M-male_skin_shell_ESTIMATE.step",
+   "FS-M-male_hand_envelope_L_ESTIMATE.step",
+   "FS-M-male_hand_envelope_R_ESTIMATE.step"
+  ],
+  "all_valid": true
+ },
+ "FS-L-male": {
+  "skin_thickness_mm": 2.0,
+  "cover_shell_thickness_mm": 1.5,
+  "files": [
+   "FS-L-male_torso_shell_ESTIMATE.step",
+   "FS-L-male_head_shell_ESTIMATE.step",
+   "FS-L-male_limb_covers_ESTIMATE.step",
+   "FS-L-male_skin_shell_ESTIMATE.step",
+   "FS-L-male_hand_envelope_L_ESTIMATE.step",
+   "FS-L-male_hand_envelope_R_ESTIMATE.step"
+  ],
+  "all_valid": true
+ }
+}
