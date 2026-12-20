@@ -2,24 +2,34 @@
 
 [![CI](https://github.com/Triforceninja420/Unit-1/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Triforceninja420/Unit-1/actions/workflows/ci.yml)
 
-Unit-1 is Craig Ralls's personal humanoid robot build, separate from the DittoBot swarm project. The active design on main is the **six-foot L** (FS-L, 1830 mm design height): a full-size articulated humanoid endoskeleton with a removable skin, tendon-driven hands and five-toe feet. The repository holds the slot map and mass budget of the six-foot L, the frame fabrication CAD (rev B), the MuJoCo simulations, the buildability tooling, and the earlier 450–600 mm small-scale design (six sizes S, HD-S, M, HD-M, L, HD) with its OpenSCAD CAD, ESP32-S3 stand firmware and builder's guides.
+Unit-1 is Craig Ralls's personal humanoid robot build, separate from the DittoBot swarm project. The active design on `main` is the **Rev C full-size humanoid lineup** (12 variants across standard and heavy-duty male and female in L 1830 mm, M 1676 mm, and S 1524 mm, anchored on the six-foot L `FS-L-male` at 107.64 kg ESTIMATE): an articulated humanoid endoskeleton with a removable skin, tendon-driven hands and five-toe feet. The repository holds the **Rev C full-size fabrication package** (`cad/fab_package_fullsize/`, 825 files across all 12 variants), the slot map and mass budget, the earlier six-foot L rev B frame CAD, the MuJoCo simulations, the buildability tooling, and the earlier 450–600 mm small-scale design (six sizes S, HD-S, M, HD-M, L, HD) with its OpenSCAD CAD, ESP32-S3 stand firmware and builder's guides.
 
 Nothing has been built or measured. Every mass, cost, torque, sim and timeline figure is an estimate unless it is labeled otherwise; estimates are marked ESTIMATE.
 
-**Contents:** [What Unit-1 is](#what-unit-1-is) · [Current status](#current-status-branch-jadenfunctional-2026-12-13-dec-15-2026) · [Main history](#main-history-dec-13-2026) · [Frame CAD rev B](#frame-cad-rev-b) · [Motor setup](#motor-setup-six-foot-l) · [Roadmap decisions](#roadmap-decisions-implemented-in-pr-89) · [Roadmap order](#roadmap-order) · [Build, run and contribute](#how-to-build-run-tools-and-contribute) · [Repository layout and file index](#repository-layout) · [Gallery](#gallery-craigs-renders) · [Small-scale design](#small-scale-design-450600-mm-kept-for-the-record)
+**Contents:** [What Unit-1 is](#what-unit-1-is) · [Current status](#current-status-main-dec-20-2026) · [Main history](#main-history-dec-13-2026) · [Frame CAD rev B](#frame-cad-rev-b) · [Motor setup](#motor-setup-six-foot-l) · [Roadmap decisions](#roadmap-decisions-implemented-in-pr-89) · [Roadmap order](#roadmap-order) · [Build, run and contribute](#how-to-build-run-tools-and-contribute) · [Repository layout and file index](#repository-layout) · [Gallery](#gallery-craigs-renders) · [Small-scale design](#small-scale-design-450600-mm-kept-for-the-record)
 
 ## What Unit-1 is
 
 - **Active design:** the six-foot L full-size humanoid (FS-L, 1830 mm), built first. It is a straight scaling of the small-scale L (584 mm) at k = 1830/584, with its own stock-first actuator set ("B-lite", then "scenario C" and the later passes; see the status table below).
-- **Full-size target ladder** (Craig, 2026-12-12 5:04 AM PT, Medium corrected 5:05 AM PT; `docs/overview/FULLSIZE_SIZE_LADDER.md`): FS-S 5 ft (1524 mm), FS-M 5 ft 6 in (1676 mm), FS-L 6 ft (1830 mm design value). The 5 ft 6 in medium and 5 ft small are target sizes only: no model or design work for them is in the repo, so they are future scope after the six-foot L.
+- **Full-size lineup (Rev C, live on `main`):** 12 full-size variants under `cad/fab_package_fullsize/` covering `FS-S` (5 ft / 1524 mm), `FS-M` (5 ft 6 in / 1676 mm), and `FS-L` (6 ft / 1830 mm) across standard male, standard female, heavy-duty male, and heavy-duty female body types (heavy-duty carbon tube walls grow inward to keep standard outer diameters and bolt patterns locked).
+- **Planned second pass (52 models total):** expand the full-size lineup to **52 models total** spanning 5 ft to 6 ft across standard male, standard female, heavy-duty male, and heavy-duty female body types (13 heights per body type across the 5 ft to 6 ft range).
 - **Small-scale design:** the earlier 450–600 mm six-size design stays in the repo, untouched and active, and is the scaling source for the six-foot L (`docs/overview/SCALE.md`). It is summarized at the end of this page.
 - **Power (six-foot L):** 13S pack, 54.6 V full charge (slot map S52, S53: 13S5P Molicel P50B after the Dec 13 mass cut on this branch, JK PB2A16S20P BMS set to 13S).
 - **Compute and buses:** ESP32-S3 motion controller (S47), 4 × Teensy 4.1 CAN node boards mastering the 10 CAN buses (S47a), 10 isolated CAN transceivers (S49), Jetson Orin Nano Super dev kit (S48) with a 256 GB NVMe SSD (S48a). The SBC is not in the motion path.
 - **Design and specs** are Craig's; buying, ordering and bench tests are for the fabricator.
 
-## Current status (branch `jaden/functional-2026-12-13`, Dec 15, 2026)
+## Current status (`main`, Dec 20, 2026)
 
-This README describes the local branch `jaden/functional-2026-12-13`, which builds on main `29dc44b` (the merge of PR #90). The PR and main history of Dec 13 is kept below under [Main history](#main-history-dec-13-2026).
+`main` is the only active branch on the repository after merging the Rev C full-size fabrication package (PR #94, `307536b`), the Dec 18 roadmap branch (PR #95, `105602b`), and the Dec 13–17 ankle auto-opt branches (PR #96, `73e687d`, with `docs/DECISIONS.md` kept strictly append-only).
+
+- **Rev C full-size fabrication package (live on `main`):** **825 files** under `cad/fab_package_fullsize/` across all 12 full-size variants — 708 STEP models, 28 CSVs (per-variant 118-line `*_BOM_ESTIMATE.csv` and 31-part `*_frame_parts_list_ESTIMATE.csv`, plus shared actuator interface, carbon-tube schedule, HD tube-wall, and variant-dimension tables), 27 generator/audit scripts, 24 drawing PDFs, 20 Markdown docs, and 18 JSON files. All mass, cost, and sizing figures are design-baseline ESTIMATES; procurement, stock checks, and custom-part quoting are for the fabricator.
+- **12-variant simulation scaling sweep (in progress, MuJoCo simulation ESTIMATES):** running across all 12 Rev C variants × 6 moves (`roundhouse`, `low_sweep`, `spinning_heel_kick`, `jump_kick`, `straight_punch`, `punch_combo`) on Craig's 12-thread PC. Partial `roundhouse` estimates: 240/240 upright, 220/240 strict form (7 of 12 variants at 20/20 on both; 5 flagged for retuning).
+- **107.64 kg controller retuning (in progress, MuJoCo simulation ESTIMATES):** the 260-run practice baseline across all 6 moves finished with 0 runtime errors (`straight_punch` 260/260, `punch_combo` 260/260, `roundhouse` 260/235, `jump_kick` 258/257, `spinning_heel_kick` 216/19 with 38 falls, `low_sweep` 260/0 pre-patch). Retuning is actively running on the 107.64 kg models, prioritizing `spinning_heel_kick` toward 260/260 upright and strict form first, then recovering the 2 `jump_kick` upright errors (`low_sweep` stays parked until later per-model patches merge).
+- **Planned second pass:** expand from the current 12 full-size variants to **52 models total** spanning 5 ft to 6 ft across standard male, standard female, heavy-duty male, and heavy-duty female body types.
+
+### Earlier branch milestones (Dec 13–15, 2026)
+
+Earlier work from `jaden/functional-2026-12-13` (on top of PR #90 `29dc44b`) and the Dec 13 main history below are kept for the record.
 
 **Six-foot L build on this branch:** 107.64 kg and $35,701.40 priced parts (ESTIMATE), buildability 68.37% (134 / 196). Changes since main `959f907`:
 
