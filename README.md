@@ -326,3 +326,13 @@ python sim/variants.py --write      # regenerate the variant block in docs/overv
 python3 bom/build_bom.py            # regenerate docs/parts/BOM.md and docs/parts/BOM.csv
 openscad --hardwarnings -D 'variant="M"' -o femur_M.stl cad/unit1_master.scad
 ```
+
+**Roadmap Step 2 visuals (Dec 18):** walking GIF / MP4 of the opt-in compliant-skin preset `h6_s3_kv16_hy11` on RETUNE_V4, the six-foot L slot-map diagram and the 107.64 kg mass breakdown chart (all ESTIMATES): `docs/sim/ROADMAP_STEP2_VISUALS.md` and `sim/mujoco/roadmap_step2_visuals.py`.
+
+**Roadmap Step 3 parametric full-size model (Dec 18):** continuously scaled full-size MuJoCo model anchored on FS-M (FS-S 1524, FS-M 1676, FS-L 1830 mm), Standard and Heavy Duty tiers, male and female skeletal frames, and the male / female S / M / L side-by-side visual (all ESTIMATES): `docs/sim/ROADMAP_STEP3_PARAMETRIC_FULLSIZE.md` and `sim/mujoco/fullsize_parametric.py`.
+
+**Roadmap Step 4 kung fu re-score (Dec 18):** 11 kung fu forms re-scored at the 20/20 bar under compliant skin, self-collision and 11 deg outward shoulder roll, on the six-foot L reference and the 12 standard / HD FS-S / FS-M / FS-L male and female variants (all ESTIMATES): `docs/sim/ROADMAP_STEP4_KUNGFU_RESCORE.md` and `sim/mujoco/roadmap_step4_kf_rescore.py`.
+
+**Roadmap Step 5 Milestone 1 kung fu controller (Dec 18):** rebuilt whole-body kung fu controller for horse stance, inward / low / rising block, crane stance and straight punch, with the female start-pose shoulder roll at 15 deg for arm-leg clearance, scored on the six-foot L reference and the 12 standard / HD FS-S / FS-M / FS-L male and female variants (all ESTIMATES): `docs/sim/ROADMAP_STEP5_M1_KUNGFU_CONTROLLER.md` and `sim/mujoco/roadmap_step5_kf_controller.py`.
+
+**Roadmap Step 5 Milestone 2 kung fu controller (Dec 19):** locks crane stance at 20/20 on all 13 targets, raises straight punch to 20/20 on 8 of 13 targets (15/20 on FS-M female; 0 falls and 0 arm-leg contacts everywhere), and stabilizes punch combo with in-QP shoulder-yaw regularization and decoupled arm weights (1,820 runs, all ESTIMATES): `docs/sim/ROADMAP_STEP5_M2_KUNGFU_CONTROLLER.md` and `sim/mujoco/roadmap_step5_kf_controller.py`.
