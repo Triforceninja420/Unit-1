@@ -3990,3 +3990,70 @@ BASELINE.md not touched. No approved spec of the small-scale sizes changed with 
 - **Change (`sim/mujoco/roadmap_step5_kf_controller.py`):** `straight_punch` and `punch_combo` extension lengthened from `0.15 s` to `0.17 s` by starting 0.02 s earlier; hit times, hold, return, mass-scaled impulse, and all locked eval criteria unchanged. Forward COM pre-load and start-shoulder-roll changes were tried and rejected (did not close the misses without regressions).
 - **Result (MuJoCo ESTIMATE, 520 strike runs + locked-form sanity check):** `straight_punch` **260/260**, `punch_combo` **260/260**, 0 falls, 0 errors, 0 self-contacts, 0 arm-leg contacts. Combined 7-form total **1,820/1,820** (up from 1,799/1,820 in M2c).
 - `sim/mujoco/kungfu_zerofall.py`, `RETUNE_V3` default, BASELINE.md, and the held-out eval sets are untouched. Nothing ordered.
+
+## 2026-12-13, about 8:35 AM PT — RSU ankle re-tune pass 2, daily step 5 (Jade, branch auto-opt-ankle-2026-12-13; auto-run under Craig's daily routine)
+
+Scheduled daily run (7:52 AM PT). Continues the 2026-12-12 stance-width pass. Practice and tuning sets only, 2 processes at nice 19, 576 runs, 7:54-8:16 AM PT. All numbers are MuJoCo sim ESTIMATES. Commits on the branch: `5c3f0e8` (code `sim/mujoco/rsu_tune.py --stance2` / `--export-stance2`, results `sim/mujoco/results/ankle_retune_2026-12-13.json`, results README row) and `554ab86` (write-up `docs/sim/ANKLE_RETUNE_2026-12-13.md`, docs README row, root README mention).
+
+- Strict stays 0 at every size (no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged.
+- Lever: stance width dw per side paired with the existing gains. L (around dw 30 mm, k_ank 2): dw 40 / 50 mm with k_ank 2 and 1, and dw 30 / 40 mm with knee_kp x1.15. The other five sizes (around the round-4 pick): dw 0 / 5 / 10 mm with knee_kp x0.85 and x1.15.
+- **No candidate adopted at any size; every 12-12 pick of record stays** (L dw 30 mm, about 6.0 deg hip roll, k_ank 2; round-4 picks elsewhere). Best L candidate, dw 40 mm (about 8.0 deg): worst upright clearance on the stand set -33.0 -> -14.4 mm (best run -7.3 mm), but upright runs over the 48 practice runs 22 -> 16, so the pass rule rejects it. HD-M and HD lose 7-9 upright runs with the knee_kp steps; S, HD-S and M show no net gain.
+- Randomization widened one step (the 12-12 pass was stable): new practice set WIDE2, seeds 50-55, friction x0.45, pelvis mass +8 %, knee x0.965 / x1.035 and two combined runs. The records hold under it (WIDE2 upright of 6 at the record: L 2, HD 3, HD-M 5, S / HD-S / M 0). Push, terrain and latency are still not supported by the runner.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change. This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: keep all 12-12 picks; next pass tries L at 35 mm with an ankle-roll stabilizer gain step, WIDE2 kept unless a pass regresses.
+
+No approved spec changed with this entry.
+
+## 2026-12-14, about 8:30 AM PT — RSU ankle re-tune pass 3, daily step 5 (Jade, branch auto-opt-ankle-2026-12-14; auto-run under Craig's daily routine)
+
+Scheduled daily run (7:46 AM PT). Continues the 2026-12-13 pass (branch auto-opt-ankle-2026-12-13, not merged; its `--stance2` code is carried into this branch). Practice and tuning sets only, 2 processes at nice 19, 612 runs, 7:51-8:07 AM PT. All numbers are MuJoCo sim ESTIMATES. Commit on the branch: `9aed3c3` (code `sim/mujoco/rsu_tune.py --stance3` / `--export-stance3` and the `k_roll_f` candidate key, results `sim/mujoco/results/ankle_retune_2026-12-14.json`, results README row, write-up `docs/sim/ANKLE_RETUNE_2026-12-14.md`).
+
+- Strict stays 0 at every size (no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged.
+- Lever: stance width dw per side paired with the walk controller's lateral ankle-roll DCM feedback gain k_ank_roll (k_roll_f x the pick's value). L: dw 35 mm with k_roll_f 1.0 / 1.25 / 1.5, dw 30 mm with 1.25 / 1.5, dw 40 mm with 1.5. Other sizes: dw 0 mm with 0.75 / 1.25 / 1.5, dw 5 mm with 1.0 / 1.25 / 1.5.
+- **Adopted (pass rule met): HD-M** k_roll_f 1.25 (k_ank_roll -2.763 -> -3.453 rad/m), dw 0: upright 35 -> 37 of 54 practice runs, WIDE3 2 -> 6 of 6, stand 9 -> 14 of 19. **M** dw 5 mm (about 1.1 deg hip roll) with k_roll_f 1.5 (k_ank_roll -4.113 -> -6.169 rad/m): upright 5 -> 7 of 54.
+- Not adopted: S (14 -> 12), HD-S (0 -> 0, nothing stands), L (24 -> 17; best candidate dw 30 mm, k_roll_f 1.5 narrows the worst stand clearance -33.0 -> -22.4 mm but loses 6 stand runs), HD (43 -> 37). These keep their 12-13 picks (L dw 30 mm, k_ank 2; round-4 picks elsewhere).
+- Randomization widened one step (the 12-13 pass was stable): new practice set WIDE3, seeds 60-65, friction x0.40, pelvis mass +9 %, knee x0.955 / x1.045 and two combined runs. WIDE3 upright of 6 at the 12-13 records: HD 3, HD-M 2, L 2, S / HD-S / M 0. Push, terrain and latency are still not supported by the runner.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change. This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: adopt the HD-M and M candidates on this branch; next pass widens randomization one more step and tries the ankle-roll gain at L with dw 25-30 mm and roll-limit steps.
+
+No approved spec changed with this entry.
+
+## 2026-12-15, about 8:20 AM PT — RSU ankle re-tune pass 4, daily step 5 (Jade, branch auto-opt-ankle-2026-12-15; auto-run under Craig's daily routine)
+
+Scheduled daily run (7:49 AM PT). Continues the 2026-12-14 pass (branch auto-opt-ankle-2026-12-14, not merged; its `--stance3` code and `k_roll_f` key are carried into this branch). Practice and tuning sets only, 2 processes at nice 19, 7:50-8:07 AM PT. All numbers are MuJoCo sim ESTIMATES. Write-up `docs/sim/ANKLE_RETUNE_2026-12-15.md`, code `sim/mujoco/rsu_tune.py --stance4` / `--export-stance4` (new candidate key `roll_lim_f`), results `sim/mujoco/results/ankle_retune_2026-12-15.json`.
+
+- Strict stays 0 at every size (no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged.
+- Lever: ankle-roll DCM gain (k_roll_f) fine steps, a new ankle-roll clip step (roll_lim_f 1.5 / 2.0 = 7.5 / 10 deg), and stance width dw 5-30 mm, 6 candidates per size around the 12-14 records.
+- **Nothing adopted.** Best candidate vs record, upright runs of 60: S 14 -> 13, HD-S 0 -> 0, M 7 -> 6, HD-M 43 -> 39, L 26 -> 21, HD 46 -> 43. All six sizes keep the 12-14 picks of record.
+- Randomization widened one step (the 12-14 pass was stable): new practice set WIDE4, seeds 70-75, friction x0.35, pelvis mass +10 %, knee x0.945 / x1.055 and two combined runs. WIDE4 upright of 6 at the kept records: HD 3, HD-M 2, L 2, S / HD-S / M 0. Push, terrain and latency are still not supported by the runner.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change. This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: nothing to merge from this pass; the roll-lever space looks exhausted, so the next pass should try a different lever (trunk pitch or swing-knee lift) and widen randomization to WIDE5.
+
+No approved spec changed with this entry.
+
+## 2026-12-16, about 8:15 AM PT — RSU ankle re-tune pass 5, daily step 5 (Jade, branch auto-opt-ankle-2026-12-16; auto-run under Craig's daily routine)
+
+Scheduled daily run (7:46 AM PT). Continues the 2026-12-15 pass (branch auto-opt-ankle-2026-12-15, not merged; its `--stance4` code is carried into this branch). Practice and tuning sets only, 2 processes at nice 19, 7:48-8:05 AM PT, 684 runs. All numbers are MuJoCo sim ESTIMATES. Write-up `docs/sim/ANKLE_RETUNE_2026-12-16.md`, code `sim/mujoco/rsu_tune.py --stance5` / `--export-stance5`, results `sim/mujoco/results/ankle_retune_2026-12-16.json`. Part 1 commit 1b7c9a9.
+
+- Strict stays 0 at every size (no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged.
+- Lever (12-15 next-pass note): trunk pitch (+-0.05 rad), swing-knee lift (x0.8 / x1.25 of the record's swing-knee multiplier) and a stance-width step (dw +5 mm per side; L 30 -> 25 mm), 6 candidates per size around the 12-15 records.
+- **Adopted (pass rule met): HD-M** trunk -0.05 rad (about 2.9 deg backward lean): upright 45 -> 51 of 60 practice runs, WIDE5 0 -> 2 of 6. **L** trunk +0.05 rad (about 2.9 deg forward lean), dw 30 mm kept: upright 28 -> 30 of 60, WIDE5 2 -> 3 of 6.
+- Not adopted: S (14 -> 11), M (7 -> 5), HD (49 -> 43, dw 5 mm candidate), HD-S (0 -> 0). These keep the 12-15 picks of record.
+- Randomization widened one step (the 12-15 pass was stable): new practice set WIDE5, seeds 80-85, friction x0.30, pelvis mass +11 %, knee x0.935 / x1.065 and two combined runs. Push, terrain and latency are still not supported by the runner.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change. This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: adopt the HD-M and L trunk-pitch candidates on this branch; next pass widens randomization one more step and tries trunk-pitch fine steps around the new records.
+
+No approved spec changed with this entry.
+
+## 2026-12-17, about 8:20 AM PT — RSU ankle re-tune pass 6, daily ankle auto-tune, step 5 (Jade, branch auto-opt-ankle-2026-12-17; under Craig's standing instruction for the daily ankle auto-tune, set up Dec 12, 2026, 1:54 AM PT)
+
+Scheduled daily run (7:48 AM PT). Continues the 2026-12-16 pass (branch auto-opt-ankle-2026-12-16, head 3f847d1, not merged; its `--stance5` code is carried into this branch). Practice and tuning sets only, 2 processes at nice 19, 7:50-8:09 AM PT, 720 runs. All numbers are MuJoCo sim ESTIMATES. Write-up `docs/sim/ANKLE_RETUNE_2026-12-17.md`, code `sim/mujoco/rsu_tune.py --stance6` / `--export-stance6`, results `sim/mujoco/results/ankle_retune_2026-12-17.json`. Part 1 commit 5e72f9a.
+
+- Strict stays 0 at every size (no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged.
+- Lever (12-16 next-pass note): trunk-pitch fine steps around the 12-16 records (HD-M -0.03 / -0.07 / -0.01 / -0.09; L +0.03 / +0.07 / +0.01 / +0.09; trunk +-0.03, +-0.07 and -0.05 elsewhere) and a stance-width step (dw +5 mm per side; L 30 -> 35 mm), 6 candidates per size.
+- **Nothing adopted.** Upright of 72 practice runs (stand 19, floors 11, uphill 12, WIDE1-5 30), record -> best candidate: S 14 -> 12, HD-S 0 -> 0, M 7 -> 6, HD-M 53 -> 48 (trunk -0.09), L 33 -> 32 (trunk +0.09), HD 51 -> 45 (dw 5 mm). Every size keeps its 12-16 pick of record.
+- Randomization widened one step (the 12-16 pass was stable): new practice set WIDE6, seeds 90-95, friction x0.25, pelvis mass +12 %, knee x0.925 / x1.075 and two combined runs. Push, terrain and latency are still not supported by the runner.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change. This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: keep the 12-16 records; next pass widens randomization one more step and scores the runner-up selection candidates on the full practice sets.
+
+No approved spec changed with this entry.
