@@ -1,0 +1,56 @@
+{
+ "params": {
+  "height_mm": 1524.0,
+  "band": "medium-small",
+  "band_fraction": 0.0,
+  "tier": "hd",
+  "sex": "female",
+  "scale_vs_ref_extent": 0.82432,
+  "vertical_refit": 1.00732,
+  "hd_mass_k": 1.1174,
+  "frame": {
+   "shoulder_w": 0.97,
+   "hip_w": 1.06,
+   "ribcage_w": 0.94,
+   "pelvis_d": 1.03,
+   "upper_arm": 0.98,
+   "forearm": 0.97,
+   "thigh": 0.99,
+   "shank": 0.98,
+   "hand_len": 0.95,
+   "hand_w": 0.92,
+   "foot_len": 0.96,
+   "foot_w": 0.94,
+   "q_angle_deg": 17.0,
+   "carry_angle_deg": 15.0,
+   "mass_k": 0.92,
+   "seg_mass": {
+    "pelvis": 1.08,
+    "hip": 1.06,
+    "thigh": 1.03,
+    "shank": 1.0,
+    "shoulder": 0.9,
+    "arm": 0.9
+   }
+  }
+ },
+ "facts": {
+  "thigh_len_mm": 369.77,
+  "shank_len_mm": 364.64,
+  "upper_arm_len_mm": 364.64,
+  "forearm_len_mm": 408.54,
+  "hip_joint_spacing_mm": 307.65,
+  "shoulder_joint_spacing_mm": 381.76,
+  "knee_spacing_mm": 243.19,
+  "ankle_spacing_mm": 243.19,
+  "total_mass_kg": 58.11,
+  "ribcage_width_mm": 272.82,
+  "pelvis_depth_mm": 243.88,
+  "foot_box_length_mm": 176.27,
+  "foot_box_width_mm": 152.62,
+  "hand_box_length_mm": 279.57,
+  "hand_box_width_mm": 158.71,
+  "head_box_mm": "167.2 x 130.7 x 211.5",
+  "standing_height_mm": 1524.0
+ }
+}

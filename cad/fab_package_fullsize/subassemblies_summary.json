@@ -1,0 +1,170 @@
+{
+ "FS-S-female": {
+  "lower_leg_L_solids": 13,
+  "lower_leg_L_bbox_mm": [
+   245.7,
+   198.1,
+   422.1
+  ],
+  "upper_torso_solids": 11,
+  "upper_torso_bbox_mm": [
+   216.5,
+   444.1,
+   274.0
+  ]
+ },
+ "FS-M-female": {
+  "lower_leg_L_solids": 13,
+  "lower_leg_L_bbox_mm": [
+   270.2,
+   217.9,
+   464.2
+  ],
+  "upper_torso_solids": 11,
+  "upper_torso_bbox_mm": [
+   238.1,
+   488.3,
+   301.3
+  ]
+ },
+ "FS-L-female": {
+  "lower_leg_L_solids": 13,
+  "lower_leg_L_bbox_mm": [
+   295.0,
+   237.9,
+   506.8
+  ],
+  "upper_torso_solids": 11,
+  "upper_torso_bbox_mm": [
+   260.0,
+   533.2,
+   329.0
+  ]
+ },
+ "FS-HD-S-male": {
+  "lower_leg_L_solids": 13,
+  "lower_leg_L_bbox_mm": [
+   250.3,
+   203.5,
+   422.1
+  ],
+  "upper_torso_solids": 11,
+  "upper_torso_bbox_mm": [
+   216.5,
+   456.4,
+   276.3
+  ]
+ },
+ "FS-HD-M-male": {
+  "lower_leg_L_solids": 13,
+  "lower_leg_L_bbox_mm": [
+   275.2,
+   223.8,
+   464.2
+  ],
+  "upper_torso_solids": 11,
+  "upper_torso_bbox_mm": [
+   238.1,
+   501.9,
+   303.8
+  ]
+ },
+ "FS-HD-L-male": {
+  "lower_leg_L_solids": 13,
+  "lower_leg_L_bbox_mm": [
+   300.5,
+   244.4,
+   506.8
+  ],
+  "upper_torso_solids": 11,
+  "upper_torso_bbox_mm": [
+   260.0,
+   548.1,
+   331.8
+  ]
+ },
+ "FS-HD-S-female": {
+  "lower_leg_L_solids": 13,
+  "lower_leg_L_bbox_mm": [
+   245.7,
+   199.2,
+   422.1
+  ],
+  "upper_torso_solids": 11,
+  "upper_torso_bbox_mm": [
+   216.5,
+   447.4,
+   276.3
+  ]
+ },
+ "FS-HD-M-female": {
+  "lower_leg_L_solids": 13,
+  "lower_leg_L_bbox_mm": [
+   270.2,
+   219.0,
+   464.2
+  ],
+  "upper_torso_solids": 11,
+  "upper_torso_bbox_mm": [
+   238.1,
+   492.0,
+   303.8
+  ]
+ },
+ "FS-HD-L-female": {
+  "lower_leg_L_solids": 13,
+  "lower_leg_L_bbox_mm": [
+   295.0,
+   239.2,
+   506.8
+  ],
+  "upper_torso_solids": 11,
+  "upper_torso_bbox_mm": [
+   260.0,
+   537.2,
+   331.8
+  ]
+ },
+ "FS-S-male": {
+  "lower_leg_L_solids": 13,
+  "lower_leg_L_bbox_mm": [
+   250.3,
+   202.5,
+   422.1
+  ],
+  "upper_torso_solids": 11,
+  "upper_torso_bbox_mm": [
+   216.5,
+   453.1,
+   274.0
+  ]
+ },
+ "FS-M-male": {
+  "lower_leg_L_solids": 13,
+  "lower_leg_L_bbox_mm": [
+   275.2,
+   222.6,
+   464.2
+  ],
+  "upper_torso_solids": 11,
+  "upper_torso_bbox_mm": [
+   238.1,
+   498.3,
+   301.3
+  ]
+ },
+ "FS-L-male": {
+  "lower_leg_L_solids": 13,
+  "lower_leg_L_bbox_mm": [
+   300.5,
+   243.1,
+   506.8
+  ],
+  "upper_torso_solids": 11,
+  "upper_torso_bbox_mm": [
+   260.0,
+   544.1,
+   329.0
+  ]
+ }
+}

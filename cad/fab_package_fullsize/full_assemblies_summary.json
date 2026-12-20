@@ -1,0 +1,134 @@
+{
+ "FS-S-female": {
+  "file": "FS-S-female_full_robot_assembly_ESTIMATE.step",
+  "solids": 71,
+  "all_valid": true,
+  "assembled_bbox_mm": [
+   358.1,
+   569.0,
+   1525.5
+  ],
+  "target_standing_height_mm": 1524.0
+ },
+ "FS-M-female": {
+  "file": "FS-M-female_full_robot_assembly_ESTIMATE.step",
+  "solids": 71,
+  "all_valid": true,
+  "assembled_bbox_mm": [
+   393.8,
+   625.8,
+   1677.7
+  ],
+  "target_standing_height_mm": 1676.0
+ },
+ "FS-L-female": {
+  "file": "FS-L-female_full_robot_assembly_ESTIMATE.step",
+  "solids": 71,
+  "all_valid": true,
+  "assembled_bbox_mm": [
+   430.0,
+   683.3,
+   1831.8
+  ],
+  "target_standing_height_mm": 1830.0
+ },
+ "FS-HD-S-male": {
+  "file": "FS-HD-S-male_full_robot_assembly_ESTIMATE.step",
+  "solids": 71,
+  "all_valid": true,
+  "assembled_bbox_mm": [
+   358.9,
+   592.8,
+   1523.6
+  ],
+  "target_standing_height_mm": 1524.0
+ },
+ "FS-HD-M-male": {
+  "file": "FS-HD-M-male_full_robot_assembly_ESTIMATE.step",
+  "solids": 71,
+  "all_valid": true,
+  "assembled_bbox_mm": [
+   394.7,
+   651.9,
+   1675.5
+  ],
+  "target_standing_height_mm": 1676.0
+ },
+ "FS-HD-L-male": {
+  "file": "FS-HD-L-male_full_robot_assembly_ESTIMATE.step",
+  "solids": 71,
+  "all_valid": true,
+  "assembled_bbox_mm": [
+   431.0,
+   711.8,
+   1829.5
+  ],
+  "target_standing_height_mm": 1830.0
+ },
+ "FS-HD-S-female": {
+  "file": "FS-HD-S-female_full_robot_assembly_ESTIMATE.step",
+  "solids": 71,
+  "all_valid": true,
+  "assembled_bbox_mm": [
+   358.9,
+   569.0,
+   1525.5
+  ],
+  "target_standing_height_mm": 1524.0
+ },
+ "FS-HD-M-female": {
+  "file": "FS-HD-M-female_full_robot_assembly_ESTIMATE.step",
+  "solids": 71,
+  "all_valid": true,
+  "assembled_bbox_mm": [
+   394.7,
+   625.8,
+   1677.7
+  ],
+  "target_standing_height_mm": 1676.0
+ },
+ "FS-HD-L-female": {
+  "file": "FS-HD-L-female_full_robot_assembly_ESTIMATE.step",
+  "solids": 71,
+  "all_valid": true,
+  "assembled_bbox_mm": [
+   431.0,
+   683.3,
+   1831.8
+  ],
+  "target_standing_height_mm": 1830.0
+ },
+ "FS-S-male": {
+  "file": "FS-S-male_full_robot_assembly_ESTIMATE.step",
+  "solids": 71,
+  "all_valid": true,
+  "assembled_bbox_mm": [
+   358.1,
+   592.8,
+   1523.6
+  ],
+  "target_standing_height_mm": 1524.0
+ },
+ "FS-M-male": {
+  "file": "FS-M-male_full_robot_assembly_ESTIMATE.step",
+  "solids": 71,
+  "all_valid": true,
+  "assembled_bbox_mm": [
+   393.8,
+   651.9,
+   1675.5
+  ],
+  "target_standing_height_mm": 1676.0
+ },
+ "FS-L-male": {
+  "file": "FS-L-male_full_robot_assembly_ESTIMATE.step",
+  "solids": 71,
+  "all_valid": true,
+  "assembled_bbox_mm": [
+   430.0,
+   711.8,
+   1829.5
+  ],
+  "target_standing_height_mm": 1830.0
+ }
+}

@@ -1,0 +1,4078 @@
+{
+ "order": [
+  "FS-S-female",
+  "FS-M-female",
+  "FS-L-female",
+  "FS-HD-S-male",
+  "FS-HD-M-male",
+  "FS-HD-L-male",
+  "FS-HD-S-female",
+  "FS-HD-M-female",
+  "FS-HD-L-female"
+ ],
+ "variants": {
+  "FS-S-female": {
+   "group": "Standard female",
+   "source_male": "FS-S-male",
+   "k": 0.83279,
+   "factors": {
+    "fh": 1.06778,
+    "fs": 0.97712,
+    "ffl": 0.96703,
+    "ffw": 0.94689
+   },
+   "file_status": {
+    "FS-S-female-AK-HPT-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-AK-HPT-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-AK-LUG-01-L.step": "rebuilt parametrically for the female frame (M5C bolts shifted to y=80, base extended to y=69; LY=125 pin kept)",
+    "FS-S-female-AK-LUG-01-R.step": "rebuilt parametrically for the female frame (M5C bolts shifted to y=80, base extended to y=69; LY=125 pin kept)",
+    "FS-S-female-AK-PCR-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-AK-PCR-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-AK-RCR-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-AK-RCR-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BR-HED-01.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BR-HRP-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BR-HRP-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BR-HYR-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BR-HYR-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BR-NCK-01.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BR-SHR-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BR-SHR-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BR-SRY-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BR-SRY-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BT-POD-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BT-POD-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-BT-TRY-01.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-DK-HIP-01.step": "rebuilt parametrically for the female frame",
+    "FS-S-female-DK-SHO-01.step": "rebuilt parametrically for the female frame",
+    "FS-S-female-FP-PLT-01-L.step": "rebuilt parametrically for the female frame (AK-LUG-01 M5C bolts shifted inboard to y=80 for >=1.5D edge ligament)",
+    "FS-S-female-FP-PLT-01-R.step": "rebuilt parametrically for the female frame (AK-LUG-01 M5C bolts shifted inboard to y=80 for >=1.5D edge ligament)",
+    "FS-S-female-FP-XBK-01.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-FT-FA-01.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-FT-LG-01.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-FT-SH-01.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-FT-TH-01.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-FT-UA-01.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-GR-CLV-01-L.step": "rebuilt parametrically for the female frame",
+    "FS-S-female-GR-CLV-01-R.step": "rebuilt parametrically for the female frame",
+    "FS-S-female-GR-EMT-01-L.step": "male part translated in y to the female girdle root (same shape)",
+    "FS-S-female-GR-EMT-01-R.step": "male part translated in y to the female girdle root (same shape)",
+    "FS-S-female-GR-EYK-01-L.step": "male part translated in y to the female girdle root (same shape)",
+    "FS-S-female-GR-EYK-01-R.step": "male part translated in y to the female girdle root (same shape)",
+    "FS-S-female-NK-HYB-01.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-NK-RLB-01.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-SC-BRG-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-SC-BRG-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-SC-CHA-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-SC-CHA-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-SC-CHB-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-SC-CHB-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-SC-TBX-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-SC-TBX-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-SC-YKE-01-L.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)",
+    "FS-S-female-SC-YKE-01-R.step": "same as FS-S-male (female factors do not change this part in the Step 3 model)"
+   },
+   "checks": {
+    "FS-S-female-AK-HPT-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 33906.9,
+     "source_volume_mm3": 33906.9
+    },
+    "FS-S-female-AK-HPT-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 33906.9,
+     "source_volume_mm3": 33906.9
+    },
+    "FS-S-female-AK-LUG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 27053.7
+    },
+    "FS-S-female-AK-LUG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 27053.7
+    },
+    "FS-S-female-AK-PCR-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 46995.8,
+     "source_volume_mm3": 46995.8
+    },
+    "FS-S-female-AK-PCR-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 46995.8,
+     "source_volume_mm3": 46995.8
+    },
+    "FS-S-female-AK-RCR-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 13419.2,
+     "source_volume_mm3": 13419.2
+    },
+    "FS-S-female-AK-RCR-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 13419.2,
+     "source_volume_mm3": 13419.2
+    },
+    "FS-S-female-BR-HED-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 32812.1,
+     "source_volume_mm3": 32812.1
+    },
+    "FS-S-female-BR-HRP-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 130345.6,
+     "source_volume_mm3": 130345.6
+    },
+    "FS-S-female-BR-HRP-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 130345.6,
+     "source_volume_mm3": 130345.6
+    },
+    "FS-S-female-BR-HYR-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 69407.8,
+     "source_volume_mm3": 69407.8
+    },
+    "FS-S-female-BR-HYR-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 69407.8,
+     "source_volume_mm3": 69407.8
+    },
+    "FS-S-female-BR-NCK-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 87664.5,
+     "source_volume_mm3": 87664.5
+    },
+    "FS-S-female-BR-SHR-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 54587.2,
+     "source_volume_mm3": 54587.2
+    },
+    "FS-S-female-BR-SHR-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 54587.2,
+     "source_volume_mm3": 54587.2
+    },
+    "FS-S-female-BR-SRY-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 39449.4,
+     "source_volume_mm3": 39449.4
+    },
+    "FS-S-female-BR-SRY-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 39449.4,
+     "source_volume_mm3": 39449.4
+    },
+    "FS-S-female-BT-POD-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 23365.4,
+     "source_volume_mm3": 23365.4
+    },
+    "FS-S-female-BT-POD-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 23365.4,
+     "source_volume_mm3": 23365.4
+    },
+    "FS-S-female-BT-TRY-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 91537.3,
+     "source_volume_mm3": 91537.3
+    },
+    "FS-S-female-DK-HIP-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 247608.1,
+     "source_volume_mm3": 238168.5
+    },
+    "FS-S-female-DK-SHO-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 140273.0,
+     "source_volume_mm3": 141510.4
+    },
+    "FS-S-female-FP-PLT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 157269.9
+    },
+    "FS-S-female-FP-PLT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 157269.9
+    },
+    "FS-S-female-FP-XBK-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 12174.1,
+     "source_volume_mm3": 12174.1
+    },
+    "FS-S-female-FT-FA-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 31965.0,
+     "source_volume_mm3": 31965.0
+    },
+    "FS-S-female-FT-LG-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 48455.3,
+     "source_volume_mm3": 48455.3
+    },
+    "FS-S-female-FT-SH-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 38100.1,
+     "source_volume_mm3": 38100.1
+    },
+    "FS-S-female-FT-TH-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 48455.3,
+     "source_volume_mm3": 48455.3
+    },
+    "FS-S-female-FT-UA-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 31965.0,
+     "source_volume_mm3": 31965.0
+    },
+    "FS-S-female-GR-CLV-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 86725.9,
+     "source_volume_mm3": 87266.1
+    },
+    "FS-S-female-GR-CLV-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 86725.9,
+     "source_volume_mm3": 87266.1
+    },
+    "FS-S-female-GR-EMT-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 94025.6,
+     "source_volume_mm3": 94024.5
+    },
+    "FS-S-female-GR-EMT-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 94025.6,
+     "source_volume_mm3": 94024.5
+    },
+    "FS-S-female-GR-EYK-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 39526.4,
+     "source_volume_mm3": 39525.9
+    },
+    "FS-S-female-GR-EYK-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 39526.4,
+     "source_volume_mm3": 39525.9
+    },
+    "FS-S-female-NK-HYB-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 26708.0,
+     "source_volume_mm3": 26708.0
+    },
+    "FS-S-female-NK-RLB-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 23234.3,
+     "source_volume_mm3": 23234.3
+    },
+    "FS-S-female-SC-BRG-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 68871.6,
+     "source_volume_mm3": 68871.6
+    },
+    "FS-S-female-SC-BRG-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 68871.6,
+     "source_volume_mm3": 68871.6
+    },
+    "FS-S-female-SC-CHA-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 17255.7,
+     "source_volume_mm3": 17255.7
+    },
+    "FS-S-female-SC-CHA-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 17255.7,
+     "source_volume_mm3": 17255.7
+    },
+    "FS-S-female-SC-CHB-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 72275.6,
+     "source_volume_mm3": 72275.6
+    },
+    "FS-S-female-SC-CHB-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 72275.6,
+     "source_volume_mm3": 72275.6
+    },
+    "FS-S-female-SC-TBX-01-L.step": {
+     "round_features_kept": false,
+     "valid": true,
+     "volume_mm3": 59845.4,
+     "source_volume_mm3": 59845.4
+    },
+    "FS-S-female-SC-TBX-01-R.step": {
+     "round_features_kept": false,
+     "valid": true,
+     "volume_mm3": 59845.4,
+     "source_volume_mm3": 59845.4
+    },
+    "FS-S-female-SC-YKE-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 32379.0,
+     "source_volume_mm3": 32379.0
+    },
+    "FS-S-female-SC-YKE-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 32379.0,
+     "source_volume_mm3": 32379.0
+    }
+   }
+  },
+  "FS-M-female": {
+   "group": "Standard female",
+   "source_male": "FS-M-male",
+   "k": 0.91585,
+   "factors": {
+    "fh": 1.06776,
+    "fs": 0.9771,
+    "ffl": 0.96703,
+    "ffw": 0.94686
+   },
+   "file_status": {
+    "FS-M-female-AK-HPT-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-AK-HPT-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-AK-LUG-01-L.step": "rebuilt parametrically for the female frame (M5C bolts shifted to y=80, base extended to y=69; LY=125 pin kept)",
+    "FS-M-female-AK-LUG-01-R.step": "rebuilt parametrically for the female frame (M5C bolts shifted to y=80, base extended to y=69; LY=125 pin kept)",
+    "FS-M-female-AK-PCR-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-AK-PCR-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-AK-RCR-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-AK-RCR-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BR-HED-01.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BR-HRP-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BR-HRP-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BR-HYR-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BR-HYR-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BR-NCK-01.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BR-SHR-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BR-SHR-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BR-SRY-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BR-SRY-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BT-POD-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BT-POD-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-BT-TRY-01.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-DK-HIP-01.step": "rebuilt parametrically for the female frame",
+    "FS-M-female-DK-SHO-01.step": "rebuilt parametrically for the female frame",
+    "FS-M-female-FP-PLT-01-L.step": "rebuilt parametrically for the female frame (AK-LUG-01 M5C bolts shifted inboard to y=80 for >=1.5D edge ligament)",
+    "FS-M-female-FP-PLT-01-R.step": "rebuilt parametrically for the female frame (AK-LUG-01 M5C bolts shifted inboard to y=80 for >=1.5D edge ligament)",
+    "FS-M-female-FP-XBK-01.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-FT-FA-01.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-FT-LG-01.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-FT-SH-01.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-FT-TH-01.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-FT-UA-01.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-GR-CLV-01-L.step": "rebuilt parametrically for the female frame",
+    "FS-M-female-GR-CLV-01-R.step": "rebuilt parametrically for the female frame",
+    "FS-M-female-GR-EMT-01-L.step": "male part translated in y to the female girdle root (same shape)",
+    "FS-M-female-GR-EMT-01-R.step": "male part translated in y to the female girdle root (same shape)",
+    "FS-M-female-GR-EYK-01-L.step": "male part translated in y to the female girdle root (same shape)",
+    "FS-M-female-GR-EYK-01-R.step": "male part translated in y to the female girdle root (same shape)",
+    "FS-M-female-NK-HYB-01.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-NK-RLB-01.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-SC-BRG-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-SC-BRG-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-SC-CHA-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-SC-CHA-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-SC-CHB-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-SC-CHB-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-SC-TBX-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-SC-TBX-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-SC-YKE-01-L.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)",
+    "FS-M-female-SC-YKE-01-R.step": "same as FS-M-male (female factors do not change this part in the Step 3 model)"
+   },
+   "checks": {
+    "FS-M-female-AK-HPT-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 45097.8,
+     "source_volume_mm3": 45097.8
+    },
+    "FS-M-female-AK-HPT-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 45097.8,
+     "source_volume_mm3": 45097.8
+    },
+    "FS-M-female-AK-LUG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 35982.7
+    },
+    "FS-M-female-AK-LUG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 35982.7
+    },
+    "FS-M-female-AK-PCR-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 62506.7,
+     "source_volume_mm3": 62506.7
+    },
+    "FS-M-female-AK-PCR-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 62506.7,
+     "source_volume_mm3": 62506.7
+    },
+    "FS-M-female-AK-RCR-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 17848.1,
+     "source_volume_mm3": 17848.1
+    },
+    "FS-M-female-AK-RCR-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 17848.1,
+     "source_volume_mm3": 17848.1
+    },
+    "FS-M-female-BR-HED-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 43641.6,
+     "source_volume_mm3": 43641.6
+    },
+    "FS-M-female-BR-HRP-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 173365.9,
+     "source_volume_mm3": 173365.9
+    },
+    "FS-M-female-BR-HRP-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 173365.9,
+     "source_volume_mm3": 173365.9
+    },
+    "FS-M-female-BR-HYR-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 92315.7,
+     "source_volume_mm3": 92315.7
+    },
+    "FS-M-female-BR-HYR-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 92315.7,
+     "source_volume_mm3": 92315.7
+    },
+    "FS-M-female-BR-NCK-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 116598.0,
+     "source_volume_mm3": 116598.0
+    },
+    "FS-M-female-BR-SHR-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 72603.5,
+     "source_volume_mm3": 72603.5
+    },
+    "FS-M-female-BR-SHR-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 72603.5,
+     "source_volume_mm3": 72603.5
+    },
+    "FS-M-female-BR-SRY-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 52469.6,
+     "source_volume_mm3": 52469.6
+    },
+    "FS-M-female-BR-SRY-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 52469.6,
+     "source_volume_mm3": 52469.6
+    },
+    "FS-M-female-BT-POD-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 31077.1,
+     "source_volume_mm3": 31077.1
+    },
+    "FS-M-female-BT-POD-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 31077.1,
+     "source_volume_mm3": 31077.1
+    },
+    "FS-M-female-BT-TRY-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 121748.9,
+     "source_volume_mm3": 121748.9
+    },
+    "FS-M-female-DK-HIP-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 329323.7,
+     "source_volume_mm3": 316775.4
+    },
+    "FS-M-female-DK-SHO-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 186568.3,
+     "source_volume_mm3": 188215.6
+    },
+    "FS-M-female-FP-PLT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 209169.0
+    },
+    "FS-M-female-FP-PLT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 209169.0
+    },
+    "FS-M-female-FP-XBK-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 16192.2,
+     "source_volume_mm3": 16192.2
+    },
+    "FS-M-female-FT-FA-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 42514.9,
+     "source_volume_mm3": 42514.9
+    },
+    "FS-M-female-FT-LG-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 64447.8,
+     "source_volume_mm3": 64447.8
+    },
+    "FS-M-female-FT-SH-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 50675.0,
+     "source_volume_mm3": 50675.0
+    },
+    "FS-M-female-FT-TH-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 64447.8,
+     "source_volume_mm3": 64447.8
+    },
+    "FS-M-female-FT-UA-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 42514.9,
+     "source_volume_mm3": 42514.9
+    },
+    "FS-M-female-GR-CLV-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 115348.8,
+     "source_volume_mm3": 116068.1
+    },
+    "FS-M-female-GR-CLV-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 115348.8,
+     "source_volume_mm3": 116068.1
+    },
+    "FS-M-female-GR-EMT-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 125058.3,
+     "source_volume_mm3": 125057.1
+    },
+    "FS-M-female-GR-EMT-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 125058.3,
+     "source_volume_mm3": 125057.1
+    },
+    "FS-M-female-GR-EYK-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 52571.9,
+     "source_volume_mm3": 52571.4
+    },
+    "FS-M-female-GR-EYK-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 52571.9,
+     "source_volume_mm3": 52571.4
+    },
+    "FS-M-female-NK-HYB-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 35522.9,
+     "source_volume_mm3": 35522.9
+    },
+    "FS-M-female-NK-RLB-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 30902.7,
+     "source_volume_mm3": 30902.7
+    },
+    "FS-M-female-SC-BRG-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 91602.5,
+     "source_volume_mm3": 91602.5
+    },
+    "FS-M-female-SC-BRG-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 91602.5,
+     "source_volume_mm3": 91602.5
+    },
+    "FS-M-female-SC-CHA-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 22950.8,
+     "source_volume_mm3": 22950.8
+    },
+    "FS-M-female-SC-CHA-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 22950.8,
+     "source_volume_mm3": 22950.8
+    },
+    "FS-M-female-SC-CHB-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 96130.0,
+     "source_volume_mm3": 96130.0
+    },
+    "FS-M-female-SC-CHB-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 96130.0,
+     "source_volume_mm3": 96130.0
+    },
+    "FS-M-female-SC-TBX-01-L.step": {
+     "round_features_kept": false,
+     "valid": true,
+     "volume_mm3": 79597.2,
+     "source_volume_mm3": 79597.2
+    },
+    "FS-M-female-SC-TBX-01-R.step": {
+     "round_features_kept": false,
+     "valid": true,
+     "volume_mm3": 79597.2,
+     "source_volume_mm3": 79597.2
+    },
+    "FS-M-female-SC-YKE-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 43065.6,
+     "source_volume_mm3": 43065.6
+    },
+    "FS-M-female-SC-YKE-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 43065.6,
+     "source_volume_mm3": 43065.6
+    }
+   }
+  },
+  "FS-L-female": {
+   "group": "Standard female",
+   "source_male": "FS-L-male",
+   "k": 1.0,
+   "factors": {
+    "fh": 1.06775,
+    "fs": 0.97711,
+    "ffl": 0.96706,
+    "ffw": 0.94689
+   },
+   "file_status": {
+    "FS-L-female-AK-HPT-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-AK-HPT-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-AK-LUG-01-L.step": "rebuilt parametrically for the female frame (M5C bolts shifted to y=80, base extended to y=69; LY=125 pin kept)",
+    "FS-L-female-AK-LUG-01-R.step": "rebuilt parametrically for the female frame (M5C bolts shifted to y=80, base extended to y=69; LY=125 pin kept)",
+    "FS-L-female-AK-PCR-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-AK-PCR-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-AK-RCR-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-AK-RCR-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BR-HED-01.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BR-HRP-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BR-HRP-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BR-HYR-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BR-HYR-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BR-NCK-01.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BR-SHR-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BR-SHR-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BR-SRY-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BR-SRY-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BT-POD-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BT-POD-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-BT-TRY-01.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-DK-HIP-01.step": "rebuilt parametrically for the female frame",
+    "FS-L-female-DK-SHO-01.step": "rebuilt parametrically for the female frame",
+    "FS-L-female-FP-PLT-01-L.step": "rebuilt parametrically for the female frame (AK-LUG-01 M5C bolts shifted inboard to y=80 for >=1.5D edge ligament)",
+    "FS-L-female-FP-PLT-01-R.step": "rebuilt parametrically for the female frame (AK-LUG-01 M5C bolts shifted inboard to y=80 for >=1.5D edge ligament)",
+    "FS-L-female-FP-XBK-01.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-FT-FA-01.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-FT-LG-01.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-FT-SH-01.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-FT-TH-01.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-FT-UA-01.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-GR-CLV-01-L.step": "rebuilt parametrically for the female frame",
+    "FS-L-female-GR-CLV-01-R.step": "rebuilt parametrically for the female frame",
+    "FS-L-female-GR-EMT-01-L.step": "male part translated in y to the female girdle root (same shape)",
+    "FS-L-female-GR-EMT-01-R.step": "male part translated in y to the female girdle root (same shape)",
+    "FS-L-female-GR-EYK-01-L.step": "male part translated in y to the female girdle root (same shape)",
+    "FS-L-female-GR-EYK-01-R.step": "male part translated in y to the female girdle root (same shape)",
+    "FS-L-female-NK-HYB-01.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-NK-RLB-01.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-SC-BRG-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-SC-BRG-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-SC-CHA-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-SC-CHA-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-SC-CHB-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-SC-CHB-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-SC-TBX-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-SC-TBX-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-SC-YKE-01-L.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)",
+    "FS-L-female-SC-YKE-01-R.step": "same as FS-L-male (female factors do not change this part in the Step 3 model)"
+   },
+   "checks": {
+    "FS-L-female-AK-HPT-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 58706.6,
+     "source_volume_mm3": 58706.6
+    },
+    "FS-L-female-AK-HPT-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 58706.6,
+     "source_volume_mm3": 58706.6
+    },
+    "FS-L-female-AK-LUG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 46840.4
+    },
+    "FS-L-female-AK-LUG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 46840.4
+    },
+    "FS-L-female-AK-PCR-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 81368.8,
+     "source_volume_mm3": 81368.8
+    },
+    "FS-L-female-AK-PCR-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 81368.8,
+     "source_volume_mm3": 81368.8
+    },
+    "FS-L-female-AK-RCR-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 23234.0,
+     "source_volume_mm3": 23234.0
+    },
+    "FS-L-female-AK-RCR-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 23234.0,
+     "source_volume_mm3": 23234.0
+    },
+    "FS-L-female-BR-HED-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 56811.0,
+     "source_volume_mm3": 56811.0
+    },
+    "FS-L-female-BR-HRP-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 225680.9,
+     "source_volume_mm3": 225680.9
+    },
+    "FS-L-female-BR-HRP-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 225680.9,
+     "source_volume_mm3": 225680.9
+    },
+    "FS-L-female-BR-HYR-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 120172.9,
+     "source_volume_mm3": 120172.9
+    },
+    "FS-L-female-BR-HYR-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 120172.9,
+     "source_volume_mm3": 120172.9
+    },
+    "FS-L-female-BR-NCK-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 151782.7,
+     "source_volume_mm3": 151782.7
+    },
+    "FS-L-female-BR-SHR-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 94512.4,
+     "source_volume_mm3": 94512.4
+    },
+    "FS-L-female-BR-SHR-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 94512.4,
+     "source_volume_mm3": 94512.4
+    },
+    "FS-L-female-BR-SRY-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 68302.9,
+     "source_volume_mm3": 68302.9
+    },
+    "FS-L-female-BR-SRY-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 68302.9,
+     "source_volume_mm3": 68302.9
+    },
+    "FS-L-female-BT-POD-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 40454.9,
+     "source_volume_mm3": 40454.9
+    },
+    "FS-L-female-BT-POD-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 40454.9,
+     "source_volume_mm3": 40454.9
+    },
+    "FS-L-female-BT-TRY-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 158488.0,
+     "source_volume_mm3": 158488.0
+    },
+    "FS-L-female-DK-HIP-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 428693.5,
+     "source_volume_mm3": 412365.9
+    },
+    "FS-L-female-DK-SHO-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 242865.7,
+     "source_volume_mm3": 245011.7
+    },
+    "FS-L-female-FP-PLT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 272301.0
+    },
+    "FS-L-female-FP-PLT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 272301.0
+    },
+    "FS-L-female-FP-XBK-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 21078.3,
+     "source_volume_mm3": 21078.3
+    },
+    "FS-L-female-FT-FA-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 55344.3,
+     "source_volume_mm3": 55344.3
+    },
+    "FS-L-female-FT-LG-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 83895.7,
+     "source_volume_mm3": 83895.7
+    },
+    "FS-L-female-FT-SH-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 65966.7,
+     "source_volume_mm3": 65966.7
+    },
+    "FS-L-female-FT-TH-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 83895.7,
+     "source_volume_mm3": 83895.7
+    },
+    "FS-L-female-FT-UA-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 55344.3,
+     "source_volume_mm3": 55344.3
+    },
+    "FS-L-female-GR-CLV-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 150155.4,
+     "source_volume_mm3": 151092.9
+    },
+    "FS-L-female-GR-CLV-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 150155.4,
+     "source_volume_mm3": 151092.9
+    },
+    "FS-L-female-GR-EMT-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 162794.4,
+     "source_volume_mm3": 162794.4
+    },
+    "FS-L-female-GR-EMT-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 162794.4,
+     "source_volume_mm3": 162794.4
+    },
+    "FS-L-female-GR-EYK-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 68435.3,
+     "source_volume_mm3": 68435.3
+    },
+    "FS-L-female-GR-EYK-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 68435.3,
+     "source_volume_mm3": 68435.3
+    },
+    "FS-L-female-NK-HYB-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 46242.3,
+     "source_volume_mm3": 46242.3
+    },
+    "FS-L-female-NK-RLB-01.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 40228.0,
+     "source_volume_mm3": 40228.0
+    },
+    "FS-L-female-SC-BRG-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 119244.6,
+     "source_volume_mm3": 119244.6
+    },
+    "FS-L-female-SC-BRG-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 119244.6,
+     "source_volume_mm3": 119244.6
+    },
+    "FS-L-female-SC-CHA-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 29876.5,
+     "source_volume_mm3": 29876.5
+    },
+    "FS-L-female-SC-CHA-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 29876.5,
+     "source_volume_mm3": 29876.5
+    },
+    "FS-L-female-SC-CHB-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 125138.2,
+     "source_volume_mm3": 125138.2
+    },
+    "FS-L-female-SC-CHB-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 125138.2,
+     "source_volume_mm3": 125138.2
+    },
+    "FS-L-female-SC-TBX-01-L.step": {
+     "round_features_kept": false,
+     "valid": true,
+     "volume_mm3": 103616.6,
+     "source_volume_mm3": 103616.6
+    },
+    "FS-L-female-SC-TBX-01-R.step": {
+     "round_features_kept": false,
+     "valid": true,
+     "volume_mm3": 103616.6,
+     "source_volume_mm3": 103616.6
+    },
+    "FS-L-female-SC-YKE-01-L.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 56061.2,
+     "source_volume_mm3": 56061.2
+    },
+    "FS-L-female-SC-YKE-01-R.step": {
+     "round_features_kept": true,
+     "valid": true,
+     "volume_mm3": 56061.2,
+     "source_volume_mm3": 56061.2
+    }
+   }
+  },
+  "FS-HD-S-male": {
+   "group": "HD male",
+   "source": "FS-S-male",
+   "file_status": {
+    "FS-HD-S-male-AK-HPT-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-AK-HPT-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-AK-LUG-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-AK-LUG-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-AK-PCR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-AK-PCR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-AK-RCR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-AK-RCR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BR-HED-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BR-HRP-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BR-HRP-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BR-HYR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BR-HYR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BR-NCK-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BR-SHR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BR-SHR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BR-SRY-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BR-SRY-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BT-POD-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BT-POD-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-BT-TRY-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-DK-HIP-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-DK-SHO-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-FP-PLT-01-L.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept)",
+    "FS-HD-S-male-FP-PLT-01-R.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept)",
+    "FS-HD-S-male-FP-XBK-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-FT-FA-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-male-FT-LG-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-male-FT-SH-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-male-FT-TH-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-male-FT-UA-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-male-GR-CLV-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-GR-CLV-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-GR-EMT-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-GR-EMT-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-GR-EYK-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-GR-EYK-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-NK-HYB-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-NK-RLB-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-SC-BRG-01-L.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-male-SC-BRG-01-R.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-male-SC-CHA-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-SC-CHA-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-SC-CHB-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-SC-CHB-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-male-SC-TBX-01-L.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-male-SC-TBX-01-R.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-male-SC-YKE-01-L.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept)",
+    "FS-HD-S-male-SC-YKE-01-R.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept)"
+   },
+   "checks": {
+    "FS-HD-S-male-AK-HPT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 41950.9,
+     "standard_copy_volume_mm3": 33906.9,
+     "volume_ratio_vs_standard": 1.2372,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-AK-HPT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 41950.9,
+     "standard_copy_volume_mm3": 33906.9,
+     "volume_ratio_vs_standard": 1.2372,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-AK-LUG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 32169.5,
+     "standard_copy_volume_mm3": 25667.2,
+     "volume_ratio_vs_standard": 1.2533,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-AK-LUG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 32169.5,
+     "standard_copy_volume_mm3": 25667.2,
+     "volume_ratio_vs_standard": 1.2533,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-AK-PCR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 65045.3,
+     "standard_copy_volume_mm3": 46995.8,
+     "volume_ratio_vs_standard": 1.3841,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-AK-PCR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 65045.3,
+     "standard_copy_volume_mm3": 46995.8,
+     "volume_ratio_vs_standard": 1.3841,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-AK-RCR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 17982.0,
+     "standard_copy_volume_mm3": 13419.2,
+     "volume_ratio_vs_standard": 1.34,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-AK-RCR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 17982.0,
+     "standard_copy_volume_mm3": 13419.2,
+     "volume_ratio_vs_standard": 1.34,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BR-HED-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 41067.4,
+     "standard_copy_volume_mm3": 32812.1,
+     "volume_ratio_vs_standard": 1.2516,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BR-HRP-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 166390.2,
+     "standard_copy_volume_mm3": 130345.6,
+     "volume_ratio_vs_standard": 1.2765,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BR-HRP-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 166390.2,
+     "standard_copy_volume_mm3": 130345.6,
+     "volume_ratio_vs_standard": 1.2765,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BR-HYR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 86200.5,
+     "standard_copy_volume_mm3": 69407.8,
+     "volume_ratio_vs_standard": 1.2419,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BR-HYR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 86200.5,
+     "standard_copy_volume_mm3": 69407.8,
+     "volume_ratio_vs_standard": 1.2419,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BR-NCK-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 109455.6,
+     "standard_copy_volume_mm3": 87664.5,
+     "volume_ratio_vs_standard": 1.2486,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BR-SHR-01-L.step": {
+     "valid": true,
+     "nsolids": 2,
+     "volume_mm3": 68234.7,
+     "standard_copy_volume_mm3": 54587.2,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BR-SHR-01-R.step": {
+     "valid": true,
+     "nsolids": 2,
+     "volume_mm3": 68234.7,
+     "standard_copy_volume_mm3": 54587.2,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BR-SRY-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 49312.3,
+     "standard_copy_volume_mm3": 39449.4,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BR-SRY-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 49312.3,
+     "standard_copy_volume_mm3": 39449.4,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BT-POD-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 30830.7,
+     "standard_copy_volume_mm3": 23365.4,
+     "volume_ratio_vs_standard": 1.3195,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BT-POD-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 30830.7,
+     "standard_copy_volume_mm3": 23365.4,
+     "volume_ratio_vs_standard": 1.3195,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-BT-TRY-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 127731.3,
+     "standard_copy_volume_mm3": 91537.3,
+     "volume_ratio_vs_standard": 1.3954,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-DK-HIP-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 297714.0,
+     "standard_copy_volume_mm3": 238168.5,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-DK-SHO-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 176890.0,
+     "standard_copy_volume_mm3": 141510.4,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-FP-PLT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 180599.1,
+     "standard_copy_volume_mm3": 169906.3,
+     "volume_ratio_vs_standard": 1.0629,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-FP-PLT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 180599.1,
+     "standard_copy_volume_mm3": 169906.3,
+     "volume_ratio_vs_standard": 1.0629,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-FP-XBK-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 15137.2,
+     "standard_copy_volume_mm3": 12174.1,
+     "volume_ratio_vs_standard": 1.2434,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-FT-FA-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 39187.2,
+     "standard_copy_volume_mm3": 31965.0,
+     "volume_ratio_vs_standard": 1.2259,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-FT-LG-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 59713.4,
+     "standard_copy_volume_mm3": 48455.3,
+     "volume_ratio_vs_standard": 1.2323,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-FT-SH-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 46813.7,
+     "standard_copy_volume_mm3": 38100.1,
+     "volume_ratio_vs_standard": 1.2287,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-FT-TH-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 59713.4,
+     "standard_copy_volume_mm3": 48455.3,
+     "volume_ratio_vs_standard": 1.2323,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-FT-UA-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 39187.2,
+     "standard_copy_volume_mm3": 31965.0,
+     "volume_ratio_vs_standard": 1.2259,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-GR-CLV-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 103117.5,
+     "standard_copy_volume_mm3": 87266.1,
+     "volume_ratio_vs_standard": 1.1816,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-GR-CLV-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 103117.5,
+     "standard_copy_volume_mm3": 87266.1,
+     "volume_ratio_vs_standard": 1.1816,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-GR-EMT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 109525.4,
+     "standard_copy_volume_mm3": 94024.5,
+     "volume_ratio_vs_standard": 1.1649,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-GR-EMT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 109525.4,
+     "standard_copy_volume_mm3": 94024.5,
+     "volume_ratio_vs_standard": 1.1649,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-GR-EYK-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 51177.7,
+     "standard_copy_volume_mm3": 39525.9,
+     "volume_ratio_vs_standard": 1.2948,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-GR-EYK-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 51177.7,
+     "standard_copy_volume_mm3": 39525.9,
+     "volume_ratio_vs_standard": 1.2948,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-NK-HYB-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 32995.1,
+     "standard_copy_volume_mm3": 26708.0,
+     "volume_ratio_vs_standard": 1.2354,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-NK-RLB-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 29677.8,
+     "standard_copy_volume_mm3": 23234.3,
+     "volume_ratio_vs_standard": 1.2773,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-SC-BRG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 83565.7,
+     "standard_copy_volume_mm3": 68871.6,
+     "volume_ratio_vs_standard": 1.2134,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-SC-BRG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 83565.7,
+     "standard_copy_volume_mm3": 68871.6,
+     "volume_ratio_vs_standard": 1.2134,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-SC-CHA-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 21569.8,
+     "standard_copy_volume_mm3": 17255.7,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-SC-CHA-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 21569.8,
+     "standard_copy_volume_mm3": 17255.7,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-SC-CHB-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 85835.6,
+     "standard_copy_volume_mm3": 72275.6,
+     "volume_ratio_vs_standard": 1.1876,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-SC-CHB-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 85835.6,
+     "standard_copy_volume_mm3": 72275.6,
+     "volume_ratio_vs_standard": 1.1876,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-SC-TBX-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 79159.8,
+     "standard_copy_volume_mm3": 59845.4,
+     "volume_ratio_vs_standard": 1.3227,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-SC-TBX-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 79159.8,
+     "standard_copy_volume_mm3": 59845.4,
+     "volume_ratio_vs_standard": 1.3227,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-SC-YKE-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 39498.5,
+     "standard_copy_volume_mm3": 32379.0,
+     "volume_ratio_vs_standard": 1.2199,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-male-SC-YKE-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 39498.5,
+     "standard_copy_volume_mm3": 32379.0,
+     "volume_ratio_vs_standard": 1.2199,
+     "differs_from_standard": true
+    }
+   },
+   "hd_changed_files": [
+    "FS-HD-S-male-AK-HPT-01-L.step",
+    "FS-HD-S-male-AK-HPT-01-R.step",
+    "FS-HD-S-male-AK-LUG-01-L.step",
+    "FS-HD-S-male-AK-LUG-01-R.step",
+    "FS-HD-S-male-AK-PCR-01-L.step",
+    "FS-HD-S-male-AK-PCR-01-R.step",
+    "FS-HD-S-male-AK-RCR-01-L.step",
+    "FS-HD-S-male-AK-RCR-01-R.step",
+    "FS-HD-S-male-BR-HED-01.step",
+    "FS-HD-S-male-BR-HRP-01-L.step",
+    "FS-HD-S-male-BR-HRP-01-R.step",
+    "FS-HD-S-male-BR-HYR-01-L.step",
+    "FS-HD-S-male-BR-HYR-01-R.step",
+    "FS-HD-S-male-BR-NCK-01.step",
+    "FS-HD-S-male-BR-SHR-01-L.step",
+    "FS-HD-S-male-BR-SHR-01-R.step",
+    "FS-HD-S-male-BR-SRY-01-L.step",
+    "FS-HD-S-male-BR-SRY-01-R.step",
+    "FS-HD-S-male-BT-POD-01-L.step",
+    "FS-HD-S-male-BT-POD-01-R.step",
+    "FS-HD-S-male-BT-TRY-01.step",
+    "FS-HD-S-male-DK-HIP-01.step",
+    "FS-HD-S-male-DK-SHO-01.step",
+    "FS-HD-S-male-FP-PLT-01-L.step",
+    "FS-HD-S-male-FP-PLT-01-R.step",
+    "FS-HD-S-male-FP-XBK-01.step",
+    "FS-HD-S-male-FT-FA-01.step",
+    "FS-HD-S-male-FT-LG-01.step",
+    "FS-HD-S-male-FT-SH-01.step",
+    "FS-HD-S-male-FT-TH-01.step",
+    "FS-HD-S-male-FT-UA-01.step",
+    "FS-HD-S-male-GR-CLV-01-L.step",
+    "FS-HD-S-male-GR-CLV-01-R.step",
+    "FS-HD-S-male-GR-EMT-01-L.step",
+    "FS-HD-S-male-GR-EMT-01-R.step",
+    "FS-HD-S-male-GR-EYK-01-L.step",
+    "FS-HD-S-male-GR-EYK-01-R.step",
+    "FS-HD-S-male-NK-HYB-01.step",
+    "FS-HD-S-male-NK-RLB-01.step",
+    "FS-HD-S-male-SC-BRG-01-L.step",
+    "FS-HD-S-male-SC-BRG-01-R.step",
+    "FS-HD-S-male-SC-CHA-01-L.step",
+    "FS-HD-S-male-SC-CHA-01-R.step",
+    "FS-HD-S-male-SC-CHB-01-L.step",
+    "FS-HD-S-male-SC-CHB-01-R.step",
+    "FS-HD-S-male-SC-TBX-01-L.step",
+    "FS-HD-S-male-SC-TBX-01-R.step",
+    "FS-HD-S-male-SC-YKE-01-L.step",
+    "FS-HD-S-male-SC-YKE-01-R.step"
+   ]
+  },
+  "FS-HD-M-male": {
+   "group": "HD male",
+   "source": "FS-M-male",
+   "file_status": {
+    "FS-HD-M-male-AK-HPT-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-AK-HPT-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-AK-LUG-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-AK-LUG-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-AK-PCR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-AK-PCR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-AK-RCR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-AK-RCR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BR-HED-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BR-HRP-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BR-HRP-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BR-HYR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BR-HYR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BR-NCK-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BR-SHR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BR-SHR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BR-SRY-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BR-SRY-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BT-POD-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BT-POD-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-BT-TRY-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-DK-HIP-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-DK-SHO-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-FP-PLT-01-L.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept)",
+    "FS-HD-M-male-FP-PLT-01-R.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept)",
+    "FS-HD-M-male-FP-XBK-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-FT-FA-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-male-FT-LG-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-male-FT-SH-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-male-FT-TH-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-male-FT-UA-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-male-GR-CLV-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-GR-CLV-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-GR-EMT-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-GR-EMT-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-GR-EYK-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-GR-EYK-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-NK-HYB-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-NK-RLB-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-SC-BRG-01-L.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-male-SC-BRG-01-R.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-male-SC-CHA-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-SC-CHA-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-SC-CHB-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-SC-CHB-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-male-SC-TBX-01-L.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-male-SC-TBX-01-R.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-male-SC-YKE-01-L.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept)",
+    "FS-HD-M-male-SC-YKE-01-R.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept)"
+   },
+   "checks": {
+    "FS-HD-M-male-AK-HPT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 55796.7,
+     "standard_copy_volume_mm3": 45097.8,
+     "volume_ratio_vs_standard": 1.2372,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-AK-HPT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 55796.7,
+     "standard_copy_volume_mm3": 45097.8,
+     "volume_ratio_vs_standard": 1.2372,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-AK-LUG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 42786.9,
+     "standard_copy_volume_mm3": 34138.7,
+     "volume_ratio_vs_standard": 1.2533,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-AK-LUG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 42786.9,
+     "standard_copy_volume_mm3": 34138.7,
+     "volume_ratio_vs_standard": 1.2533,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-AK-PCR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 86513.2,
+     "standard_copy_volume_mm3": 62506.7,
+     "volume_ratio_vs_standard": 1.3841,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-AK-PCR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 86513.2,
+     "standard_copy_volume_mm3": 62506.7,
+     "volume_ratio_vs_standard": 1.3841,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-AK-RCR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 23916.9,
+     "standard_copy_volume_mm3": 17848.1,
+     "volume_ratio_vs_standard": 1.34,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-AK-RCR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 23916.9,
+     "standard_copy_volume_mm3": 17848.1,
+     "volume_ratio_vs_standard": 1.34,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BR-HED-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 54621.6,
+     "standard_copy_volume_mm3": 43641.6,
+     "volume_ratio_vs_standard": 1.2516,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BR-HRP-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 221306.5,
+     "standard_copy_volume_mm3": 173365.9,
+     "volume_ratio_vs_standard": 1.2765,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BR-HRP-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 221306.5,
+     "standard_copy_volume_mm3": 173365.9,
+     "volume_ratio_vs_standard": 1.2765,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BR-HYR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 114650.6,
+     "standard_copy_volume_mm3": 92315.7,
+     "volume_ratio_vs_standard": 1.2419,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BR-HYR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 114650.6,
+     "standard_copy_volume_mm3": 92315.7,
+     "volume_ratio_vs_standard": 1.2419,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BR-NCK-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 145581.0,
+     "standard_copy_volume_mm3": 116598.0,
+     "volume_ratio_vs_standard": 1.2486,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BR-SHR-01-L.step": {
+     "valid": true,
+     "nsolids": 2,
+     "volume_mm3": 90755.3,
+     "standard_copy_volume_mm3": 72603.5,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BR-SHR-01-R.step": {
+     "valid": true,
+     "nsolids": 2,
+     "volume_mm3": 90755.3,
+     "standard_copy_volume_mm3": 72603.5,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BR-SRY-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 65587.6,
+     "standard_copy_volume_mm3": 52469.6,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BR-SRY-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 65587.6,
+     "standard_copy_volume_mm3": 52469.6,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BT-POD-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 41006.3,
+     "standard_copy_volume_mm3": 31077.1,
+     "volume_ratio_vs_standard": 1.3195,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BT-POD-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 41006.3,
+     "standard_copy_volume_mm3": 31077.1,
+     "volume_ratio_vs_standard": 1.3195,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-BT-TRY-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 169888.5,
+     "standard_copy_volume_mm3": 121748.9,
+     "volume_ratio_vs_standard": 1.3954,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-DK-HIP-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 395973.2,
+     "standard_copy_volume_mm3": 316775.4,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-DK-SHO-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 235271.8,
+     "standard_copy_volume_mm3": 188215.6,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-FP-PLT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 240205.0,
+     "standard_copy_volume_mm3": 225983.5,
+     "volume_ratio_vs_standard": 1.0629,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-FP-PLT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 240205.0,
+     "standard_copy_volume_mm3": 225983.5,
+     "volume_ratio_vs_standard": 1.0629,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-FP-XBK-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 20133.2,
+     "standard_copy_volume_mm3": 16192.2,
+     "volume_ratio_vs_standard": 1.2434,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-FT-FA-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 52120.7,
+     "standard_copy_volume_mm3": 42514.9,
+     "volume_ratio_vs_standard": 1.2259,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-FT-LG-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 79421.5,
+     "standard_copy_volume_mm3": 64447.8,
+     "volume_ratio_vs_standard": 1.2323,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-FT-SH-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 62264.4,
+     "standard_copy_volume_mm3": 50675.0,
+     "volume_ratio_vs_standard": 1.2287,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-FT-TH-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 79421.5,
+     "standard_copy_volume_mm3": 64447.8,
+     "volume_ratio_vs_standard": 1.2323,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-FT-UA-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 52120.7,
+     "standard_copy_volume_mm3": 42514.9,
+     "volume_ratio_vs_standard": 1.2259,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-GR-CLV-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 137151.0,
+     "standard_copy_volume_mm3": 116068.1,
+     "volume_ratio_vs_standard": 1.1816,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-GR-CLV-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 137151.0,
+     "standard_copy_volume_mm3": 116068.1,
+     "volume_ratio_vs_standard": 1.1816,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-GR-EMT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 145673.8,
+     "standard_copy_volume_mm3": 125057.1,
+     "volume_ratio_vs_standard": 1.1649,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-GR-EMT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 145673.8,
+     "standard_copy_volume_mm3": 125057.1,
+     "volume_ratio_vs_standard": 1.1649,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-GR-EYK-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 68068.7,
+     "standard_copy_volume_mm3": 52571.4,
+     "volume_ratio_vs_standard": 1.2948,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-GR-EYK-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 68068.7,
+     "standard_copy_volume_mm3": 52571.4,
+     "volume_ratio_vs_standard": 1.2948,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-NK-HYB-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 43885.1,
+     "standard_copy_volume_mm3": 35522.9,
+     "volume_ratio_vs_standard": 1.2354,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-NK-RLB-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 39472.8,
+     "standard_copy_volume_mm3": 30902.7,
+     "volume_ratio_vs_standard": 1.2773,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-SC-BRG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 111146.2,
+     "standard_copy_volume_mm3": 91602.5,
+     "volume_ratio_vs_standard": 1.2134,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-SC-BRG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 111146.2,
+     "standard_copy_volume_mm3": 91602.5,
+     "volume_ratio_vs_standard": 1.2134,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-SC-CHA-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 28688.8,
+     "standard_copy_volume_mm3": 22950.8,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-SC-CHA-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 28688.8,
+     "standard_copy_volume_mm3": 22950.8,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-SC-CHB-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 114165.3,
+     "standard_copy_volume_mm3": 96130.0,
+     "volume_ratio_vs_standard": 1.1876,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-SC-CHB-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 114165.3,
+     "standard_copy_volume_mm3": 96130.0,
+     "volume_ratio_vs_standard": 1.1876,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-SC-TBX-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 105286.1,
+     "standard_copy_volume_mm3": 79597.2,
+     "volume_ratio_vs_standard": 1.3227,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-SC-TBX-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 105286.1,
+     "standard_copy_volume_mm3": 79597.2,
+     "volume_ratio_vs_standard": 1.3227,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-SC-YKE-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 52534.8,
+     "standard_copy_volume_mm3": 43065.6,
+     "volume_ratio_vs_standard": 1.2199,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-male-SC-YKE-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 52534.8,
+     "standard_copy_volume_mm3": 43065.6,
+     "volume_ratio_vs_standard": 1.2199,
+     "differs_from_standard": true
+    }
+   },
+   "hd_changed_files": [
+    "FS-HD-M-male-AK-HPT-01-L.step",
+    "FS-HD-M-male-AK-HPT-01-R.step",
+    "FS-HD-M-male-AK-LUG-01-L.step",
+    "FS-HD-M-male-AK-LUG-01-R.step",
+    "FS-HD-M-male-AK-PCR-01-L.step",
+    "FS-HD-M-male-AK-PCR-01-R.step",
+    "FS-HD-M-male-AK-RCR-01-L.step",
+    "FS-HD-M-male-AK-RCR-01-R.step",
+    "FS-HD-M-male-BR-HED-01.step",
+    "FS-HD-M-male-BR-HRP-01-L.step",
+    "FS-HD-M-male-BR-HRP-01-R.step",
+    "FS-HD-M-male-BR-HYR-01-L.step",
+    "FS-HD-M-male-BR-HYR-01-R.step",
+    "FS-HD-M-male-BR-NCK-01.step",
+    "FS-HD-M-male-BR-SHR-01-L.step",
+    "FS-HD-M-male-BR-SHR-01-R.step",
+    "FS-HD-M-male-BR-SRY-01-L.step",
+    "FS-HD-M-male-BR-SRY-01-R.step",
+    "FS-HD-M-male-BT-POD-01-L.step",
+    "FS-HD-M-male-BT-POD-01-R.step",
+    "FS-HD-M-male-BT-TRY-01.step",
+    "FS-HD-M-male-DK-HIP-01.step",
+    "FS-HD-M-male-DK-SHO-01.step",
+    "FS-HD-M-male-FP-PLT-01-L.step",
+    "FS-HD-M-male-FP-PLT-01-R.step",
+    "FS-HD-M-male-FP-XBK-01.step",
+    "FS-HD-M-male-FT-FA-01.step",
+    "FS-HD-M-male-FT-LG-01.step",
+    "FS-HD-M-male-FT-SH-01.step",
+    "FS-HD-M-male-FT-TH-01.step",
+    "FS-HD-M-male-FT-UA-01.step",
+    "FS-HD-M-male-GR-CLV-01-L.step",
+    "FS-HD-M-male-GR-CLV-01-R.step",
+    "FS-HD-M-male-GR-EMT-01-L.step",
+    "FS-HD-M-male-GR-EMT-01-R.step",
+    "FS-HD-M-male-GR-EYK-01-L.step",
+    "FS-HD-M-male-GR-EYK-01-R.step",
+    "FS-HD-M-male-NK-HYB-01.step",
+    "FS-HD-M-male-NK-RLB-01.step",
+    "FS-HD-M-male-SC-BRG-01-L.step",
+    "FS-HD-M-male-SC-BRG-01-R.step",
+    "FS-HD-M-male-SC-CHA-01-L.step",
+    "FS-HD-M-male-SC-CHA-01-R.step",
+    "FS-HD-M-male-SC-CHB-01-L.step",
+    "FS-HD-M-male-SC-CHB-01-R.step",
+    "FS-HD-M-male-SC-TBX-01-L.step",
+    "FS-HD-M-male-SC-TBX-01-R.step",
+    "FS-HD-M-male-SC-YKE-01-L.step",
+    "FS-HD-M-male-SC-YKE-01-R.step"
+   ]
+  },
+  "FS-HD-L-male": {
+   "group": "HD male",
+   "source": "FS-L-male",
+   "file_status": {
+    "FS-HD-L-male-AK-HPT-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-AK-HPT-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-AK-LUG-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-AK-LUG-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-AK-PCR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-AK-PCR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-AK-RCR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-AK-RCR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BR-HED-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BR-HRP-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BR-HRP-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BR-HYR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BR-HYR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BR-NCK-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BR-SHR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BR-SHR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BR-SRY-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BR-SRY-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BT-POD-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BT-POD-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-BT-TRY-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-DK-HIP-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-DK-SHO-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-FP-PLT-01-L.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept)",
+    "FS-HD-L-male-FP-PLT-01-R.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept)",
+    "FS-HD-L-male-FP-XBK-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-FT-FA-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-male-FT-LG-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-male-FT-SH-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-male-FT-TH-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-male-FT-UA-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-male-GR-CLV-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-GR-CLV-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-GR-EMT-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-GR-EMT-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-GR-EYK-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-GR-EYK-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-NK-HYB-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-NK-RLB-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-SC-BRG-01-L.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-male-SC-BRG-01-R.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-male-SC-CHA-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-SC-CHA-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-SC-CHB-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-SC-CHB-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-male-SC-TBX-01-L.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-male-SC-TBX-01-R.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-male-SC-YKE-01-L.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept)",
+    "FS-HD-L-male-SC-YKE-01-R.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept)"
+   },
+   "checks": {
+    "FS-HD-L-male-AK-HPT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 72633.2,
+     "standard_copy_volume_mm3": 58706.6,
+     "volume_ratio_vs_standard": 1.2372,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-AK-HPT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 72633.2,
+     "standard_copy_volume_mm3": 58706.6,
+     "volume_ratio_vs_standard": 1.2372,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-AK-LUG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 55697.8,
+     "standard_copy_volume_mm3": 44440.4,
+     "volume_ratio_vs_standard": 1.2533,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-AK-LUG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 55697.8,
+     "standard_copy_volume_mm3": 44440.4,
+     "volume_ratio_vs_standard": 1.2533,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-AK-PCR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 112618.4,
+     "standard_copy_volume_mm3": 81368.8,
+     "volume_ratio_vs_standard": 1.384,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-AK-PCR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 112618.4,
+     "standard_copy_volume_mm3": 81368.8,
+     "volume_ratio_vs_standard": 1.384,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-AK-RCR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 31133.8,
+     "standard_copy_volume_mm3": 23234.0,
+     "volume_ratio_vs_standard": 1.34,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-AK-RCR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 31133.8,
+     "standard_copy_volume_mm3": 23234.0,
+     "volume_ratio_vs_standard": 1.34,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BR-HED-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 71103.5,
+     "standard_copy_volume_mm3": 56811.0,
+     "volume_ratio_vs_standard": 1.2516,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BR-HRP-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 288085.3,
+     "standard_copy_volume_mm3": 225680.9,
+     "volume_ratio_vs_standard": 1.2765,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BR-HRP-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 288085.3,
+     "standard_copy_volume_mm3": 225680.9,
+     "volume_ratio_vs_standard": 1.2765,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BR-HYR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 149246.3,
+     "standard_copy_volume_mm3": 120172.9,
+     "volume_ratio_vs_standard": 1.2419,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BR-HYR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 149246.3,
+     "standard_copy_volume_mm3": 120172.9,
+     "volume_ratio_vs_standard": 1.2419,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BR-NCK-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 189509.8,
+     "standard_copy_volume_mm3": 151782.7,
+     "volume_ratio_vs_standard": 1.2486,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BR-SHR-01-L.step": {
+     "valid": true,
+     "nsolids": 2,
+     "volume_mm3": 118140.6,
+     "standard_copy_volume_mm3": 94512.4,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BR-SHR-01-R.step": {
+     "valid": true,
+     "nsolids": 2,
+     "volume_mm3": 118140.6,
+     "standard_copy_volume_mm3": 94512.4,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BR-SRY-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 85378.6,
+     "standard_copy_volume_mm3": 68302.9,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BR-SRY-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 85378.6,
+     "standard_copy_volume_mm3": 68302.9,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BT-POD-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 53379.9,
+     "standard_copy_volume_mm3": 40454.9,
+     "volume_ratio_vs_standard": 1.3195,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BT-POD-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 53379.9,
+     "standard_copy_volume_mm3": 40454.9,
+     "volume_ratio_vs_standard": 1.3195,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-BT-TRY-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 221152.0,
+     "standard_copy_volume_mm3": 158488.0,
+     "volume_ratio_vs_standard": 1.3954,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-DK-HIP-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 515457.3,
+     "standard_copy_volume_mm3": 412365.9,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-DK-SHO-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 306264.6,
+     "standard_copy_volume_mm3": 245011.7,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-FP-PLT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 312686.4,
+     "standard_copy_volume_mm3": 294176.4,
+     "volume_ratio_vs_standard": 1.0629,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-FP-PLT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 312686.4,
+     "standard_copy_volume_mm3": 294176.4,
+     "volume_ratio_vs_standard": 1.0629,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-FP-XBK-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 26208.3,
+     "standard_copy_volume_mm3": 21078.3,
+     "volume_ratio_vs_standard": 1.2434,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-FT-FA-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 67848.1,
+     "standard_copy_volume_mm3": 55344.3,
+     "volume_ratio_vs_standard": 1.2259,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-FT-LG-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 103386.8,
+     "standard_copy_volume_mm3": 83895.7,
+     "volume_ratio_vs_standard": 1.2323,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-FT-SH-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 81052.5,
+     "standard_copy_volume_mm3": 65966.7,
+     "volume_ratio_vs_standard": 1.2287,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-FT-TH-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 103386.8,
+     "standard_copy_volume_mm3": 83895.7,
+     "volume_ratio_vs_standard": 1.2323,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-FT-UA-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 67848.1,
+     "standard_copy_volume_mm3": 55344.3,
+     "volume_ratio_vs_standard": 1.2259,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-GR-CLV-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 178536.0,
+     "standard_copy_volume_mm3": 151092.9,
+     "volume_ratio_vs_standard": 1.1816,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-GR-CLV-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 178536.0,
+     "standard_copy_volume_mm3": 151092.9,
+     "volume_ratio_vs_standard": 1.1816,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-GR-EMT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 189630.6,
+     "standard_copy_volume_mm3": 162794.4,
+     "volume_ratio_vs_standard": 1.1648,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-GR-EMT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 189630.6,
+     "standard_copy_volume_mm3": 162794.4,
+     "volume_ratio_vs_standard": 1.1648,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-GR-EYK-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 88608.3,
+     "standard_copy_volume_mm3": 68435.3,
+     "volume_ratio_vs_standard": 1.2948,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-GR-EYK-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 88608.3,
+     "standard_copy_volume_mm3": 68435.3,
+     "volume_ratio_vs_standard": 1.2948,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-NK-HYB-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 57127.3,
+     "standard_copy_volume_mm3": 46242.3,
+     "volume_ratio_vs_standard": 1.2354,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-NK-RLB-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 51383.7,
+     "standard_copy_volume_mm3": 40228.0,
+     "volume_ratio_vs_standard": 1.2773,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-SC-BRG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 144684.3,
+     "standard_copy_volume_mm3": 119244.6,
+     "volume_ratio_vs_standard": 1.2133,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-SC-BRG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 144684.3,
+     "standard_copy_volume_mm3": 119244.6,
+     "volume_ratio_vs_standard": 1.2133,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-SC-CHA-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 37345.6,
+     "standard_copy_volume_mm3": 29876.5,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-SC-CHA-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 37345.6,
+     "standard_copy_volume_mm3": 29876.5,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-SC-CHB-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 148614.5,
+     "standard_copy_volume_mm3": 125138.2,
+     "volume_ratio_vs_standard": 1.1876,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-SC-CHB-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 148614.5,
+     "standard_copy_volume_mm3": 125138.2,
+     "volume_ratio_vs_standard": 1.1876,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-SC-TBX-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 137056.0,
+     "standard_copy_volume_mm3": 103616.6,
+     "volume_ratio_vs_standard": 1.3227,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-SC-TBX-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 137056.0,
+     "standard_copy_volume_mm3": 103616.6,
+     "volume_ratio_vs_standard": 1.3227,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-SC-YKE-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 68387.1,
+     "standard_copy_volume_mm3": 56061.2,
+     "volume_ratio_vs_standard": 1.2199,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-male-SC-YKE-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 68387.1,
+     "standard_copy_volume_mm3": 56061.2,
+     "volume_ratio_vs_standard": 1.2199,
+     "differs_from_standard": true
+    }
+   },
+   "hd_changed_files": [
+    "FS-HD-L-male-AK-HPT-01-L.step",
+    "FS-HD-L-male-AK-HPT-01-R.step",
+    "FS-HD-L-male-AK-LUG-01-L.step",
+    "FS-HD-L-male-AK-LUG-01-R.step",
+    "FS-HD-L-male-AK-PCR-01-L.step",
+    "FS-HD-L-male-AK-PCR-01-R.step",
+    "FS-HD-L-male-AK-RCR-01-L.step",
+    "FS-HD-L-male-AK-RCR-01-R.step",
+    "FS-HD-L-male-BR-HED-01.step",
+    "FS-HD-L-male-BR-HRP-01-L.step",
+    "FS-HD-L-male-BR-HRP-01-R.step",
+    "FS-HD-L-male-BR-HYR-01-L.step",
+    "FS-HD-L-male-BR-HYR-01-R.step",
+    "FS-HD-L-male-BR-NCK-01.step",
+    "FS-HD-L-male-BR-SHR-01-L.step",
+    "FS-HD-L-male-BR-SHR-01-R.step",
+    "FS-HD-L-male-BR-SRY-01-L.step",
+    "FS-HD-L-male-BR-SRY-01-R.step",
+    "FS-HD-L-male-BT-POD-01-L.step",
+    "FS-HD-L-male-BT-POD-01-R.step",
+    "FS-HD-L-male-BT-TRY-01.step",
+    "FS-HD-L-male-DK-HIP-01.step",
+    "FS-HD-L-male-DK-SHO-01.step",
+    "FS-HD-L-male-FP-PLT-01-L.step",
+    "FS-HD-L-male-FP-PLT-01-R.step",
+    "FS-HD-L-male-FP-XBK-01.step",
+    "FS-HD-L-male-FT-FA-01.step",
+    "FS-HD-L-male-FT-LG-01.step",
+    "FS-HD-L-male-FT-SH-01.step",
+    "FS-HD-L-male-FT-TH-01.step",
+    "FS-HD-L-male-FT-UA-01.step",
+    "FS-HD-L-male-GR-CLV-01-L.step",
+    "FS-HD-L-male-GR-CLV-01-R.step",
+    "FS-HD-L-male-GR-EMT-01-L.step",
+    "FS-HD-L-male-GR-EMT-01-R.step",
+    "FS-HD-L-male-GR-EYK-01-L.step",
+    "FS-HD-L-male-GR-EYK-01-R.step",
+    "FS-HD-L-male-NK-HYB-01.step",
+    "FS-HD-L-male-NK-RLB-01.step",
+    "FS-HD-L-male-SC-BRG-01-L.step",
+    "FS-HD-L-male-SC-BRG-01-R.step",
+    "FS-HD-L-male-SC-CHA-01-L.step",
+    "FS-HD-L-male-SC-CHA-01-R.step",
+    "FS-HD-L-male-SC-CHB-01-L.step",
+    "FS-HD-L-male-SC-CHB-01-R.step",
+    "FS-HD-L-male-SC-TBX-01-L.step",
+    "FS-HD-L-male-SC-TBX-01-R.step",
+    "FS-HD-L-male-SC-YKE-01-L.step",
+    "FS-HD-L-male-SC-YKE-01-R.step"
+   ]
+  },
+  "FS-HD-S-female": {
+   "group": "HD female",
+   "source": "FS-S-female",
+   "file_status": {
+    "FS-HD-S-female-AK-HPT-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-AK-HPT-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-AK-LUG-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-S-female-AK-LUG-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-S-female-AK-PCR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-AK-PCR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-AK-RCR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-AK-RCR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BR-HED-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BR-HRP-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BR-HRP-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BR-HYR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BR-HYR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BR-NCK-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BR-SHR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BR-SHR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BR-SRY-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BR-SRY-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BT-POD-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BT-POD-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-BT-TRY-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-DK-HIP-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-S-female-DK-SHO-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-S-female-FP-PLT-01-L.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept; female outline kept)",
+    "FS-HD-S-female-FP-PLT-01-R.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept; female outline kept)",
+    "FS-HD-S-female-FP-XBK-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-FT-FA-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-female-FT-LG-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-female-FT-SH-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-female-FT-TH-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-female-FT-UA-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-female-GR-CLV-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-S-female-GR-CLV-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-S-female-GR-EMT-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-S-female-GR-EMT-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-S-female-GR-EYK-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-S-female-GR-EYK-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-S-female-NK-HYB-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-NK-RLB-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-SC-BRG-01-L.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-female-SC-BRG-01-R.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-female-SC-CHA-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-SC-CHA-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-SC-CHB-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-SC-CHB-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-S-female-SC-TBX-01-L.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-female-SC-TBX-01-R.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-S-female-SC-YKE-01-L.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept; female outline kept)",
+    "FS-HD-S-female-SC-YKE-01-R.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept; female outline kept)"
+   },
+   "checks": {
+    "FS-HD-S-female-AK-HPT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 41950.9,
+     "standard_copy_volume_mm3": 33906.9,
+     "volume_ratio_vs_standard": 1.2372,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-AK-HPT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 41950.9,
+     "standard_copy_volume_mm3": 33906.9,
+     "volume_ratio_vs_standard": 1.2372,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-AK-LUG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 33902.3,
+     "standard_copy_volume_mm3": 27053.7,
+     "volume_ratio_vs_standard": 1.2531,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-AK-LUG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 33902.3,
+     "standard_copy_volume_mm3": 27053.7,
+     "volume_ratio_vs_standard": 1.2531,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-AK-PCR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 65045.3,
+     "standard_copy_volume_mm3": 46995.8,
+     "volume_ratio_vs_standard": 1.3841,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-AK-PCR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 65045.3,
+     "standard_copy_volume_mm3": 46995.8,
+     "volume_ratio_vs_standard": 1.3841,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-AK-RCR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 17982.0,
+     "standard_copy_volume_mm3": 13419.2,
+     "volume_ratio_vs_standard": 1.34,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-AK-RCR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 17982.0,
+     "standard_copy_volume_mm3": 13419.2,
+     "volume_ratio_vs_standard": 1.34,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BR-HED-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 41067.4,
+     "standard_copy_volume_mm3": 32812.1,
+     "volume_ratio_vs_standard": 1.2516,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BR-HRP-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 166390.2,
+     "standard_copy_volume_mm3": 130345.6,
+     "volume_ratio_vs_standard": 1.2765,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BR-HRP-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 166390.2,
+     "standard_copy_volume_mm3": 130345.6,
+     "volume_ratio_vs_standard": 1.2765,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BR-HYR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 86200.5,
+     "standard_copy_volume_mm3": 69407.8,
+     "volume_ratio_vs_standard": 1.2419,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BR-HYR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 86200.5,
+     "standard_copy_volume_mm3": 69407.8,
+     "volume_ratio_vs_standard": 1.2419,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BR-NCK-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 109455.6,
+     "standard_copy_volume_mm3": 87664.5,
+     "volume_ratio_vs_standard": 1.2486,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BR-SHR-01-L.step": {
+     "valid": true,
+     "nsolids": 2,
+     "volume_mm3": 68234.7,
+     "standard_copy_volume_mm3": 54587.2,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BR-SHR-01-R.step": {
+     "valid": true,
+     "nsolids": 2,
+     "volume_mm3": 68234.7,
+     "standard_copy_volume_mm3": 54587.2,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BR-SRY-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 49312.3,
+     "standard_copy_volume_mm3": 39449.4,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BR-SRY-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 49312.3,
+     "standard_copy_volume_mm3": 39449.4,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BT-POD-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 30830.7,
+     "standard_copy_volume_mm3": 23365.4,
+     "volume_ratio_vs_standard": 1.3195,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BT-POD-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 30830.7,
+     "standard_copy_volume_mm3": 23365.4,
+     "volume_ratio_vs_standard": 1.3195,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-BT-TRY-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 127731.3,
+     "standard_copy_volume_mm3": 91537.3,
+     "volume_ratio_vs_standard": 1.3954,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-DK-HIP-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 309501.9,
+     "standard_copy_volume_mm3": 247608.1,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-DK-SHO-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 175340.7,
+     "standard_copy_volume_mm3": 140273.0,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-FP-PLT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 167964.5,
+     "standard_copy_volume_mm3": 157269.9,
+     "volume_ratio_vs_standard": 1.068,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-FP-PLT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 167964.5,
+     "standard_copy_volume_mm3": 157269.9,
+     "volume_ratio_vs_standard": 1.068,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-FP-XBK-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 15137.2,
+     "standard_copy_volume_mm3": 12174.1,
+     "volume_ratio_vs_standard": 1.2434,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-FT-FA-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 39187.2,
+     "standard_copy_volume_mm3": 31965.0,
+     "volume_ratio_vs_standard": 1.2259,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-FT-LG-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 59713.4,
+     "standard_copy_volume_mm3": 48455.3,
+     "volume_ratio_vs_standard": 1.2323,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-FT-SH-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 46813.7,
+     "standard_copy_volume_mm3": 38100.1,
+     "volume_ratio_vs_standard": 1.2287,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-FT-TH-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 59713.4,
+     "standard_copy_volume_mm3": 48455.3,
+     "volume_ratio_vs_standard": 1.2323,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-FT-UA-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 39187.2,
+     "standard_copy_volume_mm3": 31965.0,
+     "volume_ratio_vs_standard": 1.2259,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-GR-CLV-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 102440.7,
+     "standard_copy_volume_mm3": 86725.9,
+     "volume_ratio_vs_standard": 1.1812,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-GR-CLV-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 102440.7,
+     "standard_copy_volume_mm3": 86725.9,
+     "volume_ratio_vs_standard": 1.1812,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-GR-EMT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 109525.4,
+     "standard_copy_volume_mm3": 94025.6,
+     "volume_ratio_vs_standard": 1.1648,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-GR-EMT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 109525.4,
+     "standard_copy_volume_mm3": 94025.6,
+     "volume_ratio_vs_standard": 1.1648,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-GR-EYK-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 51177.7,
+     "standard_copy_volume_mm3": 39526.4,
+     "volume_ratio_vs_standard": 1.2948,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-GR-EYK-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 51177.7,
+     "standard_copy_volume_mm3": 39526.4,
+     "volume_ratio_vs_standard": 1.2948,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-NK-HYB-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 32995.1,
+     "standard_copy_volume_mm3": 26708.0,
+     "volume_ratio_vs_standard": 1.2354,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-NK-RLB-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 29677.8,
+     "standard_copy_volume_mm3": 23234.3,
+     "volume_ratio_vs_standard": 1.2773,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-SC-BRG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 83565.7,
+     "standard_copy_volume_mm3": 68871.6,
+     "volume_ratio_vs_standard": 1.2134,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-SC-BRG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 83565.7,
+     "standard_copy_volume_mm3": 68871.6,
+     "volume_ratio_vs_standard": 1.2134,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-SC-CHA-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 21569.8,
+     "standard_copy_volume_mm3": 17255.7,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-SC-CHA-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 21569.8,
+     "standard_copy_volume_mm3": 17255.7,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-SC-CHB-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 85835.6,
+     "standard_copy_volume_mm3": 72275.6,
+     "volume_ratio_vs_standard": 1.1876,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-SC-CHB-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 85835.6,
+     "standard_copy_volume_mm3": 72275.6,
+     "volume_ratio_vs_standard": 1.1876,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-SC-TBX-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 79159.8,
+     "standard_copy_volume_mm3": 59845.4,
+     "volume_ratio_vs_standard": 1.3227,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-SC-TBX-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 79159.8,
+     "standard_copy_volume_mm3": 59845.4,
+     "volume_ratio_vs_standard": 1.3227,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-SC-YKE-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 39498.5,
+     "standard_copy_volume_mm3": 32379.0,
+     "volume_ratio_vs_standard": 1.2199,
+     "differs_from_standard": true
+    },
+    "FS-HD-S-female-SC-YKE-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 39498.5,
+     "standard_copy_volume_mm3": 32379.0,
+     "volume_ratio_vs_standard": 1.2199,
+     "differs_from_standard": true
+    }
+   },
+   "hd_changed_files": [
+    "FS-HD-S-female-AK-HPT-01-L.step",
+    "FS-HD-S-female-AK-HPT-01-R.step",
+    "FS-HD-S-female-AK-LUG-01-L.step",
+    "FS-HD-S-female-AK-LUG-01-R.step",
+    "FS-HD-S-female-AK-PCR-01-L.step",
+    "FS-HD-S-female-AK-PCR-01-R.step",
+    "FS-HD-S-female-AK-RCR-01-L.step",
+    "FS-HD-S-female-AK-RCR-01-R.step",
+    "FS-HD-S-female-BR-HED-01.step",
+    "FS-HD-S-female-BR-HRP-01-L.step",
+    "FS-HD-S-female-BR-HRP-01-R.step",
+    "FS-HD-S-female-BR-HYR-01-L.step",
+    "FS-HD-S-female-BR-HYR-01-R.step",
+    "FS-HD-S-female-BR-NCK-01.step",
+    "FS-HD-S-female-BR-SHR-01-L.step",
+    "FS-HD-S-female-BR-SHR-01-R.step",
+    "FS-HD-S-female-BR-SRY-01-L.step",
+    "FS-HD-S-female-BR-SRY-01-R.step",
+    "FS-HD-S-female-BT-POD-01-L.step",
+    "FS-HD-S-female-BT-POD-01-R.step",
+    "FS-HD-S-female-BT-TRY-01.step",
+    "FS-HD-S-female-DK-HIP-01.step",
+    "FS-HD-S-female-DK-SHO-01.step",
+    "FS-HD-S-female-FP-PLT-01-L.step",
+    "FS-HD-S-female-FP-PLT-01-R.step",
+    "FS-HD-S-female-FP-XBK-01.step",
+    "FS-HD-S-female-FT-FA-01.step",
+    "FS-HD-S-female-FT-LG-01.step",
+    "FS-HD-S-female-FT-SH-01.step",
+    "FS-HD-S-female-FT-TH-01.step",
+    "FS-HD-S-female-FT-UA-01.step",
+    "FS-HD-S-female-GR-CLV-01-L.step",
+    "FS-HD-S-female-GR-CLV-01-R.step",
+    "FS-HD-S-female-GR-EMT-01-L.step",
+    "FS-HD-S-female-GR-EMT-01-R.step",
+    "FS-HD-S-female-GR-EYK-01-L.step",
+    "FS-HD-S-female-GR-EYK-01-R.step",
+    "FS-HD-S-female-NK-HYB-01.step",
+    "FS-HD-S-female-NK-RLB-01.step",
+    "FS-HD-S-female-SC-BRG-01-L.step",
+    "FS-HD-S-female-SC-BRG-01-R.step",
+    "FS-HD-S-female-SC-CHA-01-L.step",
+    "FS-HD-S-female-SC-CHA-01-R.step",
+    "FS-HD-S-female-SC-CHB-01-L.step",
+    "FS-HD-S-female-SC-CHB-01-R.step",
+    "FS-HD-S-female-SC-TBX-01-L.step",
+    "FS-HD-S-female-SC-TBX-01-R.step",
+    "FS-HD-S-female-SC-YKE-01-L.step",
+    "FS-HD-S-female-SC-YKE-01-R.step"
+   ]
+  },
+  "FS-HD-M-female": {
+   "group": "HD female",
+   "source": "FS-M-female",
+   "file_status": {
+    "FS-HD-M-female-AK-HPT-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-AK-HPT-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-AK-LUG-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-M-female-AK-LUG-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-M-female-AK-PCR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-AK-PCR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-AK-RCR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-AK-RCR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BR-HED-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BR-HRP-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BR-HRP-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BR-HYR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BR-HYR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BR-NCK-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BR-SHR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BR-SHR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BR-SRY-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BR-SRY-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BT-POD-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BT-POD-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-BT-TRY-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-DK-HIP-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-M-female-DK-SHO-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-M-female-FP-PLT-01-L.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept; female outline kept)",
+    "FS-HD-M-female-FP-PLT-01-R.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept; female outline kept)",
+    "FS-HD-M-female-FP-XBK-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-FT-FA-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-female-FT-LG-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-female-FT-SH-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-female-FT-TH-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-female-FT-UA-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-female-GR-CLV-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-M-female-GR-CLV-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-M-female-GR-EMT-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-M-female-GR-EMT-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-M-female-GR-EYK-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-M-female-GR-EYK-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-M-female-NK-HYB-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-NK-RLB-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-SC-BRG-01-L.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-female-SC-BRG-01-R.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-female-SC-CHA-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-SC-CHA-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-SC-CHB-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-SC-CHB-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-M-female-SC-TBX-01-L.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-female-SC-TBX-01-R.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-M-female-SC-YKE-01-L.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept; female outline kept)",
+    "FS-HD-M-female-SC-YKE-01-R.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept; female outline kept)"
+   },
+   "checks": {
+    "FS-HD-M-female-AK-HPT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 55796.7,
+     "standard_copy_volume_mm3": 45097.8,
+     "volume_ratio_vs_standard": 1.2372,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-AK-HPT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 55796.7,
+     "standard_copy_volume_mm3": 45097.8,
+     "volume_ratio_vs_standard": 1.2372,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-AK-LUG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 45091.5,
+     "standard_copy_volume_mm3": 35982.7,
+     "volume_ratio_vs_standard": 1.2531,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-AK-LUG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 45091.5,
+     "standard_copy_volume_mm3": 35982.7,
+     "volume_ratio_vs_standard": 1.2531,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-AK-PCR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 86513.2,
+     "standard_copy_volume_mm3": 62506.7,
+     "volume_ratio_vs_standard": 1.3841,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-AK-PCR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 86513.2,
+     "standard_copy_volume_mm3": 62506.7,
+     "volume_ratio_vs_standard": 1.3841,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-AK-RCR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 23916.9,
+     "standard_copy_volume_mm3": 17848.1,
+     "volume_ratio_vs_standard": 1.34,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-AK-RCR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 23916.9,
+     "standard_copy_volume_mm3": 17848.1,
+     "volume_ratio_vs_standard": 1.34,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BR-HED-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 54621.6,
+     "standard_copy_volume_mm3": 43641.6,
+     "volume_ratio_vs_standard": 1.2516,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BR-HRP-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 221306.5,
+     "standard_copy_volume_mm3": 173365.9,
+     "volume_ratio_vs_standard": 1.2765,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BR-HRP-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 221306.5,
+     "standard_copy_volume_mm3": 173365.9,
+     "volume_ratio_vs_standard": 1.2765,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BR-HYR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 114650.6,
+     "standard_copy_volume_mm3": 92315.7,
+     "volume_ratio_vs_standard": 1.2419,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BR-HYR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 114650.6,
+     "standard_copy_volume_mm3": 92315.7,
+     "volume_ratio_vs_standard": 1.2419,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BR-NCK-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 145581.0,
+     "standard_copy_volume_mm3": 116598.0,
+     "volume_ratio_vs_standard": 1.2486,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BR-SHR-01-L.step": {
+     "valid": true,
+     "nsolids": 2,
+     "volume_mm3": 90755.3,
+     "standard_copy_volume_mm3": 72603.5,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BR-SHR-01-R.step": {
+     "valid": true,
+     "nsolids": 2,
+     "volume_mm3": 90755.3,
+     "standard_copy_volume_mm3": 72603.5,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BR-SRY-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 65587.6,
+     "standard_copy_volume_mm3": 52469.6,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BR-SRY-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 65587.6,
+     "standard_copy_volume_mm3": 52469.6,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BT-POD-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 41006.3,
+     "standard_copy_volume_mm3": 31077.1,
+     "volume_ratio_vs_standard": 1.3195,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BT-POD-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 41006.3,
+     "standard_copy_volume_mm3": 31077.1,
+     "volume_ratio_vs_standard": 1.3195,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-BT-TRY-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 169888.5,
+     "standard_copy_volume_mm3": 121748.9,
+     "volume_ratio_vs_standard": 1.3954,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-DK-HIP-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 411651.7,
+     "standard_copy_volume_mm3": 329323.7,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-DK-SHO-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 233211.1,
+     "standard_copy_volume_mm3": 186568.3,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-FP-PLT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 223400.4,
+     "standard_copy_volume_mm3": 209169.0,
+     "volume_ratio_vs_standard": 1.068,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-FP-PLT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 223400.4,
+     "standard_copy_volume_mm3": 209169.0,
+     "volume_ratio_vs_standard": 1.068,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-FP-XBK-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 20133.2,
+     "standard_copy_volume_mm3": 16192.2,
+     "volume_ratio_vs_standard": 1.2434,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-FT-FA-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 52120.7,
+     "standard_copy_volume_mm3": 42514.9,
+     "volume_ratio_vs_standard": 1.2259,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-FT-LG-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 79421.5,
+     "standard_copy_volume_mm3": 64447.8,
+     "volume_ratio_vs_standard": 1.2323,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-FT-SH-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 62264.4,
+     "standard_copy_volume_mm3": 50675.0,
+     "volume_ratio_vs_standard": 1.2287,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-FT-TH-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 79421.5,
+     "standard_copy_volume_mm3": 64447.8,
+     "volume_ratio_vs_standard": 1.2323,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-FT-UA-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 52120.7,
+     "standard_copy_volume_mm3": 42514.9,
+     "volume_ratio_vs_standard": 1.2259,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-GR-CLV-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 136250.8,
+     "standard_copy_volume_mm3": 115348.8,
+     "volume_ratio_vs_standard": 1.1812,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-GR-CLV-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 136250.8,
+     "standard_copy_volume_mm3": 115348.8,
+     "volume_ratio_vs_standard": 1.1812,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-GR-EMT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 145673.8,
+     "standard_copy_volume_mm3": 125058.3,
+     "volume_ratio_vs_standard": 1.1648,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-GR-EMT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 145673.8,
+     "standard_copy_volume_mm3": 125058.3,
+     "volume_ratio_vs_standard": 1.1648,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-GR-EYK-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 68068.7,
+     "standard_copy_volume_mm3": 52571.9,
+     "volume_ratio_vs_standard": 1.2948,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-GR-EYK-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 68068.7,
+     "standard_copy_volume_mm3": 52571.9,
+     "volume_ratio_vs_standard": 1.2948,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-NK-HYB-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 43885.1,
+     "standard_copy_volume_mm3": 35522.9,
+     "volume_ratio_vs_standard": 1.2354,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-NK-RLB-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 39472.8,
+     "standard_copy_volume_mm3": 30902.7,
+     "volume_ratio_vs_standard": 1.2773,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-SC-BRG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 111146.2,
+     "standard_copy_volume_mm3": 91602.5,
+     "volume_ratio_vs_standard": 1.2134,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-SC-BRG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 111146.2,
+     "standard_copy_volume_mm3": 91602.5,
+     "volume_ratio_vs_standard": 1.2134,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-SC-CHA-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 28688.8,
+     "standard_copy_volume_mm3": 22950.8,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-SC-CHA-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 28688.8,
+     "standard_copy_volume_mm3": 22950.8,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-SC-CHB-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 114165.3,
+     "standard_copy_volume_mm3": 96130.0,
+     "volume_ratio_vs_standard": 1.1876,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-SC-CHB-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 114165.3,
+     "standard_copy_volume_mm3": 96130.0,
+     "volume_ratio_vs_standard": 1.1876,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-SC-TBX-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 105286.1,
+     "standard_copy_volume_mm3": 79597.2,
+     "volume_ratio_vs_standard": 1.3227,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-SC-TBX-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 105286.1,
+     "standard_copy_volume_mm3": 79597.2,
+     "volume_ratio_vs_standard": 1.3227,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-SC-YKE-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 52534.8,
+     "standard_copy_volume_mm3": 43065.6,
+     "volume_ratio_vs_standard": 1.2199,
+     "differs_from_standard": true
+    },
+    "FS-HD-M-female-SC-YKE-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 52534.8,
+     "standard_copy_volume_mm3": 43065.6,
+     "volume_ratio_vs_standard": 1.2199,
+     "differs_from_standard": true
+    }
+   },
+   "hd_changed_files": [
+    "FS-HD-M-female-AK-HPT-01-L.step",
+    "FS-HD-M-female-AK-HPT-01-R.step",
+    "FS-HD-M-female-AK-LUG-01-L.step",
+    "FS-HD-M-female-AK-LUG-01-R.step",
+    "FS-HD-M-female-AK-PCR-01-L.step",
+    "FS-HD-M-female-AK-PCR-01-R.step",
+    "FS-HD-M-female-AK-RCR-01-L.step",
+    "FS-HD-M-female-AK-RCR-01-R.step",
+    "FS-HD-M-female-BR-HED-01.step",
+    "FS-HD-M-female-BR-HRP-01-L.step",
+    "FS-HD-M-female-BR-HRP-01-R.step",
+    "FS-HD-M-female-BR-HYR-01-L.step",
+    "FS-HD-M-female-BR-HYR-01-R.step",
+    "FS-HD-M-female-BR-NCK-01.step",
+    "FS-HD-M-female-BR-SHR-01-L.step",
+    "FS-HD-M-female-BR-SHR-01-R.step",
+    "FS-HD-M-female-BR-SRY-01-L.step",
+    "FS-HD-M-female-BR-SRY-01-R.step",
+    "FS-HD-M-female-BT-POD-01-L.step",
+    "FS-HD-M-female-BT-POD-01-R.step",
+    "FS-HD-M-female-BT-TRY-01.step",
+    "FS-HD-M-female-DK-HIP-01.step",
+    "FS-HD-M-female-DK-SHO-01.step",
+    "FS-HD-M-female-FP-PLT-01-L.step",
+    "FS-HD-M-female-FP-PLT-01-R.step",
+    "FS-HD-M-female-FP-XBK-01.step",
+    "FS-HD-M-female-FT-FA-01.step",
+    "FS-HD-M-female-FT-LG-01.step",
+    "FS-HD-M-female-FT-SH-01.step",
+    "FS-HD-M-female-FT-TH-01.step",
+    "FS-HD-M-female-FT-UA-01.step",
+    "FS-HD-M-female-GR-CLV-01-L.step",
+    "FS-HD-M-female-GR-CLV-01-R.step",
+    "FS-HD-M-female-GR-EMT-01-L.step",
+    "FS-HD-M-female-GR-EMT-01-R.step",
+    "FS-HD-M-female-GR-EYK-01-L.step",
+    "FS-HD-M-female-GR-EYK-01-R.step",
+    "FS-HD-M-female-NK-HYB-01.step",
+    "FS-HD-M-female-NK-RLB-01.step",
+    "FS-HD-M-female-SC-BRG-01-L.step",
+    "FS-HD-M-female-SC-BRG-01-R.step",
+    "FS-HD-M-female-SC-CHA-01-L.step",
+    "FS-HD-M-female-SC-CHA-01-R.step",
+    "FS-HD-M-female-SC-CHB-01-L.step",
+    "FS-HD-M-female-SC-CHB-01-R.step",
+    "FS-HD-M-female-SC-TBX-01-L.step",
+    "FS-HD-M-female-SC-TBX-01-R.step",
+    "FS-HD-M-female-SC-YKE-01-L.step",
+    "FS-HD-M-female-SC-YKE-01-R.step"
+   ]
+  },
+  "FS-HD-L-female": {
+   "group": "HD female",
+   "source": "FS-L-female",
+   "file_status": {
+    "FS-HD-L-female-AK-HPT-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-AK-HPT-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-AK-LUG-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-L-female-AK-LUG-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-L-female-AK-PCR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-AK-PCR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-AK-RCR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-AK-RCR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BR-HED-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BR-HRP-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BR-HRP-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BR-HYR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BR-HYR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BR-NCK-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BR-SHR-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BR-SHR-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BR-SRY-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BR-SRY-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BT-POD-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BT-POD-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-BT-TRY-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-DK-HIP-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-L-female-DK-SHO-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-L-female-FP-PLT-01-L.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept; female outline kept)",
+    "FS-HD-L-female-FP-PLT-01-R.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept; female outline kept)",
+    "FS-HD-L-female-FP-XBK-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-FT-FA-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-female-FT-LG-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-female-FT-SH-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-female-FT-TH-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-female-FT-UA-01.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-female-GR-CLV-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-L-female-GR-CLV-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-L-female-GR-EMT-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-L-female-GR-EMT-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-L-female-GR-EYK-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-L-female-GR-EYK-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept) on female geometry",
+    "FS-HD-L-female-NK-HYB-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-NK-RLB-01.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-SC-BRG-01-L.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-female-SC-BRG-01-R.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-female-SC-CHA-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-SC-CHA-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-SC-CHB-01-L.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-SC-CHB-01-R.step": "HD rebuilt parametrically: plate/bar/rib depth x1.25 (actuator PCDs, bores and clearances kept)",
+    "FS-HD-L-female-SC-TBX-01-L.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-female-SC-TBX-01-R.step": "HD rebuilt parametrically: wall x1.5 (3.0 -> 4.5 mm), socket bores kept at standard OD (Craig 4:14 AM inward tube wall decision)",
+    "FS-HD-L-female-SC-YKE-01-L.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept; female outline kept)",
+    "FS-HD-L-female-SC-YKE-01-R.step": "HD rebuilt parametrically: clevis ears x1.5 grown outward (clevis gap and bearing bores kept; female outline kept)"
+   },
+   "checks": {
+    "FS-HD-L-female-AK-HPT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 72633.2,
+     "standard_copy_volume_mm3": 58706.6,
+     "volume_ratio_vs_standard": 1.2372,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-AK-HPT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 72633.2,
+     "standard_copy_volume_mm3": 58706.6,
+     "volume_ratio_vs_standard": 1.2372,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-AK-LUG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 58697.8,
+     "standard_copy_volume_mm3": 46840.4,
+     "volume_ratio_vs_standard": 1.2531,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-AK-LUG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 58697.8,
+     "standard_copy_volume_mm3": 46840.4,
+     "volume_ratio_vs_standard": 1.2531,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-AK-PCR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 112618.4,
+     "standard_copy_volume_mm3": 81368.8,
+     "volume_ratio_vs_standard": 1.384,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-AK-PCR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 112618.4,
+     "standard_copy_volume_mm3": 81368.8,
+     "volume_ratio_vs_standard": 1.384,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-AK-RCR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 31133.8,
+     "standard_copy_volume_mm3": 23234.0,
+     "volume_ratio_vs_standard": 1.34,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-AK-RCR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 31133.8,
+     "standard_copy_volume_mm3": 23234.0,
+     "volume_ratio_vs_standard": 1.34,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BR-HED-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 71103.5,
+     "standard_copy_volume_mm3": 56811.0,
+     "volume_ratio_vs_standard": 1.2516,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BR-HRP-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 288085.3,
+     "standard_copy_volume_mm3": 225680.9,
+     "volume_ratio_vs_standard": 1.2765,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BR-HRP-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 288085.3,
+     "standard_copy_volume_mm3": 225680.9,
+     "volume_ratio_vs_standard": 1.2765,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BR-HYR-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 149246.3,
+     "standard_copy_volume_mm3": 120172.9,
+     "volume_ratio_vs_standard": 1.2419,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BR-HYR-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 149246.3,
+     "standard_copy_volume_mm3": 120172.9,
+     "volume_ratio_vs_standard": 1.2419,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BR-NCK-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 189509.8,
+     "standard_copy_volume_mm3": 151782.7,
+     "volume_ratio_vs_standard": 1.2486,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BR-SHR-01-L.step": {
+     "valid": true,
+     "nsolids": 2,
+     "volume_mm3": 118140.6,
+     "standard_copy_volume_mm3": 94512.4,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BR-SHR-01-R.step": {
+     "valid": true,
+     "nsolids": 2,
+     "volume_mm3": 118140.6,
+     "standard_copy_volume_mm3": 94512.4,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BR-SRY-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 85378.6,
+     "standard_copy_volume_mm3": 68302.9,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BR-SRY-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 85378.6,
+     "standard_copy_volume_mm3": 68302.9,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BT-POD-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 53379.9,
+     "standard_copy_volume_mm3": 40454.9,
+     "volume_ratio_vs_standard": 1.3195,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BT-POD-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 53379.9,
+     "standard_copy_volume_mm3": 40454.9,
+     "volume_ratio_vs_standard": 1.3195,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-BT-TRY-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 221152.0,
+     "standard_copy_volume_mm3": 158488.0,
+     "volume_ratio_vs_standard": 1.3954,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-DK-HIP-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 535866.8,
+     "standard_copy_volume_mm3": 428693.5,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-DK-SHO-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 303582.1,
+     "standard_copy_volume_mm3": 242865.7,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-FP-PLT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 290811.0,
+     "standard_copy_volume_mm3": 272301.0,
+     "volume_ratio_vs_standard": 1.068,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-FP-PLT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 290811.0,
+     "standard_copy_volume_mm3": 272301.0,
+     "volume_ratio_vs_standard": 1.068,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-FP-XBK-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 26208.3,
+     "standard_copy_volume_mm3": 21078.3,
+     "volume_ratio_vs_standard": 1.2434,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-FT-FA-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 67848.1,
+     "standard_copy_volume_mm3": 55344.3,
+     "volume_ratio_vs_standard": 1.2259,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-FT-LG-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 103386.8,
+     "standard_copy_volume_mm3": 83895.7,
+     "volume_ratio_vs_standard": 1.2323,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-FT-SH-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 81052.5,
+     "standard_copy_volume_mm3": 65966.7,
+     "volume_ratio_vs_standard": 1.2287,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-FT-TH-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 103386.8,
+     "standard_copy_volume_mm3": 83895.7,
+     "volume_ratio_vs_standard": 1.2323,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-FT-UA-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 67848.1,
+     "standard_copy_volume_mm3": 55344.3,
+     "volume_ratio_vs_standard": 1.2259,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-GR-CLV-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 177364.3,
+     "standard_copy_volume_mm3": 150155.4,
+     "volume_ratio_vs_standard": 1.1812,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-GR-CLV-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 177364.3,
+     "standard_copy_volume_mm3": 150155.4,
+     "volume_ratio_vs_standard": 1.1812,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-GR-EMT-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 189630.6,
+     "standard_copy_volume_mm3": 162794.4,
+     "volume_ratio_vs_standard": 1.1648,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-GR-EMT-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 189630.6,
+     "standard_copy_volume_mm3": 162794.4,
+     "volume_ratio_vs_standard": 1.1648,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-GR-EYK-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 88608.3,
+     "standard_copy_volume_mm3": 68435.3,
+     "volume_ratio_vs_standard": 1.2948,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-GR-EYK-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 88608.3,
+     "standard_copy_volume_mm3": 68435.3,
+     "volume_ratio_vs_standard": 1.2948,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-NK-HYB-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 57127.3,
+     "standard_copy_volume_mm3": 46242.3,
+     "volume_ratio_vs_standard": 1.2354,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-NK-RLB-01.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 51383.7,
+     "standard_copy_volume_mm3": 40228.0,
+     "volume_ratio_vs_standard": 1.2773,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-SC-BRG-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 144684.3,
+     "standard_copy_volume_mm3": 119244.6,
+     "volume_ratio_vs_standard": 1.2133,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-SC-BRG-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 144684.3,
+     "standard_copy_volume_mm3": 119244.6,
+     "volume_ratio_vs_standard": 1.2133,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-SC-CHA-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 37345.6,
+     "standard_copy_volume_mm3": 29876.5,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-SC-CHA-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 37345.6,
+     "standard_copy_volume_mm3": 29876.5,
+     "volume_ratio_vs_standard": 1.25,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-SC-CHB-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 148614.5,
+     "standard_copy_volume_mm3": 125138.2,
+     "volume_ratio_vs_standard": 1.1876,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-SC-CHB-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 148614.5,
+     "standard_copy_volume_mm3": 125138.2,
+     "volume_ratio_vs_standard": 1.1876,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-SC-TBX-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 137056.0,
+     "standard_copy_volume_mm3": 103616.6,
+     "volume_ratio_vs_standard": 1.3227,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-SC-TBX-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 137056.0,
+     "standard_copy_volume_mm3": 103616.6,
+     "volume_ratio_vs_standard": 1.3227,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-SC-YKE-01-L.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 68387.1,
+     "standard_copy_volume_mm3": 56061.2,
+     "volume_ratio_vs_standard": 1.2199,
+     "differs_from_standard": true
+    },
+    "FS-HD-L-female-SC-YKE-01-R.step": {
+     "valid": true,
+     "nsolids": 1,
+     "volume_mm3": 68387.1,
+     "standard_copy_volume_mm3": 56061.2,
+     "volume_ratio_vs_standard": 1.2199,
+     "differs_from_standard": true
+    }
+   },
+   "hd_changed_files": [
+    "FS-HD-L-female-AK-HPT-01-L.step",
+    "FS-HD-L-female-AK-HPT-01-R.step",
+    "FS-HD-L-female-AK-LUG-01-L.step",
+    "FS-HD-L-female-AK-LUG-01-R.step",
+    "FS-HD-L-female-AK-PCR-01-L.step",
+    "FS-HD-L-female-AK-PCR-01-R.step",
+    "FS-HD-L-female-AK-RCR-01-L.step",
+    "FS-HD-L-female-AK-RCR-01-R.step",
+    "FS-HD-L-female-BR-HED-01.step",
+    "FS-HD-L-female-BR-HRP-01-L.step",
+    "FS-HD-L-female-BR-HRP-01-R.step",
+    "FS-HD-L-female-BR-HYR-01-L.step",
+    "FS-HD-L-female-BR-HYR-01-R.step",
+    "FS-HD-L-female-BR-NCK-01.step",
+    "FS-HD-L-female-BR-SHR-01-L.step",
+    "FS-HD-L-female-BR-SHR-01-R.step",
+    "FS-HD-L-female-BR-SRY-01-L.step",
+    "FS-HD-L-female-BR-SRY-01-R.step",
+    "FS-HD-L-female-BT-POD-01-L.step",
+    "FS-HD-L-female-BT-POD-01-R.step",
+    "FS-HD-L-female-BT-TRY-01.step",
+    "FS-HD-L-female-DK-HIP-01.step",
+    "FS-HD-L-female-DK-SHO-01.step",
+    "FS-HD-L-female-FP-PLT-01-L.step",
+    "FS-HD-L-female-FP-PLT-01-R.step",
+    "FS-HD-L-female-FP-XBK-01.step",
+    "FS-HD-L-female-FT-FA-01.step",
+    "FS-HD-L-female-FT-LG-01.step",
+    "FS-HD-L-female-FT-SH-01.step",
+    "FS-HD-L-female-FT-TH-01.step",
+    "FS-HD-L-female-FT-UA-01.step",
+    "FS-HD-L-female-GR-CLV-01-L.step",
+    "FS-HD-L-female-GR-CLV-01-R.step",
+    "FS-HD-L-female-GR-EMT-01-L.step",
+    "FS-HD-L-female-GR-EMT-01-R.step",
+    "FS-HD-L-female-GR-EYK-01-L.step",
+    "FS-HD-L-female-GR-EYK-01-R.step",
+    "FS-HD-L-female-NK-HYB-01.step",
+    "FS-HD-L-female-NK-RLB-01.step",
+    "FS-HD-L-female-SC-BRG-01-L.step",
+    "FS-HD-L-female-SC-BRG-01-R.step",
+    "FS-HD-L-female-SC-CHA-01-L.step",
+    "FS-HD-L-female-SC-CHA-01-R.step",
+    "FS-HD-L-female-SC-CHB-01-L.step",
+    "FS-HD-L-female-SC-CHB-01-R.step",
+    "FS-HD-L-female-SC-TBX-01-L.step",
+    "FS-HD-L-female-SC-TBX-01-R.step",
+    "FS-HD-L-female-SC-YKE-01-L.step",
+    "FS-HD-L-female-SC-YKE-01-R.step"
+   ]
+  }
+ },
+ "hd_note": "All 49/49 HD STEP files per HD variant parametrically reinforced (9 wall x1.5 with unchanged socket bores, 4 clevis x1.5 outward, 36 structural x1.25); all valid solids."
+}
