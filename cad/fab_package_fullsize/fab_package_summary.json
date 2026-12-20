@@ -1,0 +1,2096 @@
+{
+ "reference_sim": {
+  "thigh_len_mm": 448.1,
+  "shank_len_mm": 448.1,
+  "upper_arm_len_mm": 448.1,
+  "forearm_len_mm": 505.29,
+  "hip_joint_spacing_mm": 349.53,
+  "shoulder_joint_spacing_mm": 473.97,
+  "knee_spacing_mm": 349.53,
+  "ankle_spacing_mm": 349.53,
+  "total_mass_kg": 98.74,
+  "ribcage_width_mm": 349.53,
+  "pelvis_depth_mm": 285.15,
+  "foot_box_length_mm": 221.13,
+  "foot_box_width_mm": 195.53,
+  "hand_box_length_mm": 354.41,
+  "hand_box_width_mm": 207.76,
+  "head_box_mm": "201.3 x 157.4 x 254.7",
+  "standing_height_mm": 1848.8
+ },
+ "variants": {
+  "FS-S-male": {
+   "variant": "FS-S-male",
+   "model": "FS-S",
+   "height_mm": 1524.0,
+   "tier": "standard",
+   "frame": "male",
+   "uniform_scale_vs_6ftL_design": 0.83279,
+   "sim_scale_vs_ref_extent": 0.82432,
+   "sim_vertical_refit": 1.0,
+   "hd_mass_k": 1.0,
+   "dims": {
+    "thigh_len_mm": 369.38,
+    "shank_len_mm": 369.38,
+    "upper_arm_len_mm": 369.38,
+    "forearm_len_mm": 416.52,
+    "hip_joint_spacing_mm": 288.12,
+    "shoulder_joint_spacing_mm": 390.7,
+    "knee_spacing_mm": 288.12,
+    "ankle_spacing_mm": 288.12,
+    "total_mass_kg": 55.31,
+    "ribcage_width_mm": 288.12,
+    "pelvis_depth_mm": 235.06,
+    "foot_box_length_mm": 182.28,
+    "foot_box_width_mm": 161.18,
+    "hand_box_length_mm": 292.14,
+    "hand_box_width_mm": 171.26,
+    "head_box_mm": "165.9 x 129.7 x 210.0",
+    "standing_height_mm": 1524.0,
+    "design_baseline_mass_kg_ESTIMATE": 62.17
+   },
+   "envelope_solids": 235,
+   "envelope_skipped": [],
+   "frame_cad": "uniform scale 0.83279 of rev B (ESTIMATE)",
+   "step_checks": {
+    "FS-S-male-AK-HPT-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999975135,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      95.77,
+      24.98,
+      73.04
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-AK-HPT-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999975637,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      95.77,
+      24.98,
+      73.04
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-AK-LUG-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999986878,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      41.64,
+      45.8,
+      73.04
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-AK-LUG-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999947192,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      41.64,
+      45.8,
+      73.04
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-AK-PCR-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999998505,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      162.39,
+      9.99,
+      103.27
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-AK-PCR-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999999653,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      162.39,
+      9.99,
+      103.27
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-AK-RCR-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000001275,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      74.12,
+      8.33,
+      41.64
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-AK-RCR-01-R.step": {
+     "volume_ratio_over_k3": 1.0000000000001248,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      74.12,
+      8.33,
+      41.64
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-BR-HED-01.step": {
+     "volume_ratio_over_k3": 1.0000000000000135,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      99.93,
+      83.28,
+      4.16
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-BR-HRP-01-L.step": {
+     "volume_ratio_over_k3": 1.000000000000028,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      149.07,
+      129.91,
+      141.57
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-BR-HRP-01-R.step": {
+     "volume_ratio_over_k3": 1.000000000000007,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      149.07,
+      129.91,
+      141.57
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-BR-HYR-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999999172,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      101.6,
+      141.57,
+      145.74
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-BR-HYR-01-R.step": {
+     "volume_ratio_over_k3": 0.999999999999826,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      101.6,
+      141.57,
+      145.74
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-BR-NCK-01.step": {
+     "volume_ratio_over_k3": 0.999999999999918,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      83.28,
+      53.3,
+      181.55
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-BR-SHR-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999998187,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      63.29,
+      83.28,
+      83.28
+     ],
+     "nsolids": 2
+    },
+    "FS-S-male-BR-SHR-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999998258,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      63.29,
+      83.28,
+      83.28
+     ],
+     "nsolids": 2
+    },
+    "FS-S-male-BR-SRY-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999998237,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      58.3,
+      58.3,
+      56.63
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-BR-SRY-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999999574,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      58.3,
+      58.3,
+      56.63
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-BT-POD-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000000604,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      49.97,
+      116.59,
+      33.31
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-BT-POD-01-R.step": {
+     "volume_ratio_over_k3": 0.999999999999887,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      49.97,
+      116.59,
+      33.31
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-BT-TRY-01.step": {
+     "volume_ratio_over_k3": 0.9999999999999006,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      241.51,
+      116.59,
+      20.82
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-DK-HIP-01.step": {
+     "volume_ratio_over_k3": 0.9999999999996783,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      183.21,
+      374.75,
+      6.66
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-DK-SHO-01.step": {
+     "volume_ratio_over_k3": 0.9999999999986521,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      216.52,
+      316.46,
+      5.0
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-FP-PLT-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000006213,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      184.13,
+      162.89,
+      72.2
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-FP-PLT-01-R.step": {
+     "volume_ratio_over_k3": 1.0000000000006124,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      184.13,
+      162.89,
+      72.2
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-FP-XBK-01.step": {
+     "volume_ratio_over_k3": 0.9999999999994392,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      15.82,
+      49.97,
+      24.98
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-FT-FA-01.step": {
+     "volume_ratio_over_k3": 0.9999999999997007,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      58.71,
+      58.71,
+      39.97
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-FT-LG-01.step": {
+     "volume_ratio_over_k3": 0.9999999999998179,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      69.79,
+      69.79,
+      51.05
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-FT-SH-01.step": {
+     "volume_ratio_over_k3": 0.9999999999999406,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      63.12,
+      63.12,
+      44.39
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-FT-TH-01.step": {
+     "volume_ratio_over_k3": 0.9999999999998179,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      69.79,
+      69.79,
+      51.05
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-FT-UA-01.step": {
+     "volume_ratio_over_k3": 0.9999999999997007,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      58.71,
+      58.71,
+      39.97
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-GR-CLV-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999995248,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      96.6,
+      172.58,
+      104.93
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-GR-CLV-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999962543,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      96.6,
+      172.58,
+      104.93
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-GR-EMT-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999940038,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      90.77,
+      93.27,
+      127.42
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-GR-EMT-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999932712,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      90.77,
+      93.27,
+      127.42
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-GR-EYK-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000001008,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      118.26,
+      93.27,
+      21.65
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-GR-EYK-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999997995,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      118.26,
+      93.27,
+      21.65
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-NK-HYB-01.step": {
+     "volume_ratio_over_k3": 0.9999999999992586,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      56.63,
+      49.97,
+      67.46
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-NK-RLB-01.step": {
+     "volume_ratio_over_k3": 0.9999999999999362,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      51.22,
+      52.88,
+      91.61
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-SC-BRG-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000027,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      74.62,
+      110.75,
+      46.05
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-SC-BRG-01-R.step": {
+     "volume_ratio_over_k3": 1.0000000000028808,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      74.62,
+      110.75,
+      46.05
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-SC-CHA-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999994078,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      138.24,
+      4.16,
+      144.07
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-SC-CHA-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999990639,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      138.24,
+      4.16,
+      144.07
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-SC-CHB-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999998954,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      138.24,
+      6.33,
+      144.07
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-SC-CHB-01-R.step": {
+     "volume_ratio_over_k3": 1.0000000000000233,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      138.24,
+      6.33,
+      144.07
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-SC-TBX-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000022884,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      63.29,
+      79.53,
+      104.1
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-SC-TBX-01-R.step": {
+     "volume_ratio_over_k3": 1.000000000002272,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      63.29,
+      79.53,
+      104.1
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-SC-YKE-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000025524,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      59.96,
+      61.63,
+      30.06
+     ],
+     "nsolids": 1
+    },
+    "FS-S-male-SC-YKE-01-R.step": {
+     "volume_ratio_over_k3": 1.0000000000025604,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      59.96,
+      61.63,
+      30.06
+     ],
+     "nsolids": 1
+    }
+   },
+   "step_all_ok": true,
+   "design_baseline_mass_kg_ESTIMATE": 62.17
+  },
+  "FS-S-female": {
+   "variant": "FS-S-female",
+   "model": "FS-S",
+   "height_mm": 1524.0,
+   "tier": "standard",
+   "frame": "female",
+   "uniform_scale_vs_6ftL_design": 0.83279,
+   "sim_scale_vs_ref_extent": 0.82432,
+   "sim_vertical_refit": 1.00732,
+   "hd_mass_k": 1.0,
+   "dims": {
+    "thigh_len_mm": 369.77,
+    "shank_len_mm": 364.64,
+    "upper_arm_len_mm": 364.64,
+    "forearm_len_mm": 408.54,
+    "hip_joint_spacing_mm": 307.65,
+    "shoulder_joint_spacing_mm": 381.76,
+    "knee_spacing_mm": 243.19,
+    "ankle_spacing_mm": 243.19,
+    "total_mass_kg": 52.01,
+    "ribcage_width_mm": 272.82,
+    "pelvis_depth_mm": 243.88,
+    "foot_box_length_mm": 176.27,
+    "foot_box_width_mm": 152.62,
+    "hand_box_length_mm": 279.57,
+    "hand_box_width_mm": 158.71,
+    "head_box_mm": "167.2 x 130.7 x 211.5",
+    "standing_height_mm": 1524.0,
+    "design_baseline_mass_kg_ESTIMATE": 58.46
+   },
+   "envelope_solids": 235,
+   "envelope_skipped": [],
+   "frame_cad": "OPEN DESIGN ITEM: no fabrication CAD derived",
+   "step_checks": {},
+   "step_all_ok": null,
+   "design_baseline_mass_kg_ESTIMATE": 58.46
+  },
+  "FS-HD-S-male": {
+   "variant": "FS-HD-S-male",
+   "model": "FS-HD-S",
+   "height_mm": 1524.0,
+   "tier": "hd",
+   "frame": "male",
+   "uniform_scale_vs_6ftL_design": 0.83279,
+   "sim_scale_vs_ref_extent": 0.82432,
+   "sim_vertical_refit": 1.0,
+   "hd_mass_k": 1.1174,
+   "dims": {
+    "thigh_len_mm": 369.38,
+    "shank_len_mm": 369.38,
+    "upper_arm_len_mm": 369.38,
+    "forearm_len_mm": 416.52,
+    "hip_joint_spacing_mm": 288.12,
+    "shoulder_joint_spacing_mm": 390.7,
+    "knee_spacing_mm": 288.12,
+    "ankle_spacing_mm": 288.12,
+    "total_mass_kg": 61.8,
+    "ribcage_width_mm": 288.12,
+    "pelvis_depth_mm": 235.06,
+    "foot_box_length_mm": 182.28,
+    "foot_box_width_mm": 161.18,
+    "hand_box_length_mm": 292.14,
+    "hand_box_width_mm": 171.26,
+    "head_box_mm": "165.9 x 129.7 x 210.0",
+    "standing_height_mm": 1524.0,
+    "design_baseline_mass_kg_ESTIMATE": 69.47
+   },
+   "envelope_solids": 235,
+   "envelope_skipped": [],
+   "frame_cad": "OPEN DESIGN ITEM: no fabrication CAD derived",
+   "step_checks": {},
+   "step_all_ok": null,
+   "design_baseline_mass_kg_ESTIMATE": 69.47
+  },
+  "FS-HD-S-female": {
+   "variant": "FS-HD-S-female",
+   "model": "FS-HD-S",
+   "height_mm": 1524.0,
+   "tier": "hd",
+   "frame": "female",
+   "uniform_scale_vs_6ftL_design": 0.83279,
+   "sim_scale_vs_ref_extent": 0.82432,
+   "sim_vertical_refit": 1.00732,
+   "hd_mass_k": 1.1174,
+   "dims": {
+    "thigh_len_mm": 369.77,
+    "shank_len_mm": 364.64,
+    "upper_arm_len_mm": 364.64,
+    "forearm_len_mm": 408.54,
+    "hip_joint_spacing_mm": 307.65,
+    "shoulder_joint_spacing_mm": 381.76,
+    "knee_spacing_mm": 243.19,
+    "ankle_spacing_mm": 243.19,
+    "total_mass_kg": 58.11,
+    "ribcage_width_mm": 272.82,
+    "pelvis_depth_mm": 243.88,
+    "foot_box_length_mm": 176.27,
+    "foot_box_width_mm": 152.62,
+    "hand_box_length_mm": 279.57,
+    "hand_box_width_mm": 158.71,
+    "head_box_mm": "167.2 x 130.7 x 211.5",
+    "standing_height_mm": 1524.0,
+    "design_baseline_mass_kg_ESTIMATE": 65.32
+   },
+   "envelope_solids": 235,
+   "envelope_skipped": [],
+   "frame_cad": "OPEN DESIGN ITEM: no fabrication CAD derived",
+   "step_checks": {},
+   "step_all_ok": null,
+   "design_baseline_mass_kg_ESTIMATE": 65.32
+  },
+  "FS-M-male": {
+   "variant": "FS-M-male",
+   "model": "FS-M",
+   "height_mm": 1676.0,
+   "tier": "standard",
+   "frame": "male",
+   "uniform_scale_vs_6ftL_design": 0.91585,
+   "sim_scale_vs_ref_extent": 0.90653,
+   "sim_vertical_refit": 1.0,
+   "hd_mass_k": 1.0,
+   "dims": {
+    "thigh_len_mm": 406.22,
+    "shank_len_mm": 406.22,
+    "upper_arm_len_mm": 406.22,
+    "forearm_len_mm": 458.06,
+    "hip_joint_spacing_mm": 316.86,
+    "shoulder_joint_spacing_mm": 429.67,
+    "knee_spacing_mm": 316.86,
+    "ankle_spacing_mm": 316.86,
+    "total_mass_kg": 73.56,
+    "ribcage_width_mm": 316.86,
+    "pelvis_depth_mm": 258.5,
+    "foot_box_length_mm": 200.46,
+    "foot_box_width_mm": 177.26,
+    "hand_box_length_mm": 321.28,
+    "hand_box_width_mm": 188.34,
+    "head_box_mm": "182.5 x 142.7 x 230.9",
+    "standing_height_mm": 1676.0,
+    "design_baseline_mass_kg_ESTIMATE": 82.69
+   },
+   "envelope_solids": 235,
+   "envelope_skipped": [],
+   "frame_cad": "uniform scale 0.91585 of rev B (ESTIMATE)",
+   "step_checks": {
+    "FS-M-male-AK-HPT-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999981066,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      105.32,
+      27.48,
+      80.32
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-AK-HPT-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999979021,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      105.32,
+      27.48,
+      80.32
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-AK-LUG-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999991838,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      45.79,
+      50.37,
+      80.32
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-AK-LUG-01-R.step": {
+     "volume_ratio_over_k3": 1.000000000002069,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      45.79,
+      50.37,
+      80.32
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-AK-PCR-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999995524,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      178.59,
+      10.99,
+      113.57
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-AK-PCR-01-R.step": {
+     "volume_ratio_over_k3": 0.999999999999671,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      178.59,
+      10.99,
+      113.57
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-AK-RCR-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000000027,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      81.51,
+      9.16,
+      45.79
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-AK-RCR-01-R.step": {
+     "volume_ratio_over_k3": 1.0000000000000049,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      81.51,
+      9.16,
+      45.79
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-BR-HED-01.step": {
+     "volume_ratio_over_k3": 1.0000000000000078,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      109.9,
+      91.58,
+      4.58
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-BR-HRP-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000000273,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      163.94,
+      142.87,
+      155.69
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-BR-HRP-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999997037,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      163.94,
+      142.87,
+      155.69
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-BR-HYR-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999999565,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      111.73,
+      155.69,
+      160.27
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-BR-HYR-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999998531,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      111.73,
+      155.69,
+      160.27
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-BR-NCK-01.step": {
+     "volume_ratio_over_k3": 0.999999999999763,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      91.58,
+      58.61,
+      199.65
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-BR-SHR-01-L.step": {
+     "volume_ratio_over_k3": 0.999999999999874,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      69.6,
+      91.58,
+      91.58
+     ],
+     "nsolids": 2
+    },
+    "FS-M-male-BR-SHR-01-R.step": {
+     "volume_ratio_over_k3": 0.999999999999877,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      69.6,
+      91.58,
+      91.58
+     ],
+     "nsolids": 2
+    },
+    "FS-M-male-BR-SRY-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999998842,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      64.11,
+      64.11,
+      62.28
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-BR-SRY-01-R.step": {
+     "volume_ratio_over_k3": 1.0000000000002527,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      64.11,
+      64.11,
+      62.28
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-BT-POD-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000001343,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      54.95,
+      128.22,
+      36.63
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-BT-POD-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999995847,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      54.95,
+      128.22,
+      36.63
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-BT-TRY-01.step": {
+     "volume_ratio_over_k3": 1.000000000000631,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      265.6,
+      128.22,
+      22.9
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-DK-HIP-01.step": {
+     "volume_ratio_over_k3": 0.9999999999996227,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      201.49,
+      412.13,
+      7.33
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-DK-SHO-01.step": {
+     "volume_ratio_over_k3": 1.000000000001377,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      238.12,
+      348.02,
+      5.5
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-FP-PLT-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000009126,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      202.49,
+      179.14,
+      79.4
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-FP-PLT-01-R.step": {
+     "volume_ratio_over_k3": 1.0000000000008995,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      202.49,
+      179.14,
+      79.4
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-FP-XBK-01.step": {
+     "volume_ratio_over_k3": 0.9999999999996187,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      17.4,
+      54.95,
+      27.48
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-FT-FA-01.step": {
+     "volume_ratio_over_k3": 0.9999999999998739,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      64.57,
+      64.57,
+      43.96
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-FT-LG-01.step": {
+     "volume_ratio_over_k3": 0.9999999999998869,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      76.75,
+      76.75,
+      56.14
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-FT-SH-01.step": {
+     "volume_ratio_over_k3": 0.9999999999998389,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      69.41,
+      69.41,
+      48.81
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-FT-TH-01.step": {
+     "volume_ratio_over_k3": 0.9999999999998869,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      76.75,
+      76.75,
+      56.14
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-FT-UA-01.step": {
+     "volume_ratio_over_k3": 0.9999999999998739,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      64.57,
+      64.57,
+      43.96
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-GR-CLV-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000002427,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      106.24,
+      189.8,
+      115.4
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-GR-CLV-01-R.step": {
+     "volume_ratio_over_k3": 1.000000000000564,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      106.24,
+      189.8,
+      115.4
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-GR-EMT-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000023543,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      99.83,
+      102.57,
+      140.12
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-GR-EMT-01-R.step": {
+     "volume_ratio_over_k3": 1.0000000000019527,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      99.83,
+      102.57,
+      140.12
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-GR-EYK-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000005107,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      130.05,
+      102.57,
+      23.81
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-GR-EYK-01-R.step": {
+     "volume_ratio_over_k3": 1.0000000000001894,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      130.05,
+      102.57,
+      23.81
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-NK-HYB-01.step": {
+     "volume_ratio_over_k3": 0.9999999999995556,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      62.28,
+      54.95,
+      74.18
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-NK-RLB-01.step": {
+     "volume_ratio_over_k3": 0.9999999999999559,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      56.32,
+      58.16,
+      100.74
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-SC-BRG-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000055809,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      82.06,
+      121.8,
+      50.65
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-SC-BRG-01-R.step": {
+     "volume_ratio_over_k3": 1.0000000000056224,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      82.06,
+      121.8,
+      50.65
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-SC-CHA-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999996972,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      152.03,
+      4.58,
+      158.44
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-SC-CHA-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999984069,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      152.03,
+      4.58,
+      158.44
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-SC-CHB-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999997319,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      152.03,
+      6.96,
+      158.44
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-SC-CHB-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999999172,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      152.03,
+      6.96,
+      158.44
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-SC-TBX-01-L.step": {
+     "volume_ratio_over_k3": 0.9999999999991508,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      69.6,
+      87.46,
+      114.48
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-SC-TBX-01-R.step": {
+     "volume_ratio_over_k3": 0.9999999999989799,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      69.6,
+      87.46,
+      114.48
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-SC-YKE-01-L.step": {
+     "volume_ratio_over_k3": 1.0000000000003773,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      65.94,
+      67.77,
+      33.06
+     ],
+     "nsolids": 1
+    },
+    "FS-M-male-SC-YKE-01-R.step": {
+     "volume_ratio_over_k3": 1.000000000000382,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      65.94,
+      67.77,
+      33.06
+     ],
+     "nsolids": 1
+    }
+   },
+   "step_all_ok": true,
+   "design_baseline_mass_kg_ESTIMATE": 82.69
+  },
+  "FS-M-female": {
+   "variant": "FS-M-female",
+   "model": "FS-M",
+   "height_mm": 1676.0,
+   "tier": "standard",
+   "frame": "female",
+   "uniform_scale_vs_6ftL_design": 0.91585,
+   "sim_scale_vs_ref_extent": 0.90653,
+   "sim_vertical_refit": 1.00732,
+   "hd_mass_k": 1.0,
+   "dims": {
+    "thigh_len_mm": 406.65,
+    "shank_len_mm": 401.01,
+    "upper_arm_len_mm": 401.01,
+    "forearm_len_mm": 449.28,
+    "hip_joint_spacing_mm": 338.33,
+    "shoulder_joint_spacing_mm": 419.83,
+    "knee_spacing_mm": 267.45,
+    "ankle_spacing_mm": 267.45,
+    "total_mass_kg": 69.17,
+    "ribcage_width_mm": 300.03,
+    "pelvis_depth_mm": 268.21,
+    "foot_box_length_mm": 193.85,
+    "foot_box_width_mm": 167.84,
+    "hand_box_length_mm": 307.45,
+    "hand_box_width_mm": 174.54,
+    "head_box_mm": "183.8 x 143.7 x 232.6",
+    "standing_height_mm": 1676.0,
+    "design_baseline_mass_kg_ESTIMATE": 77.75
+   },
+   "envelope_solids": 235,
+   "envelope_skipped": [],
+   "frame_cad": "OPEN DESIGN ITEM: no fabrication CAD derived",
+   "step_checks": {},
+   "step_all_ok": null,
+   "design_baseline_mass_kg_ESTIMATE": 77.75
+  },
+  "FS-HD-M-male": {
+   "variant": "FS-HD-M-male",
+   "model": "FS-HD-M",
+   "height_mm": 1676.0,
+   "tier": "hd",
+   "frame": "male",
+   "uniform_scale_vs_6ftL_design": 0.91585,
+   "sim_scale_vs_ref_extent": 0.90653,
+   "sim_vertical_refit": 1.0,
+   "hd_mass_k": 1.1174,
+   "dims": {
+    "thigh_len_mm": 406.22,
+    "shank_len_mm": 406.22,
+    "upper_arm_len_mm": 406.22,
+    "forearm_len_mm": 458.06,
+    "hip_joint_spacing_mm": 316.86,
+    "shoulder_joint_spacing_mm": 429.67,
+    "knee_spacing_mm": 316.86,
+    "ankle_spacing_mm": 316.86,
+    "total_mass_kg": 82.2,
+    "ribcage_width_mm": 316.86,
+    "pelvis_depth_mm": 258.5,
+    "foot_box_length_mm": 200.46,
+    "foot_box_width_mm": 177.26,
+    "hand_box_length_mm": 321.28,
+    "hand_box_width_mm": 188.34,
+    "head_box_mm": "182.5 x 142.7 x 230.9",
+    "standing_height_mm": 1676.0,
+    "design_baseline_mass_kg_ESTIMATE": 92.4
+   },
+   "envelope_solids": 235,
+   "envelope_skipped": [],
+   "frame_cad": "OPEN DESIGN ITEM: no fabrication CAD derived",
+   "step_checks": {},
+   "step_all_ok": null,
+   "design_baseline_mass_kg_ESTIMATE": 92.4
+  },
+  "FS-HD-M-female": {
+   "variant": "FS-HD-M-female",
+   "model": "FS-HD-M",
+   "height_mm": 1676.0,
+   "tier": "hd",
+   "frame": "female",
+   "uniform_scale_vs_6ftL_design": 0.91585,
+   "sim_scale_vs_ref_extent": 0.90653,
+   "sim_vertical_refit": 1.00732,
+   "hd_mass_k": 1.1174,
+   "dims": {
+    "thigh_len_mm": 406.65,
+    "shank_len_mm": 401.01,
+    "upper_arm_len_mm": 401.01,
+    "forearm_len_mm": 449.28,
+    "hip_joint_spacing_mm": 338.33,
+    "shoulder_joint_spacing_mm": 419.83,
+    "knee_spacing_mm": 267.45,
+    "ankle_spacing_mm": 267.45,
+    "total_mass_kg": 77.29,
+    "ribcage_width_mm": 300.03,
+    "pelvis_depth_mm": 268.21,
+    "foot_box_length_mm": 193.85,
+    "foot_box_width_mm": 167.84,
+    "hand_box_length_mm": 307.45,
+    "hand_box_width_mm": 174.54,
+    "head_box_mm": "183.8 x 143.7 x 232.6",
+    "standing_height_mm": 1676.0,
+    "design_baseline_mass_kg_ESTIMATE": 86.88
+   },
+   "envelope_solids": 235,
+   "envelope_skipped": [],
+   "frame_cad": "OPEN DESIGN ITEM: no fabrication CAD derived",
+   "step_checks": {},
+   "step_all_ok": null,
+   "design_baseline_mass_kg_ESTIMATE": 86.88
+  },
+  "FS-L-male": {
+   "variant": "FS-L-male",
+   "model": "FS-L",
+   "height_mm": 1830.0,
+   "tier": "standard",
+   "frame": "male",
+   "uniform_scale_vs_6ftL_design": 1.0,
+   "sim_scale_vs_ref_extent": 0.98983,
+   "sim_vertical_refit": 1.0,
+   "hd_mass_k": 1.0,
+   "dims": {
+    "thigh_len_mm": 443.54,
+    "shank_len_mm": 443.54,
+    "upper_arm_len_mm": 443.54,
+    "forearm_len_mm": 500.15,
+    "hip_joint_spacing_mm": 345.98,
+    "shoulder_joint_spacing_mm": 469.15,
+    "knee_spacing_mm": 345.98,
+    "ankle_spacing_mm": 345.98,
+    "total_mass_kg": 95.76,
+    "ribcage_width_mm": 345.98,
+    "pelvis_depth_mm": 282.25,
+    "foot_box_length_mm": 218.88,
+    "foot_box_width_mm": 193.55,
+    "hand_box_length_mm": 350.8,
+    "hand_box_width_mm": 205.64,
+    "head_box_mm": "199.3 x 155.8 x 252.1",
+    "standing_height_mm": 1830.0,
+    "design_baseline_mass_kg_ESTIMATE": 107.64
+   },
+   "envelope_solids": 235,
+   "envelope_skipped": [],
+   "frame_cad": "rev B geometry unchanged (copy)",
+   "step_checks": {
+    "FS-L-male-AK-HPT-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      115.0,
+      30.0,
+      87.7
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-AK-HPT-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      115.0,
+      30.0,
+      87.7
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-AK-LUG-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      50.0,
+      55.0,
+      87.7
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-AK-LUG-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      50.0,
+      55.0,
+      87.7
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-AK-PCR-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      195.0,
+      12.0,
+      124.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-AK-PCR-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      195.0,
+      12.0,
+      124.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-AK-RCR-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      89.0,
+      10.0,
+      50.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-AK-RCR-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      89.0,
+      10.0,
+      50.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-BR-HED-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      120.0,
+      100.0,
+      5.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-BR-HRP-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      179.0,
+      156.0,
+      170.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-BR-HRP-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      179.0,
+      156.0,
+      170.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-BR-HYR-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      122.0,
+      170.0,
+      175.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-BR-HYR-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      122.0,
+      170.0,
+      175.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-BR-NCK-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      100.0,
+      64.0,
+      218.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-BR-SHR-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      76.0,
+      100.0,
+      100.0
+     ],
+     "nsolids": 2
+    },
+    "FS-L-male-BR-SHR-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      76.0,
+      100.0,
+      100.0
+     ],
+     "nsolids": 2
+    },
+    "FS-L-male-BR-SRY-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      70.0,
+      70.0,
+      68.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-BR-SRY-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      70.0,
+      70.0,
+      68.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-BT-POD-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      60.0,
+      140.0,
+      40.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-BT-POD-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      60.0,
+      140.0,
+      40.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-BT-TRY-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      290.0,
+      140.0,
+      25.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-DK-HIP-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      220.0,
+      450.0,
+      8.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-DK-SHO-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      260.0,
+      380.0,
+      6.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-FP-PLT-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      221.1,
+      195.6,
+      86.7
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-FP-PLT-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      221.1,
+      195.6,
+      86.7
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-FP-XBK-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      19.0,
+      60.0,
+      30.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-FT-FA-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      70.5,
+      70.5,
+      48.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-FT-LG-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      83.8,
+      83.8,
+      61.3
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-FT-SH-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      75.79,
+      75.79,
+      53.3
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-FT-TH-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      83.8,
+      83.8,
+      61.3
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-FT-UA-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      70.5,
+      70.5,
+      48.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-GR-CLV-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      116.0,
+      207.24,
+      126.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-GR-CLV-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      116.0,
+      207.24,
+      126.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-GR-EMT-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      109.0,
+      112.0,
+      153.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-GR-EMT-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      109.0,
+      112.0,
+      153.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-GR-EYK-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      142.0,
+      112.0,
+      26.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-GR-EYK-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      142.0,
+      112.0,
+      26.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-NK-HYB-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      68.0,
+      60.0,
+      81.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-NK-RLB-01.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      61.5,
+      63.5,
+      110.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-SC-BRG-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      89.6,
+      132.99,
+      55.3
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-SC-BRG-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      89.6,
+      132.99,
+      55.3
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-SC-CHA-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      166.0,
+      5.0,
+      173.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-SC-CHA-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      166.0,
+      5.0,
+      173.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-SC-CHB-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      166.0,
+      7.6,
+      173.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-SC-CHB-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      166.0,
+      7.6,
+      173.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-SC-TBX-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      76.0,
+      95.5,
+      125.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-SC-TBX-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      76.0,
+      95.5,
+      125.0
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-SC-YKE-01-L.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      72.0,
+      74.0,
+      36.1
+     ],
+     "nsolids": 1
+    },
+    "FS-L-male-SC-YKE-01-R.step": {
+     "volume_ratio_over_k3": 1.0,
+     "valid": true,
+     "ok": true,
+     "bbox": [
+      72.0,
+      74.0,
+      36.1
+     ],
+     "nsolids": 1
+    }
+   },
+   "step_all_ok": true,
+   "design_baseline_mass_kg_ESTIMATE": 107.64
+  },
+  "FS-L-female": {
+   "variant": "FS-L-female",
+   "model": "FS-L",
+   "height_mm": 1830.0,
+   "tier": "standard",
+   "frame": "female",
+   "uniform_scale_vs_6ftL_design": 1.0,
+   "sim_scale_vs_ref_extent": 0.98983,
+   "sim_vertical_refit": 1.00732,
+   "hd_mass_k": 1.0,
+   "dims": {
+    "thigh_len_mm": 444.01,
+    "shank_len_mm": 437.86,
+    "upper_arm_len_mm": 437.86,
+    "forearm_len_mm": 490.56,
+    "hip_joint_spacing_mm": 369.42,
+    "shoulder_joint_spacing_mm": 458.41,
+    "knee_spacing_mm": 292.02,
+    "ankle_spacing_mm": 292.02,
+    "total_mass_kg": 90.05,
+    "ribcage_width_mm": 327.6,
+    "pelvis_depth_mm": 292.85,
+    "foot_box_length_mm": 211.67,
+    "foot_box_width_mm": 183.27,
+    "hand_box_length_mm": 335.7,
+    "hand_box_width_mm": 190.58,
+    "head_box_mm": "200.7 x 156.9 x 254.0",
+    "standing_height_mm": 1830.0,
+    "design_baseline_mass_kg_ESTIMATE": 101.22
+   },
+   "envelope_solids": 235,
+   "envelope_skipped": [],
+   "frame_cad": "OPEN DESIGN ITEM: no fabrication CAD derived",
+   "step_checks": {},
+   "step_all_ok": null,
+   "design_baseline_mass_kg_ESTIMATE": 101.22
+  },
+  "FS-HD-L-male": {
+   "variant": "FS-HD-L-male",
+   "model": "FS-HD-L",
+   "height_mm": 1830.0,
+   "tier": "hd",
+   "frame": "male",
+   "uniform_scale_vs_6ftL_design": 1.0,
+   "sim_scale_vs_ref_extent": 0.98983,
+   "sim_vertical_refit": 1.0,
+   "hd_mass_k": 1.1174,
+   "dims": {
+    "thigh_len_mm": 443.54,
+    "shank_len_mm": 443.54,
+    "upper_arm_len_mm": 443.54,
+    "forearm_len_mm": 500.15,
+    "hip_joint_spacing_mm": 345.98,
+    "shoulder_joint_spacing_mm": 469.15,
+    "knee_spacing_mm": 345.98,
+    "ankle_spacing_mm": 345.98,
+    "total_mass_kg": 107.0,
+    "ribcage_width_mm": 345.98,
+    "pelvis_depth_mm": 282.25,
+    "foot_box_length_mm": 218.88,
+    "foot_box_width_mm": 193.55,
+    "hand_box_length_mm": 350.8,
+    "hand_box_width_mm": 205.64,
+    "head_box_mm": "199.3 x 155.8 x 252.1",
+    "standing_height_mm": 1830.0,
+    "design_baseline_mass_kg_ESTIMATE": 120.27
+   },
+   "envelope_solids": 235,
+   "envelope_skipped": [],
+   "frame_cad": "OPEN DESIGN ITEM: no fabrication CAD derived",
+   "step_checks": {},
+   "step_all_ok": null,
+   "design_baseline_mass_kg_ESTIMATE": 120.27
+  },
+  "FS-HD-L-female": {
+   "variant": "FS-HD-L-female",
+   "model": "FS-HD-L",
+   "height_mm": 1830.0,
+   "tier": "hd",
+   "frame": "female",
+   "uniform_scale_vs_6ftL_design": 1.0,
+   "sim_scale_vs_ref_extent": 0.98983,
+   "sim_vertical_refit": 1.00732,
+   "hd_mass_k": 1.1174,
+   "dims": {
+    "thigh_len_mm": 444.01,
+    "shank_len_mm": 437.86,
+    "upper_arm_len_mm": 437.86,
+    "forearm_len_mm": 490.56,
+    "hip_joint_spacing_mm": 369.42,
+    "shoulder_joint_spacing_mm": 458.41,
+    "knee_spacing_mm": 292.02,
+    "ankle_spacing_mm": 292.02,
+    "total_mass_kg": 100.62,
+    "ribcage_width_mm": 327.6,
+    "pelvis_depth_mm": 292.85,
+    "foot_box_length_mm": 211.67,
+    "foot_box_width_mm": 183.27,
+    "hand_box_length_mm": 335.7,
+    "hand_box_width_mm": 190.58,
+    "head_box_mm": "200.7 x 156.9 x 254.0",
+    "standing_height_mm": 1830.0,
+    "design_baseline_mass_kg_ESTIMATE": 113.1
+   },
+   "envelope_solids": 235,
+   "envelope_skipped": [],
+   "frame_cad": "OPEN DESIGN ITEM: no fabrication CAD derived",
+   "step_checks": {},
+   "step_all_ok": null,
+   "design_baseline_mass_kg_ESTIMATE": 113.1
+  }
+ },
+ "bom_lines": 118,
+ "bom_priced_total_excl_deferred": 35701.4,
+ "bom_unpriced_lines": 14,
+ "o9_mass_baseline": {
+  "adopted_FS_L_male_kg": 107.64,
+  "step3_FS_L_male_sim_kg": 95.76,
+  "reconciliation_ratio": 1.12406,
+  "source": "docs/overview/FULLSIZE_MASS_BUDGET.md section 23 (adopted per Craig Dec 20, 2026)"
+ }
+}
