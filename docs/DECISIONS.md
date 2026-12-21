@@ -4057,3 +4057,16 @@ Scheduled daily run (7:48 AM PT). Continues the 2026-12-16 pass (branch auto-opt
 - Jade's call for Craig's review: keep the 12-16 records; next pass widens randomization one more step and scores the runner-up selection candidates on the full practice sets.
 
 No approved spec changed with this entry.
+
+## 2026-12-21, about 2:50 PM PT — Roadmap Step 5 finished: 107.64 kg kung fu kick and punch retune locked at 1,560/1,560, prepared for GitHub (Jaden, branch jaden/step5-10764kg-complete-2026-12-21)
+
+Craig's standing instruction (Dec 20, 5:06 PM PT and 7:30 PM PT): once the Step 5 107.64 kg strict-mode retuning finishes, push all Step 5 work to GitHub, then move on to Step 6.
+
+- Step 5 locked at 260/260 upright and 260/260 strict on each of the 6 moves (straight_punch, punch_combo, jump_kick, roundhouse, low_sweep, spinning_heel_kick), 1,560/1,560 total, 0 errors, across all 13 models. Linux-canonical MuJoCo ESTIMATES, practice perturbations only.
+- Final controller: `sim/mujoco/step5_10764_retune/checkpoints/v8_spin_linuxcanon_260_LOCK_ALL13.py` (md5 e85815252693ed7b75d1ab1a940fa625). Per-move lock checkpoints v0 (punches), v2 (jump_kick), v3 (roundhouse) and v4 (low_sweep) are kept beside it.
+- The 13 kick models are uniformly mass- and inertia-scaled copies (k = 107.64 / 97.687458), an ESTIMATE, not the documented part-by-part mass placement.
+- Step 5 Milestone 3 kicks (through M3k, 1,040/1,040 upright on the original-mass models) were only on the local branch `jaden/roadmap-2026-12-18`. The M3k controller is added as a copy, `sim/mujoco/step5_10764_retune/roadmap_step5_kf_controller_m3k.py`, with its write-up `docs/sim/ROADMAP_STEP5_M3_KUNGFU_KICKS.md`.
+- Protected originals untouched: `sim/mujoco/roadmap_step5_kf_controller.py`, `sim/mujoco/kungfu_zerofall.py`, original kick models and results. BASELINE.md not touched. No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). The male vs female skeleton comparison renders are not included (Craig ruled them out, Dec 21, 2:14 PM PT).
+- Steps 6, 7, 8, 10 and 11 commits that sit on the local `jaden/roadmap-2026-12-18` branch are not part of this Step 5 push.
+
+No approved spec changed with this entry.
