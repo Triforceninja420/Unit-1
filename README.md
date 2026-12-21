@@ -1,12 +1,29 @@
 # Unit-1: Six-Foot Humanoid Robot (design repository)
 
 [![CI](https://github.com/Triforceninja420/Unit-1/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Triforceninja420/Unit-1/actions/workflows/ci.yml)
+![Roadmap Step 5](https://img.shields.io/badge/Roadmap_Step_5-1%2C560%2F1%2C560_locked_(simulation_estimate)-brightgreen)
+![Rev C fab package](https://img.shields.io/badge/Rev_C_fab_package-12_full--size_variants-blue)
+![Design stage](https://img.shields.io/badge/stage-design_and_specs%2C_nothing_built_yet-lightgrey)
 
 Unit-1 is Craig Ralls's personal humanoid robot build, separate from the DittoBot swarm project. The active design on `main` is the **Rev C full-size humanoid lineup** (12 variants across standard and heavy-duty male and female in L 1830 mm, M 1676 mm, and S 1524 mm, anchored on the six-foot L `FS-L-male` at 107.64 kg ESTIMATE): an articulated humanoid endoskeleton with a removable skin, tendon-driven hands and five-toe feet. The repository holds the **Rev C full-size fabrication package** (`cad/fab_package_fullsize/`, 825 files across all 12 variants), the slot map and mass budget, the earlier six-foot L rev B frame CAD, the MuJoCo simulations, the buildability tooling, and the earlier 450–600 mm small-scale design (six sizes S, HD-S, M, HD-M, L, HD) with its OpenSCAD CAD, ESP32-S3 stand firmware and builder's guides.
 
 Nothing has been built or measured. Every mass, cost, torque, sim and timeline figure is an estimate unless it is labeled otherwise; estimates are marked ESTIMATE.
 
-**Contents:** [What Unit-1 is](#what-unit-1-is) · [Current status](#current-status-main-dec-20-2026) · [Main history](#main-history-dec-13-2026) · [Frame CAD rev B](#frame-cad-rev-b) · [Motor setup](#motor-setup-six-foot-l) · [Roadmap decisions](#roadmap-decisions-implemented-in-pr-89) · [Roadmap order](#roadmap-order) · [Build, run and contribute](#how-to-build-run-tools-and-contribute) · [Repository layout and file index](#repository-layout) · [Gallery](#gallery-craigs-renders) · [Small-scale design](#small-scale-design-450600-mm-kept-for-the-record)
+**Contents:** [Quick navigation](#quick-navigation) · [What Unit-1 is](#what-unit-1-is) · [Current status](#current-status-main-dec-21-2026) · [Main history](#main-history-dec-13-2026) · [Frame CAD rev B](#frame-cad-rev-b) · [Motor setup](#motor-setup-six-foot-l) · [Roadmap decisions](#roadmap-decisions-implemented-in-pr-89) · [Roadmap order](#roadmap-order) · [Build, run and contribute](#how-to-build-run-tools-and-contribute) · [Repository layout and file index](#repository-layout) · [Gallery](#gallery-craigs-renders) · [Small-scale design](#small-scale-design-450600-mm-kept-for-the-record)
+
+## Quick navigation
+
+| Area | Start here | What it covers |
+| :--- | :--- | :--- |
+| Rev C full-size fab package | [`cad/fab_package_fullsize/README.md`](cad/fab_package_fullsize/README.md) | 12 full-size variants (standard and heavy-duty, male and female, in S 1524 mm, M 1676 mm and L 1830 mm): STEP models, BOMs, parts lists, draft drawings and build guidance (ESTIMATE). File index: [`cad/README.md`](cad/README.md) |
+| Six-foot L frame CAD rev B | [`cad/frame_6ftL/revB/README.md`](cad/frame_6ftL/revB/README.md) | The rev B frame fabrication CAD that the full-size package builds on |
+| Step 5 kicks and punches, 107.64 kg retune | [`sim/mujoco/step5_10764_retune/README_STEP5_10764_RETUNE.md`](sim/mujoco/step5_10764_retune/README_STEP5_10764_RETUNE.md) | Locked at 1,560/1,560 upright and strict across all 6 moves and 13 models (Linux-canonical simulation ESTIMATE); final controller `sim/mujoco/step5_10764_retune/checkpoints/v8_spin_linuxcanon_260_LOCK_ALL13.py` |
+| Step 5 Milestone 3 kicks | [`docs/sim/ROADMAP_STEP5_M3_KUNGFU_KICKS.md`](docs/sim/ROADMAP_STEP5_M3_KUNGFU_KICKS.md) | Write-up of the four kung fu kicks |
+| Simulation code and results | [`sim/README.md`](sim/README.md) | MuJoCo models, controllers, studies and saved results (all simulation ESTIMATES) |
+| Electronics and firmware | [`docs/electrical/ELECTRONICS.md`](docs/electrical/ELECTRONICS.md), [`docs/electrical/pinout.md`](docs/electrical/pinout.md), [`hardware/README.md`](hardware/README.md), [`firmware/NOTES.md`](firmware/NOTES.md) | Power, BMS, fuses, charging, pinout and servo IDs, KiCad boards, ESP32-S3 firmware |
+| Roadmap and decisions | [`ROADMAP.md`](ROADMAP.md), [`docs/DECISIONS.md`](docs/DECISIONS.md), [`docs/overview/LOCKS.md`](docs/overview/LOCKS.md) | Roadmap timeline, the decision log (append-only) and the locked specs |
+| Documents by topic | [`docs/README.md`](docs/README.md) | Index of every document under `docs/` |
+| Specs and build | [`docs/MASTER_SPEC.md`](docs/MASTER_SPEC.md), [`docs/overview/SPEC_SHEET.md`](docs/overview/SPEC_SHEET.md), [`docs/build/BUILDERS_GUIDE.md`](docs/build/BUILDERS_GUIDE.md), [`docs/parts/BOM.md`](docs/parts/BOM.md) | Master spec, one-page spec sheet, build order and bill of materials |
 
 ## What Unit-1 is
 
@@ -18,13 +35,13 @@ Nothing has been built or measured. Every mass, cost, torque, sim and timeline f
 - **Compute and buses:** ESP32-S3 motion controller (S47), 4 × Teensy 4.1 CAN node boards mastering the 10 CAN buses (S47a), 10 isolated CAN transceivers (S49), Jetson Orin Nano Super dev kit (S48) with a 256 GB NVMe SSD (S48a). The SBC is not in the motion path.
 - **Design and specs** are Craig's; buying, ordering and bench tests are for the fabricator.
 
-## Current status (`main`, Dec 20, 2026)
+## Current status (`main`, Dec 21, 2026)
 
-`main` is the only active branch on the repository after merging the Rev C full-size fabrication package (PR #94, `307536b`), the Dec 18 roadmap branch (PR #95, `105602b`), and the Dec 13–17 ankle auto-opt branches (PR #96, `73e687d`, with `docs/DECISIONS.md` kept strictly append-only).
+`main` is the only active branch on the repository after merging the Rev C full-size fabrication package (PR #94, `307536b`), the Dec 18 roadmap branch (PR #95, `105602b`), the Dec 13–17 ankle auto-opt branches (PR #96, `73e687d`, with `docs/DECISIONS.md` kept strictly append-only), and the finished Roadmap Step 5 (PR #97, `e5405bb`).
 
 - **Rev C full-size fabrication package (live on `main`):** **825 files** under `cad/fab_package_fullsize/` across all 12 full-size variants — 708 STEP models, 28 CSVs (per-variant 118-line `*_BOM_ESTIMATE.csv` and 31-part `*_frame_parts_list_ESTIMATE.csv`, plus shared actuator interface, carbon-tube schedule, HD tube-wall, and variant-dimension tables), 27 generator/audit scripts, 24 drawing PDFs, 20 Markdown docs, and 18 JSON files. All mass, cost, and sizing figures are design-baseline ESTIMATES; procurement, stock checks, and custom-part quoting are for the fabricator.
 - **12-variant simulation scaling sweep (in progress, MuJoCo simulation ESTIMATES):** running across all 12 Rev C variants × 6 moves (`roundhouse`, `low_sweep`, `spinning_heel_kick`, `jump_kick`, `straight_punch`, `punch_combo`) on Craig's 12-thread PC. Partial `roundhouse` estimates: 240/240 upright, 220/240 strict form (7 of 12 variants at 20/20 on both; 5 flagged for retuning).
-- **107.64 kg controller retuning (in progress, MuJoCo simulation ESTIMATES):** the 260-run practice baseline across all 6 moves finished with 0 runtime errors (`straight_punch` 260/260, `punch_combo` 260/260, `roundhouse` 260/235, `jump_kick` 258/257, `spinning_heel_kick` 216/19 with 38 falls, `low_sweep` 260/0 pre-patch). Retuning is actively running on the 107.64 kg models, prioritizing `spinning_heel_kick` toward 260/260 upright and strict form first, then recovering the 2 `jump_kick` upright errors (`low_sweep` stays parked until later per-model patches merge).
+- **Roadmap Step 5, 107.64 kg controller retuning (finished and locked, Linux-canonical MuJoCo simulation ESTIMATES):** all 6 moves (straight punch, punch combo, jump kick, roundhouse, low sweep, spinning heel kick) reach 260/260 upright and 260/260 strict form, **1,560/1,560** total with 0 errors, across all 13 models (the six-foot L reference plus the 12 full-size variants). Merged to `main` in PR #97. Files: `sim/mujoco/step5_10764_retune/`; final controller `sim/mujoco/step5_10764_retune/checkpoints/v8_spin_linuxcanon_260_LOCK_ALL13.py`. Roadmap Step 6 is next.
 - **Planned second pass:** expand from the current 12 full-size variants to **52 models total** spanning 5 ft to 6 ft across standard male, standard female, heavy-duty male, and heavy-duty female body types.
 
 ### Earlier branch milestones (Dec 13–15, 2026)

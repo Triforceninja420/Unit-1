@@ -129,3 +129,889 @@ Added 2026-12-12 (Craig approved the push at 8:44 PM PT). Rev A of this package 
 | `cad/frame_6ftL/revB/scripts/preview.py` | preview PNG and upper-torso clash check |
 | `cad/frame_6ftL/revB/scripts/run_heavy.sh` | waits for box load before a heavy run |
 | `cad/frame_6ftL/revB/scripts/stiffness.py` | stiffness proposal estimates (proposals, not applied to the geometry) |
+
+## Full-size fab package, Rev C (`cad/fab_package_fullsize/` — 12 variants)
+
+Rev C Design Release of the full-size fabrication package: FS-S (1524 mm), FS-M (1676 mm) and FS-L (1830 mm), each in standard and heavy-duty tiers and male and female frames (12 variants). Start at `cad/fab_package_fullsize/README.md`. Every dimension, mass and cost is an ESTIMATE; procurement, stock checks and DFM are for the fabricator. Indexed here on 2026-12-21 so this page lists every tracked file under `cad/` (checked by `test/repo/test_folder_readmes.py`).
+
+### Package documents, tables and summaries
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/ACTUATOR_INTERFACE_SPEC_ALL_VARIANTS.csv` | actuator interface spec for all 12 full-size variants: slot, joint, adopted actuator pick, interface bolt pattern and mating frame parts (ESTIMATE) |
+| `cad/fab_package_fullsize/ASSEMBLY.md` | full-size frame assembly order and file index (DRAFT, ESTIMATE) |
+| `cad/fab_package_fullsize/BUILD_GUIDANCE.md` | building the full-size Unit-1 variants, all 12 (DRAFT, ESTIMATE) |
+| `cad/fab_package_fullsize/CARBON_TUBE_SCHEDULE_ESTIMATE.csv` | carbon tube schedule: tube groups, quantities and derived cut lengths per variant (ESTIMATE) |
+| `cad/fab_package_fullsize/CHANGES.md` | change log of the full-size fab package |
+| `cad/fab_package_fullsize/FEMALE_FRAME_AUDIT_ESTIMATE.md` | standard and HD female frame geometric audit (O3, resolved; ESTIMATE) |
+| `cad/fab_package_fullsize/HD_TUBE_WALLS_ESTIMATE.csv` | HD carbon tube walls (x1.5, growing inward with the standard OD kept; ESTIMATE) |
+| `cad/fab_package_fullsize/INVENTORY.md` | what existed for the full-size models before this fab package |
+| `cad/fab_package_fullsize/MASS_RECONCILIATION_O9.md` | FS-L-male mass reconciliation to the 107.64 kg baseline (O9, resolved; ESTIMATE) |
+| `cad/fab_package_fullsize/OPEN_DESIGN_ITEMS.md` | design release status of the full-size fab package, items O1-O9 (Rev C) |
+| `cad/fab_package_fullsize/covers_hands_summary.json` | covers, skin shells and hand envelopes per variant (summary) |
+| `cad/fab_package_fullsize/drawings_summary.json` | number of drawing sheets per variant (summary) |
+| `cad/fab_package_fullsize/fab_package_summary.json` | fab package summary: reference dimensions, scales and per-variant data |
+| `cad/fab_package_fullsize/full_assemblies_summary.json` | full-robot assembly STEP summary per variant: solids, validity, bounding box |
+| `cad/fab_package_fullsize/missing_cad_report.json` | report on the frame CAD added for the variants that had none |
+| `cad/fab_package_fullsize/subassemblies_summary.json` | lower-leg and upper-torso subassembly summary per variant |
+| `cad/fab_package_fullsize/variant_dimensions_ESTIMATE.csv` | variant dimensions, scales and masses for all 12 full-size variants (ESTIMATE) |
+
+### Generator and audit scripts (`cad/fab_package_fullsize/scripts/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/scripts/build_covers_hands_and_full_assembly.py` | builds the covers, skin shells, hand envelopes and the full-robot assembly STEP for each variant |
+| `cad/fab_package_fullsize/scripts/build_fab_package.py` | full-size fab package generator for the 12 variants |
+| `cad/fab_package_fullsize/scripts/build_hd_cad.py` | replaces identical-copy HD STEP files with HD geometry where documented (DRAFT, ESTIMATE) |
+| `cad/fab_package_fullsize/scripts/build_missing_cad.py` | adds frame STEP files for the 9 variants that had none (DRAFT, ESTIMATE) |
+| `cad/fab_package_fullsize/scripts/build_specs_boms_tubes.py` | resolves O9, O2, O5 and O6: mass baseline, actuator interfaces, per-variant BOMs and tube cut lengths |
+| `cad/fab_package_fullsize/scripts/build_subassemblies.py` | builds partial frame subassembly STEP files for all 12 variants (DRAFT ESTIMATE) |
+| `cad/fab_package_fullsize/scripts/fix_hd_tbx.py` | fixes the HD shank taper box STEP files at FS-HD-S and FS-HD-M |
+| `cad/fab_package_fullsize/scripts/gen_female_parts.py` | female-frame parts rebuilt parametrically from the rev B generator copy (ESTIMATE) |
+| `cad/fab_package_fullsize/scripts/gen_hd_parts.py` | Heavy Duty frame parts rebuilt parametrically (ESTIMATE) |
+| `cad/fab_package_fullsize/scripts/gen_parts_revB_copy.py` | copy of the rev B parametric frame-part generator (CadQuery) |
+| `cad/fab_package_fullsize/scripts/genlib.py` | helpers: runs the rev B generator copy with scaled primitives and checks round features |
+| `cad/fab_package_fullsize/scripts/hd_clevis_arms.py` | Heavy Duty clevis arms x1.5 on the six HD variants (DRAFT, ESTIMATE) |
+| `cad/fab_package_fullsize/scripts/make_drawings.py` | per-part draft drawing sheets and envelope layout sheet for each variant (DRAFT, ESTIMATE) |
+| `cad/fab_package_fullsize/scripts/rebuild_female_and_hd.py` | rebuilds the standard female and all HD frame parts (O3, O4) |
+| `cad/fab_package_fullsize/scripts/stepgeo.py` | STEP geometry helpers (bounding boxes) |
+| `cad/fab_package_fullsize/scripts/t10.py` | scratch check script used while building the package |
+| `cad/fab_package_fullsize/scripts/t11.py` | scratch check script used while building the package |
+| `cad/fab_package_fullsize/scripts/t3.py` | scratch check script used while building the package |
+| `cad/fab_package_fullsize/scripts/t4.py` | scratch check script used while building the package |
+| `cad/fab_package_fullsize/scripts/t5.py` | scratch check script used while building the package |
+| `cad/fab_package_fullsize/scripts/t6.py` | scratch check script used while building the package |
+| `cad/fab_package_fullsize/scripts/t7.py` | scratch check script used while building the package |
+| `cad/fab_package_fullsize/scripts/t8.py` | scratch check script used while building the package |
+| `cad/fab_package_fullsize/scripts/t9.py` | scratch check script used while building the package |
+| `cad/fab_package_fullsize/scripts/update_docs_round2.py` | updates the package docs to match the frame STEP files, drawings and HD changes added after the first draft |
+| `cad/fab_package_fullsize/scripts/update_variant_tables.py` | updates per-variant frame parts lists and BOM status text, writes the HD tube-wall table |
+| `cad/fab_package_fullsize/scripts/write_docs.py` | writes the fab package README, variant sheets and tables from fab_package_summary.json |
+
+### FS-S-male (`cad/fab_package_fullsize/variants/FS-S-male/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/variants/FS-S-male/FS-S-male_BOM_ESTIMATE.csv` | FS-S-male bill of materials (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/FS-S-male_frame_parts_list_ESTIMATE.csv` | FS-S-male frame parts list (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/FS-S-male_sim_params.json` | FS-S-male simulation parameters (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/assembly/FS-S-male_full_robot_assembly_ESTIMATE.step` | FS-S-male full robot assembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/assembly/FS-S-male_lower_leg_L_subassembly_ESTIMATE.step` | FS-S-male lower leg L subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/assembly/FS-S-male_upper_torso_subassembly_ESTIMATE.step` | FS-S-male upper torso subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/covers_hands/FS-S-male_hand_envelope_L_ESTIMATE.step` | FS-S-male hand envelope L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/covers_hands/FS-S-male_hand_envelope_R_ESTIMATE.step` | FS-S-male hand envelope R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/covers_hands/FS-S-male_head_shell_ESTIMATE.step` | FS-S-male head shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/covers_hands/FS-S-male_limb_covers_ESTIMATE.step` | FS-S-male limb covers STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/covers_hands/FS-S-male_skin_shell_ESTIMATE.step` | FS-S-male skin shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/covers_hands/FS-S-male_torso_shell_ESTIMATE.step` | FS-S-male torso shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/drawings/FS-S-male_envelope_layout_ESTIMATE.pdf` | FS-S-male envelope layout PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/drawings/FS-S-male_frame_drawings_ESTIMATE.pdf` | FS-S-male frame drawings PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/envelope/FS-S-male_sim_envelope_ESTIMATE.step` | FS-S-male simulation envelope STEP, layout (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-AK-HPT-01-L.step` | FS-S-male frame part AK-HPT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-AK-HPT-01-R.step` | FS-S-male frame part AK-HPT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-AK-LUG-01-L.step` | FS-S-male frame part AK-LUG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-AK-LUG-01-R.step` | FS-S-male frame part AK-LUG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-AK-PCR-01-L.step` | FS-S-male frame part AK-PCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-AK-PCR-01-R.step` | FS-S-male frame part AK-PCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-AK-RCR-01-L.step` | FS-S-male frame part AK-RCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-AK-RCR-01-R.step` | FS-S-male frame part AK-RCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BR-HED-01.step` | FS-S-male frame part BR-HED-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BR-HRP-01-L.step` | FS-S-male frame part BR-HRP-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BR-HRP-01-R.step` | FS-S-male frame part BR-HRP-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BR-HYR-01-L.step` | FS-S-male frame part BR-HYR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BR-HYR-01-R.step` | FS-S-male frame part BR-HYR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BR-NCK-01.step` | FS-S-male frame part BR-NCK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BR-SHR-01-L.step` | FS-S-male frame part BR-SHR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BR-SHR-01-R.step` | FS-S-male frame part BR-SHR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BR-SRY-01-L.step` | FS-S-male frame part BR-SRY-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BR-SRY-01-R.step` | FS-S-male frame part BR-SRY-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BT-POD-01-L.step` | FS-S-male frame part BT-POD-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BT-POD-01-R.step` | FS-S-male frame part BT-POD-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-BT-TRY-01.step` | FS-S-male frame part BT-TRY-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-DK-HIP-01.step` | FS-S-male frame part DK-HIP-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-DK-SHO-01.step` | FS-S-male frame part DK-SHO-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-FP-PLT-01-L.step` | FS-S-male frame part FP-PLT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-FP-PLT-01-R.step` | FS-S-male frame part FP-PLT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-FP-XBK-01.step` | FS-S-male frame part FP-XBK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-FT-FA-01.step` | FS-S-male frame part FT-FA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-FT-LG-01.step` | FS-S-male frame part FT-LG-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-FT-SH-01.step` | FS-S-male frame part FT-SH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-FT-TH-01.step` | FS-S-male frame part FT-TH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-FT-UA-01.step` | FS-S-male frame part FT-UA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-GR-CLV-01-L.step` | FS-S-male frame part GR-CLV-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-GR-CLV-01-R.step` | FS-S-male frame part GR-CLV-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-GR-EMT-01-L.step` | FS-S-male frame part GR-EMT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-GR-EMT-01-R.step` | FS-S-male frame part GR-EMT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-GR-EYK-01-L.step` | FS-S-male frame part GR-EYK-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-GR-EYK-01-R.step` | FS-S-male frame part GR-EYK-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-NK-HYB-01.step` | FS-S-male frame part NK-HYB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-NK-RLB-01.step` | FS-S-male frame part NK-RLB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-SC-BRG-01-L.step` | FS-S-male frame part SC-BRG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-SC-BRG-01-R.step` | FS-S-male frame part SC-BRG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-SC-CHA-01-L.step` | FS-S-male frame part SC-CHA-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-SC-CHA-01-R.step` | FS-S-male frame part SC-CHA-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-SC-CHB-01-L.step` | FS-S-male frame part SC-CHB-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-SC-CHB-01-R.step` | FS-S-male frame part SC-CHB-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-SC-TBX-01-L.step` | FS-S-male frame part SC-TBX-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-SC-TBX-01-R.step` | FS-S-male frame part SC-TBX-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-SC-YKE-01-L.step` | FS-S-male frame part SC-YKE-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-male/step/FS-S-male-SC-YKE-01-R.step` | FS-S-male frame part SC-YKE-01-R STEP (ESTIMATE) |
+
+### FS-S-female (`cad/fab_package_fullsize/variants/FS-S-female/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/variants/FS-S-female/FS-S-female_BOM_ESTIMATE.csv` | FS-S-female bill of materials (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/FS-S-female_frame_parts_list_ESTIMATE.csv` | FS-S-female frame parts list (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/FS-S-female_sim_params.json` | FS-S-female simulation parameters (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/assembly/FS-S-female_full_robot_assembly_ESTIMATE.step` | FS-S-female full robot assembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/assembly/FS-S-female_lower_leg_L_subassembly_ESTIMATE.step` | FS-S-female lower leg L subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/assembly/FS-S-female_upper_torso_subassembly_ESTIMATE.step` | FS-S-female upper torso subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/covers_hands/FS-S-female_hand_envelope_L_ESTIMATE.step` | FS-S-female hand envelope L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/covers_hands/FS-S-female_hand_envelope_R_ESTIMATE.step` | FS-S-female hand envelope R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/covers_hands/FS-S-female_head_shell_ESTIMATE.step` | FS-S-female head shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/covers_hands/FS-S-female_limb_covers_ESTIMATE.step` | FS-S-female limb covers STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/covers_hands/FS-S-female_skin_shell_ESTIMATE.step` | FS-S-female skin shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/covers_hands/FS-S-female_torso_shell_ESTIMATE.step` | FS-S-female torso shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/drawings/FS-S-female_envelope_layout_ESTIMATE.pdf` | FS-S-female envelope layout PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/drawings/FS-S-female_frame_drawings_ESTIMATE.pdf` | FS-S-female frame drawings PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/envelope/FS-S-female_sim_envelope_ESTIMATE.step` | FS-S-female simulation envelope STEP, layout (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-AK-HPT-01-L.step` | FS-S-female frame part AK-HPT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-AK-HPT-01-R.step` | FS-S-female frame part AK-HPT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-AK-LUG-01-L.step` | FS-S-female frame part AK-LUG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-AK-LUG-01-R.step` | FS-S-female frame part AK-LUG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-AK-PCR-01-L.step` | FS-S-female frame part AK-PCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-AK-PCR-01-R.step` | FS-S-female frame part AK-PCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-AK-RCR-01-L.step` | FS-S-female frame part AK-RCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-AK-RCR-01-R.step` | FS-S-female frame part AK-RCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BR-HED-01.step` | FS-S-female frame part BR-HED-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BR-HRP-01-L.step` | FS-S-female frame part BR-HRP-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BR-HRP-01-R.step` | FS-S-female frame part BR-HRP-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BR-HYR-01-L.step` | FS-S-female frame part BR-HYR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BR-HYR-01-R.step` | FS-S-female frame part BR-HYR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BR-NCK-01.step` | FS-S-female frame part BR-NCK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BR-SHR-01-L.step` | FS-S-female frame part BR-SHR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BR-SHR-01-R.step` | FS-S-female frame part BR-SHR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BR-SRY-01-L.step` | FS-S-female frame part BR-SRY-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BR-SRY-01-R.step` | FS-S-female frame part BR-SRY-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BT-POD-01-L.step` | FS-S-female frame part BT-POD-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BT-POD-01-R.step` | FS-S-female frame part BT-POD-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-BT-TRY-01.step` | FS-S-female frame part BT-TRY-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-DK-HIP-01.step` | FS-S-female frame part DK-HIP-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-DK-SHO-01.step` | FS-S-female frame part DK-SHO-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-FP-PLT-01-L.step` | FS-S-female frame part FP-PLT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-FP-PLT-01-R.step` | FS-S-female frame part FP-PLT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-FP-XBK-01.step` | FS-S-female frame part FP-XBK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-FT-FA-01.step` | FS-S-female frame part FT-FA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-FT-LG-01.step` | FS-S-female frame part FT-LG-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-FT-SH-01.step` | FS-S-female frame part FT-SH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-FT-TH-01.step` | FS-S-female frame part FT-TH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-FT-UA-01.step` | FS-S-female frame part FT-UA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-GR-CLV-01-L.step` | FS-S-female frame part GR-CLV-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-GR-CLV-01-R.step` | FS-S-female frame part GR-CLV-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-GR-EMT-01-L.step` | FS-S-female frame part GR-EMT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-GR-EMT-01-R.step` | FS-S-female frame part GR-EMT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-GR-EYK-01-L.step` | FS-S-female frame part GR-EYK-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-GR-EYK-01-R.step` | FS-S-female frame part GR-EYK-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-NK-HYB-01.step` | FS-S-female frame part NK-HYB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-NK-RLB-01.step` | FS-S-female frame part NK-RLB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-SC-BRG-01-L.step` | FS-S-female frame part SC-BRG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-SC-BRG-01-R.step` | FS-S-female frame part SC-BRG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-SC-CHA-01-L.step` | FS-S-female frame part SC-CHA-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-SC-CHA-01-R.step` | FS-S-female frame part SC-CHA-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-SC-CHB-01-L.step` | FS-S-female frame part SC-CHB-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-SC-CHB-01-R.step` | FS-S-female frame part SC-CHB-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-SC-TBX-01-L.step` | FS-S-female frame part SC-TBX-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-SC-TBX-01-R.step` | FS-S-female frame part SC-TBX-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-SC-YKE-01-L.step` | FS-S-female frame part SC-YKE-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-S-female/step/FS-S-female-SC-YKE-01-R.step` | FS-S-female frame part SC-YKE-01-R STEP (ESTIMATE) |
+
+### FS-HD-S-male (`cad/fab_package_fullsize/variants/FS-HD-S-male/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/FS-HD-S-male_BOM_ESTIMATE.csv` | FS-HD-S-male bill of materials (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/FS-HD-S-male_frame_parts_list_ESTIMATE.csv` | FS-HD-S-male frame parts list (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/FS-HD-S-male_sim_params.json` | FS-HD-S-male simulation parameters (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/assembly/FS-HD-S-male_full_robot_assembly_ESTIMATE.step` | FS-HD-S-male full robot assembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/assembly/FS-HD-S-male_lower_leg_L_subassembly_ESTIMATE.step` | FS-HD-S-male lower leg L subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/assembly/FS-HD-S-male_upper_torso_subassembly_ESTIMATE.step` | FS-HD-S-male upper torso subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/covers_hands/FS-HD-S-male_hand_envelope_L_ESTIMATE.step` | FS-HD-S-male hand envelope L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/covers_hands/FS-HD-S-male_hand_envelope_R_ESTIMATE.step` | FS-HD-S-male hand envelope R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/covers_hands/FS-HD-S-male_head_shell_ESTIMATE.step` | FS-HD-S-male head shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/covers_hands/FS-HD-S-male_limb_covers_ESTIMATE.step` | FS-HD-S-male limb covers STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/covers_hands/FS-HD-S-male_skin_shell_ESTIMATE.step` | FS-HD-S-male skin shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/covers_hands/FS-HD-S-male_torso_shell_ESTIMATE.step` | FS-HD-S-male torso shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/drawings/FS-HD-S-male_envelope_layout_ESTIMATE.pdf` | FS-HD-S-male envelope layout PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/drawings/FS-HD-S-male_frame_drawings_ESTIMATE.pdf` | FS-HD-S-male frame drawings PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/envelope/FS-HD-S-male_sim_envelope_ESTIMATE.step` | FS-HD-S-male simulation envelope STEP, layout (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-AK-HPT-01-L.step` | FS-HD-S-male frame part AK-HPT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-AK-HPT-01-R.step` | FS-HD-S-male frame part AK-HPT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-AK-LUG-01-L.step` | FS-HD-S-male frame part AK-LUG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-AK-LUG-01-R.step` | FS-HD-S-male frame part AK-LUG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-AK-PCR-01-L.step` | FS-HD-S-male frame part AK-PCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-AK-PCR-01-R.step` | FS-HD-S-male frame part AK-PCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-AK-RCR-01-L.step` | FS-HD-S-male frame part AK-RCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-AK-RCR-01-R.step` | FS-HD-S-male frame part AK-RCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BR-HED-01.step` | FS-HD-S-male frame part BR-HED-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BR-HRP-01-L.step` | FS-HD-S-male frame part BR-HRP-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BR-HRP-01-R.step` | FS-HD-S-male frame part BR-HRP-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BR-HYR-01-L.step` | FS-HD-S-male frame part BR-HYR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BR-HYR-01-R.step` | FS-HD-S-male frame part BR-HYR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BR-NCK-01.step` | FS-HD-S-male frame part BR-NCK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BR-SHR-01-L.step` | FS-HD-S-male frame part BR-SHR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BR-SHR-01-R.step` | FS-HD-S-male frame part BR-SHR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BR-SRY-01-L.step` | FS-HD-S-male frame part BR-SRY-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BR-SRY-01-R.step` | FS-HD-S-male frame part BR-SRY-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BT-POD-01-L.step` | FS-HD-S-male frame part BT-POD-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BT-POD-01-R.step` | FS-HD-S-male frame part BT-POD-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-BT-TRY-01.step` | FS-HD-S-male frame part BT-TRY-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-DK-HIP-01.step` | FS-HD-S-male frame part DK-HIP-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-DK-SHO-01.step` | FS-HD-S-male frame part DK-SHO-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-FP-PLT-01-L.step` | FS-HD-S-male frame part FP-PLT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-FP-PLT-01-R.step` | FS-HD-S-male frame part FP-PLT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-FP-XBK-01.step` | FS-HD-S-male frame part FP-XBK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-FT-FA-01.step` | FS-HD-S-male frame part FT-FA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-FT-LG-01.step` | FS-HD-S-male frame part FT-LG-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-FT-SH-01.step` | FS-HD-S-male frame part FT-SH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-FT-TH-01.step` | FS-HD-S-male frame part FT-TH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-FT-UA-01.step` | FS-HD-S-male frame part FT-UA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-GR-CLV-01-L.step` | FS-HD-S-male frame part GR-CLV-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-GR-CLV-01-R.step` | FS-HD-S-male frame part GR-CLV-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-GR-EMT-01-L.step` | FS-HD-S-male frame part GR-EMT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-GR-EMT-01-R.step` | FS-HD-S-male frame part GR-EMT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-GR-EYK-01-L.step` | FS-HD-S-male frame part GR-EYK-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-GR-EYK-01-R.step` | FS-HD-S-male frame part GR-EYK-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-NK-HYB-01.step` | FS-HD-S-male frame part NK-HYB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-NK-RLB-01.step` | FS-HD-S-male frame part NK-RLB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-SC-BRG-01-L.step` | FS-HD-S-male frame part SC-BRG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-SC-BRG-01-R.step` | FS-HD-S-male frame part SC-BRG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-SC-CHA-01-L.step` | FS-HD-S-male frame part SC-CHA-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-SC-CHA-01-R.step` | FS-HD-S-male frame part SC-CHA-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-SC-CHB-01-L.step` | FS-HD-S-male frame part SC-CHB-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-SC-CHB-01-R.step` | FS-HD-S-male frame part SC-CHB-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-SC-TBX-01-L.step` | FS-HD-S-male frame part SC-TBX-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-SC-TBX-01-R.step` | FS-HD-S-male frame part SC-TBX-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-SC-YKE-01-L.step` | FS-HD-S-male frame part SC-YKE-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-male/step/FS-HD-S-male-SC-YKE-01-R.step` | FS-HD-S-male frame part SC-YKE-01-R STEP (ESTIMATE) |
+
+### FS-HD-S-female (`cad/fab_package_fullsize/variants/FS-HD-S-female/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/FS-HD-S-female_BOM_ESTIMATE.csv` | FS-HD-S-female bill of materials (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/FS-HD-S-female_frame_parts_list_ESTIMATE.csv` | FS-HD-S-female frame parts list (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/FS-HD-S-female_sim_params.json` | FS-HD-S-female simulation parameters (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/assembly/FS-HD-S-female_full_robot_assembly_ESTIMATE.step` | FS-HD-S-female full robot assembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/assembly/FS-HD-S-female_lower_leg_L_subassembly_ESTIMATE.step` | FS-HD-S-female lower leg L subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/assembly/FS-HD-S-female_upper_torso_subassembly_ESTIMATE.step` | FS-HD-S-female upper torso subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/covers_hands/FS-HD-S-female_hand_envelope_L_ESTIMATE.step` | FS-HD-S-female hand envelope L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/covers_hands/FS-HD-S-female_hand_envelope_R_ESTIMATE.step` | FS-HD-S-female hand envelope R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/covers_hands/FS-HD-S-female_head_shell_ESTIMATE.step` | FS-HD-S-female head shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/covers_hands/FS-HD-S-female_limb_covers_ESTIMATE.step` | FS-HD-S-female limb covers STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/covers_hands/FS-HD-S-female_skin_shell_ESTIMATE.step` | FS-HD-S-female skin shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/covers_hands/FS-HD-S-female_torso_shell_ESTIMATE.step` | FS-HD-S-female torso shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/drawings/FS-HD-S-female_envelope_layout_ESTIMATE.pdf` | FS-HD-S-female envelope layout PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/drawings/FS-HD-S-female_frame_drawings_ESTIMATE.pdf` | FS-HD-S-female frame drawings PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/envelope/FS-HD-S-female_sim_envelope_ESTIMATE.step` | FS-HD-S-female simulation envelope STEP, layout (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-AK-HPT-01-L.step` | FS-HD-S-female frame part AK-HPT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-AK-HPT-01-R.step` | FS-HD-S-female frame part AK-HPT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-AK-LUG-01-L.step` | FS-HD-S-female frame part AK-LUG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-AK-LUG-01-R.step` | FS-HD-S-female frame part AK-LUG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-AK-PCR-01-L.step` | FS-HD-S-female frame part AK-PCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-AK-PCR-01-R.step` | FS-HD-S-female frame part AK-PCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-AK-RCR-01-L.step` | FS-HD-S-female frame part AK-RCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-AK-RCR-01-R.step` | FS-HD-S-female frame part AK-RCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BR-HED-01.step` | FS-HD-S-female frame part BR-HED-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BR-HRP-01-L.step` | FS-HD-S-female frame part BR-HRP-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BR-HRP-01-R.step` | FS-HD-S-female frame part BR-HRP-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BR-HYR-01-L.step` | FS-HD-S-female frame part BR-HYR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BR-HYR-01-R.step` | FS-HD-S-female frame part BR-HYR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BR-NCK-01.step` | FS-HD-S-female frame part BR-NCK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BR-SHR-01-L.step` | FS-HD-S-female frame part BR-SHR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BR-SHR-01-R.step` | FS-HD-S-female frame part BR-SHR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BR-SRY-01-L.step` | FS-HD-S-female frame part BR-SRY-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BR-SRY-01-R.step` | FS-HD-S-female frame part BR-SRY-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BT-POD-01-L.step` | FS-HD-S-female frame part BT-POD-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BT-POD-01-R.step` | FS-HD-S-female frame part BT-POD-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-BT-TRY-01.step` | FS-HD-S-female frame part BT-TRY-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-DK-HIP-01.step` | FS-HD-S-female frame part DK-HIP-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-DK-SHO-01.step` | FS-HD-S-female frame part DK-SHO-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-FP-PLT-01-L.step` | FS-HD-S-female frame part FP-PLT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-FP-PLT-01-R.step` | FS-HD-S-female frame part FP-PLT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-FP-XBK-01.step` | FS-HD-S-female frame part FP-XBK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-FT-FA-01.step` | FS-HD-S-female frame part FT-FA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-FT-LG-01.step` | FS-HD-S-female frame part FT-LG-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-FT-SH-01.step` | FS-HD-S-female frame part FT-SH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-FT-TH-01.step` | FS-HD-S-female frame part FT-TH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-FT-UA-01.step` | FS-HD-S-female frame part FT-UA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-GR-CLV-01-L.step` | FS-HD-S-female frame part GR-CLV-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-GR-CLV-01-R.step` | FS-HD-S-female frame part GR-CLV-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-GR-EMT-01-L.step` | FS-HD-S-female frame part GR-EMT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-GR-EMT-01-R.step` | FS-HD-S-female frame part GR-EMT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-GR-EYK-01-L.step` | FS-HD-S-female frame part GR-EYK-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-GR-EYK-01-R.step` | FS-HD-S-female frame part GR-EYK-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-NK-HYB-01.step` | FS-HD-S-female frame part NK-HYB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-NK-RLB-01.step` | FS-HD-S-female frame part NK-RLB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-SC-BRG-01-L.step` | FS-HD-S-female frame part SC-BRG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-SC-BRG-01-R.step` | FS-HD-S-female frame part SC-BRG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-SC-CHA-01-L.step` | FS-HD-S-female frame part SC-CHA-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-SC-CHA-01-R.step` | FS-HD-S-female frame part SC-CHA-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-SC-CHB-01-L.step` | FS-HD-S-female frame part SC-CHB-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-SC-CHB-01-R.step` | FS-HD-S-female frame part SC-CHB-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-SC-TBX-01-L.step` | FS-HD-S-female frame part SC-TBX-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-SC-TBX-01-R.step` | FS-HD-S-female frame part SC-TBX-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-SC-YKE-01-L.step` | FS-HD-S-female frame part SC-YKE-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-S-female/step/FS-HD-S-female-SC-YKE-01-R.step` | FS-HD-S-female frame part SC-YKE-01-R STEP (ESTIMATE) |
+
+### FS-M-male (`cad/fab_package_fullsize/variants/FS-M-male/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/variants/FS-M-male/FS-M-male_BOM_ESTIMATE.csv` | FS-M-male bill of materials (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/FS-M-male_frame_parts_list_ESTIMATE.csv` | FS-M-male frame parts list (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/FS-M-male_sim_params.json` | FS-M-male simulation parameters (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/assembly/FS-M-male_full_robot_assembly_ESTIMATE.step` | FS-M-male full robot assembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/assembly/FS-M-male_lower_leg_L_subassembly_ESTIMATE.step` | FS-M-male lower leg L subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/assembly/FS-M-male_upper_torso_subassembly_ESTIMATE.step` | FS-M-male upper torso subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/covers_hands/FS-M-male_hand_envelope_L_ESTIMATE.step` | FS-M-male hand envelope L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/covers_hands/FS-M-male_hand_envelope_R_ESTIMATE.step` | FS-M-male hand envelope R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/covers_hands/FS-M-male_head_shell_ESTIMATE.step` | FS-M-male head shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/covers_hands/FS-M-male_limb_covers_ESTIMATE.step` | FS-M-male limb covers STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/covers_hands/FS-M-male_skin_shell_ESTIMATE.step` | FS-M-male skin shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/covers_hands/FS-M-male_torso_shell_ESTIMATE.step` | FS-M-male torso shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/drawings/FS-M-male_envelope_layout_ESTIMATE.pdf` | FS-M-male envelope layout PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/drawings/FS-M-male_frame_drawings_ESTIMATE.pdf` | FS-M-male frame drawings PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/envelope/FS-M-male_sim_envelope_ESTIMATE.step` | FS-M-male simulation envelope STEP, layout (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-AK-HPT-01-L.step` | FS-M-male frame part AK-HPT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-AK-HPT-01-R.step` | FS-M-male frame part AK-HPT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-AK-LUG-01-L.step` | FS-M-male frame part AK-LUG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-AK-LUG-01-R.step` | FS-M-male frame part AK-LUG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-AK-PCR-01-L.step` | FS-M-male frame part AK-PCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-AK-PCR-01-R.step` | FS-M-male frame part AK-PCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-AK-RCR-01-L.step` | FS-M-male frame part AK-RCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-AK-RCR-01-R.step` | FS-M-male frame part AK-RCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BR-HED-01.step` | FS-M-male frame part BR-HED-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BR-HRP-01-L.step` | FS-M-male frame part BR-HRP-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BR-HRP-01-R.step` | FS-M-male frame part BR-HRP-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BR-HYR-01-L.step` | FS-M-male frame part BR-HYR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BR-HYR-01-R.step` | FS-M-male frame part BR-HYR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BR-NCK-01.step` | FS-M-male frame part BR-NCK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BR-SHR-01-L.step` | FS-M-male frame part BR-SHR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BR-SHR-01-R.step` | FS-M-male frame part BR-SHR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BR-SRY-01-L.step` | FS-M-male frame part BR-SRY-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BR-SRY-01-R.step` | FS-M-male frame part BR-SRY-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BT-POD-01-L.step` | FS-M-male frame part BT-POD-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BT-POD-01-R.step` | FS-M-male frame part BT-POD-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-BT-TRY-01.step` | FS-M-male frame part BT-TRY-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-DK-HIP-01.step` | FS-M-male frame part DK-HIP-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-DK-SHO-01.step` | FS-M-male frame part DK-SHO-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-FP-PLT-01-L.step` | FS-M-male frame part FP-PLT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-FP-PLT-01-R.step` | FS-M-male frame part FP-PLT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-FP-XBK-01.step` | FS-M-male frame part FP-XBK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-FT-FA-01.step` | FS-M-male frame part FT-FA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-FT-LG-01.step` | FS-M-male frame part FT-LG-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-FT-SH-01.step` | FS-M-male frame part FT-SH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-FT-TH-01.step` | FS-M-male frame part FT-TH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-FT-UA-01.step` | FS-M-male frame part FT-UA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-GR-CLV-01-L.step` | FS-M-male frame part GR-CLV-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-GR-CLV-01-R.step` | FS-M-male frame part GR-CLV-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-GR-EMT-01-L.step` | FS-M-male frame part GR-EMT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-GR-EMT-01-R.step` | FS-M-male frame part GR-EMT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-GR-EYK-01-L.step` | FS-M-male frame part GR-EYK-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-GR-EYK-01-R.step` | FS-M-male frame part GR-EYK-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-NK-HYB-01.step` | FS-M-male frame part NK-HYB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-NK-RLB-01.step` | FS-M-male frame part NK-RLB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-SC-BRG-01-L.step` | FS-M-male frame part SC-BRG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-SC-BRG-01-R.step` | FS-M-male frame part SC-BRG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-SC-CHA-01-L.step` | FS-M-male frame part SC-CHA-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-SC-CHA-01-R.step` | FS-M-male frame part SC-CHA-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-SC-CHB-01-L.step` | FS-M-male frame part SC-CHB-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-SC-CHB-01-R.step` | FS-M-male frame part SC-CHB-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-SC-TBX-01-L.step` | FS-M-male frame part SC-TBX-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-SC-TBX-01-R.step` | FS-M-male frame part SC-TBX-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-SC-YKE-01-L.step` | FS-M-male frame part SC-YKE-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-male/step/FS-M-male-SC-YKE-01-R.step` | FS-M-male frame part SC-YKE-01-R STEP (ESTIMATE) |
+
+### FS-M-female (`cad/fab_package_fullsize/variants/FS-M-female/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/variants/FS-M-female/FS-M-female_BOM_ESTIMATE.csv` | FS-M-female bill of materials (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/FS-M-female_frame_parts_list_ESTIMATE.csv` | FS-M-female frame parts list (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/FS-M-female_sim_params.json` | FS-M-female simulation parameters (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/assembly/FS-M-female_full_robot_assembly_ESTIMATE.step` | FS-M-female full robot assembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/assembly/FS-M-female_lower_leg_L_subassembly_ESTIMATE.step` | FS-M-female lower leg L subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/assembly/FS-M-female_upper_torso_subassembly_ESTIMATE.step` | FS-M-female upper torso subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/covers_hands/FS-M-female_hand_envelope_L_ESTIMATE.step` | FS-M-female hand envelope L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/covers_hands/FS-M-female_hand_envelope_R_ESTIMATE.step` | FS-M-female hand envelope R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/covers_hands/FS-M-female_head_shell_ESTIMATE.step` | FS-M-female head shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/covers_hands/FS-M-female_limb_covers_ESTIMATE.step` | FS-M-female limb covers STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/covers_hands/FS-M-female_skin_shell_ESTIMATE.step` | FS-M-female skin shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/covers_hands/FS-M-female_torso_shell_ESTIMATE.step` | FS-M-female torso shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/drawings/FS-M-female_envelope_layout_ESTIMATE.pdf` | FS-M-female envelope layout PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/drawings/FS-M-female_frame_drawings_ESTIMATE.pdf` | FS-M-female frame drawings PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/envelope/FS-M-female_sim_envelope_ESTIMATE.step` | FS-M-female simulation envelope STEP, layout (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-AK-HPT-01-L.step` | FS-M-female frame part AK-HPT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-AK-HPT-01-R.step` | FS-M-female frame part AK-HPT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-AK-LUG-01-L.step` | FS-M-female frame part AK-LUG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-AK-LUG-01-R.step` | FS-M-female frame part AK-LUG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-AK-PCR-01-L.step` | FS-M-female frame part AK-PCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-AK-PCR-01-R.step` | FS-M-female frame part AK-PCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-AK-RCR-01-L.step` | FS-M-female frame part AK-RCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-AK-RCR-01-R.step` | FS-M-female frame part AK-RCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BR-HED-01.step` | FS-M-female frame part BR-HED-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BR-HRP-01-L.step` | FS-M-female frame part BR-HRP-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BR-HRP-01-R.step` | FS-M-female frame part BR-HRP-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BR-HYR-01-L.step` | FS-M-female frame part BR-HYR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BR-HYR-01-R.step` | FS-M-female frame part BR-HYR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BR-NCK-01.step` | FS-M-female frame part BR-NCK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BR-SHR-01-L.step` | FS-M-female frame part BR-SHR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BR-SHR-01-R.step` | FS-M-female frame part BR-SHR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BR-SRY-01-L.step` | FS-M-female frame part BR-SRY-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BR-SRY-01-R.step` | FS-M-female frame part BR-SRY-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BT-POD-01-L.step` | FS-M-female frame part BT-POD-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BT-POD-01-R.step` | FS-M-female frame part BT-POD-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-BT-TRY-01.step` | FS-M-female frame part BT-TRY-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-DK-HIP-01.step` | FS-M-female frame part DK-HIP-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-DK-SHO-01.step` | FS-M-female frame part DK-SHO-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-FP-PLT-01-L.step` | FS-M-female frame part FP-PLT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-FP-PLT-01-R.step` | FS-M-female frame part FP-PLT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-FP-XBK-01.step` | FS-M-female frame part FP-XBK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-FT-FA-01.step` | FS-M-female frame part FT-FA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-FT-LG-01.step` | FS-M-female frame part FT-LG-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-FT-SH-01.step` | FS-M-female frame part FT-SH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-FT-TH-01.step` | FS-M-female frame part FT-TH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-FT-UA-01.step` | FS-M-female frame part FT-UA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-GR-CLV-01-L.step` | FS-M-female frame part GR-CLV-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-GR-CLV-01-R.step` | FS-M-female frame part GR-CLV-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-GR-EMT-01-L.step` | FS-M-female frame part GR-EMT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-GR-EMT-01-R.step` | FS-M-female frame part GR-EMT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-GR-EYK-01-L.step` | FS-M-female frame part GR-EYK-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-GR-EYK-01-R.step` | FS-M-female frame part GR-EYK-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-NK-HYB-01.step` | FS-M-female frame part NK-HYB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-NK-RLB-01.step` | FS-M-female frame part NK-RLB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-SC-BRG-01-L.step` | FS-M-female frame part SC-BRG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-SC-BRG-01-R.step` | FS-M-female frame part SC-BRG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-SC-CHA-01-L.step` | FS-M-female frame part SC-CHA-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-SC-CHA-01-R.step` | FS-M-female frame part SC-CHA-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-SC-CHB-01-L.step` | FS-M-female frame part SC-CHB-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-SC-CHB-01-R.step` | FS-M-female frame part SC-CHB-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-SC-TBX-01-L.step` | FS-M-female frame part SC-TBX-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-SC-TBX-01-R.step` | FS-M-female frame part SC-TBX-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-SC-YKE-01-L.step` | FS-M-female frame part SC-YKE-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-M-female/step/FS-M-female-SC-YKE-01-R.step` | FS-M-female frame part SC-YKE-01-R STEP (ESTIMATE) |
+
+### FS-HD-M-male (`cad/fab_package_fullsize/variants/FS-HD-M-male/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/FS-HD-M-male_BOM_ESTIMATE.csv` | FS-HD-M-male bill of materials (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/FS-HD-M-male_frame_parts_list_ESTIMATE.csv` | FS-HD-M-male frame parts list (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/FS-HD-M-male_sim_params.json` | FS-HD-M-male simulation parameters (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/assembly/FS-HD-M-male_full_robot_assembly_ESTIMATE.step` | FS-HD-M-male full robot assembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/assembly/FS-HD-M-male_lower_leg_L_subassembly_ESTIMATE.step` | FS-HD-M-male lower leg L subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/assembly/FS-HD-M-male_upper_torso_subassembly_ESTIMATE.step` | FS-HD-M-male upper torso subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/covers_hands/FS-HD-M-male_hand_envelope_L_ESTIMATE.step` | FS-HD-M-male hand envelope L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/covers_hands/FS-HD-M-male_hand_envelope_R_ESTIMATE.step` | FS-HD-M-male hand envelope R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/covers_hands/FS-HD-M-male_head_shell_ESTIMATE.step` | FS-HD-M-male head shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/covers_hands/FS-HD-M-male_limb_covers_ESTIMATE.step` | FS-HD-M-male limb covers STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/covers_hands/FS-HD-M-male_skin_shell_ESTIMATE.step` | FS-HD-M-male skin shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/covers_hands/FS-HD-M-male_torso_shell_ESTIMATE.step` | FS-HD-M-male torso shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/drawings/FS-HD-M-male_envelope_layout_ESTIMATE.pdf` | FS-HD-M-male envelope layout PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/drawings/FS-HD-M-male_frame_drawings_ESTIMATE.pdf` | FS-HD-M-male frame drawings PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/envelope/FS-HD-M-male_sim_envelope_ESTIMATE.step` | FS-HD-M-male simulation envelope STEP, layout (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-AK-HPT-01-L.step` | FS-HD-M-male frame part AK-HPT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-AK-HPT-01-R.step` | FS-HD-M-male frame part AK-HPT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-AK-LUG-01-L.step` | FS-HD-M-male frame part AK-LUG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-AK-LUG-01-R.step` | FS-HD-M-male frame part AK-LUG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-AK-PCR-01-L.step` | FS-HD-M-male frame part AK-PCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-AK-PCR-01-R.step` | FS-HD-M-male frame part AK-PCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-AK-RCR-01-L.step` | FS-HD-M-male frame part AK-RCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-AK-RCR-01-R.step` | FS-HD-M-male frame part AK-RCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BR-HED-01.step` | FS-HD-M-male frame part BR-HED-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BR-HRP-01-L.step` | FS-HD-M-male frame part BR-HRP-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BR-HRP-01-R.step` | FS-HD-M-male frame part BR-HRP-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BR-HYR-01-L.step` | FS-HD-M-male frame part BR-HYR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BR-HYR-01-R.step` | FS-HD-M-male frame part BR-HYR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BR-NCK-01.step` | FS-HD-M-male frame part BR-NCK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BR-SHR-01-L.step` | FS-HD-M-male frame part BR-SHR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BR-SHR-01-R.step` | FS-HD-M-male frame part BR-SHR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BR-SRY-01-L.step` | FS-HD-M-male frame part BR-SRY-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BR-SRY-01-R.step` | FS-HD-M-male frame part BR-SRY-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BT-POD-01-L.step` | FS-HD-M-male frame part BT-POD-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BT-POD-01-R.step` | FS-HD-M-male frame part BT-POD-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-BT-TRY-01.step` | FS-HD-M-male frame part BT-TRY-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-DK-HIP-01.step` | FS-HD-M-male frame part DK-HIP-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-DK-SHO-01.step` | FS-HD-M-male frame part DK-SHO-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-FP-PLT-01-L.step` | FS-HD-M-male frame part FP-PLT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-FP-PLT-01-R.step` | FS-HD-M-male frame part FP-PLT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-FP-XBK-01.step` | FS-HD-M-male frame part FP-XBK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-FT-FA-01.step` | FS-HD-M-male frame part FT-FA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-FT-LG-01.step` | FS-HD-M-male frame part FT-LG-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-FT-SH-01.step` | FS-HD-M-male frame part FT-SH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-FT-TH-01.step` | FS-HD-M-male frame part FT-TH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-FT-UA-01.step` | FS-HD-M-male frame part FT-UA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-GR-CLV-01-L.step` | FS-HD-M-male frame part GR-CLV-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-GR-CLV-01-R.step` | FS-HD-M-male frame part GR-CLV-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-GR-EMT-01-L.step` | FS-HD-M-male frame part GR-EMT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-GR-EMT-01-R.step` | FS-HD-M-male frame part GR-EMT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-GR-EYK-01-L.step` | FS-HD-M-male frame part GR-EYK-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-GR-EYK-01-R.step` | FS-HD-M-male frame part GR-EYK-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-NK-HYB-01.step` | FS-HD-M-male frame part NK-HYB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-NK-RLB-01.step` | FS-HD-M-male frame part NK-RLB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-SC-BRG-01-L.step` | FS-HD-M-male frame part SC-BRG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-SC-BRG-01-R.step` | FS-HD-M-male frame part SC-BRG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-SC-CHA-01-L.step` | FS-HD-M-male frame part SC-CHA-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-SC-CHA-01-R.step` | FS-HD-M-male frame part SC-CHA-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-SC-CHB-01-L.step` | FS-HD-M-male frame part SC-CHB-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-SC-CHB-01-R.step` | FS-HD-M-male frame part SC-CHB-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-SC-TBX-01-L.step` | FS-HD-M-male frame part SC-TBX-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-SC-TBX-01-R.step` | FS-HD-M-male frame part SC-TBX-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-SC-YKE-01-L.step` | FS-HD-M-male frame part SC-YKE-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-male/step/FS-HD-M-male-SC-YKE-01-R.step` | FS-HD-M-male frame part SC-YKE-01-R STEP (ESTIMATE) |
+
+### FS-HD-M-female (`cad/fab_package_fullsize/variants/FS-HD-M-female/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/FS-HD-M-female_BOM_ESTIMATE.csv` | FS-HD-M-female bill of materials (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/FS-HD-M-female_frame_parts_list_ESTIMATE.csv` | FS-HD-M-female frame parts list (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/FS-HD-M-female_sim_params.json` | FS-HD-M-female simulation parameters (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/assembly/FS-HD-M-female_full_robot_assembly_ESTIMATE.step` | FS-HD-M-female full robot assembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/assembly/FS-HD-M-female_lower_leg_L_subassembly_ESTIMATE.step` | FS-HD-M-female lower leg L subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/assembly/FS-HD-M-female_upper_torso_subassembly_ESTIMATE.step` | FS-HD-M-female upper torso subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/covers_hands/FS-HD-M-female_hand_envelope_L_ESTIMATE.step` | FS-HD-M-female hand envelope L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/covers_hands/FS-HD-M-female_hand_envelope_R_ESTIMATE.step` | FS-HD-M-female hand envelope R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/covers_hands/FS-HD-M-female_head_shell_ESTIMATE.step` | FS-HD-M-female head shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/covers_hands/FS-HD-M-female_limb_covers_ESTIMATE.step` | FS-HD-M-female limb covers STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/covers_hands/FS-HD-M-female_skin_shell_ESTIMATE.step` | FS-HD-M-female skin shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/covers_hands/FS-HD-M-female_torso_shell_ESTIMATE.step` | FS-HD-M-female torso shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/drawings/FS-HD-M-female_envelope_layout_ESTIMATE.pdf` | FS-HD-M-female envelope layout PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/drawings/FS-HD-M-female_frame_drawings_ESTIMATE.pdf` | FS-HD-M-female frame drawings PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/envelope/FS-HD-M-female_sim_envelope_ESTIMATE.step` | FS-HD-M-female simulation envelope STEP, layout (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-AK-HPT-01-L.step` | FS-HD-M-female frame part AK-HPT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-AK-HPT-01-R.step` | FS-HD-M-female frame part AK-HPT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-AK-LUG-01-L.step` | FS-HD-M-female frame part AK-LUG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-AK-LUG-01-R.step` | FS-HD-M-female frame part AK-LUG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-AK-PCR-01-L.step` | FS-HD-M-female frame part AK-PCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-AK-PCR-01-R.step` | FS-HD-M-female frame part AK-PCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-AK-RCR-01-L.step` | FS-HD-M-female frame part AK-RCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-AK-RCR-01-R.step` | FS-HD-M-female frame part AK-RCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BR-HED-01.step` | FS-HD-M-female frame part BR-HED-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BR-HRP-01-L.step` | FS-HD-M-female frame part BR-HRP-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BR-HRP-01-R.step` | FS-HD-M-female frame part BR-HRP-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BR-HYR-01-L.step` | FS-HD-M-female frame part BR-HYR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BR-HYR-01-R.step` | FS-HD-M-female frame part BR-HYR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BR-NCK-01.step` | FS-HD-M-female frame part BR-NCK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BR-SHR-01-L.step` | FS-HD-M-female frame part BR-SHR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BR-SHR-01-R.step` | FS-HD-M-female frame part BR-SHR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BR-SRY-01-L.step` | FS-HD-M-female frame part BR-SRY-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BR-SRY-01-R.step` | FS-HD-M-female frame part BR-SRY-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BT-POD-01-L.step` | FS-HD-M-female frame part BT-POD-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BT-POD-01-R.step` | FS-HD-M-female frame part BT-POD-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-BT-TRY-01.step` | FS-HD-M-female frame part BT-TRY-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-DK-HIP-01.step` | FS-HD-M-female frame part DK-HIP-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-DK-SHO-01.step` | FS-HD-M-female frame part DK-SHO-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-FP-PLT-01-L.step` | FS-HD-M-female frame part FP-PLT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-FP-PLT-01-R.step` | FS-HD-M-female frame part FP-PLT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-FP-XBK-01.step` | FS-HD-M-female frame part FP-XBK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-FT-FA-01.step` | FS-HD-M-female frame part FT-FA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-FT-LG-01.step` | FS-HD-M-female frame part FT-LG-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-FT-SH-01.step` | FS-HD-M-female frame part FT-SH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-FT-TH-01.step` | FS-HD-M-female frame part FT-TH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-FT-UA-01.step` | FS-HD-M-female frame part FT-UA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-GR-CLV-01-L.step` | FS-HD-M-female frame part GR-CLV-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-GR-CLV-01-R.step` | FS-HD-M-female frame part GR-CLV-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-GR-EMT-01-L.step` | FS-HD-M-female frame part GR-EMT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-GR-EMT-01-R.step` | FS-HD-M-female frame part GR-EMT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-GR-EYK-01-L.step` | FS-HD-M-female frame part GR-EYK-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-GR-EYK-01-R.step` | FS-HD-M-female frame part GR-EYK-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-NK-HYB-01.step` | FS-HD-M-female frame part NK-HYB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-NK-RLB-01.step` | FS-HD-M-female frame part NK-RLB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-SC-BRG-01-L.step` | FS-HD-M-female frame part SC-BRG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-SC-BRG-01-R.step` | FS-HD-M-female frame part SC-BRG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-SC-CHA-01-L.step` | FS-HD-M-female frame part SC-CHA-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-SC-CHA-01-R.step` | FS-HD-M-female frame part SC-CHA-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-SC-CHB-01-L.step` | FS-HD-M-female frame part SC-CHB-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-SC-CHB-01-R.step` | FS-HD-M-female frame part SC-CHB-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-SC-TBX-01-L.step` | FS-HD-M-female frame part SC-TBX-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-SC-TBX-01-R.step` | FS-HD-M-female frame part SC-TBX-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-SC-YKE-01-L.step` | FS-HD-M-female frame part SC-YKE-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-M-female/step/FS-HD-M-female-SC-YKE-01-R.step` | FS-HD-M-female frame part SC-YKE-01-R STEP (ESTIMATE) |
+
+### FS-L-male (`cad/fab_package_fullsize/variants/FS-L-male/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/variants/FS-L-male/FS-L-male_BOM_ESTIMATE.csv` | FS-L-male bill of materials (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/FS-L-male_frame_parts_list_ESTIMATE.csv` | FS-L-male frame parts list (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/FS-L-male_sim_params.json` | FS-L-male simulation parameters (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/assembly/FS-L-male_full_robot_assembly_ESTIMATE.step` | FS-L-male full robot assembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/assembly/FS-L-male_lower_leg_L_subassembly_ESTIMATE.step` | FS-L-male lower leg L subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/assembly/FS-L-male_upper_torso_subassembly_ESTIMATE.step` | FS-L-male upper torso subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/covers_hands/FS-L-male_hand_envelope_L_ESTIMATE.step` | FS-L-male hand envelope L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/covers_hands/FS-L-male_hand_envelope_R_ESTIMATE.step` | FS-L-male hand envelope R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/covers_hands/FS-L-male_head_shell_ESTIMATE.step` | FS-L-male head shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/covers_hands/FS-L-male_limb_covers_ESTIMATE.step` | FS-L-male limb covers STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/covers_hands/FS-L-male_skin_shell_ESTIMATE.step` | FS-L-male skin shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/covers_hands/FS-L-male_torso_shell_ESTIMATE.step` | FS-L-male torso shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/drawings/FS-L-male_envelope_layout_ESTIMATE.pdf` | FS-L-male envelope layout PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/drawings/FS-L-male_frame_drawings_ESTIMATE.pdf` | FS-L-male frame drawings PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/envelope/FS-L-male_sim_envelope_ESTIMATE.step` | FS-L-male simulation envelope STEP, layout (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-AK-HPT-01-L.step` | FS-L-male frame part AK-HPT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-AK-HPT-01-R.step` | FS-L-male frame part AK-HPT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-AK-LUG-01-L.step` | FS-L-male frame part AK-LUG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-AK-LUG-01-R.step` | FS-L-male frame part AK-LUG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-AK-PCR-01-L.step` | FS-L-male frame part AK-PCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-AK-PCR-01-R.step` | FS-L-male frame part AK-PCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-AK-RCR-01-L.step` | FS-L-male frame part AK-RCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-AK-RCR-01-R.step` | FS-L-male frame part AK-RCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BR-HED-01.step` | FS-L-male frame part BR-HED-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BR-HRP-01-L.step` | FS-L-male frame part BR-HRP-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BR-HRP-01-R.step` | FS-L-male frame part BR-HRP-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BR-HYR-01-L.step` | FS-L-male frame part BR-HYR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BR-HYR-01-R.step` | FS-L-male frame part BR-HYR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BR-NCK-01.step` | FS-L-male frame part BR-NCK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BR-SHR-01-L.step` | FS-L-male frame part BR-SHR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BR-SHR-01-R.step` | FS-L-male frame part BR-SHR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BR-SRY-01-L.step` | FS-L-male frame part BR-SRY-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BR-SRY-01-R.step` | FS-L-male frame part BR-SRY-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BT-POD-01-L.step` | FS-L-male frame part BT-POD-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BT-POD-01-R.step` | FS-L-male frame part BT-POD-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-BT-TRY-01.step` | FS-L-male frame part BT-TRY-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-DK-HIP-01.step` | FS-L-male frame part DK-HIP-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-DK-SHO-01.step` | FS-L-male frame part DK-SHO-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-FP-PLT-01-L.step` | FS-L-male frame part FP-PLT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-FP-PLT-01-R.step` | FS-L-male frame part FP-PLT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-FP-XBK-01.step` | FS-L-male frame part FP-XBK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-FT-FA-01.step` | FS-L-male frame part FT-FA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-FT-LG-01.step` | FS-L-male frame part FT-LG-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-FT-SH-01.step` | FS-L-male frame part FT-SH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-FT-TH-01.step` | FS-L-male frame part FT-TH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-FT-UA-01.step` | FS-L-male frame part FT-UA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-GR-CLV-01-L.step` | FS-L-male frame part GR-CLV-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-GR-CLV-01-R.step` | FS-L-male frame part GR-CLV-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-GR-EMT-01-L.step` | FS-L-male frame part GR-EMT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-GR-EMT-01-R.step` | FS-L-male frame part GR-EMT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-GR-EYK-01-L.step` | FS-L-male frame part GR-EYK-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-GR-EYK-01-R.step` | FS-L-male frame part GR-EYK-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-NK-HYB-01.step` | FS-L-male frame part NK-HYB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-NK-RLB-01.step` | FS-L-male frame part NK-RLB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-SC-BRG-01-L.step` | FS-L-male frame part SC-BRG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-SC-BRG-01-R.step` | FS-L-male frame part SC-BRG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-SC-CHA-01-L.step` | FS-L-male frame part SC-CHA-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-SC-CHA-01-R.step` | FS-L-male frame part SC-CHA-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-SC-CHB-01-L.step` | FS-L-male frame part SC-CHB-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-SC-CHB-01-R.step` | FS-L-male frame part SC-CHB-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-SC-TBX-01-L.step` | FS-L-male frame part SC-TBX-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-SC-TBX-01-R.step` | FS-L-male frame part SC-TBX-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-SC-YKE-01-L.step` | FS-L-male frame part SC-YKE-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-male/step/FS-L-male-SC-YKE-01-R.step` | FS-L-male frame part SC-YKE-01-R STEP (ESTIMATE) |
+
+### FS-L-female (`cad/fab_package_fullsize/variants/FS-L-female/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/variants/FS-L-female/FS-L-female_BOM_ESTIMATE.csv` | FS-L-female bill of materials (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/FS-L-female_frame_parts_list_ESTIMATE.csv` | FS-L-female frame parts list (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/FS-L-female_sim_params.json` | FS-L-female simulation parameters (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/assembly/FS-L-female_full_robot_assembly_ESTIMATE.step` | FS-L-female full robot assembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/assembly/FS-L-female_lower_leg_L_subassembly_ESTIMATE.step` | FS-L-female lower leg L subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/assembly/FS-L-female_upper_torso_subassembly_ESTIMATE.step` | FS-L-female upper torso subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/covers_hands/FS-L-female_hand_envelope_L_ESTIMATE.step` | FS-L-female hand envelope L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/covers_hands/FS-L-female_hand_envelope_R_ESTIMATE.step` | FS-L-female hand envelope R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/covers_hands/FS-L-female_head_shell_ESTIMATE.step` | FS-L-female head shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/covers_hands/FS-L-female_limb_covers_ESTIMATE.step` | FS-L-female limb covers STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/covers_hands/FS-L-female_skin_shell_ESTIMATE.step` | FS-L-female skin shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/covers_hands/FS-L-female_torso_shell_ESTIMATE.step` | FS-L-female torso shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/drawings/FS-L-female_envelope_layout_ESTIMATE.pdf` | FS-L-female envelope layout PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/drawings/FS-L-female_frame_drawings_ESTIMATE.pdf` | FS-L-female frame drawings PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/envelope/FS-L-female_sim_envelope_ESTIMATE.step` | FS-L-female simulation envelope STEP, layout (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-AK-HPT-01-L.step` | FS-L-female frame part AK-HPT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-AK-HPT-01-R.step` | FS-L-female frame part AK-HPT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-AK-LUG-01-L.step` | FS-L-female frame part AK-LUG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-AK-LUG-01-R.step` | FS-L-female frame part AK-LUG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-AK-PCR-01-L.step` | FS-L-female frame part AK-PCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-AK-PCR-01-R.step` | FS-L-female frame part AK-PCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-AK-RCR-01-L.step` | FS-L-female frame part AK-RCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-AK-RCR-01-R.step` | FS-L-female frame part AK-RCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BR-HED-01.step` | FS-L-female frame part BR-HED-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BR-HRP-01-L.step` | FS-L-female frame part BR-HRP-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BR-HRP-01-R.step` | FS-L-female frame part BR-HRP-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BR-HYR-01-L.step` | FS-L-female frame part BR-HYR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BR-HYR-01-R.step` | FS-L-female frame part BR-HYR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BR-NCK-01.step` | FS-L-female frame part BR-NCK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BR-SHR-01-L.step` | FS-L-female frame part BR-SHR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BR-SHR-01-R.step` | FS-L-female frame part BR-SHR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BR-SRY-01-L.step` | FS-L-female frame part BR-SRY-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BR-SRY-01-R.step` | FS-L-female frame part BR-SRY-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BT-POD-01-L.step` | FS-L-female frame part BT-POD-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BT-POD-01-R.step` | FS-L-female frame part BT-POD-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-BT-TRY-01.step` | FS-L-female frame part BT-TRY-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-DK-HIP-01.step` | FS-L-female frame part DK-HIP-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-DK-SHO-01.step` | FS-L-female frame part DK-SHO-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-FP-PLT-01-L.step` | FS-L-female frame part FP-PLT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-FP-PLT-01-R.step` | FS-L-female frame part FP-PLT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-FP-XBK-01.step` | FS-L-female frame part FP-XBK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-FT-FA-01.step` | FS-L-female frame part FT-FA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-FT-LG-01.step` | FS-L-female frame part FT-LG-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-FT-SH-01.step` | FS-L-female frame part FT-SH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-FT-TH-01.step` | FS-L-female frame part FT-TH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-FT-UA-01.step` | FS-L-female frame part FT-UA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-GR-CLV-01-L.step` | FS-L-female frame part GR-CLV-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-GR-CLV-01-R.step` | FS-L-female frame part GR-CLV-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-GR-EMT-01-L.step` | FS-L-female frame part GR-EMT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-GR-EMT-01-R.step` | FS-L-female frame part GR-EMT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-GR-EYK-01-L.step` | FS-L-female frame part GR-EYK-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-GR-EYK-01-R.step` | FS-L-female frame part GR-EYK-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-NK-HYB-01.step` | FS-L-female frame part NK-HYB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-NK-RLB-01.step` | FS-L-female frame part NK-RLB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-SC-BRG-01-L.step` | FS-L-female frame part SC-BRG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-SC-BRG-01-R.step` | FS-L-female frame part SC-BRG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-SC-CHA-01-L.step` | FS-L-female frame part SC-CHA-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-SC-CHA-01-R.step` | FS-L-female frame part SC-CHA-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-SC-CHB-01-L.step` | FS-L-female frame part SC-CHB-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-SC-CHB-01-R.step` | FS-L-female frame part SC-CHB-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-SC-TBX-01-L.step` | FS-L-female frame part SC-TBX-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-SC-TBX-01-R.step` | FS-L-female frame part SC-TBX-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-SC-YKE-01-L.step` | FS-L-female frame part SC-YKE-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-L-female/step/FS-L-female-SC-YKE-01-R.step` | FS-L-female frame part SC-YKE-01-R STEP (ESTIMATE) |
+
+### FS-HD-L-male (`cad/fab_package_fullsize/variants/FS-HD-L-male/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/FS-HD-L-male_BOM_ESTIMATE.csv` | FS-HD-L-male bill of materials (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/FS-HD-L-male_frame_parts_list_ESTIMATE.csv` | FS-HD-L-male frame parts list (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/FS-HD-L-male_sim_params.json` | FS-HD-L-male simulation parameters (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/assembly/FS-HD-L-male_full_robot_assembly_ESTIMATE.step` | FS-HD-L-male full robot assembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/assembly/FS-HD-L-male_lower_leg_L_subassembly_ESTIMATE.step` | FS-HD-L-male lower leg L subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/assembly/FS-HD-L-male_upper_torso_subassembly_ESTIMATE.step` | FS-HD-L-male upper torso subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/covers_hands/FS-HD-L-male_hand_envelope_L_ESTIMATE.step` | FS-HD-L-male hand envelope L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/covers_hands/FS-HD-L-male_hand_envelope_R_ESTIMATE.step` | FS-HD-L-male hand envelope R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/covers_hands/FS-HD-L-male_head_shell_ESTIMATE.step` | FS-HD-L-male head shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/covers_hands/FS-HD-L-male_limb_covers_ESTIMATE.step` | FS-HD-L-male limb covers STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/covers_hands/FS-HD-L-male_skin_shell_ESTIMATE.step` | FS-HD-L-male skin shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/covers_hands/FS-HD-L-male_torso_shell_ESTIMATE.step` | FS-HD-L-male torso shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/drawings/FS-HD-L-male_envelope_layout_ESTIMATE.pdf` | FS-HD-L-male envelope layout PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/drawings/FS-HD-L-male_frame_drawings_ESTIMATE.pdf` | FS-HD-L-male frame drawings PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/envelope/FS-HD-L-male_sim_envelope_ESTIMATE.step` | FS-HD-L-male simulation envelope STEP, layout (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-AK-HPT-01-L.step` | FS-HD-L-male frame part AK-HPT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-AK-HPT-01-R.step` | FS-HD-L-male frame part AK-HPT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-AK-LUG-01-L.step` | FS-HD-L-male frame part AK-LUG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-AK-LUG-01-R.step` | FS-HD-L-male frame part AK-LUG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-AK-PCR-01-L.step` | FS-HD-L-male frame part AK-PCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-AK-PCR-01-R.step` | FS-HD-L-male frame part AK-PCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-AK-RCR-01-L.step` | FS-HD-L-male frame part AK-RCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-AK-RCR-01-R.step` | FS-HD-L-male frame part AK-RCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BR-HED-01.step` | FS-HD-L-male frame part BR-HED-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BR-HRP-01-L.step` | FS-HD-L-male frame part BR-HRP-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BR-HRP-01-R.step` | FS-HD-L-male frame part BR-HRP-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BR-HYR-01-L.step` | FS-HD-L-male frame part BR-HYR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BR-HYR-01-R.step` | FS-HD-L-male frame part BR-HYR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BR-NCK-01.step` | FS-HD-L-male frame part BR-NCK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BR-SHR-01-L.step` | FS-HD-L-male frame part BR-SHR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BR-SHR-01-R.step` | FS-HD-L-male frame part BR-SHR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BR-SRY-01-L.step` | FS-HD-L-male frame part BR-SRY-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BR-SRY-01-R.step` | FS-HD-L-male frame part BR-SRY-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BT-POD-01-L.step` | FS-HD-L-male frame part BT-POD-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BT-POD-01-R.step` | FS-HD-L-male frame part BT-POD-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-BT-TRY-01.step` | FS-HD-L-male frame part BT-TRY-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-DK-HIP-01.step` | FS-HD-L-male frame part DK-HIP-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-DK-SHO-01.step` | FS-HD-L-male frame part DK-SHO-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-FP-PLT-01-L.step` | FS-HD-L-male frame part FP-PLT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-FP-PLT-01-R.step` | FS-HD-L-male frame part FP-PLT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-FP-XBK-01.step` | FS-HD-L-male frame part FP-XBK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-FT-FA-01.step` | FS-HD-L-male frame part FT-FA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-FT-LG-01.step` | FS-HD-L-male frame part FT-LG-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-FT-SH-01.step` | FS-HD-L-male frame part FT-SH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-FT-TH-01.step` | FS-HD-L-male frame part FT-TH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-FT-UA-01.step` | FS-HD-L-male frame part FT-UA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-GR-CLV-01-L.step` | FS-HD-L-male frame part GR-CLV-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-GR-CLV-01-R.step` | FS-HD-L-male frame part GR-CLV-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-GR-EMT-01-L.step` | FS-HD-L-male frame part GR-EMT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-GR-EMT-01-R.step` | FS-HD-L-male frame part GR-EMT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-GR-EYK-01-L.step` | FS-HD-L-male frame part GR-EYK-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-GR-EYK-01-R.step` | FS-HD-L-male frame part GR-EYK-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-NK-HYB-01.step` | FS-HD-L-male frame part NK-HYB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-NK-RLB-01.step` | FS-HD-L-male frame part NK-RLB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-SC-BRG-01-L.step` | FS-HD-L-male frame part SC-BRG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-SC-BRG-01-R.step` | FS-HD-L-male frame part SC-BRG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-SC-CHA-01-L.step` | FS-HD-L-male frame part SC-CHA-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-SC-CHA-01-R.step` | FS-HD-L-male frame part SC-CHA-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-SC-CHB-01-L.step` | FS-HD-L-male frame part SC-CHB-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-SC-CHB-01-R.step` | FS-HD-L-male frame part SC-CHB-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-SC-TBX-01-L.step` | FS-HD-L-male frame part SC-TBX-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-SC-TBX-01-R.step` | FS-HD-L-male frame part SC-TBX-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-SC-YKE-01-L.step` | FS-HD-L-male frame part SC-YKE-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-male/step/FS-HD-L-male-SC-YKE-01-R.step` | FS-HD-L-male frame part SC-YKE-01-R STEP (ESTIMATE) |
+
+### FS-HD-L-female (`cad/fab_package_fullsize/variants/FS-HD-L-female/`)
+
+| File | What it is |
+| :--- | :--- |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/FS-HD-L-female_BOM_ESTIMATE.csv` | FS-HD-L-female bill of materials (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/FS-HD-L-female_frame_parts_list_ESTIMATE.csv` | FS-HD-L-female frame parts list (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/FS-HD-L-female_sim_params.json` | FS-HD-L-female simulation parameters (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/assembly/FS-HD-L-female_full_robot_assembly_ESTIMATE.step` | FS-HD-L-female full robot assembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/assembly/FS-HD-L-female_lower_leg_L_subassembly_ESTIMATE.step` | FS-HD-L-female lower leg L subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/assembly/FS-HD-L-female_upper_torso_subassembly_ESTIMATE.step` | FS-HD-L-female upper torso subassembly STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/covers_hands/FS-HD-L-female_hand_envelope_L_ESTIMATE.step` | FS-HD-L-female hand envelope L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/covers_hands/FS-HD-L-female_hand_envelope_R_ESTIMATE.step` | FS-HD-L-female hand envelope R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/covers_hands/FS-HD-L-female_head_shell_ESTIMATE.step` | FS-HD-L-female head shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/covers_hands/FS-HD-L-female_limb_covers_ESTIMATE.step` | FS-HD-L-female limb covers STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/covers_hands/FS-HD-L-female_skin_shell_ESTIMATE.step` | FS-HD-L-female skin shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/covers_hands/FS-HD-L-female_torso_shell_ESTIMATE.step` | FS-HD-L-female torso shell STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/drawings/FS-HD-L-female_envelope_layout_ESTIMATE.pdf` | FS-HD-L-female envelope layout PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/drawings/FS-HD-L-female_frame_drawings_ESTIMATE.pdf` | FS-HD-L-female frame drawings PDF (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/envelope/FS-HD-L-female_sim_envelope_ESTIMATE.step` | FS-HD-L-female simulation envelope STEP, layout (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-AK-HPT-01-L.step` | FS-HD-L-female frame part AK-HPT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-AK-HPT-01-R.step` | FS-HD-L-female frame part AK-HPT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-AK-LUG-01-L.step` | FS-HD-L-female frame part AK-LUG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-AK-LUG-01-R.step` | FS-HD-L-female frame part AK-LUG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-AK-PCR-01-L.step` | FS-HD-L-female frame part AK-PCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-AK-PCR-01-R.step` | FS-HD-L-female frame part AK-PCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-AK-RCR-01-L.step` | FS-HD-L-female frame part AK-RCR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-AK-RCR-01-R.step` | FS-HD-L-female frame part AK-RCR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BR-HED-01.step` | FS-HD-L-female frame part BR-HED-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BR-HRP-01-L.step` | FS-HD-L-female frame part BR-HRP-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BR-HRP-01-R.step` | FS-HD-L-female frame part BR-HRP-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BR-HYR-01-L.step` | FS-HD-L-female frame part BR-HYR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BR-HYR-01-R.step` | FS-HD-L-female frame part BR-HYR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BR-NCK-01.step` | FS-HD-L-female frame part BR-NCK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BR-SHR-01-L.step` | FS-HD-L-female frame part BR-SHR-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BR-SHR-01-R.step` | FS-HD-L-female frame part BR-SHR-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BR-SRY-01-L.step` | FS-HD-L-female frame part BR-SRY-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BR-SRY-01-R.step` | FS-HD-L-female frame part BR-SRY-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BT-POD-01-L.step` | FS-HD-L-female frame part BT-POD-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BT-POD-01-R.step` | FS-HD-L-female frame part BT-POD-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-BT-TRY-01.step` | FS-HD-L-female frame part BT-TRY-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-DK-HIP-01.step` | FS-HD-L-female frame part DK-HIP-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-DK-SHO-01.step` | FS-HD-L-female frame part DK-SHO-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-FP-PLT-01-L.step` | FS-HD-L-female frame part FP-PLT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-FP-PLT-01-R.step` | FS-HD-L-female frame part FP-PLT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-FP-XBK-01.step` | FS-HD-L-female frame part FP-XBK-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-FT-FA-01.step` | FS-HD-L-female frame part FT-FA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-FT-LG-01.step` | FS-HD-L-female frame part FT-LG-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-FT-SH-01.step` | FS-HD-L-female frame part FT-SH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-FT-TH-01.step` | FS-HD-L-female frame part FT-TH-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-FT-UA-01.step` | FS-HD-L-female frame part FT-UA-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-GR-CLV-01-L.step` | FS-HD-L-female frame part GR-CLV-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-GR-CLV-01-R.step` | FS-HD-L-female frame part GR-CLV-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-GR-EMT-01-L.step` | FS-HD-L-female frame part GR-EMT-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-GR-EMT-01-R.step` | FS-HD-L-female frame part GR-EMT-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-GR-EYK-01-L.step` | FS-HD-L-female frame part GR-EYK-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-GR-EYK-01-R.step` | FS-HD-L-female frame part GR-EYK-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-NK-HYB-01.step` | FS-HD-L-female frame part NK-HYB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-NK-RLB-01.step` | FS-HD-L-female frame part NK-RLB-01 STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-SC-BRG-01-L.step` | FS-HD-L-female frame part SC-BRG-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-SC-BRG-01-R.step` | FS-HD-L-female frame part SC-BRG-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-SC-CHA-01-L.step` | FS-HD-L-female frame part SC-CHA-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-SC-CHA-01-R.step` | FS-HD-L-female frame part SC-CHA-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-SC-CHB-01-L.step` | FS-HD-L-female frame part SC-CHB-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-SC-CHB-01-R.step` | FS-HD-L-female frame part SC-CHB-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-SC-TBX-01-L.step` | FS-HD-L-female frame part SC-TBX-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-SC-TBX-01-R.step` | FS-HD-L-female frame part SC-TBX-01-R STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-SC-YKE-01-L.step` | FS-HD-L-female frame part SC-YKE-01-L STEP (ESTIMATE) |
+| `cad/fab_package_fullsize/variants/FS-HD-L-female/step/FS-HD-L-female-SC-YKE-01-R.step` | FS-HD-L-female frame part SC-YKE-01-R STEP (ESTIMATE) |
