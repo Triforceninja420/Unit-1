@@ -1,0 +1,212 @@
+{
+  "milestone": "Step 6 Milestone 3 Final (107.64 kg basis, Linux canonical)",
+  "basis_kg": 107.64,
+  "six_foot_L_ref_kg": 110.9916,
+  "limits": {
+    "knee_w_no_load_rad_s": 13.195,
+    "knee_rms_cont_nm": 120,
+    "knee_peak_nm": 358.19
+  },
+  "notes": [
+    "All numbers are MuJoCo simulation ESTIMATES on practice sets only (eval_sets8 ROBUST + TUNE). Held-out sets untouched.",
+    "Strictly observable live motion states only; zero seed-name or run-ID branching.",
+    "six_foot_L_ref locked at 19/19 upright & 19/19 strict via mass-matched knee kpg=1.10 + lean_per_mps=0.25.",
+    "All 13/13 targets (7 male + 6 female) locked at 3/3 upright & 3/3 strict = 39/39 matrix13 via physical female pelvis stance width (hip_d +3.0%..+6.8%), stop-phase pre-load (pre_ank_deg < 0, pre_hip_deg, stop_n=4), and yaw-spin suppression on lightest 58.5 kg FS-S-female (pelvis_yaw_deg=0, torso_yaw_deg=0, lean_per_mps=0.5)."
+  ],
+  "per_target": {
+    "six_foot_L_ref": {
+      "kn_cfg": {
+        "kpg": 1.1,
+        "kvg": 1,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35
+      },
+      "p_over": {
+        "lean_per_mps": 0.25
+      }
+    },
+    "FS-S-male": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290,
+        "w_knee_cut": 9,
+        "w_damp": 30
+      },
+      "g_mult": {
+        "L": 0.88
+      }
+    },
+    "FS-S-female": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290,
+        "w_knee_cut": 9,
+        "w_damp": 30
+      },
+      "offset_m": 0.01,
+      "p_over": {
+        "step_gain": 0.75,
+        "lean_per_mps": 0.5,
+        "pelvis_yaw_deg": 0,
+        "torso_yaw_deg": 0,
+        "pre_ank_deg": -2.5,
+        "pre_hip_deg": -1.5
+      }
+    },
+    "FS-HD-S-male": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290,
+        "w_knee_cut": 9,
+        "w_damp": 30
+      },
+      "g_mult": {
+        "L": 0.82
+      },
+      "p_over": {
+        "knee_nom": 31
+      }
+    },
+    "FS-HD-S-female": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290,
+        "w_knee_cut": 9,
+        "w_damp": 30
+      },
+      "offset_m": -0.02,
+      "g_mult": {
+        "L": 0.88
+      },
+      "p_mult": {
+        "hip_d": 1.03
+      },
+      "p_over": {
+        "knee_nom": 30,
+        "lean_per_mps": 2.2,
+        "pre_ank_deg": -1.5,
+        "pre_hip_deg": 1.5
+      }
+    },
+    "FS-M-male": {
+      "kn_cfg": {
+        "kpg": 1,
+        "kvg": 1,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35
+      },
+      "offset_m": 0.025
+    },
+    "FS-M-female": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290,
+        "w_knee_cut": 9,
+        "w_damp": 30
+      },
+      "offset_m": -0.025,
+      "g_mult": {
+        "b_off": 0.94
+      },
+      "p_mult": {
+        "hip_d": 1.03
+      },
+      "p_over": {
+        "pre_ank_deg": -2.2,
+        "pre_hip_deg": -1
+      }
+    },
+    "FS-HD-M-male": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290,
+        "w_knee_cut": 9,
+        "w_damp": 30
+      },
+      "g_mult": {
+        "L": 0.88
+      }
+    },
+    "FS-HD-M-female": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290,
+        "w_knee_cut": 9,
+        "w_damp": 30
+      },
+      "offset_m": -0.01,
+      "g_mult": {
+        "L": 0.88
+      },
+      "p_over": {
+        "knee_nom": 30,
+        "stop_n": 4,
+        "pre_ank_deg": -2.5,
+        "pre_hip_deg": -1.5
+      }
+    },
+    "FS-L-male": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290,
+        "w_knee_cut": 9,
+        "w_damp": 30
+      }
+    },
+    "FS-L-female": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290,
+        "w_knee_cut": 9,
+        "w_damp": 30
+      },
+      "offset_m": -0.025,
+      "p_over": {
+        "posture": [
+          4,
+          1.2
+        ],
+        "pre_hip_deg": -1.5
+      }
+    },
+    "FS-HD-L-male": {
+      "kn_cfg": {
+        "kpg": 1,
+        "kvg": 1,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35
+      },
+      "p_over": {
+        "step_gain": 0.55
+      }
+    },
+    "FS-HD-L-female": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290,
+        "w_knee_cut": 9,
+        "w_damp": 30
+      },
+      "offset_m": -0.025,
+      "p_mult": {
+        "hip_d": 1.068
+      },
+      "p_over": {
+        "pre_ank_deg": -2.2
+      }
+    }
+  }
+}
