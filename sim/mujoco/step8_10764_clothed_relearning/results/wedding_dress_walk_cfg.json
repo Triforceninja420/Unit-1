@@ -1,0 +1,179 @@
+{
+  "FS-S-female": {
+    "cid": "ws_19",
+    "override": {
+      "ff_gain": 0.0,
+      "ff_damp_gain": 1.0,
+      "offset_m": 0.0128,
+      "g_mult": {
+        "L": 0.957,
+        "t_min": 1.14,
+        "t_max": 1.14,
+        "t_ds": 1.084,
+        "b_off": 0.957
+      },
+      "p_mult": {
+        "hip_d": 1.0782
+      },
+      "p_over": {
+        "lift": 0.0464,
+        "step_gain": 0.792,
+        "stop_n": 5,
+        "pre_ank_deg": -3.5,
+        "pre_hip_deg": -2.5
+      }
+    }
+  },
+  "FS-HD-S-female": {
+    "cid": "sm1_19",
+    "override": {
+      "ff_gain": 1.0,
+      "ff_damp_gain": 1.0,
+      "offset_m": -0.0114,
+      "g_mult": {
+        "L": 0.8469,
+        "t_min": 1.16,
+        "t_max": 1.16,
+        "t_ds": 1.096,
+        "b_off": 0.914
+      },
+      "p_mult": {
+        "hip_d": 1.0869
+      },
+      "p_over": {
+        "lift": 0.0418,
+        "step_gain": 0.84,
+        "stop_n": 6,
+        "pre_ank_deg": -2.5,
+        "pre_hip_deg": -1.5,
+        "kp_mult": {
+          "ankle_pitch": 1.008,
+          "hip_pitch": 0.798,
+          "knee": 1.0
+        }
+      },
+      "kn_cfg": {
+        "kpg": 1.04,
+        "kvg": 0.97,
+        "w_knee_cut": 9.0
+      }
+    }
+  },
+  "FS-M-female": {
+    "cid": "h3_23",
+    "override": {
+      "ff_gain": 1.0,
+      "ff_damp_gain": 1.0,
+      "offset_m": -0.027,
+      "g_mult": {
+        "L": 0.8523,
+        "t_min": 1.24,
+        "t_max": 1.24,
+        "t_ds": 1.144,
+        "b_off": 0.916
+      },
+      "p_mult": {
+        "hip_d": 1.0425
+      },
+      "p_over": {
+        "lift": 0.0524,
+        "step_gain": 0.697,
+        "stop_n": 5,
+        "pre_ank_deg": -2.5,
+        "pre_hip_deg": -2.5,
+        "kp_mult": {
+          "ankle_pitch": 1.076,
+          "hip_pitch": 0.998,
+          "knee": 1.0
+        }
+      },
+      "extra_tokens": "+kpg_ankle_roll=1.25"
+    }
+  },
+  "FS-HD-M-female": {
+    "cid": "h2_21",
+    "override": {
+      "ff_gain": 1.0,
+      "ff_damp_gain": 1.0,
+      "offset_m": -0.0337,
+      "g_mult": {
+        "L": 0.7385,
+        "t_min": 1.12,
+        "t_max": 1.12,
+        "t_ds": 1.072,
+        "b_off": 0.957
+      },
+      "p_mult": {
+        "hip_d": 1.019
+      },
+      "p_over": {
+        "lift": 0.0525,
+        "step_gain": 0.642,
+        "stop_n": 5,
+        "pre_ank_deg": -2.5,
+        "pre_hip_deg": 0.0,
+        "kp_mult": {
+          "ankle_pitch": 1.074,
+          "hip_pitch": 0.985,
+          "knee": 1.0
+        }
+      }
+    }
+  },
+  "FS-L-female": {
+    "cid": "h1_12",
+    "override": {
+      "ff_gain": 1.0,
+      "ff_damp_gain": 1.0,
+      "offset_m": -0.0294,
+      "g_mult": {
+        "L": 0.8487,
+        "t_min": 1.04,
+        "t_max": 1.04,
+        "t_ds": 1.024,
+        "b_off": 0.93
+      },
+      "p_mult": {
+        "hip_d": 0.9873
+      },
+      "p_over": {
+        "lift": 0.0538,
+        "step_gain": 0.775,
+        "stop_n": 7,
+        "pre_ank_deg": -3.5,
+        "pre_hip_deg": 0.0,
+        "kp_mult": {
+          "ankle_pitch": 0.919,
+          "hip_pitch": 0.805,
+          "knee": 1.0
+        }
+      }
+    }
+  },
+  "FS-HD-L-female": {
+    "cid": "h3_40",
+    "override": {
+      "ff_gain": 1.0,
+      "ff_damp_gain": 0.5,
+      "offset_m": -0.0086,
+      "g_mult": {
+        "L": 0.9263,
+        "t_min": 1.2,
+        "t_max": 1.2,
+        "t_ds": 1.12,
+        "b_off": 0.966
+      },
+      "p_mult": {
+        "hip_d": 1.1622
+      },
+      "p_over": {
+        "lift": 0.0497,
+        "step_gain": 0.64,
+        "stop_n": 7,
+        "pre_ank_deg": -1.5,
+        "pre_hip_deg": -1.5
+      },
+      "extra_tokens": "+kpg_hip_roll=1.25"
+    }
+  }
+}
