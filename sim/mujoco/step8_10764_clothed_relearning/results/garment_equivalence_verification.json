@@ -1,0 +1,378 @@
+{
+  "positive": {
+    "male_briefs_barefoot": {
+      "matched": true,
+      "requires_separate_pass": false,
+      "parent_key": "bare",
+      "parent_label": "Bare (Naked / Barefoot Baseline)",
+      "equivalent": true,
+      "reasons": [],
+      "score": 0.4791,
+      "topology": {
+        "footwear_regime": "barefoot",
+        "lower_topology": "minimal_or_light_lower",
+        "gloved": false
+      },
+      "deltas": {
+        "mass_ref_kg": 0.09,
+        "max_bulk_mm": 1.5,
+        "sole_mm": 0.0,
+        "sole_friction": 0.0,
+        "stiff_nm_rad": {
+          "hip_pitch": 0.1,
+          "hip_roll": 0.08
+        },
+        "damp_nms_rad": {
+          "hip_pitch": 0.03,
+          "hip_roll": 0.02
+        },
+        "drag_mult": 0.005
+      }
+    },
+    "male_briefs_flipflops": {
+      "matched": true,
+      "requires_separate_pass": false,
+      "parent_key": "tier1",
+      "parent_label": "Tier 1 \u2014 Lightweight + Flip-Flops",
+      "equivalent": true,
+      "reasons": [],
+      "score": 1.76,
+      "topology": {
+        "footwear_regime": "flip_flops",
+        "lower_topology": "minimal_or_light_lower",
+        "gloved": false
+      },
+      "deltas": {
+        "mass_ref_kg": -0.69,
+        "max_bulk_mm": 2.5,
+        "sole_mm": 0.0,
+        "sole_friction": 0.0,
+        "stiff_nm_rad": {
+          "ankle_pitch": 0.0,
+          "ankle_roll": 0.0,
+          "elbow": -0.05,
+          "hip_pitch": -0.25,
+          "hip_roll": -0.22,
+          "knee": -0.3,
+          "shoulder_pitch": -0.35,
+          "shoulder_roll": -0.3
+        },
+        "damp_nms_rad": {
+          "ankle_pitch": 0.0,
+          "ankle_roll": 0.0,
+          "elbow": -0.02,
+          "hip_pitch": -0.07,
+          "hip_roll": -0.06,
+          "knee": -0.08,
+          "shoulder_pitch": -0.1,
+          "shoulder_roll": -0.08
+        },
+        "drag_mult": -0.025
+      }
+    },
+    "female_underwear": {
+      "matched": true,
+      "requires_separate_pass": false,
+      "parent_key": "bare",
+      "parent_label": "Bare (Naked / Barefoot Baseline)",
+      "equivalent": true,
+      "reasons": [],
+      "score": 0.4055,
+      "topology": {
+        "footwear_regime": "barefoot",
+        "lower_topology": "minimal_or_light_lower",
+        "gloved": false
+      },
+      "deltas": {
+        "mass_ref_kg": 0.08,
+        "max_bulk_mm": 1.2,
+        "sole_mm": 0.0,
+        "sole_friction": 0.0,
+        "stiff_nm_rad": {
+          "hip_pitch": 0.09,
+          "hip_roll": 0.08,
+          "shoulder_pitch": 0.06,
+          "shoulder_roll": 0.05
+        },
+        "damp_nms_rad": {
+          "hip_pitch": 0.025,
+          "hip_roll": 0.02,
+          "shoulder_pitch": 0.02,
+          "shoulder_roll": 0.015
+        },
+        "drag_mult": 0.005
+      }
+    },
+    "female_bikini": {
+      "matched": true,
+      "requires_separate_pass": false,
+      "parent_key": "bare",
+      "parent_label": "Bare (Naked / Barefoot Baseline)",
+      "equivalent": true,
+      "reasons": [],
+      "score": 0.5226,
+      "topology": {
+        "footwear_regime": "barefoot",
+        "lower_topology": "minimal_or_light_lower",
+        "gloved": false
+      },
+      "deltas": {
+        "mass_ref_kg": 0.11,
+        "max_bulk_mm": 1.5,
+        "sole_mm": 0.0,
+        "sole_friction": 0.0,
+        "stiff_nm_rad": {
+          "hip_pitch": 0.12,
+          "hip_roll": 0.1,
+          "shoulder_pitch": 0.08,
+          "shoulder_roll": 0.07
+        },
+        "damp_nms_rad": {
+          "hip_pitch": 0.03,
+          "hip_roll": 0.025,
+          "shoulder_pitch": 0.025,
+          "shoulder_roll": 0.02
+        },
+        "drag_mult": 0.008
+      }
+    }
+  },
+  "negative": {
+    "boots vs flip_flops": {
+      "equivalent": false,
+      "reasons": [
+        "footwear_regime mismatch (boots vs flip_flops)",
+        "lower_topology mismatch (heavy_or_full_pants vs minimal_or_light_lower)",
+        "gloved mismatch (True vs False)",
+        "mass_delta +5.140 kg exceeds +/-0.85 kg",
+        "bulk_delta 21.00 mm exceeds 8.0 mm",
+        "sole_delta +21.00 mm exceeds +/-4.0 mm",
+        "sole_friction_delta +0.120 exceeds +/-0.08",
+        "stiff_delta 4.15 N*m/rad exceeds 1.0",
+        "damp_delta 0.90 N*m*s/rad exceeds 0.35",
+        "drag_mult_delta +0.150 exceeds +/-0.04"
+      ],
+      "score": 20.6435,
+      "topology": {
+        "footwear_regime": "boots",
+        "lower_topology": "heavy_or_full_pants",
+        "gloved": true
+      },
+      "deltas": {
+        "mass_ref_kg": 5.14,
+        "max_bulk_mm": 21.0,
+        "sole_mm": 21.0,
+        "sole_friction": 0.12,
+        "stiff_nm_rad": {
+          "ankle_pitch": 3.7,
+          "ankle_roll": 3.12,
+          "elbow": 3.15,
+          "hip_pitch": 2.65,
+          "hip_roll": 2.3,
+          "knee": 2.3,
+          "shoulder_pitch": 4.15,
+          "shoulder_roll": 3.7,
+          "wrist_dev": 1.0,
+          "wrist_flex": 1.2
+        },
+        "damp_nms_rad": {
+          "ankle_pitch": 0.85,
+          "ankle_roll": 0.71,
+          "elbow": 0.73,
+          "hip_pitch": 0.85,
+          "hip_roll": 0.77,
+          "knee": 0.72,
+          "shoulder_pitch": 0.9,
+          "shoulder_roll": 0.82,
+          "wrist_dev": 0.25,
+          "wrist_flex": 0.3
+        },
+        "drag_mult": 0.15
+      }
+    },
+    "wedding_train vs mini": {
+      "equivalent": false,
+      "reasons": [
+        "lower_topology mismatch (gown_train vs mini_skirt)",
+        "mass_delta +2.930 kg exceeds +/-0.85 kg",
+        "bulk_delta 20.00 mm exceeds 8.0 mm",
+        "stiff_delta 1.65 N*m/rad exceeds 1.0",
+        "damp_delta 0.56 N*m*s/rad exceeds 0.35",
+        "drag_mult_delta +0.140 exceeds +/-0.04"
+      ],
+      "score": 9.1971,
+      "topology": {
+        "footwear_regime": "heels",
+        "lower_topology": "gown_train",
+        "gloved": false
+      },
+      "deltas": {
+        "mass_ref_kg": 2.93,
+        "max_bulk_mm": 20.0,
+        "sole_mm": 0.0,
+        "sole_friction": 0.0,
+        "stiff_nm_rad": {
+          "ankle_pitch": 0.0,
+          "ankle_roll": 0.0,
+          "elbow": 0.1,
+          "hip_pitch": 1.65,
+          "hip_roll": 1.3,
+          "knee": 1.6,
+          "shoulder_pitch": 0.35,
+          "shoulder_roll": 0.25
+        },
+        "damp_nms_rad": {
+          "ankle_pitch": 0.0,
+          "ankle_roll": 0.0,
+          "elbow": 0.02,
+          "hip_pitch": 0.56,
+          "hip_roll": 0.47,
+          "knee": 0.5,
+          "shoulder_pitch": 0.08,
+          "shoulder_roll": 0.06
+        },
+        "drag_mult": 0.14
+      }
+    },
+    "gloved vs bare hands": {
+      "equivalent": false,
+      "reasons": [
+        "footwear_regime mismatch (boots vs flip_flops)",
+        "lower_topology mismatch (heavy_or_full_pants vs minimal_or_light_lower)",
+        "gloved mismatch (True vs False)",
+        "mass_delta +3.420 kg exceeds +/-0.85 kg",
+        "bulk_delta 19.00 mm exceeds 8.0 mm",
+        "sole_delta +21.00 mm exceeds +/-4.0 mm",
+        "sole_friction_delta +0.120 exceeds +/-0.08",
+        "stiff_delta 3.70 N*m/rad exceeds 1.0",
+        "damp_delta 0.85 N*m*s/rad exceeds 0.35",
+        "drag_mult_delta +0.070 exceeds +/-0.04"
+      ],
+      "score": 17.7771,
+      "topology": {
+        "footwear_regime": "boots",
+        "lower_topology": "heavy_or_full_pants",
+        "gloved": true
+      },
+      "deltas": {
+        "mass_ref_kg": 3.42,
+        "max_bulk_mm": 19.0,
+        "sole_mm": 21.0,
+        "sole_friction": 0.12,
+        "stiff_nm_rad": {
+          "ankle_pitch": 3.7,
+          "ankle_roll": 3.12,
+          "elbow": 0.0,
+          "hip_pitch": 2.65,
+          "hip_roll": 2.3,
+          "knee": 2.3,
+          "shoulder_pitch": 0.0,
+          "shoulder_roll": 0.0,
+          "wrist_dev": 1.0,
+          "wrist_flex": 1.2
+        },
+        "damp_nms_rad": {
+          "ankle_pitch": 0.85,
+          "ankle_roll": 0.71,
+          "elbow": 0.0,
+          "hip_pitch": 0.85,
+          "hip_roll": 0.77,
+          "knee": 0.72,
+          "shoulder_pitch": 0.0,
+          "shoulder_roll": 0.0,
+          "wrist_dev": 0.25,
+          "wrist_flex": 0.3
+        },
+        "drag_mult": 0.07
+      }
+    },
+    "gloved_light vs tier1": {
+      "equivalent": false,
+      "reasons": [
+        "gloved mismatch (True vs False)"
+      ],
+      "score": 1.3989,
+      "topology": {
+        "footwear_regime": "flip_flops",
+        "lower_topology": "minimal_or_light_lower",
+        "gloved": true
+      },
+      "deltas": {
+        "mass_ref_kg": -0.33,
+        "max_bulk_mm": 3.0,
+        "sole_mm": 0.0,
+        "sole_friction": 0.0,
+        "stiff_nm_rad": {
+          "ankle_pitch": 0.0,
+          "ankle_roll": 0.0,
+          "elbow": -0.05,
+          "hip_pitch": -0.35,
+          "hip_roll": -0.3,
+          "knee": -0.3,
+          "shoulder_pitch": -0.35,
+          "shoulder_roll": -0.3
+        },
+        "damp_nms_rad": {
+          "ankle_pitch": 0.0,
+          "ankle_roll": 0.0,
+          "elbow": -0.02,
+          "hip_pitch": -0.1,
+          "hip_roll": -0.08,
+          "knee": -0.08,
+          "shoulder_pitch": -0.1,
+          "shoulder_roll": -0.08
+        },
+        "drag_mult": -0.03
+      }
+    }
+  },
+  "mujoco_smoke": {
+    "eq|male_briefs_barefoot|FS-M-male": {
+      "upright": 3,
+      "strict": 3,
+      "kw_max": 13.02,
+      "clothed_mass_ratio": 0.838144,
+      "stiff_comp": {
+        "hip_pitch": 0.08765,
+        "hip_roll": 0.07012
+      }
+    },
+    "eq|male_briefs_flipflops|FS-M-male": {
+      "upright": 3,
+      "strict": 3,
+      "kw_max": 12.91,
+      "clothed_mass_ratio": 0.840322,
+      "stiff_comp": {
+        "ankle_pitch": 0.08765,
+        "ankle_roll": 0.07012,
+        "hip_pitch": 0.08765,
+        "hip_roll": 0.07012
+      }
+    },
+    "eq|female_underwear|FS-M-female": {
+      "upright": 3,
+      "strict": 3,
+      "kw_max": 12.3,
+      "clothed_mass_ratio": 0.788124,
+      "stiff_comp": {
+        "hip_pitch": 0.07888,
+        "hip_roll": 0.07012,
+        "shoulder_pitch": 0.05259,
+        "shoulder_roll": 0.04382
+      }
+    },
+    "eq|female_bikini|FS-M-female": {
+      "upright": 3,
+      "strict": 3,
+      "kw_max": 12.49,
+      "clothed_mass_ratio": 0.788357,
+      "stiff_comp": {
+        "hip_pitch": 0.10518,
+        "hip_roll": 0.08765,
+        "shoulder_pitch": 0.07012,
+        "shoulder_roll": 0.06135
+      }
+    }
+  },
+  "elapsed_s": 22.2
+}

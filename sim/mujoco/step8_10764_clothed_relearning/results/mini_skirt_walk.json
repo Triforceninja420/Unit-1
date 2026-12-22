@@ -1,0 +1,1154 @@
+[
+  {
+    "target": "FS-HD-S-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed0",
+    "bare_mass_kg": 65.325,
+    "clothed_mass_kg": 66.279,
+    "h_mm": 1524.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 40.5,
+    "knee": {
+      "rms": 73.95,
+      "peak": 175.1,
+      "peak_w": 11.98
+    },
+    "ankle_pitch": {
+      "rms": 117.03,
+      "peak": 219.9,
+      "peak_w": 4.81
+    },
+    "hip_roll": {
+      "rms": 85.25,
+      "peak": 172.5,
+      "peak_w": 1.86
+    },
+    "dt": 4.52
+  },
+  {
+    "target": "FS-HD-S-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed1",
+    "bare_mass_kg": 65.325,
+    "clothed_mass_kg": 66.279,
+    "h_mm": 1524.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 33.0,
+    "knee": {
+      "rms": 78.07,
+      "peak": 175.1,
+      "peak_w": 12.29
+    },
+    "ankle_pitch": {
+      "rms": 126.38,
+      "peak": 219.9,
+      "peak_w": 3.96
+    },
+    "hip_roll": {
+      "rms": 103.5,
+      "peak": 172.5,
+      "peak_w": 2.29
+    },
+    "dt": 2.93
+  },
+  {
+    "target": "FS-HD-S-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed2",
+    "bare_mass_kg": 65.325,
+    "clothed_mass_kg": 66.279,
+    "h_mm": 1524.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 39.1,
+    "knee": {
+      "rms": 75.89,
+      "peak": 175.1,
+      "peak_w": 12.15
+    },
+    "ankle_pitch": {
+      "rms": 120.2,
+      "peak": 219.9,
+      "peak_w": 4.21
+    },
+    "hip_roll": {
+      "rms": 88.19,
+      "peak": 172.5,
+      "peak_w": 2.14
+    },
+    "dt": 3.22
+  },
+  {
+    "target": "FS-S-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed0",
+    "bare_mass_kg": 58.462,
+    "clothed_mass_kg": 59.379,
+    "h_mm": 1524.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5474,
+    "end_tilt_deg": 4.4,
+    "knee": {
+      "rms": 45.94,
+      "peak": 156.7,
+      "peak_w": 11.86
+    },
+    "ankle_pitch": {
+      "rms": 83.3,
+      "peak": 196.8,
+      "peak_w": 4.48
+    },
+    "hip_roll": {
+      "rms": 67.31,
+      "peak": 154.4,
+      "peak_w": 1.82
+    },
+    "dt": 6.54
+  },
+  {
+    "target": "FS-S-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed1",
+    "bare_mass_kg": 58.462,
+    "clothed_mass_kg": 59.379,
+    "h_mm": 1524.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 37.3,
+    "knee": {
+      "rms": 65.5,
+      "peak": 156.7,
+      "peak_w": 11.58
+    },
+    "ankle_pitch": {
+      "rms": 112.84,
+      "peak": 196.8,
+      "peak_w": 3.89
+    },
+    "hip_roll": {
+      "rms": 83.39,
+      "peak": 154.4,
+      "peak_w": 2.55
+    },
+    "dt": 2.39
+  },
+  {
+    "target": "FS-S-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed2",
+    "bare_mass_kg": 58.462,
+    "clothed_mass_kg": 59.379,
+    "h_mm": 1524.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 37.2,
+    "knee": {
+      "rms": 61.59,
+      "peak": 156.7,
+      "peak_w": 11.63
+    },
+    "ankle_pitch": {
+      "rms": 109.56,
+      "peak": 196.8,
+      "peak_w": 3.87
+    },
+    "hip_roll": {
+      "rms": 85.57,
+      "peak": 154.4,
+      "peak_w": 2.27
+    },
+    "dt": 2.63
+  },
+  {
+    "target": "FS-HD-M-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed0",
+    "bare_mass_kg": 86.885,
+    "clothed_mass_kg": 88.002,
+    "h_mm": 1676.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 38.4,
+    "knee": {
+      "rms": 79.03,
+      "peak": 255.2,
+      "peak_w": 12.0
+    },
+    "ankle_pitch": {
+      "rms": 145.69,
+      "peak": 321.7,
+      "peak_w": 4.81
+    },
+    "hip_roll": {
+      "rms": 123.13,
+      "peak": 252.3,
+      "peak_w": 1.85
+    },
+    "dt": 4.64
+  },
+  {
+    "target": "FS-HD-M-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed1",
+    "bare_mass_kg": 86.885,
+    "clothed_mass_kg": 88.002,
+    "h_mm": 1676.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6279,
+    "end_tilt_deg": 3.5,
+    "knee": {
+      "rms": 67.52,
+      "peak": 255.2,
+      "peak_w": 12.21
+    },
+    "ankle_pitch": {
+      "rms": 119.48,
+      "peak": 321.7,
+      "peak_w": 4.71
+    },
+    "hip_roll": {
+      "rms": 108.55,
+      "peak": 252.3,
+      "peak_w": 1.82
+    },
+    "dt": 6.53
+  },
+  {
+    "target": "FS-HD-M-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed2",
+    "bare_mass_kg": 86.885,
+    "clothed_mass_kg": 88.002,
+    "h_mm": 1676.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 37.2,
+    "knee": {
+      "rms": 82.08,
+      "peak": 255.2,
+      "peak_w": 12.07
+    },
+    "ankle_pitch": {
+      "rms": 161.13,
+      "peak": 321.7,
+      "peak_w": 4.61
+    },
+    "hip_roll": {
+      "rms": 130.94,
+      "peak": 252.3,
+      "peak_w": 2.33
+    },
+    "dt": 3.72
+  },
+  {
+    "target": "FS-M-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed0",
+    "bare_mass_kg": 77.757,
+    "clothed_mass_kg": 78.83,
+    "h_mm": 1676.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 38.7,
+    "knee": {
+      "rms": 80.45,
+      "peak": 228.4,
+      "peak_w": 11.9
+    },
+    "ankle_pitch": {
+      "rms": 121.98,
+      "peak": 287.9,
+      "peak_w": 5.27
+    },
+    "hip_roll": {
+      "rms": 118.31,
+      "peak": 225.8,
+      "peak_w": 1.53
+    },
+    "dt": 5.07
+  },
+  {
+    "target": "FS-M-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed1",
+    "bare_mass_kg": 77.757,
+    "clothed_mass_kg": 78.83,
+    "h_mm": 1676.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 38.0,
+    "knee": {
+      "rms": 83.32,
+      "peak": 228.4,
+      "peak_w": 11.87
+    },
+    "ankle_pitch": {
+      "rms": 124.86,
+      "peak": 287.9,
+      "peak_w": 4.46
+    },
+    "hip_roll": {
+      "rms": 111.66,
+      "peak": 225.8,
+      "peak_w": 1.38
+    },
+    "dt": 5.01
+  },
+  {
+    "target": "FS-M-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed2",
+    "bare_mass_kg": 77.757,
+    "clothed_mass_kg": 78.83,
+    "h_mm": 1676.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 37.9,
+    "knee": {
+      "rms": 82.55,
+      "peak": 228.4,
+      "peak_w": 11.88
+    },
+    "ankle_pitch": {
+      "rms": 129.64,
+      "peak": 287.9,
+      "peak_w": 4.68
+    },
+    "hip_roll": {
+      "rms": 112.67,
+      "peak": 225.8,
+      "peak_w": 2.12
+    },
+    "dt": 4.91
+  },
+  {
+    "target": "FS-L-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed0",
+    "bare_mass_kg": 101.221,
+    "clothed_mass_kg": 102.462,
+    "h_mm": 1830.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 41.4,
+    "knee": {
+      "rms": 94.08,
+      "peak": 297.3,
+      "peak_w": 11.94
+    },
+    "ankle_pitch": {
+      "rms": 163.47,
+      "peak": 409.2,
+      "peak_w": 5.27
+    },
+    "hip_roll": {
+      "rms": 149.05,
+      "peak": 320.9,
+      "peak_w": 1.61
+    },
+    "dt": 6.48
+  },
+  {
+    "target": "FS-L-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed1",
+    "bare_mass_kg": 101.221,
+    "clothed_mass_kg": 102.462,
+    "h_mm": 1830.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 39.4,
+    "knee": {
+      "rms": 101.24,
+      "peak": 297.3,
+      "peak_w": 11.87
+    },
+    "ankle_pitch": {
+      "rms": 165.88,
+      "peak": 409.2,
+      "peak_w": 5.33
+    },
+    "hip_roll": {
+      "rms": 158.24,
+      "peak": 320.9,
+      "peak_w": 1.37
+    },
+    "dt": 5.14
+  },
+  {
+    "target": "FS-L-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed2",
+    "bare_mass_kg": 101.221,
+    "clothed_mass_kg": 102.462,
+    "h_mm": 1830.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 28.9,
+    "knee": {
+      "rms": 114.08,
+      "peak": 297.3,
+      "peak_w": 11.77
+    },
+    "ankle_pitch": {
+      "rms": 181.26,
+      "peak": 409.2,
+      "peak_w": 4.66
+    },
+    "hip_roll": {
+      "rms": 169.55,
+      "peak": 320.9,
+      "peak_w": 2.27
+    },
+    "dt": 3.88
+  },
+  {
+    "target": "FS-HD-L-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed0",
+    "bare_mass_kg": 113.104,
+    "clothed_mass_kg": 114.395,
+    "h_mm": 1830.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6689,
+    "end_tilt_deg": 2.7,
+    "knee": {
+      "rms": 83.08,
+      "peak": 332.2,
+      "peak_w": 11.75
+    },
+    "ankle_pitch": {
+      "rms": 147.28,
+      "peak": 450.0,
+      "peak_w": 4.99
+    },
+    "hip_roll": {
+      "rms": 144.01,
+      "peak": 352.9,
+      "peak_w": 2.09
+    },
+    "dt": 7.2
+  },
+  {
+    "target": "FS-HD-L-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed1",
+    "bare_mass_kg": 113.104,
+    "clothed_mass_kg": 114.395,
+    "h_mm": 1830.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 36.6,
+    "knee": {
+      "rms": 118.24,
+      "peak": 332.2,
+      "peak_w": 12.24
+    },
+    "ankle_pitch": {
+      "rms": 192.84,
+      "peak": 450.0,
+      "peak_w": 5.19
+    },
+    "hip_roll": {
+      "rms": 191.46,
+      "peak": 352.9,
+      "peak_w": 2.19
+    },
+    "dt": 4.79
+  },
+  {
+    "target": "FS-HD-L-female",
+    "condition": "mini_skirt_heels_unadapted",
+    "outfit": "mini_skirt_heels",
+    "adapted": false,
+    "run": "seed2",
+    "bare_mass_kg": 113.104,
+    "clothed_mass_kg": 114.395,
+    "h_mm": 1830.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6842,
+    "end_tilt_deg": 2.2,
+    "knee": {
+      "rms": 89.96,
+      "peak": 332.2,
+      "peak_w": 11.71
+    },
+    "ankle_pitch": {
+      "rms": 147.97,
+      "peak": 450.0,
+      "peak_w": 5.31
+    },
+    "hip_roll": {
+      "rms": 152.89,
+      "peak": 352.9,
+      "peak_w": 1.38
+    },
+    "dt": 7.23
+  },
+  {
+    "target": "FS-HD-L-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed0",
+    "bare_mass_kg": 113.104,
+    "clothed_mass_kg": 114.395,
+    "h_mm": 1830.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7051,
+    "end_tilt_deg": 3.2,
+    "knee": {
+      "rms": 81.07,
+      "peak": 336.0,
+      "peak_w": 11.89
+    },
+    "ankle_pitch": {
+      "rms": 140.22,
+      "peak": 450.0,
+      "peak_w": 4.6
+    },
+    "hip_roll": {
+      "rms": 143.33,
+      "peak": 352.9,
+      "peak_w": 1.15
+    },
+    "dt": 7.87
+  },
+  {
+    "target": "FS-HD-L-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed1",
+    "bare_mass_kg": 113.104,
+    "clothed_mass_kg": 114.395,
+    "h_mm": 1830.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6863,
+    "end_tilt_deg": 3.7,
+    "knee": {
+      "rms": 77.07,
+      "peak": 331.4,
+      "peak_w": 11.83
+    },
+    "ankle_pitch": {
+      "rms": 138.48,
+      "peak": 450.0,
+      "peak_w": 4.54
+    },
+    "hip_roll": {
+      "rms": 146.94,
+      "peak": 352.9,
+      "peak_w": 1.42
+    },
+    "dt": 7.29
+  },
+  {
+    "target": "FS-HD-L-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed2",
+    "bare_mass_kg": 113.104,
+    "clothed_mass_kg": 114.395,
+    "h_mm": 1830.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6881,
+    "end_tilt_deg": 3.4,
+    "knee": {
+      "rms": 78.74,
+      "peak": 336.0,
+      "peak_w": 11.84
+    },
+    "ankle_pitch": {
+      "rms": 139.15,
+      "peak": 450.0,
+      "peak_w": 4.58
+    },
+    "hip_roll": {
+      "rms": 157.4,
+      "peak": 352.9,
+      "peak_w": 1.28
+    },
+    "dt": 7.6
+  },
+  {
+    "target": "FS-S-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed2",
+    "bare_mass_kg": 58.462,
+    "clothed_mass_kg": 59.379,
+    "h_mm": 1524.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5224,
+    "end_tilt_deg": 5.0,
+    "knee": {
+      "rms": 50.41,
+      "peak": 156.7,
+      "peak_w": 12.69
+    },
+    "ankle_pitch": {
+      "rms": 86.15,
+      "peak": 196.8,
+      "peak_w": 4.52
+    },
+    "hip_roll": {
+      "rms": 70.02,
+      "peak": 154.4,
+      "peak_w": 2.01
+    },
+    "dt": 6.88
+  },
+  {
+    "target": "FS-S-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed0",
+    "bare_mass_kg": 58.462,
+    "clothed_mass_kg": 59.379,
+    "h_mm": 1524.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5338,
+    "end_tilt_deg": 5.6,
+    "knee": {
+      "rms": 49.12,
+      "peak": 156.7,
+      "peak_w": 12.43
+    },
+    "ankle_pitch": {
+      "rms": 84.76,
+      "peak": 196.8,
+      "peak_w": 4.72
+    },
+    "hip_roll": {
+      "rms": 65.89,
+      "peak": 154.4,
+      "peak_w": 1.77
+    },
+    "dt": 6.7
+  },
+  {
+    "target": "FS-S-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed1",
+    "bare_mass_kg": 58.462,
+    "clothed_mass_kg": 59.379,
+    "h_mm": 1524.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6294,
+    "end_tilt_deg": 5.4,
+    "knee": {
+      "rms": 47.33,
+      "peak": 156.7,
+      "peak_w": 12.39
+    },
+    "ankle_pitch": {
+      "rms": 86.63,
+      "peak": 196.8,
+      "peak_w": 4.18
+    },
+    "hip_roll": {
+      "rms": 66.86,
+      "peak": 154.4,
+      "peak_w": 1.97
+    },
+    "dt": 8.59
+  },
+  {
+    "target": "FS-HD-S-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed2",
+    "bare_mass_kg": 65.325,
+    "clothed_mass_kg": 66.279,
+    "h_mm": 1524.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5401,
+    "end_tilt_deg": 3.2,
+    "knee": {
+      "rms": 54.47,
+      "peak": 175.1,
+      "peak_w": 12.29
+    },
+    "ankle_pitch": {
+      "rms": 86.58,
+      "peak": 219.9,
+      "peak_w": 4.47
+    },
+    "hip_roll": {
+      "rms": 70.74,
+      "peak": 172.5,
+      "peak_w": 2.0
+    },
+    "dt": 7.32
+  },
+  {
+    "target": "FS-HD-S-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed0",
+    "bare_mass_kg": 65.325,
+    "clothed_mass_kg": 66.279,
+    "h_mm": 1524.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.4759,
+    "end_tilt_deg": 4.2,
+    "knee": {
+      "rms": 53.46,
+      "peak": 175.1,
+      "peak_w": 12.37
+    },
+    "ankle_pitch": {
+      "rms": 88.31,
+      "peak": 219.9,
+      "peak_w": 4.37
+    },
+    "hip_roll": {
+      "rms": 67.91,
+      "peak": 172.5,
+      "peak_w": 2.06
+    },
+    "dt": 7.26
+  },
+  {
+    "target": "FS-HD-S-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed1",
+    "bare_mass_kg": 65.325,
+    "clothed_mass_kg": 66.279,
+    "h_mm": 1524.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.4822,
+    "end_tilt_deg": 3.4,
+    "knee": {
+      "rms": 56.7,
+      "peak": 175.1,
+      "peak_w": 12.55
+    },
+    "ankle_pitch": {
+      "rms": 90.6,
+      "peak": 219.9,
+      "peak_w": 4.27
+    },
+    "hip_roll": {
+      "rms": 77.34,
+      "peak": 172.5,
+      "peak_w": 2.35
+    },
+    "dt": 8.92
+  },
+  {
+    "target": "FS-M-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed1",
+    "bare_mass_kg": 77.757,
+    "clothed_mass_kg": 78.83,
+    "h_mm": 1676.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5569,
+    "end_tilt_deg": 3.3,
+    "knee": {
+      "rms": 66.77,
+      "peak": 229.1,
+      "peak_w": 11.93
+    },
+    "ankle_pitch": {
+      "rms": 101.94,
+      "peak": 287.9,
+      "peak_w": 4.59
+    },
+    "hip_roll": {
+      "rms": 105.23,
+      "peak": 225.8,
+      "peak_w": 2.64
+    },
+    "dt": 7.49
+  },
+  {
+    "target": "FS-M-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed0",
+    "bare_mass_kg": 77.757,
+    "clothed_mass_kg": 78.83,
+    "h_mm": 1676.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5638,
+    "end_tilt_deg": 4.1,
+    "knee": {
+      "rms": 64.37,
+      "peak": 229.1,
+      "peak_w": 12.11
+    },
+    "ankle_pitch": {
+      "rms": 104.73,
+      "peak": 287.9,
+      "peak_w": 4.52
+    },
+    "hip_roll": {
+      "rms": 96.07,
+      "peak": 225.8,
+      "peak_w": 2.36
+    },
+    "dt": 7.47
+  },
+  {
+    "target": "FS-M-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed2",
+    "bare_mass_kg": 77.757,
+    "clothed_mass_kg": 78.83,
+    "h_mm": 1676.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5723,
+    "end_tilt_deg": 4.0,
+    "knee": {
+      "rms": 67.92,
+      "peak": 229.1,
+      "peak_w": 12.12
+    },
+    "ankle_pitch": {
+      "rms": 106.68,
+      "peak": 287.9,
+      "peak_w": 4.78
+    },
+    "hip_roll": {
+      "rms": 99.12,
+      "peak": 225.8,
+      "peak_w": 1.39
+    },
+    "dt": 8.04
+  },
+  {
+    "target": "FS-L-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed2",
+    "bare_mass_kg": 101.221,
+    "clothed_mass_kg": 102.462,
+    "h_mm": 1830.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6706,
+    "end_tilt_deg": 2.7,
+    "knee": {
+      "rms": 85.2,
+      "peak": 300.9,
+      "peak_w": 12.11
+    },
+    "ankle_pitch": {
+      "rms": 144.73,
+      "peak": 409.2,
+      "peak_w": 4.94
+    },
+    "hip_roll": {
+      "rms": 121.72,
+      "peak": 320.9,
+      "peak_w": 1.35
+    },
+    "dt": 7.75
+  },
+  {
+    "target": "FS-L-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed0",
+    "bare_mass_kg": 101.221,
+    "clothed_mass_kg": 102.462,
+    "h_mm": 1830.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.7157,
+    "end_tilt_deg": 2.7,
+    "knee": {
+      "rms": 82.6,
+      "peak": 300.9,
+      "peak_w": 12.17
+    },
+    "ankle_pitch": {
+      "rms": 144.31,
+      "peak": 409.2,
+      "peak_w": 4.94
+    },
+    "hip_roll": {
+      "rms": 135.09,
+      "peak": 320.9,
+      "peak_w": 1.75
+    },
+    "dt": 7.61
+  },
+  {
+    "target": "FS-L-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed1",
+    "bare_mass_kg": 101.221,
+    "clothed_mass_kg": 102.462,
+    "h_mm": 1830.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6904,
+    "end_tilt_deg": 2.7,
+    "knee": {
+      "rms": 85.52,
+      "peak": 300.9,
+      "peak_w": 12.17
+    },
+    "ankle_pitch": {
+      "rms": 147.69,
+      "peak": 409.2,
+      "peak_w": 5.02
+    },
+    "hip_roll": {
+      "rms": 139.24,
+      "peak": 320.9,
+      "peak_w": 2.13
+    },
+    "dt": 7.57
+  },
+  {
+    "target": "FS-HD-M-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed2",
+    "bare_mass_kg": 86.885,
+    "clothed_mass_kg": 88.002,
+    "h_mm": 1676.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5504,
+    "end_tilt_deg": 3.4,
+    "knee": {
+      "rms": 66.66,
+      "peak": 256.1,
+      "peak_w": 12.64
+    },
+    "ankle_pitch": {
+      "rms": 121.88,
+      "peak": 321.7,
+      "peak_w": 5.45
+    },
+    "hip_roll": {
+      "rms": 103.03,
+      "peak": 252.3,
+      "peak_w": 2.48
+    },
+    "dt": 7.38
+  },
+  {
+    "target": "FS-HD-M-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed0",
+    "bare_mass_kg": 86.885,
+    "clothed_mass_kg": 88.002,
+    "h_mm": 1676.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5428,
+    "end_tilt_deg": 3.3,
+    "knee": {
+      "rms": 67.22,
+      "peak": 256.1,
+      "peak_w": 12.26
+    },
+    "ankle_pitch": {
+      "rms": 114.1,
+      "peak": 321.7,
+      "peak_w": 4.71
+    },
+    "hip_roll": {
+      "rms": 102.7,
+      "peak": 252.3,
+      "peak_w": 1.6
+    },
+    "dt": 7.11
+  },
+  {
+    "target": "FS-HD-M-female",
+    "condition": "mini_skirt_heels_relearned",
+    "outfit": "mini_skirt_heels",
+    "adapted": true,
+    "run": "seed1",
+    "bare_mass_kg": 86.885,
+    "clothed_mass_kg": 88.002,
+    "h_mm": 1676.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.48,
+    "end_tilt_deg": 3.2,
+    "knee": {
+      "rms": 71.6,
+      "peak": 256.1,
+      "peak_w": 12.68
+    },
+    "ankle_pitch": {
+      "rms": 117.95,
+      "peak": 321.7,
+      "peak_w": 5.15
+    },
+    "hip_roll": {
+      "rms": 103.78,
+      "peak": 252.3,
+      "peak_w": 2.21
+    },
+    "dt": 7.47
+  }
+]

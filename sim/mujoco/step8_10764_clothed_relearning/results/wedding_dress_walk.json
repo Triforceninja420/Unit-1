@@ -1,0 +1,1154 @@
+[
+  {
+    "target": "FS-HD-S-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed0",
+    "bare_mass_kg": 65.325,
+    "clothed_mass_kg": 68.397,
+    "h_mm": 1524.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 38.8,
+    "knee": {
+      "rms": 85.6,
+      "peak": 175.1,
+      "peak_w": 12.25
+    },
+    "ankle_pitch": {
+      "rms": 116.95,
+      "peak": 219.9,
+      "peak_w": 3.68
+    },
+    "hip_roll": {
+      "rms": 93.81,
+      "peak": 172.5,
+      "peak_w": 2.46
+    },
+    "dt": 2.36
+  },
+  {
+    "target": "FS-HD-S-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed1",
+    "bare_mass_kg": 65.325,
+    "clothed_mass_kg": 68.397,
+    "h_mm": 1524.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 37.7,
+    "knee": {
+      "rms": 79.57,
+      "peak": 175.1,
+      "peak_w": 11.92
+    },
+    "ankle_pitch": {
+      "rms": 112.77,
+      "peak": 219.9,
+      "peak_w": 4.14
+    },
+    "hip_roll": {
+      "rms": 95.19,
+      "peak": 172.5,
+      "peak_w": 2.6
+    },
+    "dt": 2.48
+  },
+  {
+    "target": "FS-HD-S-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed2",
+    "bare_mass_kg": 65.325,
+    "clothed_mass_kg": 68.397,
+    "h_mm": 1524.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 39.9,
+    "knee": {
+      "rms": 85.56,
+      "peak": 175.1,
+      "peak_w": 11.86
+    },
+    "ankle_pitch": {
+      "rms": 122.19,
+      "peak": 219.9,
+      "peak_w": 3.83
+    },
+    "hip_roll": {
+      "rms": 92.38,
+      "peak": 172.5,
+      "peak_w": 2.18
+    },
+    "dt": 3.55
+  },
+  {
+    "target": "FS-S-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed0",
+    "bare_mass_kg": 58.462,
+    "clothed_mass_kg": 61.416,
+    "h_mm": 1524.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 35.2,
+    "knee": {
+      "rms": 75.89,
+      "peak": 156.7,
+      "peak_w": 11.5
+    },
+    "ankle_pitch": {
+      "rms": 109.36,
+      "peak": 196.8,
+      "peak_w": 4.43
+    },
+    "hip_roll": {
+      "rms": 89.26,
+      "peak": 154.4,
+      "peak_w": 2.66
+    },
+    "dt": 4.08
+  },
+  {
+    "target": "FS-S-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed1",
+    "bare_mass_kg": 58.462,
+    "clothed_mass_kg": 61.416,
+    "h_mm": 1524.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 37.0,
+    "knee": {
+      "rms": 77.27,
+      "peak": 156.7,
+      "peak_w": 11.7
+    },
+    "ankle_pitch": {
+      "rms": 103.46,
+      "peak": 196.8,
+      "peak_w": 4.33
+    },
+    "hip_roll": {
+      "rms": 85.09,
+      "peak": 154.4,
+      "peak_w": 3.11
+    },
+    "dt": 3.13
+  },
+  {
+    "target": "FS-S-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed2",
+    "bare_mass_kg": 58.462,
+    "clothed_mass_kg": 61.416,
+    "h_mm": 1524.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 40.8,
+    "knee": {
+      "rms": 78.29,
+      "peak": 156.7,
+      "peak_w": 11.79
+    },
+    "ankle_pitch": {
+      "rms": 108.52,
+      "peak": 196.8,
+      "peak_w": 4.11
+    },
+    "hip_roll": {
+      "rms": 81.66,
+      "peak": 154.4,
+      "peak_w": 1.76
+    },
+    "dt": 3.05
+  },
+  {
+    "target": "FS-L-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed0",
+    "bare_mass_kg": 101.221,
+    "clothed_mass_kg": 105.216,
+    "h_mm": 1830.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 39.8,
+    "knee": {
+      "rms": 109.34,
+      "peak": 297.3,
+      "peak_w": 11.64
+    },
+    "ankle_pitch": {
+      "rms": 180.21,
+      "peak": 409.2,
+      "peak_w": 5.1
+    },
+    "hip_roll": {
+      "rms": 173.17,
+      "peak": 320.9,
+      "peak_w": 1.95
+    },
+    "dt": 3.61
+  },
+  {
+    "target": "FS-L-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed1",
+    "bare_mass_kg": 101.221,
+    "clothed_mass_kg": 105.216,
+    "h_mm": 1830.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 37.0,
+    "knee": {
+      "rms": 112.29,
+      "peak": 297.3,
+      "peak_w": 11.88
+    },
+    "ankle_pitch": {
+      "rms": 194.56,
+      "peak": 409.2,
+      "peak_w": 3.75
+    },
+    "hip_roll": {
+      "rms": 171.34,
+      "peak": 320.9,
+      "peak_w": 2.46
+    },
+    "dt": 3.02
+  },
+  {
+    "target": "FS-L-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed2",
+    "bare_mass_kg": 101.221,
+    "clothed_mass_kg": 105.216,
+    "h_mm": 1830.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5912,
+    "end_tilt_deg": 1.8,
+    "knee": {
+      "rms": 84.51,
+      "peak": 297.3,
+      "peak_w": 11.71
+    },
+    "ankle_pitch": {
+      "rms": 136.65,
+      "peak": 409.2,
+      "peak_w": 4.21
+    },
+    "hip_roll": {
+      "rms": 153.51,
+      "peak": 320.9,
+      "peak_w": 1.8
+    },
+    "dt": 7.2
+  },
+  {
+    "target": "FS-HD-L-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed0",
+    "bare_mass_kg": 113.104,
+    "clothed_mass_kg": 117.259,
+    "h_mm": 1830.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 31.7,
+    "knee": {
+      "rms": 106.58,
+      "peak": 329.9,
+      "peak_w": 11.25
+    },
+    "ankle_pitch": {
+      "rms": 185.37,
+      "peak": 450.0,
+      "peak_w": 4.78
+    },
+    "hip_roll": {
+      "rms": 179.07,
+      "peak": 352.9,
+      "peak_w": 3.01
+    },
+    "dt": 3.09
+  },
+  {
+    "target": "FS-HD-L-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed1",
+    "bare_mass_kg": 113.104,
+    "clothed_mass_kg": 117.259,
+    "h_mm": 1830.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6204,
+    "end_tilt_deg": 1.9,
+    "knee": {
+      "rms": 90.77,
+      "peak": 332.2,
+      "peak_w": 11.73
+    },
+    "ankle_pitch": {
+      "rms": 147.62,
+      "peak": 450.0,
+      "peak_w": 4.54
+    },
+    "hip_roll": {
+      "rms": 149.72,
+      "peak": 352.9,
+      "peak_w": 2.41
+    },
+    "dt": 7.05
+  },
+  {
+    "target": "FS-HD-L-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed2",
+    "bare_mass_kg": 113.104,
+    "clothed_mass_kg": 117.259,
+    "h_mm": 1830.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 37.4,
+    "knee": {
+      "rms": 110.61,
+      "peak": 332.2,
+      "peak_w": 11.3
+    },
+    "ankle_pitch": {
+      "rms": 190.0,
+      "peak": 450.0,
+      "peak_w": 5.08
+    },
+    "hip_roll": {
+      "rms": 183.44,
+      "peak": 352.9,
+      "peak_w": 2.25
+    },
+    "dt": 4.83
+  },
+  {
+    "target": "FS-M-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed0",
+    "bare_mass_kg": 77.757,
+    "clothed_mass_kg": 81.212,
+    "h_mm": 1676.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 36.6,
+    "knee": {
+      "rms": 96.79,
+      "peak": 228.4,
+      "peak_w": 11.88
+    },
+    "ankle_pitch": {
+      "rms": 128.57,
+      "peak": 287.9,
+      "peak_w": 5.27
+    },
+    "hip_roll": {
+      "rms": 117.53,
+      "peak": 225.8,
+      "peak_w": 1.68
+    },
+    "dt": 4.76
+  },
+  {
+    "target": "FS-M-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed1",
+    "bare_mass_kg": 77.757,
+    "clothed_mass_kg": 81.212,
+    "h_mm": 1676.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 40.9,
+    "knee": {
+      "rms": 87.33,
+      "peak": 228.4,
+      "peak_w": 11.87
+    },
+    "ankle_pitch": {
+      "rms": 127.0,
+      "peak": 287.9,
+      "peak_w": 4.53
+    },
+    "hip_roll": {
+      "rms": 109.08,
+      "peak": 225.8,
+      "peak_w": 1.72
+    },
+    "dt": 5.85
+  },
+  {
+    "target": "FS-M-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed2",
+    "bare_mass_kg": 77.757,
+    "clothed_mass_kg": 81.212,
+    "h_mm": 1676.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5668,
+    "end_tilt_deg": 1.6,
+    "knee": {
+      "rms": 74.28,
+      "peak": 228.4,
+      "peak_w": 12.5
+    },
+    "ankle_pitch": {
+      "rms": 110.63,
+      "peak": 287.9,
+      "peak_w": 4.6
+    },
+    "hip_roll": {
+      "rms": 102.79,
+      "peak": 225.8,
+      "peak_w": 3.47
+    },
+    "dt": 6.89
+  },
+  {
+    "target": "FS-HD-M-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed0",
+    "bare_mass_kg": 86.885,
+    "clothed_mass_kg": 90.479,
+    "h_mm": 1676.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5833,
+    "end_tilt_deg": 3.0,
+    "knee": {
+      "rms": 77.05,
+      "peak": 255.2,
+      "peak_w": 12.08
+    },
+    "ankle_pitch": {
+      "rms": 119.2,
+      "peak": 321.7,
+      "peak_w": 4.42
+    },
+    "hip_roll": {
+      "rms": 108.73,
+      "peak": 252.3,
+      "peak_w": 1.85
+    },
+    "dt": 6.77
+  },
+  {
+    "target": "FS-HD-M-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed1",
+    "bare_mass_kg": 86.885,
+    "clothed_mass_kg": 90.479,
+    "h_mm": 1676.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": true,
+    "strict": false,
+    "sp": 0.0,
+    "end_tilt_deg": 3.2,
+    "knee": {
+      "rms": 73.71,
+      "peak": 255.2,
+      "peak_w": 12.89
+    },
+    "ankle_pitch": {
+      "rms": 119.15,
+      "peak": 321.7,
+      "peak_w": 4.49
+    },
+    "hip_roll": {
+      "rms": 107.28,
+      "peak": 252.3,
+      "peak_w": 1.81
+    },
+    "dt": 6.79
+  },
+  {
+    "target": "FS-HD-M-female",
+    "condition": "wedding_dress_train_unadapted",
+    "outfit": "wedding_dress_train",
+    "adapted": false,
+    "run": "seed2",
+    "bare_mass_kg": 86.885,
+    "clothed_mass_kg": 90.479,
+    "h_mm": 1676.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5277,
+    "end_tilt_deg": 2.0,
+    "knee": {
+      "rms": 73.81,
+      "peak": 255.2,
+      "peak_w": 12.06
+    },
+    "ankle_pitch": {
+      "rms": 122.27,
+      "peak": 321.7,
+      "peak_w": 4.67
+    },
+    "hip_roll": {
+      "rms": 104.12,
+      "peak": 252.3,
+      "peak_w": 2.04
+    },
+    "dt": 6.57
+  },
+  {
+    "target": "FS-S-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed0",
+    "bare_mass_kg": 58.462,
+    "clothed_mass_kg": 61.416,
+    "h_mm": 1524.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5801,
+    "end_tilt_deg": 4.0,
+    "knee": {
+      "rms": 64.23,
+      "peak": 156.7,
+      "peak_w": 12.51
+    },
+    "ankle_pitch": {
+      "rms": 87.35,
+      "peak": 196.8,
+      "peak_w": 4.66
+    },
+    "hip_roll": {
+      "rms": 71.9,
+      "peak": 154.4,
+      "peak_w": 2.58
+    },
+    "dt": 7.35
+  },
+  {
+    "target": "FS-S-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed1",
+    "bare_mass_kg": 58.462,
+    "clothed_mass_kg": 61.416,
+    "h_mm": 1524.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5674,
+    "end_tilt_deg": 4.4,
+    "knee": {
+      "rms": 62.04,
+      "peak": 156.7,
+      "peak_w": 13.12
+    },
+    "ankle_pitch": {
+      "rms": 87.03,
+      "peak": 196.8,
+      "peak_w": 4.7
+    },
+    "hip_roll": {
+      "rms": 69.87,
+      "peak": 154.4,
+      "peak_w": 2.11
+    },
+    "dt": 7.15
+  },
+  {
+    "target": "FS-S-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed2",
+    "bare_mass_kg": 58.462,
+    "clothed_mass_kg": 61.416,
+    "h_mm": 1524.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5713,
+    "end_tilt_deg": 4.0,
+    "knee": {
+      "rms": 65.74,
+      "peak": 156.7,
+      "peak_w": 12.34
+    },
+    "ankle_pitch": {
+      "rms": 88.3,
+      "peak": 196.8,
+      "peak_w": 4.42
+    },
+    "hip_roll": {
+      "rms": 72.72,
+      "peak": 154.4,
+      "peak_w": 2.76
+    },
+    "dt": 7.09
+  },
+  {
+    "target": "FS-L-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed2",
+    "bare_mass_kg": 101.221,
+    "clothed_mass_kg": 105.216,
+    "h_mm": 1830.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5318,
+    "end_tilt_deg": 2.3,
+    "knee": {
+      "rms": 92.72,
+      "peak": 309.5,
+      "peak_w": 12.55
+    },
+    "ankle_pitch": {
+      "rms": 141.29,
+      "peak": 409.2,
+      "peak_w": 5.49
+    },
+    "hip_roll": {
+      "rms": 146.97,
+      "peak": 320.9,
+      "peak_w": 2.23
+    },
+    "dt": 7.85
+  },
+  {
+    "target": "FS-L-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed0",
+    "bare_mass_kg": 101.221,
+    "clothed_mass_kg": 105.216,
+    "h_mm": 1830.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5008,
+    "end_tilt_deg": 1.9,
+    "knee": {
+      "rms": 88.41,
+      "peak": 309.6,
+      "peak_w": 12.72
+    },
+    "ankle_pitch": {
+      "rms": 137.27,
+      "peak": 409.2,
+      "peak_w": 4.99
+    },
+    "hip_roll": {
+      "rms": 157.72,
+      "peak": 320.9,
+      "peak_w": 2.03
+    },
+    "dt": 7.47
+  },
+  {
+    "target": "FS-L-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed1",
+    "bare_mass_kg": 101.221,
+    "clothed_mass_kg": 105.216,
+    "h_mm": 1830.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.484,
+    "end_tilt_deg": 1.3,
+    "knee": {
+      "rms": 89.73,
+      "peak": 309.5,
+      "peak_w": 12.57
+    },
+    "ankle_pitch": {
+      "rms": 138.63,
+      "peak": 409.2,
+      "peak_w": 4.89
+    },
+    "hip_roll": {
+      "rms": 141.52,
+      "peak": 320.9,
+      "peak_w": 2.21
+    },
+    "dt": 7.27
+  },
+  {
+    "target": "FS-HD-M-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed2",
+    "bare_mass_kg": 86.885,
+    "clothed_mass_kg": 90.479,
+    "h_mm": 1676.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5114,
+    "end_tilt_deg": 2.3,
+    "knee": {
+      "rms": 71.62,
+      "peak": 256.1,
+      "peak_w": 12.69
+    },
+    "ankle_pitch": {
+      "rms": 107.61,
+      "peak": 321.7,
+      "peak_w": 4.24
+    },
+    "hip_roll": {
+      "rms": 109.93,
+      "peak": 252.3,
+      "peak_w": 1.81
+    },
+    "dt": 7.2
+  },
+  {
+    "target": "FS-HD-M-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed0",
+    "bare_mass_kg": 86.885,
+    "clothed_mass_kg": 90.479,
+    "h_mm": 1676.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.357,
+    "end_tilt_deg": 2.2,
+    "knee": {
+      "rms": 77.54,
+      "peak": 256.1,
+      "peak_w": 12.6
+    },
+    "ankle_pitch": {
+      "rms": 112.9,
+      "peak": 321.7,
+      "peak_w": 4.53
+    },
+    "hip_roll": {
+      "rms": 111.97,
+      "peak": 252.3,
+      "peak_w": 2.74
+    },
+    "dt": 7.19
+  },
+  {
+    "target": "FS-HD-M-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed1",
+    "bare_mass_kg": 86.885,
+    "clothed_mass_kg": 90.479,
+    "h_mm": 1676.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5234,
+    "end_tilt_deg": 2.3,
+    "knee": {
+      "rms": 73.26,
+      "peak": 256.1,
+      "peak_w": 12.8
+    },
+    "ankle_pitch": {
+      "rms": 113.94,
+      "peak": 321.7,
+      "peak_w": 4.21
+    },
+    "hip_roll": {
+      "rms": 105.77,
+      "peak": 252.3,
+      "peak_w": 1.41
+    },
+    "dt": 6.97
+  },
+  {
+    "target": "FS-M-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed1",
+    "bare_mass_kg": 77.757,
+    "clothed_mass_kg": 81.212,
+    "h_mm": 1676.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5614,
+    "end_tilt_deg": 3.4,
+    "knee": {
+      "rms": 68.23,
+      "peak": 229.1,
+      "peak_w": 12.32
+    },
+    "ankle_pitch": {
+      "rms": 103.43,
+      "peak": 287.9,
+      "peak_w": 5.0
+    },
+    "hip_roll": {
+      "rms": 99.02,
+      "peak": 225.8,
+      "peak_w": 1.88
+    },
+    "dt": 7.89
+  },
+  {
+    "target": "FS-M-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed0",
+    "bare_mass_kg": 77.757,
+    "clothed_mass_kg": 81.212,
+    "h_mm": 1676.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.4902,
+    "end_tilt_deg": 2.2,
+    "knee": {
+      "rms": 73.65,
+      "peak": 229.1,
+      "peak_w": 12.08
+    },
+    "ankle_pitch": {
+      "rms": 111.08,
+      "peak": 287.9,
+      "peak_w": 4.64
+    },
+    "hip_roll": {
+      "rms": 96.7,
+      "peak": 225.8,
+      "peak_w": 1.76
+    },
+    "dt": 7.86
+  },
+  {
+    "target": "FS-M-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed2",
+    "bare_mass_kg": 77.757,
+    "clothed_mass_kg": 81.212,
+    "h_mm": 1676.0,
+    "tier": "standard",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5435,
+    "end_tilt_deg": 3.4,
+    "knee": {
+      "rms": 72.02,
+      "peak": 229.1,
+      "peak_w": 12.39
+    },
+    "ankle_pitch": {
+      "rms": 108.5,
+      "peak": 287.9,
+      "peak_w": 4.63
+    },
+    "hip_roll": {
+      "rms": 105.57,
+      "peak": 225.8,
+      "peak_w": 2.17
+    },
+    "dt": 7.14
+  },
+  {
+    "target": "FS-HD-L-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed1",
+    "bare_mass_kg": 113.104,
+    "clothed_mass_kg": 117.259,
+    "h_mm": 1830.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5726,
+    "end_tilt_deg": 2.2,
+    "knee": {
+      "rms": 85.74,
+      "peak": 345.3,
+      "peak_w": 12.42
+    },
+    "ankle_pitch": {
+      "rms": 146.67,
+      "peak": 450.0,
+      "peak_w": 4.56
+    },
+    "hip_roll": {
+      "rms": 153.85,
+      "peak": 352.9,
+      "peak_w": 1.73
+    },
+    "dt": 8.07
+  },
+  {
+    "target": "FS-HD-L-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed0",
+    "bare_mass_kg": 113.104,
+    "clothed_mass_kg": 117.259,
+    "h_mm": 1830.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.6442,
+    "end_tilt_deg": 2.2,
+    "knee": {
+      "rms": 88.41,
+      "peak": 345.4,
+      "peak_w": 11.86
+    },
+    "ankle_pitch": {
+      "rms": 142.09,
+      "peak": 450.0,
+      "peak_w": 4.65
+    },
+    "hip_roll": {
+      "rms": 160.5,
+      "peak": 352.9,
+      "peak_w": 2.48
+    },
+    "dt": 7.71
+  },
+  {
+    "target": "FS-HD-L-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed2",
+    "bare_mass_kg": 113.104,
+    "clothed_mass_kg": 117.259,
+    "h_mm": 1830.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5601,
+    "end_tilt_deg": 2.3,
+    "knee": {
+      "rms": 90.54,
+      "peak": 344.5,
+      "peak_w": 12.02
+    },
+    "ankle_pitch": {
+      "rms": 140.82,
+      "peak": 450.0,
+      "peak_w": 4.93
+    },
+    "hip_roll": {
+      "rms": 169.39,
+      "peak": 352.9,
+      "peak_w": 1.66
+    },
+    "dt": 7.37
+  },
+  {
+    "target": "FS-HD-S-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed2",
+    "bare_mass_kg": 65.325,
+    "clothed_mass_kg": 68.397,
+    "h_mm": 1524.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.4856,
+    "end_tilt_deg": 4.1,
+    "knee": {
+      "rms": 70.2,
+      "peak": 175.1,
+      "peak_w": 12.52
+    },
+    "ankle_pitch": {
+      "rms": 90.07,
+      "peak": 219.9,
+      "peak_w": 4.52
+    },
+    "hip_roll": {
+      "rms": 70.26,
+      "peak": 172.5,
+      "peak_w": 1.9
+    },
+    "dt": 7.14
+  },
+  {
+    "target": "FS-HD-S-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed0",
+    "bare_mass_kg": 65.325,
+    "clothed_mass_kg": 68.397,
+    "h_mm": 1524.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.468,
+    "end_tilt_deg": 3.6,
+    "knee": {
+      "rms": 65.0,
+      "peak": 175.1,
+      "peak_w": 12.71
+    },
+    "ankle_pitch": {
+      "rms": 91.48,
+      "peak": 219.9,
+      "peak_w": 4.9
+    },
+    "hip_roll": {
+      "rms": 77.45,
+      "peak": 172.5,
+      "peak_w": 2.01
+    },
+    "dt": 6.56
+  },
+  {
+    "target": "FS-HD-S-female",
+    "condition": "wedding_dress_train_relearned",
+    "outfit": "wedding_dress_train",
+    "adapted": true,
+    "run": "seed1",
+    "bare_mass_kg": 65.325,
+    "clothed_mass_kg": 68.397,
+    "h_mm": 1524.0,
+    "tier": "hd",
+    "sex": "female",
+    "fell": false,
+    "strict": true,
+    "sp": 0.5158,
+    "end_tilt_deg": 2.0,
+    "knee": {
+      "rms": 66.96,
+      "peak": 175.1,
+      "peak_w": 12.87
+    },
+    "ankle_pitch": {
+      "rms": 89.34,
+      "peak": 219.9,
+      "peak_w": 4.36
+    },
+    "hip_roll": {
+      "rms": 71.31,
+      "peak": 172.5,
+      "peak_w": 1.76
+    },
+    "dt": 7.31
+  }
+]

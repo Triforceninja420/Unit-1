@@ -1,0 +1,349 @@
+{
+  "mass_basis_kg": 107.64,
+  "simulator": "MuJoCo (Linux canonical, practice sets only \u2014 all numbers are simulation estimates)",
+  "totals": {
+    "suite1_walking_strict": {
+      "passed": 270,
+      "total": 270,
+      "errors": 0,
+      "pass_rate_pct": 100.0
+    },
+    "suite2_kungfu_upright": {
+      "passed": 336,
+      "total": 336,
+      "errors": 0,
+      "pass_rate_pct": 100.0
+    },
+    "suite3_throws_upright": {
+      "passed": 84,
+      "total": 84,
+      "errors": 0,
+      "pass_rate_pct": 100.0
+    },
+    "grand_total": {
+      "passed": 690,
+      "total": 690,
+      "errors": 0,
+      "pass_rate_pct": 100.0
+    },
+    "garment_equivalence_smoke_strict": {
+      "passed": 12,
+      "total": 12,
+      "errors": 0,
+      "presets": 4
+    }
+  },
+  "unisex_outfits": {
+    "bare": {
+      "walk": {
+        "n": 39,
+        "upright": 39,
+        "strict": 39,
+        "errors": 0,
+        "knee_peak_w_max": 13.09,
+        "knee_rms_max": 95.5,
+        "ankle_rms_mean": 119.6
+      },
+      "kungfu": {
+        "n": 52,
+        "upright": 52,
+        "errors": 0,
+        "non_kick": 26,
+        "kick": 26
+      },
+      "throws": {
+        "n": 13,
+        "upright": 13,
+        "errors": 0
+      }
+    },
+    "tier1": {
+      "walk_unadapted": {
+        "n": 39,
+        "upright": 16,
+        "strict": 15,
+        "errors": 24,
+        "knee_peak_w_max": 12.97,
+        "knee_rms_max": 85.9,
+        "ankle_rms_mean": 122.5
+      },
+      "walk_relearned": {
+        "n": 39,
+        "upright": 39,
+        "strict": 39,
+        "errors": 0,
+        "knee_peak_w_max": 12.78,
+        "knee_rms_max": 91.4,
+        "ankle_rms_mean": 114.5
+      },
+      "kungfu_unadapted": {
+        "n": 52,
+        "upright": 24,
+        "errors": 28,
+        "non_kick": 24,
+        "kick": 0
+      },
+      "kungfu_relearned": {
+        "n": 52,
+        "upright": 52,
+        "errors": 0,
+        "non_kick": 26,
+        "kick": 26
+      },
+      "throws_unadapted": {
+        "n": 13,
+        "upright": 13,
+        "errors": 0
+      },
+      "throws_relearned": {
+        "n": 13,
+        "upright": 13,
+        "errors": 0
+      }
+    },
+    "tier2": {
+      "walk_unadapted": {
+        "n": 39,
+        "upright": 12,
+        "strict": 11,
+        "errors": 28,
+        "knee_peak_w_max": 12.65,
+        "knee_rms_max": 89.0,
+        "ankle_rms_mean": 128.3
+      },
+      "walk_relearned": {
+        "n": 39,
+        "upright": 39,
+        "strict": 39,
+        "errors": 0,
+        "knee_peak_w_max": 12.96,
+        "knee_rms_max": 86.7,
+        "ankle_rms_mean": 115.3
+      },
+      "kungfu_unadapted": {
+        "n": 52,
+        "upright": 22,
+        "errors": 30,
+        "non_kick": 22,
+        "kick": 0
+      },
+      "kungfu_relearned": {
+        "n": 52,
+        "upright": 52,
+        "errors": 0,
+        "non_kick": 26,
+        "kick": 26
+      },
+      "throws_unadapted": {
+        "n": 13,
+        "upright": 7,
+        "errors": 6
+      },
+      "throws_relearned": {
+        "n": 13,
+        "upright": 13,
+        "errors": 0
+      }
+    },
+    "tier3": {
+      "walk_unadapted": {
+        "n": 39,
+        "upright": 9,
+        "strict": 9,
+        "errors": 30,
+        "knee_peak_w_max": 12.73,
+        "knee_rms_max": 96.4,
+        "ankle_rms_mean": 130.8
+      },
+      "walk_relearned": {
+        "n": 39,
+        "upright": 39,
+        "strict": 39,
+        "errors": 0,
+        "knee_peak_w_max": 12.95,
+        "knee_rms_max": 100.5,
+        "ankle_rms_mean": 120.9
+      },
+      "kungfu_unadapted": {
+        "n": 52,
+        "upright": 10,
+        "errors": 42,
+        "non_kick": 10,
+        "kick": 0
+      },
+      "kungfu_relearned": {
+        "n": 52,
+        "upright": 52,
+        "errors": 0,
+        "non_kick": 26,
+        "kick": 26
+      },
+      "throws_unadapted": {
+        "n": 13,
+        "upright": 7,
+        "errors": 6
+      },
+      "throws_relearned": {
+        "n": 13,
+        "upright": 13,
+        "errors": 0
+      }
+    },
+    "mix_heavy_top_flipflops": {
+      "walk_unadapted": {
+        "n": 39,
+        "upright": 14,
+        "strict": 14,
+        "errors": 25,
+        "knee_peak_w_max": 12.86,
+        "knee_rms_max": 92.5,
+        "ankle_rms_mean": 132.1
+      },
+      "walk_relearned": {
+        "n": 39,
+        "upright": 39,
+        "strict": 39,
+        "errors": 0,
+        "knee_peak_w_max": 12.97,
+        "knee_rms_max": 89.8,
+        "ankle_rms_mean": 117.5
+      },
+      "kungfu_unadapted": {
+        "n": 52,
+        "upright": 21,
+        "errors": 31,
+        "non_kick": 21,
+        "kick": 0
+      },
+      "kungfu_relearned": {
+        "n": 52,
+        "upright": 52,
+        "errors": 0,
+        "non_kick": 26,
+        "kick": 26
+      },
+      "throws_unadapted": {
+        "n": 13,
+        "upright": 13,
+        "errors": 0
+      },
+      "throws_relearned": {
+        "n": 13,
+        "upright": 13,
+        "errors": 0
+      }
+    },
+    "mix_light_top_boots": {
+      "walk_unadapted": {
+        "n": 39,
+        "upright": 6,
+        "strict": 6,
+        "errors": 33,
+        "knee_peak_w_max": 13.16,
+        "knee_rms_max": 95.5,
+        "ankle_rms_mean": 141.3
+      },
+      "walk_relearned": {
+        "n": 39,
+        "upright": 39,
+        "strict": 39,
+        "errors": 0,
+        "knee_peak_w_max": 13.01,
+        "knee_rms_max": 100.8,
+        "ankle_rms_mean": 118.8
+      },
+      "kungfu_unadapted": {
+        "n": 52,
+        "upright": 19,
+        "errors": 33,
+        "non_kick": 19,
+        "kick": 0
+      },
+      "kungfu_relearned": {
+        "n": 52,
+        "upright": 52,
+        "errors": 0,
+        "non_kick": 26,
+        "kick": 26
+      },
+      "throws_unadapted": {
+        "n": 13,
+        "upright": 7,
+        "errors": 6
+      },
+      "throws_relearned": {
+        "n": 13,
+        "upright": 13,
+        "errors": 0
+      }
+    }
+  },
+  "womens_special_outfits": {
+    "mini_skirt_heels": {
+      "label": "Mini Skirt Test (Buttoned Shirt + Mini Skirt + 28 mm Dress Heels, 6 female frames)",
+      "walk_unadapted": {
+        "n": 18,
+        "upright": 4,
+        "strict": 4,
+        "errors": 14,
+        "knee_peak_w_max": 12.21,
+        "knee_rms_max": 90.0,
+        "ankle_rms_mean": 124.5
+      },
+      "walk_relearned": {
+        "n": 18,
+        "upright": 18,
+        "strict": 18,
+        "errors": 0,
+        "knee_peak_w_max": 12.69,
+        "knee_rms_max": 85.5,
+        "ankle_rms_mean": 113.6
+      },
+      "kungfu_unadapted": {
+        "n": 24,
+        "upright": 10,
+        "errors": 14,
+        "non_kick": 10,
+        "kick": 0
+      },
+      "kungfu_relearned": {
+        "n": 24,
+        "upright": 24,
+        "errors": 0,
+        "non_kick": 12,
+        "kick": 12
+      },
+      "throws_unadapted": {
+        "n": 6,
+        "upright": 0,
+        "errors": 6
+      },
+      "throws_relearned": {
+        "n": 6,
+        "upright": 6,
+        "errors": 0
+      }
+    },
+    "wedding_dress_train": {
+      "label": "Wedding Dress Test (Floor-Length Flowing Gown + Trailing Floor-Drag Train + 28 mm Heels, Walking ONLY, 6 female frames)",
+      "walk_unadapted": {
+        "n": 18,
+        "upright": 5,
+        "strict": 5,
+        "errors": 13,
+        "knee_peak_w_max": 12.5,
+        "knee_rms_max": 90.8,
+        "ankle_rms_mean": 127.3
+      },
+      "walk_relearned": {
+        "n": 18,
+        "upright": 18,
+        "strict": 18,
+        "errors": 0,
+        "knee_peak_w_max": 13.12,
+        "knee_rms_max": 92.7,
+        "ankle_rms_mean": 113.2
+      }
+    }
+  }
+}
