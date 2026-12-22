@@ -265,3 +265,5 @@ The small-scale (449–584 mm era) assembly outline and custom model were retire
 | `docs/sim/ROADMAP_STEP6_KNEE_WALK.md` | Roadmap Step 6: closed-loop knee walking torque and speed retune on compliant skin across the 13 full-size targets, original-mass models (ESTIMATE) |
 | `docs/sim/ROADMAP_STEP6_10764_M3_KNEE_WALK.md` | Roadmap Step 6 Milestone 3 on the 107.64 kg walking models: 19-run battery 19/19 upright and strict, 13-target matrix 39/39 upright and strict, 58/58 total with 0 errors, speed probe and inverse-dynamics envelope (ESTIMATE) |
 | `docs/sim/ROADMAP_STEP8_10764_CLOTHED_RELEARNING.md` | Roadmap Step 8 clothed relearning on the 107.64 kg basis: 270/270 walking strict, 336/336 kung fu upright, 84/84 throws upright, 690/690 total with 0 errors, plus 12/12 garment-equivalence live check (ESTIMATE) |
+| `docs/sim/ROADMAP_STEP9_10764_VARIABLE_SPEED.md` | Roadmap Step 9 variable-speed locomotion ladder on the 107.64 kg basis: 1,620/1,620 upright and strict (0 errors) across 13 targets, 8 garment sets, 5 speed tiers and smooth ladder transitions (ESTIMATE) |
+

@@ -1,0 +1,15 @@
+# Step 9: Variable-Speed Locomotion Ladder (107.64 kg basis, ESTIMATE)
+
+Unified variable-speed humanoid locomotion controller and verified results for Unit-1 across all **13 full-size targets** (`six_foot_L_ref` + 12 full-size variants S/M/L × Standard/HD × Male/Female) and all **8 Step 8 garment sets** (bare, Tier 1 flip-flops, Tier 2 sneakers, Tier 3 heavy+boots+gloves, Mix A heavy top+flip-flops, Mix B light top+boots, mini skirt+heels, and wedding dress+train).
+
+**Linux-canonical verification result: 1,620/1,620 upright, 1,620/1,620 strict (100.0%, 0 errors)** across 540 model-outfit-profile cells × 3 practice seeds (`seed0`, `seed1`, `seed2`). All metrics are MuJoCo simulation **ESTIMATES** using honest rated B-lite torque-speed curves; all held-out evaluation sets remain untouched.
+
+## Files
+
+| Path | Description |
+| :--- | :--- |
+| `step9_lib.py` | Unified variable-speed SLIP/Raibert + analytical world-frame 2-link IK + swing-leg retraction + Step 8 garment feedforward locomotion library |
+| `scripts/verify_step9_1620.py` | Canonical Linux 1,620-run verification harness (max 8 workers) |
+| `results/step9_final_cfg.json` | All 540 locked per-(target, outfit, tier) parameter & profile specs |
+| `results/step9_verify_1620_summary.json` | Verified 1,620-run summary broken down by speed tier, outfit, and target |
+| `results/variable_speed_ladder_10764.svg` | Visual #7 summary chart of speed tiers and garment matrix |

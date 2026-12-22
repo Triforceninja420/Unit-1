@@ -253,3 +253,10 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/` 
 | `sim/mujoco/step8_10764_clothed_relearning/scripts/verify_step8_final.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
 | `sim/mujoco/step8_10764_clothed_relearning/step8_lib.py` | Step 8 107.64 kg clothed relearning: clothing model, suite runners and garment-equivalence layer |
 | `sim/mujoco/step8_10764_clothed_relearning/test_garment_equivalence.py` | Step 8 107.64 kg clothed relearning: garment-equivalence checks and live MuJoCo smoke check (12/12 strict, ESTIMATE) |
+| `sim/mujoco/step9_10764_variable_speed/README.md` | Step 9 107.64 kg variable-speed locomotion ladder: folder index and final 1,620/1,620 strict summary (ESTIMATE) |
+| `sim/mujoco/step9_10764_variable_speed/results/step9_final_cfg.json` | Step 9 107.64 kg variable-speed locomotion ladder: all 540 locked per-(target, outfit, tier) parameter configs (ESTIMATE) |
+| `sim/mujoco/step9_10764_variable_speed/results/step9_verify_1620_summary.json` | Step 9 107.64 kg variable-speed locomotion ladder: verified 1,620/1,620 strict summary by tier, outfit and target (ESTIMATE) |
+| `sim/mujoco/step9_10764_variable_speed/results/variable_speed_ladder_10764.svg` | Step 9 107.64 kg variable-speed locomotion ladder: Visual #7 speed ladder and garment matrix chart (ESTIMATE) |
+| `sim/mujoco/step9_10764_variable_speed/scripts/verify_step9_1620.py` | Step 9 107.64 kg variable-speed locomotion ladder: Linux-canonical 1,620-run verification script (ESTIMATE) |
+| `sim/mujoco/step9_10764_variable_speed/step9_lib.py` | Step 9 107.64 kg variable-speed locomotion ladder: unified SLIP/Raibert, world-frame 2-link IK, swing-leg retraction and garment feedforward library (ESTIMATE) |
+

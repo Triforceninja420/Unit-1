@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+<rect width="960" height="520" fill="#0f172a" rx="12"/>
+<text x="36" y="42" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="20" font-weight="700">Unit-1 Step 9: Variable-Speed Locomotion Ladder — 1,620/1,620 Strict (0 Errors, ESTIMATE)</text>
+<text x="36" y="66" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="13">107.64 kg full-size basis • 13 targets × 8 outfits (90 pairs) × 6 profiles × 3 practice seeds • Honest B-lite curves • Held-out untouched</text>
+<text x="36" y="102" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="14" font-weight="600">Speed Ladder (Top Sustained &amp; Peak m/s, 270/270 Strict Each)</text>
+<text x="36" y="138" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Normal Walk</text>
+<rect x="148" y="125" width="149" height="16" fill="#38bdf8" opacity="0.35" rx="4"/>
+<rect x="148" y="125" width="91" height="16" fill="#38bdf8" rx="4"/>
+<text x="148" y="156" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Sustained max 0.74 m/s (1.66 mph) • Peak 1.22 m/s (2.72 mph) • Flight ≤0%</text>
+<text x="36" y="196" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Fast Walk</text>
+<rect x="148" y="183" width="195" height="16" fill="#22d3ee" opacity="0.35" rx="4"/>
+<rect x="148" y="183" width="137" height="16" fill="#22d3ee" rx="4"/>
+<text x="148" y="214" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Sustained max 1.12 m/s (2.51 mph) • Peak 1.58 m/s (3.54 mph) • Flight ≤17%</text>
+<text x="36" y="254" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Jog</text>
+<rect x="148" y="241" width="226" height="16" fill="#34d399" opacity="0.35" rx="4"/>
+<rect x="148" y="241" width="180" height="16" fill="#34d399" rx="4"/>
+<text x="148" y="272" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Sustained max 1.47 m/s (3.28 mph) • Peak 1.84 m/s (4.12 mph) • Flight ≤19%</text>
+<text x="36" y="312" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Run</text>
+<rect x="148" y="299" width="274" height="16" fill="#f59e0b" opacity="0.35" rx="4"/>
+<rect x="148" y="299" width="186" height="16" fill="#f59e0b" rx="4"/>
+<text x="148" y="330" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Sustained max 1.52 m/s (3.39 mph) • Peak 2.23 m/s (4.99 mph) • Flight ≤42%</text>
+<text x="36" y="370" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Full Sprint</text>
+<rect x="148" y="357" width="297" height="16" fill="#f43f5e" opacity="0.35" rx="4"/>
+<rect x="148" y="357" width="228" height="16" fill="#f43f5e" rx="4"/>
+<text x="148" y="388" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Sustained max 1.86 m/s (4.16 mph) • Peak 2.42 m/s (5.40 mph) • Flight ≤42%</text>
+<text x="36" y="428" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Ladder Trans</text>
+<rect x="148" y="415" width="251" height="16" fill="#a78bfa" opacity="0.35" rx="4"/>
+<rect x="148" y="415" width="120" height="16" fill="#a78bfa" rx="4"/>
+<text x="148" y="446" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Sustained max 0.98 m/s (2.19 mph) • Peak 2.05 m/s (4.58 mph) • Flight ≤30%</text>
+<text x="530" y="102" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="14" font-weight="600">Garment Matrix (100% Strict, 0 Errors)</text>
+<text x="530" y="136" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12">Bare</text>
+<rect x="700" y="124" width="204" height="14" fill="#10b981" rx="3"/>
+<text x="700" y="152" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="10.5">234/234 strict • Sprint peak 2.42 m/s (5.40 mph) • Knee ≤95 N·m</text>
+<text x="530" y="180" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12">Tier 1 (Flip-flops)</text>
+<rect x="700" y="168" width="156" height="14" fill="#10b981" rx="3"/>
+<text x="700" y="196" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="10.5">234/234 strict • Sprint peak 1.85 m/s (4.15 mph) • Knee ≤95 N·m</text>
+<text x="530" y="224" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12">Tier 2 (Sneakers)</text>
+<rect x="700" y="212" width="169" height="14" fill="#10b981" rx="3"/>
+<text x="700" y="240" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="10.5">234/234 strict • Sprint peak 2.00 m/s (4.48 mph) • Knee ≤99 N·m</text>
+<text x="530" y="268" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12">Tier 3 (Boots+Gloves)</text>
+<rect x="700" y="256" width="154" height="14" fill="#10b981" rx="3"/>
+<text x="700" y="284" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="10.5">234/234 strict • Sprint peak 1.82 m/s (4.08 mph) • Knee ≤114 N·m</text>
+<text x="530" y="312" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12">Mix A (Heavy+Flip-flops)</text>
+<rect x="700" y="300" width="164" height="14" fill="#10b981" rx="3"/>
+<text x="700" y="328" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="10.5">234/234 strict • Sprint peak 1.94 m/s (4.34 mph) • Knee ≤95 N·m</text>
+<text x="530" y="356" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12">Mix B (Light+Boots)</text>
+<rect x="700" y="344" width="157" height="14" fill="#10b981" rx="3"/>
+<text x="700" y="372" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="10.5">234/234 strict • Sprint peak 1.87 m/s (4.18 mph) • Knee ≤113 N·m</text>
+<text x="530" y="400" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12">Mini Skirt + Heels</text>
+<rect x="700" y="388" width="167" height="14" fill="#10b981" rx="3"/>
+<text x="700" y="416" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="10.5">108/108 strict • Sprint peak 1.98 m/s (4.42 mph) • Knee ≤105 N·m</text>
+<text x="530" y="444" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12">Wedding Dress + Train</text>
+<rect x="700" y="432" width="148" height="14" fill="#10b981" rx="3"/>
+<text x="700" y="460" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="10.5">108/108 strict • Sprint peak 1.76 m/s (3.93 mph) • Knee ≤102 N·m</text>
+<text x="36" y="496" fill="#64748b" font-family="system-ui,sans-serif" font-size="11">All values are Linux-canonical MuJoCo simulation ESTIMATES. Max knee RMS 113.7 N·m (&lt;120 N·m), max knee speed 9.78 rad/s (&lt;13.195 rad/s), max end tilt 9.3° (≤10.0°).</text>
+</svg>
