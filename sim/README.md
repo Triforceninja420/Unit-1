@@ -212,3 +212,44 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/` 
 | `sim/mujoco/step6_10764_retune/results/verified_linuxcanon/m3_summary.json` | Step 6 107.64 kg retune: saved baseline, Milestone 2 or final Milestone 3 verification results (ESTIMATE) |
 | `sim/mujoco/step6_10764_retune/results/verified_linuxcanon/matrix13.json` | Step 6 107.64 kg retune: saved baseline, Milestone 2 or final Milestone 3 verification results (ESTIMATE) |
 | `sim/mujoco/step6_10764_retune/roadmap_step6_knee_walk.py` | Step 6 closed-loop knee walking retune, byte-identical copy from the local roadmap branch, kept alongside (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/README.md` | Step 8 107.64 kg clothed relearning: folder index and final 690/690 scores (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/bare_vs_clothed_relearning_10764.svg` | Step 8 107.64 kg clothed relearning: Visual #6 bare vs clothed relearning chart, 690/690 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/garment_equivalence_verification.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/mini_skirt_kungfu.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/mini_skirt_throws.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/mini_skirt_walk.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/mini_skirt_walk_cfg.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/step8_summary_10764.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/suite1_walk_v0.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/suite2_kungfu.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/suite3_throws.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/verified_suite1_walk.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/walk_final_cfg.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/wedding_dress_walk.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/results/wedding_dress_walk_cfg.json` | Step 8 107.64 kg clothed relearning: saved results or locked configs (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/cascade_lock_walk.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/deep_lock_walk.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/final_lock_pass.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/hillclimb_walk_100.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/linux_boot_lock.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/linux_mixb_finish.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/linux_tier3_finish.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/lock_all_10_3of2.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/lock_final10.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/lock_tier1_and_3of3up.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/lock_walk_g1.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/make_summary_and_visual6.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/micro_lock_walk.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/p1h_solver.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/pass1_lock_women_and_t12a.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/retune_walk_r1.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/retune_walk_r2.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/run_mini_skirt_all.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/run_suite1_walk_v0.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/run_suite2_kf.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/run_wedding_and_ms_lock.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/smart_final_lock.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/solve_walk_batch.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/scripts/verify_step8_final.py` | Step 8 107.64 kg clothed relearning: retune, lock or verification script used during Step 8 (ESTIMATE) |
+| `sim/mujoco/step8_10764_clothed_relearning/step8_lib.py` | Step 8 107.64 kg clothed relearning: clothing model, suite runners and garment-equivalence layer |
+| `sim/mujoco/step8_10764_clothed_relearning/test_garment_equivalence.py` | Step 8 107.64 kg clothed relearning: garment-equivalence checks and live MuJoCo smoke check (12/12 strict, ESTIMATE) |
