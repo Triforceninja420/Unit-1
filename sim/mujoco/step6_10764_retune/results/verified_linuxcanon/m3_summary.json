@@ -1,0 +1,227 @@
+{
+  "milestone": "Step 6 Milestone 3 — Final Linux-Canonical Pure-Import Verification (19/19 Battery + 39/39 Matrix13)",
+  "disclaimer": "All metrics are MuJoCo simulation ESTIMATES on practice sets only (eval_sets8 ROBUST + TUNE). Held-out sets untouched.",
+  "basis_kg": 107.64,
+  "config_path": "/workspace/unit1_step6/m3/cfg_m3_final.json",
+  "battery19": {
+    "n": 19,
+    "upright": 19,
+    "strict": 19,
+    "fails": [],
+    "nonstrict": [],
+    "sp_med": 0.7801,
+    "knee_rms_mean": 87.92,
+    "knee_rms_max": 91.33,
+    "knee_peak_max": 358.2,
+    "knee_w_max": 13.09,
+    "hip_roll_rms_max": 179.95,
+    "hip_pitch_rms_max": 109.08,
+    "ankle_pitch_rms_max": 145.02
+  },
+  "matrix13": {
+    "n": 39,
+    "upright": 39,
+    "strict": 39,
+    "sp_mean": 0.6639,
+    "sp_max": 0.8043,
+    "knee_rms_max": 95.5,
+    "knee_peak_max": 358.2,
+    "knee_w_max": 13.09,
+    "per_target": {
+      "FS-HD-S-male": "3/3 up, 3/3 strict",
+      "FS-HD-S-female": "3/3 up, 3/3 strict",
+      "FS-S-male": "3/3 up, 3/3 strict",
+      "FS-S-female": "3/3 up, 3/3 strict",
+      "FS-HD-M-male": "3/3 up, 3/3 strict",
+      "FS-M-female": "3/3 up, 3/3 strict",
+      "FS-M-male": "3/3 up, 3/3 strict",
+      "six_foot_L_ref": "3/3 up, 3/3 strict",
+      "FS-HD-M-female": "3/3 up, 3/3 strict",
+      "FS-L-male": "3/3 up, 3/3 strict",
+      "FS-L-female": "3/3 up, 3/3 strict",
+      "FS-HD-L-female": "3/3 up, 3/3 strict",
+      "FS-HD-L-male": "3/3 up, 3/3 strict"
+    },
+    "per_target_detail": {
+      "FS-HD-S-male": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          1.3,
+          0.7,
+          0.6
+        ],
+        "knee_w_max": 12.83,
+        "knee_rms_max": 53.36,
+        "sp_mean": 0.6009,
+        "errors": []
+      },
+      "FS-HD-S-female": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          2,
+          1.7,
+          1.3
+        ],
+        "knee_w_max": 12.52,
+        "knee_rms_max": 55.86,
+        "sp_mean": 0.5692,
+        "errors": []
+      },
+      "FS-S-male": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          0.6,
+          0.7,
+          0.8
+        ],
+        "knee_w_max": 12.48,
+        "knee_rms_max": 53.52,
+        "sp_mean": 0.5739,
+        "errors": []
+      },
+      "FS-S-female": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          0.2,
+          0.3,
+          0.3
+        ],
+        "knee_w_max": 12.57,
+        "knee_rms_max": 50.83,
+        "sp_mean": 0.63,
+        "errors": []
+      },
+      "FS-HD-M-male": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          0.6,
+          0.8,
+          0.8
+        ],
+        "knee_w_max": 12.13,
+        "knee_rms_max": 80.44,
+        "sp_mean": 0.6201,
+        "errors": []
+      },
+      "FS-M-female": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          0.3,
+          0.2,
+          0.2
+        ],
+        "knee_w_max": 11.86,
+        "knee_rms_max": 62.9,
+        "sp_mean": 0.6414,
+        "errors": []
+      },
+      "FS-M-male": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          0.6,
+          0.7,
+          0.6
+        ],
+        "knee_w_max": 13.09,
+        "knee_rms_max": 72.15,
+        "sp_mean": 0.6885,
+        "errors": []
+      },
+      "six_foot_L_ref": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          0.8,
+          1,
+          0.6
+        ],
+        "knee_w_max": 13.04,
+        "knee_rms_max": 90.16,
+        "sp_mean": 0.7857,
+        "errors": []
+      },
+      "FS-HD-M-female": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          0.8,
+          3.1,
+          0.2
+        ],
+        "knee_w_max": 12.43,
+        "knee_rms_max": 74.24,
+        "sp_mean": 0.6372,
+        "errors": []
+      },
+      "FS-L-male": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          0.6,
+          0.6,
+          0.5
+        ],
+        "knee_w_max": 12.17,
+        "knee_rms_max": 92.8,
+        "sp_mean": 0.7625,
+        "errors": []
+      },
+      "FS-L-female": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          0.6,
+          0.5,
+          0.9
+        ],
+        "knee_w_max": 12.11,
+        "knee_rms_max": 83.34,
+        "sp_mean": 0.6936,
+        "errors": []
+      },
+      "FS-HD-L-female": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          0.6,
+          0.6,
+          0.3
+        ],
+        "knee_w_max": 12.05,
+        "knee_rms_max": 88.51,
+        "sp_mean": 0.6858,
+        "errors": []
+      },
+      "FS-HD-L-male": {
+        "upright": "3/3",
+        "strict": "3/3",
+        "tilts_deg": [
+          0.7,
+          0.6,
+          0.8
+        ],
+        "knee_w_max": 12.87,
+        "knee_rms_max": 95.5,
+        "sp_mean": 0.7416,
+        "errors": []
+      }
+    }
+  },
+  "speed_probe_summary": {
+    "six_foot_L_ref_max_strict_mps": 0.8447,
+    "FS_L_male_max_strict_mps": 0.823,
+    "dcm_ceiling_note": "0/6 above v_plan ~ 0.92 m/s (DCM walker ceiling ~0.85-0.90 m/s); inverse-dynamics envelope at 1.35-3.0 m/s saved in /workspace/unit1_step6/baseline_10764_linkfix/envelope.json",
+    "sources": [
+      "/workspace/unit1_step6/m2/speed_probe_10764.json",
+      "/workspace/unit1_step6/m2/speed_probe2_10764.json",
+      "/workspace/unit1_step6/baseline_10764_linkfix/envelope.json"
+    ]
+  }
+}
