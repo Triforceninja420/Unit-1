@@ -1,0 +1,3582 @@
+{
+  "presets": {
+    "p1_L46_tm48": {
+      "kn": {
+        "kpg": 1.0,
+        "kvg": 1.0,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35.0
+      },
+      "g": {
+        "L": 0.46,
+        "n_ramp": 6,
+        "n_steps": 18,
+        "t_max": 0.48,
+        "t_min": 0.28,
+        "t_ds": 0.02
+      },
+      "p": {
+        "lean_per_mps": 2.2,
+        "heel_deg": 8.0,
+        "push_deg": 3.0
+      }
+    },
+    "p2_L48_tm48": {
+      "kn": {
+        "kpg": 1.0,
+        "kvg": 1.0,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35.0
+      },
+      "g": {
+        "L": 0.48,
+        "n_ramp": 6,
+        "n_steps": 18,
+        "t_max": 0.48,
+        "t_min": 0.28,
+        "t_ds": 0.02
+      },
+      "p": {
+        "lean_per_mps": 2.2,
+        "heel_deg": 8.0,
+        "push_deg": 3.0
+      }
+    },
+    "p3_L50_tm48": {
+      "kn": {
+        "kpg": 1.0,
+        "kvg": 1.0,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35.0
+      },
+      "g": {
+        "L": 0.5,
+        "n_ramp": 8,
+        "n_steps": 20,
+        "t_max": 0.48,
+        "t_min": 0.28,
+        "t_ds": 0.02
+      },
+      "p": {
+        "lean_per_mps": 2.4,
+        "heel_deg": 8.0,
+        "push_deg": 3.0
+      }
+    },
+    "p4_L46_tm44": {
+      "kn": {
+        "kpg": 1.0,
+        "kvg": 1.0,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35.0
+      },
+      "g": {
+        "L": 0.46,
+        "n_ramp": 6,
+        "n_steps": 18,
+        "t_max": 0.44,
+        "t_min": 0.26,
+        "t_ds": 0.02
+      },
+      "p": {
+        "lean_per_mps": 2.2,
+        "heel_deg": 8.0,
+        "push_deg": 3.0
+      }
+    },
+    "p5_L48_tm44": {
+      "kn": {
+        "kpg": 1.0,
+        "kvg": 1.0,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35.0
+      },
+      "g": {
+        "L": 0.48,
+        "n_ramp": 8,
+        "n_steps": 20,
+        "t_max": 0.44,
+        "t_min": 0.26,
+        "t_ds": 0.02
+      },
+      "p": {
+        "lean_per_mps": 2.4,
+        "heel_deg": 8.0,
+        "push_deg": 3.0
+      }
+    },
+    "p6_L50_tm42": {
+      "kn": {
+        "kpg": 1.0,
+        "kvg": 1.0,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35.0
+      },
+      "g": {
+        "L": 0.5,
+        "n_ramp": 8,
+        "n_steps": 20,
+        "t_max": 0.42,
+        "t_min": 0.25,
+        "t_ds": 0.018
+      },
+      "p": {
+        "lean_per_mps": 2.6,
+        "heel_deg": 8.0,
+        "push_deg": 3.0
+      }
+    },
+    "p7_L52_tm42": {
+      "kn": {
+        "kpg": 1.0,
+        "kvg": 1.0,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35.0
+      },
+      "g": {
+        "L": 0.52,
+        "n_ramp": 8,
+        "n_steps": 22,
+        "t_max": 0.42,
+        "t_min": 0.25,
+        "t_ds": 0.018
+      },
+      "p": {
+        "lean_per_mps": 2.8,
+        "heel_deg": 8.0,
+        "push_deg": 3.0
+      }
+    },
+    "p8_L54_tm40_1p35": {
+      "kn": {
+        "kpg": 1.0,
+        "kvg": 1.0,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35.0
+      },
+      "g": {
+        "L": 0.54,
+        "n_ramp": 10,
+        "n_steps": 24,
+        "t_max": 0.4,
+        "t_min": 0.24,
+        "t_ds": 0.015
+      },
+      "p": {
+        "lean_per_mps": 2.8,
+        "heel_deg": 8.0,
+        "push_deg": 3.0
+      }
+    },
+    "p9_L46_tm46_soft": {
+      "kn": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "g": {
+        "L": 0.46,
+        "n_ramp": 6,
+        "n_steps": 18,
+        "t_max": 0.46,
+        "t_min": 0.28,
+        "t_ds": 0.02
+      },
+      "p": {
+        "lean_per_mps": 2.2,
+        "heel_deg": 8.0,
+        "push_deg": 3.0
+      }
+    },
+    "p10_L48_tm46_soft": {
+      "kn": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "g": {
+        "L": 0.48,
+        "n_ramp": 8,
+        "n_steps": 20,
+        "t_max": 0.46,
+        "t_min": 0.28,
+        "t_ds": 0.02
+      },
+      "p": {
+        "lean_per_mps": 2.4,
+        "heel_deg": 8.0,
+        "push_deg": 3.0
+      }
+    },
+    "p11_L50_tm44_soft": {
+      "kn": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "g": {
+        "L": 0.5,
+        "n_ramp": 8,
+        "n_steps": 20,
+        "t_max": 0.44,
+        "t_min": 0.26,
+        "t_ds": 0.018
+      },
+      "p": {
+        "lean_per_mps": 2.6,
+        "heel_deg": 8.0,
+        "push_deg": 3.0
+      }
+    },
+    "p12_L54_tm40_soft": {
+      "kn": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "g": {
+        "L": 0.54,
+        "n_ramp": 10,
+        "n_steps": 24,
+        "t_max": 0.4,
+        "t_min": 0.24,
+        "t_ds": 0.015
+      },
+      "p": {
+        "lean_per_mps": 2.8,
+        "heel_deg": 8.0,
+        "push_deg": 3.0
+      }
+    }
+  },
+  "rows": [
+    {
+      "target": "FS-S-male",
+      "mode": "p1_L46_tm48",
+      "run": "seed0",
+      "mass_kg": 62.17,
+      "h_mm": 1524.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.8396,
+      "end_tilt_deg": 39.5,
+      "knee": {
+        "rms": 71.09,
+        "peak": 165.4,
+        "peak_w": 12.49
+      },
+      "hip_pitch": {
+        "rms": 85.13,
+        "peak": 178.6,
+        "peak_w": 6.86
+      },
+      "hip_roll": {
+        "rms": 87.54,
+        "peak": 162.9,
+        "peak_w": 2.33
+      },
+      "ankle_pitch": {
+        "rms": 112.99,
+        "peak": 207.8,
+        "peak_w": 4.65
+      },
+      "hip_yaw": {
+        "rms": 43.32,
+        "peak": 120.0,
+        "peak_w": 2.26
+      },
+      "ankle_roll": {
+        "rms": 35.27,
+        "peak": 55.4,
+        "peak_w": 4.83
+      },
+      "dt": 3.82
+    },
+    {
+      "target": "FS-HD-L-male",
+      "mode": "p1_L46_tm48",
+      "run": "seed0",
+      "mass_kg": 120.28,
+      "h_mm": 1830.0,
+      "tier": "hd",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.92,
+      "end_tilt_deg": 24.9,
+      "knee": {
+        "rms": 111.9,
+        "peak": 358.2,
+        "peak_w": 12.74
+      },
+      "hip_pitch": {
+        "rms": 162.75,
+        "peak": 386.8,
+        "peak_w": 6.48
+      },
+      "hip_roll": {
+        "rms": 178.21,
+        "peak": 352.9,
+        "peak_w": 1.18
+      },
+      "ankle_pitch": {
+        "rms": 202.18,
+        "peak": 450.0,
+        "peak_w": 5.09
+      },
+      "hip_yaw": {
+        "rms": 41.52,
+        "peak": 120.0,
+        "peak_w": 2.12
+      },
+      "ankle_roll": {
+        "rms": 72.71,
+        "peak": 120.0,
+        "peak_w": 2.59
+      },
+      "dt": 5.54
+    },
+    {
+      "target": "six_foot_L_ref",
+      "mode": "p2_L48_tm48",
+      "run": "seed0",
+      "mass_kg": 110.99,
+      "h_mm": 1830.0,
+      "tier": "ref",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.96,
+      "end_tilt_deg": 22.8,
+      "knee": {
+        "rms": 121.64,
+        "peak": 358.2,
+        "peak_w": 12.92
+      },
+      "hip_pitch": {
+        "rms": 172.93,
+        "peak": 386.8,
+        "peak_w": 6.08
+      },
+      "hip_roll": {
+        "rms": 170.23,
+        "peak": 352.9,
+        "peak_w": 1.56
+      },
+      "ankle_pitch": {
+        "rms": 198.64,
+        "peak": 450.0,
+        "peak_w": 5.71
+      },
+      "hip_yaw": {
+        "rms": 42.08,
+        "peak": 120.0,
+        "peak_w": 2.38
+      },
+      "ankle_roll": {
+        "rms": 66.84,
+        "peak": 120.0,
+        "peak_w": 1.89
+      },
+      "dt": 6.01
+    },
+    {
+      "target": "FS-L-male",
+      "mode": "p2_L48_tm48",
+      "run": "seed0",
+      "mass_kg": 107.64,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.96,
+      "end_tilt_deg": 21.6,
+      "knee": {
+        "rms": 118.16,
+        "peak": 343.8,
+        "peak_w": 13.2
+      },
+      "hip_pitch": {
+        "rms": 173.05,
+        "peak": 371.4,
+        "peak_w": 6.52
+      },
+      "hip_roll": {
+        "rms": 161.55,
+        "peak": 338.8,
+        "peak_w": 1.36
+      },
+      "ankle_pitch": {
+        "rms": 201.82,
+        "peak": 432.0,
+        "peak_w": 5.79
+      },
+      "hip_yaw": {
+        "rms": 44.36,
+        "peak": 120.0,
+        "peak_w": 2.74
+      },
+      "ankle_roll": {
+        "rms": 70.46,
+        "peak": 115.2,
+        "peak_w": 3.46
+      },
+      "dt": 6.38
+    },
+    {
+      "target": "six_foot_L_ref",
+      "mode": "p1_L46_tm48",
+      "run": "seed0",
+      "mass_kg": 110.99,
+      "h_mm": 1830.0,
+      "tier": "ref",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.92,
+      "end_tilt_deg": 25.6,
+      "knee": {
+        "rms": 112.42,
+        "peak": 358.2,
+        "peak_w": 13.12
+      },
+      "hip_pitch": {
+        "rms": 158.85,
+        "peak": 386.8,
+        "peak_w": 6.28
+      },
+      "hip_roll": {
+        "rms": 178.49,
+        "peak": 352.9,
+        "peak_w": 1.47
+      },
+      "ankle_pitch": {
+        "rms": 199.67,
+        "peak": 450.0,
+        "peak_w": 5.58
+      },
+      "hip_yaw": {
+        "rms": 43.94,
+        "peak": 120.0,
+        "peak_w": 1.64
+      },
+      "ankle_roll": {
+        "rms": 71.49,
+        "peak": 120.0,
+        "peak_w": 2.56
+      },
+      "dt": 6.4
+    },
+    {
+      "target": "FS-L-female",
+      "mode": "p2_L48_tm48",
+      "run": "seed0",
+      "mass_kg": 101.22,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "female",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.96,
+      "end_tilt_deg": 36.1,
+      "knee": {
+        "rms": 118.35,
+        "peak": 325.7,
+        "peak_w": 13.07
+      },
+      "hip_pitch": {
+        "rms": 156.98,
+        "peak": 351.8,
+        "peak_w": 6.18
+      },
+      "hip_roll": {
+        "rms": 160.64,
+        "peak": 320.9,
+        "peak_w": 1.73
+      },
+      "ankle_pitch": {
+        "rms": 189.83,
+        "peak": 409.2,
+        "peak_w": 5.72
+      },
+      "hip_yaw": {
+        "rms": 42.82,
+        "peak": 120.0,
+        "peak_w": 1.6
+      },
+      "ankle_roll": {
+        "rms": 64.53,
+        "peak": 109.1,
+        "peak_w": 4.9
+      },
+      "dt": 5.64
+    },
+    {
+      "target": "FS-M-male",
+      "mode": "p1_L46_tm48",
+      "run": "seed0",
+      "mass_kg": 82.69,
+      "h_mm": 1676.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": false,
+      "strict": true,
+      "clear_mm": 200.0,
+      "sp": 0.5261,
+      "v_plan": 0.8804,
+      "end_tilt_deg": 1.8,
+      "knee": {
+        "rms": 83.85,
+        "peak": 241.9,
+        "peak_w": 12.96
+      },
+      "hip_pitch": {
+        "rms": 99.38,
+        "peak": 261.3,
+        "peak_w": 7.15
+      },
+      "hip_roll": {
+        "rms": 100.06,
+        "peak": 238.3,
+        "peak_w": 1.69
+      },
+      "ankle_pitch": {
+        "rms": 133.56,
+        "peak": 303.9,
+        "peak_w": 5.0
+      },
+      "hip_yaw": {
+        "rms": 32.88,
+        "peak": 120.0,
+        "peak_w": 2.31
+      },
+      "ankle_roll": {
+        "rms": 42.18,
+        "peak": 81.0,
+        "peak_w": 2.75
+      },
+      "dt": 10.21
+    },
+    {
+      "target": "FS-HD-L-male",
+      "mode": "p2_L48_tm48",
+      "run": "seed0",
+      "mass_kg": 120.28,
+      "h_mm": 1830.0,
+      "tier": "hd",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.96,
+      "end_tilt_deg": 26.3,
+      "knee": {
+        "rms": 124.75,
+        "peak": 358.2,
+        "peak_w": 12.82
+      },
+      "hip_pitch": {
+        "rms": 171.37,
+        "peak": 386.8,
+        "peak_w": 6.53
+      },
+      "hip_roll": {
+        "rms": 182.27,
+        "peak": 352.9,
+        "peak_w": 1.83
+      },
+      "ankle_pitch": {
+        "rms": 197.79,
+        "peak": 450.0,
+        "peak_w": 5.04
+      },
+      "hip_yaw": {
+        "rms": 43.66,
+        "peak": 120.0,
+        "peak_w": 3.84
+      },
+      "ankle_roll": {
+        "rms": 75.02,
+        "peak": 120.0,
+        "peak_w": 2.89
+      },
+      "dt": 4.6
+    },
+    {
+      "target": "FS-L-male",
+      "mode": "p1_L46_tm48",
+      "run": "seed0",
+      "mass_kg": 107.64,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": false,
+      "strict": true,
+      "clear_mm": 200.0,
+      "sp": 0.823,
+      "v_plan": 0.92,
+      "end_tilt_deg": 0.5,
+      "knee": {
+        "rms": 93.61,
+        "peak": 343.8,
+        "peak_w": 12.71
+      },
+      "hip_pitch": {
+        "rms": 130.72,
+        "peak": 371.4,
+        "peak_w": 6.79
+      },
+      "hip_roll": {
+        "rms": 139.55,
+        "peak": 338.8,
+        "peak_w": 2.77
+      },
+      "ankle_pitch": {
+        "rms": 163.29,
+        "peak": 432.0,
+        "peak_w": 5.63
+      },
+      "hip_yaw": {
+        "rms": 34.26,
+        "peak": 120.0,
+        "peak_w": 2.44
+      },
+      "ankle_roll": {
+        "rms": 60.38,
+        "peak": 115.2,
+        "peak_w": 2.52
+      },
+      "dt": 10.87
+    },
+    {
+      "target": "FS-L-female",
+      "mode": "p1_L46_tm48",
+      "run": "seed0",
+      "mass_kg": 101.22,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "female",
+      "fell": false,
+      "strict": true,
+      "clear_mm": 200.0,
+      "sp": 0.8215,
+      "v_plan": 0.92,
+      "end_tilt_deg": 1.1,
+      "knee": {
+        "rms": 86.25,
+        "peak": 325.7,
+        "peak_w": 12.92
+      },
+      "hip_pitch": {
+        "rms": 119.91,
+        "peak": 351.8,
+        "peak_w": 7.09
+      },
+      "hip_roll": {
+        "rms": 142.07,
+        "peak": 320.9,
+        "peak_w": 1.83
+      },
+      "ankle_pitch": {
+        "rms": 150.49,
+        "peak": 409.2,
+        "peak_w": 5.74
+      },
+      "hip_yaw": {
+        "rms": 34.14,
+        "peak": 120.0,
+        "peak_w": 1.7
+      },
+      "ankle_roll": {
+        "rms": 56.11,
+        "peak": 109.1,
+        "peak_w": 2.04
+      },
+      "dt": 10.91
+    },
+    {
+      "target": "FS-S-male",
+      "mode": "p2_L48_tm48",
+      "run": "seed0",
+      "mass_kg": 62.17,
+      "h_mm": 1524.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 198.5,
+      "sp": 0.0,
+      "v_plan": 0.8761,
+      "end_tilt_deg": 41.2,
+      "knee": {
+        "rms": 79.72,
+        "peak": 165.4,
+        "peak_w": 12.62
+      },
+      "hip_pitch": {
+        "rms": 80.6,
+        "peak": 178.6,
+        "peak_w": 7.66
+      },
+      "hip_roll": {
+        "rms": 82.46,
+        "peak": 162.9,
+        "peak_w": 2.6
+      },
+      "ankle_pitch": {
+        "rms": 119.54,
+        "peak": 207.8,
+        "peak_w": 4.63
+      },
+      "hip_yaw": {
+        "rms": 43.85,
+        "peak": 120.0,
+        "peak_w": 1.96
+      },
+      "ankle_roll": {
+        "rms": 37.83,
+        "peak": 55.4,
+        "peak_w": 3.54
+      },
+      "dt": 4.32
+    },
+    {
+      "target": "FS-L-male",
+      "mode": "p3_L50_tm48",
+      "run": "seed0",
+      "mass_kg": 107.64,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0,
+      "end_tilt_deg": 33.1,
+      "knee": {
+        "rms": 112.6,
+        "peak": 343.8,
+        "peak_w": 12.85
+      },
+      "hip_pitch": {
+        "rms": 161.65,
+        "peak": 371.4,
+        "peak_w": 6.52
+      },
+      "hip_roll": {
+        "rms": 163.87,
+        "peak": 338.8,
+        "peak_w": 1.51
+      },
+      "ankle_pitch": {
+        "rms": 204.44,
+        "peak": 432.0,
+        "peak_w": 5.38
+      },
+      "hip_yaw": {
+        "rms": 42.49,
+        "peak": 120.0,
+        "peak_w": 1.58
+      },
+      "ankle_roll": {
+        "rms": 66.63,
+        "peak": 115.2,
+        "peak_w": 2.66
+      },
+      "dt": 5.82
+    },
+    {
+      "target": "FS-M-male",
+      "mode": "p2_L48_tm48",
+      "run": "seed0",
+      "mass_kg": 82.69,
+      "h_mm": 1676.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.9187,
+      "end_tilt_deg": 36.9,
+      "knee": {
+        "rms": 96.35,
+        "peak": 241.9,
+        "peak_w": 12.92
+      },
+      "hip_pitch": {
+        "rms": 123.77,
+        "peak": 261.3,
+        "peak_w": 7.2
+      },
+      "hip_roll": {
+        "rms": 120.76,
+        "peak": 238.3,
+        "peak_w": 2.07
+      },
+      "ankle_pitch": {
+        "rms": 168.95,
+        "peak": 303.9,
+        "peak_w": 5.17
+      },
+      "hip_yaw": {
+        "rms": 44.28,
+        "peak": 120.0,
+        "peak_w": 3.22
+      },
+      "ankle_roll": {
+        "rms": 49.87,
+        "peak": 81.0,
+        "peak_w": 3.0
+      },
+      "dt": 6.52
+    },
+    {
+      "target": "FS-S-male",
+      "mode": "p3_L50_tm48",
+      "run": "seed0",
+      "mass_kg": 62.17,
+      "h_mm": 1524.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.9126,
+      "end_tilt_deg": 36.7,
+      "knee": {
+        "rms": 73.08,
+        "peak": 165.4,
+        "peak_w": 13.93
+      },
+      "hip_pitch": {
+        "rms": 89.01,
+        "peak": 178.6,
+        "peak_w": 7.4
+      },
+      "hip_roll": {
+        "rms": 88.73,
+        "peak": 162.9,
+        "peak_w": 2.28
+      },
+      "ankle_pitch": {
+        "rms": 118.79,
+        "peak": 207.8,
+        "peak_w": 5.04
+      },
+      "hip_yaw": {
+        "rms": 41.89,
+        "peak": 120.0,
+        "peak_w": 2.39
+      },
+      "ankle_roll": {
+        "rms": 36.32,
+        "peak": 55.4,
+        "peak_w": 4.51
+      },
+      "dt": 4.65
+    },
+    {
+      "target": "FS-L-male",
+      "mode": "p4_L46_tm44",
+      "run": "seed0",
+      "mass_kg": 107.64,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0,
+      "end_tilt_deg": 24.4,
+      "knee": {
+        "rms": 121.43,
+        "peak": 343.8,
+        "peak_w": 12.85
+      },
+      "hip_pitch": {
+        "rms": 170.88,
+        "peak": 371.4,
+        "peak_w": 6.68
+      },
+      "hip_roll": {
+        "rms": 179.14,
+        "peak": 338.8,
+        "peak_w": 1.59
+      },
+      "ankle_pitch": {
+        "rms": 197.52,
+        "peak": 432.0,
+        "peak_w": 5.74
+      },
+      "hip_yaw": {
+        "rms": 48.32,
+        "peak": 120.0,
+        "peak_w": 2.94
+      },
+      "ankle_roll": {
+        "rms": 74.47,
+        "peak": 115.2,
+        "peak_w": 2.81
+      },
+      "dt": 4.63
+    },
+    {
+      "target": "six_foot_L_ref",
+      "mode": "p3_L50_tm48",
+      "run": "seed0",
+      "mass_kg": 110.99,
+      "h_mm": 1830.0,
+      "tier": "ref",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0,
+      "end_tilt_deg": 27.3,
+      "knee": {
+        "rms": 119.12,
+        "peak": 358.2,
+        "peak_w": 13.4
+      },
+      "hip_pitch": {
+        "rms": 170.73,
+        "peak": 386.8,
+        "peak_w": 6.41
+      },
+      "hip_roll": {
+        "rms": 172.05,
+        "peak": 352.9,
+        "peak_w": 1.45
+      },
+      "ankle_pitch": {
+        "rms": 207.54,
+        "peak": 450.0,
+        "peak_w": 5.34
+      },
+      "hip_yaw": {
+        "rms": 43.33,
+        "peak": 120.0,
+        "peak_w": 2.17
+      },
+      "ankle_roll": {
+        "rms": 70.14,
+        "peak": 120.0,
+        "peak_w": 2.93
+      },
+      "dt": 6.59
+    },
+    {
+      "target": "FS-HD-L-male",
+      "mode": "p3_L50_tm48",
+      "run": "seed0",
+      "mass_kg": 120.28,
+      "h_mm": 1830.0,
+      "tier": "hd",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0,
+      "end_tilt_deg": 32.3,
+      "knee": {
+        "rms": 114.77,
+        "peak": 358.2,
+        "peak_w": 13.06
+      },
+      "hip_pitch": {
+        "rms": 159.82,
+        "peak": 386.8,
+        "peak_w": 6.3
+      },
+      "hip_roll": {
+        "rms": 176.46,
+        "peak": 352.9,
+        "peak_w": 1.3
+      },
+      "ankle_pitch": {
+        "rms": 199.67,
+        "peak": 450.0,
+        "peak_w": 5.84
+      },
+      "hip_yaw": {
+        "rms": 41.06,
+        "peak": 120.0,
+        "peak_w": 1.66
+      },
+      "ankle_roll": {
+        "rms": 69.62,
+        "peak": 120.0,
+        "peak_w": 2.54
+      },
+      "dt": 6.02
+    },
+    {
+      "target": "six_foot_L_ref",
+      "mode": "p4_L46_tm44",
+      "run": "seed0",
+      "mass_kg": 110.99,
+      "h_mm": 1830.0,
+      "tier": "ref",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0,
+      "end_tilt_deg": 26.4,
+      "knee": {
+        "rms": 119.7,
+        "peak": 358.2,
+        "peak_w": 12.78
+      },
+      "hip_pitch": {
+        "rms": 174.41,
+        "peak": 386.8,
+        "peak_w": 6.83
+      },
+      "hip_roll": {
+        "rms": 182.45,
+        "peak": 352.9,
+        "peak_w": 1.43
+      },
+      "ankle_pitch": {
+        "rms": 205.42,
+        "peak": 450.0,
+        "peak_w": 5.74
+      },
+      "hip_yaw": {
+        "rms": 46.66,
+        "peak": 120.0,
+        "peak_w": 2.75
+      },
+      "ankle_roll": {
+        "rms": 75.94,
+        "peak": 120.0,
+        "peak_w": 2.84
+      },
+      "dt": 4.67
+    },
+    {
+      "target": "FS-M-male",
+      "mode": "p3_L50_tm48",
+      "run": "seed0",
+      "mass_kg": 82.69,
+      "h_mm": 1676.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.957,
+      "end_tilt_deg": 38.9,
+      "knee": {
+        "rms": 103.55,
+        "peak": 241.9,
+        "peak_w": 12.96
+      },
+      "hip_pitch": {
+        "rms": 121.48,
+        "peak": 261.3,
+        "peak_w": 7.36
+      },
+      "hip_roll": {
+        "rms": 120.78,
+        "peak": 238.3,
+        "peak_w": 2.21
+      },
+      "ankle_pitch": {
+        "rms": 165.8,
+        "peak": 303.9,
+        "peak_w": 5.0
+      },
+      "hip_yaw": {
+        "rms": 43.42,
+        "peak": 120.0,
+        "peak_w": 2.92
+      },
+      "ankle_roll": {
+        "rms": 48.82,
+        "peak": 81.0,
+        "peak_w": 5.83
+      },
+      "dt": 6.31
+    },
+    {
+      "target": "FS-L-female",
+      "mode": "p3_L50_tm48",
+      "run": "seed0",
+      "mass_kg": 101.22,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "female",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0,
+      "end_tilt_deg": 26.3,
+      "knee": {
+        "rms": 118.47,
+        "peak": 325.7,
+        "peak_w": 13.67
+      },
+      "hip_pitch": {
+        "rms": 165.75,
+        "peak": 351.8,
+        "peak_w": 6.65
+      },
+      "hip_roll": {
+        "rms": 166.58,
+        "peak": 320.9,
+        "peak_w": 1.86
+      },
+      "ankle_pitch": {
+        "rms": 200.99,
+        "peak": 409.2,
+        "peak_w": 5.38
+      },
+      "hip_yaw": {
+        "rms": 40.32,
+        "peak": 120.0,
+        "peak_w": 2.34
+      },
+      "ankle_roll": {
+        "rms": 64.44,
+        "peak": 109.1,
+        "peak_w": 3.95
+      },
+      "dt": 7.74
+    },
+    {
+      "target": "FS-L-female",
+      "mode": "p4_L46_tm44",
+      "run": "seed0",
+      "mass_kg": 101.22,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "female",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0,
+      "end_tilt_deg": 16.5,
+      "knee": {
+        "rms": 119.1,
+        "peak": 325.7,
+        "peak_w": 13.05
+      },
+      "hip_pitch": {
+        "rms": 162.62,
+        "peak": 351.8,
+        "peak_w": 6.75
+      },
+      "hip_roll": {
+        "rms": 164.07,
+        "peak": 320.9,
+        "peak_w": 3.03
+      },
+      "ankle_pitch": {
+        "rms": 194.66,
+        "peak": 409.2,
+        "peak_w": 5.21
+      },
+      "hip_yaw": {
+        "rms": 43.93,
+        "peak": 120.0,
+        "peak_w": 2.25
+      },
+      "ankle_roll": {
+        "rms": 60.76,
+        "peak": 109.1,
+        "peak_w": 4.47
+      },
+      "dt": 5.75
+    },
+    {
+      "target": "FS-HD-L-male",
+      "mode": "p4_L46_tm44",
+      "run": "seed0",
+      "mass_kg": 120.28,
+      "h_mm": 1830.0,
+      "tier": "hd",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0,
+      "end_tilt_deg": 23.9,
+      "knee": {
+        "rms": 127.68,
+        "peak": 358.2,
+        "peak_w": 12.87
+      },
+      "hip_pitch": {
+        "rms": 173.92,
+        "peak": 386.8,
+        "peak_w": 6.34
+      },
+      "hip_roll": {
+        "rms": 187.9,
+        "peak": 352.9,
+        "peak_w": 1.38
+      },
+      "ankle_pitch": {
+        "rms": 199.19,
+        "peak": 450.0,
+        "peak_w": 5.39
+      },
+      "hip_yaw": {
+        "rms": 44.64,
+        "peak": 120.0,
+        "peak_w": 2.19
+      },
+      "ankle_roll": {
+        "rms": 75.69,
+        "peak": 120.0,
+        "peak_w": 2.29
+      },
+      "dt": 4.13
+    },
+    {
+      "target": "FS-S-male",
+      "mode": "p4_L46_tm44",
+      "run": "seed0",
+      "mass_kg": 62.17,
+      "h_mm": 1524.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 189.5,
+      "sp": 0.0,
+      "v_plan": 0.9126,
+      "end_tilt_deg": 38.5,
+      "knee": {
+        "rms": 74.73,
+        "peak": 165.4,
+        "peak_w": 13.11
+      },
+      "hip_pitch": {
+        "rms": 86.81,
+        "peak": 178.6,
+        "peak_w": 7.17
+      },
+      "hip_roll": {
+        "rms": 84.36,
+        "peak": 162.9,
+        "peak_w": 3.12
+      },
+      "ankle_pitch": {
+        "rms": 120.91,
+        "peak": 207.8,
+        "peak_w": 4.38
+      },
+      "hip_yaw": {
+        "rms": 43.88,
+        "peak": 120.0,
+        "peak_w": 2.15
+      },
+      "ankle_roll": {
+        "rms": 35.34,
+        "peak": 55.4,
+        "peak_w": 3.59
+      },
+      "dt": 3.78
+    },
+    {
+      "target": "FS-M-male",
+      "mode": "p4_L46_tm44",
+      "run": "seed0",
+      "mass_kg": 82.69,
+      "h_mm": 1676.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 155.2,
+      "sp": 0.0,
+      "v_plan": 0.957,
+      "end_tilt_deg": 34.2,
+      "knee": {
+        "rms": 106.57,
+        "peak": 241.9,
+        "peak_w": 13.48
+      },
+      "hip_pitch": {
+        "rms": 132.91,
+        "peak": 261.3,
+        "peak_w": 7.44
+      },
+      "hip_roll": {
+        "rms": 127.68,
+        "peak": 238.3,
+        "peak_w": 1.97
+      },
+      "ankle_pitch": {
+        "rms": 168.88,
+        "peak": 303.9,
+        "peak_w": 6.19
+      },
+      "hip_yaw": {
+        "rms": 44.16,
+        "peak": 120.0,
+        "peak_w": 3.54
+      },
+      "ankle_roll": {
+        "rms": 47.35,
+        "peak": 81.0,
+        "peak_w": 5.74
+      },
+      "dt": 6.04
+    },
+    {
+      "target": "FS-L-male",
+      "mode": "p5_L48_tm44",
+      "run": "seed0",
+      "mass_kg": 107.64,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0435,
+      "end_tilt_deg": 26.4,
+      "knee": {
+        "rms": 109.79,
+        "peak": 343.8,
+        "peak_w": 13.13
+      },
+      "hip_pitch": {
+        "rms": 161.88,
+        "peak": 371.4,
+        "peak_w": 7.0
+      },
+      "hip_roll": {
+        "rms": 163.96,
+        "peak": 338.8,
+        "peak_w": 2.96
+      },
+      "ankle_pitch": {
+        "rms": 194.76,
+        "peak": 432.0,
+        "peak_w": 5.87
+      },
+      "hip_yaw": {
+        "rms": 42.25,
+        "peak": 120.0,
+        "peak_w": 5.12
+      },
+      "ankle_roll": {
+        "rms": 66.15,
+        "peak": 115.2,
+        "peak_w": 4.35
+      },
+      "dt": 5.63
+    },
+    {
+      "target": "six_foot_L_ref",
+      "mode": "p5_L48_tm44",
+      "run": "seed0",
+      "mass_kg": 110.99,
+      "h_mm": 1830.0,
+      "tier": "ref",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0435,
+      "end_tilt_deg": 20.0,
+      "knee": {
+        "rms": 115.38,
+        "peak": 358.2,
+        "peak_w": 13.82
+      },
+      "hip_pitch": {
+        "rms": 155.57,
+        "peak": 386.8,
+        "peak_w": 6.55
+      },
+      "hip_roll": {
+        "rms": 178.03,
+        "peak": 352.9,
+        "peak_w": 1.4
+      },
+      "ankle_pitch": {
+        "rms": 205.51,
+        "peak": 450.0,
+        "peak_w": 5.53
+      },
+      "hip_yaw": {
+        "rms": 44.56,
+        "peak": 120.0,
+        "peak_w": 1.63
+      },
+      "ankle_roll": {
+        "rms": 71.19,
+        "peak": 120.0,
+        "peak_w": 2.39
+      },
+      "dt": 5.5
+    },
+    {
+      "target": "FS-L-female",
+      "mode": "p5_L48_tm44",
+      "run": "seed0",
+      "mass_kg": 101.22,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "female",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0435,
+      "end_tilt_deg": 23.9,
+      "knee": {
+        "rms": 106.67,
+        "peak": 321.5,
+        "peak_w": 13.46
+      },
+      "hip_pitch": {
+        "rms": 146.2,
+        "peak": 351.8,
+        "peak_w": 6.48
+      },
+      "hip_roll": {
+        "rms": 158.86,
+        "peak": 320.9,
+        "peak_w": 1.44
+      },
+      "ankle_pitch": {
+        "rms": 190.42,
+        "peak": 409.2,
+        "peak_w": 5.21
+      },
+      "hip_yaw": {
+        "rms": 41.76,
+        "peak": 120.0,
+        "peak_w": 1.66
+      },
+      "ankle_roll": {
+        "rms": 62.07,
+        "peak": 109.1,
+        "peak_w": 3.02
+      },
+      "dt": 5.91
+    },
+    {
+      "target": "FS-S-male",
+      "mode": "p5_L48_tm44",
+      "run": "seed0",
+      "mass_kg": 62.17,
+      "h_mm": 1524.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.9522,
+      "end_tilt_deg": 40.2,
+      "knee": {
+        "rms": 72.34,
+        "peak": 165.4,
+        "peak_w": 12.47
+      },
+      "hip_pitch": {
+        "rms": 87.73,
+        "peak": 178.6,
+        "peak_w": 6.95
+      },
+      "hip_roll": {
+        "rms": 80.93,
+        "peak": 162.9,
+        "peak_w": 2.61
+      },
+      "ankle_pitch": {
+        "rms": 114.09,
+        "peak": 207.8,
+        "peak_w": 4.52
+      },
+      "hip_yaw": {
+        "rms": 47.58,
+        "peak": 120.0,
+        "peak_w": 2.28
+      },
+      "ankle_roll": {
+        "rms": 36.21,
+        "peak": 55.4,
+        "peak_w": 5.98
+      },
+      "dt": 3.36
+    },
+    {
+      "target": "FS-HD-L-male",
+      "mode": "p5_L48_tm44",
+      "run": "seed0",
+      "mass_kg": 120.28,
+      "h_mm": 1830.0,
+      "tier": "hd",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0435,
+      "end_tilt_deg": 26.1,
+      "knee": {
+        "rms": 115.78,
+        "peak": 358.2,
+        "peak_w": 13.65
+      },
+      "hip_pitch": {
+        "rms": 171.07,
+        "peak": 386.8,
+        "peak_w": 6.74
+      },
+      "hip_roll": {
+        "rms": 178.31,
+        "peak": 352.9,
+        "peak_w": 1.85
+      },
+      "ankle_pitch": {
+        "rms": 208.71,
+        "peak": 450.0,
+        "peak_w": 5.95
+      },
+      "hip_yaw": {
+        "rms": 43.38,
+        "peak": 120.0,
+        "peak_w": 1.25
+      },
+      "ankle_roll": {
+        "rms": 69.94,
+        "peak": 120.0,
+        "peak_w": 2.93
+      },
+      "dt": 6.38
+    },
+    {
+      "target": "FS-L-male",
+      "mode": "p6_L50_tm42",
+      "run": "seed0",
+      "mass_kg": 107.64,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.1416,
+      "end_tilt_deg": 22.1,
+      "knee": {
+        "rms": 118.91,
+        "peak": 343.8,
+        "peak_w": 13.77
+      },
+      "hip_pitch": {
+        "rms": 157.28,
+        "peak": 371.4,
+        "peak_w": 6.24
+      },
+      "hip_roll": {
+        "rms": 166.02,
+        "peak": 338.8,
+        "peak_w": 1.32
+      },
+      "ankle_pitch": {
+        "rms": 203.86,
+        "peak": 432.0,
+        "peak_w": 5.29
+      },
+      "hip_yaw": {
+        "rms": 43.89,
+        "peak": 120.0,
+        "peak_w": 2.44
+      },
+      "ankle_roll": {
+        "rms": 62.4,
+        "peak": 115.2,
+        "peak_w": 1.84
+      },
+      "dt": 5.67
+    },
+    {
+      "target": "six_foot_L_ref",
+      "mode": "p6_L50_tm42",
+      "run": "seed0",
+      "mass_kg": 110.99,
+      "h_mm": 1830.0,
+      "tier": "ref",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.1416,
+      "end_tilt_deg": 22.7,
+      "knee": {
+        "rms": 120.76,
+        "peak": 358.2,
+        "peak_w": 13.68
+      },
+      "hip_pitch": {
+        "rms": 154.28,
+        "peak": 386.8,
+        "peak_w": 6.16
+      },
+      "hip_roll": {
+        "rms": 170.33,
+        "peak": 352.9,
+        "peak_w": 1.59
+      },
+      "ankle_pitch": {
+        "rms": 201.92,
+        "peak": 450.0,
+        "peak_w": 5.36
+      },
+      "hip_yaw": {
+        "rms": 47.94,
+        "peak": 120.0,
+        "peak_w": 1.38
+      },
+      "ankle_roll": {
+        "rms": 69.57,
+        "peak": 120.0,
+        "peak_w": 2.45
+      },
+      "dt": 4.17
+    },
+    {
+      "target": "FS-L-female",
+      "mode": "p6_L50_tm42",
+      "run": "seed0",
+      "mass_kg": 101.22,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "female",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.1416,
+      "end_tilt_deg": 27.8,
+      "knee": {
+        "rms": 115.77,
+        "peak": 325.7,
+        "peak_w": 13.98
+      },
+      "hip_pitch": {
+        "rms": 156.26,
+        "peak": 351.8,
+        "peak_w": 6.87
+      },
+      "hip_roll": {
+        "rms": 170.66,
+        "peak": 320.9,
+        "peak_w": 1.71
+      },
+      "ankle_pitch": {
+        "rms": 193.19,
+        "peak": 409.2,
+        "peak_w": 5.32
+      },
+      "hip_yaw": {
+        "rms": 45.35,
+        "peak": 120.0,
+        "peak_w": 2.1
+      },
+      "ankle_roll": {
+        "rms": 57.92,
+        "peak": 109.1,
+        "peak_w": 2.47
+      },
+      "dt": 4.23
+    },
+    {
+      "target": "FS-M-male",
+      "mode": "p5_L48_tm44",
+      "run": "seed0",
+      "mass_kg": 82.69,
+      "h_mm": 1676.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.9986,
+      "end_tilt_deg": 38.5,
+      "knee": {
+        "rms": 104.01,
+        "peak": 241.9,
+        "peak_w": 14.39
+      },
+      "hip_pitch": {
+        "rms": 127.12,
+        "peak": 261.3,
+        "peak_w": 7.24
+      },
+      "hip_roll": {
+        "rms": 119.7,
+        "peak": 238.3,
+        "peak_w": 1.92
+      },
+      "ankle_pitch": {
+        "rms": 166.0,
+        "peak": 303.9,
+        "peak_w": 5.95
+      },
+      "hip_yaw": {
+        "rms": 41.4,
+        "peak": 120.0,
+        "peak_w": 2.15
+      },
+      "ankle_roll": {
+        "rms": 48.99,
+        "peak": 81.0,
+        "peak_w": 4.25
+      },
+      "dt": 8.27
+    },
+    {
+      "target": "FS-HD-L-male",
+      "mode": "p6_L50_tm42",
+      "run": "seed0",
+      "mass_kg": 120.28,
+      "h_mm": 1830.0,
+      "tier": "hd",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.1416,
+      "end_tilt_deg": 22.3,
+      "knee": {
+        "rms": 114.15,
+        "peak": 358.2,
+        "peak_w": 13.14
+      },
+      "hip_pitch": {
+        "rms": 165.81,
+        "peak": 386.8,
+        "peak_w": 5.95
+      },
+      "hip_roll": {
+        "rms": 183.25,
+        "peak": 352.9,
+        "peak_w": 1.49
+      },
+      "ankle_pitch": {
+        "rms": 222.71,
+        "peak": 450.0,
+        "peak_w": 5.36
+      },
+      "hip_yaw": {
+        "rms": 46.63,
+        "peak": 120.0,
+        "peak_w": 4.69
+      },
+      "ankle_roll": {
+        "rms": 74.07,
+        "peak": 120.0,
+        "peak_w": 2.52
+      },
+      "dt": 4.45
+    },
+    {
+      "target": "FS-S-male",
+      "mode": "p6_L50_tm42",
+      "run": "seed0",
+      "mass_kg": 62.17,
+      "h_mm": 1524.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0417,
+      "end_tilt_deg": 36.9,
+      "knee": {
+        "rms": 72.6,
+        "peak": 165.4,
+        "peak_w": 13.2
+      },
+      "hip_pitch": {
+        "rms": 93.3,
+        "peak": 178.6,
+        "peak_w": 7.57
+      },
+      "hip_roll": {
+        "rms": 95.36,
+        "peak": 162.9,
+        "peak_w": 3.1
+      },
+      "ankle_pitch": {
+        "rms": 126.2,
+        "peak": 207.8,
+        "peak_w": 4.12
+      },
+      "hip_yaw": {
+        "rms": 43.53,
+        "peak": 120.0,
+        "peak_w": 2.43
+      },
+      "ankle_roll": {
+        "rms": 35.16,
+        "peak": 55.4,
+        "peak_w": 3.09
+      },
+      "dt": 4.97
+    },
+    {
+      "target": "FS-M-male",
+      "mode": "p6_L50_tm42",
+      "run": "seed0",
+      "mass_kg": 82.69,
+      "h_mm": 1676.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0925,
+      "end_tilt_deg": 34.9,
+      "knee": {
+        "rms": 102.66,
+        "peak": 241.9,
+        "peak_w": 13.34
+      },
+      "hip_pitch": {
+        "rms": 126.65,
+        "peak": 261.3,
+        "peak_w": 7.14
+      },
+      "hip_roll": {
+        "rms": 126.28,
+        "peak": 238.3,
+        "peak_w": 2.67
+      },
+      "ankle_pitch": {
+        "rms": 165.02,
+        "peak": 303.9,
+        "peak_w": 5.58
+      },
+      "hip_yaw": {
+        "rms": 44.24,
+        "peak": 120.0,
+        "peak_w": 4.06
+      },
+      "ankle_roll": {
+        "rms": 50.01,
+        "peak": 81.0,
+        "peak_w": 5.32
+      },
+      "dt": 5.54
+    },
+    {
+      "target": "FS-L-male",
+      "mode": "p7_L52_tm42",
+      "run": "seed0",
+      "mass_kg": 107.64,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.1872,
+      "end_tilt_deg": 23.3,
+      "knee": {
+        "rms": 114.96,
+        "peak": 343.8,
+        "peak_w": 14.45
+      },
+      "hip_pitch": {
+        "rms": 168.88,
+        "peak": 371.4,
+        "peak_w": 6.87
+      },
+      "hip_roll": {
+        "rms": 171.19,
+        "peak": 338.8,
+        "peak_w": 1.81
+      },
+      "ankle_pitch": {
+        "rms": 219.19,
+        "peak": 432.0,
+        "peak_w": 5.39
+      },
+      "hip_yaw": {
+        "rms": 43.17,
+        "peak": 120.0,
+        "peak_w": 2.29
+      },
+      "ankle_roll": {
+        "rms": 65.61,
+        "peak": 115.2,
+        "peak_w": 3.29
+      },
+      "dt": 4.89
+    },
+    {
+      "target": "six_foot_L_ref",
+      "mode": "p7_L52_tm42",
+      "run": "seed0",
+      "mass_kg": 110.99,
+      "h_mm": 1830.0,
+      "tier": "ref",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.1872,
+      "end_tilt_deg": 26.1,
+      "knee": {
+        "rms": 118.87,
+        "peak": 358.2,
+        "peak_w": 12.76
+      },
+      "hip_pitch": {
+        "rms": 160.64,
+        "peak": 386.8,
+        "peak_w": 6.68
+      },
+      "hip_roll": {
+        "rms": 163.42,
+        "peak": 352.9,
+        "peak_w": 2.09
+      },
+      "ankle_pitch": {
+        "rms": 211.89,
+        "peak": 450.0,
+        "peak_w": 5.19
+      },
+      "hip_yaw": {
+        "rms": 46.71,
+        "peak": 120.0,
+        "peak_w": 3.64
+      },
+      "ankle_roll": {
+        "rms": 69.51,
+        "peak": 120.0,
+        "peak_w": 5.18
+      },
+      "dt": 3.97
+    },
+    {
+      "target": "FS-L-female",
+      "mode": "p7_L52_tm42",
+      "run": "seed0",
+      "mass_kg": 101.22,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "female",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.1872,
+      "end_tilt_deg": 31.9,
+      "knee": {
+        "rms": 112.98,
+        "peak": 325.7,
+        "peak_w": 14.12
+      },
+      "hip_pitch": {
+        "rms": 151.06,
+        "peak": 351.8,
+        "peak_w": 6.69
+      },
+      "hip_roll": {
+        "rms": 160.57,
+        "peak": 320.9,
+        "peak_w": 1.5
+      },
+      "ankle_pitch": {
+        "rms": 192.9,
+        "peak": 409.2,
+        "peak_w": 4.96
+      },
+      "hip_yaw": {
+        "rms": 46.43,
+        "peak": 120.0,
+        "peak_w": 2.44
+      },
+      "ankle_roll": {
+        "rms": 62.94,
+        "peak": 109.1,
+        "peak_w": 3.26
+      },
+      "dt": 4.24
+    },
+    {
+      "target": "FS-HD-L-male",
+      "mode": "p7_L52_tm42",
+      "run": "seed0",
+      "mass_kg": 120.28,
+      "h_mm": 1830.0,
+      "tier": "hd",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.1872,
+      "end_tilt_deg": 27.7,
+      "knee": {
+        "rms": 123.14,
+        "peak": 358.2,
+        "peak_w": 13.0
+      },
+      "hip_pitch": {
+        "rms": 165.23,
+        "peak": 386.8,
+        "peak_w": 6.44
+      },
+      "hip_roll": {
+        "rms": 186.98,
+        "peak": 352.9,
+        "peak_w": 1.38
+      },
+      "ankle_pitch": {
+        "rms": 226.29,
+        "peak": 450.0,
+        "peak_w": 5.28
+      },
+      "hip_yaw": {
+        "rms": 45.22,
+        "peak": 120.0,
+        "peak_w": 2.43
+      },
+      "ankle_roll": {
+        "rms": 69.62,
+        "peak": 120.0,
+        "peak_w": 1.83
+      },
+      "dt": 4.1
+    },
+    {
+      "target": "FS-S-male",
+      "mode": "p7_L52_tm42",
+      "run": "seed0",
+      "mass_kg": 62.17,
+      "h_mm": 1524.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 194.2,
+      "sp": 0.0,
+      "v_plan": 1.0834,
+      "end_tilt_deg": 34.6,
+      "knee": {
+        "rms": 73.16,
+        "peak": 165.4,
+        "peak_w": 13.45
+      },
+      "hip_pitch": {
+        "rms": 88.34,
+        "peak": 178.6,
+        "peak_w": 7.81
+      },
+      "hip_roll": {
+        "rms": 89.79,
+        "peak": 162.9,
+        "peak_w": 2.73
+      },
+      "ankle_pitch": {
+        "rms": 124.51,
+        "peak": 207.8,
+        "peak_w": 4.3
+      },
+      "hip_yaw": {
+        "rms": 45.76,
+        "peak": 120.0,
+        "peak_w": 2.57
+      },
+      "ankle_roll": {
+        "rms": 35.48,
+        "peak": 55.4,
+        "peak_w": 3.7
+      },
+      "dt": 4.06
+    },
+    {
+      "target": "FS-M-male",
+      "mode": "p7_L52_tm42",
+      "run": "seed0",
+      "mass_kg": 82.69,
+      "h_mm": 1676.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 179.3,
+      "sp": 0.0,
+      "v_plan": 1.1362,
+      "end_tilt_deg": 39.1,
+      "knee": {
+        "rms": 107.85,
+        "peak": 241.9,
+        "peak_w": 13.42
+      },
+      "hip_pitch": {
+        "rms": 128.54,
+        "peak": 261.3,
+        "peak_w": 6.63
+      },
+      "hip_roll": {
+        "rms": 126.86,
+        "peak": 238.3,
+        "peak_w": 2.43
+      },
+      "ankle_pitch": {
+        "rms": 172.84,
+        "peak": 303.9,
+        "peak_w": 4.99
+      },
+      "hip_yaw": {
+        "rms": 43.54,
+        "peak": 120.0,
+        "peak_w": 2.88
+      },
+      "ankle_roll": {
+        "rms": 50.02,
+        "peak": 81.0,
+        "peak_w": 3.98
+      },
+      "dt": 5.23
+    },
+    {
+      "target": "six_foot_L_ref",
+      "mode": "p8_L54_tm40_1p35",
+      "run": "seed0",
+      "mass_kg": 110.99,
+      "h_mm": 1830.0,
+      "tier": "ref",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.3012,
+      "end_tilt_deg": 25.9,
+      "knee": {
+        "rms": 118.21,
+        "peak": 358.2,
+        "peak_w": 13.23
+      },
+      "hip_pitch": {
+        "rms": 154.54,
+        "peak": 386.8,
+        "peak_w": 6.29
+      },
+      "hip_roll": {
+        "rms": 164.56,
+        "peak": 352.9,
+        "peak_w": 1.53
+      },
+      "ankle_pitch": {
+        "rms": 197.89,
+        "peak": 450.0,
+        "peak_w": 5.57
+      },
+      "hip_yaw": {
+        "rms": 46.35,
+        "peak": 120.0,
+        "peak_w": 1.81
+      },
+      "ankle_roll": {
+        "rms": 72.85,
+        "peak": 120.0,
+        "peak_w": 2.7
+      },
+      "dt": 3.56
+    },
+    {
+      "target": "FS-L-male",
+      "mode": "p8_L54_tm40_1p35",
+      "run": "seed0",
+      "mass_kg": 107.64,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.3012,
+      "end_tilt_deg": 26.5,
+      "knee": {
+        "rms": 125.08,
+        "peak": 343.8,
+        "peak_w": 13.31
+      },
+      "hip_pitch": {
+        "rms": 147.52,
+        "peak": 371.4,
+        "peak_w": 7.1
+      },
+      "hip_roll": {
+        "rms": 168.8,
+        "peak": 338.8,
+        "peak_w": 1.81
+      },
+      "ankle_pitch": {
+        "rms": 211.76,
+        "peak": 432.0,
+        "peak_w": 5.54
+      },
+      "hip_yaw": {
+        "rms": 47.41,
+        "peak": 120.0,
+        "peak_w": 1.99
+      },
+      "ankle_roll": {
+        "rms": 69.82,
+        "peak": 115.2,
+        "peak_w": 3.94
+      },
+      "dt": 3.95
+    },
+    {
+      "target": "FS-L-female",
+      "mode": "p8_L54_tm40_1p35",
+      "run": "seed0",
+      "mass_kg": 101.22,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "female",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.3012,
+      "end_tilt_deg": 39.6,
+      "knee": {
+        "rms": 116.77,
+        "peak": 325.7,
+        "peak_w": 13.14
+      },
+      "hip_pitch": {
+        "rms": 143.1,
+        "peak": 351.8,
+        "peak_w": 7.16
+      },
+      "hip_roll": {
+        "rms": 160.05,
+        "peak": 320.9,
+        "peak_w": 1.52
+      },
+      "ankle_pitch": {
+        "rms": 181.63,
+        "peak": 409.2,
+        "peak_w": 5.24
+      },
+      "hip_yaw": {
+        "rms": 48.02,
+        "peak": 120.0,
+        "peak_w": 4.31
+      },
+      "ankle_roll": {
+        "rms": 57.54,
+        "peak": 109.1,
+        "peak_w": 5.23
+      },
+      "dt": 3.76
+    },
+    {
+      "target": "FS-HD-L-male",
+      "mode": "p8_L54_tm40_1p35",
+      "run": "seed0",
+      "mass_kg": 120.28,
+      "h_mm": 1830.0,
+      "tier": "hd",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.3012,
+      "end_tilt_deg": 20.4,
+      "knee": {
+        "rms": 125.2,
+        "peak": 358.2,
+        "peak_w": 13.48
+      },
+      "hip_pitch": {
+        "rms": 171.61,
+        "peak": 386.8,
+        "peak_w": 6.12
+      },
+      "hip_roll": {
+        "rms": 172.97,
+        "peak": 352.9,
+        "peak_w": 1.56
+      },
+      "ankle_pitch": {
+        "rms": 217.88,
+        "peak": 450.0,
+        "peak_w": 5.94
+      },
+      "hip_yaw": {
+        "rms": 45.71,
+        "peak": 120.0,
+        "peak_w": 2.85
+      },
+      "ankle_roll": {
+        "rms": 69.24,
+        "peak": 120.0,
+        "peak_w": 2.83
+      },
+      "dt": 4.15
+    },
+    {
+      "target": "FS-M-male",
+      "mode": "p8_L54_tm40_1p35",
+      "run": "seed0",
+      "mass_kg": 82.69,
+      "h_mm": 1676.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.2453,
+      "end_tilt_deg": 32.4,
+      "knee": {
+        "rms": 96.87,
+        "peak": 241.9,
+        "peak_w": 13.73
+      },
+      "hip_pitch": {
+        "rms": 114.95,
+        "peak": 261.3,
+        "peak_w": 6.95
+      },
+      "hip_roll": {
+        "rms": 120.79,
+        "peak": 238.3,
+        "peak_w": 1.97
+      },
+      "ankle_pitch": {
+        "rms": 162.71,
+        "peak": 303.9,
+        "peak_w": 5.42
+      },
+      "hip_yaw": {
+        "rms": 46.96,
+        "peak": 120.0,
+        "peak_w": 3.29
+      },
+      "ankle_roll": {
+        "rms": 52.26,
+        "peak": 81.0,
+        "peak_w": 5.26
+      },
+      "dt": 4.25
+    },
+    {
+      "target": "FS-S-male",
+      "mode": "p8_L54_tm40_1p35",
+      "run": "seed0",
+      "mass_kg": 62.17,
+      "h_mm": 1524.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 199.1,
+      "sp": 0.0,
+      "v_plan": 1.1874,
+      "end_tilt_deg": 37.3,
+      "knee": {
+        "rms": 79.08,
+        "peak": 165.4,
+        "peak_w": 13.68
+      },
+      "hip_pitch": {
+        "rms": 91.4,
+        "peak": 178.6,
+        "peak_w": 7.51
+      },
+      "hip_roll": {
+        "rms": 92.73,
+        "peak": 162.9,
+        "peak_w": 2.27
+      },
+      "ankle_pitch": {
+        "rms": 123.22,
+        "peak": 207.8,
+        "peak_w": 4.8
+      },
+      "hip_yaw": {
+        "rms": 43.92,
+        "peak": 120.0,
+        "peak_w": 3.15
+      },
+      "ankle_roll": {
+        "rms": 35.72,
+        "peak": 55.4,
+        "peak_w": 3.34
+      },
+      "dt": 4.1
+    },
+    {
+      "target": "FS-L-male",
+      "mode": "p9_L46_tm46_soft",
+      "run": "seed0",
+      "mass_kg": 107.64,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.9583,
+      "end_tilt_deg": 26.8,
+      "knee": {
+        "rms": 117.11,
+        "peak": 316.1,
+        "peak_w": 12.3
+      },
+      "hip_pitch": {
+        "rms": 163.93,
+        "peak": 371.4,
+        "peak_w": 6.23
+      },
+      "hip_roll": {
+        "rms": 167.16,
+        "peak": 338.8,
+        "peak_w": 1.36
+      },
+      "ankle_pitch": {
+        "rms": 207.41,
+        "peak": 432.0,
+        "peak_w": 4.6
+      },
+      "hip_yaw": {
+        "rms": 43.59,
+        "peak": 120.0,
+        "peak_w": 2.13
+      },
+      "ankle_roll": {
+        "rms": 70.06,
+        "peak": 115.2,
+        "peak_w": 2.5
+      },
+      "dt": 5.23
+    },
+    {
+      "target": "FS-L-female",
+      "mode": "p9_L46_tm46_soft",
+      "run": "seed0",
+      "mass_kg": 101.22,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "female",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.9583,
+      "end_tilt_deg": 37.4,
+      "knee": {
+        "rms": 110.7,
+        "peak": 297.3,
+        "peak_w": 11.53
+      },
+      "hip_pitch": {
+        "rms": 154.86,
+        "peak": 351.8,
+        "peak_w": 6.99
+      },
+      "hip_roll": {
+        "rms": 167.85,
+        "peak": 320.9,
+        "peak_w": 1.37
+      },
+      "ankle_pitch": {
+        "rms": 196.54,
+        "peak": 409.2,
+        "peak_w": 5.3
+      },
+      "hip_yaw": {
+        "rms": 44.61,
+        "peak": 120.0,
+        "peak_w": 1.89
+      },
+      "ankle_roll": {
+        "rms": 61.78,
+        "peak": 109.1,
+        "peak_w": 3.59
+      },
+      "dt": 4.93
+    },
+    {
+      "target": "FS-HD-L-male",
+      "mode": "p9_L46_tm46_soft",
+      "run": "seed0",
+      "mass_kg": 120.28,
+      "h_mm": 1830.0,
+      "tier": "hd",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.9583,
+      "end_tilt_deg": 22.4,
+      "knee": {
+        "rms": 127.5,
+        "peak": 353.3,
+        "peak_w": 12.48
+      },
+      "hip_pitch": {
+        "rms": 170.05,
+        "peak": 386.8,
+        "peak_w": 6.02
+      },
+      "hip_roll": {
+        "rms": 182.98,
+        "peak": 352.9,
+        "peak_w": 1.52
+      },
+      "ankle_pitch": {
+        "rms": 216.48,
+        "peak": 450.0,
+        "peak_w": 4.95
+      },
+      "hip_yaw": {
+        "rms": 44.58,
+        "peak": 120.0,
+        "peak_w": 2.37
+      },
+      "ankle_roll": {
+        "rms": 75.0,
+        "peak": 120.0,
+        "peak_w": 2.29
+      },
+      "dt": 4.82
+    },
+    {
+      "target": "FS-S-male",
+      "mode": "p9_L46_tm46_soft",
+      "run": "seed0",
+      "mass_kg": 62.17,
+      "h_mm": 1524.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.8745,
+      "end_tilt_deg": 33.6,
+      "knee": {
+        "rms": 68.38,
+        "peak": 165.4,
+        "peak_w": 12.24
+      },
+      "hip_pitch": {
+        "rms": 85.05,
+        "peak": 178.6,
+        "peak_w": 8.17
+      },
+      "hip_roll": {
+        "rms": 81.79,
+        "peak": 162.9,
+        "peak_w": 2.02
+      },
+      "ankle_pitch": {
+        "rms": 114.69,
+        "peak": 207.8,
+        "peak_w": 4.54
+      },
+      "hip_yaw": {
+        "rms": 48.61,
+        "peak": 120.0,
+        "peak_w": 1.97
+      },
+      "ankle_roll": {
+        "rms": 35.24,
+        "peak": 55.4,
+        "peak_w": 3.1
+      },
+      "dt": 2.99
+    },
+    {
+      "target": "six_foot_L_ref",
+      "mode": "p9_L46_tm46_soft",
+      "run": "seed0",
+      "mass_kg": 110.99,
+      "h_mm": 1830.0,
+      "tier": "ref",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.9583,
+      "end_tilt_deg": 23.4,
+      "knee": {
+        "rms": 113.4,
+        "peak": 326.0,
+        "peak_w": 12.7
+      },
+      "hip_pitch": {
+        "rms": 163.24,
+        "peak": 386.8,
+        "peak_w": 6.76
+      },
+      "hip_roll": {
+        "rms": 173.31,
+        "peak": 352.9,
+        "peak_w": 1.31
+      },
+      "ankle_pitch": {
+        "rms": 211.12,
+        "peak": 450.0,
+        "peak_w": 4.78
+      },
+      "hip_yaw": {
+        "rms": 44.56,
+        "peak": 120.0,
+        "peak_w": 2.34
+      },
+      "ankle_roll": {
+        "rms": 66.95,
+        "peak": 120.0,
+        "peak_w": 2.83
+      },
+      "dt": 5.85
+    },
+    {
+      "target": "FS-M-male",
+      "mode": "p9_L46_tm46_soft",
+      "run": "seed0",
+      "mass_kg": 82.69,
+      "h_mm": 1676.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.9171,
+      "end_tilt_deg": 38.0,
+      "knee": {
+        "rms": 108.66,
+        "peak": 241.9,
+        "peak_w": 12.56
+      },
+      "hip_pitch": {
+        "rms": 129.12,
+        "peak": 261.3,
+        "peak_w": 6.73
+      },
+      "hip_roll": {
+        "rms": 123.71,
+        "peak": 238.3,
+        "peak_w": 1.83
+      },
+      "ankle_pitch": {
+        "rms": 164.65,
+        "peak": 303.9,
+        "peak_w": 4.56
+      },
+      "hip_yaw": {
+        "rms": 41.7,
+        "peak": 120.0,
+        "peak_w": 2.66
+      },
+      "ankle_roll": {
+        "rms": 48.59,
+        "peak": 81.0,
+        "peak_w": 2.53
+      },
+      "dt": 6.21
+    },
+    {
+      "target": "six_foot_L_ref",
+      "mode": "p10_L48_tm46_soft",
+      "run": "seed0",
+      "mass_kg": 110.99,
+      "h_mm": 1830.0,
+      "tier": "ref",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0,
+      "end_tilt_deg": 25.2,
+      "knee": {
+        "rms": 114.82,
+        "peak": 326.0,
+        "peak_w": 12.68
+      },
+      "hip_pitch": {
+        "rms": 170.0,
+        "peak": 386.8,
+        "peak_w": 6.54
+      },
+      "hip_roll": {
+        "rms": 172.5,
+        "peak": 352.9,
+        "peak_w": 1.56
+      },
+      "ankle_pitch": {
+        "rms": 205.91,
+        "peak": 450.0,
+        "peak_w": 5.97
+      },
+      "hip_yaw": {
+        "rms": 43.19,
+        "peak": 120.0,
+        "peak_w": 5.33
+      },
+      "ankle_roll": {
+        "rms": 69.09,
+        "peak": 120.0,
+        "peak_w": 4.05
+      },
+      "dt": 5.55
+    },
+    {
+      "target": "FS-S-male",
+      "mode": "p10_L48_tm46_soft",
+      "run": "seed0",
+      "mass_kg": 62.17,
+      "h_mm": 1524.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.9126,
+      "end_tilt_deg": 34.6,
+      "knee": {
+        "rms": 75.51,
+        "peak": 165.4,
+        "peak_w": 11.9
+      },
+      "hip_pitch": {
+        "rms": 89.23,
+        "peak": 178.6,
+        "peak_w": 7.58
+      },
+      "hip_roll": {
+        "rms": 83.61,
+        "peak": 162.9,
+        "peak_w": 3.4
+      },
+      "ankle_pitch": {
+        "rms": 114.7,
+        "peak": 207.8,
+        "peak_w": 3.94
+      },
+      "hip_yaw": {
+        "rms": 44.89,
+        "peak": 120.0,
+        "peak_w": 2.18
+      },
+      "ankle_roll": {
+        "rms": 35.77,
+        "peak": 55.4,
+        "peak_w": 2.59
+      },
+      "dt": 4.12
+    },
+    {
+      "target": "FS-L-male",
+      "mode": "p10_L48_tm46_soft",
+      "run": "seed0",
+      "mass_kg": 107.64,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0,
+      "end_tilt_deg": 22.8,
+      "knee": {
+        "rms": 119.32,
+        "peak": 316.1,
+        "peak_w": 12.32
+      },
+      "hip_pitch": {
+        "rms": 167.76,
+        "peak": 371.4,
+        "peak_w": 6.39
+      },
+      "hip_roll": {
+        "rms": 171.52,
+        "peak": 338.8,
+        "peak_w": 1.3
+      },
+      "ankle_pitch": {
+        "rms": 210.36,
+        "peak": 432.0,
+        "peak_w": 5.65
+      },
+      "hip_yaw": {
+        "rms": 45.98,
+        "peak": 120.0,
+        "peak_w": 1.79
+      },
+      "ankle_roll": {
+        "rms": 68.25,
+        "peak": 115.2,
+        "peak_w": 2.45
+      },
+      "dt": 7.38
+    },
+    {
+      "target": "FS-L-female",
+      "mode": "p10_L48_tm46_soft",
+      "run": "seed0",
+      "mass_kg": 101.22,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "female",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0,
+      "end_tilt_deg": 28.8,
+      "knee": {
+        "rms": 115.29,
+        "peak": 297.3,
+        "peak_w": 12.35
+      },
+      "hip_pitch": {
+        "rms": 160.48,
+        "peak": 351.8,
+        "peak_w": 6.88
+      },
+      "hip_roll": {
+        "rms": 153.54,
+        "peak": 320.9,
+        "peak_w": 2.73
+      },
+      "ankle_pitch": {
+        "rms": 193.36,
+        "peak": 409.2,
+        "peak_w": 5.49
+      },
+      "hip_yaw": {
+        "rms": 43.81,
+        "peak": 120.0,
+        "peak_w": 1.95
+      },
+      "ankle_roll": {
+        "rms": 63.06,
+        "peak": 109.1,
+        "peak_w": 3.01
+      },
+      "dt": 6.22
+    },
+    {
+      "target": "FS-L-male",
+      "mode": "p11_L50_tm44_soft",
+      "run": "seed0",
+      "mass_kg": 107.64,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0917,
+      "end_tilt_deg": 34.4,
+      "knee": {
+        "rms": 116.84,
+        "peak": 316.1,
+        "peak_w": 12.54
+      },
+      "hip_pitch": {
+        "rms": 168.63,
+        "peak": 371.4,
+        "peak_w": 6.8
+      },
+      "hip_roll": {
+        "rms": 165.06,
+        "peak": 338.8,
+        "peak_w": 1.62
+      },
+      "ankle_pitch": {
+        "rms": 202.33,
+        "peak": 432.0,
+        "peak_w": 5.39
+      },
+      "hip_yaw": {
+        "rms": 42.37,
+        "peak": 120.0,
+        "peak_w": 3.72
+      },
+      "ankle_roll": {
+        "rms": 66.66,
+        "peak": 115.2,
+        "peak_w": 2.57
+      },
+      "dt": 5.3
+    },
+    {
+      "target": "FS-M-male",
+      "mode": "p10_L48_tm46_soft",
+      "run": "seed0",
+      "mass_kg": 82.69,
+      "h_mm": 1676.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 130.9,
+      "sp": 0.0,
+      "v_plan": 0.957,
+      "end_tilt_deg": 37.8,
+      "knee": {
+        "rms": 98.42,
+        "peak": 241.9,
+        "peak_w": 12.41
+      },
+      "hip_pitch": {
+        "rms": 123.33,
+        "peak": 261.3,
+        "peak_w": 7.32
+      },
+      "hip_roll": {
+        "rms": 130.71,
+        "peak": 238.3,
+        "peak_w": 3.96
+      },
+      "ankle_pitch": {
+        "rms": 165.87,
+        "peak": 303.9,
+        "peak_w": 5.17
+      },
+      "hip_yaw": {
+        "rms": 43.57,
+        "peak": 120.0,
+        "peak_w": 3.44
+      },
+      "ankle_roll": {
+        "rms": 51.18,
+        "peak": 81.0,
+        "peak_w": 3.94
+      },
+      "dt": 6.2
+    },
+    {
+      "target": "FS-HD-L-male",
+      "mode": "p10_L48_tm46_soft",
+      "run": "seed0",
+      "mass_kg": 120.28,
+      "h_mm": 1830.0,
+      "tier": "hd",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0,
+      "end_tilt_deg": 29.1,
+      "knee": {
+        "rms": 119.34,
+        "peak": 353.3,
+        "peak_w": 12.57
+      },
+      "hip_pitch": {
+        "rms": 170.41,
+        "peak": 386.8,
+        "peak_w": 6.11
+      },
+      "hip_roll": {
+        "rms": 179.51,
+        "peak": 352.9,
+        "peak_w": 2.18
+      },
+      "ankle_pitch": {
+        "rms": 222.51,
+        "peak": 450.0,
+        "peak_w": 5.93
+      },
+      "hip_yaw": {
+        "rms": 41.81,
+        "peak": 120.0,
+        "peak_w": 2.62
+      },
+      "ankle_roll": {
+        "rms": 73.35,
+        "peak": 120.0,
+        "peak_w": 2.21
+      },
+      "dt": 6.94
+    },
+    {
+      "target": "six_foot_L_ref",
+      "mode": "p11_L50_tm44_soft",
+      "run": "seed0",
+      "mass_kg": 110.99,
+      "h_mm": 1830.0,
+      "tier": "ref",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0917,
+      "end_tilt_deg": 26.1,
+      "knee": {
+        "rms": 116.95,
+        "peak": 326.0,
+        "peak_w": 12.34
+      },
+      "hip_pitch": {
+        "rms": 169.66,
+        "peak": 386.8,
+        "peak_w": 6.13
+      },
+      "hip_roll": {
+        "rms": 178.01,
+        "peak": 352.9,
+        "peak_w": 2.19
+      },
+      "ankle_pitch": {
+        "rms": 206.86,
+        "peak": 450.0,
+        "peak_w": 6.34
+      },
+      "hip_yaw": {
+        "rms": 43.93,
+        "peak": 120.0,
+        "peak_w": 4.71
+      },
+      "ankle_roll": {
+        "rms": 65.96,
+        "peak": 120.0,
+        "peak_w": 2.73
+      },
+      "dt": 5.23
+    },
+    {
+      "target": "FS-L-female",
+      "mode": "p11_L50_tm44_soft",
+      "run": "seed0",
+      "mass_kg": 101.22,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "female",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0917,
+      "end_tilt_deg": 34.9,
+      "knee": {
+        "rms": 109.71,
+        "peak": 297.3,
+        "peak_w": 12.45
+      },
+      "hip_pitch": {
+        "rms": 157.59,
+        "peak": 351.8,
+        "peak_w": 6.43
+      },
+      "hip_roll": {
+        "rms": 164.26,
+        "peak": 320.9,
+        "peak_w": 1.41
+      },
+      "ankle_pitch": {
+        "rms": 194.73,
+        "peak": 409.2,
+        "peak_w": 5.21
+      },
+      "hip_yaw": {
+        "rms": 41.84,
+        "peak": 120.0,
+        "peak_w": 1.59
+      },
+      "ankle_roll": {
+        "rms": 65.74,
+        "peak": 109.1,
+        "peak_w": 2.7
+      },
+      "dt": 4.97
+    },
+    {
+      "target": "FS-HD-L-male",
+      "mode": "p11_L50_tm44_soft",
+      "run": "seed0",
+      "mass_kg": 120.28,
+      "h_mm": 1830.0,
+      "tier": "hd",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0917,
+      "end_tilt_deg": 25.7,
+      "knee": {
+        "rms": 109.83,
+        "peak": 353.3,
+        "peak_w": 12.77
+      },
+      "hip_pitch": {
+        "rms": 160.64,
+        "peak": 386.8,
+        "peak_w": 6.29
+      },
+      "hip_roll": {
+        "rms": 186.23,
+        "peak": 352.9,
+        "peak_w": 1.61
+      },
+      "ankle_pitch": {
+        "rms": 185.78,
+        "peak": 450.0,
+        "peak_w": 5.31
+      },
+      "hip_yaw": {
+        "rms": 45.75,
+        "peak": 120.0,
+        "peak_w": 1.66
+      },
+      "ankle_roll": {
+        "rms": 72.65,
+        "peak": 120.0,
+        "peak_w": 2.43
+      },
+      "dt": 3.91
+    },
+    {
+      "target": "FS-M-male",
+      "mode": "p11_L50_tm44_soft",
+      "run": "seed0",
+      "mass_kg": 82.69,
+      "h_mm": 1676.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.0448,
+      "end_tilt_deg": 37.6,
+      "knee": {
+        "rms": 104.34,
+        "peak": 241.9,
+        "peak_w": 11.74
+      },
+      "hip_pitch": {
+        "rms": 122.11,
+        "peak": 261.3,
+        "peak_w": 7.43
+      },
+      "hip_roll": {
+        "rms": 123.85,
+        "peak": 238.3,
+        "peak_w": 1.95
+      },
+      "ankle_pitch": {
+        "rms": 158.87,
+        "peak": 303.9,
+        "peak_w": 4.83
+      },
+      "hip_yaw": {
+        "rms": 47.08,
+        "peak": 120.0,
+        "peak_w": 2.92
+      },
+      "ankle_roll": {
+        "rms": 48.33,
+        "peak": 81.0,
+        "peak_w": 3.85
+      },
+      "dt": 3.91
+    },
+    {
+      "target": "FS-S-male",
+      "mode": "p11_L50_tm44_soft",
+      "run": "seed0",
+      "mass_kg": 62.17,
+      "h_mm": 1524.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 0.9963,
+      "end_tilt_deg": 36.4,
+      "knee": {
+        "rms": 76.54,
+        "peak": 165.4,
+        "peak_w": 12.07
+      },
+      "hip_pitch": {
+        "rms": 95.34,
+        "peak": 178.6,
+        "peak_w": 7.41
+      },
+      "hip_roll": {
+        "rms": 85.86,
+        "peak": 162.9,
+        "peak_w": 3.67
+      },
+      "ankle_pitch": {
+        "rms": 116.15,
+        "peak": 207.8,
+        "peak_w": 4.88
+      },
+      "hip_yaw": {
+        "rms": 42.91,
+        "peak": 120.0,
+        "peak_w": 2.74
+      },
+      "ankle_roll": {
+        "rms": 35.7,
+        "peak": 55.4,
+        "peak_w": 3.61
+      },
+      "dt": 3.58
+    },
+    {
+      "target": "FS-L-male",
+      "mode": "p12_L54_tm40_soft",
+      "run": "seed0",
+      "mass_kg": 107.64,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.3012,
+      "end_tilt_deg": 32.8,
+      "knee": {
+        "rms": 120.52,
+        "peak": 316.1,
+        "peak_w": 12.1
+      },
+      "hip_pitch": {
+        "rms": 152.89,
+        "peak": 371.4,
+        "peak_w": 6.62
+      },
+      "hip_roll": {
+        "rms": 170.65,
+        "peak": 338.8,
+        "peak_w": 2.79
+      },
+      "ankle_pitch": {
+        "rms": 208.53,
+        "peak": 432.0,
+        "peak_w": 5.69
+      },
+      "hip_yaw": {
+        "rms": 44.5,
+        "peak": 120.0,
+        "peak_w": 3.43
+      },
+      "ankle_roll": {
+        "rms": 68.31,
+        "peak": 115.2,
+        "peak_w": 3.57
+      },
+      "dt": 4.03
+    },
+    {
+      "target": "six_foot_L_ref",
+      "mode": "p12_L54_tm40_soft",
+      "run": "seed0",
+      "mass_kg": 110.99,
+      "h_mm": 1830.0,
+      "tier": "ref",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.3012,
+      "end_tilt_deg": 29.6,
+      "knee": {
+        "rms": 120.05,
+        "peak": 326.0,
+        "peak_w": 11.92
+      },
+      "hip_pitch": {
+        "rms": 159.81,
+        "peak": 386.8,
+        "peak_w": 6.57
+      },
+      "hip_roll": {
+        "rms": 174.96,
+        "peak": 352.9,
+        "peak_w": 2.58
+      },
+      "ankle_pitch": {
+        "rms": 218.26,
+        "peak": 450.0,
+        "peak_w": 4.76
+      },
+      "hip_yaw": {
+        "rms": 46.15,
+        "peak": 120.0,
+        "peak_w": 1.6
+      },
+      "ankle_roll": {
+        "rms": 69.92,
+        "peak": 120.0,
+        "peak_w": 3.08
+      },
+      "dt": 3.8
+    },
+    {
+      "target": "FS-L-female",
+      "mode": "p12_L54_tm40_soft",
+      "run": "seed0",
+      "mass_kg": 101.22,
+      "h_mm": 1830.0,
+      "tier": "standard",
+      "sex": "female",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.3012,
+      "end_tilt_deg": 31.8,
+      "knee": {
+        "rms": 103.99,
+        "peak": 297.3,
+        "peak_w": 12.28
+      },
+      "hip_pitch": {
+        "rms": 154.0,
+        "peak": 351.8,
+        "peak_w": 6.0
+      },
+      "hip_roll": {
+        "rms": 183.45,
+        "peak": 320.9,
+        "peak_w": 1.97
+      },
+      "ankle_pitch": {
+        "rms": 198.85,
+        "peak": 409.2,
+        "peak_w": 5.33
+      },
+      "hip_yaw": {
+        "rms": 46.69,
+        "peak": 120.0,
+        "peak_w": 3.01
+      },
+      "ankle_roll": {
+        "rms": 62.86,
+        "peak": 109.1,
+        "peak_w": 5.51
+      },
+      "dt": 3.4
+    },
+    {
+      "target": "FS-HD-L-male",
+      "mode": "p12_L54_tm40_soft",
+      "run": "seed0",
+      "mass_kg": 120.28,
+      "h_mm": 1830.0,
+      "tier": "hd",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.3012,
+      "end_tilt_deg": 24.2,
+      "knee": {
+        "rms": 122.99,
+        "peak": 353.3,
+        "peak_w": 11.68
+      },
+      "hip_pitch": {
+        "rms": 153.63,
+        "peak": 386.8,
+        "peak_w": 6.1
+      },
+      "hip_roll": {
+        "rms": 165.81,
+        "peak": 352.9,
+        "peak_w": 1.71
+      },
+      "ankle_pitch": {
+        "rms": 202.23,
+        "peak": 450.0,
+        "peak_w": 4.53
+      },
+      "hip_yaw": {
+        "rms": 46.42,
+        "peak": 120.0,
+        "peak_w": 1.35
+      },
+      "ankle_roll": {
+        "rms": 72.76,
+        "peak": 120.0,
+        "peak_w": 4.85
+      },
+      "dt": 3.3
+    },
+    {
+      "target": "FS-S-male",
+      "mode": "p12_L54_tm40_soft",
+      "run": "seed0",
+      "mass_kg": 62.17,
+      "h_mm": 1524.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.1874,
+      "end_tilt_deg": 41.0,
+      "knee": {
+        "rms": 70.6,
+        "peak": 165.4,
+        "peak_w": 12.87
+      },
+      "hip_pitch": {
+        "rms": 89.93,
+        "peak": 178.6,
+        "peak_w": 7.12
+      },
+      "hip_roll": {
+        "rms": 76.42,
+        "peak": 162.9,
+        "peak_w": 2.37
+      },
+      "ankle_pitch": {
+        "rms": 114.25,
+        "peak": 207.8,
+        "peak_w": 3.6
+      },
+      "hip_yaw": {
+        "rms": 48.19,
+        "peak": 120.0,
+        "peak_w": 4.04
+      },
+      "ankle_roll": {
+        "rms": 31.9,
+        "peak": 55.4,
+        "peak_w": 3.06
+      },
+      "dt": 2.63
+    },
+    {
+      "target": "FS-M-male",
+      "mode": "p12_L54_tm40_soft",
+      "run": "seed0",
+      "mass_kg": 82.69,
+      "h_mm": 1676.0,
+      "tier": "standard",
+      "sex": "male",
+      "fell": true,
+      "strict": false,
+      "clear_mm": 200.0,
+      "sp": 0.0,
+      "v_plan": 1.2453,
+      "end_tilt_deg": 37.5,
+      "knee": {
+        "rms": 98.52,
+        "peak": 241.9,
+        "peak_w": 12.79
+      },
+      "hip_pitch": {
+        "rms": 124.21,
+        "peak": 261.3,
+        "peak_w": 6.84
+      },
+      "hip_roll": {
+        "rms": 126.18,
+        "peak": 238.3,
+        "peak_w": 1.7
+      },
+      "ankle_pitch": {
+        "rms": 163.63,
+        "peak": 303.9,
+        "peak_w": 4.81
+      },
+      "hip_yaw": {
+        "rms": 50.59,
+        "peak": 120.0,
+        "peak_w": 3.21
+      },
+      "ankle_roll": {
+        "rms": 51.9,
+        "peak": 81.0,
+        "peak_w": 3.23
+      },
+      "dt": 3.82
+    }
+  ]
+}

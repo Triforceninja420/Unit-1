@@ -1,0 +1,172 @@
+{
+  "default": {
+    "kn_cfg": {
+      "kpg": 1.0,
+      "kvg": 1.0,
+      "peak": 358.19,
+      "w_knee_cut": 12.7,
+      "w_damp": 35.0
+    }
+  },
+  "per_target": {
+    "six_foot_L_ref": {
+      "kn_cfg": {
+        "kpg": 1.0,
+        "kvg": 1.0,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35.0
+      }
+    },
+    "FS-S-male": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "g_mult": {
+        "L": 0.88
+      }
+    },
+    "FS-S-female": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "p_over": {
+        "step_gain": 0.75
+      }
+    },
+    "FS-HD-S-male": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "g_mult": {
+        "L": 0.82
+      },
+      "p_over": {
+        "knee_nom": 31.0
+      }
+    },
+    "FS-HD-S-female": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "offset_m": -0.02,
+      "g_mult": {
+        "L": 0.88
+      },
+      "p_over": {
+        "knee_nom": 30.0
+      }
+    },
+    "FS-M-male": {
+      "kn_cfg": {
+        "kpg": 1.0,
+        "kvg": 1.0,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35.0
+      },
+      "offset_m": 0.025
+    },
+    "FS-M-female": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "offset_m": -0.025
+    },
+    "FS-HD-M-male": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "g_mult": {
+        "L": 0.88
+      }
+    },
+    "FS-HD-M-female": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "offset_m": -0.02,
+      "g_mult": {
+        "L": 0.88
+      },
+      "p_over": {
+        "knee_nom": 30.0
+      }
+    },
+    "FS-L-male": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      }
+    },
+    "FS-L-female": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "offset_m": -0.025,
+      "p_over": {
+        "posture": [
+          4.0,
+          1.2
+        ]
+      }
+    },
+    "FS-HD-L-male": {
+      "kn_cfg": {
+        "kpg": 1.0,
+        "kvg": 1.0,
+        "peak": 358.19,
+        "w_knee_cut": 12.7,
+        "w_damp": 35.0
+      },
+      "p_over": {
+        "step_gain": 0.55
+      }
+    },
+    "FS-HD-L-female": {
+      "kn_cfg": {
+        "kpg": 0.85,
+        "kvg": 0.9,
+        "peak": 290.0,
+        "w_knee_cut": 9.0,
+        "w_damp": 30.0
+      },
+      "offset_m": -0.025
+    }
+  }
+}
