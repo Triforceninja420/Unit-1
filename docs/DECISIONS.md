@@ -4105,8 +4105,9 @@ Craig authorized executing Roadmap Step 9 (5-tier variable-speed locomotion ladd
 - 6 profiles (270/270 strict each): `tier1_normal_walk` (top sustained 0.741 m/s / 1.66 mph), `tier2_fast_walk` (1.121 m/s / 2.51 mph), `tier3_jog` (1.468 m/s / 3.28 mph), `tier4_run` (1.517 m/s / 3.39 mph, peak 2.232 m/s / 4.99 mph), `tier5_sprint` (top sustained 1.859 m/s / 4.16 mph, top peak 2.416 m/s / 5.40 mph on `FS-L-female` bare; `six_foot_L_ref` bare 1.543 m/s / 3.45 mph sustained, 2.278 m/s / 5.10 mph peak; up to 42.2% aerial flight), and `tier6_transition` (smooth Stand → Walk → Fast Walk → Jog → Run → Sprint → Decel → Stand, peak 2.047 m/s / 4.58 mph).
 - All 8 outfits 100% strict (0 errors): `bare` 234/234, `tier1` (flip-flops) 234/234, `tier2` (sneakers) 234/234, `tier3` (boots+gloves) 234/234, `mix_heavy_top_flipflops` 234/234, `mix_light_top_boots` 234/234, `mini_skirt_heels` 108/108, `wedding_dress_train` 108/108.
 - Hardware/thermal limits satisfied across all 1,620 runs: max knee RMS 113.7 N·m (≤ 120 N·m), max knee speed 9.78 rad/s (< 13.195 rad/s), max end tilt 9.3° (≤ 10.0°), all stage clearances ≥ required `CLEAR_MM`.
-- Files: `sim/mujoco/step9_10764_variable_speed/` (controller, verification script, `step9_final_cfg.json`, `step9_verify_1620_summary.json`, Visual #7 SVG) and `docs/sim/ROADMAP_STEP9_10764_VARIABLE_SPEED.md`.
+- Files: `sim/mujoco/step9_10764_variable_speed/` (controller, verification script, `sim/mujoco/step9_10764_variable_speed/results/step9_final_cfg.json`, `sim/mujoco/step9_10764_variable_speed/results/step9_verify_1620_summary.json`, Visual #7 SVG) and `docs/sim/ROADMAP_STEP9_10764_VARIABLE_SPEED.md`.
 - BASELINE.md not touched. No held-out set was run (`HOLD`, `FRESH`, `FLOOR_EVAL*`, `STAND_EVAL9`, `eval_sets9`, `eval_sets10`, stair held-out). No hardware or approved spec change.
 
 No approved spec changed with this entry.
+
 

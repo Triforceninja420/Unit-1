@@ -50,4 +50,5 @@ Roadmap Step 9 upgrades Unit-1 beyond the Step 6 constant-height DCM walking cei
 
 Folder index and file list: `sim/mujoco/step9_10764_variable_speed/README.md`.
 
-`BASELINE.md` is not changed. No held-out evaluation set was run (`HOLD`, `FRESH`, `FLOOR_EVAL*`, `STAND_EVAL9`, `eval_sets9`, `eval_sets10`, stair held-out). No hardware or approved spec change.
+BASELINE.md is not changed. No held-out evaluation set was run (`HOLD`, `FRESH`, `FLOOR_EVAL*`, `STAND_EVAL9`, `eval_sets9`, `eval_sets10`, stair held-out). No hardware or approved spec change.
+
