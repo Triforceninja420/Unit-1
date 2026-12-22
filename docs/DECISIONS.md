@@ -4084,3 +4084,15 @@ Craig asked for the verified Step 6 Milestone 3 (107.64 kg basis) results to be 
 - BASELINE.md not touched. No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change.
 
 No approved spec changed with this entry.
+
+## 2026-12-22, about 1:35 AM PT — Roadmap Step 8: 107.64 kg clothed relearning finished at 690/690, pushed to GitHub (Jaden, branch step8-clothed-relearning-690)
+
+Craig's standing instruction: push each roadmap step to GitHub when it is finished, then pause after Step 8 before Step 9 so the OpenWebUI 3D Avatar Studio can be worked on.
+
+- Step 8 locked at 690/690 (100.0%, 0 errors): Suite 1 walking 270/270 strict, Suite 2 kung fu 336/336 upright, Suite 3 throws 84/84 upright. Linux-canonical MuJoCo ESTIMATES on the 107.64 kg basis, practice sets only.
+- Walking strict by outfit, relearned: bare 39/39, tier1 39/39, tier2 39/39, tier3 39/39, mix_heavy_top_flipflops 39/39, mix_light_top_boots 39/39, mini_skirt_heels 18/18, wedding_dress_train 18/18. Unadapted clothed walking ranged from 4/18 to 15/39 strict.
+- Garment-equivalence live MuJoCo check: 12/12 strict across male_briefs_barefoot, male_briefs_flipflops, female_underwear and female_bikini.
+- Files: sim/mujoco/step8_10764_clothed_relearning/ (index README in that folder); write-up docs/sim/ROADMAP_STEP8_10764_CLOTHED_RELEARNING.md. Visual #6 is committed as an SVG copy because the connector push path takes text files only.
+- BASELINE.md not touched. No held-out set was run. No hardware or approved spec change. Step 9 is not started.
+
+No approved spec changed with this entry.
