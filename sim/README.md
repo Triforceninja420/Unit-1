@@ -166,3 +166,49 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/` 
 | `sim/mujoco/step5_10764_retune/results/scaled_baseline_punch_combo_260.jsonl` | Step 5 107.64 kg retune: saved per-run verification results (ESTIMATE) |
 | `sim/mujoco/step5_10764_retune/results/scaled_baseline_straight_punch_260.jsonl` | Step 5 107.64 kg retune: saved per-run verification results (ESTIMATE) |
 | `sim/mujoco/step5_10764_retune/results/verify_spinning_heel_kick_260_linuxcanon.jsonl` | Step 5 107.64 kg retune: saved per-run verification results (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/README.md` | Step 6 107.64 kg retune: notes on the uniformly scaled walking models, the link_mm fix and per-model masses (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/README_STEP6_10764_RETUNE.md` | Step 6 107.64 kg retune: folder index, final Milestone 3 config and Linux-canonical scores (19/19 battery, 39/39 matrix, 58/58 total, ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/configs/cfg_m2_best.json` | Step 6 107.64 kg retune: Milestone 2 per-target config (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/configs/cfg_m3_final.json` | Step 6 107.64 kg retune: final Milestone 3 per-target config (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/eval/build_models_10764.py` | Step 6 107.64 kg retune: builds the 13 scaled walking models and manifest |
+| `sim/mujoco/step6_10764_retune/eval/m2_speed_probe.py` | Step 6 107.64 kg retune: closed-loop DCM fast-walk speed ladder probe |
+| `sim/mujoco/step6_10764_retune/eval/m2_speed_probe2.py` | Step 6 107.64 kg retune: second closed-loop DCM fast-walk speed ladder probe |
+| `sim/mujoco/step6_10764_retune/eval/step6_10764_runner.py` | Step 6 107.64 kg retune: Linux-canonical baseline, battery, matrix and envelope runner (practice sets only) |
+| `sim/mujoco/step6_10764_retune/models/FS-HD-L-female/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-HD-L-female/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-HD-L-male/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-HD-L-male/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-HD-M-female/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-HD-M-female/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-HD-M-male/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-HD-M-male/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-HD-S-female/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-HD-S-female/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-HD-S-male/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-HD-S-male/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-L-female/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-L-female/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-L-male/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-L-male/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-M-female/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-M-female/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-M-male/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-M-male/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-S-female/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-S-female/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-S-male/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/FS-S-male/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/manifest_10764.json` | Step 6 107.64 kg retune: per-model masses, link lengths, scaling parameters and XML MD5s for the 13 scaled walking models |
+| `sim/mujoco/step6_10764_retune/models/six_foot_L_ref/clrfull_L/unit1_L.meta.json` | Step 6 107.64 kg retune: model metadata for the scaled walking model copy, with the corrected link_mm (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/models/six_foot_L_ref/clrfull_L/unit1_L.xml` | Step 6 107.64 kg retune: uniformly mass/inertia-scaled walking model copy (k = 1.1240951483, FS-L-male basis 107.64 kg), with the link_mm fix (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/results/baseline_10764_linkfix/battery19.json` | Step 6 107.64 kg retune: saved baseline, Milestone 2 or final Milestone 3 verification results (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/results/baseline_10764_linkfix/envelope.json` | Step 6 107.64 kg retune: saved baseline, Milestone 2 or final Milestone 3 verification results (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/results/baseline_10764_linkfix/matrix13.json` | Step 6 107.64 kg retune: saved baseline, Milestone 2 or final Milestone 3 verification results (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/results/m2_verified_linuxcanon/battery19.json` | Step 6 107.64 kg retune: saved baseline, Milestone 2 or final Milestone 3 verification results (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/results/m2_verified_linuxcanon/matrix13.json` | Step 6 107.64 kg retune: saved baseline, Milestone 2 or final Milestone 3 verification results (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/results/speed_probe/speed_probe2_10764.json` | Step 6 107.64 kg retune: saved speed ladder results (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/results/speed_probe/speed_probe_10764.json` | Step 6 107.64 kg retune: saved speed ladder results (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/results/verified_linuxcanon/battery19.json` | Step 6 107.64 kg retune: saved baseline, Milestone 2 or final Milestone 3 verification results (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/results/verified_linuxcanon/m3_summary.json` | Step 6 107.64 kg retune: saved baseline, Milestone 2 or final Milestone 3 verification results (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/results/verified_linuxcanon/matrix13.json` | Step 6 107.64 kg retune: saved baseline, Milestone 2 or final Milestone 3 verification results (ESTIMATE) |
+| `sim/mujoco/step6_10764_retune/roadmap_step6_knee_walk.py` | Step 6 closed-loop knee walking retune, byte-identical copy from the local roadmap branch, kept alongside (ESTIMATE) |

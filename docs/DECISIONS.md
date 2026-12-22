@@ -4070,3 +4070,17 @@ Craig's standing instruction (Dec 20, 5:06 PM PT and 7:30 PM PT): once the Step 
 - Steps 6, 7, 8, 10 and 11 commits that sit on the local `jaden/roadmap-2026-12-18` branch are not part of this Step 5 push.
 
 No approved spec changed with this entry.
+
+## 2026-12-21, about 6:20 PM PT — Roadmap Step 6 Milestone 3: 107.64 kg knee walking retune finished at 58/58, pushed to GitHub (Jaden, branch jaden/step6-10764-complete)
+
+Craig asked for the verified Step 6 Milestone 3 (107.64 kg basis) results to be pushed to GitHub on a feature branch PR, following the standing repo rules, and asked that the push wait until the 13-target matrix was fully cleared. An earlier local attempt with the 37/39 result was stopped before anything reached GitHub; this entry records the final 58/58 result.
+
+- 19-run flat practice battery (`six_foot_L_ref`, 110.99 kg): 19/19 upright and 19/19 strict, 0 errors. Median speed 0.7801 m/s; knee RMS mean/max 87.92 / 91.33 N·m (under 120 N·m continuous); knee peak speed max 13.09 rad/s (under 13.195 rad/s no-load); knee peak torque 358.2 N·m. Linux-canonical MuJoCo ESTIMATES, practice sets only.
+- 13-target matrix (39 runs): 39/39 upright and 39/39 strict, 0 errors; all 13 of 13 targets at 3/3 strict, including `FS-HD-M-female` and `FS-S-female`. Mean speed 0.6639 m/s, max 0.8043 m/s; knee RMS max 95.5 N·m, knee peak speed max 13.09 rad/s. Total across both batteries: 58/58 upright and 58/58 strict, 0 errors.
+- Progress: battery strict 7/19 at the Step 6 default baseline, 17/19 at Milestone 2, 19/19 at Milestone 3; matrix strict 12/39, 29/39, 39/39.
+- Final config: `sim/mujoco/step6_10764_retune/configs/cfg_m3_final.json`. The 13 walking models are uniformly mass- and inertia-scaled copies (k = 107.64 / 95.757019), an ESTIMATE, with the `link_mm` fix (link_mm is a float, so the original code never scaled it per variant).
+- Speed: closed-loop DCM fast-walk top strict speed 0.8447 m/s (`six_foot_L_ref`) and 0.8230 m/s (`FS-L-male`); DCM walker ceiling around 0.85–0.90 m/s. 1.35–3.0 m/s needs a running / MPC controller (inverse-dynamics envelope saved in the folder).
+- The original Step 6 controller and write-up were only on the local branch `jaden/roadmap-2026-12-18`. They are added as copies: `sim/mujoco/step6_10764_retune/roadmap_step6_knee_walk.py` and `docs/sim/ROADMAP_STEP6_KNEE_WALK.md`. The Milestone 3 write-up is `docs/sim/ROADMAP_STEP6_10764_M3_KNEE_WALK.md`.
+- BASELINE.md not touched. No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change.
+
+No approved spec changed with this entry.
