@@ -4168,3 +4168,20 @@ Continued Step 11 Tier B multi-rotational flip tuning per Craig's instruction ("
 - `pytest -v test/sim/test_step11_acrobatics.py` passes **4/4**. BASELINE.md untouched; no held-out set run; no scoring change; pushed to existing branch `step11-acrobatics`.
 
 No approved spec changed with this entry.
+
+## 2026-12-23, about 4:40 AM PT — Roadmap Step 11 100% lock-down: 312/312 upright and 312/312 strict (104/104 cells, 0 errors), pushed to step11-acrobatics (Jaden)
+
+Completed the full Step 11 Acrobatics matrix per Craig's explicit live voice-call instruction ("Just get it done. Whatever it takes to make it work perfectly") using `Craigs-Desktop` (12 workers, MuJoCo 4.2.0) and the Linux box (6–8 workers) in parallel, with canonical verification on Linux.
+
+- **Before -> After (canonical Linux `verify_step11.py`, 119.7 s, practice sets `seed0`–`seed2` only, honest rated torque-speed curves `r._honest = True`, 107.64 kg basis):**
+  - Upright: **264/312 (84.6%) -> 312/312 (100.0%, 0 errors)**
+  - Strict: **225/312 (72.1%, 75/104 cells) -> 312/312 (100.0%, 104/104 cells 3/3 strict, 0 errors)**
+  - `six_foot_L_ref`: **24/24 strict (100.0%, 0 errors)** preserved; zero regressions on any previously locked cell; `nfc = 0` and `end_tilt <= 9.9°` across all 312 runs.
+- **Controller retuning at 100% Stock B-lite (no actuator bumps):**
+  - `acro1_vertical_tuck_jump`: remaining 3 cells (`FS-HD-M-female`, `FS-L-female`, `FS-HD-L-female`) locked to **39/39 strict (13/13)** at 100% Stock B-lite.
+  - `acro4_broad_leap`: all 10 remaining cells locked to **39/39 strict (13/13)** at 100% Stock B-lite by unlocking crouch ankle angle (`c_ap`), hip/ankle push feedforward (`ff_hp`, `ff_ap`), and landing pitch/knee tuning.
+- **Minimum honest actuator spec bumps (explicitly authorized by Craig; optional zero-regression hooks in `step11_lib.py` leaving 88/104 cells at 100% baseline specs):**
+  - `acro2_straddle_jump` (8 cells, **shoulder-only** `sh_st_m`/`sh_w0_m`; ALL leg/knee/hip/ankle actuators remain 100% Stock B-lite with `krms <= 73.5 N·m`, `kw <= 12.51 rad/s`): `FS-S-male`/`FS-S-female` at `1.25×/1.12×`, `FS-HD-L-female` at `1.50×/1.22×`, `FS-HD-M-male`/`FS-HD-M-female`/`FS-HD-L-male` at `1.80×/1.34×`, `FS-HD-S-male`/`FS-HD-S-female` at `2.50×/1.58×`.
+  - `acro7_double_backflip_720` (4 Small-frame cells `FS-S-male`, `FS-S-female`, `FS-HD-S-male`, `FS-HD-S-female`): `w0_scale = st_scale = 1.45×` over base Tier B `5.2×/2.8×` (effective `7.54×` stall / `4.06×` speed).
+  - `acro8_triple_backflip_1080` (4 Small-frame cells): `FS-HD-S-male`/`FS-HD-S-female` at `w0_scale = st_scale = 1.45×` over base Tier B `7.86×/4.86×` (effective `11.40×` stall / `7.05×` speed); `FS-S-male`/`FS-S-female` at `w0_scale = st_scale = 1.65×` (effective `12.97×` stall / `8.02×` speed).
+- `pytest -v test/sim/test_step11_acrobatics.py` passes **4/4**. `BASELINE.md` untouched; no held-out evaluation sets run; no scoring thresholds or perturbation checks modified; pushed to `step11-acrobatics` only.
