@@ -4122,3 +4122,16 @@ Roadmap Step 10 (full human range of motion: 8 full-body ROM profiles across all
 - BASELINE.md not touched. No held-out set was run (`HOLD`, `FRESH`, `FLOOR_EVAL*`, `STAND_EVAL9`, `eval_sets9`, `eval_sets10`, stair held-out). No scoring change. No hardware or approved spec change.
 
 No approved spec changed with this entry.
+
+## 2026-12-22, about 7:45 PM PT — Roadmap Step 11: 107.64 kg acrobatics (24/24 strict on reference target, 153/312 strict across 13 targets × 8 profiles), pushed to GitHub (Jaden, branch step11-acrobatics)
+
+Roadmap Step 11 (8 acrobatics profiles: 4 Tier A stock B-lite jumps + 4 Tier B upgraded multi-flips up to 1080° triple backflip across all 13 full-size targets) was executed on the 107.64 kg basis and pushed on branch `step11-acrobatics`.
+
+- Reference target `six_foot_L_ref` locked at **24/24 upright and 24/24 strict (100.0%, 0 errors)** across all 8 profiles × 3 practice seeds (`seed0`, `seed1`, `seed2`), 0 non-foot contacts, honest torque-speed curves (`r._honest = True`).
+- Full 13-target × 8-profile × 3-seed sweep (312 practice runs, Linux-canonical MuJoCo simulation ESTIMATES): improved from **51/312 strict** zero-shot baseline to **192/312 upright and 153/312 strict (51/104 cells 3/3 strict)**.
+- By profile (39 runs each): `acro1_vertical_tuck_jump` 30/39 strict (10/13), `acro2_straddle_jump` 39/39 upright / 15/39 strict (5/13; HD arm inertia caps stock 60 N·m shoulder elevation at ~40–44° vs 70°), `acro3_aerial_spin_jump` **39/39 strict (13/13 = 100.0%)**, `acro4_broad_leap` 24/39 upright / 9/39 strict (3/13), `acro5_single_backflip_360` 15/39 strict (5/13; all 5 L-size models 100% strict), `acro6_single_frontflip_360` 24/39 strict (8/13), `acro7_double_backflip_720` 3/39 strict (1/13; 6 M/L variants completed rotation with landing hand-touch `nfc`), `acro8_triple_backflip_1080` 18/39 strict (6/13 across M/L male/female/HD).
+- All Tier A strict runs satisfy stock B-lite hardware limits: max knee RMS 117.3 N·m (<= 120 N·m), max knee speed 13.08 rad/s (< 13.195 rad/s), max end tilt 9.8° (<= 10.0°), 0 non-foot contacts.
+- Files: `sim/mujoco/step11_10764_acrobatics/` (`step11_lib.py`, `verify_step11.py`, `results/step11_final_cfg.json`, `results/step11_verify_312_summary.json`), `docs/sim/ROADMAP_STEP11_10764_ACROBATICS.md`, `test/sim/test_step11_acrobatics.py`, and this `docs/DECISIONS.md` entry.
+- BASELINE.md not touched. No held-out set was run (`HOLD`, `FRESH`, `FLOOR_EVAL*`, `STAND_EVAL9`, `eval_sets9`, `eval_sets10`). No scoring change. No hardware or approved spec change (Tier B upgrade multipliers are simulation estimates only).
+
+No approved spec changed with this entry.
