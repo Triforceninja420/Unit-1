@@ -4135,3 +4135,19 @@ Roadmap Step 11 (8 acrobatics profiles: 4 Tier A stock B-lite jumps + 4 Tier B u
 - BASELINE.md not touched. No held-out set was run (`HOLD`, `FRESH`, `FLOOR_EVAL*`, `STAND_EVAL9`, `eval_sets9`, `eval_sets10`). No scoring change. No hardware or approved spec change (Tier B upgrade multipliers are simulation estimates only).
 
 No approved spec changed with this entry.
+
+## 2026-12-22, about 8:45 PM PT — Roadmap Step 11 Tier B multi-rotational flip lock-down: 213/312 strict (acro5 13/13, acro6 13/13, acro7 6/13, acro8 8/13), pushed to step11-acrobatics (Jaden)
+
+Per Craig's voice-call instruction to lock down Tier B multi-rotational flips across all 13 full-size targets before merging Step 11:
+
+- Fixed a Phase 4 controller bug in `sim/mujoco/step11_10764_acrobatics/step11_lib.py` where `land_el4` was unconditionally overwritten to `-35°`, and exposed optional zero-regression Phase 3/4/5 tuck and landing-clearance parameters (`p3_hp`, `p3_kn`, `p3_sh`, `p3_el`, `p4_hp`, `p4_kn`, `p4_ap`, `p5_kn`, `p5_uc`).
+- Ran dual-machine physics-driven retuning (`Craigs-Desktop` 12 workers + Linux box 6 workers) with strict-donor and cross-profile (`acro8 -> acro7`) seeding.
+- Canonical Linux 312-run verification (`verify_step11.py`, 111.8 s, practice sets `seed0`–`seed2` only, honest torque-speed curves): improved from **192/312 upright / 153/312 strict (51/104 cells)** to **252/312 upright / 213/312 strict (71/104 cells strict 3/3 — +60 strict runs, 0 regressions)**.
+  - `six_foot_L_ref`: **24/24 strict (100.0%, 0 errors)** preserved.
+  - `acro5_single_backflip_360`: 5/13 (15/39) -> **13/13 strict (39/39 = 100.0%, max tilt 3.9°, `nfc = 0`)**.
+  - `acro6_single_frontflip_360`: 8/13 (24/39) -> **13/13 strict (39/39 = 100.0%, max tilt 9.8°, `nfc = 0`)**.
+  - `acro7_double_backflip_720`: 1/13 (3/39) -> **6/13 strict (18/39, max tilt 7.7°, `nfc = 0`)**.
+  - `acro8_triple_backflip_1080`: 6/13 (18/39) -> **8/13 strict (24/39, max tilt 9.9°, `nfc = 0`)**.
+- `pytest -v test/sim/test_step11_acrobatics.py` passes **4/4**. BASELINE.md untouched; no held-out set run; no scoring change; pushed to existing branch `step11-acrobatics`.
+
+No approved spec changed with this entry.
