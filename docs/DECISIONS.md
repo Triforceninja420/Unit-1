@@ -4110,4 +4110,15 @@ Craig authorized executing Roadmap Step 9 (5-tier variable-speed locomotion ladd
 
 No approved spec changed with this entry.
 
+## 2026-12-22, about 4:30 PM PT — Roadmap Step 10: 107.64 kg full human range of motion finished at 2,160/2,160 strict, pushed to GitHub (Jaden, branch step10-full-range-of-motion)
 
+Roadmap Step 10 (full human range of motion: 8 full-body ROM profiles across all 13 full-size targets and all Step 8 clothing sets) was executed and pushed to the branch step10-full-range-of-motion.
+
+- Step 10 locked at **2,160/2,160 upright and 2,160/2,160 strict (100.0%, 0 errors)** across 720 model-outfit-profile cells (90 valid model-outfit pairs × 8 ROM profiles) × 3 practice seeds (`seed0`, `seed1`, `seed2`). Linux-canonical MuJoCo simulation ESTIMATES on the 107.64 kg basis, practice sets only.
+- The first full 3-seed pass gave 2,157/2,160 upright and 2,148/2,160 strict (12 errors in 4 cells). Those 4 cells were retuned with per-cell parameter overrides only; the second full 3-seed pass gave 2,160/2,160.
+- All 8 profiles 270/270 strict; all 8 outfits 100% strict (bare and each unisex outfit 312/312, mini_skirt_heels 144/144, wedding_dress_train 144/144).
+- Hardware limits satisfied across all 2,160 runs: max knee RMS 86.7 N·m (≤ 120 N·m), max knee speed 7.00 rad/s (< 13.195 rad/s), max end tilt 9.35° (≤ 10.0°), no stage contact recorded (minimum clearance margin 137.3 mm).
+- Files: `sim/mujoco/step10_10764_full_rom/` (controller, verification script, `sim/mujoco/step10_10764_full_rom/results/step10_final_cfg.json`, `sim/mujoco/step10_10764_full_rom/results/step10_verify_2160_summary.json`), `docs/sim/ROADMAP_STEP10_10764_FULL_ROM.md`, and `test/sim/test_step10_full_rom.py`.
+- BASELINE.md not touched. No held-out set was run (`HOLD`, `FRESH`, `FLOOR_EVAL*`, `STAND_EVAL9`, `eval_sets9`, `eval_sets10`, stair held-out). No scoring change. No hardware or approved spec change.
+
+No approved spec changed with this entry.
