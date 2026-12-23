@@ -4151,3 +4151,20 @@ Per Craig's voice-call instruction to lock down Tier B multi-rotational flips ac
 - `pytest -v test/sim/test_step11_acrobatics.py` passes **4/4**. BASELINE.md untouched; no held-out set run; no scoring change; pushed to existing branch `step11-acrobatics`.
 
 No approved spec changed with this entry.
+
+## 2026-12-23, about 3:20 AM PT — Roadmap Step 11 Tier B M/L 100% lock-down: 225/312 strict (acro7 9/13, acro8 9/13; all 9/9 M & L models 100% strict on all 4 flips), pushed to step11-acrobatics (Jaden)
+
+Continued Step 11 Tier B multi-rotational flip tuning per Craig's instruction ("Keep working on it I guess") on the Linux box (6 workers; `Craigs-Desktop` went offline during the run).
+
+- Locked **4 additional 3/3 strict cells (+12 strict runs)** across `acro7` and `acro8`:
+  - `acro7_double_backflip_720` `FS-L-female` (`rot = -719.2°`, `tilt = 0.8°`, `nfc = 0`)
+  - `acro7_double_backflip_720` `FS-HD-M-male` (`rot = -705.3°`, `tilt = 9.9°`, `nfc = 0`)
+  - `acro7_double_backflip_720` `FS-HD-M-female` (`rot = -712.5°`, `tilt = 4.4°`, `nfc = 0`)
+  - `acro8_triple_backflip_1080` `FS-HD-M-female` (`rot = -1078.3°`, `tilt = 4.6°`, `nfc = 0`)
+- Canonical Linux 312-run verification (`verify_step11.py`, 114.8 s, practice sets `seed0`–`seed2` only, honest torque-speed curves): improved from **252/312 upright / 213/312 strict (71/104 cells)** to **264/312 upright / 225/312 strict (75/104 cells strict 3/3 — 0 regressions)**.
+  - `six_foot_L_ref`: **24/24 strict (100.0%, 0 errors)** preserved.
+  - All **9/9 Medium & Large full-size models** are now **100.0% strict** across all four Tier B flips (`acro5` 13/13, `acro6` 13/13, `acro7` 9/13, `acro8` 9/13).
+  - Remaining 8 Tier B errors are strictly the 4 Small-frame (`FS-S-*`) variants on `acro7` (720°) and `acro8` (1080°), where three independent physics-driven sweeps confirmed a short-leg launch-impulse / Phase 5 touchdown-clearance ceiling (`acro8` S-size reaches `-1030°..-1083°` airborne then collapses in `p5` with `nfc = 328–967`; `acro7` S-size reaches `-621°..-712°` with `p3/p5` hand contacts `nfc = 655–1159`).
+- `pytest -v test/sim/test_step11_acrobatics.py` passes **4/4**. BASELINE.md untouched; no held-out set run; no scoring change; pushed to existing branch `step11-acrobatics`.
+
+No approved spec changed with this entry.

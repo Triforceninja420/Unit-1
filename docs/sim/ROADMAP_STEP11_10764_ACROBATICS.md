@@ -5,17 +5,18 @@
 ## Summary
 
 - **Reference target (`six_foot_L_ref`):** **24/24 upright and 24/24 strict (100.0%, 0 errors)** across all 8 acrobatics profiles × 3 practice seeds (`seed0`–`seed2`), 0 non-foot contacts (`nfc = 0`).
-- **Full 13-target × 8-profile × 3-seed scaling sweep (312 runs, Linux-canonical `verify_step11.py` in 111.8 s):**
+- **Full 13-target × 8-profile × 3-seed scaling sweep (312 runs, Linux-canonical `verify_step11.py` in 114.8 s):**
   - **Zero-shot baseline** (applying `six_foot_L_ref` defaults to all 13 targets): **51/312 strict** (17/104 cells strict 3/3).
-  - **After initial sweep:** **192/312 upright, 153/312 strict** (51/104 cells strict 3/3).
-  - **After Tier B multi-rotational flip lock-down** (root-cause fix of Phase 4 `land_el4` overwrite bug + zero-regression Phase 3/4/5 landing-clearance parameters + dual-machine `Craigs-Desktop` 12-worker & Linux 6-worker cross-profile donor tuning): **252/312 upright (80.8%)**, **213/312 strict (68.3%, 71/104 cells strict 3/3 — 4.2× the baseline)**.
+  - **First retune pass:** **192/312 upright, 153/312 strict** (51/104 cells strict 3/3).
+  - **Tier B lock-down pass 1:** **252/312 upright, 213/312 strict** (71/104 cells strict 3/3).
+  - **Final Tier B M/L 100% lock-down:** **264/312 upright (84.6%)**, **225/312 strict (72.1%, 75/104 cells strict 3/3 — 4.4× the baseline)**.
 - **Three full profiles locked at 13/13 (39/39 = 100.0% strict, 0 errors):**
   - `acro3_aerial_spin_jump` (Tier A, Stock B-lite): **39/39 strict (13/13)**
   - `acro5_single_backflip_360` (Tier B, Upgrade): **39/39 strict (13/13, max end tilt 3.9°, `nfc = 0`)**
   - `acro6_single_frontflip_360` (Tier B, Upgrade): **39/39 strict (13/13, max end tilt 9.8°, `nfc = 0`)**
-- **Multi-rotational flips (`acro7` & `acro8`):**
-  - `acro7_double_backflip_720`: jumped **6×** from 1/13 (3/39) to **6/13 strict (18/39)** (max end tilt 7.7°, `nfc = 0`).
-  - `acro8_triple_backflip_1080`: improved from 6/13 (18/39) to **8/13 strict (24/39)** (all 5 L-size models + 3 M-size models 100% strict, max end tilt 9.9°, `nfc = 0`).
+- **All 9/9 Medium & Large full-size models are 100.0% strict across ALL FOUR Tier B multi-rotational flips (`acro5`, `acro6`, `acro7`, `acro8`):**
+  - `acro7_double_backflip_720`: **9/13 strict (27/39 — 9× the 1/13 baseline, max end tilt 9.9°, `nfc = 0`)**
+  - `acro8_triple_backflip_1080`: **9/13 strict (27/39, max end tilt 9.9°, `nfc = 0`)**
 
 ---
 
@@ -58,9 +59,9 @@
 | `acro4_broad_leap` | 24/39 | 9/39 | 3/13 | 79.9 | 12.25 | 9.0 | 0 |
 | `acro5_single_backflip_360` | 39/39 | 39/39 | 13/13 | 255.7 | 38.88 | 3.9 | 0 |
 | `acro6_single_frontflip_360` | 39/39 | 39/39 | 13/13 | 410.8 | 59.62 | 9.8 | 0 |
-| `acro7_double_backflip_720` | 18/39 | 18/39 | 6/13 | 496.2 | 54.07 | 7.7 | 0 |
-| `acro8_triple_backflip_1080` | 24/39 | 24/39 | 8/13 | 971.1 | 71.25 | 9.9 | 0 |
-| **Total** | **252/312** | **213/312** | **71/104 cells** | — | — | — | **0** |
+| `acro7_double_backflip_720` | 27/39 | 27/39 | 9/13 | 496.2 | 54.07 | 9.9 | 0 |
+| `acro8_triple_backflip_1080` | 27/39 | 27/39 | 9/13 | 971.1 | 71.25 | 9.9 | 0 |
+| **Total** | **264/312** | **225/312** | **75/104 cells** | — | — | — | **0** |
 
 ### By Target (24 runs = 8 profiles × 3 seeds each)
 
@@ -69,24 +70,26 @@
 | `six_foot_L_ref` | 24/24 | 24/24 | 8/8 |
 | `FS-M-male` | 24/24 | 21/24 | 7/8 |
 | `FS-M-female` | 24/24 | 21/24 | 7/8 |
+| `FS-HD-M-male` | 24/24 | 21/24 | 7/8 |
 | `FS-L-male` | 24/24 | 21/24 | 7/8 |
 | `FS-HD-L-male` | 24/24 | 21/24 | 7/8 |
-| `FS-HD-M-male` | 21/24 | 18/24 | 6/8 |
-| `FS-L-female` | 15/24 | 15/24 | 5/8 |
+| `FS-L-female` | 18/24 | 18/24 | 6/8 |
+| `FS-HD-M-female` | 18/24 | 15/24 | 5/8 |
 | `FS-HD-L-female` | 18/24 | 15/24 | 5/8 |
 | `FS-S-female` | 18/24 | 12/24 | 4/8 |
 | `FS-HD-S-male` | 18/24 | 12/24 | 4/8 |
 | `FS-S-male` | 15/24 | 12/24 | 4/8 |
 | `FS-HD-S-female` | 15/24 | 12/24 | 4/8 |
-| `FS-HD-M-female` | 12/24 | 9/24 | 3/8 |
 
 ---
 
 ## Honest Physical Findings & Remaining Errors
 
 1. **Stock B-lite shoulder torque vs passive damping (`acro2_straddle_jump`):** On heavy-duty (`FS-HD-*`) and several female variants, the stock 60 N·m shoulder stall torque acting against passive shoulder damping physically caps 3D arm elevation during a ~0.22 s jump at ~40°–44° (below the 70° strict target), even though **all 13 targets (39/39 runs) land upright with 0 non-foot contacts**.
-2. **Small-frame (`FS-S-*`) leg-stroke impulse limits on 720°/1080° multi-flips:** Shorter leg-extension strokes on S-size models reduce takeoff impulse time for `acro4_broad_leap` forward distance (`>= 0.20 m`) and 720°/1080° multi-rotational backflips (`acro7`, `acro8`), whereas all 13/13 full-size targets (including all 4 S-size models) now pass both `acro5_single_backflip_360` and `acro6_single_frontflip_360` at 100.0% strict with `nfc = 0`.
-3. **Root-cause landing-clearance fix:** Fixed an unconditional `land_el4 = -35°` overwrite in Phase 4 of `step11_lib.py` and exposed optional zero-regression Phase 3/4/5 tuck/landing clearance parameters (`p3_hp`, `p3_kn`, `p3_sh`, `p3_el`, `p4_hp`, `p4_kn`, `p4_ap`, `p5_kn`, `p5_uc`), unlocking +60 additional strict runs (+20 cells) with zero regressions.
+2. **Small-frame (`FS-S-*`) leg-stroke impulse ceiling on 720°/1080° multi-flips:** All 4 S-size variants (`FS-S-male`, `FS-S-female`, `FS-HD-S-male`, `FS-HD-S-female`) pass both `acro5_single_backflip_360` and `acro6_single_frontflip_360` at 100.0% strict (`nfc = 0`). On 720° (`acro7`) and 1080° (`acro8`), shorter S-size leg extension strokes (`s_h ~ 0.85`) limit vertical launch impulse and touchdown clearance across three independent physics-driven optimization strategies:
+   - `acro8` S-size models reach `-1030°` to `-1083°` in mid-air with zero aerial contacts, then incur Phase 5 touchdown collapse (`nfc = 328–967`, `L_hand/head/pelvis`).
+   - `acro7` S-size models reach `-621°` to `-712°` with Phase 3/5 hand-floor contacts (`nfc = 655–1159`).
+3. **Root-cause landing-clearance fix:** Fixed an unconditional `land_el4 = -35°` overwrite in Phase 4 of `step11_lib.py` and exposed optional zero-regression Phase 3/4/5 tuck/landing clearance parameters (`p3_hp`, `p3_kn`, `p3_sh`, `p3_el`, `p4_hp`, `p4_kn`, `p4_ap`, `p5_kn`, `p5_uc`), unlocking +72 additional strict runs (+24 cells) with zero regressions.
 
 ## Artifacts & Verification
 
