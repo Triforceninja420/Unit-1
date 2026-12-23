@@ -583,28 +583,26 @@ for run_name in runs:
                 tau_q = 0.002
             elif phase == 3:
                 for s_ in "LR":
-                    q_ref[idx[f"{s_}_hip_pitch"]] = math.radians(-96.0)
-                    q_ref[idx[f"{s_}_knee"]] = math.radians(132.0)
+                    q_ref[idx[f"{s_}_hip_pitch"]] = math.radians(float(cfg.get("p3_hp", -96.0)))
+                    q_ref[idx[f"{s_}_knee"]] = math.radians(float(cfg.get("p3_kn", 132.0)))
                     q_ref[idx[f"{s_}_ankle_pitch"]] = math.radians(-20.0)
-                    q_ref[idx[f"{s_}_shoulder_pitch"]] = math.radians(-30.0)
-                    q_ref[idx[f"{s_}_elbow"]] = math.radians(-125.0)
+                    q_ref[idx[f"{s_}_shoulder_pitch"]] = math.radians(float(cfg.get("p3_sh", -30.0)))
+                    q_ref[idx[f"{s_}_elbow"]] = math.radians(float(cfg.get("p3_el", -125.0)))
                     qd_ref[idx[f"{s_}_hip_pitch"]] = -7.5 * w0_m
                     qd_ref[idx[f"{s_}_knee"]] = 11.0 * w0_m
                 tau_q = 0.005
             elif phase == 4:
                 for s_ in "LR":
-                    q_ref[idx[f"{s_}_hip_pitch"]] = math.radians(-38.0)
-                    q_ref[idx[f"{s_}_knee"]] = math.radians(42.0)
-                    q_ref[idx[f"{s_}_ankle_pitch"]] = math.radians(-14.0)
+                    q_ref[idx[f"{s_}_hip_pitch"]] = math.radians(float(cfg.get("p4_hp", -38.0)))
+                    q_ref[idx[f"{s_}_knee"]] = math.radians(float(cfg.get("p4_kn", 42.0)))
+                    q_ref[idx[f"{s_}_ankle_pitch"]] = math.radians(float(cfg.get("p4_ap", -14.0)))
                     q_ref[idx[f"{s_}_shoulder_pitch"]] = math.radians(float(cfg.get("land_sh4", -45.0 if is_back else -120.0)))
-                    if "land_el4" in cfg:
-                        q_ref[idx[f"{s_}_elbow"]] = math.radians(float(cfg["land_el4"]))
-                    q_ref[idx[f"{s_}_elbow"]] = math.radians(-35.0)
+                    q_ref[idx[f"{s_}_elbow"]] = math.radians(float(cfg.get("land_el4", -35.0)))
                 tau_q = 0.020
             else:
                 u_r = smoothstep((t - t_ph - 0.35*sq_s) / max(0.70*sq_s, 0.1))
-                u_c = 0.45 * (1.0 - u_r)
-                kn_t = kn0 + (math.radians(75.0) - kn0) * u_c
+                u_c = float(cfg.get("p5_uc", 0.45)) * (1.0 - u_r)
+                kn_t = kn0 + (math.radians(float(cfg.get("p5_kn", 75.0))) - kn0) * u_c
                 ap_t = ap0 + (math.radians(-22.0) - ap0) * u_c
                 p_des = math.radians(16.0) * u_c
                 x_sup = 0.5*(float(r.d.xpos[id_Lf][0]) + float(r.d.xpos[id_Rf][0]))
