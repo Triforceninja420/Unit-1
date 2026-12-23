@@ -259,4 +259,9 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/` 
 | `sim/mujoco/step9_10764_variable_speed/results/variable_speed_ladder_10764.svg` | Step 9 107.64 kg variable-speed locomotion ladder: Visual #7 speed ladder and garment matrix chart (ESTIMATE) |
 | `sim/mujoco/step9_10764_variable_speed/scripts/verify_step9_1620.py` | Step 9 107.64 kg variable-speed locomotion ladder: Linux-canonical 1,620-run verification script (ESTIMATE) |
 | `sim/mujoco/step9_10764_variable_speed/step9_lib.py` | Step 9 107.64 kg variable-speed locomotion ladder: unified SLIP/Raibert, world-frame 2-link IK, swing-leg retraction and garment feedforward library (ESTIMATE) |
+| `sim/mujoco/step10_10764_full_rom/README.md` | Step 10 107.64 kg full human range of motion: folder index and final 2,160/2,160 strict summary (ESTIMATE) |
+| `sim/mujoco/step10_10764_full_rom/results/step10_final_cfg.json` | Step 10 107.64 kg full human range of motion: all 720 locked per-(target, outfit, profile) parameter overrides (ESTIMATE) |
+| `sim/mujoco/step10_10764_full_rom/results/step10_verify_2160_summary.json` | Step 10 107.64 kg full human range of motion: verified 2,160/2,160 strict summary by seed, profile, outfit and target (ESTIMATE) |
+| `sim/mujoco/step10_10764_full_rom/scripts/verify_step10_2160.py` | Step 10 107.64 kg full human range of motion: Linux-canonical 2,160-run verification script (ESTIMATE) |
+| `sim/mujoco/step10_10764_full_rom/step10_lib.py` | Step 10 107.64 kg full human range of motion: 8-profile full-body ROM controller with closed-loop balance and garment feedforward (ESTIMATE) |
 

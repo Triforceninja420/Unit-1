@@ -139,6 +139,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/sim/test_getup_skills.py` | Get-up skill set (`sim/getup_skills.py`, docs/sim/GETUP_SKILLS.md): generated block current, knee numbers match FALL_RECOVERY.md section 5.3, state graph reaches STAND from every fall end pose, ankle never limits, rail grip inside the rating, pinned ratings, flags B25-B28 present |
 | `test/sim/test_floor_generalization8.py` | Floor generalization helpers (`sim/mujoco/floor_generalization8.py`): gravity tilt magnitude and direction, floor apply on a stub model, run summary with falls as 0 m/s, graceful / cliff classification and the 50 % flag (no MuJoCo) |
 | `test/sim/test_walking_controller.py` | DCM walking controller (docs/sim/WALKING_CONTROLLER.md): saved results and the planner math |
+| `test/sim/test_step10_full_rom.py` | Roadmap Step 10 full human range of motion (`sim/mujoco/step10_10764_full_rom/`): the saved final config holds exactly the 720 valid model-outfit-profile cells, the verified summary is 2,160/2,160 upright and strict with 0 errors and within knee, tilt and clearance limits, scoring thresholds unchanged, no seed-name branching, worker cap 8 (ESTIMATE) |
 
 ## parts/ — BOM, mass, print manifest, component data
 
