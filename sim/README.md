@@ -264,4 +264,8 @@ Pure-Python models and generators in `sim/`, the MuJoCo models in `sim/mujoco/` 
 | `sim/mujoco/step10_10764_full_rom/results/step10_verify_2160_summary.json` | Step 10 107.64 kg full human range of motion: verified 2,160/2,160 strict summary by seed, profile, outfit and target (ESTIMATE) |
 | `sim/mujoco/step10_10764_full_rom/scripts/verify_step10_2160.py` | Step 10 107.64 kg full human range of motion: Linux-canonical 2,160-run verification script (ESTIMATE) |
 | `sim/mujoco/step10_10764_full_rom/step10_lib.py` | Step 10 107.64 kg full human range of motion: 8-profile full-body ROM controller with closed-loop balance and garment feedforward (ESTIMATE) |
+| `sim/mujoco/step11_10764_acrobatics/results/step11_final_cfg.json` | Step 11 107.64 kg acrobatics: locked per-(profile, target) parameter overrides for the 104 model-profile cells (ESTIMATE) |
+| `sim/mujoco/step11_10764_acrobatics/results/step11_verify_312_summary.json` | Step 11 107.64 kg acrobatics: verified 312/312 upright and strict summary by seed, profile and target (ESTIMATE) |
+| `sim/mujoco/step11_10764_acrobatics/step11_lib.py` | Step 11 107.64 kg acrobatics: 8-profile acrobatics controller (Tier A jumps and Tier B flips) with landing balance and optional actuator-scale hooks (ESTIMATE) |
+| `sim/mujoco/step11_10764_acrobatics/verify_step11.py` | Step 11 107.64 kg acrobatics: Linux-canonical 312-run verification script (ESTIMATE) |
 

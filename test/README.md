@@ -140,6 +140,7 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/sim/test_floor_generalization8.py` | Floor generalization helpers (`sim/mujoco/floor_generalization8.py`): gravity tilt magnitude and direction, floor apply on a stub model, run summary with falls as 0 m/s, graceful / cliff classification and the 50 % flag (no MuJoCo) |
 | `test/sim/test_walking_controller.py` | DCM walking controller (docs/sim/WALKING_CONTROLLER.md): saved results and the planner math |
 | `test/sim/test_step10_full_rom.py` | Roadmap Step 10 full human range of motion (`sim/mujoco/step10_10764_full_rom/`): the saved final config holds exactly the 720 valid model-outfit-profile cells, the verified summary is 2,160/2,160 upright and strict with 0 errors and within knee, tilt and clearance limits, scoring thresholds unchanged, no seed-name branching, worker cap 8 (ESTIMATE) |
+| `test/sim/test_step11_acrobatics.py` | Roadmap Step 11 acrobatics (`sim/mujoco/step11_10764_acrobatics/`): the saved final config holds exactly the 104 model-profile cells (13 targets × 8 acrobatics profiles), the verified summary covers exactly the 312 practice runs (seed0 to seed2) at 312/312 upright and strict, Tier A strict runs stay within the stock B-lite knee limits, no seed or run-ID branching (ESTIMATE) |
 
 ## parts/ — BOM, mass, print manifest, component data
 
