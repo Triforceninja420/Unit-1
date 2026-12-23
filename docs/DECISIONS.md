@@ -4185,3 +4185,15 @@ Completed the full Step 11 Acrobatics matrix per Craig's explicit live voice-cal
   - `acro7_double_backflip_720` (4 Small-frame cells `FS-S-male`, `FS-S-female`, `FS-HD-S-male`, `FS-HD-S-female`): `w0_scale = st_scale = 1.45×` over base Tier B `5.2×/2.8×` (effective `7.54×` stall / `4.06×` speed).
   - `acro8_triple_backflip_1080` (4 Small-frame cells): `FS-HD-S-male`/`FS-HD-S-female` at `w0_scale = st_scale = 1.45×` over base Tier B `7.86×/4.86×` (effective `11.40×` stall / `7.05×` speed); `FS-S-male`/`FS-S-female` at `w0_scale = st_scale = 1.65×` (effective `12.97×` stall / `8.02×` speed).
 - `pytest -v test/sim/test_step11_acrobatics.py` passes **4/4**. BASELINE.md untouched; no held-out evaluation sets run; no scoring thresholds or perturbation checks modified; pushed to `step11-acrobatics` only.
+
+## 2026-12-23, about 5:30 AM PT — Athletic wind-up, pitch, and running preparation standard (Step 12+ and showcase moves), plus Step 11 ESTIMATE clarification (Jaden, branch docs-windup-standard)
+
+Craig asked on the live voice call (2026-12-23, about 5:26 AM PT) to edit the documents so they record the wind-up standard: every move should wind up first and then pitch the move, including the backflip and running, and should land like a movie-worthy shot.
+
+- **Athletic wind-up and pitch (explosive aerial and combat moves).** The flying jump kick, backflips, frontflip, kicks, and strikes must include a deliberate athletic wind-up / preload phase before launching or pitching into the move: a deep crouch / hip coil, a brief peak-load beat, and an arm pullback / chamber, followed by explosive extension and a clean upright landing / recovery. A move must not jump straight into the rotation or strike from a standstill.
+- **Running preparation.** Running transitions must include a proper athletic preparation / ready stance (forward torso lean, elbows bent about 90° at the sides, staggered drive stance), a crisp reciprocal arm pump with elbows bent about 90°, knee drive, hip-extension push-off, a visible airborne flight phase during the sprint, and a controlled multi-stride deceleration back to upright neutral.
+- **Baseline note.** The existing merged Step 5, Step 9, and Step 11 verification runs, thresholds, and held-out evaluation sets remain completely untouched. Showcase upgrades and Step 12+ choreography apply this standard in separate verified paths, with real MuJoCo dynamics and explicitly documented actuator multipliers.
+- **Step 11 ESTIMATE clarification.** The three earlier Step 11 entries in this log — 2026-12-22, about 8:45 PM PT (**213/312** strict), 2026-12-23, about 3:20 AM PT (**225/312** strict), and 2026-12-23, about 4:40 AM PT (**312/312** upright and **312/312** strict) — are **simulation ESTIMATEs**: MuJoCo software simulation results on the 107.64 kg basis, not physical hardware bench tests. This clarification is appended only; those earlier entries are not edited.
+- BASELINE.md not touched. No held-out set was run. No scoring change. No hardware or approved spec change.
+
+No approved spec changed with this entry.
