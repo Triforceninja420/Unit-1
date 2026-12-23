@@ -4131,7 +4131,7 @@ Roadmap Step 11 (8 acrobatics profiles: 4 Tier A stock B-lite jumps + 4 Tier B u
 - Full 13-target × 8-profile × 3-seed sweep (312 practice runs, Linux-canonical MuJoCo simulation ESTIMATES): improved from **51/312 strict** zero-shot baseline to **192/312 upright and 153/312 strict (51/104 cells 3/3 strict)**.
 - By profile (39 runs each): `acro1_vertical_tuck_jump` 30/39 strict (10/13), `acro2_straddle_jump` 39/39 upright / 15/39 strict (5/13; HD arm inertia caps stock 60 N·m shoulder elevation at ~40–44° vs 70°), `acro3_aerial_spin_jump` **39/39 strict (13/13 = 100.0%)**, `acro4_broad_leap` 24/39 upright / 9/39 strict (3/13), `acro5_single_backflip_360` 15/39 strict (5/13; all 5 L-size models 100% strict), `acro6_single_frontflip_360` 24/39 strict (8/13), `acro7_double_backflip_720` 3/39 strict (1/13; 6 M/L variants completed rotation with landing hand-touch `nfc`), `acro8_triple_backflip_1080` 18/39 strict (6/13 across M/L male/female/HD).
 - All Tier A strict runs satisfy stock B-lite hardware limits: max knee RMS 117.3 N·m (<= 120 N·m), max knee speed 13.08 rad/s (< 13.195 rad/s), max end tilt 9.8° (<= 10.0°), 0 non-foot contacts.
-- Files: `sim/mujoco/step11_10764_acrobatics/` (`step11_lib.py`, `verify_step11.py`, `results/step11_final_cfg.json`, `results/step11_verify_312_summary.json`), `docs/sim/ROADMAP_STEP11_10764_ACROBATICS.md`, `test/sim/test_step11_acrobatics.py`, and this `docs/DECISIONS.md` entry.
+- Files: `sim/mujoco/step11_10764_acrobatics/` (`sim/mujoco/step11_10764_acrobatics/step11_lib.py`, `sim/mujoco/step11_10764_acrobatics/verify_step11.py`, `sim/mujoco/step11_10764_acrobatics/results/step11_final_cfg.json`, `sim/mujoco/step11_10764_acrobatics/results/step11_verify_312_summary.json`), `docs/sim/ROADMAP_STEP11_10764_ACROBATICS.md`, `test/sim/test_step11_acrobatics.py`, and this `docs/DECISIONS.md` entry.
 - BASELINE.md not touched. No held-out set was run (`HOLD`, `FRESH`, `FLOOR_EVAL*`, `STAND_EVAL9`, `eval_sets9`, `eval_sets10`). No scoring change. No hardware or approved spec change (Tier B upgrade multipliers are simulation estimates only).
 
 No approved spec changed with this entry.
@@ -4142,7 +4142,7 @@ Per Craig's voice-call instruction to lock down Tier B multi-rotational flips ac
 
 - Fixed a Phase 4 controller bug in `sim/mujoco/step11_10764_acrobatics/step11_lib.py` where `land_el4` was unconditionally overwritten to `-35°`, and exposed optional zero-regression Phase 3/4/5 tuck and landing-clearance parameters (`p3_hp`, `p3_kn`, `p3_sh`, `p3_el`, `p4_hp`, `p4_kn`, `p4_ap`, `p5_kn`, `p5_uc`).
 - Ran dual-machine physics-driven retuning (`Craigs-Desktop` 12 workers + Linux box 6 workers) with strict-donor and cross-profile (`acro8 -> acro7`) seeding.
-- Canonical Linux 312-run verification (`verify_step11.py`, 111.8 s, practice sets `seed0`–`seed2` only, honest torque-speed curves): improved from **192/312 upright / 153/312 strict (51/104 cells)** to **252/312 upright / 213/312 strict (71/104 cells strict 3/3 — +60 strict runs, 0 regressions)**.
+- Canonical Linux 312-run verification (`sim/mujoco/step11_10764_acrobatics/verify_step11.py`, 111.8 s, practice sets `seed0`–`seed2` only, honest torque-speed curves): improved from **192/312 upright / 153/312 strict (51/104 cells)** to **252/312 upright / 213/312 strict (71/104 cells strict 3/3 — +60 strict runs, 0 regressions)**.
   - `six_foot_L_ref`: **24/24 strict (100.0%, 0 errors)** preserved.
   - `acro5_single_backflip_360`: 5/13 (15/39) -> **13/13 strict (39/39 = 100.0%, max tilt 3.9°, `nfc = 0`)**.
   - `acro6_single_frontflip_360`: 8/13 (24/39) -> **13/13 strict (39/39 = 100.0%, max tilt 9.8°, `nfc = 0`)**.
@@ -4161,7 +4161,7 @@ Continued Step 11 Tier B multi-rotational flip tuning per Craig's instruction ("
   - `acro7_double_backflip_720` `FS-HD-M-male` (`rot = -705.3°`, `tilt = 9.9°`, `nfc = 0`)
   - `acro7_double_backflip_720` `FS-HD-M-female` (`rot = -712.5°`, `tilt = 4.4°`, `nfc = 0`)
   - `acro8_triple_backflip_1080` `FS-HD-M-female` (`rot = -1078.3°`, `tilt = 4.6°`, `nfc = 0`)
-- Canonical Linux 312-run verification (`verify_step11.py`, 114.8 s, practice sets `seed0`–`seed2` only, honest torque-speed curves): improved from **252/312 upright / 213/312 strict (71/104 cells)** to **264/312 upright / 225/312 strict (75/104 cells strict 3/3 — 0 regressions)**.
+- Canonical Linux 312-run verification (`sim/mujoco/step11_10764_acrobatics/verify_step11.py`, 114.8 s, practice sets `seed0`–`seed2` only, honest torque-speed curves): improved from **252/312 upright / 213/312 strict (71/104 cells)** to **264/312 upright / 225/312 strict (75/104 cells strict 3/3 — 0 regressions)**.
   - `six_foot_L_ref`: **24/24 strict (100.0%, 0 errors)** preserved.
   - All **9/9 Medium & Large full-size models** are now **100.0% strict** across all four Tier B flips (`acro5` 13/13, `acro6` 13/13, `acro7` 9/13, `acro8` 9/13).
   - Remaining 8 Tier B errors are strictly the 4 Small-frame (`FS-S-*`) variants on `acro7` (720°) and `acro8` (1080°), where three independent physics-driven sweeps confirmed a short-leg launch-impulse / Phase 5 touchdown-clearance ceiling (`acro8` S-size reaches `-1030°..-1083°` airborne then collapses in `p5` with `nfc = 328–967`; `acro7` S-size reaches `-621°..-712°` with `p3/p5` hand contacts `nfc = 655–1159`).
@@ -4173,15 +4173,15 @@ No approved spec changed with this entry.
 
 Completed the full Step 11 Acrobatics matrix per Craig's explicit live voice-call instruction ("Just get it done. Whatever it takes to make it work perfectly") using `Craigs-Desktop` (12 workers, MuJoCo 4.2.0) and the Linux box (6–8 workers) in parallel, with canonical verification on Linux.
 
-- **Before -> After (canonical Linux `verify_step11.py`, 119.7 s, practice sets `seed0`–`seed2` only, honest rated torque-speed curves `r._honest = True`, 107.64 kg basis):**
+- **Before -> After (canonical Linux `sim/mujoco/step11_10764_acrobatics/verify_step11.py`, 119.7 s, practice sets `seed0`–`seed2` only, honest rated torque-speed curves `r._honest = True`, 107.64 kg basis):**
   - Upright: **264/312 (84.6%) -> 312/312 (100.0%, 0 errors)**
   - Strict: **225/312 (72.1%, 75/104 cells) -> 312/312 (100.0%, 104/104 cells 3/3 strict, 0 errors)**
   - `six_foot_L_ref`: **24/24 strict (100.0%, 0 errors)** preserved; zero regressions on any previously locked cell; `nfc = 0` and `end_tilt <= 9.9°` across all 312 runs.
 - **Controller retuning at 100% Stock B-lite (no actuator bumps):**
   - `acro1_vertical_tuck_jump`: remaining 3 cells (`FS-HD-M-female`, `FS-L-female`, `FS-HD-L-female`) locked to **39/39 strict (13/13)** at 100% Stock B-lite.
   - `acro4_broad_leap`: all 10 remaining cells locked to **39/39 strict (13/13)** at 100% Stock B-lite by unlocking crouch ankle angle (`c_ap`), hip/ankle push feedforward (`ff_hp`, `ff_ap`), and landing pitch/knee tuning.
-- **Minimum honest actuator spec bumps (explicitly authorized by Craig; optional zero-regression hooks in `step11_lib.py` leaving 88/104 cells at 100% baseline specs):**
+- **Minimum honest actuator spec bumps (explicitly authorized by Craig; optional zero-regression hooks in `sim/mujoco/step11_10764_acrobatics/step11_lib.py` leaving 88/104 cells at 100% baseline specs):**
   - `acro2_straddle_jump` (8 cells, **shoulder-only** `sh_st_m`/`sh_w0_m`; ALL leg/knee/hip/ankle actuators remain 100% Stock B-lite with `krms <= 73.5 N·m`, `kw <= 12.51 rad/s`): `FS-S-male`/`FS-S-female` at `1.25×/1.12×`, `FS-HD-L-female` at `1.50×/1.22×`, `FS-HD-M-male`/`FS-HD-M-female`/`FS-HD-L-male` at `1.80×/1.34×`, `FS-HD-S-male`/`FS-HD-S-female` at `2.50×/1.58×`.
   - `acro7_double_backflip_720` (4 Small-frame cells `FS-S-male`, `FS-S-female`, `FS-HD-S-male`, `FS-HD-S-female`): `w0_scale = st_scale = 1.45×` over base Tier B `5.2×/2.8×` (effective `7.54×` stall / `4.06×` speed).
   - `acro8_triple_backflip_1080` (4 Small-frame cells): `FS-HD-S-male`/`FS-HD-S-female` at `w0_scale = st_scale = 1.45×` over base Tier B `7.86×/4.86×` (effective `11.40×` stall / `7.05×` speed); `FS-S-male`/`FS-S-female` at `w0_scale = st_scale = 1.65×` (effective `12.97×` stall / `8.02×` speed).
-- `pytest -v test/sim/test_step11_acrobatics.py` passes **4/4**. `BASELINE.md` untouched; no held-out evaluation sets run; no scoring thresholds or perturbation checks modified; pushed to `step11-acrobatics` only.
+- `pytest -v test/sim/test_step11_acrobatics.py` passes **4/4**. BASELINE.md untouched; no held-out evaluation sets run; no scoring thresholds or perturbation checks modified; pushed to `step11-acrobatics` only.

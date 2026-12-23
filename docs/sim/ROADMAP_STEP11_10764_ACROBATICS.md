@@ -1,11 +1,11 @@
-# Roadmap Step 11: Acrobatics (107.64 kg Basis)
+# ROADMAP_STEP11_10764_ACROBATICS.md — Roadmap Step 11: acrobatics on the 107.64 kg basis, 312/312 strict (ESTIMATE)
 
 > **All numerical results in this document are MuJoCo simulation ESTIMATES** on the 107.64 kg basis (`origin/main`, post-PR #103), evaluated strictly on **practice sets only** (`seed0`, `seed1`, `seed2` from `eval_sets8`) with honest rated torque-speed curves (`r._honest = True`), full-trajectory substep metrics, and zero seed or run-ID branching. Held-out evaluation sets (`HOLD`, `FRESH`, `FLOOR_EVAL*`, `STAND_EVAL9`, `eval_sets9`, `eval_sets10`) were never run.
 
 ## Summary
 
 - **Reference target (`six_foot_L_ref`):** **24/24 upright and 24/24 strict (100.0%, 0 errors)** across all 8 acrobatics profiles × 3 practice seeds (`seed0`–`seed2`), 0 non-foot contacts (`nfc = 0`).
-- **Full 13-target × 8-profile × 3-seed scaling sweep (312 runs, Linux-canonical `verify_step11.py` in 119.7 s):**
+- **Full 13-target × 8-profile × 3-seed scaling sweep (312 runs, Linux-canonical `sim/mujoco/step11_10764_acrobatics/verify_step11.py` in 119.7 s):**
   - **Zero-shot baseline** (applying `six_foot_L_ref` defaults to all 13 targets): **51/312 strict** (17/104 cells strict 3/3).
   - **First retune pass:** **192/312 upright, 153/312 strict** (51/104 cells strict 3/3).
   - **Tier B lock-down pass 1:** **252/312 upright, 213/312 strict** (71/104 cells strict 3/3).
@@ -25,7 +25,7 @@
 
 ---
 
-## Verified 312-Run Simulation Estimates (Linux-Canonical `verify_step11.py`)
+## Verified 312-Run Simulation Estimates (Linux-Canonical `sim/mujoco/step11_10764_acrobatics/verify_step11.py`)
 
 ### By Profile (39 runs = 13 targets × 3 seeds each)
 
@@ -79,8 +79,8 @@
 ## Key Engineering Fixes
 
 1. **Controller & forward-leap retuning (100% Stock B-lite):** Unlocked crouch ankle dorsiflexion (`c_ap`), hip/ankle push feedforward (`ff_hp`, `ff_ap`), and launch/landing posture balance on `acro1` and `acro4`, locking all remaining 3 `acro1` cells and all 10 remaining `acro4` cells to 3/3 strict at 100% Stock B-lite with `nfc = 0`.
-2. **Zero-regression optional actuator hooks (`step11_lib.py`):** Added optional `sh_st_m`/`sh_w0_m` (shoulder-only for Tier A) and `w0_scale`/`st_scale` (applied once outside the `for run_name in runs:` loop for Tier B), defaulting to `1.0` so all 88 baseline cells remain bit-for-bit identical.
-3. **Dual-machine execution:** Prioritized `Craigs-Desktop` (12 workers, MuJoCo 4.2.0) alongside the Linux box (<= 8 cores) for the Tier B Small-frame ladder and 3-seed-joint polish, followed by canonical Linux `verify_step11.py` verification across all 312 runs.
+2. **Zero-regression optional actuator hooks (`sim/mujoco/step11_10764_acrobatics/step11_lib.py`):** Added optional `sh_st_m`/`sh_w0_m` (shoulder-only for Tier A) and `w0_scale`/`st_scale` (applied once outside the `for run_name in runs:` loop for Tier B), defaulting to `1.0` so all 88 baseline cells remain bit-for-bit identical.
+3. **Dual-machine execution:** Prioritized `Craigs-Desktop` (12 workers, MuJoCo 4.2.0) alongside the Linux box (<= 8 cores) for the Tier B Small-frame ladder and 3-seed-joint polish, followed by canonical Linux `sim/mujoco/step11_10764_acrobatics/verify_step11.py` verification across all 312 runs.
 
 ## Artifacts & Verification
 
