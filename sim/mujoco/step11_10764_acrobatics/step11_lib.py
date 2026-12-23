@@ -191,8 +191,8 @@ VAR = S.RETUNE_BLITE
 G = S.setup(mdl["k_val"], 0.0, extra=S.EXTRA.get(VAR))
 S.install(VAR, G)
 
-w0_m = float(cfg.get("w0_mult", prof_spec["w0_mult"]))
-st_m = float(cfg.get("st_mult", prof_spec["st_mult"]))
+w0_m = float(cfg.get("w0_mult", prof_spec["w0_mult"])) * float(cfg.get("w0_scale", 1.0))
+st_m = float(cfg.get("st_mult", prof_spec["st_mult"])) * float(cfg.get("st_scale", 1.0))
 is_stock = (prof_spec["tier"] == "stock_blite")
 
 if is_stock:
@@ -233,6 +233,19 @@ for run_name in runs:
         _kp_m = float(cfg.get("kp_mult", 2.5))
         r.kp = r.kp * _kp_m
         r.kv = r.kv * math.sqrt(_kp_m)
+    else:
+        _sh_st = float(cfg.get("sh_st_m", 1.0))
+        _sh_w0 = float(cfg.get("sh_w0_m", 1.0))
+        if _sh_st != 1.0 or _sh_w0 != 1.0:
+            for _jn in ("L_shoulder_pitch", "R_shoulder_pitch", "L_shoulder_roll", "R_shoulder_roll"):
+                if _jn in r.idx:
+                    _ai = r.idx[_jn]
+                    r.stall[_ai] *= _sh_st
+                    r.w0[_ai] *= _sh_w0
+                    r.m.actuator_ctrlrange[_ai] *= _sh_st
+                    r.m.actuator_forcerange[_ai] *= _sh_st
+                    r.kp[_ai] *= _sh_st
+                    r.kv[_ai] *= math.sqrt(_sh_st)
 
     idx = r.idx
     ld = T.LoadProbe(r)
