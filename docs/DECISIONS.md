@@ -4226,3 +4226,15 @@ Scheduled daily run (about 7:55 AM PT). Continues the 2026-12-22 pass, which fin
 - Jade's call for Craig's review: keep the 12-22 records; the next pass widens randomization one more step (WIDE13) and tries dw paired with swing-knee / lift or k_ank at L, and trunk-pitch offsets at M.
 
 No approved spec changed with this entry.
+
+## 2026-12-24, afternoon PT — Dec 24 checkpoint: DeepMimic v5c sprint, Step 12 martial arts v2, two-robot boxing match (Jaden; Craig: "ship it as a checkpoint")
+
+Checkpoint only, not a locomotion sign-off and not a spec change. Summary: `docs/checkpoints/2026-12-24_checkpoint.md`. All figures are simulation estimates; real-world motion and upgraded torque limits still require fabricator bench-testing.
+
+- DeepMimic v5c strict mocap-locked sprint (`ckpt_0550`, score 84.15, exact dt=0.001 CPU eval): stand, walk, and sprint each PASS 10.00/10.0 s upright, sprint pitch +18.0 deg (v4 was 30.6 deg), peak 4.53 m/s. Sprint bounce is still 29.3 cm full / 19.2 cm steady vs the 3.08 cm mocap target, and the gait is a short vertical hop rather than a long driving stride. FAIL: power_walk 4.76/10.0 s, jog 4.24/10.0 s, ramp 9.32/18.0 s, hardbreak 4.10/13.0 s. v5d was started from v5c to clear all seven gates; its result is not in this checkpoint.
+- Step 12 martial arts v2 (`best_cpu.pkl` = `ckpt_500.pkl`, MD5 c3b1dd191bcc8a7a05c34e77e6d22500): 100.0% survival on all four clips. Pose RMSE 5.48 / 8.40 / 12.57 / 11.60 deg. Pose gaps remain; Craig asked for tighter balance and focused strikes.
+- Two-robot boxing match (guardfix, PD-tracked physics sim, 22.0 s): 51 inter-robot contact frames, 8 bursts, finishing Red right cross to Blue skull 718.6 N. Caveats: two missed punches, foot drift, stiff mat pose, low foreground rope.
+- Committed text only: checkpoint doc, v5c JSON summaries, and boxing scripts. No MP4, pkl, npz, png, or bvh. BASELINE.md, held-out evals, and permanent XML/spec files untouched. Protected MD5s unchanged: human_t800.xml eab1018e58791fcd16bbf05980dca6c5, t800_flying_jump_kick.mp4 312fc94b97344f75ee7f7faa10bd80d6, t800_acro_v2_4flips_PASS.mp4 98e4381ca36e87b53f0c56a431bc7bf2.
+- This entry is appended only; earlier entries are unchanged.
+
+No approved spec changed with this entry.
