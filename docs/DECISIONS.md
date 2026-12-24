@@ -4211,3 +4211,18 @@ Craig asked on the live voice call (2026-12-24, 7:19 AM PT) to push the DeepMimi
 - All figures are simulation estimates; hardware bench-testing belongs to the fabricator. BASELINE.md not touched. This entry is appended only; earlier entries are unchanged.
 
 No approved spec changed with this entry.
+
+
+## 2026-12-23, about 8:20 AM PT — RSU ankle re-tune pass 12, daily ankle auto-tune, step 5 (Jade, branch auto-opt-ankle-2026-12-23; under Craig's standing instruction for the daily ankle auto-tune, set up Dec 12, 2026, 1:54 AM PT)
+
+Scheduled daily run (about 7:55 AM PT). Continues the 2026-12-22 pass, which finished its sims at 13:26 PT on 12-22 (exit code 0) but was never written up, committed or pushed, and left the lock /workspace/ankle_retune.lock behind (taken "Tue Dec 22 07:57:35 PST 2026"; stale, taken over by this run). The 12-18 to 12-21 passes were also never pushed; this branch carries the 12-22 `sim/mujoco/rsu_tune.py` (with the `--stance7` to `--stance11` code) forward from main c930cd8. Practice and tuning sets only, 2 processes at nice 19, 7:59-8:16 AM PT, 756 new runs. All numbers are MuJoCo sim ESTIMATES. Write-up `docs/sim/ANKLE_RETUNE_2026-12-23.md`, code `sim/mujoco/rsu_tune.py --stance12` / `--export-stance12`, results `sim/mujoco/results/ankle_retune_2026-12-23.json`.
+
+- Why 12-22 took about 5.5 h: L alone took 14,427 s (about 4.0 h) against 1,302 s on 12-21, while the other sizes took their usual 8-27 min; single L runs re-run on 12-23 took 1.3-5.6 s and reproduced the 12-22 numbers exactly. The slowdown came from contention on the shared box, not the sim. This pass re-uses the deterministic 12-22 runs of each record and of one 12-22 candidate per size, and simulates only the new WIDE12 runs and one new candidate per size on the full sets (756 runs).
+- Strict stays 0 at every size (no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged; no upright run meets it at any size.
+- Lever: stance-width / hip-roll offset dw_mm with trunk-pitch and ankle-roll gain (k_roll_f) steps around the 12-22 records, 2 candidates per size (one re-used 12-22 candidate, one new).
+- **Nothing adopted.** Upright of 108 practice runs (stand 19, floors 11, uphill 12, WIDE1-11 66), record -> best candidate: S 20 -> 20 (trunk 0.045, WIDE12 1 -> 0), HD-S 0 -> 0, M 10 -> 8, HD-M 70 -> 70 (dw 3.125 mm + k_roll_f 1.375, WIDE12 2 -> 1), L 49 -> 48, HD 70 -> 70 (k_roll_f 1.4375). Every size keeps its 12-22 record.
+- Randomization widened one step (the 12-22 pass was stable: strict 0 held, S adopted trunk +0.05 + k_roll_f 1.125, 19 -> 20 of 102, no record regressed): new practice set WIDE12, seeds 150-155, friction x0.00 (floor), pelvis mass +18 %, knee x0.865 / x1.135 and two combined runs.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change. This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: keep the 12-22 records; the next pass widens randomization one more step (WIDE13) and tries dw paired with swing-knee / lift or k_ank at L, and trunk-pitch offsets at M.
+
+No approved spec changed with this entry.
