@@ -1,0 +1,534 @@
+{
+  "stand": [
+    {
+      "name": "stand",
+      "source": "synthetic_stand",
+      "frames": [
+        0,
+        0
+      ],
+      "v_mean": 0.0,
+      "dur": 2.0,
+      "stride_freq": 0.0,
+      "phase_rate": 0.0,
+      "pitch_deg": -1.0,
+      "z_min": 0.9709626391181811,
+      "z_max": 0.9709626391181811,
+      "z_ptp_cm": 0.0,
+      "flat_foot_pct": 100.0,
+      "heel_strike_diff_cm": 0.0
+    }
+  ],
+  "walk": [
+    {
+      "name": "walk",
+      "source": "walk1_subject2.bvh",
+      "frames": [
+        2002,
+        2037
+      ],
+      "rest_foot_ang_deg": 16.5,
+      "v_mean": 1.0920389695784047,
+      "dur": 1.166655,
+      "stride_freq": 0.8571514286571437,
+      "phase_rate": 0.017143028573142875,
+      "pitch_deg": -0.525476199140051,
+      "z_min": 0.9275881613707915,
+      "z_max": 0.9559920340602067,
+      "z_ptp_cm": 2.84,
+      "flat_foot_pct": 95.3,
+      "heel_strike_diff_cm": 0.95,
+      "l_hp_range": [
+        -37.2,
+        7.7
+      ],
+      "r_hp_range": [
+        -34.3,
+        6.7
+      ],
+      "head_pitch_std_deg": 0.05
+    },
+    {
+      "name": "walk",
+      "source": "walk2_subject3.bvh",
+      "frames": [
+        623,
+        659
+      ],
+      "rest_foot_ang_deg": 17.8,
+      "v_mean": 1.1658621988407194,
+      "dur": 1.199988,
+      "stride_freq": 0.8333416667500008,
+      "phase_rate": 0.016666833335000016,
+      "pitch_deg": -0.5208568446333366,
+      "z_min": 0.9279785915529069,
+      "z_max": 0.9646176849863825,
+      "z_ptp_cm": 3.66,
+      "flat_foot_pct": 81.2,
+      "heel_strike_diff_cm": 1.73,
+      "l_hp_range": [
+        -36.0,
+        15.2
+      ],
+      "r_hp_range": [
+        -30.3,
+        14.5
+      ],
+      "head_pitch_std_deg": 0.04
+    },
+    {
+      "name": "walk",
+      "source": "walk3_subject4.bvh",
+      "frames": [
+        350,
+        388
+      ],
+      "rest_foot_ang_deg": 16.1,
+      "v_mean": 1.0578627309668842,
+      "dur": 1.266654,
+      "stride_freq": 0.7894815790263167,
+      "phase_rate": 0.015789631580526334,
+      "pitch_deg": -0.5137201170575793,
+      "z_min": 0.9431372256779856,
+      "z_max": 0.9835359363491271,
+      "z_ptp_cm": 4.04,
+      "flat_foot_pct": 68.8,
+      "heel_strike_diff_cm": 0.88,
+      "l_hp_range": [
+        -24.7,
+        17.9
+      ],
+      "r_hp_range": [
+        -29.7,
+        15.2
+      ],
+      "head_pitch_std_deg": 0.05
+    },
+    {
+      "name": "walk",
+      "source": "walk1_subject5.bvh",
+      "frames": [
+        188,
+        216
+      ],
+      "rest_foot_ang_deg": 20.8,
+      "v_mean": 1.2497564766491247,
+      "dur": 0.933324,
+      "stride_freq": 1.0714392858214297,
+      "phase_rate": 0.021428785716428592,
+      "pitch_deg": -0.5088334031061851,
+      "z_min": 0.9296842435231623,
+      "z_max": 0.9619335359796003,
+      "z_ptp_cm": 3.22,
+      "flat_foot_pct": 60.9,
+      "heel_strike_diff_cm": 0.83,
+      "l_hp_range": [
+        -33.8,
+        9.5
+      ],
+      "r_hp_range": [
+        -29.2,
+        9.5
+      ],
+      "head_pitch_std_deg": 0.03
+    },
+    {
+      "name": "walk",
+      "source": "walk2_subject1.bvh",
+      "frames": [
+        611,
+        646
+      ],
+      "rest_foot_ang_deg": 23.7,
+      "v_mean": 1.2192516122282047,
+      "dur": 1.166655,
+      "stride_freq": 0.8571514286571437,
+      "phase_rate": 0.017143028573142875,
+      "pitch_deg": -0.5133852242260275,
+      "z_min": 0.8964354632596289,
+      "z_max": 0.9611851638840299,
+      "z_ptp_cm": 6.47,
+      "flat_foot_pct": 93.8,
+      "heel_strike_diff_cm": 0.35,
+      "l_hp_range": [
+        -34.5,
+        15.0
+      ],
+      "r_hp_range": [
+        -38.7,
+        14.1
+      ],
+      "head_pitch_std_deg": 0.04
+    },
+    {
+      "name": "walk",
+      "source": "walk3_subject2.bvh",
+      "frames": [
+        894,
+        934
+      ],
+      "rest_foot_ang_deg": 16.3,
+      "v_mean": 0.9029723049818598,
+      "dur": 1.33332,
+      "stride_freq": 0.7500075000750007,
+      "phase_rate": 0.015000150001500014,
+      "pitch_deg": -0.5496660751226907,
+      "z_min": 0.9333064524353041,
+      "z_max": 0.9712723643953257,
+      "z_ptp_cm": 3.8,
+      "flat_foot_pct": 89.1,
+      "heel_strike_diff_cm": -0.33,
+      "l_hp_range": [
+        -36.7,
+        12.3
+      ],
+      "r_hp_range": [
+        -26.1,
+        10.6
+      ],
+      "head_pitch_std_deg": 0.11
+    }
+  ],
+  "power_walk": [
+    {
+      "name": "power_walk",
+      "source": "walk1_subject1.bvh",
+      "frames": [
+        2946,
+        2977
+      ],
+      "rest_foot_ang_deg": 23.3,
+      "v_mean": 1.75656756262424,
+      "dur": 1.033323,
+      "stride_freq": 0.967751613000001,
+      "phase_rate": 0.01935503226000002,
+      "pitch_deg": 1.9801475613957027,
+      "z_min": 0.8998307866662496,
+      "z_max": 0.9563399968538665,
+      "z_ptp_cm": 5.65,
+      "flat_foot_pct": 70.3,
+      "heel_strike_diff_cm": 2.73,
+      "l_hp_range": [
+        -38.4,
+        17.2
+      ],
+      "r_hp_range": [
+        -40.2,
+        15.9
+      ],
+      "head_pitch_std_deg": 0.03
+    },
+    {
+      "name": "power_walk",
+      "source": "walk1_subject1.bvh",
+      "frames": [
+        3215,
+        3245
+      ],
+      "rest_foot_ang_deg": 23.3,
+      "v_mean": 1.9985670950511147,
+      "dur": 0.99999,
+      "stride_freq": 1.000010000100001,
+      "phase_rate": 0.02000020000200002,
+      "pitch_deg": 2.002824726961868,
+      "z_min": 0.8803281838081819,
+      "z_max": 0.9494475833216162,
+      "z_ptp_cm": 6.91,
+      "flat_foot_pct": 62.5,
+      "heel_strike_diff_cm": 2.91,
+      "l_hp_range": [
+        -43.5,
+        17.2
+      ],
+      "r_hp_range": [
+        -45.5,
+        18.9
+      ],
+      "head_pitch_std_deg": 0.04
+    },
+    {
+      "name": "power_walk",
+      "source": "walk3_subject5.bvh",
+      "frames": [
+        999,
+        1027
+      ],
+      "rest_foot_ang_deg": 20.3,
+      "v_mean": 1.923214304396419,
+      "dur": 0.933324,
+      "stride_freq": 1.0714392858214297,
+      "phase_rate": 0.021428785716428592,
+      "pitch_deg": 2.022772076409932,
+      "z_min": 0.8024965495266515,
+      "z_max": 0.8362385883075802,
+      "z_ptp_cm": 3.37,
+      "flat_foot_pct": 21.9,
+      "heel_strike_diff_cm": 0.27,
+      "l_hp_range": [
+        -62.1,
+        1.4
+      ],
+      "r_hp_range": [
+        -56.8,
+        9.3
+      ],
+      "head_pitch_std_deg": 0.06
+    },
+    {
+      "name": "power_walk",
+      "source": "run1_subject5.bvh",
+      "frames": [
+        3703,
+        3732
+      ],
+      "rest_foot_ang_deg": 21.5,
+      "v_mean": 2.069838911147518,
+      "dur": 0.9666570000000001,
+      "stride_freq": 1.034493103551725,
+      "phase_rate": 0.0206898620710345,
+      "pitch_deg": 1.9914226848257435,
+      "z_min": 0.8713763565046428,
+      "z_max": 0.9386043333525133,
+      "z_ptp_cm": 6.72,
+      "flat_foot_pct": 71.9,
+      "heel_strike_diff_cm": 3.01,
+      "l_hp_range": [
+        -46.4,
+        21.0
+      ],
+      "r_hp_range": [
+        -42.8,
+        19.0
+      ],
+      "head_pitch_std_deg": 0.03
+    }
+  ],
+  "jog": [
+    {
+      "name": "jog",
+      "source": "run1_subject2.bvh",
+      "frames": [
+        1687,
+        1710
+      ],
+      "rest_foot_ang_deg": 18.0,
+      "v_mean": 2.9104097286915933,
+      "dur": 0.766659,
+      "stride_freq": 1.3043608696956535,
+      "phase_rate": 0.02608721739391307,
+      "pitch_deg": 7.451695282918037,
+      "z_min": 0.8908305410552293,
+      "z_max": 0.9857350942964944,
+      "z_ptp_cm": 9.49,
+      "flat_foot_pct": 17.2,
+      "heel_strike_diff_cm": -2.44,
+      "l_hp_range": [
+        -56.5,
+        7.5
+      ],
+      "r_hp_range": [
+        -49.2,
+        8.5
+      ],
+      "head_pitch_std_deg": 0.07
+    },
+    {
+      "name": "jog",
+      "source": "run2_subject1.bvh",
+      "frames": [
+        4022,
+        4039
+      ],
+      "rest_foot_ang_deg": 24.2,
+      "v_mean": 3.2191797559361595,
+      "dur": 0.5949940500000002,
+      "stride_freq": 1.6806890757983206,
+      "phase_rate": 0.03361378151596641,
+      "pitch_deg": 7.4438384319854025,
+      "z_min": 0.8623998866933353,
+      "z_max": 0.9401629229538708,
+      "z_ptp_cm": 7.78,
+      "flat_foot_pct": 0.0,
+      "heel_strike_diff_cm": 0.87,
+      "l_hp_range": [
+        -56.6,
+        1.9
+      ],
+      "r_hp_range": [
+        -51.4,
+        -12.5
+      ],
+      "head_pitch_std_deg": 0.13
+    },
+    {
+      "name": "jog",
+      "source": "run2_subject4.bvh",
+      "frames": [
+        6983,
+        7009
+      ],
+      "rest_foot_ang_deg": 17.9,
+      "v_mean": 2.691525535348603,
+      "dur": 0.71065956,
+      "stride_freq": 1.4071435273452173,
+      "phase_rate": 0.028142870546904345,
+      "pitch_deg": 7.458869082317335,
+      "z_min": 0.885885720695726,
+      "z_max": 1.0001597527786708,
+      "z_ptp_cm": 11.43,
+      "flat_foot_pct": 21.9,
+      "heel_strike_diff_cm": 1.47,
+      "l_hp_range": [
+        -48.7,
+        2.3
+      ],
+      "r_hp_range": [
+        -36.9,
+        16.7
+      ],
+      "head_pitch_std_deg": 0.13
+    },
+    {
+      "name": "jog",
+      "source": "sprint1_subject2.bvh",
+      "frames": [
+        239,
+        260
+      ],
+      "rest_foot_ang_deg": 17.6,
+      "v_mean": 3.085417210347683,
+      "dur": 0.7839921600000002,
+      "stride_freq": 1.2755229593112256,
+      "phase_rate": 0.02551045918622451,
+      "pitch_deg": 7.47400204777488,
+      "z_min": 0.905626362722179,
+      "z_max": 0.970981406607812,
+      "z_ptp_cm": 6.54,
+      "flat_foot_pct": 10.9,
+      "heel_strike_diff_cm": -0.19,
+      "l_hp_range": [
+        -64.5,
+        18.3
+      ],
+      "r_hp_range": [
+        -62.4,
+        13.3
+      ],
+      "head_pitch_std_deg": 0.04
+    }
+  ],
+  "sprint": [
+    {
+      "name": "sprint",
+      "source": "sprint1_subject4.bvh",
+      "frames": [
+        3123,
+        3139
+      ],
+      "rest_foot_ang_deg": 16.5,
+      "v_mean": 4.383079368797017,
+      "dur": 0.65066016,
+      "stride_freq": 1.5369006149077884,
+      "phase_rate": 0.030738012298155766,
+      "pitch_deg": 12.006386885458157,
+      "z_min": 0.9010791523806548,
+      "z_max": 0.927528062468301,
+      "z_ptp_cm": 2.64,
+      "flat_foot_pct": 0.0,
+      "heel_strike_diff_cm": -0.72,
+      "l_hp_range": [
+        -83.1,
+        18.8
+      ],
+      "r_hp_range": [
+        -82.0,
+        15.7
+      ],
+      "head_pitch_std_deg": 0.08
+    },
+    {
+      "name": "sprint",
+      "source": "sprint1_subject4.bvh",
+      "frames": [
+        6033,
+        6049
+      ],
+      "rest_foot_ang_deg": 16.5,
+      "v_mean": 4.26428395607538,
+      "dur": 0.62932704,
+      "stride_freq": 1.588998940836866,
+      "phase_rate": 0.031779978816737324,
+      "pitch_deg": 12.00456750766252,
+      "z_min": 0.9194107116954691,
+      "z_max": 0.9494604365890394,
+      "z_ptp_cm": 3.0,
+      "flat_foot_pct": 0.0,
+      "heel_strike_diff_cm": -2.35,
+      "l_hp_range": [
+        -76.0,
+        23.4
+      ],
+      "r_hp_range": [
+        -76.8,
+        15.2
+      ],
+      "head_pitch_std_deg": 0.07
+    },
+    {
+      "name": "sprint",
+      "source": "sprint1_subject2.bvh",
+      "frames": [
+        3584,
+        3601
+      ],
+      "rest_foot_ang_deg": 17.6,
+      "v_mean": 4.465989087888455,
+      "dur": 0.65732676,
+      "stride_freq": 1.5213133875760665,
+      "phase_rate": 0.030426267751521328,
+      "pitch_deg": 12.043723701914933,
+      "z_min": 0.8899107365219914,
+      "z_max": 0.9206796513613281,
+      "z_ptp_cm": 3.08,
+      "flat_foot_pct": 4.7,
+      "heel_strike_diff_cm": -0.93,
+      "l_hp_range": [
+        -87.8,
+        23.3
+      ],
+      "r_hp_range": [
+        -83.4,
+        19.9
+      ],
+      "head_pitch_std_deg": 0.08
+    },
+    {
+      "name": "sprint",
+      "source": "run2_subject4.bvh",
+      "frames": [
+        6105,
+        6123
+      ],
+      "rest_foot_ang_deg": 17.9,
+      "v_mean": 4.279085080076544,
+      "dur": 0.6239937600000001,
+      "stride_freq": 1.602580128365386,
+      "phase_rate": 0.03205160256730772,
+      "pitch_deg": 12.061236091228006,
+      "z_min": 0.9504687064471538,
+      "z_max": 1.0021739331579995,
+      "z_ptp_cm": 5.17,
+      "flat_foot_pct": 0.0,
+      "heel_strike_diff_cm": -3.11,
+      "l_hp_range": [
+        -81.2,
+        21.2
+      ],
+      "r_hp_range": [
+        -78.3,
+        17.7
+      ],
+      "head_pitch_std_deg": 0.09
+    }
+  ]
+}

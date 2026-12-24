@@ -5,6 +5,7 @@
 ![Roadmap Step 6](https://img.shields.io/badge/Roadmap_Step_6-58%2F58_locked_(simulation_estimate)-brightgreen)
 ![Roadmap Step 8](https://img.shields.io/badge/Roadmap_Step_8-690%2F690_locked_(simulation_estimate)-brightgreen)
 ![Rev C fab package](https://img.shields.io/badge/Rev_C_fab_package-12_full--size_variants-blue)
+![DeepMimic locomotion](https://img.shields.io/badge/DeepMimic_locomotion-Stage_4_peaked_ckpt__0950;_Stage_4B_v3d_finishing_now_(simulation_estimate)-yellow)
 ![Design stage](https://img.shields.io/badge/stage-design_and_specs%2C_nothing_built_yet-lightgrey)
 
 Unit-1 is Craig Ralls's personal humanoid robot build, separate from the DittoBot swarm project. The active design on `main` is the **Rev C full-size humanoid lineup** (12 variants across standard and heavy-duty male and female in L 1830 mm, M 1676 mm, and S 1524 mm, anchored on the six-foot L `FS-L-male` at 107.64 kg ESTIMATE): an articulated humanoid endoskeleton with a removable skin, tendon-driven hands and five-toe feet. The repository holds the **Rev C full-size fabrication package** (`cad/fab_package_fullsize/`, 825 files across all 12 variants), the slot map and mass budget, the earlier six-foot L rev B frame CAD, the MuJoCo simulations, the buildability tooling, and the earlier 450–600 mm small-scale design (six sizes S, HD-S, M, HD-M, L, HD) with its OpenSCAD CAD, ESP32-S3 stand firmware and builder's guides.
@@ -26,6 +27,7 @@ Nothing has been built or measured. Every mass, cost, torque, sim and timeline f
 | Step 9 variable-speed locomotion, 107.64 kg | [`sim/mujoco/step9_10764_variable_speed/README.md`](sim/mujoco/step9_10764_variable_speed/README.md) | Locked at 1,620/1,620 upright and strict (0 errors): 5 speed tiers + smooth ladder transition across all 13 targets and all 8 garment sets, top sprint 1.859 m/s / 2.416 m/s peak (Linux-canonical simulation ESTIMATE) |
 | Step 10 full human range of motion, 107.64 kg | [`sim/mujoco/step10_10764_full_rom/README.md`](sim/mujoco/step10_10764_full_rom/README.md) | Locked at 2,160/2,160 upright and strict (0 errors): 8 full-body ROM profiles across all 13 targets and all 8 garment sets (Linux-canonical simulation ESTIMATE) |
 | Step 11 acrobatics, 107.64 kg | [`docs/sim/ROADMAP_STEP11_10764_ACROBATICS.md`](docs/sim/ROADMAP_STEP11_10764_ACROBATICS.md) | Locked at 312/312 upright and strict (0 errors): 8 acrobatics profiles (4 Tier A jumps and 4 Tier B flips up to the 1080° triple backflip) across all 13 targets (Linux-canonical simulation ESTIMATE) |
+| DeepMimic locomotion and game-character showcase, Dec 24, 2026 | [`docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md`](docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md) | DeepMimic v2 (Craig's approved sprint benchmark), v3b Stage 3, v3c Stage 4 (finished, peaked at `ckpt_0950`) and v3d Stage 4B (**finishing now**), and the game-character renders labeled **KINEMATIC MOCAP SHOWCASE (NOT PHYSICS SIM)** (all simulation estimates) |
 | Simulation code and results | [`sim/README.md`](sim/README.md) | MuJoCo models, controllers, studies and saved results (all simulation ESTIMATES) |
 | Electronics and firmware | [`docs/electrical/ELECTRONICS.md`](docs/electrical/ELECTRONICS.md), [`docs/electrical/pinout.md`](docs/electrical/pinout.md), [`hardware/README.md`](hardware/README.md), [`firmware/NOTES.md`](firmware/NOTES.md) | Power, BMS, fuses, charging, pinout and servo IDs, KiCad boards, ESP32-S3 firmware |
 | Roadmap and decisions | [`ROADMAP.md`](ROADMAP.md), [`docs/DECISIONS.md`](docs/DECISIONS.md), [`docs/overview/LOCKS.md`](docs/overview/LOCKS.md) | Roadmap timeline, the decision log (append-only) and the locked specs |
@@ -43,6 +45,20 @@ Nothing has been built or measured. Every mass, cost, torque, sim and timeline f
 - **Design and specs** are Craig's; buying, ordering and bench tests are for the fabricator.
 
 ## Current status (`main`, Dec 21, 2026)
+
+### Locomotion update (Dec 24, 2026): DeepMimic and the game-character showcase
+
+Full write-up: [`docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md`](docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md). All figures are simulation estimates, not bench-tested hardware.
+
+| Track | State | Headline (simulation estimate) |
+| :--- | :--- | :--- |
+| DeepMimic v2 | Archived; Craig's approved sprint benchmark | Sprint 10.0/10.0 s upright, 4.12 m/s mean, 4.35 m/s peak (approved by Craig Dec 24, 5:48 AM PT). The v2 walk was rejected as bouncy; stand held only 2.24/5.0 s |
+| DeepMimic v3b Stage 3 | Done | `ckpt_0650` walk gate PASS; `ckpt_0750` stand gate PASS; sprint, ramp and hardbreak gates failed on both |
+| DeepMimic v3c Stage 4 | Finished; peaked at `ckpt_0950` | `ckpt_0800` passed stand and walk together (10.0/10.0 s each); peak `ckpt_0950` ramp 17.46/18.0 s |
+| DeepMimic v3d Stage 4B | **Finishing now** (Craigs-Desktop RTX 5060, heading to `ckpt_1200`) | `ckpt_1000`: stand10 PASS; walk10 0.0% flight, 0.003 m hand asymmetry; sprint10 10.0/10.0 s at 4.28 m/s peak. Final exact CPU scores and video QA come in a follow-up |
+| Game-character mocap showcase | Rendered; queued for Google Drive `Unit-1/` | **KINEMATIC MOCAP SHOWCASE (NOT PHYSICS SIM)**: 6 H.264 MP4s (walk, sprint, full transition; side and 3/4 views) |
+| Hardware bench-testing | Open, for the fabricator | Nothing built or bench-tested yet |
+
 
 `main` is the only active branch on the repository after merging the Rev C full-size fabrication package (PR #94, `307536b`), the Dec 18 roadmap branch (PR #95, `105602b`), the Dec 13–17 ankle auto-opt branches (PR #96, `73e687d`, with `docs/DECISIONS.md` kept strictly append-only), the finished Roadmap Step 5 (PR #97, `e5405bb`), and the Dec 21 repo polish (PR #98, `23e007f`).
 
