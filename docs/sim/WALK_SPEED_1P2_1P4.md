@@ -1,5 +1,7 @@
 # WALK_SPEED_1P2_1P4.md — Walk speed toward 1.2–1.4 m/s in sim: current-actuator ceiling and a hypothetical 2030-class variant
 
+> **Status: Superseded / Archived.** This Dec 11, 2026 walk-speed study is kept for the record. Later locomotion work is in [`ROADMAP_STEP9_10764_VARIABLE_SPEED.md`](ROADMAP_STEP9_10764_VARIABLE_SPEED.md) (Step 9 variable-speed ladder) and [`DEEPMIMIC_LOCOMOTION_STATUS.md`](DEEPMIMIC_LOCOMOTION_STATUS.md) (DeepMimic locomotion, Dec 24, 2026).
+
 *Jade, Dec 11 2026 (PT). Brief: Craig's go at 5:03 PM PT for the 1.2–1.4 m/s walking work in sim. Start: the pass-8 A walks of record (`docs/sim/WALK_MODE_PASS8.md`), the literal 1.2 / 1.4 m/s sizing (`docs/optimization/ACTUATOR_SIZING_1P4_2026-12-11.md`, MASTER_SPEC section 9, commits b52b2c8 and f6d1542). Code: `sim/mujoco/walk_speed_2030.py` (override layer, runner, ladder and searches). Results: `sim/mujoco/results/walk_speed_1p2_1p4.json`. Test: `test/sim/test_walk_speed_2030.py`. **Every number is a MuJoCo sim ESTIMATE unless marked as a paper ESTIMATE.** No approved spec changed; build_model.py and walk_mode_model.py are not edited.*
 
 ## 1. Summary

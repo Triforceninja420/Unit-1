@@ -4197,3 +4197,17 @@ Craig asked on the live voice call (2026-12-23, about 5:26 AM PT) to edit the do
 - BASELINE.md not touched. No held-out set was run. No scoring change. No hardware or approved spec change.
 
 No approved spec changed with this entry.
+
+## 2026-12-24, about 7:25 AM PT — DeepMimic locomotion status and README refresh; Stage 4 peaked at ckpt_0950, Stage 4B v3d finishing now (Jaden, branch docs/deepmimic-loco-refresh-2026-12-24)
+
+Craig asked on the live voice call (2026-12-24, 7:19 AM PT) to push the DeepMimic running and walking results now and to note that the current stage is still finishing.
+
+- Added `docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md` and compact summaries under `sim/deepmimic_locomotion/summaries/` (DeepMimic v2 eval, v3b `ckpt_0650` and `ckpt_0750` exact evals, v3b reference diagnostics, Google Drive render manifest), plus the game-character showcase script `sim/game_char_mocap/render_game_char_loco.py`.
+- DeepMimic v2: archived; its sprint is Craig's approved running baseline (Dec 24, 5:48 AM PT), and its walk was rejected as bouncy. DeepMimic v3b Stage 3: `ckpt_0650` walk gate PASS, `ckpt_0750` stand gate PASS.
+- DeepMimic v3c Stage 4: finished and **peaked at `ckpt_0950`** (ramp 17.46/18.0 s); `ckpt_0800` passed stand and walk together (simulation estimates).
+- DeepMimic v3d Stage 4B: **finishing now** on Craigs-Desktop (RTX 5060), heading to `ckpt_1200`. `ckpt_1000` (simulation estimate): stand10 PASS; walk10 0.0% flight, 0.003 m hand asymmetry; sprint10 10.0/10.0 s at 4.28 m/s peak. Final exact CPU scores and video QA follow when Stage 4B finishes.
+- Game-character renders are labeled KINEMATIC MOCAP SHOWCASE (NOT PHYSICS SIM) and kept separate from MuJoCo physics runs. No MP4, `.pkl` or `.npz` files committed.
+- Refreshed `README.md`, `docs/README.md`, `sim/README.md` and `test/README.md`. Added a top-of-file Superseded / Archived banner to `docs/HANDOFF_2026-12-16.md`, `docs/sim/SPEED_CONTROLLER.md` and `docs/sim/WALK_SPEED_1P2_1P4.md`; no files moved or deleted.
+- All figures are simulation estimates; hardware bench-testing belongs to the fabricator. BASELINE.md not touched. This entry is appended only; earlier entries are unchanged.
+
+No approved spec changed with this entry.

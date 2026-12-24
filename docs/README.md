@@ -11,6 +11,7 @@ Start with `docs/overview/SPEC_SHEET.md` (the one-page spec) and `docs/build/BUI
 | `docs/AUDIT_2026-12-12.md` | repository completeness audit and retired-material check, three passes (2026-12-12): every gap flagged with its location, what is retired, what was left in place and why |
 | `docs/BENCH_PROCEDURES.md` | measurements that close the open items in POLISH_NOTES |
 | `docs/DECISIONS.md` | decisions made for Craig (2026-12-09) |
+| `docs/HANDOFF_2026-12-16.md` | Unit-1 handoff for Friday, Dec 18, 2026 (Jaden, Dec 16). Superseded / archived as a status source: current locomotion status is in `docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md` |
 | `docs/MOVED_FILES.md` | where every file went in the repository reorganisation |
 | `docs/OPEN_FLAGS.md` | every open flag in the repository, sorted by who acts on it |
 
@@ -268,4 +269,5 @@ The small-scale (449–584 mm era) assembly outline and custom model were retire
 | `docs/sim/ROADMAP_STEP9_10764_VARIABLE_SPEED.md` | Roadmap Step 9 variable-speed locomotion ladder on the 107.64 kg basis: 1,620/1,620 upright and strict (0 errors) across 13 targets, 8 garment sets, 5 speed tiers and smooth ladder transitions (ESTIMATE) |
 | `docs/sim/ROADMAP_STEP10_10764_FULL_ROM.md` | Roadmap Step 10 full human range of motion on the 107.64 kg basis: 2,160/2,160 upright and strict (0 errors) across 13 targets, 8 garment sets and 8 full-body ROM profiles (ESTIMATE) |
 | `docs/sim/ROADMAP_STEP11_10764_ACROBATICS.md` | Roadmap Step 11 acrobatics on the 107.64 kg basis: 312/312 upright and strict (0 errors, 104/104 cells) across 13 targets and 8 acrobatics profiles, 4 Tier A jumps and 4 Tier B flips up to the 1080° triple backflip (ESTIMATE) |
+| `docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md` | DeepMimic locomotion status, Dec 24, 2026: v2 (Craig's approved sprint benchmark, bouncy walk rejected), v3b Stage 3 (`ckpt_0650` walk gate PASS, `ckpt_0750` stand gate PASS), v3c Stage 4 finished (peaked at `ckpt_0950`; `ckpt_0800` passed stand and walk together), v3d Stage 4B finishing now, and the game-character showcase (KINEMATIC MOCAP SHOWCASE, NOT PHYSICS SIM); simulation estimates |
 
