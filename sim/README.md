@@ -14,6 +14,15 @@ Status write-up: [`docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md`](../docs/sim/DEEPMIM
 | `sim/deepmimic_locomotion/summaries/deepmimic_v3b_eval_0650_summary.json` | DeepMimic v3b `ckpt_0650` exact eval summary with gate flags (simulation estimate) |
 | `sim/deepmimic_locomotion/summaries/deepmimic_v3b_eval_0750_summary.json` | DeepMimic v3b `ckpt_0750` exact eval summary with gate flags (simulation estimate) |
 | `sim/deepmimic_locomotion/summaries/unit1_loco_v3b_diag.json` | v3b LAFAN1 reference library clip diagnostics |
+| `sim/deepmimic_locomotion/summaries/deepmimic_v5c_eval_best_cpu_summary.json` | DeepMimic v5c `ckpt_0550` exact seven-test CPU eval summary (simulation estimate) |
+| `sim/deepmimic_locomotion/summaries/deepmimic_v5c_metrics_eval_best_cpu.json` | DeepMimic v5c `ckpt_0550` detailed kinematic-tracking and gait metrics (simulation estimate) |
+| `sim/boxing_match/build_scene.py` | Two-robot Unit-1 boxing match v1 MuJoCo ring scene builder (simulation estimate) |
+| `sim/boxing_match/choreo.py` | Two-robot Unit-1 boxing match v1 choreography sequence definitions |
+| `sim/boxing_match/common.py` | Shared rig, joint-index, and ring helper constants for Unit-1 boxing match v1 |
+| `sim/boxing_match/ik.py` | Arm and upper-body IK solver helpers for Unit-1 boxing match v1 |
+| `sim/boxing_match/make_choreo.py` | Generates Unit-1 boxing match v1 reference choreography trajectory |
+| `sim/boxing_match/posegen.py` | Guard, stance, recoil, and punch pose generator for Unit-1 boxing match v1 |
+| `sim/boxing_match/render_match.py` | Renders dual-camera MP4s and contact logs for Unit-1 boxing match v1 |
 | `sim/deepmimic_locomotion/summaries/google_drive_render_manifest_2026-12-24.md` | Filenames and sizes of locomotion renders queued for Google Drive `Unit-1/` |
 | `sim/game_char_mocap/render_game_char_loco.py` | Game-character locomotion showcase renderer: KINEMATIC MOCAP SHOWCASE (NOT PHYSICS SIM) |
 
