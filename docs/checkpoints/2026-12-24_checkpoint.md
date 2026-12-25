@@ -1,4 +1,4 @@
-# Unit-1 checkpoint — 2026-12-24 (afternoon)
+# 2026-12-24_checkpoint.md — Unit-1 checkpoint, 2026-12-24 (afternoon)
 
 Saved as a checkpoint at Craig's request on Dec 24, 2026 (afternoon PT): "ship it as a checkpoint." This is a progress snapshot, **not** a locomotion sign-off and **not** an approval of any spec change.
 
@@ -8,7 +8,7 @@ Saved as a checkpoint at Craig's request on Dec 24, 2026 (afternoon PT): "ship i
 
 - Ship the Dec 24 afternoon state as a checkpoint: DeepMimic `v5c` strict mocap-locked sprint, Step 12 martial arts `v2`, and the two-robot boxing match (`guardfix`).
 - Locomotion is **not signed off**. `v5c` passes stand, walk, and sprint together, but the sprint is still a short, choppy vertical hop rather than a long driving stride, and power walk, jog, ramp, and hardbreak fail.
-- `BASELINE.md` stays locked. Held-out evals and permanent XML/spec files are untouched.
+- `tools/buildability/BASELINE.md` stays locked. Held-out evals and permanent XML/spec files are untouched.
 
 ## DeepMimic v5c — strict mocap-locked sprint
 
@@ -66,8 +66,8 @@ Caveats: Blue's body shot and Red's late left hook miss; moderate foot drift on 
 
 Scripts (source only; they still point at local work paths and load logs that are not in git):
 
-- `sim/boxing_match/build_scene.py`, `make_choreo.py`, `posegen.py`, `render_match.py`
-- Local imports those scripts need: `common.py`, `ik.py`, `choreo.py`
+- `sim/boxing_match/build_scene.py`, `sim/boxing_match/make_choreo.py`, `sim/boxing_match/posegen.py`, `sim/boxing_match/render_match.py`
+- Local imports those scripts need: `sim/boxing_match/common.py`, `sim/boxing_match/ik.py`, `sim/boxing_match/choreo.py`
 
 ## Protected files (MD5 unchanged)
 
