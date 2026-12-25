@@ -4238,3 +4238,17 @@ Checkpoint only, not a locomotion sign-off and not a spec change. Summary: `docs
 - This entry is appended only; earlier entries are unchanged.
 
 No approved spec changed with this entry.
+
+## 2026-12-25, about 8:32 AM PT — RSU ankle re-tune pass 14, daily ankle auto-tune, step 5 (Jade, branch auto-opt-ankle-2026-12-25; under Craig's standing instruction for the daily ankle auto-tune, set up Dec 12, 2026, 1:54 AM PT)
+
+Scheduled daily run (fired 7:52 AM PT). Continues the 2026-12-24 pass (pass 13, branch auto-opt-ankle-2026-12-24, commits bdbd8c8 and 069dd62, not merged into main). Branch cut from main 8a03718. The 12-24 `--stance13` code in `sim/mujoco/rsu_tune.py` is carried forward from that branch; main's `rsu_tune.py` is identical to the 12-24 branch base a1253bf, so nothing needed reconciling, and main's newer checkpoint and boxing files are kept. The stale lock /workspace/ankle_retune.lock left by the 12-24 run (start "Thu Dec 24 07:47:59 PST 2026", about 24 h old, more than 20 h) was removed and replaced for this run. Practice and tuning sets only, 2 processes at nice 19, 7:57-8:15 AM PT, 828 new runs. All numbers are MuJoCo sim ESTIMATES. Write-up `docs/sim/ANKLE_RETUNE_2026-12-25.md`, code `sim/mujoco/rsu_tune.py --stance14` / `--export-stance14`, results `sim/mujoco/results/ankle_retune_2026-12-25.json`. Commits on this branch: 85c31f4 (code, compact results, results README row, write-up) and 93a5781 (docs README and README rows); this entry is the third commit.
+
+- Fast pass (12-23 design): re-uses the deterministic 12-24 runs of each record and of its best 12-24 candidate per size, and simulates only the new WIDE14 runs and one new candidate per size on the full sets (828 runs).
+- Strict stays 0 at every size (no fall, end tilt 10 deg or less, RSU clearance 20 mm or more, speed at least 50 % of planned). The 20 mm margin is unchanged; no upright run meets it at any size.
+- Lever (12-24 next-pass note): stance-width / hip-roll offset dw_mm with k_ank 1.5 at the L record (dw 27.5 mm) and a trunk-pitch offset -0.01 rad at M; HD lift 0.5, HD-M dw 2.8125 mm + k_roll_f 1.3125, S lift 0.85, HD-S k_ank 2. The 12-24 swing-knee step (swing_knee 0.6 -> 0.75) was not repeated. 2 candidates per size (one re-used 12-24 candidate, one new).
+- **Adopted at S:** lift 1.0 -> 0.85 (dw 0, trunk +0.05, k_roll_f 1.125 kept). Upright of 120 practice runs (stand 19, floors 11, uphill 12, WIDE1-13 78), record -> best candidate: S 21 -> 25 (adopted), HD-S 0 -> 0, M 10 -> 8, HD-M 74 -> 73, L 53 -> 52, HD 74 -> 74 (k_roll_f 1.4375, tie). New candidates: S lift 0.85 25, L k_ank 1.5 50, M trunk -0.01 6, HD lift 0.5 65, HD-M dw 2.8125 + k_roll_f 1.3125 68, HD-S k_ank 2 0. HD-S, M, HD-M, L and HD keep their 12-24 records.
+- Randomization widened one step (the 12-24 pass was stable: strict 0 held, nothing adopted, no record changed or regressed): new practice set WIDE14, seeds 170-175, friction x0.00 (floor), pelvis mass +20 %, knee x0.845 / x1.155 and two combined runs.
+- No held-out set was run (HOLD, FRESH, FLOOR_EVAL, FLOOR_EVAL9, FLOOR_EVAL10, STAND_EVAL9, eval_sets9, eval_sets10, stair held-out). No hardware or spec change. This branch is not merged; main waits for Craig.
+- Jade's call for Craig's review: keep S lift 0.85 and the other 12-24 records; the next pass widens randomization one more step (WIDE15) and tries lift steps around S lift 0.85, a lift step at the L record dw, and a lift step at M.
+
+No approved spec changed with this entry.
