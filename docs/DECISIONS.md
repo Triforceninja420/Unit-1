@@ -4256,3 +4256,4 @@ Added three runnable showcase sims to `sim/robo_rampage_locomotion/`, each with 
 - T-800_Jumps: standing high jump 6.06 ft; sprint long jump 5.66 ft high and 32.3 ft long.
 - T-800_Kung-Fu: ten moves replayed from recorded MuJoCo physics trajectories.
 - `tools/buildability/BASELINE.md` and held-out evals untouched. No videos committed.
+- T-800_Kung-Fu is published as a first pass; the kung fu will be polished the following week.
