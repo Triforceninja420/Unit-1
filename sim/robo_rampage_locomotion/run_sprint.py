@@ -58,7 +58,122 @@ def gait_mode_for(speed: float) -> str:
     return "sprint"
 
 
-def simulate_run(speed_mps: float = SPRINT_MPS, seconds: float = 12.0, settle_s: float = 3.0, dt: float = 1.0 / 60.0, viewer: bool = False) -> dict:
+class Playback:
+    """Records poses during a run and replays them in real time in the MuJoCo viewer."""
+
+    def __init__(self):
+        self.model = None
+        self.clips = []
+
+    def begin(self, model, label, speed_mps=0.0, dt=1.0 / 60.0, height_marker_m=None, follow=False, labels=None):
+        if self.model is None:
+            self.model = model
+        self.clips.append({"label": label, "speed": float(speed_mps), "dt": float(dt), "marker": height_marker_m,
+                           "frames": [], "follow": bool(follow), "labels": labels if labels is not None else []})
+
+    def add(self, data):
+        self.clips[-1]["frames"].append(data.qpos.copy())
+
+    def _box(self, scn, pos, size, rgba):
+        if scn.ngeom >= scn.maxgeom:
+            return
+        mujoco.mjv_initGeom(scn.geoms[scn.ngeom], mujoco.mjtGeom.mjGEOM_BOX, np.asarray(size, dtype=np.float64),
+                            np.asarray(pos, dtype=np.float64), np.eye(3).ravel(), np.asarray(rgba, dtype=np.float32))
+        scn.ngeom += 1
+
+    def _decorate(self, scn, clip, t, x=0.0):
+        scn.ngeom = 0
+        if clip.get("follow"):
+            # treadmill: robot stays at the origin and the 1 m floor markers scroll past
+            off = x % 1.0
+            for k in range(-8, 9):
+                self._box(scn, (k - off, 0.0, 0.002), (0.015, 1.4, 0.002), (0.75, 0.75, 0.8, 1.0))
+            jm = clip.get("jump")
+            if jm:
+                h = jm["height"]
+                self._box(scn, (-1.2, 0.6, h / 2.0), (0.02, 0.02, h / 2.0), (0.2, 0.8, 1.0, 1.0))
+                self._box(scn, (-1.2, 0.6, h), (0.25, 0.02, 0.02), (0.2, 0.8, 1.0, 1.0))
+                if jm["dist"] > 0.1:
+                    for wx, col in ((jm["x0"], (0.2, 1.0, 0.3, 1.0)), (jm["x0"] + jm["dist"], (1.0, 0.3, 0.2, 1.0))):
+                        if abs(wx - x) < 12:
+                            self._box(scn, (wx - x, 0.0, 0.004), (0.05, 1.6, 0.004), col)
+            return
+        if clip["speed"] > 0.0:
+            offset = (clip["speed"] * t) % 2.0
+            for k in range(-6, 7):
+                x = k * 2.0 - offset
+                self._box(scn, (x, 0.0, 0.002), (0.02, 1.2, 0.002), (0.6, 0.6, 0.65, 1.0))
+        if clip["marker"] is not None:
+            h = float(clip["marker"])
+            self._box(scn, (-0.8, 0.0, h / 2.0), (0.02, 0.02, h / 2.0), (0.2, 0.8, 1.0, 1.0))
+            self._box(scn, (-0.8, 0.0, h), (0.03, 0.6, 0.02), (0.2, 0.8, 1.0, 1.0))
+
+    def play(self):
+        import time
+        clips = [c for c in self.clips if c["frames"]]
+        if not clips:
+            return
+        xml = os.path.join(HERE, "assets", "t800", "human_t800.xml")
+        if not os.path.isfile(xml):
+            print(f"T-800 model not found at {xml}")
+            return
+        from showcase import load_t800_model
+        model = load_t800_model(xml)
+        model.vis.headlight.ambient[:] = 0.30
+        model.vis.headlight.diffuse[:] = 0.45
+        data = mujoco.MjData(model)
+        data.qpos[:] = clips[0]["frames"][0]
+        mujoco.mj_kinematics(model, data)
+        mujoco.mj_camlight(model, data)
+        try:
+            view = mujoco.viewer.launch_passive(model, data, show_left_ui=False, show_right_ui=False)
+        except Exception as exc:  # no display available
+            print(f"Viewer unavailable: {exc}")
+            return
+        with view.lock():
+            view.cam.lookat[:] = (0.0, 0.0, 1.4 if clips[0]["marker"] is not None else 1.0)
+            view.cam.distance = 6.5 if clips[0]["marker"] is not None else 4.0
+            view.cam.azimuth = 120.0
+            view.cam.elevation = -10.0
+        print("Replaying in the viewer. Close the window to exit.", flush=True)
+        while view.is_running():
+            for clip in clips:
+                jump = clip["marker"] is not None
+                with view.lock():
+                    view.cam.lookat[:] = (0.0, 0.0, 1.4 if jump else 1.0)
+                    view.cam.distance = 6.5 if jump else 4.0
+                start = time.perf_counter()
+                for i, q in enumerate(clip["frames"]):
+                    if not view.is_running():
+                        break
+                    text = clip["label"]
+                    if clip.get("labels") and i < len(clip["labels"]):
+                        text = clip["labels"][i]
+                    if hasattr(view, "set_texts"):
+                        view.set_texts((mujoco.mjtFontScale.mjFONTSCALE_150, mujoco.mjtGridPos.mjGRID_TOPLEFT, text, ""))
+                    with view.lock():
+                        data.qpos[:] = q
+                        if clip.get("follow"):
+                            data.qpos[0] = 0.0
+                            jm = clip.get("jump")
+                            lift = jm["height"] if jm else 0.0
+                            view.cam.lookat[:] = (0.0, 0.0, 1.0 + 0.5 * lift)
+                            view.cam.distance = 5.0 + 1.6 * lift
+                            view.cam.azimuth = 90.0
+                            view.cam.elevation = -6.0
+                        mujoco.mj_kinematics(model, data)
+                        mujoco.mj_camlight(model, data)
+                        self._decorate(view.user_scn, clip, i * clip["dt"], float(q[0]))
+                    view.sync()
+                    wait = start + (i + 1) * clip["dt"] - time.perf_counter()
+                    if wait > 0:
+                        time.sleep(wait)
+                if clip["marker"] is not None:
+                    time.sleep(0.6)
+        view.close()
+
+
+def simulate_run(speed_mps: float = SPRINT_MPS, seconds: float = 12.0, settle_s: float = 3.0, dt: float = 1.0 / 60.0, viewer=False) -> dict:
     host = StandaloneHost()
     runner = PhysicsRunner(host)
     mode = gait_mode_for(speed_mps)
@@ -70,7 +185,8 @@ def simulate_run(speed_mps: float = SPRINT_MPS, seconds: float = 12.0, settle_s:
     foot_ids = [int(runner.l_foot_bid), int(runner.r_foot_bid)]
     view = None
     if viewer:
-        view = mujoco.viewer.launch_passive(runner.model, runner.data)
+        view = viewer if isinstance(viewer, Playback) else Playback()
+        view.begin(runner.model, f"{mode}  {speed_mps * MPH_PER_MPS:.1f} MPH", speed_mps, dt)
     n = int(round(seconds / dt))
     for i in range(n):
         pos[0] += speed_mps * dt
@@ -92,9 +208,9 @@ def simulate_run(speed_mps: float = SPRINT_MPS, seconds: float = 12.0, settle_s:
             float(runner._sim_foot_min_z()),
         ))
         if view is not None:
-            view.sync()
-    if view is not None:
-        view.close()
+            view.add(runner.data)
+    if view is not None and not isinstance(viewer, Playback):
+        view.play()
     a = np.asarray(rows, dtype=np.float64)
     steady = a[a[:, 0] >= settle_s]
     if len(steady) == 0:
@@ -134,12 +250,17 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--speed-mps", type=float, default=SPRINT_MPS)
     p.add_argument("--seconds", type=float, default=12.0)
-    p.add_argument("--viewer", action="store_true", help="open the MuJoCo viewer while simulating")
+    p.add_argument("--viewer", action="store_true", help="replay the run in the MuJoCo viewer (default in a terminal)")
+    p.add_argument("--headless", action="store_true", help="print results without opening the viewer")
     p.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
-    res = simulate_run(args.speed_mps, args.seconds, viewer=args.viewer)
+    show = args.viewer or (not args.headless and not args.json and sys.stdout.isatty())
+    pb = Playback() if show else False
+    res = simulate_run(args.speed_mps, args.seconds, viewer=pb)
     if args.json:
         print(json.dumps(res, indent=2))
+        if pb:
+            pb.play()
         return 0
     print("Robo Rampage run sim")
     print(f"  commanded speed: {res['commanded_speed_mps']:.3f} m/s ({res['commanded_speed_mph']:.2f} MPH), gait {res['gait_mode']}")
@@ -152,6 +273,8 @@ def main(argv=None) -> int:
     print(f"  max flight lift: {res['steady_flight_lift_max_m']:.3f} m, max foot clearance {res['steady_foot_clearance_max_m']:.3f} m")
     print(f"  trips: {res['trips_triggered']}, pending trip: {res['pending_trip']}")
     print(f"  mocap clips loaded: {', '.join(res['clips_loaded'])}")
+    if pb:
+        pb.play()
     return 0
 
 

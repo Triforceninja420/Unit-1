@@ -301,3 +301,79 @@ Status write-up: [`docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md`](../docs/sim/DEEPMIM
 | `sim/robo_rampage_locomotion/requirements.txt` | Python packages for the locomotion sims (mujoco, numpy) |
 | `sim/robo_rampage_locomotion/assets/mocap/unit1_game_char_v4_ref.npz.b64` | Gait reference clips used by the running controller (idle, walk, power_walk, jog, sprint) |
 | `sim/robo_rampage_locomotion/assets/mocap/cmu_jump_stand_16_02.npz.b64` | Retargeted CMU 16_02 standing jump clip, included for reference; the physics jump does not read it |
+| `sim/robo_rampage_locomotion/T-800_Runs.py` | Launcher for the T-800 running showcase (walk to 18 MPH sprint and slowdown) |
+| `sim/robo_rampage_locomotion/T-800_Jumps.py` | Launcher for the T-800 jump showcase (standing high jump and sprint long jump) |
+| `sim/robo_rampage_locomotion/T-800_Kung-Fu.py` | Launcher for the T-800 kung fu showcase |
+| `sim/robo_rampage_locomotion/run_all.py` | Runs the running showcase, or the jump showcase with --jumps |
+| `sim/robo_rampage_locomotion/run_kungfu.py` | Plays the ten-move kung fu showcase in the MuJoCo viewer |
+| `sim/robo_rampage_locomotion/showcase.py` | Builds the mocap gait transition arc used by the running showcase |
+| `sim/robo_rampage_locomotion/physics_track.py` | MuJoCo PD tracking of the mocap gait arc |
+| `sim/robo_rampage_locomotion/mocap_locomotion.py` | Mocap clip loading and blending helpers |
+| `sim/robo_rampage_locomotion/assets/showcase_physics.npz.b64` | Precomputed running showcase trajectory |
+| `sim/robo_rampage_locomotion/assets/showcase_jumps.npz.b64` | Precomputed jump showcase trajectories |
+| `sim/robo_rampage_locomotion/assets/showcase_kungfu.npz.b64` | Kung fu showcase trajectory retargeted onto the T-800 |
+| `sim/robo_rampage_locomotion/assets/t800/human_t800.xml` | T-800 MuJoCo model drawn by the showcase viewers |
+| `sim/robo_rampage_locomotion/assets/t800/chrome_stan.png.b64` | T-800 chrome texture |
+| `sim/robo_rampage_locomotion/assets/t800/floor_t2_studio.png.b64` | Showcase floor texture |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/calf_fin_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/calf_fin_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/carbon_core.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/chest_chevron_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/chest_chevron_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/chest_collar_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/chest_collar_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/chest_wing_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/chest_wing_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/deltoid_cap_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/deltoid_cap_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/dorsal_spine_carbon.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/dorsal_spine_chrome.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/farm_carbon_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/farm_carbon_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/farm_cuff_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/farm_cuff_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/farm_shell_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/farm_shell_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/femur_core_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/femur_core_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/knee_cap_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/knee_cap_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/pec_plate_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/pec_plate_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/pelvis_core.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/pelvis_front.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/rear_pelvis_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/rear_pelvis_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/rib_L_0.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/rib_L_1.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/rib_L_2.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/rib_L_3.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/rib_L_4.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/rib_R_0.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/rib_R_1.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/rib_R_2.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/rib_R_3.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/rib_R_4.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/sacrum_carbon.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/sacrum_chrome.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/scapula_plate_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/scapula_plate_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/shin_guard_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/shin_guard_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/skull_cranium.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/skull_mandible.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/t800_sternum.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/thigh_inner_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/thigh_inner_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/thigh_shell_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/thigh_shell_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/thigh_truss_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/thigh_truss_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/uarm_beam_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/uarm_beam_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/uarm_carbon_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/uarm_carbon_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/uarm_rib_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/uarm_rib_R.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/uarm_shell_L.obj` | T-800 model mesh |
+| `sim/robo_rampage_locomotion/assets/t800/meshes_ref/uarm_shell_R.obj` | T-800 model mesh |

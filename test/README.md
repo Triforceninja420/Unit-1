@@ -154,3 +154,4 @@ Run everything with `pytest test/` (what CI runs). Grouped by topic; each group 
 | `test/parts/test_mass_gaps.py` | Mass-budget gaps (backlog 155, bom/mass_gaps.py): the additive layer on top of final(), the pod depth with the second contactor, and the CoM. |
 | `test/parts/test_print_manifest.py` | tools/print_manifest.py and docs/parts/PRINT_MANIFEST.md: the catalogue matches the CAD, the doc block is the one the saved measurements build, the totals are ... |
 | `test/sim/test_robo_rampage_locomotion.py` | Robo Rampage locomotion sims (sim/robo_rampage_locomotion): jump plan speed gates and the 1.83 m (6 ft) cap, sprint reference clip, and the headless sprint and held sprint jump runs when MuJoCo is installed (skipped otherwise) |
+| `test/sim/test_t800_showcase_sims.py` | T-800 showcase sims: launchers, T-800 model files, and the stored run, jump, and kung fu trajectories |

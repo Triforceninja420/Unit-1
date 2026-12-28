@@ -8,16 +8,43 @@
 ![DeepMimic locomotion](https://img.shields.io/badge/DeepMimic_locomotion-Stage_4_peaked_ckpt__0950;_Stage_4B_v3d_finishing_now_(simulation_estimate)-yellow)
 ![Design stage](https://img.shields.io/badge/stage-design_and_specs%2C_nothing_built_yet-lightgrey)
 
+## Watch the T-800 in action
+
+![Sprint](https://img.shields.io/badge/Sprint-18_MPH-red)
+![High jump](https://img.shields.io/badge/Standing_high_jump-6_ft-orange)
+![Long jump](https://img.shields.io/badge/Sprint_long_jump-32_ft-gold)
+![Kung fu](https://img.shields.io/badge/Kung_fu-10_moves-purple)
+
+Three MuJoCo showcase sims you can run on your own computer. Each one opens a 3D viewer and loops, so you can orbit the camera and watch the T-800 from any angle.
+
+| Sim | What you'll see |
+| :--- | :--- |
+| **T-800_Runs** | Walks at about 3 MPH, power walks at 6, jogs at 12, and opens up into an **18 MPH sprint** before slowing back down. |
+| **T-800_Jumps** | A **6 ft high jump** from a standstill, then a **32 ft sprint long jump** that lands straight back into a full sprint. |
+| **T-800_Kung-Fu** | Ten martial-arts moves, from combos and kicks to a flying jump kick. |
+
+```
+pip install -r sim/robo_rampage_locomotion/requirements.txt
+python sim/robo_rampage_locomotion/T-800_Runs.py
+python sim/robo_rampage_locomotion/T-800_Jumps.py
+python sim/robo_rampage_locomotion/T-800_Kung-Fu.py
+```
+
+> **Note:** `T-800_Kung-Fu` is a first pass. We are polishing up the kung fu next week.
+
+These are showcase simulations (ESTIMATE), not measured hardware results. Setup details and what is physics-driven are in [`sim/robo_rampage_locomotion/README.md`](sim/robo_rampage_locomotion/README.md).
+
 Unit-1 is Craig Ralls's personal humanoid robot build, separate from the DittoBot swarm project. The active design on `main` is the **Rev C full-size humanoid lineup** (12 variants across standard and heavy-duty male and female in L 1830 mm, M 1676 mm, and S 1524 mm, anchored on the six-foot L `FS-L-male` at 107.64 kg ESTIMATE): an articulated humanoid endoskeleton with a removable skin, tendon-driven hands and five-toe feet. The repository holds the **Rev C full-size fabrication package** (`cad/fab_package_fullsize/`, 825 files across all 12 variants), the slot map and mass budget, the earlier six-foot L rev B frame CAD, the MuJoCo simulations, the buildability tooling, and the earlier 450–600 mm small-scale design (six sizes S, HD-S, M, HD-M, L, HD) with its OpenSCAD CAD, ESP32-S3 stand firmware and builder's guides.
 
 Nothing has been built or measured. Every mass, cost, torque, sim and timeline figure is an estimate unless it is labeled otherwise; estimates are marked ESTIMATE.
 
-**Contents:** [Quick navigation](#quick-navigation) · [What Unit-1 is](#what-unit-1-is) · [Current status](#current-status-main-dec-21-2026) · [Main history](#main-history-dec-13-2026) · [Frame CAD rev B](#frame-cad-rev-b) · [Motor setup](#motor-setup-six-foot-l) · [Roadmap decisions](#roadmap-decisions-implemented-in-pr-89) · [Roadmap order](#roadmap-order) · [Build, run and contribute](#how-to-build-run-tools-and-contribute) · [Repository layout and file index](#repository-layout) · [Gallery](#gallery-craigs-renders) · [Small-scale design](#small-scale-design-450600-mm-kept-for-the-record)
+**Contents:** [T-800 showcase](#watch-the-t-800-in-action) · [Quick navigation](#quick-navigation) · [What Unit-1 is](#what-unit-1-is) · [Current status](#current-status-main-dec-21-2026) · [Main history](#main-history-dec-13-2026) · [Frame CAD rev B](#frame-cad-rev-b) · [Motor setup](#motor-setup-six-foot-l) · [Roadmap decisions](#roadmap-decisions-implemented-in-pr-89) · [Roadmap order](#roadmap-order) · [Build, run and contribute](#how-to-build-run-tools-and-contribute) · [Repository layout and file index](#repository-layout) · [Gallery](#gallery-craigs-renders) · [Small-scale design](#small-scale-design-450600-mm-kept-for-the-record)
 
 ## Quick navigation
 
 | Area | Start here | What it covers |
 | :--- | :--- | :--- |
+| T-800 showcase sims | [`sim/robo_rampage_locomotion/README.md`](sim/robo_rampage_locomotion/README.md) | Runnable MuJoCo showcases: 18 MPH sprint, 6 ft high jump, 32 ft long jump, and kung fu |
 | Rev C full-size fab package | [`cad/fab_package_fullsize/README.md`](cad/fab_package_fullsize/README.md) | 12 full-size variants (standard and heavy-duty, male and female, in S 1524 mm, M 1676 mm and L 1830 mm): STEP models, BOMs, parts lists, draft drawings and build guidance (ESTIMATE). File index: [`cad/README.md`](cad/README.md) |
 | Six-foot L frame CAD rev B | [`cad/frame_6ftL/revB/README.md`](cad/frame_6ftL/revB/README.md) | The rev B frame fabrication CAD that the full-size package builds on |
 | Step 5 kicks and punches, 107.64 kg retune | [`sim/mujoco/step5_10764_retune/README_STEP5_10764_RETUNE.md`](sim/mujoco/step5_10764_retune/README_STEP5_10764_RETUNE.md) | Locked at 1,560/1,560 upright and strict across all 6 moves and 13 models (Linux-canonical simulation ESTIMATE); final controller `sim/mujoco/step5_10764_retune/checkpoints/v8_spin_linuxcanon_260_LOCK_ALL13.py` |

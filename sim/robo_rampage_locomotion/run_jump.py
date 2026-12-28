@@ -31,7 +31,7 @@ from host import StandaloneHost  # noqa: E402
 from jump_input import JumpButton, plan_for_launch  # noqa: E402
 from physics_jump import PhysicsJumper, compute_jump_plan  # noqa: E402
 from physics_running import PhysicsRunner  # noqa: E402
-from run_sprint import MPH_PER_MPS, gait_mode_for, pelvis_tilt_deg  # noqa: E402
+from run_sprint import MPH_PER_MPS, Playback, gait_mode_for, pelvis_tilt_deg  # noqa: E402
 
 CASES = (
     (0.00, False),
@@ -78,13 +78,15 @@ def held_from_button(button_hold_s: float, dt: float = 1.0 / 60.0) -> str | None
     return launch
 
 
-def simulate_jump(speed_mps: float, held: bool, dt: float = 1.0 / 60.0, viewer: bool = False, max_s: float = 6.0) -> dict:
+def simulate_jump(speed_mps: float, held: bool, dt: float = 1.0 / 60.0, viewer=False, max_s: float = 6.0) -> dict:
     plan = compute_jump_plan(speed_mps, held)
     jumper = PhysicsJumper()
     jumper.start_jump(takeoff_pose(speed_mps), speed_mps=speed_mps, held=held)
     view = None
     if viewer:
-        view = mujoco.viewer.launch_passive(jumper.model, jumper.data)
+        view = viewer if isinstance(viewer, Playback) else Playback()
+        label = f"{plan['tier']}  {speed_mps * MPH_PER_MPS:.1f} MPH  {'hold' if held else 'tap'}  target {plan['target_h'] / 0.3048:.1f} ft"
+        view.begin(jumper.model, label, 0.0, dt, height_marker_m=float(plan["target_h"]))
     phases = []
     peak_foot = 0.0
     peak_pelvis = 0.0
@@ -106,12 +108,12 @@ def simulate_jump(speed_mps: float, held: bool, dt: float = 1.0 / 60.0, viewer: 
         if res["landed_now"]:
             landed = True
         if view is not None:
-            view.sync()
+            view.add(jumper.data)
         if not res["active"]:
             end_tilt = pelvis_tilt_deg(jumper.data.qpos)
             break
-    if view is not None:
-        view.close()
+    if view is not None and not isinstance(viewer, Playback):
+        view.play()
     if end_tilt is None:
         end_tilt = pelvis_tilt_deg(jumper.data.qpos)
     return {
@@ -141,13 +143,16 @@ def main(argv=None) -> int:
     p.add_argument("--held", action="store_true")
     p.add_argument("--button-hold-s", type=float, default=None, help="simulate the jump button held this long; >= 0.085 s during the wind-up is a held jump")
     p.add_argument("--all", action="store_true", help="run the standing, walk, jog and sprint tap/hold cases")
-    p.add_argument("--viewer", action="store_true")
+    p.add_argument("--viewer", action="store_true", help="replay the jumps in the MuJoCo viewer (default in a terminal)")
+    p.add_argument("--headless", action="store_true", help="print results without opening the viewer")
     p.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
 
     cli = list(argv) if argv is not None else sys.argv[1:]
-    if args.all or (not cli):
-        results = [simulate_jump(s, h, viewer=False) for s, h in CASES]
+    show = args.viewer or (not args.headless and not args.json and sys.stdout.isatty())
+    pb = Playback() if show else False
+    if args.all or not [a for a in cli if a not in ("--viewer", "--headless")]:
+        results = [simulate_jump(s, h, viewer=pb) for s, h in CASES]
     else:
         held = bool(args.held)
         launch = None
@@ -155,13 +160,15 @@ def main(argv=None) -> int:
             launch = held_from_button(args.button_hold_s)
             plan = plan_for_launch(args.speed_mps, launch or "normal", button_still_held=False)
             held = bool(plan["held"])
-        results = [simulate_jump(args.speed_mps, held, viewer=args.viewer)]
+        results = [simulate_jump(args.speed_mps, held, viewer=pb)]
         if launch is not None:
             results[0]["button_launch"] = launch
             results[0]["button_hold_s"] = args.button_hold_s
 
     if args.json:
         print(json.dumps(results if args.all else results[0], indent=2))
+        if pb:
+            pb.play()
         return 0
     print("Robo Rampage jump sim")
     print("  measured jump height = peak rise from the standing pose (foot, pelvis, centre of mass)")
@@ -174,6 +181,8 @@ def main(argv=None) -> int:
             f"takeoff vz {r['takeoff_vz_mps']:.2f} m/s  landing tilt {r['landing_tilt_deg']:.1f} deg  "
             f"upright {r['upright_landing']}  phases {'>'.join(r['phases'])}{extra}"
         )
+    if pb:
+        pb.play()
     return 0
 
 
