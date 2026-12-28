@@ -4247,3 +4247,12 @@ Added standalone headless sims under `sim/robo_rampage_locomotion/`: run_sprint.
 - Held sprint jump: target 1.830 m; measured foot rise 1.705 m (5.59 ft), pelvis rise 1.528 m, CoM rise 1.608 m; landed upright.
 - `tools/buildability/BASELINE.md` untouched.
 - The two mocap clips are stored as base64 text (`.npz.b64`) because the GitHub upload path only takes text; `sim/robo_rampage_locomotion/physics_running.py` decodes the gait clip on load.
+
+## 2026-12-27, night PT - T-800 showcase sims: T-800_Runs, T-800_Jumps, T-800_Kung-Fu (Jaden; Craig asked to publish the sims so anyone can run them)
+
+Added three runnable showcase sims to `sim/robo_rampage_locomotion/`, each with its own launcher, plus the T-800 model under `assets/t800/` and the precomputed trajectories `assets/showcase_physics.npz`, `assets/showcase_jumps.npz`, and `assets/showcase_kungfu.npz`. The root README and the folder README explain how to run them. Test: `test/sim/test_t800_showcase_sims.py`.
+
+- T-800_Runs median measured speeds: walk 2.80, power walk 5.67, jog 11.85, sprint 17.77 MPH.
+- T-800_Jumps: standing high jump 6.06 ft; sprint long jump 5.66 ft high and 32.3 ft long.
+- T-800_Kung-Fu: ten moves replayed from recorded MuJoCo physics trajectories.
+- `tools/buildability/BASELINE.md` and held-out evals untouched. No videos committed.
