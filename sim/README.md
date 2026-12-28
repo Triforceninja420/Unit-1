@@ -291,3 +291,13 @@ Status write-up: [`docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md`](../docs/sim/DEEPMIM
 | `sim/mujoco/step11_10764_acrobatics/step11_lib.py` | Step 11 107.64 kg acrobatics: 8-profile acrobatics controller (Tier A jumps and Tier B flips) with landing balance and optional actuator-scale hooks (ESTIMATE) |
 | `sim/mujoco/step11_10764_acrobatics/verify_step11.py` | Step 11 107.64 kg acrobatics: Linux-canonical 312-run verification script (ESTIMATE) |
 
+| `sim/robo_rampage_locomotion/README.md` | Robo Rampage locomotion showcase sims: how to install and run the headless 18 MPH sprint and 6 ft jump sims, what is physics-driven versus reference-guided, measured results, and the game tweaks that enable them |
+| `sim/robo_rampage_locomotion/run_sprint.py` | Headless 18 MPH sprint sim; prints commanded and measured speed (simulation estimate) |
+| `sim/robo_rampage_locomotion/run_jump.py` | Headless jump sim for the speed-gated tap and held jumps, including the 6 ft held sprint jump; prints measured jump height (simulation estimate) |
+| `sim/robo_rampage_locomotion/host.py` | Stand-in for the game character object that PhysicsRunner reads and writes |
+| `sim/robo_rampage_locomotion/jump_input.py` | Game jump-button logic: 0.12 s wind-up, 0.085 s hold threshold, 0.18 s landing cooldown |
+| `sim/robo_rampage_locomotion/physics_running.py` | PhysicsRunner, the Robo Rampage running controller (walk, jog, 18 MPH sprint) |
+| `sim/robo_rampage_locomotion/physics_jump.py` | PhysicsJumper and compute_jump_plan, the speed-gated actuated jump |
+| `sim/robo_rampage_locomotion/requirements.txt` | Python packages for the locomotion sims (mujoco, numpy) |
+| `sim/robo_rampage_locomotion/assets/mocap/unit1_game_char_v4_ref.npz.b64` | Gait reference clips used by the running controller (idle, walk, power_walk, jog, sprint) |
+| `sim/robo_rampage_locomotion/assets/mocap/cmu_jump_stand_16_02.npz.b64` | Retargeted CMU 16_02 standing jump clip, included for reference; the physics jump does not read it |
