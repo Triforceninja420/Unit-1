@@ -4238,3 +4238,12 @@ Checkpoint only, not a locomotion sign-off and not a spec change. Summary: `docs
 - This entry is appended only; earlier entries are unchanged.
 
 No approved spec changed with this entry.
+
+## 2026-12-27, evening PT - Robo Rampage 18 MPH sprint and 6 ft jump showcase sims (Jaden; Craig asked for testable run and jump sims on GitHub)
+
+Added standalone headless sims under `sim/robo_rampage_locomotion/`: run_sprint.py (18 MPH sprint) and run_jump.py (speed-gated tap and held jumps, including the held sprint jump planned at 1.83 m / 6 ft), with the game controller code, a small host stand-in, the jump button logic, and the gait reference clips. The README in that folder gives install and run commands, says what is physics-driven and what is reference-guided, and lists the game tweaks behind the 18 MPH run and 6 ft jump. Test: `test/sim/test_robo_rampage_locomotion.py` (MuJoCo runs skipped when MuJoCo is missing).
+
+- Measured on Craigs-Desktop, MuJoCo 4.1.0: sprint commanded 8.050 m/s (18.01 MPH), measured stance-foot speed 8.128 m/s (18.18 MPH), 0 trips. Forward travel in the run sim is imposed by the caller; the pelvis is held near the origin.
+- Held sprint jump: target 1.830 m; measured foot rise 1.705 m (5.59 ft), pelvis rise 1.528 m, CoM rise 1.608 m; landed upright.
+- `tools/buildability/BASELINE.md` untouched.
+- The two mocap clips are stored as base64 text (`.npz.b64`) because the GitHub upload path only takes text; `sim/robo_rampage_locomotion/physics_running.py` decodes the gait clip on load.
