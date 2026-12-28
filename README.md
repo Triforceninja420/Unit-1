@@ -34,6 +34,21 @@ Nothing has been built or measured. Every mass, cost, torque, sim and timeline f
 | Documents by topic | [`docs/README.md`](docs/README.md) | Index of every document under `docs/` |
 | Specs and build | [`docs/MASTER_SPEC.md`](docs/MASTER_SPEC.md), [`docs/overview/SPEC_SHEET.md`](docs/overview/SPEC_SHEET.md), [`docs/build/BUILDERS_GUIDE.md`](docs/build/BUILDERS_GUIDE.md), [`docs/parts/BOM.md`](docs/parts/BOM.md) | Master spec, one-page spec sheet, build order and bill of materials |
 
+## Try the T-800 showcase sims
+
+Three MuJoCo sims you can run yourself: `T-800_Runs` (walk up to an 18 MPH sprint), `T-800_Jumps` (a 6 ft standing jump and a 32 ft sprint long jump), and `T-800_Kung-Fu` (ten martial-arts moves).
+
+```
+pip install -r sim/robo_rampage_locomotion/requirements.txt
+python sim/robo_rampage_locomotion/T-800_Runs.py
+python sim/robo_rampage_locomotion/T-800_Jumps.py
+python sim/robo_rampage_locomotion/T-800_Kung-Fu.py
+```
+
+> **Note:** `T-800_Kung-Fu` is a first pass. We are polishing up the kung fu next week.
+
+Details are in [`sim/robo_rampage_locomotion/README.md`](sim/robo_rampage_locomotion/README.md).
+
 ## What Unit-1 is
 
 - **Active design:** the six-foot L full-size humanoid (FS-L, 1830 mm), built first. It is a straight scaling of the small-scale L (584 mm) at k = 1830/584, with its own stock-first actuator set ("B-lite", then "scenario C" and the later passes; see the status table below).

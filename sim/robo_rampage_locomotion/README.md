@@ -1,3 +1,38 @@
+# T-800 showcase sims
+
+Three MuJoCo showcase sims of the T-800 that anyone can run. Each one opens the MuJoCo viewer and loops.
+
+| Sim | What it shows |
+| --- | --- |
+| `T-800_Runs` | One continuous arc: idle, walk (aiming for 3 MPH), power walk (6 MPH), jog (12 MPH), sprint (18 MPH), then slowing back down. The on-screen speed is measured from the planted foot. |
+| `T-800_Jumps` | A maximum standing high jump of about 6 ft, and a sprint long jump of about 32 ft that lands straight back into a sprint. |
+| `T-800_Kung-Fu` | Ten martial-arts moves: flow combo, karate chop, boxing combo, elbow strike, front snap kick, side thrust kick, roundhouse kick, low sweep, spinning heel kick, and flying jump kick. |
+
+> **Note:** `T-800_Kung-Fu` is a first pass. We are polishing up the kung fu next week.
+
+## Run the showcase sims
+
+Python 3.10 or newer. From the repository root:
+
+```
+pip install -r sim/robo_rampage_locomotion/requirements.txt
+python sim/robo_rampage_locomotion/T-800_Runs.py
+python sim/robo_rampage_locomotion/T-800_Jumps.py
+python sim/robo_rampage_locomotion/T-800_Kung-Fu.py
+```
+
+On macOS, use `mjpython` instead of `python` so the MuJoCo viewer can open. Add `--headless` to print the results without opening a window.
+
+The viewers replay trajectories that were computed ahead of time and stored in `assets/`:
+
+- `showcase_physics.npz.b64`: the run arc. MuJoCo integrates gravity and foot-ground contact while PD actuators track a mocap gait. Facing, forward travel, and pelvis height are assisted toward the mocap. The walk segment is the mocap itself.
+- `showcase_jumps.npz.b64`: the jumps. Takeoff comes from leg push-off and the flight is under gravity, with the takeoff and landing blended into sprint strides. The standing jump uses a boosted push-off to show the robot at its limit.
+- `showcase_kungfu.npz.b64`: recorded MuJoCo physics trajectories from the Unit-1 kung fu work, retargeted onto the T-800 by joint name and grounded to the floor.
+
+`assets/t800/` holds the T-800 model, meshes, and textures the viewers draw.
+
+---
+
 # Robo Rampage locomotion sims: 18 MPH run and 6 ft jump
 
 Standalone, headless MuJoCo sims of the Robo Rampage game character (the T-800 rig used by the game).
