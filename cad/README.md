@@ -46,7 +46,7 @@ Render with `openscad --hardwarnings` (CI checks `cad/femur_knee.scad`; `tools/p
 
 ## Six-foot L frame fabrication CAD, rev B (cad/frame_6ftL/revB/)
 
-> **OUT OF DATE (Dec 30, 2026):** still the old 448.1 mm tube schedule from the Dec 12 scaling; not rebuilt for the T-800 body (TODO).
+> **Rebuilt for the T-800 body (Dec 30, 2026):** frame STEP files, parts list and masses regenerated on the T-800 proportions (thigh 446.7 mm, shank 416.9 mm, upper arm 317.7 mm, forearm 268.0 mm). DRAFT ESTIMATE.
 
 Added 2026-12-12 (Craig approved the push at 8:44 PM PT). Rev A of this package was never committed to the repo, so rev B is the first frame fab CAD here; it sits under cad/ with the other CAD. Basis: main 1fd128a (PR #72) with S31 as the MyActuator X8-90 1:1. Loose STL meshes are git-ignored, so they are only inside the zip. The binary files (PDFs, preview PNGs, zip) are on Google Drive, not in the repo: see cad/frame_6ftL/revB/BINARIES_ON_DRIVE.md. DRAFT for review; masses and costs are ESTIMATES.
 
@@ -134,7 +134,7 @@ Added 2026-12-12 (Craig approved the push at 8:44 PM PT). Rev A of this package 
 
 ## Full-size fab package, Rev C (`cad/fab_package_fullsize/` — 12 variants)
 
-> **OUT OF DATE (Dec 30, 2026):** still the old proportions and 448.1 mm tube schedule from the Dec 12 scaling; not rebuilt for the T-800 body (TODO).
+> **Rebuilt for the T-800 body (Dec 30, 2026):** all 12 variants, the carbon tube cut schedule, dimension tables and drawings regenerated on the T-800 proportions. DRAFT ESTIMATE.
 
 Rev C Design Release of the full-size fabrication package: FS-S (1524 mm), FS-M (1676 mm) and FS-L (1830 mm), each in standard and heavy-duty tiers and male and female frames (12 variants). Start at `cad/fab_package_fullsize/README.md`. Every dimension, mass and cost is an ESTIMATE; procurement, stock checks and DFM are for the fabricator. Indexed here on 2026-12-21 so this page lists every tracked file under `cad/` (checked by `test/repo/test_folder_readmes.py`).
 
@@ -158,6 +158,8 @@ Rev C Design Release of the full-size fabrication package: FS-S (1524 mm), FS-M 
 | `cad/fab_package_fullsize/full_assemblies_summary.json` | full-robot assembly STEP summary per variant: solids, validity, bounding box |
 | `cad/fab_package_fullsize/missing_cad_report.json` | report on the frame CAD added for the variants that had none |
 | `cad/fab_package_fullsize/subassemblies_summary.json` | lower-leg and upper-torso subassembly summary per variant |
+| `cad/fab_package_fullsize/t800_envelope_rebuild_log.json` | log of the T-800 envelope STEP rebuild: source model, solid count and model mass per variant |
+| `cad/fab_package_fullsize/t800_variant_rebuild_log.json` | log of the T-800 variant frame STEP rebuild: scale or female factors per variant |
 | `cad/fab_package_fullsize/variant_dimensions_ESTIMATE.csv` | variant dimensions, scales and masses for all 12 full-size variants (ESTIMATE) |
 
 ### Generator and audit scripts (`cad/fab_package_fullsize/scripts/`)
@@ -179,6 +181,9 @@ Rev C Design Release of the full-size fabrication package: FS-S (1524 mm), FS-M 
 | `cad/fab_package_fullsize/scripts/make_drawings.py` | per-part draft drawing sheets and envelope layout sheet for each variant (DRAFT, ESTIMATE) |
 | `cad/fab_package_fullsize/scripts/rebuild_female_and_hd.py` | rebuilds the standard female and all HD frame parts (O3, O4) |
 | `cad/fab_package_fullsize/scripts/stepgeo.py` | STEP geometry helpers (bounding boxes) |
+| `cad/fab_package_fullsize/scripts/rebuild_t800_envelopes.py` | regenerates the 12 variant sim-model envelope STEP files from the T-800 Step 6 models (Dec 30, 2026, ESTIMATE) |
+| `cad/fab_package_fullsize/scripts/rebuild_t800_variants.py` | rebuilds the 12 variant frame STEP sets and frame parts lists on the T-800 rev B basis (Dec 30, 2026, ESTIMATE) |
+| `cad/fab_package_fullsize/scripts/update_t800_dimensions.py` | refreshes the variant dimension tables, sim masses and variant sheet dimension tables for the T-800 proportions (Dec 30, 2026, ESTIMATE) |
 | `cad/fab_package_fullsize/scripts/t10.py` | scratch check script used while building the package |
 | `cad/fab_package_fullsize/scripts/t11.py` | scratch check script used while building the package |
 | `cad/fab_package_fullsize/scripts/t3.py` | scratch check script used while building the package |
