@@ -4266,3 +4266,34 @@ Test plumbing only. No model, controller, parameter, tolerance, pass criterion (
 - `test/sim/test_eval_sets10.py::test_saved_file_is_the_frozen_draw`: Git for Windows has core.autocrlf=true, so `sim/mujoco/results/floor_eval10.json` is checked out with CRLF and its raw-byte sha256 no longer matched the frozen LF hash. The test now undoes only the CRLF-to-LF checkout conversion before hashing and comparing. The frozen hash itself is unchanged, and any content change still fails.
 - `test/sim/test_stair_test.py::test_one_flight_runs_end_to_end`: on the box, `/workspace/walkctl/models8` exists as a symlink to a folder without the `clrfull_S` model, so the directory check did not skip and the test failed with FileNotFoundError. The guard now checks for the clrfull_S model meta file the test actually loads, the same way `test/sim/test_walk8_runner.py` checks for its model file. The stair pass rule is unchanged.
 - GitHub Actions CI on main (eb98ebd9) was already green: 921 passed, 45 skipped, because CI runs on Linux, which reads text as UTF-8 and checks files out with LF line endings.
+
+## 2026-12-30, 6:04–6:18 AM PT — Full-size Unit-1 whole-body T-800 reproportioning (Jaden)
+
+**Craig ruling (voice, 2026-12-30 6:04–6:18 AM PT):** The real full-size Unit-1 design in the repo must match the exact body proportions of the T-800 rig (`sim/robo_rampage_locomotion/assets/t800/human_t800.xml`, standing height 1.852 m) scaled by height (`K = 1.8385 / 1.852 = 0.992711`), across every segment in length, width, and depth.
+
+**Root cause of the prior proportions:**
+- The Dec 12 six-foot model (`sim/unit1_L_fullsize_6ft.json`, `sim/mujoco/models/six_foot_L_scenarioC/clrfull_L/unit1_L.xml`) uniformly scaled the 584 mm desktop L model by `1830 / 584 = 3.13356`.
+- That carried desktop-servo-driven proportions into the 6-ft robot: equal `110*s = 143 mm` thigh, shank, and upper arm became `448.1 mm` (`0.4481 m`); the Dec 10 three-STS3032-servo forearm (`161.25 mm`) became `505.3 mm` (`0.5053 m`); the desktop hand became `354.4 mm` (`0.3544 m`); and the `0.191 H` hip width became `349.5 mm` (`0.3495 m`).
+
+**Changes applied locally (no push; no controller retuning; `tools/buildability/BASELINE.md` and all held-out sets untouched):**
+- Added `sim/mujoco/reproportion_t800.py` (with `--check` guard and `sim/README.md` row) to reproportion `sim/mujoco/models/six_foot_L_scenarioC/clrfull_L/unit1_L.xml` and its meta JSON directly from `sim/robo_rampage_locomotion/assets/t800/human_t800.xml` scaled by 1.8385 / 1.852.
+- Updated `sim/mujoco/step6_10764_retune/eval/build_models_10764.py` to use repo-relative paths and regenerated all 13 Step 6 walking models (`sim/mujoco/step6_10764_retune/models/`, `sim/mujoco/step6_10764_retune/models/manifest_10764.json`).
+- Regenerated all 13 Step 5 kick models (`sim/mujoco/step5_10764_retune/models/`, `sim/mujoco/step5_10764_retune/manifest.json`) from the reproportioned reference via `sim/mujoco/fullsize_parametric.py` and `sim/mujoco/roadmap_step4_kf_rescore.py`.
+- Appended Section 24 (mass deltas, ESTIMATES) to `docs/overview/FULLSIZE_MASS_BUDGET.md`.
+
+**Old -> New segment summary on `six_foot_L_scenarioC` (metres; mass deltas are ESTIMATES):**
+- Hip width: `0.3495 -> 0.2065 m` (0.591x); shoulder width: `0.4740 -> 0.4487 m` (0.947x)
+- Pelvis -> shoulder z: `0.5270 -> 0.5708 m` (1.083x); pelvis -> neck z: `0.6054 -> 0.6006 m` (0.992x); pelvis/torso box: `0.285 x 0.350 x 0.527 -> 0.220 x 0.338 x 0.571 m`
+- Thigh (hip -> knee): `0.4481 -> 0.4467 m` (0.997x), cross-section `0.090 x 0.157 -> 0.114 x 0.128 m`
+- Shin / shank (knee -> ankle): `0.4481 -> 0.4169 m` (0.930x), cross-section `0.090 x 0.126 -> 0.125 x 0.088 m`
+- Upper arm (shoulder -> elbow): `0.4481 -> 0.3177 m` (0.709x), cross-section `0.090 x 0.126 -> 0.070 x 0.075 m`
+- Forearm (elbow -> wrist): `0.5053 -> 0.2680 m` (0.530x), cross-section `0.090 x 0.126 -> 0.065 x 0.076 m`
+- Hand (wrist -> fingertip): `0.041 x 0.208 x 0.354 -> 0.044 x 0.119 x 0.156 m` (rigid hand body; no separate finger bodies in `sim/mujoco/models/six_foot_L_scenarioC/clrfull_L/unit1_L.xml` or `sim/robo_rampage_locomotion/assets/t800/human_t800.xml`)
+- Foot + toes: ankle-to-sole `0.0925 -> 0.0695 m`, rear-foot box `0.221 x 0.196 x 0.093 -> 0.226 x 0.123 x 0.070 m`, total length incl. big toe `0.2782 -> 0.2841 m`, 5 toe bodies matched to T-800
+- Neck: `0.094 x 0.094 x 0.078 -> 0.070 x 0.117 x 0.064 m`
+- Head: `0.201 x 0.157 x 0.255 -> 0.220 x 0.178 x 0.240 m` (crown `+0.3038 m` above neck; sole-to-crown `1.8448 m`)
+- Scenario C total mass (ESTIMATE): `98.7386 -> 95.6963 kg` (`-3.0423 kg`, -3.08%).
+
+**Follow-up work required (not done in this pass):**
+- Retune the walking controllers (RETUNE_V3/V4 / Step 6 `sim/mujoco/step6_10764_retune/configs/cfg_m3_final.json`) and kung fu kick controllers (Step 5) for the narrower hips (206.5 mm vs 349.5 mm), narrower feet (123.1 mm vs 195.5 mm), and shorter shins/arms.
+- Rebuild the full-size CAD/fab packages (`cad/frame_6ftL/revB/`, `cad/fab_package_fullsize/`) to the new tube schedule.
