@@ -4297,3 +4297,33 @@ Test plumbing only. No model, controller, parameter, tolerance, pass criterion (
 **Follow-up work required (not done in this pass):**
 - Retune the walking controllers (RETUNE_V3/V4 / Step 6 `sim/mujoco/step6_10764_retune/configs/cfg_m3_final.json`) and kung fu kick controllers (Step 5) for the narrower hips (206.5 mm vs 349.5 mm), narrower feet (123.1 mm vs 195.5 mm), and shorter shins/arms.
 - Rebuild the full-size CAD/fab packages (`cad/frame_6ftL/revB/`, `cad/fab_package_fullsize/`) to the new tube schedule.
+
+## 2026-12-30, morning PT — T-800-proportioned FS-L-male (107.64 kg) stand, walk, push, and variable-speed run retune (Jaden; Craig: "Start retuning the walk-running")
+
+Opt-in configs only. `RETUNE_V3` remains default and reproducible; `sim/mujoco/step6_10764_retune/configs/cfg_m3_final.json`, `sim/mujoco/step9_10764_variable_speed/results/step9_final_cfg.json`, `tools/buildability/BASELINE.md`, C1-C10, fall rules, actuator limits, body geometry/masses, and all held-out eval sets are untouched. All metrics below are Linux-canonical MuJoCo simulation ESTIMATES on practice sets only (`eval_sets8.ROBUST + eval_sets8.TUNE` + `seed11` = 20 practice seeds; `eval_sets_push` = 40 practice backward-push episodes).
+
+**Root cause of the pre-retune fall (`seed0`, `end_tilt_deg = 33.2 deg`):**
+- Quiet standing was already stable (`pel_z = 0.916 m`, `roll = 0.00 deg`, `pitch = -0.10 deg`).
+- During walking, `FS-L-male` walked ~1.85 m upright before drifting laterally in roll (`roll = +4.7 deg -> +14.6 deg -> +29 deg`, `com_y = -0.06 -> -1.68 m`).
+- Cause: `RETUNE_V4` (`sim/mujoco/six_foot_hipyaw_ctl.py`) and `RETUNE_V3_TOKENS` assumed the old wide hips (`0.3495 m`, `hip_d = 0.178 m`) and wide feet (`0.1955 m`), whereas the T-800 body has `0.2065 m` hips (half-spacing `0.1032 m`) and `0.1231 m` feet. Over-wide `hip_d`, `b_off = 0.0221 m`, `wfloor = 0.8`, `swc = 0.3`, and softer roll gains (`kpg_hip_roll = 0.7637`, `kpg_ankle_roll = 0.9`) caused lateral instability.
+- In Step 9 variable-speed running (`sim/mujoco/step9_10764_variable_speed/step9_lib.py`), positive swing adduction (`adduct_0 = 0.025..0.06 rad`) pulled the swing foot inward across the narrower T-800 stance, causing foot-clearance clips on jog (`4.5 mm`) and speed transitions (`22.2 mm`), and the old `k_half = 0.50` foot-placement gain over-braked the shorter-shin T-800 legs at run/sprint speeds.
+
+**New opt-in configs added (local branch, no push/PR):**
+- `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v1.json` (`RETUNE_T800_V1`, README row in `sim/mujoco/step6_10764_retune/README.md`): `hip_d=0.1032`, `b_off=0.014`, `wfloor=0.7`, `swc=0.15`, `kpg_hip_roll=1.35`, `kpg_ankle_roll=1.20`, `kn_cfg={kpg:1.0, kvg:1.0, peak:358.19, w_knee_cut:12.7, w_damp:35}`.
+- `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v1.json` (`STEP9_T800_V1`, README row in `sim/mujoco/step9_10764_variable_speed/README.md`): zeros swing adduction (`adduct_0=0, adduct_k=0, adduct_max=0`) across all 6 tiers, plus `k_half=0.39`, `x_bias=-0.045`, `k_hp_prop=175.0`, `push_k=9.5` on `tier4_run` and `tier5_sprint`.
+
+**Practice-set verification results on T-800 `FS-L-male` (107.64 kg, ESTIMATES):**
+- Stand (20 practice seeds, `RETUNE_T800_V1`): **20/20 upright, 20/20 strict (100%)**, max tilt `0.41 deg`.
+- Flat walk (20 practice seeds, `RETUNE_T800_V1`): **18/20 upright, 18/20 strict (90.0%)**, median speed **`0.6592 m/s`** (old body: `90/95 = 94.7%`, median `0.5873 m/s`); remaining 2 fails are `friction_x0.7` and `mass_+4pct`.
+- Practice backward push (`eval_sets_push`, 40 episodes, `RETUNE_T800_V1`): **28/40 upright (70.0%), 26/40 strict (65.0%)** — `8/10` at `0.00 m/s`, `8/10` at `0.10 m/s`, `6/10` strict (`7/10` upright) at `0.15 m/s`, `4/10` strict (`5/10` upright) at `0.20 m/s` (old body PUSH19: `49/95 = 51.6%`).
+- Step 9 variable-speed ladder (`STEP9_T800_V1`, `FS-L-male` bare): **18/18 upright, 18/18 strict (100%)** across all 6 tiers on standard 3 practice seeds (`seed0..2`), and **115/120 upright (95.8%), 108/120 strict (90.0%)** across all 20 practice seeds:
+  - `tier1_normal_walk`: 20/20 strict, median `0.61 m/s` (max peak `0.97 m/s`)
+  - `tier2_fast_walk`: 20/20 strict, median `0.69 m/s` (max peak `1.19 m/s`)
+  - `tier3_jog`: 20/20 upright, 15/20 strict, median `0.87 m/s` (max peak `1.31 m/s`)
+  - `tier4_run`: 17/20 upright, 16/20 strict, median `1.07 m/s` (max peak `1.87 m/s`, 37.2% flight)
+  - `tier5_sprint`: 18/20 upright, 18/20 strict, median `1.08 m/s` (max peak `1.88 m/s`, 35.5% flight)
+  - `tier6_transition`: 20/20 upright, 19/20 strict (max peak `1.34 m/s`, 18.8% flight)
+
+**Remaining work:**
+- Extend `RETUNE_T800_V1` and `STEP9_T800_V1` to the other 12 full-size body targets (S/M/L x Standard/HD x Male/Female + `six_foot_L_ref`) and clothed Step 8 outfits.
+- Retune Step 5 kung fu kicks on the T-800 body and rebuild full-size CAD/fab packages when ready.
