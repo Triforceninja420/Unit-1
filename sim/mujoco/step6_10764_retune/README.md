@@ -28,3 +28,9 @@
 | six_foot_L_ref | 1830 | ref | male | 98.7386 | 110.9916 | 448.099 | 2 | `8a8c425729b1984c36af6ff9dff72f98` |
 
 See `manifest_10764.json` for the full per-model parameters (`k_val`, `rho`, `mass_ratio`). Its `root` and `xml` fields hold the build machine's absolute paths; the files are here under `models/<target>/clrfull_L/`.
+
+## Opt-in T-800 Retune Configs (2026-12-30)
+
+| Path | Description |
+| :--- | :--- |
+| `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v1.json` | Opt-in `RETUNE_T800_V1` stand/walk/push config for the T-800-proportioned `FS-L-male` (107.64 kg): `hip_d=0.1032`, `b_off=0.014`, `wfloor=0.7`, `swc=0.15`, `kpg_hip_roll=1.35`, `kpg_ankle_roll=1.20`. Practice verification (ESTIMATE): stand 20/20 strict (max tilt 0.41 deg), flat walk 18/20 strict (median 0.6592 m/s), practice backward push 26/40 strict (28/40 upright). `RETUNE_V3` and `sim/mujoco/step6_10764_retune/configs/cfg_m3_final.json` remain untouched. |
