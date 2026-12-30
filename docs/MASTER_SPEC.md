@@ -1,5 +1,7 @@
 # MASTER_SPEC.md — Unit-1 master spec: Craig's current specs and targets in one place
 
+> **Dec 30, 2026 (Craig, voice, 6:04–6:18 AM PT):** the real full-size Unit-1 body matches the T-800 rig proportions, scaled by height (K = 1.8385 / 1.852 = 0.992711), in length, width and depth. This replaces the Dec 12 uniform scaling of the 584 mm desktop L by 1830/584 for the full-size body. Segment dimensions and mass deltas (ESTIMATE): `docs/overview/FULLSIZE_MASS_BUDGET.md` section 24. The CAD tube lengths, the other 12 body targets, the Step 8 outfits and kung fu are still TODO on the new body.
+
 **Single source of truth for Craig's current specs.** Created 2026-12-11 by Jade to hold Craig's confirmed specs of 2026-12-11, 12:22 PM PT (`docs/DECISIONS.md`, same date). Where another doc disagrees with this page on the items below, **this page wins**, and the other doc should point here rather than copy it. Detail pages keep their own numbers; this page only records the specs, the targets and where the detail lives. Every sim or paper number is an ESTIMATE unless labeled otherwise; nothing has been built or measured.
 
 ## 1. Craig's specs of 2026-12-11, 12:22 PM PT

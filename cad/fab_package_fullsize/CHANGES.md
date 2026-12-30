@@ -1,5 +1,7 @@
 # CHANGES.md: full-size fab package
 
+> **OUT OF DATE (Dec 30, 2026):** this change log and the package describe the old proportions, including the 0.448099 m segments cited under O6. The sim reference `sim/mujoco/models/six_foot_L_scenarioC/` now has T-800 proportions (thigh 446.7 mm, shank 416.9 mm, upper arm 317.7 mm, forearm 268.0 mm). TODO: CAD rebuild. No CAD file here was changed.
+
 Dec 20, 2026, local only. Nothing committed or pushed. No existing design file was changed or deleted. Everything is new under `cad/fab_package_fullsize/`.
 
 - Added sim-model envelope STEP files for all 12 variants (layout, ESTIMATE).

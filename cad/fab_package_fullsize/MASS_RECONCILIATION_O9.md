@@ -1,5 +1,7 @@
 # MASS_RECONCILIATION_O9.md: FS-L-male Mass Reconciliation (O9 — RESOLVED)
 
+> **Dec 30, 2026 note:** the sim models were reproportioned to the T-800 rig. The Step 3 FS-L-male sim mass is now 93.4175 kg and the Scenario C reference 95.6963 kg (ESTIMATES); the Step 5/6 sets stay anchored at FS-L-male = 107.64 kg. The figures below are the Dec 20 reconciliation on the old proportions. See `docs/overview/FULLSIZE_MASS_BUDGET.md` section 24.
+
 Design Release (Rev C), Dec 20, 2026 (modeled design estimate).
 
 ## Adopted Design Baseline
