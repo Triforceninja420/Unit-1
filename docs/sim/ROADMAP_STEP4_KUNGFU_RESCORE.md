@@ -1,5 +1,7 @@
 # ROADMAP_STEP4_KUNGFU_RESCORE.md — kung fu re-score at the 20/20 bar under compliant skin, self-collision and 11 deg shoulder roll (Roadmap Step 4)
 
+> **Dec 30, 2026 note:** the six-foot L Scenario C reference was reproportioned to the T-800 rig (95.6963 kg, ESTIMATE; was 98.74 kg). The masses and kung fu scores below describe the old proportions, and kung fu has not been retuned on the T-800 body yet (TODO).
+
 Jaden, 2026-12-18. Roadmap Step 4: re-score the 11 kung fu forms at the 20/20 bar (20 practice perturbations per form, 100/100 per form across the five weight models) under the committed harness physics: compliant 2 mm Dragon Skin 10 skin (eab1314), body-to-body self-collision (ea87103) and the 11 deg outward shoulder-roll start pose (bfa4a4c). Every sim number here is a MuJoCo ESTIMATE; nothing has been built or measured. Script: sim/mujoco/roadmap_step4_kf_rescore.py. The kung fu controller and every move definition are used exactly as committed (no rebuild, no retune: that is Step 5). The committed harness sim/mujoco/kungfu_zerofall.py is not edited. Only the 20 practice perturbations (seed0-seed4, seed7-seed11, knee, mass, friction and combined runs) are used; no held-out eval set is imported or run.
 
 ## 1. Targets and method

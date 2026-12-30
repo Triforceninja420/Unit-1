@@ -819,3 +819,48 @@ Basis: section 22 (roll RS04 and yaw RS03 applied), 109.26 kg and $35,946.27 (ES
 Built from the 109.26 kg model with the masses placed where the parts sit (battery at the rear pod point in the pelvis, neck tilt at the neck axis, protraction split between the girdle elevation and protraction links, brackets on the shoulder roll links) and the new caps (neck tilt 14 N·m, protraction 36 N·m): **107.64 kg** (local, not in the repo). Practice 19-run battery on this model with RETUNE_PR89 and the arm walking limits (local run, ESTIMATE): **17/19 strict** (fails knee_x1.01 and mass_+3pct; mass_+4pct and mass_+6pct pass), median speed 0.695 m/s, against 16/19 for the same setting at 109.26 kg. On the new parts: neck tilt peak 9.9 N·m (14 N·m cap, not reached), protraction peak 28.5 N·m and RMS 7.06 N·m worst run (x 1.25 = 35.6 N·m, inside the RS06's 36 / 11). Hip roll RMS worst run 157.5 N·m, over the X15-450's 145 N·m rating. Feet still cross on 14 of 19 runs (leg gap down to -52.2 mm).
 
 **For the fabricator:** RS06 protraction and RS00 neck tilt mounting and CAN addressing; 13S5P pack build; reserve bank lowering-power sizing; bracket redraws.
+
+---
+
+## 24. T-800 whole-body reproportioning (2026-12-30, ESTIMATE)
+
+**Craig ruling (2026-12-30, 6:04–6:18 AM PT, voice):** match every body segment of the full-size Unit-1 design to the T-800 rig (`sim/robo_rampage_locomotion/assets/t800/human_t800.xml`, standing height 1.852 m) scaled by height (`K = 1.8385 / 1.852 = 0.992711`), in length, width, and depth.
+
+**Origin of the prior proportions:** the Dec 12 six-foot model uniformly scaled the desktop 584 mm L model by `1830 / 584 = 3.13356`, inflating its equal 143 mm thigh/shank/upper-arm bars to 448.1 mm, its 3-servo forearm to 505.3 mm, its hand to 354.4 mm, and its 0.191 H hip width to 349.5 mm.
+
+**Generator:** `sim/mujoco/reproportion_t800.py` updates `sim/mujoco/models/six_foot_L_scenarioC/clrfull_L/unit1_L.xml` and its meta JSON, from which `sim/mujoco/fullsize_parametric.py`, the 13 Step 6 walking models (`sim/mujoco/step6_10764_retune/models/`), and the 13 Step 5 kick models (`sim/mujoco/step5_10764_retune/models/`) are regenerated.
+
+**Mass delta on the 98.74 kg Scenario C reference (all ESTIMATES; fixed catalog actuators, end fittings, battery, and electronics held constant while CF tubes, PETG shell, Dragon Skin 10 skin, and fasteners scale with segment geometry):**
+
+| Segment | Old mass (kg) | New mass (kg, ESTIMATE) | Delta (kg) | Geometry driver |
+| :--- | ---: | ---: | ---: | :--- |
+| Pelvis / torso | 36.8325 | 36.2085 | -0.6240 | Hip width 349.5 -> 206.5 mm, torso box 285 x 350 x 527 -> 220 x 338 x 571 mm |
+| Upper arm (x2) | 4.1960 | 3.6966 | -0.4994 | Length 448.1 -> 317.7 mm (0.709x), cross-section 90 x 126 -> 70 x 75 mm |
+| Forearm (x2) | 3.3550 | 2.6558 | -0.6992 | Length 505.3 -> 268.0 mm (0.530x), cross-section 90 x 126 -> 65 x 76 mm |
+| Hand (x2) | 3.2800 | 2.5220 | -0.7580 | 41 x 208 x 354 -> 44 x 119 x 156 mm (0.440x length, 0.571x width) |
+| Thigh (x2) | 10.6216 | 10.6110 | -0.0106 | Length 448.1 -> 446.7 mm (0.997x), cross-section 90 x 157 -> 114 x 128 mm |
+| Shank / shin (x2) | 13.7490 | 13.5092 | -0.2398 | Length 448.1 -> 416.9 mm (0.930x), cross-section 90 x 126 -> 125 x 88 mm |
+| Foot + toes (x2) | 3.5210 | 3.2372 | -0.2838 | Rear-foot box 221 x 196 x 93 -> 226 x 123 x 70 mm; toes matched to T-800 |
+| Head | 1.8426 | 1.9150 | +0.0724 | 201 x 157 x 255 -> 220 x 178 x 240 mm |
+| **Total Scenario C ref** | **98.7386** | **95.6963** | **-3.0423** | **-3.08% (ESTIMATE); Step 5/6 107.64 kg basis remains anchored to FS-L-male = 107.64 kg** |
+
+Note: CAD/fab packages (`cad/frame_6ftL/revB/`, `cad/fab_package_fullsize/`) still reflect the pre-reproportioning 448.1 mm tube schedule and require a CAD rebuild pass.
+
+**Retune status on the T-800 body (Dec 30, 2026, practice seeds, MuJoCo simulation ESTIMATES):** opt-in `RETUNE_T800_V2` on `FS-L-male` (107.64 kg): stand 20/20 strict, flat walk 20/20 strict (median 0.6600 m/s), practice backward push 23/40 strict; an alternative setting (`wfloor=0.60`, default `swing_id=0.50`) gets 30/40 strict on push with flat walk 19/20, and a follow-up is in progress. Opt-in `STEP9_T800_V2`: all 6 tiers 20/20 strict (120/120); run median 0.98 m/s, peak 1.84 m/s; sprint median 0.95 m/s, peak 1.72 m/s. V1 scored flat walk 18/20 and push 26/40 strict. `RETUNE_V3` stays the default. Still TODO: the other 12 full-size body targets, the Step 8 outfits and kung fu.
+
+## 25. T-800 CAD and fab package rebuild (2026-12-30, ESTIMATE)
+
+The CAD and fab packages named in the note of section 24 were rebuilt on the T-800 proportions (local branch, nothing pushed).
+
+| Item | Before (Dec 12 proportions) | After (T-800, ESTIMATE) |
+| :--- | ---: | ---: |
+| Six-foot L thigh tube cut length, incl. sockets | 410.1 mm | 413.3 mm |
+| Six-foot L shank tube cut length, incl. sockets | 155.0 mm | 155.0 mm (shortening taken in the taper box and ankle yoke) |
+| Six-foot L upper arm tube cut length, incl. sockets | 403.5 mm | 277.7 mm |
+| Six-foot L forearm tube cut length, incl. sockets | 465.1 mm | 233.0 mm |
+| Six-foot L torso longeron cut length, incl. sockets | 529.6 mm | 573.4 mm |
+| rev B frame parts, as modelled | 19.465 kg | 18.657 kg |
+| rev B frame parts, after P1 pocketing | 15.637 kg | 14.980 kg |
+| Scenario C reference body | 98.7386 kg | 95.6963 kg (unchanged by this rebuild) |
+
+The Step 5/6 basis stays anchored at FS-L-male = 107.64 kg. The Step 3 FS-L-male parametric sim mass on the T-800 proportions is 93.42 kg (ESTIMATE). Frame part masses are from the regenerated STEP volumes (7075-T651 at 2.81 g/cm3, 6061-T6 at 2.70 g/cm3).

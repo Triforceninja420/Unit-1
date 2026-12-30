@@ -3,7 +3,7 @@
  "s": 4.073630136986302,
  "H_mm": 1830,
  "mass_case": "mid",
- "link_mm": 448.0993150684932,
+ "link_mm": 431.829,
  "mass_budget": {
   "final_kg": [
    14.753151367685469,
@@ -21,12 +21,12 @@
   "before_g": 14466.056709096862,
   "delta_g": 1470.0626984286064
  },
- "hip_width_mm": 349.53000000000003,
- "shoulder_width_mm": 473.97,
- "torso_height_mm": 527.0399999999998,
- "ankle_height_mm": 73.70136986301382,
- "foot_length_mm": 278.16,
- "foot_width_mm": 195.5342465753425,
+ "hip_width_mm": 206.484,
+ "shoulder_width_mm": 448.705,
+ "torso_height_mm": 570.809,
+ "ankle_height_mm": 69.49,
+ "foot_length_mm": 284.114,
+ "foot_width_mm": 123.096,
  "stance": {
   "x_mm": -61.10445205479452,
   "y_mm": -885.8578767123288,
@@ -1113,5 +1113,15 @@
    "rho": 0.1571016948094949,
    "source": "/workspace/unit1_massred/sim/budget.json"
   }
- }
+ },
+ "proportions_source": "sim/robo_rampage_locomotion/assets/t800/human_t800.xml (scaled by 1.8385/1.852; Craig ruling 2026-12-30)",
+ "thigh_mm": 446.72,
+ "shank_mm": 416.938,
+ "upper_arm_mm": 317.667,
+ "forearm_mm": 268.032,
+ "hand_length_mm": 155.856,
+ "hand_width_mm": 118.728,
+ "hand_thickness_mm": 43.878,
+ "pelvis_to_neck_mm": 600.59,
+ "total_mass_kg_estimate": 95.6963
 }

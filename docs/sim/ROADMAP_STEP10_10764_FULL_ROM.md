@@ -1,5 +1,7 @@
 # ROADMAP_STEP10_10764_FULL_ROM.md — Roadmap Step 10: full human range of motion on the 107.64 kg basis, 2,160/2,160 strict (ESTIMATE)
 
+> **Dec 30, 2026 note:** the underlying full-size models were regenerated with T-800 proportions. The results below were measured on the old proportions and have not been re-verified on the T-800 body.
+
 Roadmap Step 10 takes Unit-1 through **8 full-body human range-of-motion profiles** (deep squat, 3-way lunges, 4-axis torso, upper-body reach, 3D hip mobility, kneel / floor-touch recovery, single-leg balance with reach, and a continuous full-body ROM flow) across all **13 full-size targets** and all **8 Step 8 garment sets** (bare + 7 clothed outfits including flip-flops, boots, 75 mm heels, and wedding gown with floor train).
 
 **Result: 2,160/2,160 upright and 2,160/2,160 strict (100.0%, 0 errors).** 720 model-outfit-profile cells (90 valid model-outfit pairs: 13 models × 6 unisex outfits + 6 female models × 2 women's outfits, × 8 ROM profiles) × 3 practice seeds (`seed0`, `seed1`, `seed2`). Linux-canonical MuJoCo simulation **ESTIMATES** on the 107.64 kg basis, honest rated B-lite torque-speed curves, practice sets only (`eval_sets8` seeds), all held-out evaluation sets untouched.

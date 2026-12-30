@@ -1,0 +1,74 @@
+{
+  "config_name": "RETUNE_T800_V2",
+  "opt_in": true,
+  "default_unchanged": "RETUNE_V3, cfg_m3_final.json, and cfg_t800_walk_v1.json (RETUNE_T800_V1) remain untouched and reproducible.",
+  "basis": "107.64 kg full-size T-800-proportioned FS-L-male (Linux-canonical MuJoCo simulation ESTIMATES; practice sets only, held-out sets untouched)",
+  "date_pt": "2026-12-30",
+  "author": "Jaden",
+  "changes_vs_v1": {
+    "wfloor": "0.70 -> 0.60 (allows lateral DCM capture step closer to narrow 0.2065 m T-800 hip spacing)",
+    "swing_id": "0.50 -> 0.15 (scales down swing-leg inverse-dynamics feedforward for the lighter/shorter T-800 shin and narrower foot, eliminating lateral roll kicks)"
+  },
+  "FS-L-male": {
+    "p_overrides": {
+      "hip_d": 0.1032,
+      "swing_id": 0.15
+    },
+    "g_overrides": {
+      "b_off": 0.014
+    },
+    "extra_tok": "+wfloor=0.60+kpg_hip_roll=1.35+kpg_ankle_roll=1.20",
+    "swc": 0.15,
+    "kn_cfg": {
+      "kpg": 1,
+      "kvg": 1,
+      "peak": 358.19,
+      "w_knee_cut": 12.7,
+      "w_damp": 35
+    },
+    "practice_verification": {
+      "protocol": "eval_sets8.ROBUST + eval_sets8.TUNE (19 seeds) + seed11 (20 total); eval_sets_push (40 episodes, 10 practice runs x 4 dv levels)",
+      "stand_20": {
+        "upright": 20,
+        "strict": 20,
+        "total": 20,
+        "max_tilt_deg": 0.41
+      },
+      "flat_walk_20": {
+        "upright": 20,
+        "strict": 20,
+        "total": 20,
+        "median_speed_mps": 0.66,
+        "fails": []
+      },
+      "push_practice_40": {
+        "upright": 24,
+        "strict": 23,
+        "total": 40,
+        "by_dv_mps": {
+          "0.00": {
+            "upright": 8,
+            "strict": 8,
+            "total": 10
+          },
+          "0.10": {
+            "upright": 7,
+            "strict": 6,
+            "total": 10
+          },
+          "0.15": {
+            "upright": 5,
+            "strict": 5,
+            "total": 10
+          },
+          "0.20": {
+            "upright": 4,
+            "strict": 4,
+            "total": 10
+          }
+        },
+        "note_push_optimal_variant": "Keeping wfloor=0.60 with default swing_id=0.50 (G5_wf060) scores 30/40 strict (30/40 upright) on eval_sets_push (8/10, 9/10, 7/10, 6/10) and 19/20 strict on flat walk (median 0.6599 m/s, only seed8 fails)."
+      }
+    }
+  }
+}

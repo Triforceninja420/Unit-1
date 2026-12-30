@@ -1,5 +1,7 @@
 # Unit-1 full-size fab package (Rev C — Design Release — Ready for Fabricator DFM Review, local only)
 
+> **Rebuilt for the T-800 body (Dec 30, 2026).** The frame STEP files, the 12 variant packages (STEP, assemblies, covers, envelopes and drawings), the carbon tube cut schedule and the dimension tables now follow the T-800 proportions of `sim/mujoco/models/six_foot_L_scenarioC/` (thigh 446.7 mm, shank 416.9 mm, upper arm 317.7 mm, forearm 268.0 mm, hand 155.9 mm, hip width 206.5 mm). Six-foot L cut lengths including sockets (ESTIMATE): thigh 413.3 mm, shank 155.0 mm, upper arm 277.7 mm, forearm 233.0 mm, torso longeron 573.4 mm. DRAFT ESTIMATE, not released for fabrication. Open fit item: the foot-plate lateral lug bolts at y = 86 mm sit outside the T-800 foot plate edge at y = 61.5 mm and were not moved.
+
 Fabrication package for the six full-size models FS-S (5 ft, 1524 mm), FS-HD-S, FS-M (5 ft 6 in, 1676 mm), FS-HD-M, FS-L (6 ft, 1830 mm) and FS-HD-L, each with a male and a female variant: 12 variants. **Nothing was committed, pushed, ordered or sent.** Every derived dimension, mass and cost is an ESTIMATE. Nothing here has been built or measured, and no file here is released for fabrication.
 
 It follows the layout of the six-foot L frame fabrication CAD rev B (`cad/frame_6ftL/revB/`): a README, STEP files, a parts list, notes on changes and ambiguities, and generator scripts. It adds a bill of materials, draft drawings and build guidance per variant.

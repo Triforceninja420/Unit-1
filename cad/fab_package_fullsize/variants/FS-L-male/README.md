@@ -21,29 +21,29 @@ rev B frame CAD, unchanged copy (49 STEP).
 
 FS-L-male is the six-foot L design basis. The STEP files are byte-identical copies of `cad/frame_6ftL/revB/pkg/step/`, renamed with the variant prefix.
 
-Frame parts mass as modelled from the STEP volumes: 19.465 kg (ESTIMATE, before pocketing).
+Frame parts mass as modelled from the STEP volumes: 18.658 kg (ESTIMATE, before pocketing).
 
-## Dimensions from the Step 3 parametric model
+## Dimensions from the Step 3 parametric model (T-800 proportions, Dec 30, 2026)
 
 | Dimension | Value (ESTIMATE) |
 | :--- | :--- |
 | Standing height (sole to crown, upright) | 1830.0 mm |
-| Sim total mass | 95.76 kg |
-| Thigh joint-to-joint length | 443.5 mm |
-| Shank joint-to-joint length | 443.5 mm |
-| Upper arm joint-to-joint length | 443.5 mm |
-| Forearm joint-to-joint length | 500.1 mm |
-| Hip joint spacing | 346.0 mm |
-| Shoulder joint spacing | 469.1 mm |
-| Knee spacing | 346.0 mm |
-| Ankle spacing | 346.0 mm |
-| Ribcage width (sim torso box) | 346.0 mm |
-| Pelvis depth (sim torso box) | 282.2 mm |
-| Foot box length (sim) | 218.9 mm |
-| Foot box width (sim) | 193.6 mm |
-| Hand box length (sim) | 350.8 mm |
-| Hand box width (sim) | 205.6 mm |
-| Head box (sim) | 199.3 x 155.8 x 252.1 mm |
+| Sim total mass | 93.42 kg |
+| Thigh joint-to-joint length | 443.1 mm |
+| Shank joint-to-joint length | 413.6 mm |
+| Upper arm joint-to-joint length | 315.1 mm |
+| Forearm joint-to-joint length | 265.9 mm |
+| Hip joint spacing | 204.8 mm |
+| Shoulder joint spacing | 445.1 mm |
+| Knee spacing | 204.8 mm |
+| Ankle spacing | 204.8 mm |
+| Ribcage width (sim torso box) | 334.8 mm |
+| Pelvis depth (sim torso box) | 218.1 mm |
+| Foot box length (sim) | 224.5 mm |
+| Foot box width (sim) | 122.1 mm |
+| Hand box length (sim) | 154.6 mm |
+| Hand box width (sim) | 117.8 mm |
+| Head box (sim) | 218.6 x 176.9 x 237.9 mm |
 
 Joint-to-joint lengths are sim body offsets, not tube cut lengths.
 

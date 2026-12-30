@@ -1,5 +1,7 @@
 # SLOT_MAP_6FT_L.md — six-foot L (1830 mm) slot map: every component mounting position and interface
 
+> **Dec 30, 2026 note:** the six-foot L body proportions are no longer the straight duplication of the small-scale L described in section 1. Craig ruled on Dec 30, 2026 that the full-size body matches the T-800 rig scaled by height (K = 0.992711): hip width 206.5 mm, upper arm 317.7 mm, forearm 268.0 mm, hand 155.9 mm, thigh 446.7 mm, shank 416.9 mm. The sim models were regenerated; the slot positions and tube lengths in this map, including the shank frame ankle at z = -448.1 mm, still describe the old proportions and are TODO for the CAD rebuild. See `docs/overview/FULLSIZE_MASS_BUDGET.md` section 24.
+
 Written 2026-12-12 by Jade for Craig (voice request, 5:34 AM PT). **Specification only:** nothing purchased, nobody contacted, no sim run. No approved spec is changed.
 
 ## 1. Scope and rules

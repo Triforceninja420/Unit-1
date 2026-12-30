@@ -57,19 +57,63 @@ Nothing has been built or measured. Every mass, cost, torque, sim and timeline f
 | DeepMimic locomotion and game-character showcase, Dec 24, 2026 | [`docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md`](docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md) | DeepMimic v2 (Craig's approved sprint benchmark), v3b Stage 3, v3c Stage 4 (finished, peaked at `ckpt_0950`) and v3d Stage 4B (**finishing now**), and the game-character renders labeled **KINEMATIC MOCAP SHOWCASE (NOT PHYSICS SIM)** (all simulation estimates) |
 | Simulation code and results | [`sim/README.md`](sim/README.md) | MuJoCo models, controllers, studies and saved results (all simulation ESTIMATES) |
 | Electronics and firmware | [`docs/electrical/ELECTRONICS.md`](docs/electrical/ELECTRONICS.md), [`docs/electrical/pinout.md`](docs/electrical/pinout.md), [`hardware/README.md`](hardware/README.md), [`firmware/NOTES.md`](firmware/NOTES.md) | Power, BMS, fuses, charging, pinout and servo IDs, KiCad boards, ESP32-S3 firmware |
+| T-800 body proportions and retune (Dec 30, 2026) | [T-800 body proportions and retune](#t-800-body-proportions-and-retune-dec-30-2026-local-only), [`docs/overview/FULLSIZE_MASS_BUDGET.md`](docs/overview/FULLSIZE_MASS_BUDGET.md) section 24 | New T-800 segment dimensions, Scenario C mass 95.6963 kg (ESTIMATE), opt-in retune V1 practice results, and the CAD, variant, outfit and kung fu items still to do |
 | Roadmap and decisions | [`ROADMAP.md`](ROADMAP.md), [`docs/DECISIONS.md`](docs/DECISIONS.md), [`docs/overview/LOCKS.md`](docs/overview/LOCKS.md) | Roadmap timeline, the decision log (append-only) and the locked specs |
 | Documents by topic | [`docs/README.md`](docs/README.md) | Index of every document under `docs/` |
 | Specs and build | [`docs/MASTER_SPEC.md`](docs/MASTER_SPEC.md), [`docs/overview/SPEC_SHEET.md`](docs/overview/SPEC_SHEET.md), [`docs/build/BUILDERS_GUIDE.md`](docs/build/BUILDERS_GUIDE.md), [`docs/parts/BOM.md`](docs/parts/BOM.md) | Master spec, one-page spec sheet, build order and bill of materials |
 
 ## What Unit-1 is
 
-- **Active design:** the six-foot L full-size humanoid (FS-L, 1830 mm), built first. It is a straight scaling of the small-scale L (584 mm) at k = 1830/584, with its own stock-first actuator set ("B-lite", then "scenario C" and the later passes; see the status table below).
+- **Active design:** the six-foot L full-size humanoid (FS-L, 1830 mm), built first. Since Dec 30, 2026 its body proportions match the T-800 rig scaled by height (see [T-800 body proportions and retune](#t-800-body-proportions-and-retune-dec-30-2026-local-only) below). It began on Dec 12 as a straight scaling of the small-scale L (584 mm) at k = 1830/584, which is where its earlier long arms, long forearms, large hands and wide hips came from. It has its own stock-first actuator set ("B-lite", then "scenario C" and the later passes; see the status table below).
 - **Full-size lineup (Rev C, live on `main`):** 12 full-size variants under `cad/fab_package_fullsize/` covering `FS-S` (5 ft / 1524 mm), `FS-M` (5 ft 6 in / 1676 mm), and `FS-L` (6 ft / 1830 mm) across standard male, standard female, heavy-duty male, and heavy-duty female body types (heavy-duty carbon tube walls grow inward to keep standard outer diameters and bolt patterns locked).
 - **Planned second pass (52 models total):** expand the full-size lineup to **52 models total** spanning 5 ft to 6 ft across standard male, standard female, heavy-duty male, and heavy-duty female body types (13 heights per body type across the 5 ft to 6 ft range).
 - **Small-scale design:** the earlier 450–600 mm six-size design stays in the repo, untouched and active, and is the scaling source for the six-foot L (`docs/overview/SCALE.md`). It is summarized at the end of this page.
 - **Power (six-foot L):** 13S pack, 54.6 V full charge (slot map S52, S53: 13S5P Molicel P50B after the Dec 13 mass cut on this branch, JK PB2A16S20P BMS set to 13S).
 - **Compute and buses:** ESP32-S3 motion controller (S47), 4 × Teensy 4.1 CAN node boards mastering the 10 CAN buses (S47a), 10 isolated CAN transceivers (S49), Jetson Orin Nano Super dev kit (S48) with a 256 GB NVMe SSD (S48a). The SBC is not in the motion path.
 - **Design and specs** are Craig's; buying, ordering and bench tests are for the fabricator.
+
+## T-800 body proportions and retune (Dec 30, 2026, local only)
+
+On Dec 30, 2026 (6:04–6:18 AM PT, voice), Craig ruled that the real full-size Unit-1 must match the body proportions of the T-800 rig (`sim/robo_rampage_locomotion/assets/t800/human_t800.xml`, standing height 1.852 m), scaled by height (`K = 1.8385 / 1.852 = 0.992711`), in length, width and depth. The sim reference model `sim/mujoco/models/six_foot_L_scenarioC/` and the 13 Step 5 kick models and 13 Step 6 walking models were regenerated with those proportions (local commits `95b3ca5`, `e2e4dd5`). Everything is local; nothing has been pushed.
+
+**Why the old shape existed:** on Dec 12, 2026, the six-foot model was made by uniformly scaling the 584 mm desktop L by `1830 / 584 = 3.13356`. That carried the desktop's servo-driven proportions into the full-size robot: the shared 143 mm thigh / shank / upper-arm bar became 448.1 mm, the 161.25 mm forearm stretched to fit three STS3032 servos became 505.3 mm, the desktop palm became a 354.4 mm hand, and the 0.191 H hip width became 349.5 mm.
+
+| Segment (six-foot L Scenario C reference) | Old (Dec 12 scaled) | New (T-800 × K) |
+| :--- | :--- | :--- |
+| Hip width | 0.3495 m | 0.2065 m |
+| Shoulder width | 0.474 m | 0.4487 m |
+| Upper arm | 0.4481 m | 0.3177 m |
+| Forearm | 0.5053 m | 0.2680 m |
+| Hand (wrist to fingertip) | 0.3544 m | 0.1559 m |
+| Thigh | 0.4481 m | 0.4467 m |
+| Shank | 0.4481 m | 0.4169 m |
+| Torso box (depth × width × height) | 0.285 × 0.350 × 0.527 m | 0.220 × 0.338 × 0.571 m |
+| Foot (length × width × height) | 0.221 × 0.196 × 0.0925 m | 0.226 × 0.123 × 0.0695 m |
+| Scenario C reference mass (ESTIMATE) | 98.7386 kg | 95.6963 kg |
+
+The Step 5 and Step 6 model sets stay anchored at `FS-L-male` = 107.64 kg (ESTIMATE). Mass deltas by segment are in `docs/overview/FULLSIZE_MASS_BUDGET.md` section 24; the ruling and the retune are recorded in `docs/DECISIONS.md` (Dec 30, 2026 entries).
+
+**Retune V2 on the T-800-proportioned `FS-L-male` (107.64 kg), opt-in configs only** (`RETUNE_T800_V2` = `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v2.json`, `STEP9_T800_V2` = `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v2.json`; the V1 configs stay in the repo; `RETUNE_V3` stays the default). All figures are MuJoCo simulation ESTIMATES on practice seeds only:
+
+| Test | T-800 body, V2 | T-800 body, V1 | Old body |
+| :--- | :--- | :--- | :--- |
+| Stand | 20/20 strict | 20/20 strict | — |
+| Flat walk | 20/20 strict, median 0.6600 m/s | 18/20 strict, median 0.6592 m/s | 90/95 strict, median 0.5873 m/s |
+| Practice backward push | 23/40 strict (24/40 upright); an alternative setting (`wfloor=0.60`, default `swing_id=0.50`) gets 30/40 strict with flat walk 19/20 | 26/40 strict (28/40 upright) | PUSH19 49/95 |
+| Step 9 walk / fast walk | 20/20 / 20/20 strict | 20/20 / 20/20 strict | — |
+| Step 9 jog / run | 20/20 / 20/20 strict | 15/20 / 16/20 strict | — |
+| Step 9 sprint / transition | 20/20 / 20/20 strict | 18/20 / 19/20 strict | — |
+| Step 9 run / sprint speed | run median 0.98 m/s, peak 1.84 m/s; sprint median 0.95 m/s, peak 1.72 m/s | run median 1.07 m/s; sprint median 1.08 m/s, peak 1.88 m/s | Step 9 average about 0.93–0.94 m/s |
+
+The 18 MPH sprint in the showcase section above is the game-character mocap showcase, not this physics model. V2 reaches 20/20 strict on stand, flat walk and all 6 Step 9 tiers. The practice push is 23/40 strict on V2; a follow-up to combine 20/20 flat walk with the 30/40 push of the alternative setting is in progress.
+
+**Still out of date or TODO after the reproportioning:**
+
+- **CAD rebuilt for the T-800 body (Dec 30, 2026):** `cad/frame_6ftL/revB/` and `cad/fab_package_fullsize/` were regenerated on the T-800 proportions: six-foot L tube cut lengths including sockets are thigh 413.3 mm, shank 155.0 mm, upper arm 277.7 mm, forearm 233.0 mm and torso longeron 573.4 mm (ESTIMATE). The rev B frame mass as modelled is 18.657 kg, down from 19.465 kg (ESTIMATE). Open fit item: the foot-plate lateral lug bolts sit outside the narrower T-800 foot plate.
+- **TODO:** the controllers of the other 12 full-size body targets (S/M/L × standard/HD × male/female, plus `six_foot_L_ref`) have not been retuned on the T-800 proportions. Their Step 5 and Step 6 model files were regenerated with the new proportions, but their locked scores were measured on the old proportions.
+- **TODO:** the Step 8 clothed outfits have not been retuned on the T-800 body.
+- **TODO:** kung fu on the new T-800 body is pending. The kung fu controllers (Step 5) have not been retuned on it, and the from-scratch kung fu controller rebuild is owned by Craig's other Grok account.
+- **Future:** parkour on the T-800 full-size body (vaults, jumps, ledge climb-ups); new controller work after gaits are clean and real-speed running exists (Craig, Dec 30, 2026). See `ROADMAP.md` section 4.3.
 
 ## Current status (`main`, Dec 21, 2026)
 

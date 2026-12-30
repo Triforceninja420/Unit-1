@@ -10,12 +10,14 @@ import numpy as np
 import mujoco
 
 sys.dont_write_bytecode = True
-REPO = '/workspace/handoff/u1_review_1217'
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'sim', 'mujoco'))
+sys.path.insert(0, os.path.abspath(os.path.join(HERE, '..')))
 import fullsize_parametric as FP
 import roadmap_step6_knee_walk as ST6
 
-OUT_ROOT = '/workspace/unit1_step6/models_10764'
+OUT_ROOT = os.path.abspath(os.path.join(HERE, '..', 'models'))
 REF_XML = os.path.join(REPO, 'sim', 'mujoco', 'models', 'six_foot_L_scenarioC', 'clrfull_L', 'unit1_L.xml')
 REF_META = os.path.join(REPO, 'sim', 'mujoco', 'models', 'six_foot_L_scenarioC', 'clrfull_L', 'unit1_L.meta.json')
 
@@ -104,7 +106,7 @@ def main():
         rho = mass_ratio_vs_orig_ref / (s_ratio ** 3)
         md5 = hashlib.md5(scaled_xml.encode()).hexdigest()
         manifest['models'][name] = dict(
-            name=name, root=vroot, xml=xml_path, h_mm=h_mm, tier=tier, sex=sex,
+            name=name, root=os.path.relpath(vroot, REPO), xml=os.path.relpath(xml_path, REPO), h_mm=h_mm, tier=tier, sex=sex,
             orig_mass_kg=round(orig_kg, 6), mass_kg=round(new_kg, 6),
             link_mm=round(meta['link_mm'], 3),
             k_val=k_val, rho=rho, mass_ratio=mass_ratio_vs_orig_ref,

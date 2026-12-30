@@ -1,5 +1,7 @@
 # ROADMAP_STEP6_KNEE_WALK.md — Roadmap Step 6: Closed-Loop Knee Walking Torque and Speed Retune on Compliant Skin
 
+> **Dec 30, 2026 note:** the six-foot L reference model was reproportioned to the T-800 rig (Scenario C mass 95.6963 kg, ESTIMATE; was 98.74 kg). The 448.1 mm link and the scores below describe the old Dec 12 scaled proportions.
+
 *Jaden, 2026-12-20 (PT). Branch: `jaden/roadmap-2026-12-18`. Code: `sim/mujoco/step6_10764_retune/roadmap_step6_knee_walk.py` (copy kept alongside). Practice sets only (`eval_sets8` ROBUST + TUNE); held-out sets (`HOLD`, `FRESH`, `FLOOR_EVAL*`, `STAND_EVAL9`, `eval_sets9/10`, stair held-out) are untouched and refused in code. `RETUNE_V3`, plain `RETUNE_V4`, `h6_s3_kv16_hy11`, `sim/mujoco/kungfu_zerofall.py`, and BASELINE.md are untouched. **Every simulation number below is a MuJoCo ESTIMATE.** Hardware procurement and bench validation remain parked as "for the fabricator".*
 
 ## 1. Summary

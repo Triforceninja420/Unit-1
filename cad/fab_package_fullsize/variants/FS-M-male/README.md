@@ -21,29 +21,29 @@ rev B frame CAD uniformly scaled x 0.91585, ESTIMATE (49 STEP).
 
 Each rev B part is scaled uniformly by the design-height ratio 1676 / 1830 = 0.91585. Bolt patterns, bearing bores and actuator faces scale too, so these files are scaled geometry ESTIMATES until the actuators for this variant are chosen (O2).
 
-Frame parts mass as modelled from the STEP volumes: 14.953 kg (ESTIMATE, before pocketing).
+Frame parts mass as modelled from the STEP volumes: 14.333 kg (ESTIMATE, before pocketing).
 
-## Dimensions from the Step 3 parametric model
+## Dimensions from the Step 3 parametric model (T-800 proportions, Dec 30, 2026)
 
 | Dimension | Value (ESTIMATE) |
 | :--- | :--- |
 | Standing height (sole to crown, upright) | 1676.0 mm |
-| Sim total mass | 73.56 kg |
-| Thigh joint-to-joint length | 406.2 mm |
-| Shank joint-to-joint length | 406.2 mm |
-| Upper arm joint-to-joint length | 406.2 mm |
-| Forearm joint-to-joint length | 458.1 mm |
-| Hip joint spacing | 316.9 mm |
-| Shoulder joint spacing | 429.7 mm |
-| Knee spacing | 316.9 mm |
-| Ankle spacing | 316.9 mm |
-| Ribcage width (sim torso box) | 316.9 mm |
-| Pelvis depth (sim torso box) | 258.5 mm |
-| Foot box length (sim) | 200.5 mm |
-| Foot box width (sim) | 177.3 mm |
-| Hand box length (sim) | 321.3 mm |
-| Hand box width (sim) | 188.3 mm |
-| Head box (sim) | 182.5 x 142.7 x 230.9 mm |
+| Sim total mass | 71.76 kg |
+| Thigh joint-to-joint length | 405.9 mm |
+| Shank joint-to-joint length | 378.8 mm |
+| Upper arm joint-to-joint length | 288.6 mm |
+| Forearm joint-to-joint length | 243.5 mm |
+| Hip joint spacing | 187.6 mm |
+| Shoulder joint spacing | 407.7 mm |
+| Knee spacing | 187.6 mm |
+| Ankle spacing | 187.6 mm |
+| Ribcage width (sim torso box) | 306.6 mm |
+| Pelvis depth (sim torso box) | 199.8 mm |
+| Foot box length (sim) | 205.6 mm |
+| Foot box width (sim) | 111.8 mm |
+| Hand box length (sim) | 141.6 mm |
+| Hand box width (sim) | 107.9 mm |
+| Head box (sim) | 200.2 x 162.0 x 217.9 mm |
 
 Joint-to-joint lengths are sim body offsets, not tube cut lengths.
 

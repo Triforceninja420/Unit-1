@@ -1,5 +1,7 @@
 # ROADMAP_STEP8_10764_CLOTHED_RELEARNING.md — Roadmap Step 8: clothed relearning on the 107.64 kg basis, 690/690 (ESTIMATE)
 
+> **Dec 30, 2026 note:** the underlying models were regenerated with T-800 proportions. The 690/690 result below was measured on the old proportions, and the Step 8 clothed outfits have not been retuned on the T-800 body yet (TODO).
+
 Roadmap Step 8 checks whether Unit-1 can relearn its locked Step 5 kung fu and Step 6 walking controllers while wearing clothes, across bare, three clothing tiers, two cross-tier mixes, and two women's special outfits (mini skirt with heels, and a wedding gown with a floor train, walking only).
 
 **Result: 690/690 (100.0%, 0 errors).** Linux-canonical MuJoCo simulation ESTIMATES on the 107.64 kg basis, practice sets only, held-out sets untouched.

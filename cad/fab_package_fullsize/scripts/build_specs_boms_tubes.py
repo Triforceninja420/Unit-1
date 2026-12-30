@@ -105,13 +105,30 @@ for n in ORDER:
 print("O5: Updated all 12 variant *_BOM_ESTIMATE.csv files")
 
 # --- O6: Derive actual socket-to-socket carbon tube cut lengths for ALL 12 variants ---
+# Dec 30, 2026 T-800 rebuild: segment lengths come from the regenerated six_foot_L_scenarioC model (T-800 x K),
+# not from the old uniformly scaled Step 3 dims in fab_package_summary.json. The S / M frames are uniform scales of the
+# T-800 six-foot L rev B (x 0.83279 / 0.91585), and the female limb parts are copies of the male of the same height,
+# so every variant of one height uses the same segment lengths x k (ESTIMATE).
+import xml.etree.ElementTree as ET
+_REPO = os.path.abspath(os.path.join(PKG, '..', '..'))
+_r = ET.parse(os.path.join(_REPO, 'sim', 'mujoco', 'models', 'six_foot_L_scenarioC', 'clrfull_L', 'unit1_L.xml')).getroot()
+_B = {b.get('name'): b for b in _r.iter('body')}
+_fz = lambda nm: float(_B[nm].get('pos').split()[2]) * 1000
+T800_SEG = {
+    'thigh_len_mm': -_fz('L_shank'),
+    'shank_len_mm': -_fz('L_ankle'),
+    'upper_arm_len_mm': -_fz('L_forearm'),
+    'forearm_len_mm': -_fz('L_wrist_a'),
+    'shoulder_z_mm': _fz('L_shoulder_pitch'),
+}
+LONG_CLEAR_L = T800_SEG['shoulder_z_mm'] - 90.0 - 6.0 - 8.0   # shoulder deck top 90 below shoulder axis, deck 6, hip deck 8
 hd_rows = {r['tube']: r for r in csv.DictReader(open(os.path.join(PKG, 'HD_TUBE_WALLS_ESTIMATE.csv')))}
 TUBE_SPEC = [
-    ('thigh', 2, 4, 'thigh_len_mm', 140.0, 'thigh_len - 140.0*k (hip-pitch/knee actuator+fitting offsets) + 2*socket_depth (1.0xOD)'),
-    ('shank', 2, 4, 'shank_len_mm', None, 'rev B draw.py/preview.py 155.0*k*(shank_len/443.54*1/k) knee-fitting to SC-BRG-01 cradle socket span (incl. sockets)'),
-    ('upper arm', 1, 2, 'upper_arm_len_mm', 120.0, 'upper_arm_len - 120.0*k (shoulder/elbow actuator+fitting offsets) + 2*socket_depth (1.0xOD)'),
-    ('forearm', 1, 2, 'forearm_len_mm', 115.0, 'forearm_len - 115.0*k (elbow/wrist actuator+fitting offsets) + 2*socket_depth (1.0xOD)'),
-    ('torso longeron', 4, 4, None, None, 'deck clear span (527.04 - 96.0 - 8.0 = 423.04)*k + 2*socket_depth (1.0xOD) per unit1_L.xml & rev B decks'),
+    ('thigh', 2, 4, 'thigh_len_mm', 140.0, 'T-800 thigh_len - 140.0*k (hip-pitch/knee actuator+fitting offsets) + 2*socket_depth (1.0xOD)'),
+    ('shank', 2, 4, 'shank_len_mm', None, 'rev B 155.0*k knee-fitting to SC-BRG-01 cradle socket span (incl. sockets); the T-800 shank shortening is taken in the lower-shank taper box and yoke, not the CF tubes'),
+    ('upper arm', 1, 2, 'upper_arm_len_mm', 120.0, 'T-800 upper_arm_len - 120.0*k (shoulder/elbow actuator+fitting offsets) + 2*socket_depth (1.0xOD)'),
+    ('forearm', 1, 2, 'forearm_len_mm', 115.0, 'T-800 forearm_len - 115.0*k (elbow/wrist actuator+fitting offsets) + 2*socket_depth (1.0xOD)'),
+    ('torso longeron', 4, 4, None, None, 'deck clear span (T-800 shoulder_z 570.81 - 90.0 - 6.0 - 8.0)*k + 2*socket_depth (1.0xOD) per scenario C unit1_L.xml & T-800 rev B decks'),
 ]
 t_out = os.path.join(PKG, 'CARBON_TUBE_SCHEDULE_ESTIMATE.csv')
 tfields = [
@@ -122,7 +139,7 @@ tfields = [
 ]
 trows = []
 for n in ORDER:
-    v = V[n]; k = v['uniform_scale_vs_6ftL_design']; is_hd = (v['tier'] == 'hd'); dims = v['dims']
+    v = V[n]; k = v['uniform_scale_vs_6ftL_design']; is_hd = (v['tier'] == 'hd')
     for tname, q_seg, q_rob, dkey, off6, deriv_note in TUBE_SPEC:
         hr = hd_rows[tname]; od6 = float(hr['standard_OD_mm'])
         wall6 = float(hr['HD_wall_mm_x1.5_ESTIMATE']) if is_hd else float(hr['standard_wall_mm_ESTIMATE'])
@@ -132,14 +149,13 @@ for n in ORDER:
         scaled_od = round(od6 * k, 2)
         sock_d = round(scaled_od, 1)  # B1 adopted: 1.0 x OD
         if tname == 'torso longeron':
-            ref_len = round(600.0 * k, 2)
-            cut_len = round(423.04 * k + 2.0 * sock_d, 1)
+            ref_len = round(LONG_CLEAR_L * k, 2)
+            cut_len = round(LONG_CLEAR_L * k + 2.0 * sock_d, 1)
         elif tname == 'shank':
-            ref_len = dims['shank_len_mm']
-            # rev B draw.py specifies 155 mm at 6ftL; scale proportionally with variant shank length vs FS-L-male 443.54 mm
-            cut_len = round(155.0 * (ref_len / 443.54), 1)
+            ref_len = round(T800_SEG[dkey] * k, 2)
+            cut_len = round(155.0 * k, 1)
         else:
-            ref_len = dims[dkey]
+            ref_len = round(T800_SEG[dkey] * k, 2)
             cut_len = round(ref_len - off6 * k + 2.0 * sock_d, 1)
         stock_st = (f'For the fabricator: 6ftL basis {hr["source_stock"]}' if n == 'FS-L-male' else
                     'For the fabricator: select HD CF tube stock keeping standard OD and inward 1.5x wall; verify final trim at assembly DFM' if is_hd else
@@ -157,4 +173,4 @@ for n in ORDER:
         })
 with open(t_out, 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=tfields); w.writeheader(); w.writerows(trows)
-print(f"O6: Wrote socket-to-socket cut lengths to CARBON_TUBE_SCHEDULE_ESTIMATE.csv ({len(trows)} rows)")
+print(f"O6: Wrote T-800 socket-to-socket cut lengths to CARBON_TUBE_SCHEDULE_ESTIMATE.csv ({len(trows)} rows)")

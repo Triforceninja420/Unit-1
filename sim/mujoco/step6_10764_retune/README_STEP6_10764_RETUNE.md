@@ -1,5 +1,7 @@
 # README_STEP6_10764_RETUNE.md — Roadmap Step 6 knee walking retuned on the 107.64 kg scaled walking models (MuJoCo ESTIMATE)
 
+> **Dec 30, 2026 note:** the 13 walking models in `models/` were regenerated with T-800 proportions (local commit `e2e4dd5`; mass scale now k = 1.1522466562, `six_foot_L_ref` 110.27 kg, ESTIMATE). The scores below were measured on the old proportions and describe that earlier body. On the T-800 body only `FS-L-male` has been retuned so far, with the opt-in `RETUNE_T800_V2` (practice flat walk 20/20 strict, median 0.6600 m/s, ESTIMATE; see `README.md`). The other 12 targets are TODO.
+
 **Date:** 2026-12-21 (PT)
 **Branch:** `jaden/step6-10764-complete`
 **Status:** Step 6 Milestone 3 verified on Linux canonical. The 19-run flat battery on `six_foot_L_ref` (110.99 kg) is **19/19 upright and 19/19 strict, 0 errors**. The 13-target matrix (39 runs) is **39/39 upright and 39/39 strict**, with **0 errors**: all 13 of 13 targets are 3/3 upright and 3/3 strict. Across both batteries that is **58/58 upright and 58/58 strict, 0 errors** (MuJoCo simulation ESTIMATES). All simulation numbers are MuJoCo simulation ESTIMATES on practice sets only (`eval_sets8` ROBUST + TUNE). Held-out sets untouched.
@@ -11,7 +13,7 @@ The original Step 6 code and write-up sat only on the local branch `jaden/roadma
 | Path | What it is |
 | :--- | :--- |
 | `roadmap_step6_knee_walk.py` | Byte-identical copy of the original Step 6 closed-loop knee walking retune (md5 `b8ce9084f68e1a11245b3e0546b8a4c3`), from local commit `c1b8ef2` on `jaden/roadmap-2026-12-18`. |
-| `models/<target>/clrfull_L/unit1_L.xml`, `unit1_L.meta.json` | The 13 walking models with every body mass and inertia scaled uniformly by k = 107.64 / 95.757019 = 1.1240951483, so `FS-L-male` compiles to 107.64 kg, with the `link_mm` fix. See `README.md`. |
+| `models/<target>/clrfull_L/unit1_L.xml`, `unit1_L.meta.json` | The 13 walking models with every body mass and inertia scaled uniformly by k = 107.64 / 93.417498 = 1.1522466562 since the Dec 30, 2026 T-800 reproportioning (k = 107.64 / 95.757019 = 1.1240951483 before), so `FS-L-male` compiles to 107.64 kg, with the `link_mm` fix. See `README.md`. |
 | `models/manifest_10764.json` | Per-model masses, link lengths, scaling parameters and XML MD5s. |
 | `README.md` | Model scaling notes and per-model masses (ESTIMATE). |
 | `configs/cfg_m2_best.json` | Milestone 2 per-target retune config (17/19 battery, 29/39 matrix strict, ESTIMATE). |

@@ -1,0 +1,69 @@
+{
+  "config_name": "RETUNE_T800_V1",
+  "opt_in": true,
+  "default_unchanged": "RETUNE_V3 remains default and reproducible; cfg_m3_final.json untouched.",
+  "basis": "107.64 kg full-size T-800-proportioned FS-L-male (Linux-canonical MuJoCo simulation ESTIMATES; practice sets only, held-out sets untouched)",
+  "date_pt": "2026-12-30",
+  "author": "Jaden",
+  "root_cause_note": "T-800 reproportioning narrowed hip spacing 0.3495 -> 0.2065 m and foot width 0.1955 -> 0.1231 m, shrinking the lateral support polygon. Default RETUNE_V4 tokens (hip_d=0.178 m, b_off=0.0221 m, wfloor=0.8, swc=0.3) and softer roll gains (kpg_hip_roll=0.7637, kpg_ankle_roll=0.9) caused lateral roll drift (~1.85 m into walk, ending at 33.2 deg tilt on seed0).",
+  "FS-L-male": {
+    "retune_v3_tokens": "hip_d=0.1032+b_off=0.014+wfloor=0.7+swc=0.15+an=1+st=1+hy_w=0.6+ap_off=0.03+hr_scale=1.0+k_hr=0.22+k_ar=0.14",
+    "retune_v4_overrides": {
+      "kpg_hip_roll": 1.35,
+      "kpg_ankle_roll": 1.2
+    },
+    "kn_cfg": {
+      "kpg": 1,
+      "kvg": 1,
+      "peak": 358.19,
+      "w_knee_cut": 12.7,
+      "w_damp": 35
+    },
+    "practice_verification": {
+      "protocol": "eval_sets8.ROBUST + eval_sets8.TUNE (19 seeds) + seed11 (20 total); eval_sets_push (40 episodes, 10 practice runs x 4 dv levels)",
+      "stand_20": {
+        "upright": 20,
+        "strict": 20,
+        "total": 20,
+        "max_tilt_deg": 0.41
+      },
+      "flat_walk_20": {
+        "upright": 18,
+        "strict": 18,
+        "total": 20,
+        "median_speed_mps": 0.6592,
+        "fails": [
+          "friction_x0.7",
+          "mass_+4pct"
+        ]
+      },
+      "push_practice_40": {
+        "upright": 28,
+        "strict": 26,
+        "total": 40,
+        "by_dv_mps": {
+          "0.00": {
+            "upright": 8,
+            "strict": 8,
+            "total": 10
+          },
+          "0.10": {
+            "upright": 8,
+            "strict": 8,
+            "total": 10
+          },
+          "0.15": {
+            "upright": 7,
+            "strict": 6,
+            "total": 10
+          },
+          "0.20": {
+            "upright": 5,
+            "strict": 4,
+            "total": 10
+          }
+        }
+      }
+    }
+  }
+}

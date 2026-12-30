@@ -20,17 +20,17 @@ def hd_source(female=None):
 
     # 1. Tube sockets (FT-* and SC-BRG-01) & shank taper box (SC-TBX-01): wall x 1.5 (3.0 -> 4.5 mm), bores unchanged
     s = _rep(s, 'WALL = 3.0 ', 'WALL = %.10f ' % (3.0 * WK))
-    s = _rep(s, 'inner = cq.Solid.makeLoft([rect(-335.5, 70, 74, 18.0316), rect(-429.5, 50, 52, 0.0)], True)',
-             'inner = cq.Solid.makeLoft([rect(-335.5, 67, 71, 18.0316), rect(-429.5, 47, 49, 0.0)], True)')
+    s = _rep(s, 'inner = cq.Solid.makeLoft([rect(-335.5, 70, 74, 18.0316), rect(-429.5 + DZ_ANK, 50, 52, 0.0)], True)',
+             'inner = cq.Solid.makeLoft([rect(-335.5, 67, 71, 18.0316), rect(-429.5 + DZ_ANK, 47, 49, 0.0)], True)')
 
     # 2. Clevis arms x 1.5 grown outward (SC-YKE-01 10->15 mm, FP-PLT-01 8->12 mm), gaps & bearing bores unchanged
     s = _rep(s, 'EAR, RE, BB = 10.0, 18.0, 24.0', 'EAR, RE, BB = 15.0, 18.0, 24.0')
-    s = _rep(s, 'box(-28, 28, -29, -29 + EAR, -448.1 - RE, -436), box(-28, 28, 29 - EAR, 29, -448.1 - RE, -436),',
-             'box(-28, 28, -19 - EAR, -19, -448.1 - RE, -436), box(-28, 28, 19, 19 + EAR, -448.1 - RE, -436),')
-    s = _rep(s, 'cyl(RE, (0, -29 + EAR / 2, -448.1), (0, 1, 0), EAR), cyl(RE, (0, 29 - EAR / 2, -448.1), (0, 1, 0), EAR))',
-             'cyl(RE, (0, -19 - EAR / 2, -448.1), (0, 1, 0), EAR), cyl(RE, (0, 19 + EAR / 2, -448.1), (0, 1, 0), EAR))')
-    s = _rep(s, 'yk = yk.cut(cyl(BB / 2, (0, 0, -448.1), (0, 1, 0), 70))',
-             'yk = yk.cut(cyl(BB / 2, (0, 0, -448.1), (0, 1, 0), 80))')
+    s = _rep(s, 'box(-28, 28, -29, -29 + EAR, ANK_Z - RE, -436 + DZ_ANK), box(-28, 28, 29 - EAR, 29, ANK_Z - RE, -436 + DZ_ANK),',
+             'box(-28, 28, -19 - EAR, -19, ANK_Z - RE, -436 + DZ_ANK), box(-28, 28, 19, 19 + EAR, ANK_Z - RE, -436 + DZ_ANK),')
+    s = _rep(s, 'cyl(RE, (0, -29 + EAR / 2, ANK_Z), (0, 1, 0), EAR), cyl(RE, (0, 29 - EAR / 2, ANK_Z), (0, 1, 0), EAR))',
+             'cyl(RE, (0, -19 - EAR / 2, ANK_Z), (0, 1, 0), EAR), cyl(RE, (0, 19 + EAR / 2, ANK_Z), (0, 1, 0), EAR))')
+    s = _rep(s, 'yk = yk.cut(cyl(BB / 2, (0, 0, ANK_Z), (0, 1, 0), 70))',
+             'yk = yk.cut(cyl(BB / 2, (0, 0, ANK_Z), (0, 1, 0), 80))')
     s = _rep(s, 'for xx in (-14, 14):\n    fp = fp.fuse(box(xx - 4, xx + 4, -18, 18, PZ0 + PT, 0)).fuse(cyl(18, (xx, 0, 0), (1, 0, 0), 8))',
              'for (x0, x1) in ((-22, -10), (10, 22)):\n    fp = fp.fuse(box(x0, x1, -18, 18, PZ0 + PT, 0)).fuse(cyl(18, ((x0 + x1) / 2, 0, 0), (1, 0, 0), x1 - x0))')
 
@@ -39,9 +39,9 @@ def hd_source(female=None):
         s = s.replace(', 8.0\n', ', 10.0\n', 1)
         s = s.replace(', 6.0, -90.0', ', 7.5, -90.0', 1)
     else:
-        s = _rep(s, 'HD_L, HD_W, HD_T = 220.0, 450.0, 8.0', 'HD_L, HD_W, HD_T = 220.0, 450.0, 10.0')
-        s = _rep(s, 'SD_X0, SD_X1, SD_W, SD_T, SD_ZT = -175.0, 85.0, 380.0, 6.0, -90.0',
-                 'SD_X0, SD_X1, SD_W, SD_T, SD_ZT = -175.0, 85.0, 380.0, 7.5, -90.0')
+        s = _rep(s, 'HD_L, HD_W, HD_T = 220.0, HD_W_T800, 8.0', 'HD_L, HD_W, HD_T = 220.0, HD_W_T800, 10.0')
+        s = _rep(s, 'SD_X0, SD_X1, SD_W, SD_T, SD_ZT = -175.0, 110.0, HD_W_T800, 6.0, -90.0',
+                 'SD_X0, SD_X1, SD_W, SD_T, SD_ZT = -175.0, 110.0, HD_W_T800, 7.5, -90.0')
 
     # 4. Hip & shoulder brackets x 1.25 (BR-HYR, BR-HRP, BR-SHR, BR-SRY)
     s = _rep(s, '\nT = 8.0\n', '\nT = 10.0\n')

@@ -4266,3 +4266,121 @@ Test plumbing only. No model, controller, parameter, tolerance, pass criterion (
 - `test/sim/test_eval_sets10.py::test_saved_file_is_the_frozen_draw`: Git for Windows has core.autocrlf=true, so `sim/mujoco/results/floor_eval10.json` is checked out with CRLF and its raw-byte sha256 no longer matched the frozen LF hash. The test now undoes only the CRLF-to-LF checkout conversion before hashing and comparing. The frozen hash itself is unchanged, and any content change still fails.
 - `test/sim/test_stair_test.py::test_one_flight_runs_end_to_end`: on the box, `/workspace/walkctl/models8` exists as a symlink to a folder without the `clrfull_S` model, so the directory check did not skip and the test failed with FileNotFoundError. The guard now checks for the clrfull_S model meta file the test actually loads, the same way `test/sim/test_walk8_runner.py` checks for its model file. The stair pass rule is unchanged.
 - GitHub Actions CI on main (eb98ebd9) was already green: 921 passed, 45 skipped, because CI runs on Linux, which reads text as UTF-8 and checks files out with LF line endings.
+
+## 2026-12-30, 6:04–6:18 AM PT — Full-size Unit-1 whole-body T-800 reproportioning (Jaden)
+
+**Craig ruling (voice, 2026-12-30 6:04–6:18 AM PT):** The real full-size Unit-1 design in the repo must match the exact body proportions of the T-800 rig (`sim/robo_rampage_locomotion/assets/t800/human_t800.xml`, standing height 1.852 m) scaled by height (`K = 1.8385 / 1.852 = 0.992711`), across every segment in length, width, and depth.
+
+**Root cause of the prior proportions:**
+- The Dec 12 six-foot model (`sim/unit1_L_fullsize_6ft.json`, `sim/mujoco/models/six_foot_L_scenarioC/clrfull_L/unit1_L.xml`) uniformly scaled the 584 mm desktop L model by `1830 / 584 = 3.13356`.
+- That carried desktop-servo-driven proportions into the 6-ft robot: equal `110*s = 143 mm` thigh, shank, and upper arm became `448.1 mm` (`0.4481 m`); the Dec 10 three-STS3032-servo forearm (`161.25 mm`) became `505.3 mm` (`0.5053 m`); the desktop hand became `354.4 mm` (`0.3544 m`); and the `0.191 H` hip width became `349.5 mm` (`0.3495 m`).
+
+**Changes applied locally (no push; no controller retuning; `tools/buildability/BASELINE.md` and all held-out sets untouched):**
+- Added `sim/mujoco/reproportion_t800.py` (with `--check` guard and `sim/README.md` row) to reproportion `sim/mujoco/models/six_foot_L_scenarioC/clrfull_L/unit1_L.xml` and its meta JSON directly from `sim/robo_rampage_locomotion/assets/t800/human_t800.xml` scaled by 1.8385 / 1.852.
+- Updated `sim/mujoco/step6_10764_retune/eval/build_models_10764.py` to use repo-relative paths and regenerated all 13 Step 6 walking models (`sim/mujoco/step6_10764_retune/models/`, `sim/mujoco/step6_10764_retune/models/manifest_10764.json`).
+- Regenerated all 13 Step 5 kick models (`sim/mujoco/step5_10764_retune/models/`, `sim/mujoco/step5_10764_retune/manifest.json`) from the reproportioned reference via `sim/mujoco/fullsize_parametric.py` and `sim/mujoco/roadmap_step4_kf_rescore.py`.
+- Appended Section 24 (mass deltas, ESTIMATES) to `docs/overview/FULLSIZE_MASS_BUDGET.md`.
+
+**Old -> New segment summary on `six_foot_L_scenarioC` (metres; mass deltas are ESTIMATES):**
+- Hip width: `0.3495 -> 0.2065 m` (0.591x); shoulder width: `0.4740 -> 0.4487 m` (0.947x)
+- Pelvis -> shoulder z: `0.5270 -> 0.5708 m` (1.083x); pelvis -> neck z: `0.6054 -> 0.6006 m` (0.992x); pelvis/torso box: `0.285 x 0.350 x 0.527 -> 0.220 x 0.338 x 0.571 m`
+- Thigh (hip -> knee): `0.4481 -> 0.4467 m` (0.997x), cross-section `0.090 x 0.157 -> 0.114 x 0.128 m`
+- Shin / shank (knee -> ankle): `0.4481 -> 0.4169 m` (0.930x), cross-section `0.090 x 0.126 -> 0.125 x 0.088 m`
+- Upper arm (shoulder -> elbow): `0.4481 -> 0.3177 m` (0.709x), cross-section `0.090 x 0.126 -> 0.070 x 0.075 m`
+- Forearm (elbow -> wrist): `0.5053 -> 0.2680 m` (0.530x), cross-section `0.090 x 0.126 -> 0.065 x 0.076 m`
+- Hand (wrist -> fingertip): `0.041 x 0.208 x 0.354 -> 0.044 x 0.119 x 0.156 m` (rigid hand body; no separate finger bodies in `sim/mujoco/models/six_foot_L_scenarioC/clrfull_L/unit1_L.xml` or `sim/robo_rampage_locomotion/assets/t800/human_t800.xml`)
+- Foot + toes: ankle-to-sole `0.0925 -> 0.0695 m`, rear-foot box `0.221 x 0.196 x 0.093 -> 0.226 x 0.123 x 0.070 m`, total length incl. big toe `0.2782 -> 0.2841 m`, 5 toe bodies matched to T-800
+- Neck: `0.094 x 0.094 x 0.078 -> 0.070 x 0.117 x 0.064 m`
+- Head: `0.201 x 0.157 x 0.255 -> 0.220 x 0.178 x 0.240 m` (crown `+0.3038 m` above neck; sole-to-crown `1.8448 m`)
+- Scenario C total mass (ESTIMATE): `98.7386 -> 95.6963 kg` (`-3.0423 kg`, -3.08%).
+
+**Follow-up work required (not done in this pass):**
+- Retune the walking controllers (RETUNE_V3/V4 / Step 6 `sim/mujoco/step6_10764_retune/configs/cfg_m3_final.json`) and kung fu kick controllers (Step 5) for the narrower hips (206.5 mm vs 349.5 mm), narrower feet (123.1 mm vs 195.5 mm), and shorter shins/arms.
+- Rebuild the full-size CAD/fab packages (`cad/frame_6ftL/revB/`, `cad/fab_package_fullsize/`) to the new tube schedule.
+
+## 2026-12-30, morning PT — T-800-proportioned FS-L-male (107.64 kg) stand, walk, push, and variable-speed run retune (Jaden; Craig: "Start retuning the walk-running")
+
+Opt-in configs only. `RETUNE_V3` remains default and reproducible; `sim/mujoco/step6_10764_retune/configs/cfg_m3_final.json`, `sim/mujoco/step9_10764_variable_speed/results/step9_final_cfg.json`, `tools/buildability/BASELINE.md`, C1-C10, fall rules, actuator limits, body geometry/masses, and all held-out eval sets are untouched. All metrics below are Linux-canonical MuJoCo simulation ESTIMATES on practice sets only (`eval_sets8.ROBUST + eval_sets8.TUNE` + `seed11` = 20 practice seeds; `eval_sets_push` = 40 practice backward-push episodes).
+
+**Root cause of the pre-retune fall (`seed0`, `end_tilt_deg = 33.2 deg`):**
+- Quiet standing was already stable (`pel_z = 0.916 m`, `roll = 0.00 deg`, `pitch = -0.10 deg`).
+- During walking, `FS-L-male` walked ~1.85 m upright before drifting laterally in roll (`roll = +4.7 deg -> +14.6 deg -> +29 deg`, `com_y = -0.06 -> -1.68 m`).
+- Cause: `RETUNE_V4` (`sim/mujoco/six_foot_hipyaw_ctl.py`) and `RETUNE_V3_TOKENS` assumed the old wide hips (`0.3495 m`, `hip_d = 0.178 m`) and wide feet (`0.1955 m`), whereas the T-800 body has `0.2065 m` hips (half-spacing `0.1032 m`) and `0.1231 m` feet. Over-wide `hip_d`, `b_off = 0.0221 m`, `wfloor = 0.8`, `swc = 0.3`, and softer roll gains (`kpg_hip_roll = 0.7637`, `kpg_ankle_roll = 0.9`) caused lateral instability.
+- In Step 9 variable-speed running (`sim/mujoco/step9_10764_variable_speed/step9_lib.py`), positive swing adduction (`adduct_0 = 0.025..0.06 rad`) pulled the swing foot inward across the narrower T-800 stance, causing foot-clearance clips on jog (`4.5 mm`) and speed transitions (`22.2 mm`), and the old `k_half = 0.50` foot-placement gain over-braked the shorter-shin T-800 legs at run/sprint speeds.
+
+**New opt-in configs added (local branch, no push/PR):**
+- `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v1.json` (`RETUNE_T800_V1`, README row in `sim/mujoco/step6_10764_retune/README.md`): `hip_d=0.1032`, `b_off=0.014`, `wfloor=0.7`, `swc=0.15`, `kpg_hip_roll=1.35`, `kpg_ankle_roll=1.20`, `kn_cfg={kpg:1.0, kvg:1.0, peak:358.19, w_knee_cut:12.7, w_damp:35}`.
+- `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v1.json` (`STEP9_T800_V1`, README row in `sim/mujoco/step9_10764_variable_speed/README.md`): zeros swing adduction (`adduct_0=0, adduct_k=0, adduct_max=0`) across all 6 tiers, plus `k_half=0.39`, `x_bias=-0.045`, `k_hp_prop=175.0`, `push_k=9.5` on `tier4_run` and `tier5_sprint`.
+
+**Practice-set verification results on T-800 `FS-L-male` (107.64 kg, ESTIMATES):**
+- Stand (20 practice seeds, `RETUNE_T800_V1`): **20/20 upright, 20/20 strict (100%)**, max tilt `0.41 deg`.
+- Flat walk (20 practice seeds, `RETUNE_T800_V1`): **18/20 upright, 18/20 strict (90.0%)**, median speed **`0.6592 m/s`** (old body: `90/95 = 94.7%`, median `0.5873 m/s`); remaining 2 fails are `friction_x0.7` and `mass_+4pct`.
+- Practice backward push (`eval_sets_push`, 40 episodes, `RETUNE_T800_V1`): **28/40 upright (70.0%), 26/40 strict (65.0%)** — `8/10` at `0.00 m/s`, `8/10` at `0.10 m/s`, `6/10` strict (`7/10` upright) at `0.15 m/s`, `4/10` strict (`5/10` upright) at `0.20 m/s` (old body PUSH19: `49/95 = 51.6%`).
+- Step 9 variable-speed ladder (`STEP9_T800_V1`, `FS-L-male` bare): **18/18 upright, 18/18 strict (100%)** across all 6 tiers on standard 3 practice seeds (`seed0..2`), and **115/120 upright (95.8%), 108/120 strict (90.0%)** across all 20 practice seeds:
+  - `tier1_normal_walk`: 20/20 strict, median `0.61 m/s` (max peak `0.97 m/s`)
+  - `tier2_fast_walk`: 20/20 strict, median `0.69 m/s` (max peak `1.19 m/s`)
+  - `tier3_jog`: 20/20 upright, 15/20 strict, median `0.87 m/s` (max peak `1.31 m/s`)
+  - `tier4_run`: 17/20 upright, 16/20 strict, median `1.07 m/s` (max peak `1.87 m/s`, 37.2% flight)
+  - `tier5_sprint`: 18/20 upright, 18/20 strict, median `1.08 m/s` (max peak `1.88 m/s`, 35.5% flight)
+  - `tier6_transition`: 20/20 upright, 19/20 strict (max peak `1.34 m/s`, 18.8% flight)
+
+**Remaining work:**
+- Extend `RETUNE_T800_V1` and `STEP9_T800_V1` to the other 12 full-size body targets (S/M/L x Standard/HD x Male/Female + `six_foot_L_ref`) and clothed Step 8 outfits.
+- Retune Step 5 kung fu kicks on the T-800 body and rebuild full-size CAD/fab packages when ready.
+
+## 2026-12-30, morning PT — Repository docs brought in line with the T-800 body and retune V1 (Jaden; Craig: "update all the documents in my repo to match so that everything's just fleshed out right now")
+
+Docs only, local branch `jaden/t800-docs-2026-12-30` on top of `35cf29d`. No code, config, model, CAD, `tools/buildability/BASELINE.md` or held-out set changed; nothing pushed.
+
+- Root `README.md`: the active-design line now says the full-size body matches the T-800 rig since Dec 30, 2026, and a new section "T-800 body proportions and retune" gives the old -> new segment table (hip width 0.3495 -> 0.2065 m, shoulder width 0.474 -> 0.4487 m, upper arm 0.4481 -> 0.3177 m, forearm 0.5053 -> 0.2680 m, hand 0.3544 -> 0.1559 m, thigh 0.4481 -> 0.4467 m, shank 0.4481 -> 0.4169 m, torso box 0.285 x 0.350 x 0.527 -> 0.220 x 0.338 x 0.571 m, foot 0.221 x 0.196 x 0.0925 -> 0.226 x 0.123 x 0.0695 m, Scenario C mass 98.7386 -> 95.6963 kg ESTIMATE), the Dec 12 origin of the old shape (desktop L scaled by 1830/584), the opt-in V1 practice results, and the TODO list. `docs/README.md`, `ROADMAP.md`, `docs/MASTER_SPEC.md` and `docs/OPEN_FLAGS.md` (items T800-1 to T800-5) point to it.
+- `sim/README.md`: rows added for `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v1.json` and `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v1.json` (the folder-README test failed without them); the `six_foot_L_scenarioC` rows and the Step 5/6 model rows now describe the T-800 regeneration.
+- Step 5 and Step 6 model READMEs: mass tables, scale factors (Step 6 k = 1.1522466562, Step 5 k = 1.1288444042) and MD5s updated from the regenerated manifests.
+- Dated top notes on the Step 3 to Step 11 roadmap docs, the Step 5/6/8/9/10 folder READMEs, `docs/mechanical/SLOT_MAP_6FT_L.md` and `cad/fab_package_fullsize/MASS_RECONCILIATION_O9.md`: their scores and masses were measured on the old proportions.
+- `cad/README.md`, `cad/frame_6ftL/revB/README.md`, `cad/frame_6ftL/revB/pkg/README.md`, `cad/fab_package_fullsize/README.md` and `cad/fab_package_fullsize/CHANGES.md`: marked OUT OF DATE; they still carry the old 448.1 mm tubes. No CAD file changed.
+- `docs/overview/FULLSIZE_MASS_BUDGET.md`: retune V1 status appended to section 24.
+- Historical result files, dated logs, `retired/` and earlier entries of this log are kept as history.
+- Craig (Dec 30, 2026, 7:39 AM PT) wants the T-800 doing kung fu and parkour eventually. `ROADMAP.md` section 4.3 lists, in order: the gait retune, real-speed running, then "Parkour on the T-800 full-size body (vaults, jumps, ledge climb-ups); new controller work after gaits are clean and real-speed running exists." Kung fu on the new body is pending; the from-scratch kung fu controller rebuild is owned by Craig's other Grok account.
+## 2026-12-30, 8:00 AM PT — T-800 FS-L-male (107.64 kg) V2 retune reaches 20/20 strict on stand, flat walk, and all 6 Step 9 tiers (Jaden; Craig: "Let's try to hit 20 out of 20")
+
+Opt-in V2 configs only. `RETUNE_V3`, `sim/mujoco/step6_10764_retune/configs/cfg_m3_final.json`, `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v1.json`, `sim/mujoco/step9_10764_variable_speed/results/step9_final_cfg.json`, `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v1.json`, `tools/buildability/BASELINE.md`, C1-C10, fall rules, actuator limits, body geometry/masses, and all held-out eval sets are untouched. All metrics below are Linux-canonical MuJoCo simulation ESTIMATES on the 20 practice seeds (`eval_sets8.ROBUST + eval_sets8.TUNE` + `seed11`) and 40 practice push episodes (`eval_sets_push`).
+
+**New opt-in V2 configs added (local branch, no push/PR):**
+- `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v2.json` (`RETUNE_T800_V2`, README row in `sim/mujoco/step6_10764_retune/README.md`): `wfloor=0.60` (down from `0.70`) and `swing_id=0.15` (down from `0.50`) on top of V1 (`hip_d=0.1032`, `b_off=0.014`, `swc=0.15`, `kpg_hip_roll=1.35`, `kpg_ankle_roll=1.20`). Reducing `swing_id` matched the lighter/shorter T-800 shin and narrower foot so swing-leg inverse-dynamics feedforward stopped perturbing pelvis roll.
+- `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v2.json` (`STEP9_T800_V2`, README row in `sim/mujoco/step9_10764_variable_speed/README.md`):
+  - `tier1_normal_walk` & `tier2_fast_walk`: unchanged from V1 (already 20/20 strict).
+  - `tier3_jog`: `adduct_0=-0.030` (slight outward abduction widens narrow-hip swing clearance from `18.6` to `82.3 mm`).
+  - `tier4_run`: `dz_slip=0.17` (vertical SLIP damping stabilizes narrow-hip running bounce).
+  - `tier5_sprint`: `qd_gain=0.18`, `dz_slip=0.16`.
+  - `tier6_transition`: `adduct_0=-0.015` (widens swing clearance from `38.7` to `82.2 mm`).
+
+**Practice-set verification results (V1 -> V2, ESTIMATES):**
+- Stand (20 practice seeds): **20/20 -> 20/20 strict** (max tilt `0.41 deg`).
+- Flat walk (20 practice seeds): **18/20 -> 20/20 strict (100%)**, median speed **`0.6600 m/s`** (old body: `90/95 = 94.7%`, median `0.5873 m/s`).
+- Practice backward push (`eval_sets_push`, 40 episodes): `RETUNE_T800_V2` (`swing_id=0.15`) scores **23/40 strict (24/40 upright)** (`8/10, 6/10, 5/10, 4/10`); keeping `wfloor=0.60` with default `swing_id=0.50` (`G5_wf060`) scores **30/40 strict (75.0%)** (`8/10, 9/10, 7/10, 6/10`, vs old body PUSH19 `49/95 = 51.6%`) and 19/20 strict on flat walk.
+- Step 9 variable-speed ladder (all 6 tiers x 20 practice seeds = 120 runs): **108/120 -> 120/120 strict (100.0%)**:
+  - `tier1_normal_walk`: **20/20 strict** (median `0.61 m/s`, peak `0.97 m/s`)
+  - `tier2_fast_walk`: **20/20 strict** (median `0.69 m/s`, peak `1.19 m/s`)
+  - `tier3_jog`: **15/20 -> 20/20 strict** (median `0.88 m/s`, peak `1.31 m/s`, min clr `82.3 mm`)
+  - `tier4_run`: **16/20 -> 20/20 strict** (median `0.98 m/s`, peak `1.84 m/s`, 32.8% flight, min clr `130.9 mm`)
+  - `tier5_sprint`: **18/20 -> 20/20 strict** (median `0.95 m/s`, peak `1.72 m/s`, 35.5% flight, min clr `97.1 mm`)
+  - `tier6_transition`: **19/20 -> 20/20 strict** (median `0.57 m/s`, peak `1.32 m/s`, 18.8% flight, min clr `82.2 mm`)
+
+**Remaining work:**
+- Investigate unified push recovery on `RETUNE_T800_V2` to combine 20/20 flat walk with >=30/40 practice push without losing flat-walk margin.
+- Extend `RETUNE_T800_V2` and `STEP9_T800_V2` to the other 12 full-size body targets and Step 8 clothed outfits.
+
+## 2026-12-30, 8:27 AM PT — Custom actuator profile is the main-build target for a 6 ft vertical jump and triple flips (Craig)
+
+Craig made the custom actuator profile, "custom actuators, not yet built, specs are design targets," the main-build target for a 6 ft vertical jump and triple flips. Stock parts are kept as the reference baseline. Noted in `ROADMAP.md` section 4.3.
+
+## 2026-12-30, morning PT — Docs sweep updated to the T-800 retune V2 results (Jaden)
+
+Docs only, local branch `jaden/t800-docs-2026-12-30`. The V2 commits (box `984f04f`, `33e0c72`) were cherry-picked onto this branch as `f01a715` and `63ddc21`; the `63ddc21` cherry-pick conflicted with the docs-sweep entry above in `docs/DECISIONS.md`, and both entries were kept, docs sweep first. The status lines in `README.md`, `docs/README.md`, `ROADMAP.md`, `docs/OPEN_FLAGS.md`, `docs/overview/FULLSIZE_MASS_BUDGET.md`, the Step 6 and Step 9 roadmap and folder docs now report V2: stand, flat walk (median 0.6600 m/s) and all 6 Step 9 tiers 20/20 strict; run peak 1.84 m/s; sprint median 0.95 m/s, peak 1.72 m/s; practice push 23/40 strict on V2, with an alternative setting at 30/40 push and 19/20 flat walk and a follow-up in progress (practice seeds, ESTIMATES). The duplicate `sim/README.md` rows for the two V1 configs were removed. Nothing pushed.
+
+## 2026-12-30, morning PT — CAD and fab package rebuilt to the T-800 proportions (Jaden)
+
+Local branch `jaden/t800-cad-2026-12-30`, nothing pushed. `cad/frame_6ftL/revB/` and the 12 variants of `cad/fab_package_fullsize/` were regenerated on the T-800 proportions from `sim/mujoco/models/six_foot_L_scenarioC/` (thigh 446.7 mm, shank 416.9 mm, upper arm 317.7 mm, forearm 268.0 mm, hip width 206.5 mm, shoulder width 448.7 mm). Hip deck narrowed to the 337.5 mm torso width, hip yaw mounts moved to y = +-103.24, torso longerons moved rearward to x = +-62 to clear them, ankle moved up to z = -416.9, foot plate resized to 226.3 x 123.1 mm, neck tilt axis lowered to 29.8 mm above the shoulder axis.
+
+Six-foot L tube cut lengths including sockets (ESTIMATE), old -> new: thigh 410.1 -> 413.3 mm, shank 155.0 -> 155.0 mm, upper arm 403.5 -> 277.7 mm, forearm 465.1 -> 233.0 mm, torso longeron 529.6 -> 573.4 mm. Rev B frame mass as modelled 19.465 -> 18.657 kg (ESTIMATE). The OUT OF DATE banners on the CAD READMEs were replaced, and `docs/OPEN_FLAGS.md` T800-1 records the rebuild.
+
+Open fit item: the foot-plate lateral lug bolts at y = 86 mm sit outside the T-800 foot plate edge at y = 61.5 mm and were not moved. The rev B drawing PDFs and STL meshes are kept on Google Drive and were not regenerated there.

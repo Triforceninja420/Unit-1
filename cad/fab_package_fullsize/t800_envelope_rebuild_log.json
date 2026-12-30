@@ -1,0 +1,74 @@
+{
+ "FS-S-male": {
+  "source": "sim/mujoco/step6_10764_retune/models/FS-S-male/clrfull_L/unit1_L.xml",
+  "solids": 235,
+  "skipped": [],
+  "mass_kg": 62.1692
+ },
+ "FS-S-female": {
+  "source": "sim/mujoco/step6_10764_retune/models/FS-S-female/clrfull_L/unit1_L.xml",
+  "solids": 235,
+  "skipped": [],
+  "mass_kg": 58.5506
+ },
+ "FS-HD-S-male": {
+  "source": "sim/mujoco/step6_10764_retune/models/FS-HD-S-male/clrfull_L/unit1_L.xml",
+  "solids": 235,
+  "skipped": [],
+  "mass_kg": 69.4679
+ },
+ "FS-HD-S-female": {
+  "source": "sim/mujoco/step6_10764_retune/models/FS-HD-S-female/clrfull_L/unit1_L.xml",
+  "solids": 235,
+  "skipped": [],
+  "mass_kg": 65.4244
+ },
+ "FS-M-male": {
+  "source": "sim/mujoco/step6_10764_retune/models/FS-M-male/clrfull_L/unit1_L.xml",
+  "solids": 235,
+  "skipped": [],
+  "mass_kg": 82.688
+ },
+ "FS-M-female": {
+  "source": "sim/mujoco/step6_10764_retune/models/FS-M-female/clrfull_L/unit1_L.xml",
+  "solids": 235,
+  "skipped": [],
+  "mass_kg": 77.875
+ },
+ "FS-HD-M-male": {
+  "source": "sim/mujoco/step6_10764_retune/models/FS-HD-M-male/clrfull_L/unit1_L.xml",
+  "solids": 235,
+  "skipped": [],
+  "mass_kg": 92.3956
+ },
+ "FS-HD-M-female": {
+  "source": "sim/mujoco/step6_10764_retune/models/FS-HD-M-female/clrfull_L/unit1_L.xml",
+  "solids": 235,
+  "skipped": [],
+  "mass_kg": 87.0176
+ },
+ "FS-L-male": {
+  "source": "sim/mujoco/step6_10764_retune/models/FS-L-male/clrfull_L/unit1_L.xml",
+  "solids": 235,
+  "skipped": [],
+  "mass_kg": 107.64
+ },
+ "FS-L-female": {
+  "source": "sim/mujoco/step6_10764_retune/models/FS-L-female/clrfull_L/unit1_L.xml",
+  "solids": 235,
+  "skipped": [],
+  "mass_kg": 101.3747
+ },
+ "FS-HD-L-male": {
+  "source": "sim/mujoco/step6_10764_retune/models/FS-HD-L-male/clrfull_L/unit1_L.xml",
+  "solids": 235,
+  "skipped": [],
+  "mass_kg": 120.2769
+ },
+ "FS-HD-L-female": {
+  "source": "sim/mujoco/step6_10764_retune/models/FS-HD-L-female/clrfull_L/unit1_L.xml",
+  "solids": 235,
+  "skipped": [],
+  "mass_kg": 113.2761
+ }
+}

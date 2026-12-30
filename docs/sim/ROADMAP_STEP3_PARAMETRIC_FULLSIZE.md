@@ -1,5 +1,7 @@
 # ROADMAP_STEP3_PARAMETRIC_FULLSIZE.md — full-size parametric MuJoCo model and male / female skeletal-frame visual (Roadmap Step 3)
 
+> **Dec 30, 2026 note:** the six-foot L Scenario C reference was reproportioned to the T-800 rig (95.6963 kg compiled, ESTIMATE; was 98.74 kg), and the parametric variants built from it were regenerated with those proportions. The 98.74 kg figure and the old segment lengths below describe the old Dec 12 scaled proportions. The controllers of the 12 variants have not been retuned on the new body yet (TODO).
+
 Jaden, 2026-12-18. Roadmap Step 3: a continuously scaled parametric full-size sim model and the Step 3 side-by-side visual (visual #4 of 6). Every sim number here is an ESTIMATE; nothing has been built or measured. Generator: sim/mujoco/fullsize_parametric.py (model, checks, CLI) and sim/mujoco/fullsize_parametric_visual.py (visual). Both are read-only on every existing model: they load the repo six-foot L Scenario C model sim/mujoco/models/six_foot_L_scenarioC/clrfull_L/unit1_L.xml and write new XML only to a cache folder outside the repo. The 450-600 mm small-scale models are untouched.
 
 ## 1. Parametric architecture

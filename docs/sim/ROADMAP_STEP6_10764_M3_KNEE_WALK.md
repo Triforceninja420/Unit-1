@@ -1,5 +1,7 @@
 # ROADMAP_STEP6_10764_M3_KNEE_WALK.md — Roadmap Step 6 Milestone 3: knee walking retune on the 107.64 kg scaled walking models
 
+> **Dec 30, 2026 note:** the 13 walking models were regenerated with T-800 proportions (local commit `e2e4dd5`). The scores and the mass-scale k = 1.1240951483 below were measured on the old proportions. On the T-800 body only `FS-L-male` has been retuned so far (opt-in `RETUNE_T800_V2`, practice flat walk 20/20 strict, median 0.6600 m/s, ESTIMATE). The other 12 targets are TODO.
+
 *Jaden, 2026-12-21 (PT). Branch: `jaden/step6-10764-complete`. Folder index: `sim/mujoco/step6_10764_retune/README_STEP6_10764_RETUNE.md`. Practice sets only (`eval_sets8` ROBUST + TUNE); held-out sets untouched. **Every simulation number below is a MuJoCo simulation ESTIMATE**, verified on Linux canonical.*
 
 ## 1. Summary

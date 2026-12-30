@@ -98,6 +98,6 @@ t.setStyle(TableStyle([('GRID', (0, 0), (-1, -1), 0.3, colors.grey), ('BACKGROUN
 el += [t, Spacer(1, 8)]
 fd = [['Family', 'Designs', 'Pieces', 'Model / est. kg', 'Est. h', 'Est. machining $']] + [[k, v['designs'], v['pieces'], f'{v["kg"]:.2f} / {v["kg_est"]:.2f}', f'{v["h"]:.0f}', f'{v["lo"]:,}–{v["hi"]:,}'] for k, v in fam.items()]
 ft = Table(fd); ft.setStyle(TableStyle([('GRID', (0, 0), (-1, -1), 0.3, colors.grey), ('FONTSIZE', (0, 0), (-1, -1), 7)])); el += [ft, Spacer(1, 6)]
-el.append(Paragraph('Stock CF tubes (bought, not machined; lengths from the mass budget, net of the 1.0 x OD socket depth, B1): thigh 4 x 448 mm, shank 4 x ~155 mm (knee fitting to cradle sockets), upper arm 2 x 448, forearm 2 x 505, torso longerons 4 x 600.', sm))
+el.append(Paragraph('Stock CF tubes (bought, not machined; lengths from the mass budget, net of the 1.0 x OD socket depth, B1): thigh 4 x 447 mm, shank 4 x ~155 mm (knee fitting to cradle sockets; the T-800 shank shortening is taken in the taper box and ankle yoke), upper arm 2 x 318, forearm 2 x 268, torso longerons 4 x 467 (T-800 proportions, Dec 30 2026; cut lengths incl. sockets in cad/fab_package_fullsize/CARBON_TUBE_SCHEDULE_ESTIMATE.csv).', sm))
 doc.build(el)
 print(json.dumps(dict(families=fam, total=tot), indent=1))

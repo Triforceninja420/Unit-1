@@ -7,7 +7,8 @@ import cadquery as cq
 OUT = sys.argv[1]
 G = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen_parts.py'), run_name='gen')
 PP = {p['pn']: p['shape'] for p in G['PARTS']}; V = cq.Vector; cyl = G['cyl']; box = G['box']
-GR_Y = G['GR_Y']; X8_X0, X8_X1, HUB_X1, TRAY_X1 = G['X8_X0'], G['X8_X1'], G['HUB_X1'], G['TRAY_X1']; NZ, RZ = G['NZ'], G['RZ']
+GR_Y = G['GR_Y']; ANK_Z = G['ANK_Z']; SHO_Y = G['SHO_Y']; DZ_ANK = G['DZ_ANK']   # T-800 proportions (Dec 30, 2026)
+X8_X0, X8_X1, HUB_X1, TRAY_X1 = G['X8_X0'], G['X8_X1'], G['HUB_X1'], G['TRAY_X1']; NZ, RZ = G['NZ'], G['RZ']
 AL, DUM, CF, BR, ROD = '#b8c4d6', '#777777', '#222222', '#d9a441', '#c0392b'
 # ---------- lower leg (left) ----------
 low = []
@@ -17,12 +18,12 @@ for yy in (-40.6, 40.6):
 low.append((cyl(83, (0, 20, -245), (0, 1, 0), 69), DUM)); low.append((cyl(60, (0, 94.1, -230), (0, 1, 0), 56), DUM))
 low.append((PP['U1L-AK-PCR-01'].translate(V(0, -33, -245)), BR))
 low.append((PP['U1L-AK-RCR-01'].rotate(V(0, 0, 0), V(0, 1, 0), 90).translate(V(0, 94.1 + 28 + 13.2 + 5, -230)), BR))
-for pn in ['U1L-FP-PLT-01', 'U1L-AK-HPT-01', 'U1L-AK-LUG-01', 'U1L-FP-XBK-01']: low.append((PP[pn].translate(V(0, 0, -448.1)), '#9fb3c8' if pn != 'U1L-FP-XBK-01' else BR))
-low_rods = [((-120, -33, -245), (-120, -33, -438.1)), ((0, 140.3, -284), (0, 125, -438.1))]
+for pn in ['U1L-FP-PLT-01', 'U1L-AK-HPT-01', 'U1L-AK-LUG-01', 'U1L-FP-XBK-01']: low.append((PP[pn].translate(V(0, 0, ANK_Z)), '#9fb3c8' if pn != 'U1L-FP-XBK-01' else BR))
+low_rods = [((-120, -33, -245), (-120, -33, -438.1 + DZ_ANK)), ((0, 140.3, -284), (0, 125, -438.1 + DZ_ANK))]   # foot-end pins rise with the ankle (T-800)
 # ---------- upper: shoulder deck, girdle (both sides), neck stack ----------
 def girdle_moving(th):
     m = [(PP['U1L-GR-EYK-01'], BR), (PP['U1L-GR-CLV-01'], BR), (cyl(50, ((X8_X1 + HUB_X1) / 2, GR_Y, 0), (1, 0, 0), HUB_X1 - X8_X1), '#e8a87c'),
-         (cyl(53, (0, GR_Y, 0), (0, 0, 1), 54), DUM), (cyl(53, (0, 236.985, 0), (0, 1, 0), 54.1), DUM)]
+         (cyl(53, (0, GR_Y, 0), (0, 0, 1), 54), DUM), (cyl(53, (0, SHO_Y, 0), (0, 1, 0), 54.1), DUM)]
     return [(s.rotate(V(0, GR_Y, 0), V(1, GR_Y, 0), th), c) for s, c in m]
 fixedL = [(PP['U1L-GR-EMT-01'], AL), (cyl(52.5, ((X8_X0 + X8_X1) / 2, GR_Y, 0), (1, 0, 0), X8_X1 - X8_X0), '#5b7db1'),
           (box(HUB_X1, TRAY_X1, GR_Y - 65, GR_Y + 65, 20, 56), '#9fd6b5')]

@@ -1,0 +1,38 @@
+{
+ "FS-S-male": "T-800 rev B, uniform scale 0.83279",
+ "FS-M-male": "T-800 rev B, uniform scale 0.91585",
+ "FS-L-male": "T-800 rev B, uniform scale 1.0",
+ "FS-S-female": {
+  "k": 0.83279,
+  "factors": [
+   1.0683,
+   0.9776,
+   0.96752,
+   0.94736
+  ]
+ },
+ "FS-M-female": {
+  "k": 0.91585,
+  "factors": [
+   1.0683,
+   0.9776,
+   0.96752,
+   0.94736
+  ]
+ },
+ "FS-L-female": {
+  "k": 1.0,
+  "factors": [
+   1.0683,
+   0.9776,
+   0.96752,
+   0.94736
+  ]
+ },
+ "FS-HD-S-male": "HD reinforcement on T-800 geometry, uniform scale 0.83279",
+ "FS-HD-M-male": "HD reinforcement on T-800 geometry, uniform scale 0.91585",
+ "FS-HD-L-male": "HD reinforcement on T-800 geometry, uniform scale 1.0",
+ "FS-HD-S-female": "HD reinforcement on T-800 geometry, uniform scale 0.83279",
+ "FS-HD-M-female": "HD reinforcement on T-800 geometry, uniform scale 0.91585",
+ "FS-HD-L-female": "HD reinforcement on T-800 geometry, uniform scale 1.0"
+}

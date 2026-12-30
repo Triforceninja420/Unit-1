@@ -1,5 +1,7 @@
 # CHANGES.md: full-size fab package
 
+> **Rebuilt for the T-800 body (Dec 30, 2026).** The frame STEP files, the 12 variant packages (STEP, assemblies, covers, envelopes and drawings), the carbon tube cut schedule and the dimension tables now follow the T-800 proportions of `sim/mujoco/models/six_foot_L_scenarioC/` (thigh 446.7 mm, shank 416.9 mm, upper arm 317.7 mm, forearm 268.0 mm, hand 155.9 mm, hip width 206.5 mm). Six-foot L cut lengths including sockets (ESTIMATE): thigh 413.3 mm, shank 155.0 mm, upper arm 277.7 mm, forearm 233.0 mm, torso longeron 573.4 mm. DRAFT ESTIMATE, not released for fabrication. Open fit item: the foot-plate lateral lug bolts at y = 86 mm sit outside the T-800 foot plate edge at y = 61.5 mm and were not moved.
+
 Dec 20, 2026, local only. Nothing committed or pushed. No existing design file was changed or deleted. Everything is new under `cad/fab_package_fullsize/`.
 
 - Added sim-model envelope STEP files for all 12 variants (layout, ESTIMATE).
@@ -42,3 +44,7 @@ Dec 20, 2026, local only. Nothing committed or pushed. No existing design file w
 - **O7 (Covers, skin, hands):** Generated 72 parametric full-size STEP files across all 12 variants (`variants/<v>/covers_hands/`: 1.5 mm PETG-class torso/head/limb shells, 2 mm Standard / 5 mm HD Dragon Skin 10 skin shells, tendon-hand envelopes L/R with RS05 wrist boss; `covers_hands_summary.json`).
 - **O8 (Full-robot assembly CAD):** Generated 12 complete placed full-robot assembly STEP files (`variants/<v>/assembly/<v>_full_robot_assembly_ESTIMATE.step`, 71 valid solids each; assembled heights within 1.8 mm of 1524 / 1676 / 1830 mm) and refreshed all 24 partial frame subassemblies (`full_assemblies_summary.json`).
 - **O1 (Design Release drawings):** Upgraded `scripts/make_drawings.py` with ISO 2768-mK general tolerances, H7/g6 bearing & pin fits, true position D0.10 to datums A/B, and Rev C formal title block ('Design Release — Ready for Fabricator DFM Review'), and regenerated all 12 variant drawing PDFs (588 part sheets + 12 envelope sheets).
+
+## Dec 30, 2026: T-800 rebuild
+
+All 12 variant frame STEP sets, subassemblies, covers, hand envelopes, sim envelopes, drawings, frame parts lists, the carbon tube cut schedule and the dimension tables were regenerated on the T-800 proportions (DRAFT ESTIMATE). Six-foot L cut lengths including sockets, old -> new: thigh 410.1 -> 413.3 mm, shank 155.0 -> 155.0 mm, upper arm 403.5 -> 277.7 mm, forearm 465.1 -> 233.0 mm, torso longeron 529.6 -> 573.4 mm. The dimension tables list the Step 6 T-800 variant models, whose standing height is normalised to the design height, so FS-L-male reads thigh 443.1 mm there; the frame CAD and tube schedule use the six-foot L Scenario C reference (thigh 446.7 mm). Open fit item: foot-plate lateral lug bolts at y = 86 mm are outside the T-800 plate edge at y = 61.5 mm.

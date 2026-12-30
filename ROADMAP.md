@@ -2,6 +2,8 @@
 
 *Jade, 2026-12-11, about 10:30 PM PT. Added at Craig's request (10:25 PM PT) to pull the roadmap targets that are scattered across the repo into one timeline.*
 
+**Dec 30, 2026 update (local only):** the full-size six-foot Unit-1 body now uses T-800 proportions (Craig, 6:04–6:18 AM PT), replacing the Dec 12 uniform scaling of the desktop L by 1830/584. Current segment dimensions, the opt-in retune V2 practice results and the open TODO items (the other 12 body targets, Step 8 outfits, kung fu) are in the root `README.md` section "T-800 body proportions and retune" and `docs/overview/FULLSIZE_MASS_BUDGET.md` section 24. The CAD and fab package were rebuilt to the T-800 proportions on Dec 30, 2026 (see `docs/OPEN_FLAGS.md` T800-1). V2 reaches 20/20 strict on stand, flat walk and all 6 Step 9 tiers (practice seeds, ESTIMATE). The long-range timeline below is unchanged.
+
 **This page is a summary. The source docs remain the reference.** Where this page and a source doc disagree, the source doc wins, and `docs/MASTER_SPEC.md` wins on Craig's specs and targets. Every row says whether it is **Craig's target** or a **paper estimate**. Every sim or paper number is an ESTIMATE unless labeled otherwise; nothing has been built or measured.
 
 Sources pulled together here:
@@ -114,6 +116,17 @@ Get-up picks (Craig, 2026-12-11 5:50 PM PT): (1) palm-heel weight-bearing is a h
 | E35 | Chore roadmap pick 7: breakfast staging | **Stovetop last, behind a heat-safety review, after laundry is proven** |
 
 Source: [`docs/OPEN_FLAGS.md`](docs/OPEN_FLAGS.md) E29–E35 and the [`docs/DECISIONS.md`](docs/DECISIONS.md) chore roadmap entry of 2026-12-10, 7:26 AM PT. These are design and spec decisions, not dated milestones.
+
+## 4.3 T-800 full-size body: current and future work (Dec 30, 2026, local only)
+
+| Order | Item | Status |
+| :--- | :--- | :--- |
+| 1 | Gait retune on the T-800-proportioned full-size body (stand, flat walk, push, walk, fast walk, jog, run, sprint, transitions), toward 20/20 on practice seeds | Opt-in V2 done for `FS-L-male` (107.64 kg): stand, flat walk (median 0.6600 m/s) and all 6 Step 9 tiers 20/20 strict. Practice push 23/40 strict on V2; an alternative setting gets 30/40 with flat walk 19/20, and a follow-up is in progress. See the root `README.md` section "T-800 body proportions and retune" |
+| 2 | Real-speed running on the T-800 full-size body in the physics sim | Open. The V2 sprint median is 0.95 m/s (peak 1.72 m/s) and the V2 run peak is 1.84 m/s, simulation ESTIMATES, far below real running speed |
+| 3 | Parkour on the T-800 full-size body (vaults, jumps, ledge climb-ups); new controller work after gaits are clean and real-speed running exists | Future (Craig, Dec 30, 2026, 7:39 AM PT) |
+| 4 | Kung fu on the T-800 full-size body | Pending. The from-scratch kung fu controller rebuild is owned by Craig's other Grok account |
+
+**Actuator profile for jumps and flips (Craig, Dec 30, 2026, 8:27 AM PT):** the custom actuator profile, "custom actuators, not yet built, specs are design targets," is the main-build target for a 6 ft vertical jump and triple flips. Stock parts are kept as the reference baseline.
 
 ## 5. Keeping this page current
 
