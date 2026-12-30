@@ -2,6 +2,8 @@
 
 *Jade, 2026-12-11, about 10:30 PM PT. Added at Craig's request (10:25 PM PT) to pull the roadmap targets that are scattered across the repo into one timeline.*
 
+**Dec 30, 2026 update (local only):** the full-size six-foot Unit-1 body now uses T-800 proportions (Craig, 6:04–6:18 AM PT), replacing the Dec 12 uniform scaling of the desktop L by 1830/584. Current segment dimensions, the opt-in retune V1 practice results and the open TODO items (CAD tube lengths, the other 12 body targets, Step 8 outfits, kung fu) are in the root `README.md` section "T-800 body proportions and retune" and `docs/overview/FULLSIZE_MASS_BUDGET.md` section 24. A V2 retune toward 20/20 is in progress. The long-range timeline below is unchanged.
+
 **This page is a summary. The source docs remain the reference.** Where this page and a source doc disagree, the source doc wins, and `docs/MASTER_SPEC.md` wins on Craig's specs and targets. Every row says whether it is **Craig's target** or a **paper estimate**. Every sim or paper number is an ESTIMATE unless labeled otherwise; nothing has been built or measured.
 
 Sources pulled together here:
