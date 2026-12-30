@@ -33,6 +33,13 @@ def load_part(n, suffix):
     return cq.importers.importStep(p).val()
 
 summary = {}
+import xml.etree.ElementTree as ET
+REPO = os.path.abspath(os.path.join(PKG, '..', '..'))
+ANKLE_Z = {}
+for _n in ORDER:
+    _r = ET.parse(os.path.join(REPO, 'sim', 'mujoco', 'step6_10764_retune', 'models', _n, 'clrfull_L', 'unit1_L.xml')).getroot()
+    _B = {b.get('name'): b for b in _r.iter('body')}
+    ANKLE_Z[_n] = float(_B['L_ankle'].get('pos').split()[2]) * 1000
 for n in ORDER:
     k = S[n]['uniform_scale_vs_6ftL_design']
     outd = os.path.join(PKG, 'variants', n, 'assembly')
@@ -51,8 +58,9 @@ for n in ORDER:
         low_shapes.append(ft_sh.mirror('XY').translate(V(0, yy, -10.0 * k)))
     low_shapes.append(load_part(n, 'AK-PCR-01-L').translate(V(0, -33.0 * k, -245.0 * k)))
     low_shapes.append(load_part(n, 'AK-RCR-01-L').rotate(V(0, 0, 0), V(0, 1, 0), 90).translate(V(0, 140.3 * k, -230.0 * k)))
+    ank = -416.9384   # T-800 six-foot L knee -> ankle (scenario C reference); x k places the scaled S/M frames
     for suf in ('FP-PLT-01-L', 'AK-HPT-01-L', 'AK-LUG-01-L', 'FP-XBK-01'):
-        low_shapes.append(load_part(n, suf).translate(V(0, 0, -448.1 * k)))
+        low_shapes.append(load_part(n, suf).translate(V(0, 0, ank * k)))
     low_comp = Compound.makeCompound(low_shapes)
     low_path = os.path.join(outd, f'{n}_lower_leg_L_subassembly_ESTIMATE.step')
     cq.exporters.export(low_comp, low_path)

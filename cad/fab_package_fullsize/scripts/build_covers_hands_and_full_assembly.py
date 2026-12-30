@@ -3,6 +3,7 @@ and a complete placed full-robot assembly STEP file for each of the 12 variants 
 All solids are validated via OCCT B-Rep isValid(). Writes only under cad/fab_package_fullsize/.
 """
 import os, json, math
+import xml.etree.ElementTree as ET
 import cadquery as cq
 from cadquery import Vector as V, Solid, Compound
 
@@ -61,10 +62,34 @@ def load_part(n, suffix):
     return cq.importers.importStep(p).val()
 
 covers_summary = {}
+REPO = os.path.abspath(os.path.join(PKG, '..', '..'))
+MODELS = os.path.join(REPO, 'sim', 'mujoco', 'step6_10764_retune', 'models')
+LONG_X = 62.0   # T-800 rev B: torso longerons moved rearward from x +-45 to x +-62 (hip yaw mounts at y +-103.24)
+
+def t800_dims(n):
+    """Variant dimensions from the regenerated Step 6 T-800 model (mm)."""
+    r = ET.parse(os.path.join(MODELS, n, 'clrfull_L', 'unit1_L.xml')).getroot()
+    B = {b.get('name'): b for b in r.iter('body')}
+    f = lambda s: [float(x) for x in s.split()]
+    def col(nm):
+        g = [x for x in B[nm].findall('geom') if (x.get('name') or '').endswith('col0')][0]
+        return [2 * v * 1000 for v in f(g['size'] if isinstance(g, dict) else g.get('size'))], [v * 1000 for v in f(g.get('pos') or '0 0 0')]
+    pel, pelp = col('pelvis')
+    foot, footp = col('L_foot')
+    hand, _ = col('L_hand')
+    head, _ = col('head')
+    return dict(pelvis_depth_mm=pel[0], ribcage_width_mm=pel[1], torso_h_mm=pelp[2] * 2,
+                hip_joint_spacing_mm=2 * f(B['L_hip_yaw'].get('pos'))[1] * 1000,
+                shoulder_joint_spacing_mm=2 * f(B['L_shoulder_pitch'].get('pos'))[1] * 1000,
+                thigh_len_mm=-f(B['L_shank'].get('pos'))[2] * 1000, shank_len_mm=-f(B['L_ankle'].get('pos'))[2] * 1000,
+                upper_arm_len_mm=-f(B['L_forearm'].get('pos'))[2] * 1000, forearm_len_mm=-f(B['L_wrist_a'].get('pos'))[2] * 1000,
+                hand_box_length_mm=hand[2], hand_box_width_mm=hand[1], head_box_mm='%.1f x %.1f x %.1f' % tuple(head),
+                limb_r_mm=dict(th=max(col('L_thigh')[0][:2]) / 2, sh=max(col('L_shank')[0][:2]) / 2,
+                               ua=max(col('L_upper_arm')[0][:2]) / 2, fa=max(col('L_forearm')[0][:2]) / 2))
 full_asm_summary = {}
 
 for n in ORDER:
-    v = S[n]; d = v['dims']; k = v['uniform_scale_vs_6ftL_design']
+    v = S[n]; d = t800_dims(n); d['standing_height_mm'] = v['dims']['standing_height_mm']; k = v['uniform_scale_vs_6ftL_design']   # T-800 dims (Dec 30, 2026)
     is_hd = (v['tier'] == 'hd')
     skin_t = 5.0 if is_hd else 2.0  # 2 mm Dragon Skin 10 Standard, 5 mm HD Heavy
     shell_t = 1.5  # 1.5 mm PETG-class structural cover shell (FULLSIZE_MASS_BUDGET)
@@ -85,7 +110,7 @@ for n in ORDER:
     hand_l = d['hand_box_length_mm']
     hand_w = d['hand_box_width_mm']
     hd_x, hd_y, hd_z = parse_head_box(d['head_box_mm'])
-    torso_h = 527.04 * k  # hip origin to shoulder axis (unit1_L.xml scaled)
+    torso_h = d['torso_h_mm']  # hip origin to shoulder axis (T-800 variant model)
 
     # --- O7: Covers, Skin Shells, Tendon Hands ---
     # 1. Torso structural cover (1.5 mm PETG-class hollow shell around torso frame)
@@ -99,7 +124,8 @@ for n in ORDER:
     cq.exporters.export(head_shell, p_head)
 
     # 3. Limb covers compound (thigh, shank, upper arm, forearm cylindrical 1.5 mm PETG-class shells, L+R)
-    r_th = 68.0 * k; r_sh = 58.0 * k; r_ua = 48.0 * k; r_fa = 42.0 * k
+    # T-800: cover radius = half the larger limb cross-section of the variant model + shell (was 68/58/48/42 x k on the old limbs)
+    r_th = d['limb_r_mm']['th'] + shell_t; r_sh = d['limb_r_mm']['sh'] + shell_t; r_ua = d['limb_r_mm']['ua'] + shell_t; r_fa = d['limb_r_mm']['fa'] + shell_t
     limb_covs = []
     for sy in (1.0, -1.0):
         limb_covs.append(hollow_cyl_z(r_th, r_th - shell_t, 0, sy * hip_y, -thigh_l * 0.90, thigh_l * 0.80))
@@ -155,7 +181,7 @@ for n in ORDER:
 
     # 4 vertical torso longeron CF tubes (OD 53.3*k, inward wall per Craig 4:14 AM PT)
     od_lg = 53.3 * k; wall_lg = (1.875 if is_hd else 1.250) * k
-    for lx in (-45.0 * k, 45.0 * k):
+    for lx in (-LONG_X * k, LONG_X * k):
         for ly in (-110.0 * k, 110.0 * k):
             asm.append(hollow_cyl_z(od_lg / 2.0, od_lg / 2.0 - wall_lg, lx, ly, 8.0 * k, torso_h - 104.0 * k))
 
