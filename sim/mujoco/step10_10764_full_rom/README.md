@@ -1,5 +1,7 @@
 # Step 10: Full Human Range of Motion (107.64 kg basis, ESTIMATE)
 
+> **Dec 30, 2026 note:** the underlying full-size models were regenerated with T-800 proportions. The results below were measured on the old proportions and have not been re-verified on the T-800 body.
+
 Whole-body range-of-motion controller and verified results for Unit-1 across all **13 full-size targets** (`six_foot_L_ref` + 12 full-size variants S/M/L × Standard/HD × Male/Female), all **8 Step 8 garment sets** (bare, Tier 1 flip-flops, Tier 2 sneakers, Tier 3 heavy+boots+gloves, Mix A heavy top+flip-flops, Mix B light top+boots, mini skirt+heels, and wedding dress+train) and **8 full-body ROM profiles**.
 
 **Linux-canonical verification result: 2,160/2,160 upright, 2,160/2,160 strict (100.0%, 0 errors)** across 720 model-outfit-profile cells × 3 practice seeds (`seed0`, `seed1`, `seed2`). The 720 cells are the 90 valid model-outfit pairs (13 models × 6 unisex outfits + 6 female models × 2 women's outfits) × 8 ROM profiles. All metrics are MuJoCo simulation **ESTIMATES** using honest rated B-lite torque-speed curves; all held-out evaluation sets remain untouched.

@@ -1,5 +1,7 @@
 # ROADMAP_STEP11_10764_ACROBATICS.md — Roadmap Step 11: acrobatics on the 107.64 kg basis, 312/312 strict (ESTIMATE)
 
+> **Dec 30, 2026 note:** the underlying full-size models were regenerated with T-800 proportions. The results below were measured on the old proportions and have not been re-verified on the T-800 body.
+
 > **All numerical results in this document are MuJoCo simulation ESTIMATES** on the 107.64 kg basis (`origin/main`, post-PR #103), evaluated strictly on **practice sets only** (`seed0`, `seed1`, `seed2` from `eval_sets8`) with honest rated torque-speed curves (`r._honest = True`), full-trajectory substep metrics, and zero seed or run-ID branching. Held-out evaluation sets (`HOLD`, `FRESH`, `FLOOR_EVAL*`, `STAND_EVAL9`, `eval_sets9`, `eval_sets10`) were never run.
 
 ## Summary
