@@ -109,7 +109,7 @@ The 18 MPH sprint in the showcase section above is the game-character mocap show
 
 **Still out of date or TODO after the reproportioning:**
 
-- **TODO, CAD out of date:** `cad/frame_6ftL/revB/` and `cad/fab_package_fullsize/` still carry the old 448.1 mm tube schedule and the old proportions. They have not been rebuilt.
+- **CAD rebuilt for the T-800 body (Dec 30, 2026):** `cad/frame_6ftL/revB/` and `cad/fab_package_fullsize/` were regenerated on the T-800 proportions: six-foot L tube cut lengths including sockets are thigh 413.3 mm, shank 155.0 mm, upper arm 277.7 mm, forearm 233.0 mm and torso longeron 573.4 mm (ESTIMATE). The rev B frame mass as modelled is 18.657 kg, down from 19.465 kg (ESTIMATE). Open fit item: the foot-plate lateral lug bolts sit outside the narrower T-800 foot plate.
 - **TODO:** the controllers of the other 12 full-size body targets (S/M/L × standard/HD × male/female, plus `six_foot_L_ref`) have not been retuned on the T-800 proportions. Their Step 5 and Step 6 model files were regenerated with the new proportions, but their locked scores were measured on the old proportions.
 - **TODO:** the Step 8 clothed outfits have not been retuned on the T-800 body.
 - **TODO:** kung fu on the new T-800 body is pending. The kung fu controllers (Step 5) have not been retuned on it, and the from-scratch kung fu controller rebuild is owned by Craig's other Grok account.
