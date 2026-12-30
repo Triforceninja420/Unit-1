@@ -1,5 +1,7 @@
 # ROADMAP_STEP9_10764_VARIABLE_SPEED.md — Roadmap Step 9: variable-speed locomotion ladder on the 107.64 kg basis, 1,620/1,620 strict (ESTIMATE)
 
+> **Dec 30, 2026 note:** the underlying models were regenerated with T-800 proportions. The 1,620/1,620 result below was measured on the old proportions. On the T-800 body only `FS-L-male` (bare) has been retuned so far, with the opt-in `STEP9_T800_V1` (`sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v1.json`; practice strict counts walk 20, fast walk 20, jog 15, run 16, sprint 18, transition 19 out of 20, ESTIMATE). The other 12 targets and the outfits are TODO. A V2 retune toward 20/20 is in progress.
+
 Roadmap Step 9 upgrades Unit-1 beyond the Step 6 constant-height DCM walking ceiling (~0.845 m/s) to a unified **5-tier variable-speed locomotion ladder** (Normal Walk → Fast Walk → Jog → Run → Full Sprint) plus **smooth multi-tier acceleration/deceleration transitions** down to a controlled stop, across all **13 full-size targets** and all **8 Step 8 garment sets** (bare + 7 clothed outfits including flip-flops, boots, 75 mm heels, and wedding gown with floor train).
 
 **Result: 1,620/1,620 upright and 1,620/1,620 strict (100.0%, 0 errors).** Linux-canonical MuJoCo simulation **ESTIMATES** on the 107.64 kg basis, honest rated B-lite torque-speed curves (`honest=True`), practice sets only (`eval_sets8` ROBUST + TUNE), all held-out evaluation sets untouched.
