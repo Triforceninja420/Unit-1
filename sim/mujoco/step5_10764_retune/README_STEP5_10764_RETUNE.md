@@ -1,5 +1,7 @@
 # README_STEP5_10764_RETUNE.md — Roadmap Step 5 kung fu kicks and punches retuned on the 107.64 kg scaled models (MuJoCo ESTIMATE)
 
+> **Dec 30, 2026 note:** the 13 kick models in `models/` were regenerated with T-800 proportions (local commit `e2e4dd5`; mass scale now k = 1.1288444042, ESTIMATE). The locked kung fu scores below were measured on the old proportions. The kung fu controllers have **not** been retuned on the T-800 body yet (TODO).
+
 **Date:** 2026-12-21 (PT)
 **Branch:** `jaden/step5-10764kg-complete-2026-12-21`
 **Status:** Step 5 locked at **260/260 upright and 260/260 strict on each of the 6 moves, 1,560/1,560 total, 0 errors**, across all 13 models (Linux-canonical simulation estimates, as reported when the lock landed on Dec 21, 2026 at about 2:45 PM PT).
@@ -14,7 +16,7 @@ The protected originals are untouched: `sim/mujoco/roadmap_step5_kf_controller.p
 
 | Path | What it is |
 | :--- | :--- |
-| `models/*_kfpiv2_skin_sc.xml` | The 13 kick models with every body mass and inertia scaled uniformly by k = 107.64 / 97.687458 = 1.1018814741, so `FS-L-male` compiles to 107.64 kg. Geometry unchanged. See `README.md` and `manifest.json`. |
+| `models/*_kfpiv2_skin_sc.xml` | The 13 kick models with every body mass and inertia scaled uniformly by k = 107.64 / 95.354151 = 1.1288444042 since the Dec 30, 2026 T-800 reproportioning (k = 107.64 / 97.687458 = 1.1018814741 before), so `FS-L-male` compiles to 107.64 kg. Geometry is now the T-800 proportions. See `README.md` and `manifest.json`. |
 | `README.md`, `manifest.json` | Model scaling notes, per-model masses and MD5s. |
 | `CONTROLLER_10764_SCALING_NOTE.md` | How the controller copy was scaled for the 107.64 kg models, and the pre-retune baseline scores. |
 | `roadmap_step5_kf_controller_m3k.py` | Byte-identical copy of the Step 5 Milestone 3k controller (all 4 kicks 1,040/1,040 upright on the original-mass models), taken from local commit `23e13e2` on `jaden/roadmap-2026-12-18`. Kept as a copy so the protected original is not modified. |

@@ -1,5 +1,7 @@
 # Unit-1 Step 5 controller scaled to the 107.64 kg kick models (MuJoCo ESTIMATE)
 
+> **Dec 30, 2026 note:** the kick models in this folder were regenerated with T-800 proportions (mass scale now k = 1.1288444042, ESTIMATE). The k below and the results it describes are from the old proportions. The kung fu controllers have not been retuned on the T-800 body yet (TODO).
+
 - Scaled controller copy: `/workspace/unit1_kick_models_10764/roadmap_step5_kf_controller_10764.py` (md5 69a6d25a900615146ae16b2eb2913c90)
 - Source: repo `sim/mujoco/roadmap_step5_kf_controller.py` working tree (md5 e2689077f449456deb4205be96a114f6, unchanged), including the uncommitted jump-kick strict-form additions.
 - Models: the 13 uniformly mass/inertia-scaled XMLs in this folder, k = 107.64 / 97.687458 = 1.1018814741, loaded from the private cache `eval/cache_10764/` (copies of the scaled XMLs plus the Step 4 meta/src files).

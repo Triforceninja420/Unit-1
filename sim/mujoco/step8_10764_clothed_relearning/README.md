@@ -1,5 +1,7 @@
 # Unit-1 Roadmap Step 8 — Clothed Relearning on the 107.64 kg Basis: 690/690 (100.0%, 0 errors) (ESTIMATE)
 
+> **Dec 30, 2026 note:** the Step 6 walking models this step builds on were regenerated with T-800 proportions. The 690/690 result below was measured on the old proportions. The Step 8 clothed outfits have **not** been retuned on the T-800 body yet (TODO).
+
 - **Finished:** 2026-12-22, about 1:33 AM PT
 - **Basis:** Linux-canonical MuJoCo, 107.64 kg mass basis (the Step 6 107.64 kg walking models in `sim/mujoco/step6_10764_retune/`). Practice sets only; held-out sets untouched.
 - **All numbers are MuJoCo simulation ESTIMATES.** Misses are counted as errors.
