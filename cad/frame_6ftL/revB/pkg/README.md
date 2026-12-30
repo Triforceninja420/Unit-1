@@ -1,5 +1,7 @@
 # Unit-1 six-foot L — frame fabrication CAD package, rev B (DRAFT for review)
 
+> **OUT OF DATE (Dec 30, 2026): this CAD has not been rebuilt for the T-800 body.** The full-size sim models were reproportioned to the T-800 rig on Dec 30, 2026, but this package still carries the old Dec 12 proportions from uniformly scaling the 584 mm desktop L by 1830/584: 448.1 mm thigh, shank and upper-arm tubes, a 505.3 mm forearm, 354.4 mm hands and 349.5 mm hips. The T-800 targets are thigh 446.7 mm, shank 416.9 mm, upper arm 317.7 mm, forearm 268.0 mm, hand 155.9 mm and hip width 206.5 mm (`docs/overview/FULLSIZE_MASS_BUDGET.md` section 24). TODO: CAD and tube-length rebuild. No CAD file here was changed.
+
 Basis: Triforceninja420/Unit-1 main **1fd128a** (PR #72), with S31 changed to the MyActuator RMD-X8-P18-90 at 1:1 per /workspace/unit1_hwdesign/S31_stage.md. Generated Dec 12, 2026 (about 8:45 PM PT) by Jade. **Local only. Nothing was committed, pushed, ordered or sent.**
 
 31 part designs, 73 pieces. Mass is 19.47 kg as modelled and about 15.64 kg after the P1 pocketing percentages. Machining is estimated at $16,115–32,230 and about 190 h. All of these are ESTIMATES, not quotes.

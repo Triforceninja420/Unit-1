@@ -46,6 +46,8 @@ Render with `openscad --hardwarnings` (CI checks `cad/femur_knee.scad`; `tools/p
 
 ## Six-foot L frame fabrication CAD, rev B (cad/frame_6ftL/revB/)
 
+> **OUT OF DATE (Dec 30, 2026):** still the old 448.1 mm tube schedule from the Dec 12 scaling; not rebuilt for the T-800 body (TODO).
+
 Added 2026-12-12 (Craig approved the push at 8:44 PM PT). Rev A of this package was never committed to the repo, so rev B is the first frame fab CAD here; it sits under cad/ with the other CAD. Basis: main 1fd128a (PR #72) with S31 as the MyActuator X8-90 1:1. Loose STL meshes are git-ignored, so they are only inside the zip. The binary files (PDFs, preview PNGs, zip) are on Google Drive, not in the repo: see cad/frame_6ftL/revB/BINARIES_ON_DRIVE.md. DRAFT for review; masses and costs are ESTIMATES.
 
 | File | What it is |
@@ -131,6 +133,8 @@ Added 2026-12-12 (Craig approved the push at 8:44 PM PT). Rev A of this package 
 | `cad/frame_6ftL/revB/scripts/stiffness.py` | stiffness proposal estimates (proposals, not applied to the geometry) |
 
 ## Full-size fab package, Rev C (`cad/fab_package_fullsize/` — 12 variants)
+
+> **OUT OF DATE (Dec 30, 2026):** still the old proportions and 448.1 mm tube schedule from the Dec 12 scaling; not rebuilt for the T-800 body (TODO).
 
 Rev C Design Release of the full-size fabrication package: FS-S (1524 mm), FS-M (1676 mm) and FS-L (1830 mm), each in standard and heavy-duty tiers and male and female frames (12 variants). Start at `cad/fab_package_fullsize/README.md`. Every dimension, mass and cost is an ESTIMATE; procurement, stock checks and DFM are for the fabricator. Indexed here on 2026-12-21 so this page lists every tracked file under `cad/` (checked by `test/repo/test_folder_readmes.py`).
 
