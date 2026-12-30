@@ -8,7 +8,7 @@ import knee_rom_155 as R  # noqa: E402
 
 
 def test_doc_block_matches_script():
-    txt = open(R.DOC).read()
+    txt = open(R.DOC, encoding="utf-8").read()
     a, b = txt.index(R.BEGIN), txt.index(R.END) + len(R.END)
     assert txt[a:b] == R.render(), "run python bom/knee_rom_155.py --write"
 
@@ -38,7 +38,7 @@ def test_stop_bridge_halved_when_stop_moved_to_160():
 
 
 def test_verdict_text():
-    txt = open(R.DOC).read()
+    txt = open(R.DOC, encoding="utf-8").read()
     assert "Verdict: no, not to 155°" in txt
     assert "proposal for that job" in txt
 
@@ -50,6 +50,6 @@ def test_knee_cord_rating_is_2x_135_latched():
     assert K.CORD_RATING_N == spec
     for n in K.ORDER:
         assert abs(2 * K.cord_135(n) - spec[n]) <= 2.5, n  # HD: model 705.8 vs spec 708 (rounding of the inputs)
-    doc = open(os.path.join(ROOT, "docs", "mechanical", "AK45_KNEE_BLOCK.md")).read()
+    doc = open(os.path.join(ROOT, "docs", "mechanical", "AK45_KNEE_BLOCK.md"), encoding="utf-8").read()
     assert "2x the 135 deg latched tension (SYSTEMS_SPEC 17.5, SAFETY 6.3)" in doc
     assert "S 182, HD-S 151, M 222, HD-M 551, L 719, HD 708 N" in doc

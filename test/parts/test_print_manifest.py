@@ -12,8 +12,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import print_manifest as PM  # noqa: E402
 
-DATA = json.load(open(PM.JSON_PATH))
-DOC = open(PM.DOC).read()
+DATA = json.load(open(PM.JSON_PATH, encoding="utf-8"))
+DOC = open(PM.DOC, encoding="utf-8").read()
 SIZES = ["S", "HD-S", "M", "HD-M", "L", "HD"]
 
 
@@ -37,13 +37,13 @@ def test_catalogue_files_and_parts_exist_in_the_cad():
     for r in PM.catalogue():
         path = os.path.join(PM.CAD, r["file"])
         assert os.path.exists(path), r["file"]
-        src = open(path).read()
+        src = open(path, encoding="utf-8").read()
         if r["defs"].get("part"):
             assert f'"{r["defs"]["part"]}"' in src, (r["file"], r["defs"])
         if r["sizevar"]:
             assert r["sizevar"] in src
     # every joint of the stops table is in the catalogue
-    data = open(os.path.join(PM.CAD, "joint_stops_data.scad")).read()
+    data = open(os.path.join(PM.CAD, "joint_stops_data.scad"), encoding="utf-8").read()
     for j in PM.JOINTS:
         assert f'"{j}"' in data
 
@@ -104,7 +104,7 @@ def test_doc_says_estimates_and_keeps_its_sections():
 
 
 def test_readme_lists_the_script_and_the_doc():
-    readme = open(os.path.join(ROOT, "README.md")).read()
+    readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     assert "docs/parts/PRINT_MANIFEST.md" in readme
     assert "tools/print_manifest.py" in readme
 
@@ -140,10 +140,10 @@ def test_bom_resin_covers_the_drawn_parts():
     """The BOM's SLA resin quantity (L, +25 %) is at or above what the drawn printed parts alone need (the manifest's totals lines)."""
     import csv
     import re
-    doc = open(os.path.join(ROOT, "docs", "parts", "PRINT_MANIFEST.md")).read()
+    doc = open(os.path.join(ROOT, "docs", "parts", "PRINT_MANIFEST.md"), encoding="utf-8").read()
     drawn = {m.group(1): float(m.group(2)) for m in re.finditer(r"\*\*Totals, (\S+) \(estimates\):\*\*.*?\(([\d.]+) L with the BOM's", doc)}
     assert set(drawn) == {"S", "M", "L", "HD", "HD-S", "HD-M"}
-    rows = list(csv.reader(open(os.path.join(ROOT, "docs", "parts", "BOM.csv"))))
+    rows = list(csv.reader(open(os.path.join(ROOT, "docs", "parts", "BOM.csv"), encoding="utf-8", newline="")))
     row = next(r for r in rows if r[1].startswith("SLA resin for printed frame"))
     for i, size in enumerate(rows[0][3:9]):
         size = size.replace("qty_", "")

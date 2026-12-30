@@ -57,7 +57,7 @@ def closure():
         p = _path(m)
         if m in seen or p is None or m in PENDING:
             continue
-        src = open(p).read()
+        src = open(p, encoding="utf-8").read()
         seen[m] = src
         todo += sorted(_imports(src))
     return seen
@@ -89,7 +89,7 @@ def test_import_closure_runs_no_bom_script():
 def test_six_foot_files_cite_no_retire_candidate():
     hits = []
     for f in SIX_FOOT_FILES:
-        text = open(os.path.join(ROOT, f)).read()
+        text = open(os.path.join(ROOT, f), encoding="utf-8").read()
         for p in RETIRE_PATHS:
             if re.search(r"(?<![\w/])" + re.escape(p), text):
                 hits.append((f, p))
