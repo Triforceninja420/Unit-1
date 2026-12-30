@@ -93,19 +93,19 @@ On Dec 30, 2026 (6:04–6:18 AM PT, voice), Craig ruled that the real full-size 
 
 The Step 5 and Step 6 model sets stay anchored at `FS-L-male` = 107.64 kg (ESTIMATE). Mass deltas by segment are in `docs/overview/FULLSIZE_MASS_BUDGET.md` section 24; the ruling and the retune are recorded in `docs/DECISIONS.md` (Dec 30, 2026 entries).
 
-**Retune V1 on the T-800-proportioned `FS-L-male` (107.64 kg), opt-in configs only** (`RETUNE_T800_V1` = `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v1.json`, `STEP9_T800_V1` = `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v1.json`; `RETUNE_V3` stays the default). All figures are MuJoCo simulation ESTIMATES on practice seeds only:
+**Retune V2 on the T-800-proportioned `FS-L-male` (107.64 kg), opt-in configs only** (`RETUNE_T800_V2` = `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v2.json`, `STEP9_T800_V2` = `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v2.json`; the V1 configs stay in the repo; `RETUNE_V3` stays the default). All figures are MuJoCo simulation ESTIMATES on practice seeds only:
 
-| Test | T-800 body, V1 | Old body |
-| :--- | :--- | :--- |
-| Stand | 20/20 strict | — |
-| Flat walk | 18/20 strict, median 0.6592 m/s | 90/95 strict, median 0.5873 m/s |
-| Practice backward push | 26/40 strict (28/40 upright) | PUSH19 49/95 |
-| Step 9 walk / fast walk | 20/20 / 20/20 strict | — |
-| Step 9 jog / run | 15/20 / 16/20 strict | — |
-| Step 9 sprint / transition | 18/20 / 19/20 strict | — |
-| Step 9 run / sprint speed | run median 1.07 m/s; sprint median 1.08 m/s, peak 1.88 m/s | Step 9 average about 0.93–0.94 m/s |
+| Test | T-800 body, V2 | T-800 body, V1 | Old body |
+| :--- | :--- | :--- | :--- |
+| Stand | 20/20 strict | 20/20 strict | — |
+| Flat walk | 20/20 strict, median 0.6600 m/s | 18/20 strict, median 0.6592 m/s | 90/95 strict, median 0.5873 m/s |
+| Practice backward push | 23/40 strict (24/40 upright); an alternative setting (`wfloor=0.60`, default `swing_id=0.50`) gets 30/40 strict with flat walk 19/20 | 26/40 strict (28/40 upright) | PUSH19 49/95 |
+| Step 9 walk / fast walk | 20/20 / 20/20 strict | 20/20 / 20/20 strict | — |
+| Step 9 jog / run | 20/20 / 20/20 strict | 15/20 / 16/20 strict | — |
+| Step 9 sprint / transition | 20/20 / 20/20 strict | 18/20 / 19/20 strict | — |
+| Step 9 run / sprint speed | run median 0.98 m/s, peak 1.84 m/s; sprint median 0.95 m/s, peak 1.72 m/s | run median 1.07 m/s; sprint median 1.08 m/s, peak 1.88 m/s | Step 9 average about 0.93–0.94 m/s |
 
-The 18 MPH sprint in the showcase section above is the game-character mocap showcase, not this physics model. A V2 retune pushing toward 20/20 on every gait is **in progress**; no V2 results are recorded yet.
+The 18 MPH sprint in the showcase section above is the game-character mocap showcase, not this physics model. V2 reaches 20/20 strict on stand, flat walk and all 6 Step 9 tiers. The practice push is 23/40 strict on V2; a follow-up to combine 20/20 flat walk with the 30/40 push of the alternative setting is in progress.
 
 **Still out of date or TODO after the reproportioning:**
 
