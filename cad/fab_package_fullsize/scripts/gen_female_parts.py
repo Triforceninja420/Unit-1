@@ -25,28 +25,28 @@ def _rep(src, old, new):
 def female_source(fh, fs, ffl, ffw):
     s = SRC
     # hip deck
-    s = _rep(s, 'HD_L, HD_W, HD_T = 220.0, 450.0, 8.0',
-             'HD_L, HD_W, HD_T = 220.0, 450.0 * %.10f, 8.0' % fh)
-    s = _rep(s, 'c = (0, sy * 174.765, HD_T / 2)', 'c = (0, sy * 174.765 * %.10f, HD_T / 2)' % fh)
-    s = _rep(s, 'keep.append((0, sy * 174.765, 57))', 'keep.append((0, sy * 174.765 * %.10f, 57))' % fh)
+    s = _rep(s, 'HD_L, HD_W, HD_T = 220.0, HD_W_T800, 8.0',
+             'HD_L, HD_W, HD_T = 220.0, HD_W_T800 * %.10f, 8.0' % fh)
+    s = _rep(s, 'c = (0, sy * HIP_Y, HD_T / 2)', 'c = (0, sy * HIP_Y * %.10f, HD_T / 2)' % fh)
+    s = _rep(s, 'keep.append((0, sy * HIP_Y, 57))', 'keep.append((0, sy * HIP_Y * %.10f, 57))' % fh)
     # shoulder deck
-    s = _rep(s, 'SD_X0, SD_X1, SD_W, SD_T, SD_ZT = -175.0, 85.0, 380.0, 6.0, -90.0',
-             'SD_X0, SD_X1, SD_W, SD_T, SD_ZT = -175.0, 85.0, 380.0 * %.10f, 6.0, -90.0' % fs)
-    s = _rep(s, 'GR_Y = 94.8 ', 'GR_Y = 94.8 * %.10f ' % fs)
+    s = _rep(s, 'SD_X0, SD_X1, SD_W, SD_T, SD_ZT = -175.0, 110.0, HD_W_T800, 6.0, -90.0',
+             'SD_X0, SD_X1, SD_W, SD_T, SD_ZT = -175.0, 110.0, HD_W_T800 * %.10f, 6.0, -90.0' % fs)
+    s = _rep(s, 'GR_Y = round(0.20 * 2 * SHO_Y, 1) ', 'GR_Y = round(0.20 * 2 * SHO_Y * %.10f, 1) ' % fs)
     # clavicle link
-    s = _rep(s, "CLV_Y0 = 236.985 + RS03['L'] / 2", "CLV_Y0 = 236.985 * %.10f + RS03['L'] / 2" % fs)
+    s = _rep(s, "CLV_Y0 = SHO_Y + RS03['L'] / 2", "CLV_Y0 = SHO_Y * %.10f + RS03['L'] / 2" % fs)
     # lateral ankle lug AK-LUG-01: shift M5C bolts y=86 -> y=80 and base inner edge y=75 -> y=69 for safe female edge ligament (>=1.5D on FS-S-female)
     s = _rep(s, 'lg = U(box(-15, 15, LY - 5, LY + 5, PZ0 + PT, 25), box(-25, 25, 75, LY + 5, PZ0 + PT, PZ0 + PT + 8))',
              'lg = U(box(-15, 15, LY - 5, LY + 5, PZ0 + PT, 25), box(-25, 25, 69, LY + 5, PZ0 + PT, PZ0 + PT + 8))')
     s = _rep(s, 'for xx in (-15, 15): lg = lg.cut(cyl(M5C / 2, (xx, 86, PZ0 + PT + 4), (0, 0, 1), 10))',
              'for xx in (-15, 15): lg = lg.cut(cyl(M5C / 2, (xx, 80, PZ0 + PT + 4), (0, 0, 1), 10))')
     # foot plate outline, toes, corners, and matching y=80 lug bolts
-    s = _rep(s, 'fp = box(-55.6, 165.5, -97.8, 97.8, PZ0, PZ0 + PT)',
-             'fp = box(-55.6 * %.10f, 165.5 * %.10f, -97.8 * %.10f, 97.8 * %.10f, PZ0, PZ0 + PT)' % (ffl, ffl, ffw, ffw))
-    s = _rep(s, 'TOES = [(165.497, -69.25), (142.754, -26.48), (124.343, 8.15), (105.933, 42.77), (87.52, 77.40)]',
-             'TOES = [(a * %.10f, b * %.10f) for (a, b) in [(165.497, -69.25), (142.754, -26.48), (124.343, 8.15), (105.933, 42.77), (87.52, 77.40)]]' % (ffl, ffw))
-    s = _rep(s, 'for (cx, cy) in [(-40, -82), (-40, 82), (150, -82), (150, 82)]:',
-             'for (cx, cy) in [(a * %.10f, b * %.10f) for (a, b) in [(-40, -82), (-40, 82), (150, -82), (150, 82)]]:' % (ffl, ffw))
+    s = _rep(s, "fp = box(T800['foot_x0'], T800['foot_x1'], -T800['foot_half_w'], T800['foot_half_w'], PZ0, PZ0 + PT)",
+             "fp = box(T800['foot_x0'] * %.10f, T800['foot_x1'] * %.10f, -T800['foot_half_w'] * %.10f, T800['foot_half_w'] * %.10f, PZ0, PZ0 + PT)" % (ffl, ffl, ffw, ffw))
+    s = _rep(s, 'TOES = [(146.9212, -48.1564), (126.1934, -18.4148), (109.2974, 5.6287), (92.4909, 29.7416), (75.6843, 53.7851)]',
+             'TOES = [(a * %.10f, b * %.10f) for (a, b) in [(146.9212, -48.1564), (126.1934, -18.4148), (109.2974, 5.6287), (92.4909, 29.7416), (75.6843, 53.7851)]]' % (ffl, ffw))
+    s = _rep(s, 'for (cx, cy) in [(-40, -53.5), (-40, 53.5), (132, -53.5), (132, 53.5)]:',
+             'for (cx, cy) in [(a * %.10f, b * %.10f) for (a, b) in [(-40, -53.5), (-40, 53.5), (132, -53.5), (132, 53.5)]]:' % (ffl, ffw))
     s = _rep(s, 'for xx in (-15, 15): fp = fp.cut(cyl(M5C / 2, (xx, 86, PZ0 + PT / 2), (0, 0, 1), PT + 2))',
              'for xx in (-15, 15): fp = fp.cut(cyl(M5C / 2, (xx, 80, PZ0 + PT / 2), (0, 0, 1), PT + 2))')
     return s
