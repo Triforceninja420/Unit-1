@@ -64,6 +64,31 @@ X8 = dict(OD=105, L=53, pcd=97, n=8, spigot=85.03, out_pcd=50, out_n=6, out_pilo
 POCKET = {'Decks': 0.0, 'Tube-end fittings': 0.25, 'Brackets': 0.25, 'Girdle + neck': 0.25, 'Lower shank': 0.25, 'Ankle cranks + lugs': 0.0, 'Foot': 0.25}  # P1 (decks modelled pocketed)
 POCKET_PN = {'U1L-SC-CHA-01': 0.40, 'U1L-SC-CHB-01': 0.40, 'U1L-BT-TRY-01': 0.0, 'U1L-BT-POD-01': 0.0, 'U1L-SC-TBX-01': 0.0, 'U1L-SC-YKE-01': 0.0, 'U1L-FP-XBK-01': 0.0}
 PARTS = []
+
+# ---------------- T-800 proportions (Dec 30, 2026) ----------------
+# Joint-to-joint lengths and body extents read from the regenerated six_foot_L_scenarioC reference model
+# (sim/mujoco/models/six_foot_L_scenarioC/clrfull_L/unit1_L.xml, written by sim/mujoco/reproportion_t800.py;
+# T-800 rig scaled by K = 1.8385 / 1.852 = 0.992711). Old rev B values (Dec 12 uniform 1830/584 scale) in comments.
+# Actuator envelopes, bolt patterns, tube ODs and socket depths are NOT changed (stock BOM actuators).
+T800 = dict(
+    hip_half_y=103.2419,        # was 174.765 (hip width 206.48 vs 349.53)
+    shoulder_half_y=224.3526,   # was 236.985 (shoulder width 448.71 vs 473.97)
+    shoulder_z=570.8086,        # hip origin -> shoulder-pitch axis; was 527.04
+    neck_z=600.5899,            # hip origin -> neck; was 605.4
+    shank=416.9384,             # knee -> ankle; was 448.1
+    torso_depth=219.8854,       # was 285
+    torso_width=337.5216,       # was 350
+    foot_x0=-79.4168, foot_x1=146.9212, foot_half_w=61.5481,   # rear-foot box; was x -55.6..165.5, y +-97.8
+)
+HIP_Y = T800['hip_half_y']
+SHO_Y = T800['shoulder_half_y']
+ANK_Z = -T800['shank']                 # ankle pitch axis in the shank frame (knee axis z = 0)
+DZ_ANK = ANK_Z - (-448.1)              # +31.1616: the lower-shank bottom (taper box flange + ankle yoke) moves up by this
+# Hip deck: narrowed from 450 to the T-800 torso width so it stays inside the torso envelope.
+HD_W_T800 = round(T800['torso_width'], 1)
+# Torso longerons: the hip yaw mounts move inboard to y = +-103.24 and their D70 spigot / PCD 98 pattern would cut into the
+# longeron fitting bolt groups at x +-45, y +-110 (see T800_FIT_CHECK). The longerons move rearward in x only, keeping y +-110.
+LONG_X = 62.0                          # was 45.0
 def add(pn, name, fam, qty, hand, mat, shape, dims, tbd, proc, hrs, fin=None, budget=None, note='', res=None, new=False):
     PARTS.append(dict(pn=pn, name=name, family=fam, qty=qty, handing=hand, material=mat, shape=shape, dims=dims, tbd=tbd,
                       process=proc, hours=hrs, finish=fin or 'MIL-PRF-8625 Type II Class 1 clear anodize (F2, adopted); bond surfaces masked from anodize and grit-abraded, glass-scrim isolation ply between CF and Al (B3)',
@@ -91,7 +116,7 @@ for key, (od, idd, q, desc) in TUBES.items():
         res=['B1', 'B2', 'B3', 'B4', 'F1', 'F3', 'P1'])
 
 # ---------------- 2. decks (D1 straight vertical longerons at x +-45 / y +-110 on both decks; D2 hip deck 450 wide; D3 shoulder pitch on the girdle; P1 decks pocketed in the model) ----------------
-LONG_XY = [(sx * 45.0, sy * 110.0) for sx in (-1, 1) for sy in (-1, 1)]
+LONG_XY = [(sx * LONG_X, sy * 110.0) for sx in (-1, 1) for sy in (-1, 1)]
 LG_PCD = 59.8 + 12
 def holes_at(s, pts, d, T, z0=0.0):
     for (x, y) in pts:
@@ -114,31 +139,31 @@ def pocket_plate(s, x0, x1, y0, y1, T, z0, keep, pitch=55.0, rib=6.0, margin=12.
     s = s.cut(cutter)
     return s.clean(), area
 # hip deck 220 (x) x 450 (y) x 8
-HD_L, HD_W, HD_T = 220.0, 450.0, 8.0
+HD_L, HD_W, HD_T = 220.0, HD_W_T800, 8.0
 hd = box(-HD_L / 2, HD_L / 2, -HD_W / 2, HD_W / 2, 0, HD_T)
 keep = []
 for (x, y) in LONG_XY:
     hd = hd.cut(pattern((x, y, HD_T / 2), (0, 0, 1), LG_PCD, 4, M5C, HD_T + 2, 45)); keep += [(px, py, M5C / 2 + 6) for px, py in pat_pts(x, y, LG_PCD, 4, 45)]
-for sy in (-1, 1):   # hip yaw RS03 housing (output face, 8 x M4 PCD 98) + D70 spigot bore at y = +-174.77 (model hip_yaw pos)
-    c = (0, sy * 174.765, HD_T / 2)
-    hd = hd.cut(pattern(c, (0, 0, 1), RS03['pcd'], RS03['n'], M4C, HD_T + 2, 22.5)).cut(cyl(RS03['spigot'] / 2, c, (0, 0, 1), HD_T + 2)); keep.append((0, sy * 174.765, 57))
+for sy in (-1, 1):   # hip yaw housing (output face, 8 x M4 PCD 98) + D70 spigot bore at y = +-HIP_Y (T-800 model hip_yaw pos; was +-174.77)
+    c = (0, sy * HIP_Y, HD_T / 2)
+    hd = hd.cut(pattern(c, (0, 0, 1), RS03['pcd'], RS03['n'], M4C, HD_T + 2, 22.5)).cut(cyl(RS03['spigot'] / 2, c, (0, 0, 1), HD_T + 2)); keep.append((0, sy * HIP_Y, 57))
 for (x, y) in [(-80, 0), (80, 0)]:    # battery pod bracket tie-down (T4)
     hd = hd.cut(pattern((x, y, HD_T / 2), (0, 0, 1), 40, 2, M5C, HD_T + 2, 90)); keep.append((x, y, 26))
 hd, a_hd = pocket_plate(hd, -HD_L / 2, HD_L / 2, -HD_W / 2, HD_W / 2, HD_T, 0, keep)
 add('U1L-DK-HIP-01', 'Hip deck', 'Decks', 1, 'none', '7075-T651', hd,
-    [f'Envelope {HD_W:.0f} (y) x {HD_L:.0f} (x) x {HD_T:.0f} (D2 adopted: widened from 300 to 450 so the hip yaw RS03s at y = +-174.77 sit on the deck)',
-     'Hip yaw RS03 x 2: 8 x D4.5 on PCD 98 (output face) + D70.05 spigot bore, at y = +-174.77 (model hip_yaw pos; RS03 manual)',
-     '4 longeron-fitting groups (4 x D5.5 on PCD 71.8) at x +-45, y +-110 = straight vertical longerons, same xy on both decks (D1 adopted)',
+    [f'Envelope {HD_W:.0f} (y) x {HD_L:.0f} (x) x {HD_T:.0f} (D2 adopted: widened from 300 to 450 so the hip yaw RS03s at y = +-174.77 sit on the deck; T-800 Dec 30: narrowed to the 337.5 mm torso width, hip yaw mounts at y = +-103.24)',
+     'Hip yaw RS03 x 2: 8 x D4.5 on PCD 98 (output face) + D70.05 spigot bore, at y = +-103.24 (T-800 model hip_yaw pos; was +-174.77; RS03 manual pattern as drawn, BOM hip yaw is now RS04)',
+     '4 longeron-fitting groups (4 x D5.5 on PCD 71.8) at x +-62, y +-110 = straight vertical longerons, same xy on both decks (D1 adopted; T-800 Dec 30: moved rearward from x +-45 to x +-62 to clear the hip yaw mounts at y +-103.24)',
      f'Through pockets between a 6 mm rib grid (about 55 mm pitch) and 6 mm bosses round every hole, modelled (P1 adopted: 50 % class); pocketed area {a_hd/ (HD_L*HD_W)*100:.0f} % of the plate',
      'Pod bracket tie-down 2 x D5.5 at x = +-80 (T4)'],
     [], '3-axis mill (plate, 2 setups)', 6.5, budget=0.742, res=['D1', 'D2', 'P1', 'T4'])
 # shoulder deck 260 (x -175..85) x 380 (y) x 6, top at z = -70 in the shoulder frame (origin: midline at shoulder-pitch height)
-SD_X0, SD_X1, SD_W, SD_T, SD_ZT = -175.0, 85.0, 380.0, 6.0, -90.0
+SD_X0, SD_X1, SD_W, SD_T, SD_ZT = -175.0, 110.0, HD_W_T800, 6.0, -90.0   # front edge 85 -> 110 (hip deck front) so the rearward-moved longeron flanges stay on the deck
 sd = box(SD_X0, SD_X1, -SD_W / 2, SD_W / 2, SD_ZT - SD_T, SD_ZT)
 keep = []
 for (x, y) in LONG_XY:
     sd = sd.cut(pattern((x, y, SD_ZT - SD_T / 2), (0, 0, 1), LG_PCD, 4, M5C, SD_T + 2, 45)); keep += [(px, py, M5C / 2 + 6) for px, py in pat_pts(x, y, LG_PCD, 4, 45)]
-GR_Y = 94.8                      # 0.20 x 473.97 shoulder width (sim six_foot_girdle_neck.py ROOT_FRAC)
+GR_Y = round(0.20 * 2 * SHO_Y, 1)  # 0.20 x T-800 shoulder width 448.71 = 89.7 (sim six_foot_girdle_neck.py ROOT_FRAC); was 94.8 = 0.20 x 473.97
 GR_BASE = [(-167.0, GR_Y - 45), (-167.0, GR_Y + 45), (-118.0, GR_Y - 45), (-118.0, GR_Y + 45)]
 NK_BASE = [(-40, -22), (-40, 22), (40, -22), (40, 22)]
 pts = NK_BASE + [(x, sy * y) for sy in (-1, 1) for (x, y) in GR_BASE]
@@ -148,7 +173,7 @@ sd, a_sd = pocket_plate(sd, SD_X0, SD_X1, -SD_W / 2, SD_W / 2, SD_T, SD_ZT - SD_
 add('U1L-DK-SHO-01', 'Shoulder deck', 'Decks', 1, 'none', '7075-T651', sd,
     [f'Envelope {SD_W:.0f} (y) x {SD_X1-SD_X0:.0f} (x {SD_X0:.0f}..{SD_X1:.0f}) x {SD_T:.0f}: deepened rearward from 180 so the girdle actuators sit behind the neck with the protraction axis on the sim root (x = 0)',
      'Top face 90 mm below the shoulder-pitch axis so the clavicle arm clears it at the -5 deg depression stop (ESTIMATE; deck height is not in the repo)',
-     'Longeron groups at x +-45, y +-110 (D1 adopted, matches hip deck)', 'Girdle mounts GR-EMT L/R: 4 x D5.5 each at x -167 / -118, y = +-(94.8 +- 45)',
+     'Longeron groups at x +-62, y +-110 (D1 adopted, matches hip deck; T-800 Dec 30)', f'Girdle mounts GR-EMT L/R: 4 x D5.5 each at x -167 / -118, y = +-({GR_Y} +- 45) (T-800; was 94.8)', 'T-800 Dec 30: deck width 380 -> 337.5 (torso width)',
      'Neck clevis BR-NCK: 4 x D5.5 at x +-40, y +-22 (N1 adopted)', 'Shoulder pitch RS03s now ride on the clavicle links GR-CLV, not the deck (D3 resolved by PR #72)',
      f'Through pockets between a 6 mm rib grid and 6 mm hole bosses, modelled (P1); pocketed area {a_sd/((SD_X1-SD_X0)*SD_W)*100:.0f} % of the plate'],
     [], '3-axis mill (plate, 2 setups)', 6.0, budget=0.577, res=['D1', 'D3', 'N1', 'P1', 'A1'])
@@ -185,8 +210,8 @@ add('U1L-BR-SRY-01', 'Shoulder roll-to-yaw bracket', 'Brackets', 2, 'L/R mirror'
     ['Plate A: RS06 output 6 x D4.5 on PCD 24 + 3 x D4 dowels on PCD 24 between screws (S1 resolved; verify dowel PCD vs RS06 STEP)', 'Plate B: RS05 rear face 4 x D3.4 on PCD 38.5 at 45 deg + D20 cable hole (S2 resolved from the RS05 manual)',
      '70 x 70 plates, 8 thk (H1/H2 adopted)'], [], '3-axis mill, 2 setups', 2.5, note='shoulder brackets budget 0.40 kg per side', res=['S1', 'S2', 'H1', 'H2'])
 
-# ---- neck stack (shoulder frame; neck tilt axis at z +78 = sim neck 605.4 - shoulder 527.0 mm; N1/N2/S1/S2 + neck roll S25 added) ----
-NZ = 78.0; RZ = NZ + 50.0      # neck roll axis 50 mm above the tilt axis (sim six_foot_girdle_neck.py ROLL_DZ)
+# ---- neck stack (shoulder frame; neck tilt axis at z +NZ = sim neck - shoulder: T-800 29.8 mm, was 78 = 605.4 - 527.0 mm; N1/N2/S1/S2 + neck roll S25 added) ----
+NZ = round(T800['neck_z'] - T800['shoulder_z'], 1); RZ = NZ + 50.0   # T-800: 600.59 - 570.81 = 29.8 (was 78.0 = 605.4 - 527.0)      # neck roll axis 50 mm above the tilt axis (sim six_foot_girdle_neck.py ROLL_DZ)
 EAR_Y0, EAR_Y1 = 21.0, 27.0    # single ear: RS06 body y -28..21 (49 long), housing pattern on its output face against the ear
 nck = box(-50, 50, -32, 32, SD_ZT, SD_ZT + 6)
 nck = holes_at(nck, NK_BASE, M5C, 6, SD_ZT)
@@ -260,7 +285,7 @@ add('U1L-GR-EYK-01', 'Girdle elevation output yoke (S31 hub -> S32 RS03 protract
      'Tongue 50 wide, 8 thk at z -35..-27, forward to the protraction axis', 'Shelf R56: RS03 (S32) output face down, 8 x D4.5 on PCD 98 + D70.05 spigot bore, axis vertical through the sim root (x 0, y 94.8) so it intersects the elevation axis as in the sim',
      'Inboard sweep: shelf corner at y 37 (worst, -5 deg) vs neck envelope y 34 (ESTIMATE)'],
     [], '3-axis mill, 3 setups', 3.0, note='new (PR #72 girdle)', res=['A1', 'S32'], new=True)
-CLV_Y0 = 236.985 + RS03['L'] / 2      # end-plate inner face: shoulder-pitch RS03 body centred at the sim shoulder (y 236.985), output face on the plate, output out through the bore
+CLV_Y0 = SHO_Y + RS03['L'] / 2      # end-plate inner face: shoulder-pitch RS03 body centred at the sim shoulder (T-800 y 224.35; was 236.985), output face on the plate, output out through the bore
 clv = U(cyl(30, (0, GR_Y, -39.5), (0, 0, 1), 8), cyl(29.9, (0, GR_Y, -32.6), (0, 0, 1), 5.8), box(-12, 12, GR_Y - 12, GR_Y + 12, -68, -36),
         box(-12, 12, GR_Y - 12, CLV_Y0 + 8, -68, -56), box(-12, 12, CLV_Y0, CLV_Y0 + 8, -68, 0), cyl(58, (0, CLV_Y0 + 4, 0), (0, 1, 0), 8))
 clv = clv.cut(pattern((0, GR_Y, -38), (0, 0, 1), RS03['out_pcd'], 6, M4C, 20)).cut(pattern((0, GR_Y, -38), (0, 0, 1), RS03['out_pcd'], 3, 4.0, 20, 30))
@@ -322,25 +347,25 @@ add('U1L-SC-BRG-01', 'Shank cradle socket bridge (2 tube sockets)', 'Lower shank
     [], '3-axis mill + turned sockets (or 5-axis one-piece)', 4.0, note='in cradle budget 0.37 kg', res=['B1', 'C4', 'C5', 'C6'])
 def rect(z, dx, wy, cy):
     return cq.Wire.makePolygon([V(-dx / 2, cy - wy / 2, z), V(dx / 2, cy - wy / 2, z), V(dx / 2, cy + wy / 2, z), V(-dx / 2, cy + wy / 2, z)], close=True)
-outer = cq.Solid.makeLoft([rect(-335, 76, 80, 18), rect(-430, 56, 58, 0)], True)
-inner = cq.Solid.makeLoft([rect(-335.5, 70, 74, 18.0316), rect(-429.5, 50, 52, 0.0)], True)
+outer = cq.Solid.makeLoft([rect(-335, 76, 80, 18), rect(-430 + DZ_ANK, 56, 58, 0)], True)
+inner = cq.Solid.makeLoft([rect(-335.5, 70, 74, 18.0316), rect(-429.5 + DZ_ANK, 50, 52, 0.0)], True)
 tbx = outer.cut(inner)
 eA = box(-30, 30, CY_IN + 2.5, CY_IN + 6.5, -335, -305); eB = box(-30, 30, CY_OUT - 6.5, CY_OUT - 2.5, -335, -305)
-tbx = U(tbx, eA, eB, box(-36, 36, -37, 37, -430, -424).cut(box(-25, 25, -26, 26, -431, -423)))
+tbx = U(tbx, eA, eB, box(-36, 36, -37, 37, -430 + DZ_ANK, -424 + DZ_ANK).cut(box(-25, 25, -26, 26, -431 + DZ_ANK, -423 + DZ_ANK)))
 for xx in (-18, 18):
     tbx = tbx.cut(cyl(2.1, (xx, CY_IN + 4.5, -320), (0, 1, 0), 6)).cut(cyl(2.1, (xx, CY_OUT - 4.5, -320), (0, 1, 0), 6))
-tbx = tbx.cut(pattern((0, 0, -427), (0, 0, 1), 85, 4, 4.2, 8, 45)).clean()
+tbx = tbx.cut(pattern((0, 0, -427 + DZ_ANK), (0, 0, 1), 85, 4, 4.2, 8, 45)).clean()
 add('U1L-SC-TBX-01', 'Shank taper box (closed box, 3 mm wall, bolted ends)', 'Lower shank', 2, 'L/R mirror', '7075-T651', tbx,
-    ['Top section 76.0 x 80.0 at z -335, centre y +18; bottom 56.0 x 58.0 at z -430 (repo)', 'Wall 3.0 +-0.1 (repo min gauge; stress SF 7.26-9.70)',
+    ['Top section 76.0 x 80.0 at z -335, centre y +18; bottom 56.0 x 58.0 at z -398.8 (T-800 ankle at z -416.9; was z -430 with the ankle at -448.1)', 'Wall 3.0 +-0.1 (repo min gauge; stress SF 7.26-9.70)',
      'One-piece from billet, machined from both open ends (C8 adopted: no weld, no split)', 'Top: 2 ears 4 thk inside the cheeks, 2 x M5 tapped (D4.2) each (C3 adopted: bolted)',
      'Bottom flange 72 x 74 x 6 with 4 x M5 tapped on PCD 85 at 45 deg to the yoke (C7 adopted: bolted)'],
     [], '5-axis mill from billet (deep thin wall)', 10.0, note='taper box + yoke budget 0.30 kg per leg', res=['C3', 'C7', 'C8'])
 EAR, RE, BB = 10.0, 18.0, 24.0
-yk = U(box(-36, 36, -37, 37, -436, -430), box(-28, 28, -29, -29 + EAR, -448.1 - RE, -436), box(-28, 28, 29 - EAR, 29, -448.1 - RE, -436),
-       cyl(RE, (0, -29 + EAR / 2, -448.1), (0, 1, 0), EAR), cyl(RE, (0, 29 - EAR / 2, -448.1), (0, 1, 0), EAR))
-yk = yk.cut(cyl(BB / 2, (0, 0, -448.1), (0, 1, 0), 70)).cut(pattern((0, 0, -433), (0, 0, 1), 85, 4, M5C, 8, 45)).clean()
+yk = U(box(-36, 36, -37, 37, -436 + DZ_ANK, -430 + DZ_ANK), box(-28, 28, -29, -29 + EAR, ANK_Z - RE, -436 + DZ_ANK), box(-28, 28, 29 - EAR, 29, ANK_Z - RE, -436 + DZ_ANK),
+       cyl(RE, (0, -29 + EAR / 2, ANK_Z), (0, 1, 0), EAR), cyl(RE, (0, 29 - EAR / 2, ANK_Z), (0, 1, 0), EAR))
+yk = yk.cut(cyl(BB / 2, (0, 0, ANK_Z), (0, 1, 0), 70)).cut(pattern((0, 0, -433 + DZ_ANK), (0, 0, 1), 85, 4, M5C, 8, 45)).clean()
 add('U1L-SC-YKE-01', 'Ankle pitch yoke (clevis)', 'Lower shank', 2, 'L/R mirror', '7075-T651', yk,
-    ['Base 72 x 74 x 6 matching the taper-box flange, 4 x D5.5 on PCD 85 (C7)', 'Pitch axis z -448.1 (repo)', f'Ears {EAR} thk, R{RE} (Y1 adopted)',
+    ['Base 72 x 74 x 6 matching the taper-box flange, 4 x D5.5 on PCD 85 (C7)', 'Pitch axis z -416.9 (T-800 model knee -> ankle; was -448.1)', f'Ears {EAR} thk, R{RE} (Y1 adopted)',
      f'Bearing bore D{BB} H7 per ear for one 6901-2RS (12 x 24 x 6) each, 12 mm pitch shaft (Y2 adopted)'],
     [], '3-axis mill, 3 setups (or 5-axis)', 3.0, note='in taper box + yoke budget 0.30 kg', res=['Y1', 'Y2', 'C7'])
 
@@ -388,21 +413,21 @@ add('U1L-AK-LUG-01', 'Lateral roll-rod lug bracket (outrigger)', 'Ankle cranks +
     [f'Pin axis at (0, +{LY:.0f}, +10) foot frame, along x: moved outboard from y 90 on an outrigger 27 past the foot edge (outboard side, so the leg-to-leg gap is unchanged) (R3 adopted)',
      f'Rod skew 15.3 mm over 154 mm = {SKEW:.1f} deg rod-end misalignment (was ~18 deg); check against the CW-M10 rating (fabricator)', 'Tab 30 x 10, base 50 x 55 x 8, 2 x D5.5 on the plate (K4 adopted)'],
     [], '3-axis mill', 1.3, res=['R3', 'K4'])
-fp = box(-55.6, 165.5, -97.8, 97.8, PZ0, PZ0 + PT)
+fp = box(T800['foot_x0'], T800['foot_x1'], -T800['foot_half_w'], T800['foot_half_w'], PZ0, PZ0 + PT)
 for xx in (-14, 14):
     fp = fp.fuse(box(xx - 4, xx + 4, -18, 18, PZ0 + PT, 0)).fuse(cyl(18, (xx, 0, 0), (1, 0, 0), 8))
 fp = fp.cut(cyl(12, (0, 0, 0), (1, 0, 0), 60))
-TOES = [(165.497, -69.25), (142.754, -26.48), (124.343, 8.15), (105.933, 42.77), (87.52, 77.40)]
+TOES = [(146.9212, -48.1564), (126.1934, -18.4148), (109.2974, 5.6287), (92.4909, 29.7416), (75.6843, 53.7851)]   # T-800 L_toe1..5 body pos (was old sim toes)
 for (tx, ty) in TOES:
     fp = fp.cut(pattern((tx - 45, ty, PZ0 + PT / 2), (0, 0, 1), RS05['rear_pcd'], 4, M3C, PT + 2, 45))
-for (cx, cy) in [(-40, -82), (-40, 82), (150, -82), (150, 82)]:
+for (cx, cy) in [(-40, -53.5), (-40, 53.5), (132, -53.5), (132, 53.5)]:   # T-800: corner holes moved inboard/rearward to stay on the 123.1 mm wide, shorter plate (were +-82, 150)
     fp = fp.cut(cyl(M4C / 2, (cx, cy, PZ0 + PT / 2), (0, 0, 1), PT + 2))
 for xx in (-45, -28):
     for dy in (-9, 9): fp = fp.cut(cyl(M5C / 2, (xx, HY + dy, PZ0 + PT / 2), (0, 0, 1), PT + 2))
-for xx in (-15, 15): fp = fp.cut(cyl(M5C / 2, (xx, 86, PZ0 + PT / 2), (0, 0, 1), PT + 2))
+for xx in (-15, 15): fp = fp.cut(cyl(M5C / 2, (xx, 86, PZ0 + PT / 2), (0, 0, 1), PT + 2))   # lateral lug bolts: y 86 is OUTSIDE the T-800 plate edge y 61.5 (fit flag, not moved)
 fp = fp.clean()
 add('U1L-FP-PLT-01', 'Foot plate with roll clevis', 'Foot', 2, 'L/R mirror', '7075-T651', fp,
-    ['Envelope 221.1 (x -55.6..165.5) x 195.6 (sim foot_struct box)', 'Plate 6 thk (FP1 adopted) on a bought 5 mm CF sole, bonded (FP2 adopted)',
+    ['Envelope 226.3 (x -79.4..146.9) x 123.1 (T-800 rear-foot box; was 221.1 x 195.6)', 'Plate 6 thk (FP1 adopted) on a bought 5 mm CF sole, bonded (FP2 adopted)',
      'Roll clevis ears 8 thk at x = +-14, bore D24 H7 for one 6901-2RS per ear on a 12 mm roll pin (Y3 adopted); pitch and roll axes intersect at the ankle origin as in the sim (Y4 adopted)',
      'Toe RS05 x 5: rear face 4 x D3.4 on PCD 38.5 at 45 mm behind each sim toe hinge; load cells 4 x D4.5 at the corners (FP4 adopted)', 'Heel-post and lug-bracket holes; pocketing 25 % estimated (P1)'],
     [], 'Waterjet blank + 3-axis mill (or 5-axis for clevis)', 4.5, note='foot plate + CF sole + cross block budget 1.10 kg per foot', res=['FP1', 'FP2', 'FP4', 'Y3', 'Y4', 'P1'])

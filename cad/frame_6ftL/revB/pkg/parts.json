@@ -243,10 +243,10 @@
    "handing": "none",
    "material": "7075-T651",
    "dims": [
-    "Envelope 450 (y) x 220 (x) x 8 (D2 adopted: widened from 300 to 450 so the hip yaw RS03s at y = +-174.77 sit on the deck)",
-    "Hip yaw RS03 x 2: 8 x D4.5 on PCD 98 (output face) + D70.05 spigot bore, at y = +-174.77 (model hip_yaw pos; RS03 manual)",
-    "4 longeron-fitting groups (4 x D5.5 on PCD 71.8) at x +-45, y +-110 = straight vertical longerons, same xy on both decks (D1 adopted)",
-    "Through pockets between a 6 mm rib grid (about 55 mm pitch) and 6 mm bosses round every hole, modelled (P1 adopted: 50 % class); pocketed area 39 % of the plate",
+    "Envelope 338 (y) x 220 (x) x 8 (D2 adopted: widened from 300 to 450 so the hip yaw RS03s at y = +-174.77 sit on the deck; T-800 Dec 30: narrowed to the 337.5 mm torso width, hip yaw mounts at y = +-103.24)",
+    "Hip yaw RS03 x 2: 8 x D4.5 on PCD 98 (output face) + D70.05 spigot bore, at y = +-103.24 (T-800 model hip_yaw pos; was +-174.77; RS03 manual pattern as drawn, BOM hip yaw is now RS04)",
+    "4 longeron-fitting groups (4 x D5.5 on PCD 71.8) at x +-62, y +-110 = straight vertical longerons, same xy on both decks (D1 adopted; T-800 Dec 30: moved rearward from x +-45 to x +-62 to clear the hip yaw mounts at y +-103.24)",
+    "Through pockets between a 6 mm rib grid (about 55 mm pitch) and 6 mm bosses round every hole, modelled (P1 adopted: 50 % class); pocketed area 27 % of the plate",
     "Pod bracket tie-down 2 x D5.5 at x = +-80 (T4)"
    ],
    "tbd": [],
@@ -262,12 +262,12 @@
     "T4"
    ],
    "new": false,
-   "mass_kg": 1.1587,
+   "mass_kg": 1.0212,
    "pocket_frac": 0.0,
-   "mass_est_kg": 1.1587,
+   "mass_est_kg": 1.0212,
    "bbox": [
     220.0,
-    450.0,
+    337.5,
     8.0
    ],
    "files": [
@@ -283,13 +283,14 @@
    "handing": "none",
    "material": "7075-T651",
    "dims": [
-    "Envelope 380 (y) x 260 (x -175..85) x 6: deepened rearward from 180 so the girdle actuators sit behind the neck with the protraction axis on the sim root (x = 0)",
+    "Envelope 338 (y) x 285 (x -175..110) x 6: deepened rearward from 180 so the girdle actuators sit behind the neck with the protraction axis on the sim root (x = 0)",
     "Top face 90 mm below the shoulder-pitch axis so the clavicle arm clears it at the -5 deg depression stop (ESTIMATE; deck height is not in the repo)",
-    "Longeron groups at x +-45, y +-110 (D1 adopted, matches hip deck)",
-    "Girdle mounts GR-EMT L/R: 4 x D5.5 each at x -167 / -118, y = +-(94.8 +- 45)",
+    "Longeron groups at x +-62, y +-110 (D1 adopted, matches hip deck; T-800 Dec 30)",
+    "Girdle mounts GR-EMT L/R: 4 x D5.5 each at x -167 / -118, y = +-(89.7 +- 45) (T-800; was 94.8)",
+    "T-800 Dec 30: deck width 380 -> 337.5 (torso width)",
     "Neck clevis BR-NCK: 4 x D5.5 at x +-40, y +-22 (N1 adopted)",
     "Shoulder pitch RS03s now ride on the clavicle links GR-CLV, not the deck (D3 resolved by PR #72)",
-    "Through pockets between a 6 mm rib grid and 6 mm hole bosses, modelled (P1); pocketed area 58 % of the plate"
+    "Through pockets between a 6 mm rib grid and 6 mm hole bosses, modelled (P1); pocketed area 53 % of the plate"
    ],
    "tbd": [],
    "process": "3-axis mill (plate, 2 setups)",
@@ -305,12 +306,12 @@
     "A1"
    ],
    "new": false,
-   "mass_kg": 0.6885,
+   "mass_kg": 0.7555,
    "pocket_frac": 0.0,
-   "mass_est_kg": 0.6885,
+   "mass_est_kg": 0.7555,
    "bbox": [
-    260.0,
-    380.0,
+    285.0,
+    337.5,
     6.0
    ],
    "files": [
@@ -500,13 +501,13 @@
     "S1"
    ],
    "new": false,
-   "mass_kg": 0.4265,
+   "mass_kg": 0.3536,
    "pocket_frac": 0.25,
-   "mass_est_kg": 0.3199,
+   "mass_est_kg": 0.2652,
    "bbox": [
     100.0,
     64.0,
-    218.0
+    169.8
    ],
    "files": [
     "U1L-BR-NCK-01"
@@ -706,7 +707,7 @@
    "handing": "L/R mirror",
    "material": "7075-T651",
    "dims": [
-    "Elevation axis along x at y = +-94.8 and shoulder-pitch height (sim root, 0.20 x 473.97); X8-90 body x -151..-98",
+    "Elevation axis along x at y = +-89.7 and shoulder-pitch height (sim root, 0.20 x 473.97); X8-90 body x -151..-98",
     "Upright 8 thk: X8-90 rear face 8 x D4.5 on PCD 97 + D85.03 spigot recess 2 deep + D40 cable hole (X8-90 catalog p.48)",
     "Base 8 thk on the shoulder deck, 4 x D5.5 (matches DK-SHO); centre web 8 thk under the actuator",
     "Top spine 30 x 6 at z 57..63 over the actuator and hub to the spring tray (x -86..-56); 2 x D5.5 tray tie-down: spring anchor 89.1 mm from the axis (S31_stage.md s.3)",
@@ -800,12 +801,12 @@
     "S32"
    ],
    "new": true,
-   "mass_kg": 0.4246,
+   "mass_kg": 0.4185,
    "pocket_frac": 0.25,
-   "mass_est_kg": 0.3184,
+   "mass_est_kg": 0.3139,
    "bbox": [
     116.0,
-    207.2,
+    199.7,
     126.0
    ],
    "files": [
@@ -948,7 +949,7 @@
    "handing": "L/R mirror",
    "material": "7075-T651",
    "dims": [
-    "Top section 76.0 x 80.0 at z -335, centre y +18; bottom 56.0 x 58.0 at z -430 (repo)",
+    "Top section 76.0 x 80.0 at z -335, centre y +18; bottom 56.0 x 58.0 at z -398.8 (T-800 ankle at z -416.9; was z -430 with the ankle at -448.1)",
     "Wall 3.0 +-0.1 (repo min gauge; stress SF 7.26-9.70)",
     "One-piece from billet, machined from both open ends (C8 adopted: no weld, no split)",
     "Top: 2 ears 4 thk inside the cheeks, 2 x M5 tapped (D4.2) each (C3 adopted: bolted)",
@@ -966,13 +967,13 @@
     "C8"
    ],
    "new": false,
-   "mass_kg": 0.2912,
+   "mass_kg": 0.2233,
    "pocket_frac": 0.0,
-   "mass_est_kg": 0.2912,
+   "mass_est_kg": 0.2233,
    "bbox": [
     76.0,
     95.5,
-    125.0
+    93.8
    ],
    "files": [
     "U1L-SC-TBX-01-L",
@@ -989,7 +990,7 @@
    "material": "7075-T651",
    "dims": [
     "Base 72 x 74 x 6 matching the taper-box flange, 4 x D5.5 on PCD 85 (C7)",
-    "Pitch axis z -448.1 (repo)",
+    "Pitch axis z -416.9 (T-800 model knee -> ankle; was -448.1)",
     "Ears 10.0 thk, R18.0 (Y1 adopted)",
     "Bearing bore D24.0 H7 per ear for one 6901-2RS (12 x 24 x 6) each, 12 mm pitch shaft (Y2 adopted)"
    ],
@@ -1184,7 +1185,7 @@
    "handing": "L/R mirror",
    "material": "7075-T651",
    "dims": [
-    "Envelope 221.1 (x -55.6..165.5) x 195.6 (sim foot_struct box)",
+    "Envelope 226.3 (x -79.4..146.9) x 123.1 (T-800 rear-foot box; was 221.1 x 195.6)",
     "Plate 6 thk (FP1 adopted) on a bought 5 mm CF sole, bonded (FP2 adopted)",
     "Roll clevis ears 8 thk at x = +-14, bore D24 H7 for one 6901-2RS per ear on a 12 mm roll pin (Y3 adopted); pitch and roll axes intersect at the ankle origin as in the sim (Y4 adopted)",
     "Toe RS05 x 5: rear face 4 x D3.4 on PCD 38.5 at 45 mm behind each sim toe hinge; load cells 4 x D4.5 at the corners (FP4 adopted)",
@@ -1205,12 +1206,12 @@
     "P1"
    ],
    "new": false,
-   "mass_kg": 0.8266,
+   "mass_kg": 0.5685,
    "pocket_frac": 0.25,
-   "mass_est_kg": 0.62,
+   "mass_est_kg": 0.4264,
    "bbox": [
-    221.1,
-    195.6,
+    226.3,
+    123.1,
     86.7
    ],
    "files": [
