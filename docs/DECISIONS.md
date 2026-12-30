@@ -4257,3 +4257,12 @@ Added three runnable showcase sims to `sim/robo_rampage_locomotion/`, each with 
 - T-800_Kung-Fu: ten moves replayed from recorded MuJoCo physics trajectories.
 - `tools/buildability/BASELINE.md` and held-out evals untouched. No videos committed.
 - T-800_Kung-Fu is published as a first pass; the kung fu will be polished the following week.
+
+## 2026-12-29, night PT - Main test suite made green on Windows and on the box (Jaden; Craig: "start fixing it up. Make sure everything's green and good to go")
+
+Test plumbing only. No model, controller, parameter, tolerance, pass criterion (C1-C10), fall rule or scoring threshold changed. BASELINE.md and held-out eval data untouched; nothing was tuned.
+
+- Cause of 8 of the 9 failures seen on Craig's Windows PC (`pytest test -q`: 758 passed, 199 skipped, 9 failed): the tests read UTF-8 docs and data with the default text encoding, which is cp1252 on Windows. Non-ASCII characters (em dash, degree sign, middle dot, en dash, multiplication sign) were mis-decoded, so text comparisons failed or raised UnicodeDecodeError. Affected: `test/mechanical/test_knee_rom_155.py` (2), `test/mechanical/test_toe_tendon.py` (3), `test/parts/test_print_manifest.py` (1), `test/sim/test_six_foot_decoupled.py` (1), `test/sim/test_walk_speed_requirements.py` (1). Fix: those reads now pass `encoding="utf-8"`. With PYTHONUTF8=1 the same PC run had only the eval_sets10 failure left.
+- `test/sim/test_eval_sets10.py::test_saved_file_is_the_frozen_draw`: Git for Windows has core.autocrlf=true, so `sim/mujoco/results/floor_eval10.json` is checked out with CRLF and its raw-byte sha256 no longer matched the frozen LF hash. The test now undoes only the CRLF-to-LF checkout conversion before hashing and comparing. The frozen hash itself is unchanged, and any content change still fails.
+- `test/sim/test_stair_test.py::test_one_flight_runs_end_to_end`: on the box, `/workspace/walkctl/models8` exists as a symlink to a folder without the `clrfull_S` model, so the directory check did not skip and the test failed with FileNotFoundError. The guard now checks for the clrfull_S model meta file the test actually loads, the same way `test/sim/test_walk8_runner.py` checks for its model file. The stair pass rule is unchanged.
+- GitHub Actions CI on main (eb98ebd9) was already green: 921 passed, 45 skipped, because CI runs on Linux, which reads text as UTF-8 and checks files out with LF line endings.
