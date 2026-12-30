@@ -27,29 +27,29 @@ The other 39 STEP files are copies of the male Standard variant of the same heig
 
 Checks: every rebuilt or translated file is a valid solid, and its cylindrical face radii match the male part of the same height, so holes and bores stay round and keep their diameters. The shank taper box SC-TBX-01 L/R was flagged `round_features_kept: false` in `missing_cad_report.json`; that flag is a false alarm. Those files are byte-identical copies of the male files, and the rev B taper box itself has 8 B-spline loft faces. They are copied geometry, with the same limits as the male taper box.
 
-Frame parts mass as modelled from the STEP volumes: 19.391 kg (ESTIMATE, before pocketing).
+Frame parts mass as modelled from the STEP volumes: 18.590 kg (ESTIMATE, before pocketing).
 
-## Dimensions from the Step 3 parametric model
+## Dimensions from the Step 3 parametric model (T-800 proportions, Dec 30, 2026)
 
 | Dimension | Value (ESTIMATE) |
 | :--- | :--- |
 | Standing height (sole to crown, upright) | 1830.0 mm |
-| Sim total mass | 90.05 kg |
-| Thigh joint-to-joint length | 444.0 mm |
-| Shank joint-to-joint length | 437.9 mm |
-| Upper arm joint-to-joint length | 437.9 mm |
-| Forearm joint-to-joint length | 490.6 mm |
-| Hip joint spacing | 369.4 mm |
-| Shoulder joint spacing | 458.4 mm |
-| Knee spacing | 292.0 mm |
-| Ankle spacing | 292.0 mm |
-| Ribcage width (sim torso box) | 327.6 mm |
-| Pelvis depth (sim torso box) | 292.9 mm |
-| Foot box length (sim) | 211.7 mm |
-| Foot box width (sim) | 183.3 mm |
-| Hand box length (sim) | 335.7 mm |
-| Hand box width (sim) | 190.6 mm |
-| Head box (sim) | 200.7 x 156.9 x 254.0 mm |
+| Sim total mass | 87.98 kg |
+| Thigh joint-to-joint length | 443.8 mm |
+| Shank joint-to-joint length | 408.5 mm |
+| Upper arm joint-to-joint length | 311.2 mm |
+| Forearm joint-to-joint length | 259.9 mm |
+| Hip joint spacing | 218.8 mm |
+| Shoulder joint spacing | 435.1 mm |
+| Knee spacing | 141.5 mm |
+| Ankle spacing | 141.5 mm |
+| Ribcage width (sim torso box) | 317.2 mm |
+| Pelvis depth (sim torso box) | 226.4 mm |
+| Foot box length (sim) | 217.2 mm |
+| Foot box width (sim) | 115.7 mm |
+| Hand box length (sim) | 148.0 mm |
+| Hand box width (sim) | 109.2 mm |
+| Head box (sim) | 220.3 x 178.2 x 239.8 mm |
 
 Joint-to-joint lengths are sim body offsets, not tube cut lengths.
 

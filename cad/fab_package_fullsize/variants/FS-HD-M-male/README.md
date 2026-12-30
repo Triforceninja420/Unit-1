@@ -29,29 +29,29 @@ Carbon tube walls: Craig decided at 4:14 AM PT on Dec 20, 2026 that the HD tube 
 
 Not applied (OPEN): wall or thickness changes to the other 36 files (decks, brackets, cheeks, cranks, lugs, cross block, battery tray); bar depth x 1.25; Heavy 5 mm skin and covers. The 3/8 in knee pin belongs to the small-scale pinned knee; the full-size knee is an actuator joint, so it is not carried over.
 
-Frame parts mass as modelled from the STEP volumes: 18.384 kg (ESTIMATE, before pocketing).
+Frame parts mass as modelled from the STEP volumes: 17.685 kg (ESTIMATE, before pocketing).
 
-## Dimensions from the Step 3 parametric model
+## Dimensions from the Step 3 parametric model (T-800 proportions, Dec 30, 2026)
 
 | Dimension | Value (ESTIMATE) |
 | :--- | :--- |
 | Standing height (sole to crown, upright) | 1676.0 mm |
-| Sim total mass | 82.20 kg |
-| Thigh joint-to-joint length | 406.2 mm |
-| Shank joint-to-joint length | 406.2 mm |
-| Upper arm joint-to-joint length | 406.2 mm |
-| Forearm joint-to-joint length | 458.1 mm |
-| Hip joint spacing | 316.9 mm |
-| Shoulder joint spacing | 429.7 mm |
-| Knee spacing | 316.9 mm |
-| Ankle spacing | 316.9 mm |
-| Ribcage width (sim torso box) | 316.9 mm |
-| Pelvis depth (sim torso box) | 258.5 mm |
-| Foot box length (sim) | 200.5 mm |
-| Foot box width (sim) | 177.3 mm |
-| Hand box length (sim) | 321.3 mm |
-| Hand box width (sim) | 188.3 mm |
-| Head box (sim) | 182.5 x 142.7 x 230.9 mm |
+| Sim total mass | 80.19 kg |
+| Thigh joint-to-joint length | 405.9 mm |
+| Shank joint-to-joint length | 378.8 mm |
+| Upper arm joint-to-joint length | 288.6 mm |
+| Forearm joint-to-joint length | 243.5 mm |
+| Hip joint spacing | 187.6 mm |
+| Shoulder joint spacing | 407.7 mm |
+| Knee spacing | 187.6 mm |
+| Ankle spacing | 187.6 mm |
+| Ribcage width (sim torso box) | 306.6 mm |
+| Pelvis depth (sim torso box) | 199.8 mm |
+| Foot box length (sim) | 205.6 mm |
+| Foot box width (sim) | 111.8 mm |
+| Hand box length (sim) | 141.6 mm |
+| Hand box width (sim) | 107.9 mm |
+| Head box (sim) | 200.2 x 162.0 x 217.9 mm |
 
 Joint-to-joint lengths are sim body offsets, not tube cut lengths.
 
