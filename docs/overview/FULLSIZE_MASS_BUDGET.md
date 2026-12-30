@@ -845,3 +845,5 @@ Built from the 109.26 kg model with the masses placed where the parts sit (batte
 | **Total Scenario C ref** | **98.7386** | **95.6963** | **-3.0423** | **-3.08% (ESTIMATE); Step 5/6 107.64 kg basis remains anchored to FS-L-male = 107.64 kg** |
 
 Note: CAD/fab packages (`cad/frame_6ftL/revB/`, `cad/fab_package_fullsize/`) still reflect the pre-reproportioning 448.1 mm tube schedule and require a CAD rebuild pass.
+
+**Retune status on the T-800 body (Dec 30, 2026, practice seeds, MuJoCo simulation ESTIMATES):** opt-in `RETUNE_T800_V1` on `FS-L-male` (107.64 kg): stand 20/20 strict, flat walk 18/20 strict (median 0.6592 m/s), practice backward push 26/40 strict. Opt-in `STEP9_T800_V1`: strict counts walk 20, fast walk 20, jog 15, run 16, sprint 18, transition 19 out of 20; run median 1.07 m/s, sprint median 1.08 m/s, peak 1.88 m/s. `RETUNE_V3` stays the default. A V2 retune toward 20/20 is in progress. Still TODO: the other 12 full-size body targets, the Step 8 outfits and kung fu.

@@ -4327,3 +4327,16 @@ Opt-in configs only. `RETUNE_V3` remains default and reproducible; `sim/mujoco/s
 **Remaining work:**
 - Extend `RETUNE_T800_V1` and `STEP9_T800_V1` to the other 12 full-size body targets (S/M/L x Standard/HD x Male/Female + `six_foot_L_ref`) and clothed Step 8 outfits.
 - Retune Step 5 kung fu kicks on the T-800 body and rebuild full-size CAD/fab packages when ready.
+
+## 2026-12-30, morning PT — Repository docs brought in line with the T-800 body and retune V1 (Jaden; Craig: "update all the documents in my repo to match so that everything's just fleshed out right now")
+
+Docs only, local branch `jaden/t800-docs-2026-12-30` on top of `35cf29d`. No code, config, model, CAD, `tools/buildability/BASELINE.md` or held-out set changed; nothing pushed.
+
+- Root `README.md`: the active-design line now says the full-size body matches the T-800 rig since Dec 30, 2026, and a new section "T-800 body proportions and retune" gives the old -> new segment table (hip width 0.3495 -> 0.2065 m, shoulder width 0.474 -> 0.4487 m, upper arm 0.4481 -> 0.3177 m, forearm 0.5053 -> 0.2680 m, hand 0.3544 -> 0.1559 m, thigh 0.4481 -> 0.4467 m, shank 0.4481 -> 0.4169 m, torso box 0.285 x 0.350 x 0.527 -> 0.220 x 0.338 x 0.571 m, foot 0.221 x 0.196 x 0.0925 -> 0.226 x 0.123 x 0.0695 m, Scenario C mass 98.7386 -> 95.6963 kg ESTIMATE), the Dec 12 origin of the old shape (desktop L scaled by 1830/584), the opt-in V1 practice results, and the TODO list. `docs/README.md`, `ROADMAP.md`, `docs/MASTER_SPEC.md` and `docs/OPEN_FLAGS.md` (items T800-1 to T800-5) point to it.
+- `sim/README.md`: rows added for `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v1.json` and `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v1.json` (the folder-README test failed without them); the `six_foot_L_scenarioC` rows and the Step 5/6 model rows now describe the T-800 regeneration.
+- Step 5 and Step 6 model READMEs: mass tables, scale factors (Step 6 k = 1.1522466562, Step 5 k = 1.1288444042) and MD5s updated from the regenerated manifests.
+- Dated top notes on the Step 3 to Step 11 roadmap docs, the Step 5/6/8/9/10 folder READMEs, `docs/mechanical/SLOT_MAP_6FT_L.md` and `cad/fab_package_fullsize/MASS_RECONCILIATION_O9.md`: their scores and masses were measured on the old proportions.
+- `cad/README.md`, `cad/frame_6ftL/revB/README.md`, `cad/frame_6ftL/revB/pkg/README.md`, `cad/fab_package_fullsize/README.md` and `cad/fab_package_fullsize/CHANGES.md`: marked OUT OF DATE; they still carry the old 448.1 mm tubes. No CAD file changed.
+- `docs/overview/FULLSIZE_MASS_BUDGET.md`: retune V1 status appended to section 24.
+- Historical result files, dated logs, `retired/` and earlier entries of this log are kept as history.
+- Craig (Dec 30, 2026, 7:39 AM PT) wants the T-800 doing kung fu and parkour eventually. `ROADMAP.md` section 4.3 lists, in order: the gait retune, real-speed running, then "Parkour on the T-800 full-size body (vaults, jumps, ledge climb-ups); new controller work after gaits are clean and real-speed running exists." Kung fu on the new body is pending; the from-scratch kung fu controller rebuild is owned by Craig's other Grok account.

@@ -112,7 +112,8 @@ The 18 MPH sprint in the showcase section above is the game-character mocap show
 - **TODO, CAD out of date:** `cad/frame_6ftL/revB/` and `cad/fab_package_fullsize/` still carry the old 448.1 mm tube schedule and the old proportions. They have not been rebuilt.
 - **TODO:** the controllers of the other 12 full-size body targets (S/M/L × standard/HD × male/female, plus `six_foot_L_ref`) have not been retuned on the T-800 proportions. Their Step 5 and Step 6 model files were regenerated with the new proportions, but their locked scores were measured on the old proportions.
 - **TODO:** the Step 8 clothed outfits have not been retuned on the T-800 body.
-- **TODO:** the kung fu controllers (Step 5) have not been retuned on the T-800 body.
+- **TODO:** kung fu on the new T-800 body is pending. The kung fu controllers (Step 5) have not been retuned on it, and the from-scratch kung fu controller rebuild is owned by Craig's other Grok account.
+- **Future:** parkour on the T-800 full-size body (vaults, jumps, ledge climb-ups); new controller work after gaits are clean and real-speed running exists (Craig, Dec 30, 2026). See `ROADMAP.md` section 4.3.
 
 ## Current status (`main`, Dec 21, 2026)
 

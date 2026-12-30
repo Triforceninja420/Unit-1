@@ -117,6 +117,15 @@ Get-up picks (Craig, 2026-12-11 5:50 PM PT): (1) palm-heel weight-bearing is a h
 
 Source: [`docs/OPEN_FLAGS.md`](docs/OPEN_FLAGS.md) E29–E35 and the [`docs/DECISIONS.md`](docs/DECISIONS.md) chore roadmap entry of 2026-12-10, 7:26 AM PT. These are design and spec decisions, not dated milestones.
 
+## 4.3 T-800 full-size body: current and future work (Dec 30, 2026, local only)
+
+| Order | Item | Status |
+| :--- | :--- | :--- |
+| 1 | Gait retune on the T-800-proportioned full-size body (stand, flat walk, push, walk, fast walk, jog, run, sprint, transitions), toward 20/20 on practice seeds | Opt-in V1 done for `FS-L-male` (107.64 kg); V2 push toward 20/20 in progress. See the root `README.md` section "T-800 body proportions and retune" |
+| 2 | Real-speed running on the T-800 full-size body in the physics sim | Open. The V1 sprint median is 1.08 m/s (peak 1.88 m/s), a simulation ESTIMATE, far below real running speed |
+| 3 | Parkour on the T-800 full-size body (vaults, jumps, ledge climb-ups); new controller work after gaits are clean and real-speed running exists | Future (Craig, Dec 30, 2026, 7:39 AM PT) |
+| 4 | Kung fu on the T-800 full-size body | Pending. The from-scratch kung fu controller rebuild is owned by Craig's other Grok account |
+
 ## 5. Keeping this page current
 
 When a source doc changes a target or an estimate, update that source first, then this summary. The daily parts sweep (`docs/MASTER_SPEC.md` section 6) compares new parts against "walking by 2030, full articulation by 2035" and flags anything that could move those timelines earlier.
