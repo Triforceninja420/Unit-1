@@ -1,5 +1,7 @@
 # ROADMAP_STEP5_M3_KUNGFU_KICKS.md — Whole-Body Kung Fu Controller Milestone 3: Kicks Phase 1 (All 4 Kick Forms Across All 13 Parametric Frames)
 
+> **Dec 30, 2026 note:** the full-size models were regenerated with T-800 proportions. The kung fu scores below were measured on the old proportions, and the kung fu controllers have not been retuned on the T-800 body yet (TODO).
+
 **Date:** 2026-12-19 (PT)
 **Branch:** `jaden/roadmap-2026-12-18`
 **Script:** `sim/mujoco/roadmap_step5_kf_controller.py` (`scope=m3`)

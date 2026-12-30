@@ -1,5 +1,7 @@
 # ROADMAP_STEP5_M1_KUNGFU_CONTROLLER.md — rebuilt whole-body kung fu controller, Milestone 1: stances, blocks, crane stance and straight punch (Roadmap Step 5)
 
+> **Dec 30, 2026 note:** the full-size models were regenerated with T-800 proportions. The kung fu scores below were measured on the old proportions, and the kung fu controllers have not been retuned on the T-800 body yet (TODO).
+
 Jaden, 2026-12-18. Roadmap Step 5, Milestone 1 (docs/HANDOFF_2026-12-16.md section 1, item 4): rebuild the whole-body kung fu controller and lock horse_stance, inward_block, low_block, straight_punch, rising_block and crane_stance to 20/20 on the 20 practice perturbations. Scored on the same 13 targets and the same physics as Step 4 (docs/sim/ROADMAP_STEP4_KUNGFU_RESCORE.md): compliant 2 mm Dragon Skin 10 skin (5 mm on HD), body-to-body self-collision, the torque-speed envelope, and the outward shoulder-roll start pose. Every sim number here is a MuJoCo ESTIMATE; nothing has been built or measured. Script: sim/mujoco/roadmap_step5_kf_controller.py. Only the 20 practice perturbations are used; no held-out eval set is imported or run. The Step 4 size scaling, targets and self-collision logging are reused from sim/mujoco/roadmap_step4_kf_rescore.py.
 
 ## 1. Design picks (Milestone 1)
