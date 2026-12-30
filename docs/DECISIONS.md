@@ -4340,3 +4340,31 @@ Docs only, local branch `jaden/t800-docs-2026-12-30` on top of `35cf29d`. No cod
 - `docs/overview/FULLSIZE_MASS_BUDGET.md`: retune V1 status appended to section 24.
 - Historical result files, dated logs, `retired/` and earlier entries of this log are kept as history.
 - Craig (Dec 30, 2026, 7:39 AM PT) wants the T-800 doing kung fu and parkour eventually. `ROADMAP.md` section 4.3 lists, in order: the gait retune, real-speed running, then "Parkour on the T-800 full-size body (vaults, jumps, ledge climb-ups); new controller work after gaits are clean and real-speed running exists." Kung fu on the new body is pending; the from-scratch kung fu controller rebuild is owned by Craig's other Grok account.
+## 2026-12-30, 8:00 AM PT — T-800 FS-L-male (107.64 kg) V2 retune reaches 20/20 strict on stand, flat walk, and all 6 Step 9 tiers (Jaden; Craig: "Let's try to hit 20 out of 20")
+
+Opt-in V2 configs only. `RETUNE_V3`, `sim/mujoco/step6_10764_retune/configs/cfg_m3_final.json`, `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v1.json`, `sim/mujoco/step9_10764_variable_speed/results/step9_final_cfg.json`, `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v1.json`, `tools/buildability/BASELINE.md`, C1-C10, fall rules, actuator limits, body geometry/masses, and all held-out eval sets are untouched. All metrics below are Linux-canonical MuJoCo simulation ESTIMATES on the 20 practice seeds (`eval_sets8.ROBUST + eval_sets8.TUNE` + `seed11`) and 40 practice push episodes (`eval_sets_push`).
+
+**New opt-in V2 configs added (local branch, no push/PR):**
+- `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v2.json` (`RETUNE_T800_V2`, README row in `sim/mujoco/step6_10764_retune/README.md`): `wfloor=0.60` (down from `0.70`) and `swing_id=0.15` (down from `0.50`) on top of V1 (`hip_d=0.1032`, `b_off=0.014`, `swc=0.15`, `kpg_hip_roll=1.35`, `kpg_ankle_roll=1.20`). Reducing `swing_id` matched the lighter/shorter T-800 shin and narrower foot so swing-leg inverse-dynamics feedforward stopped perturbing pelvis roll.
+- `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v2.json` (`STEP9_T800_V2`, README row in `sim/mujoco/step9_10764_variable_speed/README.md`):
+  - `tier1_normal_walk` & `tier2_fast_walk`: unchanged from V1 (already 20/20 strict).
+  - `tier3_jog`: `adduct_0=-0.030` (slight outward abduction widens narrow-hip swing clearance from `18.6` to `82.3 mm`).
+  - `tier4_run`: `dz_slip=0.17` (vertical SLIP damping stabilizes narrow-hip running bounce).
+  - `tier5_sprint`: `qd_gain=0.18`, `dz_slip=0.16`.
+  - `tier6_transition`: `adduct_0=-0.015` (widens swing clearance from `38.7` to `82.2 mm`).
+
+**Practice-set verification results (V1 -> V2, ESTIMATES):**
+- Stand (20 practice seeds): **20/20 -> 20/20 strict** (max tilt `0.41 deg`).
+- Flat walk (20 practice seeds): **18/20 -> 20/20 strict (100%)**, median speed **`0.6600 m/s`** (old body: `90/95 = 94.7%`, median `0.5873 m/s`).
+- Practice backward push (`eval_sets_push`, 40 episodes): `RETUNE_T800_V2` (`swing_id=0.15`) scores **23/40 strict (24/40 upright)** (`8/10, 6/10, 5/10, 4/10`); keeping `wfloor=0.60` with default `swing_id=0.50` (`G5_wf060`) scores **30/40 strict (75.0%)** (`8/10, 9/10, 7/10, 6/10`, vs old body PUSH19 `49/95 = 51.6%`) and 19/20 strict on flat walk.
+- Step 9 variable-speed ladder (all 6 tiers x 20 practice seeds = 120 runs): **108/120 -> 120/120 strict (100.0%)**:
+  - `tier1_normal_walk`: **20/20 strict** (median `0.61 m/s`, peak `0.97 m/s`)
+  - `tier2_fast_walk`: **20/20 strict** (median `0.69 m/s`, peak `1.19 m/s`)
+  - `tier3_jog`: **15/20 -> 20/20 strict** (median `0.88 m/s`, peak `1.31 m/s`, min clr `82.3 mm`)
+  - `tier4_run`: **16/20 -> 20/20 strict** (median `0.98 m/s`, peak `1.84 m/s`, 32.8% flight, min clr `130.9 mm`)
+  - `tier5_sprint`: **18/20 -> 20/20 strict** (median `0.95 m/s`, peak `1.72 m/s`, 35.5% flight, min clr `97.1 mm`)
+  - `tier6_transition`: **19/20 -> 20/20 strict** (median `0.57 m/s`, peak `1.32 m/s`, 18.8% flight, min clr `82.2 mm`)
+
+**Remaining work:**
+- Investigate unified push recovery on `RETUNE_T800_V2` to combine 20/20 flat walk with >=30/40 practice push without losing flat-walk margin.
+- Extend `RETUNE_T800_V2` and `STEP9_T800_V2` to the other 12 full-size body targets and Step 8 clothed outfits.
