@@ -13,8 +13,11 @@ FROZEN_SHA256 = "2167a28fa986d0f0badc72422f4073286882eda2024052e119e1ff44c63c509
 
 def test_saved_file_is_the_frozen_draw():
     raw = open(E10.JSON_PATH, "rb").read()
+    # Git for Windows checks text files out with CRLF by default (core.autocrlf=true). The frozen draw is the committed
+    # LF bytes, so compare those: undo only the CRLF checkout conversion, nothing else (Jaden, 2026-12-29).
+    raw = raw.replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw).hexdigest() == FROZEN_SHA256
-    assert raw.decode() == E10.dumps(E10.draw_floor_eval10())
+    assert raw.decode("utf-8") == E10.dumps(E10.draw_floor_eval10())
     assert E10.digest10() == FROZEN_SHA256
 
 
