@@ -17,11 +17,11 @@ import toe_thigh_mount as TM  # noqa: E402
 
 
 def test_params_file_current():
-    assert json.load(open(T.PARAMS)) == json.loads(json.dumps(T.params()))
+    assert json.load(open(T.PARAMS, encoding="utf-8")) == json.loads(json.dumps(T.params()))
 
 
 def test_doc_tables_current():
-    txt = open(T.DOC).read()
+    txt = open(T.DOC, encoding="utf-8").read()
     for a, b, body in (("<!-- generated: toe_tendon_study.py -->", "<!-- end generated -->", T.doc_tables()),
                        ("<!-- generated: toe_thigh_mount.py -->", "<!-- end generated thigh -->", TM.tables())):
         assert txt[txt.index(a) + len(a):txt.index(b)].strip() == body.strip(), a
@@ -77,7 +77,7 @@ def test_option_a_fails_with_todays_controller():
 
 
 def test_doc_sections():
-    txt = open(T.DOC).read()
+    txt = open(T.DOC, encoding="utf-8").read()
     for k in ("Jade's calls for Craig's review", "Needs Craig's OK", "For the fabricator", "sim/toe_tendon_params.json",
               "ESTIMATE", "20° up / 50° down"):
         assert k in txt, k
@@ -203,14 +203,14 @@ def test_thigh_rows_reproduce_chosen():
 
 
 def test_params_has_thigh_block():
-    pr = json.load(open(T.PARAMS))
+    pr = json.load(open(T.PARAMS, encoding="utf-8"))
     assert pr["thigh_mount"]["sizes"]["S"]["ks_N_per_mm"] == 2.5 and pr["sizes"]["S"]["ks_N_per_mm"] == 2.5
     for s in T.SIZES:
         assert pr["thigh_mount"]["sizes"][s]["spring"]["fits"] is True
 
 
 def test_heel_base_ruling_is_recorded():
-    txt = open(T.DOC).read()
+    txt = open(T.DOC, encoding="utf-8").read()
     for k in ("111.0 mm × Ø10.8", "0.0 mm", "ruled out (Jade's call, needs Craig's OK)", "S gets a toe spring on the thigh too"):
         assert k in txt, k
 

@@ -160,7 +160,8 @@ def test_committed_baseline_is_practice_only_and_consistent():
         assert bool(r["strict"]) == all(r[k] for k in ("no_fall", "on_treads", "stand_3s", "end_tilt", "clearance"))
 
 
-@pytest.mark.skipif(not os.path.isdir("/workspace/walkctl/models8"), reason="walk-mode models not on this machine")
+@pytest.mark.skipif(not os.path.isfile("/workspace/walkctl/models8/clrfull_S/unit1_S.meta.json"),
+                   reason="walk-mode models not on this machine")
 def test_one_flight_runs_end_to_end():
     # Without real MuJoCo, "import mujoco" can resolve to the sim/mujoco folder itself (a namespace package once sim/ is on sys.path),
     # so importorskip alone passes and harness.Robot then fails on mujoco.MjModel (same guard as test_walk8_runner.py).
