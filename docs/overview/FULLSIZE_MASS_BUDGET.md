@@ -847,3 +847,20 @@ Built from the 109.26 kg model with the masses placed where the parts sit (batte
 Note: CAD/fab packages (`cad/frame_6ftL/revB/`, `cad/fab_package_fullsize/`) still reflect the pre-reproportioning 448.1 mm tube schedule and require a CAD rebuild pass.
 
 **Retune status on the T-800 body (Dec 30, 2026, practice seeds, MuJoCo simulation ESTIMATES):** opt-in `RETUNE_T800_V2` on `FS-L-male` (107.64 kg): stand 20/20 strict, flat walk 20/20 strict (median 0.6600 m/s), practice backward push 23/40 strict; an alternative setting (`wfloor=0.60`, default `swing_id=0.50`) gets 30/40 strict on push with flat walk 19/20, and a follow-up is in progress. Opt-in `STEP9_T800_V2`: all 6 tiers 20/20 strict (120/120); run median 0.98 m/s, peak 1.84 m/s; sprint median 0.95 m/s, peak 1.72 m/s. V1 scored flat walk 18/20 and push 26/40 strict. `RETUNE_V3` stays the default. Still TODO: the other 12 full-size body targets, the Step 8 outfits and kung fu.
+
+## 25. T-800 CAD and fab package rebuild (2026-12-30, ESTIMATE)
+
+The CAD and fab packages named in the note of section 24 were rebuilt on the T-800 proportions (local branch, nothing pushed).
+
+| Item | Before (Dec 12 proportions) | After (T-800, ESTIMATE) |
+| :--- | ---: | ---: |
+| Six-foot L thigh tube cut length, incl. sockets | 410.1 mm | 413.3 mm |
+| Six-foot L shank tube cut length, incl. sockets | 155.0 mm | 155.0 mm (shortening taken in the taper box and ankle yoke) |
+| Six-foot L upper arm tube cut length, incl. sockets | 403.5 mm | 277.7 mm |
+| Six-foot L forearm tube cut length, incl. sockets | 465.1 mm | 233.0 mm |
+| Six-foot L torso longeron cut length, incl. sockets | 529.6 mm | 573.4 mm |
+| rev B frame parts, as modelled | 19.465 kg | 18.657 kg |
+| rev B frame parts, after P1 pocketing | 15.637 kg | 14.980 kg |
+| Scenario C reference body | 98.7386 kg | 95.6963 kg (unchanged by this rebuild) |
+
+The Step 5/6 basis stays anchored at FS-L-male = 107.64 kg. The Step 3 FS-L-male parametric sim mass on the T-800 proportions is 93.42 kg (ESTIMATE). Frame part masses are from the regenerated STEP volumes (7075-T651 at 2.81 g/cm3, 6061-T6 at 2.70 g/cm3).

@@ -4376,3 +4376,11 @@ Craig made the custom actuator profile, "custom actuators, not yet built, specs 
 ## 2026-12-30, morning PT — Docs sweep updated to the T-800 retune V2 results (Jaden)
 
 Docs only, local branch `jaden/t800-docs-2026-12-30`. The V2 commits (box `984f04f`, `33e0c72`) were cherry-picked onto this branch as `f01a715` and `63ddc21`; the `63ddc21` cherry-pick conflicted with the docs-sweep entry above in `docs/DECISIONS.md`, and both entries were kept, docs sweep first. The status lines in `README.md`, `docs/README.md`, `ROADMAP.md`, `docs/OPEN_FLAGS.md`, `docs/overview/FULLSIZE_MASS_BUDGET.md`, the Step 6 and Step 9 roadmap and folder docs now report V2: stand, flat walk (median 0.6600 m/s) and all 6 Step 9 tiers 20/20 strict; run peak 1.84 m/s; sprint median 0.95 m/s, peak 1.72 m/s; practice push 23/40 strict on V2, with an alternative setting at 30/40 push and 19/20 flat walk and a follow-up in progress (practice seeds, ESTIMATES). The duplicate `sim/README.md` rows for the two V1 configs were removed. Nothing pushed.
+
+## 2026-12-30, morning PT — CAD and fab package rebuilt to the T-800 proportions (Jaden)
+
+Local branch `jaden/t800-cad-2026-12-30`, nothing pushed. `cad/frame_6ftL/revB/` and the 12 variants of `cad/fab_package_fullsize/` were regenerated on the T-800 proportions from `sim/mujoco/models/six_foot_L_scenarioC/` (thigh 446.7 mm, shank 416.9 mm, upper arm 317.7 mm, forearm 268.0 mm, hip width 206.5 mm, shoulder width 448.7 mm). Hip deck narrowed to the 337.5 mm torso width, hip yaw mounts moved to y = +-103.24, torso longerons moved rearward to x = +-62 to clear them, ankle moved up to z = -416.9, foot plate resized to 226.3 x 123.1 mm, neck tilt axis lowered to 29.8 mm above the shoulder axis.
+
+Six-foot L tube cut lengths including sockets (ESTIMATE), old -> new: thigh 410.1 -> 413.3 mm, shank 155.0 -> 155.0 mm, upper arm 403.5 -> 277.7 mm, forearm 465.1 -> 233.0 mm, torso longeron 529.6 -> 573.4 mm. Rev B frame mass as modelled 19.465 -> 18.657 kg (ESTIMATE). The OUT OF DATE banners on the CAD READMEs were replaced, and `docs/OPEN_FLAGS.md` T800-1 records the rebuild.
+
+Open fit item: the foot-plate lateral lug bolts at y = 86 mm sit outside the T-800 foot plate edge at y = 61.5 mm and were not moved. The rev B drawing PDFs and STL meshes are kept on Google Drive and were not regenerated there.
