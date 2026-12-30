@@ -1,6 +1,6 @@
 # Step 9: Variable-Speed Locomotion Ladder (107.64 kg basis, ESTIMATE)
 
-> **Dec 30, 2026 note:** the Step 5 and Step 6 models this ladder builds on were regenerated with T-800 proportions. The 1,620/1,620 result below was measured on the old proportions. On the T-800 body only `FS-L-male` (bare) has been retuned so far, with the opt-in `STEP9_T800_V1` (see the last row of the file table; practice strict counts walk 20, fast walk 20, jog 15, run 16, sprint 18, transition 19 out of 20, ESTIMATE). The other 12 targets and the Step 8 outfits are TODO. A V2 retune toward 20/20 is in progress.
+> **Dec 30, 2026 note:** the Step 5 and Step 6 models this ladder builds on were regenerated with T-800 proportions. The 1,620/1,620 result below was measured on the old proportions. On the T-800 body only `FS-L-male` (bare) has been retuned so far, with the opt-in `STEP9_T800_V2` (see the file table; all 6 tiers 20/20 strict, 120/120, ESTIMATE). The other 12 targets and the Step 8 outfits are TODO.
 
 Unified variable-speed humanoid locomotion controller and verified results for Unit-1 across all **13 full-size targets** (`six_foot_L_ref` + 12 full-size variants S/M/L × Standard/HD × Male/Female) and all **8 Step 8 garment sets** (bare, Tier 1 flip-flops, Tier 2 sneakers, Tier 3 heavy+boots+gloves, Mix A heavy top+flip-flops, Mix B light top+boots, mini skirt+heels, and wedding dress+train).
 

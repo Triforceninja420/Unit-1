@@ -380,7 +380,5 @@ Status write-up: [`docs/sim/DEEPMIMIC_LOCOMOTION_STATUS.md`](../docs/sim/DEEPMIM
 | `sim/robo_rampage_locomotion/assets/t800/meshes_ref/uarm_rib_R.obj` | T-800 model mesh |
 | `sim/robo_rampage_locomotion/assets/t800/meshes_ref/uarm_shell_L.obj` | T-800 model mesh |
 | `sim/robo_rampage_locomotion/assets/t800/meshes_ref/uarm_shell_R.obj` | T-800 model mesh |
-| `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v1.json` | Opt-in `RETUNE_T800_V1` stand/walk/push config for T-800-proportioned `FS-L-male` (107.64 kg; practice ESTIMATES: stand 20/20, flat 18/20, push 26/40) |
 | `sim/mujoco/step6_10764_retune/configs/cfg_t800_walk_v2.json` | Opt-in `RETUNE_T800_V2` stand/walk/push config for T-800-proportioned `FS-L-male` (107.64 kg; practice ESTIMATES: stand 20/20, flat 20/20 @ 0.6600 m/s, push 23/40; `wfloor=0.60` + `swing_id=0.50` reaches 30/40 push) |
-| `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v1.json` | Opt-in `STEP9_T800_V1` variable-speed config for T-800-proportioned `FS-L-male` bare (practice ESTIMATES: 18/18 strict on 3 seeds, 108/120 strict on 20 seeds) |
 | `sim/mujoco/step9_10764_variable_speed/results/step9_t800_cfg_v2.json` | Opt-in `STEP9_T800_V2` variable-speed config for T-800-proportioned `FS-L-male` bare (practice ESTIMATES: 120/120 strict across all 6 tiers x 20 practice seeds) |

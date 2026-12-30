@@ -1,6 +1,6 @@
 # README_STEP6_10764_RETUNE.md — Roadmap Step 6 knee walking retuned on the 107.64 kg scaled walking models (MuJoCo ESTIMATE)
 
-> **Dec 30, 2026 note:** the 13 walking models in `models/` were regenerated with T-800 proportions (local commit `e2e4dd5`; mass scale now k = 1.1522466562, `six_foot_L_ref` 110.27 kg, ESTIMATE). The scores below were measured on the old proportions and describe that earlier body. On the T-800 body only `FS-L-male` has been retuned so far, with the opt-in `RETUNE_T800_V1` (practice flat walk 18/20 strict, ESTIMATE; see `README.md`). The other 12 targets are TODO. A V2 retune toward 20/20 is in progress.
+> **Dec 30, 2026 note:** the 13 walking models in `models/` were regenerated with T-800 proportions (local commit `e2e4dd5`; mass scale now k = 1.1522466562, `six_foot_L_ref` 110.27 kg, ESTIMATE). The scores below were measured on the old proportions and describe that earlier body. On the T-800 body only `FS-L-male` has been retuned so far, with the opt-in `RETUNE_T800_V2` (practice flat walk 20/20 strict, median 0.6600 m/s, ESTIMATE; see `README.md`). The other 12 targets are TODO.
 
 **Date:** 2026-12-21 (PT)
 **Branch:** `jaden/step6-10764-complete`

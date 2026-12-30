@@ -4368,3 +4368,11 @@ Opt-in V2 configs only. `RETUNE_V3`, `sim/mujoco/step6_10764_retune/configs/cfg_
 **Remaining work:**
 - Investigate unified push recovery on `RETUNE_T800_V2` to combine 20/20 flat walk with >=30/40 practice push without losing flat-walk margin.
 - Extend `RETUNE_T800_V2` and `STEP9_T800_V2` to the other 12 full-size body targets and Step 8 clothed outfits.
+
+## 2026-12-30, 8:27 AM PT — Custom actuator profile is the main-build target for a 6 ft vertical jump and triple flips (Craig)
+
+Craig made the custom actuator profile, "custom actuators, not yet built, specs are design targets," the main-build target for a 6 ft vertical jump and triple flips. Stock parts are kept as the reference baseline. Noted in `ROADMAP.md` section 4.3.
+
+## 2026-12-30, morning PT — Docs sweep updated to the T-800 retune V2 results (Jaden)
+
+Docs only, local branch `jaden/t800-docs-2026-12-30`. The V2 commits (box `984f04f`, `33e0c72`) were cherry-picked onto this branch as `f01a715` and `63ddc21`; the `63ddc21` cherry-pick conflicted with the docs-sweep entry above in `docs/DECISIONS.md`, and both entries were kept, docs sweep first. The status lines in `README.md`, `docs/README.md`, `ROADMAP.md`, `docs/OPEN_FLAGS.md`, `docs/overview/FULLSIZE_MASS_BUDGET.md`, the Step 6 and Step 9 roadmap and folder docs now report V2: stand, flat walk (median 0.6600 m/s) and all 6 Step 9 tiers 20/20 strict; run peak 1.84 m/s; sprint median 0.95 m/s, peak 1.72 m/s; practice push 23/40 strict on V2, with an alternative setting at 30/40 push and 19/20 flat walk and a follow-up in progress (practice seeds, ESTIMATES). The duplicate `sim/README.md` rows for the two V1 configs were removed. Nothing pushed.
